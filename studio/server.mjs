@@ -16,9 +16,11 @@ import * as N from './lib/notes.mjs';
 import { createStage, serveEngine } from './lib/stage.mjs';
 import { createResources } from './lib/resources.mjs';
 import { makePidIndex, buildLanes } from './lib/sessions.mjs';
+import { deadlinesForLanes } from './lib/deadlines.mjs';
 import { queueState, readTickets, writeConfig, removeTicket, ensureGpuDirs, TICKETS } from './lib/gpuq.mjs';
 import { productionState, publishState, episodeDirs } from './lib/production.mjs';
 import { modelsState } from './lib/models.mjs';
+import { filmReview, decide } from './lib/review.mjs';
 
 const VERSION = '2.0.0';
 const STARTED = new Date().toISOString();
@@ -169,12 +171,12 @@ setInterval(() => { if (clients.size) pushGpu(); }, 1000).unref();
 function lanesBody() {
   const q = queueState({ clean: false });
   const jobs = lastSample?.jobs || [];
-  return { lanes: buildLanes({ events: recent, running: runningList(), jobs, queue: q }), jobs, known: KNOWN_SESSIONS, procsAt: lastSample?.procsAt || null, now: new Date().toISOString() };
+  return { lanes: buildLanes({ events: recent, running: runningList(), jobs, queue: q, deadlines: deadlinesForLanes() }), jobs, known: KNOWN_SESSIONS, procsAt: lastSample?.procsAt || null, now: new Date().toISOString() };
 }
 let lanesSig = '';
 function pushLanes(force = false) {
   const lb = lanesBody();
-  const sig = JSON.stringify(lb.lanes.map((l) => [l.name, l.state, l.current?.progress, l.current?.message, l.last, l.jobs.map((j) => [j.pid, Math.round(j.cpu), Math.round(j.vram / 1e8)]), l.tickets.map((t) => [t.id, t.state, t.position])]).concat(lb.jobs.map((j) => [j.pid, j.session])));
+  const sig = JSON.stringify(lb.lanes.map((l) => [l.name, l.state, l.current?.progress, l.current?.message, l.last, l.jobs.map((j) => [j.pid, Math.round(j.cpu), Math.round(j.vram / 1e8)]), l.tickets.map((t) => [t.id, t.state, t.position]), l.deadline && [l.deadline.state, l.deadline.deadline, Math.round(l.deadline.left), l.deadline.done]]).concat(lb.jobs.map((j) => [j.pid, j.session])));
   if (force || sig !== lanesSig) { lanesSig = sig; broadcast('sessions', lb); }
 }
 const resources = createResources({
@@ -506,6 +508,7 @@ async function handleApi(req, res, url) {
   // ---- машина, сессии, очередь видеокарты
   if (p === '/api/resources' && m === 'GET') return json(res, 200, resources.snapshot());
   if (p === '/api/sessions' && m === 'GET') return json(res, 200, lanesBody());
+  if (p === '/api/deadlines' && m === 'GET') return json(res, 200, deadlinesForLanes());
   if (p === '/api/models' && m === 'GET') return json(res, 200, modelsState());
   if (p === '/api/downloads' && m === 'GET') return json(res, 200, downloadsBody());
   if (p === '/api/downloads' && m === 'POST') {
@@ -547,7 +550,29 @@ async function handleApi(req, res, url) {
     if (!ep) return fail(res, 400, 'ep: episodeN');
     const body = await productionState(ep, { events: recent, running: runningList() });
     body.sceneNotes = Object.fromEntries(body.scenes.map((s) => [s.noteScene, N.countNotes(notes.filter((n) => n.scene === s.noteScene))]));
+    // открытые заметки владельца по фильму эпизода (сцены episodeN/...): пока они есть, одобрять рано
+    body.openOwnerNotes = notes.filter((n) => n.author === 'owner' && (n.status === 'open' || n.status === 'in_progress') && String(n.scene || '').startsWith(`${ep}/`)).length;
     return json(res, 200, body);
+  }
+  // одобрение черновика владельцем (lib/review.mjs): без него чистовой 4K не начинается
+  if (p === '/api/review' && m === 'GET') {
+    const ep = epParam();
+    if (!ep) return fail(res, 400, 'ep: episodeN');
+    return json(res, 200, { review: filmReview(ep) });
+  }
+  if (p === '/api/review' && m === 'POST') {
+    const body = await readBody(req);
+    const ep = /^episode\d+$/i.test(String(body.ep || '')) ? String(body.ep) : null;
+    if (!ep) return fail(res, 400, 'ep: episodeN');
+    const by = body.by === 'owner-chat' ? 'owner-chat' : 'owner';
+    if (by === 'owner-chat' && !(typeof body.quote === 'string' && body.quote.trim().length >= 3)) return fail(res, 400, 'одобрение из чата: нужна цитата владельца (quote)');
+    let review;
+    try { review = decide(ep, body.action, { by, quote: body.quote, note: body.note }); } catch (e) { return fail(res, e.status || 400, e.message); }
+    const what = body.action === 'approve' ? `черновик одобрен${by === 'owner-chat' ? ` словами в чате: «${String(body.quote).slice(0, 120)}»` : ' в студии'}, можно чистовой 4K` : 'по черновику нужны правки: заметки владельца';
+    appendEventLine(normalizeEvent({ stage: 'review', scene: ep, status: body.action === 'approve' ? 'done' : 'progress', message: `${ep}: ${what}`, source: 'owner' }));
+    pumpEvents();
+    productionChanged(ep);
+    return json(res, 200, { ok: true, review });
   }
   if (p === '/api/publish' && m === 'GET') {
     const ep = epParam();

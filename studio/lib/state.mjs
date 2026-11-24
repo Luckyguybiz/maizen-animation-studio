@@ -178,6 +178,26 @@ async function otherFilms(scenes) {
   return out;
 }
 
+/** фильм эпизода одним планом: черновик render/film-draft.mp4 (id episodeN-film) и чистовой render/film-4k.mp4
+ *  (episodeN-film4k), каждый с частями по сценам того плана, по которому он нарисован (film-draft.shown.json,
+ *  film-final.json): заметка по месту в ролике ложится на сцену episodeN/sNN и время в ней */
+async function filmEpisodes() {
+  const out = [];
+  let dirs; try { dirs = fs.readdirSync(SERIES).filter((d) => /^episode\d+$/i.test(d)); } catch { return out; }
+  for (const ep of dirs) {
+    const render = path.join(SERIES, ep, 'render');
+    const n = Number(/\d+/.exec(ep)[0]);
+    for (const [id, file, planName, title] of [[`${ep}-film`, 'film-draft.mp4', 'film-draft.shown.json', 'черновик фильма'], [`${ep}-film4k`, 'film-4k.mp4', 'film-final.json', 'фильм 4K']]) {
+      const video = await videoInfo(path.join(render, file));
+      const plan = video ? readJson(path.join(render, planName), null) : null;
+      if (!video || !plan?._scenes) continue;
+      const parts = plan._scenes.map((x) => ({ scene: `${ep}/${x.id}`, start: r2(x.t0), dur: r2(x.t1 - x.t0), title: x.title || x.id }));
+      out.push({ id, n, title: `Эпизод ${n}: ${title}`, videos: [video], video, duration: video.duration || r2(parts.at(-1).start + parts.at(-1).dur), parts, updated: video.mtime });
+    }
+  }
+  return out;
+}
+
 async function episodes(scenes) {
   let names; try { names = fs.readdirSync(SCENES).filter((f) => /^episode.*\.(mp4|webm|mov)$/i.test(f)); } catch { names = []; }
   const groups = new Map();
@@ -242,7 +262,7 @@ export async function buildState() {
     series: SERIES,
     scenes,
     // другие видео первыми: интерфейс берёт последний эпизод (episodes.at(-1)) как «эпизод» серии
-    episodes: [...await otherFilms(scenes), ...await episodes(scenes.filter((s) => !s.id.includes('/')))],
+    episodes: [...await otherFilms(scenes), ...await episodes(scenes.filter((s) => !s.id.includes('/'))), ...await filmEpisodes()],
     voice: voice(scenes),
     checks: (() => { try { return fs.readdirSync(path.join(SERIES, 'checks')).map((f) => fileInfo(path.join(SERIES, 'checks', f))).filter(Boolean).sort((a, b) => b.mtime.localeCompare(a.mtime)).slice(0, 24); } catch { return []; } })(),
     reviews: (() => { try { return fs.readdirSync(SERIES).filter((f) => /^notes-review-.*\.md$/i.test(f)).map((f) => fileInfo(path.join(SERIES, f))); } catch { return []; } })(),

@@ -321,7 +321,8 @@ function whereAt(t, time) {
   const p = t.data.parts.find((x) => time >= x.start - 1e-6 && time < x.start + x.dur) || (time >= dur() - 0.05 ? t.data.parts.at(-1) : null);
   if (p) {
     const sc = sceneById(p.scene), st = Math.max(0, time - p.start), shot = shotAt(sc, st);
-    return { scene: p.scene, time: st, episodeTime: time, shot, short: `${sc?.title || p.scene}, ${fmtT(st)}${shot ? `, план ${shot}` : ''}`, label: `${t.data.title} ${fmtT(time)}: ${sc?.title || p.scene}, ${fmtT(st)}${shot ? `, план ${shot}` : ''}` };
+    const name = sc?.title || (p.title ? `${p.scene.split('/').pop()} ${p.title}` : p.scene);
+    return { scene: p.scene, time: st, episodeTime: time, shot, short: `${name}, ${fmtT(st)}${shot ? `, план ${shot}` : ''}`, label: `${t.data.title} ${fmtT(time)}: ${name}, ${fmtT(st)}${shot ? `, план ${shot}` : ''}` };
   }
   return { scene: 'episode', time, episodeTime: time, short: '', label: `${t.data.title}, ${fmtT(time)}` };
 }

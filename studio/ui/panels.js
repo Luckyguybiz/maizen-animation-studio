@@ -302,6 +302,7 @@ function renderEpisode() {
     h('div', { class: 'step-sum' }, st.summary),
     st.details.map((d) => h('div', { class: 'muted step-det' }, d)),
     st.warn ? h('div', { class: 'step-warn' }, st.warn) : null,
+    st.review ? reviewBox(st.review, p) : null,
     st.running.map((r) => h('div', { class: 'step-run' }, h('span', { class: 'pulse on' }), r.session ? sessionChip(r.session) : null, `${r.scene ? r.scene + ': ' : ''}${r.message || ''}`, r.progress ? ` ${pct(r.progress)}` : '')),
     st.last ? h('div', { class: 'step-last muted', title: st.last.message || '' }, `${ago(st.last.time)}: ${st.last.scene ? st.last.scene + ' ' : ''}${(st.last.message || '').slice(0, 90)}`) : null)));
   const notesOf = (id) => p.sceneNotes?.[id] || CTX.notes().filter((n) => n.scene === id).reduce((a, n) => { a[n.status] = (a[n.status] || 0) + 1; return a; }, {});
@@ -335,6 +336,27 @@ function renderEpisode() {
     sc ? h('div', { class: 'panel', style: { marginTop: '14px' } }, h('h3', null, `Сценарий: ${sc.kind === 'json' ? 'script.json' : 'черновик script/*.txt'}`),
       h('div', { class: 'script-list' }, sc.scenes.map((x) => h('div', { class: 'script-row' }, h('span', { class: 'mono' }, x.id), h('span', null, x.title || ''), h('span', { class: 'muted' }, `${x.lines} ${plural(x.lines, 'реплика', 'реплики', 'реплик')}`)))),
       h('div', { class: 'links' }, sc.files.map((f) => h('button', { class: 'btn small', onclick: () => lbText(f.url, f.path) }, f.name)))) : null);
+}
+
+// одобрение черновика владельцем: смотреть, одобрить, попросить правки (lib/review.mjs, POST /api/review)
+function reviewBox(rv, p) {
+  const watch = rv.draft ? h('button', { class: 'btn small', title: 'черновик в просмотре сцен: заметка по месту в ролике ложится на сцену и время', onclick: () => CTX.go(`scenes/${p.episode}-film`) }, rv.draftFresh ? 'Смотреть черновик' : 'Смотреть старый черновик') : null;
+  const decide = async (action) => {
+    if (action === 'approve' && p.openOwnerNotes && !confirm(`По фильму открыто заметок: ${p.openOwnerNotes}. Всё равно одобрить черновик?`)) return;
+    try {
+      await api('POST', '/api/review', { ep: p.episode, action });
+      toast(action === 'approve' ? 'Черновик одобрен: можно рисовать 4K' : 'Отмечено: нужны правки. Напишите заметки по месту в черновике', 'ok');
+      R.prod = null; show('episode');
+    } catch (e) { toast(`Не сохранилось: ${e.message}`, 'bad'); }
+  };
+  const can = rv.draftFresh && !rv.approved;
+  return h('div', { class: 'review-box' },
+    h('div', { class: 'row' }, watch,
+      can ? h('button', { class: 'btn small primary', onclick: () => decide('approve') }, 'Одобрить черновик') : null,
+      can && rv.state !== 'changes' ? h('button', { class: 'btn small', onclick: () => decide('changes') }, 'Нужны правки') : null),
+    p.openOwnerNotes ? h('div', { class: 'muted step-det' }, `открытых заметок владельца по фильму: ${p.openOwnerNotes}`) : null,
+    !rv.draftFresh && rv.pieces?.length ? h('div', { class: 'links' }, h('span', { class: 'muted' }, 'куски черновика:'),
+      rv.pieces.map((x, i) => h('button', { class: 'btn small', title: `${x.name}, ${when(x.mtime)}`, onclick: () => CTX.lbVideo(x.url, `черновик, кусок ${i + 1}`) }, String(i + 1)))) : null);
 }
 
 // ------------------------------------------------------------------ Публикация: A/B/C, описание, теги, главы, проверка

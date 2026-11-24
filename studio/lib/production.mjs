@@ -6,6 +6,7 @@ import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { SERIES, TAKES, EXT, readJson, fileInfo, statSafe } from './common.mjs';
 import { parseCheck } from './state.mjs';
+import { filmReview } from './review.mjs';
 
 export const TARGET_SECONDS = 22 * 60;
 const natural = (a, b) => a.localeCompare(b, 'ru', { numeric: true, sensitivity: 'base' });
@@ -206,6 +207,7 @@ export async function productionState(epName = 'episode1', { events = [], runnin
   }
 
   const pub = exists ? publishState(epName) : null;
+  const rv = film ? filmReview(epName) : null;
   const evs = events.filter(epEvent(epName));
   const lastOf = (stages) => evs.filter((e) => stages.includes(String(e.stage === 'gpu' && e.kind ? e.kind : e.stage).toLowerCase())).sort((a, b) => b.id - a.id)[0] || null;
   const stageOf = (r) => String(r.stage === 'gpu' && r.kind ? r.kind : r.stage).toLowerCase();   // ожидание видеокарты относится к своему этапу
@@ -217,7 +219,7 @@ export async function productionState(epName = 'episode1', { events = [], runnin
     const last = lastOf(stages);
     let status = o.status;
     if (runs.length && status !== 'done') status = 'active';
-    return { key, title, status, progress: o.progress != null ? Math.max(0, Math.min(1, o.progress)) : null, summary: o.summary, details: o.details || [], warn: o.warn || null, running: runs.map((r) => ({ stage: r.stage, scene: r.scene, progress: r.progress, message: r.message, session: r.session, updated: r.updated })), last: last ? { time: last.time, stage: last.stage, scene: last.scene, status: last.status, message: last.message, session: last.session } : null };
+    return { key, title, status, progress: o.progress != null ? Math.max(0, Math.min(1, o.progress)) : null, summary: o.summary, details: o.details || [], warn: o.warn || null, running: runs.map((r) => ({ stage: r.stage, scene: r.scene, progress: r.progress, message: r.message, session: r.session, updated: r.updated })), review: o.review || null, last: last ? { time: last.time, stage: last.stage, scene: last.scene, status: last.status, message: last.message, session: last.session } : null };
   };
   const frac = (a, b) => (b ? a / b : 0);
   const steps = [
@@ -244,29 +246,46 @@ export async function productionState(epName = 'episode1', { events = [], runnin
       details: [`длительность по планам ${fmtMin(planSeconds)} из ${fmtMin(TARGET_SECONDS)} (цель 22 мин)`],
       warn: checked.length && checkOk.length < checked.length ? `с пропусками: ${checked.filter((s) => !s.check.ok).map((s) => s.id).join(', ')}` : null,
     }),
-    // the film drawn as one plan (series/tools/film.py: render/film.json -> master/): the scenes need no videos of their own
-    film ? step('drafts', 'Фильм одним планом', {
-      stages: ['render', 'draft', 'stills', 'sheet', 'film'],
-      status: master && Date.parse(master.mtime) >= film.mtimeMs - 2000 ? 'done' : 'active',
-      progress: master && Date.parse(master.mtime) >= film.mtimeMs - 2000 ? 1 : null,
-      summary: `render/film.json: ${film.shots} планов, ${fmtMin(film.seconds)}, ${film.scenes} сцен${film.misses !== null ? `; проверка фильма: пропусков ${film.gaps}, промахов стандарта ${film.misses}` : ''}`,
-      details: master ? [Date.parse(master.mtime) >= film.mtimeMs - 2000 ? `отрисован: ${master.name}` : `мастер ${master.name} старше плана фильма`] : ['фильм ещё не отрисован'],
-    }) : step('drafts', 'Черновые рендеры', {
+    // the film drawn as one plan (series/tools/film.py: render/film.json): a draft in 1280x720 first, the owner's
+    // approval of it in the studio, only then the 4K (lib/review.mjs; render-film.py --quality final refuses without it)
+    ...(film ? [
+      step('drafts', 'Черновик фильма', {
+        stages: ['render', 'draft', 'stills', 'sheet', 'film'],
+        status: rv?.draftFresh ? 'done' : 'active',
+        progress: rv?.draftFresh ? 1 : null,
+        summary: `render/film.json: ${film.shots} планов, ${fmtMin(film.seconds)}, ${film.scenes} сцен${film.misses !== null ? `; проверка: пропусков ${film.gaps}, промахов стандарта ${film.misses}` : ''}`,
+        details: [rv?.draftFresh ? `черновик 1280x720 по текущему плану: ${rv.draft.name}` : rv?.draft ? `черновик ${rv.draft.name} нарисован по старому плану: нужен новый (изменённые планы перерисуются, остальные из кэша)` : 'черновика ещё нет: python series/tools/render-film.py --quality draft',
+          ...(rv?.pieces?.length && !rv.draftFresh ? [`готово кусков черновика: ${rv.pieces.length}`] : [])],
+      }),
+      step('review', 'Одобрение владельца', {
+        stages: ['review'],
+        status: rv?.approved ? 'done' : rv?.state === 'changes' ? 'warn' : rv?.draftFresh ? 'active' : 'todo',
+        progress: rv?.approved ? 1 : null,
+        summary: rv?.approved ? `черновик одобрен ${new Date(rv.record.time).toLocaleString('ru-RU')}${rv.record.by === 'owner-chat' ? ` (словами в чате: «${rv.record.quote}»)` : ''}` : rv?.state === 'changes' ? 'владелец просит правки: заметки на вкладке «Заметки», потом новый черновик' : rv?.draftFresh ? 'черновик готов: посмотрите его и нажмите «Одобрить черновик» или напишите заметки по месту в ролике' : 'ждёт черновика',
+        warn: rv?.staleApproval ? 'план изменён после одобрения: нужен новый черновик и новое одобрение' : null,
+        review: rv,
+      }),
+    ] : [step('drafts', 'Черновые рендеры', {
       stages: ['render', 'draft', 'stills', 'sheet'],
       status: withPlan.length && freshDrafts.length >= withPlan.length ? 'done' : drafts.length ? 'active' : 'todo',
       progress: withPlan.length ? frac(freshDrafts.length, withPlan.length) : null,
       summary: `${freshDrafts.length} из ${withPlan.length} сцен с видео по последнему плану${drafts.length > freshDrafts.length ? `, устарело ${drafts.length - freshDrafts.length}` : ''}`,
-    }),
-    step('final', 'Чистовой 4K', {
+    })]),
+    film ? step('final', 'Чистовой 4K', {
+      stages: ['final', 'render4k', 'uhd'],
+      status: rv?.final && rv.approved && Date.parse(rv.final.mtime) >= film.mtimeMs - 2000 ? 'done' : rv?.approved ? 'active' : 'todo',
+      progress: rv?.final && rv.approved && Date.parse(rv.final.mtime) >= film.mtimeMs - 2000 ? 1 : null,
+      summary: rv?.approved ? (rv.final && Date.parse(rv.final.mtime) >= film.mtimeMs - 2000 ? `render/${rv.final.name}: ${film.width}x${film.height}` : `можно рисовать ${film.width}x${film.height}: python series/tools/render-film.py --quality final`) : 'начнётся после одобрения черновика владельцем',
+    }) : step('final', 'Чистовой 4K', {
       stages: ['final', 'render4k', 'uhd'],
       // the scenes drawn in 1080p and the film brought to 4K by the master (assemble.py master) count as 4K too
       status: (withPlan.length && freshFinals.length >= withPlan.length) || (master && (master.height || 0) >= 2160) ? 'done' : finals.length ? 'active' : 'todo',
       progress: master && (master.height || 0) >= 2160 ? 1 : withPlan.length ? frac(freshFinals.length, withPlan.length) : null,
-      summary: finals.length ? `${freshFinals.length} из ${withPlan.length} сцен в 3840x2160` : master && (master.height || 0) >= 2160 ? `4K: ${master.name}, ${master.width}x${master.height}` : film ? `фильм рисуется сразу в ${film.width}x${film.height} (render/film.json), 4K ещё не отрисован` : 'чистовых 4K ещё нет',
+      summary: finals.length ? `${freshFinals.length} из ${withPlan.length} сцен в 3840x2160` : master && (master.height || 0) >= 2160 ? `4K: ${master.name}, ${master.width}x${master.height}` : 'чистовых 4K ещё нет',
     }),
     step('master', 'Мастер', {
       stages: ['join', 'episode', 'master', 'mix'],
-      status: master ? ((master.height || 0) >= 2160 ? 'done' : 'warn') : 'todo',
+      status: film && rv && !rv.approved ? 'todo' : master ? ((master.height || 0) >= 2160 ? 'done' : 'warn') : 'todo',
       progress: master ? 1 : 0,
       summary: master ? `${master.name}: ${master.width || '?'}x${master.height || '?'}, ${fmtMin(master.duration)}, ${(master.size / 1024 ** 3).toFixed(2)} ГБ` : 'master/ ещё нет',
       warn: master && (master.height || 0) < 2160 ? 'мастер не в 4K' : null,
