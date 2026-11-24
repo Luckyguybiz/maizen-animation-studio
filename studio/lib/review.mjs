@@ -13,6 +13,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { DATA, SERIES, readJson, writeJsonAtomic, fileInfo, statSafe } from './common.mjs';
+import { queueState } from './gpuq.mjs';
 
 export const REVIEW_FILE = path.join(DATA, 'review.json');
 export const REVIEW_RU = { none: 'черновика нет', drawing: 'черновик рисуется', waiting: 'ждёт решения', approved: 'одобрено', changes: 'нужны правки', stale: 'план изменён после черновика' };
@@ -92,8 +93,17 @@ export function filmReview(ep) {
   else if (pieces.some((x) => Date.parse(x.mtime) >= (statSafe(p.plan)?.mtimeMs || 0) - 2000)) state = 'drawing';
   else if (draft) state = 'stale';
   else state = 'none';
+  // рисуется ли он на самом деле: билет черновика в очереди видеокарты (идёт или ждёт) или кусок менялся за последние
+  // 15 минут. Иначе рендер оборван (25.11.2026: склейку прервали в 01:12, а студия часами писала «рисуется»)
+  let stalled = false;
+  if (state === 'drawing') {
+    let queued = false;
+    try { const q = queueState({ clean: false }); queued = [...q.running, ...q.waiting].some((t) => t.stage === 'draft' && (!t.scene || t.scene === ep)); } catch { /* очередь занята */ }
+    const last = pieces.reduce((a, x) => Math.max(a, Date.parse(x.mtime) || 0), 0);
+    stalled = !queued && Date.now() - last > 15 * 60000;
+  }
   return {
-    ep, print, state, stateRu: REVIEW_RU[state], approved, draftFresh,
+    ep, print, state, stateRu: stalled ? 'черновик не дорисован: рендер остановлен, фильм не склеен' : REVIEW_RU[state], approved, draftFresh, stalled,
     draft: draft ? { ...draft, source: draftSrc } : null, pieces,
     final: fileInfo(p.final),
     record: rec, by: rec ? byRu(rec.by) : null, staleApproval: !!(rec && rec.status === 'approved' && rec.source !== print),

@@ -3,6 +3,27 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { SERIES, SCENES, VOICE_WORK, TAKES, EXT, readJson, fileInfo, statSafe, fileUrl } from './common.mjs';
+import { criticReportFile } from './aiwatch.mjs';
+
+/** итог автопроверки кадров ролика (отчёт сторожа): { problem, unsure, ok, reviewed, fresh }; fresh: отчёт по этой версии файла */
+const criticCache = new Map();
+function criticOf(key, video) {
+  if (!video?.path) return null;
+  const file = criticReportFile(key, video.path);
+  const st = statSafe(file);
+  if (!st) return null;
+  const tag = String(st.mtimeMs);
+  let c = criticCache.get(file);
+  if (!c || c.tag !== tag) {
+    const r = readJson(file, null);
+    c = { tag, sum: r?.summary ? { problem: r.summary.problem || 0, unsure: r.summary.unsure || 0, ok: r.summary.ok || 0, reviewed: r.reviewed || null, size: r.videoSize, mtime: r.videoMtime } : null };
+    criticCache.set(file, c);
+    if (criticCache.size > 300) criticCache.delete(criticCache.keys().next().value);
+  }
+  if (!c.sum) return null;
+  const { size, mtime, ...sum } = c.sum;
+  return { ...sum, fresh: size === video.size && Math.abs(Date.parse(mtime) - Date.parse(video.mtime)) < 2000 };
+}
 
 const natural = (a, b) => a.localeCompare(b, 'ru', { numeric: true, sensitivity: 'base' });
 const readText = (f) => { try { return fs.readFileSync(f, 'utf8'); } catch { return null; } };
@@ -135,7 +156,7 @@ async function sceneInfo(id) {
     check: { ...parseCheck(readText(checkFile)), file: fileInfo(checkFile) },
     render: { ...parseRender(readText(renderFile)), file: fileInfo(renderFile) },
     stillsLog: fileInfo(path.join(dir, 'stills.log')),
-    videos, video: videos[0] || null,
+    videos, video: videos[0] || null, critic: criticOf(id, videos[0]),
     sheet: fileInfo(path.join(dir, 'sheet.jpg')),
     images: images.slice(0, 16),
     generator: fileInfo(gen),
@@ -189,12 +210,47 @@ async function filmEpisodes() {
   for (const ep of dirs) {
     const render = path.join(SERIES, ep, 'render');
     const n = Number(/\d+/.exec(ep)[0]);
-    for (const [id, file, planName, title] of [[`${ep}-film`, 'film-draft.mp4', 'film-draft.shown.json', 'черновик фильма'], [`${ep}-film4k`, 'film-4k.mp4', 'film-final.json', 'фильм 4K']]) {
+    for (const [id, file, planName, title] of [[`${ep}-film`, 'film-draft.mp4', 'film-draft.shown.json', 'черновик фильма'], [`${ep}-film4k`, 'film-4k.mp4', 'film-final.json', 'финальный фильм']]) {
       const video = await videoInfo(path.join(render, file));
       const plan = video ? readJson(path.join(render, planName), null) : null;
       if (!video || !plan?._scenes) continue;
       const parts = plan._scenes.map((x) => ({ scene: `${ep}/${x.id}`, start: r2(x.t0), dur: r2(x.t1 - x.t0), title: x.title || x.id }));
       out.push({ id, n, title: `Эпизод ${n}: ${title}`, videos: [video], video, duration: video.duration || r2(parts.at(-1).start + parts.at(-1).dur), parts, updated: video.mtime });
+    }
+  }
+  return out;
+}
+
+/** куски фильма эпизода, пока он рисуется (владелец: «все ролики, которые начаты, видны в студии», 2026-11-25):
+ *  series/episodeN/render/pieces-draft (черновик), pieces (4K), preview. Кусок, который рисуется сейчас (свежий piece-NN.log
+ *  без ролика или новее ролика), тоже в списке: rendering: true, ролика может ещё не быть (video: null). */
+const PIECE_DIRS = [['pieces-draft', 'draft', 'черновик'], ['pieces', '4k', 'финал'], ['preview', 'preview', 'превью']];
+const RENDERING_MS = 15 * 60 * 1000;   // лог куска менялся за 15 минут: кусок рисуется
+async function filmPieces() {
+  const out = [];
+  let dirs; try { dirs = fs.readdirSync(SERIES).filter((d) => /^episode\d+$/i.test(d)); } catch { return out; }
+  const now = Date.now();
+  for (const ep of dirs) {
+    const n = Number(/\d+/.exec(ep)[0]);
+    for (const [sub, key, label] of PIECE_DIRS) {
+      const dir = path.join(SERIES, ep, 'render', sub);
+      let names; try { names = fs.readdirSync(dir); } catch { continue; }
+      const stems = new Set(names.filter((f) => EXT.video.has(path.extname(f).toLowerCase()) || /^piece-\d+\.log$/i.test(f)).map((f) => f.replace(/\.[^.]+$/, '')));
+      for (const stem of [...stems].sort(natural)) {
+        const vname = names.find((f) => f.replace(/\.[^.]+$/, '') === stem && EXT.video.has(path.extname(f).toLowerCase()));
+        const video = vname ? await videoInfo(path.join(dir, vname)) : null;
+        const log = statSafe(path.join(dir, `${stem}.log`));
+        const rendering = !!log && now - log.mtimeMs < RENDERING_MS && (!video || log.mtimeMs > Date.parse(video.mtime) + 1000);
+        if (!video && !rendering) continue;   // старый лог без ролика: кусок бросили
+        const pn = /^piece-(\d+)$/i.exec(stem);
+        const title = `Эпизод ${n}: ${label}, ${pn ? `кусок ${Number(pn[1])}` : stem.replace(new RegExp(`^${ep}-(preview-)?`, "i"), "")}${rendering ? ' (рисуется)' : ''}`;
+        // ход рисования: последняя строка «N/M кадров» в логе куска
+        let progress = null;
+        if (rendering) { try { const t = fs.readFileSync(path.join(dir, `${stem}.log`), 'utf8').slice(-4000); const m = [...t.matchAll(/(\d+)\/(\d+) кадров/g)].at(-1); if (m && +m[2]) progress = Math.min(1, +m[1] / +m[2]); } catch { /* лог занят */ } }
+        out.push({ id: `${ep}-${key}-${stem}`, n, title, episode: ep, group: `Эпизод ${n}`, piece: { episode: ep, kind: key, name: stem }, critic: criticOf(`${ep}/film`, video), rendering,
+          ...(rendering && !video ? { pending: true, progress, label: title } : rendering ? { progress, label: title } : {}), videos: video ? [video] : [], video,
+          duration: video?.duration ?? null, parts: [], updated: video?.mtime || (log ? new Date(log.mtimeMs).toISOString() : null) });
+      }
     }
   }
   return out;
@@ -264,7 +320,7 @@ export async function buildState() {
     series: SERIES,
     scenes,
     // другие видео первыми: интерфейс берёт последний эпизод (episodes.at(-1)) как «эпизод» серии
-    episodes: [...await otherFilms(scenes), ...await episodes(scenes.filter((s) => !s.id.includes('/'))), ...await filmEpisodes()],
+    episodes: [...await filmPieces(), ...await otherFilms(scenes),...await episodes(scenes.filter((s) => !s.id.includes('/'))), ...await filmEpisodes()],
     voice: voice(scenes),
     checks: (() => { try { return fs.readdirSync(path.join(SERIES, 'checks')).map((f) => fileInfo(path.join(SERIES, 'checks', f))).filter(Boolean).sort((a, b) => b.mtime.localeCompare(a.mtime)).slice(0, 24); } catch { return []; } })(),
     reviews: (() => { try { return fs.readdirSync(SERIES).filter((f) => /^notes-review-.*\.md$/i.test(f)).map((f) => fileInfo(path.join(SERIES, f))); } catch { return []; } })(),

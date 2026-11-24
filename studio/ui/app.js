@@ -4,6 +4,7 @@ import {
   pad, fmtT, fmtDur, clock, when, ago, span, plural, pct, api, openLb, closeLb, lbImage, lbText, toast,
 } from './util.js';
 import * as Panels from './panels.js';
+import * as Ready from './ready.js';
 const CHANGE = { add: 'новый', change: 'изменён', remove: 'удалён' };
 const QUALITY = { draft: ['черновик', 'warn'], final: ['чистовой', 'ok'], master: ['мастер', 'ok'] };
 const VOICE_NAMES = { jj: 'JJ', jjd: 'JJ (вариант D)', mikey: 'Майки', sister: 'Тёмная сестра' };
@@ -37,7 +38,7 @@ let refreshTimer = null;
 function scheduleRefresh(ms = 500) { clearTimeout(refreshTimer); refreshTimer = setTimeout(loadState, ms); }
 
 // ------------------------------------------------------------------ адрес страницы: #scenes/scene1@12.5, #stage/episode1/scenes/s03@4.2, #voices ...
-const TABS = ['stage', 'scenes', 'episode', 'publish', 'sessions', 'machine', 'voices', 'notes'];
+const TABS = ['stage', 'ready', 'scenes', 'episode', 'publish', 'sessions', 'machine', 'voices', 'notes'];
 function route() {
   let raw = location.hash.slice(1);
   try { raw = decodeURIComponent(raw); } catch { /* */ }
@@ -61,7 +62,7 @@ function targets() {
   if (!S.st) return [];
   return [...S.st.episodes.map((e) => ({ kind: 'episode', id: e.id, data: e })), ...S.st.scenes.map((s) => ({ kind: 'scene', id: s.id, data: s }))];
 }
-function currentTarget() { const all = targets(); return all.find((t) => t.id === S.target) || all[0] || null; }
+function currentTarget() { const all = targets(); return all.find((t) => t.id === S.target) || all.find((t) => !t.data.piece) || all[0] || null; }
 
 // ------------------------------------------------------------------ отрисовка
 function renderAll() {
@@ -81,6 +82,7 @@ function renderAll() {
   if (S.tab === 'voices') renderVoices();
   if (S.tab === 'notes') renderBoard();
   showStage(S.tab === 'stage');
+  if (S.tab === 'ready') Ready.show($('#tab-ready'), S.st, go); else Ready.hide();
   Panels.show(S.tab);
   renderLive();
 }
@@ -184,7 +186,8 @@ function notesMini(list) {
 }
 function renderTimeline() {
   const cur = currentTarget();
-  $('#timeline').replaceChildren(...targets().map((t) => targetCard(t, cur?.id === t.id)));
+  // куски фильма (черновик, финал, превью) смотрят во вкладке «Готовое»: здесь карточка есть только у открытого куска
+  $('#timeline').replaceChildren(...targets().filter((t) => !t.data.piece || t.id === cur?.id).map((t) => targetCard(t, cur?.id === t.id)));
 }
 function targetCard(t, active) {
   const d = t.data, isEp = t.kind === 'episode';

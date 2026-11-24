@@ -149,8 +149,8 @@ const clients = new Set();
 function broadcast(type, data, id) {
   const text = (d) => `${id != null ? `id: ${id}\n` : ''}event: ${type}\ndata: ${JSON.stringify(d)}\n\n`;
   const msg = text(data);
-  let guestMsg = null;   // гостям сайта проверки: то же без путей диска (считается один раз и только если гости есть)
-  for (const res of clients) { try { res.write(res.guest ? (guestMsg ??= text(deepScrub(data))) : msg); } catch { clients.delete(res); } }
+  let guestMsg = null, managerMsg = null;   // гостям сайта проверки: то же без путей диска, менеджеру ещё и без названий моделей (считается один раз и только если гости есть)
+  for (const res of clients) { try { res.write(!res.guest ? msg : res.guest.role === 'owner' ? (guestMsg ??= text(deepScrub(data))) : (managerMsg ??= text(guestView(data, res.guest)))); } catch { clients.delete(res); } }
 }
 setInterval(() => { for (const res of clients) { try { res.write(': ping\n\n'); } catch { clients.delete(res); } } }, 20000).unref();
 
@@ -338,7 +338,7 @@ const ALLOWED_HOSTS = new Set([`127.0.0.1:${PORT}`, `localhost:${PORT}`, `[::1]:
 const ALLOWED_ORIGINS = new Set([...ALLOWED_HOSTS].map((h) => `http://${h}`));
 
 function json(res, code, data) {
-  const body = JSON.stringify(res.guest ? deepScrub(data) : data);   // гость с сайта проверки: без путей диска
+  const body = JSON.stringify(res.guest ? guestView(data, res.guest) : data);   // гость с сайта проверки: без путей диска
   res.writeHead(code, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'content-length': Buffer.byteLength(body) });
   res.end(body);
 }
@@ -389,7 +389,7 @@ function sse(req, res, url) {
   res.write(`retry: 3000\n\n`);
   res.write(`event: hello\ndata: ${JSON.stringify({ name: 'maizen-studio', version: VERSION, started: STARTED, lastId: recent.at(-1)?.id ?? 0 })}\n\n`);
   const since = Number(req.headers['last-event-id'] ?? url.searchParams.get('since'));
-  if (Number.isFinite(since) && since > 0) for (const ev of recent) if (ev.id > since) res.write(`id: ${ev.id}\nevent: activity\ndata: ${JSON.stringify(res.guest ? deepScrub({ event: ev, running: runningList(), replay: true }) : { event: ev, running: runningList(), replay: true })}\n\n`);
+  if (Number.isFinite(since) && since > 0) for (const ev of recent) if (ev.id > since) res.write(`id: ${ev.id}\nevent: activity\ndata: ${JSON.stringify(res.guest ? guestView({ event: ev, running: runningList(), replay: true }, res.guest) : { event: ev, running: runningList(), replay: true })}\n\n`);
   clients.add(res);
   req.on('close', () => clients.delete(res));
 }
@@ -619,6 +619,17 @@ function deepScrub(v) {
   if (v && typeof v === 'object') { const o = {}; for (const k of Object.keys(v)) o[k] = deepScrub(v[k]); return o; }
   return v;
 }
+/** менеджеру не показываем, какие модели, сервисы и подписки делают ролик (владелец, 25.11.2026: «менеджеру не обязательно
+ *  знать, что за модели делают видос»): названия в текстах заменяются на «ИИ», почта, подписка и компьютер убираются */
+const MODEL_WORDS = /(?<![A-Za-z])(?:claude(?:[ -]code)?(?:[ -][\w.]+)*|anthropic|openai|chatgpt|gpt[-\w.]*|fable[ -]?\d[\d.]*|opus[ -]?\d[\d.]*|sonnet[ -]?\d[\d.]*|haiku[ -]?\d[\d.]*|qwen[\w.-]*|mistral[\w.-]*|molmo[\w.-]*|whisper[\w.-]*|eleven(?:labs)?(?:[-_.]\w+)*|llama[\w.-]*|kimodo|hy-motion|ace-step[\w.-]*|voxcpm\w*|espeech|moss-[\w-]+|real-esrgan|wan ?\d[\d.]*)/gi;
+const HIDE_KEYS = new Set(['account', 'plan', 'profile', 'host', 'os', 'app']);
+function hideModels(v, key) {
+  if (typeof v === 'string') return HIDE_KEYS.has(key) ? '' : v.startsWith('/files/') || v.startsWith('/engine/') ? v : v.replace(MODEL_WORDS, 'ИИ');
+  if (Array.isArray(v)) return v.map((x) => hideModels(x, key));
+  if (v && typeof v === 'object') { const o = {}; for (const k of Object.keys(v)) o[k] = hideModels(v[k], k); return o; }
+  return v;
+}
+function guestView(data, guest) { const d = deepScrub(data); return guest && guest.role !== 'owner' ? hideModels(d) : d; }
 const pick = (o, keys) => { const out = {}; for (const k of keys) if (o[k] !== undefined && o[k] !== null) out[k] = o[k]; return out; };
 
 function siteNote(n) {
@@ -671,6 +682,7 @@ function reviewDecision(ep, action, { by, quote, note }) {
   return { review, final: finalFor(ep, review), started };
 }
 
+const PIECE_GROUP = { draft: 'куски черновика', '4k': 'куски финала', preview: 'превью' };
 /** ролики и шаги эпизода читаются с диска: одно чтение на 3 секунды, сколько бы страниц ни спрашивало */
 let siteCache = null;
 function siteHeavy() {
@@ -684,7 +696,40 @@ function siteHeavy() {
     // файл ролика ещё пишется: ffprobe не прочитал его длину или файл менялся в последние 15 секунд. Страница такой не грузит.
     const isPending = (video) => video.duration == null || now - Date.parse(video.mtime) < 15000;
     const films = [];
+    // куски фильма (lib/state.mjs filmPieces): черновик, 4K и превью, в том числе кусок, который рисуется прямо сейчас (файла ещё нет)
+    const pieces = [];
+    const approvedEp = new Map();
+    const isApproved = (ep) => { if (!approvedEp.has(ep)) { let ok = false; try { ok = !!filmReview(ep)?.approved; } catch { /* нет плана фильма */ } approvedEp.set(ep, ok); } return approvedEp.get(ep); };
+    // у эпизода есть план фильма (series/<эп>/render/film.json): ролик из отдельных сцен (episodeN) и его сцены это прежняя
+    // версия, менеджеру она не нужна среди фильмов (25.11.2026: в «Фильмах» стоял двухминутный ролик вместо черновика)
+    const hasFilmPlan = (ep) => fs.existsSync(path.join(SERIES, ep, 'render', 'film.json'));
+    const oldScenes = new Set();
     for (const e of st.episodes) {
+      if (e.piece) {
+        const url = e.video ? videoUrl(e.video) : null;
+        if (!url && !e.rendering) continue;
+        const en = /^episode(\d+)$/i.exec(e.piece.episode);
+        // склейка кусков черновика одним видео (render/preview/<эп>-draft-whole.mp4): пока движок не собрал свой черновик
+        // (episodeN-film, у него кнопка одобрения), она стоит среди фильмов; собрал: склейка больше не показывается
+        if (e.piece.kind === 'preview' && /draft-whole/i.test(e.piece.name)) {
+          if (!url || st.episodes.some((x) => x.id === `${e.piece.episode}-film` && x.video)) continue;
+          const wv = { id: e.id, title: `${en ? `Эпизод ${en[1]}` : e.piece.episode}: весь черновик одним видео`, kind: 'film', group: en ? `Эпизод ${en[1]}` : e.piece.episode,
+            url, name: e.video.name, duration: e.video.duration ?? null, updated: e.video.mtime, parts: [], mine: new Set([e.id]) };
+          if (isPending(e.video)) wv.pending = true;
+          films.push(wv);
+          continue;
+        }
+        const pv = {
+          id: e.id, title: String(e.title || e.id).replace(/\s*\(рисуется\)$/, ''), kind: 'piece', group: `${en ? `Эпизод ${en[1]}` : e.piece.episode}: ${PIECE_GROUP[e.piece.kind] || e.piece.kind}`,
+          url, name: e.video?.name || null, duration: e.video?.duration ?? null, updated: e.video?.mtime || e.updated || null, shots: [], mine: new Set([e.id]),
+        };
+        if (e.rendering) { pv.rendering = true; pv.pending = true; }
+        else if (isPending(e.video)) pv.pending = true;
+        // 4K рисуется только после одобрения черновика: кусок 4K без одобрения остался от прежней версии фильма
+        if (e.piece.kind === '4k' && !isApproved(e.piece.episode)) pv.old = true;
+        pieces.push(pv);
+        continue;
+      }
       const url = videoUrl(e.video);
       if (!url) continue;
       const m = /^(episode(\d+))(?:-film(4k)?)?$/i.exec(e.id);
@@ -705,6 +750,11 @@ function siteHeavy() {
       if (stale) { v.parts = []; v.partsStale = true; v.partScenes = parts.map((x) => ({ scene: x.scene, title: x.title })); }
       // решение и финальный рендер есть только у черновика фильма эпизода (план series/<эп>/render/film.json)
       if (m && /-film$/i.test(e.id)) { const rv = filmReview(m[1]); if (rv) { v.review = siteReview(rv); v.final = finalFor(m[1], rv); } }
+      if (m && !/-film/i.test(e.id) && hasFilmPlan(m[1])) {
+        for (const x of parts) oldScenes.add(x.scene);
+        pieces.push({ ...v, kind: 'piece', group: 'Старые версии', old: true, title: `${e.title}: ранняя проба из отдельных сцен`, shots: [] });
+        continue;
+      }
       films.push(v);
     }
     const scenes = [];
@@ -713,7 +763,7 @@ function siteHeavy() {
       if (!url) continue;
       const film = films.find((f) => f.id === s.id.split('/')[0]) || films.find((f) => f.mine.has(s.id));
       scenes.push({
-        id: s.id, title: s.title, kind: 'scene', group: film ? film.group : s.id.includes('/') ? s.id.split('/')[0] : 'Сцены', url, name: s.video.name, duration: s.video.duration ?? s.duration ?? null, updated: s.video.mtime,
+        id: s.id, title: s.title, kind: 'scene', group: oldScenes.has(s.id) ? 'Старые версии' : film ? film.group : s.id.includes('/') ? s.id.split('/')[0] : 'Сцены', ...(oldScenes.has(s.id) ? { old: true } : {}), url, name: s.video.name, duration: s.video.duration ?? s.duration ?? null, updated: s.video.mtime,
         ...(isPending(s.video) ? { pending: true } : {}),
         ...pick(s, ['width', 'height']),
         shots: s.shots.map((x) => ({ n: x.n, start: x.start, dur: x.dur })),
@@ -723,7 +773,7 @@ function siteHeavy() {
     let steps = [];
     try { steps = (await productionState('episode1', { events: recent, running: runningList() })).steps.map((x) => ({ key: x.key, title: x.title, status: x.status, summary: scrub(x.summary || '') })); }
     catch (e) { log(`сайт проверки: шаги эпизода не прочитаны: ${e.message}`); }
-    return { videos: [...films.sort(newest), ...scenes.sort(newest)], steps };
+    return { videos: [...films.sort(newest), ...scenes.sort(newest), ...pieces], steps };
   })();
   siteCache = { at: now, p };
   p.catch(() => { if (siteCache && siteCache.p === p) siteCache = null; });
@@ -752,7 +802,10 @@ async function siteBody(me) {
   const { videos, steps } = await siteHeavy();
   const counts = (pred) => { const c = N.countNotes(notes.filter(pred)); return { open: c.open || 0, in_progress: c.in_progress || 0, fixed: c.fixed || 0, verified: c.verified || 0, total: c.total }; };
   const q = queueState({ clean: false });
-  return {
+  const forOwner = me.role === 'owner';
+  // менеджеру: без названий моделей, сервисов и подписок; о работнике сказано только «ИИ-агент»
+  const shape = (body) => (forOwner ? body : { ...hideModels(body), me: body.me, workers: hideModels(body.workers).map((w) => ({ ...w, agent: { tool: 'ИИ-агент' } })) });
+  return shape({
     me: { name: me.name, role: me.role, ...(me.local ? { local: true } : {}) }, now: new Date().toISOString(),
     videos: videos.map(({ mine, ...v }) => ({ ...v, notes: counts((n) => mine.has(n.scene)) })),
     notes: notes.map(siteNote),
@@ -762,7 +815,7 @@ async function siteBody(me) {
       waiting: q.waiting.map((t) => ({ label: scrub(t.label || ''), session: t.session || NO_SESSION, position: t.position })),
     },
     steps,
-  };
+  });
 }
 
 // ------------------------------------------------------------------ ворота: порт сайта проверки, за HTTPS-туннелем

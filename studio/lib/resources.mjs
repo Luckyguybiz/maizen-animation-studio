@@ -107,7 +107,9 @@ export function classify(p) {
   if (/kimodo|hy-?motion|local_infer\.py/.test(lc)) return { kind: 'motion', title: 'движения (Kimodo, HY-Motion)', heavy: true, gpu: true };
   if (/comfyui|comfy[\\/]main\.py/.test(lc)) return { kind: 'videogen', title: 'ComfyUI (Wan, видео)', heavy: true, gpu: true };
   if (/realesrgan|esrgan/.test(lc)) return { kind: 'upscale', title: 'апскейл Real-ESRGAN', heavy: true, gpu: true };
-  if (/mcskin|gepo/.test(lc)) return { kind: 'skins', title: 'скины Gepo MCSkin', heavy: true, gpu: true };
+  // сама игра (лаунчер CurseForge, Mojang, .minecraft): это не наша задача, но видеокарту она занимает
+  if (/^javaw?$/.test(name) && /minecraft|curseforge|mojang/.test(lc + ' ' + String(exe || '').toLowerCase())) return { kind: 'game', title: 'игра Minecraft (запущена на компьютере)', heavy: true, gpu: true };
+  if (/mcskin|gepo/.test(lc) && !/^javaw?$/.test(name)) return { kind: 'skins', title: 'скины Gepo MCSkin', heavy: true, gpu: true };
   if (/^llama-(server|cli)$/.test(name) || /llama-server|llama\.cpp|koboldcpp|ollama|vllm/.test(lc + ' ' + exe)) {
     const alias = /--alias\s+"?([^"\s]+)/.exec(cmd)?.[1] || /[\\/]([^\\/]+)\.gguf/i.exec(cmd)?.[1] || '';
     return { kind: 'llm', title: `LLM${alias ? ' ' + alias : ''}`, heavy: true, gpu: true };

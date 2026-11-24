@@ -20,7 +20,9 @@ function readyOf(root, m) {
     if (!fs.existsSync(dir)) return false;
     const inc = path.join(dir, '.cache', 'huggingface', 'download');
     const partial = fs.existsSync(inc) && fs.readdirSync(inc, { recursive: true }).some((f) => String(f).endsWith('.incomplete'));
-    return fs.readdirSync(dir).some((f) => !f.startsWith('.')) && !partial;
+    // свой загрузчик (tools/fetch_hf.py) пишет в <файл>.part и переименовывает в конце: пока такой файл есть, модель не готова
+    const parts = fs.readdirSync(dir, { recursive: true }).some((f) => String(f).endsWith('.part'));
+    return fs.readdirSync(dir).some((f) => !f.startsWith('.')) && !partial && !parts;
   } catch { return false; }
 }
 

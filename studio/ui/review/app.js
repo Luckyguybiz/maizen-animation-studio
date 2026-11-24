@@ -150,7 +150,9 @@ export function videoChips(v) {
   const chips = [];
   const c = v.notes || {};
   const open = (c.open || 0) + (c.in_progress || 0);
-  if (v.pending) chips.push({ text: 'записывается', color: 'yellow' });
+  if (v.rendering) chips.push({ text: 'рисуется', color: 'yellow' });
+  else if (v.pending) chips.push({ text: 'записывается', color: 'yellow' });
+  if (v.old) chips.push({ text: 'старая версия', color: 'grey' });
   if (v.review?.approved) {
     const f = v.final?.state;
     chips.push(f === 'running' ? { text: v.final.waiting ? 'финальный рендер ждёт видеокарту' : 'финальный рендер идёт', color: 'blue' }
@@ -474,7 +476,7 @@ function generalCard(list) {
 function renderVideos() {
   const vs = S.site.videos || [];
   const gen = general();
-  const data = [vs.map((v) => [v.id, v.title, v.kind, v.group, v.duration, v.updated, v.notes, v.review?.state, v.review?.approved, v.final?.state, v.final?.waiting, v.pending]), S.selId, S.groups, new Date().getDate(), gen.map((x) => x.n.status).join()];
+  const data = [vs.map((v) => [v.id, v.title, v.kind, v.group, v.duration, v.updated, v.notes, v.review?.state, v.review?.approved, v.final?.state, v.final?.waiting, v.pending, v.rendering, v.old]), S.selId, S.groups, new Date().getDate(), gen.map((x) => x.n.status).join()];
   once('videos', data, () => {
     const films = vs.filter((v) => v.kind === 'film'), scenes = vs.filter((v) => v.kind !== 'film');
     const kids = [];
@@ -488,7 +490,7 @@ function renderVideos() {
       const open = S.groups[g] ?? openByDefault;
       const openNotes = list.reduce((a, v) => a + (v.notes?.open || 0) + (v.notes?.in_progress || 0), 0);
       const det = h('details', { class: 'v-group', open },
-        h('summary', null, `Отдельные сцены: ${g}, ${list.length} ${plural(list.length, 'ролик', 'ролика', 'роликов')}${openNotes ? `, правок: ${openNotes}` : ''}`),
+        h('summary', null, `${list[0].kind === 'piece' ? '' : 'Отдельные сцены: '}${g}, ${list.length} ${plural(list.length, 'ролик', 'ролика', 'роликов')}${openNotes ? `, правок: ${openNotes}` : ''}`),
         h('div', { class: 'v-group-list' }, list.map(videoCard)));
       det.addEventListener('toggle', () => { S.groups[g] = det.open; });
       kids.push(det);
@@ -525,7 +527,7 @@ function renderStage() {
   if (!v) { if (S.loadedId) unloadVideo(); return; }      // общие правки: плеер не нужен, ролик в нём останавливаем
   once('stageHead', [v.id, v.title, v.kind, v.duration, v.updated, new Date().getDate()], () => {
     $('vTitle').textContent = v.title || v.id;
-    $('vMeta').textContent = [v.kind === 'film' ? 'Фильм' : 'Отдельная сцена', fmtDur(v.duration), v.updated ? `обновлён ${when(v.updated)}` : ''].filter(Boolean).join(' · ');
+    $('vMeta').textContent = [v.kind === 'film' ? 'Фильм' : v.kind === 'piece' ? 'Кусок фильма' : 'Отдельная сцена', fmtDur(v.duration), v.updated ? `обновлён ${when(v.updated)}` : ''].filter(Boolean).join(' · ');
   });
   // Сам ролик: меняем источник только при выборе другого ролика; новая версия того же ролика ждёт кнопки.
   // Файл, который ещё пишется (pending), в плеер не берём: он недописан и оборвётся. Ролик, который пропал из списка
@@ -541,6 +543,7 @@ function renderStage() {
   const loaded = S.loadedId === v.id;
   $('goneBanner').hidden = !S.gone;
   $('pendingBanner').hidden = !pending;
+  $('pendingBanner').textContent = v.rendering ? 'Этот кусок сейчас рисуется: ролик появится сам, как только будет готов.' : 'Ролик сейчас записывается, появится сам.';
   $('staleBanner').hidden = !v.partsStale || S.gone;
   $('player').classList.toggle('nofilm', !loaded);
   $('noteBtn').disabled = !loaded || S.gone;
@@ -575,7 +578,7 @@ function loadVideo(v, at) {
 }
 
 /** Решение по черновику фильма и финальный рендер. Решает и владелец, и менеджер: менеджер даёт правки, а когда всё
- *  хорошо, нажимает «Всё готово: запустить финальный рендер 4K». После этого студия сама начинает финальный рендер,
+ *  хорошо, нажимает «Всё готово: запустить финальный рендер». После этого студия сама начинает финальный рендер,
  *  и блок показывает, как он идёт. */
 function renderReview(v) {
   const box = $('reviewBox');
@@ -605,8 +608,8 @@ function renderReview(v) {
       h('button', { class: 'btn good', type: 'button', onclick: send('approve') }, 'Да, запустить'),
       h('button', { class: 'btn', type: 'button', onclick: () => { S.confirmApprove = false; renderReview(v); } }, 'Отмена'));
     const confirmText = () => h('p', { class: 'strong' }, open
-      ? `Остались открытые правки: ${open}. Всё равно запустить финальный рендер 4K?`
-      : 'Запустить финальный рендер 4K? Он идёт несколько часов и начнётся сразу.');
+      ? `Остались открытые правки: ${open}. Всё равно запустить финальный рендер?`
+      : 'Запустить финальный рендер? Он идёт несколько часов и начнётся сразу.');
     const decided = r.by ? `${r.by}${r.time ? `, ${when(r.time)}` : ''}` : '';
     let cls = 'review', kids;
     if (r.approved || r.state === 'approved') {
@@ -621,14 +624,14 @@ function renderReview(v) {
       } else if (f.state === 'done') {
         cls = 'review ok';
         kids = [h('h3', null, 'Финальный рендер готов'), who,
-          film4k ? h('div', { class: 'row' }, h('button', { class: 'btn good', type: 'button', onclick: () => selectVideo(film4k.id) }, 'Смотреть фильм 4K'))
-            : h('p', null, 'Фильм 4K появится в списке роликов сам.')];
+          film4k ? h('div', { class: 'row' }, h('button', { class: 'btn good', type: 'button', onclick: () => selectVideo(film4k.id) }, 'Смотреть финальный фильм'))
+            : h('p', null, 'Финальный фильм появится в списке роликов сам.')];
       } else if (f.state === 'error') {
         cls = 'review bad';
         kids = [h('h3', null, 'Финальный рендер остановился с ошибкой'), h('p', null, `Ошибка: ${f.message || 'причина не записана'}`), who, again('Запустить финальный рендер ещё раз')];
       } else {
         cls = 'review ok';
-        kids = [h('h3', null, 'Черновик одобрен, финальный рендер ещё не запущен'), who, again('Запустить финальный рендер 4K')];
+        kids = [h('h3', null, 'Черновик одобрен, финальный рендер ещё не запущен'), who, again('Запустить финальный рендер')];
       }
     } else if (r.draftFresh && (r.state === 'waiting' || r.state === 'changes')) {
       // черновик по текущему плану есть: можно решать
@@ -639,7 +642,7 @@ function renderReview(v) {
         S.confirmApprove ? confirmText() : h('p', null, open
           ? `Открытых правок: ${open}. Финальный рендер запускают, когда все правки исправлены и приняты.`
           : 'Открытых правок нет. Если в ролике всё хорошо, запустите финальный рендер. Если нет, напишите правки и нажмите «Нужны правки».'),
-        S.confirmApprove ? confirmRow() : h('div', { class: 'row' }, ask('Всё готово: запустить финальный рендер 4K'),
+        S.confirmApprove ? confirmRow() : h('div', { class: 'row' }, ask('Всё готово: запустить финальный рендер'),
           asked ? null : h('button', { class: 'btn', type: 'button', onclick: send('changes') }, 'Нужны правки'))];
     } else if (r.state === 'changes') {
       kids = [h('h3', null, 'Нужны правки'), h('p', null, `${decided ? `Правки попросил: ${decided}. ` : ''}Сессии исправляют ролик. Новый черновик появится здесь сам.`)];
