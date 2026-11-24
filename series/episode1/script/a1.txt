@@ -24,7 +24,7 @@ put JJP -51.25,-33.95,180,1.606 sleep_back calm
 put JJ off
 accept hang JJP 2 JJ лежит на спине в кровати и только проснулся: лежащее тело не жестикулирует (взмах руки бьёт в стену у изголовья), живут глаза и лицо
 beat point JJP dur=2.4 eye=-45.5,6.4,-28 look=-50.8,2.0,-34.6 fov=44 noauto | JJP snore @0.0 | JJP@0.15: Hehe... | snd note/harp @0.3 -12
-beat close JJP noauto | JJP eyes open @0.4 | JJP face joy @0.5 | JJP: Mmm... what a beautiful morning! | snd note/harp2 @0.3 -10
+beat point JJP noauto eye=-50.2,6.2,-30.8 look=-51.25,2.3,-35.0 fov=38 | JJP eyes open @0.4 | JJP face joy @0.5 | JJP: Mmm... what a beautiful morning! | snd note/harp2 @0.3 -10
 beat full JJ cast=JJ | set JJ at=-46.5,-31,180 pose=cheer_arms_up face=joy | set JJP off | JJ: Good morning, world! | JJ pose stand_smile @1.2 | fx sparkles JJ @0.3
 beat medium JJ | JJ turn -60 @0.2 | JJ face surprise @0.6 | JJ: Huh? What's that sound? | snd mob/bat/takeoff @0.3 -8
 beat wide JJ dur=2.4 | JJ@0.15: Whoa! | prop bat_mail -42.5,1.6,-13 180 0.0625 to=-43.6,4.2,-29.5 tm=0.1 dur=1.6 | JJ pose jolt_startle @0.9 | JJ face fear @0.9 | snd mob/bat/takeoff @0.1 -6

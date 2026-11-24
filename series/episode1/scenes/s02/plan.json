@@ -140,11 +140,17 @@
    },
    "cam": {
     "on": "JJP",
-    "rig": "face",
-    "auto": false,
-    "az": 60,
-    "dist": 0.98,
-    "aim": -0.45,
+    "eye": [
+     -50.2,
+     6.2,
+     -30.8
+    ],
+    "look": [
+     -51.25,
+     2.3,
+     -35
+    ],
+    "fov": 38,
     "push": 0.12,
     "orbit": -6,
     "ease": "smooth",
@@ -873,7 +879,7 @@
       },
       {
        "t": 0.34,
-       "lift": 0.6,
+       "lift": 0.18,
        "dur": 0.3,
        "ease": "linear"
       },
@@ -883,13 +889,13 @@
       },
       {
        "t": 0.7,
-       "lift": 0.42,
+       "lift": 0.18,
        "dur": 0.3,
        "ease": "linear"
       },
       {
        "t": 1.26,
-       "lift": 0.42,
+       "lift": 0.18,
        "dur": 0.3,
        "ease": "linear"
       },
@@ -904,12 +910,14 @@
    },
    "cam": {
     "on": "JJ",
-    "rig": "close",
+    "rig": "face",
     "auto": false,
-    "az": 20,
-    "dist": 0.9,
-    "orbit": 16,
-    "push": 0.05
+    "az": 14,
+    "dist": 0.98,
+    "aim": -0.45,
+    "push": 0.12,
+    "orbit": 6,
+    "ease": "smooth"
    },
    "fx": [
     {
@@ -917,16 +925,6 @@
      "on": "JJ",
      "t": 0.6,
      "seed": 1179
-    },
-    {
-     "type": "land",
-     "on": "JJ",
-     "t": 0.64,
-     "power": 0.5,
-     "tex": "dirt",
-     "key": "land",
-     "auto": true,
-     "seed": 1180
     }
    ],
    "light": "blocky-plain",
@@ -1339,7 +1337,6 @@
   }
  ],
  "_notes": [
-  "план 9: объектив close заменён на medium: лиц уже 2 из 8, больше доли стандарта",
   "план 11: объектив close заменён на medium: лиц уже 3 из 10, больше доли стандарта"
  ],
  "_beatOf": [
