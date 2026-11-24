@@ -351,6 +351,7 @@ function renderMe() {
   const me = S.site.me || {};
   once('me', me, () => {
     $('me').textContent = me.role === 'owner' ? 'Вы: владелец' : me.name ? `Вы: ${me.name}, менеджер` : '';
+    $('liveLink').href = me.local ? '/' : '/studio';
     $('logoutBtn').hidden = !!me.local;   // на этом компьютере входа нет, выходить неоткуда
   });
 }

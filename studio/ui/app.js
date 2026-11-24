@@ -69,6 +69,11 @@ function renderAll() {
   for (const a of $$('#tabs a')) a.classList.toggle('on', a.dataset.tab === S.tab);
   for (const t of TABS) $(`#tab-${t}`).hidden = S.tab !== t;
   document.body.dataset.tab = S.tab;
+  if (S.st.guest && !document.body.classList.contains('guest')) {   // открыто с сайта проверки: просмотр и правки, остальным управляет студия на компьютере
+    document.body.classList.add('guest');
+    $('#guestBack').hidden = false;
+    const gm = $('#guestMe'); gm.hidden = false; gm.textContent = S.st.guest.role === 'owner' ? 'Вы: владелец, просмотр' : `Вы: ${S.st.guest.name}, просмотр`;
+  }
   renderBadges();
   renderNow();
   if (S.tab !== 'scenes' && SV && !SV.video.paused) SV.video.pause();

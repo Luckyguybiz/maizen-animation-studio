@@ -7,12 +7,13 @@
 // каждый запрос на нём считается запросом из интернета: вход по коду (lib/gate.mjs), короткий список адресов, остальное 404.
 import http from 'node:http';
 import fs from 'node:fs';
+import crypto from 'node:crypto';
 import fsp from 'node:fs/promises';
 import { execFile } from 'node:child_process';
 import path from 'node:path';
 import os from 'node:os';
 import {
-  STUDIO, PROJECT, SERIES, SCENES, VOICE_WORK, DATA, FRAMES, UI, EVENTS_FILE, NOTES_FILE, HOST, PORT, ROOTS, GPU_DIR, KNOWN_SESSIONS, NO_SESSION, EXT,
+  STUDIO, PROJECT, SERIES, SCENES, VOICE_WORK, DATA, FRAMES, MEDIA, UI, EVENTS_FILE, NOTES_FILE, HOST, PORT, ROOTS, GPU_DIR, KNOWN_SESSIONS, NO_SESSION, EXT,
   ensureDirs, normalizeEvent, appendEventLine, resolveFileUrl, fileUrl, kindOf, statSafe, isInside,
 } from './lib/common.mjs';
 import { buildState, episodeToScene, shotAt } from './lib/state.mjs';
@@ -146,8 +147,10 @@ function pumpEvents(initial = false) {
 // ------------------------------------------------------------------ живые клиенты (SSE)
 const clients = new Set();
 function broadcast(type, data, id) {
-  const msg = `${id != null ? `id: ${id}\n` : ''}event: ${type}\ndata: ${JSON.stringify(data)}\n\n`;
-  for (const res of clients) { try { res.write(msg); } catch { clients.delete(res); } }
+  const text = (d) => `${id != null ? `id: ${id}\n` : ''}event: ${type}\ndata: ${JSON.stringify(d)}\n\n`;
+  const msg = text(data);
+  let guestMsg = null;   // гостям сайта проверки: то же без путей диска (считается один раз и только если гости есть)
+  for (const res of clients) { try { res.write(res.guest ? (guestMsg ??= text(deepScrub(data))) : msg); } catch { clients.delete(res); } }
 }
 setInterval(() => { for (const res of clients) { try { res.write(': ping\n\n'); } catch { clients.delete(res); } } }, 20000).unref();
 
@@ -335,7 +338,7 @@ const ALLOWED_HOSTS = new Set([`127.0.0.1:${PORT}`, `localhost:${PORT}`, `[::1]:
 const ALLOWED_ORIGINS = new Set([...ALLOWED_HOSTS].map((h) => `http://${h}`));
 
 function json(res, code, data) {
-  const body = JSON.stringify(data);
+  const body = JSON.stringify(res.guest ? deepScrub(data) : data);   // гость с сайта проверки: без путей диска
   res.writeHead(code, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'content-length': Buffer.byteLength(body) });
   res.end(body);
 }
@@ -386,7 +389,7 @@ function sse(req, res, url) {
   res.write(`retry: 3000\n\n`);
   res.write(`event: hello\ndata: ${JSON.stringify({ name: 'maizen-studio', version: VERSION, started: STARTED, lastId: recent.at(-1)?.id ?? 0 })}\n\n`);
   const since = Number(req.headers['last-event-id'] ?? url.searchParams.get('since'));
-  if (Number.isFinite(since) && since > 0) for (const ev of recent) if (ev.id > since) res.write(`id: ${ev.id}\nevent: activity\ndata: ${JSON.stringify({ event: ev, running: runningList(), replay: true })}\n\n`);
+  if (Number.isFinite(since) && since > 0) for (const ev of recent) if (ev.id > since) res.write(`id: ${ev.id}\nevent: activity\ndata: ${JSON.stringify(res.guest ? deepScrub({ event: ev, running: runningList(), replay: true }) : { event: ev, running: runningList(), replay: true })}\n\n`);
   clients.add(res);
   req.on('close', () => clients.delete(res));
 }
@@ -462,7 +465,11 @@ async function handleApi(req, res, url) {
   const p = url.pathname;
   const m = req.method;
   if (p === '/api/ping') return json(res, 200, { ok: true, name: 'maizen-studio', version: VERSION, started: STARTED, pid: process.pid, port: PORT });
-  if (p === '/api/state' && m === 'GET') return json(res, 200, await stateBody());
+  if (p === '/api/state' && m === 'GET') {
+    const b = await stateBody();
+    if (res.guest) b.guest = { name: res.guest.name, role: res.guest.role };   // страница открыта с сайта проверки: только просмотр и правки
+    return json(res, 200, b);
+  }
   if (p === '/api/site' && m === 'GET') return json(res, 200, await siteBody({ name: 'владелец', role: 'owner', local: true }));   // сайт проверки для владельца, без входа
   if (p === '/api/events' && m === 'GET') return sse(req, res, url);
   if (p === '/api/events' && m === 'POST') {
@@ -605,6 +612,13 @@ async function handleApi(req, res, url) {
 // пути диска, списки файлов и журналы: поля берутся по списку, из текста пути вырезаются.
 const REVIEW_UI = path.join(UI, 'review');
 const scrub = G.makeScrubber([PROJECT, SERIES, DATA, VOICE_WORK, STUDIO, 'D:\\maizen-models', os.homedir()]);
+/** всё дерево ответа без путей диска; адреса файлов страницы (/files/..., /engine/...) остаются как есть */
+function deepScrub(v) {
+  if (typeof v === 'string') return v.startsWith('/files/') || v.startsWith('/engine/') ? v : scrub(v);
+  if (Array.isArray(v)) return v.map(deepScrub);
+  if (v && typeof v === 'object') { const o = {}; for (const k of Object.keys(v)) o[k] = deepScrub(v[k]); return o; }
+  return v;
+}
 const pick = (o, keys) => { const out = {}; for (const k of keys) if (o[k] !== undefined && o[k] !== null) out[k] = o[k]; return out; };
 
 function siteNote(n) {
@@ -787,6 +801,23 @@ function gateBusy(res, me) {
   fail(res, 429, `Слишком много правок за короткое время. Подождите ${Math.max(1, Math.ceil(wait / 60))} мин и попробуйте снова.`);
   return true;
 }
+const GATE_JSON = new Set(['.json']);
+// студия вживую на сайте проверки: та же страница студии, только чтение. Что вошедший может запросить:
+const GUEST_UI = new Map([['/style.css', 'style.css'], ['/app.js', 'app.js'], ['/panels.js', 'panels.js'], ['/stage.js', 'stage.js'], ['/util.js', 'util.js']]);
+const GUEST_API = new Set(['/api/state', '/api/events', '/api/feed', '/api/stage/plans', '/api/stage/meta', '/api/stage/frames', '/api/resources', '/api/sessions',
+  '/api/deadlines', '/api/models', '/api/downloads', '/api/gpu', '/api/production', '/api/review', '/api/publish']);
+let studioPage = null;   // { mtime, csp }: страница студии несёт встроенную карту модулей, её отпечаток идёт в защиту страницы
+function studioCsp() {
+  const file = path.join(UI, 'index.html');
+  const st = statSafe(file);
+  if (!st) return null;
+  if (studioPage?.mtime === st.mtimeMs) return studioPage.csp;
+  const html = fs.readFileSync(file, 'utf8');
+  const hashes = [...html.matchAll(/<script type="importmap">([\s\S]*?)<\/script>/g)].map((x) => `'sha256-${crypto.createHash('sha256').update(x[1].replace(/\r\n?/g, '\n')).digest('base64')}'`);
+  const csp = `default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; script-src 'self' ${hashes.join(' ')}; worker-src 'self' blob:; frame-ancestors 'none'`;
+  studioPage = { mtime: st.mtimeMs, csp };
+  return csp;
+}
 const GATE_PRIVATE = { 'cache-control': 'private, no-cache' };
 const REVIEW_ASSET = new Set(['.html', '.js', '.mjs', '.css', '.json', '.png', '.jpg', '.jpeg', '.webp', '.gif', '.svg', '.ico', '.woff2']);
 const SCENE_ID = /^[\p{L}\p{N}_-]{1,60}(?:\/[\p{L}\p{N}_-]{1,60})?$/u;
@@ -849,8 +880,11 @@ async function gateFiles(req, res, pathname) {
   let parts = slash > 0 ? gateParts(rest.slice(slash + 1)) : null;
   if (!parts) return fail(res, 404, 'нет файла');
   let root, kinds;
-  if (rest.slice(0, slash) === 'series') { root = SERIES; kinds = [EXT.video, EXT.image]; }
+  // .json и звук: живая сцена берёт библиотеку мира (картинки и описания) и дубли голоса
+  if (rest.slice(0, slash) === 'series') { root = SERIES; kinds = [EXT.video, EXT.image, EXT.audio, GATE_JSON]; }
+  else if (rest.slice(0, slash) === 'voice') { root = VOICE_WORK; kinds = [EXT.audio]; }
   else if (rest.slice(0, slash) === 'data' && parts[0] === 'frames' && parts.length > 1) { root = FRAMES; kinds = [EXT.image]; parts = parts.slice(1); }
+  else if (rest.slice(0, slash) === 'data' && parts[0] === 'media' && parts.length > 1) { root = MEDIA; kinds = [EXT.image, EXT.video, EXT.audio]; parts = parts.slice(1); }   // кадры и ролики из ленты событий
   else return fail(res, 404, 'нет файла');
   const allowed = (f) => kinds.some((set) => set.has(path.extname(f).toLowerCase()));
   const abs = path.join(root, ...parts);
@@ -942,6 +976,20 @@ const gateServer = http.createServer(async (req, res) => {
     }
     if (read && p === '/api/site') return me ? json(res, 200, await siteBody(me)) : fail(res, 401, 'нужен вход');
     if (read && p.startsWith('/files/')) return me ? await gateFiles(req, res, p) : fail(res, 401, 'нужен вход');
+    // ---- студия вживую: процессы, лента, живая сцена. Вошедшему, только чтение, пути диска из ответов убраны.
+    if (read && (p === '/studio' || p === '/studio/')) {
+      if (!me) { res.writeHead(302, { location: '/login', 'cache-control': 'no-store' }); return res.end(); }
+      const csp = studioCsp();
+      if (csp) res.setHeader('Content-Security-Policy', csp);
+      return await sendFile(req, res, path.join(UI, 'index.html'), GATE_PRIVATE);
+    }
+    if (read && me && GUEST_UI.has(p)) return await sendFile(req, res, path.join(UI, GUEST_UI.get(p)), GATE_PRIVATE);
+    if (read && me && p.startsWith('/engine/') && serveEngine(req, res, p)) return;
+    if (read && GUEST_API.has(p)) {
+      if (!me) return fail(res, 401, 'нужен вход');
+      res.guest = me;
+      return await handleApi(req, res, url);
+    }
     if (m === 'POST' && p === '/api/notes') {
       if (!me) return fail(res, 401, 'нужен вход');
       if (gateBusy(res, me)) return;
