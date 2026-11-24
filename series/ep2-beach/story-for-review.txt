@@ -1,0 +1,191 @@
+## Наш сюжет (свой, не пересказ)
+
+Берём из референса жанр и места: пляж, летний фестиваль, конкурсы, жулики-разбойники, ревность сестры, Майки на уточке.
+Сюжет, конкурсы и гэги свои.
+
+**«JJ и сестра на пляже: конкурс песчаных замков»** (цель 8-10 минут, около 200 планов)
+
+1. **Крючок (0:00-0:15).** Майки дремлет на надувной уточке в море. К нему режет воду треугольный плавник.
+   Крупно: глаза Майки, капля пота, визг. Склейка: JJ и сестра на берегу видят это.
+2. **Плавник (0:15-1:00).** JJ плывёт спасать, сестра кидает спасательный круг и попадает JJ в голову.
+   Плавник выныривает: это картонный плавник на шлеме разбойника, он удирает. Никто, кроме зрителя, этого не видит.
+3. **Пляж (1:00-2:30).** Спокойная часть: зонтик, шезлонги, арбуз. Гэг: Майки закапывает спящего JJ в песок,
+   сверху лепит ему «мускулистое» тело из песка. Сестра хохочет, чайка садится JJ на нос.
+4. **Конкурс (2:30-3:00).** Ведущий-житель в соломенной шляпе с рупором объявляет конкурс песчаных замков,
+   приз — золотая лопатка и сундук изумрудов. Команды: JJ с сестрой, Майки отдельно (хочет сам), трое разбойников.
+5. **Строим (3:00-5:00), три помехи.** У каждой пакости своя причина и последствие, без слов:
+   - разбойник «случайно» роняет на замок JJ мяч → башня падает, JJ злится (жилка);
+   - разбойник подсовывает краба → краб щиплет JJ за ногу, JJ прыгает по песку (звук «boing»);
+   - разбойники гонят из ведра волну на замок → замок тает, сестра видит, кто это сделал.
+6. **Ярость сестры (5:00-6:30).** Глаза красные, вокруг красные частицы, она за 3 секунды строит огромный
+   песчаный замок (быстрый монтаж, блоки летят). Разбойники в шоке. Одна башня падает и накрывает их песком.
+7. **Поворот (6:30-7:30).** Пока все смотрят на замок, плавник снова плывёт — к Майки, который всё это время
+   строил один. Майки бьёт по плавнику лопаткой: под ним шлем главного разбойника. Ясно, кто пугал с утра.
+8. **Финал (7:30-8:30).** Ведущий даёт приз… маленькому кривому замку Майки («за честность»). Майки плачет от
+   счастья. JJ и сестра смеются. Закат, все сидят на шезлонгах; Майки на уточке уплывает в закат, храпит.
+
+Число персонажей в одном плане: до 4 (меньше, чем в референсе с толпами).
+
+
+## Доводка до полной длины (24.11.2026, после первой сборки)
+
+Первая сборка вышла 4:31 против 8:30 раскадровки. Добавлено (своими сценами, не растягиванием пустоты):
+
+| Часть | Файл | Что |
+|---|---|---|
+| темп | `ep2lib.py`, `pace()` | план, в котором дубль реплики не помещается, растёт (до 1,6 с), всё после него сдвигается; на добавленный хвост герои покачиваются (проверка движка «без дела») |
+| 2v | `tools/part2v.py` | волейбол: первая встреча с разбойниками, Майки-судья, сверхподача сестры, «увидимся на конкурсе» |
+| 4m | `tools/part4m8s.py` | Майки строит один и честно: башня падает, ведро воды на себя, горка с флажком, чайка |
+| 8 / 8s / 8b | `part678.py`, `part4m8s.py` | награждение отдельно; ларёк с арбузом, чайка уносит дольку Майки, он плывёт за ней на уточке; закат отдельно |
+| 9 | `tools/part9.py` | ночной крючок: разбойники крадутся к спящему Майки за лопаткой, их снова цапает краб |
+
+Порядок частей фильма: part12, part2v, part3, part4, part4m, part5, part6, part7, part8, part8s, part8b, part9.
+Музыка (`make-music.py`) берёт длину каждой части из её плана; `build-film.sh` делает планы, музыку, снова планы и рендер.
+
+
+Minecraft cartoon (kids, JJ & Mikey style), video 2 "Beach". Parts in order, every spoken line with who says it:
+
+== part12 (25 shots, 43 s)
+    4.8s MIKF: AAAH! SHARK!
+    7.5s SIS: Mikey!
+    8.7s MIKF: Help! Heeelp!
+   10.6s JJ: Hang on, Mikey!
+   20.2s SIS: Oops...
+   21.8s JJ: Thanks a lot, sis!
+   26.3s BOSS: Hehehe...
+   30.4s JJ: Huh?
+   32.4s MIKF: JJ! You saved me!
+   38.2s SIS: Hehe... sorry, JJ!
+   41.0s JJ: Hahaha!
+
+== part2v (27 shots, 54 s)
+    3.4s BOSS: Well, well... beach babies.
+    6.2s JJ: Who are you calling babies?!
+    8.4s BOSS: Play us! Losers leave the beach!
+   11.4s SIS: You're on!
+   13.2s MIK: I'll be the referee!
+   20.3s JJ: HYAAA!
+   23.0s MIK: Point, JJ!
+   24.8s BOSS: Grrr...
+   30.1s MIK: Point... for... nobody...
+   34.1s BOSS: Hahaha! Our point!
+   37.0s SIS: Oh, now I'm mad.
+   43.2s MIK: Game! JJ's team wins!
+   46.5s SIS: Easy!
+   47.7s BOSS: This isn't over! See you at the contest!
+   52.1s MIK: I'm hungry...
+
+== part3 (28 shots, 60 s)
+    0.5s MIK: Beach day, baby!
+    3.0s SIS: Perfect spot!
+    5.2s JJ: Aaah... so relaxing...
+   12.6s MIK: Hehehe...
+   17.4s SIS: Shhh! Hihihi...
+   21.9s MIK: Look at those muscles!
+   26.0s JJ: Ah... ah... ACHOO!
+   29.7s JJ: Huh?
+   31.3s JJ: Whoa! Look at me!
+   33.4s JJ: Hnnngh!
+   35.9s JJ: MIKEY!
+   37.4s MIK: Hahaha! Catch me!
+   41.2s MIK: Pfft... sand...
+   43.0s JJ: Hahaha! Gotcha!
+   47.0s HOST: Attention, everyone!
+   50.4s HOST: The great sandcastle contest starts now!
+   53.6s HOST: The winner gets the golden spade!
+   56.1s MIK: Golden spade?! I want it!
+
+== part4 (12 shots, 28 s)
+    0.2s HOST: Welcome to the summer festival!
+    2.8s HOST: Build the best sandcastle and win the golden spade!
+    8.1s JJ: Let's do this!
+    9.6s MIK: I'll build mine all by myself!
+   11.9s JJ: You sure, Mikey?
+   13.7s MIK: Totally!
+   17.8s BOSS: That prize is ours... hehehe.
+   20.7s SIS: Hmm... I know those guys.
+   23.0s HOST: Ready... set...
+   24.9s HOST: GO!
+
+== part4m (7 shots, 17 s)
+    0.3s MIK: Step one... a tower!
+    3.0s MIK: Nooo!
+    5.2s MIK: Water! Wet sand sticks!
+    9.7s MIK: Well... at least I'm wet.
+   13.0s MIK: Perfect!
+   14.9s MIK: Shoo! Shoo! My flag!
+
+== part5 (43 shots, 70 s)
+    4.0s MIK: Masterpiece!
+    7.7s SIS: Looking good, JJ!
+   10.9s P1: Heh.
+   15.7s JJ: My tower!
+   17.1s P1: Oops! Sorry-y!
+   21.1s JJ: Sigh... again.
+   27.8s JJ: OWWW!
+   28.9s JJ: Get it off! Get it off!
+   32.3s SIS: Shoo!
+   35.0s BOSS: YEOWCH!
+   38.5s SIS: Hahaha!
+   40.2s JJ: It's beautiful!
+   43.4s BOSS: Hmph! Let's see them beat THIS!
+   52.7s BOSS: Hahaha! Bye-bye castle!
+   55.6s JJ: Our castle...
+   57.5s HOST: One minute left!
+   66.0s JJ: Sis...?
+   67.5s DSIS: You. Ruined. Our. Castle.
+
+== part6 (22 shots, 41 s)
+    2.1s DSIS: HAAA!
+    6.0s JJ: Whoa...
+   13.7s SIS: There. Much better.
+   15.6s JJ: Sis, you're amazing!
+   19.3s BOSS: Uh-oh.
+   24.2s SIS: Oops! Hehe.
+   26.0s JJ: Hahaha! Serves them right!
+   29.5s HOST: Magnificent!
+   33.5s MIK: Mine is... kinda small.
+   35.9s JJ: Poor Mikey...
+   39.8s SIS: That fin again!
+
+== part7 (18 shots, 32 s)
+    2.1s MIK: Eep!
+    3.4s MIK: Take THAT!
+    6.8s MIK: Huh?
+    9.7s SIS: It was YOU this morning!
+   13.3s JJ: You scared Mikey!
+   15.3s HOST: Cheaters! You are out!
+   18.7s BOSS: Waaah! Run!
+   21.3s MIK: Hahaha!
+   26.4s HOST: Young man... you built it yourself. Honestly.
+   29.6s MIK: Me?!
+   30.6s HOST: To the stage!
+
+== part8 (6 shots, 15 s)
+    0.3s HOST: The golden spade goes to... Mikey! For honesty!
+    6.0s MIK: I won! I really won!
+    8.3s HOST: And the emeralds for the greatest castle!
+   11.1s SIS: One for you, one for me, one for Mikey!
+   13.5s JJ: Woo-hoo!
+
+== part8s (9 shots, 20 s)
+    2.5s SIS: Three watermelon slices, please!
+    5.0s HOST: Coming right up!
+    7.6s JJ: Mmm! So sweet!
+   11.5s MIK: HEY! My slice!
+   13.4s SIS: Hahaha! Run, Mikey, run!
+   16.0s MIKF: Come back with my slice!
+
+== part8b (14 shots, 30 s)
+    5.6s JJ: Thanks for today, sis.
+    7.8s SIS: Anytime, JJ.
+   14.1s JJ: Mikey...?
+   18.2s JJ: MIKEY! Come back!
+   24.2s SIS: Hahaha! Silly Mikey!
+
+== part9 (9 shots, 24 s)
+    3.3s MIK: Zzz... my golden spade...
+    9.0s BOSS: Shh... the golden spade is ours now...
+   14.3s BOSS: YEEEOWCH!
+   16.3s P1: Run! RUUUN!
+   18.7s MIK: Zzz... hehe... mine...

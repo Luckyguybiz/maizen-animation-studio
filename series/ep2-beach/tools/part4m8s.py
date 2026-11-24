@@ -106,8 +106,8 @@ for i in range(3):
     cue(t + 0.3 + 0.3 * i, 'random/pop', -8)
 
 # 4. they eat: crunch, hearts
-t = shot(2.0, {'JJ': actor(*JJ_A, 180, 'eat_bite', 'joy', act=busy('eat_bite', 'stand_smile', 0.0, 2.0, 0.4)),
-               'SIS': actor(*SIS_A, 180, 'eat_bite', 'joy', act=busy('stand_smile', 'eat_bite', 0.1, 2.0, 0.45))},
+t = shot(2.0, {'JJ': actor(*JJ_A, 20, 'eat_bite', 'joy', act=busy('eat_bite', 'stand_smile', 0.0, 2.0, 0.4)),
+               'SIS': actor(*SIS_A, -20, 'eat_bite', 'joy', act=busy('stand_smile', 'eat_bite', 0.1, 2.0, 0.45))},
          cam('JJ', [SX - 1.7, 4.4, SZ - 17.5], [SX - 1.7, 4.0, SZ - 10], 42),
          fx=[fx('eat', 'JJ', 0.1), fx('eat', 'SIS', 0.6), fx('hearts', 'SIS', 1.2)])
 for k in (0.1, 0.5, 0.9, 1.3):
@@ -146,7 +146,7 @@ accept('wall HOST@3', 'продавец кладёт дольки на прил�
 # 8. at the water he flops onto his rubber ring and paddles after it
 WX = MIK_A[0] + 4
 t = shot(2.0, {'MIKF': actor(WX, -32.0, 0, 'idle_relaxed', 'anger', act=[{'t': 0.0, 'lift': 0.8}, {'t': 0.2, 'move': [0.0, -6.0], 'dur': 1.7}] + busy('push_hands', 'point_forward', 0.2, 2.0, 0.35), dy=-1.9)},
-         cam('MIKF', [WX + 9, 4.0, -30.0], [WX, 1.5, -35.0], 46),
+         cam('MIKF', [WX - 9, 4.0, -29.0], [WX, 1.5, -35.0], 46),
          fx=[fx('splash', 'MIKF', 0.1)])
 say(t + 0.4, 'MIKF', 'Come back with my slice!', 1.3)
 cue(t + 0.1, 'liquid/splash', -4)
@@ -157,7 +157,7 @@ for w in ('wall', 'ground', 'slide'):
 
 # 9. the sun is low: a slow drift over the sea, the three far off; the evening comes
 t = shot(2.6, {'MIKF': actor(WX, -40.0, 180, 'idle_relaxed', 'joy', act=busy('idle_relaxed', 'hold_item_forward', 0.0, 2.6, 0.8), dy=-1.9)},
-         cam('MIKF', [WX - 12, 8.0, -14.0], [WX, 1.0, -40.0], 50, move='drift_l', amt=0.2), light='blocky-golden')
+         cam('MIKF', [WX + 10, 7.0, -22.0], [WX, 1.0, -40.0], 50, move='drift_l', amt=0.2), light='blocky-golden')
 cue(t + 0.4, 'note/harp', -10)
 for w in ('wall', 'ground'):
     accept(f'{w} MIKF@9', 'Майки на кольце в воде')

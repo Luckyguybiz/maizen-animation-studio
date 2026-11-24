@@ -149,7 +149,7 @@ cue(t + 0.8, 'note/bass', -3)
 # 17. close: his eyes huge
 t = shot(0.9, {
     'JJ': actor(*WATER_JJ, 90, 'scared_hands_up', 'fear', act=shake(0.0, 0.9, 3.0), dy=-2.5),
-}, cam('JJ', [WATER_JJ[0] + 5.5, 3.2, WATER_JJ[1] + 1], [WATER_JJ[0], 2.9, WATER_JJ[1]], 38, punch=0.25, punch_t=0.0),
+}, cam('JJ', [WATER_JJ[0] + 4.5, 2.3, WATER_JJ[1] + 2.5], [WATER_JJ[0], 1.6, WATER_JJ[1]], 40, punch=0.25, punch_t=0.0),
     fx=[fx('sweat', 'JJ', 0.0)])
 
 # 18. the reveal, for us only: the fin rises on a pillager's helmet; he winks at the lens

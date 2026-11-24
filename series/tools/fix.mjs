@@ -72,7 +72,7 @@ function normsOf(out) {
 }
 // the misses the fixer mends by itself: a frozen hero is woken, a hand over a face or the eyes over the top of the
 // frame is a lens to change (never accepted: the owner's rule about hands over faces)
-const NORM_LENS = new Set(['hand', 'headroom']);
+const NORM_LENS = new Set(['hand', 'headroom', 'fore']);
 
 async function fixScene(sc) {
   const fixFile = path.join(EP, 'fix', `${sc.id}.json`);

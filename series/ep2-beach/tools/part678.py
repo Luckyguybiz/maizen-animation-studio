@@ -346,8 +346,8 @@ for k in (0.0, 0.25, 0.5, 0.9):
 say(t + 0.3, 'HOST', 'The golden spade goes to... Mikey! For honesty!', 2.0)
 
 # 164. the host hands Mikey the golden spade
-t = shot(1.8, {'HOST': actor(*HOST_ST, -90, 'hold_out_r', 'joy', act=busy('hold_out_r', 'stand_smile', 0.0, 1.8, 0.8), dy=STAGE_Y),
-               'MIK': actor(*MIK_ST, 90, 'stand_smile', 'surprise', act=[{'t': 0.6, 'pose': 'hold_item_forward', 'face': 'joy'}], dy=STAGE_Y)},
+t = shot(1.8, {'HOST': actor(*HOST_ST, -45, 'hold_out_r', 'joy', act=busy('hold_out_r', 'stand_smile', 0.0, 1.8, 0.8), dy=STAGE_Y),
+               'MIK': actor(*MIK_ST, 45, 'stand_smile', 'surprise', act=[{'t': 0.6, 'pose': 'hold_item_forward', 'face': 'joy'}], dy=STAGE_Y)},
          cam('MIK', [ST[0] + 1.7, 7.0, ST[1] - 8], [ST[0] + 1.7, 6.6, ST[1]], 42),
          props=[prop('shovel_gold', [ST[0] + 2.4, 5.6, ST[1] - 1.0], to=[ST[0] + 0.8, 5.6, ST[1] - 1.2], tm=0.3, dur=0.5, scale=0.3)])
 cue(t + 0.6, 'random/levelup', -8)

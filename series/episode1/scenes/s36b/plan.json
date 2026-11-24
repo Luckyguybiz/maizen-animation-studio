@@ -2079,7 +2079,7 @@
       },
       {
        "t": 0.3,
-       "pose": "proud_chest_out"
+       "pose": "proud_hands_hips"
       },
       {
        "t": 0.58,
@@ -2107,7 +2107,7 @@
       },
       {
        "t": 2.18,
-       "lift": 0.18,
+       "lift": 0.5,
        "dur": 0.3,
        "ease": "linear"
       },
@@ -2255,15 +2255,25 @@
    },
    "cam": {
     "on": "MIKS",
-    "rig": "face",
+    "rig": "close",
     "auto": false,
-    "az": 14,
-    "dist": 0.98,
-    "aim": -0.45,
-    "push": 0.12,
-    "orbit": 6,
-    "ease": "smooth"
+    "az": 40,
+    "dist": 0.9,
+    "orbit": 16,
+    "push": 0.05
    },
+   "fx": [
+    {
+     "type": "land",
+     "on": "MIKS",
+     "t": 2.48,
+     "power": 0.42,
+     "tex": "stone_bricks",
+     "key": "land",
+     "auto": true,
+     "seed": 917
+    }
+   ],
    "light": "blocky-plain",
    "gaze": {
     "on": "MIKS",
@@ -2412,7 +2422,7 @@
       },
       {
        "t": -0.967,
-       "pose": "proud_chest_out"
+       "pose": "proud_hands_hips"
       },
       {
        "t": -0.687,
@@ -2440,7 +2450,7 @@
       },
       {
        "t": 0.913,
-       "lift": 0.18,
+       "lift": 0.5,
        "dur": 0.3,
        "ease": "linear"
       },
@@ -2588,12 +2598,14 @@
    },
    "cam": {
     "on": "MIKS",
-    "rig": "close",
+    "rig": "face",
     "auto": false,
-    "az": -20,
-    "dist": 0.9,
-    "orbit": -16,
-    "push": 0.05
+    "az": -14,
+    "dist": 0.98,
+    "aim": -0.45,
+    "push": 0.12,
+    "orbit": -6,
+    "ease": "smooth"
    },
    "light": "blocky-plain",
    "gaze": {
@@ -2607,6 +2619,18 @@
     ]
    },
    "continued": true,
+   "fx": [
+    {
+     "type": "land",
+     "on": "MIKS",
+     "t": 1.213,
+     "power": 0.42,
+     "tex": "stone_bricks",
+     "key": "land",
+     "auto": true,
+     "seed": 917
+    }
+   ],
    "props": [
     {
      "kind": "jj_door_w",
@@ -2716,7 +2740,7 @@
       -18,
       90
      ],
-     "pose": "proud_chest_out",
+     "pose": "proud_hands_hips",
      "face": "smug",
      "act": [
       {
@@ -2731,7 +2755,7 @@
       },
       {
        "t": 0.88,
-       "pose": "proud_chest_out",
+       "pose": "proud_hands_hips",
        "dur": 0.39,
        "ease": "smooth"
       },
@@ -2749,7 +2773,7 @@
       },
       {
        "t": 2.18,
-       "pose": "proud_chest_out",
+       "pose": "proud_hands_hips",
        "dur": 0.39,
        "ease": "smooth"
       }
@@ -3102,7 +3126,7 @@
  ],
  "_notes": [
   "план 5: длинный план с репликой разрезан на 1.67 с вторым ракурсом full",
-  "план 7: длинный план с репликой разрезан на 1.27 с вторым ракурсом medium"
+  "план 7: длинный план с репликой разрезан на 1.27 с вторым ракурсом close"
  ],
  "_beatOf": [
   0,
