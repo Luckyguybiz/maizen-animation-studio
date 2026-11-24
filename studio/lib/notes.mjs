@@ -1,0 +1,162 @@
+// Заметки владельца и агента: studio/data/notes.json (массив), снимки кадров в data/frames.
+import fs from 'node:fs';
+import path from 'node:path';
+import {
+  SERIES, DATA, FRAMES, NOTES_FILE, NOTES_TRASH, STATUSES, PROJECT,
+  readJson, writeJsonAtomic, saveDataUrl, copyInto, fileUrl, statSafe, isInside,
+} from './common.mjs';
+
+export const STATUS_RU = { open: 'открыто', in_progress: 'в работе', fixed: 'исправлено', verified: 'проверено' };
+
+export function loadNotes() {
+  const v = readJson(NOTES_FILE, null);
+  if (Array.isArray(v)) return v;
+  if (v && Array.isArray(v.notes)) return v.notes;
+  return [];
+}
+
+export function saveNotes(notes) {
+  fs.mkdirSync(DATA, { recursive: true });
+  writeJsonAtomic(NOTES_FILE, notes);
+}
+
+const nextId = (notes) => notes.reduce((m, n) => Math.max(m, Number(n.id) || 0), 0) + 1;
+const clean = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined && v !== null && v !== ''));
+
+/** строки "N. текст" из series/notes-review-*.md; заголовки "Раздел:" становятся group */
+export function parseReview(text, file) {
+  const items = [];
+  let group;
+  for (const raw of text.split(/\r?\n/)) {
+    const line = raw.trim();
+    if (!line || line.startsWith('#')) continue;
+    const m = /^(\d+)\.\s+(.+)$/.exec(line);
+    if (m) {
+      const n = Number(m[1]), body = m[2].trim();
+      const sc = /^Сцена\s+(\d+)(?:\s*,\s*план\s+(\d+))?\s*:/i.exec(body);
+      const done = /(^|[\s.;:(])сделано(?![\p{L}\p{N}])/iu.test(body);   // "Сделано 24.11" в строке обзора: уже исправлено
+      items.push(clean({ n, text: body, group, scene: sc ? `scene${sc[1]}` : undefined, shot: sc && sc[2] ? Number(sc[2]) : undefined, source: `${file}#${n}`, done: done || undefined }));
+    } else if (line.endsWith(':')) {
+      group = line.slice(0, -1).replace(/\s*\([^)]*\)\s*$/, '').trim();
+    }
+  }
+  return items;
+}
+
+/** добавляет строки обзоров, которых ещё нет (связь по source), остальное не трогает */
+export function importReviewFiles(notes) {
+  const added = [];
+  let files = [];
+  try { files = fs.readdirSync(SERIES).filter((f) => /^notes-review-.*\.md$/i.test(f)).sort((a, b) => a.localeCompare(b, 'ru', { numeric: true })); } catch { return added; }
+  const have = new Set(notes.map((n) => n.source).filter(Boolean));
+  for (const f of files) {
+    const full = path.join(SERIES, f);
+    const st = statSafe(full);
+    let text; try { text = fs.readFileSync(full, 'utf8'); } catch { continue; }
+    for (const it of parseReview(text, f)) {
+      if (have.has(it.source)) continue;
+      const created = new Date(st ? st.mtimeMs : Date.now()).toISOString();
+      const note = clean({
+        id: nextId(notes), created, author: 'owner',
+        scene: it.scene, shot: it.shot, group: it.group, text: it.text, status: it.done ? 'fixed' : 'open', source: it.source,
+        history: it.done ? [{ time: created, author: 'agent', from: 'open', status: 'fixed', msg: `отмечено «Сделано» в ${f}` }] : undefined,
+      });
+      notes.push(note); added.push(note); have.add(it.source);
+    }
+  }
+  return added;
+}
+
+function storeImage(image, id, scene, time) {
+  if (!image) return undefined;
+  const base = `${id}-${scene || 'note'}${time != null ? '-' + Number(time).toFixed(2) : ''}`;
+  let file;
+  if (String(image).startsWith('data:')) file = saveDataUrl(String(image), FRAMES, base);
+  else {
+    const src = path.resolve(PROJECT, String(image));
+    if (isInside(src, FRAMES)) file = src;
+    else { if (!statSafe(src)) throw new Error(`нет файла картинки: ${src}`); file = copyInto(src, FRAMES, base); }
+  }
+  return path.relative(DATA, file).split(path.sep).join('/');
+}
+
+const numOrUndef = (v) => (v === null || v === undefined || v === '' ? undefined : Number.isFinite(Number(v)) ? Math.round(Number(v) * 1000) / 1000 : undefined);
+
+export function createNote(notes, input) {
+  const text = String(input.text ?? '').trim();
+  if (!text) throw new Error('нужен текст заметки');
+  const status = input.status ?? 'open';
+  if (!STATUSES.includes(status)) throw new Error(`status: одно из ${STATUSES.join(', ')}`);
+  const author = input.author === 'agent' ? 'agent' : 'owner';
+  const id = nextId(notes);
+  const now = new Date().toISOString();
+  const time = numOrUndef(input.time);
+  const scene = input.scene ? String(input.scene) : undefined;
+  const note = clean({
+    id, created: now, updated: now, author, scene, time, shot: numOrUndef(input.shot), episodeTime: numOrUndef(input.episodeTime),
+    group: input.group ? String(input.group) : undefined, text, status,
+    image: storeImage(input.image, id, scene, time),
+  });
+  notes.push(note);
+  return note;
+}
+
+/** меняет поля заметки; смена статуса и сообщение пишутся в history */
+export function patchNote(notes, id, patch) {
+  const note = notes.find((n) => String(n.id) === String(id));
+  if (!note) { const e = new Error(`нет заметки ${id}`); e.status = 404; throw e; }
+  const who = patch.author === 'agent' ? 'agent' : patch.author === 'owner' ? 'owner' : undefined;
+  const entry = { time: new Date().toISOString(), author: who || 'owner' };
+  let changed = false;
+  if (patch.status !== undefined && patch.status !== note.status) {
+    if (!STATUSES.includes(patch.status)) { const e = new Error(`status: одно из ${STATUSES.join(', ')}`); e.status = 400; throw e; }
+    entry.from = note.status; entry.status = patch.status; note.status = patch.status; changed = true;
+  }
+  if (patch.text !== undefined && String(patch.text).trim() && String(patch.text).trim() !== note.text) { note.text = String(patch.text).trim(); entry.edited = true; changed = true; }
+  for (const k of ['scene', 'group']) if (patch[k] !== undefined) { if (patch[k] === null || patch[k] === '') delete note[k]; else note[k] = String(patch[k]); changed = true; }
+  for (const k of ['time', 'shot']) if (patch[k] !== undefined) { const v = numOrUndef(patch[k]); if (v === undefined) delete note[k]; else note[k] = v; changed = true; }
+  if (patch.image !== undefined) { note.image = storeImage(patch.image, note.id, note.scene, note.time); changed = true; }
+  const msg = patch.msg ?? patch.message;
+  if (msg != null && String(msg).trim()) { entry.msg = String(msg).trim().slice(0, 4000); changed = true; }
+  if (changed) {
+    note.updated = entry.time;
+    if (entry.status || entry.msg || entry.edited) (note.history ||= []).push(entry);
+  }
+  return { note, entry, statusChanged: !!entry.status };
+}
+
+export function deleteNote(notes, id) {
+  const i = notes.findIndex((n) => String(n.id) === String(id));
+  if (i < 0) { const e = new Error(`нет заметки ${id}`); e.status = 404; throw e; }
+  const [note] = notes.splice(i, 1);
+  fs.appendFileSync(NOTES_TRASH, JSON.stringify({ ...note, deleted: new Date().toISOString() }) + '\n');
+  return note;
+}
+
+/** для ответа API: адрес и полный путь кадра */
+export function decorate(note) {
+  if (!note) return note;
+  const out = { ...note };
+  if (note.image) {
+    const abs = path.join(DATA, ...note.image.split('/'));
+    out.imagePath = abs;
+    out.imageUrl = fileUrl(abs);
+  }
+  return out;
+}
+
+export function filterNotes(notes, q = {}) {
+  return notes.filter((n) => {
+    if (q.open && !(n.status === 'open' || n.status === 'in_progress')) return false;
+    if (q.status && !String(q.status).split(',').includes(n.status)) return false;
+    if (q.scene && (q.scene === 'none' ? n.scene : n.scene !== q.scene)) return false;
+    if (q.author && n.author !== q.author) return false;
+    return true;
+  });
+}
+
+export function countNotes(notes) {
+  const c = { total: notes.length, open: 0, in_progress: 0, fixed: 0, verified: 0 };
+  for (const n of notes) c[n.status] = (c[n.status] || 0) + 1;
+  return c;
+}

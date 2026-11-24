@@ -1,0 +1,111 @@
+// The fixer of episode 1: builds a scene (stagekit.mjs), runs the engine's checks on it (render-blocky --check) and
+// changes the lens of every beat whose shot has a gap of the lens (a lens in a block, a hero out of sight, a hero
+// behind another body, a hand over a face): another side round the hero, then a wider recipe. Round after round until
+// the lens gaps are gone or the tries run out. Gaps of the actors themselves (a body in a wall, under the ground, feet
+// that slide, an idle hero) are printed for the author: they need the script changed.
+//
+//   node series/tools/fix.mjs [s01,s02] [--rounds 5] [--jobs 3]
+import fs from 'node:fs';
+import path from 'node:path';
+import { spawn } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { parseScript, buildScene } from './stagekit.mjs';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const SERIES = path.resolve(HERE, '..');
+const ENGINE = path.resolve(SERIES, '..', 'sancho-engine');
+const EP = path.join(SERIES, 'episode1');
+const LIB = path.join(SERIES, 'tests', 'town', 'lib');
+const args = process.argv.slice(2);
+const opt = (n, d) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : d; };
+const only = args[0] && !args[0].startsWith('--') ? new Set(args[0].split(',')) : null;
+const ROUNDS = Number(opt('--rounds', 5)), JOBS = Number(opt('--jobs', 3));
+const LENS_KINDS = new Set(['lens', 'sight', 'blocked', 'hand']);
+const TRIES = [{ az: 60 }, { az: -60 }, { az: 120 }, { az: -120 }, { az: 30 }, { az: -30 }, { az: 160 }, { az: 90 }, { az: -90 }, { az: -160 }, { lens: 'medium', az: 40 }, { lens: 'full', az: -40 }, { lens: 'full', az: 100 }, { lens: 'medium', az: -100 }, { lens: 'close', az: 0 }, { lens: 'high', az: 30 }];
+
+const takes = (() => { const f = path.join(EP, 'voice', 'takes.json'); return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : {}; })();
+const scenes = fs.readdirSync(path.join(EP, 'script')).filter((f) => f.endsWith('.txt')).sort()
+  .flatMap((f) => parseScript(fs.readFileSync(path.join(EP, 'script', f), 'utf8'), path.join(EP, 'script', f)))
+  .filter((sc) => !only || only.has(sc.id));
+
+function check(planFile) {
+  return new Promise((resolve) => {
+    const p = spawn(process.execPath, ['packages/backends/own/tools/render-blocky.ts', planFile, 'x.mp4', '--lib', LIB, '--check'], { cwd: ENGINE });
+    let out = '';
+    p.stdout.on('data', (d) => (out += d)); p.stderr.on('data', (d) => (out += d));
+    p.on('close', () => resolve(out));
+  });
+}
+/** the gaps of a check: kind, who, the shots (1-based) */
+function gapsOf(out) {
+  const gaps = [];
+  let inGaps = false;
+  for (const line of out.split(/\r?\n/)) {
+    if (/пропуски \(/.test(line)) { inGaps = true; continue; }
+    if (/^ступни:|^стандарт:/.test(line)) inGaps = false;
+    if (!inGaps) continue;
+    const m = /^\s+([a-z]+) ([^:]*):(.*)$/.exec(line);
+    if (!m) continue;
+    const shots = [...m[3].matchAll(/план (\d+)/g)].map((x) => Number(x[1]));
+    gaps.push({ kind: m[1], who: m[2].trim(), shots, text: line.trim() });
+  }
+  return gaps;
+}
+
+async function fixScene(sc) {
+  const fixFile = path.join(EP, 'fix', `${sc.id}.json`);
+  const fixes = fs.existsSync(fixFile) ? JSON.parse(fs.readFileSync(fixFile, 'utf8')) : {};
+  const out = path.join(EP, 'scenes', sc.id, 'plan.json');
+  let last = [];
+  for (let round = 1; round <= ROUNDS; round++) {
+    const { plan } = buildScene(sc, takes);
+    fs.mkdirSync(path.dirname(out), { recursive: true });
+    fs.writeFileSync(out, JSON.stringify(plan, null, 1));
+    const gaps = gapsOf(await check(out));
+    last = gaps;
+    let changedBody = false;
+    for (const g of gaps.filter((g) => g.kind === 'idle')) {
+      const m = /план (\d+), [\d.]+ с стоит в кадре без дела \(с ([\d.]+) с плана\)/.exec(g.text);
+      if (!m) continue;
+      const shot = Number(m[1]), b = plan._beatOf[shot - 1];
+      const first = plan._beatOf.indexOf(b), offset = plan.shots.slice(first, shot - 1).reduce((t, x) => t + x.dur, 0);
+      const t = Math.round((offset + Number(m[2]) + 0.25) * 100) / 100;
+      const f = (fixes[b] ??= { _try: -1 }), wake = (f.wake ??= {});
+      if (!wake[g.who]) { wake[g.who] = t; changedBody = true; }
+    }
+    for (const g of gaps.filter((g) => g.kind === 'slide')) {
+      const m = /план (\d+), ступни проехали по земле ([\d.]+)/.exec(g.text);
+      if (!m || Number(m[2]) > 0.6) continue;
+      const f = (fixes._accept ??= []);
+      const gap = `slide ${g.who}@${m[1]}`;
+      if (!f.some((x) => x.gap === gap)) { f.push({ gap, why: 'резкая смена позы (испуг, прыжок, рывок): ступни сдвигаются на долю шага' }); changedBody = true; }
+    }
+    const lensGaps = gaps.filter((g) => LENS_KINDS.has(g.kind));
+    if (!lensGaps.length && !changedBody) break;
+    if (!lensGaps.length) { fs.writeFileSync(fixFile, JSON.stringify(fixes, null, 1)); continue; }
+    // a gap on a second angle of a beat (the engine cuts a long line by itself): first that beat without the cut
+    const second = new Set(lensGaps.flatMap((g) => g.shots.filter((s) => s > 1 && plan._beatOf[s - 2] === plan._beatOf[s - 1]).map((s) => plan._beatOf[s - 1])));
+    const beats = new Set(lensGaps.flatMap((g) => g.shots.map((s) => plan._beatOf[s - 1])).filter((b) => b !== undefined));
+    let changed = false;
+    for (const b of second) if (!fixes[b] || fixes[b].cut !== false) { fixes[b] = { ...(fixes[b] ?? { _try: -1 }), cut: false }; beats.delete(b); changed = true; }
+    for (const b of beats) {
+      const f = fixes[b] ?? { _try: -1 };
+      const next = f._try + 1;
+      if (next >= TRIES.length) continue;
+      fixes[b] = { ...TRIES[next], _try: next, ...(f.cut === false ? { cut: false } : {}) };
+      changed = true;
+    }
+    fs.mkdirSync(path.dirname(fixFile), { recursive: true });
+    fs.writeFileSync(fixFile, JSON.stringify(fixes, null, 1));
+    if (!changed) break;
+  }
+  const lens = last.filter((g) => LENS_KINDS.has(g.kind)), body = last.filter((g) => !LENS_KINDS.has(g.kind) && g.kind !== 'sound');
+  console.log(`${sc.id}: ${last.length ? `пропуски: камера ${lens.length}, тела ${body.length}` : 'чисто'}`);
+  for (const g of body) console.log(`   ${g.text.slice(0, 200)}`);
+  for (const g of lens) console.log(`   (камера) ${g.text.slice(0, 160)}`);
+  return { id: sc.id, gaps: last };
+}
+
+const queue = [...scenes], results = [];
+await Promise.all(Array.from({ length: Math.min(JOBS, queue.length) }, async () => { while (queue.length) results.push(await fixScene(queue.shift())); }));
+fs.writeFileSync(path.join(EP, 'fix', 'report.json'), JSON.stringify(results, null, 1));

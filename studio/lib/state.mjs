@@ -1,0 +1,227 @@
+// Обзор эпизода из файлов серии: сцены, планы, проверка, рендер, видео, лист кадров, реплики и дубли.
+import fs from 'node:fs';
+import path from 'node:path';
+import { execFile } from 'node:child_process';
+import { SERIES, SCENES, VOICE_WORK, TAKES, EXT, readJson, fileInfo, statSafe, fileUrl } from './common.mjs';
+
+const natural = (a, b) => a.localeCompare(b, 'ru', { numeric: true, sensitivity: 'base' });
+const readText = (f) => { try { return fs.readFileSync(f, 'utf8'); } catch { return null; } };
+const r2 = (x) => Math.round(x * 100) / 100;
+
+const kinds = (s) => Object.fromEntries((s || '').split(',').map((x) => x.trim()).filter(Boolean).map((x) => { const m = /^(\S+)\s+(\d+)$/.exec(x); return m ? [m[1], Number(m[2])] : [x, 1]; }));
+
+/** check.log движка: "план X: пропусков нет" или "пропуски (N: ...)", "стандарт: выполнен" или "промахи (N: ...)" */
+export function parseCheck(text) {
+  const r = { found: false, planId: null, summary: null, shots: null, seconds: null, gaps: 0, gapKinds: {}, gapLines: [], standard: null, misses: 0, missKinds: {}, missLines: [], feet: null, ok: false };
+  if (!text) return r;
+  let mode = null;
+  for (const raw of text.split(/\r?\n/)) {
+    const line = raw.replace(/\s+$/, '');
+    if (!line.trim()) { mode = null; continue; }
+    if (/^\s/.test(line)) {
+      if (/ступни по земле/.test(line)) continue;
+      if (mode === 'gaps') r.gapLines.push(line.trim());
+      else if (mode === 'norms') r.missLines.push(line.trim());
+      continue;
+    }
+    mode = null;
+    let m;
+    if ((m = /^план (\S+): пропуски \((\d+)(?::\s*([^)]*))?\)/.exec(line))) { r.planId = m[1]; r.gaps = Number(m[2]); r.gapKinds = kinds(m[3]); r.summary = `пропуски: ${m[2]}`; mode = 'gaps'; }
+    else if ((m = /^план (\S+): (.*пропусков нет.*)$/.exec(line))) {
+      r.planId = m[1]; r.summary = m[2];
+      const n = /(\d+) планов, ([\d.]+) с/.exec(m[2]); if (n) { r.shots = Number(n[1]); r.seconds = Number(n[2]); }
+    }
+    else if ((m = /^стандарт: промахи \((\d+)(?::\s*([^)]*))?\)/.exec(line))) { r.standard = 'промахи'; r.misses = Number(m[1]); r.missKinds = kinds(m[2]); mode = 'norms'; }
+    else if (/^стандарт: выполнен/.test(line)) r.standard = 'выполнен';
+    else if (line.startsWith('ступни:')) r.feet = line;
+  }
+  r.found = r.summary != null || r.standard != null;
+  r.ok = r.found && r.gaps === 0 && r.misses === 0;
+  return r;
+}
+
+/** render.log: первая строка (черновик или чистовой), последние "N/M кадров", итоговый JSON */
+export function parseRender(text) {
+  const r = { found: false };
+  if (!text) return r;
+  const lines = text.split(/\r?\n/);
+  const first = lines.find((l) => l.trim() && !/ExperimentalWarning|trace-warnings/.test(l));
+  if (first && !first.startsWith('{')) r.note = first.trim();
+  const counts = lines.map((l) => /^(\d+)\/(\d+)\s+кадр/.exec(l)).filter(Boolean);
+  if (counts.length) { const c = counts.at(-1); r.framesDone = Number(c[1]); r.framesTotal = Number(c[2]); }
+  const start = lines.findIndex((l) => l.trim() === '{');
+  if (start >= 0) {
+    try {
+      const j = JSON.parse(lines.slice(start).join('\n').replace(/\}[^}]*$/, '}'));
+      Object.assign(r, {
+        id: j.id, quality: j.quality, size: j.size, fps: j.fps, frames: j.frames, seconds: j.seconds, shots: j.shots, codec: j.codec,
+        wallSeconds: j.wallSeconds, framesPerSecond: j.framesPerSecond, lufs: j.lufs, truePeak: j.truePeak, out: j.out, sheet: j.sheet,
+        motion: j.motion ? { cutsPerMin: j.motion.cutsPerMin, shotMedian: j.motion.shotMedian, diffP50: j.motion.diffP50, misses: j.motion.misses || [] } : undefined,
+      });
+      r.complete = true;
+    } catch { /* рендер ещё идёт */ }
+  }
+  r.found = true;
+  return r;
+}
+
+// ---- длительность видео через ffprobe, с памятью по времени изменения
+const probeCache = new Map();
+function probe(file, mtimeMs) {
+  const key = `${file}|${mtimeMs}`;
+  if (probeCache.has(key)) return probeCache.get(key);
+  const p = new Promise((resolve) => {
+    execFile('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'default=nw=1:nk=1', file], { timeout: 8000, windowsHide: true }, (err, out) => {
+      const d = Number(String(out || '').trim());
+      resolve(!err && Number.isFinite(d) && d > 0 ? r2(d) : null);
+    });
+  });
+  probeCache.set(key, p);
+  if (probeCache.size > 400) probeCache.delete(probeCache.keys().next().value);
+  return p;
+}
+
+async function videoInfo(file) {
+  const fi = fileInfo(file);
+  if (!fi) return null;
+  fi.duration = await probe(file, Date.parse(fi.mtime));
+  return fi;
+}
+
+function walk(dir, depth, out = []) {
+  let list; try { list = fs.readdirSync(dir, { withFileTypes: true }); } catch { return out; }
+  for (const d of list) {
+    const full = path.join(dir, d.name);
+    if (d.isDirectory()) { if (depth > 0) walk(full, depth - 1, out); }
+    else out.push(full);
+  }
+  return out;
+}
+
+export function listSceneDirs() {
+  let list; try { list = fs.readdirSync(SCENES, { withFileTypes: true }); } catch { return []; }
+  return list.filter((d) => d.isDirectory() && fs.existsSync(path.join(SCENES, d.name, 'plan.json'))).map((d) => d.name).sort(natural);
+}
+
+async function sceneInfo(id) {
+  const dir = path.join(SCENES, id);
+  const planFile = path.join(dir, 'plan.json');
+  const plan = readJson(planFile, {}) || {};
+  const shots = [];
+  let t = 0;
+  for (const [i, s] of (plan.shots || []).entries()) {
+    const dur = Number(s.dur) || 0;
+    shots.push({ n: i + 1, start: r2(t), dur, actors: Object.keys(s.actors || {}), on: s.cam?.on, move: s.cam?.move });
+    t += dur;
+  }
+  const files = walk(dir, 2);
+  const videos = (await Promise.all(files.filter((f) => EXT.video.has(path.extname(f).toLowerCase())).map(videoInfo))).filter(Boolean).sort((a, b) => b.mtime.localeCompare(a.mtime));
+  const images = files.filter((f) => EXT.image.has(path.extname(f).toLowerCase()) && path.basename(f).toLowerCase() !== 'sheet.jpg')
+    .map(fileInfo).filter(Boolean).sort((a, b) => b.mtime.localeCompare(a.mtime));
+  const updated = files.map((f) => statSafe(f)?.mtimeMs || 0).reduce((a, b) => Math.max(a, b), 0);
+  const checkFile = path.join(dir, 'check.log'), renderFile = path.join(dir, 'render.log');
+  const n = /(\d+)$/.exec(id);
+  const gen = path.join(SERIES, 'tools', `make-${id}.py`);
+  return {
+    id, n: n ? Number(n[1]) : null, title: n ? `Сцена ${n[1]}` : id, dir,
+    planId: plan.id || id, plan: fileInfo(planFile), fps: plan.fps || 30, width: plan.width, height: plan.height,
+    cast: Object.fromEntries(Object.entries(plan.cast || {}).map(([k, v]) => [k, v?.role || ''])),
+    speakers: Object.fromEntries(Object.entries(plan.speakers || {}).map(([k, v]) => [k, v?.color || null])),
+    shotCount: shots.length, duration: r2(t), shots,
+    lines: (plan.lines || []).map((l) => ({ t: l.t, who: l.who, text: l.text, dur: l.dur })),
+    check: { ...parseCheck(readText(checkFile)), file: fileInfo(checkFile) },
+    render: { ...parseRender(readText(renderFile)), file: fileInfo(renderFile) },
+    stillsLog: fileInfo(path.join(dir, 'stills.log')),
+    videos, video: videos[0] || null,
+    sheet: fileInfo(path.join(dir, 'sheet.jpg')),
+    images: images.slice(0, 16),
+    generator: fileInfo(gen),
+    updated: updated ? new Date(updated).toISOString() : null,
+  };
+}
+
+async function episodes(scenes) {
+  let names; try { names = fs.readdirSync(SCENES).filter((f) => /^episode.*\.(mp4|webm|mov)$/i.test(f)); } catch { names = []; }
+  const groups = new Map();
+  for (const name of names) {
+    const m = /^episode(\d+)/i.exec(name);
+    const key = m ? Number(m[1]) : 0;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(name);
+  }
+  const out = [];
+  for (const [n, list] of [...groups].sort((a, b) => a[0] - b[0])) {
+    const videos = (await Promise.all(list.map((f) => videoInfo(path.join(SCENES, f))))).filter(Boolean).sort((a, b) => b.mtime.localeCompare(a.mtime));
+    const main = videos.find((v) => !/small|preview|proxy/i.test(v.name)) || videos[0];
+    const rm = /scenes?(\d+)-(\d+)/i.exec(main?.name || '');
+    let ids = scenes.map((s) => s.id);
+    if (rm) ids = scenes.filter((s) => s.n >= Number(rm[1]) && s.n <= Number(rm[2])).map((s) => s.id);
+    let t = 0;
+    const parts = ids.map((id) => { const s = scenes.find((x) => x.id === id); const dur = s.video?.duration || s.duration; const p = { scene: id, start: r2(t), dur }; t += dur; return p; });
+    out.push({ id: `episode${n}`, n, title: `Эпизод ${n}`, videos, video: main || null, duration: main?.duration || r2(t), parts, updated: videos[0]?.mtime || null });
+  }
+  return out;
+}
+
+function voice(scenes) {
+  const linesFile = path.join(SERIES, 'voice', 'lines.json');
+  const raw = readJson(linesFile, []) || [];
+  const arr = Array.isArray(raw) ? raw : raw.lines || [];
+  let takeNames = [];
+  try { takeNames = fs.readdirSync(TAKES); } catch { /* папки дублей ещё нет */ }
+  const takeFiles = takeNames.filter((f) => EXT.audio.has(path.extname(f).toLowerCase()));
+  // дубль реплики: <id>.wav, а также <id>-2.wav, <id>_take3.wav и т.п.
+  const isTakeOf = (f, id) => {
+    const base = f.replace(/\.[^.]+$/, '');
+    return base === id || (base.startsWith(id) && /^[-_.](?:take|v|alt)?\d+[a-z]?$/i.test(base.slice(id.length)));
+  };
+  const lines = arr.map((l) => {
+    const names = takeFiles.filter((f) => isTakeOf(f, l.id));
+    const infos = names.map((f) => fileInfo(path.join(TAKES, f))).filter(Boolean).sort((a, b) => b.mtime.localeCompare(a.mtime));
+    const exact = infos.find((x) => x.name.toLowerCase() === `${l.id}.wav`.toLowerCase());
+    const take = exact || infos[0] || null;
+    return { ...l, take, alts: infos.filter((x) => x !== take) };
+  });
+  const samplesDir = path.join(SERIES, 'voice', 'samples');
+  let samples = [];
+  try { samples = fs.readdirSync(samplesDir).filter((f) => EXT.audio.has(path.extname(f).toLowerCase())).sort(natural).map((f) => ({ voice: f.replace(/^voice-/, '').replace(/\.[^.]+$/, ''), ...fileInfo(path.join(samplesDir, f)) })); } catch { /* нет образцов */ }
+  const refDir = path.join(VOICE_WORK, 'ref');
+  let refs = [];
+  try { refs = fs.readdirSync(refDir).filter((f) => EXT.audio.has(path.extname(f).toLowerCase())).sort(natural).map((f) => ({ voice: f.replace(/\.[^.]+$/, ''), ...fileInfo(path.join(refDir, f)) })); } catch { /* нет своих голосов */ }
+  const colors = {};
+  for (const s of scenes) Object.assign(colors, Object.fromEntries(Object.entries(s.speakers).filter(([, c]) => c)));
+  return {
+    linesFile: fileInfo(linesFile), lines, takesDir: TAKES, takesDirExists: !!statSafe(TAKES), takeCount: lines.filter((l) => l.take).length,
+    extraTakes: takeFiles.filter((f) => !lines.some((l) => l.take?.name === f || l.alts.some((a) => a.name === f))).map((f) => fileInfo(path.join(TAKES, f))).filter(Boolean),
+    samples, refs, refDir, colors,
+  };
+}
+
+export async function buildState() {
+  const ids = listSceneDirs();
+  const scenes = await Promise.all(ids.map(sceneInfo));
+  return {
+    series: SERIES,
+    scenes,
+    episodes: await episodes(scenes),
+    voice: voice(scenes),
+    checks: (() => { try { return fs.readdirSync(path.join(SERIES, 'checks')).map((f) => fileInfo(path.join(SERIES, 'checks', f))).filter(Boolean).sort((a, b) => b.mtime.localeCompare(a.mtime)).slice(0, 24); } catch { return []; } })(),
+    reviews: (() => { try { return fs.readdirSync(SERIES).filter((f) => /^notes-review-.*\.md$/i.test(f)).map((f) => fileInfo(path.join(SERIES, f))); } catch { return []; } })(),
+  };
+}
+
+/** время в эпизоде -> сцена и время в ней */
+export function episodeToScene(ep, t) {
+  if (!ep) return null;
+  for (const p of ep.parts) if (t >= p.start - 1e-6 && t < p.start + p.dur + 1e-6) return { scene: p.scene, time: r2(t - p.start) };
+  return null;
+}
+
+/** план сцены по времени */
+export function shotAt(scene, t) {
+  if (!scene || t == null) return null;
+  for (const s of scene.shots) if (t >= s.start - 1e-6 && t < s.start + s.dur) return s.n;
+  return scene.shots.length ? scene.shots.at(-1).n : null;
+}
+
+export { fileUrl };

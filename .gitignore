@@ -1,0 +1,35 @@
+# The engine is its own repository (Luckyguybiz/sancho-engine, branch work/win)
+/sancho-engine/
+
+# heavy outputs: rendered video, built libraries, stills, takes (all rebuilt from the sources here)
+*.mp4
+*.mov
+*.mkv
+*.wav
+series/**/lib/
+series/tests/**/st/
+series/tests/**/r2*/
+series/scenes/**/r2*/
+series/scenes/**/st/
+series/scenes/**/*.png
+series/episode1/render/
+series/episode1/master/
+series/episode1/scenes/*/st/
+series/episode1/publish/ref/*.b64
+series/world/town-before-doors.json
+# review stills of the tests and of the beach episode (rebuilt by the renders)
+series/tests/**/*.png
+series/ep2-beach/scenes/**/*.png
+series/ep2-beach/checks/
+series/ep2-beach/tests/**/*.png
+
+# the studio's runtime data (events, logs, the app window's browser profile)
+studio/data/*
+!studio/data/notes.json
+studio/node_modules/
+
+# caches
+__pycache__/
+*.pyc
+.cache/
+node_modules/

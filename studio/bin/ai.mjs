@@ -1,0 +1,313 @@
+#!/usr/bin/env node
+// Локальные модели студии (веса: D:\maizen-models, реестр: studio/models.json).
+//   node studio/bin/ai.mjs list                      что скачано и готово
+//   node studio/bin/ai.mjs status                    запущена ли модель сейчас
+//   node studio/bin/ai.mjs doctor                    проверка окружений (llama.cpp, ComfyUI, Kimodo и другие)
+//   node studio/bin/ai.mjs ask [ключи] "вопрос"      спросить модель: очередь видеокарты, загрузка, ответ, выгрузка
+//   node studio/bin/ai.mjs look <картинка|видео>...  критик кадров: что не так в кадре или ролике (каждый ролик отдельно)
+//        ролик из папки сцены сверяется с её plan.json: кадр из каждого плана и что в нём задумано (--plan FILE, --no-plan)
+//   node studio/bin/ai.mjs up <id> [--minutes 10]    держать модель в памяти для пачки запросов; сама выгрузится после простоя
+//   node studio/bin/ai.mjs down                      выгрузить модель (освободить видеопамять и ОЗУ)
+// Ключи ask/look: --model ID, --image A,B (картинки к вопросу), --file FILE (текст вопроса из файла), --system TEXT,
+//   --max N (токенов ответа), --temp X, --json (ответ строго JSON), --frames N (сколько кадров брать из ролика),
+//   --prompt TEXT (на что смотреть критику), --scene ID и --session ИМЯ (для ленты и очереди студии),
+//   --keep (не выгружать модель после ответа), --max-wait МИН (сколько ждать видеокарту, по умолчанию 45),
+//   --no-queue (мимо очереди видеокарты: только если карта точно свободна), --quiet.
+// Видеокарта одна на все сессии (8 ГБ): ask, look и up сами встают в очередь studio/bin/gpu.mjs и ждут свободной видеопамяти.
+// Сервер модели слушает только 127.0.0.1:4750, API как у OpenAI (/v1/chat/completions). Ответ идёт в stdout, служебное в stderr.
+import fs from 'node:fs';
+import path from 'node:path';
+import os from 'node:os';
+import http from 'node:http';
+import { spawn, execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { STUDIO, DATA, LOGS, sendEvent, parseArgv, readJson, writeJsonAtomic, stamp, EXT } from '../lib/common.mjs';
+import * as C from '../lib/critic.mjs';
+
+const REG = readJson(path.join(STUDIO, 'models.json'), null);
+if (!REG) { console.error('нет studio/models.json'); process.exit(1); }
+const ROOT = process.env.MAIZEN_MODELS_DIR || REG.root;
+const LLAMA = path.join(ROOT, 'runtimes', 'llama.cpp', 'llama-server.exe');
+const AI_PORT = Number(process.env.MAIZEN_AI_PORT) || 4750;
+const AI_URL = `http://127.0.0.1:${AI_PORT}`;
+const STATE = path.join(DATA, 'ai-server.json');
+const SELF = fileURLToPath(import.meta.url);
+const GPU_QUEUE = path.join(path.dirname(SELF), 'gpu.mjs');
+const SERVE = REG.models.filter((m) => m.serve);
+const byId = (id) => REG.models.find((m) => m.id === id);
+
+const FLAGS = ['json', 'help', 'quiet', 'keep', 'no-queue', 'no-plan'];
+const a = parseArgv(process.argv.slice(3), FLAGS);
+const cmd = process.argv[2];
+const say = (...x) => { if (!a.quiet) console.error(...x); };
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const str = (v) => (typeof v === 'string' ? v : undefined);
+
+// ------------------------------------------------------------------ файлы моделей
+function modelDir(m) { return path.join(ROOT, m.path); }
+function serveFiles(m) {
+  const dir = modelDir(m);
+  const pick = (s) => ({ model: path.join(dir, s.model), mmproj: s.mmproj ? path.join(dir, s.mmproj) : null, alt: s !== m.serve });
+  const ok = (f) => fs.existsSync(f.model) && (!f.mmproj || fs.existsSync(f.mmproj));
+  const main = pick(m.serve);
+  // запасной набор файлов (например, Q8, пока Q4 ещё качается)
+  if (!ok(main) && m.serve.alt && ok(pick(m.serve.alt))) return pick(m.serve.alt);
+  return main;
+}
+function ready(m) {
+  if (m.serve) { const f = serveFiles(m); return fs.existsSync(f.model) && (!f.mmproj || fs.existsSync(f.mmproj)); }
+  if (Array.isArray(m.paths)) return m.paths.every((p) => ready({ path: p }));
+  const dir = modelDir(m);
+  if (!fs.existsSync(dir)) return false;
+  const inc = path.join(dir, '.cache', 'huggingface', 'download');
+  const partial = fs.existsSync(inc) && fs.readdirSync(inc, { recursive: true }).some((f) => String(f).endsWith('.incomplete'));
+  const has = fs.readdirSync(dir).some((f) => !f.startsWith('.'));
+  return has && !partial;
+}
+function pickVision() {
+  const cur = state(); if (cur && byId(cur.id)?.serve?.vision) return cur.id;
+  const m = SERVE.filter((x) => x.serve.vision && ready(x)).sort((p, q) => (p.serve.order || 9) - (q.serve.order || 9))[0];
+  if (!m) throw new Error('нет скачанной модели, которая видит картинки'); return m.id;
+}
+function pickText() {
+  const cur = state(); if (cur) return cur.id;
+  const m = SERVE.filter(ready).sort((p, q) => (p.serve.textOrder || 9) - (q.serve.textOrder || 9))[0];
+  if (!m) throw new Error('ни одна модель ещё не скачана (загрузка: D:\\maizen-models\\logs\\download.log)'); return m.id;
+}
+
+// ------------------------------------------------------------------ сервер модели
+async function health() {
+  try { const r = await fetch(`${AI_URL}/health`, { signal: AbortSignal.timeout(1500) }); return r.ok ? 'ok' : (r.status === 503 ? 'loading' : 'bad'); }
+  catch { return 'down'; }
+}
+function pidAlive(pid) { try { process.kill(pid, 0); return true; } catch (e) { return e.code === 'EPERM'; } }
+function state() { const s = readJson(STATE, null); return s && pidAlive(s.pid) ? s : null; }
+function touch() { const s = state(); if (s) writeJsonAtomic(STATE, { ...s, lastUsed: new Date().toISOString() }); }
+async function event(status, message, extra = {}) {
+  try { await sendEvent({ stage: 'ai', status, message, source: 'agent', ...(str(a.scene) ? { scene: a.scene } : {}), ...(str(a.session) ? { session: a.session } : {}), ...extra }); } catch { /* студия не обязательна */ }
+}
+async function down() {
+  const s = state();
+  if (!s) { try { fs.rmSync(STATE); } catch {} return false; }
+  try { execFileSync('taskkill', ['/PID', String(s.pid), '/T', '/F'], { stdio: 'ignore' }); } catch {}
+  for (let i = 0; i < 40 && pidAlive(s.pid); i++) await sleep(250);
+  try { fs.rmSync(STATE); } catch {}
+  await event('done', `модель ${s.id} выгружена, видеокарта свободна`, { run: `ai-${s.id}` });
+  return true;
+}
+/** поднимает модель; ответ: { st, fresh } (fresh: запущена этим вызовом) */
+async function up(id) {
+  const m = byId(id);
+  if (!m || !m.serve) throw new Error(`нет модели для сервера: ${id}. Есть: ${SERVE.map((x) => x.id).join(', ')}`);
+  if (!ready(m)) throw new Error(`модель ${id} ещё не скачана (см. D:\\maizen-models\\logs\\download.log); готовы: ${SERVE.filter(ready).map((x) => x.id).join(', ') || 'пока ничего'}`);
+  if (!fs.existsSync(LLAMA)) throw new Error(`нет ${LLAMA}`);
+  const cur = state();
+  if (cur && cur.id === id && (await health()) === 'ok') return { st: cur, fresh: false };
+  if (cur) { say(`выгружаю ${cur.id}`); await down(); }
+  const f = serveFiles(m);
+  const s = m.serve;
+  if (f.alt) say(`основной файл ${s.model} ещё не скачан, беру запасной ${path.basename(f.model)} (медленнее)`);
+  // --fit (включён по умолчанию) сам раскладывает слои между видеокартой и ОЗУ; --fit-target: сколько МиБ видеопамяти оставить другим
+  const args = ['-m', f.model, '--host', '127.0.0.1', '--port', String(AI_PORT), '--alias', id,
+    '-c', String(s.ctx || 16384), '-t', String(s.threads || 6), '--jinja', '--no-webui', '--parallel', '1',
+    '--fit-target', String(s.fitMargin ?? 1024), ...(s.args || [])];
+  if (f.mmproj) args.push('--mmproj', f.mmproj);
+  fs.mkdirSync(LOGS, { recursive: true });
+  const logFile = path.join(LOGS, `${stamp()}-ai-${id}.log`);
+  const out = fs.openSync(logFile, 'a');
+  const child = spawn(LLAMA, args, { detached: true, stdio: ['ignore', out, out], windowsHide: true, cwd: path.dirname(LLAMA) });
+  child.unref();
+  const st = { id, pid: child.pid, port: AI_PORT, url: AI_URL, started: new Date().toISOString(), lastUsed: new Date().toISOString(), log: logFile, args };
+  writeJsonAtomic(STATE, st);
+  say(`запускаю ${id} (pid ${child.pid}), журнал: ${logFile}`);
+  await event('start', `модель ${id}: загрузка в память`, { run: `ai-${id}` });
+  const t0 = Date.now(); const limit = (s.loadMinutes || 15) * 60000;
+  for (;;) {
+    await sleep(1500);
+    const h = await health();
+    if (h === 'ok') break;
+    if (!pidAlive(child.pid)) {
+      const tail = fs.readFileSync(logFile, 'utf8').split(/\r?\n/).slice(-15).join('\n');
+      try { fs.rmSync(STATE); } catch {}
+      await event('error', `модель ${id} не запустилась`, { run: `ai-${id}` });
+      throw new Error(`llama-server упал при запуске ${id}:\n${tail}`);
+    }
+    if (Date.now() - t0 > limit) { await down(); throw new Error(`модель ${id} не загрузилась за ${s.loadMinutes || 15} мин`); }
+  }
+  const sec = Math.round((Date.now() - t0) / 1000);
+  await event('progress', `модель ${id} в памяти за ${sec} с`, { run: `ai-${id}` });
+  say(`модель в памяти за ${sec} с`);
+  return { st, fresh: true };
+}
+
+// свой POST без предела ожидания: большая модель может думать дольше 5 минут, а fetch рвёт соединение
+function post(route, body) {
+  return new Promise((resolve, reject) => {
+    const data = Buffer.from(JSON.stringify(body));
+    const req = http.request({ host: '127.0.0.1', port: AI_PORT, path: route, method: 'POST', headers: { 'content-type': 'application/json', 'content-length': data.length } }, (res) => {
+      const chunks = [];
+      res.on('data', (c) => chunks.push(c));
+      res.on('end', () => {
+        const t = Buffer.concat(chunks).toString('utf8');
+        if (res.statusCode >= 300) reject(new Error(`модель ответила ${res.statusCode}: ${t.slice(0, 600)}`)); else resolve(t);
+      });
+    });
+    req.on('error', (e) => reject(new Error(`нет связи с сервером модели: ${e.message}`)));
+    req.setTimeout(0);
+    req.end(data);
+  });
+}
+function mime(f) { const e = path.extname(f).toLowerCase(); return e === '.png' ? 'image/png' : e === '.webp' ? 'image/webp' : 'image/jpeg'; }
+async function chat(id, { prompt, images = [], system, max, temp, json }) {
+  const m = byId(id);
+  const content = images.map((img) => ({ type: 'image_url', image_url: { url: `data:${mime(img)};base64,${fs.readFileSync(img).toString('base64')}` } }));
+  content.push({ type: 'text', text: prompt });
+  const messages = [];
+  if (system) messages.push({ role: 'system', content: system });
+  messages.push({ role: 'user', content: images.length ? content : prompt });
+  const body = { model: id, messages, max_tokens: Number(max) || m.serve.maxTokens || 2048, temperature: temp != null && temp !== true ? Number(temp) : (m.serve.temp ?? 0.6), ...(m.serve.sampling || {}) };
+  if (json) body.response_format = { type: 'json_object' };
+  const t0 = Date.now();
+  const j = JSON.parse(await post('/v1/chat/completions', body));
+  touch();
+  const msg = j.choices?.[0]?.message || {};
+  const sec = (Date.now() - t0) / 1000;
+  const tps = j.timings?.predicted_per_second ?? (j.usage?.completion_tokens ? j.usage.completion_tokens / sec : 0);
+  say(`[${id}] вход ${j.usage?.prompt_tokens ?? '?'} токенов, ответ ${j.usage?.completion_tokens ?? '?'} за ${sec.toFixed(1)} с (${tps.toFixed(1)} ток/с)`);
+  const text = (msg.content || '').trim();
+  if (!text && msg.reasoning_content) say('модель потратила все токены на рассуждение: увеличь --max');
+  return text;
+}
+function promptText() {
+  let p = a._.join(' ');
+  if (str(a.file)) p = fs.readFileSync(a.file, 'utf8') + (p ? `\n\n${p}` : '');
+  return p.trim();
+}
+// ------------------------------------------------------------------ очередь видеокарты
+/** ask, look и up идут через studio/bin/gpu.mjs, чтобы не столкнуться с рендером и озвучкой других сессий */
+function throughQueue(id, label) {
+  if (a['no-queue'] || process.env.MAIZEN_GPU_TICKET || !fs.existsSync(GPU_QUEUE)) return false;
+  const cur = state();
+  if (cur && cur.id === id) return false;   // модель уже держит карту (после up): запрос короткий, очередь не нужна
+  const m = byId(id);
+  const q = [GPU_QUEUE, 'run', '--label', label, '--stage', 'ai', '--need-vram', String(m?.serve?.needVram ?? 4), '--max-wait', String(Number(a['max-wait']) || 45), '--no-progress'];
+  if (str(a.session)) q.push('--session', a.session);
+  if (str(a.scene)) q.push('--scene', a.scene);
+  q.push('--', process.execPath, SELF, ...process.argv.slice(2));
+  const child = spawn(process.execPath, q, { stdio: 'inherit' });
+  child.on('close', (code) => {
+    if (code === 4) console.error('ai: видеокарта занята другими сессиями дольше срока ожидания. Продолжай без модели и скажи об этом в итоге, либо повтори позже.');
+    process.exit(code ?? 1);
+  });
+  return true;
+}
+/** загрузка, работа, выгрузка (если модель подняли здесь и нет --keep) */
+async function withModel(id, fn) {
+  const { fresh } = await up(id);
+  try { return await fn(); }
+  finally { if (fresh && !a.keep) { await down(); say('модель выгружена'); } }
+}
+
+// ------------------------------------------------------------------ команды
+try {
+  if (cmd === 'list') {
+    const rows = REG.models.map((m) => ({ id: m.id, готова: ready(m) ? 'да' : 'нет', 'ai.mjs': m.serve ? (m.serve.vision ? 'текст и картинки' : 'текст') : '', ГБ: m.sizeGB, зачем: m.role }));
+    if (a.json) console.log(JSON.stringify(rows)); else console.table(rows);
+  } else if (cmd === 'doctor') {
+    // проверка окружений: есть ли файл, импортируются ли библиотеки, видит ли torch видеокарту
+    const rows = [];
+    for (const r of REG.runtimes || []) {
+      let ok = false, note = '';
+      if (r.file) { ok = fs.existsSync(path.join(ROOT, r.file)); note = ok ? 'есть' : 'нет файла'; }
+      else {
+        const py = path.join(ROOT, r.python);
+        if (!fs.existsSync(py)) note = 'окружение не установлено';
+        else {
+          try {
+            note = execFileSync(py, ['-c', `import ${r.imports}; import torch; print('torch', torch.__version__, 'cuda', torch.cuda.is_available())`], { timeout: 180000, stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, HF_HOME: path.join(ROOT, '.hf-home') } }).toString().trim().split(/\r?\n/).pop();
+            ok = /cuda True/.test(note);
+          } catch (e) { note = String(e.stderr || e.message).trim().split(/\r?\n/).pop().slice(0, 110); }
+        }
+      }
+      rows.push({ окружение: r.id, готово: ok ? 'да' : 'нет', проверка: note, зачем: r.for });
+    }
+    if (a.json) console.log(JSON.stringify(rows)); else console.table(rows);
+  } else if (cmd === 'status') {
+    const s = state(); const h = await health();
+    console.log(JSON.stringify({ running: s ? s.id : null, health: h, url: s ? `${AI_URL}/v1` : null, pid: s?.pid ?? null, lastUsed: s?.lastUsed ?? null, log: s?.log ?? null, ready: REG.models.filter(ready).map((m) => m.id) }, null, 2));
+  } else if (cmd === 'down') {
+    console.log((await down()) ? 'модель выгружена' : 'сервер модели не запущен');
+  } else if (cmd === 'up') {
+    const id = a._[0] || pickText();
+    const minutes = Math.max(1, Number(a.minutes) || 10);
+    if (!throughQueue(id, `LLM ${id}: держать в памяти`)) {
+      await up(id);
+      // сторож: выгрузит модель после простоя, чтобы забытая модель не держала видеокарту
+      spawn(process.execPath, [SELF, '_watch', '--minutes', String(minutes)], { detached: true, stdio: 'ignore', windowsHide: true }).unref();
+      console.log(`${id} ${AI_URL}/v1  (выгрузится сама после ${minutes} мин простоя; сразу: node studio/bin/ai.mjs down)`);
+    }
+  } else if (cmd === '_watch') {
+    const limit = Math.max(1, Number(a.minutes) || 10) * 60000;
+    const mine = state();
+    for (;;) {
+      await sleep(20000);
+      const s = state();
+      if (!s || !mine || s.pid !== mine.pid) break;
+      let busy = false;
+      try { const r = await fetch(`${AI_URL}/slots`, { signal: AbortSignal.timeout(3000) }); busy = (await r.json()).some((x) => x.is_processing); } catch { /* */ }
+      if (busy) { touch(); continue; }
+      if (Date.now() - Date.parse(s.lastUsed || s.started) > limit) { await down(); break; }
+    }
+  } else if (cmd === 'ask') {
+    const images = str(a.image) ? a.image.split(',').map((s) => s.trim()).filter(Boolean) : [];
+    for (const f of images) if (!fs.existsSync(f)) throw new Error(`нет файла: ${f}`);
+    const prompt = promptText();
+    if (!prompt) throw new Error('пустой вопрос');
+    const id = str(a.model) || (images.length ? pickVision() : pickText());
+    if (images.length && !byId(id)?.serve?.vision) throw new Error(`модель ${id} не видит картинки`);
+    if (!throughQueue(id, `LLM ${id}: вопрос`)) {
+      const text = await withModel(id, () => chat(id, { prompt, images, system: str(a.system), max: a.max, temp: a.temp, json: !!a.json }));
+      console.log(text);
+    }
+  } else if (cmd === 'look') {
+    if (!a._.length) throw new Error('укажи картинку или видео');
+    for (const f of a._) if (!fs.existsSync(f)) throw new Error(`нет файла: ${f}`);
+    const id = str(a.model) || pickVision();
+    if (!byId(id)?.serve?.vision) throw new Error(`модель ${id} не видит картинки`);
+    if (!throughQueue(id, `критик кадров: ${a._.map((f) => path.basename(f)).join(', ').slice(0, 80)}`)) {
+      const limit = Number(a.frames) > 0 ? Math.max(2, Math.min(48, Number(a.frames))) : 0;   // 0: по плану все планы, без плана 8 кадров
+      const extra = str(a.prompt);
+      const videos = a._.filter((f) => EXT.video.has(path.extname(f).toLowerCase()));
+      const stills = a._.filter((f) => !videos.includes(f)).slice(0, 16);
+      await withModel(id, async () => {
+        // одна проверка: кадры пачками по C.BATCH, ответы собираются в общий отчёт
+        const review = async (title, frames, image) => {
+          const verdicts = [], raw = [];
+          for (let i = 0; i < frames.length; i += C.BATCH) {
+            const part = frames.slice(i, i + C.BATCH);
+            const text = await chat(id, { prompt: C.batchPrompt(part, { extra }), images: part.map((f) => f.file), system: C.CRITIC_SYSTEM, max: a.max || 220 * part.length + 200, temp: a.temp ?? 0.1, json: true });
+            const v = C.parseVerdicts(text, part);
+            if (v) verdicts.push(...v); else raw.push(text);
+          }
+          const rep = C.formatReport(title, verdicts, raw);
+          await event('done', `критик кадров, ${title}: ${rep.summary}`, image ? { image } : {});
+          console.log(rep.text + '\n');
+        };
+        for (const v of videos) {
+          const plan = a['no-plan'] ? null : C.loadPlan(v, str(a.plan));
+          if (plan && !plan.fits) say(`внимание: план ${plan.file} длится ${plan.total.toFixed(1)} с, ролик ${plan.videoDur.toFixed(1)} с; времена планов могут не совпасть`);
+          const fr = C.pickFrames(v, plan, limit);
+          try { await review(`${path.basename(v)}${plan ? ` (по плану ${path.basename(path.dirname(plan.file))}/${path.basename(plan.file)}, планов ${plan.shots.length}, кадров ${fr.frames.length})` : ` (плана нет, кадры через равные промежутки: ${fr.frames.length})`}`, fr.frames); }
+          finally { fs.rmSync(fr.dir, { recursive: true, force: true }); }
+        }
+        if (stills.length) await review(stills.map((f) => path.basename(f)).join(', ').slice(0, 120), stills.map((f) => ({ file: f, label: path.basename(f) })), stills[0]);
+      });
+    }
+  } else {
+    console.log(fs.readFileSync(SELF, 'utf8').split('\n').slice(1, 17).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
+    process.exit(cmd && cmd !== 'help' && cmd !== '--help' ? 2 : 0);
+  }
+} catch (e) {
+  console.error(`ai: ${e.message}`);
+  process.exit(1);
+}

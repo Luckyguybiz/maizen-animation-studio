@@ -1,0 +1,2189 @@
+{
+ "id": "ep2-part12",
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "steps": {
+  "look": "reference"
+ },
+ "life": true,
+ "cast": {
+  "BOSS": {
+   "role": "pillager_boss",
+   "outfit": 1
+  },
+  "JJ": {
+   "role": "jj_beach",
+   "outfit": 1
+  },
+  "MIKF": {
+   "role": "mikey_float",
+   "outfit": 1
+  },
+  "SIS": {
+   "role": "jj_sister_beach",
+   "outfit": 1
+  }
+ },
+ "speakers": {
+  "BOSS": {
+   "color": "#b0b0b0"
+  },
+  "JJ": {
+   "color": "#5fc8ff"
+  },
+  "MIKF": {
+   "color": "#9be15d"
+  },
+  "SIS": {
+   "color": "#ff8cc8"
+  }
+ },
+ "shots": [
+  {
+   "dur": 2.2,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "MIKF": {
+     "place": [
+      45.0,
+      -62.0,
+      160,
+      -1.9
+     ],
+     "pose": "idle_relaxed",
+     "face": "closed",
+     "act": [
+      {
+       "t": 0.0,
+       "do": "snore",
+       "ddur": 2.2
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "MIKF",
+    "eye": [
+     31.0,
+     9.0,
+     -36.0
+    ],
+    "look": [
+     53.0,
+     0.5,
+     -66.0
+    ],
+    "fov": 50,
+    "move": "push",
+    "amt": 0.15
+   },
+   "props": [
+    {
+     "kind": "fin",
+     "at": [
+      90.0,
+      0,
+      -68.0
+     ],
+     "to": [
+      66.0,
+      0,
+      -66.0
+     ],
+     "tm": 0.0,
+     "dur": 2.2,
+     "scale": 0.45
+    }
+   ],
+   "establish": true
+  },
+  {
+   "dur": 1.3,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "MIKF": {
+     "place": [
+      45.0,
+      -62.0,
+      160,
+      -1.9
+     ],
+     "pose": "idle_relaxed",
+     "face": "closed",
+     "act": [
+      {
+       "t": 0.0,
+       "do": "snore",
+       "ddur": 1.3
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "MIKF",
+    "eye": [
+     47.0,
+     1.2,
+     -61.0
+    ],
+    "look": [
+     59.0,
+     1.0,
+     -64.0
+    ],
+    "fov": 40
+   },
+   "props": [
+    {
+     "kind": "fin",
+     "at": [
+      66.0,
+      0,
+      -66.0
+     ],
+     "to": [
+      58.0,
+      0,
+      -65.0
+     ],
+     "tm": 0.0,
+     "dur": 1.3,
+     "scale": 0.45
+    }
+   ]
+  },
+  {
+   "dur": 1.3,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "MIKF": {
+     "place": [
+      45.0,
+      -62.0,
+      160,
+      -1.9
+     ],
+     "pose": "idle_relaxed",
+     "face": "closed",
+     "act": [
+      {
+       "t": 0.4,
+       "face": "surprise"
+      },
+      {
+       "t": 0.45,
+       "cycle": "shake",
+       "cdur": 0.6,
+       "hz": 2.0
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "MIKF",
+    "eye": [
+     43.5,
+     4.0,
+     -53.5
+    ],
+    "look": [
+     46.5,
+     2.6,
+     -62.0
+    ],
+    "fov": 42
+   },
+   "fx": [
+    {
+     "type": "sweat",
+     "on": "MIKF",
+     "t": 0.45
+    }
+   ],
+   "props": [
+    {
+     "kind": "fin",
+     "at": [
+      58.0,
+      0,
+      -65.0
+     ],
+     "to": [
+      55.0,
+      0,
+      -64.0
+     ],
+     "tm": 0.0,
+     "dur": 1.3,
+     "scale": 0.45
+    }
+   ]
+  },
+  {
+   "dur": 1.1,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "MIKF": {
+     "place": [
+      45.0,
+      -62.0,
+      160,
+      -1.9
+     ],
+     "pose": "idle_relaxed",
+     "face": "shout",
+     "act": [
+      {
+       "t": 0.05,
+       "pose": "scream_arms_up",
+       "lift": 0.5
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "MIKF",
+    "eye": [
+     44.5,
+     3.8,
+     -52.5
+    ],
+    "look": [
+     45.5,
+     3.0,
+     -62.0
+    ],
+    "fov": 42,
+    "punch": 0.25,
+    "punch_t": 0.05,
+    "shake": 0.45,
+    "shake_t": 0.1
+   },
+   "fx": [
+    {
+     "type": "emote",
+     "on": "MIKF",
+     "t": 0.05,
+     "icon": "exclaim",
+     "dur": 0.9
+    },
+    {
+     "type": "splash",
+     "on": "MIKF",
+     "t": 0.3
+    }
+   ]
+  },
+  {
+   "dur": 2.0,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      12.5,
+      -20.0,
+      0
+     ],
+     "pose": "sit_ground",
+     "face": "joy",
+     "act": [
+      {
+       "t": 0.15,
+       "pose": "jolt_startle",
+       "face": "fear",
+       "lift": 0.6
+      },
+      {
+       "t": 0.9,
+       "pose": "scared_hands_up"
+      }
+     ]
+    },
+    "SIS": {
+     "place": [
+      16.5,
+      -19.0,
+      10
+     ],
+     "pose": "sit_ground",
+     "face": "joy",
+     "act": [
+      {
+       "t": 0.25,
+       "pose": "jolt_startle",
+       "face": "surprise",
+       "lift": 0.5
+      },
+      {
+       "t": 0.9,
+       "pose": "point_forward"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "eye": [
+     15.5,
+     4.6,
+     -8.0
+    ],
+    "look": [
+     14.5,
+     3.4,
+     -20.0
+    ],
+    "fov": 44
+   },
+   "fx": [
+    {
+     "type": "emote",
+     "on": "SIS",
+     "t": 0.9,
+     "icon": "exclaim",
+     "dur": 0.9
+    },
+    {
+     "type": "dust",
+     "on": "JJ",
+     "t": 0.15,
+     "tex": "sand"
+    }
+   ]
+  },
+  {
+   "dur": 1.8,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "MIKF": {
+     "place": [
+      45.0,
+      -62.0,
+      160,
+      -1.9
+     ],
+     "pose": "idle_relaxed",
+     "face": "cry",
+     "act": [
+      {
+       "t": 0.0,
+       "pose": "scared_hands_up"
+      },
+      {
+       "t": 0.2,
+       "turn": 200,
+       "dur": 1.5
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "MIKF",
+    "eye": [
+     39.0,
+     6.0,
+     -40.0
+    ],
+    "look": [
+     45.0,
+     1.0,
+     -62.0
+    ],
+    "fov": 44
+   },
+   "fx": [
+    {
+     "type": "tears",
+     "on": "MIKF",
+     "t": 0.1,
+     "dur": 1.6
+    }
+   ],
+   "props": [
+    {
+     "kind": "fin",
+     "at": [
+      53.0,
+      0,
+      -69.0
+     ],
+     "to": [
+      37.0,
+      0,
+      -69.0
+     ],
+     "tm": 0.0,
+     "dur": 1.8,
+     "scale": 0.45,
+     "spin": -160
+    }
+   ]
+  },
+  {
+   "dur": 1.4,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      12.5,
+      -20.0,
+      0
+     ],
+     "pose": "scared_hands_up",
+     "face": "anger",
+     "act": [
+      {
+       "t": 0.15,
+       "pose": "fist_pump"
+      },
+      {
+       "t": 0.9,
+       "turn": -60,
+       "dur": 0.3,
+       "pose": "run_happy"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "eye": [
+     14.0,
+     4.6,
+     -26.5
+    ],
+    "look": [
+     12.5,
+     4.2,
+     -20.0
+    ],
+    "fov": 40,
+    "punch": 0.2,
+    "punch_t": 0.15
+   },
+   "fx": [
+    {
+     "type": "emote",
+     "on": "JJ",
+     "t": 0.1,
+     "icon": "exclaim",
+     "dur": 0.8
+    }
+   ]
+  },
+  {
+   "dur": 1.8,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      5.0,
+      -24.0,
+      0,
+      2.5
+     ],
+     "pose": "run_happy",
+     "face": "anger",
+     "act": [
+      {
+       "t": 0.0,
+       "walk": [
+        [
+         5.0,
+         -56.0
+        ]
+       ],
+       "dur": 1.8,
+       "run": true
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "eye": [
+     16.0,
+     5.0,
+     -34.0
+    ],
+    "look": [
+     5.0,
+     3.8,
+     -40.0
+    ],
+    "fov": 46,
+    "move": "pull",
+    "amt": 0.25
+   }
+  },
+  {
+   "dur": 1.5,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      5.0,
+      -60.0,
+      0,
+      2.5
+     ],
+     "pose": "run_happy",
+     "face": "anger",
+     "act": [
+      {
+       "t": 0.0,
+       "walk": [
+        [
+         5.0,
+         -94.0
+        ]
+       ],
+       "dur": 1.5,
+       "run": true
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "eye": [
+     -12.0,
+     8.0,
+     -56.0
+    ],
+    "look": [
+     5.0,
+     2.0,
+     -82.0
+    ],
+    "fov": 48
+   }
+  },
+  {
+   "dur": 1.3,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "SIS": {
+     "place": [
+      16.5,
+      -19.0,
+      0
+     ],
+     "pose": "point_forward",
+     "face": "smug",
+     "act": [
+      {
+       "t": 0.2,
+       "pose": "hold_item_forward"
+      },
+      {
+       "t": 0.8,
+       "pose": "wind_up_r",
+       "face": "joy"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "SIS",
+    "eye": [
+     20.5,
+     4.6,
+     -25.0
+    ],
+    "look": [
+     16.5,
+     4.0,
+     -19.0
+    ],
+    "fov": 42
+   },
+   "fx": [
+    {
+     "type": "emote",
+     "on": "SIS",
+     "t": 0.1,
+     "icon": "idea",
+     "dur": 1.0
+    }
+   ],
+   "props": [
+    {
+     "kind": "buoy",
+     "at": [
+      14.9,
+      3.0,
+      -18.2
+     ],
+     "scale": 0.3
+    }
+   ]
+  },
+  {
+   "dur": 1.0,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "SIS": {
+     "place": [
+      16.5,
+      -19.0,
+      0
+     ],
+     "pose": "wind_up_r",
+     "face": "joy",
+     "act": [
+      {
+       "t": 0.15,
+       "pose": "throw_up_r"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "SIS",
+    "eye": [
+     6.5,
+     4.4,
+     -8.0
+    ],
+    "look": [
+     15.5,
+     5.5,
+     -26.0
+    ],
+    "fov": 56
+   },
+   "props": [
+    {
+     "kind": "buoy",
+     "at": [
+      17.0,
+      5.0,
+      -20.5
+     ],
+     "to": [
+      14.5,
+      12,
+      -50.0
+     ],
+     "tm": 0.2,
+     "dur": 0.8,
+     "arc": 6,
+     "spin": 300,
+     "scale": 0.5
+    }
+   ]
+  },
+  {
+   "dur": 1.3,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      5.0,
+      -95.0,
+      0,
+      2.5
+     ],
+     "pose": "stand_worried",
+     "face": "anger",
+     "act": [
+      {
+       "t": 0.0,
+       "pose": "look_up"
+      },
+      {
+       "t": 0.3,
+       "cycle": "shake",
+       "cdur": 0.8,
+       "hz": 2.0
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "eye": [
+     19.0,
+     7.0,
+     -82.0
+    ],
+    "look": [
+     3.0,
+     4.0,
+     -96.0
+    ],
+    "fov": 46
+   },
+   "props": [
+    {
+     "kind": "buoy",
+     "at": [
+      15.0,
+      20,
+      -68.0
+     ],
+     "to": [
+      5.0,
+      7.6,
+      -95.0
+     ],
+     "tm": 0.0,
+     "dur": 1.2,
+     "arc": 3,
+     "spin": 400,
+     "scale": 0.5
+    }
+   ]
+  },
+  {
+   "dur": 1.0,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      5.0,
+      -95.0,
+      0,
+      2.5
+     ],
+     "pose": "look_up",
+     "face": "dizzy",
+     "act": [
+      {
+       "t": 0.15,
+       "pose": "fall_back",
+       "move": [
+        9.0,
+        0.0
+       ],
+       "dur": 0.5,
+       "lift": 0.7
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "eye": [
+     23.0,
+     5.0,
+     -88.0
+    ],
+    "look": [
+     9.0,
+     4.0,
+     -95.0
+    ],
+    "fov": 44,
+    "shake": 0.35,
+    "shake_t": 0.15
+   },
+   "fx": [
+    {
+     "type": "dizzy",
+     "on": "JJ",
+     "t": 0.1,
+     "dur": 0.8
+    },
+    {
+     "type": "splash",
+     "on": "JJ",
+     "t": 0.7
+    }
+   ],
+   "props": [
+    {
+     "kind": "buoy",
+     "at": [
+      5.0,
+      5.3,
+      -95.0
+     ],
+     "to": [
+      14.0,
+      1.0,
+      -95.0
+     ],
+     "tm": 0.15,
+     "dur": 0.5,
+     "scale": 0.5
+    }
+   ]
+  },
+  {
+   "dur": 1.3,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "SIS": {
+     "place": [
+      16.5,
+      -19.0,
+      0
+     ],
+     "pose": "throw_up_r",
+     "face": "surprise",
+     "act": [
+      {
+       "t": 0.2,
+       "pose": "shocked_freeze"
+      },
+      {
+       "t": 0.6,
+       "cycle": "shake",
+       "cdur": 0.6,
+       "hz": 1.5
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "SIS",
+    "eye": [
+     18.5,
+     4.6,
+     -26.5
+    ],
+    "look": [
+     16.5,
+     4.2,
+     -19.0
+    ],
+    "fov": 40
+   },
+   "fx": [
+    {
+     "type": "sweat",
+     "on": "SIS",
+     "t": 0.2
+    }
+   ]
+  },
+  {
+   "dur": 1.8,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      20.0,
+      -92.0,
+      180,
+      -2.5
+     ],
+     "pose": "angry_fists",
+     "face": "anger",
+     "act": [
+      {
+       "t": 0.0,
+       "lift": 0.6
+      },
+      {
+       "t": 0.5,
+       "pose": "angry_fists"
+      },
+      {
+       "t": 1.0,
+       "pose": "shrug"
+      },
+      {
+       "t": 1.5,
+       "pose": "angry_fists"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "eye": [
+     18.0,
+     3.4,
+     -83.0
+    ],
+    "look": [
+     20.0,
+     2.2,
+     -92.0
+    ],
+    "fov": 40
+   },
+   "fx": [
+    {
+     "type": "splash",
+     "on": "JJ",
+     "t": 0.0
+    },
+    {
+     "type": "angry",
+     "on": "JJ",
+     "t": 0.5
+    }
+   ],
+   "props": [
+    {
+     "kind": "buoy",
+     "at": [
+      22.6,
+      0.1,
+      -93.0
+     ],
+     "scale": 0.3
+    }
+   ]
+  },
+  {
+   "dur": 1.6,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      20.0,
+      -92.0,
+      90,
+      -2.5
+     ],
+     "pose": "angry_fists",
+     "face": "fear",
+     "act": [
+      {
+       "t": 0.6,
+       "pose": "scared_hands_up"
+      },
+      {
+       "t": 0.7,
+       "cycle": "shake",
+       "cdur": 0.9,
+       "hz": 2.5
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "eye": [
+     22.0,
+     6.0,
+     -75.0
+    ],
+    "look": [
+     26.0,
+     1.5,
+     -92.0
+    ],
+    "fov": 46
+   },
+   "props": [
+    {
+     "kind": "fin",
+     "at": [
+      46.0,
+      0,
+      -96.0
+     ],
+     "to": [
+      29.0,
+      0,
+      -92.0
+     ],
+     "tm": 0.0,
+     "dur": 1.6,
+     "scale": 0.45
+    }
+   ]
+  },
+  {
+   "dur": 0.9,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      20.0,
+      -92.0,
+      90,
+      -2.5
+     ],
+     "pose": "scared_hands_up",
+     "face": "fear",
+     "act": [
+      {
+       "t": 0.0,
+       "cycle": "shake",
+       "cdur": 0.9,
+       "hz": 3.0
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "eye": [
+     25.5,
+     3.2,
+     -91.0
+    ],
+    "look": [
+     20.0,
+     2.9,
+     -92.0
+    ],
+    "fov": 38,
+    "punch": 0.25,
+    "punch_t": 0.0
+   },
+   "fx": [
+    {
+     "type": "sweat",
+     "on": "JJ",
+     "t": 0.0
+    }
+   ]
+  },
+  {
+   "dur": 2.0,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BOSS": {
+     "place": [
+      29.0,
+      -91.0,
+      160,
+      -2.5
+     ],
+     "pose": "evil_rub_hands",
+     "face": "smug",
+     "act": [
+      {
+       "t": 0.0,
+       "pose": "evil_rub_hands"
+      },
+      {
+       "t": 0.5,
+       "pose": "arms_crossed_smug"
+      },
+      {
+       "t": 1.0,
+       "pose": "evil_rub_hands"
+      },
+      {
+       "t": 1.5,
+       "pose": "arms_crossed_smug"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BOSS",
+    "eye": [
+     27.0,
+     3.2,
+     -83.5
+    ],
+    "look": [
+     29.0,
+     2.8,
+     -91.0
+    ],
+    "fov": 40,
+    "move": "push",
+    "amt": 0.15
+   },
+   "fx": [
+    {
+     "type": "emote",
+     "on": "BOSS",
+     "t": 0.8,
+     "icon": "like",
+     "dur": 1.0
+    }
+   ],
+   "props": [
+    {
+     "kind": "fin",
+     "at": [
+      28.3,
+      5.4,
+      -90.7
+     ],
+     "scale": 0.315
+    }
+   ]
+  },
+  {
+   "dur": 1.3,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      20.0,
+      -92.0,
+      90,
+      -2.5
+     ],
+     "pose": "scared_hands_up",
+     "face": "fear",
+     "act": [
+      {
+       "t": 0.0,
+       "cycle": "shake",
+       "cdur": 1.3,
+       "hz": 2.0
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "eye": [
+     23.0,
+     6.0,
+     -76.0
+    ],
+    "look": [
+     28.0,
+     1.5,
+     -92.0
+    ],
+    "fov": 46
+   },
+   "props": [
+    {
+     "kind": "fin",
+     "at": [
+      29.0,
+      0,
+      -91.0
+     ],
+     "to": [
+      59.0,
+      0,
+      -97.0
+     ],
+     "tm": 0.1,
+     "dur": 1.2,
+     "scale": 0.45
+    }
+   ]
+  },
+  {
+   "dur": 1.4,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      20.0,
+      -92.0,
+      120,
+      -2.5
+     ],
+     "pose": "scared_hands_up",
+     "face": "worry",
+     "act": [
+      {
+       "t": 0.1,
+       "pose": "look_left"
+      },
+      {
+       "t": 0.6,
+       "pose": "look_right"
+      },
+      {
+       "t": 1.0,
+       "pose": "shrug"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "eye": [
+     25.0,
+     3.4,
+     -85.0
+    ],
+    "look": [
+     20.0,
+     2.6,
+     -92.0
+    ],
+    "fov": 40
+   },
+   "fx": [
+    {
+     "type": "emote",
+     "on": "JJ",
+     "t": 0.9,
+     "icon": "question",
+     "dur": 0.6
+    }
+   ]
+  },
+  {
+   "dur": 1.8,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      20.0,
+      -92.0,
+      90,
+      -2.5
+     ],
+     "pose": "shrug",
+     "face": "surprise",
+     "act": [
+      {
+       "t": 0.9,
+       "pose": "hug_side_r",
+       "face": "joy"
+      }
+     ]
+    },
+    "MIKF": {
+     "place": [
+      27.0,
+      -92.0,
+      -90,
+      -1.9
+     ],
+     "pose": "idle_relaxed",
+     "face": "cry",
+     "act": [
+      {
+       "t": 0.0,
+       "move": [
+        -4.6,
+        0.0
+       ],
+       "dur": 0.8
+      },
+      {
+       "t": 0.8,
+       "pose": "hug_tight"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "eye": [
+     22.5,
+     3.6,
+     -83.5
+    ],
+    "look": [
+     22.0,
+     2.4,
+     -92.0
+    ],
+    "fov": 42
+   },
+   "fx": [
+    {
+     "type": "tears",
+     "on": "MIKF",
+     "t": 0.0,
+     "dur": 1.6
+    },
+    {
+     "type": "hearts",
+     "on": "MIKF",
+     "t": 1.0
+    }
+   ]
+  },
+  {
+   "dur": 1.6,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      22.0,
+      -48.0,
+      180,
+      -2.5
+     ],
+     "pose": "hug_side_r",
+     "face": "joy",
+     "act": [
+      {
+       "t": 0.0,
+       "move": [
+        0.0,
+        8.0
+       ],
+       "dur": 1.6
+      }
+     ]
+    },
+    "MIKF": {
+     "place": [
+      24.6,
+      -48.0,
+      180,
+      -1.9
+     ],
+     "pose": "idle_relaxed",
+     "face": "joy",
+     "act": [
+      {
+       "t": 0.0,
+       "move": [
+        0.0,
+        6.0
+       ],
+       "dur": 1.6
+      }
+     ]
+    },
+    "SIS": {
+     "place": [
+      23.0,
+      -18.0,
+      180
+     ],
+     "pose": "pull_back",
+     "face": "joy",
+     "act": [
+      {
+       "t": 0.0,
+       "pose": "pull_back"
+      },
+      {
+       "t": 0.4,
+       "pose": "stand_smile"
+      },
+      {
+       "t": 0.8,
+       "pose": "pull_back"
+      },
+      {
+       "t": 1.2,
+       "pose": "stand_smile"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "SIS",
+    "eye": [
+     36.0,
+     11.0,
+     -6.0
+    ],
+    "look": [
+     23.0,
+     0,
+     -32.0
+    ],
+    "fov": 54
+   }
+  },
+  {
+   "dur": 1.8,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      23.0,
+      -22.0,
+      180
+     ],
+     "pose": "sad_slump",
+     "face": "sad",
+     "act": [
+      {
+       "t": 0.2,
+       "pose": "sad_slump"
+      },
+      {
+       "t": 0.8,
+       "pose": "shrug"
+      },
+      {
+       "t": 1.4,
+       "pose": "sad_slump"
+      }
+     ]
+    },
+    "MIKF": {
+     "place": [
+      19.6,
+      -21.5,
+      160
+     ],
+     "pose": "stand_smile",
+     "face": "joy",
+     "act": [
+      {
+       "t": 0.0,
+       "pose": "fist_pump"
+      },
+      {
+       "t": 0.5,
+       "pose": "stand_smile"
+      },
+      {
+       "t": 1.0,
+       "pose": "fist_pump"
+      },
+      {
+       "t": 1.5,
+       "pose": "stand_smile"
+      }
+     ]
+    },
+    "SIS": {
+     "place": [
+      26.4,
+      -21.5,
+      200
+     ],
+     "pose": "stand_smile",
+     "face": "joy",
+     "act": [
+      {
+       "t": 0.3,
+       "pose": "hands_hips"
+      },
+      {
+       "t": 0.9,
+       "pose": "stand_smile"
+      },
+      {
+       "t": 1.5,
+       "pose": "hands_hips"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "eye": [
+     24.0,
+     4.6,
+     -11.0
+    ],
+    "look": [
+     23.0,
+     3.6,
+     -22.0
+    ],
+    "fov": 44
+   },
+   "fx": [
+    {
+     "type": "sweat",
+     "on": "JJ",
+     "t": 0.2
+    },
+    {
+     "type": "tears",
+     "on": "JJ",
+     "t": 0.4,
+     "dur": 1.0
+    }
+   ]
+  },
+  {
+   "dur": 1.3,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "SIS": {
+     "place": [
+      26.4,
+      -21.5,
+      200
+     ],
+     "pose": "stand_smile",
+     "face": "joy",
+     "act": [
+      {
+       "t": 0.1,
+       "pose": "hand_on_chest"
+      },
+      {
+       "t": 0.6,
+       "pose": "stand_smile"
+      },
+      {
+       "t": 1.1,
+       "pose": "hand_on_chest"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "SIS",
+    "eye": [
+     25.0,
+     4.5,
+     -14.5
+    ],
+    "look": [
+     26.4,
+     4.3,
+     -21.5
+    ],
+    "fov": 40
+   },
+   "fx": [
+    {
+     "type": "sweat",
+     "on": "SIS",
+     "t": 0.1
+    }
+   ]
+  },
+  {
+   "dur": 1.9,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      23.0,
+      -22.0,
+      160
+     ],
+     "pose": "angry_fists",
+     "face": "anger",
+     "act": [
+      {
+       "t": 0.7,
+       "pose": "laugh_bend",
+       "face": "laugh"
+      },
+      {
+       "t": 1.2,
+       "pose": "stand_smile"
+      },
+      {
+       "t": 1.5,
+       "pose": "laugh_bend"
+      }
+     ]
+    },
+    "SIS": {
+     "place": [
+      26.4,
+      -21.5,
+      200
+     ],
+     "pose": "stand_smile",
+     "face": "joy",
+     "act": [
+      {
+       "t": 0.8,
+       "pose": "laugh_bend",
+       "face": "laugh"
+      },
+      {
+       "t": 1.3,
+       "pose": "stand_smile"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "eye": [
+     20.0,
+     4.6,
+     -13.0
+    ],
+    "look": [
+     24.6,
+     3.8,
+     -22.0
+    ],
+    "fov": 42
+   },
+   "fx": [
+    {
+     "type": "angry",
+     "on": "JJ",
+     "t": 0.0
+    }
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "t": 4.85,
+   "who": "MIKF",
+   "text": "AAAH! SHARK!",
+   "dur": 1.0,
+   "sub": false,
+   "voice": "E:/ai-voice/work/ep2/part12_01.wav"
+  },
+  {
+   "t": 6.8,
+   "who": "SIS",
+   "text": "Mikey!",
+   "dur": 0.8,
+   "sub": false,
+   "voice": "E:/ai-voice/work/ep2/part12_02.wav"
+  },
+  {
+   "t": 8.0,
+   "who": "MIKF",
+   "text": "Help! Heeelp!",
+   "dur": 1.5,
+   "sub": false,
+   "voice": "E:/ai-voice/work/ep2/part12_03.wav"
+  },
+  {
+   "t": 9.85,
+   "who": "JJ",
+   "text": "Hang on, Mikey!",
+   "dur": 1.0,
+   "sub": false,
+   "voice": "E:/ai-voice/work/ep2/part12_04.wav"
+  },
+  {
+   "t": 19.3,
+   "who": "SIS",
+   "text": "Oops...",
+   "dur": 0.8,
+   "sub": false,
+   "voice": "E:/ai-voice/work/ep2/part12_05.wav"
+  },
+  {
+   "t": 20.8,
+   "who": "JJ",
+   "text": "Thanks a lot, sis!",
+   "dur": 1.2,
+   "sub": false,
+   "voice": "E:/ai-voice/work/ep2/part12_06.wav"
+  },
+  {
+   "t": 25.0,
+   "who": "BOSS",
+   "text": "Hehehe...",
+   "dur": 1.2,
+   "sub": false,
+   "voice": "E:/ai-voice/work/ep2/part12_07.wav"
+  },
+  {
+   "t": 28.8,
+   "who": "JJ",
+   "text": "Huh?",
+   "dur": 0.5,
+   "sub": false,
+   "voice": "E:/ai-voice/work/ep2/part12_08.wav"
+  },
+  {
+   "t": 30.1,
+   "who": "MIKF",
+   "text": "JJ! You saved me!",
+   "dur": 1.0,
+   "sub": false,
+   "voice": "E:/ai-voice/work/ep2/part12_09.wav"
+  },
+  {
+   "t": 34.6,
+   "who": "SIS",
+   "text": "Hehe... sorry, JJ!",
+   "dur": 1.1,
+   "sub": false,
+   "voice": "E:/ai-voice/work/ep2/part12_10.wav"
+  },
+  {
+   "t": 36.55,
+   "who": "JJ",
+   "text": "Hahaha!",
+   "dur": 0.9,
+   "sub": false,
+   "voice": "E:/ai-voice/work/ep2/part12_11.wav"
+  }
+ ],
+ "audio": {
+  "cues": [
+   {
+    "t": 0.0,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/ambient/underwater/additions/bubbles1.ogg",
+    "gain": -14
+   },
+   {
+    "t": 0.3,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/note/bass.ogg",
+    "gain": -6
+   },
+   {
+    "t": 1.0,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/note/bass.ogg",
+    "gain": -5
+   },
+   {
+    "t": 1.6,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/note/bass.ogg",
+    "gain": -4
+   },
+   {
+    "t": 2.3,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/note/bassattack.ogg",
+    "gain": -4
+   },
+   {
+    "t": 2.9,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/note/bassattack.ogg",
+    "gain": -3
+   },
+   {
+    "t": 3.9,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/note/pling.ogg",
+    "gain": -5
+   },
+   {
+    "t": 5.1,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/liquid/splash.ogg",
+    "gain": -6
+   },
+   {
+    "t": 11.1,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/step/wood1.ogg",
+    "gain": -10
+   },
+   {
+    "t": 11.4,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/step/wood2.ogg",
+    "gain": -10
+   },
+   {
+    "t": 11.7,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/step/wood3.ogg",
+    "gain": -10
+   },
+   {
+    "t": 12.0,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/step/wood4.ogg",
+    "gain": -10
+   },
+   {
+    "t": 12.3,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/step/wood5.ogg",
+    "gain": -10
+   },
+   {
+    "t": 12.6,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/step/wood6.ogg",
+    "gain": -10
+   },
+   {
+    "t": 12.9,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/step/wood1.ogg",
+    "gain": -10
+   },
+   {
+    "t": 13.2,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/step/wood2.ogg",
+    "gain": -10
+   },
+   {
+    "t": 13.5,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/step/wood3.ogg",
+    "gain": -10
+   },
+   {
+    "t": 13.8,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/step/wood4.ogg",
+    "gain": -10
+   },
+   {
+    "t": 14.1,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/step/wood5.ogg",
+    "gain": -10
+   },
+   {
+    "t": 14.5,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/random/pop.ogg",
+    "gain": -6
+   },
+   {
+    "t": 15.9,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/entity/player/attack/sweep1.ogg",
+    "gain": -6
+   },
+   {
+    "t": 16.7,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/entity/player/attack/sweep2.ogg",
+    "gain": -8
+   },
+   {
+    "t": 18.12,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/random/pop.ogg",
+    "gain": -2
+   },
+   {
+    "t": 18.7,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/liquid/heavy_splash.ogg",
+    "gain": -3
+   },
+   {
+    "t": 20.3,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/liquid/splash2.ogg",
+    "gain": -6
+   },
+   {
+    "t": 22.3,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/note/bass.ogg",
+    "gain": -4
+   },
+   {
+    "t": 22.9,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/note/bass.ogg",
+    "gain": -3
+   },
+   {
+    "t": 24.7,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/mob/pillager/idle1.ogg",
+    "gain": -4
+   },
+   {
+    "t": 26.7,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/liquid/swim1.ogg",
+    "gain": -6
+   },
+   {
+    "t": 31.2,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/liquid/swim3.ogg",
+    "gain": -8
+   },
+   {
+    "t": 32.9,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/beehive/drip1.ogg",
+    "gain": -4
+   },
+   {
+    "t": 33.5,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/beehive/drip2.ogg",
+    "gain": -4
+   },
+   {
+    "t": 36.6,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/random/levelup.ogg",
+    "gain": -16
+   }
+  ],
+  "sources": {
+   "game": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds",
+   "voice": "E:/ai-voice/work/ep2"
+  },
+  "music": {
+   "file": "E:/ai-voice/work/ep2/music/part12.wav",
+   "gain": -9.0,
+   "fadeIn": 0.3,
+   "fadeOut": 1.0
+  }
+ },
+ "accept": [
+  {
+   "gap": "slide JJ@8",
+   "why": "бег по доскам пирса: шаги идут быстрее, чем видно по ногам с этого угла"
+  },
+  {
+   "gap": "slide JJ@13",
+   "why": "JJ сбит кругом и падает с пирса: его относит вбок"
+  },
+  {
+   "gap": "ground JJ@13",
+   "why": "JJ падает с пирса в воду"
+  },
+  {
+   "gap": "ground JJ@15",
+   "why": "JJ стоит в воде по пояс: вода из льда, ноги в ней"
+  },
+  {
+   "gap": "ground BOSS@18",
+   "why": "разбойник в воде по пояс"
+  },
+  {
+   "gap": "slide MIKF@21",
+   "why": "Майки подплывает на кольце: скользит по воде, не идёт"
+  },
+  {
+   "gap": "slide JJ@22",
+   "why": "JJ и Майки едут к берегу на верёвке"
+  },
+  {
+   "gap": "slide MIKF@22",
+   "why": "JJ и Майки едут к берегу на верёвке"
+  },
+  {
+   "gap": "ground JJ@22",
+   "why": "JJ в воде по пояс"
+  },
+  {
+   "gap": "slide JJ@5",
+   "why": "JJ вскакивает с полотенца и разворачивается к пирсу"
+  },
+  {
+   "gap": "slide JJ@7",
+   "why": "JJ вскакивает с полотенца и разворачивается к пирсу"
+  },
+  {
+   "gap": "slide SIS@5",
+   "why": "сестра вскакивает с полотенца"
+  },
+  {
+   "gap": "slide MIKF@4",
+   "why": "Майки сидит на надувном кольце на воде, его крутит и подбрасывает"
+  },
+  {
+   "gap": "slide MIKF@6",
+   "why": "Майки сидит на надувном кольце на воде, его крутит и подбрасывает"
+  },
+  {
+   "gap": "wall JJ@15",
+   "why": "JJ стоит в воде по пояс: вода из блоков льда"
+  },
+  {
+   "gap": "ground JJ@15",
+   "why": "JJ стоит в воде по пояс"
+  },
+  {
+   "gap": "wall JJ@16",
+   "why": "JJ стоит в воде по пояс: вода из блоков льда"
+  },
+  {
+   "gap": "ground JJ@16",
+   "why": "JJ стоит в воде по пояс"
+  },
+  {
+   "gap": "wall JJ@17",
+   "why": "JJ стоит в воде по пояс: вода из блоков льда"
+  },
+  {
+   "gap": "ground JJ@17",
+   "why": "JJ стоит в воде по пояс"
+  },
+  {
+   "gap": "wall JJ@19",
+   "why": "JJ стоит в воде по пояс: вода из блоков льда"
+  },
+  {
+   "gap": "ground JJ@19",
+   "why": "JJ стоит в воде по пояс"
+  },
+  {
+   "gap": "wall JJ@20",
+   "why": "JJ стоит в воде по пояс: вода из блоков льда"
+  },
+  {
+   "gap": "ground JJ@20",
+   "why": "JJ стоит в воде по пояс"
+  },
+  {
+   "gap": "wall JJ@21",
+   "why": "JJ стоит в воде по пояс: вода из блоков льда"
+  },
+  {
+   "gap": "ground JJ@21",
+   "why": "JJ стоит в воде по пояс"
+  },
+  {
+   "gap": "wall JJ@22",
+   "why": "JJ стоит в воде по пояс: вода из блоков льда"
+  },
+  {
+   "gap": "ground JJ@22",
+   "why": "JJ стоит в воде по пояс"
+  },
+  {
+   "gap": "wall BOSS@18",
+   "why": "разбойник в воде по пояс"
+  },
+  {
+   "gap": "wall MIKF@1",
+   "why": "Майки в воде по пояс на кольце"
+  },
+  {
+   "gap": "ground MIKF@1",
+   "why": "Майки в воде по пояс на кольце"
+  },
+  {
+   "gap": "wall MIKF@2",
+   "why": "Майки в воде по пояс на кольце"
+  },
+  {
+   "gap": "ground MIKF@2",
+   "why": "Майки в воде по пояс на кольце"
+  },
+  {
+   "gap": "wall MIKF@3",
+   "why": "Майки в воде по пояс на кольце"
+  },
+  {
+   "gap": "ground MIKF@3",
+   "why": "Майки в воде по пояс на кольце"
+  },
+  {
+   "gap": "wall MIKF@4",
+   "why": "Майки в воде по пояс на кольце"
+  },
+  {
+   "gap": "ground MIKF@4",
+   "why": "Майки в воде по пояс на кольце"
+  },
+  {
+   "gap": "wall MIKF@6",
+   "why": "Майки в воде по пояс на кольце"
+  },
+  {
+   "gap": "ground MIKF@6",
+   "why": "Майки в воде по пояс на кольце"
+  },
+  {
+   "gap": "wall MIKF@21",
+   "why": "Майки в воде по пояс на кольце"
+  },
+  {
+   "gap": "ground MIKF@21",
+   "why": "Майки в воде по пояс на кольце"
+  },
+  {
+   "gap": "wall MIKF@22",
+   "why": "Майки в воде по пояс на кольце"
+  },
+  {
+   "gap": "ground MIKF@22",
+   "why": "Майки в воде по пояс на кольце"
+  },
+  {
+   "gap": "wall SIS@10",
+   "why": "сестра держит спасательный круг у руки"
+  },
+  {
+   "gap": "wall JJ@13",
+   "why": "круг сбивает JJ с пирса, он падает через перила"
+  },
+  {
+   "gap": "wall buoy@13",
+   "why": "круг падает с JJ через перила в воду"
+  }
+ ]
+}

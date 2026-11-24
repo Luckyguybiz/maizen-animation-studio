@@ -1,0 +1,291 @@
+// Builds the scenes of episode 1 from a short script text with the engine's stager (sancho-engine
+// packages/backends/own/src/stager.ts): one line a beat, the lens from a recipe, gestures, effects and the length of a
+// shot by the voice take, all by the engine. The script files are series/episode1/script/*.txt; each scene becomes
+// series/episode1/scenes/<id>/plan.json; the lines without a take go to series/episode1/voice/wanted.json.
+//
+//   node series/tools/stagekit.mjs [s04,s05]        (from the project folder, or anywhere)
+//
+// Script format (one scene):
+//   === s04 | The letter | light=blocky-plain
+//   cast JJ MIK SIS                      who may appear (roles in CAST below)
+//   put JJ -45,-29,180 stand_neutral calm    where each stands at the start: x,z,yaw [pose] [face]
+//   prop cake -44,1.4,-31 0 1           a prop of the place in every shot: kind x,y,z [yaw] [scale]
+//   beat <lens> <hero> [dur= az= move= amt= cast=A,B|- nocut noauto nofx eye=x,y,z look=x,y,z fov=] | clause | ...
+// Lenses: face close medium full wide low worm high top side behind point. Clauses:
+//   A: text            a line (the first is the shot's, the rest follow it)   A@0.4: text  at a moment
+//   A walk x,z [x,z..] [run] @t [dur=]    A pose P @t    A face F @t    A turn deg @t [dur=]    A lift h @t
+//   A move dx,dz @t [dur=]    A wave @t [dur=]    A tip deg @t [dur=]    A grow k @t    A snore @t    A eyes open @t
+//   A hold kind [hand=Right] [scale=]  something in the hand from the start of the beat
+//   fx kind A @t [k=v ..]    snd name @t [gain]    set A pose=P face=F at=x,z,yaw    cam shake=0.4 shake_t=0.3
+//   gaze A | gaze x,y,z    touch push A B @t    tag t0 t1 text    light preset    prop kind x,y,z [yaw] [scale]
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const SERIES = path.resolve(HERE, '..');
+const ENGINE = path.resolve(SERIES, '..', 'sancho-engine');
+const EP = path.join(SERIES, 'episode1');
+const { Stage, takeKey } = await import(pathToUrl(path.join(ENGINE, 'packages/backends/own/src/stager.ts')));
+
+function pathToUrl(p) { return 'file:///' + p.replace(/\\/g, '/'); }
+
+export const CAST = {
+  JJ: { role: 'jj', outfit: 1 }, JJP: { role: 'jj_pajama', outfit: 1 },
+  MIK: { role: 'mikey', outfit: 1 }, MIKS: { role: 'mikey_suit', outfit: 1 }, MIKC: { role: 'mikey_charmed', outfit: 1 },
+  SIS: { role: 'jj_sister_dark', outfit: 1 }, SIS2: { role: 'jj_sister_dark', outfit: 1 }, SIS3: { role: 'jj_sister_dark', outfit: 1 }, SISL: { role: 'jj_sister', outfit: 1 },
+  VIL: { role: 'villager_vendor', outfit: 1 }, VIL2: { role: 'villager', outfit: 1 }, VIL3: { role: 'villager', outfit: 1 }, PRI: { role: 'villager', outfit: 1 },
+};
+// the voice of each speaker (our own voices, Qwen3-TTS, make-voices.py) and its colour of words
+const VOICE = { jj: 'jj', mikey: 'mikey', sister: 'sister', villager: 'villager' };
+export const SPEAKERS = {
+  JJ: { color: '#5fc8ff', voice: VOICE.jj }, JJP: { color: '#5fc8ff', voice: VOICE.jj },
+  MIK: { color: '#9be15d', voice: VOICE.mikey }, MIKS: { color: '#9be15d', voice: VOICE.mikey }, MIKC: { color: '#ff8fc8', voice: VOICE.mikey },
+  SIS: { color: '#c88cff', voice: VOICE.sister }, SIS2: { color: '#c88cff', voice: VOICE.sister }, SIS3: { color: '#c88cff', voice: VOICE.sister }, SISL: { color: '#ffb0d0', voice: VOICE.sister },
+  VIL: { color: '#d8b48c', voice: VOICE.villager }, VIL2: { color: '#d8b48c', voice: VOICE.villager }, VIL3: { color: '#d8b48c', voice: VOICE.villager }, PRI: { color: '#e8d8a8', voice: VOICE.villager },
+};
+export const VOICE_MODEL = { model: 'qwen3-tts-1.7b', stability: 0.5, similarity: 0.75 };
+const STYLE = { JJ: 'fidgety', JJP: 'fidgety', MIK: 'calm', MIKS: 'commanding', MIKC: 'floating', SIS: 'commanding', SIS2: 'commanding', SIS3: 'commanding', SISL: 'calm', VIL: 'calm', VIL2: 'calm', VIL3: 'calm', PRI: 'calm' };
+const SND = path.join(SERIES, 'sounds').replace(/\\/g, '/');
+const sound = (name) => { const f = `${SND}/${name}.ogg`; return fs.existsSync(f) ? f : null; };
+
+// JJ's front door: two leaves, props of the town (make-town.py, scenekit.py)
+const DOOR_Z = -20 + (1.5 / 16) * 2.5;
+const DOORS = [{ kind: 'jj_door_w', at: [-44.75, 0, +DOOR_Z.toFixed(4)] }, { kind: 'jj_door_e', at: [-40.25, 0, +DOOR_Z.toFixed(4)] }];
+
+function doorsFor(state) {
+  if (state === 'open') return [{ ...DOORS[0], yaw: 96 }, { ...DOORS[1], yaw: -96 }];
+  if (state && typeof state === 'object') return [{ ...DOORS[0], to: [...DOORS[0].at], tm: state.burst, dur: 0.3, spin: 100, ease: 'pop' }, { ...DOORS[1], to: [...DOORS[1].at], tm: state.burst, dur: 0.3, spin: -100, ease: 'pop' }];
+  return DOORS;
+}
+// the lens of a beat changed by the fixer (fix.mjs): series/episode1/fix/<scene>.json, { beat index: { az, lens } }
+function loadFixes(id) {
+  const f = path.join(EP, 'fix', `${id}.json`);
+  return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : {};
+}
+
+// ---------------------------------------------------------------- the takes recorded so far
+const TAKES_DIR = path.join(EP, 'voice', 'takes');
+function loadTakes() {
+  const f = path.join(EP, 'voice', 'takes.json');
+  return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : {};
+}
+
+// ---------------------------------------------------------------- parsing
+const num = (s) => Number(s);
+const vec = (s) => s.split(',').map(Number);
+function val(s) {
+  if (/^-?\d+(\.\d+)?$/.test(s)) return Number(s);
+  if (/^-?[\d.]+(,-?[\d.]+)+$/.test(s)) return vec(s);
+  if (s === 'true') return true; if (s === 'false') return false;
+  return s;
+}
+function kv(tokens) {
+  const o = {}, rest = [];
+  for (const t of tokens) { const m = /^([a-zA-Z_][a-zA-Z0-9_]*)=(.*)$/.exec(t); if (m) o[m[1]] = val(m[2]); else rest.push(t); }
+  return { o, rest };
+}
+function atOf(tokens) {
+  const i = tokens.findIndex((t) => t.startsWith('@'));
+  if (i < 0) return { t: 0, rest: tokens };
+  return { t: Number(tokens[i].slice(1)), rest: tokens.filter((_, j) => j !== i) };
+}
+
+export function parseScript(text, file) {
+  const scenes = [];
+  let sc = null;
+  for (const [n, raw] of text.split(/\r?\n/).entries()) {
+    const line = raw.replace(/\s+#.*$/, '').trim();
+    if (!line || line.startsWith('#')) continue;
+    const where = `${path.basename(file)}:${n + 1}`;
+    if (line.startsWith('===')) {
+      const parts = line.slice(3).split('|').map((s) => s.trim());
+      const { o } = kv((parts[2] ?? '').split(/\s+/).filter(Boolean));
+      sc = { id: parts[0], title: parts[1] ?? '', light: o.light ?? 'blocky-plain', music: o.music ?? null, doors: o.doors ?? 'closed', cast: [], put: {}, props: [], beats: [], where };
+      scenes.push(sc);
+      continue;
+    }
+    if (!sc) throw new Error(`${where}: строка до первой сцены`);
+    const [head, ...clauses] = line.split('|').map((s) => s.trim());
+    const tok = head.split(/\s+/);
+    if (tok[0] === 'cast') { sc.cast = tok.slice(1); continue; }
+    if (tok[0] === 'put' && tok[2] === 'off') { sc.put[tok[1]] = 'off'; continue; }
+    if (tok[0] === 'put') { const [, id, at, pose, face] = tok; const p = vec(at); sc.put[id] = { place: [p[0], p[1], p[2] ?? 0, ...(p[3] !== undefined ? [p[3]] : [])], pose: pose ?? 'stand_neutral', face: face ?? 'calm' }; continue; }
+    if (tok[0] === 'prop') { sc.props.push(propOf(tok.slice(1))); continue; }
+    // accept KIND ID BEAT(1-based) why...: a gap that is meant, named by the beat (its first shot)
+    if (tok[0] === 'accept') { (sc.accept ??= []).push({ kind: tok[1], who: tok[2], beat: Number(tok[3]) - 1, why: tok.slice(4).join(' ') }); continue; }
+    if (tok[0] !== 'beat') throw new Error(`${where}: не понял «${tok[0]}»`);
+    const [, lens, hero, ...opts] = tok;
+    const { o } = kv(opts);
+    const flags = new Set(opts.filter((t) => !t.includes('=')));
+    const b = { lens, on: hero, where };
+    if (o.dur !== undefined) b.dur = o.dur;
+    if (o.az !== undefined) b.az = o.az;
+    if (o.move) b.move = o.move;
+    if (flags.has('still')) b.move = 'still';
+    if (o.amt !== undefined) b.amount = o.amt;
+    if (o.cast !== undefined) b.cast = o.cast === '-' ? [] : String(o.cast).split(',');
+    if (flags.has('nocut')) b.cut = false;
+    if (flags.has('noauto')) b.auto = false;
+    if (flags.has('nofx')) b.effects = false;
+    if (o.eye) b.eye = o.eye; if (o.look) b.look = o.look; if (o.fov) b.fov = o.fov;
+    for (const c of clauses) clause(b, c, where);
+    sc.beats.push(b);
+  }
+  return scenes;
+}
+
+function propOf(tok0) {
+  // kind x,y,z [yaw] [scale] [to=x,y,z tm= dur= spin= arc= ease= t0= t1=]
+  const { o, rest } = kv(tok0);
+  const [kind, at, yaw, scale] = rest;
+  const p = vec(at);
+  const pr = { kind, at: [p[0], p[1], p[2]], ...(yaw !== undefined ? { yaw: num(yaw) } : {}), ...(scale !== undefined ? { scale: num(scale) } : {}) };
+  for (const k of ['to', 'tm', 'dur', 'spin', 'arc', 'ease', 't0', 't1']) if (o[k] !== undefined) pr[k] = o[k];
+  if (pr.spin !== undefined && !pr.to) pr.to = [...pr.at];
+  return pr;
+}
+
+function addAct(b, who, act) { (b.acts ??= {})[who] ??= []; b.acts[who].push(act); }
+
+function clause(b, c, where) {
+  // a line: «A: text» or «A@0.4: text»
+  const m = /^([A-Z][A-Z0-9]*)(?:@([\d.]+))?:\s*(.+)$/.exec(c);
+  if (m) {
+    const say = { who: m[1], text: m[3].trim(), sub: false };
+    if (m[2] !== undefined) say.t = Number(m[2]);
+    if (!b.say) b.say = say; else (b.more ??= []).push(say);
+    return;
+  }
+  for (const part of c.split(';').map((s) => s.trim()).filter(Boolean)) {
+    const tok = part.split(/\s+/);
+    const { t, rest } = atOf(tok);
+    const { o, rest: r } = kv(rest);
+    const [w0, w1, ...more] = r;
+    switch (w0) {
+      case 'fx': { const f = { type: w1, on: more[0] ?? b.on, t, ...o }; (b.fx ??= []).push(f); continue; }
+      case 'snd': { const f = sound(w1); if (!f) { console.warn(`${where}: звука ${w1} нет, пропущен`); continue; } b.snd ??= []; b.snd.push([t, f, more[0] !== undefined ? Number(more[0]) : -6]); continue; }
+      case 'doors': { b.doors = w1 === 'burst' ? { burst: t } : w1; continue; }
+      case 'set': { if (more[0] === 'off') { (b.set ??= {})[w1] = null; continue; } const s = {}; for (const [k, v] of Object.entries(o)) { if (k === 'at') s.place = Array.isArray(v) ? v : [v]; else s[k] = v; } (b.set ??= {})[w1] = { ...(b.set?.[w1] ?? {}), ...s }; continue; }
+      case 'cam': { b.cam = { ...(b.cam ?? {}), ...o }; continue; }
+      case 'gaze': { b.gaze = /^[A-Z]/.test(w1) ? { on: w1 } : { at: vec(w1) }; continue; }
+      case 'touch': { const tt = { kind: w1, who: more[0], to: more[1], at: t, ...o }; b.touch = [...(Array.isArray(b.touch) ? b.touch : b.touch ? [b.touch] : []), tt]; continue; }
+      case 'tag': { (b.tag ??= []).push([Number(w1), Number(more[0]), more.slice(1).join(' ')]); continue; }
+      case 'light': { b.light = w1; continue; }
+      case 'prop': { (b.props ??= []).push(propOf(tok.filter((x) => !x.startsWith('@')).slice(1))); continue; }
+    }
+    // an action of an actor
+    const who = w0, verb = w1;
+    if (!/^[A-Z][A-Z0-9]*$/.test(who)) throw new Error(`${where}: не понял «${part}»`);
+    switch (verb) {
+      case 'walk': {
+        const pts = more.filter((x) => /,/.test(x)).map(vec), run = more.includes('run');
+        addAct(b, who, { t, walk: pts, ...(o.dur !== undefined ? { dur: o.dur } : {}), ...(run ? { gait: 'run' } : {}) });
+        continue;
+      }
+      case 'pose': addAct(b, who, { t, pose: more[0], ...o }); continue;
+      case 'face': addAct(b, who, { t, face: more[0] }); continue;
+      case 'turn': addAct(b, who, { t, turn: Number(more[0]), dur: o.dur ?? 0.35 }); continue;
+      case 'lift': addAct(b, who, { t, lift: Number(more[0]), ...(o.dur !== undefined ? { dur: o.dur } : {}) }); continue;
+      case 'move': addAct(b, who, { t, move: vec(more[0]), dur: o.dur ?? 0.4 }); continue;
+      case 'wave': addAct(b, who, { t, cycle: 'wave', cdur: o.dur ?? 1.2 }); continue;
+      case 'shake': addAct(b, who, { t, cycle: 'shake', cdur: o.dur ?? 1.0 }); continue;
+      case 'tip': addAct(b, who, { t, tip: Number(more[0]), dur: o.dur ?? 0.3 }); continue;
+      case 'grow': addAct(b, who, { t, grow: Number(more[0]) }); continue;
+      case 'snore': addAct(b, who, { t, do: 'snore', ...(o.lying ? { lying: true } : {}) }); continue;
+      case 'eyes': addAct(b, who, { t, eyes: more[0] }); continue;
+      // (a block in a fist is at least 0.82 studs, as an item in the game's hand: the standard's rule `held`)
+      case 'hold': { const h = { kind: more[0], hand: o.hand ?? 'Right', ...(o.scale !== undefined ? { scale: Math.max(o.scale, more[0] === 'cake' ? o.scale : 0.34) } : {}) }; b.set ??= {}; b.set[who] = { ...(b.set[who] ?? {}), props: [h] }; continue; }
+      case 'drop': { b.set ??= {}; b.set[who] = { ...(b.set[who] ?? {}), props: [] }; continue; }
+    }
+    throw new Error(`${where}: действие «${verb}» не знаю`);
+  }
+}
+
+// ---------------------------------------------------------------- building
+export function buildScene(sc, takes) {
+  const cast = Object.fromEntries(sc.cast.map((id) => { if (!CAST[id]) throw new Error(`${sc.where}: героя ${id} нет в CAST`); return [id, CAST[id]]; }));
+  const speakers = Object.fromEntries(sc.cast.map((id) => [id, SPEAKERS[id]]));
+  const st = new Stage({
+    id: `ep1-${sc.id}`, fps: 30, width: 1280, height: 720, cast, speakers,
+    voice: VOICE_MODEL, take: (k) => takes[k] ?? null, sound,
+    life: true, steps: { look: 'reference' }, gestures: Object.fromEntries(sc.cast.map((id) => [id, STYLE[id] ?? 'plain'])),
+    rules: true, motion: 1, swing: 6, breath: 0.42, lineAt: 0.18,
+  });
+  const standing = {};
+  for (const id of sc.cast) {
+    if (!sc.put[id]) throw new Error(`${sc.where}: у ${id} нет строки put`);
+    if (sc.put[id] !== 'off') standing[id] = sc.put[id];
+  }
+  st.scene([0, 0, 0, 0], standing, sc.light);
+  st.step('1');
+  const fixes = loadFixes(sc.id), beatOf = [], doorsOf = [];
+  let doorState = sc.doors;
+  for (const [i, b0] of sc.beats.entries()) {
+    const { where, doors, wake, _try, ...beat } = { ...b0, ...(fixes[i] ?? {}) };
+    // a hero that would stand idle in the shot (the check `idle`) bobs once, then shifts its weight (fix.mjs)
+    if (wake) { beat.acts = { ...(beat.acts ?? {}) }; for (const [who, t] of Object.entries(wake)) beat.acts[who] = [...(beat.acts[who] ?? []), { t, lift: 0.18, dur: 0.35 }, { t: t + 0.9, lift: 0.12, dur: 0.3 }]; }
+    if (doors) doorState = doors;
+    // who listens looks at who speaks (the standard's rule gaze), unless the beat walks or names its own look
+    const walks = Object.values(beat.acts ?? {}).some((xs) => xs.some((x) => x.walk || x.move));
+    if (beat.say && !beat.gaze && !walks && !beat.touch) beat.gaze = { on: beat.say.who };
+    const before = st.shots.length;
+    try { st.beat(beat); } catch (e) { throw new Error(`${where}: ${e.message}`); }
+    for (let k = before; k < st.shots.length; k++) { beatOf[k] = i; doorsOf[k] = doorState; }
+    if (doorState && typeof doorState === 'object') doorState = 'open';
+  }
+  const plan = st.plan({ cues: [], sources: { game: SND } }, []);
+  // the doors of JJ's house and the props of the place stand in every shot; no words on the screen (the owner)
+  for (const [k, s] of plan.shots.entries()) {
+    const kept = s.props ?? [];
+    s.props = [...kept, ...sc.props, ...(kept.some((p) => String(p.kind).startsWith('jj_door')) ? [] : doorsFor(doorsOf[k] ?? sc.doors))];
+  }
+  // the stager keeps a prop's way but not its time of showing (t0, t1): a thrown potion must vanish when it hits
+  for (const [k, sh] of plan.shots.entries()) {
+    const b = sc.beats[beatOf[k]];
+    for (const bp of (b?.props ?? []).filter((x) => x.t0 !== undefined || x.t1 !== undefined)) {
+      const m = (sh.props ?? []).find((x) => x.kind === bp.kind && x.at.every((v, j) => Math.abs(v - bp.at[j]) < 1e-6));
+      if (m) { if (bp.t0 !== undefined) m.t0 = bp.t0; if (bp.t1 !== undefined) m.t1 = bp.t1; }
+    }
+  }
+  plan._beatOf = beatOf;
+  for (const a of fixes._accept ?? []) plan.accept.push(a);
+  for (const a of sc.accept ?? []) beatOf.forEach((b, k) => { if (b === a.beat) plan.accept.push({ gap: `${a.kind} ${a.who}@${k + 1}`, why: a.why }); });
+  for (const l of plan.lines ?? []) l.sub = false;
+  // a sleeper flat on its back: the head bent a little forward onto the pillow, the eyes shut, a snore that lifts the chin
+  for (const s of plan.shots) for (const [id, a] of Object.entries(s.actors)) {
+    if (a.pose !== 'sleep_back') continue;
+    a.neck ??= [30, 0, 0];
+    if (!(a.act ?? []).some((x) => x.eyes)) a.eyes ??= 'closed';
+    for (const x of a.act ?? []) if (x.do === 'snore') x.lying = true;
+    if (s.cam.on === id) s.cam.back = true;   // the engine would tilt a lying face to the lens, into the pillow
+  }
+  plan.title = sc.title;
+  return { plan, wanted: st.wanted.map((w) => ({ ...w, scene: sc.id, key: takeKey(w.voice, VOICE_MODEL.model, VOICE_MODEL.stability, VOICE_MODEL.similarity, w.text) })) };
+}
+
+// ---------------------------------------------------------------- main
+if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
+  const only = process.argv[2] ? new Set(process.argv[2].split(',')) : null;
+  const dir = path.join(EP, 'script');
+  const files = fs.readdirSync(dir).filter((f) => f.endsWith('.txt')).sort();
+  const takes = loadTakes();
+  const wanted = [];
+  let total = 0, n = 0;
+  for (const f of files) {
+    for (const sc of parseScript(fs.readFileSync(path.join(dir, f), 'utf8'), path.join(dir, f))) {
+      if (only && !only.has(sc.id)) continue;
+      const { plan, wanted: w } = buildScene(sc, takes);
+      const out = path.join(EP, 'scenes', sc.id);
+      fs.mkdirSync(out, { recursive: true });
+      fs.writeFileSync(path.join(out, 'plan.json'), JSON.stringify(plan, null, 1));
+      const dur = plan.shots.reduce((t, s) => t + s.dur, 0);
+      total += dur; n++;
+      wanted.push(...w);
+      console.log(`${sc.id}: ${plan.shots.length} планов, ${dur.toFixed(1)} с, реплик ${plan.lines.length}, без дубля ${w.length}  ${sc.title}`);
+    }
+  }
+  fs.mkdirSync(path.join(EP, 'voice'), { recursive: true });
+  if (!only) fs.writeFileSync(path.join(EP, 'voice', 'wanted.json'), JSON.stringify(wanted, null, 1));
+  console.log(`итого ${n} сцен, ${(total / 60).toFixed(1)} мин, без дубля ${wanted.length}`);
+}

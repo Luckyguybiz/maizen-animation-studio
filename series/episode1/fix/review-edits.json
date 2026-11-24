@@ -1,0 +1,322 @@
+[
+ {
+  "file": "a1.txt",
+  "old": "MIK: Hey JJ! I brought snacks!",
+  "new": "MIK: Hey JJ! I'm here! Got any snacks?",
+  "why": "s03: Mikey carries nothing and asks for ice cream two beats later, so 'I brought snacks' breaks continuity. Asking for snacks shows straight away that he loves food.",
+  "kind": "comedy",
+  "severity": "medium"
+ },
+ {
+  "file": "a1.txt",
+  "old": "beat medium MIK az=-25 | MIK: Okay, okay. Don't worry. I'll help you!",
+  "new": "beat full MIK az=-25 | MIK: Don't worry, buddy! Mikey is on the case!",
+  "why": "This merges two edits on the same beat. (1) The flat line becomes a goofy, heroic one that fits the hand_on_chest and smug face. (2) The stager turns the 'face MIK' beat before it into medium (face share), which gave two medium MIK shots in a row. Full fixes that and shows the promise gesture. A test build in memory confirms there is no same-lens cut.",
+  "kind": "technical",
+  "severity": "medium"
+ },
+ {
+  "file": "a1.txt",
+  "old": "MIK hold cake scale=0.45 | MIK pose carry_front @0.3",
+  "new": "MIK hold cake scale=0.45 | MIK pose carry_front @0.3 | VIL drop | VIL pose stand_smile @0.2",
+  "why": "This merges the two VIL-drop edits. A hold lasts until a drop, and VIL holds a cake out from the beat before and never drops it, so two cakes stay on screen for the rest of s04, with VIL's arm still stretched out. Dropping it here and relaxing his pose makes the hand-over read as one cake.",
+  "kind": "continuity",
+  "severity": "high"
+ },
+ {
+  "file": "a1.txt",
+  "old": "MIK: Nobody will laugh. Come on, let's go to the square and make a plan.",
+  "new": "MIK: Trust me, nobody will laugh! To the square, plan time!",
+  "why": "Cut from 14 words to 10. 'Trust me, nobody will laugh!' also sets up the next scene, where VIL3 points and laughs at JJ on the square.",
+  "kind": "comedy",
+  "severity": "medium"
+ },
+ {
+  "file": "a1.txt",
+  "old": "beat medium SIS az=-30 | SIS pose cast_hearts @0.3",
+  "new": "beat low SIS az=-30 | SIS pose cast_hearts @0.3",
+  "why": "s07: the long line of the close SIS beat is split with a second medium angle. This beat was medium SIS again, only about 10 degrees away, so it was a jump cut (the test build confirms it, and confirms it is gone after this change). A low angle on the spell is different and more menacing.",
+  "kind": "technical",
+  "severity": "medium"
+ },
+ {
+  "file": "a1.txt",
+  "old": "JJ: Hurry, Mikey... the sun is going down...",
+  "new": "JJ: Hurry back, Mikey... before it gets dark!",
+  "why": "This states JJ's fear of the night directly and leads into scene1's 'she's coming tonight'. It works with the current blocky-sunset light of s10 and would also work if s10 moved to afternoon light.",
+  "kind": "continuity",
+  "severity": "low"
+ },
+ {
+  "file": "a2.txt",
+  "old": "put MIKC -42.5,-14,180 carry_front love",
+  "new": "put MIKC -42.5,-14,180 stand_smile love",
+  "why": "s17b: held items reset per scene, so MIKC carries air in carry_front through beats 1-3, until cheer_arms_up. stand_smile is the natural neutral pose here.",
+  "kind": "continuity",
+  "severity": "medium"
+ },
+ {
+  "file": "a2.txt",
+  "old": "beat wide MIKC dur=2.2 | MIKC walk -44,-10 @0.2",
+  "new": "beat wide MIKC dur=2.2 | MIKC hold bouquet scale=0.4 | MIKC walk -44,-10 @0.2",
+  "why": "s17c: Mikey sings 'flowers for my queen' with empty hands. With a bouquet in hand the line is visible, and his scream and run with the flowers are funnier.",
+  "kind": "clarity",
+  "severity": "medium"
+ },
+ {
+  "file": "a2.txt",
+  "old": "beat full MIKC | MIKC pose throw_up_r @0.3 | MIKC: Hup! | fx sparkles VIL3 @0.6 color=255,120,160 | VIL3 face surprise @0.6 | VIL3 pose jolt_startle @0.6 | snd random/pop @0.6 -8",
+  "new": "beat wide MIKC dur=2.0 | MIKC drop | MIKC pose throw_up_r @0.1 | prop bouquet -104.3,5.4,-17.5 0 0.4 to=-104.5,5.0,-12.2 tm=0.25 dur=0.35 arc=2.5 spin=360 t1=0.6 | snd random/bow @0.2 -6 | MIKC: Hup! | fx sparkles VIL3 @0.6 color=255,120,160 | fx crit VIL3 @0.6 | VIL3 face surprise @0.6 | VIL3 pose jolt_startle @0.6 | snd damage/hit1 @0.6 -6 | snd random/pop @0.6 -8",
+  "why": "This merges the two s26b throw edits. Mikey 'throws', but the bouquet never leaves his hand, and VIL3 (5 studs south, outside a full of MIKC) jumps at nothing. Now the bouquet leaves his raised right hand (the north side, since he faces west) and lands on VIL3's head at 0.6 with a hit. It uses the same drop-plus-flying-prop pattern as s29 and s32. The wide shot shows the throw and the hit together, so VIL3's anger and 'Oops! Sorry!' make sense.",
+  "kind": "clarity",
+  "severity": "high"
+ },
+ {
+  "file": "a2.txt",
+  "old": "SIS3 grow 0.05 @0 | SIS3 grow 1.0 @0.3",
+  "new": "SIS3 grow 0.05 @0 | SIS3 grow 1.0 @0.3 | fx spell SIS @0.5 dur=1.6 color=150,60,200 | fx sparkles SIS @0.9 color=200,140,255",
+  "why": "s31b: there is no visible way to tell the real Sister from her clones. The engine draws a shadow for every actor and has no per-actor switch. In the wide shot where the clones appear, only the real one gets purple magic swirls, a tell a child can see. JJ's clue line below names it.",
+  "kind": "clarity",
+  "severity": "medium"
+ },
+ {
+  "file": "a2.txt",
+  "old": "fx poof SIS2 @0.75 |",
+  "new": "fx poof SIS2 @0.75 | SIS2 grow 0.05 @0.75 |",
+  "why": "The clone is only removed by 'set SIS2 off' at the start of the next beat, so she stands there for about a second after the punch poof. Shrinking her at the poof is the vanish pattern used in s08b and s09.",
+  "kind": "continuity",
+  "severity": "medium"
+ },
+ {
+  "file": "a2.txt",
+  "old": "JJ: Mikey! The real one has the shadow under her feet! The clones don't!",
+  "new": "JJ: Mikey! The REAL one has purple magic! Hit the OTHER one!",
+  "why": "This merges the comedy cut with the clarity tell. Clones and the real one all cast shadows (there is no per-actor shadow switch), so a shadow clue can't be seen. The line now names the purple-magic tell added in the wide shot and in Mikey's pick beat. It is 11 words (was 13). 'Then... that one!' reads as Mikey picking the clone, and 'smarter than you look' still lands.",
+  "kind": "clarity",
+  "severity": "medium"
+ },
+ {
+  "file": "a2.txt",
+  "old": "MIKS: Then... that one! | MIKS walk -104,-21 run @0.3 dur=0.6 | MIKS pose punch_r @0.9 | fx crit SIS3 @1.0 | fx poof SIS3 @1.05 |",
+  "new": "MIKS: Then... that one! | fx spell SIS @0.0 dur=1.2 color=150,60,200 | MIKS walk -104,-21 run @0.3 dur=0.6 | MIKS pose punch_r @0.9 | fx crit SIS3 @1.0 | fx poof SIS3 @1.05 | SIS3 grow 0.05 @1.05 |",
+  "why": "(1) Like SIS2, SIS3 keeps standing after her poof until 'set SIS3 off' in the next beat. Shrinking her at the poof makes the hit read. (2) The real Sister swirls purple again as Mikey picks, so the clue JJ just gave is visible at the moment of choice.",
+  "kind": "continuity",
+  "severity": "medium"
+ },
+ {
+  "file": "a2.txt",
+  "old": "accept slide SIS3 2 клон появляется из облачка",
+  "new": "accept slide SIS3 2 клон появляется из облачка\naccept slide SIS2 5 клон исчезает в облачке\naccept slide SIS3 8 клон исчезает в облачке",
+  "why": "The new shrink-at-poof vanishes (beats 5 and 8 of s31b, 1-based) are the same trick as s08b's 'исчезает в облачке', where shrinking is accepted as a slide. Accept entries are only a whitelist, so these do no harm if the checker does not flag them.",
+  "kind": "technical",
+  "severity": "low"
+ },
+ {
+  "file": "a2.txt",
+  "old": "beat close MIK az=-30 |",
+  "new": "beat medium MIK az=-30 |",
+  "why": "s38: same lens and hero as the beat before, built 16 degrees apart, so it was a jump cut (the test build confirms it, and confirms it is gone after this change). Medium also shows the letter in his hand while he reads.",
+  "kind": "technical",
+  "severity": "medium"
+ },
+ {
+  "file": "a2.txt",
+  "old": "SIS: You... little... brother!",
+  "new": "SIS: You... little... brother!\nbeat medium JJ | prop aisle -111.25,0,-14 0 0.5 | JJ hold cake scale=0.45 | JJ pose carry_front @0.1 | JJ face smug @0.1 | JJ: Hey, sis! Want some CAKE?!",
+  "why": "This is the missing companion of the s31 edit, which moves the cake offer out of s31 (before the clones and the carpet). The offer now comes at the end of s31c, right before s32's 'Cake?', so her surprised answer has a cause and JJ is shown holding the cake. The beat is added at the end of the scene, so the fixer's beat-indexed lens fixes for s31c (beats 0, 3, 5) don't shift. It repeats the moved aisle prop like every other s31c beat.",
+  "kind": "continuity",
+  "severity": "high"
+ },
+ {
+  "file": "a2.txt",
+  "old": "put PRI -111.25,-29.9,180 cower fear",
+  "new": "put PRI -111.25,-29.9,180 hide_peek fear",
+  "why": "cower holds the arms over a bowed head, in front of the face, which breaks the owner's rule. It shows for the first 0.3 s, until 'PRI pose hide_peek @0.3'. Starting in hide_peek keeps the same idea.",
+  "kind": "technical",
+  "severity": "medium"
+ },
+ {
+  "file": "a2.txt",
+  "old": "SISL: But don't be sad! We have a giant cake and nobody to eat it!",
+  "new": "SISL: Don't be sad! There's a SECOND cake... and nobody to eat it!",
+  "why": "This merges two conflicting edits on this line. The wedding cake was thrown into her face in s32, so a leftover cake needs a reason. 'SECOND cake' was chosen over 'MOST of it' because s36 and s37 show a whole cake (MIKS and MIK hold cake scale 0.45, 'ALL MINE', 'wedding cake tastes better...'). It is also shorter (12 words, was 14).",
+  "kind": "continuity",
+  "severity": "high"
+ },
+ {
+  "file": "a3.txt",
+  "old": "JJ: CAKE! Mikey loves cake!",
+  "new": "JJ: CAKE! Plan A... the cake trap!",
+  "why": "Names Plan A, so s17b 'Plan B' and s17c 'Plan C' read as a running gag. The question in the beat before already says Mikey loves cake.",
+  "kind": "comedy",
+  "severity": "medium"
+ },
+ {
+  "file": "a3.txt",
+  "old": "MIKC: Nom nom nom! So good! | fx crumbs MIKC @1.1 tex=cake",
+  "new": "MIKC: Nom nom nom! So good! | fx eat MIKC @1.1",
+  "why": "There is no crumb texture called 'cake' (the library has cake_side, cake_top and cake_bottom), and 'crumbs' spawns at the feet. In particles.ts, 'eat' throws cake_side crumbs from the mouth by default, which matches the eat_bite pose.",
+  "kind": "technical",
+  "severity": "high"
+ },
+ {
+  "file": "a3.txt",
+  "old": "JJ: Even cake doesn't work... this spell is too strong!",
+  "new": "JJ: Plan A failed... even CAKE doesn't work!",
+  "why": "Closes Plan A the same way s17b ends with 'Plan B failed' and s17c with 'Plan C failed too', so the gag has a clear rhythm. It is also shorter.",
+  "kind": "comedy",
+  "severity": "medium"
+ },
+ {
+  "file": "a3.txt",
+  "old": "beat medium JJ | JJ walk 44,-34 @0.2 | JJ face surprise @1.4 | JJ: There! On the table! | fx emote JJ @1.4 icon=exclaim dur=1.0",
+  "new": "beat medium JJ | prop spellbook 43,2.6,-36.5 0 0.3 | JJ walk 44,-34 @0.2 | JJ face surprise @1.3 | JJ@1.3: There! On the table! | fx emote JJ @1.3 icon=exclaim dur=1.0 | JJ pose point_forward @1.5 | fx sparkles JJ @1.3 at=43,3.2,-36.5 color=150,60,200",
+  "why": "This merges two s19 edits. (1) Before, no book was on the table in this shot: the beat-level prop only appeared in the next beat. Now the book is there, glints purple (fx 'at=' is supported in particles.ts), and JJ points at it. (2) The line used to start at the default 0.18 s, while JJ was still walking. The 8.5-stud walk ends at about 1.26 s, so now he arrives, reacts, and then speaks at 1.3.",
+  "kind": "clarity",
+  "severity": "medium"
+ },
+ {
+  "file": "a3.txt",
+  "old": "beat close JJ | prop spellbook 43,2.6,-36.5 0 0.3 | JJ pose hold_item_forward @0.3",
+  "new": "beat close JJ | JJ hold spellbook scale=0.3 | JJ pose hold_item_forward @0.3",
+  "why": "This merges two duplicate edits. On 'The book of LOVE spells!' JJ held out empty hands while the book lay on the table. Now he has picked it up, which matches s20, where he starts holding it.",
+  "kind": "clarity",
+  "severity": "high"
+ },
+ {
+  "file": "a3.txt",
+  "old": "JJ: \"Mix a golden apple... | JJ face calm @0.1 | tag 0.2 2.2 1/3 GOLDEN APPLE",
+  "new": "JJ: \"Mix a pink flower... | JJ face calm @0.1 | tag 0.2 2.2 1/3 PINK FLOWER",
+  "why": "This is the first half of the s20 ingredient reorder. Only the second half survived the skeptic check, and on its own it would read 'golden apple... golden apple' with two '/3 GOLDEN APPLE' tags. The s20 counters now run 1/3 flower, 2/3 apple, 3/3 stone, matching s22 (1/3 PINK FLOWER), s23 (2/3) and s24 (3/3).",
+  "kind": "continuity",
+  "severity": "medium"
+ },
+ {
+  "file": "a3.txt",
+  "old": "JJ: ...a pink flower... | tag 0.0 2.0 2/3 PINK FLOWER",
+  "new": "JJ: ...a golden apple... | tag 0.0 2.0 2/3 GOLDEN APPLE",
+  "why": "This is the second half of the reorder above, so the s20 counters match the order JJ collects the ingredients in s22, s23 and s24.",
+  "kind": "continuity",
+  "severity": "medium"
+ },
+ {
+  "file": "a3.txt",
+  "old": "beat medium JJ | JJ face joy @0.2 | JJ: That's it! I can do this!",
+  "new": "beat full JJ | JJ face joy @0.2 | JJ: That's it! I can do this!",
+  "why": "s20: the close JJ az=30 beat before is built as the same lens, only about 10 degrees away, so it was a jump cut (the test build confirms it, and confirms it is gone after this change). Full also shows the fist_pump.",
+  "kind": "technical",
+  "severity": "medium"
+ },
+ {
+  "file": "a3.txt",
+  "old": "JJ walk 50,-2 30,0 run @0.0 dur=2.2",
+  "new": "JJ walk 50,-8 52,-8 run @0.0 dur=1.2",
+  "why": "s21 ended with JJ running west out to the street (30,0), but s21b starts with him in front of the pink house at 52,-8, facing east and running into the garden. He now turns east toward the garden and stops exactly at s21b's start mark, with no jump back at the cut.",
+  "kind": "continuity",
+  "severity": "low"
+ },
+ {
+  "file": "a3.txt",
+  "old": "beat close JJ az=-30 | JJ: ...pink flower...",
+  "new": "beat medium JJ az=-30 | JJ: ...pink flower...",
+  "why": "s25: two close JJ beats in a row, built 16 degrees apart, so it was a jump cut (the test build confirms it, and confirms it is gone after this change). Medium also shows the flower in his hand going into the brew.",
+  "kind": "technical",
+  "severity": "medium"
+ },
+ {
+  "file": "a4.txt",
+  "old": "beat wide SIS dur=2.8 |",
+  "new": "beat wide SIS dur=2.8 | MIKC hold bouquet scale=0.4 |",
+  "why": "s26 puts MIKC in carry_front with empty hands, and the bouquet only arrives in beat 3, so the opening wide and the medium SIS show him carrying air. The later hold is the same item.",
+  "kind": "continuity",
+  "severity": "medium"
+ },
+ {
+  "file": "a4.txt",
+  "old": "beat wide MIKC dur=2.2 | MIKC walk -96,-14 -80,-10 run @0.2 dur=1.8 | fx dust MIKC @0.5 tex=stone",
+  "new": "beat wide MIKC | MIKC walk -100,-15 run @0.1 dur=0.6 | fx dust MIKC @0.3 tex=stone | MIKC turn 180 @0.8 | fx emote MIKC @0.8 icon=idea dur=1.0 | MIKC@0.8: Wait! First... flower practice!",
+  "why": "In s26 Mikey ran off the square to fetch JJ, yet s26b has him back at -104,-17 practising petals, and the sister orders him again to 'Go and get my groom! NOW!'. Now he starts to go, turns back and gets distracted, so her 'Focus!' is the payoff. It also echoes his 'But first... ice cream' in s03.",
+  "kind": "continuity",
+  "severity": "high"
+ },
+ {
+  "file": "a4.txt",
+  "old": "JJ: Mikey! | JJ drop",
+  "new": "JJ: Mikey! | JJ pose hand_behind @0.6",
+  "why": "'drop' deletes the potion at the start of the beat, so it just vanishes before JJ reacts. Hiding it behind his back matches s27b, which comes next in the film order (hand_behind with the potion), and his 'just as I planned'.",
+  "kind": "continuity",
+  "severity": "medium"
+ },
+ {
+  "file": "a4.txt",
+  "old": "prop potion -113,5.4,-23.4 0 0.25 to=",
+  "new": "prop potion -113,5.4,-23.4 0 0.34 to=",
+  "why": "stagekit raises every held non-cake item to at least scale 0.34 (hold: Math.max(scale, 0.34)), so the potion JJ holds in s28 shows at 0.34. The thrown prop at 0.25 shrank by about 26% at the cut.",
+  "kind": "technical",
+  "severity": "low"
+ },
+ {
+  "file": "a4.txt",
+  "old": "PRI pose cower @0.9",
+  "new": "PRI pose flinch @0.9",
+  "why": "cower raises both arms forward and inward over a bowed head, in front of the face, which breaks the owner's 'no hand over a face ever' rule. flinch keeps the fright with the hands at chest height.",
+  "kind": "technical",
+  "severity": "high"
+ },
+ {
+  "file": "a4.txt",
+  "old": "fx heart_shot SIS @0.2 to=MIKS count=5 gap=0.1 flight=0.5 color=150,60,200",
+  "new": "fx heart_shot SIS @0.2 to=-106,2.5,-19 count=5 gap=0.1 flight=0.5 color=150,60,200",
+  "why": "s31: a heart_shot aimed at a hero follows his body to where he is when the hearts land (particles.ts), so the hearts hit the running Mikey with a burst and then nothing happens. Aimed at the spot he just left, they burst on the empty stones, so the dodge reads as a miss.",
+  "kind": "clarity",
+  "severity": "high"
+ },
+ {
+  "file": "a4.txt",
+  "old": "beat medium JJ | JJ walk -118,-24 @0.0 dur=0.5 | JJ hold cake scale=0.45 | JJ pose carry_front @0.6 | JJ: Hey, sis! Want some CAKE?!",
+  "new": "beat medium JJ | JJ walk -118,-24 @0.0 dur=0.5 | JJ pose point_forward @0.6 | JJ face smug @0.6 | JJ: Hang on, Mikey! I have a plan!",
+  "why": "s31 used to end with JJ offering the cake. Then s31b (clones) and s31c (carpet) came in between: the cake vanished from his hands, the sister answered the offer with 'fight ALL of me!', and her 'Cake?' only came in s32. JJ keeps the 'The wedding cake!' idea here. The offer moves to the end of s31c (a2 edit), and the hold moves to s32 (next edit).",
+  "kind": "continuity",
+  "severity": "high"
+ },
+ {
+  "file": "a4.txt",
+  "old": "beat close SIS | SIS face surprise @0.1 | SIS: Cake?",
+  "new": "beat close SIS | JJ hold cake scale=0.45 | SIS face surprise @0.1 | SIS: Cake?",
+  "why": "Held items reset per scene, and s32 puts JJ in carry_front with nothing held until 'JJ drop' and the flying cake. With the offer moved to the end of s31c, JJ needs the cake in his hands from s32's first beat. It is added inside the existing beat, so the fixer's beat-indexed lens fixes for s32 (beats 1 and 3) don't shift.",
+  "kind": "continuity",
+  "severity": "high"
+ },
+ {
+  "file": "a4.txt",
+  "old": "fx crumbs SIS @0.0 tex=cake",
+  "new": "fx eat SIS @0.0 count=14",
+  "why": "The same missing 'cake' crumb texture as in s17. The cake hits her face, so the crumbs should burst from the face. 'fx eat' spawns at the mouth with cake_side by default, and count=14 makes the splat bigger.",
+  "kind": "technical",
+  "severity": "high"
+ },
+ {
+  "file": "a4.txt",
+  "old": "prop potion -115.6,5.2,-22 0 0.2 to=",
+  "new": "prop potion -115.6,5.2,-22 0 0.34 to=",
+  "why": "Same pop as s29: in s33 JJ holds the potion at scale=0.2, which stagekit raises to 0.34, but the thrown prop flew at 0.2 and shrank at the cut.",
+  "kind": "technical",
+  "severity": "low"
+ },
+ {
+  "file": "a4.txt",
+  "old": "beat wide JJ dur=2.6 | VIL walk -117,-15 @0.2",
+  "new": "beat wide JJ dur=2.6 | MIKS hold cake scale=0.45 | VIL walk -117,-15 @0.2",
+  "why": "s36 puts MIKS in carry_front with nothing held until beat 3 ('MIKS hold cake'), so the opening wide shows him carrying an invisible cake. This is the SECOND cake from s35b.",
+  "kind": "continuity",
+  "severity": "medium"
+ },
+ {
+  "file": "a4.txt",
+  "old": "prop potion -113.6,5,-18 0 0.18 to=",
+  "new": "prop potion -113.6,5,-18 0 0.34 to=",
+  "why": "Same pop as s29 and s33: in s36 the held potion (scale=0.18) shows at 0.34, but the thrown prop flew at 0.18.",
+  "kind": "technical",
+  "severity": "low"
+ }
+]

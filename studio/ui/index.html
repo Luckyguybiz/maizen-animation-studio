@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maizen Animation Studio</title>
+<link rel="icon" href="/icon.png">
+<link rel="stylesheet" href="/style.css">
+<!-- живая сцена рисует кодом движка: модули рисования и three отдаёт сервер студии из sancho-engine (только чтение) -->
+<script type="importmap">
+{ "imports": {
+  "three": "/engine/three/build/three.webgpu.js",
+  "three/webgpu": "/engine/three/build/three.webgpu.js",
+  "three/tsl": "/engine/three/build/three.tsl.js",
+  "three/addons/": "/engine/three/examples/jsm/",
+  "@sancho/assets/": "/engine/assets/",
+  "@sancho/schema/": "/engine/schema/",
+  "@sancho/render/": "/engine/render/"
+} }
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="top-row">
+    <a class="brand" href="#scenes">
+      <img src="/icon.png" alt="">
+      <span><b>Maizen Animation Studio</b><small id="brandSub">JJ и Майки</small></span>
+    </a>
+    <div class="now" id="now"></div>
+    <a class="resmini" id="resmini" href="#machine" title="ресурсы машины"></a>
+    <div class="conn" id="conn" title="нет связи с сервером"><i></i><span id="connText">нет связи</span></div>
+  </div>
+  <div class="nav-row">
+    <nav class="tabs" id="tabs">
+      <a href="#stage" data-tab="stage">Вживую</a>
+      <a href="#scenes" data-tab="scenes">Сцены</a>
+      <a href="#episode" data-tab="episode">Эпизод <span class="badge" id="epBadge"></span></a>
+      <a href="#publish" data-tab="publish">Публикация <span class="badge" id="pubBadge"></span></a>
+      <a href="#sessions" data-tab="sessions">Сессии <span class="badge" id="sessBadge"></span></a>
+      <a href="#machine" data-tab="machine">Машина <span class="badge" id="machBadge"></span></a>
+      <a href="#voices" data-tab="voices">Голоса <span class="badge" id="voiceBadge"></span></a>
+      <a href="#notes" data-tab="notes">Заметки <span class="badge" id="notesBadge"></span></a>
+    </nav>
+    <span class="grow"></span>
+    <div class="gpuq-mini" id="gpuqMini" title="очередь видеокарты"></div>
+    <button class="btn small ghost" id="liveToggle" title="показать или скрыть ленту справа">лента</button>
+  </div>
+</header>
+<div class="layout" id="layout">
+  <main id="main">
+    <section id="tab-stage" class="tab" hidden></section>
+    <section id="tab-scenes" class="tab">
+      <div class="timeline" id="timeline"></div>
+      <div id="sceneView"></div>
+    </section>
+    <section id="tab-episode" class="tab" hidden></section>
+    <section id="tab-publish" class="tab" hidden></section>
+    <section id="tab-sessions" class="tab" hidden></section>
+    <section id="tab-machine" class="tab" hidden></section>
+    <section id="tab-voices" class="tab" hidden></section>
+    <section id="tab-notes" class="tab" hidden></section>
+  </main>
+  <aside class="live" id="live">
+    <div class="live-sec">
+      <div class="live-head"><h3>Сейчас</h3><span class="muted" id="runCount"></span></div>
+      <div id="running" class="running"></div>
+    </div>
+    <div class="live-sec grow">
+      <div class="live-head">
+        <h3>Лента</h3>
+        <div class="seg" id="feedFilter">
+          <button data-f="all" class="on">всё</button>
+          <button data-f="agent">агент</button>
+          <button data-f="files">файлы</button>
+          <button data-f="notes">заметки</button>
+        </div>
+      </div>
+      <div class="feed" id="feed"></div>
+    </div>
+  </aside>
+</div>
+<div id="lightbox" class="lightbox" hidden></div>
+<div id="toasts" class="toasts"></div>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

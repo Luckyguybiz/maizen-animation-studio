@@ -1,0 +1,1560 @@
+{
+ "id": "ep2-part7",
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "steps": {
+  "look": "reference"
+ },
+ "life": true,
+ "cast": {
+  "BOSS": {
+   "role": "pillager_boss",
+   "outfit": 1
+  },
+  "HOST": {
+   "role": "host",
+   "outfit": 1
+  },
+  "JJ": {
+   "role": "jj_beach",
+   "outfit": 1
+  },
+  "MIK": {
+   "role": "mikey_beach",
+   "outfit": 1
+  },
+  "MIKF": {
+   "role": "mikey_float",
+   "outfit": 1
+  },
+  "P1": {
+   "role": "pillager",
+   "outfit": 1
+  },
+  "P2": {
+   "role": "pillager",
+   "outfit": 1
+  },
+  "SIS": {
+   "role": "jj_sister_beach",
+   "outfit": 1
+  }
+ },
+ "speakers": {
+  "BOSS": {
+   "color": "#b0b0b0"
+  },
+  "HOST": {
+   "color": "#ffd75f"
+  },
+  "JJ": {
+   "color": "#5fc8ff"
+  },
+  "MIK": {
+   "color": "#9be15d"
+  },
+  "MIKF": {
+   "color": "#9be15d"
+  },
+  "P1": {
+   "color": "#b0b0b0"
+  },
+  "P2": {
+   "color": "#b0b0b0"
+  },
+  "SIS": {
+   "color": "#ff8cc8"
+  }
+ },
+ "shots": [
+  {
+   "dur": 2.0,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "MIK": {
+     "place": [
+      73.3,
+      -6,
+      0
+     ],
+     "pose": "carry_front",
+     "face": "sad",
+     "act": [
+      {
+       "t": 0.0,
+       "walk": [
+        [
+         75.3,
+         -22.0
+        ]
+       ],
+       "dur": 1.6
+      },
+      {
+       "t": 1.7,
+       "pose": "look_down"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "MIK",
+    "eye": [
+     89.3,
+     6.0,
+     -8.0
+    ],
+    "look": [
+     77.3,
+     1.5,
+     -26.0
+    ],
+    "fov": 48
+   },
+   "props": [
+    {
+     "kind": "fin",
+     "at": [
+      101.3,
+      0,
+      -60
+     ],
+     "to": [
+      79.3,
+      0,
+      -30.0
+     ],
+     "tm": 0.0,
+     "dur": 2.0,
+     "scale": 0.45
+    }
+   ],
+   "establish": true
+  },
+  {
+   "dur": 1.0,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "MIK": {
+     "place": [
+      75.3,
+      -22.0,
+      0
+     ],
+     "pose": "look_down",
+     "face": "fear",
+     "act": [
+      {
+       "t": 0.1,
+       "pose": "jolt_startle",
+       "lift": 0.3
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "MIK",
+    "eye": [
+     72.3,
+     4.4,
+     -28.0
+    ],
+    "look": [
+     75.3,
+     4.2,
+     -22.0
+    ],
+    "fov": 40,
+    "punch": 0.25,
+    "punch_t": 0.1
+   },
+   "fx": [
+    {
+     "type": "sweat",
+     "on": "MIK",
+     "t": 0.1
+    }
+   ],
+   "props": [
+    {
+     "kind": "fin",
+     "at": [
+      79.3,
+      0,
+      -30.0
+     ],
+     "scale": 0.45
+    }
+   ]
+  },
+  {
+   "dur": 1.2,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "MIK": {
+     "place": [
+      75.3,
+      -22.0,
+      20
+     ],
+     "pose": "wind_up_r",
+     "face": "closed",
+     "act": [
+      {
+       "t": 0.3,
+       "pose": "punch_r",
+       "face": "shout"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "MIK",
+    "eye": [
+     69.3,
+     3.4,
+     -24.0
+    ],
+    "look": [
+     77.3,
+     2.6,
+     -26.0
+    ],
+    "fov": 44,
+    "shake": 0.5,
+    "shake_t": 0.35
+   },
+   "fx": [
+    {
+     "type": "crit",
+     "on": "MIK",
+     "t": 0.35
+    },
+    {
+     "type": "flash",
+     "on": "MIK",
+     "t": 0.35,
+     "color": [
+      255,
+      255,
+      255
+     ]
+    }
+   ],
+   "props": [
+    {
+     "kind": "fin",
+     "at": [
+      79.3,
+      0,
+      -30.0
+     ],
+     "scale": 0.45
+    }
+   ]
+  },
+  {
+   "dur": 1.8,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BOSS": {
+     "place": [
+      79.3,
+      -29.0,
+      200,
+      -2.5
+     ],
+     "pose": "dizzy_sway",
+     "face": "dizzy",
+     "act": [
+      {
+       "t": 0.0,
+       "cycle": "shake",
+       "cdur": 1.8,
+       "hz": 1.0
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BOSS",
+    "eye": [
+     76.3,
+     3.6,
+     -21.0
+    ],
+    "look": [
+     79.3,
+     2.8,
+     -29.0
+    ],
+    "fov": 42
+   },
+   "fx": [
+    {
+     "type": "dizzy",
+     "on": "BOSS",
+     "t": 0.2,
+     "dur": 1.5
+    },
+    {
+     "type": "splash",
+     "on": "BOSS",
+     "t": 0.0
+    }
+   ],
+   "props": [
+    {
+     "kind": "fin",
+     "at": [
+      79.3,
+      5.2,
+      -29.0
+     ],
+     "to": [
+      87.3,
+      9,
+      -35.0
+     ],
+     "tm": 0.0,
+     "dur": 0.7,
+     "spin": 500,
+     "scale": 0.32,
+     "t1": 0.75
+    }
+   ]
+  },
+  {
+   "dur": 1.0,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "MIK": {
+     "place": [
+      75.3,
+      -22.0,
+      20
+     ],
+     "pose": "punch_r",
+     "face": "surprise",
+     "act": [
+      {
+       "t": 0.2,
+       "cycle": "shake",
+       "cdur": 0.8,
+       "hz": 1.5
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "MIK",
+    "eye": [
+     72.3,
+     4.5,
+     -17.0
+    ],
+    "look": [
+     75.3,
+     4.3,
+     -22.0
+    ],
+    "fov": 38
+   },
+   "fx": [
+    {
+     "type": "emote",
+     "on": "MIK",
+     "t": 0.2,
+     "icon": "question",
+     "dur": 0.7
+    }
+   ]
+  },
+  {
+   "dur": 1.8,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      69.3,
+      -1.0,
+      0
+     ],
+     "pose": "run_happy",
+     "face": "surprise",
+     "act": [
+      {
+       "t": 0.0,
+       "walk": [
+        [
+         69.3,
+         -19.0
+        ]
+       ],
+       "dur": 1.5,
+       "run": true
+      }
+     ]
+    },
+    "SIS": {
+     "place": [
+      72.3,
+      1.0,
+      0
+     ],
+     "pose": "run_happy",
+     "face": "surprise",
+     "act": [
+      {
+       "t": 0.1,
+       "walk": [
+        [
+         72.3,
+         -17.0
+        ]
+       ],
+       "dur": 1.5,
+       "run": true
+      }
+     ]
+    },
+    "HOST": {
+     "place": [
+      78.3,
+      -1.0,
+      0
+     ],
+     "pose": "stand_neutral",
+     "face": "surprise",
+     "act": [
+      {
+       "t": 0.2,
+       "walk": [
+        [
+         78.3,
+         -17.0
+        ]
+       ],
+       "dur": 1.5
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "eye": [
+     73.3,
+     4.2,
+     -30.0
+    ],
+    "look": [
+     73.3,
+     3.0,
+     -14.0
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "dur": 1.4,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "SIS": {
+     "place": [
+      72.3,
+      -17.0,
+      -20
+     ],
+     "pose": "angry_shout_point",
+     "face": "anger",
+     "act": [
+      {
+       "t": 0.3,
+       "cycle": "shake",
+       "cdur": 1.0,
+       "hz": 1.5
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "SIS",
+    "eye": [
+     70.3,
+     4.6,
+     -22.5
+    ],
+    "look": [
+     72.3,
+     4.4,
+     -17.0
+    ],
+    "fov": 38
+   }
+  },
+  {
+   "dur": 1.6,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "MIKF": {
+     "place": [
+      45.0,
+      -62.0,
+      160,
+      -1.9
+     ],
+     "pose": "idle_relaxed",
+     "face": "closed",
+     "act": [
+      {
+       "t": 0.0,
+       "do": "snore",
+       "ddur": 1.6
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "MIKF",
+    "eye": [
+     35.0,
+     7.0,
+     -44.0
+    ],
+    "look": [
+     51.0,
+     0.5,
+     -65.0
+    ],
+    "fov": 48
+   },
+   "fx": [
+    {
+     "type": "flash",
+     "on": "MIKF",
+     "t": 0.0,
+     "color": [
+      255,
+      255,
+      255
+     ]
+    }
+   ],
+   "props": [
+    {
+     "kind": "fin",
+     "at": [
+      75.0,
+      0,
+      -67.0
+     ],
+     "to": [
+      57.0,
+      0,
+      -65.0
+     ],
+     "tm": 0.0,
+     "dur": 1.6,
+     "scale": 0.45
+    }
+   ],
+   "light": "blocky-golden"
+  },
+  {
+   "dur": 1.2,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      69.3,
+      -19.0,
+      -10
+     ],
+     "pose": "arms_crossed_annoyed",
+     "face": "anger",
+     "act": [
+      {
+       "t": 0.0,
+       "pose": "arms_crossed_annoyed"
+      },
+      {
+       "t": 0.5,
+       "pose": "angry_fists"
+      },
+      {
+       "t": 1.0,
+       "pose": "arms_crossed_annoyed"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "eye": [
+     70.8,
+     4.6,
+     -24.5
+    ],
+    "look": [
+     69.3,
+     4.4,
+     -19.0
+    ],
+    "fov": 38
+   },
+   "fx": [
+    {
+     "type": "angry",
+     "on": "JJ",
+     "t": 0.2
+    }
+   ]
+  },
+  {
+   "dur": 1.6,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "HOST": {
+     "place": [
+      78.3,
+      -17.0,
+      -30
+     ],
+     "pose": "reach_table",
+     "face": "anger",
+     "act": [
+      {
+       "t": 0.0,
+       "pose": "reach_table"
+      },
+      {
+       "t": 0.6,
+       "pose": "hold_item_forward"
+      },
+      {
+       "t": 1.2,
+       "pose": "reach_table"
+      }
+     ]
+    },
+    "BOSS": {
+     "place": [
+      78.3,
+      -25.0,
+      160,
+      -1.0
+     ],
+     "pose": "sad_slump",
+     "face": "sad",
+     "act": [
+      {
+       "t": 0.0,
+       "pose": "sad_slump"
+      },
+      {
+       "t": 0.6,
+       "pose": "shrug"
+      },
+      {
+       "t": 1.2,
+       "pose": "sad_slump"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "HOST",
+    "eye": [
+     85.3,
+     4.6,
+     -20.0
+    ],
+    "look": [
+     77.3,
+     3.6,
+     -21.0
+    ],
+    "fov": 44
+   },
+   "props": [
+    {
+     "kind": "fin",
+     "at": [
+      75.7,
+      3.0,
+      -19.8
+     ],
+     "scale": 0.25
+    }
+   ]
+  },
+  {
+   "dur": 1.2,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "HOST": {
+     "place": [
+      78.3,
+      -17.0,
+      -30
+     ],
+     "pose": "point_right",
+     "face": "anger",
+     "act": [
+      {
+       "t": 0.2,
+       "cycle": "shake",
+       "cdur": 1.0,
+       "hz": 1.5
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "HOST",
+    "eye": [
+     75.8,
+     4.8,
+     -23.0
+    ],
+    "look": [
+     78.3,
+     4.6,
+     -17.0
+    ],
+    "fov": 38
+   }
+  },
+  {
+   "dur": 2.2,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BOSS": {
+     "place": [
+      96.5,
+      -4.0,
+      0
+     ],
+     "pose": "run_scared",
+     "face": "cry",
+     "act": [
+      {
+       "t": 0.0,
+       "walk": [
+        [
+         96.5,
+         -28.0
+        ]
+       ],
+       "dur": 2.0,
+       "run": true
+      }
+     ]
+    },
+    "P1": {
+     "place": [
+      102.5,
+      -2.0,
+      0
+     ],
+     "pose": "run_scared",
+     "face": "cry",
+     "act": [
+      {
+       "t": 0.1,
+       "walk": [
+        [
+         102.5,
+         -26.0
+        ]
+       ],
+       "dur": 2.0,
+       "run": true
+      }
+     ]
+    },
+    "P2": {
+     "place": [
+      108.5,
+      -3.0,
+      0
+     ],
+     "pose": "run_scared",
+     "face": "cry",
+     "act": [
+      {
+       "t": 0.2,
+       "walk": [
+        [
+         108.5,
+         -27.0
+        ]
+       ],
+       "dur": 2.0,
+       "run": true
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BOSS",
+    "eye": [
+     80.5,
+     6.0,
+     -8.0
+    ],
+    "look": [
+     102.5,
+     2.0,
+     -20.0
+    ],
+    "fov": 52
+   },
+   "fx": [
+    {
+     "type": "splash",
+     "on": "BOSS",
+     "t": 1.6
+    },
+    {
+     "type": "splash",
+     "on": "P1",
+     "t": 1.7
+    },
+    {
+     "type": "splash",
+     "on": "P2",
+     "t": 1.8
+    },
+    {
+     "type": "tears",
+     "on": "BOSS",
+     "t": 0.0,
+     "dur": 1.5
+    }
+   ]
+  },
+  {
+   "dur": 1.4,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      69.3,
+      -19.0,
+      30
+     ],
+     "pose": "laugh_bend",
+     "face": "laugh",
+     "act": [
+      {
+       "t": 0.0,
+       "pose": "laugh_bend"
+      },
+      {
+       "t": 0.4,
+       "pose": "point_laugh"
+      },
+      {
+       "t": 0.8,
+       "pose": "laugh_bend"
+      },
+      {
+       "t": 1.2,
+       "pose": "point_laugh"
+      }
+     ]
+    },
+    "SIS": {
+     "place": [
+      72.3,
+      -17.0,
+      10
+     ],
+     "pose": "laugh_bend",
+     "face": "laugh",
+     "act": [
+      {
+       "t": 0.0,
+       "pose": "point_laugh"
+      },
+      {
+       "t": 0.45,
+       "pose": "laugh_bend"
+      },
+      {
+       "t": 0.9,
+       "pose": "point_laugh"
+      }
+     ]
+    },
+    "MIK": {
+     "place": [
+      75.3,
+      -22.0,
+      160
+     ],
+     "pose": "laugh_bend",
+     "face": "laugh",
+     "act": [
+      {
+       "t": 0.0,
+       "pose": "laugh_bend"
+      },
+      {
+       "t": 0.4,
+       "pose": "fist_pump"
+      },
+      {
+       "t": 0.8,
+       "pose": "laugh_bend"
+      },
+      {
+       "t": 1.2,
+       "pose": "fist_pump"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "eye": [
+     72.3,
+     4.6,
+     -8.0
+    ],
+    "look": [
+     72.3,
+     3.6,
+     -19.0
+    ],
+    "fov": 46
+   }
+  },
+  {
+   "dur": 2.0,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "HOST": {
+     "place": [
+      83.5,
+      1.5,
+      -90
+     ],
+     "pose": "stand_neutral",
+     "face": "surprise",
+     "act": [
+      {
+       "t": 0.0,
+       "walk": [
+        [
+         82.0,
+         6.5
+        ]
+       ],
+       "dur": 0.9
+      },
+      {
+       "t": 1.0,
+       "pose": "thinking_chin"
+      },
+      {
+       "t": 1.6,
+       "pose": "head_tilt_curious"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "HOST",
+    "eye": [
+     81.5,
+     4.4,
+     16.5
+    ],
+    "look": [
+     79.0,
+     3.0,
+     7.5
+    ],
+    "fov": 44
+   },
+   "props": [
+    {
+     "kind": "pile",
+     "at": [
+      77.5,
+      0,
+      7.5
+     ],
+     "scale": 0.4
+    }
+   ]
+  },
+  {
+   "dur": 1.2,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "MIK": {
+     "place": [
+      74.5,
+      8.5,
+      70
+     ],
+     "pose": "stand_worried",
+     "face": "worry",
+     "act": [
+      {
+       "t": 0.0,
+       "pose": "stand_worried"
+      },
+      {
+       "t": 0.5,
+       "pose": "hand_on_chest"
+      },
+      {
+       "t": 1.0,
+       "pose": "stand_worried"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "MIK",
+    "eye": [
+     76.5,
+     4.6,
+     13.5
+    ],
+    "look": [
+     74.5,
+     4.4,
+     8.5
+    ],
+    "fov": 38
+   },
+   "fx": [
+    {
+     "type": "sweat",
+     "on": "MIK",
+     "t": 0.2
+    }
+   ]
+  },
+  {
+   "dur": 1.8,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "HOST": {
+     "place": [
+      77.7,
+      8.5,
+      -90
+     ],
+     "pose": "head_tilt_curious",
+     "face": "joy",
+     "act": [
+      {
+       "t": 0.3,
+       "cycle": "shake",
+       "cdur": 0.5,
+       "hz": 2.0
+      },
+      {
+       "t": 0.9,
+       "pose": "hold_out_r"
+      }
+     ]
+    },
+    "MIK": {
+     "place": [
+      74.5,
+      8.5,
+      90
+     ],
+     "pose": "stand_worried",
+     "face": "worry",
+     "act": [
+      {
+       "t": 0.0,
+       "pose": "stand_worried"
+      },
+      {
+       "t": 0.6,
+       "pose": "hand_on_chest"
+      },
+      {
+       "t": 1.2,
+       "pose": "stand_worried"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "MIK",
+    "eye": [
+     76.1,
+     4.4,
+     15.5
+    ],
+    "look": [
+     76.1,
+     4.0,
+     8.5
+    ],
+    "fov": 42
+   },
+   "props": [
+    {
+     "kind": "pile",
+     "at": [
+      77.5,
+      0,
+      7.5
+     ],
+     "scale": 0.4
+    }
+   ]
+  },
+  {
+   "dur": 1.1,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "MIK": {
+     "place": [
+      74.5,
+      8.5,
+      110
+     ],
+     "pose": "hand_on_chest",
+     "face": "surprise",
+     "act": [
+      {
+       "t": 0.1,
+       "cycle": "shake",
+       "cdur": 0.9,
+       "hz": 1.5
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "MIK",
+    "eye": [
+     76.5,
+     4.6,
+     13.0
+    ],
+    "look": [
+     74.5,
+     4.4,
+     8.5
+    ],
+    "fov": 38
+   },
+   "fx": [
+    {
+     "type": "emote",
+     "on": "MIK",
+     "t": 0.1,
+     "icon": "question",
+     "dur": 0.8
+    }
+   ]
+  },
+  {
+   "dur": 1.4,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "HOST": {
+     "place": [
+      77.7,
+      8.5,
+      160
+     ],
+     "pose": "point_forward",
+     "face": "joy",
+     "act": [
+      {
+       "t": 0.0,
+       "pose": "point_forward"
+      },
+      {
+       "t": 0.6,
+       "pose": "open_palms_explain"
+      },
+      {
+       "t": 1.2,
+       "pose": "point_forward"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "HOST",
+    "eye": [
+     80.0,
+     4.6,
+     3.0
+    ],
+    "look": [
+     77.7,
+     4.4,
+     8.5
+    ],
+    "fov": 40
+   }
+  }
+ ],
+ "lines": [
+  {
+   "t": 2.1,
+   "who": "MIK",
+   "text": "Eep!",
+   "dur": 0.6,
+   "sub": false,
+   "voice": "E:/ai-voice/work/ep2/part7_01.wav"
+  },
+  {
+   "t": 3.3,
+   "who": "MIK",
+   "text": "Take THAT!",
+   "dur": 0.8,
+   "sub": false,
+   "voice": "E:/ai-voice/work/ep2/part7_02.wav"
+  },
+  {
+   "t": 6.1,
+   "who": "MIK",
+   "text": "Huh?",
+   "dur": 0.5,
+   "sub": false,
+   "voice": "E:/ai-voice/work/ep2/part7_03.wav"
+  },
+  {
+   "t": 8.9,
+   "who": "SIS",
+   "text": "It was YOU this morning!",
+   "dur": 1.2,
+   "sub": false,
+   "voice": "E:/ai-voice/work/ep2/part7_04.wav"
+  },
+  {
+   "t": 11.9,
+   "who": "JJ",
+   "text": "You scared Mikey!",
+   "dur": 1.0,
+   "sub": false,
+   "voice": "E:/ai-voice/work/ep2/part7_05.wav"
+  },
+  {
+   "t": 13.2,
+   "who": "HOST",
+   "text": "Cheaters! You are out!",
+   "dur": 1.3,
+   "sub": false,
+   "voice": "E:/ai-voice/work/ep2/part7_06.wav"
+  },
+  {
+   "t": 16.0,
+   "who": "BOSS",
+   "text": "Waaah! Run!",
+   "dur": 1.0,
+   "sub": false,
+   "voice": "E:/ai-voice/work/ep2/part7_07.wav"
+  },
+  {
+   "t": 18.1,
+   "who": "MIK",
+   "text": "Hahaha!",
+   "dur": 0.8,
+   "sub": false,
+   "voice": "E:/ai-voice/work/ep2/part7_08.wav"
+  },
+  {
+   "t": 22.9,
+   "who": "HOST",
+   "text": "Young man... you built it yourself. Honestly.",
+   "dur": 1.6,
+   "sub": false,
+   "voice": "E:/ai-voice/work/ep2/part7_09.wav"
+  },
+  {
+   "t": 24.5,
+   "who": "MIK",
+   "text": "Me?!",
+   "dur": 0.6,
+   "sub": false,
+   "voice": "E:/ai-voice/work/ep2/part7_10.wav"
+  },
+  {
+   "t": 25.6,
+   "who": "HOST",
+   "text": "To the stage!",
+   "dur": 0.9,
+   "sub": false,
+   "voice": "E:/ai-voice/work/ep2/part7_11.wav"
+  }
+ ],
+ "audio": {
+  "cues": [
+   {
+    "t": 0.4,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/note/bass.ogg",
+    "gain": -4
+   },
+   {
+    "t": 1.2,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/note/bass.ogg",
+    "gain": -3
+   },
+   {
+    "t": 3.35,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/bell/bell_use01.ogg",
+    "gain": 0
+   },
+   {
+    "t": 4.2,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/liquid/splash.ogg",
+    "gain": -4
+   },
+   {
+    "t": 4.6,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/mob/pillager/hurt2.ogg",
+    "gain": -6
+   },
+   {
+    "t": 7.0,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand1.ogg",
+    "gain": -12
+   },
+   {
+    "t": 7.3,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand4.ogg",
+    "gain": -12
+   },
+   {
+    "t": 7.6,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand7.ogg",
+    "gain": -12
+   },
+   {
+    "t": 7.9,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand10.ogg",
+    "gain": -12
+   },
+   {
+    "t": 8.2,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand1.ogg",
+    "gain": -12
+   },
+   {
+    "t": 8.5,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand4.ogg",
+    "gain": -12
+   },
+   {
+    "t": 10.2,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/entity/player/attack/sweep3.ogg",
+    "gain": -4
+   },
+   {
+    "t": 14.8,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/note/bassattack.ogg",
+    "gain": -6
+   },
+   {
+    "t": 17.4,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/liquid/splash2.ogg",
+    "gain": -4
+   },
+   {
+    "t": 17.5,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/liquid/splash2.ogg",
+    "gain": -4
+   },
+   {
+    "t": 17.6,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/liquid/splash2.ogg",
+    "gain": -4
+   },
+   {
+    "t": 20.4,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/note/pling.ogg",
+    "gain": -8
+   },
+   {
+    "t": 25.8,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/note/trumpet.ogg",
+    "gain": -6
+   }
+  ],
+  "sources": {
+   "game": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds",
+   "voice": "E:/ai-voice/work/ep2"
+  },
+  "music": {
+   "file": "E:/ai-voice/work/ep2/music/part7.wav",
+   "gain": -9.0,
+   "fadeIn": 0.3,
+   "fadeOut": 1.0
+  }
+ },
+ "accept": [
+  {
+   "gap": "wall BOSS@4",
+   "why": "главарь стоит в воде по пояс"
+  },
+  {
+   "gap": "ground BOSS@4",
+   "why": "главарь стоит в воде по пояс"
+  },
+  {
+   "gap": "wall BOSS@10",
+   "why": "главарь стоит в воде по пояс"
+  },
+  {
+   "gap": "ground BOSS@10",
+   "why": "главарь стоит в воде по пояс"
+  },
+  {
+   "gap": "wall MIKF@8",
+   "why": "Майки в воде по пояс на кольце"
+  },
+  {
+   "gap": "ground MIKF@8",
+   "why": "Майки в воде по пояс на кольце"
+  },
+  {
+   "gap": "ground BOSS@11",
+   "why": "главарь выходит из воды на мелководье"
+  },
+  {
+   "gap": "slide BOSS@12",
+   "why": "разбойники убегают в море и плюхаются в воду"
+  },
+  {
+   "gap": "wall BOSS@12",
+   "why": "разбойники убегают в море и плюхаются в воду"
+  },
+  {
+   "gap": "ground BOSS@12",
+   "why": "разбойники убегают в море и плюхаются в воду"
+  },
+  {
+   "gap": "slide P1@12",
+   "why": "разбойники убегают в море и плюхаются в воду"
+  },
+  {
+   "gap": "wall P1@12",
+   "why": "разбойники убегают в море и плюхаются в воду"
+  },
+  {
+   "gap": "ground P1@12",
+   "why": "разбойники убегают в море и плюхаются в воду"
+  },
+  {
+   "gap": "slide P2@12",
+   "why": "разбойники убегают в море и плюхаются в воду"
+  },
+  {
+   "gap": "wall P2@12",
+   "why": "разбойники убегают в море и плюхаются в воду"
+  },
+  {
+   "gap": "ground P2@12",
+   "why": "разбойники убегают в море и плюхаются в воду"
+  }
+ ]
+}

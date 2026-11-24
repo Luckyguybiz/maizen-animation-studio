@@ -1,0 +1,406 @@
+{
+  "_about": "Maizen Animation Studio: local AI models. Weights: D:\\maizen-models (download: studio/tools/download-models.ps1, logs: D:\\maizen-models\\logs). Hardware: RTX 3060 Ti 8 GB VRAM shared by all sessions and the desktop + 80 GB RAM. 'serve' = settings for studio/bin/ai.mjs (llama-server): ctx, threads, fitMargin (MiB of VRAM left for others, llama.cpp --fit splits layers between GPU and RAM itself), needVram (GB that must be free before loading; the GPU queue waits for it), args (extra llama-server flags).",
+  "root": "D:\\maizen-models",
+  "models": [
+    {
+      "id": "qwen3-vl-8b",
+      "role": "frame critic: looks at rendered frames/clips, finds bad poses, clipping, jerky motion",
+      "repo": "Qwen/Qwen3-VL-8B-Instruct-GGUF",
+      "path": "llm\\qwen3-vl-8b",
+      "files": [
+        "Qwen3VL-8B-Instruct-Q4_K_M.gguf",
+        "mmproj-Qwen3VL-8B-Instruct-Q8_0.gguf",
+        "(Q8_0 + mmproj F16 also on disk: higher quality, half on CPU, ~2 tok/s)"
+      ],
+      "sizeGB": 9.9,
+      "runtime": "llama.cpp, Q4_K_M almost fully on GPU",
+      "license": "apache-2.0",
+      "serve": {
+        "model": "Qwen3VL-8B-Instruct-Q4_K_M.gguf",
+        "mmproj": "mmproj-Qwen3VL-8B-Instruct-Q8_0.gguf",
+        "vision": true,
+        "order": 1,
+        "textOrder": 5,
+        "ctx": 12288,
+        "temp": 0.2,
+        "maxTokens": 1500,
+        "loadMinutes": 5,
+        "threads": 8,
+        "args": [
+          "-fa",
+          "on",
+          "-ctk",
+          "q8_0",
+          "-ctv",
+          "q8_0"
+        ],
+        "fitMargin": 768,
+        "alt": {
+          "model": "Qwen3VL-8B-Instruct-Q8_0.gguf",
+          "mmproj": "mmproj-Qwen3VL-8B-Instruct-F16.gguf"
+        },
+        "needVram": 4.5
+      }
+    },
+    {
+      "id": "gpt-oss-120b",
+      "role": "main brain: scripts, staging, keyframe/code generation for scenes",
+      "repo": "ggml-org/gpt-oss-120b-GGUF",
+      "path": "llm\\gpt-oss-120b",
+      "files": [
+        "gpt-oss-120b-MXFP4.gguf"
+      ],
+      "sizeGB": 63.4,
+      "runtime": "llama.cpp, -ngl 99 --n-cpu-moe 30+ (experts in RAM)",
+      "license": "apache-2.0",
+      "serve": {
+        "model": "gpt-oss-120b-MXFP4.gguf",
+        "vision": false,
+        "textOrder": 2,
+        "ctx": 16384,
+        "temp": 0.7,
+        "maxTokens": 4096,
+        "loadMinutes": 25,
+        "threads": 8,
+        "args": [
+          "-fa",
+          "on",
+          "-ctk",
+          "q8_0",
+          "-ctv",
+          "q8_0"
+        ],
+        "needVram": 4.5,
+        "fitMargin": 1024
+      }
+    },
+    {
+      "id": "qwen3.5-122b",
+      "role": "alternative big brain, understands images",
+      "repo": "unsloth/Qwen3.5-122B-A10B-GGUF",
+      "path": "llm\\qwen3.5-122b-a10b",
+      "files": [
+        "UD-Q3_K_XL/*",
+        "mmproj-F16.gguf"
+      ],
+      "sizeGB": 58,
+      "runtime": "llama.cpp with --n-cpu-moe; Q3 chosen because Q4 (~77 GB) does not fit in 80 GB RAM",
+      "license": "apache-2.0",
+      "serve": {
+        "model": "UD-Q3_K_XL/Qwen3.5-122B-A10B-UD-Q3_K_XL-00001-of-00003.gguf",
+        "mmproj": "mmproj-F16.gguf",
+        "vision": true,
+        "order": 3,
+        "textOrder": 3,
+        "ctx": 16384,
+        "temp": 0.6,
+        "maxTokens": 4096,
+        "loadMinutes": 25,
+        "sampling": {
+          "top_p": 0.95,
+          "top_k": 20
+        },
+        "threads": 8,
+        "args": [
+          "-fa",
+          "on",
+          "-ctk",
+          "q8_0",
+          "-ctv",
+          "q8_0"
+        ],
+        "needVram": 4.5,
+        "fitMargin": 1024
+      }
+    },
+    {
+      "id": "mistral-small-4",
+      "role": "second-opinion big model (119B MoE, 6.5B active)",
+      "repo": "unsloth/Mistral-Small-4-119B-2603-GGUF",
+      "path": "llm\\mistral-small-4",
+      "files": [
+        "UD-Q3_K_XL/*",
+        "mmproj-F16.gguf"
+      ],
+      "sizeGB": 56,
+      "runtime": "llama.cpp with --n-cpu-moe",
+      "license": "apache-2.0",
+      "serve": {
+        "model": "UD-Q3_K_XL/Mistral-Small-4-119B-2603-UD-Q3_K_XL-00001-of-00003.gguf",
+        "mmproj": "mmproj-F16.gguf",
+        "vision": true,
+        "order": 4,
+        "textOrder": 4,
+        "ctx": 16384,
+        "temp": 0.3,
+        "maxTokens": 4096,
+        "loadMinutes": 25,
+        "threads": 8,
+        "args": [
+          "-fa",
+          "on",
+          "-ctk",
+          "q8_0",
+          "-ctv",
+          "q8_0"
+        ],
+        "needVram": 4.5,
+        "fitMargin": 1024
+      }
+    },
+    {
+      "id": "qwen3.6-35b",
+      "role": "fast everyday assistant (~20 tok/s), vision",
+      "repo": "unsloth/Qwen3.6-35B-A3B-GGUF",
+      "path": "llm\\qwen3.6-35b-a3b",
+      "files": [
+        "Qwen3.6-35B-A3B-UD-Q4_K_M.gguf",
+        "mmproj-F16.gguf"
+      ],
+      "sizeGB": 23,
+      "runtime": "llama.cpp with --n-cpu-moe",
+      "license": "apache-2.0",
+      "serve": {
+        "model": "Qwen3.6-35B-A3B-UD-Q4_K_M.gguf",
+        "mmproj": "mmproj-F16.gguf",
+        "vision": true,
+        "order": 2,
+        "textOrder": 1,
+        "ctx": 32768,
+        "temp": 0.6,
+        "maxTokens": 4096,
+        "loadMinutes": 10,
+        "sampling": {
+          "top_p": 0.95,
+          "top_k": 20
+        },
+        "threads": 8,
+        "args": [
+          "-fa",
+          "on",
+          "-ctk",
+          "q8_0",
+          "-ctv",
+          "q8_0"
+        ],
+        "needVram": 4.5,
+        "fitMargin": 1024
+      }
+    },
+    {
+      "id": "molmo2-8b",
+      "role": "video pointing/tracking (where limbs/objects go across frames)",
+      "repo": "allenai/Molmo2-8B",
+      "path": "vision\\molmo2-8b",
+      "files": [
+        "*"
+      ],
+      "sizeGB": 34.7,
+      "runtime": "transformers (Python), 4-bit or CPU offload",
+      "license": "apache-2.0"
+    },
+    {
+      "id": "kimodo",
+      "role": "text -> 3D human motion, retarget onto the Minecraft rig",
+      "repo": "nvidia/Kimodo-SOMA-RP-v1.2",
+      "path": "motion\\kimodo-soma-rp",
+      "files": [
+        "*"
+      ],
+      "sizeGB": 1.1,
+      "runtime": "code: runtimes/kimodo, TEXT_ENCODER_DEVICE=cpu (<3 GB VRAM). BLOCKED until the owner gets access: its text encoder is LLM2Vec on top of meta-llama/Meta-Llama-3-8B-Instruct, a gated repo (accept the Llama 3 license on huggingface.co, then `hf auth login`), 16 GB",
+      "license": "NVIDIA Open Model License",
+      "usable": "needs gated Llama 3 access"
+    },
+    {
+      "id": "hy-motion",
+      "role": "text -> 3D human motion (Tencent, 1B+). NOT usable on this PC as is: needs 24 GB VRAM even for Lite (Qwen3-8B text encoder on the GPU). Kept as a reserve for a bigger card; use Kimodo",
+      "repo": "tencent/HY-Motion-1.0",
+      "path": "motion\\hy-motion-1.0",
+      "files": [
+        "*"
+      ],
+      "sizeGB": 6.0,
+      "runtime": "code: runtimes/HY-Motion-1.0, env installed (diffusers raised to 0.32.2: upstream requirements conflict). Text encoders Qwen3-8B (16 GB) and CLIP are not downloaded on purpose",
+      "license": "tencent (check before commercial use)",
+      "usable": false
+    },
+    {
+      "id": "gepo-mcskin",
+      "role": "text -> 64x64 Minecraft skin",
+      "repo": "Lopleec/Gepo-MCSkin-Pixel-EDM",
+      "path": "skins\\gepo-mcskin",
+      "files": [
+        "*"
+      ],
+      "sizeGB": 0.9,
+      "runtime": "diffusers (Python)",
+      "license": "mit"
+    },
+    {
+      "id": "wan2.2-5b",
+      "role": "text/image -> video, for references and backgrounds (~10 min per 5 s clip on 8 GB)",
+      "repo": "QuantStack/Wan2.2-TI2V-5B-GGUF",
+      "path": "video\\wan2.2-ti2v-5b",
+      "files": [
+        "Wan2.2-TI2V-5B-Q8_0.gguf",
+        "VAE/*"
+      ],
+      "sizeGB": 6.8,
+      "runtime": "ComfyUI + ComfyUI-GGUF; text encoder: video\\text_encoders\\umt5-xxl-encoder-Q5_K_M.gguf",
+      "license": "apache-2.0"
+    },
+    {
+      "id": "whisper-v3-turbo",
+      "role": "speech -> text with word timestamps: subtitles, lip-sync timing",
+      "repo": "openai/whisper-large-v3-turbo",
+      "path": "audio\\whisper-large-v3-turbo",
+      "files": [
+        "*"
+      ],
+      "sizeGB": 1.6,
+      "runtime": "transformers or faster-whisper",
+      "license": "mit"
+    },
+    {
+      "id": "espeech-ru",
+      "role": "Russian-only TTS (F5-TTS based), voice cloning",
+      "repo": "ESpeech/ESpeech-TTS-1_RL-V2",
+      "path": "voice\\espeech-tts-ru",
+      "files": [
+        "*"
+      ],
+      "sizeGB": 2.7,
+      "runtime": "f5-tts (Python)",
+      "license": "apache-2.0"
+    },
+    {
+      "id": "qwen3-tts",
+      "role": "main character voices: Russian, 3-second voice clone (Base) and preset voices with style instructions (CustomVoice)",
+      "repo": "Qwen/Qwen3-TTS-12Hz-1.7B-Base + Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice + Qwen/Qwen3-TTS-Tokenizer-12Hz",
+      "path": "voice\\qwen3-tts-1.7b-base",
+      "files": [
+        "*"
+      ],
+      "sizeGB": 9.5,
+      "runtime": "qwen-tts (Python), GPU",
+      "license": "apache-2.0",
+      "paths": [
+        "voice\\qwen3-tts-1.7b-base",
+        "voice\\qwen3-tts-1.7b-customvoice",
+        "voice\\qwen3-tts-tokenizer"
+      ]
+    },
+    {
+      "id": "voxcpm2",
+      "role": "expressive voice cloning, 30 languages incl. Russian",
+      "repo": "openbmb/VoxCPM2",
+      "path": "voice\\voxcpm2",
+      "files": [
+        "*"
+      ],
+      "sizeGB": 5.0,
+      "runtime": "voxcpm (Python)",
+      "license": "apache-2.0"
+    },
+    {
+      "id": "fish-s2-pro",
+      "role": "TTS with inline emotion tags [whisper] [angry] [laughing], 80+ languages",
+      "repo": "fishaudio/s2-pro",
+      "path": "voice\\fish-s2-pro",
+      "files": [
+        "*"
+      ],
+      "sizeGB": 11.0,
+      "runtime": "fish-speech (Python)",
+      "license": "Fish Audio Research License: NOT for commercial use without a Fish Audio license"
+    },
+    {
+      "id": "ace-step-1.5",
+      "role": "music generation (with lyrics), background tracks",
+      "repo": "ACE-Step/Ace-Step1.5",
+      "path": "music\\ace-step-1.5",
+      "files": [
+        "*"
+      ],
+      "sizeGB": 10.1,
+      "runtime": "ACE-Step code or ComfyUI",
+      "license": "mit"
+    },
+    {
+      "id": "moss-sfx-v2",
+      "role": "text -> sound effects: steps, hits, block breaking, wind",
+      "repo": "OpenMOSS-Team/MOSS-SoundEffect-v2.0",
+      "path": "sfx\\moss-soundeffect-v2",
+      "files": [
+        "*"
+      ],
+      "sizeGB": 11.2,
+      "runtime": "MOSS code (Python, diffusers)",
+      "license": "apache-2.0"
+    },
+    {
+      "id": "real-esrgan",
+      "role": "upscale frames/thumbnails",
+      "repo": "Comfy-Org/Real-ESRGAN",
+      "path": "upscale\\real-esrgan",
+      "files": [
+        "*"
+      ],
+      "sizeGB": 0.1,
+      "runtime": "ComfyUI or realesrgan",
+      "license": "bsd-3-clause"
+    }
+  ],
+  "todo": [
+    "Kimodo: owner must accept the Llama 3 license (huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct) and run `hf auth login`; then download the base model to D:/maizen-models/motion/text-encoders and set TEXT_ENCODERS_DIR",
+    "HY-Motion: needs 24 GB VRAM, parked",
+    "GVHMR (video -> 3D motion) and RIFE (frame interpolation): weights only from community re-uploads on HF (pickle files), take official weights when installing their code",
+    "After install-runtimes.sh finishes: `node studio/bin/ai.mjs doctor`, retry failed envs, pin diffusers==0.32.2 for HY-Motion in the script",
+    "Not yet checked for 8 GB VRAM: Fish S2 Pro, MOSS-SoundEffect v2, Molmo2-8B, VoxCPM2 (card says ~8 GB)"
+  ],
+  "_bench": "2026-11-24, llama-bench, Qwen3-VL-8B Q8 on CPU only, machine busy with renders and downloads: 6 threads 2.3 tok/s, 8 threads 2.9, 12 threads 2.2, 14 threads 1.1. So threads=8. Re-measure on a quiet machine when the big models arrive: llama-bench.exe -m MODEL -ngl 0 -t 6,8,10 -n 48 -p 128",
+  "runtimes": [
+    {
+      "id": "llama.cpp",
+      "for": "LLM и критик кадров (ai.mjs)",
+      "file": "runtimes\\llama.cpp\\llama-server.exe"
+    },
+    {
+      "id": "comfyui",
+      "for": "Wan 2.2 видео, апскейл",
+      "python": "runtimes\\ComfyUI\\.venv\\Scripts\\python.exe",
+      "imports": "torch,torchvision,gguf,spandrel"
+    },
+    {
+      "id": "kimodo",
+      "for": "движения из текста (NVIDIA)",
+      "python": "runtimes\\kimodo\\.venv\\Scripts\\python.exe",
+      "imports": "torch,kimodo"
+    },
+    {
+      "id": "hy-motion",
+      "for": "движения из текста (Tencent): нужна карта от 24 ГБ, на этом ПК в запасе",
+      "python": "runtimes\\HY-Motion-1.0\\.venv\\Scripts\\python.exe",
+      "imports": "torch,transformers,diffusers,torchdiffeq,omegaconf"
+    },
+    {
+      "id": "ace-step",
+      "for": "музыка",
+      "python": "runtimes\\ACE-Step-1.5\\.venv\\Scripts\\python.exe",
+      "imports": "torch,acestep"
+    },
+    {
+      "id": "tools",
+      "for": "Whisper, скины Gepo, апскейл",
+      "python": "runtimes\tools-env\\.venv\\Scripts\\python.exe",
+      "imports": "torch,faster_whisper,diffusers,transformers,spandrel"
+    },
+    {
+      "id": "voice",
+      "for": "VoxCPM2, ESpeech (F5-TTS)",
+      "python": "runtimes\u000boice-env\\.venv\\Scripts\\python.exe",
+      "imports": "torch,voxcpm,f5_tts"
+    }
+  ]
+}
