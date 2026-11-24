@@ -61,7 +61,14 @@ def main():
             if only and k != only:
                 continue
             out = os.path.join(WORK, 'pieces', f'piece-{k:02d}.mp4')
-            code, said, sec = job(f'рендер фильма эпизода 1: кусок {k} из {len(pieces)} (планы {s0}-{s1})', [plan, out, '--lib', LIB, *flag, '--shots', f'{s0}-{s1}'])
+            for attempt in range(3):
+                code, said, sec = job(f'рендер фильма эпизода 1: кусок {k} из {len(pieces)} (планы {s0}-{s1})', [plan, out, '--lib', LIB, *flag, '--shots', f'{s0}-{s1}'])
+                # a file of the cache held for a moment by another program (an antivirus scan): the piece again, its
+                # drawn shots stay in the cache
+                if code == 0 or not any(x in said for x in ('EPERM', 'EBUSY', 'EACCES')):
+                    break
+                log(f'кусок {k}: файл кэша занят другой программой, ещё раз ({attempt + 2})')
+                time.sleep(20)
             open(out.replace('.mp4', '.log'), 'w', encoding='utf-8').write(said)
             ok = code == 0 and os.path.exists(out)
             log(f'кусок {k}/{len(pieces)} планы {s0}-{s1}, {n} кадров: {"готово" if ok else f"ОШИБКА {code}"} за {sec / 60:.1f} мин ({n / max(sec, 1):.1f} к/с)')
@@ -71,7 +78,12 @@ def main():
     if only:
         return
     out = os.path.join(WORK, 'film-4k.mp4')
-    code, said, sec = job('рендер фильма эпизода 1: весь фильм (сборка из кэша, звук)', [plan, out, '--lib', LIB, *flag], need=2)
+    for attempt in range(3):
+        code, said, sec = job('рендер фильма эпизода 1: весь фильм (сборка из кэша, звук)', [plan, out, '--lib', LIB, *flag], need=2)
+        if code == 0 or not any(x in said for x in ('EPERM', 'EBUSY', 'EACCES')):
+            break
+        log(f'весь фильм: файл кэша занят другой программой, ещё раз ({attempt + 2})')
+        time.sleep(20)
     open(os.path.join(WORK, 'film-4k.log'), 'w', encoding='utf-8').write(said)
     ok = code == 0 and os.path.exists(out)
     log(f'весь фильм: {"готово" if ok else f"ОШИБКА {code}"} за {sec / 60:.1f} мин')

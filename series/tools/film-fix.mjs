@@ -17,7 +17,7 @@ const ROOT = path.resolve(SERIES, '..');
 const EP = path.join(SERIES, 'episode1');
 const args = process.argv.slice(2);
 const ROUNDS = Number(args[args.indexOf('--rounds') + 1] || 6) || 6;
-const LENS = new Set(['lens', 'sight', 'blocked', 'hand', 'headroom', 'fore', 'empty black']);
+const LENS = new Set(['lens', 'sight', 'blocked', 'hand', 'headroom', 'fore', 'veil', 'empty black']);
 const TRIES = [{ az: 60 }, { az: -60 }, { az: 120 }, { az: -120 }, { az: 30 }, { az: -30 }, { az: 160 }, { az: 90 }, { az: -90 }, { az: -160 }, { lens: 'medium', az: 40 }, { lens: 'full', az: -40 }, { lens: 'full', az: 100 }, { lens: 'medium', az: -100 }, { lens: 'close', az: 0 }, { lens: 'high', az: 30 }];
 const GROUND = /^(sit|fall|lie|lying|sleep|kneel)/;
 
