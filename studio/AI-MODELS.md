@@ -68,9 +68,11 @@ node studio/bin/ai.mjs up qwen3.6-35b --minutes 10   # пачка запросо
 node studio/bin/ai.mjs down                 # выгрузить сразу
 ```
 
-Ключи: `--model ID`, `--image A,B`, `--file FILE`, `--system TEXT`, `--max N`, `--temp X`, `--json`, `--frames N` (сколько кадров брать), `--plan FILE`, `--no-plan`, `--prompt TEXT` (для look: на что смотреть), `--scene ID`, `--session ИМЯ`, `--keep` (не выгружать после ответа), `--max-wait МИН` (сколько ждать видеокарту, по умолчанию 45), `--no-queue`, `--quiet`.
+Ключи: `--model ID`, `--image A,B`, `--file FILE`, `--system TEXT`, `--max N`, `--temp X`, `--json`, `--frames N` (сколько кадров брать), `--plan FILE`, `--no-plan`, `--prompt TEXT` (для look: на что смотреть), `--scene ID`, `--session ИМЯ`, `--keep` (не выгружать после ответа), `--max-wait МИН` (сколько ждать видеокарту, по умолчанию 45), `--think` (дать модели порассуждать перед ответом), `--verbose`, `--no-queue`, `--quiet`.
 
 - Ответ модели идёт в stdout, служебные строки (очередь, загрузка, скорость) в stderr.
+- По умолчанию модели отвечают сразу, без рассуждения вслух: так короткий вопрос занимает секунды. `--think` включает рассуждение (вычитка сценария, поиск дыр в плане): дольше, лимит токенов поднимается сам; `--verbose` покажет само рассуждение.
+- Замеры на этом ПК (2026-11-24): `qwen3-vl-8b` грузится 5-30 с, 27-31 токен/с; `qwen3.6-35b` грузится 25-85 с, 20-24 токена/с (шесть реплик за 6 секунд). Большие модели на 120B ещё не замерены.
 - Код выхода 4: видеокарта была занята дольше `--max-wait`. Тогда работай без модели и скажи об этом в итоге, ответ не выдумывай.
 - Без `--model`: для картинок берётся самая быстрая скачанная модель с глазами, для текста: самая быстрая скачанная.
 - Несколько вопросов подряд: `up`, потом `ask`/`look` (идут мимо очереди, модель уже держит карту), в конце `down`. Не оставляй `up` на время рендера или озвучки.
@@ -115,7 +117,13 @@ node "E:/Манйкрафт Анимации Майзен/studio/bin/gpu.mjs" ru
 ## Голос
 
 - Основной путь уже работает: `series/tools/make-voices.py` на Qwen3-TTS в `E:\ai-voice\.venv`; веса сессия озвучки держит в `E:\ai-voice\cache\hf`.
-- ESpeech-TTS (только русский, на F5-TTS): веса `D:/maizen-models/voice/espeech-tts-ru`, окружение `D:/maizen-models/runtimes/voice-env/.venv`.
+- ESpeech-TTS (только русский, на F5-TTS), инструмент `studio/tools/espeech.py`, окружение `voice-env`:
+
+  ```
+  node studio/bin/gpu.mjs run --session "ИМЯ СЕССИИ" --label "ESpeech: реплика" --stage voice --need-vram 3 -- D:/maizen-models/runtimes/voice-env/.venv/Scripts/python.exe studio/tools/espeech.py --ref образец.wav --ref-text "точный текст образца" --text "Привет, Майки! Смотри, что я нашёл!" --out D:/maizen-models/out/audio/line.wav
+  ```
+
+  Проверено 2026-11-24: фраза на 6,6 с сгенерирована за 6 секунд (первый запуск дольше: докачивает вокодер и словарь ударений), Whisper распознал русский текст без ошибок. Оговорка: с английским образцом в начало записи попал хвост текста образца. Бери русский образец на 3-8 секунд с точным текстом, результат проверяй через `words.py`.
 - VoxCPM2 (выразительнее): окружение `D:/maizen-models/runtimes/voxcpm-env/.venv` (voxcpm 2.0.3), веса `D:/maizen-models/voice/voxcpm2` (в очереди загрузки). По карточке модели нужно около 8 ГБ видеопамяти: на этой карте не проверено.
 - Fish Audio S2 Pro (эмоции тегами): `D:/maizen-models/voice/fish-s2-pro` (в очереди загрузки). Лицензия исследовательская: **в ролики для монетизации не ставить** без лицензии Fish Audio.
 - Голоса реальных людей не клонировать.
@@ -137,12 +145,18 @@ node studio/bin/gpu.mjs run --session "ИМЯ СЕССИИ" --label "слова:
 
 ## Видео (Wan 2.2 в ComfyUI)
 
+Ролик из текста, при желании от первой картинки. Инструмент сам поднимает ComfyUI, ставит задачу, собирает mp4 и гасит сервер:
+
 ```
-cd /d D:/maizen-models/runtimes/ComfyUI
-node "E:/Манйкрафт Анимации Майзен/studio/bin/gpu.mjs" run --session "ИМЯ СЕССИИ" --label "ComfyUI" --stage ai -- .venv/Scripts/python.exe main.py --listen 127.0.0.1 --port 8188 --disable-auto-launch
+node studio/bin/gpu.mjs run --session "ИМЯ СЕССИИ" --label "Wan: улица деревни" --stage ai --need-vram 5 -- node studio/tools/wan-video.mjs --prompt "A sunny blocky village street, Minecraft style voxel world, bright colors, slow camera push" --out D:/maizen-models/out/video/street.mp4 --width 832 --height 480 --frames 49 --steps 20 --seed 7
+# от первой картинки: добавь --image path/to/first.png
 ```
 
-ComfyUI стоит на PyTorch 2.14 под CUDA 13 (на старой сборке не запускается), тестовый запуск проходит. Папки моделей подключены через `extra_model_paths.yaml`: `D:/maizen-models/video/wan2.2-ti2v-5b` (модель Q8 и VAE), `video/text_encoders` (umt5-xxl Q5), `upscale/real-esrgan`. Генерация ролика на этой карте ещё не проверена; по чужим замерам около 10 минут на 5 секунд. Годится для фона и референса движения, не для героев: стиль студии плоский и кубический.
+Проверено 2026-11-24 на этой карте: 25 кадров 832x480 за 3 мин 21 с (из них полторы минуты ушло на запуск ComfyUI и загрузку моделей), картинка чистая, в стиле Minecraft, движение связное. Размеры кратны 32, число кадров вида 4n+1 (25, 49, 81). Родное разрешение модели 1280x704: на 8 ГБ не проверено, будет заметно дольше.
+
+Для чего годится: фоны, атмосферные вставки, референс движения. Для героев не годится: модель рисует своего персонажа, костюм из запроса не соблюдает (просили красную кофту, вышла синяя рубашка), лицо и пропорции каждый раз другие.
+
+ComfyUI стоит на PyTorch 2.14 под CUDA 13 (на старой сборке не запускается). Папки моделей подключены через `extra_model_paths.yaml`: `D:/maizen-models/video/wan2.2-ti2v-5b` (модель Q8 и VAE), `video/text_encoders` (umt5-xxl Q5), `upscale/real-esrgan`. Руками: `cd /d D:/maizen-models/runtimes/ComfyUI` и `.venv/Scripts/python.exe main.py --listen 127.0.0.1 --port 8188`.
 
 ## Апскейл
 

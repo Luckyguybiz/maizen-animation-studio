@@ -160,7 +160,7 @@ say(t + 0.1, 'JJ', 'Hahaha! Serves them right!', 1.4)
 accept('slide JJ@10', 'JJ обнимает сестру сбоку, переступает')
 
 # 131-132. the host comes with his notepad and feels the castle's wall: perfect
-t = shot(2.2, {'HOST': actor(HOST_F[0] + 6, HOST_F[1], -90, 'stand_neutral', 'surprise', act=[{'t': 0.0, 'walk': [[GREAT[0] + 13, GREAT[1] + 4]], 'dur': 1.4}, {'t': 1.5, 'pose': 'reach_table', 'face': 'joy'}])},
+t = shot(2.2, {'HOST': actor(HOST_F[0] + 6, HOST_F[1], -90, 'stand_neutral', 'surprise', act=[{'t': 0.0, 'walk': [[GREAT[0] + 14.5, GREAT[1] + 4]], 'dur': 1.4}, {'t': 1.5, 'pose': 'reach_table', 'face': 'joy'}])},
          cam('HOST', [GREAT[0] + 24, 5.0, GREAT[1] + 12], [GREAT[0] + 12, 4.0, GREAT[1] + 4], 46), props=[great('castle_great3')])
 say(t + 1.4, 'HOST', 'Magnificent!', 0.8)
 
@@ -387,11 +387,17 @@ cue(t, 'ui/toast/challenge_complete', -6)
 
 for k in (3, 6):
     accept(f'ground MIK@{k}', 'Майки прыгает от радости на сцене')
-accept('wall dolphin@17', 'дельфин ныряет в воду')
 
 accept('slide MIK@3', 'Майки прыгает на сцене с лопаткой')
 accept('slide JJ@6', 'прыжки от радости на сцене')
 accept('slide SIS@6', 'прыжки от радости на сцене')
+
+done()
+
+# ================================================================ part 8b: the sunset (after the snack stand, part8s)
+part('part8b')
+
+accept('wall dolphin@11', 'дельфин ныряет в воду')
 
 # 169. the sunset over the sea, a slow drift
 t = shot(3.0, {'JJ': actor(SAND[0] - 2, SAND[1], 0, 'sit_ground', 'joy', act=busy('sit_ground', 'sit_relaxed', 0.0, 3.0, 1.0)),
@@ -405,11 +411,11 @@ t = shot(2.4, {'JJ': actor(SAND[0] - 2, SAND[1], 0, 'sit_ground', 'joy', act=bus
                'MIKF': actor(SAND[0] + 5, SAND[1] - 4, 0, 'idle_relaxed', 'joy', act=busy('idle_relaxed', 'hold_up_trophy', 0.0, 2.4, 0.8), dy=-1.9)},
          cam('JJ', [SAND[0], 3.4, SAND[1] - 12], [SAND[0] + 1, 2.2, SAND[1]], 46), light=SUN,
          props=[prop('shovel_gold', [SAND[0] + 5.6, 3.6, SAND[1] - 4.6], scale=0.25)])
-accept('wall MIKF@8', 'Майки по пояс в воде на кольце')
-accept('ground MIKF@8', 'Майки по пояс в воде на кольце')
+accept('wall MIKF@2', 'Майки по пояс в воде на кольце')
+accept('ground MIKF@2', 'Майки по пояс в воде на кольце')
 
 # 171. JJ smiles at his sister
-t = shot(1.6, {'JJ': actor(SAND[0] - 2, SAND[1], 30, 'sit_ground', 'joy', act=busy('sit_relaxed', 'sit_wave', 0.0, 1.6, 0.6))},
+t = shot(1.6, {'JJ': actor(SAND[0] - 2, SAND[1], 30, 'sit_ground', 'joy', act=busy('sit_relaxed', 'sit_point', 0.0, 1.6, 0.6))},
          cam('JJ', [SAND[0] - 1, 2.6, SAND[1] - 5], [SAND[0] - 2, 2.4, SAND[1]], 38), light=SUN)
 say(t + 0.2, 'JJ', 'Thanks for today, sis.', 1.2)
 
@@ -421,15 +427,15 @@ say(t + 0.2, 'SIS', 'Anytime, JJ.', 1.0)
 # 173. Mikey on his ring by the shore, hugging his golden spade, dozes off
 t = shot(2.0, {'MIKF': actor(SAND[0] + 5, SAND[1] - 4, 180, 'idle_relaxed', 'closed', act=snore(0.2, 1.8), dy=-1.9)},
          cam('MIKF', [SAND[0] + 6, 3.2, SAND[1] + 2], [SAND[0] + 5, 2.0, SAND[1] - 4], 40), light=SUN)
-accept('wall MIKF@11', 'Майки по пояс в воде на кольце')
-accept('ground MIKF@11', 'Майки по пояс в воде на кольце')
+accept('wall MIKF@5', 'Майки по пояс в воде на кольце')
+accept('ground MIKF@5', 'Майки по пояс в воде на кольце')
 
 # 174. the ring drifts quietly out to sea
 t = shot(2.4, {'MIKF': actor(SAND[0] + 5, SAND[1] - 4, 180, 'idle_relaxed', 'closed', act=[{'t': 0.0, 'move': [6.0, -24.0], 'dur': 2.4}] + snore(0.0, 2.4), dy=-1.9)},
          cam('MIKF', [SAND[0] - 4, 6.0, SAND[1] + 6], [SAND[0] + 8, 1.0, SAND[1] - 20], 50), light=SUN)
-accept('slide MIKF@12', 'кольцо уносит в море')
-accept('wall MIKF@12', 'Майки по пояс в воде на кольце')
-accept('ground MIKF@12', 'Майки по пояс в воде на кольце')
+accept('slide MIKF@6', 'кольцо уносит в море')
+accept('wall MIKF@6', 'Майки по пояс в воде на кольце')
+accept('ground MIKF@6', 'Майки по пояс в воде на кольце')
 
 # 175. JJ notices: Mikey?
 t = shot(1.2, {'JJ': actor(SAND[0] - 2, SAND[1], 10, 'sit_ground', 'surprise', act=[{'t': 0.1, 'pose': 'sit_point'}])},
@@ -441,8 +447,8 @@ say(t + 0.2, 'JJ', 'Mikey...?', 0.8)
 FAR = (SAND[0] + 11, SAND[1] - 28)
 t = shot(1.6, {'MIKF': actor(*FAR, 180, 'idle_relaxed', 'closed', act=snore(0.0, 1.6), dy=-1.9)},
          cam('MIKF', [SAND[0], 4.0, SAND[1] + 2], [FAR[0], 1.0, FAR[1]], 30), light=SUN)
-accept('wall MIKF@14', 'Майки по пояс в воде на кольце')
-accept('ground MIKF@14', 'Майки по пояс в воде на кольце')
+accept('wall MIKF@8', 'Майки по пояс в воде на кольце')
+accept('ground MIKF@8', 'Майки по пояс в воде на кольце')
 
 # 177. JJ and the sister look at each other: sweat drops
 t = shot(1.2, {'JJ': actor(SAND[0] - 2, SAND[1], 40, 'sit_point', 'surprise', act=shake(0.1, 1.0, 1.5)),
@@ -466,7 +472,7 @@ t = shot(2.4, {'MIKF': actor(*FAR, 180, 'idle_relaxed', 'closed', act=[{'t': 0.8
 cue(t + 0.1, 'mob/dolphin/play1', -4)
 cue(t + 0.8, 'liquid/splash2', -6)
 for w in ('wall', 'ground', 'slide'):
-    accept(f'{w} MIKF@17', 'дельфин толкает кольцо с Майки к берегу')
+    accept(f'{w} MIKF@11', 'дельфин толкает кольцо с Майки к берегу')
 
 # 180. still asleep, Mikey floats back to JJ's legs
 BACK = (SAND[0] + 3, SAND[1] - 12)
@@ -475,8 +481,8 @@ t = shot(1.8, {'MIKF': actor(BACK[0] + 1, BACK[1] - 6, 180, 'idle_relaxed', 'clo
          cam('JJ', [BACK[0] + 6, 4.0, BACK[1] + 6], [BACK[0], 2.0, BACK[1] - 1], 44), light=SUN)
 cue(t + 1.4, 'liquid/swim5', -6)
 for w in ('wall', 'ground', 'slide'):
-    accept(f'{w} MIKF@18', 'Майки на кольце приплывает к ногам JJ')
-    accept(f'{w} JJ@18', 'JJ стоит по колено в воде')
+    accept(f'{w} MIKF@12', 'Майки на кольце приплывает к ногам JJ')
+    accept(f'{w} JJ@12', 'JJ стоит по колено в воде')
 
 # 181. JJ and the sister laugh
 t = shot(1.8, {'JJ': actor(BACK[0] - 1.4, BACK[1] + 1, 160, 'laugh_bend', 'laugh', act=busy('laugh_bend', 'stand_smile', 0.0, 1.8, 0.45), dy=-1.2),
@@ -484,8 +490,8 @@ t = shot(1.8, {'JJ': actor(BACK[0] - 1.4, BACK[1] + 1, 160, 'laugh_bend', 'laugh
          cam('JJ', [BACK[0], 3.4, BACK[1] + 9], [BACK[0], 2.6, BACK[1]], 42), light=SUN)
 say(t + 0.1, 'SIS', 'Hahaha! Silly Mikey!', 1.3)
 for w in ('wall', 'ground'):
-    accept(f'{w} JJ@19', 'JJ стоит по колено в воде')
-    accept(f'{w} SIS@19', 'сестра стоит по колено в воде')
+    accept(f'{w} JJ@13', 'JJ стоит по колено в воде')
+    accept(f'{w} SIS@13', 'сестра стоит по колено в воде')
 
 # 182. pull up and away: the beach at sunset; the end
 t = shot(3.4, {'JJ': actor(BACK[0] - 1.4, BACK[1] + 1, 160, 'stand_smile', 'joy', act=busy('stand_smile', 'wave_hi', 0.2, 3.4, 0.9), dy=-1.2),
@@ -496,5 +502,5 @@ cue(t + 0.2, 'note/harp', -8)
 cue(t + 1.0, 'note/harp', -9)
 for w in ('wall', 'ground'):
     for who in ('JJ', 'SIS', 'MIKF'):
-        accept(f'{w} {who}@20', 'герои стоят в воде на закате')
+        accept(f'{w} {who}@14', 'герои стоят в воде на закате')
 done()

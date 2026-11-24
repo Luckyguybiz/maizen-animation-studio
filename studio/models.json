@@ -71,7 +71,8 @@
           "q8_0"
         ],
         "needVram": 4.5,
-        "fitMargin": 1024
+        "fitMargin": 1024,
+        "thinking": "harmony"
       }
     },
     {
@@ -110,7 +111,8 @@
           "q8_0"
         ],
         "needVram": 4.5,
-        "fitMargin": 1024
+        "fitMargin": 1024,
+        "thinking": "qwen"
       }
     },
     {
@@ -150,7 +152,7 @@
     },
     {
       "id": "qwen3.6-35b",
-      "role": "fast everyday assistant (~20 tok/s), vision",
+      "role": "fast everyday text and vision model: 20 tok/s on this PC (measured), loads in ~25 s",
       "repo": "unsloth/Qwen3.6-35B-A3B-GGUF",
       "path": "llm\\qwen3.6-35b-a3b",
       "files": [
@@ -184,7 +186,8 @@
           "q8_0"
         ],
         "needVram": 4.5,
-        "fitMargin": 1024
+        "fitMargin": 1024,
+        "thinking": "qwen"
       }
     },
     {
@@ -239,7 +242,7 @@
     },
     {
       "id": "wan2.2-5b",
-      "role": "text/image -> video, for references and backgrounds (~10 min per 5 s clip on 8 GB)",
+      "role": "text/image -> video for backgrounds and motion reference. Tested on this card: 25 frames 832x480 in 3 min 21 s, clean Minecraft-like picture; does not keep our characters or costumes",
       "repo": "QuantStack/Wan2.2-TI2V-5B-GGUF",
       "path": "video\\wan2.2-ti2v-5b",
       "files": [
@@ -247,7 +250,7 @@
         "VAE/*"
       ],
       "sizeGB": 6.8,
-      "runtime": "ComfyUI + ComfyUI-GGUF; text encoder: video\\text_encoders\\umt5-xxl-encoder-Q5_K_M.gguf",
+      "runtime": "studio/tools/wan-video.mjs (starts ComfyUI, GGUF Q8 + umt5 Q5 text encoder + Wan2.2 VAE)",
       "license": "apache-2.0"
     },
     {
@@ -259,7 +262,7 @@
         "*"
       ],
       "sizeGB": 1.6,
-      "runtime": "transformers or faster-whisper",
+      "runtime": "studio/tools/words.py, env runtimes/tools-env. Tested: per-word timestamps, ~30 s per run including model load",
       "license": "mit"
     },
     {
@@ -271,7 +274,7 @@
         "*"
       ],
       "sizeGB": 2.7,
-      "runtime": "f5-tts in runtimes/voice-env",
+      "runtime": "studio/tools/espeech.py, env runtimes/voice-env (f5-tts + ruaccent). Tested: Russian line intelligible (Whisper round-trip); with an English reference clip a tail of the reference text leaks into the start, use a Russian reference",
       "license": "apache-2.0"
     },
     {

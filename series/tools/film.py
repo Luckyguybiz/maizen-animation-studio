@@ -36,13 +36,26 @@ from assemble import MOOD  # noqa: E402
 
 FILM_ACCEPT = [
     {'gap': 'face art mikey_charmed', 'why': 'замечание к лицу sick (зелень на 79% кожи вместо 80%): очарованный Майки в эпизоде больным не бывает, лицо не показывается'},
+    {'gap': 'still JJP', 'why': 'JJ в пижаме почти всё своё время спит в кровати: неподвижность сна, дышит и храпит'},
+    {'gap': 'still PRI', 'why': 'священник стоит у алтаря и ведёт обряд: покой по роли (11% при норме 10%), живут голова, руки и речь'},
     {'gap': 'face art mikey_suit', 'why': 'замечание к лицу sick (зелень на 79% кожи вместо 80%): Майки в костюме в эпизоде больным не бывает, лицо не показывается'},
 ]
 # the hand-made scenes mended where the film's check found them (a shot's actor: acts added; gaps accepted with reason)
 OLD_PATCH = {
+    'scene1': {
+        # JJ's raised right arm crossed his face from this lens: he points and puffs his chest instead of both arms up and a jump
+        'poses': {20: {'JJ': {0.3: 'point_side_happy', 0.9: 'proud_chest_out'}}},
+    },
+    'scene2': {
+        'acts': {13: {'MIKS': [{'t': 1.1, 'lift': 0.14, 'dur': 0.35}]}},
+        # the sleeper's last shot is shorter: the next scene speaks sooner (the norm of silence)
+        'durs': {23: 1.9},
+    },
     'scene3': {
-        'acts': {11: {'SIS': [{'t': 0.85, 'lift': 0.18, 'dur': 0.35}]}},
-        'accept': [{'gap': 'frozen MIKC@13', 'why': 'Майки лежит на спине после удара заклинанием: тело на земле, живут лицо и сердечки'}],
+        'acts': {11: {'SIS': [{'t': 0.85, 'lift': 0.18, 'dur': 0.35}]}, 7: {'MIKS': [{'t': 1.15, 'lift': 0.14, 'dur': 0.35}]},
+                 16: {'MIKC': [{'t': 1.05, 'lift': 0.14, 'dur': 0.35}]}},
+        'accept': [{'gap': 'frozen MIKC@13', 'why': 'Майки лежит на спине после удара заклинанием: тело на земле, живут лицо и сердечки'},
+                   {'gap': 'slide SIS@2', 'why': 'сестра потирает руки и меняет стойку: ступни сдвигаются на долю шага'}],
     },
 }
 OLD_VOICE = {'JJ': 'jj', 'JJP': 'jj', 'MIK': 'mikey', 'MIKS': 'mikey', 'MIKC': 'mikey', 'SIS': 'sister'}
@@ -88,7 +101,9 @@ def cut_take(src, room, key):
 
 def hold(plan, shot, at, d):
     """hold shot `shot` of a plan d seconds longer at its end; every line, cue and caption after `at` waits"""
-    plan['shots'][shot]['dur'] = round(plan['shots'][shot]['dur'] + d, 3)
+    old = plan['shots'][shot]['dur']
+    plan['shots'][shot]['dur'] = round(old + d, 3)
+    wake_hold(plan['shots'][shot], old, old + d)
     for l in plan.get('lines', []):
         if l['t'] > at + 1e-6:
             l['t'] = round(l['t'] + d, 3)
@@ -99,6 +114,26 @@ def hold(plan, shot, at, d):
         if c['t0'] > at + 1e-6:
             c['t0'] = round(c['t0'] + d, 3)
             c['t1'] = round(c['t1'] + d, 3)
+
+
+GROUND = ('sit', 'fall', 'lie', 'lying', 'sleep', 'kneel')
+
+
+def wake_hold(shot, t0, t1):
+    """the actors of a shot held longer (t0 -> t1, seconds of the shot) are not left frozen: a light bob every 0.9 s
+    (an actor on the ground is let be: its pose does not bob)"""
+    for who, a in shot.get('actors', {}).items():
+        poses = [a.get('pose') or ''] + [x.get('pose') for x in a.get('act', []) if x.get('pose') and x.get('t', 0) <= t0]
+        if any(str(poses[-1]).startswith(g) for g in GROUND) or a.get('eyes') == 'closed':
+            continue
+        acts = list(a.get('act', []))
+        t = t0 + 0.15
+        k = 0
+        while t < t1 - 0.3:
+            acts.append({'t': round(t, 2), 'lift': 0.14 if k % 2 == 0 else 0.1, 'dur': 0.35})
+            t += 0.9
+            k += 1
+        a['act'] = sorted(acts, key=lambda x: x.get('t', 0))
 
 
 def starts_of(plan):
@@ -200,6 +235,9 @@ def pieces(items):
 
 def build(size):
     order = load(os.path.join(EP, 'episode.json'))['order']
+    # (a piece of the film for a test: FILM_ORDER=s04,s05 FILM_OUT=test.json)
+    if os.environ.get('FILM_ORDER'):
+        order = [x for x in order if x.replace('old:', '') in os.environ['FILM_ORDER'].split(',')]
     w, h = map(int, size.split('x'))
     plans = []
     for item in order:
@@ -213,6 +251,13 @@ def build(size):
                     a0 = plan['shots'][shot - 1]['actors'][who]
                     a0['act'] = sorted([*a0.get('act', []), *acts], key=lambda x: x.get('t', 0))
             plan['accept'] = [*plan.get('accept', []), *patch.get('accept', [])]
+            for shot, by in patch.get('poses', {}).items():
+                for who, change in by.items():
+                    for x in plan['shots'][shot - 1]['actors'][who].get('act', []):
+                        if x.get('pose') and any(abs(x.get('t', 0) - t) < 1e-6 for t in change):
+                            x['pose'] = change[[t for t in change if abs(x.get('t', 0) - t) < 1e-6][0]]
+            for shot, d in patch.get('durs', {}).items():
+                plan['shots'][shot - 1]['dur'] = d
         plans.append((item, name, plan, held))
 
     # the music pieces by the scenes' moods (lengths before the air is added; the air only lengthens a piece a little)
@@ -235,7 +280,9 @@ def build(size):
         need = AIR - (tail + head) if k != len(plans) - 1 else AIR + 0.4 - tail
         if need > 0:
             n = len(plan['shots']) - 1
-            plan['shots'][n]['dur'] = round(plan['shots'][n]['dur'] + need, 3)
+            old = plan['shots'][n]['dur']
+            plan['shots'][n]['dur'] = round(old + need, 3)
+            wake_hold(plan['shots'][n], old, old + need)
 
     film = {'id': 'ep1-film', 'title': 'Dark JJ Sister Wants to MARRY JJ?!', 'fps': 30, 'width': w, 'height': h,
             'cast': {}, 'speakers': {}, 'life': True, 'steps': {'look': 'reference'},
@@ -294,7 +341,7 @@ def build(size):
     # what the film accepts as a whole, with its reason
     film['accept'] += FILM_ACCEPT
     os.makedirs(WORK, exist_ok=True)
-    out = os.path.join(WORK, 'film.json')
+    out = os.path.join(WORK, os.environ.get('FILM_OUT', 'film.json'))
     json.dump(film, open(out, 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
     # the effects of the map the hand-made scenes lack (the engine's own rule)
     r = subprocess.run(['node', os.path.join(HERE, 'film-fx.mjs'), out], capture_output=True, text=True, encoding='utf-8', errors='replace')

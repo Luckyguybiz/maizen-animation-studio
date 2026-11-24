@@ -32,7 +32,7 @@ beat close MIKC | MIKC: Yes, my queen! Anything for you! | MIKC pose bow_low @0.
 beat face JJ | JJ: Mikey, NO! Snap out of it! | JJ pose angry_shout_point @0.2 | JJ face anger @0.1 | cam shake=0.3 shake_t=0.3
 beat close SIS | SIS: The wedding is at noon, at the square. Don't be late, sweetie! | SIS face smug @0.2 | SIS pose point_forward @0.4
 beat medium SIS | SIS: Mikey, bring my husband there. Even if he cries! | SIS pose evil_rub_hands @0.2 | SIS face laugh @0.6
-beat full MIKC | MIKC: Of course, my queen! | MIKC pose salute @0.2 | MIKC face love @0.1
+beat full MIKC | MIKC: Of course, my queen! | MIKC pose hand_on_chest @0.2 | MIKC face love @0.1
 beat wide SIS dur=2.2 | SIS@0.15: Hehehe! | SIS walk -30,-2 @0.3 | MIKC walk -36,-6 @0.4 | SIS face joy @0.2 | fx hearts MIKC @0.3 dur=1.6 rate=1.5
 beat close JJ | JJ: I have to save Mikey... and myself! But how? | JJ face worry @0.2 | JJ pose stand_worried @0.2 | fx sweat JJ @0.3
 
@@ -67,7 +67,7 @@ cast JJ VIL VIL2
 put JJ -88,-1,-90 sit_ground sad
 put VIL -84,-12,180 stand_neutral calm
 put VIL2 -110,-16,90 stand_smile love
-beat wide JJ dur=2.6 | JJ face sad @0.1 | fx tears JJ @0.2 dur=2.2 | snd note/bass @0.5 -10
+beat wide JJ dur=1.8 | JJ face sad @0.1 | fx tears JJ @0.2 dur=2.2 | snd note/bass @0.5 -10
 beat close JJ | JJ: Mikey is under a spell, my sister wants to marry me... What do I do? | JJ face cry @0.2 | JJ face worry @1.6 | JJ face cry @2.8
 beat full VIL | VIL walk -88,-4 @0.2 | VIL: Hmm? | VIL face surprise @1.0
 beat medium VIL | VIL pose head_tilt_curious @0.2 | VIL: Hmm-hmm? | fx emote VIL @0.3 icon=question dur=1.0
@@ -119,14 +119,14 @@ beat close SIS | SIS: Now... where did I leave my spellbook? | SIS pose head_til
 beat face JJ | JJ@0.15: Uh-oh... | JJ face fear @0.1 | JJ pose hide_peek | cam punch=0.2 punch_t=0.3 | fx sweat JJ @0.3
 beat medium MIKC | MIKC: Sniff sniff... my queen, I smell... JJ! | MIKC face surprise @0.3 | MIKC pose point_forward @0.5
 beat close SIS | SIS face smug @0.2 | SIS: JJ? Here? Hehehe... come out, sweetie! | SIS walk 54,-33 @0.4 | SIS pose vamp_creep @0.4
-beat face JJ | JJ: Gotta go! GOTTA GO! | JJ face fear @0.1 | JJ walk 55,-28 50,-23.5 run @0.3 dur=1.0 | fx dust JJ @0.5 tex=planks
+beat face JJ | JJ: Gotta go! GOTTA GO! | JJ face fear @0.1 | JJ walk 55,-28 50,-23.5 run @0.3 dur=1.0 | fx dust JJ @0.5 tex=quartz_block_top
 beat full SIS | SIS face surprise @0.1 | SIS pose jolt_startle @0.1 | SIS: Hey! That's MY book! | fx angry SIS @0.4 | SIS walk 52,-25 @0.6
 beat wide JJ dur=2.2 | light blocky-plain | set JJ at=50,-14,180 pose=run_scared face=fear | JJ walk 50,-8 52,-8 run @0.0 dur=1.2 | fx dust JJ @0.4 tex=dirt | JJ@0.15: Sorry, sis! Borrowing it!
 
 === s22 | Розовый цветок | light=blocky-plain
 cast JJ
 put JJ 62,-10,0 stand_smile joy
-beat wide JJ dur=2.4 | JJ walk 64,-14 @0.2 | JJ hold spellbook scale=0.3 | snd note/harp @0.3 -10
+beat wide JJ dur=1.8 | JJ walk 64,-14 @0.2 | JJ hold spellbook scale=0.3 | JJ@0.15: Phew... | snd note/harp @0.3 -10
 beat close JJ | JJ: Ingredient one: a pink flower. Her garden is full of them! | JJ face joy @0.3 | tag 0.1 2.4 1/3 PINK FLOWER
 beat medium JJ | JJ drop | JJ pose look_down @0.2 | JJ: This one... no, this one! The pinkest! | JJ turn 40 @0.8
 beat close JJ | JJ hold flower scale=0.4 | JJ pose hold_up_trophy @0.2 | JJ face joy @0.2 | fx sparkles JJ @0.3 color=255,140,200 | snd random/levelup @0.3 -10 | JJ: Got it!

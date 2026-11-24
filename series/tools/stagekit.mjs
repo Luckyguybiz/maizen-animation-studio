@@ -208,7 +208,7 @@ export function buildScene(sc, takes) {
   const cast = Object.fromEntries(sc.cast.map((id) => { if (!CAST[id]) throw new Error(`${sc.where}: героя ${id} нет в CAST`); return [id, CAST[id]]; }));
   const speakers = Object.fromEntries(sc.cast.map((id) => [id, SPEAKERS[id]]));
   const st = new Stage({
-    id: `ep1-${sc.id}`, fps: 30, width: 1280, height: 720, cast, speakers,
+    id: `ep1-${sc.id}`, fps: 30, width: 3840, height: 2160, cast, speakers,
     voice: VOICE_MODEL, take: (k) => takes[k] ?? null, sound,
     life: true, steps: { look: 'reference' }, gestures: Object.fromEntries(sc.cast.map((id) => [id, STYLE[id] ?? 'plain'])),
     rules: true, motion: 1, swing: 6, breath: 0.42, lineAt: 0.18,

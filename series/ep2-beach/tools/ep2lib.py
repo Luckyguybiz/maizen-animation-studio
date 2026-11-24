@@ -127,8 +127,58 @@ def accept(gap, why):
     S['accept'].append({'gap': gap, 'why': why})
 
 
+def take_seconds(path):
+    import wave
+    with wave.open(path) as w:
+        return w.getnframes() / w.getframerate()
+
+
+def pace(breath=0.35, most=1.6):
+    """the reference lets a line finish inside its shot (its shots run 2.8 s on average): a shot whose voice take runs
+    past its end is made longer, by at most `most` seconds, and everything after it moves on by as much"""
+    starts, t = [], 0.0
+    for s in S['shots']:
+        starts.append(t)
+        t += s['dur']
+    grown = 0.0
+    for l in sorted(S['lines'], key=lambda l: l['t']):
+        if 'voice' not in l:
+            continue
+        end = l['t'] + take_seconds(l['voice'])
+        k = max(i for i, st in enumerate(starts) if st <= l['t'] + 1e-6)
+        shot_end = starts[k] + S['shots'][k]['dur']
+        need = min(most, end + breath - shot_end)
+        if need <= 0.05:
+            continue
+        need = round(need, 2)
+        old = S['shots'][k]['dur']
+        S['shots'][k]['dur'] = round(old + need, 3)
+        # the added tail is not a still frame (the engine's idle and pause): every body in the shot keeps moving a
+        # little through it, the head and the body swaying as it listens or speaks
+        for a in S['shots'][k]['actors'].values():
+            a.setdefault('act', []).append({'t': round(max(0.0, old - 0.3), 2), 'cycle': 'shake', 'cdur': round(need + 0.4, 2), 'hz': 0.9})
+        for i in range(k + 1, len(starts)):
+            starts[i] += need
+        for x in S['lines']:
+            if x['t'] >= shot_end - 1e-6:
+                x['t'] = round(x['t'] + need, 3)
+        for c in S['cues']:
+            if c['t'] >= shot_end - 1e-6:
+                c['t'] = round(c['t'] + need, 3)
+        for c in S['captions']:
+            if c['t0'] >= shot_end - 1e-6:
+                c['t0'] = round(c['t0'] + need, 3)
+                c['t1'] = round(c['t1'] + need, 3)
+        grown += need
+    S['T'] += grown
+    return grown
+
+
 def done(music=None):
     pid = S['id']
+    grown = pace()
+    if grown:
+        print(f'{pid}: shots made {grown:.1f} s longer for their lines')
     out = os.path.join(EP, 'scenes', pid)
     os.makedirs(out, exist_ok=True)
     used = set()

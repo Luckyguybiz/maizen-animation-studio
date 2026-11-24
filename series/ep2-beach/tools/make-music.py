@@ -143,16 +143,27 @@ def play(tr, t0, t1, mood, seed):
         bar += 1
 
 
-# the sections of every part: (from, to, mood), seconds of the part
+# the sections of every part as shares of its length (the plan's own length is read, so the music follows the shots)
 PARTS = {
-    'part12': [(0, 12.5, 'tense'), (12.5, 25.6, 'silly'), (25.6, 30.0, 'tense'), (30.0, 37.7, 'beach')],
-    'part3': [(0, 51.9, 'beach')],
-    'part4': [(0, 20.6, 'fanfare')],
-    'part5': [(0, 46.0, 'silly'), (46.0, 60.0, 'tense')],
-    'part6': [(0, 22.0, 'epic'), (22.0, 34.8, 'silly')],
-    'part7': [(0, 9.0, 'tense'), (9.0, 26.9, 'silly')],
-    'part8': [(0, 11.4, 'fanfare'), (11.4, 39.0, 'sunset')],
+    'part12': [(0, 0.33, 'tense'), (0.33, 0.68, 'silly'), (0.68, 0.80, 'tense'), (0.80, 1.0, 'beach')],
+    'part2v': [(0, 0.10, 'tense'), (0.10, 0.82, 'silly'), (0.82, 1.0, 'beach')],
+    'part3': [(0, 1.0, 'beach')],
+    'part4': [(0, 1.0, 'fanfare')],
+    'part5': [(0, 0.77, 'silly'), (0.77, 1.0, 'tense')],
+    'part6': [(0, 0.63, 'epic'), (0.63, 1.0, 'silly')],
+    'part7': [(0, 0.33, 'tense'), (0.33, 1.0, 'silly')],
+    'part4m': [(0, 0.45, 'silly'), (0.45, 1.0, 'beach')],
+    'part8': [(0, 1.0, 'fanfare')],
+    'part8s': [(0, 0.62, 'beach'), (0.62, 0.85, 'silly'), (0.85, 1.0, 'sunset')],
+    'part8b': [(0, 1.0, 'sunset')],
+    'part9': [(0, 0.25, 'sunset'), (0.25, 0.78, 'tense'), (0.78, 1.0, 'sunset')],
 }
+PLANS = os.path.join(os.path.dirname(HERE), 'scenes')
+
+
+def length_of(pid):
+    plan = json.load(open(os.path.join(PLANS, pid, 'plan.json'), encoding='utf-8'))
+    return sum(s['dur'] for s in plan['shots'])
 
 
 def fade(x, t0, t1, up):
@@ -163,8 +174,9 @@ def fade(x, t0, t1, up):
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    for k, (pid, secs) in enumerate(PARTS.items()):
-        end = secs[-1][1]
+    for k, (pid, shares) in enumerate(PARTS.items()):
+        end = length_of(pid)
+        secs = [(a * end, b * end, m) for a, b, m in shares]
         tr = Track(end)
         for j, (a, b, mood) in enumerate(secs):
             part = Track(end)

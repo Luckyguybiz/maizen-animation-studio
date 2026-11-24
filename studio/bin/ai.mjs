@@ -12,7 +12,8 @@
 //   --max N (токенов ответа), --temp X, --json (ответ строго JSON), --frames N (сколько кадров брать из ролика),
 //   --prompt TEXT (на что смотреть критику), --scene ID и --session ИМЯ (для ленты и очереди студии),
 //   --keep (не выгружать модель после ответа), --max-wait МИН (сколько ждать видеокарту, по умолчанию 45),
-//   --no-queue (мимо очереди видеокарты: только если карта точно свободна), --verbose (look: что модель увидела в каждом кадре), --quiet.
+//   --no-queue (мимо очереди видеокарты: только если карта точно свободна), --verbose (look: что модель увидела в каждом кадре),
+//   --think (дать модели порассуждать перед ответом: медленнее, для вычитки и сложных вопросов), --quiet.
 // Видеокарта одна на все сессии (8 ГБ): ask, look и up сами встают в очередь studio/bin/gpu.mjs и ждут свободной видеопамяти.
 // Сервер модели слушает только 127.0.0.1:4750, API как у OpenAI (/v1/chat/completions). Ответ идёт в stdout, служебное в stderr.
 import fs from 'node:fs';
@@ -36,7 +37,7 @@ const GPU_QUEUE = path.join(path.dirname(SELF), 'gpu.mjs');
 const SERVE = REG.models.filter((m) => m.serve);
 const byId = (id) => REG.models.find((m) => m.id === id);
 
-const FLAGS = ['json', 'help', 'quiet', 'keep', 'no-queue', 'no-plan', 'verbose', 'selftest'];
+const FLAGS = ['json', 'help', 'quiet', 'keep', 'no-queue', 'no-plan', 'verbose', 'selftest', 'think'];
 const a = parseArgv(process.argv.slice(3), FLAGS);
 const cmd = process.argv[2];
 const say = (...x) => { if (!a.quiet) console.error(...x); };
@@ -60,7 +61,8 @@ function ready(m) {
   const dir = modelDir(m);
   if (!fs.existsSync(dir)) return false;
   const inc = path.join(dir, '.cache', 'huggingface', 'download');
-  const partial = fs.existsSync(inc) && fs.readdirSync(inc, { recursive: true }).some((f) => String(f).endsWith('.incomplete'));
+  // недокачанное: .incomplete у hf download, .part у studio/tools/fetch_hf.py
+  const partial = (fs.existsSync(inc) && fs.readdirSync(inc, { recursive: true }).some((f) => String(f).endsWith('.incomplete'))) || fs.readdirSync(dir, { recursive: true }).some((f) => /\.part(\.json)?$/.test(String(f)));
   const has = fs.readdirSync(dir).some((f) => !f.startsWith('.'));
   return has && !partial;
 }
@@ -166,6 +168,11 @@ async function chat(id, { prompt, images = [], system, max, temp, json }) {
   if (system) messages.push({ role: 'system', content: system });
   messages.push({ role: 'user', content: images.length ? content : prompt });
   const body = { model: id, messages, max_tokens: Number(max) || m.serve.maxTokens || 2048, temperature: temp != null && temp !== true ? Number(temp) : (m.serve.temp ?? 0.6), ...(m.serve.sampling || {}) };
+  // рассуждение вслух: по умолчанию выключено (иначе короткий лимит токенов уходит на раздумья и ответ пустой), --think включает
+  const think = !!a.think;
+  if (m.serve.thinking === 'qwen') body.chat_template_kwargs = { enable_thinking: think };
+  else if (m.serve.thinking === 'harmony') body.chat_template_kwargs = { reasoning_effort: think ? 'high' : 'low' };
+  if (think && m.serve.thinking) body.max_tokens += 6000;
   if (json) body.response_format = { type: 'json_object' };
   const t0 = Date.now();
   const j = JSON.parse(await post('/v1/chat/completions', body));
@@ -175,7 +182,10 @@ async function chat(id, { prompt, images = [], system, max, temp, json }) {
   const tps = j.timings?.predicted_per_second ?? (j.usage?.completion_tokens ? j.usage.completion_tokens / sec : 0);
   say(`[${id}] вход ${j.usage?.prompt_tokens ?? '?'} токенов, ответ ${j.usage?.completion_tokens ?? '?'} за ${sec.toFixed(1)} с (${tps.toFixed(1)} ток/с)`);
   const text = (msg.content || '').trim();
-  if (!text && msg.reasoning_content) say('модель потратила все токены на рассуждение: увеличь --max');
+  if (!text && msg.reasoning_content) say('модель потратила все токены на рассуждение: увеличь --max или убери --think');
+  if (a.verbose && msg.reasoning_content) say(`рассуждение модели:
+${msg.reasoning_content.trim()}
+`);
   return text;
 }
 function promptText() {
@@ -334,7 +344,7 @@ try {
       });
     }
   } else {
-    console.log(fs.readFileSync(SELF, 'utf8').split('\n').slice(1, 17).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
+    console.log(fs.readFileSync(SELF, 'utf8').split('\n').slice(1, 18).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
     process.exit(cmd && cmd !== 'help' && cmd !== '--help' ? 2 : 0);
   }
 } catch (e) {
