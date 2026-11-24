@@ -463,7 +463,7 @@ async function handleApi(req, res, url) {
   const m = req.method;
   if (p === '/api/ping') return json(res, 200, { ok: true, name: 'maizen-studio', version: VERSION, started: STARTED, pid: process.pid, port: PORT });
   if (p === '/api/state' && m === 'GET') return json(res, 200, await stateBody());
-  if (p === '/api/site' && m === 'GET') return json(res, 200, await siteBody({ name: 'владелец', role: 'owner' }));   // сайт проверки для владельца, без входа
+  if (p === '/api/site' && m === 'GET') return json(res, 200, await siteBody({ name: 'владелец', role: 'owner', local: true }));   // сайт проверки для владельца, без входа
   if (p === '/api/events' && m === 'GET') return sse(req, res, url);
   if (p === '/api/events' && m === 'POST') {
     const body = await readBody(req);
@@ -739,7 +739,7 @@ async function siteBody(me) {
   const counts = (pred) => { const c = N.countNotes(notes.filter(pred)); return { open: c.open || 0, in_progress: c.in_progress || 0, fixed: c.fixed || 0, verified: c.verified || 0, total: c.total }; };
   const q = queueState({ clean: false });
   return {
-    me: { name: me.name, role: me.role }, now: new Date().toISOString(),
+    me: { name: me.name, role: me.role, ...(me.local ? { local: true } : {}) }, now: new Date().toISOString(),
     videos: videos.map(({ mine, ...v }) => ({ ...v, notes: counts((n) => mine.has(n.scene)) })),
     notes: notes.map(siteNote),
     workers: siteWorkers(),
@@ -817,7 +817,7 @@ function gateNoteInput(body, me) {
   const text = typeof body.text === 'string' ? body.text.trim() : '';
   if (!text) throw gateError(400, 'нужен текст заметки');
   if (text.length > 4000) throw gateError(400, 'текст заметки: не больше 4000 знаков');
-  const out = { text, author: 'manager', by: me.name };
+  const out = me.role === 'owner' ? { text, author: 'owner' } : { text, author: 'manager', by: me.name };
   if (body.scene != null && body.scene !== '') {
     if (typeof body.scene !== 'string' || !SCENE_ID.test(body.scene)) throw gateError(400, 'scene: имя ролика или сцены');
     out.scene = body.scene;
@@ -972,7 +972,7 @@ const gateServer = http.createServer(async (req, res) => {
       if (gateBusy(res, me)) return;
       // менеджер может вернуть заметку в работу, отметить проверенной или ответить; текст и удаление не для него
       const body = await gateBody(req, 64 * 1024);
-      const patch = { author: 'manager', by: me.name };
+      const patch = me.role === 'owner' ? { author: 'owner' } : { author: 'manager', by: me.name };
       if (body.status !== undefined && body.status !== null) {
         if (body.status !== 'open' && body.status !== 'verified') return fail(res, 400, 'status: open (вернуть в работу) или verified (проверено)');
         patch.status = body.status;

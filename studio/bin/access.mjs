@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Кто может войти на сайт проверки (порт ворот, см. «Сайт проверки для менеджера» в studio/README.md).
 //   node studio/bin/access.mjs add --name ИМЯ      новый пользователь: печатает код входа один раз
+//       --role owner: вход владельца снаружи (его правки идут как правки владельца, решение по черновику тоже его)
 //   node studio/bin/access.mjs list                кто есть, сколько у кого открытых входов
 //   node studio/bin/access.mjs reset --name ИМЯ    новый код: старый код и все входы этого человека перестают работать
 //   node studio/bin/access.mjs remove --name ИМЯ   убрать человека и все его входы
@@ -13,7 +14,7 @@ const a = parseArgv(process.argv.slice(2), ['help', 'json']);
 const [cmd, ...rest] = a._;
 const name = typeof a.name === 'string' ? a.name : rest.join(' ');
 const usage = () => console.log([
-  'node studio/bin/access.mjs add --name ИМЯ',
+  'node studio/bin/access.mjs add --name ИМЯ [--role owner]',
   'node studio/bin/access.mjs list [--json]',
   'node studio/bin/access.mjs reset --name ИМЯ',
   'node studio/bin/access.mjs remove --name ИМЯ',
@@ -33,7 +34,7 @@ try {
   if (!cmd || a.help) { usage(); process.exitCode = cmd ? 0 : 2; }
   else if (cmd === 'add') {
     if (!name) { usage(); process.exitCode = 2; }
-    else printCode(G.addUser(name), 'добавлен');
+    else printCode(G.addUser(name, typeof a.role === 'string' ? a.role : 'manager'), 'добавлен');
   } else if (cmd === 'reset') {
     if (!name) { usage(); process.exitCode = 2; }
     else { const r = G.resetUser(name); printCode(r, 'новый код'); console.log(`закрыто прежних входов: ${r.dropped}`); }
@@ -45,7 +46,7 @@ try {
     if (a.json) console.log(JSON.stringify(users, null, 1));
     else if (!users.length) console.log('пользователей нет: node studio/bin/access.mjs add --name ИМЯ');
     else for (const u of users) {
-      console.log(`${u.name} (${u.role === 'manager' ? 'менеджер' : u.role})${u.disabled ? ' [выключен]' : ''}: добавлен ${loc(u.created)}${u.reset ? `, код менялся ${loc(u.reset)}` : ''}, открытых входов ${u.sessions}${u.lastLogin ? `, последний вход ${loc(u.lastLogin)}` : ''}${u.codeFile ? `\n    файл с кодом ещё лежит: ${u.codeFile}` : ''}`);
+      console.log(`${u.name} (${u.role === 'manager' ? 'менеджер' : u.role === 'owner' ? 'владелец' : u.role})${u.disabled ? ' [выключен]' : ''}: добавлен ${loc(u.created)}${u.reset ? `, код менялся ${loc(u.reset)}` : ''}, открытых входов ${u.sessions}${u.lastLogin ? `, последний вход ${loc(u.lastLogin)}` : ''}${u.codeFile ? `\n    файл с кодом ещё лежит: ${u.codeFile}` : ''}`);
     }
   } else { usage(); process.exitCode = 2; }
 } catch (e) {

@@ -213,6 +213,7 @@ node studio/bin/notes.mjs add --text "..." --scene scene1 --time 12.5 --image pa
 
 ```
 node studio/bin/access.mjs add --name "Имя"      # новый менеджер: код входа из 24 знаков печатается один раз
+node studio/bin/access.mjs add --name "Имя" --role owner   # вход владельца снаружи: его правки и решение по черновику идут как от владельца
 node studio/bin/access.mjs list                  # кто есть, сколько у кого открытых входов
 node studio/bin/access.mjs reset --name "Имя"    # новый код: старый код и все входы этого человека закрываются
 node studio/bin/access.mjs remove --name "Имя"   # убрать человека и его входы

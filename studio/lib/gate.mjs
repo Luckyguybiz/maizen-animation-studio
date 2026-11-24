@@ -2,7 +2,7 @@
 // Отдельный порт сервера («ворота», STUDIO_GATE_PORT, по умолчанию 4760) стоит за HTTPS-туннелем, поэтому каждый
 // запрос на нём считается запросом из интернета: вход по коду, сессия в cookie, жёсткий список разрешённых адресов.
 //
-// Пользователи: studio/data/access.json { users: [{ name, role: 'manager', salt, hash, created, disabled? }] }.
+// Пользователи: studio/data/access.json { users: [{ name, role: 'manager' | 'owner', salt, hash, created, disabled? }] }.
 //   Код входа (24 знака) в файле не хранится: только scrypt от него. Сам код один раз пишется в
 //   data/access-codes/<имя>.txt (эта папка наружу не отдаётся) и печатается командой bin/access.mjs.
 // Сессии: studio/data/access-sessions.json { sessions: { "<sha256 от значения cookie>": { name, fp, created, expires } } },
@@ -86,12 +86,13 @@ function dropSessionsOf(name) {
 }
 
 /** новый пользователь: возвращает код (он больше нигде не появится) и путь файла с ним */
-export function addUser(name) {
+export function addUser(name, role = 'manager') {
+  if (role !== 'manager' && role !== 'owner') throw new Error('роль: manager (менеджер) или owner (владелец)');
   const clean = checkName(name);
   const users = loadUsers();
   if (users.some((u) => sameName(u.name, clean))) throw new Error(`пользователь «${clean}» уже есть: reset --name выдаст новый код`);
   const { code, salt, hash } = freshSecret();
-  users.push({ name: clean, role: 'manager', salt, hash, created: new Date().toISOString() });
+  users.push({ name: clean, role, salt, hash, created: new Date().toISOString() });
   saveUsers(users);
   return { name: clean, code, file: writeCode(clean, code) };
 }
