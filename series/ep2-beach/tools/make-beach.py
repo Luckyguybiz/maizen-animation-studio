@@ -136,16 +136,24 @@ lifeguard(-82, -4)
 
 # ---------------------------------------------------------------- the pier: spruce planks on posts, out to sea
 PIER_X = 0
-fill(PIER_X, 1, shore(PIER_X) - 30, PIER_X + 3, 1, shore(PIER_X) + 2, 'spruce_planks')
-for z in range(shore(PIER_X) - 30, shore(PIER_X) + 1, 5):
+# (the owner, 24.11: the pier looked wrong: a box of planks with stacks of posts. Now a deck of planks framed by
+# beams of stripped wood, stilts under it in the water, short posts along its sides, steps up from the sand)
+Z0, Z1 = shore(PIER_X) - 30, shore(PIER_X) + 2
+fill(PIER_X, 1, Z0, PIER_X + 3, 1, Z1 - 1, 'spruce_planks')
+for x in range(PIER_X, PIER_X + 4):
+    put(x, 1, Z1, 'spruce_stairs[facing=north]')
+for z in range(Z0, Z1):
+    put(PIER_X - 1, 1, z, 'stripped_spruce_log[axis=z]'); put(PIER_X + 4, 1, z, 'stripped_spruce_log[axis=z]')
+for x in range(PIER_X - 1, PIER_X + 5):
+    put(x, 1, Z0 - 1, 'stripped_spruce_log[axis=x]')
+for z in range(Z0, Z1, 6):
     for x in (PIER_X - 1, PIER_X + 4):
-        put(x, 1, z, 'spruce_log[axis=y]'); put(x, 2, z, 'spruce_fence')
-for z in range(shore(PIER_X) - 30, shore(PIER_X) + 1):
-    if z % 5:
-        put(PIER_X - 1, 2, z, 'spruce_fence'); put(PIER_X + 4, 2, z, 'spruce_fence')
+        put(x, 2, z, 'spruce_fence')
+        if z < shore(PIER_X):
+            put(x, 0, z, 'spruce_log[axis=y]')
 # lanterns at the pier's end, a barrel and a fishing spot
 for x in (PIER_X - 1, PIER_X + 4):
-    put(x, 3, shore(PIER_X) - 30, 'lantern'); lamp(x, 3, shore(PIER_X) - 30, 1.6, 12)
+    put(x, 2, Z0 - 1, 'spruce_fence'); put(x, 3, Z0 - 1, 'lantern'); lamp(x, 3, Z0 - 1, 1.6, 12)
 put(PIER_X + 3, 2, shore(PIER_X) - 28, 'barrel')
 
 # ---------------------------------------------------------------- rocks at the water
@@ -177,12 +185,34 @@ for dx in range(-7, 8):
 palm(IX - 2, IZ, 8, (1, 0)); palm(IX + 3, IZ + 1, 6, (0, 1))
 rock(IX + 6, IZ - 3, 2, 91)
 # a line of buoys marking the swimming area: red and white on the water
-for x in range(-110, 120, 9):
-    put(x, 1, -44, 'red_concrete' if (x // 9) % 2 else 'white_concrete')
+# (they are models now, props of every shot: ep2lib.BUOYS, beach-props.sea_buoy)
 # a beach volleyball net west of the snack stand: two posts and a net of bars, a white band on top
 fill(-110, 1, 8, -110, 3, 8, 'oak_fence'); fill(-100, 1, 8, -100, 3, 8, 'oak_fence')
 fill(-109, 2, 8, -101, 2, 8, 'iron_bars'); fill(-109, 3, 8, -101, 3, 8, 'white_wool')
 fill(-112, 0, 4, -98, 0, 4, 'smooth_sandstone'); fill(-112, 0, 12, -98, 0, 12, 'smooth_sandstone')
+# the umpire's chair east of the net (the owner, 24.11: Mikey should sit on a tower and get hit there): four legs, a
+# seat of slabs, a back and arm rails, a little ladder of trapdoors on its west side
+for x in (-97, -96):
+    for z in (8, 9):
+        put(x, 1, z, 'oak_fence'); put(x, 2, z, 'oak_fence')
+        put(x, 3, z, 'oak_slab')
+put(-96, 4, 8, 'oak_fence'); put(-96, 4, 9, 'oak_fence')
+put(-98, 1, 9, 'oak_trapdoor[facing=west,half=bottom,open=true]'); put(-98, 2, 9, 'oak_trapdoor[facing=west,half=bottom,open=true]')
+# round the court (the owner, 24.11: the place behind them looked empty): low dunes with dry bushes, palms, a towel and
+# an umbrella or two, a rope fence of posts along the back of the court
+R2 = random.Random(77)
+for cx, cz, r, h in ((-122, 30, 6, 2), (-104, 34, 7, 3), (-88, 30, 5, 2), (-116, 42, 8, 3), (-94, 44, 6, 2)):
+    for x in range(cx - r, cx + r + 1):
+        for z in range(cz - r, cz + r + 1):
+            d = ((x - cx) ** 2 + (z - cz) ** 2) ** 0.5
+            top = round(h * max(0.0, 1 - d / r))
+            for y in range(1, top + 1):
+                put(x, y, z, 'sand')
+            if top and R2.random() < 0.08:
+                put(x, top + 1, z, 'dead_bush')
+for x, z, hgt, lean in ((-118, 18, 7, (1, 0)), (-90, 16, 8, (-1, 0)), (-112, 26, 6, (0, 1)), (-95, 24, 7, (0, 1))):
+    palm(x, z, hgt, lean)
+umbrella(-115, 14, 'orange', 'white'); umbrella(-92, 13, 'light_blue', 'white')
 # a row of beach huts in stripes behind the umbrellas, each a door to the sea
 HUTS = ['red', 'light_blue', 'yellow', 'lime', 'pink', 'orange']
 for i, c in enumerate(HUTS):

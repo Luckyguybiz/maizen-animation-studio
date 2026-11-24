@@ -6,6 +6,8 @@
 //   node studio/bin/ai.mjs ask [ключи] "вопрос"      спросить модель: очередь видеокарты, загрузка, ответ, выгрузка
 //   node studio/bin/ai.mjs look <картинка|видео>...  критик кадров: что не так в кадре или ролике (каждый ролик отдельно)
 //        ролик из папки сцены сверяется с её plan.json: кадр из каждого плана и что в нём задумано (--plan FILE, --no-plan)
+//   node studio/bin/ai.mjs report [--scene ID] [--wait МИН]   отчёты автоматики: критик по новому ролику сцены и вычитка реплик
+//        (их делает сторож bin/ai-watch.mjs сам, после каждого рендера; --wait ждёт, пока проверка нового ролика закончится)
 //   node studio/bin/ai.mjs up <id> [--minutes 10]    держать модель в памяти для пачки запросов; сама выгрузится после простоя
 //   node studio/bin/ai.mjs down                      выгрузить модель (освободить видеопамять и ОЗУ)
 // Ключи ask/look: --model ID, --image A,B (картинки к вопросу), --file FILE (текст вопроса из файла), --system TEXT,
@@ -13,7 +15,9 @@
 //   --prompt TEXT (на что смотреть критику), --scene ID и --session ИМЯ (для ленты и очереди студии),
 //   --keep (не выгружать модель после ответа), --max-wait МИН (сколько ждать видеокарту, по умолчанию 45),
 //   --no-queue (мимо очереди видеокарты: только если карта точно свободна), --verbose (look: что модель увидела в каждом кадре),
-//   --think (дать модели порассуждать перед ответом: медленнее, для вычитки и сложных вопросов), --quiet.
+//   --think (дать модели порассуждать перед ответом: медленнее, для вычитки и сложных вопросов), --force (запустить большую
+//   модель, даже если свободной ОЗУ мало), --quiet.
+// Коды выхода: 4 видеокарта занята дольше --max-wait; 5 мало свободной ОЗУ для этой модели.
 // Видеокарта одна на все сессии (8 ГБ): ask, look и up сами встают в очередь studio/bin/gpu.mjs и ждут свободной видеопамяти.
 // Сервер модели слушает только 127.0.0.1:4750, API как у OpenAI (/v1/chat/completions). Ответ идёт в stdout, служебное в stderr.
 import fs from 'node:fs';
@@ -37,7 +41,7 @@ const GPU_QUEUE = path.join(path.dirname(SELF), 'gpu.mjs');
 const SERVE = REG.models.filter((m) => m.serve);
 const byId = (id) => REG.models.find((m) => m.id === id);
 
-const FLAGS = ['json', 'help', 'quiet', 'keep', 'no-queue', 'no-plan', 'verbose', 'selftest', 'think'];
+const FLAGS = ['json', 'help', 'quiet', 'keep', 'no-queue', 'no-plan', 'verbose', 'selftest', 'think', 'force', 'all'];
 const a = parseArgv(process.argv.slice(3), FLAGS);
 const cmd = process.argv[2];
 const say = (...x) => { if (!a.quiet) console.error(...x); };
@@ -48,15 +52,29 @@ const str = (v) => (typeof v === 'string' ? v : undefined);
 function modelDir(m) { return path.join(ROOT, m.path); }
 function serveFiles(m) {
   const dir = modelDir(m);
-  const pick = (s) => ({ model: path.join(dir, s.model), mmproj: s.mmproj ? path.join(dir, s.mmproj) : null, alt: s !== m.serve });
+  const pick = (s, d = dir) => ({ model: path.join(d, s.model), mmproj: s.mmproj ? path.join(d, s.mmproj) : null, alt: s !== m.serve });
   const ok = (f) => fs.existsSync(f.model) && (!f.mmproj || fs.existsSync(f.mmproj));
+  // fastDir: копия тех же файлов на SSD. D: это жёсткий диск: модель с него грузится минутами, а при нехватке ОЗУ
+  // подкачивается рывками. Часто нужные модели лежат ещё и на SSD и берутся оттуда, если копия цела.
+  if (m.serve.fastDir) {
+    const fast = pick(m.serve, m.serve.fastDir);
+    // копия считается целой, когда совпали и размер, и время изменения: robocopy сразу отводит под файл полный размер,
+    // а время изменения проставляет в самом конце, так что недописанная копия отличается временем
+    const same = (p, q) => { try { const x = fs.statSync(p), y = fs.statSync(q); return x.size === y.size && Math.abs(x.mtimeMs - y.mtimeMs) < 3000; } catch { return false; } };
+    if (ok(fast) && same(fast.model, path.join(dir, m.serve.model))) return { ...fast, fast: true };
+  }
   const main = pick(m.serve);
   // запасной набор файлов (например, Q8, пока Q4 ещё качается)
   if (!ok(main) && m.serve.alt && ok(pick(m.serve.alt))) return pick(m.serve.alt);
   return main;
 }
 function ready(m) {
-  if (m.serve) { const f = serveFiles(m); return fs.existsSync(f.model) && (!f.mmproj || fs.existsSync(f.mmproj)); }
+  if (m.serve) {
+    const f = serveFiles(m);
+    if (!fs.existsSync(f.model) || (f.mmproj && !fs.existsSync(f.mmproj))) return false;
+    // модель из нескольких файлов (00001-of-00003): пока рядом лежит недокачанный кусок .part, она не готова
+    return !fs.readdirSync(path.dirname(f.model)).some((x) => x.endsWith('.part'));
+  }
   if (Array.isArray(m.paths)) return m.paths.every((p) => ready({ path: p }));
   const dir = modelDir(m);
   if (!fs.existsSync(dir)) return false;
@@ -67,12 +85,12 @@ function ready(m) {
   return has && !partial;
 }
 function pickVision() {
-  const cur = state(); if (cur && byId(cur.id)?.serve?.vision) return cur.id;
+  const cur = state(); if (cur && cur.persistent && byId(cur.id)?.serve?.vision) return cur.id;   // модель, оставленную через up
   const m = SERVE.filter((x) => x.serve.vision && ready(x)).sort((p, q) => (p.serve.order || 9) - (q.serve.order || 9))[0];
   if (!m) throw new Error('нет скачанной модели, которая видит картинки'); return m.id;
 }
 function pickText() {
-  const cur = state(); if (cur) return cur.id;
+  const cur = state(); if (cur && cur.persistent) return cur.id;   // модель, оставленную через up
   const m = SERVE.filter(ready).sort((p, q) => (p.serve.textOrder || 9) - (q.serve.textOrder || 9))[0];
   if (!m) throw new Error('ни одна модель ещё не скачана (загрузка: D:\\maizen-models\\logs\\download.log)'); return m.id;
 }
@@ -97,12 +115,29 @@ async function down() {
   await event('done', `модель ${s.id} выгружена, видеокарта свободна`, { run: `ai-${s.id}` });
   return true;
 }
+/**
+ * Хватит ли свободной ОЗУ модели. Большая модель (60 ГБ) лежит в ОЗУ; если память занята рендером других сессий,
+ * её куски читаются с диска на каждый токен: скорость падает до долей токена в секунду, а модель на десятки минут
+ * занимает видеокарту. Поэтому при нехватке памяти запуск отклоняется (код выхода 5); --force запускает всё равно.
+ */
+function ramCheck(id) {
+  const need = byId(id)?.serve?.needRam;
+  const cur = state();
+  if (!need || a.force || (cur && cur.id === id)) return;
+  const free = os.freemem() / 2 ** 30;
+  if (free >= need * 0.9) return;
+  const small = SERVE.filter((x) => ready(x) && (x.serve.needRam || 0) <= free * 0.9 && x.id !== id).sort((p, q) => (q.serve.needRam || 0) - (p.serve.needRam || 0))[0];
+  const e = new Error(`модели ${id} нужно около ${need} ГБ свободной ОЗУ, сейчас свободно ${free.toFixed(0)} ГБ (память занята другими задачами: рендер, Minecraft, браузер). Она будет отвечать по токену в несколько секунд. ${small ? `Возьми --model ${small.id}` : 'Подожди, пока память освободится'}, либо запусти с --force.`);
+  e.exitCode = 5;
+  throw e;
+}
 /** поднимает модель; ответ: { st, fresh } (fresh: запущена этим вызовом) */
 async function up(id, { persistent = false } = {}) {
   const m = byId(id);
   if (!m || !m.serve) throw new Error(`нет модели для сервера: ${id}. Есть: ${SERVE.map((x) => x.id).join(', ')}`);
   if (!ready(m)) throw new Error(`модель ${id} ещё не скачана (см. D:\\maizen-models\\logs\\download.log); готовы: ${SERVE.filter(ready).map((x) => x.id).join(', ') || 'пока ничего'}`);
   if (!fs.existsSync(LLAMA)) throw new Error(`нет ${LLAMA}`);
+  ramCheck(id);
   const cur = state();
   if (cur && cur.id === id && cur.persistent && (await health()) === 'ok') return { st: cur, fresh: false };
   if (cur) { say(`выгружаю ${cur.id}`); await down(); }
@@ -267,6 +302,7 @@ try {
   } else if (cmd === 'up') {
     const id = a._[0] || pickText();
     const minutes = Math.max(1, Number(a.minutes) || 10);
+    ramCheck(id);
     if (!throughQueue(id, `LLM ${id}: держать в памяти`)) {
       await up(id, { persistent: true });
       // сторож: выгрузит модель после простоя, чтобы забытая модель не держала видеокарту
@@ -292,15 +328,55 @@ try {
     if (!prompt) throw new Error('пустой вопрос');
     const id = str(a.model) || (images.length ? pickVision() : pickText());
     if (images.length && !byId(id)?.serve?.vision) throw new Error(`модель ${id} не видит картинки`);
+    ramCheck(id);
     if (!throughQueue(id, `LLM ${id}: вопрос`)) {
       const text = await withModel(id, () => chat(id, { prompt, images, system: str(a.system), max: a.max, temp: a.temp, json: !!a.json }));
       console.log(text);
+    }
+  } else if (cmd === 'report') {
+    // Отчёты автоматики (их пишет bin/ai-watch.mjs): критик кадров по роликам сцены или кускам фильма и вычитка реплик.
+    const W = await import('../lib/aiwatch.mjs');
+    if (!W.watcherPid()) { spawn(process.execPath, [path.join(path.dirname(SELF), 'ai-watch.mjs'), 'start'], { detached: true, stdio: 'ignore', windowsHide: true }).unref(); say('сторож моделей не работал, запускаю'); }
+    const key = str(a.scene) || (str(a.video) ? (W.targetOfVideo(a.video)?.key) : a._[0]);
+    const fmtLines = (r) => !r ? 'вычитка реплик: ещё не делалась' : `вычитка реплик${r.fresh ? '' : ' (план с тех пор менялся, отчёт устарел)'}: реплик ${r.lines}, замечаний ${r.summary.issues}${r.items.map((x) => `\n- реплика ${x.n} (${x.who}, ${x.t} с) «${x.text}»: ${x.problem}${x.fix ? `\n    исправление: ${x.fix}` : ''}`).join('')}`;
+    const criticLine = (c) => !c ? 'не проверялся' : `${c.fresh ? '' : 'устарел: '}проблем ${c.summary.problem}, сомнений ${c.summary.unsure}, без замечаний ${c.summary.ok}`;
+    if (!key) {
+      const rows = W.targets().map((t) => W.sceneReport(t.key)).filter((r) => r && (r.videos.length || r.lines)).map((r) => ({
+        цель: r.key, ролик: r.newest?.name || '', критик: !r.newest ? 'ролика нет' : criticLine(r.critic),
+        реплики: r.kind !== 'scene' ? '' : !r.lines ? 'не проверялись' : `${r.lines.fresh ? '' : 'устарел: '}замечаний ${r.lines.summary.issues}`,
+      }));
+      if (a.json) console.log(JSON.stringify(rows)); else console.table(rows);
+    } else {
+      let r = W.sceneReport(key);
+      if (!r) throw new Error(`нет цели ${key}: нужна папка с plan.json (сцена) или film.json (фильм); список: node studio/bin/ai.mjs report`);
+      const pick = (rep) => (str(a.video) ? rep.videos.filter((v) => path.resolve(v.file) === path.resolve(a.video)) : a.all ? rep.videos : rep.videos.slice(0, 1));
+      const ask = (entry) => fs.appendFileSync(W.FORCED_FILE, JSON.stringify(entry) + '\n');
+      // нет свежего отчёта: заявка сторожу (старые ролики он сам не трогает)
+      for (const v of pick(r)) if (!v.critic?.fresh) ask({ kind: 'critic', video: v.file });
+      if (r.kind === 'scene' && !r.lines?.fresh) ask({ kind: 'lines', plan: r.planFile });
+      const waitMs = (Number(a.wait) > 0 ? Number(a.wait) : 0) * 60000; const t0 = Date.now(); let told = 0;
+      while (waitMs && pick(r).some((v) => !v.critic?.fresh) && Date.now() - t0 < waitMs) {
+        if (Date.now() - told > 60000) { say(`жду критика по ${pick(r).filter((v) => !v.critic?.fresh).map((v) => v.name).join(', ')} (${Math.round((Date.now() - t0) / 1000)} с): проверка стоит в очереди видеокарты`); told = Date.now(); }
+        await sleep(5000);
+        r = W.sceneReport(key);
+      }
+      if (a.json) console.log(JSON.stringify({ target: r.key, kind: r.kind, videos: pick(r).map((v) => ({ file: v.file, critic: v.critic })), lines: r.lines }));
+      else {
+        if (!r.videos.length) console.log(`== ${r.key}: роликов нет`);
+        for (const v of pick(r)) {
+          console.log(`== ${r.key}, ролик ${v.name}`);
+          console.log(!v.critic ? 'критик кадров: ещё не проверял этот ролик (заявка поставлена; повтори с --wait 20)' : `критик кадров${v.critic.fresh ? '' : ' (ролик с тех пор изменился, отчёт устарел; новая проверка в очереди)'}:\n${v.critic.text.replace(/^== .*\n/, '')}`);
+        }
+        if (r.kind === 'scene') console.log(fmtLines(r.lines));
+        else if (!a.all && r.videos.length > 1) console.log(`у ${r.key} ещё ${r.videos.length - 1} роликов (${r.videos.slice(1).map((v) => `${v.name}: ${criticLine(v.critic)}`).join('; ')}). Все сразу: --all`);
+      }
     }
   } else if (cmd === 'look') {
     if (!a._.length) throw new Error('укажи картинку или видео');
     for (const f of a._) if (!fs.existsSync(f)) throw new Error(`нет файла: ${f}`);
     const id = str(a.model) || pickVision();
     if (!byId(id)?.serve?.vision) throw new Error(`модель ${id} не видит картинки`);
+    ramCheck(id);
     if (!throughQueue(id, `критик кадров: ${a._.map((f) => path.basename(f)).join(', ').slice(0, 80)}`)) {
       const limit = Number(a.frames) > 0 ? Math.max(2, Math.min(48, Number(a.frames))) : 0;   // 0: по плану все планы, без плана 8 кадров
       const extra = str(a.prompt);
@@ -315,10 +391,30 @@ try {
           if (!descs) { raw.push(d1); return; }
           verdicts.push(...C.judge(part, descs, plan));
         };
-        const review = async (title, frames, plan, image) => {
+        let reportN = 0;
+        const review = async (title, frames, plan, image, video) => {
           const verdicts = [], raw = [];
           for (let i = 0; i < frames.length; i += C.BATCH) await judge(frames.slice(i, i + C.BATCH), plan, verdicts, raw);
           const rep = C.formatReport(title, verdicts, raw, { verbose: !!a.verbose });
+          // --report-dir: отчёт в JSON и кадры с замечаниями (для автокритика студии, bin/ai-watch.mjs)
+          if (str(a['report-dir']) && video) {
+            const dir = a['report-dir']; const stem = path.basename(video, path.extname(video));
+            fs.mkdirSync(path.join(dir, 'frames'), { recursive: true });
+            const items = verdicts.map((v) => {
+              let frame = null;
+              if (v.verdict !== 'ok' && v.frame.file && fs.existsSync(v.frame.file)) {
+                frame = path.join(dir, 'frames', `${stem}-p${String(v.frame.shot ?? 0).padStart(3, '0')}-${Math.round((v.frame.t || 0) * 10)}.jpg`);
+                fs.copyFileSync(v.frame.file, frame);
+              }
+              return { shot: v.frame.shot ?? null, t: v.frame.t ?? null, verdict: v.verdict, issue: v.issue, fix: v.fix, see: v.see, intent: v.frame.intent || '', frame };
+            });
+            const st = fs.statSync(video);
+            writeJsonAtomic(path.join(dir, `${String(++reportN).padStart(2, '0')}-${stem}.json`), {
+              kind: 'critic', video: path.resolve(video), videoMtime: st.mtime.toISOString(), videoSize: st.size, plan: plan?.file || null, shots: plan?.shots.length ?? null,
+              reviewed: new Date().toISOString(), model: id, summary: { problem: items.filter((x) => x.verdict === 'problem').length, unsure: items.filter((x) => x.verdict === 'unsure').length, ok: items.filter((x) => x.verdict === 'ok').length },
+              items, raw, text: rep.text,
+            });
+          }
           await event('done', `критик кадров, ${title}: ${rep.summary}`, image ? { image } : {});
           console.log(rep.text + '\n');
         };
@@ -337,17 +433,17 @@ try {
             } finally { fs.rmSync(fr.dir, { recursive: true, force: true }); }
             continue;
           }
-          try { await review(`${path.basename(v)}${plan ? ` (по плану ${path.basename(path.dirname(plan.file))}/${path.basename(plan.file)}, планов ${plan.shots.length}, кадров ${fr.frames.length})` : ` (плана нет, кадры через равные промежутки: ${fr.frames.length})`}`, fr.frames, plan); }
+          try { await review(`${path.basename(v)}${plan ? ` (по плану ${path.basename(path.dirname(plan.file))}/${path.basename(plan.file)}, планов ${plan.shots.length}, кадров ${fr.frames.length})` : ` (плана нет, кадры через равные промежутки: ${fr.frames.length})`}`, fr.frames, plan, null, v); }
           finally { fs.rmSync(fr.dir, { recursive: true, force: true }); }
         }
         if (stills.length) await review(stills.map((f) => path.basename(f)).join(', ').slice(0, 120), stills.map((f) => ({ file: f, label: path.basename(f) })), null, stills[0]);
       });
     }
   } else {
-    console.log(fs.readFileSync(SELF, 'utf8').split('\n').slice(1, 18).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
+    console.log(fs.readFileSync(SELF, 'utf8').split('\n').slice(1, 22).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
     process.exit(cmd && cmd !== 'help' && cmd !== '--help' ? 2 : 0);
   }
 } catch (e) {
   console.error(`ai: ${e.message}`);
-  process.exit(1);
+  process.exit(e.exitCode || 1);
 }

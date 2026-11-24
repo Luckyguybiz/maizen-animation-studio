@@ -36,7 +36,9 @@ PURPLE = [150, 60, 200]
 GUARD = (-38.3, -15.6)                  # Mikey's post by the door (the first scene)
 S0, S1, S2 = (-62.5, -13.8), (-56.0, -13.4), (-51.25, -15.5)   # S2: her face in the middle of a pane, not behind the bar   # the sister's way: the corner, past the house, the window
 FIGHT = (-46.3, -15.0)                  # where Mikey stops in front of her
+FIGHT2 = (-48.6, -15.1)                 # where his lunge of the push takes him: his hands on her (the owner, 24.11, shot 18)
 SLEEPER = dict(x=BED[0] + 0.65, z=BED[1] + 1.2, dy=BED_TOP + 0.45)
+DX2, DZ2 = FIGHT2[0] - FIGHT[0], FIGHT2[1] - FIGHT[1]
 
 
 def actor(x, z, yaw, pose='stand_neutral', face='calm', act=None, dy=0.0, **kw):
@@ -114,45 +116,59 @@ t = shot(1.6, {
 }, cam('MIKS', [-30.5, 6.4, -11.0], [-38.3, 4.2, -15.6], 40, move='push', amt=0.12))
 say(t + 0.15, 'MIKS', 'Zzz... zzz...', 1.2)
 
-# 4. the dark sister sneaks round the corner of the house
+# 4. the dark sister peeks round the corner, giggles with a hop and tiptoes on: a slow run bent forward (the steps of a
+#    run lift the knees high and leave the ground between them: the bounce of a cartoon sneak), one arm before her and
+#    one behind (the owner, 24.11: the walk wanted more life and character than a glide in one pose)
 t = shot(2.4, {
-    'SIS': actor(*S0, -115, 'vamp_creep', 'smug', act=[
-        {'t': 0.0, 'pose': 'hide_peek'},
-        {'t': 0.5, 'pose': 'vamp_creep', 'face': 'joy'},
-        {'t': 0.65, 'walk': [list(S1)], 'dur': 1.6},
+    'SIS': actor(*S0, -115, 'hide_peek', 'smug', act=[
+        {'t': 0.3, 'pose': 'evil_rub_hands', 'face': 'laugh', 'lift': 0.3, 'dur': 0.28},
+        # the bent legs of the sneak only while the steps carry her: standing on them, the feet would slide
+        {'t': 0.72, 'walk': [list(S1)], 'dur': 1.4, 'gait': 'run'},
+        {'t': 0.74, 'pose': 'sneak', 'face': 'smug', 'dur': 0.2},
+        {'t': 1.85, 'pose': 'vamp_creep', 'face': 'joy', 'dur': 0.25},
     ]),
 }, cam('SIS', [-50.0, 3.0, -10.4], [-59.0, 3.8, -12.4], 44, move='pull', amt=0.1),
-    fx=[fx('sparkles', 'SIS', 0.5, color=PURPLE)])
+    fx=[fx('sparkles', 'SIS', 0.3, color=PURPLE), fx('crumbs', 'SIS', 0.77, tex='dirt'), fx('kick', 'SIS', 0.87, tex='dirt'), fx('dust', 'SIS', 2.12, tex='dirt')])
 say(t + 0.15, 'SIS', "Hehe... he's asleep.", 1.4)
 
-# 5. she hushes us
+# 5. she hushes us with a wink
 t = shot(1.4, {
-    'SIS': actor(*S1, -67, 'vamp_creep', 'smug', act=[
-        {'t': 0.1, 'pose': 'look_left', 'face': 'surprise'},
+    'SIS': actor(*S1, -67, 'vamp_creep', 'joy', act=[
+        {'t': 0.1, 'pose': 'look_left', 'face': 'worry'},
         {'t': 0.45, 'pose': 'look_right'},
-        {'t': 0.8, 'pose': 'evil_rub_hands', 'face': 'smug'},
+        {'t': 0.8, 'pose': 'evil_rub_hands', 'face': 'wink'},
     ]),
 }, cam('SIS', [-51.6, 4.2, -15.2], [-56.0, 4.1, -13.4], 40, move='push', amt=0.18))
 say(t + 0.2, 'SIS', 'Shhh...', 0.8)
 
-# 6. she tiptoes past the sleeping guard to the bedroom window
+# 6. she tiptoes past the sleeping guard to the bedroom window, the same bouncing sneak, snickering
 t = shot(2.2, {
-    'SIS': actor(*S1, -67, 'vamp_creep', 'smug', act=[{'t': 0.1, 'walk': [list(S2)], 'dur': 1.7}, {'t': 1.85, 'turn': 67, 'dur': 0.3}]),
+    'SIS': actor(*S1, -67, 'evil_rub_hands', 'wink', act=[
+        {'t': 0.1, 'walk': [list(S2)], 'dur': 1.6, 'gait': 'run'},
+        {'t': 0.12, 'pose': 'sneak', 'face': 'smug', 'dur': 0.2},
+        {'t': 0.75, 'face': 'laugh'},
+        {'t': 1.35, 'face': 'smug'},
+        # straight legs again before the turn: a turn on the spot is stepped only on them (bent ones slid round)
+        {'t': 1.42, 'pose': 'evil_rub_hands', 'dur': 0.25},
+        {'t': 1.75, 'turn': 67, 'dur': 0.3},
+    ]),
     'MIKS': actor(*GUARD, 180, 'sad_slump', 'closed', act=[{'t': 0.0, 'do': 'snore'}]),
-}, cam('SIS', [-46.0, 6.5, 2.0], [-46.0, 3.5, -15.0], 50, move='push', amt=0.08))
+}, cam('SIS', [-46.0, 6.5, 2.0], [-46.0, 3.5, -15.0], 50, move='push', amt=0.08),
+    fx=[fx('crumbs', 'SIS', 0.15, tex='dirt'), fx('kick', 'SIS', 0.25, tex='dirt'), fx('dust', 'SIS', 1.7, tex='dirt')])
 say(t + 0.15, 'SIS', 'Sweet dreams, bodyguard...', 1.6)
 
-# 7. inside: her face comes up at the window
+# 7. inside: her face comes up at the window, her eyes turn to hearts
 t = shot(1.8, {
-    'SIS': actor(*S2, 0, 'evil_rub_hands', 'smug', act=[{'t': 0.4, 'face': 'joy', 'lift': 0.25}, {'t': 1.0, 'pose': 'hide_peek'}]),
-}, cam('SIS', [-51.25, 4.4, -24.0], [-51.25, 4.3, -16.0], 40, move='push', amt=0.15), light=HALL)
+    'SIS': actor(*S2, 0, 'evil_rub_hands', 'smug', act=[{'t': 0.4, 'face': 'love', 'lift': 0.25}, {'t': 1.0, 'pose': 'hide_peek'}]),
+}, cam('SIS', [-51.25, 4.4, -24.0], [-51.25, 4.3, -16.0], 40, move='push', amt=0.15), light=HALL,
+    fx=[fx('hearts', 'SIS', 0.4, dur=1.2, rate=3)])
 cue(t + 0.4, 'note/bass', -3)
 cue(t + 0.8, 'note/bass', -4)
 say(t + 0.15, 'SIS', 'Hello, my sweet JJ...', 1.5)
 
 # 8. from the side: she sends a volley of hearts through the glass
 t = shot(1.8, {
-    'SIS': actor(*S2, 0, 'cast_hearts', 'joy', act=[{'t': 1.0, 'lift': 0.3}]),
+    'SIS': actor(*S2, 0, 'cast_hearts', 'love', act=[{'t': 1.0, 'lift': 0.3, 'face': 'laugh'}]),
 }, cam('SIS', [-57.0, 4.4, -15.2], [-51.25, 4.2, -16.0], 44),
     fx=[fx('heart_shot', 'SIS', 0.2, to=[-51.0, 3.5, -30.0], count=6, gap=0.12, flight=0.8, size=1.8)])
 say(t + 0.1, 'SIS', 'Fall in love with ME, JJ!', 1.6)
@@ -162,7 +178,7 @@ cue(t + 0.6, 'note/pling', -8)
 # 8b. ... and inside, from beside the bed: the hearts come in through the window and fall on the sleeping JJ
 t = shot(1.8, {
     'JJP': sleeper('calm'),
-    'SIS': actor(*S2, 0, 'cast_hearts', 'joy', act=[{'t': 0.5, 'pose': 'evil_rub_hands', 'lift': 0.25}, {'t': 1.1, 'pose': 'cast_hearts'}]),
+    'SIS': actor(*S2, 0, 'cast_hearts', 'joy', act=[{'t': 0.5, 'pose': 'evil_rub_hands', 'face': 'smug', 'lift': 0.25}, {'t': 1.1, 'pose': 'cast_hearts', 'face': 'laugh'}]),
 }, cam('JJP', [-41.0, 6.5, -34.5], [-51.0, 2.4, -30.5], 58, move='push', amt=0.1, back=True), light=HALL,
     fx=[fx('heart_shot', 'SIS', 0.0, to=[-51.25, 2.6, -33.6], count=7, gap=0.14, flight=0.9, size=2.0)])
 cue(t + 0.1, 'note/pling', -8)
@@ -185,7 +201,7 @@ say(t + 0.15, 'MIKS', 'Huh?!', 0.6)
 
 # 11. what he sees: the sister at the window, casting
 t = shot(1.4, {
-    'SIS': actor(*S2, 0, 'cast_hearts', 'joy', act=[{'t': 0.7, 'pose': 'evil_rub_hands', 'face': 'smug'}]),
+    'SIS': actor(*S2, 0, 'cast_hearts', 'joy', act=[{'t': 0.2, 'face': 'laugh'}, {'t': 0.7, 'pose': 'evil_rub_hands', 'face': 'smug'}]),
 }, cam('SIS', [-41.0, 4.8, -12.4], [-51.25, 4.2, -15.5], 40, move='push', amt=0.25),
     fx=[fx('spell', 'SIS', 0.0, dur=1.4, hand='Right')])
 say(t + 0.2, 'SIS', 'Hehehe...', 0.9)
@@ -196,17 +212,20 @@ t = shot(1.6, {
 }, cam('MIKS', [-42.6, 4.6, -14.0], [-38.3, 4.5, -15.6], 42, shake=0.3, shake_t=0.2))
 say(t + 0.1, 'MIKS', 'HEY! Get away from JJ!', 1.4)
 
-# 13. she spins round, caught
+# 13. she spins round, caught: from her giggle over the spell to the start of the surprise to a guilty "uh-oh" (the
+#     owner, 24.11: her eyes stayed the same all through the scene)
 t = shot(1.4, {
-    'SIS': actor(*S2, 0, 'cast_hearts', 'joy', act=[{'t': 0.05, 'turn': -90, 'dur': 0.3}, {'t': 0.4, 'pose': 'jolt_startle', 'face': 'surprise', 'lift': 0.4}]),
+    'SIS': actor(*S2, 0, 'cast_hearts', 'laugh', act=[{'t': 0.05, 'turn': -90, 'dur': 0.3}, {'t': 0.33, 'face': 'surprise'},
+                                                      {'t': 0.4, 'pose': 'jolt_startle', 'lift': 0.4},
+                                                      {'t': 0.95, 'pose': 'stand_worried', 'face': 'worry', 'dur': 0.3}]),
 }, cam('SIS', [-47.0, 4.4, -14.6], [-51.25, 4.3, -15.5], 42),
     fx=[fx('emote', 'SIS', 0.45, icon='exclaim', dur=0.9)])
 say(t + 0.15, 'SIS', 'Uh-oh!', 0.7)
 
-# 14. Mikey runs at her; she squares up and charges her magic
+# 14. Mikey runs at her; she squares up and charges her magic with a wicked grin
 t = shot(2.4, {
     'MIKS': actor(*GUARD, 90, 'angry_fists', 'anger', act=[{'t': 0.1, 'walk': [list(FIGHT)], 'dur': 1.4, 'gait': 'run'}]),
-    'SIS': actor(*S2, -90, 'jolt_startle', 'surprise', act=[{'t': 0.5, 'pose': 'angry_fists', 'face': 'anger'}, {'t': 1.5, 'pose': 'power_spread'}]),
+    'SIS': actor(*S2, -90, 'stand_worried', 'worry', act=[{'t': 0.5, 'pose': 'angry_fists', 'face': 'anger'}, {'t': 1.5, 'pose': 'power_spread', 'face': 'smug'}]),
 }, cam('MIKS', [-44.0, 6.0, -3.0], [-46.0, 3.6, -15.6], 56, move='drift_l', amt=0.1),
     fx=[fx('runes', 'SIS', 1.5, dur=0.9, hand='Right', color=PURPLE), fx('crumbs', 'MIKS', 0.15, tex='dirt'), fx('kick', 'MIKS', 0.25, tex='dirt'),
         fx('dust', 'MIKS', 1.5, tex='dirt'), fx('angry', 'SIS', 0.5)])
@@ -216,35 +235,41 @@ say(t + 0.15, 'MIKS', "You're not getting JJ!", 1.4)
 # 15. face to face, from the side: she strikes with dark magic
 t = shot(1.6, {
     'MIKS': actor(*FIGHT, 90, 'cop_stop', 'anger', act=[{'t': 0.6, 'pose': 'flinch', 'face': 'surprise'}]),
-    'SIS': actor(*S2, -90, 'power_spread', 'anger', act=[{'t': 0.5, 'pose': 'push_hands'}]),
+    'SIS': actor(*S2, -90, 'power_spread', 'anger', act=[{'t': 0.1, 'face': 'shout'}, {'t': 0.5, 'pose': 'push_hands'}]),
 }, cam('SIS', [-48.8, 4.6, -9.4], [-48.8, 4.0, -15.6], 48),
     fx=[fx('spell', 'SIS', 0.0, dur=1.0, hand='Right', color=PURPLE), fx('spell', 'SIS', 0.0, dur=1.0, hand='Left', color=PURPLE)])
 say(t + 0.1, 'SIS', 'Stay out of this, turtle!', 1.5)
 cue(t + 0.5, 'random/fizz', -6)
 
-# 16. a flash: Mikey ducks under it
+# 16. a flash: Mikey leans back under it. Seen from her side (over her shoulder, the lens south of the two as in every
+#     shot of the fight: she on the left, he on the right), so the next shot, from his side, is a clear change of view
+#     and not a jump (the owner, 24.11, shot 18: «резко как-то меняется кадр не очень понятно»)
 t = shot(1.0, {
-    'MIKS': actor(*FIGHT, 90, 'cop_stop', 'fear', act=[{'t': 0.1, 'pose': 'crouch_hide', 'lift': 0.3}]),
-    'SIS': actor(*S2, -90, 'push_hands', 'anger'),
-}, cam('SIS', [-42.0, 4.2, -9.8], [-50.0, 3.8, -15.4], 50, shake=0.5, shake_t=0.1),
-    fx=[fx('flash', 'SIS', 0.08, color=[200, 140, 255]), fx('smoke', 'MIKS', 0.2)])
+    'MIKS': actor(*FIGHT, 90, 'flinch', 'surprise', act=[{'t': 0.1, 'pose': 'recoil_back', 'face': 'fear', 'lift': 0.3}]),
+    'SIS': actor(*S2, -90, 'push_hands', 'shout', act=[{'t': 0.5, 'face': 'laugh'}]),
+}, cam('MIKS', [-55.4, 5.4, -10.6], [-47.0, 3.8, -15.0], 46, shake=0.5, shake_t=0.1),
+    fx=[fx('flash', 'SIS', 0.08, color=[200, 140, 255]), fx('sweat', 'MIKS', 0.1), fx('smoke', 'MIKS', 0.2)])
 cue(t + 0.08, 'random/explode1', -14)
 say(t + 0.15, 'MIKS', 'Whoa!', 0.5)
 
-# 17. his turn: a push that sweeps her off her feet
+# 17. his turn, from his side: out of the lean he lunges in and his hands land on her; she still laughs, then the blow
+#     wipes the grin off her face
 t = shot(1.6, {
-    'MIKS': actor(*FIGHT, 90, 'flinch', 'anger', act=[{'t': 0.3, 'pose': 'push_hands'}]),
-    'SIS': actor(*S2, -90, 'push_hands', 'anger', act=[{'t': 0.4, 'pose': 'flinch', 'face': 'surprise'}]),
-}, cam('MIKS', [-45.0, 4.0, -7.5], [-49.0, 3.8, -15.2], 52, punch=0.15, punch_t=0.3),
-    fx=[fx('sweep', 'MIKS', 0.35), fx('crit', 'MIKS', 0.4)])
-cue(t + 0.3, 'random/successful_hit', -4)
+    'MIKS': actor(*FIGHT, 90, 'recoil_back', 'fear', act=[{'t': 0.1, 'face': 'anger'},
+                                                          {'t': 0.18, 'pose': 'push_hands', 'face': 'shout', 'dur': 0.2},
+                                                          {'t': 0.18, 'walk': [list(FIGHT2)], 'dur': 0.32, 'gait': 'run'}]),
+    'SIS': actor(*S2, -90, 'push_hands', 'laugh', act=[{'t': 0.45, 'pose': 'flinch', 'face': 'surprise', 'lift': 0.25}]),
+}, cam('MIKS', [-46.8, 4.7, -7.8], [-49.0, 3.8, -15.3], 48, punch=0.15, punch_t=0.45),
+    fx=[fx('angry', 'MIKS', 0.1), fx('crumbs', 'MIKS', 0.2, tex='dirt'), fx('kick', 'MIKS', 0.25, tex='dirt'), fx('sweep', 'MIKS', 0.42),
+        fx('crit', 'SIS', 0.47), fx('dust', 'MIKS', 0.5, tex='dirt')])
+cue(t + 0.45, 'random/successful_hit', -4)
 say(t + 0.1, 'MIKS', 'Not on my watch!', 1.2)
 
 # 18. she flies back and falls
 t = shot(1.6, {
     'SIS': actor(*S2, -90, 'push_hands', 'surprise', act=[{'t': 0.0, 'pose': 'flung_back', 'move': [-2.5, 0.2], 'dur': 0.45, 'face': 'dizzy'},
-                                                          {'t': 0.0, 'lift': 0.8, 'dur': 0.45}, {'t': 0.45, 'tip': 80, 'dur': 0.3}]),
-    'MIKS': actor(*FIGHT, 90, 'push_hands', 'anger', act=[{'t': 0.6, 'pose': 'fist_pump', 'face': 'smug'}]),
+                                                      {'t': 0.0, 'lift': 0.8, 'dur': 0.45}, {'t': 0.45, 'tip': 80, 'dur': 0.3}]),
+    'MIKS': actor(*FIGHT2, 90, 'push_hands', 'anger', act=[{'t': 0.6, 'pose': 'fist_pump', 'face': 'smug'}]),
 }, cam('SIS', [-48.2, 7.2, -4.0], [-50.2, 2.6, -15.2], 56, shake=0.3, shake_t=0.75),
     fx=[fx('crit', 'SIS', 0.05), fx('drag', 'SIS', 0.0, dur=0.45, tex='dirt'), fx('dizzy', 'SIS', 0.0, dur=1.6), fx('land', 'SIS', 0.45), fx('dust', 'SIS', 0.75, tex='dirt')])
 cue(t + 0.05, 'damage/hit1', -4)
@@ -252,23 +277,35 @@ cue(t + 0.75, 'damage/fallsmall', -4)
 
 # 19. she gets up, dizzy
 t = shot(1.6, {
-    'SIS': actor(S2[0] - 2.5, S2[1] + 0.2, -90, 'dizzy_sway', 'dizzy', act=[{'t': 0.4, 'turn': 20, 'dur': 0.3}, {'t': 0.9, 'turn': -30, 'dur': 0.35}, {'t': 1.35, 'turn': 10, 'dur': 0.2}]),
+    'SIS': actor(S2[0] - 2.5, S2[1] + 0.2, -90, 'dizzy_sway', 'dizzy', act=[{'t': 0.4, 'turn': 20, 'dur': 0.3}, {'t': 0.9, 'turn': -30, 'dur': 0.35},
+                                                                         {'t': 1.3, 'face': 'anger'}, {'t': 1.35, 'turn': 10, 'dur': 0.2}]),
 }, cam('SIS', [-49.0, 4.5, -14.7], [-53.75, 4.1, -15.3], 42),
-    fx=[fx('dizzy', 'SIS', 0.0, dur=1.6)])
+    fx=[fx('dizzy', 'SIS', 0.0, dur=1.3), fx('angry', 'SIS', 1.3)])
 say(t + 0.2, 'SIS', 'Ugh... my head...', 1.1)
 
-# 20. she shakes her fist and runs away into the night
+# 20. over Mikey's shoulder (he stands his ground in the front, hands on hips): she shakes her fist at him and yells,
+#     then runs away into the night and grows small in the dark, all the time in the frame (the owner, 24.11, shot 21:
+#     the wide shot was strange, both of them small, and the run left the frame)
 t = shot(2.0, {
-    'SIS': actor(S2[0] - 2.5, S2[1] + 0.2, -90, 'angry_fists', 'anger', act=[{'t': 0.5, 'walk': [[-64.0, -9.5]], 'dur': 1.3, 'gait': 'run'}]),
-    'MIKS': actor(*FIGHT, 90, 'push_hands', 'anger', act=[{'t': 0.6, 'pose': 'proud_hands_hips', 'face': 'smug'}]),
-}, cam('SIS', [-50.5, 5.5, -3.0], [-52.0, 3.6, -14.0], 52),
-    fx=[fx('crumbs', 'SIS', 0.55, tex='dirt'), fx('kick', 'SIS', 0.65, tex='dirt'), fx('dust', 'SIS', 1.8, tex='dirt')])
+    'SIS': actor(S2[0] - 2.5, S2[1] + 0.2, -90, 'angry_fists', 'anger', act=[
+        {'t': 0.08, 'pose': 'angry_shout_point', 'face': 'shout', 'dur': 0.15},
+        {'t': 0.36, 'pose': 'angry_fists', 'lift': 0.18, 'dur': 0.18},
+        {'t': 0.55, 'pose': 'angry_shout_point', 'dur': 0.12},
+        {'t': 0.8, 'pose': 'angry_fists', 'dur': 0.15},
+        {'t': 0.8, 'walk': [[-64.5, -9.0]], 'dur': 1.15, 'gait': 'run'}]),
+    # he laughs at her, his shoulders bob, his head follows her run (gaze)
+    'MIKS': actor(*FIGHT2, 90, 'proud_hands_hips', 'smug', act=[{'t': 0.35, 'face': 'laugh', 'lift': 0.14, 'dur': 0.22},
+                                                                {'t': 0.65, 'lift': 0.12, 'dur': 0.22}, {'t': 0.95, 'lift': 0.1, 'dur': 0.22},
+                                                                {'t': 1.4, 'face': 'smug'}]),
+}, cam('SIS', [-43.4, 5.0, -11.2], [-60.0, 3.4, -15.8], 44, move='push', amt=0.06),
+    fx=[fx('angry', 'SIS', 0.1), fx('crumbs', 'SIS', 0.85, tex='dirt'), fx('kick', 'SIS', 1.1, tex='dirt'), fx('dust', 'SIS', 1.85, tex='dirt')],
+    gaze={'on': 'SIS', 'who': ['MIKS']})
 say(t + 0.05, 'SIS', "I'll be back, JJ!", 1.1)
 
 # 21. Mikey dusts his hands
 t = shot(1.6, {
-    'MIKS': actor(*FIGHT, 90, 'proud_hands_hips', 'smug', act=[{'t': 0.6, 'pose': 'arms_crossed_smug'}]),
-}, cam('MIKS', [-49.5, 4.6, -11.7], [-46.3, 4.4, -15.0], 42, move='push', amt=0.08))
+    'MIKS': actor(*FIGHT2, 90, 'proud_hands_hips', 'smug', act=[{'t': 0.6, 'pose': 'arms_crossed_smug'}]),
+}, cam('MIKS', [-49.5 + DX2, 4.6, -11.7 + DZ2], [-46.3 + DX2, 4.4, -15.0 + DZ2], 42, move='push', amt=0.08))
 say(t + 0.1, 'MIKS', 'And stay away from my best friend!', 1.4)
 
 # 22. inside: JJ sleeps on, the hearts gone
@@ -279,8 +316,8 @@ say(t + 0.2, 'JJP', 'Zzz...', 1.0)
 
 # 23. Mikey turns to us: all safe
 t = shot(1.0, {
-    'MIKS': actor(*FIGHT, 180, 'arms_crossed_smug', 'smug', act=[{'t': 0.3, 'pose': 'fist_pump', 'face': 'wink'}]),
-}, cam('MIKS', [-46.3, 4.6, -10.45], [-46.3, 4.5, -15.0], 42, move='push', amt=0.08),
+    'MIKS': actor(*FIGHT2, 180, 'arms_crossed_smug', 'smug', act=[{'t': 0.3, 'pose': 'fist_pump', 'face': 'wink'}]),
+}, cam('MIKS', [-46.3 + DX2, 4.6, -10.45 + DZ2], [-46.3 + DX2, 4.5, -15.0 + DZ2], 42, move='push', amt=0.08),
     fx=[fx('emote', 'MIKS', 0.3, icon='like', dur=0.7), fx('sparkles', 'MIKS', 0.3)])
 cue(t + 0.3, 'random/levelup', -12)
 

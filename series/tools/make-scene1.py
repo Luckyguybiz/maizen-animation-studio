@@ -122,23 +122,26 @@ t = shot(1.8, {
     ]),
 }, cam('JJ', [-48.5, 5.0, -21.6], [-42.5, 3.6, -29.5], 50, move='drift_r', amt=0.2))
 say(t + 0.1, 'JJ', "My dark sister said she'll marry me tonight! What do I do?!", 3.2)
-# 2b. ... and back, close; he turns to us with open hands
+# 2b. ... and back, close; he turns to us with a shrug («what do I do?!»; not the arms spread wide of a T-pose, note 52)
 t = shot(1.7, {
     'JJ': actor(-40.0, -28.5, 90, 'stand_worried', 'worry', act=[
         {'t': 0.0, 'walk': [[-45.0, -28.5]], 'dur': 1.0},
-        {'t': 1.0, 'turn': 90, 'dur': 0.3, 'pose': 'open_palms_explain'},
+        {'t': 1.0, 'turn': 90, 'dur': 0.3, 'pose': 'shrug'},
     ]),
 }, cam('JJ', [-42.6, 4.5, -23.0], [-43.4, 4.2, -28.5], 42, move='push', amt=0.12))
 
-# 3. close: the worry turns to fear, a punch in
+# 3. close: the worry turns to fear, a punch in (the owner, 24.11, note 52: «странно стоит в т позе», note 53: «анимацию
+# рта… можно сделать лучше»): no arms spread wide; he talks with his hands in front of him and his face to us the whole
+# line, a frightened glance aside, a jump of fright with the arms up before the chest on «finds me»
 t = shot(2.5, {
-    'JJ': actor(-45.0, -28.5, 180, 'open_palms_explain', 'worry', act=[
-        {'t': 0.45, 'pose': 'look_over_shoulder'},
-        {'t': 1.1, 'face': 'fear', 'pose': 'recoil_back', 'lift': 0.4},
-        {'t': 1.8, 'pose': 'flinch'},
+    'JJ': actor(-45.0, -28.5, 180, 'shrug', 'worry', act=[
+        {'t': 0.25, 'pose': 'hands_up_small'},
+        {'t': 0.75, 'pose': 'look_left', 'face': 'fear'},
+        {'t': 1.1, 'pose': 'flinch', 'lift': 0.4},
+        {'t': 1.75, 'pose': 'hand_on_chest'},
     ]),
 }, cam('JJ', [-45.0, 4.5, -22.2], [-45.0, 4.2, -28.5], 38, punch=0.3, punch_t=1.1),
-    fx=[fx('sweat', 'JJ', 1.1)])
+    fx=[fx('sweat', 'JJ', 0.75), fx('sweat', 'JJ', 1.1)])
 say(t + 0.1, 'JJ', 'What if she finds me?!', 1.7)
 cue(t + 1.1, 'note/bass', -4)
 
@@ -185,13 +188,28 @@ cue(t + 0.88, 'random/door_open', -1)
 cue(t + 0.9, 'random/explode1', -14)
 
 # 7a. Mikey bursts in (the owner, 24.11: «смешную анимацию, как Майки входит в дом с распашкой двери, выбивает почти»):
-# both leaves fly open with a bang, dust, the lens shakes, JJ jumps; Mikey marches in with his hands still out
+# both leaves fly open with a bang, dust, the lens shakes, JJ jumps. They meet each other, not the lens (note 42: «смотрят
+# они в камеру, нет взаимодействия»): JJ's eyes follow Mikey from the bang on, he steps up to him and waves; Mikey waves
+# to him as he comes in, stops in front of him and turns to him. A two-shot from the back of the room, the door between
+# them; the lens is on JJ (the subject of a shot turns to the lens, his eyes go to Mikey by the gaze)
 t = shot(2.0, {
-    'JJ': actor(-47.5, -27.5, -120, 'stand_smile', 'joy', act=[{'t': 0.15, 'pose': 'jolt_startle', 'face': 'surprise', 'lift': 0.5}, {'t': 0.95, 'walk': [list(JJ_AT)], 'dur': 0.5}, {'t': 1.45, 'pose': 'wave_hi', 'face': 'joy'}]),
-    'MIK': actor(-42.5, -16.6, 0, 'kick_front', 'joy', act=[{'t': 0.12, 'pose': 'stand_neutral'}, {'t': 0.2, 'walk': [[-42.3, -23.8], list(MIK_AT)], 'dur': 1.45}, {'t': 0.95, 'pose': 'power_spread'}]),
-}, cam('MIK', [-36.8, 5.4, -34.6], [-43.2, 3.6, -23.5], 50, move='push', amt=0.08, shake=0.5, shake_t=0.04),
-    fx=[fx('poof', 'MIK', 0.04), fx('emote', 'JJ', 0.2, icon='exclaim', dur=0.8), fx('land', 'JJ', 0.37), fx('sparkles', 'JJ', 1.2)],
-    props=doors(burst=0.0, dur=0.3))
+    'JJ': actor(-47.8, -28.2, -120, 'stand_smile', 'joy', act=[
+        {'t': 0.15, 'pose': 'jolt_startle', 'face': 'surprise', 'lift': 0.5},
+        # (the critic: Mikey asks «why do you look so scared?»: JJ stays worried, glad of a friend but afraid)
+        {'t': 0.7, 'pose': 'stand_worried', 'face': 'worry'},
+        {'t': 0.85, 'walk': [list(JJ_AT)], 'dur': 0.55},
+        {'t': 1.35, 'pose': 'wave_hi', 'cycle': 'wave', 'cdur': 0.65},
+    ]),
+    'MIK': actor(-42.5, -16.6, 0, 'kick_front', 'joy', act=[
+        {'t': 0.12, 'pose': 'stand_neutral'},
+        {'t': 0.2, 'walk': [[-42.3, -23.8], [-41.0, -28.2], [-40.45, -28.95]], 'dur': 1.25},
+        {'t': 0.45, 'pose': 'wave_hi', 'cycle': 'wave', 'cdur': 1.0},
+        # the last little step turns him to JJ on the spot (a `turn` after a walk is lost to the planted steps)
+        {'t': 1.48, 'walk': [list(MIK_AT)], 'dur': 0.3, 'pose': 'stand_smile'},
+    ]),
+}, cam('JJ', [-39.0, 5.0, -36.0], [-44.0, 3.8, -25.5], 50, move='push', amt=0.08, shake=0.5, shake_t=0.04),
+    fx=[fx('poof', 'MIK', 0.04), fx('emote', 'JJ', 0.2, icon='exclaim', dur=0.8), fx('land', 'JJ', 0.37), fx('sparkles', 'JJ', 0.7)],
+    props=doors(burst=0.0, dur=0.3), gaze={'on': 'MIK', 'who': ['JJ']})
 cue(t + 0.0, 'random/door_open', -1)
 cue(t + 0.03, 'random/explode1', -14)
 cue(t + 0.36, 'block/wooden_door/close2', -8)
@@ -199,28 +217,34 @@ say(t + 0.1, 'MIK', 'Hey JJ! Why do you look so scared?', 2.4)
 # 7b. over JJ's shoulder: Mikey turns to him and asks
 t = shot(1.9, {
     'JJ': actor(*JJ_AT, -90, 'stand_worried', 'worry', act=[{'t': 1.0, 'pose': 'sad_slump'}]),
-    'MIK': actor(*MIK_AT, 0, 'stand_neutral', 'joy', act=[
-        {'t': 0.0, 'turn': 90, 'dur': 0.3},
+    'MIK': actor(*MIK_AT, 72, 'stand_smile', 'joy', act=[
+        {'t': 0.0, 'turn': 18, 'dur': 0.3},
         {'t': 0.5, 'pose': 'open_palms_explain', 'face': 'surprise'},
         {'t': 1.4, 'pose': 'head_tilt_curious'},
     ]),
 }, cam('MIK', [-43.6, 4.8, -33.6], [-40.6, 4.4, -29.0], 38, move='push', amt=0.1), props=doors(open_=True))
 
-# 8a. over Mikey's shoulder: JJ tells
+# 8a. over Mikey's shoulder: JJ tells (note 43: «все эмоции как-то размыты»): small frightened hands, then he points
+# out to the street where she is with a face of fear, then a hand on his chest: «me!»
 t = shot(1.6, {
-    'JJ': actor(*JJ_AT, -90, 'open_palms_explain', 'worry', act=[
-        {'t': 0.6, 'pose': 'point_side_happy', 'face': 'fear'},
-        {'t': 1.2, 'pose': 'shrug'},
+    'JJ': actor(*JJ_AT, -90, 'hands_up_small', 'worry', act=[
+        {'t': 0.5, 'pose': 'point_side_happy', 'face': 'fear'},
+        {'t': 1.05, 'pose': 'hand_on_chest'},
     ]),
     'MIK': actor(*MIK_AT, 90, 'head_tilt_curious', 'surprise', act=[{'t': 0.5, 'pose': 'arms_crossed'}, {'t': 1.1, 'pose': 'head_tilt_curious'}]),
 }, cam('JJ', [-41.6, 4.8, -23.6], [-45.0, 4.3, -29.0], 38, move='push', amt=0.12),
     fx=[fx('sweat', 'JJ', 0.6)], props=doors(open_=True))
 say(t + 0.1, 'JJ', 'My dark sister wants to marry me tonight!', 2.2)
-# 8b. Mikey thinks
+# 8b. Mikey thinks (note 43: «все эмоции как-то размыты»): first a start of surprise, eyes wide, a little hop and the
+# head on one side under the question mark; then the arms crossed, the chin up and one eye screwed up: he thinks. A step
+# wider than before, so the head and the arms read as well as the face
 t = shot(1.4, {
-    'JJ': actor(*JJ_AT, -90, 'shrug', 'worry'),
-    'MIK': actor(*MIK_AT, 90, 'head_tilt_curious', 'surprise', act=[{'t': 0.7, 'pose': 'arms_crossed', 'face': 'calm'}]),
-}, cam('MIK', [-43.8, 4.5, -31.8], [-40.6, 4.4, -29.0], 40),
+    'JJ': actor(*JJ_AT, -90, 'hand_on_chest', 'fear'),
+    'MIK': actor(*MIK_AT, 90, 'head_tilt_curious', 'surprise', neck=[-10, 0, 0], act=[
+        {'t': 0.05, 'lift': 0.3},
+        {'t': 0.6, 'pose': 'arms_crossed', 'face': 'wink'},
+    ]),
+}, cam('MIK', [-44.6, 4.7, -32.4], [-40.6, 4.3, -29.0], 42, move='push', amt=0.12),
     fx=[fx('emote', 'MIK', 0.05, icon='question', dur=1.2)], props=doors(open_=True))
 say(t + 0.75, 'MIK', 'Hmm...', 0.55)
 
@@ -293,13 +317,19 @@ t = shot(2.5, {
     'JJP': sleeper(act=[{'t': 0.0, 'do': 'snore', 'ddur': 2.5}]),
 }, cam('JJP', [-45.5, 6.4, -28.0], [-50.8, 2.0, -34.6], 44, move='push', amt=0.15, back=True), light=HALL)
 say(t + 0.1, 'JJP', 'Zzz... thanks, Mikey...', 1.8)
-# 13b. the hook: the sister close in the moonlight, JJ's house and its guard behind her
+# 13b. the hook: the sister close in the moonlight. She hides (note 44: «она в зоне майки что не логично она же вроде
+# как прячется»): round the west corner of JJ's house, the wall between her and Mikey, who guards the door and looks
+# away down the street; she leans out from behind the wall, grins at us and rubs her hands
+SIS_HIDE = (-56.9, -19.0)
 t = shot(1.0, {
-    'SIS': actor(-46.0, -4.5, 180, 'evil_rub_hands', 'smug', act=[{'t': 0.3, 'pose': 'laugh_bend', 'face': 'joy', 'lift': 0.5}]),
-    'MIKS': actor(-38.3, -15.6, 180, 'arms_crossed', 'calm'),
+    'SIS': actor(*SIS_HIDE, 145, 'evil_rub_hands', 'smug', act=[
+        {'t': 0.0, 'pose': 'hide_peek', 'dur': 0.3},
+        {'t': 0.45, 'pose': 'evil_rub_hands', 'face': 'joy'},
+    ]),
+    'MIKS': actor(-38.3, -15.6, 180, 'arms_crossed', 'calm', act=[{'t': 0.3, 'turn': 25, 'dur': 0.4}]),
     'JJP': sleeper(),
-}, cam('SIS', [-45.2, 4.4, 1.2], [-46.0, 4.1, -4.5], 42, move='push', amt=0.25), light=MOON,
-    fx=[fx('sparkles', 'SIS', 0.35, color=[150, 60, 200]), fx('land', 'SIS', 0.62)])
+}, cam('SIS', [-63.5, 4.3, -12.0], [-54.5, 3.9, -18.0], 44, move='push', amt=0.2), light=MOON,
+    fx=[fx('sparkles', 'SIS', 0.35, color=[150, 60, 200])])
 cue(t + 0.05, 'note/bass', -3)
 cue(t + 0.35, 'note/bassattack', -4)
 plan = {

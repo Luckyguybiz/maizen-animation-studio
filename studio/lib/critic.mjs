@@ -58,17 +58,70 @@ function probeDuration(file) {
 /** план сцены для ролика: явный файл или plan.json рядом с роликом, если длительность совпадает */
 export function loadPlan(video, explicit) {
   const file = explicit || path.join(path.dirname(video), 'plan.json');
-  if (!fs.existsSync(file)) { if (explicit) throw new Error(`нет файла плана: ${file}`); return null; }
+  if (!fs.existsSync(file)) { if (explicit) throw new Error(`нет файла плана: ${file}`); return loadFilmPlan(video); }
   let plan;
-  try { plan = JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) { if (explicit) throw new Error(`план не читается: ${e.message}`); return null; }
-  if (!Array.isArray(plan?.shots) || !plan.shots.length || plan.shots.some((s) => !(Number(s.dur) > 0))) { if (explicit) throw new Error('в плане нет shots с dur'); return null; }
+  try { plan = JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) { if (explicit) throw new Error(`план не читается: ${e.message}`); return loadFilmPlan(video); }
+  if (!Array.isArray(plan?.shots) || !plan.shots.length || plan.shots.some((s) => !(Number(s.dur) > 0))) { if (explicit) throw new Error('в плане нет shots с dur'); return loadFilmPlan(video); }
   let t = 0;
   const shots = plan.shots.map((s, i) => { const o = { n: i + 1, start: t, dur: Number(s.dur), raw: s }; t += o.dur; return o; });
   const total = t;
   const dur = probeDuration(video);
   const fits = dur > 0 && Math.abs(dur - total) <= 1.0;
-  if (!fits && !explicit) return null;   // ролик не этой версии плана (или склейка эпизода): план не подставляем
+  if (!fits && !explicit) return loadFilmPlan(video);   // ролик не этой версии плана: может быть, это кусок фильма
   return { file, shots, total, cast: plan.cast || {}, lines: Array.isArray(plan.lines) ? plan.lines : [], fits, videoDur: dur };
+}
+
+/** film.json (общий план фильма) рядом с роликом или на один-два уровня выше */
+export function findFilmPlan(video) {
+  let dir = path.dirname(path.resolve(video));
+  for (let i = 0; i < 3; i++) { const f = path.join(dir, 'film.json'); if (fs.existsSync(f)) return f; dir = path.dirname(dir); }
+  return null;
+}
+
+/**
+ * План для куска фильма. Движок рендерит фильм кусками (render/pieces/piece-NN.mp4), каждый кусок это подряд идущие
+ * планы общего film.json. Диапазон планов берётся: 1) из журнала рендера фильма (render-film*.log: «кусок K/N планы A-B»);
+ * 2) как начало фильма нужной длины (предпросмотр); 3) как единственный отрезок подходящей длины.
+ */
+export function loadFilmPlan(video) {
+  const file = findFilmPlan(video);
+  if (!file) return null;
+  let film; try { film = JSON.parse(fs.readFileSync(file, 'utf8')); } catch { return null; }
+  if (!Array.isArray(film?.shots) || !film.shots.length) return null;
+  const durs = film.shots.map((s) => Number(s.dur) || 0);
+  const cum = [0]; for (const d of durs) cum.push(cum[cum.length - 1] + d);
+  const dur = probeDuration(video);
+  if (!(dur > 0)) return null;
+  const near = (i, j, tol) => Math.abs((cum[j] - cum[i]) - dur) <= tol;   // планы i..j-1 (с нуля)
+  let range = null;
+  const m = /^(.*?)(\d+)$/.exec(path.basename(video, path.extname(video)));
+  if (m) {
+    // журнал рендера фильма рядом с film.json: строки «кусок 3/12 планы 110-172» называют диапазон точно
+    // (поле shots в журнале самого куска считает иначе и для диапазона не годится)
+    const k = Number(m[2]);
+    for (const name of fs.readdirSync(path.dirname(file)).filter((f) => /^render.*\.log$/i.test(f))) {
+      let text = ''; try { text = fs.readFileSync(path.join(path.dirname(file), name), 'utf8'); } catch { continue; }
+      for (const hit of text.matchAll(/кусок\s+(\d+)\s*(?:\/|из)\s*\d+[^\n]*?планы\s+(\d+)\s*-\s*(\d+)/g)) {
+        const [a0, b0] = [Number(hit[2]) - 1, Number(hit[3])];
+        if (Number(hit[1]) === k && a0 >= 0 && b0 <= durs.length && near(a0, b0, 0.5)) range = [a0, b0];
+      }
+      if (range) break;
+    }
+  }
+  if (!range) for (let j = 1; j <= durs.length; j++) if (near(0, j, 0.4)) { range = [0, j]; break; }
+  if (!range) {
+    // единственный отрезок подряд идущих планов с длиной ролика (с точностью до кадра)
+    const found = [];
+    for (let i = 0, j = 0; i < durs.length && found.length < 2; i++) { if (j < i) j = i; while (j < durs.length && cum[j] - cum[i] < dur - 0.06) j++; if (j > i && near(i, j, 0.06)) found.push([i, j]); }
+    if (found.length === 1) range = found[0];
+  }
+  if (!range) return null;
+  const [i0, i1] = range; const t0 = cum[i0];
+  const shots = []; let t = 0;
+  for (let i = i0; i < i1; i++) { shots.push({ n: i + 1, start: t, dur: durs[i], raw: film.shots[i] }); t += durs[i]; }
+  const lines = (Array.isArray(film.lines) ? film.lines : []).filter((l) => Number(l.t) >= t0 - 0.05 && Number(l.t) < cum[i1]).map((l) => ({ ...l, t: Number(l.t) - t0 }));
+  const scenes = (Array.isArray(film._scenes) ? film._scenes : []).map((s) => ({ id: s.id, shot0: s.shot0, shot1: s.shot1 }));
+  return { file, shots, total: t, cast: film.cast || {}, lines, fits: true, videoDur: dur, film: true, offset: t0, scenes, range: [i0 + 1, i1] };
 }
 
 /** что по плану должно быть в кадре на времени rel от начала плана shot: текст для отчёта и данные для сверки */
@@ -113,7 +166,8 @@ export function pickFrames(video, plan, limit, height = 480) {
       const rel = Math.max(0, Math.min(sh.dur * 0.6, sh.dur - 0.1));
       const file = path.join(dir, `p${String(sh.n).padStart(3, '0')}.jpg`);
       const it = intentFor(plan, sh, rel);
-      if (grab(video, sh.start + rel, file, height)) frames.push({ file, t: sh.start + rel, shot: sh.n, label: `план ${sh.n}`, intent: it.text, want: it.want });
+      const sc = plan.scenes?.find((s) => sh.n >= s.shot0 && sh.n <= s.shot1);   // у куска фильма: из какой сцены этот план
+      if (grab(video, sh.start + rel, file, height)) frames.push({ file, t: sh.start + rel, shot: sh.n, scene: sc?.id, label: `план ${sh.n}${sc ? ` (сцена ${sc.id})` : ''}`, intent: it.text, want: it.want });
     }
   } else {
     const dur = probeDuration(video);

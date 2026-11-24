@@ -13,33 +13,34 @@ BEACH = (12.5, -20.0)                 # JJ and the sister on their towels by the
 FIN_FAR, FIN_NEAR = (MX + 45, MZ - 6), (MX + 7, MZ - 1)
 PE = PIER_END
 WATER_JJ = (PE[0] + 15, PE[1] + 6)    # JJ in the water east of the pier's end, clear of its posts
-FIN_SCALE = 0.45
+FIN_SCALE = 0.14                      # the fin of fine cells (beach-props.shark_fin), 3.5 studs over the water
 
+FIN1 = swim('fin', FIN_FAR, (FIN_NEAR[0] + 14, FIN_NEAR[1] - 3), 2.2, scale=FIN_SCALE)
 # 1. wide over the sea, a slow push: Mikey asleep on his ring, a fin cutting towards him from the east (the threat at 1 s)
 t = shot(2.2, {
     'MIKF': actor(MX, MZ, 160, 'idle_relaxed', 'closed', act=snore(0.0, 2.2), dy=-1.9),
 }, cam('MIKF', [MX - 14, 9.0, MZ + 26], [MX + 8, 0.5, MZ - 4], 50, move='push', amt=0.15),
-    props=[prop('fin', [FIN_FAR[0], 0, FIN_FAR[1]], to=[FIN_NEAR[0] + 14, 0, FIN_NEAR[1] - 3], tm=0.0, dur=2.2, scale=FIN_SCALE)],
-    establish=True)
+    props=FIN1[0], fx=FIN1[1], establish=True)
 cue(t, 'ambient/underwater/additions/bubbles1', -14)
 cue(t + 0.3, 'note/bass', -6)
 cue(t + 1.0, 'note/bass', -5)
 cue(t + 1.6, 'note/bass', -4)
 
+FIN2 = swim('fin', (FIN_NEAR[0] + 14, FIN_NEAR[1] - 3), (FIN_NEAR[0] + 6, FIN_NEAR[1] - 2), 1.3, scale=FIN_SCALE)
 # 2. low at the water: the fin straight at us
 t = shot(1.3, {
     'MIKF': actor(MX, MZ, 160, 'idle_relaxed', 'closed', act=snore(0.0, 1.3), dy=-1.9),
 }, cam('MIKF', [MX + 2, 1.2, MZ + 1], [MX + 14, 1.0, MZ - 2], 40),
-    props=[prop('fin', [FIN_NEAR[0] + 14, 0, FIN_NEAR[1] - 3], to=[FIN_NEAR[0] + 6, 0, FIN_NEAR[1] - 2], tm=0.0, dur=1.3, scale=FIN_SCALE)])
+    props=FIN2[0], fx=FIN2[1])
 cue(t + 0.1, 'note/bassattack', -4)
 cue(t + 0.7, 'note/bassattack', -3)
 
-# 3. Mikey opens an eye: the fin beside him
+FIN3 = swim('fin', (FIN_NEAR[0] + 6, FIN_NEAR[1] - 2), (FIN_NEAR[0] + 3, FIN_NEAR[1] - 1), 1.3, scale=FIN_SCALE)
+# 3. Mikey opens an eye, turns to the splash and sees the fin right beside him (the owner, 24.11: he must look at it): the fin beside him
 t = shot(1.3, {
-    'MIKF': actor(MX, MZ, 160, 'idle_relaxed', 'closed', act=[{'t': 0.4, 'face': 'surprise'}] + shake(0.45, 0.6, 2.0), dy=-1.9),
-}, cam('MIKF', [MX - 1.5, 4.0, MZ + 8.5], [MX + 1.5, 2.6, MZ], 42),
-    props=[prop('fin', [FIN_NEAR[0] + 6, 0, FIN_NEAR[1] - 2], to=[FIN_NEAR[0] + 3, 0, FIN_NEAR[1] - 1], tm=0.0, dur=1.3, scale=FIN_SCALE)],
-    fx=[fx('sweat', 'MIKF', 0.45)])
+    'MIKF': actor(MX, MZ, 230, 'idle_relaxed', 'closed', act=[{'t': 0.25, 'face': 'calm'}, {'t': 0.55, 'face': 'surprise'}] + shake(0.6, 0.7, 2.0), dy=-1.9),
+}, cam('MIKF', [MX - 3.5, 4.2, MZ + 9.5], [MX + 3.5, 2.6, MZ - 1], 46),
+    props=FIN3[0], fx=FIN3[1] + [fx('sweat', 'MIKF', 0.8)], gaze={'at': [FIN_NEAR[0] + 4, 3.5, FIN_NEAR[1] - 1.5], 'who': ['MIKF']})
 cue(t + 0.4, 'note/pling', -5)
 
 # 4. a punch in: he screams, arms up, the ring bounces
@@ -50,20 +51,33 @@ t = shot(1.1, {
 say(t + 0.05, 'MIKF', 'AAAH! SHARK!', 1.0)
 cue(t + 0.3, 'liquid/splash', -6)
 
-# 5. the beach: JJ and the sister jump up from their towels, she points at the sea
-t = shot(2.0, {
-    'JJ': actor(BEACH[0], BEACH[1], 0, 'sit_ground', 'joy', act=[{'t': 0.15, 'pose': 'jolt_startle', 'face': 'fear', 'lift': 0.6}, {'t': 0.9, 'pose': 'scared_hands_up'}]),
-    'SIS': actor(BEACH[0] + 4, BEACH[1] + 1, 10, 'sit_ground', 'joy', act=[{'t': 0.25, 'pose': 'jolt_startle', 'face': 'surprise', 'lift': 0.5}, {'t': 0.9, 'pose': 'point_forward'}]),
-}, cam('JJ', [BEACH[0] + 3, 4.6, BEACH[1] + 12], [BEACH[0] + 2, 3.4, BEACH[1]], 44),
-    fx=[fx('emote', 'SIS', 0.9, icon='exclaim', dur=0.9), fx('dust', 'JJ', 0.15, tex='sand')])
-say(t + 0.9, 'SIS', 'Mikey!', 0.8)
+# 5. the beach (the owner, 24.11: not from behind, more angles): 5a a low wide from the water's edge, the two on their
+# towels facing us with the beach behind; 5b JJ close, jolting up; 5c the sister close, pointing out to sea at us
+t = shot(0.8, {
+    'JJ': actor(BEACH[0], BEACH[1], 0, 'sit_ground', 'joy', act=[{'t': 0.15, 'pose': 'jolt_startle', 'face': 'fear', 'lift': 0.6}]),
+    'SIS': actor(BEACH[0] + 4, BEACH[1] + 1, 10, 'sit_ground', 'joy', act=[{'t': 0.25, 'pose': 'jolt_startle', 'face': 'surprise', 'lift': 0.5}]),
+}, cam('JJ', [BEACH[0] + 6, 2.2, BEACH[1] - 13], [BEACH[0] + 2, 3.0, BEACH[1]], 46),
+    fx=[fx('dust', 'JJ', 0.15, tex='sand')])
+cue(t + 0.15, 'note/bass', -5)
+t = shot(0.7, {
+    'JJ': actor(BEACH[0], BEACH[1], 0, 'jolt_startle', 'fear', act=[{'t': 0.1, 'pose': 'scared_hands_up'}]),
+    'SIS': actor(BEACH[0] + 4, BEACH[1] + 1, 10, 'jolt_startle', 'surprise', act=[{'t': 0.1, 'pose': 'scared_hands_up'}] + shake(0.2, 0.5, 2.5)),
+}, cam('JJ', [BEACH[0] + 2.0, 4.4, BEACH[1] - 6.5], [BEACH[0] + 0.3, 4.0, BEACH[1]], 40),
+    fx=[fx('sweat', 'JJ', 0.1)])
+cue(t + 0.1, 'note/bassattack', -5)
+t = shot(1.0, {
+    'SIS': actor(BEACH[0] + 4, BEACH[1] + 1, 10, 'jolt_startle', 'surprise', act=[{'t': 0.05, 'pose': 'point_forward'}] + shake(0.35, 0.65, 2.2)),
+    'JJ': actor(BEACH[0], BEACH[1], 0, 'scared_hands_up', 'fear'),
+}, cam('SIS', [BEACH[0] + 6.0, 4.5, BEACH[1] - 6.0], [BEACH[0] + 4, 4.1, BEACH[1] + 1], 40),
+    fx=[fx('emote', 'SIS', 0.05, icon='exclaim', dur=0.9)])
+say(t + 0.05, 'SIS', 'Mikey!', 0.8)
 
+FIN6 = swim('fin', (MX + 8, MZ - 7), (MX - 8, MZ - 7), 1.8, scale=FIN_SCALE)
 # 6. wide from the shore: the fin circles the ring, Mikey spins round crying
 t = shot(1.8, {
     'MIKF': actor(MX, MZ, 160, 'idle_relaxed', 'cry', act=[{'t': 0.0, 'pose': 'scared_hands_up'}, {'t': 0.2, 'turn': 200, 'dur': 1.5}], dy=-1.9),
 }, cam('MIKF', [MX - 6, 6.0, MZ + 22], [MX, 1.0, MZ], 44),
-    props=[prop('fin', [MX + 8, 0, MZ - 7], to=[MX - 8, 0, MZ - 7], tm=0.0, dur=1.8, scale=FIN_SCALE, spin=-160)],
-    fx=[fx('tears', 'MIKF', 0.1, dur=1.6)])
+    props=FIN6[0], fx=FIN6[1] + [fx('tears', 'MIKF', 0.1, dur=1.6)])
 say(t + 0.1, 'MIKF', 'Help! Heeelp!', 1.5)
 
 # 7. JJ, close: fists clenched, he sets off
@@ -79,7 +93,8 @@ t = shot(1.8, {
 }, cam('JJ', [16.0, 5.0, -34.0], [5.0, 3.8, -40.0], 46, move='pull', amt=0.25))
 for k in range(0, 18, 3):
     cue(t + k / 10, f'step/wood{1 + (k // 3) % 6}', -10)
-accept('slide JJ@8', 'бег по доскам пирса: шаги идут быстрее, чем видно по ногам с этого угла')
+accept('slide JJ@9', 'JJ поворачивается на месте и срывается в бег')
+accept('slide JJ@10', 'бег по доскам пирса: шаги идут быстрее, чем видно по ногам с этого угла')
 
 # 9. wide: he runs along the pier to its end
 t = shot(1.5, {
@@ -88,158 +103,223 @@ t = shot(1.5, {
 for k in range(0, 15, 3):
     cue(t + k / 10, f'step/wood{1 + (k // 3) % 6}', -10)
 
+def k_now():
+    return len(S['shots'])
+
+
+RING = 0.13                            # the life ring's model (beach-props.life_ring), about 3 studs across
+NECK = [PE[0], 5.5, PE[1] + 3]         # where the ring sits round JJ's neck at the pier's end
+
 # 10. the sister grabs the life ring from the lifeguard's post, a bright idea
 t = shot(1.3, {
     'SIS': actor(BEACH[0] + 4, BEACH[1] + 1, 0, 'point_forward', 'smug', act=[{'t': 0.2, 'pose': 'hold_item_forward'}, {'t': 0.8, 'pose': 'wind_up_r', 'face': 'joy'}]),
 }, cam('SIS', [BEACH[0] + 8, 4.6, BEACH[1] - 5], [BEACH[0] + 4, 4.0, BEACH[1] + 1], 42),
-    props=[prop('buoy', [BEACH[0] + 2.4, 3.0, BEACH[1] + 1.8], scale=0.3)],
+    props=[prop('lifering', [BEACH[0] + 2.6, 3.4, BEACH[1] + 2.0], scale=RING)],
     fx=[fx('emote', 'SIS', 0.1, icon='idea', dur=1.0)])
 cue(t + 0.1, 'random/pop', -6)
+accept(f'wall SIS@{k_now()}', 'сестра держит спасательный круг у руки')
 
-# 11. the throw: the ring flies off over the beach in a high arc
+# 11. the throw: the ring spins off over the beach in a high arc; far off on the pier's end JJ waves at Mikey (the
+# owner, 24.11: JJ was gone from the pier in this shot)
 t = shot(1.0, {
     'SIS': actor(BEACH[0] + 4, BEACH[1] + 1, 0, 'wind_up_r', 'joy', act=[{'t': 0.15, 'pose': 'throw_up_r'}]),
+    'JJ': actor(PE[0], PE[1] + 3, 0, 'scared_hands_up', 'anger', act=busy('scared_hands_up', 'arms_up', 0.0, 1.0, 0.3), dy=2.5),
 }, cam('SIS', [BEACH[0] - 6, 4.4, BEACH[1] + 12], [BEACH[0] + 3, 5.5, BEACH[1] - 6], 56),
-    props=[prop('buoy', [BEACH[0] + 4.5, 5.0, BEACH[1] - 0.5], to=[BEACH[0] + 2, 12, BEACH[1] - 30], tm=0.2, dur=0.8, arc=6, spin=300, scale=0.5)])
+    props=[prop('lifering', [BEACH[0] + 4.5, 5.0, BEACH[1] - 0.5], to=[BEACH[0] + 2, 13, BEACH[1] - 30], tm=0.2, dur=0.8, arc=6, spin=720, scale=RING)])
 cue(t + 0.2, 'entity/player/attack/sweep1', -6)
 
-# 12. wide over the pier: the ring sails down at JJ standing at the end
+# 12. wide over the pier: the ring whirls down at JJ standing at the end
 t = shot(1.3, {
     'JJ': actor(PE[0], PE[1] + 3, 0, 'stand_worried', 'anger', act=[{'t': 0.0, 'pose': 'look_up'}] + shake(0.3, 0.8, 2.0), dy=2.5),
 }, cam('JJ', [PE[0] + 14, 7.0, PE[1] + 16], [PE[0] - 2, 4.0, PE[1] + 2], 46),
-    props=[prop('buoy', [PE[0] + 10, 20, PE[1] + 30], to=[PE[0], 7.6, PE[1] + 3], tm=0.0, dur=1.2, arc=3, spin=400, scale=0.5)])
+    props=[prop('lifering', [PE[0] + 10, 22, PE[1] + 30], to=[PE[0], 14, PE[1] + 3], tm=0.0, dur=1.3, arc=3, spin=900, scale=RING)])
 cue(t, 'entity/player/attack/sweep2', -8)
 
-# 13. close: the ring drops over his head, he falls off the pier
+# 13. BONK (the owner, 24.11: the ring should hit him funnier, bounce off him): it smacks his head, he squashes, the ring
+# bounces up off him, spins and drops round his neck
 t = shot(1.0, {
-    'JJ': actor(PE[0], PE[1] + 3, 0, 'look_up', 'dizzy', act=[{'t': 0.15, 'pose': 'fall_back', 'move': [9.0, 0.0], 'dur': 0.5, 'lift': 0.7}], dy=2.5),
-}, cam('JJ', [PE[0] + 18, 5.0, PE[1] + 10], [PE[0] + 4, 4.0, PE[1] + 3], 44, shake=0.35, shake_t=0.15),
-    props=[prop('buoy', [PE[0], 5.3, PE[1] + 3], to=[PE[0] + 9, 1.0, PE[1] + 3], tm=0.15, dur=0.5, scale=0.5)],
-    fx=[fx('dizzy', 'JJ', 0.1, dur=0.8), fx('splash', 'JJ', 0.7)])
-cue(t + 0.12, 'random/pop', -2)
-cue(t + 0.7, 'liquid/heavy_splash', -3)
-accept('slide JJ@13', 'JJ сбит кругом и падает с пирса: его относит вбок')
-accept('ground JJ@13', 'JJ падает с пирса в воду')
+    'JJ': actor(PE[0], PE[1] + 3, 0, 'look_up', 'surprise', act=[{'t': 0.2, 'pose': 'jolt_startle', 'face': 'dizzy', 'lift': 0.3}] + shake(0.45, 0.55, 3.0), dy=2.5),
+}, cam('JJ', [PE[0] + 5.5, 7.6, PE[1] + 10], [PE[0], 7.0, PE[1] + 3], 42, punch=0.3, punch_t=0.2, shake=0.4, shake_t=0.2),
+    props=[prop('lifering', [PE[0], 14, PE[1] + 3], to=[PE[0], 8.2, PE[1] + 3], tm=0.0, dur=0.2, spin=200, scale=RING, t1=0.2),
+           prop('lifering', [PE[0], 8.2, PE[1] + 3], to=[PE[0] + 0.6, 11.5, PE[1] + 3.4], tm=0.2, dur=0.3, ease='out', spin=300, scale=RING, t0=0.2, t1=0.5),
+           prop('lifering', [PE[0] + 0.6, 11.5, PE[1] + 3.4], to=NECK, tm=0.5, dur=0.35, ease='in', spin=200, scale=RING, t0=0.5)],
+    fx=[fx('crit', 'JJ', 0.2, count=12), fx('dizzy', 'JJ', 0.3, dur=0.7)])
+cue(t + 0.2, 'random/anvil_land', -8)
+cue(t + 0.85, 'random/pop', -4)
+k = k_now()
+accept(f'wall lifering@{k}', 'круг отскакивает от головы JJ и падает ему на шею')
+accept(f'wall JJ@{k}', 'круг падает JJ на шею')
 
-# 14. the sister: oops (her hand beside her mouth, the face clear)
+# 14. he teeters at the edge, arms whirling, and falls back off the pier, the ring round his neck
+t = shot(1.3, {
+    'JJ': actor(PE[0], PE[1] + 3, 0, 'jolt_startle', 'dizzy', act=busy('scared_hands_up', 'hands_up_small', 0.0, 0.65, 0.15) +
+                [{'t': 0.7, 'pose': 'fall_back', 'face': 'fear', 'move': [9.0, 0.0], 'dur': 0.5, 'lift': 0.7}], dy=2.5),
+}, cam('JJ', [PE[0] + 18, 5.0, PE[1] + 10], [PE[0] + 4, 4.0, PE[1] + 3], 44, shake=0.35, shake_t=0.75),
+    props=[prop('lifering', NECK, to=[PE[0] + 9, 2.0, PE[1] + 3], tm=0.7, dur=0.5, scale=RING)],
+    fx=[fx('sweat', 'JJ', 0.1)])
+cue(t + 0.1, 'note/didgeridoo', -8)
+k = k_now()
+accept(f'slide JJ@{k}', 'JJ крутит руками на краю и падает с пирса: его относит вбок')
+accept(f'ground JJ@{k}', 'JJ падает с пирса в воду')
+accept(f'wall JJ@{k}', 'JJ падает с пирса в воду')
+accept(f'wall lifering@{k}', 'круг падает с JJ в воду')
+
+# 15. low at the water (the owner, 24.11: a funny fall with the effects of a splash): a tower of spray, the ring bobbing
+SPL = [PE[0] + 9, SEA_Y + 0.2, PE[1] + 3]
+t = shot(1.1, {
+    'JJ': actor(PE[0] + 9, PE[1] + 3, 0, 'fall_back', 'fear', act=shake(0.0, 1.0, 1.0), dy=-6.0),
+}, cam('JJ', [PE[0] + 17, 3.6, PE[1] + 12], [PE[0] + 9, 4.0, PE[1] + 3], 44, shake=0.5, shake_t=0.05),
+    props=swim('lifering', (PE[0] + 9, PE[1] + 3), (PE[0] + 10, PE[1] + 4), 1.1, scale=RING, splash=0, arc=0.15)[0],
+    fx=[{'type': 'splash', 't': 0.05, 'at': SPL, 'count': 30, 'fall': 0}, {'type': 'splash', 't': 0.25, 'at': SPL, 'count': 20},
+        {'type': 'poof', 't': 0.1, 'at': [SPL[0], SPL[1] + 1.5, SPL[2]], 'count': 12, 'color': [235, 245, 255]},
+        {'type': 'splash', 't': 0.6, 'at': SPL, 'count': 10}])
+cue(t + 0.05, 'liquid/heavy_splash', -2)
+accept(f'wall lifering@{k_now()}', 'круг качается на воде')
+accept(f'hand JJ@{k_now()}', 'JJ под водой, над ним качается круг')
+cue(t + 0.4, 'liquid/splash2', -8)
+
+# 16. the sister: oops (her hand beside her mouth, the face clear)
 t = shot(1.3, {
     'SIS': actor(BEACH[0] + 4, BEACH[1] + 1, 0, 'throw_up_r', 'surprise', act=[{'t': 0.2, 'pose': 'shocked_freeze'}] + shake(0.6, 0.6, 1.5)),
 }, cam('SIS', [BEACH[0] + 6, 4.6, BEACH[1] - 6.5], [BEACH[0] + 4, 4.2, BEACH[1] + 1], 40),
     fx=[fx('sweat', 'SIS', 0.2)])
 say(t + 0.3, 'SIS', 'Oops...', 0.8)
 
-# 15. JJ comes up in the water by the pier, the ring round his neck, spitting water
+# 17. JJ bursts up in the water by the pier, the ring round his neck, spitting a jet of water, dripping wet
+HEAD = [WATER_JJ[0], 5.4, WATER_JJ[1] - 0.6]
 t = shot(1.8, {
     'JJ': actor(*WATER_JJ, 180, 'angry_fists', 'anger', act=[{'t': 0.0, 'lift': 0.6}] + busy('angry_fists', 'shrug', 0.5, 1.8, 0.5), dy=-2.5),
-}, cam('JJ', [WATER_JJ[0] - 2, 3.4, WATER_JJ[1] + 9], [WATER_JJ[0], 2.2, WATER_JJ[1]], 40),
-    props=[prop('buoy', [WATER_JJ[0] + 2.6, 0.1, WATER_JJ[1] - 1.0], scale=0.3)],
-    fx=[fx('splash', 'JJ', 0.0), fx('angry', 'JJ', 0.5)])
+}, cam('JJ', [WATER_JJ[0] - 2, 5.6, WATER_JJ[1] + 8], [WATER_JJ[0], 2.4, WATER_JJ[1]], 42),
+    props=[prop('lifering', [WATER_JJ[0], 1.2, WATER_JJ[1]], scale=RING)],
+    fx=[{'type': 'splash', 't': 0.0, 'at': [WATER_JJ[0], SEA_Y + 0.2, WATER_JJ[1]], 'count': 16},
+        {'type': 'splash', 't': 0.35, 'at': HEAD, 'count': 8, 'fall': 3},
+        fx('sweat', 'JJ', 0.3, color=[90, 160, 255], count=7), fx('sweat', 'JJ', 1.0, color=[90, 160, 255], count=6),
+        fx('angry', 'JJ', 0.5)])
 cue(t, 'liquid/splash2', -6)
+cue(t + 0.35, 'liquid/splash', -10)
 say(t + 0.5, 'JJ', 'Thanks a lot, sis!', 1.2)
-accept('ground JJ@15', 'JJ стоит в воде по пояс: вода из льда, ноги в ней')
+accept(f'wall lifering@{k_now()}', 'круг на шее JJ')
 
-# 16. wide: the fin turns to JJ; he freezes
+# 18. wide: the fin turns to JJ; he freezes
+FIN16 = swim('fin', (WATER_JJ[0] + 26, WATER_JJ[1] - 4), (WATER_JJ[0] + 9, WATER_JJ[1]), 1.6, scale=FIN_SCALE)
 t = shot(1.6, {
     'JJ': actor(*WATER_JJ, 90, 'angry_fists', 'fear', act=[{'t': 0.6, 'pose': 'scared_hands_up'}] + shake(0.7, 0.9, 2.5), dy=-2.5),
 }, cam('JJ', [WATER_JJ[0] + 2, 6.0, WATER_JJ[1] + 17], [WATER_JJ[0] + 6, 1.5, WATER_JJ[1]], 46),
-    props=[prop('fin', [WATER_JJ[0] + 26, 0, WATER_JJ[1] - 4], to=[WATER_JJ[0] + 9, 0, WATER_JJ[1]], tm=0.0, dur=1.6, scale=FIN_SCALE)])
+    props=FIN16[0], fx=FIN16[1])
 cue(t + 0.2, 'note/bass', -4)
 cue(t + 0.8, 'note/bass', -3)
 
-# 17. close: his eyes huge
+# 19. close: his eyes huge
 t = shot(0.9, {
     'JJ': actor(*WATER_JJ, 90, 'scared_hands_up', 'fear', act=shake(0.0, 0.9, 3.0), dy=-2.5),
 }, cam('JJ', [WATER_JJ[0] + 4.5, 2.3, WATER_JJ[1] + 2.5], [WATER_JJ[0], 1.6, WATER_JJ[1]], 40, punch=0.25, punch_t=0.0),
     fx=[fx('sweat', 'JJ', 0.0)])
 
-# 18. the reveal, for us only: the fin rises on a pillager's helmet; he winks at the lens
+# 20. the chase (the owner, 24.11: he sees the shark and swims off, they go round in a circle after him): from above,
+# JJ splashes away round in a ring, the fin right behind him
+import math as _m
+CC, CR = (WATER_JJ[0] + 4, WATER_JJ[1] - 5), 7.0
+ring_pts = [(CC[0] + CR * _m.cos(_m.radians(a)), CC[1] + CR * _m.sin(_m.radians(a))) for a in range(135, 135 + 361, 45)]
+CHASE = 2.8
+step = CHASE / (len(ring_pts) - 1)
+fin_props, fin_fx = [], []
+for i in range(len(ring_pts) - 2):
+    p_, f_ = swim('fin', ring_pts[i], ring_pts[i + 1], step, t0=0.5 + i * step, scale=FIN_SCALE, seg=step, arc=0.05, splash=0.35)
+    p_[0]['t0'] = round(0.5 + i * step, 3)
+    p_[0]['t1'] = round(0.5 + (i + 1) * step, 3)
+    fin_props += p_
+    fin_fx += f_
+t = shot(CHASE + 0.3, {
+    'JJ': actor(ring_pts[0][0], ring_pts[0][1], 90, 'scared_hands_up', 'fear',
+                act=[{'t': 0.0, 'walk': [list(p) for p in ring_pts[1:]], 'dur': CHASE, 'run': True}], dy=-2.5),
+}, cam('JJ', [CC[0] + 6, 16.0, CC[1] + 15], [CC[0], 1.0, CC[1]], 50),
+    props=fin_props, fx=fin_fx + [{'type': 'splash', 't': round(0.2 + q * 0.4, 2), 'on': 'JJ', 'count': 6} for q in range(7)])
+for q in range(7):
+    cue(t + 0.2 + q * 0.4, f'liquid/swim{1 + q % 4}', -9)
+k = k_now()
+for g in ('slide', 'wall', 'ground'):
+    accept(f'{g} JJ@{k}', 'JJ плывёт кругами в воде, ноги в воде')
+accept(f'wall fin@{k}', 'пена следа плавника')
+accept(f'hand JJ@{k}', 'плавник проплывает между JJ и объективом')
+
+# 21. the reveal, for us only: the fin sits on the helmet of the boss, who swims with a snorkel and a ring (the owner,
+# 24.11: who is that and why is he in the water); he winks at the lens
 BX, BZ = WATER_JJ[0] + 9, WATER_JJ[1] + 1
 t = shot(2.0, {
-    'BOSS': actor(BX, BZ, 160, 'evil_rub_hands', 'smug', act=busy('evil_rub_hands', 'arms_crossed_smug', 0.0, 2.0, 0.5), dy=-2.5),
-}, cam('BOSS', [BX - 2, 3.2, BZ + 7.5], [BX, 2.8, BZ], 40, move='push', amt=0.15),
-    props=[prop('fin', [BX - 0.7, 5.4, BZ + 0.3], scale=FIN_SCALE * 0.7)],
-    fx=[fx('emote', 'BOSS', 0.8, icon='like', dur=1.0)])
-say(t + 0.4, 'BOSS', 'Hehehe...', 1.2)
+    'BOSSW': actor(BX, BZ, 160, 'evil_rub_hands', 'smug', act=busy('evil_rub_hands', 'arms_crossed_smug', 0.0, 2.0, 0.5), dy=-2.5),
+}, cam('BOSSW', [BX - 2, 3.4, BZ + 7.5], [BX, 3.0, BZ], 40, move='push', amt=0.15),
+    props=[prop('fin_helmet', [BX - 0.7, 4.0, BZ + 0.3], scale=0.13)],
+    fx=[fx('emote', 'BOSSW', 0.8, icon='like', dur=1.0), {'type': 'splash', 't': 0.0, 'on': 'BOSSW', 'count': 6}])
+say(t + 0.4, 'BOSSW', 'Hehehe...', 1.2)
 cue(t + 0.1, 'mob/pillager/idle1', -4)
-accept('ground BOSS@18', 'разбойник в воде по пояс')
 
-# 19. wide: he ducks, the fin slides off to the rocks
+# 22. wide: he ducks, the fin slides off to the rocks, turned the way it swims (the owner, 24.11)
+FIN19 = swim('fin', (BX, BZ), (BX + 30, BZ - 6), 1.2, t0=0.1, scale=FIN_SCALE)
 t = shot(1.3, {
     'JJ': actor(*WATER_JJ, 90, 'scared_hands_up', 'fear', act=shake(0.0, 1.3, 2.0), dy=-2.5),
 }, cam('JJ', [WATER_JJ[0] + 3, 6.0, WATER_JJ[1] + 16], [WATER_JJ[0] + 8, 1.5, WATER_JJ[1]], 46),
-    props=[prop('fin', [BX, 0, BZ], to=[BX + 30, 0, BZ - 6], tm=0.1, dur=1.2, scale=FIN_SCALE)])
+    props=FIN19[0], fx=FIN19[1])
 cue(t + 0.1, 'liquid/swim1', -6)
 
-# 20. JJ looks round: nobody; a shrug
+# 23. JJ looks round: nobody; a shrug
 t = shot(1.4, {
     'JJ': actor(*WATER_JJ, 120, 'scared_hands_up', 'worry', act=[{'t': 0.1, 'pose': 'look_left'}, {'t': 0.6, 'pose': 'look_right'}, {'t': 1.0, 'pose': 'shrug'}], dy=-2.5),
 }, cam('JJ', [WATER_JJ[0] + 5, 3.4, WATER_JJ[1] + 7], [WATER_JJ[0], 2.6, WATER_JJ[1]], 40),
     fx=[fx('emote', 'JJ', 0.9, icon='question', dur=0.6)])
 say(t + 0.9, 'JJ', 'Huh?', 0.5)
 
-# 21. Mikey paddles over and hugs him, crying with joy
+# 24. Mikey paddles over and hugs him, crying with joy; the two look at each other (the owner, 24.11)
 t = shot(1.8, {
     'JJ': actor(*WATER_JJ, 90, 'shrug', 'surprise', act=[{'t': 0.9, 'pose': 'hug_side_r', 'face': 'joy'}], dy=-2.5),
-    'MIKF': actor(WATER_JJ[0] + 7, WATER_JJ[1], 215, 'idle_relaxed', 'cry', act=[{'t': 0.0, 'move': [-4.6, 0.0], 'dur': 0.8}, {'t': 0.8, 'pose': 'hug_tight'}], dy=-1.9),
+    'MIKF': actor(WATER_JJ[0] + 7, WATER_JJ[1], 270, 'idle_relaxed', 'cry', act=[{'t': 0.0, 'move': [-4.6, 0.0], 'dur': 0.8}, {'t': 0.8, 'pose': 'hug_tight'}], dy=-1.9),
 }, cam('JJ', [WATER_JJ[0] + 2.5, 3.6, WATER_JJ[1] + 8.5], [WATER_JJ[0] + 2.0, 2.4, WATER_JJ[1]], 42),
-    fx=[fx('tears', 'MIKF', 0.0, dur=1.6), fx('hearts', 'MIKF', 1.0)])
+    fx=[fx('tears', 'MIKF', 0.0, dur=1.6), fx('hearts', 'MIKF', 1.0)], gaze={'on': 'JJ', 'who': ['MIKF']})
 say(t + 0.8, 'MIKF', 'JJ! You saved me!', 1.0)
-accept('slide MIKF@21', 'Майки подплывает на кольце: скользит по воде, не идёт')
+accept(f'slide MIKF@{k_now()}', 'Майки подплывает на кольце: скользит по воде, не идёт')
 
-# 22. from above: the sister pulls both ashore on the ring's rope
+# 25. from above: the sister pulls both ashore on the ring's rope
 t = shot(1.6, {
     'JJ': actor(WATER_JJ[0] + 2, -48.0, 180, 'hug_side_r', 'joy', act=[{'t': 0.0, 'move': [0.0, 8.0], 'dur': 1.6}], dy=-2.5),
     'MIKF': actor(WATER_JJ[0] + 4.6, -48.0, 180, 'idle_relaxed', 'joy', act=[{'t': 0.0, 'move': [0.0, 6.0], 'dur': 1.6}], dy=-1.9),
     'SIS': actor(WATER_JJ[0] + 3, -18.0, 180, 'pull_back', 'joy', act=busy('pull_back', 'stand_smile', 0.0, 1.6, 0.4)),
 }, cam('SIS', [WATER_JJ[0] + 16, 11.0, -6.0], [WATER_JJ[0] + 3, 0, -32.0], 54))
 cue(t + 0.1, 'liquid/swim3', -8)
-accept('slide JJ@22', 'JJ и Майки едут к берегу на верёвке')
-accept('slide MIKF@22', 'JJ и Майки едут к берегу на верёвке')
-accept('ground JJ@22', 'JJ в воде по пояс')
+k = k_now()
+for w in ('JJ', 'MIKF'):
+    accept(f'slide {w}@{k}', 'JJ и Майки едут к берегу на верёвке')
 
-# 23. the three on the sand; water drips off JJ
+# 26. the three on the sand, all turned to JJ, who drips (the owner, 24.11: they talk to each other, they look at him)
 SH = (WATER_JJ[0] + 3, -22.0)
 t = shot(1.8, {
     'JJ': actor(SH[0], SH[1], 180, 'sad_slump', 'sad', act=busy('sad_slump', 'shrug', 0.2, 1.8, 0.6)),
-    'MIKF': actor(SH[0] - 3.4, SH[1] + 0.5, 160, 'stand_smile', 'joy', act=busy('fist_pump', 'stand_smile', 0.0, 1.8, 0.5)),
-    'SIS': actor(SH[0] + 3.4, SH[1] + 0.5, 200, 'stand_smile', 'joy', act=busy('hands_hips', 'stand_smile', 0.3, 1.8, 0.6)),
+    'MIKF': actor(SH[0] - 3.4, SH[1] + 0.5, 110, 'stand_smile', 'joy', act=busy('fist_pump', 'stand_smile', 0.0, 1.8, 0.5)),
+    'SIS': actor(SH[0] + 3.4, SH[1] + 0.5, 250, 'stand_smile', 'joy', act=busy('hands_hips', 'stand_smile', 0.0, 1.8, 0.45)),
 }, cam('JJ', [SH[0] + 1, 4.6, SH[1] + 11], [SH[0], 3.6, SH[1]], 44),
-    fx=[fx('sweat', 'JJ', 0.2), fx('tears', 'JJ', 0.4, dur=1.0)])
+    fx=[fx('sweat', 'JJ', 0.2, color=[90, 160, 255], count=6), fx('sweat', 'JJ', 0.9, color=[90, 160, 255], count=6), fx('tears', 'JJ', 0.4, dur=1.0)],
+    gaze={'on': 'JJ', 'who': ['MIKF', 'SIS']})
 cue(t + 0.2, 'block/beehive/drip1', -4)
 cue(t + 0.8, 'block/beehive/drip2', -4)
 
-# 24. the sister smiles awkwardly: sorry
+# 27. the sister smiles awkwardly at him: sorry
 t = shot(1.3, {
     'SIS': actor(SH[0] + 3.4, SH[1] + 0.5, 200, 'stand_smile', 'joy', act=busy('hand_on_chest', 'stand_smile', 0.1, 1.3, 0.5)),
 }, cam('SIS', [SH[0] + 2.0, 4.5, SH[1] + 7.5], [SH[0] + 3.4, 4.3, SH[1] + 0.5], 40),
     fx=[fx('sweat', 'SIS', 0.1)])
 say(t + 0.1, 'SIS', 'Hehe... sorry, JJ!', 1.1)
 
-# 25. JJ glares, then laughs; she laughs too
-t = shot(1.9, {
-    'JJ': actor(SH[0], SH[1], 160, 'angry_fists', 'anger', act=[{'t': 0.7, 'pose': 'laugh_bend', 'face': 'laugh'}, {'t': 1.2, 'pose': 'stand_smile'}, {'t': 1.5, 'pose': 'laugh_bend'}]),
-    'SIS': actor(SH[0] + 3.4, SH[1] + 0.5, 200, 'stand_smile', 'joy', act=[{'t': 0.8, 'pose': 'laugh_bend', 'face': 'laugh'}, {'t': 1.3, 'pose': 'stand_smile'}]),
+# 28. JJ glares, then laughs; she laughs too, the two facing each other
+t = shot(3.1, {
+    'JJ': actor(SH[0], SH[1], 160, 'angry_fists', 'anger', act=[{'t': 0.7, 'pose': 'laugh_bend', 'face': 'laugh'}, {'t': 1.2, 'pose': 'stand_smile'}, {'t': 1.5, 'pose': 'laugh_bend'}, {'t': 2.0, 'pose': 'stand_smile'}]),
+    'SIS': actor(SH[0] + 3.4, SH[1] + 0.5, 230, 'stand_smile', 'joy', act=[{'t': 0.8, 'pose': 'laugh_bend', 'face': 'laugh'}, {'t': 1.3, 'pose': 'stand_smile'}, {'t': 1.8, 'pose': 'laugh_bend'}, {'t': 2.3, 'pose': 'stand_smile'}]),
 }, cam('JJ', [SH[0] - 3.0, 4.6, SH[1] + 9.0], [SH[0] + 1.6, 3.8, SH[1]], 42),
-    fx=[fx('angry', 'JJ', 0.0)])
+    fx=[fx('angry', 'JJ', 0.0)], gaze={'on': 'JJ', 'who': ['SIS']})
 say(t + 0.75, 'JJ', 'Hahaha!', 0.9)
 cue(t + 0.8, 'random/levelup', -16)
 
 for k in (5, 7):
     accept(f'slide JJ@{k}', 'JJ вскакивает с полотенца и разворачивается к пирсу')
 accept('slide SIS@5', 'сестра вскакивает с полотенца')
-for k in (4, 6):
+for k in (4, 8):
     accept(f'slide MIKF@{k}', 'Майки сидит на надувном кольце на воде, его крутит и подбрасывает')
-for k in (15, 16, 17, 19, 20, 21, 22):
-    accept(f'wall JJ@{k}', 'JJ стоит в воде по пояс: вода из блоков льда')
-    accept(f'ground JJ@{k}', 'JJ стоит в воде по пояс')
-accept('wall BOSS@18', 'разбойник в воде по пояс')
-
-for k in (1, 2, 3, 4, 6, 21, 22):
-    accept(f'wall MIKF@{k}', 'Майки в воде по пояс на кольце')
-    accept(f'ground MIKF@{k}', 'Майки в воде по пояс на кольце')
-
-accept('wall SIS@10', 'сестра держит спасательный круг у руки')
-accept('wall JJ@13', 'круг сбивает JJ с пирса, он падает через перила')
-accept('wall buoy@13', 'круг падает с JJ через перила в воду')
 
 done()

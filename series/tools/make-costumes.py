@@ -110,7 +110,7 @@ def dark_sister():
     look.update({'iris': [220, 24, 24], 'irisDark': [220, 24, 24]})
     # her smile has two fangs and her eyes stay open in joy and in a smirk, the red iris in the white (3:04-3:08)
     # her eyes as the reference draws them: white, a small red pupil in the middle (8:46)
-    look.update({'fangs': True, 'eyesOf': {'joy': 'open', 'smug': 'open'}, 'irisBox': [0.5, 0.5], 'irisLow': False})
+    look.update({'fangs': True, 'irisBox': [0.5, 0.5], 'irisLow': False})
     # more alive faces (the owner, 24.11: «эмоционал более качественно, разнообразно»): the big red irises of 3:04-3:08,
     # an open smile with fangs in joy and laughter, a smirk when sly, an open O in a fright
     look.update({'irisBox': [1, 1.5], 'irisLow': True,

@@ -193,7 +193,7 @@ t = shot(1.8, {
     'MIK': actor(*P(-26, -10), -90, 'fall_forward', 'dizzy', act=shake(0.0, 1.8, 0.9)),
     'JJ': actor(*P(-20, -10), -90, 'point_laugh', 'laugh', act=busy('point_laugh', 'laugh_bend', 0.0, 1.8, 0.45)),
     'SIS': actor(*P(-17, -7), -110, 'laugh_bend', 'laugh', act=busy('laugh_bend', 'stand_smile', 0.15, 1.8, 0.45)),
-}, cam('JJ', E(-26.5, 4.4, -1.5), E(-19.5, 3.4, -9.0), 46))
+}, cam('JJ', E(-26.5, 4.4, -1.5), E(-19.5, 3.4, -9.0), 46), side=True)
 say(t + 0.1, 'JJ', 'Hahaha! Gotcha!', 1.2)
 
 # 49. far down the beach the host comes with a megaphone

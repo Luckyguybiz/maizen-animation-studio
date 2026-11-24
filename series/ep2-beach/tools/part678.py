@@ -57,7 +57,7 @@ cue(t + 0.12, 'random/explode2', -8)
 t = shot(2.2, {'DSIS': actor(*SIS_S, 0, 'power_spread', 'anger', act=busy('power_spread', 'push_hands', 0.0, 2.2, 0.4), dy=3.0)},
          cam('DSIS', [GREAT[0] - 4, 6.0, GREAT[1] + 40], [GREAT[0], 4.0, GREAT[1]], 52), light=SUN,
          props=[great('castle_great1', at=[GREAT[0], -11, GREAT[1]], to=[GREAT[0], 0, GREAT[1]], tm=0.1, dur=1.6, ease='out')],
-         fx=[fx('crumbs', 'DSIS', k, tex='sand') for k in (0.3, 0.9, 1.5)])
+         fx=[fx('crumbs', 'DSIS', k, tex='sand') for k in (0.3, 0.9, 1.5)], back=True)
 for k in (0.2, 0.5, 0.8, 1.1, 1.4):
     cue(t + k, f'block/sand/sand{12 + int(k * 5)}', -2)
 cue(t + 0.1, 'note/bassattack', -4)
@@ -86,7 +86,7 @@ cue(t + 0.55, 'random/anvil_land', -14)
 # 119. low: the keep shoots up to the sky, the flag on top
 t = shot(2.2, {'DSIS': actor(*SIS_S, 0, 'power_spread', 'anger', act=busy('power_spread', 'push_hands', 0.0, 2.2, 0.45), dy=3.0)},
          cam('DSIS', [GREAT[0] - 6, 1.5, GREAT[1] + 34], [GREAT[0], 14.0, GREAT[1]], 56, move='push', amt=0.1), light=SUN,
-         props=[great('castle_great2', t1=0.15), great('castle_great3', at=[GREAT[0], -10, GREAT[1]], to=[GREAT[0], 0, GREAT[1]], tm=0.15, dur=1.2, ease='pop')])
+         props=[great('castle_great2', t1=0.15), great('castle_great3', at=[GREAT[0], -10, GREAT[1]], to=[GREAT[0], 0, GREAT[1]], tm=0.15, dur=1.2, ease='pop')], back=True)
 cue(t + 0.2, 'block/sand/sand20', 0)
 cue(t + 1.4, 'ui/toast/challenge_complete', -6)
 
@@ -133,9 +133,10 @@ cue(t + 0.85, 'block/sand/sand21', 0)
 t = shot(1.8, {'BOSS': actor(C3[0] - 1.2, C3[1], 180, 'hole_peek', 'dizzy', act=shake(0.0, 1.8, 1.0), dy=-1.8),
                'P1': actor(C3[0] + 1.4, C3[1] + 0.6, 160, 'hole_peek', 'dizzy', act=shake(0.1, 1.7, 1.2), dy=-1.8),
                'P2': actor(C3[0], C3[1] + 2.2, 200, 'hole_peek', 'dizzy', act=shake(0.2, 1.6, 0.9), dy=-1.8)},
-         cam('BOSS', [C3[0], 4.0, C3[1] + 10], [C3[0], 2.4, C3[1]], 42), props=[HEAP],
+         cam('BOSS', [C3[0] - 1, 7.5, C3[1] + 8], [C3[0], 1.2, C3[1] + 0.5], 42), props=[HEAP],
          fx=[fx('dizzy', 'BOSS', 0.1, dur=1.6), fx('dizzy', 'P1', 0.2, dur=1.5)])
 cue(t + 0.3, 'mob/pillager/hurt1', -6)
+accept('hand BOSS@14', 'разбойники закопаны в кучу песка по шею: из неё торчат только головы, это гэг')
 for k in (14,):
     for w in ('BOSS', 'P1', 'P2'):
         accept(f'slide {w}@{k}', 'разбойники закопаны в песок по шею, качают головами')
@@ -181,8 +182,9 @@ say(t + 0.2, 'JJ', 'Poor Mikey...', 0.9)
 
 # 139-140. far out at sea behind Mikey, the fin again
 t = shot(2.0, {'MIK': actor(*MIK_P, 180, 'sad_slump', 'sad', act=busy('sad_slump', 'stand_worried', 0.0, 2.0, 0.7))},
-         cam('MIK', [MIK_P[0] - 2, 4.0, MIK_P[1] + 12], [MIK_P[0], 3.0, MIK_P[1] - 20], 46), props=[PILE,
-         prop('fin', [MIK_P[0] + 30, 0, -62], to=[MIK_P[0] + 4, 0, -36], tm=0.0, dur=2.0, scale=0.45)])
+         cam('MIK', [MIK_P[0] - 2, 4.0, MIK_P[1] + 12], [MIK_P[0], 3.0, MIK_P[1] - 20], 46),
+         props=[PILE] + swim('fin', (MIK_P[0] + 30, -62), (MIK_P[0] + 4, -38), 2.0, scale=0.14)[0],
+         fx=swim('fin', (MIK_P[0] + 30, -62), (MIK_P[0] + 4, -38), 2.0, scale=0.14)[1])
 cue(t + 0.3, 'note/bass', -4)
 cue(t + 1.1, 'note/bass', -4)
 
@@ -201,20 +203,23 @@ FIN_AT = (EDGE[0] + 4, -30.0)
 # 143. wide: Mikey goes down to the water with his bucket; the fin heads straight at him
 t = shot(2.0, {'MIK': actor(MIK_P[0], -6, 0, 'carry_front', 'sad', act=[{'t': 0.0, 'walk': [list(EDGE)], 'dur': 1.6}, {'t': 1.7, 'pose': 'look_down'}])},
          cam('MIK', [EDGE[0] + 14, 6.0, EDGE[1] + 14], [EDGE[0] + 2, 1.5, EDGE[1] - 4], 48),
-         props=[prop('fin', [EDGE[0] + 26, 0, -60], to=[FIN_AT[0], 0, FIN_AT[1]], tm=0.0, dur=2.0, scale=0.45)], establish=True)
+         props=swim('fin', (EDGE[0] + 26, -60), FIN_AT, 2.0, scale=0.14)[0], fx=swim('fin', (EDGE[0] + 26, -60), FIN_AT, 2.0, scale=0.14)[1], establish=True)
+accept('wall HOST@10', 'ведущий держит плавник в руках')
+accept('wall HOST@16', 'ведущий наклоняется к куче Майки и задевает её край')
+accept('wall fin@1', 'пена следа плавника у самой кромки ложится на мокрый песок')
 cue(t + 0.4, 'note/bass', -4)
 cue(t + 1.2, 'note/bass', -3)
 
 # 144. Mikey looks up: the fin right before him
 t = shot(1.0, {'MIK': actor(*EDGE, 0, 'look_down', 'fear', act=[{'t': 0.1, 'pose': 'jolt_startle', 'lift': 0.3}])},
          cam('MIK', [EDGE[0] - 3, 4.4, EDGE[1] - 6], [EDGE[0], 4.2, EDGE[1]], 40, punch=0.25, punch_t=0.1),
-         props=[prop('fin', [FIN_AT[0], 0, FIN_AT[1]], scale=0.45)], fx=[fx('sweat', 'MIK', 0.1)])
+         props=[prop('fin_helmet', [FIN_AT[0], SEA_Y - 0.4, FIN_AT[1]], scale=0.14)], fx=[fx('sweat', 'MIK', 0.1)])
 say(t + 0.1, 'MIK', 'Eep!', 0.6)
 
 # 145. eyes shut, he swings his spade: BONG
 t = shot(1.2, {'MIK': actor(*EDGE, 20, 'wind_up_r', 'closed', act=[{'t': 0.3, 'pose': 'punch_r', 'face': 'shout'}])},
          cam('MIK', [EDGE[0] - 6, 3.4, EDGE[1] - 2], [EDGE[0] + 2, 2.6, EDGE[1] - 4], 44, shake=0.5, shake_t=0.35),
-         props=[prop('fin', [FIN_AT[0], 0, FIN_AT[1]], scale=0.45)], fx=[fx('crit', 'MIK', 0.35), fx('flash', 'MIK', 0.35, color=[255, 255, 255])])
+         props=[prop('fin_helmet', [FIN_AT[0], SEA_Y - 0.4, FIN_AT[1]], scale=0.14)], fx=[fx('crit', 'MIK', 0.35), fx('flash', 'MIK', 0.35, color=[255, 255, 255])])
 say(t + 0.3, 'MIK', 'Take THAT!', 0.8)
 cue(t + 0.35, 'block/bell/bell_use01', 0)
 
@@ -222,7 +227,7 @@ cue(t + 0.35, 'block/bell/bell_use01', 0)
 BW = (FIN_AT[0], FIN_AT[1] + 1)
 t = shot(1.8, {'BOSS': actor(*BW, 200, 'dizzy_sway', 'dizzy', act=shake(0.0, 1.8, 1.0), dy=-2.5)},
          cam('BOSS', [BW[0] - 3, 3.6, BW[1] + 8], [BW[0], 2.8, BW[1]], 42),
-         props=[prop('fin', [BW[0], 5.2, BW[1]], to=[BW[0] + 8, 9, BW[1] - 6], tm=0.0, dur=0.7, spin=500, scale=0.32, t1=0.75)],
+         props=[prop('fin_helmet', [BW[0], 3.8, BW[1]], to=[BW[0] + 8, 8, BW[1] - 6], tm=0.0, dur=0.7, spin=500, scale=0.13, t1=0.75)],
          fx=[fx('dizzy', 'BOSS', 0.2, dur=1.5), fx('splash', 'BOSS', 0.0)])
 cue(t, 'liquid/splash', -4)
 cue(t + 0.4, 'mob/pillager/hurt2', -6)
@@ -255,8 +260,8 @@ say(t + 0.1, 'SIS', "You're the shark!", 1.2)
 MX, MZ = SEA_MIK
 t = shot(1.6, {'MIKF': actor(MX, MZ, 160, 'idle_relaxed', 'closed', act=snore(0.0, 1.6), dy=-1.9)},
          cam('MIKF', [MX - 10, 7.0, MZ + 18], [MX + 6, 0.5, MZ - 3], 48),
-         props=[prop('fin', [MX + 30, 0, MZ - 5], to=[MX + 12, 0, MZ - 3], tm=0.0, dur=1.6, scale=0.45)],
-         fx=[fx('flash', 'MIKF', 0.0, color=[255, 255, 255])], light='blocky-golden')
+         props=swim('fin', (MX + 30, MZ - 5), (MX + 12, MZ - 3), 1.6, scale=0.14)[0],
+         fx=[fx('flash', 'MIKF', 0.0, color=[255, 255, 255])] + swim('fin', (MX + 30, MZ - 5), (MX + 12, MZ - 3), 1.6, scale=0.14)[1], light='blocky-golden')
 cue(t, 'entity/player/attack/sweep3', -4)
 accept('wall MIKF@8', 'Майки в воде по пояс на кольце')
 accept('ground MIKF@8', 'Майки в воде по пояс на кольце')
@@ -270,7 +275,7 @@ say(t + 0.1, 'JJ', 'You faked it!', 1.0)
 t = shot(1.6, {'HOST': actor(*RUN[2], -30, 'reach_table', 'anger', act=busy('reach_table', 'hold_item_forward', 0.0, 1.6, 0.6)),
                'BOSS': actor(BW[0] - 1, BW[1] + 4, 160, 'sad_slump', 'sad', act=busy('sad_slump', 'shrug', 0.0, 1.6, 0.6), dy=-1.0)},
          cam('HOST', [RUN[2][0] + 7, 4.6, RUN[2][1] - 3], [RUN[2][0] - 1, 3.6, RUN[2][1] - 4], 44),
-         props=[prop('fin', [RUN[2][0] - 2.6, 3.0, RUN[2][1] - 2.8], scale=0.25)])
+         props=[prop('fin_helmet', [RUN[2][0] - 1.2, 1.6, RUN[2][1] - 1.0], scale=0.1)])
 say(t + 0.2, 'HOST', 'Cheaters! You are out!', 1.3)
 accept('ground BOSS@11', 'главарь выходит из воды на мелководье')
 
@@ -329,6 +334,7 @@ done()
 
 # ================================================================ part 8: the end
 part('part8')
+accept('wall MIK@2', 'Майки прижимает золотую лопатку к груди')
 ST = (75.0, 61.0)
 MIK_ST = (ST[0], ST[1])
 HOST_ST = (ST[0] + 3.4, ST[1])

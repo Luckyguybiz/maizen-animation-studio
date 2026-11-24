@@ -44,6 +44,8 @@ def main():
     only = int(a[a.index('--only') + 1]) if '--only' in a else None
     quality = a[a.index('--quality') + 1] if '--quality' in a else 'final'
     flag = ['--final'] if quality == 'final' else []
+    # the background blur of the reference look at half (the owner: «слишком размыто, размытие фона слабее»)
+    flag += ['--tune', json.dumps({'dof': 1})]
     plan = os.path.join(WORK, 'film.json')
     film = json.load(open(plan, encoding='utf-8'))
     fps = film['fps']

@@ -136,14 +136,33 @@ t = shot(1.4, {
     fx=[fx('emote', 'MIKS', 0.15, icon='exclaim', dur=0.8), fx('angry', 'MIKS', 0.8)])
 say(t + 0.15, 'MIKS', 'You again?!', 0.9)
 
-# 4. she charges up: a purple aura, stronger than before
+# 4. she charges up: a purple aura, stronger than before (note 49, «как в рефе делают прям много»: the runes gather at
+# her hands while she rubs them, then a burst: a flash, stars flying off both hands, a hard shake; swirls rise from both hands
+# and dark smoke on both sides of her while she floats up once more, a second flash on her laugh. Her feet are under
+# the frame of this low lens, so no dust: the smoke stands beside her where it is seen; nothing lingers on her face)
+_back = ahead(P, GUARD, -0.8)
+_side = (GUARD[1] - P[1], -(GUARD[0] - P[0]))
+_n = math.hypot(*_side)
+AURA = [[round(_back[0] + s * 2.4 * _side[0] / _n, 2), 1.2, round(_back[2] + s * 2.4 * _side[1] / _n, 2)] for s in (1, -1)]
+_front = ahead(P, GUARD, 0.3)
+PALMS = [[round(_front[0] + s * 2.2 * _side[0] / _n, 2), 2.8, round(_front[2] + s * 2.2 * _side[1] / _n, 2)] for s in (1, -1)]   # her hands spread
 t = shot(2.0, {
-    'SIS': actor(*P, S_AT_M, 'evil_rub_hands', 'joy', act=[{'t': 0.3, 'pose': 'power_spread', 'lift': 0.3}, {'t': 1.4, 'pose': 'point_laugh', 'face': 'laugh'}]),
-}, cam('SIS', ahead(P, GUARD, 5.6, 3.2), [P[0], 4.3, P[1]], 46, shake=0.3, shake_t=0.35),
-    fx=[fx('runes', 'SIS', 0.3, dur=1.0, hand='Right', color=PURPLE), fx('runes', 'SIS', 0.3, dur=1.0, hand='Left', color=PURPLE),
-        fx('flash', 'SIS', 0.35, color=[200, 140, 255]), fx('sparkles', 'SIS', 0.4, color=PURPLE)])
+    'SIS': actor(*P, S_AT_M, 'evil_rub_hands', 'joy', act=[{'t': 0.3, 'pose': 'power_spread', 'lift': 0.3}, {'t': 0.85, 'lift': 0.35, 'dur': 0.4},
+                                                          {'t': 1.4, 'pose': 'point_laugh', 'face': 'laugh'}]),
+}, cam('SIS', ahead(P, GUARD, 5.6, 3.2), [P[0], 4.3, P[1]], 46, shake=0.6, shake_t=0.32, move='push', amt=0.1),
+    fx=[fx('runes', 'SIS', 0.0, dur=1.3, hand='Right', color=PURPLE, rate=16), fx('runes', 'SIS', 0.0, dur=1.3, hand='Left', color=PURPLE, rate=16),
+        fx('flash', 'SIS', 0.32, color=[200, 140, 255]),
+        {'type': 'crit', 't': 0.34, 'at': PALMS[0], 'color': PURPLE, 'count': 8}, {'type': 'crit', 't': 0.36, 'at': PALMS[1], 'color': PURPLE, 'count': 8},
+        fx('spell', 'SIS', 0.35, dur=1.5, hand='Right', color=PURPLE), fx('spell', 'SIS', 0.35, dur=1.5, hand='Left', color=PURPLE),
+        {'type': 'smoke', 't': 0.35, 'at': AURA[0], 'dur': 1.5, 'rate': 3, 'color': [120, 60, 180]},
+        {'type': 'smoke', 't': 0.4, 'at': AURA[1], 'dur': 1.5, 'rate': 3, 'color': [120, 60, 180]},
+        fx('sparkles', 'SIS', 0.4, color=PURPLE, count=10), fx('sparkles', 'SIS', 1.0, color=PINK, count=8),
+        fx('flash', 'SIS', 1.4, color=[255, 150, 230], size=3)])
 cue(t + 0.3, 'mob/evocation_illager/cast2', -5)
+cue(t + 0.32, 'random/explode1', -16)
 cue(t + 0.35, 'random/levelup', -10)
+cue(t + 0.85, 'mob/evocation_illager/cast1', -10)
+cue(t + 1.4, 'random/orb', -10)
 say(t + 0.15, 'SIS', 'I got stronger! Hehehe!', 1.5)
 
 # 5. he squares up, from below
@@ -267,19 +286,37 @@ t = shot(2.4, {
 cue(t + 1.4, 'note/bass', -3)
 say(t + 0.15, 'JJP', 'MIKEY?!', 0.9)
 
-# 19. what he sees: the two under the window, waving up at him
+# 19. what he sees: the two under the window, waving up at him (note 50, «более качественно надо рукой помахать
+# интересней»: the whole body waves, not the arm alone: both look at JJ in the window, rock from side to side and hop;
+# Mikey bounces twice and lands in a puff, she ends the wave with a hand on her heart, hearts over her. She stands half a
+# stud farther from him than before: her waving arm went behind his back. A wave ends where its arm passes the middle
+# (a cycle of 0.2232 s a half), so the arm goes on into the next pose without a jump)
 t = shot(1.6, {
-    'SIS': actor(*WAVE_S, 0, 'wave_hi', 'joy', act=[{'t': 0.05, 'cycle': 'wave', 'cdur': 1.4}]),
-    'MIKC': actor(*WAVE_M, 0, 'wave_hi', 'love', act=[{'t': 0.2, 'cycle': 'wave', 'cdur': 1.3}]),
+    'SIS': actor(WAVE_S[0] - 0.5, WAVE_S[1], 0, 'wave_hi', 'joy', act=[{'t': 0.0, 'cycle': 'wave', 'cdur': 1.116}, {'t': 0.1, 'lift': 0.3, 'dur': 0.3},
+                                                   {'t': 0.1, 'turn': -10, 'dur': 0.3}, {'t': 0.45, 'turn': 18, 'dur': 0.35}, {'t': 0.85, 'turn': -8, 'dur': 0.3},
+                                                   {'t': 1.116, 'pose': 'hand_on_chest', 'face': 'love', 'dur': 0.3}, {'t': 1.15, 'lift': 0.2, 'dur': 0.3}]),
+    # (his bigger turns happen in the air, on his hops: turned on the ground his soles would slide)
+    'MIKC': actor(*WAVE_M, 0, 'wave_hi', 'love', act=[{'t': 0.0, 'cycle': 'wave', 'cdur': 1.6}, {'t': 0.1, 'turn': 8, 'dur': 0.3},
+                                                     {'t': 0.55, 'lift': 0.45, 'dur': 0.35}, {'t': 0.58, 'turn': -16, 'dur': 0.28},
+                                                     {'t': 1.1, 'lift': 0.3, 'dur': 0.3}, {'t': 1.13, 'turn': 14, 'dur': 0.24}]),
 }, cam('SIS', [-48.75, 4.6, -21.2], [-49.2, 3.9, -12.4], 46), light=HALL,
-    fx=[fx('hearts', 'MIKC', 0.0, dur=1.6, rate=2)])
+    gaze={'at': [WIN[0], 4.5, WIN[1]], 'who': ['SIS', 'MIKC']},
+    fx=[fx('hearts', 'MIKC', 0.0, dur=1.6, rate=2), fx('land', 'MIKC', 0.9, power=0.6), fx('land', 'MIKC', 1.4, power=0.5),
+        fx('hearts', 'SIS', 1.15, dur=0.45, rate=3), fx('sparkles', 'SIS', 1.15, color=PINK, count=6)])
+cue(t + 1.15, 'note/harp', -10)
 say(t + 0.15, 'SIS', 'Good night, my future husband!', 1.4)
 
-# 20. JJ: noooo!
+# 20. JJ: noooo! (note 51, «можно больше эмоций слез добавить»: he screams with his arms up and the wailing face, streams
+# down both cheeks, panic drops fly off his head, then he breaks down, his shoulders heaving with each sob, two fountains
+# of tears; he keeps looking at the two below, so his bowed head does not hide his face; the lens creeps in on his face
+# instead of backing away)
 t = shot(2.6, {
-    'JJP': actor(*WIN, 180, 'scared_hands_up', 'cry', act=[{'t': 0.2, 'pose': 'scream_arms_up', 'lift': 0.3}, {'t': 1.2, 'pose': 'cry_standing'}]),
-}, cam('JJP', [WIN[0], 4.5, -14.6], [WIN[0], 4.6, WIN[1]], 44, shake=0.5, shake_t=0.3, move='pull', amt=0.2), light=HALL,
-    fx=[fx('tears', 'JJP', 0.2, dur=2.4)])
+    'JJP': actor(*WIN, 180, 'scared_hands_up', 'cry2', act=[{'t': 0.05, 'pose': 'scream_arms_up', 'lift': 0.3}, {'t': 1.0, 'pose': 'cry_standing', 'dur': 0.35},
+                                                        {'t': 1.45, 'lift': 0.12, 'dur': 0.25}, {'t': 1.8, 'lift': 0.12, 'dur': 0.25}, {'t': 2.15, 'lift': 0.12, 'dur': 0.25}]),
+}, cam('JJP', [WIN[0], 4.5, -14.6], [WIN[0], 4.6, WIN[1]], 44, shake=0.5, shake_t=0.3, move='push', amt=0.15), light=HALL,
+    gaze={'at': [-49.2, 4.0, -12.4], 'who': ['JJP']},
+    fx=[fx('tears', 'JJP', 0.1, dur=2.5, rate=14, color=[150, 215, 255]), fx('tears', 'JJP', 0.9, dur=1.7, rate=10, color=[150, 215, 255]),
+        fx('sweat', 'JJP', 0.25)])
 say(t + 0.1, 'JJP', 'Noooooo!', 1.0)
 
 plan = {

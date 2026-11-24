@@ -40,7 +40,7 @@ cue(t + 1.2, 'note/pling', -14)
 # 4. the boss whispers: the spade is ours
 t = shot(1.8, {'BOSS': actor(*P(-3.0, -4.0), 180, 'evil_rub_hands', 'smug', act=busy('evil_rub_hands', 'sneak', 0.0, 1.8, 0.5))},
          cam('BOSS', [X0 - 4.5, 4.4, Z0 + 2.5], [X0 - 3.0, 4.2, Z0 - 4.0], 40), light=MOON)
-say(t + 0.1, 'BOSS', "Shh... the golden spade is ours now...", 1.6)
+say(t + 0.1, 'BOSS', "Shh... the spade is ours.", 1.6)
 
 # 5. he reaches for it, slowly, over the sleeper
 t = shot(2.0, {'BOSS': actor(*P(-1.2, -2.8), 180, 'sneak', 'smug', act=[{'t': 0.3, 'pose': 'reach_table'}]),

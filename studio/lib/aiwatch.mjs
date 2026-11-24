@@ -1,0 +1,101 @@
+// Автоматика локальных моделей: общие пути и чтение отчётов. Пишет отчёты bin/ai-watch.mjs, читают bin/ai.mjs report,
+// страница студии (файлы лежат в studio/data/ai и отдаются как /files/data/ai/...) и агенты.
+//
+// За чем следит сторож («цель»):
+//   сцена: папка с plan.json, ролики лежат прямо в ней. Ключ как в студии: "scene1", "ep2-beach/part3", "episode1/s04".
+//   фильм: папка с film.json (общий план фильма), ролики в ней и в подпапках (pieces, preview). Ключ: "episode1/film".
+import fs from 'node:fs';
+import path from 'node:path';
+import { DATA, SERIES, LOGS, readJson } from './common.mjs';
+
+export const AI_DIR = path.join(DATA, 'ai');
+export const CRITIC_DIR = path.join(AI_DIR, 'critic');   // critic/<цель>/<имя ролика>.json и кадры с замечаниями в critic/<цель>/frames
+export const LINES_DIR = path.join(AI_DIR, 'lines');     // lines/<сцена>.json
+export const STATE_FILE = path.join(AI_DIR, 'watch-state.json');
+export const STATUS_FILE = path.join(AI_DIR, 'status.json');   // что делает сторож сейчас: для страницы студии
+export const FORCED_FILE = path.join(AI_DIR, 'forced.jsonl');  // заявки «проверь это»
+export const PID_FILE = path.join(AI_DIR, 'watch.pid');
+export const WATCH_LOG = path.join(LOGS, 'ai-watch.log');
+
+export const safeKey = (key) => key.replace(/[\\/]/g, '__');
+
+/** папка сцены -> ключ сцены: series/scenes/scene1 -> "scene1", series/ep2-beach/scenes/part3 -> "ep2-beach/part3" */
+export function sceneKeyOf(dir) {
+  const parts = path.relative(SERIES, dir).split(path.sep).filter(Boolean);
+  if (fs.existsSync(path.join(dir, 'film.json')) && !fs.existsSync(path.join(dir, 'plan.json'))) return `${parts[0] || path.basename(dir)}/film`;
+  if (parts.length === 2 && parts[0] === 'scenes') return parts[1];
+  if (parts.length === 3 && parts[1] === 'scenes') return `${parts[0]}/${parts[2]}`;
+  return parts.join('/');
+}
+
+function walkDirs(root, depth, out) {
+  let list; try { list = fs.readdirSync(root, { withFileTypes: true }); } catch { return out; }
+  const has = (n) => list.some((d) => d.isFile() && d.name === n);
+  if (has('plan.json')) out.push({ dir: root, kind: 'scene', planFile: path.join(root, 'plan.json') });
+  else if (has('film.json')) out.push({ dir: root, kind: 'film', planFile: path.join(root, 'film.json') });
+  if (depth > 0) for (const d of list) if (d.isDirectory() && !d.name.startsWith('.') && d.name !== 'node_modules') walkDirs(path.join(root, d.name), depth - 1, out);
+  return out;
+}
+
+/** все цели: сцены и фильмы (до 4 уровней от series) */
+export function targets() {
+  return walkDirs(SERIES, 4, []).map((t) => ({ ...t, key: sceneKeyOf(t.dir) }));
+}
+export const sceneDirs = () => targets().map((t) => t.dir);
+
+/** ключ -> цель (или null) */
+export function targetOf(key) {
+  const all = targets();
+  return all.find((t) => t.key === key) || all.find((t) => path.basename(t.dir) === key) || null;
+}
+export const sceneDirOf = (key) => targetOf(key)?.dir || null;
+
+/** цель, которой принадлежит ролик (сцена: ролик в её папке; фильм: в папке фильма или её подпапке) */
+export function targetOfVideo(file) {
+  const dir = path.dirname(path.resolve(file));
+  const all = targets();
+  return all.find((t) => t.dir === dir) || all.find((t) => t.kind === 'film' && path.dirname(dir) === t.dir) || null;
+}
+
+function mp4In(dir) {
+  let list; try { list = fs.readdirSync(dir, { withFileTypes: true }); } catch { return []; }
+  return list.filter((d) => d.isFile() && /\.mp4$/i.test(d.name)).map((d) => {
+    const file = path.join(dir, d.name); const st = fs.statSync(file);
+    return { file, name: d.name, mtimeMs: st.mtimeMs, size: st.size };
+  });
+}
+
+/** ролики цели, новые первыми: у сцены прямо в папке, у фильма ещё и в подпапках (pieces, preview) */
+export function sceneVideos(dir) {
+  let out = mp4In(dir);
+  if (fs.existsSync(path.join(dir, 'film.json')) && !fs.existsSync(path.join(dir, 'plan.json'))) {
+    let list = []; try { list = fs.readdirSync(dir, { withFileTypes: true }); } catch { /* */ }
+    for (const d of list) if (d.isDirectory() && !d.name.startsWith('.')) out = out.concat(mp4In(path.join(dir, d.name)));
+  }
+  return out.sort((a, b) => b.mtimeMs - a.mtimeMs);
+}
+
+export function criticReportFile(key, video) { return path.join(CRITIC_DIR, safeKey(key), `${path.basename(video, path.extname(video))}.json`); }
+export function linesReportFile(key) { return path.join(LINES_DIR, `${safeKey(key)}.json`); }
+
+/** отчёт критика по ролику; fresh: сделан именно для этой версии файла */
+export function criticReportFor(key, v) {
+  const r = readJson(criticReportFile(key, v.file), null);
+  if (!r) return null;
+  return { ...r, fresh: r.videoSize === v.size && Math.abs(Date.parse(r.videoMtime) - v.mtimeMs) < 2000 };
+}
+
+/** сводка по цели: ролики с отчётами критика (новые первыми), отчёт вычитки реплик (только у сцен) */
+export function sceneReport(key) {
+  const t = targetOf(key);
+  if (!t) return null;
+  const videos = sceneVideos(t.dir).map((v) => ({ ...v, critic: criticReportFor(t.key, v) }));
+  const newest = videos[0] || null;
+  const lines = t.kind === 'scene' ? readJson(linesReportFile(t.key), null) : null;
+  let planMtime = 0; try { planMtime = fs.statSync(t.planFile).mtimeMs; } catch { /* */ }
+  return { key: t.key, kind: t.kind, dir: t.dir, planFile: t.planFile, videos, newest, critic: newest?.critic || null, lines: lines ? { ...lines, fresh: Math.abs(Date.parse(lines.planMtime) - planMtime) < 2000 } : null };
+}
+
+export function watcherPid() {
+  try { const pid = Number(fs.readFileSync(PID_FILE, 'utf8').trim()); if (!pid) return 0; process.kill(pid, 0); return pid; } catch (e) { return e.code === 'EPERM' ? -1 : 0; }
+}

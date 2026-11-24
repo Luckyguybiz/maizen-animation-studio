@@ -23,15 +23,17 @@ PLOT_MIK = (78.75, 8.75)
 PLOT_BAD = (103.75, 8.75)
 STAGE = (75.0, 57.5)            # the middle of the stage (blocks 22..38, z 20..26), its top 1 block up
 STAGE_Y = 2.5
+SEA_Y = 0.1                     # the top of the sea (a block of it on the sand), where things float
+BUOYS = [(x * 2.5, -44 * 2.5) for x in range(-110, 120, 9)]   # the line of buoys of the swimming area (studs)
 
 S = {'shots': [], 'lines': [], 'cues': [], 'T': 0.0, 'id': None, 'cast': {}, 'accept': [], 'captions': []}
 
 CAST = {
     'JJ': 'jj_beach', 'SIS': 'jj_sister_beach', 'DSIS': 'jj_sister_beach_dark', 'MIK': 'mikey_beach', 'MIKF': 'mikey_float',
-    'HOST': 'host', 'BOSS': 'pillager_boss', 'P1': 'pillager', 'P2': 'pillager',
+    'HOST': 'host', 'BOSS': 'pillager_boss', 'BOSSW': 'pillager_boss_swim', 'P1': 'pillager', 'P2': 'pillager',
 }
-COLORS = {'JJ': '#5fc8ff', 'SIS': '#ff8cc8', 'DSIS': '#ff5050', 'MIK': '#9be15d', 'MIKF': '#9be15d', 'HOST': '#ffd75f', 'BOSS': '#b0b0b0', 'P1': '#b0b0b0', 'P2': '#b0b0b0'}
-VOICE_OF = {'JJ': 'jj', 'SIS': 'sister', 'DSIS': 'sister', 'MIK': 'mikey', 'MIKF': 'mikey', 'HOST': 'host', 'BOSS': 'boss', 'P1': 'boss', 'P2': 'boss'}
+COLORS = {'JJ': '#5fc8ff', 'SIS': '#ff8cc8', 'DSIS': '#ff5050', 'MIK': '#9be15d', 'MIKF': '#9be15d', 'HOST': '#ffd75f', 'BOSS': '#b0b0b0', 'BOSSW': '#b0b0b0', 'P1': '#b0b0b0', 'P2': '#b0b0b0'}
+VOICE_OF = {'JJ': 'jj', 'SIS': 'sister', 'DSIS': 'sister', 'MIK': 'mikey', 'MIKF': 'mikey', 'HOST': 'host', 'BOSS': 'boss', 'BOSSW': 'boss', 'P1': 'boss', 'P2': 'boss'}
 
 
 def part(pid):
@@ -90,6 +92,44 @@ def prop(kind, at, **kw):
     return p
 
 
+def swim(kind, a, b, dur, t0=0.0, scale=1.0, seg=0.45, arc=0.1, splash=0.4, yaw=None, spin=0.0):
+    """a thing that swims from a to b (studs, [x, z]) in a shot: in pieces of `seg` seconds, each rising and dipping a
+    little (the bob of a swim), turned along its way (its front is -x), with splashes of the game at its place every
+    `splash` seconds. Returns (props, fx)."""
+    import math
+    dx, dz = b[0] - a[0], b[1] - a[1]
+    y0 = yaw if yaw is not None else round(math.degrees(math.atan2(dz, -dx)), 1)
+    n = max(1, round(dur / seg))
+    props, fxs = [], []
+    for k in range(n):
+        u0, u1 = k / n, (k + 1) / n
+        p0 = [a[0] + dx * u0, SEA_Y, a[1] + dz * u0]
+        p1 = [a[0] + dx * u1, SEA_Y, a[1] + dz * u1]
+        extra = {'t0': round(t0 + dur * u0, 3)} if k else {}
+        if k < n - 1:
+            extra['t1'] = round(t0 + dur * u1, 3)
+        props.append(prop(kind, p0, to=p1, tm=round(t0 + dur * u0, 3), dur=round(dur / n, 3), arc=arc * (1 if k % 2 == 0 else -0.6),
+                          scale=scale, yaw=round(y0 + spin * u0, 1), spin=round(spin / n, 1), **extra))
+    if splash:
+        k = 0
+        while k * splash < dur - 0.1:
+            u = k * splash / dur
+            fxs.append({'type': 'splash', 't': round(t0 + k * splash, 2), 'at': [round(a[0] + dx * u, 2), SEA_Y + 0.2, round(a[1] + dz * u, 2)], 'count': 6})
+            k += 1
+    return props, fxs
+
+
+def bob(acts, t0, t1, every=0.9, lift=0.2):
+    """a body on the water rocks on the waves: small rises from t0 to t1 where its actions do not lift it already"""
+    busy_lift = [(a.get('t', 0), a.get('t', 0) + a.get('dur', 0.5)) for a in acts if 'lift' in a]
+    t, out = t0, []
+    while t < t1 - 0.3:
+        if not any(s - 0.2 < t + every and t < e + 0.1 for s, e in busy_lift):
+            out.append({'t': round(t, 2), 'lift': lift, 'dur': round(min(every, t1 - t), 2), 'ease': 'smooth'})
+        t += every
+    return acts + out
+
+
 def say(t, who, text, dur, key=None):
     """a line: shown only as mouth movement (no subtitles, as the owner asked for the first video); its take, when the
     voice script has made it, sets how long it lasts and moves the mouth by its loudness"""
@@ -97,8 +137,11 @@ def say(t, who, text, dur, key=None):
     lid = key or f"{S['id']}_{n:02d}"
     l = {'t': round(t, 3), 'who': who, 'text': text, 'dur': dur, 'sub': False, 'id': lid}
     take = f'{VOICE}/{lid}.wav'
+    l['room'] = dur
     if os.path.exists(take):
         l['voice'] = take
+        # the check of the standard counts a line for as long as its `dur` says: the take's own length
+        l['dur'] = round(take_seconds(take), 2)
     S['lines'].append(l)
 
 
@@ -156,7 +199,7 @@ def pace(breath=0.35, most=1.6):
         # the added tail is not a still frame (the engine's idle and pause): every body in the shot keeps moving a
         # little through it, the head and the body swaying as it listens or speaks
         for a in S['shots'][k]['actors'].values():
-            a.setdefault('act', []).append({'t': round(max(0.0, old - 0.3), 2), 'cycle': 'shake', 'cdur': round(need + 0.4, 2), 'hz': 0.9})
+            a.setdefault('act', []).append({'t': round(max(0.0, old - 0.3), 2), 'cycle': 'shake', 'cdur': round(need + 0.4, 2), 'hz': 1.4})
         for i in range(k + 1, len(starts)):
             starts[i] += need
         for x in S['lines']:
@@ -174,9 +217,232 @@ def pace(breath=0.35, most=1.6):
     return grown
 
 
+def extra_lines(pid):
+    """the lines added to fill the silences the standard measures (extra_lines.py: by shot and second in it)"""
+    try:
+        from extra_lines import EXTRA
+    except ImportError:
+        return
+    starts, t = [], 0.0
+    for s in S['shots']:
+        starts.append(t)
+        t += s['dur']
+    for n, (k, off, who, text) in enumerate(EXTRA.get(pid, []), 1):
+        say(round(starts[k - 1] + off, 3), who, text, max(0.8, 0.07 * len(text) + 0.4), key=f'{pid}_x{n:02d}')
+
+
+def unlate(cut=0.2, line=0.25):
+    """the standard's rule of a dialogue's pace: a line starts at most `cut` after the cut of its shot, or `line` after
+    the line before it; a line that waits longer is moved to start in time"""
+    starts, t = [], 0.0
+    for s in S['shots']:
+        starts.append(t)
+        t += s['dur']
+    heard, moved = -1e9, 0
+    for l in sorted(S['lines'], key=lambda l: l['t']):
+        c = max([st for st in starts if st <= l['t'] + 1e-6], default=0.0)
+        after_line = heard > c
+        wait = l['t'] - max(c, heard)
+        if wait > (line if after_line else cut) + 1e-6:
+            l['t'] = round(max(c, heard) + (line if after_line else cut) - 0.05, 3)
+            moved += 1
+        heard = max(heard, l['t'] + l['dur'])
+    return moved
+
+
+def sea_life():
+    """what every shot of the sea has: the buoys of the swimming line as models (those the lens can reach), and the
+    bob of a body in the water (the owner, 24.11: Mikey rocks a little on the water)"""
+    import math
+    for k, s in enumerate(S['shots'], 1):
+        eye = s['cam']['eye']
+        near = [b for b in BUOYS if math.hypot(b[0] - eye[0], b[1] - eye[2]) < 180]
+        if near:
+            s.setdefault('props', []).extend(prop('seabuoy', [bx, SEA_Y - 0.6, bz], scale=0.22) for bx, bz in near)
+        for a in s['actors'].values():
+            pl = a['place']
+            if len(pl) > 3 and pl[3] <= -1.5:
+                a['act'] = bob(a.get('act', []), 0.0, s['dur'])
+        for who, a in s['actors'].items():
+            pl = a['place']
+            if len(pl) > 3 and pl[3] <= -1.5:
+                why = 'в воде по пояс: море в движке из блоков, ноги в нём и в песке под ним'
+                accept(f'ground {who}@{k}', why)
+                accept(f'wall {who}@{k}', why)
+
+
+SLEEP = ('sleep', 'lie', 'lying', 'dead', 'faint')
+
+
+def fidget(gap=0.6):
+    """the standard's rule against a body standing still (still: under 10% of its time on the screen, frozen: never a
+    second in a row): where an actor of a shot has no action for `gap` seconds or more, it sways a little as a listener
+    does (a sleeper is left to sleep)"""
+    for s in S['shots']:
+        for a in s['actors'].values():
+            acts = a.get('act', [])
+            if any(x.get('do') == 'snore' for x in acts) or any(w in str(a.get('pose', '')) for w in SLEEP):
+                continue
+            busy_until, holes = 0.0, []
+            marks = sorted([x.get('t', 0.0) for x in acts if 'cycle' not in x])
+            spans = [(x.get('t', 0.0), x.get('t', 0.0) + x.get('cdur', 0.0)) for x in acts if 'cycle' in x]
+            t = 0.0
+            for m in marks + [s['dur']]:
+                if m - t >= gap and not any(c0 <= t + 0.1 and c1 >= m - 0.1 for c0, c1 in spans):
+                    holes.append((t, m))
+                t = max(t, m)
+            for h0, h1 in holes:
+                acts.append({'t': round(h0 + 0.05, 2), 'cycle': 'shake', 'cdur': round(h1 - h0 - 0.05, 2), 'hz': 1.4})
+            # a body that only changes its pose now and then (no step, no jump) sways through the whole shot as well
+            moves = any(('walk' in x or 'move' in x or 'lift' in x) for x in acts)
+            swayed = sum(x.get('cdur', 0) for x in acts if 'cycle' in x)
+            if not moves and swayed < 0.5 * s['dur']:
+                acts.append({'t': 0.05, 'cycle': 'shake', 'cdur': round(s['dur'] - 0.1, 2), 'hz': 1.2})
+            a['act'] = acts
+
+
+def air(need=1.6):
+    """the music gets the end of a part to itself (the standard's air: 1.5 s without speech after the last line)"""
+    if not S['lines']:
+        return
+    end = max(l['t'] + l['dur'] for l in S['lines'])
+    total = sum(s['dur'] for s in S['shots'])
+    if total - end < need:
+        last = S['shots'][-1]
+        more = round(need - (total - end) + 0.05, 2)
+        old = last['dur']
+        last['dur'] = round(old + more, 3)
+        for a in last['actors'].values():
+            a.setdefault('act', []).append({'t': round(max(0.0, old - 0.3), 2), 'cycle': 'shake', 'cdur': round(more + 0.3, 2), 'hz': 1.4})
+        S['T'] += more
+
+
+# a gesture that brings a hand before the face of the shot's hero, and one that says the same with the face clear (the
+# standard's hand: the owner, 20.11: «рука чтобы не перекрывал голову»)
+CLEAR_FACE = {'fist_pump': 'proud_hands_hips', 'hand_on_chest': 'hands_on_hips', 'point_forward': 'point_side_happy',
+              'thinking_chin': 'head_tilt_curious', 'jump_joy': 'hands_up_small', 'scream_arms_up': 'scared_hands_up'}
+
+
+def clear_faces():
+    for s in S['shots']:
+        a = s['actors'].get(s['cam'].get('on'))
+        if not a or s.get('keep_hands'):
+            continue
+        if a.get('pose') in CLEAR_FACE:
+            a['pose'] = CLEAR_FACE[a['pose']]
+        for x in a.get('act', []):
+            if x.get('pose') in CLEAR_FACE:
+                x['pose'] = CLEAR_FACE[x['pose']]
+
+
+def turn_to_gaze():
+    """the body of who looks at a point of a shot (its gaze) turns to it, within what the neck can turn the rest (a yaw
+    of 0 faces -z); a walker keeps his way"""
+    import math
+    for sh in S['shots']:
+        g = sh.get('gaze')
+        if not g:
+            continue
+        if g.get('on'):
+            tx, tz = sh['actors'][g['on']]['place'][:2]
+        else:
+            tx, tz = g['at'][0], g['at'][2]
+        for w in g.get('who', []):
+            a = sh['actors'].get(w)
+            if not a or any('walk' in x for x in a.get('act', [])):
+                continue
+            pl = a['place']
+            want = math.degrees(math.atan2(-(tx - pl[0]), -(tz - pl[1])))
+            off = (want - pl[2] + 540) % 360 - 180
+            if abs(off) > 45:
+                pl[2] = round(pl[2] + off - math.copysign(30, off), 1)
+
+
+def front_cams(away=115):
+    """the owner, 24.11, again and again: «камера в спину». Where the hero of a shot (the lens's `on`) turns his back
+    to the lens (his face more than `away` degrees from it), the lens goes round to his front: the eye and the point it
+    looks at are mirrored across the plane through him square to the way he faces (a walker faces his way).
+    A shot that means to show a back says so with `back=True`."""
+    import math
+    moved = 0
+    for sh in S['shots']:
+        c = sh['cam']
+        a = sh['actors'].get(c.get('on'))
+        if not a or sh.get('back'):
+            continue
+        # a sleeper on his back has no back to show
+        if any(w in str(a.get('pose', '')) for w in SLEEP) or any(x.get('do') == 'snore' for x in a.get('act', [])):
+            continue
+        ax, az, yaw = a['place'][0], a['place'][1], a['place'][2]
+        f = (-math.sin(math.radians(yaw)), -math.cos(math.radians(yaw)))
+        for x in a.get('act', []):
+            if 'walk' in x and x['walk']:
+                wx, wz = x['walk'][0]
+                d = math.hypot(wx - ax, wz - az)
+                if d > 0.5:
+                    f = ((wx - ax) / d, (wz - az) / d)
+                break
+        v = (c['eye'][0] - ax, c['eye'][2] - az)
+        n = math.hypot(*v)
+        if n < 0.5:
+            continue
+        ang = math.degrees(math.acos(max(-1.0, min(1.0, (v[0] * f[0] + v[1] * f[1]) / n))))
+        if ang <= away:
+            continue
+        def mirror(px, pz):
+            dx, dz = px - ax, pz - az
+            k = dx * f[0] + dz * f[1]
+            return ax + dx - 2 * k * f[0], az + dz - 2 * k * f[1]
+        if sh.get('side'):
+            # round to his side instead (a thing he works on stands before him): a quarter turn round him
+            sgn = 1 if sh['side'] is True else sh['side']
+            def mirror(px, pz):
+                dx, dz = px - ax, pz - az
+                return ax - sgn * dz, az + sgn * dx
+        ex, ez = mirror(c['eye'][0], c['eye'][2])
+        lx, lz = mirror(c['look'][0], c['look'][2])
+        c['eye'] = [round(ex, 3), c['eye'][1], round(ez, 3)]
+        c['look'] = [round(lx, 3), c['look'][1], round(lz, 3)]
+        moved += 1
+    return moved
+
+
+def lying_snores():
+    """a sleeper on his back snores with his chest and chin rising (the engine's `lying`), not with his head going back
+    into a pillow that is not there (the owner, 24.11: JJ asleep on the towel lay crooked)"""
+    for s in S['shots']:
+        for a in s['actors'].values():
+            lying = 'lying' in str(a.get('pose', '')) or any('lying' in str(x.get('pose', '')) for x in a.get('act', []))
+            if lying:
+                for x in a.get('act', []):
+                    if x.get('do') == 'snore':
+                        x['lying'] = True
+
+
 def done(music=None):
     pid = S['id']
+    extra_lines(pid)
+    try:
+        from extra_lines import GAZE
+        for k, (on, who) in GAZE.get(pid, {}).items():
+            S['shots'][k - 1]['gaze'] = {'on': on, 'who': who}
+    except ImportError:
+        pass
+    lying_snores()
+    turn_to_gaze()
+    fronted = front_cams()
+    if fronted:
+        print(f'{pid}: {fronted} lenses moved round to the face of the hero')
+    clear_faces()
     grown = pace()
+    sea_life()
+    moved = unlate()
+    air()
+    fidget()
+    if moved:
+        print(f'{pid}: {moved} lines moved to start in time')
+    for role in ('mikey_beach', 'mikey_float'):
+        accept(f'face art {role}', 'лицо sick у Майки в этом видео не играет; Майки зелёный, и зелень sick движка меняет тон на 79% его кожи (у Майки эпизода 1 так же: mikey_suit, mikey_charmed)')
     if grown:
         print(f'{pid}: shots made {grown:.1f} s longer for their lines')
     out = os.path.join(EP, 'scenes', pid)
@@ -190,7 +456,7 @@ def done(music=None):
         'cast': {k: {'role': CAST[k], 'outfit': 1} for k in sorted(used)},
         'speakers': {k: {'color': COLORS[k]} for k in sorted(used)},
         'shots': S['shots'],
-        'lines': [{k: v for k, v in l.items() if k != 'id'} for l in S['lines']],
+        'lines': [{k: v for k, v in l.items() if k not in ('id', 'room')} for l in S['lines']],
         'audio': {'cues': S['cues'], 'sources': {'game': SND, 'voice': VOICE}},
         'accept': S['accept'],
     }
@@ -206,11 +472,14 @@ def done(music=None):
         raise SystemExit(f'{pid}: no sound files: ' + ', '.join(m.rsplit('/sounds/', 1)[-1] for m in missing))
     with open(os.path.join(out, 'plan.json'), 'w', encoding='utf-8') as f:
         json.dump(plan, f, ensure_ascii=False, indent=1)
+    # the effects of the game every action asks for (the engine's map), with their sounds
+    import subprocess
+    subprocess.run(['node', os.path.join(HERE, 'auto-effects.mjs'), os.path.join(out, 'plan.json')], check=True)
     # the lines for the voice script: every part adds its own, the others kept
     os.makedirs(os.path.dirname(LINES_OUT), exist_ok=True)
     allines = json.load(open(LINES_OUT, encoding='utf-8')) if os.path.exists(LINES_OUT) else []
     allines = [l for l in allines if l['part'] != pid]
     for l in S['lines']:
-        allines.append({'id': l['id'], 'part': pid, 'who': l['who'], 'voice': VOICE_OF[l['who']], 'text': l['text'], 'room': l['dur'] + 0.4})
+        allines.append({'id': l['id'], 'part': pid, 'who': l['who'], 'voice': VOICE_OF[l['who']], 'text': l['text'], 'room': l['room'] + 0.4})
     json.dump(sorted(allines, key=lambda l: l['id']), open(LINES_OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print(f"{pid}: {len(S['shots'])} shots, {S['T']:.1f} s, {len(S['lines'])} lines, {len(S['cues'])} sounds")

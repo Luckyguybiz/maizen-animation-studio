@@ -43,9 +43,106 @@ def castle(n, h, towers, th, flag_colour, keep=None, with_flag=True):
     return c
 
 
+def shark_fin(swim=True):
+    """the fin the boss swims under (the owner, 24.11: a real shark's fin that swims): a dorsal fin in fine cells (a
+    shot scales it down), its front edge swept back in a curve, its back edge hollow, two cells thick, dark grey with a
+    lighter front edge; behind it the tip of the tail fin, and white foam round both at the waterline with a V of wake
+    trailing behind. The front is -x."""
+    import math as _m
+    c, H = [], 10
+    for y in range(H):
+        lead = round(8 * (y / (H - 1)) ** 1.4)
+        trail = 10 - round(2.2 * _m.sin(_m.pi * y / (H - 1)))
+        if y == H - 1:
+            trail = lead + 1
+        for x in range(lead, trail + 1):
+            for z in (0, 1):
+                edge = x == lead or (y >= H - 2)
+                c.append([x, y, z, 'light_gray_concrete' if edge else 'gray_concrete'])
+    # the tail fin's upper lobe, further back, leaning back
+    for y in range(6):
+        for x in range(round(20 + y * 0.8), round(22 + y * 0.9)):
+            c.append([x, y, 0, 'gray_concrete' if y < 5 else 'light_gray_concrete'])
+            c.append([x, y, 1, 'gray_concrete'])
+    if not swim:
+        return [cell for cell in c if cell[0] < 12]
+    # foam at the waterline round the fin and the tail, and the wake opening behind
+    for x in range(-3, 13):
+        for z in (-2, -1, 2, 3):
+            if (x + z) % 3:
+                c.append([x, 0, z, 'white_concrete'])
+    for x in (-3, -2):
+        for z in (0, 1):
+            c.append([x, 0, z, 'white_concrete'])
+    for x in range(18, 26):
+        for z in (-1, 2):
+            c.append([x, 0, z, 'white_concrete'])
+    for k, x in enumerate(range(13, 34, 2)):
+        w = 3 + k
+        for z in (-w, -w + 1, w + 1, w + 2):
+            c.append([x, 0, z, 'white_concrete' if k % 2 == 0 else 'light_blue_concrete'])
+    return c
+
+
+def sea_buoy():
+    """a buoy of the swimming line in fine cells: a round float in red and white bands, a cone, a pole and a yellow lamp
+    on top (the owner, 24.11: draw the buoys properly, as models)"""
+    c = []
+    def disc(y, r, block):
+        for x in range(-3, 4):
+            for z in range(-3, 4):
+                if x * x + z * z <= r * r + 0.5:
+                    c.append([x, y, z, block])
+    for y, b in ((0, 'red_concrete'), (1, 'red_concrete'), (2, 'white_concrete'), (3, 'red_concrete')):
+        disc(y, 3, b)
+    disc(4, 2, 'white_concrete')
+    disc(5, 1, 'red_concrete')
+    for y in (6, 7, 8):
+        c.append([0, y, 0, 'light_gray_concrete'])
+    c.append([0, 9, 0, 'yellow_concrete'])
+    return c
+
+
+def life_ring():
+    """the lifeguard's ring as a model (the owner, 24.11: a proper life ring that flies well): a round ring of fine cells,
+    two cells thick, in four red and four white sectors, a white rope looped along its outside"""
+    import math as _m
+    c = []
+    for x in range(-6, 7):
+        for z in range(-6, 7):
+            r = _m.hypot(x, z)
+            if 2.6 <= r <= 5.3:
+                sector = int(((_m.atan2(z, x) + _m.pi) / (2 * _m.pi)) * 8) % 8
+                for y in (0, 1):
+                    c.append([x, y, z, 'red_concrete' if sector % 2 == 0 else 'white_concrete'])
+            elif 5.3 < r <= 6.0 and (x + z) % 3 == 0:
+                c.append([x, 1, z, 'white_wool'])
+    return c
+
+
+def volleyball():
+    """a volleyball as a model (the owner, 24.11: a real volleyball): a round ball of fine cells with curved panels in
+    yellow, blue and white"""
+    import math as _m
+    c, R = [], 4.4
+    for x in range(-5, 6):
+        for y in range(-5, 6):
+            for z in range(-5, 6):
+                d = _m.sqrt(x * x + y * y + z * z)
+                if d <= R and d > R - 1.6:
+                    a = (_m.atan2(z, x) + 0.35 * y) % (2 * _m.pi)
+                    k = int(a / (2 * _m.pi) * 6) % 3
+                    c.append([x, y + 5, z, ('yellow_concrete', 'blue_concrete', 'white_concrete')[k]])
+    return c
+
+
 PROPS = {
-    # the cardboard fin on the boss's helmet: a grey triangle, its straight edge at the back
-    'fin': {'cells': [[x, y, 0, 'light_gray_concrete'] for y in range(4) for x in range(y, 4)]},
+    'vball': {'cells': volleyball()},
+    'lifering': {'cells': life_ring()},
+    # the fin on the boss's helmet: a shark's dorsal fin with its tail and the foam of its swim
+    'fin': {'cells': shark_fin()},
+    'fin_helmet': {'cells': shark_fin(swim=False)},
+    'seabuoy': {'cells': sea_buoy()},
     'buoy': {'cells': [[x, 0, z, 'red_wool' if (x + z) % 2 == 0 else 'white_wool'] for x in range(3) for z in range(3) if (x, z) != (1, 1)]},
     'ball': {'cells': [[x, y, z, ['red_wool', 'white_wool', 'light_blue_wool', 'yellow_wool'][(x + 2 * z + y) % 4]] for x in range(2) for y in range(2) for z in range(2)]},
     'crab': {'cells': [[0, 0, 0, 'red_concrete'], [1, 0, 0, 'red_concrete'], [-1, 0, -1, 'orange_concrete'], [2, 0, -1, 'orange_concrete'],

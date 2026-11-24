@@ -51,6 +51,8 @@ OLD_PATCH = {
         'acts': {13: {'MIKS': [{'t': 1.1, 'lift': 0.14, 'dur': 0.35}]}},
         # the sleeper's last shot is shorter: the next scene speaks sooner (the norm of silence)
         'durs': {23: 1.9},
+        # the owner (#54): JJ is asleep while the sister charms him; his eyes stay shut, he smiles in his dream
+        'set': {10: {'JJP': {'eyes': 'closed'}}},
         'accept': [{'gap': 'veil SIS@7', 'why': 'сестра заглядывает в окно снаружи, кадр из комнаты: стекло между объективом и ней по замыслу'}],
     },
     'scene3': {
@@ -262,6 +264,14 @@ def build(size):
                             x['pose'] = change[[t for t in change if abs(x.get('t', 0) - t) < 1e-6][0]]
             for shot, d in patch.get('durs', {}).items():
                 plan['shots'][shot - 1]['dur'] = d
+            # fields of an actor in a shot (the eyes of a sleeper)
+            for shot, by in patch.get('set', {}).items():
+                for who, fields in by.items():
+                    a0 = plan['shots'][shot - 1]['actors'].get(who)
+                    if a0 is not None:
+                        a0.update(fields)
+                        if 'eyes' in fields:
+                            a0['act'] = [x for x in a0.get('act', []) if 'eyes' not in x]
         plans.append((item, name, plan, held))
 
     # the music pieces by the scenes' moods (lengths before the air is added; the air only lengthens a piece a little)
@@ -378,6 +388,15 @@ CHAPTERS = {'s00': 'What Happened?!', 's01': 'The Book of Love Spells', 's02': '
 
 
 def finish(video):
+    # the owner's notes on the scenes of the film are answered first (studio/data/notes.json)
+    from importlib import import_module
+    sys.path.insert(0, HERE)
+    fc = import_module('film-check')
+    left = [n for n in fc.open_notes(load(os.path.join(WORK, 'film.json'))) if n.get('scene')]
+    if left and '--notes-ok' not in sys.argv:
+        for n in left:
+            print(f"открыта заметка #{n['id']} {n['scene']} {n.get('time')}: {n['text'][:150]}")
+        raise SystemExit(f'мастер не собран: открыто заметок владельца по сценам фильма {len(left)}')
     """chapters of the description by the scenes of the film plan; the master copied with its index at the front
     (faststart) to series/episode1/master/episode1-4k.mp4 and measured (size, length, loudness, true peak)"""
     film = load(os.path.join(WORK, 'film.json'))

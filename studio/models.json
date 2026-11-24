@@ -1,10 +1,10 @@
 {
-  "_about": "Maizen Animation Studio: local AI models. Weights: D:\\maizen-models (download: studio/tools/download-models.ps1, logs: D:\\maizen-models\\logs). Hardware: RTX 3060 Ti 8 GB VRAM shared by all sessions and the desktop + 80 GB RAM. 'serve' = settings for studio/bin/ai.mjs (llama-server): ctx, threads, fitMargin (MiB of VRAM left for others, llama.cpp --fit splits layers between GPU and RAM itself), needVram (GB that must be free before loading; the GPU queue waits for it), args (extra llama-server flags).",
+  "_about": "Maizen Animation Studio: local AI models. Weights: D:\\maizen-models (download: studio/tools/download-models.ps1, logs: D:\\maizen-models\\logs). Hardware: RTX 3060 Ti 8 GB VRAM shared by all sessions and the desktop + 80 GB RAM. 'serve' = settings for studio/bin/ai.mjs (llama-server): ctx, threads, fitMargin (MiB of VRAM left for others, llama.cpp --fit splits layers between GPU and RAM itself), needVram (GB that must be free before loading; the GPU queue waits for it), args (extra llama-server flags). needRam (GB of free RAM the model needs; ai.mjs refuses to load with exit code 5 when less is free, --force overrides). fastDir: copy of the same files on the SSD (E:), used when present; D: is a hard disk (TOSHIBA HDWD120), so models load from it at ~120 MB/s and page in very slowly when RAM is short. The three 120B models stay on D: and run with --no-mmap (read once, sequentially, into RAM).",
   "root": "D:\\maizen-models",
   "models": [
     {
       "id": "qwen3-vl-8b",
-      "role": "frame critic: looks at rendered frames/clips, finds bad poses, clipping, jerky motion",
+      "role": "frame critic (used by the studio watcher): one frame per shot, 24 shots in 1.5 min, 27-31 tok/s",
       "repo": "Qwen/Qwen3-VL-8B-Instruct-GGUF",
       "path": "llm\\qwen3-vl-8b",
       "files": [
@@ -39,7 +39,9 @@
           "model": "Qwen3VL-8B-Instruct-Q8_0.gguf",
           "mmproj": "mmproj-Qwen3VL-8B-Instruct-F16.gguf"
         },
-        "needVram": 4.5
+        "needVram": 4.5,
+        "needRam": 3,
+        "fastDir": "E:/maizen-models-fast/llm/qwen3-vl-8b"
       }
     },
     {
@@ -60,7 +62,7 @@
         "ctx": 16384,
         "temp": 0.7,
         "maxTokens": 4096,
-        "loadMinutes": 25,
+        "loadMinutes": 40,
         "threads": 8,
         "args": [
           "-fa",
@@ -68,11 +70,13 @@
           "-ctk",
           "q8_0",
           "-ctv",
-          "q8_0"
+          "q8_0",
+          "--no-mmap"
         ],
         "needVram": 4.5,
         "fitMargin": 1024,
-        "thinking": "harmony"
+        "thinking": "harmony",
+        "needRam": 60
       }
     },
     {
@@ -96,7 +100,7 @@
         "ctx": 16384,
         "temp": 0.6,
         "maxTokens": 4096,
-        "loadMinutes": 25,
+        "loadMinutes": 40,
         "sampling": {
           "top_p": 0.95,
           "top_k": 20
@@ -108,11 +112,13 @@
           "-ctk",
           "q8_0",
           "-ctv",
-          "q8_0"
+          "q8_0",
+          "--no-mmap"
         ],
         "needVram": 4.5,
-        "fitMargin": 1024,
-        "thinking": "qwen"
+        "fitMargin": 2560,
+        "thinking": "qwen",
+        "needRam": 54
       }
     },
     {
@@ -136,7 +142,7 @@
         "ctx": 16384,
         "temp": 0.3,
         "maxTokens": 4096,
-        "loadMinutes": 25,
+        "loadMinutes": 40,
         "threads": 8,
         "args": [
           "-fa",
@@ -144,15 +150,17 @@
           "-ctk",
           "q8_0",
           "-ctv",
-          "q8_0"
+          "q8_0",
+          "--no-mmap"
         ],
         "needVram": 4.5,
-        "fitMargin": 1024
+        "fitMargin": 2560,
+        "needRam": 52
       }
     },
     {
       "id": "qwen3.6-35b",
-      "role": "fast everyday text and vision model: 20 tok/s on this PC (measured), loads in ~25 s",
+      "role": "fast everyday text and vision model. Measured on this PC from the SSD copy: loads in 8 s, 17-24 tok/s, two frames plus a question in 17 s",
       "repo": "unsloth/Qwen3.6-35B-A3B-GGUF",
       "path": "llm\\qwen3.6-35b-a3b",
       "files": [
@@ -186,8 +194,10 @@
           "q8_0"
         ],
         "needVram": 4.5,
-        "fitMargin": 1024,
-        "thinking": "qwen"
+        "fitMargin": 2560,
+        "thinking": "qwen",
+        "needRam": 20,
+        "fastDir": "E:/maizen-models-fast/llm/qwen3.6-35b-a3b"
       }
     },
     {
@@ -362,7 +372,7 @@
     "After install-runtimes.sh finishes: `node studio/bin/ai.mjs doctor`, retry failed envs, pin diffusers==0.32.2 for HY-Motion in the script",
     "Not yet checked for 8 GB VRAM: Fish S2 Pro, MOSS-SoundEffect v2, Molmo2-8B, VoxCPM2 (card says ~8 GB)"
   ],
-  "_bench": "2026-11-24, llama-bench, Qwen3-VL-8B Q8 on CPU only, machine busy with renders and downloads: 6 threads 2.3 tok/s, 8 threads 2.9, 12 threads 2.2, 14 threads 1.1. So threads=8. Re-measure on a quiet machine when the big models arrive: llama-bench.exe -m MODEL -ngl 0 -t 6,8,10 -n 48 -p 128",
+  "_bench": "2026-11-24, llama-bench, Qwen3-VL-8B Q8 on CPU only, machine busy with renders and downloads: 6 threads 2.3 tok/s, 8 threads 2.9, 12 threads 2.2, 14 threads 1.1. So threads=8. Re-measure on a quiet machine when the big models arrive: llama-bench.exe -m MODEL -ngl 0 -t 6,8,10 -n 48 -p 128 | 2026-11-24 16:15: qwen3.6-35b with 2 images and fitMargin 1024: image prompt processing 1 token/s (9 minutes for 2 frames) because llama.cpp --fit does not count the vision projector (mmproj ~0.9 GB) and it spilled out of VRAM; fitMargin raised to 2560 MiB for the three big vision models. | 2026-11-24 17:30, after moving the two everyday models to the SSD (E:/maizen-models-fast): qwen3.6-35b loads in 8 s (was 85-209 s from the hard disk D:), text 17.5 tok/s, 2 images prompt 10 s + answer 19 tok/s (was 9 min).",
   "runtimes": [
     {
       "id": "llama.cpp",

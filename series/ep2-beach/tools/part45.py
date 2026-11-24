@@ -36,6 +36,8 @@ def team(face_jj='joy', face_sis='joy', jj=None, sis=None):
 
 # ================================================================ part 4: the contest opens
 part('part4')
+accept('hand HOST@11', 'ведущий вскидывает руку: «Ready... set...», рука на миг перед лицом')
+accept('mouth P1@8', 'разбойник говорит на ходу, издалека')
 
 # 56. the stage from the field, a slow push: the arch, the flags, the prize; the host on it
 t = shot(2.6, {
@@ -52,12 +54,20 @@ t = shot(2.4, {
 }, cam('HOST', [HOST_P[0] - 3, 6.8, HOST_P[1] - 9], [HOST_P[0], 6.6, HOST_P[1]], 42), props=[PRIZE])
 say(t + 0.1, 'HOST', 'One minute on the clock. And remember: no cheating!', 2.2)
 
-# 58. JJ and the sister step to the red plot
-t = shot(2.0, {
-    'JJ': actor(JJ_P[0], JJ_P[1] + 8, 0, 'stand_smile', 'joy', act=[{'t': 0.0, 'walk': [list(JJ_P)], 'dur': 1.4}, {'t': 1.5, 'pose': 'fist_pump'}]),
-    'SIS': actor(SIS_P[0], SIS_P[1] + 8, 0, 'stand_smile', 'joy', act=[{'t': 0.1, 'walk': [list(SIS_P)], 'dur': 1.4}, {'t': 1.6, 'pose': 'hands_hips'}]),
-}, cam('JJ', [C1[0] + 2, 4.8, C1[1] + 17], [C1[0], 3.4, C1[1]], 46))
-say(t + 1.4, 'JJ', "Let's do this!", 0.8)
+# 58. JJ and the sister step up to the red plot, towards us (the owner, 24.11: not from behind, more angles)
+t = shot(1.5, {
+    'JJ': actor(JJ_P[0], JJ_P[1] + 8, 0, 'stand_smile', 'joy', act=[{'t': 0.0, 'walk': [list(JJ_P)], 'dur': 1.4}]),
+    'SIS': actor(SIS_P[0], SIS_P[1] + 8, 0, 'stand_smile', 'joy', act=[{'t': 0.1, 'walk': [list(SIS_P)], 'dur': 1.4}]),
+}, cam('JJ', [C1[0] + 3, 4.8, C1[1] - 6], [C1[0], 3.6, C1[1] + 6], 48))
+for k in (0.2, 0.6, 1.0):
+    cue(t + k, f'block/sand/sand{2 + int(k * 4)}', -12)
+
+# 58b. close: JJ cracks his knuckles and pumps his fist, the sister beside him hands on hips
+t = shot(1.2, {
+    'JJ': actor(*JJ_P, 0, 'stand_smile', 'joy', act=[{'t': 0.05, 'pose': 'evil_rub_hands'}, {'t': 0.5, 'pose': 'fist_pump', 'lift': 0.3}]),
+    'SIS': actor(*SIS_P, 0, 'hands_hips', 'smug', act=busy('hands_hips', 'proud_chest_out', 0.0, 1.2, 0.6)),
+}, cam('JJ', [JJ_P[0] + 2.5, 4.6, JJ_P[1] - 6.5], [JJ_P[0] + 1.5, 4.2, JJ_P[1]], 42), fx=[fx('sparkles', 'JJ', 0.5)])
+say(t + 0.1, 'JJ', "Let's do this!", 0.8)
 
 # 59. Mikey alone at the green plot, proud
 t = shot(1.8, {
@@ -114,19 +124,35 @@ t = shot(0.9, {
 say(t + 0.05, 'HOST', 'GO!', 0.6)
 cue(t + 0.05, 'note/didgeridoo', -2)
 
-# 67. from above: everyone throws themselves at the sand
-t = shot(1.8, {**team(),
-    'MIK': actor(*MIK_P, 90, 'dig', 'joy', act=busy('dig', 'look_down', 0.0, 1.8, 0.35)),
-    'BOSS': actor(*BOSS_P, 90, 'dig', 'smug', act=busy('dig', 'look_down', 0.0, 1.8, 0.4)),
-    'P1': actor(*P1_P, -90, 'dig', 'smug', act=busy('look_down', 'dig', 0.0, 1.8, 0.4)),
+# 67. GO (the owner, 24.11: more angles, show what they do): from above, everyone throws himself at the sand...
+t = shot(1.1, {**team(),
+    'MIK': actor(*MIK_P, 90, 'dig', 'joy', act=busy('dig', 'look_down', 0.0, 1.1, 0.55)),
+    'BOSS': actor(*BOSS_P, 90, 'dig', 'smug', act=busy('dig', 'look_down', 0.0, 1.1, 0.55)),
+    'P1': actor(*P1_P, -90, 'dig', 'smug', act=busy('look_down', 'dig', 0.0, 1.1, 0.55)),
 }, cam('MIK', [C2[0], 24.0, C2[1] + 20], [C2[0], 0, C2[1]], 60),
-    fx=[fx('crumbs', w, k, tex='sand') for w in ('JJ', 'MIK', 'BOSS') for k in (0.2, 1.0)])
-for k in (0.2, 0.6, 1.0, 1.4):
+    fx=[fx('crumbs', w, 0.2, tex='sand') for w in ('JJ', 'MIK', 'BOSS')])
+for k in (0.2, 0.7):
     cue(t + k, f'block/sand/sand{1 + int(k * 5)}', -6)
+
+# 67b. ...JJ and the sister, close, scoop the sand into a heap, sand flying
+t = shot(1.0, {**team('joy', 'joy', jj=busy('dig', 'push_hands', 0.0, 1.0, 0.5), sis=busy('push_hands', 'dig', 0.0, 1.0, 0.5))},
+         cam('JJ', [C1[0] - 1, 3.4, C1[1] + 7], [C1[0], 1.6, C1[1]], 44),
+         fx=[fx('crumbs', 'JJ', 0.1, tex='sand'), fx('crumbs', 'SIS', 0.5, tex='sand')])
+cue(t + 0.1, 'block/sand/sand5', -6)
+cue(t + 0.5, 'block/sand/sand6', -6)
+
+# 67c. ...and the pillagers dig like dogs, sand spraying behind them
+t = shot(1.0, {'BOSS': actor(*BOSS_P, 0, 'dig', 'smug', act=busy('dig', 'push_hands', 0.0, 1.0, 0.5)),
+               'P1': actor(*P1_P, 0, 'dig', 'smug', act=busy('push_hands', 'dig', 0.0, 1.0, 0.5))},
+         cam('BOSS', [C3[0] - 2, 3.6, C3[1] - 8], [C3[0], 1.8, C3[1]], 46),
+         fx=[fx('crumbs', 'BOSS', 0.1, tex='sand'), fx('crumbs', 'P1', 0.4, tex='sand')])
+cue(t + 0.1, 'block/sand/sand8', -6)
+cue(t + 0.4, 'mob/pillager/idle2', -10)
 done()
 
 # ================================================================ part 5: building, and three dirty tricks
 part('part5')
+accept('wall JJ@18', 'краб висит у JJ на ноге')
 
 # 68. JJ shapes a wall, the sister fills it
 t = shot(2.0, team(), cam('JJ', [C1[0] - 10, 9.0, C1[1] + 22], [C1[0] + 6, 2.6, C1[1] - 2], 48),
@@ -335,7 +361,7 @@ cue(t + 0.6, 'liquid/heavy_splash', -2)
 cue(t + 0.9, 'random/fizz', -8)
 
 # 101. wet, they stand by a puddle where the castle was
-t = shot(1.5, {'JJ': actor(*JJ_P, 160, 'sad_slump', 'sad', act=busy('sad_slump', 'cry_standing', 0.3, 1.5, 0.6)),
+t = shot(1.5, {'JJ': actor(*JJ_P, 160, 'sad_slump', 'sad', act=busy('sad_slump', 'cry_standing', 0.3, 1.5, 0.6) + shake(0.0, 1.5, 1.6)),
                'SIS': actor(*SIS_P, 200, 'sad_slump', 'sad', act=busy('sad_slump', 'stand_worried', 0.2, 1.5, 0.6))},
          cam('JJ', [C1[0], 4.4, C1[1] + 10], [C1[0], 3.0, C1[1]], 44), props=[castle('puddle')],
          fx=[fx('sweat', 'JJ', 0.1)])
@@ -349,9 +375,10 @@ t = shot(1.5, {
 say(t + 0.1, 'BOSS', 'Hahaha! Bye-bye castle!', 1.3)
 
 # 103. JJ sits down in the sand and cries
-t = shot(1.4, {'JJ': actor(*JJ_P, 160, 'sad_slump', 'cry', act=[{'t': 0.0, 'pose': 'sit_cry_ground'}] + shake(0.4, 1.0, 1.0))},
+t = shot(1.4, {'JJ': actor(*JJ_P, 160, 'sad_slump', 'cry', act=[{'t': 0.0, 'pose': 'sit_ground'}] + shake(0.2, 1.2, 1.6))},  # (crying with his face clear: the tears show it)
          cam('JJ', [JJ_P[0] + 1, 2.8, JJ_P[1] + 6], [JJ_P[0], 1.8, JJ_P[1]], 40), fx=[fx('tears', 'JJ', 0.2, dur=1.2)])
 say(t + 0.3, 'JJ', 'Our castle...', 1.0)
+accept(f"slide JJ@{len(S['shots'])}", 'JJ садится на песок и плачет')
 
 # 104-105. the host looks at his watch: one minute left
 t = shot(1.6, {'HOST': actor(*HOST_P, 0, 'look_at_phone', 'joy', act=[{'t': 0.6, 'pose': 'point_up'}] + shake(0.0, 0.6, 1.0), dy=STAGE_Y)},

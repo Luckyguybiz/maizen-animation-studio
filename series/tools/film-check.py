@@ -45,6 +45,28 @@ def parse(out):
     return items
 
 
+NOTES = os.path.join(ROOT, 'studio', 'data', 'notes.json')
+
+
+def open_notes(film=None):
+    """the owner's notes still open: on a scene of the film, or on no scene (the whole series)"""
+    try:
+        notes = json.load(open(NOTES, encoding='utf-8'))
+    except Exception:  # noqa: BLE001
+        return []
+    ids = {s['id'] for s in film['_scenes']} if film else None
+    out = []
+    for n in notes if isinstance(notes, list) else notes.get('notes', []):
+        if n.get('status') not in ('open', 'in_progress', 'в работе'):
+            continue
+        if n.get('author') != 'owner':
+            continue
+        if ids is not None and n.get('scene') and n['scene'] not in ids and not str(n['scene']).startswith('episode1'):
+            continue
+        out.append(n)
+    return out
+
+
 def main():
     a = sys.argv[1:]
     only = set(a[a.index('--kinds') + 1].split(',')) if '--kinds' in a else None
@@ -71,6 +93,12 @@ def main():
         by[(it['mode'], it['kind'])] = by.get((it['mode'], it['kind']), 0) + 1
     print('пропуски:', {k[1]: v for k, v in by.items() if k[0] == 'gap'})
     print('стандарт:', {k[1]: v for k, v in by.items() if k[0] == 'norm'})
+    # the owner's open notes in the studio (studio/data/notes.json) on the scenes of the film: a film with them is not
+    # finished (they are told here, film.py --finish refuses the master while they are open)
+    notes = open_notes(film)
+    print(f'заметки владельца открыты: {len(notes)}')
+    for n in notes:
+        print(f"[note #{n['id']}] {n.get('scene') or 'общая'} {n.get('time') or ''} план {n.get('shot') or ''}: {n['text'][:180]}")
     for it in items:
         if only and it['kind'] not in only:
             continue

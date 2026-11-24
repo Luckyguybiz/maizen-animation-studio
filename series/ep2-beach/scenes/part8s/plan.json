@@ -58,22 +58,28 @@
    "actors": {
     "JJ": {
      "place": [
-      -171.0,
-      -4.0,
+      -171,
+      -4,
       180
      ],
      "pose": "stand_smile",
      "face": "joy",
      "act": [
       {
-       "t": 0.0,
+       "t": 0,
        "walk": [
         [
-         -169.0,
-         4.0
+         -169,
+         4
         ]
        ],
        "dur": 2.2
+      },
+      {
+       "t": 0.05,
+       "cycle": "shake",
+       "cdur": 2.35,
+       "hz": 1.4
       }
      ]
     },
@@ -95,34 +101,46 @@
         ]
        ],
        "dur": 2.2
+      },
+      {
+       "t": 0.15,
+       "cycle": "shake",
+       "cdur": 2.25,
+       "hz": 1.4
       }
      ]
     },
     "MIK": {
      "place": [
       -158.5,
-      -4.0,
+      -4,
       180
      ],
      "pose": "stand_smile",
      "face": "joy",
      "act": [
       {
-       "t": 0.0,
+       "t": 0,
        "walk": [
         [
          -160.5,
-         4.0
+         4
         ]
        ],
        "dur": 2.2
+      },
+      {
+       "t": 0.05,
+       "cycle": "shake",
+       "cdur": 2.35,
+       "hz": 1.4
       }
      ]
     },
     "HOST": {
      "place": [
-      -165.0,
-      14.0,
+      -165,
+      14,
       0
      ],
      "pose": "stand_smile",
@@ -139,6 +157,18 @@
       {
        "t": 1.8,
        "pose": "wave_hi"
+      },
+      {
+       "t": 0.45,
+       "cycle": "shake",
+       "cdur": 0.65,
+       "hz": 1.4
+      },
+      {
+       "t": 1.15,
+       "cycle": "shake",
+       "cdur": 0.65,
+       "hz": 1.4
       }
      ]
     }
@@ -146,20 +176,139 @@
    "cam": {
     "on": "JJ",
     "eye": [
-     -153.0,
-     7.0,
-     -14.0
+     -153,
+     7,
+     -14
     ],
     "look": [
-     -165.0,
-     3.0,
-     10.0
+     -165,
+     3,
+     10
     ],
     "fov": 48,
     "move": "push",
     "amt": 0.15
    },
-   "establish": true
+   "establish": true,
+   "props": [
+    {
+     "kind": "seabuoy",
+     "at": [
+      -275,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -252.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -230,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -207.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -185,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -162.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -140,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -117.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -95,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -72.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -50,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -27.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    }
+   ]
   },
   {
    "dur": 2.48,
@@ -180,7 +329,7 @@
      "face": "joy",
      "act": [
       {
-       "t": 0.0,
+       "t": 0,
        "pose": "hold_out_r"
       },
       {
@@ -195,7 +344,19 @@
        "t": 1.5,
        "cycle": "shake",
        "cdur": 1.08,
-       "hz": 0.9
+       "hz": 1.4
+      },
+      {
+       "t": 0.05,
+       "cycle": "shake",
+       "cdur": 0.75,
+       "hz": 1.4
+      },
+      {
+       "t": 0.85,
+       "cycle": "shake",
+       "cdur": 0.75,
+       "hz": 1.4
       }
      ]
     }
@@ -203,9 +364,9 @@
    "cam": {
     "on": "SIS",
     "eye": [
-     -162.5,
+     -158.5,
      4.6,
-     -2.5
+     5.5
     ],
     "look": [
      -164.5,
@@ -223,8 +384,117 @@
       4.9
      ],
      "scale": 0.12
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -275,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -252.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -230,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -207.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -185,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -162.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -140,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -117.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -95,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -72.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -50,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -27.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
     }
-   ]
+   ],
+   "side": true
   },
   {
    "dur": 1.86,
@@ -237,15 +507,15 @@
    "actors": {
     "HOST": {
      "place": [
-      -165.0,
-      14.0,
+      -165,
+      14,
       0
      ],
      "pose": "open_palms_explain",
      "face": "joy",
      "act": [
       {
-       "t": 0.0,
+       "t": 0,
        "pose": "reach_table"
       },
       {
@@ -253,7 +523,7 @@
        "pose": "open_palms_explain"
       },
       {
-       "t": 1.0,
+       "t": 1,
        "pose": "reach_table"
       },
       {
@@ -264,7 +534,13 @@
        "t": 1.5,
        "cycle": "shake",
        "cdur": 0.46,
-       "hz": 0.9
+       "hz": 1.4
+      },
+      {
+       "t": 0.05,
+       "cycle": "shake",
+       "cdur": 1.76,
+       "hz": 1.2
       }
      ]
     }
@@ -272,14 +548,14 @@
    "cam": {
     "on": "HOST",
     "eye": [
-     -164.0,
+     -164,
      4.8,
-     5.0
+     5
     ],
     "look": [
-     -165.0,
+     -165,
      4.2,
-     13.0
+     13
     ],
     "fov": 42
    },
@@ -297,7 +573,7 @@
     {
      "kind": "slice",
      "at": [
-      -165.0,
+      -165,
       2.6,
       10.4
      ],
@@ -313,6 +589,114 @@
      ],
      "scale": 0.25,
      "t0": 0.8999999999999999
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -275,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -252.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -230,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -207.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -185,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -162.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -140,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -117.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -95,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -72.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -50,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -27.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
     }
    ]
   },
@@ -327,15 +711,15 @@
    "actors": {
     "JJ": {
      "place": [
-      -169.0,
-      4.0,
+      -169,
+      4,
       20
      ],
      "pose": "eat_bite",
      "face": "joy",
      "act": [
       {
-       "t": 0.0,
+       "t": 0,
        "pose": "eat_bite"
       },
       {
@@ -358,7 +742,13 @@
        "t": 1.7,
        "cycle": "shake",
        "cdur": 1.5,
-       "hz": 0.9
+       "hz": 1.4
+      },
+      {
+       "t": 0.05,
+       "cycle": "shake",
+       "cdur": 3,
+       "hz": 1.2
       }
      ]
     },
@@ -380,7 +770,7 @@
        "pose": "eat_bite"
       },
       {
-       "t": 1.0,
+       "t": 1,
        "pose": "stand_smile"
       },
       {
@@ -395,7 +785,13 @@
        "t": 1.7,
        "cycle": "shake",
        "cdur": 1.5,
-       "hz": 0.9
+       "hz": 1.4
+      },
+      {
+       "t": 0.05,
+       "cycle": "shake",
+       "cdur": 3,
+       "hz": 1.2
       }
      ]
     }
@@ -403,14 +799,14 @@
    "cam": {
     "on": "JJ",
     "eye": [
-     -166.7,
-     4.4,
+     -168.2,
+     5.8,
      -3.5
     ],
     "look": [
      -166.7,
-     4.0,
-     4.0
+     3.9,
+     4
     ],
     "fov": 42
    },
@@ -429,11 +825,157 @@
      "type": "hearts",
      "on": "SIS",
      "t": 1.2
+    },
+    {
+     "tex": "cake_side",
+     "type": "eat",
+     "on": "SIS",
+     "t": 0.15,
+     "key": "eat",
+     "auto": true,
+     "seed": 574
+    },
+    {
+     "tex": "cake_side",
+     "type": "eat",
+     "on": "JJ",
+     "t": 0.9,
+     "key": "eat",
+     "auto": true,
+     "seed": 575
+    },
+    {
+     "tex": "cake_side",
+     "type": "eat",
+     "on": "SIS",
+     "t": 1.55,
+     "key": "eat",
+     "auto": true,
+     "seed": 576
+    },
+    {
+     "tex": "cake_side",
+     "type": "eat",
+     "on": "JJ",
+     "t": 1.7,
+     "key": "eat",
+     "auto": true,
+     "seed": 577
+    }
+   ],
+   "props": [
+    {
+     "kind": "seabuoy",
+     "at": [
+      -275,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -252.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -230,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -207.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -185,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -162.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -140,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -117.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -95,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -72.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -50,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -27.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
     }
    ]
   },
   {
-   "dur": 1.6,
+   "dur": 2.32,
    "at": [
     0,
     0,
@@ -444,20 +986,36 @@
     "MIK": {
      "place": [
       -160.5,
-      4.0,
+      4,
       180
      ],
      "pose": "hold_item_forward",
      "face": "joy",
      "act": [
       {
-       "t": 0.0,
-       "pose": "eat_bite"
+       "t": 0,
+       "face": "shout"
+      },
+      {
+       "t": 0.3,
+       "pose": "hands_up_small"
       },
       {
        "t": 0.7,
        "pose": "shocked_freeze",
        "face": "surprise"
+      },
+      {
+       "t": 1.3,
+       "cycle": "shake",
+       "cdur": 1.12,
+       "hz": 1.4
+      },
+      {
+       "t": 0.75,
+       "cycle": "shake",
+       "cdur": 1.57,
+       "hz": 1.4
       }
      ]
     }
@@ -465,14 +1023,14 @@
    "cam": {
     "on": "MIK",
     "eye": [
-     -162.5,
-     4.6,
-     -2.5
+     -154.5,
+     6.3,
+     -0.5
     ],
     "look": [
      -160.5,
-     4.3,
-     4.0
+     4,
+     4
     ],
     "fov": 40,
     "shake": 0.3,
@@ -489,7 +1047,7 @@
      "to": [
       -168.5,
       12,
-      -6.0
+      -6
      ],
      "tm": 0.6,
      "dur": 0.8,
@@ -501,14 +1059,14 @@
      "at": [
       -150.5,
       10,
-      0.0
+      0
      ],
      "to": [
       -160.3,
       5.2,
       2.8
      ],
-     "tm": 0.0,
+     "tm": 0,
      "dur": 0.6,
      "scale": 0.25,
      "t1": 0.6
@@ -523,15 +1081,124 @@
      "to": [
       -168.5,
       12.8,
-      -6.0
+      -6
      ],
      "tm": 0.6,
      "dur": 0.8,
      "arc": 2,
      "scale": 0.25,
      "t0": 0.6
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -275,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -252.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -230,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -207.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -185,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -162.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -140,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -117.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -95,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -72.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -50,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -27.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
     }
-   ]
+   ],
+   "side": true
   },
   {
    "dur": 1.71,
@@ -545,7 +1212,7 @@
     "MIK": {
      "place": [
       -160.5,
-      4.0,
+      4,
       200
      ],
      "pose": "shocked_freeze",
@@ -560,7 +1227,13 @@
        "t": 0.7,
        "cycle": "shake",
        "cdur": 1.11,
-       "hz": 0.9
+       "hz": 1.4
+      },
+      {
+       "t": 0.1,
+       "cycle": "shake",
+       "cdur": 1.61,
+       "hz": 1.4
       }
      ]
     }
@@ -568,14 +1241,14 @@
    "cam": {
     "on": "MIK",
     "eye": [
-     -161.5,
+     -158.052,
      4.6,
-     -1.0
+     8.473
     ],
     "look": [
      -160.5,
      4.4,
-     4.0
+     4
     ],
     "fov": 38,
     "punch": 0.3,
@@ -586,6 +1259,116 @@
      "type": "angry",
      "on": "MIK",
      "t": 0.1
+    }
+   ],
+   "props": [
+    {
+     "kind": "seabuoy",
+     "at": [
+      -275,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -252.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -230,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -207.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -185,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -162.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -140,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -117.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -95,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -72.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -50,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -27.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
     }
    ]
   },
@@ -598,45 +1381,17 @@
     0
    ],
    "actors": {
-    "MIK": {
-     "place": [
-      -160.5,
-      4.0,
-      0
-     ],
-     "pose": "run_happy",
-     "face": "anger",
-     "act": [
-      {
-       "t": 0.0,
-       "walk": [
-        [
-         -156.5,
-         -24.0
-        ]
-       ],
-       "dur": 2.1,
-       "run": true
-      },
-      {
-       "t": 1.9,
-       "cycle": "shake",
-       "cdur": 0.66,
-       "hz": 0.9
-      }
-     ]
-    },
     "JJ": {
      "place": [
-      -169.0,
-      4.0,
+      -169,
+      4,
       20
      ],
      "pose": "laugh_bend",
      "face": "laugh",
      "act": [
       {
-       "t": 0.0,
+       "t": 0,
        "pose": "laugh_bend"
       },
       {
@@ -659,7 +1414,13 @@
        "t": 1.9,
        "cycle": "shake",
        "cdur": 0.66,
-       "hz": 0.9
+       "hz": 1.4
+      },
+      {
+       "t": 0.05,
+       "cycle": "shake",
+       "cdur": 2.36,
+       "hz": 1.2
       }
      ]
     },
@@ -681,7 +1442,7 @@
        "pose": "laugh_bend"
       },
       {
-       "t": 1.0,
+       "t": 1,
        "pose": "point_laugh"
       },
       {
@@ -696,7 +1457,13 @@
        "t": 1.9,
        "cycle": "shake",
        "cdur": 0.66,
-       "hz": 0.9
+       "hz": 1.4
+      },
+      {
+       "t": 0.05,
+       "cycle": "shake",
+       "cdur": 2.36,
+       "hz": 1.2
       }
      ]
     }
@@ -704,16 +1471,16 @@
    "cam": {
     "on": "JJ",
     "eye": [
-     -169.0,
-     4.6,
-     10.0
+     -168,
+     6.5,
+     -8
     ],
     "look": [
-     -163.0,
-     3.0,
-     -16
+     -166,
+     3.6,
+     4
     ],
-    "fov": 52
+    "fov": 50
    },
    "props": [
     {
@@ -721,16 +1488,124 @@
      "at": [
       -164.5,
       9,
-      -10.0
+      -10
      ],
      "to": [
       -150.5,
       12,
       -50
      ],
-     "tm": 0.0,
+     "tm": 0,
      "dur": 2.2,
      "scale": 0.25
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -275,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -252.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -230,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -207.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -185,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -162.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -140,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -117.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -95,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -72.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -50,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -27.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
     }
    ]
   },
@@ -746,7 +1621,7 @@
     "MIKF": {
      "place": [
       -156.5,
-      -32.0,
+      -32,
       0,
       -1.9
      ],
@@ -754,14 +1629,14 @@
      "face": "anger",
      "act": [
       {
-       "t": 0.0,
+       "t": 0,
        "lift": 0.8
       },
       {
        "t": 0.2,
        "move": [
-        0.0,
-        -6.0
+        0,
+        -6
        ],
        "dur": 1.7
       },
@@ -771,7 +1646,7 @@
       },
       {
        "t": 0.55,
-       "pose": "point_forward"
+       "pose": "point_side_happy"
       },
       {
        "t": 0.9,
@@ -779,7 +1654,7 @@
       },
       {
        "t": 1.25,
-       "pose": "point_forward"
+       "pose": "point_side_happy"
       },
       {
        "t": 1.6,
@@ -789,7 +1664,19 @@
        "t": 1.7,
        "cycle": "shake",
        "cdur": 0.59,
-       "hz": 0.9
+       "hz": 1.4
+      },
+      {
+       "t": 0.9,
+       "lift": 0.2,
+       "dur": 0.9,
+       "ease": "smooth"
+      },
+      {
+       "t": 1.8,
+       "lift": 0.2,
+       "dur": 0.39,
+       "ease": "smooth"
       }
      ]
     }
@@ -797,14 +1684,14 @@
    "cam": {
     "on": "MIKF",
     "eye": [
-     -165.5,
-     4.0,
-     -29.0
+     -162.5,
+     11,
+     -39
     ],
     "look": [
      -156.5,
-     1.5,
-     -35.0
+     2,
+     -29
     ],
     "fov": 46
    },
@@ -813,11 +1700,150 @@
      "type": "splash",
      "on": "MIKF",
      "t": 0.1
+    },
+    {
+     "tex": "sand",
+     "type": "drag",
+     "on": "MIKF",
+     "t": 0.2,
+     "dur": 1.7,
+     "key": "drag",
+     "auto": true,
+     "seed": 1098
+    },
+    {
+     "tex": "sand",
+     "type": "land",
+     "on": "MIKF",
+     "t": 0.22,
+     "power": 0.67,
+     "key": "land",
+     "auto": true,
+     "seed": 1099
+    }
+   ],
+   "props": [
+    {
+     "kind": "seabuoy",
+     "at": [
+      -275,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -252.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -230,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -207.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -185,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -162.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -140,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -117.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -95,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -72.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -50,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -27.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
     }
    ]
   },
   {
-   "dur": 2.6,
+   "dur": 5.69,
    "at": [
     0,
     0,
@@ -828,7 +1854,7 @@
     "MIKF": {
      "place": [
       -156.5,
-      -40.0,
+      -40,
       180,
       -1.9
      ],
@@ -836,7 +1862,7 @@
      "face": "joy",
      "act": [
       {
-       "t": 0.0,
+       "t": 0,
        "pose": "idle_relaxed"
       },
       {
@@ -850,6 +1876,66 @@
       {
        "t": 2.4,
        "pose": "hold_item_forward"
+      },
+      {
+       "t": 2.3,
+       "cycle": "shake",
+       "cdur": 2,
+       "hz": 1.4
+      },
+      {
+       "t": 0,
+       "lift": 0.2,
+       "dur": 0.9,
+       "ease": "smooth"
+      },
+      {
+       "t": 0.9,
+       "lift": 0.2,
+       "dur": 0.9,
+       "ease": "smooth"
+      },
+      {
+       "t": 1.8,
+       "lift": 0.2,
+       "dur": 0.9,
+       "ease": "smooth"
+      },
+      {
+       "t": 2.7,
+       "lift": 0.2,
+       "dur": 0.9,
+       "ease": "smooth"
+      },
+      {
+       "t": 3.6,
+       "lift": 0.2,
+       "dur": 0.6,
+       "ease": "smooth"
+      },
+      {
+       "t": 3.9,
+       "cycle": "shake",
+       "cdur": 1.79,
+       "hz": 1.4
+      },
+      {
+       "t": 0.05,
+       "cycle": "shake",
+       "cdur": 0.75,
+       "hz": 1.4
+      },
+      {
+       "t": 0.95,
+       "cycle": "shake",
+       "cdur": 0.65,
+       "hz": 1.4
+      },
+      {
+       "t": 3.65,
+       "cycle": "shake",
+       "cdur": 2.04,
+       "hz": 1.4
       }
      ]
     }
@@ -858,19 +1944,138 @@
     "on": "MIKF",
     "eye": [
      -146.5,
-     7.0,
-     -22.0
+     7,
+     -22
     ],
     "look": [
      -156.5,
-     1.0,
-     -40.0
+     1,
+     -40
     ],
     "fov": 50,
     "move": "drift_l",
     "amt": 0.2
    },
-   "light": "blocky-golden"
+   "light": "blocky-golden",
+   "props": [
+    {
+     "kind": "seabuoy",
+     "at": [
+      -275,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -252.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -230,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -207.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -185,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -162.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -140,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -117.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -95,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -72.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -50,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -27.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    }
+   ]
   }
  ],
  "lines": [
@@ -878,7 +2083,7 @@
    "t": 2.5,
    "who": "SIS",
    "text": "Three watermelon slices, please!",
-   "dur": 1.6,
+   "dur": 2.03,
    "sub": false,
    "voice": "E:/ai-voice/work/ep2/part8s_01.wav"
   },
@@ -886,41 +2091,65 @@
    "t": 4.98,
    "who": "HOST",
    "text": "Coming right up!",
-   "dur": 1.0,
+   "dur": 1.41,
    "sub": false,
    "voice": "E:/ai-voice/work/ep2/part8s_02.wav"
   },
   {
-   "t": 7.64,
+   "t": 6.89,
    "who": "JJ",
    "text": "Mmm! So sweet!",
-   "dur": 1.0,
+   "dur": 1.85,
    "sub": false,
    "voice": "E:/ai-voice/work/ep2/part8s_03.wav"
   },
   {
-   "t": 11.49,
+   "t": 12.21,
    "who": "MIK",
    "text": "HEY! My slice!",
-   "dur": 0.9,
+   "dur": 1.31,
    "sub": false,
    "voice": "E:/ai-voice/work/ep2/part8s_04.wav"
   },
   {
-   "t": 13.45,
+   "t": 14.02,
    "who": "SIS",
    "text": "Hahaha! Run, Mikey, run!",
-   "dur": 1.4,
+   "dur": 1.81,
    "sub": false,
    "voice": "E:/ai-voice/work/ep2/part8s_05.wav"
   },
   {
-   "t": 16.01,
+   "t": 16.48,
    "who": "MIKF",
    "text": "Come back with my slice!",
-   "dur": 1.3,
+   "dur": 1.44,
    "sub": false,
    "voice": "E:/ai-voice/work/ep2/part8s_06.wav"
+  },
+  {
+   "t": 9.94,
+   "who": "MIK",
+   "text": "Aaand... CHOMP!",
+   "dur": 1.87,
+   "sub": false,
+   "voice": "E:/ai-voice/work/ep2/part8s_x01.wav"
+  },
+  {
+   "t": 18.62,
+   "who": "MIKF",
+   "text": "Come back, birdie! Pleeease!",
+   "dur": 2.08,
+   "sub": false,
+   "voice": "E:/ai-voice/work/ep2/part8s_x02.wav"
+  },
+  {
+   "t": 20.32,
+   "who": "SIS",
+   "text": "He'll be fine... probably.",
+   "dur": 2.24,
+   "sub": false,
+   "voice": "E:/ai-voice/work/ep2/part8s_x03.wav"
   }
  ],
  "audio": {
@@ -961,9 +2190,24 @@
     "gain": -6
    },
    {
+    "t": 6.89,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/random/eat1.ogg",
+    "gain": -9
+   },
+   {
+    "t": 6.89,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/random/eat1.ogg",
+    "gain": -9
+   },
+   {
     "t": 7.24,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/random/eat2.ogg",
     "gain": -6
+   },
+   {
+    "t": 7.39,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/random/eat2.ogg",
+    "gain": -9
    },
    {
     "t": 7.64,
@@ -971,9 +2215,34 @@
     "gain": -6
    },
    {
+    "t": 7.64,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/random/eat2.ogg",
+    "gain": -9
+   },
+   {
     "t": 8.04,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/random/eat1.ogg",
     "gain": -6
+   },
+   {
+    "t": 8.29,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/random/eat3.ogg",
+    "gain": -9
+   },
+   {
+    "t": 8.44,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/random/eat3.ogg",
+    "gain": -9
+   },
+   {
+    "t": 8.89,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/random/burp.ogg",
+    "gain": -11
+   },
+   {
+    "t": 9.04,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/random/burp.ogg",
+    "gain": -11
    },
    {
     "t": 10.39,
@@ -986,52 +2255,82 @@
     "gain": -6
    },
    {
-    "t": 13.15,
+    "t": 13.87,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand1.ogg",
     "gain": -12
    },
    {
-    "t": 13.45,
+    "t": 14.17,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand4.ogg",
     "gain": -12
    },
    {
-    "t": 13.75,
+    "t": 14.47,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand7.ogg",
     "gain": -12
    },
    {
-    "t": 14.05,
+    "t": 14.77,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand10.ogg",
     "gain": -12
    },
    {
-    "t": 14.35,
+    "t": 15.07,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand1.ogg",
     "gain": -12
    },
    {
-    "t": 14.65,
+    "t": 15.37,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand4.ogg",
     "gain": -12
    },
    {
-    "t": 14.95,
+    "t": 15.67,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand7.ogg",
     "gain": -12
    },
    {
-    "t": 15.71,
+    "t": 16.43,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/liquid/splash.ogg",
     "gain": -4
    },
    {
-    "t": 16.51,
+    "t": 16.53,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/gravel1.ogg",
+    "gain": -13
+   },
+   {
+    "t": 16.85,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/gravel2.ogg",
+    "gain": -13
+   },
+   {
+    "t": 17.17,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/gravel3.ogg",
+    "gain": -13
+   },
+   {
+    "t": 17.23,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/liquid/swim2.ogg",
     "gain": -8
    },
    {
-    "t": 18.2,
+    "t": 17.49,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/gravel4.ogg",
+    "gain": -13
+   },
+   {
+    "t": 17.81,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/gravel1.ogg",
+    "gain": -13
+   },
+   {
+    "t": 18.13,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/gravel2.ogg",
+    "gain": -13
+   },
+   {
+    "t": 18.92,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/note/harp.ogg",
     "gain": -10
    }
@@ -1042,9 +2341,9 @@
   },
   "music": {
    "file": "E:/ai-voice/work/ep2/music/part8s.wav",
-   "gain": -9.0,
+   "gain": -9,
    "fadeIn": 0.3,
-   "fadeOut": 1.0
+   "fadeOut": 1
   }
  },
  "accept": [
@@ -1063,6 +2362,10 @@
   {
    "gap": "wall HOST@3",
    "why": "продавец кладёт дольки на прилавок"
+  },
+  {
+   "gap": "wall SIS@2",
+   "why": "сестра протягивает изумруд через прилавок"
   },
   {
    "gap": "sight MIKF@8",
@@ -1087,6 +2390,30 @@
   {
    "gap": "ground MIKF@9",
    "why": "Майки на кольце в воде"
+  },
+  {
+   "gap": "ground MIKF@8",
+   "why": "в воде по пояс: море в движке из блоков, ноги в нём и в песке под ним"
+  },
+  {
+   "gap": "wall MIKF@8",
+   "why": "в воде по пояс: море в движке из блоков, ноги в нём и в песке под ним"
+  },
+  {
+   "gap": "ground MIKF@9",
+   "why": "в воде по пояс: море в движке из блоков, ноги в нём и в песке под ним"
+  },
+  {
+   "gap": "wall MIKF@9",
+   "why": "в воде по пояс: море в движке из блоков, ноги в нём и в песке под ним"
+  },
+  {
+   "gap": "face art mikey_beach",
+   "why": "лицо sick у Майки в этом видео не играет; Майки зелёный, и зелень sick движка меняет тон на 79% его кожи (у Майки эпизода 1 так же: mikey_suit, mikey_charmed)"
+  },
+  {
+   "gap": "face art mikey_float",
+   "why": "лицо sick у Майки в этом видео не играет; Майки зелёный, и зелень sick движка меняет тон на 79% его кожи (у Майки эпизода 1 так же: mikey_suit, mikey_charmed)"
   }
  ]
 }

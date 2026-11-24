@@ -292,27 +292,38 @@
       -13.8,
       -115
      ],
-     "pose": "vamp_creep",
+     "pose": "hide_peek",
      "face": "smug",
      "act": [
       {
-       "t": 0.0,
-       "pose": "hide_peek"
+       "t": 0.3,
+       "pose": "evil_rub_hands",
+       "face": "laugh",
+       "lift": 0.3,
+       "dur": 0.28
       },
       {
-       "t": 0.5,
-       "pose": "vamp_creep",
-       "face": "joy"
-      },
-      {
-       "t": 0.65,
+       "t": 0.72,
        "walk": [
         [
          -56.0,
          -13.4
         ]
        ],
-       "dur": 1.6
+       "dur": 1.4,
+       "gait": "run"
+      },
+      {
+       "t": 0.74,
+       "pose": "sneak",
+       "face": "smug",
+       "dur": 0.2
+      },
+      {
+       "t": 1.85,
+       "pose": "vamp_creep",
+       "face": "joy",
+       "dur": 0.25
       }
      ]
     },
@@ -354,12 +365,30 @@
     {
      "type": "sparkles",
      "on": "SIS",
-     "t": 0.5,
+     "t": 0.3,
      "color": [
       150,
       60,
       200
      ]
+    },
+    {
+     "type": "crumbs",
+     "on": "SIS",
+     "t": 0.77,
+     "tex": "dirt"
+    },
+    {
+     "type": "kick",
+     "on": "SIS",
+     "t": 0.87,
+     "tex": "dirt"
+    },
+    {
+     "type": "dust",
+     "on": "SIS",
+     "t": 2.12,
+     "tex": "dirt"
     }
    ],
    "props": [
@@ -397,12 +426,12 @@
       -67
      ],
      "pose": "vamp_creep",
-     "face": "smug",
+     "face": "joy",
      "act": [
       {
        "t": 0.1,
        "pose": "look_left",
-       "face": "surprise"
+       "face": "worry"
       },
       {
        "t": 0.45,
@@ -411,7 +440,7 @@
       {
        "t": 0.8,
        "pose": "evil_rub_hands",
-       "face": "smug"
+       "face": "wink"
       }
      ]
     },
@@ -483,8 +512,8 @@
       -13.4,
       -67
      ],
-     "pose": "vamp_creep",
-     "face": "smug",
+     "pose": "evil_rub_hands",
+     "face": "wink",
      "act": [
       {
        "t": 0.1,
@@ -494,10 +523,30 @@
          -15.5
         ]
        ],
-       "dur": 1.7
+       "dur": 1.6,
+       "gait": "run"
       },
       {
-       "t": 1.85,
+       "t": 0.12,
+       "pose": "sneak",
+       "face": "smug",
+       "dur": 0.2
+      },
+      {
+       "t": 0.75,
+       "face": "laugh"
+      },
+      {
+       "t": 1.35,
+       "face": "smug"
+      },
+      {
+       "t": 1.42,
+       "pose": "evil_rub_hands",
+       "dur": 0.25
+      },
+      {
+       "t": 1.75,
        "turn": 67,
        "dur": 0.3
       }
@@ -552,6 +601,26 @@
     "amt": 0.08
    },
    "light": "blocky-moon",
+   "fx": [
+    {
+     "type": "crumbs",
+     "on": "SIS",
+     "t": 0.15,
+     "tex": "dirt"
+    },
+    {
+     "type": "kick",
+     "on": "SIS",
+     "t": 0.25,
+     "tex": "dirt"
+    },
+    {
+     "type": "dust",
+     "on": "SIS",
+     "t": 1.7,
+     "tex": "dirt"
+    }
+   ],
    "props": [
     {
      "kind": "jj_door_w",
@@ -591,7 +660,7 @@
      "act": [
       {
        "t": 0.4,
-       "face": "joy",
+       "face": "love",
        "lift": 0.25
       },
       {
@@ -618,6 +687,15 @@
     "amt": 0.15
    },
    "light": "blocky-night-hall",
+   "fx": [
+    {
+     "type": "hearts",
+     "on": "SIS",
+     "t": 0.4,
+     "dur": 1.2,
+     "rate": 3
+    }
+   ],
    "props": [
     {
      "kind": "jj_door_w",
@@ -653,11 +731,12 @@
       0
      ],
      "pose": "cast_hearts",
-     "face": "joy",
+     "face": "love",
      "act": [
       {
        "t": 1.0,
-       "lift": 0.3
+       "lift": 0.3,
+       "face": "laugh"
       }
      ]
     },
@@ -772,11 +851,13 @@
       {
        "t": 0.5,
        "pose": "evil_rub_hands",
+       "face": "smug",
        "lift": 0.25
       },
       {
        "t": 1.1,
-       "pose": "cast_hearts"
+       "pose": "cast_hearts",
+       "face": "laugh"
       }
      ]
     }
@@ -1020,6 +1101,10 @@
      "face": "joy",
      "act": [
       {
+       "t": 0.2,
+       "face": "laugh"
+      },
+      {
        "t": 0.7,
        "pose": "evil_rub_hands",
        "face": "smug"
@@ -1181,7 +1266,7 @@
       0
      ],
      "pose": "cast_hearts",
-     "face": "joy",
+     "face": "laugh",
      "act": [
       {
        "t": 0.05,
@@ -1189,10 +1274,19 @@
        "dur": 0.3
       },
       {
+       "t": 0.33,
+       "face": "surprise"
+      },
+      {
        "t": 0.4,
        "pose": "jolt_startle",
-       "face": "surprise",
        "lift": 0.4
+      },
+      {
+       "t": 0.95,
+       "pose": "stand_worried",
+       "face": "worry",
+       "dur": 0.3
       }
      ]
     },
@@ -1293,8 +1387,8 @@
       -15.5,
       -90
      ],
-     "pose": "jolt_startle",
-     "face": "surprise",
+     "pose": "stand_worried",
+     "face": "worry",
      "act": [
       {
        "t": 0.5,
@@ -1303,7 +1397,8 @@
       },
       {
        "t": 1.5,
-       "pose": "power_spread"
+       "pose": "power_spread",
+       "face": "smug"
       }
      ]
     },
@@ -1432,6 +1527,10 @@
      "face": "anger",
      "act": [
       {
+       "t": 0.1,
+       "face": "shout"
+      },
+      {
        "t": 0.5,
        "pose": "push_hands"
       }
@@ -1529,12 +1628,13 @@
       -15.0,
       90
      ],
-     "pose": "cop_stop",
-     "face": "fear",
+     "pose": "flinch",
+     "face": "surprise",
      "act": [
       {
        "t": 0.1,
-       "pose": "crouch_hide",
+       "pose": "recoil_back",
+       "face": "fear",
        "lift": 0.3
       }
      ]
@@ -1546,7 +1646,13 @@
       -90
      ],
      "pose": "push_hands",
-     "face": "anger"
+     "face": "shout",
+     "act": [
+      {
+       "t": 0.5,
+       "face": "laugh"
+      }
+     ]
     },
     "JJP": {
      "place": [
@@ -1566,18 +1672,18 @@
     }
    },
    "cam": {
-    "on": "SIS",
+    "on": "MIKS",
     "eye": [
-     -42.0,
-     4.2,
-     -9.8
+     -55.4,
+     5.4,
+     -10.6
     ],
     "look": [
-     -50.0,
+     -47.0,
      3.8,
-     -15.4
+     -15.0
     ],
-    "fov": 50,
+    "fov": 46,
     "shake": 0.5,
     "shake_t": 0.1
    },
@@ -1592,6 +1698,11 @@
       140,
       255
      ]
+    },
+    {
+     "type": "sweat",
+     "on": "MIKS",
+     "t": 0.1
     },
     {
      "type": "smoke",
@@ -1633,12 +1744,29 @@
       -15.0,
       90
      ],
-     "pose": "flinch",
-     "face": "anger",
+     "pose": "recoil_back",
+     "face": "fear",
      "act": [
       {
-       "t": 0.3,
-       "pose": "push_hands"
+       "t": 0.1,
+       "face": "anger"
+      },
+      {
+       "t": 0.18,
+       "pose": "push_hands",
+       "face": "shout",
+       "dur": 0.2
+      },
+      {
+       "t": 0.18,
+       "walk": [
+        [
+         -48.6,
+         -15.1
+        ]
+       ],
+       "dur": 0.32,
+       "gait": "run"
       }
      ]
     },
@@ -1649,12 +1777,13 @@
       -90
      ],
      "pose": "push_hands",
-     "face": "anger",
+     "face": "laugh",
      "act": [
       {
-       "t": 0.4,
+       "t": 0.45,
        "pose": "flinch",
-       "face": "surprise"
+       "face": "surprise",
+       "lift": 0.25
       }
      ]
     },
@@ -1678,30 +1807,53 @@
    "cam": {
     "on": "MIKS",
     "eye": [
-     -45.0,
-     4.0,
-     -7.5
+     -46.8,
+     4.7,
+     -7.8
     ],
     "look": [
      -49.0,
      3.8,
-     -15.2
+     -15.3
     ],
-    "fov": 52,
+    "fov": 48,
     "punch": 0.15,
-    "punch_t": 0.3
+    "punch_t": 0.45
    },
    "light": "blocky-moon",
    "fx": [
     {
+     "type": "angry",
+     "on": "MIKS",
+     "t": 0.1
+    },
+    {
+     "type": "crumbs",
+     "on": "MIKS",
+     "t": 0.2,
+     "tex": "dirt"
+    },
+    {
+     "type": "kick",
+     "on": "MIKS",
+     "t": 0.25,
+     "tex": "dirt"
+    },
+    {
      "type": "sweep",
      "on": "MIKS",
-     "t": 0.35
+     "t": 0.42
     },
     {
      "type": "crit",
+     "on": "SIS",
+     "t": 0.47
+    },
+    {
+     "type": "dust",
      "on": "MIKS",
-     "t": 0.4
+     "t": 0.5,
+     "tex": "dirt"
     }
    ],
    "props": [
@@ -1765,8 +1917,8 @@
     },
     "MIKS": {
      "place": [
-      -46.3,
-      -15.0,
+      -48.6,
+      -15.1,
       90
      ],
      "pose": "push_hands",
@@ -1892,6 +2044,10 @@
        "dur": 0.35
       },
       {
+       "t": 1.3,
+       "face": "anger"
+      },
+      {
        "t": 1.35,
        "turn": 10,
        "dur": 0.2
@@ -1935,7 +2091,12 @@
      "type": "dizzy",
      "on": "SIS",
      "t": 0.0,
-     "dur": 1.6
+     "dur": 1.3
+    },
+    {
+     "type": "angry",
+     "on": "SIS",
+     "t": 1.3
     }
    ],
    "props": [
@@ -1976,30 +2137,67 @@
      "face": "anger",
      "act": [
       {
-       "t": 0.5,
+       "t": 0.08,
+       "pose": "angry_shout_point",
+       "face": "shout",
+       "dur": 0.15
+      },
+      {
+       "t": 0.36,
+       "pose": "angry_fists",
+       "lift": 0.18,
+       "dur": 0.18
+      },
+      {
+       "t": 0.55,
+       "pose": "angry_shout_point",
+       "dur": 0.12
+      },
+      {
+       "t": 0.8,
+       "pose": "angry_fists",
+       "dur": 0.15
+      },
+      {
+       "t": 0.8,
        "walk": [
         [
-         -64.0,
-         -9.5
+         -64.5,
+         -9.0
         ]
        ],
-       "dur": 1.3,
+       "dur": 1.15,
        "gait": "run"
       }
      ]
     },
     "MIKS": {
      "place": [
-      -46.3,
-      -15.0,
+      -48.6,
+      -15.1,
       90
      ],
-     "pose": "push_hands",
-     "face": "anger",
+     "pose": "proud_hands_hips",
+     "face": "smug",
      "act": [
       {
-       "t": 0.6,
-       "pose": "proud_hands_hips",
+       "t": 0.35,
+       "face": "laugh",
+       "lift": 0.14,
+       "dur": 0.22
+      },
+      {
+       "t": 0.65,
+       "lift": 0.12,
+       "dur": 0.22
+      },
+      {
+       "t": 0.95,
+       "lift": 0.1,
+       "dur": 0.22
+      },
+      {
+       "t": 1.4,
        "face": "smug"
       }
      ]
@@ -2024,38 +2222,51 @@
    "cam": {
     "on": "SIS",
     "eye": [
-     -50.5,
-     5.5,
-     -3.0
+     -43.4,
+     5.0,
+     -11.2
     ],
     "look": [
-     -52.0,
-     3.6,
-     -14.0
+     -60.0,
+     3.4,
+     -15.8
     ],
-    "fov": 52
+    "fov": 44,
+    "move": "push",
+    "amt": 0.06
    },
    "light": "blocky-moon",
    "fx": [
     {
+     "type": "angry",
+     "on": "SIS",
+     "t": 0.1
+    },
+    {
      "type": "crumbs",
      "on": "SIS",
-     "t": 0.55,
+     "t": 0.85,
      "tex": "dirt"
     },
     {
      "type": "kick",
      "on": "SIS",
-     "t": 0.65,
+     "t": 1.1,
      "tex": "dirt"
     },
     {
      "type": "dust",
      "on": "SIS",
-     "t": 1.8,
+     "t": 1.85,
      "tex": "dirt"
     }
    ],
+   "gaze": {
+    "on": "SIS",
+    "who": [
+     "MIKS"
+    ]
+   },
    "props": [
     {
      "kind": "jj_door_w",
@@ -2086,8 +2297,8 @@
    "actors": {
     "MIKS": {
      "place": [
-      -46.3,
-      -15.0,
+      -48.6,
+      -15.1,
       90
      ],
      "pose": "proud_hands_hips",
@@ -2119,14 +2330,14 @@
    "cam": {
     "on": "MIKS",
     "eye": [
-     -49.5,
+     -51.8,
      4.6,
-     -11.7
+     -11.8
     ],
     "look": [
-     -46.3,
+     -48.6,
      4.4,
-     -15.0
+     -15.1
     ],
     "fov": 42,
     "move": "push",
@@ -2233,8 +2444,8 @@
    "actors": {
     "MIKS": {
      "place": [
-      -46.3,
-      -15.0,
+      -48.6,
+      -15.1,
       180
      ],
      "pose": "arms_crossed_smug",
@@ -2267,14 +2478,14 @@
    "cam": {
     "on": "MIKS",
     "eye": [
-     -46.3,
+     -48.6,
      4.6,
-     -10.45
+     -10.55
     ],
     "look": [
-     -46.3,
+     -48.6,
      4.5,
-     -15.0
+     -15.1
     ],
     "fov": 42,
     "move": "push",
@@ -2517,7 +2728,7 @@
     "gain": -14
    },
    {
-    "t": 30.1,
+    "t": 30.25,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/random/successful_hit.ogg",
     "gain": -4
    },

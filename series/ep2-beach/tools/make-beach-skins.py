@@ -250,7 +250,7 @@ def sister_beach(suit, stripe, sandal, name, base_json, hero_name, dark=False):
     look = dict(base.get('look', {}))
     look.update({'mouth': [74, 14, 24], 'tongue': [246, 120, 140]})
     mouth_of = dict(look.get('mouthOf', {}))
-    mouth_of.update({'anger': 'smileOpen', 'shout': 'grin', 'fear': 'small', 'surprise': 'small'})
+    mouth_of.update({'anger': 'flat', 'shout': 'roar', 'fear': 'small', 'surprise': 'small'})  # (the rest mouth differs from the speech ones, the engine's face art)
     look['mouthOf'] = mouth_of
     # fangs over a mouth six pixels wide made a mush of teeth (the owner, 24.11: «понятный с зубами, чтобы не был каши»):
     # the teeth of the open mouths are enough
@@ -356,6 +356,18 @@ def pillagers():
     put_json('pillager_boss.json', {**base, 'hero': {'name': 'Pillager Boss'}, 'look': look,
                                     'boxes': [helmet('pillager_boss-helmet.png'),
                                               {'name': 'patch', 'attach': 'Head', 'size': [3, 2, 1], 'offset': [-1.8, 0.4, -4.6], 'image': 'pillager_boss-patch.png'}]})
+
+    # the boss in the sea (the owner, 24.11: who is that and why is he in the water? give him a snorkel and a ring): a
+    # snorkel up the side of his helmet and a red and white rubber ring round his waist
+    im.save(os.path.join(SKINS, 'pillager_boss_swim.png'))
+    save(box_picture(1, 10, 1, lambda n, i, j: TUBE_TIP if j < 2 else (60, 200, 120)), 'pillager_boss_swim-snorkel.png')
+    stripes = lambda n, i, j: (240, 240, 240) if (i // 3) % 2 else (215, 40, 40)
+    save(box_picture(12, 3, 9, stripes), 'pillager_boss_swim-ring.png')
+    put_json('pillager_boss_swim.json', {**base, 'hero': {'name': 'Pillager Boss Swimming'}, 'look': look,
+                                         'boxes': [helmet('pillager_boss-helmet.png'),
+                                                   {'name': 'patch', 'attach': 'Head', 'size': [3, 2, 1], 'offset': [-1.8, 0.4, -4.6], 'image': 'pillager_boss-patch.png'},
+                                                   {'name': 'snorkel', 'attach': 'Head', 'size': [1, 10, 1], 'offset': [4.6, 3.0, -1.0], 'image': 'pillager_boss_swim-snorkel.png'},
+                                                   {'name': 'ring', 'attach': 'Torso', 'size': [12, 3, 9], 'offset': [0, -4.5, 0], 'image': 'pillager_boss_swim-ring.png'}]})
 
 
 if __name__ == '__main__':

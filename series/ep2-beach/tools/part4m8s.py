@@ -15,8 +15,9 @@ M = (C2[0] - 4.2, C2[1] + 0.5)
 SEA_EDGE = (C2[0] + 2, -21.0)
 
 # 1. Mikey kneels and pats up a little tower: step one
-t = shot(1.8, {'MIK': actor(*M, 90, 'dig', 'joy', act=busy('dig', 'push_hands', 0.0, 1.8, 0.4))},
-         cam('MIK', [M[0] - 2, 4.0, M[1] + 7], [C2[0] - 1, 2.2, C2[1]], 44),
+# (the first shot of the part is a wide one, the standard's establishing: the contest field with Mikey alone on it)
+t = shot(2.1, {'MIK': actor(*M, 90, 'dig', 'joy', act=busy('dig', 'push_hands', 0.0, 2.1, 0.4))},
+         cam('MIK', [M[0] - 12, 10.0, M[1] + 19], [C2[0] - 1, 1.8, C2[1]], 50),
          props=[prop('tower_fall', [C2[0], -3.0, C2[1]], to=[C2[0], 0, C2[1]], tm=0.2, dur=1.2, scale=0.22, ease='out')],
          fx=[fx('crumbs', 'MIK', 0.3, tex='sand'), fx('crumbs', 'MIK', 1.0, tex='sand')])
 say(t + 0.3, 'MIK', 'Step one... a tower!', 1.3)
@@ -54,14 +55,23 @@ say(t + 0.3, 'MIK', 'Well... at least I\'m wet.', 1.3)
 cue(t + 0.2, 'block/beehive/drip1', -4)
 cue(t + 0.8, 'block/beehive/drip2', -4)
 
-# 6. he tries again, wet hands, and pats up his lump with a flag: proud
-t = shot(1.8, {'MIK': actor(*M, 90, 'dig', 'joy', act=busy('dig', 'push_hands', 0.0, 1.2, 0.35) + [{'t': 1.25, 'pose': 'proud_hands_hips', 'face': 'smug'}])},
-         cam('MIK', [M[0] - 3, 4.0, M[1] + 8], [C2[0] - 1, 2.6, C2[1]], 44),
-         props=[prop('pile', [C2[0], -1.6, C2[1]], to=[C2[0], 0, C2[1]], tm=0.1, dur=1.0, scale=0.4, ease='out')],
-         fx=[fx('crumbs', 'MIK', 0.2, tex='sand'), fx('sparkles', 'MIK', 1.3)])
-say(t + 1.25, 'MIK', 'Perfect!', 0.7)
-cue(t + 1.3, 'random/levelup', -14)
+# 6. he tries again (the owner, 24.11: it was unclear what he does): close and low, his wet hands pat the sand up into a
+# lump, sand and drops flying...
+t = shot(1.1, {'MIK': actor(*M, 90, 'dig', 'joy', act=busy('dig', 'push_hands', 0.0, 1.1, 0.5))},
+         cam('MIK', [M[0] - 4.5, 2.6, M[1] - 2.5], [C2[0] - 1, 1.4, C2[1]], 42),
+         props=[prop('pile', [C2[0], -1.6, C2[1]], to=[C2[0], -0.4, C2[1]], tm=0.0, dur=1.1, scale=0.4, ease='out')],
+         fx=[fx('crumbs', 'MIK', 0.1, tex='sand'), fx('crumbs', 'MIK', 0.6, tex='sand'), fx('sweat', 'MIK', 0.3, color=[90, 160, 255])])
+cue(t + 0.1, 'block/sand/sand9', -6)
+cue(t + 0.6, 'block/sand/sand10', -6)
 accept('wall pile@6', 'горка поднимается из песка, пока Майки её лепит')
+
+# 6b. ...the lump stands with its flag; he gets up, hands on hips, proud
+t = shot(1.3, {'MIK': actor(*M, 120, 'dig', 'smug', act=[{'t': 0.1, 'pose': 'proud_hands_hips'}, {'t': 0.7, 'pose': 'proud_chest_out'}])},
+         cam('MIK', [M[0] - 4, 4.4, M[1] - 5], [M[0] + 0.5, 3.4, M[1]], 44),
+         props=[prop('pile', [C2[0], 0, C2[1]], scale=0.4)],
+         fx=[fx('sparkles', 'MIK', 0.2)])
+say(t + 0.1, 'MIK', 'Perfect!', 0.7)
+cue(t + 0.15, 'random/levelup', -14)
 
 # 7. a gull lands on the flag; Mikey waves it off; the flag stays
 t = shot(2.2, {'MIK': actor(*M, 90, 'proud_hands_hips', 'anger', act=[{'t': 0.8, 'pose': 'push_hands'}] + busy('push_hands', 'point_forward', 1.0, 2.2, 0.3))},
@@ -94,7 +104,7 @@ for k in (0.3, 0.9, 1.5):
 # 2. the sister holds out an emerald: three slices, please
 t = shot(1.8, {'SIS': actor(*SIS_A, 180, 'hold_out_r', 'joy', act=busy('hold_out_r', 'stand_smile', 0.0, 1.8, 0.8))},
          cam('SIS', [SIS_A[0] + 2, 4.6, SIS_A[1] - 6], [SIS_A[0], 4.3, SIS_A[1]], 40),
-         props=[prop('prize', [SIS_A[0] - 0.8, 2.6, SIS_A[1] + 1.4], scale=0.12)])
+         props=[prop('prize', [SIS_A[0] - 0.8, 2.6, SIS_A[1] + 1.4], scale=0.12)], side=True)
 say(t + 0.1, 'SIS', 'Three watermelon slices, please!', 1.6)
 
 # 3. the seller: coming right up! three slices slide onto the counter
@@ -108,18 +118,18 @@ for i in range(3):
 # 4. they eat: crunch, hearts
 t = shot(2.0, {'JJ': actor(*JJ_A, 20, 'eat_bite', 'joy', act=busy('eat_bite', 'stand_smile', 0.0, 2.0, 0.4)),
                'SIS': actor(*SIS_A, -20, 'eat_bite', 'joy', act=busy('stand_smile', 'eat_bite', 0.1, 2.0, 0.45))},
-         cam('JJ', [SX - 1.7, 4.4, SZ - 17.5], [SX - 1.7, 4.0, SZ - 10], 42),
+         cam('JJ', [SX - 3.2, 5.8, SZ - 17.5], [SX - 1.7, 3.9, SZ - 10], 42),
          fx=[fx('eat', 'JJ', 0.1), fx('eat', 'SIS', 0.6), fx('hearts', 'SIS', 1.2)])
 for k in (0.1, 0.5, 0.9, 1.3):
     cue(t + k, f'random/eat{1 + int(k * 3) % 3}', -6)
 say(t + 0.9, 'JJ', 'Mmm! So sweet!', 1.0)
 
 # 5. Mikey opens wide... and a gull swoops down and snatches his slice
-t = shot(1.6, {'MIK': actor(*MIK_A, 180, 'hold_item_forward', 'joy', act=[{'t': 0.0, 'pose': 'eat_bite'}, {'t': 0.7, 'pose': 'shocked_freeze', 'face': 'surprise'}])},
-         cam('MIK', [MIK_A[0] - 2, 4.6, MIK_A[1] - 6.5], [MIK_A[0], 4.3, MIK_A[1]], 40, shake=0.3, shake_t=0.6),
+t = shot(1.6, {'MIK': actor(*MIK_A, 180, 'hold_item_forward', 'joy', act=[{'t': 0.0, 'face': 'shout'}, {'t': 0.3, 'pose': 'hands_up_small'}, {'t': 0.7, 'pose': 'shocked_freeze', 'face': 'surprise'}])},
+         cam('MIK', [MIK_A[0] - 4.5, 6.3, MIK_A[1] - 6.0], [MIK_A[0], 4.0, MIK_A[1]], 40, shake=0.3, shake_t=0.6),
          props=[prop('slice', [MIK_A[0] + 0.2, 4.4, MIK_A[1] - 1.2], to=[MIK_A[0] - 8, 12, MIK_A[1] - 10], tm=0.6, dur=0.8, arc=2, scale=0.25),
                 prop('gull', [MIK_A[0] + 10, 10, MIK_A[1] - 4], to=[MIK_A[0] + 0.2, 5.2, MIK_A[1] - 1.2], tm=0.0, dur=0.6, scale=0.25, t1=0.6),
-                prop('gull', [MIK_A[0] + 0.2, 5.2, MIK_A[1] - 1.2], to=[MIK_A[0] - 8, 12.8, MIK_A[1] - 10], tm=0.6, dur=0.8, arc=2, scale=0.25, t0=0.6)])
+                prop('gull', [MIK_A[0] + 0.2, 5.2, MIK_A[1] - 1.2], to=[MIK_A[0] - 8, 12.8, MIK_A[1] - 10], tm=0.6, dur=0.8, arc=2, scale=0.25, t0=0.6)], side=True)
 cue(t + 0.55, 'mob/parrot/idle4', -4)
 cue(t + 0.6, 'entity/player/attack/sweep4', -6)
 
@@ -130,10 +140,10 @@ t = shot(1.0, {'MIK': actor(*MIK_A, 200, 'shocked_freeze', 'shout', act=[{'t': 0
 say(t + 0.05, 'MIK', 'HEY! My slice!', 0.9)
 
 # 7. he chases the gull down the beach to the sea; JJ and the sister laugh
-t = shot(2.2, {'MIK': actor(*MIK_A, 0, 'run_happy', 'anger', act=[{'t': 0.0, 'walk': [[MIK_A[0] + 4, -24.0]], 'dur': 2.1, 'run': True}]),
-               'JJ': actor(*JJ_A, 20, 'laugh_bend', 'laugh', act=busy('laugh_bend', 'point_laugh', 0.0, 2.2, 0.45)),
+# (Mikey has run off between the shots: the two laugh after him, the gull flying off with his slice over them)
+t = shot(2.2, {'JJ': actor(*JJ_A, 20, 'laugh_bend', 'laugh', act=busy('laugh_bend', 'point_laugh', 0.0, 2.2, 0.45)),
                'SIS': actor(*SIS_A, 0, 'laugh_bend', 'laugh', act=busy('point_laugh', 'laugh_bend', 0.1, 2.2, 0.45))},
-         cam('JJ', [SX - 4, 4.6, SZ - 4], [SX + 2, 3.0, -16], 52),
+         cam('JJ', [SX - 3, 6.5, SZ - 22], [SX - 1, 3.6, SZ - 10], 50),
          props=[prop('gull', [MIK_A[0] - 4, 9, MIK_A[1] - 14], to=[MIK_A[0] + 10, 12, -50], tm=0.0, dur=2.2, scale=0.25)])
 say(t + 0.3, 'SIS', 'Hahaha! Run, Mikey, run!', 1.4)
 for k in range(0, 21, 3):
@@ -142,11 +152,12 @@ accept('slide MIK@7', 'Майки бежит по песку за чайкой')
 accept('wall MIK@7', 'Майки с разбега забегает в воду')
 accept('ground MIK@7', 'Майки с разбега забегает в воду')
 accept('wall HOST@3', 'продавец кладёт дольки на прилавок')
+accept('wall SIS@2', 'сестра протягивает изумруд через прилавок')
 
 # 8. at the water he flops onto his rubber ring and paddles after it
 WX = MIK_A[0] + 4
 t = shot(2.0, {'MIKF': actor(WX, -32.0, 0, 'idle_relaxed', 'anger', act=[{'t': 0.0, 'lift': 0.8}, {'t': 0.2, 'move': [0.0, -6.0], 'dur': 1.7}] + busy('push_hands', 'point_forward', 0.2, 2.0, 0.35), dy=-1.9)},
-         cam('MIKF', [WX - 9, 4.0, -29.0], [WX, 1.5, -35.0], 46),
+         cam('MIKF', [WX - 6, 11.0, -25.0], [WX, 2.0, -35.0], 46),
          fx=[fx('splash', 'MIKF', 0.1)])
 say(t + 0.4, 'MIKF', 'Come back with my slice!', 1.3)
 cue(t + 0.1, 'liquid/splash', -4)

@@ -104,7 +104,7 @@ export function listSceneDirs() {
 }
 
 async function sceneInfo(id) {
-  const dir = path.join(SCENES, id);
+  const dir = id.includes('/') ? path.join(SERIES, id.split('/')[0], 'scenes', id.split('/')[1]) : path.join(SCENES, id);
   const planFile = path.join(dir, 'plan.json');
   const plan = readJson(planFile, {}) || {};
   const shots = [];
@@ -120,10 +120,11 @@ async function sceneInfo(id) {
     .map(fileInfo).filter(Boolean).sort((a, b) => b.mtime.localeCompare(a.mtime));
   const updated = files.map((f) => statSafe(f)?.mtimeMs || 0).reduce((a, b) => Math.max(a, b), 0);
   const checkFile = path.join(dir, 'check.log'), renderFile = path.join(dir, 'render.log');
-  const n = /(\d+)$/.exec(id);
+  const other = OTHER_TITLES[id.split('/')[0]];
+  const n = other ? null : /(\d+)$/.exec(id);
   const gen = path.join(SERIES, 'tools', `make-${id}.py`);
   return {
-    id, n: n ? Number(n[1]) : null, title: n ? `Сцена ${n[1]}` : id, dir,
+    id, n: n ? Number(n[1]) : null, title: other ? `${other}: ${id.split('/')[1]}` : n ? `Сцена ${n[1]}` : id, dir,
     planId: plan.id || id, plan: fileInfo(planFile), fps: plan.fps || 30, width: plan.width, height: plan.height,
     cast: Object.fromEntries(Object.entries(plan.cast || {}).map(([k, v]) => [k, v?.role || ''])),
     speakers: Object.fromEntries(Object.entries(plan.speakers || {}).map(([k, v]) => [k, v?.color || null])),
@@ -138,6 +139,43 @@ async function sceneInfo(id) {
     generator: fileInfo(gen),
     updated: updated ? new Date(updated).toISOString() : null,
   };
+}
+
+/** другие видео серии (series/<папка>/film/*.mp4 и scenes/film-list.txt: порядок частей), например ep2-beach */
+const OTHER_TITLES = { 'ep2-beach': 'Пляж' };
+function otherVideoDirs() {
+  return Object.keys(OTHER_TITLES).filter((g) => fs.existsSync(path.join(SERIES, g, 'scenes')));
+}
+function listOtherSceneIds() {
+  const out = [];
+  for (const g of otherVideoDirs()) {
+    let list; try { list = fs.readdirSync(path.join(SERIES, g, 'scenes'), { withFileTypes: true }); } catch { continue; }
+    for (const d of list) if (d.isDirectory() && fs.existsSync(path.join(SERIES, g, 'scenes', d.name, 'plan.json'))) out.push(`${g}/${d.name}`);
+  }
+  return out;
+}
+async function otherFilms(scenes) {
+  const out = [];
+  for (const g of otherVideoDirs()) {
+    let names; try { names = fs.readdirSync(path.join(SERIES, g, 'film')).filter((f) => EXT.video.has(path.extname(f).toLowerCase())); } catch { continue; }
+    const videos = (await Promise.all(names.map((f) => videoInfo(path.join(SERIES, g, 'film', f))))).filter(Boolean).sort((a, b) => b.mtime.localeCompare(a.mtime));
+    if (!videos.length) continue;
+    const main = videos.find((v) => !/small|preview|proxy/i.test(v.name)) || videos[0];
+    // части фильма в порядке склейки: файлы из film-list.txt (ffmpeg concat)
+    const order = (readText(path.join(SERIES, g, 'scenes', 'film-list.txt')) || '').split(/\r?\n/).map((l) => /^file '(.+)'$/.exec(l.trim())?.[1]).filter(Boolean);
+    let t = 0;
+    const parts = [];
+    for (const f of order) {
+      const id = `${g}/${path.basename(path.dirname(f))}`;
+      const v = await videoInfo(f);
+      const s = scenes.find((x) => x.id === id);
+      const dur = v?.duration || s?.duration || 0;
+      parts.push({ scene: id, start: r2(t), dur });
+      t += dur;
+    }
+    out.push({ id: g, n: null, title: OTHER_TITLES[g], videos, video: main, duration: main.duration || r2(t), parts, updated: videos[0].mtime });
+  }
+  return out;
 }
 
 async function episodes(scenes) {
@@ -198,12 +236,13 @@ function voice(scenes) {
 }
 
 export async function buildState() {
-  const ids = listSceneDirs();
+  const ids = [...listSceneDirs(), ...listOtherSceneIds()];
   const scenes = await Promise.all(ids.map(sceneInfo));
   return {
     series: SERIES,
     scenes,
-    episodes: await episodes(scenes),
+    // другие видео первыми: интерфейс берёт последний эпизод (episodes.at(-1)) как «эпизод» серии
+    episodes: [...await otherFilms(scenes), ...await episodes(scenes.filter((s) => !s.id.includes('/')))],
     voice: voice(scenes),
     checks: (() => { try { return fs.readdirSync(path.join(SERIES, 'checks')).map((f) => fileInfo(path.join(SERIES, 'checks', f))).filter(Boolean).sort((a, b) => b.mtime.localeCompare(a.mtime)).slice(0, 24); } catch { return []; } })(),
     reviews: (() => { try { return fs.readdirSync(SERIES).filter((f) => /^notes-review-.*\.md$/i.test(f)).map((f) => fileInfo(path.join(SERIES, f))); } catch { return []; } })(),

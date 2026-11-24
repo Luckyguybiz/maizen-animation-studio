@@ -420,7 +420,7 @@
        "t": 1.0,
        "turn": 90,
        "dur": 0.3,
-       "pose": "open_palms_explain"
+       "pose": "shrug"
       }
      ]
     }
@@ -475,22 +475,26 @@
       -28.5,
       180
      ],
-     "pose": "open_palms_explain",
+     "pose": "shrug",
      "face": "worry",
      "act": [
       {
-       "t": 0.45,
-       "pose": "look_over_shoulder"
+       "t": 0.25,
+       "pose": "hands_up_small"
+      },
+      {
+       "t": 0.75,
+       "pose": "look_left",
+       "face": "fear"
       },
       {
        "t": 1.1,
-       "face": "fear",
-       "pose": "recoil_back",
+       "pose": "flinch",
        "lift": 0.4
       },
       {
-       "t": 1.8,
-       "pose": "flinch"
+       "t": 1.75,
+       "pose": "hand_on_chest"
       }
      ]
     }
@@ -512,6 +516,11 @@
     "punch_t": 1.1
    },
    "fx": [
+    {
+     "type": "sweat",
+     "on": "JJ",
+     "t": 0.75
+    },
     {
      "type": "sweat",
      "on": "JJ",
@@ -883,8 +892,8 @@
    "actors": {
     "JJ": {
      "place": [
-      -47.5,
-      -27.5,
+      -47.8,
+      -28.2,
       -120
      ],
      "pose": "stand_smile",
@@ -897,19 +906,25 @@
        "lift": 0.5
       },
       {
-       "t": 0.95,
+       "t": 0.7,
+       "pose": "stand_worried",
+       "face": "worry"
+      },
+      {
+       "t": 0.85,
        "walk": [
         [
          -45.0,
          -29.0
         ]
        ],
-       "dur": 0.5
+       "dur": 0.55
       },
       {
-       "t": 1.45,
+       "t": 1.35,
        "pose": "wave_hi",
-       "face": "joy"
+       "cycle": "wave",
+       "cdur": 0.65
       }
      ]
     },
@@ -934,30 +949,47 @@
          -23.8
         ],
         [
+         -41.0,
+         -28.2
+        ],
+        [
+         -40.45,
+         -28.95
+        ]
+       ],
+       "dur": 1.25
+      },
+      {
+       "t": 0.45,
+       "pose": "wave_hi",
+       "cycle": "wave",
+       "cdur": 1.0
+      },
+      {
+       "t": 1.48,
+       "walk": [
+        [
          -40.6,
          -29.0
         ]
        ],
-       "dur": 1.45
-      },
-      {
-       "t": 0.95,
-       "pose": "power_spread"
+       "dur": 0.3,
+       "pose": "stand_smile"
       }
      ]
     }
    },
    "cam": {
-    "on": "MIK",
+    "on": "JJ",
     "eye": [
-     -36.8,
-     5.4,
-     -34.6
+     -39.0,
+     5.0,
+     -36.0
     ],
     "look": [
-     -43.2,
-     3.6,
-     -23.5
+     -44.0,
+     3.8,
+     -25.5
     ],
     "fov": 50,
     "move": "push",
@@ -986,7 +1018,7 @@
     {
      "type": "sparkles",
      "on": "JJ",
-     "t": 1.2
+     "t": 0.7
     }
    ],
    "props": [
@@ -1024,7 +1056,13 @@
      "spin": -100,
      "ease": "pop"
     }
-   ]
+   ],
+   "gaze": {
+    "on": "MIK",
+    "who": [
+     "JJ"
+    ]
+   }
   },
   {
    "dur": 1.9,
@@ -1054,14 +1092,14 @@
      "place": [
       -40.6,
       -29.0,
-      0
+      72
      ],
-     "pose": "stand_neutral",
+     "pose": "stand_smile",
      "face": "joy",
      "act": [
       {
        "t": 0.0,
-       "turn": 90,
+       "turn": 18,
        "dur": 0.3
       },
       {
@@ -1128,17 +1166,17 @@
       -29.0,
       -90
      ],
-     "pose": "open_palms_explain",
+     "pose": "hands_up_small",
      "face": "worry",
      "act": [
       {
-       "t": 0.6,
+       "t": 0.5,
        "pose": "point_side_happy",
        "face": "fear"
       },
       {
-       "t": 1.2,
-       "pose": "shrug"
+       "t": 1.05,
+       "pose": "hand_on_chest"
       }
      ]
     },
@@ -1221,8 +1259,8 @@
       -29.0,
       -90
      ],
-     "pose": "shrug",
-     "face": "worry"
+     "pose": "hand_on_chest",
+     "face": "fear"
     },
     "MIK": {
      "place": [
@@ -1234,26 +1272,37 @@
      "face": "surprise",
      "act": [
       {
-       "t": 0.7,
+       "t": 0.05,
+       "lift": 0.3
+      },
+      {
+       "t": 0.6,
        "pose": "arms_crossed",
-       "face": "calm"
+       "face": "wink"
       }
+     ],
+     "neck": [
+      -10,
+      0,
+      0
      ]
     }
    },
    "cam": {
     "on": "MIK",
     "eye": [
-     -43.8,
-     4.5,
-     -31.8
+     -44.6,
+     4.7,
+     -32.4
     ],
     "look": [
      -40.6,
-     4.4,
+     4.3,
      -29.0
     ],
-    "fov": 40
+    "fov": 42,
+    "move": "push",
+    "amt": 0.12
    },
    "fx": [
     {
@@ -1988,18 +2037,22 @@
    "actors": {
     "SIS": {
      "place": [
-      -46.0,
-      -4.5,
-      180
+      -56.9,
+      -19.0,
+      145
      ],
      "pose": "evil_rub_hands",
      "face": "smug",
      "act": [
       {
-       "t": 0.3,
-       "pose": "laugh_bend",
-       "face": "joy",
-       "lift": 0.5
+       "t": 0.0,
+       "pose": "hide_peek",
+       "dur": 0.3
+      },
+      {
+       "t": 0.45,
+       "pose": "evil_rub_hands",
+       "face": "joy"
       }
      ]
     },
@@ -2010,7 +2063,14 @@
       180
      ],
      "pose": "arms_crossed",
-     "face": "calm"
+     "face": "calm",
+     "act": [
+      {
+       "t": 0.3,
+       "turn": 25,
+       "dur": 0.4
+      }
+     ]
     },
     "JJP": {
      "place": [
@@ -2032,18 +2092,18 @@
    "cam": {
     "on": "SIS",
     "eye": [
-     -45.2,
-     4.4,
-     1.2
+     -63.5,
+     4.3,
+     -12.0
     ],
     "look": [
-     -46.0,
-     4.1,
-     -4.5
+     -54.5,
+     3.9,
+     -18.0
     ],
-    "fov": 42,
+    "fov": 44,
     "move": "push",
-    "amt": 0.25
+    "amt": 0.2
    },
    "fx": [
     {
@@ -2055,11 +2115,6 @@
       60,
       200
      ]
-    },
-    {
-     "type": "land",
-     "on": "SIS",
-     "t": 0.62
     }
    ],
    "light": "blocky-moon",

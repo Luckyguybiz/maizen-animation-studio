@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 // Запуск студии как приложения: поднимает сервер в фоне, если порт 4747 молчит, и открывает окно Edge в режиме приложения.
-//   node studio/bin/open.mjs [--no-window] [--restart]
+//   node studio/bin/open.mjs [--no-window] [--restart] [--cpu]   (--cpu: the window draws without the graphics card)
 // Сервер пишет журнал в studio/data/server.log. Окно Edge живёт со своим профилем в studio/data/edge-profile (на диске E:).
 import { spawn, execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { STUDIO, DATA, BASE_URL, serverUp, api, ensureDirs, parseArgv } from '../lib/common.mjs';
 
-const a = parseArgv(process.argv.slice(2), ['no-window', 'restart']);
+const a = parseArgv(process.argv.slice(2), ['no-window', 'restart', 'cpu']);
 ensureDirs();
 const logFile = path.join(DATA, 'server.log');
 const say = (s) => { try { fs.appendFileSync(path.join(DATA, 'open.log'), `${new Date().toLocaleString('ru-RU')} ${s}\n`); } catch { /* */ } console.log(s); };
@@ -51,7 +51,10 @@ const url = `${BASE_URL}/`;
 const edge = findEdge();
 if (edge) {
   const profile = path.join(DATA, 'edge-profile');
-  spawn(edge, [`--app=${url}`, '--window-size=1600,1000', `--user-data-dir=${profile}`, '--no-first-run', '--no-default-browser-check', '--disable-sync'], { detached: true, stdio: 'ignore' }).unref();
+  // --cpu: the window draws without the graphics card (a long render holds the card at full load, and a window that
+  // draws through it stands still; the panels need no card, the live stage then draws slower in software)
+  const cpu = a.cpu ? ['--disable-gpu', '--disable-gpu-compositing'] : [];
+  spawn(edge, [`--app=${url}`, '--window-size=1600,1000', `--user-data-dir=${profile}`, '--no-first-run', '--no-default-browser-check', '--disable-sync', ...cpu], { detached: true, stdio: 'ignore' }).unref();
   say(`окно студии: ${url}`);
 } else {
   spawn('cmd.exe', ['/c', 'start', '', url], { detached: true, stdio: 'ignore', windowsHide: true }).unref();
