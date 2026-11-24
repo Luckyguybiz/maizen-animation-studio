@@ -45,7 +45,10 @@ export const SPEAKERS = {
   SIS: { color: '#c88cff', voice: VOICE.sister }, SIS2: { color: '#c88cff', voice: VOICE.sister }, SIS3: { color: '#c88cff', voice: VOICE.sister }, SISL: { color: '#ffb0d0', voice: VOICE.sister },
   VIL: { color: '#d8b48c', voice: VOICE.villager }, VIL2: { color: '#d8b48c', voice: VOICE.villager }, VIL3: { color: '#d8b48c', voice: VOICE.villager }, PRI: { color: '#e8d8a8', voice: VOICE.villager },
 };
-export const VOICE_MODEL = { model: 'qwen3-tts-1.7b', stability: 0.5, similarity: 0.75 };
+// the voices by ElevenLabs from 24.11.2026 (series/tools/voice-eleven.py); the Qwen takes were keyed «qwen3-tts-1.7b»
+export const VOICE_MODEL = { model: 'eleven_multilingual_v2', stability: 0.5, similarity: 0.75 };
+// the sister keeps her Qwen voice (the owner's pick of 24.11.2026: «sister_current_qwen»): her wanted lines name the
+// key of her Qwen take (qwen), voice-eleven.py puts that take under the new key
 const STYLE = { JJ: 'fidgety', JJP: 'fidgety', MIK: 'calm', MIKS: 'commanding', MIKC: 'floating', SIS: 'commanding', SIS2: 'commanding', SIS3: 'commanding', SISL: 'calm', VIL: 'calm', VIL2: 'calm', VIL3: 'calm', PRI: 'calm' };
 const SND = path.join(SERIES, 'sounds').replace(/\\/g, '/');
 const sound = (name) => { const f = `${SND}/${name}.ogg`; return fs.existsSync(f) ? f : null; };
@@ -282,7 +285,7 @@ export function buildScene(sc, takes) {
     if (s.cam.on === id) s.cam.back = true;   // the engine would tilt a lying face to the lens, into the pillow
   }
   plan.title = sc.title;
-  return { plan, wanted: st.wanted.map((w) => ({ ...w, scene: sc.id, key: takeKey(w.voice, VOICE_MODEL.model, VOICE_MODEL.stability, VOICE_MODEL.similarity, w.text) })) };
+  return { plan, wanted: st.wanted.map((w) => ({ ...w, scene: sc.id, key: takeKey(w.voice, VOICE_MODEL.model, VOICE_MODEL.stability, VOICE_MODEL.similarity, w.text), ...(w.voice === 'sister' ? { qwen: takeKey(w.voice, 'qwen3-tts-1.7b', VOICE_MODEL.stability, VOICE_MODEL.similarity, w.text) } : {}) })) };
 }
 
 // ---------------------------------------------------------------- main

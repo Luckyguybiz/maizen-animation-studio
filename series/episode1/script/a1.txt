@@ -48,7 +48,7 @@ beat face MIK | MIK: Hahaha! A wedding?! With your SISTER? | MIK face laugh @0.3
 beat medium JJ | JJ: It's NOT funny, Mikey! | JJ face anger @0.1 | JJ pose angry_fists @0.2 | fx angry JJ @0.3
 beat close JJ | JJ: She has a book of love spells! | JJ face fear @0.2 | fx sweat JJ @0.3
 beat face MIK | MIK face surprise @0.1 | MIK: Love... spells? | fx emote MIK @0.2 icon=question dur=1.2 | MIK pose jolt_startle @0.15
-beat full MIK az=-25 | MIK: Don't worry, buddy! Mikey is on the case! | MIK pose hand_on_chest @0.4 | MIK face smug @0.4
+beat full MIK az=-25 | MIK: Don't worry, buddy! Mikey is on the case! | MIK pose proud_chest_out @0.4 | MIK face smug @0.4
 beat medium JJ | JJ: Really?! | JJ face joy @0.1 | JJ pose stand_smile @0.1 | fx sparkles JJ @0.2 | JJ drop
 beat close MIK | MIK: Of course! But first... ice cream. I think better with ice cream! | MIK face joy @0.3 | fx emote MIK @0.5 icon=idea dur=1.2 | snd note/pling @0.5 -6
 beat point JJ dur=2.8 eye=-36.8,5.4,-34.6 look=-42.5,3.6,-21 fov=50 nocut | MIK@0.15: Woo-hoo! | JJ walk -43.2,-24 -43.2,-14 @0.3 | MIK walk -42.2,-26.5 -42.2,-14 @0.9 | JJ face calm @0.2 | snd block/wooden_door/open2 @1.8 -8
@@ -127,7 +127,7 @@ put VIL -81.5,-25,180 stand_neutral calm
 beat wide JJ dur=2.2 | MIK@0.15: Uh-oh! | JJ walk -72,-6 run @0.0 | MIK walk -72,-9 run @0.05 | fx dust JJ @0.3 tex=stone_bricks | snd step/stone1 @0.2 -10
 beat full SIS | SIS walk -92,-12 run @0.1 | SIS: You can't run forever, sweetie! | SIS face joy @0.2 | fx sparkles SIS @0.4 color=150,60,200
 beat medium VIL | VIL face surprise @0.1 | VIL pose jolt_startle @0.2 | VIL: Hmm?! | fx emote VIL @0.25 icon=question dur=1.0
-beat side JJ | JJ walk -64,-4 run @0.0 dur=0.6 | JJ pose fall_forward @0.6 | JJ face surprise @0.15 | fx land JJ @0.95 | snd damage/fallsmall @0.9 -6 | JJ@0.15: Whoa-oa-oa!
+beat side JJ | JJ walk -64,-4 run @0.0 dur=2.1 | JJ pose fall_forward @2.1 | JJ face surprise @0.15 | fx land JJ @2.45 | snd damage/fallsmall @2.4 -6 | JJ@0.15: Whoa-oa-oa!
 beat close MIK | MIK: JJ! Get up, get up! | MIK pose wave_hi @0.3 | MIK face fear @0.1 | JJ pose sit_ground_sad @0.5 | JJ face dizzy @0.5
 accept slide JJ 5 JJ приподнимается после падения (fall_forward в sit_ground_sad): ступни у земли сдвигаются
 beat medium JJ | set JJ pose=stand_worried | JJ face dizzy @0.0 | JJ pose dizzy_sway @0.2 | JJ lift 0.2 @0.6 | fx dizzy JJ @0.0 dur=1.4 | JJ: Ow... my face... | JJ face worry @1.0 | JJ pose sad_slump @1.1

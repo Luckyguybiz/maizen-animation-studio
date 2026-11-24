@@ -45,7 +45,8 @@ OLD_PATCH = {
     'scene1': {
         # JJ's raised right arm crossed his face from this lens: he points and puffs his chest instead of both arms up and a jump
         'poses': {20: {'JJ': {0.3: 'point_side_happy', 0.9: 'proud_chest_out'}}},
-        'accept': [{'gap': 'veil MIK@9', 'why': 'вид сквозь окно, заданный в постановке сцены: стекло между объективом и героем по замыслу'}],
+        'accept': [{'gap': 'veil MIK@9', 'why': 'вид сквозь окно, заданный в постановке сцены: стекло между объективом и героем по замыслу'},
+                   {'gap': 'slide MIK@11', 'why': 'Майки разворачивается к JJ на месте: ступни сдвигаются на долю шага (0.54 при норме принятия до 0.6)'}],
     },
     'scene2': {
         'acts': {13: {'MIKS': [{'t': 1.1, 'lift': 0.14, 'dur': 0.35}]}},
@@ -165,7 +166,7 @@ def voice_old(plan, scene):
     held = 0.0
     lines = sorted(plan.get('lines', []), key=lambda l: l['t'])
     for i, l in enumerate(lines):
-        key = 'old-' + hashlib.sha1((OLD_VOICE[l['who']] + '|' + l['text']).encode()).hexdigest()[:16]
+        key = 'el-' + hashlib.sha1((OLD_VOICE[l['who']] + '|' + l['text']).encode()).hexdigest()[:16]
         tk = takes.get(key)
         if not tk or not os.path.exists(tk['file']):
             continue

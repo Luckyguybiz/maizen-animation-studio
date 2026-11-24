@@ -68,7 +68,7 @@ def voice_old(plan, scene):
     total = sum(s['dur'] for s in plan['shots'])
     starts = sorted(l['t'] for l in lines)
     for l in lines:
-        key = 'old-' + hashlib.sha1((voice[l['who']] + '|' + l['text']).encode()).hexdigest()[:16]
+        key = 'el-' + hashlib.sha1((voice[l['who']] + '|' + l['text']).encode()).hexdigest()[:16]
         tk = takes.get(key)
         if not tk:
             continue
