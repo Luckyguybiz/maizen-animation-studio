@@ -227,14 +227,14 @@
     },
     {
       "id": "gepo-mcskin",
-      "role": "text -> 64x64 Minecraft skin",
+      "role": "text -> 64x64 Minecraft skin. Works, quality is rough: gives a base with the right colours and layout, faces and shading are weak; not a replacement for hand-made hero skins",
       "repo": "Lopleec/Gepo-MCSkin-Pixel-EDM",
       "path": "skins\\gepo-mcskin",
       "files": [
         "*"
       ],
       "sizeGB": 0.9,
-      "runtime": "diffusers (Python)",
+      "runtime": "its own sample.py, env runtimes/skins-env (pinned diffusers 0.39.0, transformers 5.14.1: with newer versions the output is flatter). CLIP ViT-L/14 text encoder is in D:/maizen-models/.hf-home. ~30 s for 4 skins",
       "license": "mit"
     },
     {
@@ -283,7 +283,7 @@
         "*"
       ],
       "sizeGB": 9.5,
-      "runtime": "qwen-tts in E:\u0007i-voice\\.venv (existing voice pipeline, series/tools/make-voices.py). Base and tokenizer are also on D:; CustomVoice was dropped from the download list",
+      "runtime": "qwen-tts in E:\\ai-voice\\.venv (existing voice pipeline, series/tools/make-voices.py). Base and tokenizer are also on D:; CustomVoice was dropped from the download list",
       "license": "apache-2.0",
       "paths": [
         "voice\\qwen3-tts-1.7b-base",
@@ -318,14 +318,14 @@
       "id": "ace-step-1.5",
       "role": "music generation (with lyrics), background tracks",
       "repo": "ACE-Step/Ace-Step1.5",
-      "path": "music\u0007ce-step-1.5",
+      "path": "music\\ace-step-1.5",
       "files": [
         "*"
       ],
       "sizeGB": 10.1,
-      "runtime": "code and env: runtimes/ACE-Step-1.5 (uv run acestep). Weights are NOT duplicated on D:: the voice session keeps ACE-Step/Ace-Step1.5 in E:\u0007i-voice\\cache\\hf",
+      "runtime": "code and env: runtimes/ACE-Step-1.5 (uv run acestep). Weights are NOT duplicated on D:: the voice session keeps ACE-Step/Ace-Step1.5 in E:\\ai-voice\\cache\\hf",
       "license": "mit",
-      "external": "E:\u0007i-voice\\cache\\hf\\hub\\models--ACE-Step--Ace-Step1.5"
+      "external": "E:\\ai-voice\\cache\\hf\\hub\\models--ACE-Step--Ace-Step1.5"
     },
     {
       "id": "moss-sfx-v2",
@@ -392,7 +392,7 @@
     },
     {
       "id": "tools",
-      "for": "Whisper, скины Gepo, апскейл",
+      "for": "Whisper (время слов), апскейл",
       "python": "runtimes/tools-env/.venv/Scripts/python.exe",
       "imports": "torch,faster_whisper,diffusers,transformers,spandrel,yaml"
     },
@@ -412,6 +412,12 @@
       "id": "hf",
       "for": "загрузчик весов (download-models.ps1)",
       "file": "runtimes/hf-env/.venv/Scripts/hf.exe"
+    },
+    {
+      "id": "skins",
+      "for": "скины Gepo MCSkin (точные версии библиотек)",
+      "python": "runtimes/skins-env/.venv/Scripts/python.exe",
+      "imports": "torch,diffusers,transformers,yaml"
     }
   ]
 }

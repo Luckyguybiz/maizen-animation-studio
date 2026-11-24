@@ -3,7 +3,7 @@
 # Safe to re-run. Run from Git Bash:
 #   bash studio/tools/install-runtimes.sh                 everything
 #   bash studio/tools/install-runtimes.sh comfyui tools   only these
-# Names: hf comfyui kimodo hymotion acestep tools voice voxcpm
+# Names: hf comfyui kimodo hymotion acestep tools voice voxcpm skins
 # Check afterwards: node studio/bin/ai.mjs doctor
 R="D:/maizen-models/runtimes"
 export UV_CACHE_DIR="D:/maizen-models/.uv-cache" UV_PYTHON_INSTALL_DIR="D:/maizen-models/.uv-python" UV_LINK_MODE=hardlink UV_HTTP_TIMEOUT=1800
@@ -53,12 +53,18 @@ NAME=tools; if want "$@"; then say "START tools"; mkdir -p "$R/tools-env" && ven
 
 # ESpeech (Russian TTS on F5-TTS)
 NAME=voice; if want "$@"; then say "START voice"; mkdir -p "$R/voice-env" && venv "$R/voice-env" \
-  && pipi "$R/voice-env" torch torchaudio --index-url $CU124 && pipi "$R/voice-env" f5-tts soundfile \
+  && pipi "$R/voice-env" torch torchaudio --index-url $CU124 && pipi "$R/voice-env" f5-tts soundfile ruaccent \
   && say "DONE voice $(check "$R/voice-env")" || say "FAIL voice"; fi
 
 # VoxCPM2 in its own environment: together with f5-tts the resolver picked an old voxcpm that needs a C++ compiler
 NAME=voxcpm; if want "$@"; then say "START voxcpm"; mkdir -p "$R/voxcpm-env" && venv "$R/voxcpm-env" \
   && pipi "$R/voxcpm-env" torch torchaudio --index-url $CU124 && pipi "$R/voxcpm-env" voxcpm soundfile \
   && say "DONE voxcpm $(check "$R/voxcpm-env")" || say "FAIL voxcpm"; fi
+
+# Gepo MCSkin: versions pinned by the model (with newer diffusers/transformers the skins come out flatter)
+NAME=skins; if want "$@"; then say "START skins"; mkdir -p "$R/skins-env" && venv "$R/skins-env" \
+  && pipi "$R/skins-env" torch==2.6.0 torchvision==0.21.0 --index-url $CU124 \
+  && pipi "$R/skins-env" "diffusers==0.39.0" "transformers==5.14.1" "accelerate==1.14.0" "safetensors==0.8.0" "numpy>=2.0,<3" "Pillow>=12.0,<14" "PyYAML>=6.0,<7" "tqdm>=4.67,<5" \
+  && say "DONE skins $(check "$R/skins-env")" || say "FAIL skins"; fi
 
 say "INSTALL FINISHED"

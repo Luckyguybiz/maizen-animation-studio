@@ -17,7 +17,7 @@
 | Много вариантов текста: реплики, шутки, названия, описания поз, идеи планов | `qwen3.6-35b` (быстро) или `gpt-oss-120b` (умнее, медленно) | `ai.mjs ask` |
 | Независимая вычитка сценария, плана сцены, раскадровки | `gpt-oss-120b`, `mistral-small-4` | `ai.mjs ask --file` |
 | Движение персонажа из описания («идёт крадучись», «машет рукой») | Kimodo | раздел «Движения» |
-| Скин 64x64 из описания | Gepo MCSkin | раздел «Скины» |
+| Основа скина 64x64 из описания (массовка, идеи) | Gepo MCSkin | раздел «Скины» |
 | Голос, эмоции | Qwen3-TTS (уже в `E:\ai-voice`), VoxCPM2, ESpeech (русский), Fish S2 Pro | раздел «Голос» |
 | Время каждого слова в дубле, субтитры | Whisper large-v3 turbo (и Qwen3-ASR в `E:\ai-voice`) | раздел «Речь» |
 | Музыка, звуки | ACE-Step 1.5, MOSS-SoundEffect v2 | раздел «Звук» |
@@ -100,37 +100,49 @@ HY-Motion (Tencent) скачан и окружение стоит (`D:/maizen-mo
 
 ## Скины (Gepo MCSkin)
 
-Скин 64x64 из английского описания: `D:\maizen-models\skins\gepo-mcskin` (запуск описан в `README.md` модели, окружение: `D:\maizen-models\runtimes\tools-env\.venv`). Результат всегда смотреть глазами и править: модель даёт основу, не готовый скин героя.
+Скин 64x64 из английского описания. Модель идёт со своим кодом запуска (`sample.py`), окружение `skins-env` с точными версиями библиотек (с более новыми вывод заметно площе):
+
+```
+cd /d D:/maizen-models/skins/gepo-mcskin
+set HF_HOME=D:/maizen-models/.hf-home
+node "E:/Манйкрафт Анимации Майзен/studio/bin/gpu.mjs" run --session "ИМЯ СЕССИИ" --label "скин: рейнджер" --stage skins --need-vram 3 -- D:/maizen-models/runtimes/skins-env/.venv/Scripts/python.exe sample.py --model-dir . --prompt "Minecraft skin, steve model, forest ranger, green coat, brown boots" --model-type steve --seed 42 --output D:/maizen-models/out/skins/ranger.png
+```
+
+`--model-type steve` (руки 4 пикселя) или `alex` (3 пикселя); `--guidance-scale 2` даёт менее кричащие цвета; разные `--seed` дают разные варианты. Четыре скина занимают около 30 секунд.
+
+Чего ждать (проверено 2026-11-24): раскладка и цвета верные, одежда узнаётся, но лица и оттенки слабые, простые запросы («мальчик в красной кофте») выходят почти плоскими. Годится как основа и для массовки (жители, прохожие), скин героя по-прежнему делается вручную.
 
 ## Голос
 
-- Основной путь уже работает: `series/tools/make-voices.py` на Qwen3-TTS в `E:\ai-voice\.venv`.
-- Запасные веса Qwen3-TTS 1.7B (Base, CustomVoice, токенизатор): `D:\maizen-models\voice\qwen3-tts-*`.
-- VoxCPM2 (выразительнее) и ESpeech-TTS (только русский, на F5-TTS): веса `D:\maizen-models\voice\voxcpm2`, `...\espeech-tts-ru`, окружение `D:\maizen-models\runtimes\voice-env\.venv`.
-- Fish Audio S2 Pro (эмоции тегами): `D:\maizen-models\voice\fish-s2-pro`. Лицензия исследовательская: **в ролики для монетизации не ставить** без лицензии Fish Audio.
+- Основной путь уже работает: `series/tools/make-voices.py` на Qwen3-TTS в `E:\ai-voice\.venv`; веса сессия озвучки держит в `E:\ai-voice\cache\hf`.
+- ESpeech-TTS (только русский, на F5-TTS): веса `D:/maizen-models/voice/espeech-tts-ru`, окружение `D:/maizen-models/runtimes/voice-env/.venv`.
+- VoxCPM2 (выразительнее): окружение `D:/maizen-models/runtimes/voxcpm-env/.venv` (voxcpm 2.0.3), веса `D:/maizen-models/voice/voxcpm2` (в очереди загрузки). По карточке модели нужно около 8 ГБ видеопамяти: на этой карте не проверено.
+- Fish Audio S2 Pro (эмоции тегами): `D:/maizen-models/voice/fish-s2-pro` (в очереди загрузки). Лицензия исследовательская: **в ролики для монетизации не ставить** без лицензии Fish Audio.
 - Голоса реальных людей не клонировать.
 
 ## Речь (Whisper)
 
-`D:\maizen-models\audio\whisper-large-v3-turbo`, окружение `tools-env`. Время слов для рта и субтитров:
+Время каждого слова в дубле, для рта и субтитров: `studio/tools/words.py` (Whisper large-v3 turbo, веса `D:/maizen-models/audio/whisper-large-v3-turbo`).
 
 ```
-D:\maizen-models\runtimes\tools-env\.venv\Scripts\python.exe -c "from transformers import pipeline; p=pipeline('automatic-speech-recognition', r'D:\maizen-models\audio\whisper-large-v3-turbo', device=0, return_timestamps='word'); print(p(r'E:\ai-voice\work\takes\s1_04.wav'))"
+node studio/bin/gpu.mjs run --session "ИМЯ СЕССИИ" --label "слова: s1_04" --stage voice --need-vram 2 -- D:/maizen-models/runtimes/tools-env/.venv/Scripts/python.exe studio/tools/words.py E:/ai-voice/work/takes/s1_04.wav --lang en --json out.json
 ```
+
+Ответ: `{"text": "...", "words": [{"word": "Hello", "start": 0.12, "end": 0.48}, ...]}`. У сессии озвучки есть и свой путь: Qwen3-ASR и Qwen3-ForcedAligner в `E:\ai-voice`.
 
 ## Звук и музыка
 
-- ACE-Step 1.5 (музыка, лицензия MIT): `cd /d D:\maizen-models\runtimes\ACE-Step-1.5` и `uv run acestep` (страница http://127.0.0.1:7860) или `uv run acestep-api` (API на 8001). Веса: `D:\maizen-models\music\ace-step-1.5`.
-- MOSS-SoundEffect v2 (шаги, удары, ломание блоков, ветер; Apache-2.0): веса `D:\maizen-models\sfx\moss-soundeffect-v2`.
+- ACE-Step 1.5 (музыка, лицензия MIT): код и окружение в `D:/maizen-models/runtimes/ACE-Step-1.5` (`uv run acestep`: страница http://127.0.0.1:7860; `uv run acestep-api`: API на 8001). Веса на D: не дублируются: сессия озвучки держит их в `E:\ai-voice\cache\hf`.
+- MOSS-SoundEffect v2 (шаги, удары, ломание блоков, ветер; Apache-2.0): веса `D:/maizen-models/sfx/moss-soundeffect-v2` (в очереди загрузки), код запуска ещё не поставлен, на этой карте не проверено.
 
 ## Видео (Wan 2.2 в ComfyUI)
 
 ```
-cd /d D:\maizen-models\runtimes\ComfyUI
-.venv\Scripts\python.exe main.py --listen 127.0.0.1 --port 8188 --lowvram
+cd /d D:/maizen-models/runtimes/ComfyUI
+node "E:/Манйкрафт Анимации Майзен/studio/bin/gpu.mjs" run --session "ИМЯ СЕССИИ" --label "ComfyUI" --stage ai -- .venv/Scripts/python.exe main.py --listen 127.0.0.1 --port 8188 --disable-auto-launch
 ```
 
-Модель: `D:\maizen-models\video\wan2.2-ti2v-5b` (подключена через `extra_model_paths.yaml`). Около 10 минут на 5 секунд ролика. Годится для фона и референса движения, не для героев: стиль студии плоский и кубический.
+ComfyUI стоит на PyTorch 2.14 под CUDA 13 (на старой сборке не запускается), тестовый запуск проходит. Папки моделей подключены через `extra_model_paths.yaml`: `D:/maizen-models/video/wan2.2-ti2v-5b` (модель Q8 и VAE), `video/text_encoders` (umt5-xxl Q5), `upscale/real-esrgan`. Генерация ролика на этой карте ещё не проверена; по чужим замерам около 10 минут на 5 секунд. Годится для фона и референса движения, не для героев: стиль студии плоский и кубический.
 
 ## Апскейл
 
@@ -138,7 +150,10 @@ cd /d D:\maizen-models\runtimes\ComfyUI
 
 ## Обслуживание
 
-- Проверить, что скачано и что из окружений работает: `node studio/bin/ai.mjs list` и `node studio/bin/ai.mjs doctor`.
-- Докачать веса: `pwsh -File studio\tools\download-models.ps1` (скачанное пропускает). Журнал: `D:\maizen-models\logs\download.log`.
-- Переустановить окружения: `bash studio/tools/install-runtimes.sh [kimodo hymotion acestep tools voice]`. Журнал: `D:\maizen-models\logs\install.log`.
+- Что скачано и что из окружений работает: `node studio/bin/ai.mjs list` и `node studio/bin/ai.mjs doctor`.
+- Докачать веса: `pwsh -File studio\tools\download-models.ps1` (скачанное пропускает; сторож перезапускает закачку, если 2,5 минуты нет данных: через VPN передача с Hugging Face зависает каждые 20-40 минут). Журнал: `D:\maizen-models\logs\download.log`.
+- Поставить окружения заново: `bash studio/tools/install-runtimes.sh [hf comfyui kimodo hymotion acestep tools voice voxcpm]`. Журнал: `D:\maizen-models\logs\install.log`.
+- Пауза загрузок, когда другой сессии нужен интернет: `pwsh -File studio\tools\pause-downloads.ps1 suspend -Minutes 60`, вернуть: `resume`.
 - Кэши Hugging Face и uv лежат на D: (`D:\maizen-models\.hf-home`, `.uv-cache`). Перед запуском любой модели вручную: `set HF_HOME=D:\maizen-models\.hf-home`, иначе скачивание пойдёт на почти полный C:.
+- Интернет идёт через VPN Outline: 30-170 КБ/с на соединение, 2-12 МБ/с суммарно на все сессии.
+- Монитор подключён к материнской плате (Intel UHD 770), 3060 Ti оставлена под рендер и модели. Рендерный Chrome, Java Minecraft и Mine-imator закреплены за 3060 Ti в настройках графики Windows.

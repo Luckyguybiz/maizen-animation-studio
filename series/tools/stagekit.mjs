@@ -6,7 +6,8 @@
 //   node series/tools/stagekit.mjs [s04,s05]        (from the project folder, or anywhere)
 //
 // Script format (one scene):
-//   === s04 | The letter | light=blocky-plain
+//   === s04 | The letter | light=blocky-plain [doors=open|closed] [ground=stone_bricks]   (ground: the block of the run and
+//   landing crumbs; the pink house's light means its quartz floor)
 //   cast JJ MIK SIS                      who may appear (roles in CAST below)
 //   put JJ -45,-29,180 stand_neutral calm    where each stands at the start: x,z,yaw [pose] [face]
 //   prop cake -44,1.4,-31 0 1           a prop of the place in every shot: kind x,y,z [yaw] [scale]
@@ -101,7 +102,7 @@ export function parseScript(text, file) {
     if (line.startsWith('===')) {
       const parts = line.slice(3).split('|').map((s) => s.trim());
       const { o } = kv((parts[2] ?? '').split(/\s+/).filter(Boolean));
-      sc = { id: parts[0], title: parts[1] ?? '', light: o.light ?? 'blocky-plain', music: o.music ?? null, doors: o.doors ?? 'closed', cast: [], put: {}, props: [], beats: [], where };
+      sc = { id: parts[0], title: parts[1] ?? '', light: o.light ?? 'blocky-plain', music: o.music ?? null, doors: o.doors ?? 'closed', ground: o.ground ?? (o.light === 'blocky-pink' ? 'quartz_block_top' : null), cast: [], put: {}, props: [], beats: [], where };
       scenes.push(sc);
       continue;
     }
@@ -217,21 +218,26 @@ export function buildScene(sc, takes) {
     if (!sc.put[id]) throw new Error(`${sc.where}: у ${id} нет строки put`);
     if (sc.put[id] !== 'off') standing[id] = sc.put[id];
   }
-  st.scene([0, 0, 0, 0], standing, sc.light);
+  // the block the place crumbles into under a landing or a run (the pink house's floor is quartz, the town's is dirt)
+  // (the square is paved with stone bricks: a scene whose heroes stand on it crumbles into those)
+  const xs = Object.values(standing).map((p) => p.place[0]);
+  const onSquare = xs.length && xs.every((x) => x > -150 && x < -66);
+  const ground = sc.ground ?? (onSquare ? 'stone_bricks' : null);
+  st.scene([0, 0, 0, 0], standing, sc.light, ground ? { ground } : {});
   st.step('1');
   const fixes = loadFixes(sc.id), beatOf = [], doorsOf = [];
   let doorState = sc.doors;
   for (const [i, b0] of sc.beats.entries()) {
     const { where, doors, wake, _try, ...beat } = { ...b0, ...(fixes[i] ?? {}) };
     // a hero that would stand idle in the shot (the check `idle`) bobs once, then shifts its weight (fix.mjs)
-    // (the checks idle and frozen): a bob of the body, then a small turn there and back, by turns, at every moment named
+    // (the checks idle and frozen): a bob of the body at every moment named
     if (wake) {
       beat.acts = { ...(beat.acts ?? {}) };
       for (const [who, ts] of Object.entries(wake)) {
         const moves = [];
         for (const [k, t] of [ts].flat().entries()) {
-          if (k % 2 === 0) moves.push({ t, lift: 0.16, dur: 0.35 }, { t: t + 0.85, lift: 0.1, dur: 0.3 });
-          else { const side = k % 4 === 1 ? 1 : -1; moves.push({ t, turn: 14 * side, dur: 0.4 }, { t: t + 0.75, turn: -14 * side, dur: 0.45 }); }
+          // (a turn on the spot is not motion to the check and drags the feet: bobs only, of two heights by turns)
+          moves.push({ t, lift: k % 2 === 0 ? 0.16 : 0.12, dur: 0.35 }, { t: t + 0.85, lift: 0.1, dur: 0.3 });
         }
         beat.acts[who] = [...(beat.acts[who] ?? []), ...moves];
       }
@@ -260,6 +266,10 @@ export function buildScene(sc, takes) {
     }
   }
   plan._beatOf = beatOf;
+  // a tag of a beat is timed by the script's seconds; a take shorter than the script guessed would lay the next tag
+  // over it: one caption ends where the next begins
+  const caps = [...(plan.captions ?? [])].sort((p, q) => p.t0 - q.t0);
+  for (let k = 0; k + 1 < caps.length; k++) if (caps[k].t1 > caps[k + 1].t0 - 0.04) caps[k].t1 = Math.round((caps[k + 1].t0 - 0.04) * 1000) / 1000;
   for (const a of fixes._accept ?? []) plan.accept.push(a);
   for (const a of sc.accept ?? []) beatOf.forEach((b, k) => { if (b === a.beat) plan.accept.push({ gap: `${a.kind} ${a.who}@${k + 1}`, why: a.why }); });
   for (const l of plan.lines ?? []) l.sub = false;

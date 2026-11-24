@@ -16,6 +16,9 @@ $Log = Join-Path $Root 'logs\download.log'
 # own up-to-date downloader (huggingface_hub + hf_xet in D:\maizen-models\runtimes\hf-env); falls back to the system hf
 $Hf = Join-Path $Root 'runtimes\hf-env\.venv\Scripts\hf.exe'
 if (-not (Test-Path $Hf)) { $Hf = (Get-Command hf -ErrorAction Stop).Source }
+$Py = Join-Path $Root 'runtimes\hf-env\.venv\Scripts\python.exe'
+$Fetch = Join-Path $PSScriptRoot 'fetch_hf.py'
+$env:PYTHONIOENCODING = 'utf-8'
 
 # name, repo, local folder, include patterns (empty = whole repo). Order = priority.
 $Models = @(
@@ -56,12 +59,20 @@ function Get-TreeIo($ids) {
   return $sum
 }
 
-# one attempt: returns the exit code, or 'stall' when the transfer stopped moving and was killed
+# one attempt: returns the exit code, or 'stall' when the transfer stopped moving and was killed.
+# Downloader: studio\tools\fetch_hf.py (16 connections, 16 MB pieces, resumes after any break). The stock `hf download`
+# hangs over the VPN and restarts a big file from zero, so it is only the fallback when the hf-env python is missing.
 function Invoke-Download($m, $dir) {
-  $hfArgs = @('download', $m.r, '--local-dir', $dir)
-  foreach ($p in $m.i) { $hfArgs += @('--include', $p) }
   $out = Join-Path $Root "logs\$($m.n).log"
-  $proc = Start-Process -FilePath $Hf -ArgumentList $hfArgs -NoNewWindow -PassThru -RedirectStandardOutput $out -RedirectStandardError "$out.err"
+  if (Test-Path $Py) {
+    $exe = $Py
+    $hfArgs = @("`"$Fetch`"", $m.r, '--local-dir', $dir)
+  } else {
+    $exe = $Hf
+    $hfArgs = @('download', $m.r, '--local-dir', $dir)
+  }
+  foreach ($p in $m.i) { $hfArgs += @('--include', "`"$p`"") }
+  $proc = Start-Process -FilePath $exe -ArgumentList $hfArgs -NoNewWindow -PassThru -RedirectStandardOutput $out -RedirectStandardError "$out.err"
   $last = [uint64]0; $moved = Get-Date
   while (-not $proc.HasExited) {
     Start-Sleep -Seconds 20
@@ -89,6 +100,10 @@ foreach ($m in $Models) {
     Write-Log "RETRY $($m.n) ($(if ($r -eq 'stall') { "no data for $StallSeconds s, restarted" } else { "exit $r" }), try $try)"
     Start-Sleep -Seconds 5
   }
-  if ($ok) { Write-Log "DONE  $($m.n)" } else { Write-Log "FAIL  $($m.n)" }
+  if ($ok) {
+    # leftovers of restarted attempts (half-written copies) are not needed once the model is complete
+    Get-ChildItem (Join-Path $dir '.cache\huggingface\download') -Filter *.incomplete -Force -ErrorAction SilentlyContinue | Remove-Item -Force -ErrorAction SilentlyContinue
+    Write-Log "DONE  $($m.n)"
+  } else { Write-Log "FAIL  $($m.n)" }
 }
 Write-Log 'ALL FINISHED'

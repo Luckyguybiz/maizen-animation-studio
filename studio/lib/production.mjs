@@ -195,6 +195,15 @@ export async function productionState(epName = 'episode1', { events = [], runnin
   for (const f of masterFiles) masters.push({ ...fileInfo(f), ...((await probeVideo(f)) || {}) });
   masters.sort((a, b) => b.mtime.localeCompare(a.mtime));
   const master = masters[0] || null;
+  // the plan of the whole film and the last check of it (film.py, film-check.py)
+  let film = null;
+  const filmFile = path.join(epDir, 'render', 'film.json'), fst = statSafe(filmFile);
+  if (fst) {
+    const fj = readJson(filmFile, null);
+    const rep = readJson(path.join(epDir, 'render', 'film-report.json'), null);
+    if (fj) film = { mtimeMs: fst.mtimeMs, width: fj.width, height: fj.height, shots: fj.shots.length, seconds: fj.shots.reduce((t, x) => t + (Number(x.dur) || 0), 0), scenes: (fj._scenes || []).length,
+      gaps: Array.isArray(rep) ? rep.filter((x) => x.mode === 'gap').length : null, misses: Array.isArray(rep) ? rep.filter((x) => x.mode === 'norm').length : null };
+  }
 
   const pub = exists ? publishState(epName) : null;
   const evs = events.filter(epEvent(epName));
@@ -235,7 +244,14 @@ export async function productionState(epName = 'episode1', { events = [], runnin
       details: [`длительность по планам ${fmtMin(planSeconds)} из ${fmtMin(TARGET_SECONDS)} (цель 22 мин)`],
       warn: checked.length && checkOk.length < checked.length ? `с пропусками: ${checked.filter((s) => !s.check.ok).map((s) => s.id).join(', ')}` : null,
     }),
-    step('drafts', 'Черновые рендеры', {
+    // the film drawn as one plan (series/tools/film.py: render/film.json -> master/): the scenes need no videos of their own
+    film ? step('drafts', 'Фильм одним планом', {
+      stages: ['render', 'draft', 'stills', 'sheet', 'film'],
+      status: master && Date.parse(master.mtime) >= film.mtimeMs - 2000 ? 'done' : 'active',
+      progress: master && Date.parse(master.mtime) >= film.mtimeMs - 2000 ? 1 : null,
+      summary: `render/film.json: ${film.shots} планов, ${fmtMin(film.seconds)}, ${film.scenes} сцен${film.misses !== null ? `; проверка фильма: пропусков ${film.gaps}, промахов стандарта ${film.misses}` : ''}`,
+      details: master ? [Date.parse(master.mtime) >= film.mtimeMs - 2000 ? `отрисован: ${master.name}` : `мастер ${master.name} старше плана фильма`] : ['фильм ещё не отрисован'],
+    }) : step('drafts', 'Черновые рендеры', {
       stages: ['render', 'draft', 'stills', 'sheet'],
       status: withPlan.length && freshDrafts.length >= withPlan.length ? 'done' : drafts.length ? 'active' : 'todo',
       progress: withPlan.length ? frac(freshDrafts.length, withPlan.length) : null,
@@ -246,7 +262,7 @@ export async function productionState(epName = 'episode1', { events = [], runnin
       // the scenes drawn in 1080p and the film brought to 4K by the master (assemble.py master) count as 4K too
       status: (withPlan.length && freshFinals.length >= withPlan.length) || (master && (master.height || 0) >= 2160) ? 'done' : finals.length ? 'active' : 'todo',
       progress: master && (master.height || 0) >= 2160 ? 1 : withPlan.length ? frac(freshFinals.length, withPlan.length) : null,
-      summary: finals.length ? `${freshFinals.length} из ${withPlan.length} сцен в 3840x2160` : master && (master.height || 0) >= 2160 ? `4K собран мастером: ${master.name}` : 'чистовых 4K ещё нет (4K даёт мастер из сцен 1080p)',
+      summary: finals.length ? `${freshFinals.length} из ${withPlan.length} сцен в 3840x2160` : master && (master.height || 0) >= 2160 ? `4K: ${master.name}, ${master.width}x${master.height}` : film ? `фильм рисуется сразу в ${film.width}x${film.height} (render/film.json), 4K ещё не отрисован` : 'чистовых 4K ещё нет',
     }),
     step('master', 'Мастер', {
       stages: ['join', 'episode', 'master', 'mix'],

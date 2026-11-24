@@ -98,6 +98,13 @@ async function fixScene(sc) {
         if (!f.some((x) => x.gap === gap)) { f.push({ gap, why: 'спит: лежит в кровати с закрытыми глазами' }); changedBody = true; }
         continue;
       }
+      // a body on the ground (sitting, fallen) does not bob: the pose it has at the moment of the stillness tells
+      const poseAt = actor ? [actor.pose, ...(actor.act ?? []).filter((x) => x.pose && (x.t ?? 0) <= from + 0.05).map((x) => x.pose)].filter(Boolean).pop() : null;
+      if (poseAt && /^(sit|fall|lie|kneel)/.test(poseAt)) {
+        const f = (fixes._accept ??= []), gap = `frozen ${g.who}@${shot}`;
+        if (!f.some((x) => x.gap === gap)) { f.push({ gap, why: `тело на земле (${poseAt}): сидит или лежит, живут голова, взгляд и лицо` }); changedBody = true; }
+        continue;
+      }
       const first = plan._beatOf.indexOf(b), offset = plan.shots.slice(first, shot - 1).reduce((t, x) => t + x.dur, 0);
       const f = (fixes[b] ??= { _try: -1 }), wake = (f.wake ??= {});
       const have = [wake[g.who] ?? []].flat();
@@ -136,7 +143,7 @@ async function fixScene(sc) {
       const f = fixes[b] ?? { _try: -1 };
       const next = f._try + 1;
       if (next >= TRIES.length) continue;
-      fixes[b] = { ...TRIES[next], _try: next, ...(f.cut === false ? { cut: false } : {}) };
+      fixes[b] = { ...TRIES[next], _try: next, ...(f.cut === false ? { cut: false } : {}), ...(f.wake ? { wake: f.wake } : {}) };
       changed = true;
     }
     fs.mkdirSync(path.dirname(fixFile), { recursive: true });

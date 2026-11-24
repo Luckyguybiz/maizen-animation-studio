@@ -1,0 +1,20 @@
+# Episode 1: s16b, right after s16 (JJ put the cake in the yard and hid east of it at -31,-14) and before s17 (Mikey
+# comes on the smell). He starts as s16 leaves him (facing east after the walk, face joy) and turns to the cake.
+# JJ checks the trap, rehearses the grab, his tummy growls and he almost eats the bait himself;
+# a villager on the street catches him. He ends where s17 finds him: at -31,-14, hiding, facing the cake (yaw 90).
+# The passer-by is VIL3 (a plain villager): VIL2 is the villager the sister charmed in s01 and is still charmed in s18.
+
+=== s16b | Засада: JJ голоден | light=blocky-plain doors=open
+cast JJ VIL3
+put JJ -31,-14,-80.5 hide_peek joy
+put VIL3 off
+prop cake -43,0,-9.5 0 1
+beat point JJ eye=-26,6,6 look=-38,2.5,-12 fov=50 | JJ: Trap's set! Practice time! | JJ turn 170.5 @0.05 dur=0.5 | JJ face smug @0.2 | JJ pose point_forward @0.6 | JJ lift 0.2 @1.2 | JJ pose fist_pump @1.8
+beat full JJ dur=2.6 | JJ: GOTCHA, Mikey! | JJ walk -36,-12.6 run @0.0 dur=0.5 | JJ pose hug @0.3 | JJ lift 0.4 @0.1 | fx dust JJ @0.5 tex=dirt | snd note/didgeridoo @1.5 -2 | JJ face surprise @1.6 | JJ pose jolt_startle @1.6 | fx emote JJ @1.7 icon=question dur=0.9
+beat medium JJ | JJ: Was that my tummy? I skipped breakfast! | JJ face worry @0.2 | JJ pose look_down @0.3 | JJ face sad @1.2
+beat full JJ | JJ: Just one tiny bite... | JJ face love @0.2 | fx sparkles JJ @0.3 color=255,220,120 | JJ walk -38.3,-9.5 -40.3,-9.5 @0.3 | JJ pose bow_low @1.8 | JJ lift 0.2 @2.2
+beat face JJ | JJ: NO! Bad tummy! That's MIKEY's cake! | JJ pose jolt_startle @0.1 | JJ face anger @0.2 | fx angry JJ @0.4 | JJ pose angry_fists @0.8
+beat full VIL3 | VIL3: Hmm? | set VIL3 at=-49,2,-90 pose=stand_neutral face=calm | VIL3 walk -46,1.5 @0.0 dur=0.7 | VIL3 turn 66 @0.8 | VIL3 face surprise @0.3 | VIL3 pose head_tilt_curious @1.0 | fx emote VIL3 @0.4 icon=question dur=1.0 | JJ face surprise @0.5 | JJ lift 0.2 @0.6
+beat close JJ | JJ: I'm not eating it! I'm GUARDING it! | JJ face worry @0.1 | fx sweat JJ @0.3 | JJ pose shrug @0.3 | JJ pose hands_hips @1.1 | JJ face smug @1.2
+beat medium VIL3 | VIL3: Hmm-hmm... | VIL3 pose shrug @0.2 | VIL3 face calm @0.1 | VIL3 walk -22,2 @1.0 | JJ face worry @0.6
+beat point JJ eye=-25,6,4 look=-37,2.5,-12 fov=50 | JJ: Hurry up, Mikey... before I eat it myself! | set VIL3 off | JJ walk -31,-14 @0.3 | JJ turn 156 @1.7 | JJ pose hide_peek @2.1 | snd note/didgeridoo @2.3 -4

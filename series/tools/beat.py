@@ -7,7 +7,7 @@ import sys
 
 D = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'episode1', 'script')
 scenes = {}
-for f in sorted(os.listdir(D)):
+for f in sorted(x for x in os.listdir(D) if x.endswith('.txt')):
     cur = None
     for n, line in enumerate(open(os.path.join(D, f), encoding='utf-8'), 1):
         if line.startswith('==='):

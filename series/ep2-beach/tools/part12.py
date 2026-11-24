@@ -180,7 +180,7 @@ say(t + 0.9, 'JJ', 'Huh?', 0.5)
 # 21. Mikey paddles over and hugs him, crying with joy
 t = shot(1.8, {
     'JJ': actor(*WATER_JJ, 90, 'shrug', 'surprise', act=[{'t': 0.9, 'pose': 'hug_side_r', 'face': 'joy'}], dy=-2.5),
-    'MIKF': actor(WATER_JJ[0] + 7, WATER_JJ[1], -90, 'idle_relaxed', 'cry', act=[{'t': 0.0, 'move': [-4.6, 0.0], 'dur': 0.8}, {'t': 0.8, 'pose': 'hug_tight'}], dy=-1.9),
+    'MIKF': actor(WATER_JJ[0] + 7, WATER_JJ[1], 215, 'idle_relaxed', 'cry', act=[{'t': 0.0, 'move': [-4.6, 0.0], 'dur': 0.8}, {'t': 0.8, 'pose': 'hug_tight'}], dy=-1.9),
 }, cam('JJ', [WATER_JJ[0] + 2.5, 3.6, WATER_JJ[1] + 8.5], [WATER_JJ[0] + 2.0, 2.4, WATER_JJ[1]], 42),
     fx=[fx('tears', 'MIKF', 0.0, dur=1.6), fx('hearts', 'MIKF', 1.0)])
 say(t + 0.8, 'MIKF', 'JJ! You saved me!', 1.0)

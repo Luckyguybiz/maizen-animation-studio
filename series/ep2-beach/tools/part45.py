@@ -388,8 +388,8 @@ t = shot(1.0, {'BOSS': actor(C1[0] + 11.5, C1[1] - 9, -120, 'laugh_bend', 'fear'
          fx=[fx('sweat', 'BOSS', 0.1), fx('sweat', 'P1', 0.2)])
 
 # 111. JJ looks up
-t = shot(0.9, {'JJ': actor(*JJ_P, 120, 'sit_cry_ground', 'surprise', act=[{'t': 0.1, 'pose': 'pit_look_up'}])},
-         cam('JJ', [JJ_P[0] + 2, 2.4, JJ_P[1] + 4], [JJ_P[0], 2.0, JJ_P[1]], 38), light='blocky-sunset')
+t = shot(0.9, {'JJ': actor(*JJ_P, 180, 'sit_cry_ground', 'surprise', act=[{'t': 0.1, 'pose': 'look_up'}])},
+         cam('JJ', [JJ_P[0] + 1.5, 3.8, JJ_P[1] + 7.0], [JJ_P[0], 3.6, JJ_P[1]], 40), light='blocky-sunset')
 say(t + 0.2, 'JJ', 'Sis...?', 0.6)
 
 # 112. low: she rises into the air

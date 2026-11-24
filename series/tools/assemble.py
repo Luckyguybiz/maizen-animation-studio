@@ -33,6 +33,7 @@ MOOD = {
     's23': 'playful', 's24': 'playful', 's25': 'finale', 's26': 'wedding', 's26b': 'wedding', 's27': 'tension', 's28': 'wedding',
     's29': 'action', 's30': 'action', 's31': 'action', 's31b': 'action', 's32': 'action', 's33': 'tension', 's34': 'sad',
     's35': 'finale', 's36': 'finale', 's36b': 'playful', 's37': 'finale', 's38': 'tension',
+    's10b': 'night', 's16b': 'playful', 's21c': 'action', 's25b': 'playful', 's28b': 'wedding', 's36c': 'finale',
 }
 TRACK = 100.0
 

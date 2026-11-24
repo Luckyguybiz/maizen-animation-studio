@@ -38,6 +38,13 @@ FILM_ACCEPT = [
     {'gap': 'face art mikey_charmed', 'why': 'замечание к лицу sick (зелень на 79% кожи вместо 80%): очарованный Майки в эпизоде больным не бывает, лицо не показывается'},
     {'gap': 'face art mikey_suit', 'why': 'замечание к лицу sick (зелень на 79% кожи вместо 80%): Майки в костюме в эпизоде больным не бывает, лицо не показывается'},
 ]
+# the hand-made scenes mended where the film's check found them (a shot's actor: acts added; gaps accepted with reason)
+OLD_PATCH = {
+    'scene3': {
+        'acts': {11: {'SIS': [{'t': 0.85, 'lift': 0.18, 'dur': 0.35}]}},
+        'accept': [{'gap': 'frozen MIKC@13', 'why': 'Майки лежит на спине после удара заклинанием: тело на земле, живут лицо и сердечки'}],
+    },
+}
 OLD_VOICE = {'JJ': 'jj', 'JJP': 'jj', 'MIK': 'mikey', 'MIKS': 'mikey', 'MIKC': 'mikey', 'SIS': 'sister'}
 # the gaps a scene accepted for itself that are the film's own measures: a scene cannot accept them for the film
 WHOLE = ('faces', 'wpm', 'speech', 'action', 'words', 'music', 'air', 'silence', 'establishing')
@@ -53,10 +60,20 @@ def plan_of(item):
     return os.path.join(EP, 'scenes', item, 'plan.json')
 
 
+_SECONDS = {}
+
+
 def seconds_of(f):
-    import soundfile as sf
-    i = sf.info(f)
-    return i.frames / i.samplerate
+    """the length of a sound file (wav by the wave module, anything else by ffprobe)"""
+    if f not in _SECONDS:
+        try:
+            import wave
+            with wave.open(f) as w:
+                _SECONDS[f] = w.getnframes() / w.getframerate()
+        except Exception:  # noqa: BLE001
+            r = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f], capture_output=True, text=True)
+            _SECONDS[f] = float(r.stdout.strip() or 0)
+    return _SECONDS[f]
 
 
 def cut_take(src, room, key):
@@ -125,6 +142,12 @@ def voice_old(plan, scene):
                 held += d
         l['voice'] = f
         l['dur'] = round(sec, 3)
+    # a line that starts 0.19-0.3 s after its cut (the norm late: up to 0.2 s) is said at 0.15 s
+    st, _ = starts_of(plan)
+    for l in plan.get('lines', []):
+        k = shot_at(plan, l['t'])
+        if 0.19 <= l['t'] - st[k] <= 0.3:
+            l['t'] = round(st[k] + 0.15, 3)
     return held
 
 
@@ -183,6 +206,13 @@ def build(size):
         plan = load(plan_of(item))
         name = item.replace('old:', '')
         held = voice_old(plan, name) if item.startswith('old:') else 0.0
+        patch = OLD_PATCH.get(name) if item.startswith('old:') else None
+        if patch:
+            for shot, by in patch.get('acts', {}).items():
+                for who, acts in by.items():
+                    a0 = plan['shots'][shot - 1]['actors'][who]
+                    a0['act'] = sorted([*a0.get('act', []), *acts], key=lambda x: x.get('t', 0))
+            plan['accept'] = [*plan.get('accept', []), *patch.get('accept', [])]
         plans.append((item, name, plan, held))
 
     # the music pieces by the scenes' moods (lengths before the air is added; the air only lengthens a piece a little)
@@ -286,9 +316,55 @@ def where(n):
     return None
 
 
+# ---------------------------------------------------------------- the finished film: chapters, the master's measure
+CHAPTERS = {'s00': 'What Happened?!', 's01': 'The Book of Love Spells', 's02': 'A Letter from a Bat', 's05': 'The Whole Town Knows',
+            's06': 'The Ring', 's07': 'Love Spell Missed!', 's08b': 'Peekaboo Chase', 's10': 'Alone at Sunset',
+            'scene1': 'Bodyguard Mikey', 'scene2': 'The Night Guard', 'scene3': 'Mikey Is Charmed',
+            's16': 'The Cake Trap', 's17b': 'Plan B and Plan C', 's18': 'A Villager Helps', 's19': 'Into the Pink House',
+            's20': 'The Cure', 's22': 'Collecting the Ingredients', 's25': 'Brewing the Potion', 's26': 'The Wedding',
+            's29': 'The Potion Throw', 's31': 'Battle at the Fountain', 's32': 'Cake in the Face', 's34': 'The Real Sister',
+            's36': 'The Party', 's37': 'Sunset', 's38': 'One More Letter...'}
+
+
+def finish(video):
+    """chapters of the description by the scenes of the film plan; the master copied with its index at the front
+    (faststart) to series/episode1/master/episode1-4k.mp4 and measured (size, length, loudness, true peak)"""
+    film = load(os.path.join(WORK, 'film.json'))
+    chapters = []
+    for s in film['_scenes']:
+        if s['id'] in CHAPTERS:
+            t = s['t0']
+            chapters.append((t, f'{int(t // 60)}:{int(t % 60):02d} {CHAPTERS[s["id"]]}'))
+    if not chapters or chapters[0][0] > 0.5:
+        chapters.insert(0, (0.0, '0:00 Intro'))
+    # YouTube: a chapter lasts at least 10 s
+    kept = [chapters[0]]
+    for c in chapters[1:]:
+        if c[0] - kept[-1][0] >= 10:
+            kept.append(c)
+    lines = [c[1] for c in kept]
+    pub = os.path.join(EP, 'publish')
+    open(os.path.join(pub, 'chapters.txt'), 'w', encoding='utf-8').write('\n'.join(lines) + '\n')
+    tpl = open(os.path.join(pub, 'description.template.md'), encoding='utf-8').read()
+    open(os.path.join(pub, 'description.md'), 'w', encoding='utf-8').write(tpl.replace('{CHAPTERS}', 'Chapters:\n' + '\n'.join(lines)))
+    print('глав:', len(lines))
+    if video:
+        os.makedirs(os.path.join(EP, 'master'), exist_ok=True)
+        out = os.path.join(EP, 'master', 'episode1-4k.mp4')
+        subprocess.run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-i', video, '-c', 'copy', '-map', '0', '-movflags', '+faststart', out], check=True)
+        pr = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'stream=codec_name,width,height,r_frame_rate:format=duration,size,bit_rate', '-of', 'json', out], capture_output=True, text=True)
+        print(pr.stdout)
+        m = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', out, '-map', '0:a', '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True, encoding='utf-8', errors='replace').stderr
+        tail = m[m.rfind('Summary:'):]
+        print(tail)
+        open(os.path.join(EP, 'master', 'measure.txt'), 'w', encoding='utf-8').write(pr.stdout + '\n' + tail)
+
+
 if __name__ == '__main__':
     a = sys.argv[1:]
-    if '--where' in a:
+    if '--finish' in a:
+        finish(a[a.index('--finish') + 1] if len(a) > a.index('--finish') + 1 else None)
+    elif '--where' in a:
         print(where(int(a[a.index('--where') + 1])))
     else:
         build(a[a.index('--size') + 1] if '--size' in a else '3840x2160')
