@@ -16,6 +16,7 @@ the last shot of the scene before is held so that 1.6 s go without speech (the n
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 
@@ -26,9 +27,12 @@ WORK = os.path.join(EP, 'render')
 SND = os.path.join(SERIES, 'sounds').replace('\\', '/')
 VOICE_DIR = 'E:/ai-voice/work/ep1'
 FIT = f'{VOICE_DIR}/fit'
-MUSIC_GAIN = -21
-TRACK = 100.0
-PIECE_MIN, PIECE_MAX = 45.0, 88.0
+# the music: Kevin MacLeod's tracks of the owner's library (fetch-music.py), a new track about every minute (the owner,
+# 24.11.2026: «музыка должна меняться каждую минуту»); every piece is brought to one loudness (audio.level, LUFS before
+# the master gain), the tracks themselves differ by 20 dB
+MUSIC_GAIN = 0
+MUSIC_LEVEL = -40
+PIECE_MIN, PIECE_MAX, PIECE_AIM = 45.0, 75.0, 60.0
 AIR = 1.6
 
 sys.path.insert(0, HERE)
@@ -94,6 +98,32 @@ def seconds_of(f):
             r = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f], capture_output=True, text=True)
             _SECONDS[f] = float(r.stdout.strip() or 0)
     return _SECONDS[f]
+
+
+_QUIET = {}
+
+
+def music_credit(film):
+    """the credit the licence of the music asks for (CC BY 4.0): the author, the tracks of this film, the licence"""
+    tracks = []
+    for p in film.get('_music', []):
+        if p.get('track') and p['track'] not in tracks:
+            tracks.append(p['track'])
+    if not tracks:
+        return ''
+    return ('Music by Kevin MacLeod (incompetech.com): ' + ', '.join(f'"{t}"' for t in tracks) + '.\n'
+            'Licensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/')
+
+
+def quiet_of(f):
+    """the silent stretches of a sound file as the engine hears them (silencedetect -50 dB, from half a second)"""
+    if f not in _QUIET:
+        r = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', f, '-vn', '-af', 'silencedetect=noise=-50dB:d=0.5', '-f', 'null', '-'],
+                           capture_output=True, text=True, encoding='utf-8', errors='replace')
+        a = [max(0.0, float(x)) for x in re.findall(r'silence_start: (-?[\d.]+)', r.stderr)]
+        b = [float(x) for x in re.findall(r'silence_end: ([\d.]+)', r.stderr)]
+        _QUIET[f] = [(x, b[k] if k < len(b) else seconds_of(f)) for k, x in enumerate(a)]
+    return _QUIET[f]
 
 
 def cut_take(src, room, key):
@@ -226,7 +256,8 @@ def pieces(items):
             for x in items[i:j]:
                 by[x[1]] = by.get(x[1], 0.0) + x[2]
             mood = max(by, key=by.get)
-            cost = best[i] + (length - by[mood]) + 0.5
+            # (a piece near a minute is preferred: a small price for every second away from it)
+            cost = best[i] + (length - by[mood]) + 0.5 + 0.03 * abs(length - PIECE_AIM)
             if cost < best[j]:
                 best[j] = cost
                 back[j] = (i, mood)
@@ -341,18 +372,54 @@ def build(size):
                                 'beatOf': plan.get('_beatOf'), 'title': plan.get('title')})
         t += total
         shot0 += len(plan['shots'])
-    # the music pieces at their times; a mood's track goes on from where it stopped when there is room for the piece
-    pos = {}
-    for (i, j, mood) in music:
+    # the music pieces at their times: the tracks of the piece's mood in turn (the one played longest ago that is long
+    # enough for the piece: a track never goes round), never the track of the piece before
+    from importlib import import_module
+    km = import_module('fetch-music')
+    catalog = f'{km.DIR}/catalog.json'
+    if not os.path.exists(catalog):
+        raise SystemExit('музыка: нет series/sounds/music-km/catalog.json (python series/tools/fetch-music.py)')
+    film['audio']['sources']['catalogs'] = [catalog]
+    film['audio']['level'] = MUSIC_LEVEL
+    last_used, prev, chosen = {}, None, []
+    for n, (i, j, mood) in enumerate(music):
         t0 = film['_scenes'][i]['t0']
         t1 = film['_scenes'][j - 1]['t1']
-        start = pos.get(mood, 0.0)
-        if start + (t1 - t0) > TRACK - 1:
-            start = 0.0
-        pos[mood] = start + (t1 - t0)
-        film['audio']['music'].append({'t': t0, 'file': f'{SND}/music/{mood}.ogg', 'gain': MUSIC_GAIN, 'from': round(start, 2)})
-    film['_music'] = [{'t0': film['_scenes'][i]['t0'], 't1': film['_scenes'][j - 1]['t1'], 'mood': m,
-                       'scenes': [s['id'] for s in film['_scenes'][i:j]]} for (i, j, m) in music]
+        need = t1 - t0 + 0.6
+        fits = [x for x in km.MOODS[mood] if seconds_of(km.path_of(x)) >= need and x != prev]
+        if not fits:   # a mood with one track twice in a row, or a piece longer than its mood's tracks: any other track that fits
+            fits = [x for m in ('playful', 'tension', 'action', 'finale') for x in km.MOODS[m] if seconds_of(km.path_of(x)) >= need and x != prev]
+        if not fits:
+            raise SystemExit(f'музыка: кусок {t1 - t0:.0f} с ({mood}) длиннее всех треков')
+        # the piece starts where the track has no pause of its own inside it (a track's silent start, a rest between its
+        # parts: the engine's «music quiet», over 1 s): the earliest such start; the track played longest ago that has one
+        def start_in(x):
+            total, quiet = seconds_of(km.path_of(x)), quiet_of(km.path_of(x))
+            for a in [0.0] + [round(q[1] + 0.05, 2) for q in quiet]:
+                if a + need <= total and not any(min(q[1], a + need) - max(q[0], a) > 1.0 for q in quiet):
+                    return a
+            return None
+        clean = [x for x in fits if start_in(x) is not None]
+        track = min(clean or fits, key=lambda x: last_used.get(x, -1))
+        last_used[track], prev = n, track
+        chosen.append(track)
+        a0 = start_in(track)
+        if a0 is None:   # no clean start: at least past the track's own silent beginning
+            lead = [q for q in quiet_of(km.path_of(track)) if q[0] < 0.2]
+            a0 = round(lead[0][1] + 0.05, 2) if lead and lead[0][1] + need <= seconds_of(km.path_of(track)) else 0
+        film['audio']['music'].append({'t': t0, 'file': km.path_of(track), 'gain': MUSIC_GAIN, 'from': a0})
+        # a rest of the piece itself that no start avoids (a mood with one track): told to the check with its reason
+        for q in quiet_of(km.path_of(track)):
+            if min(q[1], a0 + need) - max(q[0], a0) > 1.0:
+                at, acc, shot = t0 + max(q[0], a0) - a0, 0.0, len(film['shots'])
+                for k, sh in enumerate(film['shots'], 1):
+                    acc += sh['dur']
+                    if at < acc - 1e-6:
+                        shot = k
+                        break
+                film['accept'].append({'gap': f'music quiet@{shot}', 'why': f'пауза внутри самой пьесы «{track}» ({q[1] - q[0]:.1f} с, цезура трека), у настроения {mood} в библиотеке один трек'})
+    film['_music'] = [{'t0': film['_scenes'][i]['t0'], 't1': film['_scenes'][j - 1]['t1'], 'mood': m, 'track': chosen[n],
+                       'scenes': [s['id'] for s in film['_scenes'][i:j]]} for n, (i, j, m) in enumerate(music)]
     # what the film accepts as a whole, with its reason
     film['accept'] += FILM_ACCEPT
     os.makedirs(WORK, exist_ok=True)
@@ -363,7 +430,7 @@ def build(size):
     print((r.stdout + r.stderr).strip().splitlines()[-1] if (r.stdout + r.stderr).strip() else 'film-fx: нет вывода')
     print(f'фильм: {len(film["shots"])} планов, {t / 60:.2f} мин, реплик {len(film["lines"])}, музыка {len(music)} кусков')
     for p in film['_music']:
-        print(f'  {p["t0"]:7.1f}-{p["t1"]:7.1f} ({p["t1"] - p["t0"]:5.1f} с) {p["mood"]}: {" ".join(p["scenes"])}')
+        print(f"  {p['t0']:7.1f}-{p['t1']:7.1f} ({p['t1'] - p['t0']:5.1f} с) {p['mood']}, {p['track']}: {' '.join(p['scenes'])}")
     print('старые сцены задержаны:', {s['id']: s['held'] for s in film['_scenes'] if s['held']})
     return film
 
@@ -417,7 +484,7 @@ def finish(video):
     pub = os.path.join(EP, 'publish')
     open(os.path.join(pub, 'chapters.txt'), 'w', encoding='utf-8').write('\n'.join(lines) + '\n')
     tpl = open(os.path.join(pub, 'description.template.md'), encoding='utf-8').read()
-    open(os.path.join(pub, 'description.md'), 'w', encoding='utf-8').write(tpl.replace('{CHAPTERS}', 'Chapters:\n' + '\n'.join(lines)))
+    open(os.path.join(pub, 'description.md'), 'w', encoding='utf-8').write(tpl.replace('{CHAPTERS}', 'Chapters:\n' + '\n'.join(lines)).replace('{MUSIC}', music_credit(film)))
     print('глав:', len(lines))
     if video:
         os.makedirs(os.path.join(EP, 'master'), exist_ok=True)

@@ -4,6 +4,8 @@ A bat brings JJ a strange letter: his own sister, under the spell of a dark book
 
 {CHAPTERS}
 
-Fan-made animation. JJ and Mikey are characters of Maizen; this video is not affiliated with or endorsed by Maizen (fan content made under their usage guidelines: https://maizen.com/usage-guidelines/). All story, staging, voices and animation are our own. Voices are original voices made with local AI text-to-speech; no real person's voice is copied.
+{MUSIC}
+
+Fan-made animation. JJ and Mikey are characters of Maizen; this video is not affiliated with or endorsed by Maizen (fan content made under their usage guidelines: https://maizen.com/usage-guidelines/). All story, staging and animation are our own. Voices are made with AI text-to-speech.
 
 #jjandmikey #minecraftanimation #jjsister
