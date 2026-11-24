@@ -12,6 +12,9 @@ const natural = (a, b) => a.localeCompare(b, 'ru', { numeric: true, sensitivity:
 const DEFAULT_LIB = path.join(SERIES, 'tests', 'town', 'lib');
 /** песочница студии: свои копии планов для проверки (в series студия не пишет) */
 export const SANDBOX = path.join(DATA, 'stage-sandbox');
+/** прежняя версия каждого изменённого плана (одна на план): «было» во вкладке «Вживую» */
+export const PREV = path.join(DATA, 'stage-prev');
+const FOLLOW_FILE = path.join(DATA, 'stage-follow.json');
 const GROUP_TITLES = { scenes: 'Сцены серии (scenes)', 'stage-sandbox': 'Песочница студии' };
 
 const isLib = (dir) => !!statSafe(path.join(dir, 'rigs.json'));
@@ -61,6 +64,7 @@ export function listPlans() {
     if (statSafe(sd)) addDir(g, /^episode\d+$/i.test(g) ? `Эпизод ${g.replace(/\D+/g, '')} (${g})` : g, sd, `${g}/scenes`);
   }
   if (statSafe(SANDBOX)) addDir('stage-sandbox', GROUP_TITLES['stage-sandbox'], SANDBOX, 'stage-sandbox', DATA);
+  if (statSafe(PREV)) addDir('stage-prev', 'Прежние версии (было)', PREV, 'stage-prev', DATA);
   return out;
 }
 
@@ -236,7 +240,7 @@ export function createStage({ broadcast = () => {}, log = () => {} } = {}) {
 
   // ---- «следить за агентом»: любой plan.json серии и песочницы. Без вычислителя и видеокарты: только чтение JSON
   // и сравнение планов (shots) по тексту, чтобы вкладка «Вживую» открыла план и встала на первый изменённый план.
-  const follow = { history: [], snaps: new Map(), timers: new Map(), last: null, files: [], filesAt: 0 };
+  const follow = { history: (() => { try { const h = JSON.parse(fs.readFileSync(FOLLOW_FILE, 'utf8')); return Array.isArray(h) ? h.slice(0, 40) : []; } catch { return []; } })(), snaps: new Map(), timers: new Map(), last: null, files: [], filesAt: 0 };
   const PLAN_RE = /(^|[\\/])scenes[\\/][^\\/]+[\\/]plan\.json$/i;
   function snapOf(file) {
     let text;
@@ -244,10 +248,12 @@ export function createStage({ broadcast = () => {}, log = () => {} } = {}) {
     let plan; try { plan = JSON.parse(text); } catch { return { partial: true }; }
     const shots = (plan.shots || []).map((s) => JSON.stringify(s));
     const starts = []; let acc = 0; for (const s of plan.shots || []) { starts.push(acc); acc += Number(s.dur) || 0; }
-    const lines = (plan.lines || []).map((l) => JSON.stringify(l));
+    const lines = (plan.lines || []).map(({ t: _t, ...l }) => JSON.stringify(l));
+    const lineObj = plan.lines || [];
+    const shotObj = plan.shots || [];
     const lineT = (plan.lines || []).map((l) => Number(l.t) || 0);
     const { shots: _s, lines: _l, ...rest } = plan;
-    return { text, shots, starts, lines, lineT, rest: JSON.stringify(rest), title: plan.title || plan.id || null };
+    return { text, shots, starts, lines, lineT, lineObj, shotObj, rest: JSON.stringify(rest), title: plan.title || plan.id || null };
   }
   /** какие планы (1..N) изменились: сами shots, реплики в их времени; остальное (cast, captions ...) не привязано к плану */
   function diffSnaps(a, b) {
@@ -261,6 +267,69 @@ export function createStage({ broadcast = () => {}, log = () => {} } = {}) {
     if (a.lines.length > b.lines.length) linesChanged += a.lines.length - b.lines.length;
     const list = [...changed].filter((i) => i >= 0).sort((x, y) => x - y);
     return { list, linesChanged, other: a.rest !== b.rest, shotsBefore: a.shots.length, shotsAfter: b.shots.length };
+  }
+  const num = (v) => String(Math.round(Number(v) * 100) / 100).replace('.', ',');
+  const eq = (x, y) => JSON.stringify(x) === JSON.stringify(y);
+  const arrow = (x, y) => `${x ?? '-'} → ${y ?? '-'}`;
+  function describeShot(a = {}, b = {}) {
+    const out = [];
+    if (!eq(a.dur, b.dur)) out.push(`длина ${num(a.dur || 0)} → ${num(b.dur || 0)} с`);
+    const ca = a.cam || a.camera || {}, cb = b.cam || b.camera || {};
+    if (!eq(ca, cb)) {
+      const bits = [];
+      if (!eq(ca.on, cb.on)) bits.push(`на ${arrow(ca.on, cb.on)}`);
+      if (!eq(ca.move, cb.move)) bits.push(`движение ${arrow(ca.move, cb.move)}`);
+      if (!eq(ca.fov, cb.fov)) bits.push(`угол ${arrow(ca.fov, cb.fov)}`);
+      if (!eq(ca.eye, cb.eye) || !eq(ca.look, cb.look)) bits.push('точка съёмки');
+      out.push(`камера: ${bits.length ? bits.join(', ') : 'изменена'}`);
+    }
+    const aa = a.actors || {}, ab = b.actors || {};
+    for (const id of Object.keys(ab)) if (!aa[id]) out.push(`+${id} в кадре`);
+    for (const id of Object.keys(aa)) if (!ab[id]) out.push(`-${id} из кадра`);
+    for (const id of Object.keys(ab)) {
+      const x = aa[id], y = ab[id];
+      if (!x || eq(x, y)) continue;
+      const bits = [];
+      if (!eq(x.pose, y.pose)) bits.push(`поза ${arrow(x.pose, y.pose)}`);
+      if (!eq(x.face, y.face)) bits.push(`лицо ${arrow(x.face, y.face)}`);
+      if (!eq(x.place, y.place)) bits.push('место');
+      if (!eq(x.act, y.act)) bits.push(`действия (${(x.act || []).length} → ${(y.act || []).length})`);
+      for (const k of Object.keys({ ...x, ...y })) if (!['pose', 'face', 'place', 'act'].includes(k) && !eq(x[k], y[k])) bits.push(k);
+      out.push(`${id}: ${bits.join(', ')}`);
+    }
+    const kinds = (list) => { const m = new Map(); for (const e of list || []) { const k = e.type || e.kind || '?'; m.set(k, (m.get(k) || 0) + 1); } return m; };
+    if (!eq(a.fx, b.fx)) {
+      const ka = kinds(a.fx), kb = kinds(b.fx), bits = [];
+      for (const [k, n] of kb) if ((ka.get(k) || 0) < n) bits.push(`+${k}`);
+      for (const [k, n] of ka) if ((kb.get(k) || 0) < n) bits.push(`-${k}`);
+      out.push(`эффекты: ${bits.length ? bits.join(' ') : 'время или место'}`);
+    }
+    if (!eq(a.props, b.props)) out.push(`предметы${(a.props || []).length !== (b.props || []).length ? ` ${(a.props || []).length} → ${(b.props || []).length}` : ': место или размер'}`);
+    if (!eq(a.light, b.light)) out.push(`свет ${arrow(a.light, b.light)}`);
+    for (const k of Object.keys({ ...a, ...b })) if (!['dur', 'cam', 'camera', 'actors', 'fx', 'props', 'light'].includes(k) && !eq(a[k], b[k])) out.push(`${k} изменено`);
+    return out;
+  }
+  function describe(was, now, list) {
+    const shotAt = (t) => { let i = 0; while (i + 1 < now.starts.length && t >= now.starts[i + 1] - 1e-6) i++; return i; };
+    const oldLines = new Set(was.lines), newLines = new Set(now.lines);
+    return list.slice(0, 6).map((i) => {
+      const items = i < now.shotObj.length && was.shotObj[i] !== undefined ? describeShot(was.shotObj[i], now.shotObj[i]) : i >= was.shotObj.length ? ['новый план'] : [];
+      now.lineObj.forEach((l, k) => { if (!oldLines.has(now.lines[k]) && shotAt(now.lineT[k]) === i) items.push(`реплика ${l.who}: «${String(l.text || '').slice(0, 60)}»`); });
+      return { shot: i + 1, items: items.slice(0, 8) };
+    }).concat(was.lines.some((l) => !newLines.has(l)) ? [{ shot: null, items: [`убрано реплик: ${was.lines.filter((l) => !newLines.has(l)).length}`] }] : []);
+  }
+  /** «было»: прежний текст плана в data/stage-prev/<группа>__<сцена>/plan.json, с той же библиотекой мира */
+  function savePrev(rel, file, was) {
+    try {
+      const plan = JSON.parse(was.text);
+      plan._lib = libFor(file, plan);
+      plan.title = `было: ${plan.title || plan.id || rel}`;
+      plan._of = rel;
+      const dir = path.join(PREV, rel.replace(/\//g, '__'));
+      fs.mkdirSync(dir, { recursive: true });
+      fs.writeFileSync(path.join(dir, 'plan.json'), JSON.stringify(plan));
+      return `stage-prev/${rel.replace(/\//g, '__')}`;
+    } catch { return null; }
   }
   function relOf(file) {
     const abs = path.resolve(file);
@@ -311,19 +380,22 @@ export function createStage({ broadcast = () => {}, log = () => {} } = {}) {
     follow.snaps.set(file, now);
     if (was && was.text === now.text) return;   // переписан тем же текстом: ничего не ставили
     const d = was ? diffSnaps(was, now) : { list: [0], linesChanged: 0, other: true, shotsBefore: 0, shotsAfter: now.shots.length, fresh: true };
+    const details = was ? describe(was, now, d.list) : [];
+    const prev = was && d.list.length ? savePrev(rel, file, was) : null;
     const who = whoChanged(rel);
     const st = statSafe(file);
     follow.last = {
       follow: true, plan: rel, title: now.title, shot: (d.list[0] ?? 0) + 1, changed: d.list.slice(0, 40).map((i) => i + 1), changedCount: d.list.length,
-      linesChanged: d.linesChanged, other: d.other, shotsBefore: d.shotsBefore, shotsAfter: d.shotsAfter, fresh: !!d.fresh,
+      details, prev, linesChanged: d.linesChanged, other: d.other, shotsBefore: d.shotsBefore, shotsAfter: d.shotsAfter, fresh: !!d.fresh,
       session: who?.session || null, message: who?.message || null, sessionVia: who?.via || null, sessionSure: !!who?.sure, agent: agentOf(who?.session),
       changedAt: st ? new Date(st.mtimeMs).toISOString() : null, time: new Date().toISOString(),
     };
-    follow.history.unshift(follow.last); follow.history.length = Math.min(follow.history.length, 20);
+    follow.history.unshift(follow.last); follow.history.length = Math.min(follow.history.length, 40);
+    try { fs.writeFileSync(FOLLOW_FILE, JSON.stringify(follow.history)); } catch { /* */ }
     broadcast('stage', follow.last);
   }
   function followSoon(file) { clearTimeout(follow.timers.get(file)); follow.timers.set(file, setTimeout(() => { follow.timers.delete(file); followCheck(file); }, 900)); }   // 0,9 с тишины: генераторы пишут план в два захода (part*.py, потом auto-effects.mjs)
-  const planFiles = () => { if (Date.now() - follow.filesAt > 30000) { follow.files = listPlans().map((p) => p.file); follow.filesAt = Date.now(); } return follow.files; };
+  const planFiles = () => { if (Date.now() - follow.filesAt > 30000) { follow.files = listPlans().filter((p) => p.group !== 'stage-prev').map((p) => p.file); follow.filesAt = Date.now(); } return follow.files; };
   for (const f of planFiles()) { const s = snapOf(f); if (s && !s.partial) follow.snaps.set(f, s); }
   const followWatch = [], followRoots = new Set();
   function watchRoot(root) {
@@ -373,7 +445,7 @@ export function createStage({ broadcast = () => {}, log = () => {} } = {}) {
   return {
     listPlans,
     meta, frames,
-    status: () => ({ worker: !!worker, warnings: startWarnings, watched: [...watched.values()].map((x) => ({ rel: x.rel, version: x.version })), follow: follow.last, followHistory: follow.history, agents: Object.fromEntries(Object.entries(loadAgents()).map(([n, a]) => [n, { tool: a.tool || null, model: a.model || null }])) }),
+    status: () => ({ worker: !!worker, warnings: startWarnings, watched: [...watched.values()].map((x) => ({ rel: x.rel, version: x.version })), follow: follow.last || follow.history[0] || null, followHistory: follow.history, agents: Object.fromEntries(Object.entries(loadAgents()).map(([n, a]) => [n, { tool: a.tool || null, model: a.model || null }])) }),
     close() { clearInterval(poll); clearInterval(followPoll); for (const w of followWatch) try { w.close(); } catch { /* */ } for (const w of engineWatch) try { w.close(); } catch { /* */ } for (const x of watched.values()) try { x.fsw?.close(); } catch { /* */ } worker?.terminate(); },
   };
 }

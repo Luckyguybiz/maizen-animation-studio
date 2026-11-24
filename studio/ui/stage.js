@@ -17,9 +17,9 @@ export function createStageView(root, ctx) {
     world: null, worldLib: null, worldReady: null, worldError: null, canvas: null,
     cam: 'plan', orbit: null, labels: true, sound: true, buffering: false, reloads: 0, lastReload: null, error: null,
     compose: null, gaps: [], engineChanged: false, frameMs: 0, fetchMs: 0,
-    follow: true, lastFollow: null, history: [], agents: {}, pendingFollow: null, followJump: null, loop: null, jumping: false,
+    follow: true, lastFollow: null, history: [], agents: {}, abOn: true, ab: null, pendingFollow: null, followJump: null, loop: null, jumping: false,
   };
-  try { P.follow = localStorage.getItem('stage-follow') !== '0'; } catch { /* */ }
+  try { P.follow = localStorage.getItem('stage-follow') !== '0'; P.abOn = localStorage.getItem('stage-ab') !== '0'; } catch { /* */ }
   const audio = new Map();   // url -> Audio
   window.__stage = P;        // для отладки из консоли окна: состояние живой сцены
 
@@ -34,7 +34,9 @@ export function createStageView(root, ctx) {
   const soundChk = h('input', { type: 'checkbox', checked: true, onchange: () => { P.sound = soundChk.checked; if (!P.sound) stopAudio(); } });
   const followChk = h('input', { type: 'checkbox', checked: P.follow, onchange: () => setFollow(followChk.checked) });
   const followLbl = h('label', { class: `chk stg-follow-chk ${P.follow ? 'on' : ''}`, title: 'агент правит plan.json (или пишет event.mjs --stage plan): вид сам открывает этот план, встаёт на изменённый план и крутит его по кругу' }, followChk, 'следить за агентом');
-  const head = h('div', { class: 'sv-head stg-head' }, planSel, metaEl, h('span', { class: 'grow' }), followLbl, reloadChip, camSeg,
+  const abChk = h('input', { type: 'checkbox', checked: P.abOn, onchange: () => { P.abOn = abChk.checked; try { localStorage.setItem('stage-ab', P.abOn ? '1' : '0'); } catch { /* */ } } });
+  const abLbl = h('label', { class: 'chk muted', title: 'при правке плана сначала один раз прежняя версия этого плана (БЫЛО), потом новая по кругу (СТАЛО)' }, abChk, 'было → стало');
+  const head = h('div', { class: 'sv-head stg-head' }, planSel, metaEl, h('span', { class: 'grow' }), followLbl, abLbl, reloadChip, camSeg,
     h('label', { class: 'chk muted', title: 'имена героев над головами (L)' }, labelsChk, 'имена'),
     h('label', { class: 'chk muted', title: 'дубли голоса, если у реплик они есть' }, soundChk, 'голос'));
 
@@ -47,8 +49,10 @@ export function createStageView(root, ctx) {
   const gapsEl = h('div', { class: 'stg-gaps', hidden: true, title: 'чего нет в библиотеке мира для этого кадра (рисуется заглушкой)' });
   const followEl = h('div', { class: 'stg-follow', hidden: true });
   const followInfo = h('div', { class: 'fl-info' });
+  const abEl = h('div', { class: 'stg-ab', hidden: true });
+  const workEl = h('div', { class: 'panel stg-work', hidden: true });
   const engineBanner = h('div', { class: 'banner', hidden: true }, h('span', null, 'Код рисования движка изменился.'), h('button', { class: 'btn small', onclick: () => { remember(); location.reload(); } }, 'Обновить вид'));
-  const view = h('div', { class: 'stg-view' }, P.canvas, labelsEl, capsEl, statusEl, gapsEl, camHint, followEl, flash, engineBanner);
+  const view = h('div', { class: 'stg-view' }, P.canvas, labelsEl, capsEl, statusEl, gapsEl, camHint, followEl, abEl, flash, engineBanner);
   const subEl = h('div', { class: 'stg-sub' });
   const segs = h('div', { class: 'segs' }), played = h('div', { class: 'played' }), speech = h('div', { class: 'speech' }), marks = h('div', { class: 'marks' }), headEl = h('div', { class: 'playhead' }), tip = h('div', { class: 'tip', hidden: true });
   const scrub = h('div', { class: 'scrub' }, segs, played, speech, marks, headEl, tip);
@@ -74,7 +78,7 @@ export function createStageView(root, ctx) {
   const info = h('div', { class: 'info-grid' });
   const errBox = h('div', { class: 'stg-error', hidden: true });
   const grid = h('div', { class: 'sv-grid stg-grid' }, player, side);
-  root.replaceChildren(h('div', { class: 'stg' }, head, errBox, grid, info));
+  root.replaceChildren(h('div', { class: 'stg' }, head, errBox, grid, workEl, info));
 
   // ---------------------------------------------------------------- список планов
   async function loadPlans() {
@@ -98,7 +102,7 @@ export function createStageView(root, ctx) {
         }
       }
       const groups = new Map();
-      for (const p of P.plans) { if (!groups.has(p.groupTitle)) groups.set(p.groupTitle, []); groups.get(p.groupTitle).push(p); }
+      for (const p of P.plans) { if (p.group === 'stage-prev') continue; if (!groups.has(p.groupTitle)) groups.set(p.groupTitle, []); groups.get(p.groupTitle).push(p); }
       planSel.replaceChildren(...[...groups].map(([g, list]) => h('optgroup', { label: g }, list.map((p) => h('option', { value: p.rel }, `${p.name}${p.title ? ': ' + p.title : ''}${p.broken ? ' (не читается)' : `, ${fmtDur(p.duration)}`}`)))));
       if (P.rel) planSel.value = P.rel;
     } catch (e) { toast(`Список планов: ${e.message}`, 'bad'); }
@@ -135,8 +139,8 @@ export function createStageView(root, ctx) {
     P.followJump = null;
     if (jump && jump === P.pendingFollow) P.pendingFollow = null;
     renderAll();
-    if (jump) { await jumpToShot(jump.shot); showFollow(); }
-    else ensureWorld().then(() => { request(frameAt(P.t)); draw(); });
+    if (jump) { await jumpToShot(jump.shot, { once: !!jump.once }); showFollow(); }
+    else { abBadge(); ensureWorld().then(() => { request(frameAt(P.t)); draw(); }); }
   }
   async function loadMeta(reason) {
     const rel = P.rel;
@@ -306,6 +310,7 @@ export function createStageView(root, ctx) {
     if (P.cache.has(next)) {
       P.buffering = false;
       P.t += dt * P.speed;
+      if (P.loop?.once && P.t >= P.loop.to - 1 / P.fps) { finishOld(); return; }
       if (P.loop && P.t >= P.loop.to - 1 / P.fps) { P.t = P.loop.from; stopAudio(); }
       else if (P.t >= P.meta.duration - 1 / P.fps) { P.t = P.meta.duration - 1 / P.fps; pause(); }
     } else P.buffering = true;
@@ -349,6 +354,7 @@ export function createStageView(root, ctx) {
     headEl.style.left = `${p}%`; played.style.width = `${p}%`;
     timeEl.textContent = `${fmtT(t)} / ${fmtT(d)}`;
     const si = shotIdxAt(t);
+    abBadge();
     shotEl.textContent = `план ${si + 1} из ${m.shots.length}${P.loop ? `, повтор плана ${P.loop.n}` : ''}${P.buffering ? ', буферизация' : ''}`;
     perfEl.textContent = P.frameMs ? `кадр ${P.frameMs} мс${P.serverMs != null ? `, ядро ${P.serverMs} мс` : ''}${P.backend ? `, ${P.backend}` : ''}` : '';
     if (si !== lastShot) {
@@ -412,7 +418,8 @@ export function createStageView(root, ctx) {
     const notes = notesHere();
     marks.replaceChildren(...notes.filter((n) => n.time != null).map((n) => h('div', { class: 'mark', dataset: { id: String(n.id) }, style: { left: at(n.time), background: STATUS_COLOR[n.status] }, title: `#${n.id} ${STATUS[n.status]}: ${n.text}`, onclick: (e) => { e.stopPropagation(); pause(); seek(n.time); } })));
   }
-  const noteScene = () => P.meta?.plan?.noteScene;
+  // на «было» заметка всё равно к настоящей сцене
+  const noteScene = () => { const pl = P.meta?.plan; if (pl?.group !== 'stage-prev') return pl?.noteScene; const of = pl.name.replace(/__/g, '/'); return P.plans.find((x) => x.rel === of)?.noteScene || of; };
   const notesHere = () => ctx.notes().filter((n) => n.scene && n.scene === noteScene());
   function renderInfo(p) {
     const m = P.meta;
@@ -578,20 +585,31 @@ export function createStageView(root, ctx) {
   }
   const shortPlan = (rel) => { const p = P.plans.find((x) => x.rel === rel); return p ? p.noteScene : rel; };
   const planTitle = (rel) => { const p = P.plans.find((x) => x.rel === rel); return p ? `${p.noteScene}${p.title ? ' (' + p.title + ')' : ''}` : rel; };
+  const VIA = { plan: 'агент сам сказал: event.mjs --stage plan', scene: 'по событию этой сессии по этой сцене за 20 мин', recent: 'вероятно: эта сессия работала над этой сценой за последние 6 ч', group: 'вероятно: эта сессия работала над этой серией за последние 6 ч' };
+  const agentOfD = (d) => d.agent || (d.session ? P.agents[d.session] : null);
+  const detailsOf = (d, shot = d.shot) => (d.details || []).find((x) => x.shot === shot)?.items || [];
+  const isHere = (d) => d.plan === P.rel || (d.prev && d.prev === P.rel);
   function showFollow() {
     const d = P.lastFollow;
     followEl.hidden = !d && !P.meta;
     followInfo.hidden = !d;
+    renderWork();
     if (!d) return;
-    const here = d.plan === P.rel;
+    const here = isHere(d);
     const age = (Date.now() - Date.parse(d.time)) / 1000;
+    followEl.classList.toggle('old', age > 120);
+    followEl.classList.toggle('quiet', age > 600);
+    if (age > 600) {
+      // давно никто не правит: тихая строка, а не «правит ... 50 мин назад» поверх чужой сцены
+      fill(followInfo, h('div', { class: 'fl-quiet' }, h('span', { class: 'dot' }), h('span', null, 'Сейчас агенты планы не правят. Последняя правка: '),
+        d.session ? sessionChip(d.session) : h('span', { class: 'muted' }, 'агент не назвался'), h('span', { class: 'muted' }, ` ${shortPlan(d.plan)}${d.shot ? ', план ' + d.shot : ''}, ${ago(d.time)}`)));
+      return;
+    }
     const more = d.changedCount > 1 ? `, изменено планов: ${d.changedCount}` : '';
     const what = d.viaEvent ? 'ставит' : d.fresh ? 'создал' : 'правит';
     const shotTxt = d.shot ? `план ${d.shot}${more}` : 'весь план';
-    const extra = !d.viaEvent && !d.fresh ? [d.linesChanged ? `реплик: ${d.linesChanged}` : null, d.other && !d.changedCount ? 'общие поля плана' : null, d.shotsAfter !== d.shotsBefore ? `планов было ${d.shotsBefore}, стало ${d.shotsAfter}` : null].filter(Boolean).join(', ') : '';
-    const ag = d.agent || (d.session ? P.agents[d.session] : null);
-    const VIA = { plan: 'агент сам сказал: event.mjs --stage plan', scene: 'по событию этой сессии по этой сцене за 20 мин', recent: 'вероятно: эта сессия работала над этой сценой за последние 6 ч', group: 'вероятно: эта сессия работала над этой серией за последние 6 ч' };
-    const history = P.history.filter((x) => x !== d && !(x.time === d.time && x.plan === d.plan)).slice(0, 4);
+    const extra = !d.viaEvent && !d.fresh ? [d.shotsAfter !== d.shotsBefore ? `планов было ${d.shotsBefore}, стало ${d.shotsAfter}` : null, d.other && !d.changedCount ? 'общие поля плана' : null].filter(Boolean).join(', ') : '';
+    const ag = agentOfD(d), items = detailsOf(d);
     fill(followInfo,
       h('div', { class: 'fl-agent' }, h('span', { class: `dot ${age < 60 ? 'live' : ''}` }),
         d.session ? h('span', { class: 'fl-who' }, sessionChip(d.session, { full: true })) : h('span', { class: 'fl-who unknown', title: 'агент не отметился в студии по этой сцене: пусть пишет event.mjs --session ... --stage plan --scene ...' }, 'агент не назвался'),
@@ -600,26 +618,73 @@ export function createStageView(root, ctx) {
       h('div', { class: 'fl-head' }, h('span', null, `${what} ${planTitle(d.plan)}`)),
       h('div', { class: 'fl-sub' }, h('b', null, shotTxt), extra ? h('span', { class: 'muted' }, `, ${extra}`) : null,
         h('span', { class: 'muted', title: d.time }, ` · ${clock(d.time)}, ${ago(d.time)}`),
-        here && P.loop ? h('span', { class: 'tag' }, 'по кругу') : null),
+        here && P.loop ? h('span', { class: 'tag' }, P.loop.once ? 'было' : 'по кругу') : null),
+      items.length ? h('ul', { class: 'fl-what' }, items.map((x) => h('li', null, x))) : null,
       d.message ? h('div', { class: 'fl-msg' }, d.message) : null,
-      history.length ? h('div', { class: 'fl-hist' }, h('div', { class: 'muted' }, 'до этого:'), history.map((x) => h('div', { class: 'fl-h', title: 'открыть это место', onclick: (e) => { e.stopPropagation(); applyFollow(x, { reload: x.plan === P.rel }); } },
-        h('span', { class: 'mono muted' }, clock(x.time)), x.session ? sessionChip(x.session) : h('span', { class: 'muted' }, '?'), h('span', null, `${x.viaEvent ? 'ставит' : 'правит'} ${shortPlan(x.plan)}${x.shot ? ', план ' + x.shot : ''}`)))) : null,
-      !P.follow || !here ? h('div', { class: 'fl-row' }, h('button', { class: 'btn small', onclick: (e) => { e.stopPropagation(); applyFollow(d, { reload: here }); } }, here ? `к плану ${d.shot || 1}` : 'открыть'), !P.follow ? h('span', { class: 'muted' }, 'слежка выключена') : null) : null);
-    followEl.hidden = false;
-    followEl.classList.toggle('old', age > 120);
+      h('div', { class: 'fl-row' },
+        d.prev && d.shot ? h('button', { class: 'btn small', title: 'прежняя версия этого плана один раз, потом новая по кругу', onclick: (e) => { e.stopPropagation(); applyFollow(d, { reload: d.plan === P.rel, ab: true }); } }, 'было → стало') : null,
+        !P.follow || !here ? h('button', { class: 'btn small', onclick: (e) => { e.stopPropagation(); applyFollow(d, { reload: here, ab: false }); } }, here ? `к плану ${d.shot || 1}` : 'открыть') : null,
+        !P.follow ? h('span', { class: 'muted' }, 'слежка выключена') : null));
   }
   setInterval(() => { if (P.visible && !document.hidden && P.lastFollow) showFollow(); }, 5000);
-  async function jumpToShot(n) {
+
+  // лента «Ход работы»: все правки и события агентов по шагам, щелчок: то место
+  let workKey = '';
+  function renderWork() {
+    const list = P.history.slice(0, 15);
+    const key = list.map((x) => x.time + x.plan).join('|') + `|${Math.floor(Date.now() / 30000)}|${P.rel}`;
+    if (key === workKey) return;
+    workKey = key;
+    workEl.hidden = !list.length;
+    if (!list.length) return;
+    fill(workEl, h('div', { class: 'side-head' }, h('h3', { style: { margin: 0 } }, 'Ход работы агентов'), h('span', { class: 'muted' }, 'каждая запись плана и каждое «ставлю ...» по шагам; щелчок: показать это место')),
+      h('div', { class: 'stg-work-list' }, list.map((x) => {
+        const ag = agentOfD(x), items = detailsOf(x);
+        return h('div', { class: `stg-step ${isHere(x) ? 'here' : ''}`, onclick: () => applyFollow(x, { reload: x.plan === P.rel, ab: false }) },
+          h('div', { class: 'st-h' }, h('span', { class: 'mono muted' }, clock(x.time)), x.session ? sessionChip(x.session) : h('span', { class: 'muted' }, 'агент не назвался'),
+            ag?.model ? h('span', { class: 'muted' }, ag.model) : null,
+            h('b', null, `${x.viaEvent ? 'ставит' : x.fresh ? 'создал' : 'правит'} ${shortPlan(x.plan)}${x.shot ? ', план ' + x.shot : ''}`),
+            x.changedCount > 1 ? h('span', { class: 'muted' }, `(изменено планов: ${x.changedCount})`) : null,
+            x.prev && x.shot ? h('button', { class: 'btn small', onclick: (e) => { e.stopPropagation(); applyFollow(x, { reload: x.plan === P.rel, ab: true }); } }, 'было → стало') : null),
+          items.length ? h('div', { class: 'st-what' }, items.join('; ')) : null,
+          x.message ? h('div', { class: 'st-msg' }, x.message) : null);
+      })));
+  }
+
+  // «было → стало»: прежняя версия плана один проход (метка БЫЛО), потом новая по кругу (метка СТАЛО)
+  function abBadge() {
+    const old = P.meta?.plan?.group === 'stage-prev';
+    const fresh = !old && P.ab?.phase === 'new' && P.ab.d.plan === P.rel && Date.now() < P.ab.until;
+    abEl.hidden = !old && !fresh;
+    abEl.className = `stg-ab ${old ? 'was' : 'now'}`;
+    abEl.textContent = old ? 'БЫЛО' : 'СТАЛО';
+  }
+  function finishOld() {
+    const d = P.ab?.d;
+    P.loop = null; pause();
+    if (!d) return;
+    P.ab = { d, phase: 'new', until: Date.now() + 6000 };
+    P.followJump = d;
+    ctx.go(`stage/${d.plan}`);
+  }
+  async function jumpToShot(n, { once = false } = {}) {
     if (!P.meta?.shots?.length) return;
     const i = Math.max(0, Math.min(P.meta.shots.length - 1, (Number(n) || 1) - 1));
     const sh = P.meta.shots[i];
-    P.loop = { from: sh.start, to: sh.start + sh.dur, n: sh.n ?? i + 1, until: Date.now() + FOLLOW_LOOP_MS };
+    P.loop = { from: sh.start, to: sh.start + sh.dur, n: sh.n ?? i + 1, until: Date.now() + FOLLOW_LOOP_MS, once };
     P.jumping = true; pause(); seek(sh.start + 0.001); P.jumping = false;
+    abBadge();
     const w = await ensureWorld();
     if (w && P.visible && !document.hidden) play();
   }
-  async function applyFollow(d, { reload = true } = {}) {
+  async function applyFollow(d, { reload = true, ab = P.abOn } = {}) {
     P.pendingFollow = null;
+    if (ab && d.prev && d.shot && !d.fresh && !d.viaEvent) {
+      P.ab = { d, phase: 'old' };
+      const old = { ...d, plan: d.prev, once: true };
+      if (P.rel === d.prev) { const ok = await loadMeta(); if (!ok) return; renderAll(); await jumpToShot(d.shot, { once: true }); showFollow(); return; }
+      P.followJump = old; ctx.go(`stage/${d.prev}`); return;
+    }
     if (d.plan !== P.rel) { P.followJump = d; ctx.go(`stage/${d.plan}`); return; }
     if (reload) {
       const old = P.version;
