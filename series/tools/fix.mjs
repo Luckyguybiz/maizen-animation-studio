@@ -52,6 +52,28 @@ function gapsOf(out) {
   return gaps;
 }
 
+/** the misses of the standard of a check: kind (one or two words), who, the shots (1-based), the text */
+const TWO = new Set(['face pair', 'fx source', 'face art', 'empty black', 'wpm minute', 'held prop', 'music loop', 'music quiet']);
+function normsOf(out) {
+  const res = [];
+  let inN = false;
+  for (const line of out.split(/\r?\n/)) {
+    if (/^стандарт: промахи/.test(line)) { inN = true; continue; }
+    if (!inN) continue;
+    if (!/^\s+\S/.test(line)) { inN = false; continue; }
+    const m = /^\s+([^:]+):(.*)$/.exec(line);
+    if (!m) continue;
+    const words = m[1].trim().split(/\s+/);
+    const kind = TWO.has(`${words[0]} ${words[1]}`) ? `${words[0]} ${words[1]}` : words[0];
+    const who = words.slice(kind.split(' ').length).join(' ');
+    res.push({ kind, who, shots: [...m[2].matchAll(/план (\d+)/g)].map((x) => Number(x[1])), text: line.trim() });
+  }
+  return res;
+}
+// the misses the fixer mends by itself: a frozen hero is woken, a hand over a face or the eyes over the top of the
+// frame is a lens to change (never accepted: the owner's rule about hands over faces)
+const NORM_LENS = new Set(['hand', 'headroom']);
+
 async function fixScene(sc) {
   const fixFile = path.join(EP, 'fix', `${sc.id}.json`);
   const fixes = fs.existsSync(fixFile) ? JSON.parse(fs.readFileSync(fixFile, 'utf8')) : {};
@@ -61,9 +83,30 @@ async function fixScene(sc) {
     const { plan } = buildScene(sc, takes);
     fs.mkdirSync(path.dirname(out), { recursive: true });
     fs.writeFileSync(out, JSON.stringify(plan, null, 1));
-    const gaps = gapsOf(await check(out));
-    last = gaps;
+    const said = await check(out);
+    const gaps = gapsOf(said), norms = normsOf(said);
+    last = [...gaps, ...norms.filter((n) => NORM_LENS.has(n.kind) || n.kind === 'frozen').map((n) => ({ ...n, norm: true }))];
     let changedBody = false;
+    // a hero frozen in a shot: asleep, it is let be; awake, it moves at the start of the stillness and every 1.4 s of it
+    for (const g of norms.filter((n) => n.kind === 'frozen')) {
+      const m = /план (\d+), ([\d.]+) с подряд неподвижен \(с ([\d.]+) с плана\)/.exec(g.text);
+      if (!m) continue;
+      const shot = Number(m[1]), len = Number(m[2]), from = Number(m[3]), b = plan._beatOf[shot - 1];
+      const actor = plan.shots[shot - 1]?.actors?.[g.who];
+      if (actor && (actor.pose === 'sleep_back' || actor.eyes === 'closed')) {
+        const f = (fixes._accept ??= []), gap = `frozen ${g.who}@${shot}`;
+        if (!f.some((x) => x.gap === gap)) { f.push({ gap, why: 'спит: лежит в кровати с закрытыми глазами' }); changedBody = true; }
+        continue;
+      }
+      const first = plan._beatOf.indexOf(b), offset = plan.shots.slice(first, shot - 1).reduce((t, x) => t + x.dur, 0);
+      const f = (fixes[b] ??= { _try: -1 }), wake = (f.wake ??= {});
+      const have = [wake[g.who] ?? []].flat();
+      for (let t = from + 0.3; t < from + len - 0.2; t += 1.4) {
+        const at = Math.round((offset + t) * 100) / 100;
+        if (!have.some((x) => Math.abs(x - at) < 0.5)) { have.push(at); changedBody = true; }
+      }
+      wake[g.who] = have.sort((x, y) => x - y);
+    }
     for (const g of gaps.filter((g) => g.kind === 'idle')) {
       const m = /план (\d+), [\d.]+ с стоит в кадре без дела \(с ([\d.]+) с плана\)/.exec(g.text);
       if (!m) continue;
@@ -71,7 +114,8 @@ async function fixScene(sc) {
       const first = plan._beatOf.indexOf(b), offset = plan.shots.slice(first, shot - 1).reduce((t, x) => t + x.dur, 0);
       const t = Math.round((offset + Number(m[2]) + 0.25) * 100) / 100;
       const f = (fixes[b] ??= { _try: -1 }), wake = (f.wake ??= {});
-      if (!wake[g.who]) { wake[g.who] = t; changedBody = true; }
+      const have = [wake[g.who] ?? []].flat();
+      if (!have.some((x) => Math.abs(x - t) < 0.5)) { wake[g.who] = [...have, t].sort((x, y) => x - y); changedBody = true; }
     }
     for (const g of gaps.filter((g) => g.kind === 'slide')) {
       const m = /план (\d+), ступни проехали по земле ([\d.]+)/.exec(g.text);
@@ -80,7 +124,7 @@ async function fixScene(sc) {
       const gap = `slide ${g.who}@${m[1]}`;
       if (!f.some((x) => x.gap === gap)) { f.push({ gap, why: 'резкая смена позы (испуг, прыжок, рывок): ступни сдвигаются на долю шага' }); changedBody = true; }
     }
-    const lensGaps = gaps.filter((g) => LENS_KINDS.has(g.kind));
+    const lensGaps = [...gaps.filter((g) => LENS_KINDS.has(g.kind)), ...norms.filter((n) => NORM_LENS.has(n.kind))];
     if (!lensGaps.length && !changedBody) break;
     if (!lensGaps.length) { fs.writeFileSync(fixFile, JSON.stringify(fixes, null, 1)); continue; }
     // a gap on a second angle of a beat (the engine cuts a long line by itself): first that beat without the cut
@@ -99,7 +143,7 @@ async function fixScene(sc) {
     fs.writeFileSync(fixFile, JSON.stringify(fixes, null, 1));
     if (!changed) break;
   }
-  const lens = last.filter((g) => LENS_KINDS.has(g.kind)), body = last.filter((g) => !LENS_KINDS.has(g.kind) && g.kind !== 'sound');
+  const lens = last.filter((g) => LENS_KINDS.has(g.kind) || NORM_LENS.has(g.kind)), body = last.filter((g) => !LENS_KINDS.has(g.kind) && !NORM_LENS.has(g.kind) && g.kind !== 'sound');
   console.log(`${sc.id}: ${last.length ? `пропуски: камера ${lens.length}, тела ${body.length}` : 'чисто'}`);
   for (const g of body) console.log(`   ${g.text.slice(0, 200)}`);
   for (const g of lens) console.log(`   (камера) ${g.text.slice(0, 160)}`);
@@ -108,4 +152,9 @@ async function fixScene(sc) {
 
 const queue = [...scenes], results = [];
 await Promise.all(Array.from({ length: Math.min(JOBS, queue.length) }, async () => { while (queue.length) results.push(await fixScene(queue.shift())); }));
-fs.writeFileSync(path.join(EP, 'fix', 'report.json'), JSON.stringify(results, null, 1));
+// the report keeps the scenes of earlier runs (a run over a few scenes replaces only theirs)
+const repFile = path.join(EP, 'fix', 'report.json');
+let prev = [];
+try { prev = JSON.parse(fs.readFileSync(repFile, 'utf8')); } catch { /* */ }
+const ran = new Set(results.map((r) => r.id));
+fs.writeFileSync(repFile, JSON.stringify([...prev.filter((r) => !ran.has(r.id)), ...results], null, 1));

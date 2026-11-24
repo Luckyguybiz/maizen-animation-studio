@@ -114,7 +114,7 @@ def dark_sister():
     # more alive faces (the owner, 24.11: «эмоционал более качественно, разнообразно»): the big red irises of 3:04-3:08,
     # an open smile with fangs in joy and laughter, a smirk when sly, an open O in a fright
     look.update({'irisBox': [1, 1.5], 'irisLow': True,
-                 'mouthOf': {**look.get('mouthOf', {}), 'joy': 'smileOpen', 'laugh': 'smileOpen', 'smug': 'smirk', 'surprise': 'oBig', 'fear': 'oBig'}})
+                 'mouthOf': {**look.get('mouthOf', {}), 'joy': 'smile', 'laugh': 'laugh', 'smug': 'smirk', 'surprise': 'oBig', 'fear': 'oBig'}})
     boxes = []
     for b in base['boxes']:
         b = dict(b)

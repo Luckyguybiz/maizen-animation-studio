@@ -12,7 +12,7 @@ beat wide VIL2 dur=2.4 | VIL2 walk 44,-3 @0.0 | VIL2: Hmm, hmm, hmm...
 beat medium SIS az=-30 | SIS: Let's test it... on HIM! | SIS pose point_forward @0.3 | SIS face smug @0.2
 beat side SIS | SIS pose cast_hearts @0.2 | fx heart_shot SIS @0.3 to=VIL2 count=5 gap=0.12 flight=0.8 | snd mob/evocation_illager/cast1 @0.3 -6
 beat close VIL2 | VIL2 face love @0.2 | VIL2 pose cheer_arms_up @0.3 | fx hearts VIL2 @0.2 dur=1.8 rate=2 | VIL2: Hmmm! Hmm-hmm! | snd note/harp @0.3 -8
-beat full VIL2 dur=2.2 | VIL2 pose cheer_arms_up @0.2 | VIL2 lift 0.6 @0.4 | fx hearts VIL2 @0 dur=2 rate=2
+beat full VIL2 dur=2.2 | VIL2 pose cheer_arms_up @0.2 | VIL2 lift 0.6 @0.4 | fx hearts VIL2 @0 dur=2 rate=2 | VIL2: Hmm-hmm!
 beat face SIS | SIS: It WORKS! Hehehe! | SIS face laugh @0.2 | SIS pose laugh_bend @0.4
 beat medium SIS az=25 | SIS: Tomorrow, JJ will fall in love with me... | SIS pose evil_rub_hands @0.1 | SIS face smug @0.1
 beat face SIS | SIS: ...and we'll get MARRIED! | SIS face joy @0.4 | fx flash SIS @0.8 color=200,140,255 | cam shake=0.4 shake_t=0.85 | snd note/bassattack @0.8 -4
@@ -114,7 +114,7 @@ beat side MIK | MIK face surprise @0.1 | MIK: JJ! Watch out! | MIK pose push_han
 beat wide JJ dur=2.2 | JJ walk -102,-12.5 run @0.0 dur=0.7 | JJ pose flinch @0.0 | JJ face surprise @0.0 | MIK walk -108.5,-15.5 run @0.0 dur=0.7 | fx heart_shot SIS @0.1 to=-106,2.5,-9.6 count=6 gap=0.1 flight=0.6 size=1.4 | snd random/pop @0.7 -8 | snd random/pop @0.85 -8 | snd random/pop @1.0 -8
 beat close SIS | SIS face anger @0.1 | SIS: You missed?! I mean... I missed?! | fx angry SIS @0.3 | SIS pose angry_fists @0.2
 beat medium MIK | MIK: Now, JJ! RUN! | MIK pose point_side_happy @0.2 | MIK face anger @0.1
-beat wide JJ dur=3.2 | JJ walk -92,-12.5 -84,-6 run @0.1 dur=3.6 | MIK walk -100,-15.5 -92,-14 -84,-9 run @0.2 dur=2.9 | fx crumbs JJ @0.15 tex=stone | fx dust JJ @1.2 tex=stone
+beat wide JJ dur=3.2 | JJ walk -92,-12.5 -84,-6 run @0.1 dur=3.6 | MIK walk -100,-15.5 -92,-14 -84,-9 run @0.2 dur=2.9 | fx crumbs JJ @0.15 tex=stone_bricks | fx dust JJ @1.2 tex=stone_bricks
 beat face SIS | SIS: Come back here, my love! | SIS face joy @0.3 | SIS pose wave_hi @0.4 | fx hearts SIS @0.3 dur=1.2 rate=2
 
 === s08 | Погоня через рынок | light=blocky-plain
@@ -123,15 +123,15 @@ put JJ -85,-6,-90 run_scared fear
 put MIK -84,-9,-90 run_scared fear
 put SIS -104,-14,-90 vamp_creep joy
 put VIL -81.5,-25,180 stand_neutral calm
-beat wide JJ dur=2.2 | JJ walk -72,-6 run @0.0 | MIK walk -72,-9 run @0.05 | fx dust JJ @0.3 tex=stone | snd step/stone1 @0.2 -10
+beat wide JJ dur=2.2 | JJ walk -72,-6 run @0.0 | MIK walk -72,-9 run @0.05 | fx dust JJ @0.3 tex=stone_bricks | snd step/stone1 @0.2 -10
 beat full SIS | SIS walk -92,-12 run @0.1 | SIS: You can't run forever, sweetie! | SIS face joy @0.2 | fx sparkles SIS @0.4 color=150,60,200
 beat medium VIL | VIL face surprise @0.1 | VIL pose jolt_startle @0.2 | VIL: Hmm?! | fx emote VIL @0.25 icon=question dur=1.0
-beat side JJ | JJ walk -64,-4 run @0.0 dur=0.6 | JJ pose fall_forward @0.6 | JJ face surprise @0.6 | fx land JJ @0.95 | snd damage/fallsmall @0.9 -6 | JJ@0.7: Whoa-oa-oa!
+beat side JJ | JJ walk -64,-4 run @0.0 dur=0.6 | JJ pose fall_forward @0.6 | JJ face surprise @0.15 | fx land JJ @0.95 | snd damage/fallsmall @0.9 -6 | JJ@0.15: Whoa-oa-oa!
 beat close MIK | MIK: JJ! Get up, get up! | MIK pose wave_hi @0.3 | MIK face fear @0.1
 beat medium JJ | set JJ pose=stand_worried | JJ face dizzy @0.0 | JJ pose dizzy_sway @0.2 | JJ lift 0.2 @0.6 | fx dizzy JJ @0.0 dur=1.4 | JJ: Ow... my face... | JJ face worry @1.0 | JJ pose sad_slump @1.1
 beat full SIS | SIS walk -76,-8 @0.1 | SIS pose vamp_creep @0.1 | SIS: Hehehe... got you now! | fx hearts SIS @0.3 dur=1.6 rate=2
 beat medium MIK az=30 | MIK: This way! Behind the stall! | MIK pose point_side_happy @0.2 | MIK face anger @0.1
-beat wide JJ dur=2.2 | JJ walk -70,-12 -74,-17 run @0.1 | MIK walk -71,-14 -77,-17 run @0.1 | fx dust MIK @1.4 tex=stone
+beat wide JJ dur=2.2 | JJ walk -70,-12 -74,-17 run @0.1 | MIK walk -71,-14 -77,-17 run @0.1 | fx dust MIK @1.4 tex=stone_bricks
 
 === s09 | Прятки за прилавком | light=blocky-plain
 cast JJ MIK SIS VIL
@@ -145,7 +145,7 @@ beat face MIK | MIK face worry @0.1 | MIK: Don't. Make. A. Sound. | fx sweat MIK
 beat medium VIL | VIL face surprise @0.1 | VIL pose head_tilt_curious @0.2 | VIL: Hmm? | gaze SIS
 beat close SIS | SIS: You, villager! Did you see my husband? | SIS pose point_forward @0.2 | SIS face anger @0.2
 beat close VIL | VIL pose shrug @0.2 | VIL: Hmm-hmm. | VIL face calm @0.1 | snd mob/villager/idle1 @0.2 -6
-beat face JJ | JJ face fear @0.1 | JJ pose hide_peek | fx sweat JJ @0.1 | cam punch=0.15 punch_t=0.3
+beat face JJ | JJ face fear @0.1 | JJ pose hide_peek | fx sweat JJ @0.1 | cam punch=0.15 punch_t=0.3 | JJ: Eep!
 beat medium SIS | SIS face anger @0.1 | SIS: Ugh! Fine! I'll find you later, JJ! | fx angry SIS @0.3 | SIS pose angry_fists @0.3
 beat full SIS | SIS grow 0.05 @0.5 | fx poof SIS @0.5 | snd random/pop @0.5 -3 | fx spell SIS @0.2 dur=0.6 color=150,60,200
 beat medium JJ cast=JJ,MIK | set JJ pose=stand_worried | set MIK pose=stand_neutral | JJ: Phew... she's gone. | JJ face calm @0.3 | MIK face joy @0.4

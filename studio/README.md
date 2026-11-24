@@ -46,6 +46,8 @@ studio/
   bin/open.mjs         запуск сервера и окна
   bin/ai.mjs           локальные модели: критик кадров, вопросы к LLM (описание: AI-MODELS.md; ведёт другая сессия)
   models.json          реестр локальных моделей (веса: D:\maizen-models)
+  critic-cast.json     внешность персонажей для критика кадров (ключ: роль из plan.json)
+  lib/critic.mjs       критик кадров: описание кадра вслепую, потом сверка с планом
   tools/download-models.ps1, tools/install-runtimes.sh, tools/pause-downloads.ps1   загрузка весов, окружения, пауза загрузок
   ui/                  страница без сборки: index.html, style.css, app.js, util.js, panels.js, stage.js
   data/events.jsonl    лента: по строке JSON на событие, только дописывать

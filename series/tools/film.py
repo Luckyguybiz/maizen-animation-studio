@@ -1,0 +1,294 @@
+"""Episode 1 as one plan of the engine: every scene of series/episode1/episode.json one after another, so the engine
+checks the standard of the film as a whole (the place shown first, the faces, the speech, the music and its air) and
+draws it in one run: one picture, one mix of the sound at -14 LUFS, the shots kept in its cache between runs.
+
+    python series/tools/film.py [--size 3840x2160]      ->  series/episode1/render/film.json
+    python series/tools/film.py --where 812             (which scene and shot of the scene a shot of the film is)
+
+The three hand-made scenes (series/scenes/scene1..3) are timed for lines of a guessed length: their takes are laid in
+at their own speed (the voice is never sped up, the owner's rule), and where a take is longer than the room its line
+had, the shot it is said in is held longer and all that follows waits. A snore longer than its room is cut with a fade.
+
+The music: a track of a mood (noteblock-music.py) a piece, a piece from 45 to 90 s (the engine's music norm; the first
+and the last may be shorter), changed only at the cut between two scenes; where it changes and at the end of the film
+the last shot of the scene before is held so that 1.6 s go without speech (the norm of air: the change is heard).
+"""
+import hashlib
+import json
+import os
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SERIES = os.path.dirname(HERE)
+EP = os.path.join(SERIES, 'episode1')
+WORK = os.path.join(EP, 'render')
+SND = os.path.join(SERIES, 'sounds').replace('\\', '/')
+VOICE_DIR = 'E:/ai-voice/work/ep1'
+FIT = f'{VOICE_DIR}/fit'
+MUSIC_GAIN = -21
+TRACK = 100.0
+PIECE_MIN, PIECE_MAX = 45.0, 88.0
+AIR = 1.6
+
+sys.path.insert(0, HERE)
+from assemble import MOOD  # noqa: E402
+
+FILM_ACCEPT = [
+    {'gap': 'face art mikey_charmed', 'why': 'замечание к лицу sick (зелень на 79% кожи вместо 80%): очарованный Майки в эпизоде больным не бывает, лицо не показывается'},
+    {'gap': 'face art mikey_suit', 'why': 'замечание к лицу sick (зелень на 79% кожи вместо 80%): Майки в костюме в эпизоде больным не бывает, лицо не показывается'},
+]
+OLD_VOICE = {'JJ': 'jj', 'JJP': 'jj', 'MIK': 'mikey', 'MIKS': 'mikey', 'MIKC': 'mikey', 'SIS': 'sister'}
+# the gaps a scene accepted for itself that are the film's own measures: a scene cannot accept them for the film
+WHOLE = ('faces', 'wpm', 'speech', 'action', 'words', 'music', 'air', 'silence', 'establishing')
+
+
+def load(p, d=None):
+    return json.load(open(p, encoding='utf-8')) if os.path.exists(p) else d
+
+
+def plan_of(item):
+    if item.startswith('old:'):
+        return os.path.join(SERIES, 'scenes', item[4:], 'plan.json')
+    return os.path.join(EP, 'scenes', item, 'plan.json')
+
+
+def seconds_of(f):
+    import soundfile as sf
+    i = sf.info(f)
+    return i.frames / i.samplerate
+
+
+def cut_take(src, room, key):
+    """a take longer than its room cut at the room with a short fade (a snore that would run on)"""
+    os.makedirs(FIT, exist_ok=True)
+    dst = f'{FIT}/{key}-cut.wav'
+    fade = min(0.35, room / 3)
+    subprocess.run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-i', src, '-t', f'{room:.3f}',
+                    '-af', f'afade=t=out:st={room - fade:.3f}:d={fade:.3f}', dst], check=True)
+    return dst
+
+
+def hold(plan, shot, at, d):
+    """hold shot `shot` of a plan d seconds longer at its end; every line, cue and caption after `at` waits"""
+    plan['shots'][shot]['dur'] = round(plan['shots'][shot]['dur'] + d, 3)
+    for l in plan.get('lines', []):
+        if l['t'] > at + 1e-6:
+            l['t'] = round(l['t'] + d, 3)
+    for c in plan.get('audio', {}).get('cues', []):
+        if c['t'] > at + 1e-6:
+            c['t'] = round(c['t'] + d, 3)
+    for c in plan.get('captions', []):
+        if c['t0'] > at + 1e-6:
+            c['t0'] = round(c['t0'] + d, 3)
+            c['t1'] = round(c['t1'] + d, 3)
+
+
+def starts_of(plan):
+    out, t = [], 0.0
+    for s in plan['shots']:
+        out.append(t)
+        t += s['dur']
+    return out, t
+
+
+def shot_at(plan, t):
+    st, _ = starts_of(plan)
+    i = 0
+    for k, s in enumerate(st):
+        if s <= t + 1e-6:
+            i = k
+    return i
+
+
+def voice_old(plan, scene):
+    """the takes of a hand-made scene at their own speed; a shot held longer where a take needs more room"""
+    takes = load(os.path.join(EP, 'voice', 'takes.json'), {})
+    held = 0.0
+    lines = sorted(plan.get('lines', []), key=lambda l: l['t'])
+    for i, l in enumerate(lines):
+        key = 'old-' + hashlib.sha1((OLD_VOICE[l['who']] + '|' + l['text']).encode()).hexdigest()[:16]
+        tk = takes.get(key)
+        if not tk or not os.path.exists(tk['file']):
+            continue
+        sec = seconds_of(tk['file'])
+        _, total = starts_of(plan)
+        nxt = lines[i + 1]['t'] if i + 1 < len(lines) else total
+        room = nxt - l['t'] - 0.1
+        f = tk['file']
+        if sec > room + 1e-3:
+            if l['text'].lower().startswith('zzz'):
+                f, sec = cut_take(f, max(room, 0.8), key), max(room, 0.8)
+            if sec > room + 1e-3:
+                d = round(sec - room, 3)
+                hold(plan, shot_at(plan, l['t']), l['t'], d)
+                held += d
+        l['voice'] = f
+        l['dur'] = round(sec, 3)
+    return held
+
+
+def speech_edges(plan):
+    """the first and the last moment of speech of a plan (lines with their takes)"""
+    ls = [l for l in plan.get('lines', []) if l.get('voice') and os.path.exists(l['voice'])]
+    if not ls:
+        return None, None
+    return min(l['t'] for l in ls), max(l['t'] + (l.get('dur') or seconds_of(l['voice'])) for l in ls)
+
+
+def pieces(items):
+    """the music of the film: pieces of a mood, changed only between scenes, each from PIECE_MIN to PIECE_MAX seconds
+    (the first and the last may be shorter), split so that as few seconds as can be play under another mood than their
+    scene's own (a partition by dynamic programming; a piece takes the mood most of its seconds have).
+    items: [(name, mood, seconds)] -> [(first, past the last, mood)]"""
+    n = len(items)
+    pre = [0.0]
+    for x in items:
+        pre.append(pre[-1] + x[2])
+    INF = float('inf')
+    best = [INF] * (n + 1)
+    back = [None] * (n + 1)
+    best[0] = 0.0
+    for j in range(1, n + 1):
+        for i in range(j):
+            if best[i] == INF:
+                continue
+            length = pre[j] - pre[i]
+            edge = i == 0 or j == n
+            if length > PIECE_MAX or (length < PIECE_MIN and not (edge and length >= 12)):
+                continue
+            by = {}
+            for x in items[i:j]:
+                by[x[1]] = by.get(x[1], 0.0) + x[2]
+            mood = max(by, key=by.get)
+            cost = best[i] + (length - by[mood]) + 0.5
+            if cost < best[j]:
+                best[j] = cost
+                back[j] = (i, mood)
+    if best[n] == INF:
+        raise SystemExit('музыка: сцены не делятся на куски от 45 до 90 с')
+    out, j = [], n
+    while j > 0:
+        i, mood = back[j]
+        out.append((i, j, mood))
+        j = i
+    return out[::-1]
+
+
+def build(size):
+    order = load(os.path.join(EP, 'episode.json'))['order']
+    w, h = map(int, size.split('x'))
+    plans = []
+    for item in order:
+        plan = load(plan_of(item))
+        name = item.replace('old:', '')
+        held = voice_old(plan, name) if item.startswith('old:') else 0.0
+        plans.append((item, name, plan, held))
+
+    # the music pieces by the scenes' moods (lengths before the air is added; the air only lengthens a piece a little)
+    lens = [(name, MOOD.get(item, 'playful'), starts_of(plan)[1]) for item, name, plan, _ in plans]
+    music = pieces(lens)
+    change_after = {j - 1 for (_, j, _) in music[:-1]}  # the scene before each change
+
+    # the air: at a change of the music and at the end of the film the last shot of the scene before is held so that
+    # AIR seconds go without speech round the cut (the speech the next scene starts with counts from its own start)
+    for k, (item, name, plan, held) in enumerate(plans):
+        if k not in change_after and k != len(plans) - 1:
+            continue
+        _, last = speech_edges(plan)
+        _, total = starts_of(plan)
+        tail = total - last if last is not None else total
+        head = 0.0
+        if k + 1 < len(plans):
+            first, _ = speech_edges(plans[k + 1][2])
+            head = first if first is not None else 0.0
+        need = AIR - (tail + head) if k != len(plans) - 1 else AIR + 0.4 - tail
+        if need > 0:
+            n = len(plan['shots']) - 1
+            plan['shots'][n]['dur'] = round(plan['shots'][n]['dur'] + need, 3)
+
+    film = {'id': 'ep1-film', 'title': 'Dark JJ Sister Wants to MARRY JJ?!', 'fps': 30, 'width': w, 'height': h,
+            'cast': {}, 'speakers': {}, 'life': True, 'steps': {'look': 'reference'},
+            'shots': [], 'lines': [], 'captions': [], 'accept': [], '_steps': [], '_scenes': [],
+            'audio': {'sources': {'game': SND, 'voice': VOICE_DIR}, 'cues': [], 'music': []}}
+    t, shot0 = 0.0, 0
+    for k, (item, name, plan, held) in enumerate(plans):
+        _, total = starts_of(plan)
+        film['cast'].update(plan.get('cast', {}))
+        film['speakers'].update(plan.get('speakers', {}))
+        for s in plan['shots']:
+            film['shots'].append(s)
+        for l in plan.get('lines', []):
+            film['lines'].append({**l, 't': round(l['t'] + t, 3)})
+        for c in plan.get('captions', []):
+            film['captions'].append({**c, 't0': round(c['t0'] + t, 3), 't1': round(c['t1'] + t, 3)})
+        au = plan.get('audio', {})
+        for c in au.get('cues', []):
+            film['audio']['cues'].append({**c, 't': round(c['t'] + t, 3)})
+        if au.get('steps') and 'steps' not in film['audio']:
+            film['audio']['steps'] = au['steps']
+        for a in plan.get('accept', []):
+            gap = a['gap']
+            if '@' in gap:
+                g, at = gap.rsplit('@', 1)
+                if at.isdigit():
+                    film['accept'].append({'gap': f'{g}@{int(at) + shot0}', 'why': a['why'], 'scene': name})
+                    continue
+            if gap.split(' ')[0] in WHOLE:
+                continue
+            if gap.split(' ')[0] == 'still':
+                # the share of stillness is the actor's over the film: its reason goes with it (a sleeper)
+                film['accept'].append({'gap': gap, 'why': a['why'], 'scene': name})
+                continue
+            # an actor's own gap for the whole scene: held to the scene's shots
+            for si in range(len(plan['shots'])):
+                film['accept'].append({'gap': f'{gap}@{shot0 + si + 1}', 'why': a['why'], 'scene': name})
+        film['_steps'].append({'id': name, 't': round(t, 3)})
+        film['_scenes'].append({'id': name, 'item': item, 't0': round(t, 3), 't1': round(t + total, 3),
+                                'shot0': shot0 + 1, 'shot1': shot0 + len(plan['shots']), 'held': round(held, 2),
+                                'beatOf': plan.get('_beatOf'), 'title': plan.get('title')})
+        t += total
+        shot0 += len(plan['shots'])
+    # the music pieces at their times; a mood's track goes on from where it stopped when there is room for the piece
+    pos = {}
+    for (i, j, mood) in music:
+        t0 = film['_scenes'][i]['t0']
+        t1 = film['_scenes'][j - 1]['t1']
+        start = pos.get(mood, 0.0)
+        if start + (t1 - t0) > TRACK - 1:
+            start = 0.0
+        pos[mood] = start + (t1 - t0)
+        film['audio']['music'].append({'t': t0, 'file': f'{SND}/music/{mood}.ogg', 'gain': MUSIC_GAIN, 'from': round(start, 2)})
+    film['_music'] = [{'t0': film['_scenes'][i]['t0'], 't1': film['_scenes'][j - 1]['t1'], 'mood': m,
+                       'scenes': [s['id'] for s in film['_scenes'][i:j]]} for (i, j, m) in music]
+    # what the film accepts as a whole, with its reason
+    film['accept'] += FILM_ACCEPT
+    os.makedirs(WORK, exist_ok=True)
+    out = os.path.join(WORK, 'film.json')
+    json.dump(film, open(out, 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
+    # the effects of the map the hand-made scenes lack (the engine's own rule)
+    r = subprocess.run(['node', os.path.join(HERE, 'film-fx.mjs'), out], capture_output=True, text=True, encoding='utf-8', errors='replace')
+    print((r.stdout + r.stderr).strip().splitlines()[-1] if (r.stdout + r.stderr).strip() else 'film-fx: нет вывода')
+    print(f'фильм: {len(film["shots"])} планов, {t / 60:.2f} мин, реплик {len(film["lines"])}, музыка {len(music)} кусков')
+    for p in film['_music']:
+        print(f'  {p["t0"]:7.1f}-{p["t1"]:7.1f} ({p["t1"] - p["t0"]:5.1f} с) {p["mood"]}: {" ".join(p["scenes"])}')
+    print('старые сцены задержаны:', {s['id']: s['held'] for s in film['_scenes'] if s['held']})
+    return film
+
+
+def where(n):
+    film = load(os.path.join(WORK, 'film.json'))
+    for s in film['_scenes']:
+        if s['shot0'] <= n <= s['shot1']:
+            local = n - s['shot0'] + 1
+            beat = s['beatOf'][local - 1] if s.get('beatOf') else None
+            return s['id'], local, beat
+    return None
+
+
+if __name__ == '__main__':
+    a = sys.argv[1:]
+    if '--where' in a:
+        print(where(int(a[a.index('--where') + 1])))
+    else:
+        build(a[a.index('--size') + 1] if '--size' in a else '3840x2160')

@@ -137,6 +137,8 @@ t = shot(1.8, {'BOSS': actor(C3[0] - 1.2, C3[1], 180, 'hole_peek', 'dizzy', act=
          fx=[fx('dizzy', 'BOSS', 0.1, dur=1.6), fx('dizzy', 'P1', 0.2, dur=1.5)])
 cue(t + 0.3, 'mob/pillager/hurt1', -6)
 for k in (14,):
+    for w in ('BOSS', 'P1', 'P2'):
+        accept(f'slide {w}@{k}', 'разбойники закопаны в песок по шею, качают головами')
     accept(f'wall BOSS@{k}', 'разбойники закопаны в песок по шею')
     accept(f'wall P1@{k}', 'разбойники закопаны в песок по шею')
     accept(f'wall P2@{k}', 'разбойники закопаны в песок по шею')
@@ -154,6 +156,8 @@ t = shot(1.6, {'JJ': actor(SIS_S[0] - 2.4, SIS_S[1], 90, 'laugh_bend', 'laugh', 
                'SIS': actor(*SIS_S, -90, 'stand_smile', 'joy', act=[{'t': 0.6, 'pose': 'hug_side_r'}] + shake(0.7, 0.9, 1.0))},
          cam('JJ', [SIS_S[0] - 1.2, 4.4, SIS_S[1] + 7], [SIS_S[0] - 1.2, 4.0, SIS_S[1]], 42))
 say(t + 0.1, 'JJ', 'Hahaha! Serves them right!', 1.4)
+
+accept('slide JJ@10', 'JJ обнимает сестру сбоку, переступает')
 
 # 131-132. the host comes with his notepad and feels the castle's wall: perfect
 t = shot(2.2, {'HOST': actor(HOST_F[0] + 6, HOST_F[1], -90, 'stand_neutral', 'surprise', act=[{'t': 0.0, 'walk': [[GREAT[0] + 13, GREAT[1] + 4]], 'dur': 1.4}, {'t': 1.5, 'pose': 'reach_table', 'face': 'joy'}])},
@@ -239,6 +243,8 @@ t = shot(1.8, {'JJ': actor(RUN[0][0], RUN[0][1] + 18, 0, 'run_happy', 'surprise'
          cam('JJ', [EDGE[0] - 2, 4.2, EDGE[1] - 8], [EDGE[0] - 2, 3.0, EDGE[1] + 8], 50))
 for k in range(0, 16, 3):
     cue(t + k / 10, f'block/sand/sand{1 + k % 12}', -12)
+
+accept('wall JJ@6', 'JJ пробегает мимо столбика ограды поля')
 
 # 150. the sister understands and points
 t = shot(1.4, {'SIS': actor(*RUN[1], -20, 'angry_shout_point', 'anger', act=shake(0.3, 1.0, 1.5))},
@@ -382,6 +388,10 @@ cue(t, 'ui/toast/challenge_complete', -6)
 for k in (3, 6):
     accept(f'ground MIK@{k}', 'Майки прыгает от радости на сцене')
 accept('wall dolphin@17', 'дельфин ныряет в воду')
+
+accept('slide MIK@3', 'Майки прыгает на сцене с лопаткой')
+accept('slide JJ@6', 'прыжки от радости на сцене')
+accept('slide SIS@6', 'прыжки от радости на сцене')
 
 # 169. the sunset over the sea, a slow drift
 t = shot(3.0, {'JJ': actor(SAND[0] - 2, SAND[1], 0, 'sit_ground', 'joy', act=busy('sit_ground', 'sit_relaxed', 0.0, 3.0, 1.0)),

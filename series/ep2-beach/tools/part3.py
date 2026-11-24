@@ -183,8 +183,8 @@ cue(t + 0.35, 'damage/fallsmall', -4)
 
 # 47. Mikey lifts his head, his face all sand
 t = shot(1.4, {
-    'MIK': actor(*P(-26, -10), -90, 'fall_forward', 'sad', act=shake(0.1, 1.2, 1.0)),
-}, cam('MIK', E(-21.0, 2.0, -9.0), E(-26, 1.2, -10), 40),
+    'MIK': actor(*P(-26, -10), -90, 'sit_ground', 'sad', act=shake(0.1, 1.2, 1.0)),
+}, cam('MIK', E(-31.0, 2.8, -9.0), E(-26, 2.0, -10), 40),
     fx=[fx('sweat', 'MIK', 0.2)])
 say(t + 0.3, 'MIK', 'Pfft... sand...', 1.0)
 

@@ -12,7 +12,7 @@
 //   --max N (токенов ответа), --temp X, --json (ответ строго JSON), --frames N (сколько кадров брать из ролика),
 //   --prompt TEXT (на что смотреть критику), --scene ID и --session ИМЯ (для ленты и очереди студии),
 //   --keep (не выгружать модель после ответа), --max-wait МИН (сколько ждать видеокарту, по умолчанию 45),
-//   --no-queue (мимо очереди видеокарты: только если карта точно свободна), --quiet.
+//   --no-queue (мимо очереди видеокарты: только если карта точно свободна), --verbose (look: что модель увидела в каждом кадре), --quiet.
 // Видеокарта одна на все сессии (8 ГБ): ask, look и up сами встают в очередь studio/bin/gpu.mjs и ждут свободной видеопамяти.
 // Сервер модели слушает только 127.0.0.1:4750, API как у OpenAI (/v1/chat/completions). Ответ идёт в stdout, служебное в stderr.
 import fs from 'node:fs';
@@ -36,7 +36,7 @@ const GPU_QUEUE = path.join(path.dirname(SELF), 'gpu.mjs');
 const SERVE = REG.models.filter((m) => m.serve);
 const byId = (id) => REG.models.find((m) => m.id === id);
 
-const FLAGS = ['json', 'help', 'quiet', 'keep', 'no-queue', 'no-plan'];
+const FLAGS = ['json', 'help', 'quiet', 'keep', 'no-queue', 'no-plan', 'verbose', 'selftest'];
 const a = parseArgv(process.argv.slice(3), FLAGS);
 const cmd = process.argv[2];
 const say = (...x) => { if (!a.quiet) console.error(...x); };
@@ -96,13 +96,13 @@ async function down() {
   return true;
 }
 /** поднимает модель; ответ: { st, fresh } (fresh: запущена этим вызовом) */
-async function up(id) {
+async function up(id, { persistent = false } = {}) {
   const m = byId(id);
   if (!m || !m.serve) throw new Error(`нет модели для сервера: ${id}. Есть: ${SERVE.map((x) => x.id).join(', ')}`);
   if (!ready(m)) throw new Error(`модель ${id} ещё не скачана (см. D:\\maizen-models\\logs\\download.log); готовы: ${SERVE.filter(ready).map((x) => x.id).join(', ') || 'пока ничего'}`);
   if (!fs.existsSync(LLAMA)) throw new Error(`нет ${LLAMA}`);
   const cur = state();
-  if (cur && cur.id === id && (await health()) === 'ok') return { st: cur, fresh: false };
+  if (cur && cur.id === id && cur.persistent && (await health()) === 'ok') return { st: cur, fresh: false };
   if (cur) { say(`выгружаю ${cur.id}`); await down(); }
   const f = serveFiles(m);
   const s = m.serve;
@@ -117,7 +117,7 @@ async function up(id) {
   const out = fs.openSync(logFile, 'a');
   const child = spawn(LLAMA, args, { detached: true, stdio: ['ignore', out, out], windowsHide: true, cwd: path.dirname(LLAMA) });
   child.unref();
-  const st = { id, pid: child.pid, port: AI_PORT, url: AI_URL, started: new Date().toISOString(), lastUsed: new Date().toISOString(), log: logFile, args };
+  const st = { id, pid: child.pid, port: AI_PORT, url: AI_URL, started: new Date().toISOString(), lastUsed: new Date().toISOString(), log: logFile, args, persistent, owner: process.env.MAIZEN_SESSION || str(a.session) || null };
   writeJsonAtomic(STATE, st);
   say(`запускаю ${id} (pid ${child.pid}), журнал: ${logFile}`);
   await event('start', `модель ${id}: загрузка в память`, { run: `ai-${id}` });
@@ -188,7 +188,8 @@ function promptText() {
 function throughQueue(id, label) {
   if (a['no-queue'] || process.env.MAIZEN_GPU_TICKET || !fs.existsSync(GPU_QUEUE)) return false;
   const cur = state();
-  if (cur && cur.id === id) return false;   // модель уже держит карту (после up): запрос короткий, очередь не нужна
+  if (cur && cur.id === id && cur.persistent) return false;   // модель оставлена в памяти (up или --keep): запрос короткий, очередь не нужна
+  // модель есть, но её держит чужой разовый запуск: он выгрузит её по окончании, поэтому ждём своей очереди
   const m = byId(id);
   const q = [GPU_QUEUE, 'run', '--label', label, '--stage', 'ai', '--need-vram', String(m?.serve?.needVram ?? 4), '--max-wait', String(Number(a['max-wait']) || 45), '--no-progress'];
   if (str(a.session)) q.push('--session', a.session);
@@ -201,9 +202,25 @@ function throughQueue(id, label) {
   });
   return true;
 }
+/**
+ * Пока модель в памяти, наш билет очереди занимает все места: модель держит 5-6 ГБ из 8, и задача, которая стартует
+ * рядом (рендер, озвучка), выдавливает её в общую память, ответ замедляется в 10 раз (видели 2026-11-24).
+ * Уже идущим задачам это не мешает, новые подождут минуты, пока модель не выгрузится.
+ */
+async function holdWholeCard() {
+  const ticket = process.env.MAIZEN_GPU_TICKET;
+  if (!ticket) return;
+  try {
+    const q = await import('../lib/gpuq.mjs');
+    const t = q.readTickets().find((x) => x.id === ticket);
+    const slots = q.readConfig().slots;
+    if (t && (Number(t.weight) || 1) < slots) { q.writeTicket({ ...t, weight: slots, note: 'LLM в памяти: занимает всю видеокарту' }); say(`очередь: пока модель в памяти, новые тяжёлые задачи ждут (мест ${slots})`); }
+  } catch { /* очередь устроена иначе: работаем как есть */ }
+}
 /** загрузка, работа, выгрузка (если модель подняли здесь и нет --keep) */
 async function withModel(id, fn) {
-  const { fresh } = await up(id);
+  await holdWholeCard();
+  const { fresh } = await up(id, { persistent: !!a.keep });
   try { return await fn(); }
   finally { if (fresh && !a.keep) { await down(); say('модель выгружена'); } }
 }
@@ -241,7 +258,7 @@ try {
     const id = a._[0] || pickText();
     const minutes = Math.max(1, Number(a.minutes) || 10);
     if (!throughQueue(id, `LLM ${id}: держать в памяти`)) {
-      await up(id);
+      await up(id, { persistent: true });
       // сторож: выгрузит модель после простоя, чтобы забытая модель не держала видеокарту
       spawn(process.execPath, [SELF, '_watch', '--minutes', String(minutes)], { detached: true, stdio: 'ignore', windowsHide: true }).unref();
       console.log(`${id} ${AI_URL}/v1  (выгрузится сама после ${minutes} мин простоя; сразу: node studio/bin/ai.mjs down)`);
@@ -280,27 +297,40 @@ try {
       const videos = a._.filter((f) => EXT.video.has(path.extname(f).toLowerCase()));
       const stills = a._.filter((f) => !videos.includes(f)).slice(0, 16);
       await withModel(id, async () => {
-        // одна проверка: кадры пачками по C.BATCH, ответы собираются в общий отчёт
-        const review = async (title, frames, image) => {
+        // Пачка кадров: модель описывает картинки, не зная плана; сверку с планом делают правила в коде
+        // (studio/lib/critic.mjs). Так модель не пересказывает план вместо картинки и не цепляется к синонимам.
+        const judge = async (part, plan, verdicts, raw) => {
+          const d1 = await chat(id, { prompt: C.describePrompt(part), images: part.map((f) => f.file), system: C.describeSystem(plan, extra), max: a.max || 260 * part.length + 200, temp: a.temp ?? 0.1, json: true });
+          const descs = C.parseDescriptions(d1, part);
+          if (!descs) { raw.push(d1); return; }
+          verdicts.push(...C.judge(part, descs, plan));
+        };
+        const review = async (title, frames, plan, image) => {
           const verdicts = [], raw = [];
-          for (let i = 0; i < frames.length; i += C.BATCH) {
-            const part = frames.slice(i, i + C.BATCH);
-            const text = await chat(id, { prompt: C.batchPrompt(part, { extra }), images: part.map((f) => f.file), system: C.CRITIC_SYSTEM, max: a.max || 220 * part.length + 200, temp: a.temp ?? 0.1, json: true });
-            const v = C.parseVerdicts(text, part);
-            if (v) verdicts.push(...v); else raw.push(text);
-          }
-          const rep = C.formatReport(title, verdicts, raw);
+          for (let i = 0; i < frames.length; i += C.BATCH) await judge(frames.slice(i, i + C.BATCH), plan, verdicts, raw);
+          const rep = C.formatReport(title, verdicts, raw, { verbose: !!a.verbose });
           await event('done', `критик кадров, ${title}: ${rep.summary}`, image ? { image } : {});
           console.log(rep.text + '\n');
         };
         for (const v of videos) {
           const plan = a['no-plan'] ? null : C.loadPlan(v, str(a.plan));
           if (plan && !plan.fits) say(`внимание: план ${plan.file} длится ${plan.total.toFixed(1)} с, ролик ${plan.videoDur.toFixed(1)} с; времена планов могут не совпасть`);
-          const fr = C.pickFrames(v, plan, limit);
-          try { await review(`${path.basename(v)}${plan ? ` (по плану ${path.basename(path.dirname(plan.file))}/${path.basename(plan.file)}, планов ${plan.shots.length}, кадров ${fr.frames.length})` : ` (плана нет, кадры через равные промежутки: ${fr.frames.length})`}`, fr.frames); }
+          const fr = C.pickFrames(v, plan, a.selftest ? 8 : limit);
+          if (a.selftest) {
+            // самопроверка: половине кадров подставлен чужой план, критик должен это заметить
+            if (!plan) throw new Error('самопроверке нужен ролик с plan.json');
+            try {
+              const test = C.makeSelfTest(plan, fr.frames);
+              const vv = [], raw = [];
+              await judge(test, plan, vv, raw);
+              console.log(vv.length ? `== самопроверка критика на ${path.basename(v)}\n${C.selfTestReport(vv)}\n` : `ответ не JSON:\n${raw.join('\n')}`);
+            } finally { fs.rmSync(fr.dir, { recursive: true, force: true }); }
+            continue;
+          }
+          try { await review(`${path.basename(v)}${plan ? ` (по плану ${path.basename(path.dirname(plan.file))}/${path.basename(plan.file)}, планов ${plan.shots.length}, кадров ${fr.frames.length})` : ` (плана нет, кадры через равные промежутки: ${fr.frames.length})`}`, fr.frames, plan); }
           finally { fs.rmSync(fr.dir, { recursive: true, force: true }); }
         }
-        if (stills.length) await review(stills.map((f) => path.basename(f)).join(', ').slice(0, 120), stills.map((f) => ({ file: f, label: path.basename(f) })), stills[0]);
+        if (stills.length) await review(stills.map((f) => path.basename(f)).join(', ').slice(0, 120), stills.map((f) => ({ file: f, label: path.basename(f) })), null, stills[0]);
       });
     }
   } else {

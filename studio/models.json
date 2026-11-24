@@ -271,7 +271,7 @@
         "*"
       ],
       "sizeGB": 2.7,
-      "runtime": "f5-tts (Python)",
+      "runtime": "f5-tts in runtimes/voice-env",
       "license": "apache-2.0"
     },
     {
@@ -283,11 +283,10 @@
         "*"
       ],
       "sizeGB": 9.5,
-      "runtime": "qwen-tts (Python), GPU",
+      "runtime": "qwen-tts in E:\u0007i-voice\\.venv (existing voice pipeline, series/tools/make-voices.py). Base and tokenizer are also on D:; CustomVoice was dropped from the download list",
       "license": "apache-2.0",
       "paths": [
         "voice\\qwen3-tts-1.7b-base",
-        "voice\\qwen3-tts-1.7b-customvoice",
         "voice\\qwen3-tts-tokenizer"
       ]
     },
@@ -300,7 +299,7 @@
         "*"
       ],
       "sizeGB": 5.0,
-      "runtime": "voxcpm (Python)",
+      "runtime": "voxcpm 2.0.3 in runtimes/voxcpm-env; model card: ~8 GB VRAM, not yet tried on this card",
       "license": "apache-2.0"
     },
     {
@@ -319,13 +318,14 @@
       "id": "ace-step-1.5",
       "role": "music generation (with lyrics), background tracks",
       "repo": "ACE-Step/Ace-Step1.5",
-      "path": "music\\ace-step-1.5",
+      "path": "music\u0007ce-step-1.5",
       "files": [
         "*"
       ],
       "sizeGB": 10.1,
-      "runtime": "ACE-Step code or ComfyUI",
-      "license": "mit"
+      "runtime": "code and env: runtimes/ACE-Step-1.5 (uv run acestep). Weights are NOT duplicated on D:: the voice session keeps ACE-Step/Ace-Step1.5 in E:\u0007i-voice\\cache\\hf",
+      "license": "mit",
+      "external": "E:\u0007i-voice\\cache\\hf\\hub\\models--ACE-Step--Ace-Step1.5"
     },
     {
       "id": "moss-sfx-v2",
@@ -364,43 +364,54 @@
     {
       "id": "llama.cpp",
       "for": "LLM и критик кадров (ai.mjs)",
-      "file": "runtimes\\llama.cpp\\llama-server.exe"
+      "file": "runtimes/llama.cpp/llama-server.exe"
     },
     {
       "id": "comfyui",
       "for": "Wan 2.2 видео, апскейл",
-      "python": "runtimes\\ComfyUI\\.venv\\Scripts\\python.exe",
+      "python": "runtimes/ComfyUI/.venv/Scripts/python.exe",
       "imports": "torch,torchvision,gguf,spandrel"
     },
     {
       "id": "kimodo",
       "for": "движения из текста (NVIDIA)",
-      "python": "runtimes\\kimodo\\.venv\\Scripts\\python.exe",
+      "python": "runtimes/kimodo/.venv/Scripts/python.exe",
       "imports": "torch,kimodo"
     },
     {
       "id": "hy-motion",
       "for": "движения из текста (Tencent): нужна карта от 24 ГБ, на этом ПК в запасе",
-      "python": "runtimes\\HY-Motion-1.0\\.venv\\Scripts\\python.exe",
+      "python": "runtimes/HY-Motion-1.0/.venv/Scripts/python.exe",
       "imports": "torch,transformers,diffusers,torchdiffeq,omegaconf"
     },
     {
       "id": "ace-step",
       "for": "музыка",
-      "python": "runtimes\\ACE-Step-1.5\\.venv\\Scripts\\python.exe",
+      "python": "runtimes/ACE-Step-1.5/.venv/Scripts/python.exe",
       "imports": "torch,acestep"
     },
     {
       "id": "tools",
       "for": "Whisper, скины Gepo, апскейл",
-      "python": "runtimes\tools-env\\.venv\\Scripts\\python.exe",
-      "imports": "torch,faster_whisper,diffusers,transformers,spandrel"
+      "python": "runtimes/tools-env/.venv/Scripts/python.exe",
+      "imports": "torch,faster_whisper,diffusers,transformers,spandrel,yaml"
     },
     {
       "id": "voice",
-      "for": "VoxCPM2, ESpeech (F5-TTS)",
-      "python": "runtimes\u000boice-env\\.venv\\Scripts\\python.exe",
-      "imports": "torch,voxcpm,f5_tts"
+      "for": "ESpeech: русская озвучка (F5-TTS)",
+      "python": "runtimes/voice-env/.venv/Scripts/python.exe",
+      "imports": "torch,f5_tts"
+    },
+    {
+      "id": "voxcpm",
+      "for": "VoxCPM2: выразительная озвучка",
+      "python": "runtimes/voxcpm-env/.venv/Scripts/python.exe",
+      "imports": "torch,voxcpm"
+    },
+    {
+      "id": "hf",
+      "for": "загрузчик весов (download-models.ps1)",
+      "file": "runtimes/hf-env/.venv/Scripts/hf.exe"
     }
   ]
 }

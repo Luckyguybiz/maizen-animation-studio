@@ -113,7 +113,9 @@ function voiceStatus(epDir, plans) {
   const wanted = Array.isArray(raw) ? raw : Array.isArray(raw?.lines) ? raw.lines : [];
   const audio = walkFiles(path.join(epDir, 'voice')).filter((f) => EXT.audio.has(path.extname(f).toLowerCase()));
   let takeNames = [];
-  try { takeNames = fs.readdirSync(TAKES).filter((f) => EXT.audio.has(path.extname(f).toLowerCase())); } catch { /* */ }
+  // the takes of every episode: E:\ai-voice\work\takes and E:\ai-voice\work\ep<N>\takes (voice-ep1.py)
+  const epTakes = path.join(path.dirname(TAKES), epDir.match(/episode(\d+)$/) ? `ep${epDir.match(/episode(\d+)$/)[1]}` : '-', 'takes');
+  for (const d of [TAKES, epTakes]) { try { takeNames.push(...fs.readdirSync(d).filter((f) => EXT.audio.has(path.extname(f).toLowerCase()))); } catch { /* */ } }
   const bases = new Set([...audio.map((f) => path.basename(f).replace(/\.[^.]+$/, '').toLowerCase()), ...takeNames.map((f) => f.replace(/\.[^.]+$/, '').toLowerCase())]);
   const hasTake = (w) => [w.key, w.id, w.take && path.basename(String(w.take)).replace(/\.[^.]+$/, '')].filter(Boolean).some((k) => bases.has(String(k).toLowerCase()));
   // реплики планов, у которых голос уже стоит (поле voice с существующим файлом)
@@ -135,6 +137,9 @@ async function sceneRow(epName, epDir, id, report) {
   for (const s of raw?.shots || []) duration += Number(s.dur) || 0;
   const vids = [];
   for (const d of list(dir)) if (d.isFile() && EXT.video.has(path.extname(d.name).toLowerCase())) vids.push(path.join(dir, d.name));
+  // the renders of assemble.py: render/<id>.mp4 (a scene of the film with its voices and music)
+  const rendered = path.join(epDir, 'render', `${id}.mp4`);
+  if (statSafe(rendered)) vids.push(rendered);
   const videos = [];
   for (const f of vids) {
     const fi = fileInfo(f);
@@ -216,9 +221,10 @@ export async function productionState(epName = 'episode1', { events = [], runnin
     }),
     step('voices', 'Голоса', {
       stages: ['voice', 'voices', 'tts', 'audio', 'lipsync'],
-      status: voice.wanted && voice.have >= voice.wanted ? 'done' : voice.have || voice.audioFiles ? 'active' : voice.wanted ? 'todo' : 'todo',
-      progress: voice.wanted ? frac(voice.have, voice.wanted) : null,
-      summary: voice.wanted ? `дублей ${voice.have} из ${voice.wanted}${voice.voices.length ? ', голоса: ' + voice.voices.join(', ') : ''}` : voice.audioFiles ? `файлов звука: ${voice.audioFiles}` : 'список реплик для озвучки (voice/wanted.json) ещё нет',
+      // wanted.json holds only the lines still without a take (stagekit.mjs), so the lines of the plans with a voice count
+      status: voice.planLines && voice.planVoiced >= voice.planLines && voice.have >= voice.wanted ? 'done' : voice.planVoiced || voice.have || voice.audioFiles ? 'active' : 'todo',
+      progress: voice.planLines ? frac(voice.planVoiced, voice.planLines) : voice.wanted ? frac(voice.have, voice.wanted) : null,
+      summary: voice.planLines ? `с голосом ${voice.planVoiced} из ${voice.planLines} реплик планов${voice.wanted > voice.have ? `, ждут озвучки ${voice.wanted - voice.have}` : ''}` : voice.wanted ? `дублей ${voice.have} из ${voice.wanted}${voice.voices.length ? ', голоса: ' + voice.voices.join(', ') : ''}` : voice.audioFiles ? `файлов звука: ${voice.audioFiles}` : 'список реплик для озвучки (voice/wanted.json) ещё нет',
       details: voice.planLines ? [`в планах реплик ${voice.planLines}, с голосом ${voice.planVoiced}`] : [],
     }),
     step('plans', 'Планы и проверки', {
@@ -237,9 +243,10 @@ export async function productionState(epName = 'episode1', { events = [], runnin
     }),
     step('final', 'Чистовой 4K', {
       stages: ['final', 'render4k', 'uhd'],
-      status: withPlan.length && freshFinals.length >= withPlan.length ? 'done' : finals.length ? 'active' : 'todo',
-      progress: withPlan.length ? frac(freshFinals.length, withPlan.length) : null,
-      summary: finals.length ? `${freshFinals.length} из ${withPlan.length} сцен в 3840x2160` : 'чистовых 4K ещё нет',
+      // the scenes drawn in 1080p and the film brought to 4K by the master (assemble.py master) count as 4K too
+      status: (withPlan.length && freshFinals.length >= withPlan.length) || (master && (master.height || 0) >= 2160) ? 'done' : finals.length ? 'active' : 'todo',
+      progress: master && (master.height || 0) >= 2160 ? 1 : withPlan.length ? frac(freshFinals.length, withPlan.length) : null,
+      summary: finals.length ? `${freshFinals.length} из ${withPlan.length} сцен в 3840x2160` : master && (master.height || 0) >= 2160 ? `4K собран мастером: ${master.name}` : 'чистовых 4K ещё нет (4K даёт мастер из сцен 1080p)',
     }),
     step('master', 'Мастер', {
       stages: ['join', 'episode', 'master', 'mix'],

@@ -224,7 +224,18 @@ export function buildScene(sc, takes) {
   for (const [i, b0] of sc.beats.entries()) {
     const { where, doors, wake, _try, ...beat } = { ...b0, ...(fixes[i] ?? {}) };
     // a hero that would stand idle in the shot (the check `idle`) bobs once, then shifts its weight (fix.mjs)
-    if (wake) { beat.acts = { ...(beat.acts ?? {}) }; for (const [who, t] of Object.entries(wake)) beat.acts[who] = [...(beat.acts[who] ?? []), { t, lift: 0.18, dur: 0.35 }, { t: t + 0.9, lift: 0.12, dur: 0.3 }]; }
+    // (the checks idle and frozen): a bob of the body, then a small turn there and back, by turns, at every moment named
+    if (wake) {
+      beat.acts = { ...(beat.acts ?? {}) };
+      for (const [who, ts] of Object.entries(wake)) {
+        const moves = [];
+        for (const [k, t] of [ts].flat().entries()) {
+          if (k % 2 === 0) moves.push({ t, lift: 0.16, dur: 0.35 }, { t: t + 0.85, lift: 0.1, dur: 0.3 });
+          else { const side = k % 4 === 1 ? 1 : -1; moves.push({ t, turn: 14 * side, dur: 0.4 }, { t: t + 0.75, turn: -14 * side, dur: 0.45 }); }
+        }
+        beat.acts[who] = [...(beat.acts[who] ?? []), ...moves];
+      }
+    }
     if (doors) doorState = doors;
     // who listens looks at who speaks (the standard's rule gaze), unless the beat walks or names its own look
     const walks = Object.values(beat.acts ?? {}).some((xs) => xs.some((x) => x.walk || x.move));
@@ -234,7 +245,7 @@ export function buildScene(sc, takes) {
     for (let k = before; k < st.shots.length; k++) { beatOf[k] = i; doorsOf[k] = doorState; }
     if (doorState && typeof doorState === 'object') doorState = 'open';
   }
-  const plan = st.plan({ cues: [], sources: { game: SND } }, []);
+  const plan = st.plan({ cues: [], sources: { game: SND, voice: 'E:/ai-voice/work/ep1' } }, []);
   // the doors of JJ's house and the props of the place stand in every shot; no words on the screen (the owner)
   for (const [k, s] of plan.shots.entries()) {
     const kept = s.props ?? [];

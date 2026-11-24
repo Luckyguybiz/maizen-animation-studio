@@ -1,35 +1,55 @@
-// Критик кадров для ai.mjs look: какие кадры брать из ролика, что по плану должно быть в каждом, как просить модель
-// и как печатать ответ. План сцены (series/scenes/<scene>/plan.json) даёт задуманное: кто в кадре, поза, лицо, эффекты,
-// камера, реплика. Модель сравнивает задуманное с тем, что видно, и не ругает то, что сделано нарочно.
+// Критик кадров для ai.mjs look.
+//   1) Модель описывает кадры вслепую: видит только картинки и список внешности персонажей, плана не знает.
+//      Пишет, кто в кадре, поза, лицо, значки, видимые дефекты.
+//   2) Сверка с plan.json идёт правилами в коде, без модели: главный персонаж кадра на месте, лицо не противоположное,
+//      лежит или стоит, записан ли дефект.
+// Почему так (проверено самопроверкой 2026-11-24 на сцене 1):
+//   - кадры вместе с планом в одном запросе: модель пересказывала план вместо картинки, пропустила 4 подмены из 4;
+//   - сверку текста делала та же модель: поймала 4 из 4, но дала 4 ложных замечания из 4 (цеплялась к синонимам и значкам).
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 
 export const BATCH = 8;   // кадров в одном запросе к модели
+const CAST_FILE = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'critic-cast.json');
 
-export const CRITIC_SYSTEM = `Ты проверяешь кадры 3D-мультфильма в стиле Minecraft: кубические персонажи, плоские нарисованные лица. К каждому кадру может быть дано, что задумано по плану сцены (кто в кадре, поза, лицо, эффекты, камера, реплика). Для каждого кадра сначала коротко опиши, что реально видно, потом реши, есть ли ошибка.
+/** внешность персонажей (ключ: роль из плана) и группы «один герой в разных костюмах» */
+export function loadCast() {
+  try {
+    const j = JSON.parse(fs.readFileSync(CAST_FILE, 'utf8'));
+    const same = Array.isArray(j._same) ? j._same : [];
+    delete j._about; delete j._same;
+    return { looks: j, same };
+  } catch { return { looks: {}, same: [] }; }
+}
 
-Это НЕ ошибки, о них не пиши:
-- прыжок, бег, падение, удар: персонаж в движении может быть в воздухе;
-- значки эмоций рядом с персонажем: восклицательный знак, капля пота, слёзы, Zzz, блёстки, сердечки, облачко с картинкой;
-- крупный и средний план: персонаж обрезан рамкой по пояс, по грудь или по колени;
-- взгляд в камеру или в сторону, когда собеседника нет в кадре;
-- преувеличенная мультяшная мимика и позы;
-- то, что прямо названо в плане этого кадра.
+/** запрос к модели: что видно. plan нужен только ради списка персонажей сцены (их ID и внешность) */
+export function describeSystem(plan, extra) {
+  const { looks } = loadCast();
+  const cast = plan ? Object.entries(plan.cast || {}).map(([id, c]) => `- ${id}: ${looks[c.role] || `роль ${c.role}, внешность не описана`}`) : Object.entries(looks).map(([role, look]) => `- ${role}: ${look}`);
+  return `Ты описываешь кадры 3D-мультфильма в стиле Minecraft: кубические персонажи, плоские нарисованные лица. Описывай только то, что видно на каждой картинке, ничего не додумывай и не переноси детали с одного кадра на другой.
 
-Ошибки, их ищи:
-- персонажа из плана нет в кадре, он закрыт стеной или предметом, виден только краешек;
-- часть тела проходит сквозь тело, мебель, стену, дверь, другого персонажа;
-- персонаж стоит или сидит (не прыгает и не бежит), а ступни заметно выше пола или утоплены в пол; сидит или лежит мимо мебели;
-- лицо или макушка главного персонажа обрезаны рамкой, персонаж очень мелкий или прижат к самому краю, в кадре в основном пустая стена или пол;
-- лицо не то, что в плане: в плане страх или плач, а на кадре улыбка, и наоборот;
-- поза сломана: рука или нога вывернута, тело сложено неестественно, голова повёрнута назад;
-- кадр слишком тёмный, пересвеченный, размытый или в нём мусор: чёрные или розовые пятна, пропавшие текстуры, дыры в мире.
+Персонажи и как их узнать:
+${cast.join('\n') || '- список не задан'}
+В поле who пиши ID самого похожего персонажа из списка. "unknown" только если персонаж явно не из списка.
 
-Отвечай строго одним объектом JSON без пояснений вокруг:
-{"frames":[{"n":1,"see":"что видно, одна фраза","verdict":"ok","issue":"","fix":""}]}
-verdict: "problem" только когда ошибка видна уверенно; "unsure" когда похоже на ошибку, но ты не уверен; иначе "ok" и пустые issue и fix. В issue назови, что именно и где в кадре. В fix: что изменить (поза, место, камера, лицо). Не придумывай ошибку, чтобы что-то написать: хороший кадр это "ok". Пиши по-русски.`;
+Для каждого кадра верни:
+- characters: все персонажи в кадре, главный (самый крупный) первым. У каждого:
+  who: ID из списка или "unknown";
+  look: цвета и одежда, которые видно, 3-6 слов;
+  pose: одно из "стоит", "сидит", "лежит", "идёт", "бежит", "прыгает", и через запятую что делают руки;
+  face: одно из "улыбка", "смех", "плач", "страх", "тревога", "злость", "удивление", "спокойное", "спит", "не видно";
+  size: "крупно", "средне" или "мелко".
+- effects: значки и эффекты рядом с персонажами (восклицательный знак, капля пота, слёзы, Zzz, блёстки, облачко с картинкой) или "".
+- place: где это, 2-4 слова.
+- defects: только явные дефекты картинки или "": часть тела проходит сквозь тело, мебель или стену; персонаж стоит, а ступни заметно выше пола или утоплены в пол; лицо или макушка обрезаны рамкой; персонаж почти целиком закрыт предметом; поза сломана (вывернутая рука или нога); кадр очень тёмный, пересвеченный или с мусором (чёрные или розовые пятна, пропавшие текстуры). Прыжок, бег, крупный план по пояс, преувеличенная мимика и значки эмоций дефектами не считаются.
+${extra ? `\nОсобое внимание: ${extra}\n` : ''}
+Отвечай строго одним объектом JSON без пояснений, по записи на каждый кадр:
+{"frames":[{"n":1,"characters":[{"who":"...","look":"...","pose":"...","face":"...","size":"..."}],"effects":"...","place":"...","defects":""}]}
+Пиши по-русски.`;
+}
 
 function probeDuration(file) {
   try { return Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', file]).toString().trim()) || 0; } catch { return 0; }
@@ -51,10 +71,9 @@ export function loadPlan(video, explicit) {
   return { file, shots, total, cast: plan.cast || {}, lines: Array.isArray(plan.lines) ? plan.lines : [], fits, videoDur: dur };
 }
 
-/** что по плану должно быть в кадре на времени rel от начала плана shot */
+/** что по плану должно быть в кадре на времени rel от начала плана shot: текст для отчёта и данные для сверки */
 export function intentFor(plan, shot, rel) {
   const s = shot.raw;
-  const parts = [];
   const actors = Object.entries(s.actors || {}).map(([id, act]) => {
     let pose = act.pose, face = act.face, moving = '';
     for (const step of Array.isArray(act.act) ? act.act : []) {
@@ -64,18 +83,18 @@ export function intentFor(plan, shot, rel) {
       if (step.face) face = step.face;
       if (step.walk && rel < st + (Number(step.dur) || 0)) moving = step.gait || 'walk';
     }
-    const role = plan.cast?.[id]?.role;
-    return `${id}${role ? ` (${role})` : ''}: ${moving ? `в движении (${moving})` : `поза ${pose || '?'}`}, лицо ${face || '?'}`;
+    return { id, pose: pose || '', face: face || '', moving };
   });
-  parts.push(actors.length ? `в кадре по плану: ${actors.join('; ')}` : 'персонажей по плану нет');
-  if (s.establish) parts.push('это общий план места');
+  const target = s.cam?.on && actors.some((x) => x.id === s.cam.on) ? s.cam.on : (actors.length === 1 ? actors[0].id : null);
+  const parts = [actors.length ? `в кадре по плану: ${actors.map((x) => `${x.id}: ${x.moving ? `в движении (${x.moving})` : `поза ${x.pose || '?'}`}, лицо ${x.face || '?'}`).join('; ')}` : 'персонажей по плану нет'];
+  if (s.establish) parts.push('общий план места');
   const fx = (Array.isArray(s.fx) ? s.fx : []).filter((f) => (Number(f.t) || 0) <= rel + 0.3).map((f) => `${f.type}${f.on ? ' у ' + f.on : ''}`);
   if (fx.length) parts.push(`эффекты: ${fx.join(', ')}`);
-  if (s.cam?.on) parts.push(`камера на ${s.cam.on}${s.cam.move ? `, движение ${s.cam.move}` : ''}`);
+  if (s.cam?.on) parts.push(`камера на ${s.cam.on}`);
   const t = shot.start + rel;
   const said = plan.lines.filter((l) => t >= Number(l.t) - 0.05 && t <= Number(l.t) + (Number(l.dur) || 2)).map((l) => `${l.who}: «${l.text}»`);
   if (said.length) parts.push(`реплика: ${said.join(' ')}`);
-  return parts.join('. ');
+  return { text: parts.join('. '), want: { actors, target, establish: !!s.establish } };
 }
 
 function grab(video, t, out, height) {
@@ -93,7 +112,8 @@ export function pickFrames(video, plan, limit, height = 480) {
     for (const sh of shots) {
       const rel = Math.max(0, Math.min(sh.dur * 0.6, sh.dur - 0.1));
       const file = path.join(dir, `p${String(sh.n).padStart(3, '0')}.jpg`);
-      if (grab(video, sh.start + rel, file, height)) frames.push({ file, t: sh.start + rel, shot: sh.n, label: `план ${sh.n}`, intent: intentFor(plan, sh, rel) });
+      const it = intentFor(plan, sh, rel);
+      if (grab(video, sh.start + rel, file, height)) frames.push({ file, t: sh.start + rel, shot: sh.n, label: `план ${sh.n}`, intent: it.text, want: it.want });
     }
   } else {
     const dur = probeDuration(video);
@@ -107,36 +127,142 @@ export function pickFrames(video, plan, limit, height = 480) {
   return { dir, frames };
 }
 
-/** текст запроса на одну пачку кадров */
-export function batchPrompt(frames, { title, extra } = {}) {
-  const lines = frames.map((f, i) => `Кадр ${i + 1}${f.label ? ` (${f.label}${f.t != null && f.shot ? `, ${f.t.toFixed(1)} с` : ''})` : ''}${f.intent ? `. ${f.intent[0].toUpperCase()}${f.intent.slice(1)}.` : ''}`);
-  return `${title ? title + '\n' : ''}Картинки идут в том же порядке, что и список. Всего кадров: ${frames.length}.\n${lines.join('\n')}${extra ? `\nОсобое внимание: ${extra}` : ''}\nВерни JSON с записью на каждый кадр.`;
+export function describePrompt(frames) {
+  return `Картинок ${frames.length}, они идут по порядку: кадр 1, кадр 2 и так далее. Опиши каждый кадр отдельно. Верни JSON с записью на каждый кадр.`;
 }
 
-/** ответ модели -> записи по кадрам; null, если это не JSON */
-export function parseVerdicts(text, frames) {
-  let j = null;
+/** ответ модели -> описание на каждый кадр; null, если не JSON */
+export function parseDescriptions(text, frames) {
   const m = /\{[\s\S]*\}/.exec(text || '');
-  try { j = JSON.parse(m ? m[0] : text); } catch { return null; }
-  const list = Array.isArray(j?.frames) ? j.frames : null;
+  let list = null;
+  try { const j = JSON.parse(m ? m[0] : text); list = Array.isArray(j?.frames) ? j.frames : null; } catch { return null; }
   if (!list) return null;
-  return list.map((r, i) => {
-    const idx = Number.isInteger(Number(r.n)) && frames[Number(r.n) - 1] ? Number(r.n) - 1 : i;
-    const f = frames[idx] || {};
-    const verdict = ['problem', 'unsure', 'ok'].includes(String(r.verdict).toLowerCase()) ? String(r.verdict).toLowerCase() : (r.issue ? 'unsure' : 'ok');
-    return { frame: f, verdict, see: String(r.see || '').trim(), issue: String(r.issue || '').trim(), fix: String(r.fix || '').trim() };
+  return frames.map((f, i) => {
+    const r = list.find((x) => Number(x.n) === i + 1) || list[i] || {};
+    const chars = (Array.isArray(r.characters) ? r.characters : []).map((c) => ({ who: String(c.who || 'unknown').trim(), look: String(c.look || ''), pose: String(c.pose || ''), face: String(c.face || ''), size: String(c.size || '') }));
+    const defects = String(r.defects || '').trim();
+    const see = [chars.length ? chars.map((c) => `${c.who} (${[c.look, c.pose, c.face ? `лицо: ${c.face}` : '', c.size].filter(Boolean).join('; ')})`).join(' и ') : 'персонажей не видно', r.effects ? `эффекты: ${r.effects}` : '', r.place ? `место: ${r.place}` : '', defects ? `ДЕФЕКТ: ${defects}` : ''].filter(Boolean).join('. ');
+    return { see, defects, chars };
+  });
+}
+
+// ------------------------------------------------------------------ сверка правилами
+const PLAN_POS = /joy|happy|smile|laugh|smug|love|proud|excite|cheer|grin|giggle/i;
+const PLAN_NEG = /cry|sad|fear|scare|worr|panic|terror|upset|pain|sob|despair/i;
+const SEEN_POS = /улыб|смех|сме[её]т|радост|ухмыл|усмеш|довол|весел/i;
+const SEEN_NEG = /плач|слез|слёз|страх|испуг|трево|груст|паник|ужас/i;
+const PLAN_LIE = /sleep|asleep|lie_|lying|_lie|laying|knocked|faint/i;
+const SEEN_LIE = /леж|спит/i;
+const SEEN_UP = /сто[ия]|ид[её]т|беж|прыг/i;
+
+/** корни слов из описания внешности: по ним узнаём персонажа, которого модель записала как unknown */
+function stems(text) {
+  return new Set(String(text || '').toLowerCase().replace(/ё/g, 'е').split(/[^a-zа-я0-9]+/).filter((w) => w.length >= 5).map((w) => w.slice(0, 5)));
+}
+/** unknown -> ID из состава сцены, если одежда из описания однозначно совпала с одной ролью (не меньше двух общих слов) */
+function resolveUnknown(chars, plan, cast) {
+  const ids = Object.keys(plan.cast || {});
+  return chars.map((c) => {
+    if (ids.includes(c.who)) return c;
+    const mine = stems(c.look);
+    const scored = ids.map((id) => { const s = stems(cast.looks[plan.cast[id]?.role]); let n = 0; for (const w of mine) if (s.has(w)) n++; return { id, n }; }).sort((x, y) => y.n - x.n);
+    if (scored[0] && scored[0].n >= 2 && (!scored[1] || scored[1].n < scored[0].n)) return { ...c, who: scored[0].id, guessed: true };
+    return c;
+  });
+}
+
+function sameHero(plan, cast, a, b) {
+  const ra = plan.cast?.[a]?.role, rb = plan.cast?.[b]?.role;
+  return !!ra && !!rb && cast.same.some((g) => g.includes(ra) && g.includes(rb));
+}
+
+/** описания модели + задуманное по плану -> вердикты. Плана нет: только дефекты, записанные моделью */
+export function judge(frames, descs, plan) {
+  const cast = loadCast();
+  const ids = plan ? Object.keys(plan.cast || {}) : [];
+  return frames.map((f, i) => {
+    const d0 = descs[i] || { see: '', defects: '', chars: [] };
+    const d = plan ? { ...d0, chars: resolveUnknown(d0.chars, plan, cast) } : d0;
+    const issues = [];   // { level: 'problem' | 'unsure', issue, fix }
+    const want = f.want;
+    if (want && plan) {
+      const seen = d.chars.map((c) => c.who);
+      const known = seen.filter((w) => ids.includes(w));
+      const hasUnknown = seen.some((w) => !ids.includes(w));
+      const planned = want.actors.map((x) => x.id);
+      const find = (id) => d.chars.find((c) => c.who === id) || d.chars.find((c) => ids.includes(c.who) && sameHero(plan, cast, c.who, id));
+      if (!planned.length) {
+        if (known.length && !want.establish) issues.push({ level: 'unsure', issue: `по плану в кадре никого, а видно: ${known.join(', ')}`, fix: 'проверь камеру и расстановку' });
+      } else if (!d.chars.length) {
+        issues.push({ level: want.establish ? 'unsure' : 'problem', issue: `по плану в кадре ${planned.join(', ')}, а персонажей не видно`, fix: 'поправь камеру или место персонажа: он вне кадра или закрыт' });
+      } else {
+        const must = want.target ? [want.target] : planned.slice(0, 1);
+        for (const id of must) {
+          const c = find(id);
+          if (c && c.who !== id) issues.push({ level: 'unsure', issue: `костюм: по плану ${id}, критик узнал ${c.who} (тот же герой в другом костюме)`, fix: 'проверь костюм в кадре; если он верный, уточни внешность в studio/critic-cast.json' });
+          else if (!c && planned.some((p) => seen.includes(p))) issues.push({ level: 'unsure', issue: `камера по плану на ${id}, но в кадре виден только ${known.join(', ')}`, fix: `поверни или сдвинь камеру на ${id}` });
+          else if (!c && hasUnknown && !known.length) issues.push({ level: 'unsure', issue: `по плану в кадре ${id}, критик не узнал персонажа (${d.chars[0].look || 'внешность не описана'})`, fix: 'проверь кадр; если персонаж верный, уточни его внешность в studio/critic-cast.json' });
+          else if (!c) issues.push({ level: 'problem', issue: `по плану в кадре ${id}, а видно: ${seen.join(', ')}`, fix: `в кадре не тот персонаж: проверь расстановку и камеру плана${f.shot ? ' ' + f.shot : ''}` });
+        }
+        const extra = known.filter((w) => !planned.includes(w) && !planned.some((p) => sameHero(plan, cast, w, p)));
+        if (extra.length && !issues.length) issues.push({ level: 'unsure', issue: `в кадре ${extra.join(', ')}, по плану его здесь нет`, fix: 'проверь, не попал ли персонаж в кадр случайно' });
+        // лицо и поза: только у тех, кого и план, и критик видят в кадре
+        for (const a of want.actors) {
+          const c = find(a.id);
+          if (!c) continue;
+          if (a.face && c.face && !/не видно/i.test(c.face)) {
+            if (PLAN_POS.test(a.face) && SEEN_NEG.test(c.face)) issues.push({ level: 'problem', issue: `лицо ${a.id}: по плану ${a.face}, видно «${c.face}»`, fix: `поставь ${a.id} лицо ${a.face} или проверь, что оно применилось` });
+            else if (PLAN_NEG.test(a.face) && SEEN_POS.test(c.face)) issues.push({ level: 'problem', issue: `лицо ${a.id}: по плану ${a.face}, видно «${c.face}»`, fix: `поставь ${a.id} лицо ${a.face} или проверь, что оно применилось` });
+          }
+          if (!a.moving && a.pose && c.pose) {
+            if (PLAN_LIE.test(a.pose) && SEEN_UP.test(c.pose) && !SEEN_LIE.test(c.pose)) issues.push({ level: 'problem', issue: `поза ${a.id}: по плану ${a.pose}, видно «${c.pose}»`, fix: `проверь позу ${a.id}: должен лежать` });
+            else if (!PLAN_LIE.test(a.pose) && /^леж/i.test(c.pose.trim())) issues.push({ level: 'unsure', issue: `поза ${a.id}: по плану ${a.pose}, видно «${c.pose}»`, fix: `проверь позу ${a.id}: по плану он не лежит` });
+          }
+        }
+      }
+    }
+    if (d.defects) issues.push({ level: 'unsure', issue: `дефект картинки: ${d.defects}`, fix: 'посмотри кадр сам; если дефект есть, поправь позу, место или камеру' });
+    const verdict = issues.some((x) => x.level === 'problem') ? 'problem' : issues.length ? 'unsure' : 'ok';
+    return { frame: f, verdict, see: d.see, issue: issues.map((x) => x.issue).join('; '), fix: [...new Set(issues.map((x) => x.fix))].join('; ') };
   });
 }
 
 /** отчёт для человека и агента */
-export function formatReport(title, verdicts, raw = []) {
+export function formatReport(title, verdicts, raw = [], { verbose = false } = {}) {
   const where = (v) => `${v.frame.label || 'кадр'}${v.frame.shot && v.frame.t != null ? ` (${v.frame.t.toFixed(1)} с)` : ''}`;
-  const line = (v) => `- ${where(v)}: ${v.issue || 'без описания'}${v.fix ? `. Как исправить: ${v.fix}` : ''}${v.see ? ` [видно: ${v.see}]` : ''}`;
+  const line = (v) => `- ${where(v)}: ${v.issue || 'без описания'}${v.fix ? `\n    что сделать: ${v.fix}` : ''}${v.see ? `\n    видно: ${v.see}` : ''}${v.frame.intent ? `\n    по плану: ${v.frame.intent}` : ''}`;
   const bad = verdicts.filter((v) => v.verdict === 'problem'), maybe = verdicts.filter((v) => v.verdict === 'unsure'), ok = verdicts.filter((v) => v.verdict === 'ok');
   const out = [`== ${title}`, `проблем: ${bad.length}, сомнений: ${maybe.length}, без замечаний: ${ok.length}`];
   if (bad.length) out.push('ПРОБЛЕМЫ', ...bad.map(line));
   if (maybe.length) out.push('СОМНЕНИЯ (проверь кадр сам)', ...maybe.map(line));
-  if (ok.length) out.push(`Без замечаний: ${ok.map((v) => v.frame.label || '?').join(', ')}`);
+  if (ok.length && verbose) out.push('БЕЗ ЗАМЕЧАНИЙ (что увидела модель)', ...ok.map((v) => `- ${where(v)}: ${v.see || '?'}`));
+  else if (ok.length) out.push(`Без замечаний: ${ok.map((v) => v.frame.label || '?').join(', ')}`);
   if (raw.length) out.push('Ответ модели не разобран как JSON, вот он как есть:', ...raw);
   return { text: out.join('\n'), summary: `проблем ${bad.length}, сомнений ${maybe.length}, без замечаний ${ok.length}` };
+}
+
+/**
+ * Самопроверка критика: половине кадров подставляется чужой план (другой состав персонажей), критик должен это заметить.
+ * Возвращает кадры с полем expect: 'flag' (план подменён, ждём problem или unsure) или 'ok'.
+ */
+export function makeSelfTest(plan, frames) {
+  const cast = (n) => Object.keys(plan.shots[n - 1]?.raw?.actors || {}).sort().join('+');
+  return frames.map((f, i) => {
+    if (i % 2 === 0 || !f.shot) return { ...f, expect: 'ok' };
+    const donors = frames.filter((d) => d.shot && cast(d.shot) !== cast(f.shot));
+    if (!donors.length) return { ...f, expect: 'ok' };
+    const donor = donors.sort((x, y) => Math.abs(y.shot - f.shot) - Math.abs(x.shot - f.shot))[0];
+    return { ...f, intent: donor.intent, want: donor.want, expect: 'flag', donor: donor.shot };
+  });
+}
+
+export function selfTestReport(verdicts) {
+  const rows = verdicts.map((v) => {
+    const flagged = v.verdict !== 'ok';
+    const good = v.frame.expect === 'flag' ? flagged : !flagged;
+    return `${good ? 'верно ' : 'ОШИБКА'} | ${v.frame.label}${v.frame.donor ? ` (подставлен план ${v.frame.donor})` : ''} | ждали: ${v.frame.expect === 'flag' ? 'замечание' : 'ok'} | ответ: ${v.verdict}${v.issue ? ` (${v.issue})` : ''}\n         видно: ${v.see}\n         по плану: ${v.frame.intent}`;
+  });
+  const bad = verdicts.filter((v) => v.frame.expect === 'flag'), clean = verdicts.filter((v) => v.frame.expect === 'ok');
+  const caught = bad.filter((v) => v.verdict !== 'ok').length, falseAlarm = clean.filter((v) => v.verdict !== 'ok').length;
+  return [...rows, `ИТОГ: подмену плана заметил в ${caught} из ${bad.length}; ложных замечаний на честных кадрах ${falseAlarm} из ${clean.length}`].join('\n');
 }

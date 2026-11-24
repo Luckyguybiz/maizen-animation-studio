@@ -160,22 +160,23 @@ def main():
             tts = Qwen3TTSModel.from_pretrained(local if ok else 'Qwen/Qwen3-TTS-12Hz-1.7B-Base', device_map='cuda:0', dtype=torch.bfloat16, attn_implementation='sdpa', local_files_only=True)
         except Exception as e:  # noqa: BLE001
             log('Base не скачана, говорит VoiceDesign:', str(e)[:120])
+            if '--allow-design' not in a:
+                raise SystemExit('Base нужна для ровного голоса (--allow-design разрешает VoiceDesign)')
             base = False
     if not base:
         tts = Qwen3TTSModel.from_pretrained('Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign', device_map='cuda:0', dtype=torch.bfloat16, attn_implementation='sdpa')
     prompts = {h: tts.create_voice_clone_prompt(ref_audio=f'{REF}/{h}.wav', ref_text=HEROES[h]['sample']) for h in HEROES} if base else {}
     seeds = {'jj': 7, 'mikey': 7, 'sister': 7}
-    raw = []
-    for n, w in enumerate(todo, 1):
-        key, text, voice = w['key'], w['text'], w['voice']
-        if voice == 'villager':
-            f, sec = villager(text, key)
-            takes[key] = {'file': f, 'seconds': round(sec, 3), 'alignment': None}
-            continue
+
+    def speak(text, voice, first_seed):
+        # the best of up to three takes: not a babble (far too long for its words), and of a line from 15 letters the
+        # faster of two when the first is slow (the pace norm of the engine: under 11 letters a second a take is
+        # ordered once more and the faster stays; the voice itself is never sped up)
         best = None
+        letters = len(re.sub(r'[^A-Za-z]', '', text))
         for attempt in range(3):
             if base:
-                torch.manual_seed(11 + attempt * 101)
+                torch.manual_seed(first_seed + attempt * 101)
                 wavs, sr = tts.generate_voice_clone(text=text, language=LANG, voice_clone_prompt=prompts[voice])
             else:
                 torch.manual_seed(seeds[voice] + attempt * 101)
@@ -188,13 +189,22 @@ def main():
                 wav = wav[max(0, on[0] - int(0.04 * sr)):min(len(wav), on[-1] + int(0.12 * sr))]
             sec = len(wav) / sr
             words = max(1, len(norm(text)))
-            # a take far too long for its words is a babble: try again
             ok = sec < 0.9 + 0.75 * words
-            if best is None or (ok and not best[2]):
-                best = (wav, sr, ok)
-            if ok:
+            slow = letters >= 15 and letters / max(sec, 0.1) < 11
+            if best is None or (ok and not best[2]) or (ok == best[2] and sec < best[3]):
+                best = (wav, sr, ok, sec)
+            if ok and (not slow or attempt >= 1):
                 break
-        wav, sr, _ = best
+        return best[0], best[1]
+
+    raw = []
+    for n, w in enumerate(todo, 1):
+        key, text, voice = w['key'], w['text'], w['voice']
+        if voice == 'villager':
+            f, sec = villager(text, key)
+            takes[key] = {'file': f, 'seconds': round(sec, 3), 'alignment': None}
+            continue
+        wav, sr = speak(text, voice, 11)
         f = f'{TAKES}/{key}.wav'
         sf.write(f, wav, sr)
         raw.append((key, text, f, len(wav) / sr, voice))
@@ -205,21 +215,56 @@ def main():
         if n % 10 == 0:
             log(f'{n}/{len(todo)} {voice}: {text[:50]}')
     json.dump(takes, open(takes_file, 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
-    del tts
-    torch.cuda.empty_cache()
-    # the check by ear and the times of the words
+    # the check by ear: the text the recogniser hears in every take; a take it does not hear as its line (under 0.6 of
+    # the words alike) is spoken once more with other seeds, and the better heard of the two stays
     heard = {}
-    try:
+
+    def hear(items):
+        out = {}
         asr = Qwen3ASRModel.from_pretrained('Qwen/Qwen3-ASR-1.7B', dtype=torch.bfloat16, device_map='cuda:0', local_files_only=True)
-        for i in range(0, len(raw), 8):
-            batch = raw[i:i + 8]
+        for i in range(0, len(items), 8):
+            batch = items[i:i + 8]
             res = asr.transcribe(audio=[b[2] for b in batch], language=[LANG] * len(batch))
             for b, r in zip(batch, res):
-                heard[b[0]] = getattr(r, 'text', str(r))
+                out[b[0]] = getattr(r, 'text', str(r))
         del asr
         torch.cuda.empty_cache()
+        return out
+
+    try:
+        tts.model.to('cpu')
+        torch.cuda.empty_cache()
+        heard = hear(raw)
+        bad = [r for r in raw if similar(r[1], heard.get(r[0], '')) < 0.6]
+        if bad and '--no-retake' not in a:
+            log(f'переговорить {len(bad)} не узнанных дублей')
+            tts.model.to('cuda:0')
+            again = []
+            for key, text, f, sec, voice in bad:
+                wav, sr = speak(text, voice, 23)
+                f2 = f'{TAKES}/{key}-b.wav'
+                sf.write(f2, wav, sr)
+                again.append((key, text, f2, len(wav) / sr, voice))
+            tts.model.to('cpu')
+            torch.cuda.empty_cache()
+            heard2 = hear(again)
+            idx = {r[0]: i for i, r in enumerate(raw)}
+            won = 0
+            for key, text, f2, sec2, voice in again:
+                if similar(text, heard2.get(key, '')) > similar(text, heard.get(key, '')):
+                    f = f'{TAKES}/{key}.wav'
+                    os.replace(f2, f)
+                    raw[idx[key]] = (key, text, f, sec2, voice)
+                    heard[key] = heard2[key]
+                    takes[key] = {'file': f, 'seconds': round(sec2, 3), 'alignment': None}
+                    won += 1
+                else:
+                    os.remove(f2)
+            log(f'переговорено лучше: {won} из {len(again)}')
     except Exception as e:  # noqa: BLE001
-        log('проверки распознаванием нет (модель не скачана):', str(e)[:120])
+        log('проверки распознаванием нет (модель не скачана):', str(e)[:160])
+    del tts
+    torch.cuda.empty_cache()
     aligner = Qwen3ForcedAligner.from_pretrained('Qwen/Qwen3-ForcedAligner-0.6B', dtype=torch.bfloat16, device_map='cuda:0')
     bad = []
     for i in range(0, len(raw), 8):
