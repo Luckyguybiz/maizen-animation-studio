@@ -50,7 +50,7 @@ say(t + 0.2, 'HOST', 'Welcome to the summer festival!', 2.0)
 t = shot(2.4, {
     'HOST': actor(*HOST_P, 0, 'open_palms_explain', 'joy', act=busy('open_palms_explain', 'point_right', 0.0, 2.4, 0.6), dy=STAGE_Y),
 }, cam('HOST', [HOST_P[0] - 3, 6.8, HOST_P[1] - 9], [HOST_P[0], 6.6, HOST_P[1]], 42), props=[PRIZE])
-say(t + 0.1, 'HOST', 'Build the best sandcastle and win the golden spade!', 2.2)
+say(t + 0.1, 'HOST', 'One minute on the clock. And remember: no cheating!', 2.2)
 
 # 58. JJ and the sister step to the red plot
 t = shot(2.0, {
@@ -397,7 +397,7 @@ t = shot(1.8, {'DSIS': actor(*SIS_P, 160, 'power_spread', 'anger', act=[{'t': 0.
          cam('DSIS', [SIS_P[0] - 1, 1.2, SIS_P[1] + 9], [SIS_P[0], 6.0, SIS_P[1]], 46, move='push', amt=0.2), light='blocky-sunset',
          fx=[fx('runes', 'DSIS', 0.0, dur=1.7, hand='Right', color=[230, 40, 40]), fx('runes', 'DSIS', 0.0, dur=1.7, hand='Left', color=[230, 40, 40]),
              fx('crumbs', 'DSIS', 0.4, tex='sand')])
-say(t + 0.4, 'DSIS', 'You. Ruined. Our. Castle.', 1.8)
+say(t + 0.4, 'DSIS', "You'll pay for our castle!", 1.8)
 cue(t + 0.2, 'ambient/weather/thunder3', -6)
 for k in (28, 29, 30):
     accept(f'wall BOSS@{k}', 'разбойники несут бочку в руках')

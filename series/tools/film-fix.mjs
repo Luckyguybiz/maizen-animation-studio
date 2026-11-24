@@ -48,6 +48,9 @@ for (let round = 1; round <= ROUNDS; round++) {
     const fixes = fixesOf(id);
     if (LENS.has(it.kind)) {
       const f = fixes[b] ?? { _try: -1 };
+      // a miss on the second angle of a beat (the stager cuts a long line by itself, its lens not the beat's): that
+      // beat without the cut first
+      if (local > 1 && plan._beatOf[local - 2] === b && f.cut !== false) { fixes[b] = { ...f, cut: false }; changed++; continue; }
       const next = (f._try ?? -1) + 1;
       if (next >= TRIES.length) { left.push(it.text); continue; }
       fixes[b] = { ...TRIES[next], _try: next, ...(f.cut === false ? { cut: false } : {}), ...(f.wake ? { wake: f.wake } : {}) };

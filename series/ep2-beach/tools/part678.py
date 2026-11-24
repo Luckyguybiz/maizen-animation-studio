@@ -249,7 +249,7 @@ accept('wall JJ@6', 'JJ пробегает мимо столбика оград�
 # 150. the sister understands and points
 t = shot(1.4, {'SIS': actor(*RUN[1], -20, 'angry_shout_point', 'anger', act=shake(0.3, 1.0, 1.5))},
          cam('SIS', [RUN[1][0] - 2, 4.6, RUN[1][1] - 5.5], [RUN[1][0], 4.4, RUN[1][1]], 38))
-say(t + 0.1, 'SIS', "It was YOU this morning!", 1.2)
+say(t + 0.1, 'SIS', "You're the shark!", 1.2)
 
 # 151. a white flash of memory: the fin at Mikey's ring this morning
 MX, MZ = SEA_MIK
@@ -264,7 +264,7 @@ accept('ground MIKF@8', 'Майки в воде по пояс на кольце'
 # 152. JJ folds his arms
 t = shot(1.2, {'JJ': actor(*RUN[0], -10, 'arms_crossed_annoyed', 'anger', act=busy('arms_crossed_annoyed', 'angry_fists', 0.0, 1.2, 0.5))},
          cam('JJ', [RUN[0][0] + 1.5, 4.6, RUN[0][1] - 5.5], [RUN[0][0], 4.4, RUN[0][1]], 38), fx=[fx('angry', 'JJ', 0.2)])
-say(t + 0.1, 'JJ', 'You scared Mikey!', 1.0)
+say(t + 0.1, 'JJ', 'You faked it!', 1.0)
 
 # 153. the host takes the cardboard fin from him
 t = shot(1.6, {'HOST': actor(*RUN[2], -30, 'reach_table', 'anger', act=busy('reach_table', 'hold_item_forward', 0.0, 1.6, 0.6)),
