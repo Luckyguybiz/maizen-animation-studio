@@ -205,6 +205,9 @@ function scan(state, first) {
       // чистовой 4K фильма (render/pieces) рисуется по одобренному черновику, а черновик критик уже проверил:
       // 12 кусков по 4K заняли бы видеокарту ещё на полтора часа. По заявке (ai.mjs report --video) проверяется и он.
       if (tg.kind === 'film' && path.basename(path.dirname(v.file)) === 'pieces') { if (changed) { rec.reviewedMtime = v.mtimeMs; rec.reviewedSize = v.size; rec.skipped = 'чистовой 4K: проверяется черновик'; } continue; }
+      // превью и склейки фильма (render/preview, в том числе episodeN-draft-whole.mp4): те же кадры, что в кусках черновика;
+      // 22 минуты повтора заняли бы видеокарту на час (2026-11-25)
+      if (tg.kind === 'film' && path.basename(path.dirname(v.file)) === 'preview') { if (changed) { rec.reviewedMtime = v.mtimeMs; rec.reviewedSize = v.size; rec.skipped = 'превью или склейка: проверяются куски черновика'; } continue; }
       if (changed && stable && (rec.fails || 0) < MAX_FAILS) {
         // ролик должен совпадать по длине с plan.json: иначе это другая версия или склейка, критик по плану не сработает
         if (loadPlan(v.file)) critic.push({ ...v, rel, key }); else { rec.reviewedMtime = v.mtimeMs; rec.reviewedSize = v.size; rec.skipped = 'длительность не совпала с plan.json'; }
@@ -282,7 +285,8 @@ for (;;) {
         await criticJob(batch, state); saveState(state);
         // выполненное убираем из заявок (если работа отложена из-за занятой карты, заявки остаются)
         if (Date.now() >= backoffUntil) for (const b of batch) { const i = carry.findIndex((f) => f.kind === 'critic' && path.resolve(f.video) === path.resolve(b.file)); if (i >= 0) carry.splice(i, 1); }
-      } else if (lines.length) {
+      } else if (lines.length && (!busy || lines[0].forced)) {
+        // вычитка реплик это совет: пока в очереди рендер, она ждёт и не встаёт между кусками фильма (ночь 25.11.2026)
         await linesJob(lines[0], state); saveState(state);
         if (Date.now() >= backoffUntil) { const i = carry.findIndex((f) => f.kind === 'lines' && path.resolve(f.plan) === path.resolve(lines[0].plan)); if (i >= 0) carry.splice(i, 1); }
       }

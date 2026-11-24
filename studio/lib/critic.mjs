@@ -301,13 +301,14 @@ export function judge(frames, descs, plan) {
       const chars = d.chars.map((c) => {
         const rank = M.rank(c.look); const best = rank[0] || { id: null, score: 0, hits: 0 };
         const scoreOf = (id) => rank.find((x) => x.id === id)?.score || 0;
+        const hitsOf = (id) => rank.find((x) => x.id === id)?.hits || 0;
         // подходит роли: внешность роли не описана (проверить нечем) или сходство близко к лучшему
         const fits = (id) => !M.known(id) || (scoreOf(id) > 0 && scoreOf(id) >= FIT * best.score);
         // подпись: лучшая роль, если она заметно впереди прочих героев; из одинаковых ролей берём ту, что есть в плане кадра
         const rival = rank.find((x) => !M.sameRole(x.id, best.id));
         const sure = best.hits >= 2 && (!rival || rival.score < FIT * best.score);
         const twin = planned.find((p) => M.sameRole(p, best.id)) || best.id;
-        return { ...c, rank, best, scoreOf, fits, name: sure ? `похож на ${twin}` : '', like: sure ? twin : null };
+        return { ...c, rank, best, scoreOf, hitsOf, fits, name: sure ? `похож на ${twin}` : '', like: sure ? twin : null };
       });
       see = seeText(d, chars.map((c) => c.name));
       const lookOf = (c) => c.like ? `${c.like} (${c.look || 'внешность не описана'})` : `персонаж (${c.look || 'внешность не описана'})`;
@@ -328,10 +329,15 @@ export function judge(frames, descs, plan) {
         if (M.known(T) && !fitting(T) && chars.every((c) => c.best.hits >= 2 && c.scoreOf(T) <= CLEAR * c.best.score) && chars.some((c) => c.best.hits >= 3)) {
           targetLost = true;
           const costume = chars.find((c) => M.sameHero(c.best.id, T));
-          const other = planned.find((p) => p !== T && fitting(p));
+          const other = planned.find((p) => p !== T && (fitting(p) || chars.some((c) => M.known(p) && c.scoreOf(p) > CLEAR * c.best.score)));
           if (costume) issues.push({ level: 'unsure', issue: `костюм: по плану ${T}, а по описанию это ${costume.best.id}, тот же герой в другом костюме (${costume.look})`, fix: 'проверь костюм в кадре; если он верный, уточни внешность в studio/critic-cast.json' });
           else if (other) issues.push({ level: 'unsure', issue: `камера по плану на ${T}, но в кадре виден только ${chars.map(lookOf).join(', ')}`, fix: `поверни или сдвинь камеру на ${T}` });
-          else if (chars.every((c) => c.best.hits >= 3 && c.scoreOf(T) <= CLEAR * c.best.score)) issues.push({ level: 'problem', issue: `по плану в кадре ${T}, а видно: ${chars.map(lookOf).join(', ')}`, fix: `в кадре не тот персонаж: проверь расстановку и камеру плана${f.shot ? ' ' + f.shot : ''}` });
+          // ошибка только если каждого персонажа кадра код уверенно узнал как другого героя; не узнал никого: сомнение (piece-03, 2026-11-24)
+          // и модель описала не меньше персонажей, чем в плане (иначе нужный мог быть среди пропущенных: общий план с пятью
+          // героями она описала одним, план 616), и никто из описанных не мелкий (мелкую фигуру она выдумывает: спящий JJ
+          // под одеялом стал «сестрой в чёрной куртке», план 186). Сверено с кадрами черновика 25.11.2026
+          // (пропуск одного героя допустим: подмену в кадре на двоих самопроверка по-прежнему ловит как ошибку)
+          else if (planned.length - chars.length <= 1 && chars.every((c) => !/мелк/i.test(c.size || '') && c.like && c.best.hits >= 3 && c.hitsOf(T) <= 1 && c.scoreOf(T) <= CLEAR * c.best.score)) issues.push({ level: 'problem', issue: `по плану в кадре ${T}, а видно: ${chars.map(lookOf).join(', ')}`, fix: `в кадре не тот персонаж: проверь расстановку и камеру плана${f.shot ? ' ' + f.shot : ''}` });
           else issues.push({ level: 'unsure', issue: `по плану в кадре ${T}, критик его не узнал; видно: ${chars.map(lookOf).join(', ')}`, fix: 'проверь кадр; если персонаж верный, уточни его внешность в studio/critic-cast.json' });
         }
         // лишний персонаж: уверенно похож на героя, которого по плану в кадре нет
@@ -341,15 +347,20 @@ export function judge(frames, descs, plan) {
         const taken = new Set();
         for (const c of chars) {
           let cand = planned.filter((p) => M.known(p) && c.fits(p));
-          if (cand.length > 1) { const top = Math.max(...cand.map((p) => c.scoreOf(p))); cand = cand.filter((p) => c.scoreOf(p) === top); }
+          // несколько героев плана похожи на описание (JJ и тёмная сестра: красное, чёрное, белое): берём лучшего, только если он заметно впереди
+          if (cand.length > 1) { const sc = cand.map((p) => c.scoreOf(p)).sort((x, y) => y - x); cand = sc[1] < FIT * sc[0] ? cand.filter((p) => c.scoreOf(p) === sc[0]) : []; }
+          if (cand.length === 1 && planned.some((p) => p !== cand[0] && M.known(p) && !M.sameRole(p, cand[0]) && c.scoreOf(p) > CLEAR * c.scoreOf(cand[0]))) cand = [];
           let id = cand.length === 1 ? cand[0] : null;
           if (!id && chars.length === 1 && planned.length === 1 && !targetLost) id = planned[0];
           if (!id || taken.has(id)) continue;
           taken.add(id);
           const a = want.actors.find((x) => x.id === id);
           if (a.face && c.face && !/не видно/i.test(c.face)) {
-            if (PLAN_POS.test(a.face) && SEEN_NEG.test(c.face)) issues.push({ level: 'problem', issue: `лицо ${a.id}: по плану ${a.face}, видно «${c.face}»`, fix: `поставь ${a.id} лицо ${a.face} или проверь, что оно применилось` });
-            else if (PLAN_NEG.test(a.face) && SEEN_POS.test(c.face)) issues.push({ level: 'problem', issue: `лицо ${a.id}: по плану ${a.face}, видно «${c.face}»`, fix: `поставь ${a.id} лицо ${a.face} или проверь, что оно применилось` });
+            // лицо в этом стиле модель читает ненадёжно в обе стороны: злую улыбку тёмной сестры (красные глаза, клыки) и
+            // хитрый прищур JJ она зовёт тревогой (планы 330, 431, 432 черновика, 25.11.2026). Поэтому только сомнение
+            if (PLAN_POS.test(a.face) && SEEN_NEG.test(c.face)) issues.push({ level: 'unsure', issue: `лицо ${a.id}: по плану ${a.face}, видно «${c.face}»`, fix: `поставь ${a.id} лицо ${a.face} или проверь, что оно применилось` });
+            // открытый рот (испуг, тревога; у Майки рот открыт всегда) модель читает как улыбку: только сомнение (фильм, 2026-11-24)
+            else if (PLAN_NEG.test(a.face) && SEEN_POS.test(c.face)) issues.push({ level: 'unsure', issue: `лицо ${a.id}: по плану ${a.face}, видно «${c.face}»`, fix: `поставь ${a.id} лицо ${a.face} или проверь, что оно применилось` });
           }
           if (!a.moving && a.pose && c.pose) {
             if (PLAN_LIE.test(a.pose) && SEEN_UP.test(c.pose) && !SEEN_LIE.test(c.pose)) issues.push({ level: 'problem', issue: `поза ${a.id}: по плану ${a.pose}, видно «${c.pose}»`, fix: `проверь позу ${a.id}: должен лежать` });
