@@ -17,7 +17,9 @@ export function createStageView(root, ctx) {
     world: null, worldLib: null, worldReady: null, worldError: null, canvas: null,
     cam: 'plan', orbit: null, labels: true, sound: true, buffering: false, reloads: 0, lastReload: null, error: null,
     compose: null, gaps: [], engineChanged: false, frameMs: 0, fetchMs: 0,
+    follow: true, lastFollow: null, history: [], agents: {}, pendingFollow: null, followJump: null, loop: null, jumping: false,
   };
+  try { P.follow = localStorage.getItem('stage-follow') !== '0'; } catch { /* */ }
   const audio = new Map();   // url -> Audio
   window.__stage = P;        // для отладки из консоли окна: состояние живой сцены
 
@@ -30,7 +32,9 @@ export function createStageView(root, ctx) {
     h('button', { dataset: { cam: 'free' }, onclick: () => setCam('free') }, 'свободная'));
   const labelsChk = h('input', { type: 'checkbox', checked: true, onchange: () => { P.labels = labelsChk.checked; drawOverlay(); } });
   const soundChk = h('input', { type: 'checkbox', checked: true, onchange: () => { P.sound = soundChk.checked; if (!P.sound) stopAudio(); } });
-  const head = h('div', { class: 'sv-head stg-head' }, planSel, metaEl, h('span', { class: 'grow' }), reloadChip, camSeg,
+  const followChk = h('input', { type: 'checkbox', checked: P.follow, onchange: () => setFollow(followChk.checked) });
+  const followLbl = h('label', { class: `chk stg-follow-chk ${P.follow ? 'on' : ''}`, title: 'агент правит plan.json (или пишет event.mjs --stage plan): вид сам открывает этот план, встаёт на изменённый план и крутит его по кругу' }, followChk, 'следить за агентом');
+  const head = h('div', { class: 'sv-head stg-head' }, planSel, metaEl, h('span', { class: 'grow' }), followLbl, reloadChip, camSeg,
     h('label', { class: 'chk muted', title: 'имена героев над головами (L)' }, labelsChk, 'имена'),
     h('label', { class: 'chk muted', title: 'дубли голоса, если у реплик они есть' }, soundChk, 'голос'));
 
@@ -41,8 +45,10 @@ export function createStageView(root, ctx) {
   const camHint = h('div', { class: 'stg-camhint', hidden: true }, 'свободная камера: тянуть мышью, колесо: ближе, правая кнопка или Shift: сдвиг, двойной щелчок: камера плана');
   const flash = h('div', { class: 'flash' });
   const gapsEl = h('div', { class: 'stg-gaps', hidden: true, title: 'чего нет в библиотеке мира для этого кадра (рисуется заглушкой)' });
+  const followEl = h('div', { class: 'stg-follow', hidden: true });
+  const followInfo = h('div', { class: 'fl-info' });
   const engineBanner = h('div', { class: 'banner', hidden: true }, h('span', null, 'Код рисования движка изменился.'), h('button', { class: 'btn small', onclick: () => { remember(); location.reload(); } }, 'Обновить вид'));
-  const view = h('div', { class: 'stg-view' }, P.canvas, labelsEl, capsEl, statusEl, gapsEl, camHint, flash, engineBanner);
+  const view = h('div', { class: 'stg-view' }, P.canvas, labelsEl, capsEl, statusEl, gapsEl, camHint, followEl, flash, engineBanner);
   const subEl = h('div', { class: 'stg-sub' });
   const segs = h('div', { class: 'segs' }), played = h('div', { class: 'played' }), speech = h('div', { class: 'speech' }), marks = h('div', { class: 'marks' }), headEl = h('div', { class: 'playhead' }), tip = h('div', { class: 'tip', hidden: true });
   const scrub = h('div', { class: 'scrub' }, segs, played, speech, marks, headEl, tip);
@@ -75,6 +81,22 @@ export function createStageView(root, ctx) {
     try {
       const r = await api('GET', '/api/stage/plans');
       P.plans = r.plans;
+      if (r.status?.agents) P.agents = r.status.agents;
+      for (const x of r.status?.followHistory || []) addHistory(x);
+      if (!P.lastFollow) {
+        // вкладку открыли впервые: последняя правка плана (сервер) или событие агента --stage plan из ленты, что свежее
+        const ev = (ctx.events?.() || []).filter((e) => e.stage === 'plan' && e.scene && e.source !== 'owner' && e.source !== 'manager').sort((a, b) => b.id - a.id)[0];
+        const fromEv = ev ? followFromEvent(ev) : null;
+        const fromFile = r.status?.follow || null;
+        const best = [fromEv, fromFile].filter(Boolean).sort((a, b) => Date.parse(b.time) - Date.parse(a.time))[0];
+        if (best) {
+          P.lastFollow = best; showFollow();
+          if (P.follow && Date.now() - Date.parse(best.time) < 10 * 60 * 1000) {
+            if (P.visible && !document.hidden && P.meta && !P.loop) applyFollow(best, { reload: false });
+            else P.pendingFollow = best;
+          }
+        }
+      }
       const groups = new Map();
       for (const p of P.plans) { if (!groups.has(p.groupTitle)) groups.set(p.groupTitle, []); groups.get(p.groupTitle).push(p); }
       planSel.replaceChildren(...[...groups].map(([g, list]) => h('optgroup', { label: g }, list.map((p) => h('option', { value: p.rel }, `${p.name}${p.title ? ': ' + p.title : ''}${p.broken ? ' (не читается)' : `, ${fmtDur(p.duration)}`}`)))));
@@ -87,6 +109,8 @@ export function createStageView(root, ctx) {
     if (!rel) {
       if (!P.plans.length) await loadPlans();
       let saved = null; try { saved = localStorage.getItem('stage-plan'); } catch { /* */ }
+      const fresh = P.follow && P.lastFollow && Date.now() - Date.parse(P.lastFollow.time) < 10 * 60 * 1000 ? P.lastFollow : null;
+      if (fresh && P.plans.some((p) => p.rel === fresh.plan)) { P.followJump = fresh; ctx.go(`stage/${fresh.plan}`); return; }
       const pick = P.plans.find((p) => p.rel === saved) || P.plans.find((p) => p.group.startsWith('episode')) || P.plans[0];
       if (!pick) { showError('Планов пока нет: series/scenes/*/plan.json и series/<эпизод>/scenes/*/plan.json пусты.'); return; }
       ctx.go(`stage/${pick.rel}`);
@@ -94,6 +118,7 @@ export function createStageView(root, ctx) {
     }
     if (P.rel === rel && P.meta) { if (seekTo != null) seek(seekTo); return; }
     pause();
+    P.loop = null;
     P.rel = rel; P.meta = null; P.version = null; P.cache.clear(); P.inflight.clear(); P.drawn = -1; P.orbit = null;
     try { localStorage.setItem('stage-plan', rel); } catch { /* */ }
     if (!P.plans.some((p) => p.rel === rel)) await loadPlans();
@@ -101,12 +126,17 @@ export function createStageView(root, ctx) {
     let keep = null;
     try { const k = JSON.parse(sessionStorage.getItem('stage-keep') || 'null'); sessionStorage.removeItem('stage-keep'); if (k?.rel === rel) keep = k; } catch { /* */ }
     setStatus('Читаю план и ставлю сцену ядром движка...');
+    const tok = P.openTok = (P.openTok || 0) + 1;   // вид зовёт open много раз, пока план читается: доводит последний вызов
     const ok = await loadMeta();
-    if (!ok) return;
+    if (!ok || tok !== P.openTok) return;
     P.t = seekTo != null ? seekTo : keep ? keep.t : 0;
     if (keep?.cam === 'free' && keep.orbit) { P.orbit = keep.orbit; setCam('free'); }
-    ensureWorld().then(() => { request(frameAt(P.t)); draw(); });
+    const jump = P.followJump?.plan === rel ? P.followJump : P.follow && P.pendingFollow?.plan === rel ? P.pendingFollow : null;
+    P.followJump = null;
+    if (jump && jump === P.pendingFollow) P.pendingFollow = null;
     renderAll();
+    if (jump) { await jumpToShot(jump.shot); showFollow(); }
+    else ensureWorld().then(() => { request(frameAt(P.t)); draw(); });
   }
   async function loadMeta(reason) {
     const rel = P.rel;
@@ -269,10 +299,15 @@ export function createStageView(root, ctx) {
     const idx = frameAt(P.t);
     for (let k = 0; k <= AHEAD; k++) request(Math.min(maxFrame(), idx + Math.round(k * CHUNK_SEC * P.fps)));
     const next = frameAt(P.t + dt * P.speed);
+    if (P.loop) {
+      if (Date.now() > P.loop.until) { P.loop = null; pause(); showFollow(); return; }
+      if (P.t + dt * P.speed >= P.loop.to - 1 / P.fps) request(frameAt(P.loop.from));
+    }
     if (P.cache.has(next)) {
       P.buffering = false;
       P.t += dt * P.speed;
-      if (P.t >= P.meta.duration - 1 / P.fps) { P.t = P.meta.duration - 1 / P.fps; pause(); }
+      if (P.loop && P.t >= P.loop.to - 1 / P.fps) { P.t = P.loop.from; stopAudio(); }
+      else if (P.t >= P.meta.duration - 1 / P.fps) { P.t = P.meta.duration - 1 / P.fps; pause(); }
     } else P.buffering = true;
     if (frameAt(P.t) !== P.drawn || P.cam === 'free') draw();
     tick();
@@ -297,6 +332,7 @@ export function createStageView(root, ctx) {
   function toggle() { if (P.playing) pause(); else play(); }
   function seek(t) {
     if (!P.meta) return;
+    if (!P.jumping && P.loop) { P.loop = null; showFollow(); }   // владелец сам перемотал: повтор плана снят
     P.t = Math.max(0, Math.min(t, P.meta.duration - 1 / P.fps));
     stopAudio();
     request(frameAt(P.t));
@@ -313,7 +349,7 @@ export function createStageView(root, ctx) {
     headEl.style.left = `${p}%`; played.style.width = `${p}%`;
     timeEl.textContent = `${fmtT(t)} / ${fmtT(d)}`;
     const si = shotIdxAt(t);
-    shotEl.textContent = `план ${si + 1} из ${m.shots.length}${P.buffering ? ', буферизация' : ''}`;
+    shotEl.textContent = `план ${si + 1} из ${m.shots.length}${P.loop ? `, повтор плана ${P.loop.n}` : ''}${P.buffering ? ', буферизация' : ''}`;
     perfEl.textContent = P.frameMs ? `кадр ${P.frameMs} мс${P.serverMs != null ? `, ядро ${P.serverMs} мс` : ''}${P.backend ? `, ${P.backend}` : ''}` : '';
     if (si !== lastShot) {
       lastShot = si;
@@ -358,6 +394,7 @@ export function createStageView(root, ctx) {
     if (!m) return;
     const p = P.plans.find((x) => x.rel === P.rel);
     fill(metaEl, `${m.id || ''}${m.title ? ': ' + m.title : ''}, ${fmtDur(m.duration)}, ${m.shots.length} ${plural(m.shots.length, 'план', 'плана', 'планов')}, ${m.lines.length} ${plural(m.lines.length, 'реплика', 'реплики', 'реплик')}, ${m.width}x${m.height} ${m.fps} к/с`);
+    showFollow();
     drawTrack();
     fill(shotsHead, h('h3', { style: { margin: 0 } }, `Планы (${m.shots.length})`), h('span', { class: 'muted' }, 'щелчок: к началу плана'));
     shotsList.replaceChildren(...m.shots.map((s, i) => h('div', { class: 'stg-shot', dataset: { i: String(i) }, onclick: () => { pause(); seek(s.start + 0.001); } },
@@ -523,7 +560,142 @@ export function createStageView(root, ctx) {
     await draw();
     if (was) play();
   }
+  // ---------------------------------------------------------------- следить за агентом
+  const FOLLOW_LOOP_MS = 3 * 60 * 1000;   // повтор плана крутится 3 мин после последней правки, потом пауза (видеокарта общая)
+  function setFollow(on) {
+    P.follow = on; followChk.checked = on; followLbl.classList.toggle('on', on);
+    try { localStorage.setItem('stage-follow', on ? '1' : '0'); } catch { /* */ }
+    if (on && P.lastFollow && Date.now() - Date.parse(P.lastFollow.time) < 10 * 60 * 1000) applyFollow(P.lastFollow, { reload: P.lastFollow.plan === P.rel });
+    if (!on && P.loop) { P.loop = null; tick(); }
+    showFollow();
+  }
+  function addHistory(d) {
+    if (!d?.plan || !d.time) return;
+    if (P.history.some((x) => x.time === d.time && x.plan === d.plan)) return;
+    P.history.push(d);
+    P.history.sort((a, b) => Date.parse(b.time) - Date.parse(a.time));
+    P.history.length = Math.min(P.history.length, 30);
+  }
+  const shortPlan = (rel) => { const p = P.plans.find((x) => x.rel === rel); return p ? p.noteScene : rel; };
+  const planTitle = (rel) => { const p = P.plans.find((x) => x.rel === rel); return p ? `${p.noteScene}${p.title ? ' (' + p.title + ')' : ''}` : rel; };
+  function showFollow() {
+    const d = P.lastFollow;
+    followEl.hidden = !d && !P.meta;
+    followInfo.hidden = !d;
+    if (!d) return;
+    const here = d.plan === P.rel;
+    const age = (Date.now() - Date.parse(d.time)) / 1000;
+    const more = d.changedCount > 1 ? `, изменено планов: ${d.changedCount}` : '';
+    const what = d.viaEvent ? 'ставит' : d.fresh ? 'создал' : 'правит';
+    const shotTxt = d.shot ? `план ${d.shot}${more}` : 'весь план';
+    const extra = !d.viaEvent && !d.fresh ? [d.linesChanged ? `реплик: ${d.linesChanged}` : null, d.other && !d.changedCount ? 'общие поля плана' : null, d.shotsAfter !== d.shotsBefore ? `планов было ${d.shotsBefore}, стало ${d.shotsAfter}` : null].filter(Boolean).join(', ') : '';
+    const ag = d.agent || (d.session ? P.agents[d.session] : null);
+    const VIA = { plan: 'агент сам сказал: event.mjs --stage plan', scene: 'по событию этой сессии по этой сцене за 20 мин', recent: 'вероятно: эта сессия работала над этой сценой за последние 6 ч', group: 'вероятно: эта сессия работала над этой серией за последние 6 ч' };
+    const history = P.history.filter((x) => x !== d && !(x.time === d.time && x.plan === d.plan)).slice(0, 4);
+    fill(followInfo,
+      h('div', { class: 'fl-agent' }, h('span', { class: `dot ${age < 60 ? 'live' : ''}` }),
+        d.session ? h('span', { class: 'fl-who' }, sessionChip(d.session, { full: true })) : h('span', { class: 'fl-who unknown', title: 'агент не отметился в студии по этой сцене: пусть пишет event.mjs --session ... --stage plan --scene ...' }, 'агент не назвался'),
+        d.session && !d.sessionSure ? h('span', { class: 'tag', title: VIA[d.sessionVia] || '' }, 'вероятно') : null),
+      ag && (ag.tool || ag.model) ? h('div', { class: 'fl-model', title: d.session ? VIA[d.sessionVia] || '' : '' }, [ag.tool, ag.model].filter(Boolean).join(' · ')) : null,
+      h('div', { class: 'fl-head' }, h('span', null, `${what} ${planTitle(d.plan)}`)),
+      h('div', { class: 'fl-sub' }, h('b', null, shotTxt), extra ? h('span', { class: 'muted' }, `, ${extra}`) : null,
+        h('span', { class: 'muted', title: d.time }, ` · ${clock(d.time)}, ${ago(d.time)}`),
+        here && P.loop ? h('span', { class: 'tag' }, 'по кругу') : null),
+      d.message ? h('div', { class: 'fl-msg' }, d.message) : null,
+      history.length ? h('div', { class: 'fl-hist' }, h('div', { class: 'muted' }, 'до этого:'), history.map((x) => h('div', { class: 'fl-h', title: 'открыть это место', onclick: (e) => { e.stopPropagation(); applyFollow(x, { reload: x.plan === P.rel }); } },
+        h('span', { class: 'mono muted' }, clock(x.time)), x.session ? sessionChip(x.session) : h('span', { class: 'muted' }, '?'), h('span', null, `${x.viaEvent ? 'ставит' : 'правит'} ${shortPlan(x.plan)}${x.shot ? ', план ' + x.shot : ''}`)))) : null,
+      !P.follow || !here ? h('div', { class: 'fl-row' }, h('button', { class: 'btn small', onclick: (e) => { e.stopPropagation(); applyFollow(d, { reload: here }); } }, here ? `к плану ${d.shot || 1}` : 'открыть'), !P.follow ? h('span', { class: 'muted' }, 'слежка выключена') : null) : null);
+    followEl.hidden = false;
+    followEl.classList.toggle('old', age > 120);
+  }
+  setInterval(() => { if (P.visible && !document.hidden && P.lastFollow) showFollow(); }, 5000);
+  async function jumpToShot(n) {
+    if (!P.meta?.shots?.length) return;
+    const i = Math.max(0, Math.min(P.meta.shots.length - 1, (Number(n) || 1) - 1));
+    const sh = P.meta.shots[i];
+    P.loop = { from: sh.start, to: sh.start + sh.dur, n: sh.n ?? i + 1, until: Date.now() + FOLLOW_LOOP_MS };
+    P.jumping = true; pause(); seek(sh.start + 0.001); P.jumping = false;
+    const w = await ensureWorld();
+    if (w && P.visible && !document.hidden) play();
+  }
+  async function applyFollow(d, { reload = true } = {}) {
+    P.pendingFollow = null;
+    if (d.plan !== P.rel) { P.followJump = d; ctx.go(`stage/${d.plan}`); return; }
+    if (reload) {
+      const old = P.version;
+      const ok = await loadMeta();
+      if (!ok) return;
+      if (P.version !== old) { P.cache.clear(); P.inflight.clear(); P.drawn = -1; P.reloads++; P.lastReload = new Date().toISOString(); view.classList.add('reloaded'); setTimeout(() => view.classList.remove('reloaded'), 900); loadPlans(); }
+      renderAll();
+    }
+    await jumpToShot(d.shot || (shotIdxAt(P.t) + 1));
+    showFollow();
+  }
+  function onFollow(d) {
+    addHistory(d);
+    P.lastFollow = d;
+    showFollow();
+    if (!P.follow || P.composeData) return;            // слежка выключена или владелец пишет заметку: не дёргаем
+    if (!P.visible || document.hidden) { P.pendingFollow = d; return; }   // вкладку не видно: ни мира, ни кадров
+    applyFollow(d, { reload: !d.viaEvent });
+  }
+  /** событие агента event.mjs --stage plan --scene X --shot N: план открывается без правки файла */
+  function planOfScene(sc) {
+    sc = String(sc || '');
+    if (!sc) return null;
+    return P.plans.find((p) => p.noteScene === sc || p.rel === sc) || (P.plans.filter((p) => p.name === sc).length === 1 ? P.plans.find((p) => p.name === sc) : null);
+  }
+  function followFromEvent(ev) {
+    const p = planOfScene(ev.scene);
+    if (!p) return null;
+    const shot = ev.shot != null && Number.isFinite(Number(ev.shot)) ? Number(ev.shot) : null;
+    const ag = ev.session ? P.agents[ev.session] : null;
+    return { follow: true, viaEvent: true, plan: p.rel, shot, changed: shot ? [shot] : [], changedCount: shot ? 1 : 0, session: ev.session || null, sessionVia: 'plan', sessionSure: !!ev.session, agent: ag || null, message: ev.message || null, time: ev.time || new Date().toISOString() };
+  }
+  async function onAgent(ev) {
+    if (!ev.scene) return;
+    if (!planOfScene(ev.scene)) await loadPlans();
+    const d = followFromEvent(ev);
+    if (d) onFollow(d);
+  }
+
+  // ---------------------------------------------------------------- комментарий агенту прямо во время показа
+  // Строка в плашке: Enter сохраняет заметку на этом месте (кадр, время, план) с пометкой, какой сессии она.
+  // Агент читает её через notes.mjs list --open, как любую заметку владельца. Вид не останавливается надолго.
+  const quickInput = h('input', {
+    type: 'text', class: 'fl-input', placeholder: 'Комментарий агенту прямо сейчас: что не так в этом месте (Enter)',
+    onkeydown: (e) => { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); sendQuick(); } if (e.key === 'Escape') { quickInput.value = ''; quickInput.blur(); } },
+  });
+  const quickBtn = h('button', { class: 'btn small primary', onclick: (e) => { e.stopPropagation(); sendQuick(); } }, 'Отправить');
+  const quickRow = h('div', { class: 'fl-quick' }, quickInput, quickBtn);
+  followEl.append(followInfo, quickRow);
+  async function sendQuick() {
+    const text = quickInput.value.trim();
+    if (!text) { quickInput.focus(); return; }
+    if (!P.meta) return;
+    const was = P.playing, loop = P.loop;
+    P.jumping = true; pause(); P.jumping = false;
+    P.loop = loop;
+    while (P.drawBusy) await new Promise((r) => setTimeout(r, 16));
+    P.compose = 'snap'; P.snap = null; P.drawn = -1;
+    await draw();
+    const image = P.snap; P.compose = null;
+    flash.classList.add('go'); requestAnimationFrame(() => requestAnimationFrame(() => flash.classList.remove('go')));
+    const t = P.t, si = shotIdxAt(t), d = P.lastFollow;
+    const to = d?.plan === P.rel && d.session ? ` [вживую, для «${d.session}», план ${si + 1}]` : ` [вживую, план ${si + 1}]`;
+    quickBtn.disabled = true;
+    try {
+      const r = await api('POST', '/api/notes', { text: `${text}${P.cam === 'free' ? ' [кадр со свободной камеры]' : ''}${to}`, author: 'owner', scene: noteScene(), time: Math.round(t * 1000) / 1000, shot: si + 1, image: image || undefined });
+      ctx.upsertNote(r.note);
+      quickInput.value = '';
+      toast(`Комментарий #${r.note.id} отправлен${d?.session && d.plan === P.rel ? ` сессии «${d.session}»` : ''}: ${fmtT(t)}, план ${si + 1}`, 'ok');
+    } catch (e) { toast(`Комментарий не сохранён: ${e.message}`, 'bad'); }
+    finally { quickBtn.disabled = false; }
+    if (was) play();
+  }
+
   function onEvent(d) {
+    if (d.follow) { onFollow(d); return; }
     if (d.engine) { if (P.meta) reloadPlan('код ядра движка изменился'); return; }
     if (d.engineBrowser) { engineBanner.hidden = false; return; }
     if (!P.rel || d.plan !== P.rel) return;
@@ -565,7 +737,13 @@ export function createStageView(root, ctx) {
   }
   function scheduleIdle() { clearTimeout(idleTimer); idleTimer = setTimeout(disposeWorld, 90 * 1000); }
   function cancelIdle() { clearTimeout(idleTimer); idleTimer = null; }
-  document.addEventListener('visibilitychange', () => { if (document.hidden) scheduleIdle(); else if (P.visible) { cancelIdle(); if (!P.world && P.meta) ensureWorld().then(() => draw()); } });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { scheduleIdle(); return; }
+    if (!P.visible) return;
+    cancelIdle();
+    if (P.follow && P.pendingFollow) { applyFollow(P.pendingFollow, { reload: !P.pendingFollow.viaEvent }); return; }
+    if (!P.world && P.meta) ensureWorld().then(() => draw());
+  });
 
   function remember() {
     if (!P.rel) return;
@@ -576,10 +754,18 @@ export function createStageView(root, ctx) {
   return {
     show(rel, t) {
       P.visible = true; cancelIdle();
+      const pend = P.follow && !document.hidden ? P.pendingFollow : null;
+      if (pend) {
+        P.pendingFollow = null;
+        if (pend.plan === P.rel && P.meta && (!rel || rel === P.rel)) { applyFollow(pend, { reload: !pend.viaEvent }); return; }
+        P.followJump = pend;
+        if (pend.plan !== rel) { ctx.go(`stage/${pend.plan}`); return; }
+      }
       open(rel, t).then(async () => { if (!P.world && P.meta) await ensureWorld(); draw(); });
     },
     hide() { P.visible = false; pause(); scheduleIdle(); },
     onEvent,
+    onAgent,
     notesChanged() { if (P.meta) { drawTrack(); renderInfo(); } },
     busy: () => !!P.composeData,
     remember,

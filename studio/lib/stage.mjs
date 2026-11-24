@@ -6,6 +6,7 @@ import path from 'node:path';
 import { Worker } from 'node:worker_threads';
 import { stripTypeScriptTypes } from 'node:module';
 import { SERIES, ENGINE, DATA, fileUrl, statSafe, isInside } from './common.mjs';
+import { loadAgents } from './agents.mjs';
 
 const natural = (a, b) => a.localeCompare(b, 'ru', { numeric: true, sensitivity: 'base' });
 const DEFAULT_LIB = path.join(SERIES, 'tests', 'town', 'lib');
@@ -233,6 +234,120 @@ export function createStage({ broadcast = () => {}, log = () => {} } = {}) {
     } catch { /* нет папки: движок другой версии */ }
   }
 
+  // ---- «следить за агентом»: любой plan.json серии и песочницы. Без вычислителя и видеокарты: только чтение JSON
+  // и сравнение планов (shots) по тексту, чтобы вкладка «Вживую» открыла план и встала на первый изменённый план.
+  const follow = { history: [], snaps: new Map(), timers: new Map(), last: null, files: [], filesAt: 0 };
+  const PLAN_RE = /(^|[\\/])scenes[\\/][^\\/]+[\\/]plan\.json$/i;
+  function snapOf(file) {
+    let text;
+    try { text = fs.readFileSync(file, 'utf8').replace(/^﻿/, ''); } catch { return null; }
+    let plan; try { plan = JSON.parse(text); } catch { return { partial: true }; }
+    const shots = (plan.shots || []).map((s) => JSON.stringify(s));
+    const starts = []; let acc = 0; for (const s of plan.shots || []) { starts.push(acc); acc += Number(s.dur) || 0; }
+    const lines = (plan.lines || []).map((l) => JSON.stringify(l));
+    const lineT = (plan.lines || []).map((l) => Number(l.t) || 0);
+    const { shots: _s, lines: _l, ...rest } = plan;
+    return { text, shots, starts, lines, lineT, rest: JSON.stringify(rest), title: plan.title || plan.id || null };
+  }
+  /** какие планы (1..N) изменились: сами shots, реплики в их времени; остальное (cast, captions ...) не привязано к плану */
+  function diffSnaps(a, b) {
+    const changed = new Set();
+    const n = Math.max(a.shots.length, b.shots.length);
+    for (let i = 0; i < n; i++) if (a.shots[i] !== b.shots[i]) changed.add(Math.min(i, b.shots.length - 1));
+    const shotAt = (t) => { let i = 0; while (i + 1 < b.starts.length && t >= b.starts[i + 1] - 1e-6) i++; return i; };
+    const oldLines = new Set(a.lines);
+    let linesChanged = 0;
+    b.lines.forEach((l, i) => { if (!oldLines.has(l)) { linesChanged++; changed.add(shotAt(b.lineT[i])); } });
+    if (a.lines.length > b.lines.length) linesChanged += a.lines.length - b.lines.length;
+    const list = [...changed].filter((i) => i >= 0).sort((x, y) => x - y);
+    return { list, linesChanged, other: a.rest !== b.rest, shotsBefore: a.shots.length, shotsAfter: b.shots.length };
+  }
+  function relOf(file) {
+    const abs = path.resolve(file);
+    if (isInside(abs, SANDBOX)) return `stage-sandbox/${path.basename(path.dirname(abs))}`;
+    const parts = path.relative(SERIES, abs).split(path.sep);
+    if (parts.length === 3 && parts[0] === 'scenes') return `scenes/${parts[1]}`;
+    if (parts.length === 4 && parts[1] === 'scenes') return `${parts[0]}/scenes/${parts[2]}`;
+    return null;
+  }
+  // кто правил, по ленте events.jsonl (роботы «Студия: ...» отзываются на правку сами и не считаются):
+  //   plan   событие --stage plan по этой сцене за 20 мин (точно, с текстом «что ставлю»)
+  //   scene  любое событие сессии по этой сцене за 20 мин (точно)
+  //   recent событие сессии по этой сцене за 6 ч (вероятно)
+  //   group  событие сессии по этой серии (ep2-beach, episode1 ...) за 6 ч (вероятно)
+  function whoChanged(rel) {
+    const p = rel.split('/'), name = p[p.length - 1], group = p.length === 3 ? p[0] : null;
+    const keys = new Set([rel, name, group ? `${group}/${name}` : name].filter(Boolean));
+    let text = '';
+    try {
+      const fd = fs.openSync(path.join(DATA, 'events.jsonl'), 'r');
+      try { const size = fs.fstatSync(fd).size, len = Math.min(size, 2 * 1024 * 1024), buf = Buffer.alloc(len); fs.readSync(fd, buf, 0, len, size - len); text = buf.toString('utf8'); } finally { fs.closeSync(fd); }
+    } catch { return null; }
+    const now = Date.now(), near = now - 20 * 60 * 1000, far = now - 6 * 3600 * 1000;
+    let scene = null, recent = null, grp = null;
+    for (const line of text.split('\n').reverse()) {
+      if (!line.startsWith('{')) continue;
+      let e; try { e = JSON.parse(line); } catch { continue; }
+      const t = Date.parse(e.time);
+      if (t < far) break;
+      if (!e.session || e.session === 'без имени' || /^Студия:/i.test(e.session) || e.source === 'owner' || e.source === 'manager') continue;
+      const sc = e.scene != null ? String(e.scene) : '';
+      const one = (via) => ({ session: e.session, message: via === 'plan' ? e.message || null : null, time: e.time, via, sure: via === 'plan' || via === 'scene' });
+      if (keys.has(sc)) {
+        if (t >= near && e.stage === 'plan') return one('plan');
+        if (t >= near) scene ||= one('scene'); else recent ||= one('recent');
+      } else if (group && (sc === group || sc.startsWith(group + '/'))) grp ||= one('group');
+    }
+    return scene || recent || grp;
+  }
+  const agentOf = (name) => { if (!name) return null; const a = loadAgents()[name]; return a ? { tool: a.tool || null, model: a.model || null } : null; };
+  function followCheck(file) {
+    const rel = relOf(file);
+    if (!rel) return;
+    const now = snapOf(file);
+    if (!now) return;
+    if (now.partial) { clearTimeout(follow.timers.get(file)); follow.timers.set(file, setTimeout(() => followCheck(file), 300)); return; }
+    const was = follow.snaps.get(file);
+    follow.snaps.set(file, now);
+    if (was && was.text === now.text) return;   // переписан тем же текстом: ничего не ставили
+    const d = was ? diffSnaps(was, now) : { list: [0], linesChanged: 0, other: true, shotsBefore: 0, shotsAfter: now.shots.length, fresh: true };
+    const who = whoChanged(rel);
+    const st = statSafe(file);
+    follow.last = {
+      follow: true, plan: rel, title: now.title, shot: (d.list[0] ?? 0) + 1, changed: d.list.slice(0, 40).map((i) => i + 1), changedCount: d.list.length,
+      linesChanged: d.linesChanged, other: d.other, shotsBefore: d.shotsBefore, shotsAfter: d.shotsAfter, fresh: !!d.fresh,
+      session: who?.session || null, message: who?.message || null, sessionVia: who?.via || null, sessionSure: !!who?.sure, agent: agentOf(who?.session),
+      changedAt: st ? new Date(st.mtimeMs).toISOString() : null, time: new Date().toISOString(),
+    };
+    follow.history.unshift(follow.last); follow.history.length = Math.min(follow.history.length, 20);
+    broadcast('stage', follow.last);
+  }
+  function followSoon(file) { clearTimeout(follow.timers.get(file)); follow.timers.set(file, setTimeout(() => { follow.timers.delete(file); followCheck(file); }, 900)); }   // 0,9 с тишины: генераторы пишут план в два захода (part*.py, потом auto-effects.mjs)
+  const planFiles = () => { if (Date.now() - follow.filesAt > 30000) { follow.files = listPlans().map((p) => p.file); follow.filesAt = Date.now(); } return follow.files; };
+  for (const f of planFiles()) { const s = snapOf(f); if (s && !s.partial) follow.snaps.set(f, s); }
+  const followWatch = [], followRoots = new Set();
+  function watchRoot(root) {
+    if (followRoots.has(root) || !statSafe(root)) return;
+    try {
+      const w = fs.watch(root, { recursive: true }, (_e, name) => { if (name && PLAN_RE.test(String(name))) { follow.filesAt = 0; followSoon(path.join(root, String(name))); } });
+      w.on('error', () => { followRoots.delete(root); try { w.close(); } catch { /* */ } });
+      followWatch.push(w); followRoots.add(root); follow.filesAt = 0;   // новая папка: список планов перечитать сразу
+    } catch { /* опрос справится */ }
+  }
+  const followMtime = new Map();
+  const followPoll = setInterval(() => {
+    watchRoot(SERIES); watchRoot(SANDBOX);   // песочницы могло не быть при запуске
+    for (const f of planFiles()) {
+      const st = statSafe(f); if (!st) continue;
+      const k = `${st.mtimeMs}:${st.size}`, was = followMtime.get(f);
+      followMtime.set(f, k);
+      if (follow.timers.has(f)) continue;
+      if ((was && was !== k) || (!was && !follow.snaps.has(f))) followSoon(f);   // правка или новый план
+    }
+  }, 1500);
+  watchRoot(SERIES); watchRoot(SANDBOX);
+  followPoll.unref();
+
   // ---- API
   async function meta(rel) {
     const p = planByRel(rel);
@@ -258,7 +373,7 @@ export function createStage({ broadcast = () => {}, log = () => {} } = {}) {
   return {
     listPlans,
     meta, frames,
-    status: () => ({ worker: !!worker, warnings: startWarnings, watched: [...watched.values()].map((x) => ({ rel: x.rel, version: x.version })) }),
-    close() { clearInterval(poll); for (const w of engineWatch) try { w.close(); } catch { /* */ } for (const x of watched.values()) try { x.fsw?.close(); } catch { /* */ } worker?.terminate(); },
+    status: () => ({ worker: !!worker, warnings: startWarnings, watched: [...watched.values()].map((x) => ({ rel: x.rel, version: x.version })), follow: follow.last, followHistory: follow.history, agents: Object.fromEntries(Object.entries(loadAgents()).map(([n, a]) => [n, { tool: a.tool || null, model: a.model || null }])) }),
+    close() { clearInterval(poll); clearInterval(followPoll); for (const w of followWatch) try { w.close(); } catch { /* */ } for (const w of engineWatch) try { w.close(); } catch { /* */ } for (const x of watched.values()) try { x.fsw?.close(); } catch { /* */ } worker?.terminate(); },
   };
 }

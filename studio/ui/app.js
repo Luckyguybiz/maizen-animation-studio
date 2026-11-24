@@ -87,6 +87,7 @@ const stageCtx = {
   upsertNote: (n) => upsertNote(n),
   go: (hash) => go(hash),
   sceneTitle: (id) => sceneTitle(id),
+  events: () => [...S.events.values()],
 };
 function showStage(on) {
   const root = $('#tab-stage');
@@ -952,6 +953,7 @@ function connect() {
     S.running = running;
     renderLiveSoon();
     if (!isNew || replay) return;
+    if (ev.stage === 'plan' && ev.source !== 'owner' && ev.source !== 'manager') { try { stageView?.onAgent?.(ev); } catch (e) { console.error(e); } }   // агент ставит план: «Вживую» следит
     if (ev.stage === 'notes') { if (ev.source === 'agent') toast(ev.message, 'info'); return; }
     if (ev.status === 'done') toast(`${stageInfo(ev.stage)[0]}${ev.scene ? ' ' + sceneTitle(ev.scene) : ''}: ${ev.message || 'готово'}`, 'ok');
     if (ev.status === 'error') toast(`${stageInfo(ev.stage)[0]}${ev.scene ? ' ' + sceneTitle(ev.scene) : ''}: ${ev.message || 'ошибка'}`, 'bad');
