@@ -368,6 +368,9 @@ function renderWorkers() {
     if (busy) parts.push(`${busy} ${plural(busy, 'работает', 'работают', 'работают')}`);
     if (waiting) parts.push(`${waiting} ${plural(waiting, 'ждёт', 'ждут', 'ждут')} видеокарту`);
     $('whoSummary').textContent = parts.length ? parts.join(', ') : ws.length ? 'сейчас никто не работает' : '';
+    // строка в шапке: по одной метке на работающую сессию (имя коротко и её модель), подробности в раскрытом блоке
+    $('whoPills').replaceChildren(...active.slice(0, 5).map((w) => h('span', { class: `pill ${w.state || ''}`, title: [w.name, w.doing, agentWords(w.agent)].filter(Boolean).join('. ') },
+      h('span', { class: 'dot' }), w.name.replace(/^Студия:\s*/, '').split(' ').slice(0, 2).join(' '), w.agent?.model ? h('small', null, String(w.agent.model).replace(/^.*\((.+)\)$/, '$1')) : null)));
     const shown = S.showAllWorkers ? [...active, ...rest] : active;
     $('workers').replaceChildren(...(shown.length ? shown.map(workerCard)
       : [h('div', { class: 'who-none' }, ws.length ? 'Сейчас никто не работает.' : 'Пока ни одна сессия ничего не сообщала.')]));
@@ -770,6 +773,7 @@ function openComposer() {
   $('cPlace').textContent = `Правка к месту: ${placeWords(v, t)}${v.kind === 'film' && part ? ` (в ролике ${fmtT(t)})` : v.partsStale ? ' в ролике. Сцена для этой версии ролика не известна: правка запишется ко времени в ролике' : ''}`;
   $('cError').hidden = true;
   $('composer').hidden = false; $('noteBar').hidden = true;
+  $('player').classList.add('composing');   // ролик становится ниже: текст правки и ролик видны вместе, без прокрутки
   $('cText').focus();
   $('composer').scrollIntoView({ block: 'nearest' });
 }
@@ -778,6 +782,7 @@ function closeComposer() {
   if (!S.composer) return;
   S.composer = null;
   $('composer').hidden = true; $('noteBar').hidden = false;
+  $('player').classList.remove('composing');
   $('cText').value = ''; $('cError').hidden = true;
   $('cFrame').removeAttribute('src');
 }
@@ -952,7 +957,7 @@ function initReview() {
 
   // как пользоваться: закрыли один раз, и подсказка больше не показывается сама
   const help = $('help');
-  help.hidden = store.get('review.help') === 'closed';
+  help.hidden = true;   // справка открывается кнопкой, сама место на экране не занимает
   $('helpClose').addEventListener('click', () => { help.hidden = true; store.set('review.help', 'closed'); });
   $('helpBtn').addEventListener('click', () => { help.hidden = !help.hidden; if (help.hidden) store.set('review.help', 'closed'); else help.scrollIntoView({ block: 'nearest' }); });
 
@@ -961,7 +966,6 @@ function initReview() {
   $('whoMore').addEventListener('click', () => { S.showAllWorkers = !S.showAllWorkers; renderWorkers(); });
   $('whoToggle').addEventListener('click', () => {
     const open = $('who').classList.toggle('open');
-    $('whoToggle').textContent = open ? 'Свернуть' : 'Показать';
     $('whoToggle').setAttribute('aria-expanded', String(open));
   });
   $('videosToggle').addEventListener('click', () => {
@@ -1011,6 +1015,7 @@ function initReview() {
 
   // правка
   $('noteBtn').addEventListener('click', openComposer);
+  $('noteOver').addEventListener('click', openComposer);
   $('cSave').addEventListener('click', saveComposer);
   $('cCancel').addEventListener('click', closeComposer);
   $('cText').addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); saveComposer(); } });

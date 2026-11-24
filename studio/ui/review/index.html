@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0f1216">
+<meta name="theme-color" content="#0e1014">
 <title>Проверка роликов: Maizen Animation Studio</title>
 <link rel="icon" href="/icon.png">
 <link rel="stylesheet" href="/review/style.css">
@@ -13,39 +13,41 @@
 
 <header class="top">
   <div class="brand">
-    <img src="/icon.png" alt="" width="40" height="40">
-    <div class="brand-text"><b>Maizen Animation Studio</b><span>Проверка роликов</span></div>
+    <img src="/icon.png" alt="" width="28" height="28">
+    <b>Проверка роликов</b>
   </div>
+  <button id="whoToggle" class="who-strip" type="button" aria-expanded="false" title="Кто работает сейчас: нажмите, чтобы раскрыть">
+    <span id="whoPills" class="who-pills"></span>
+    <span id="whoSummary" class="who-summary"></span>
+  </button>
   <div class="top-right">
     <span id="conn" class="conn" role="status" hidden>Нет связи со студией, пробуем снова</span>
     <span id="me" class="me"></span>
-    <button id="helpBtn" class="btn quiet" type="button">Как пользоваться</button>
-    <button id="logoutBtn" class="btn quiet" type="button" hidden>Выйти</button>
+    <button id="helpBtn" class="btn quiet small" type="button">Справка</button>
+    <button id="logoutBtn" class="btn quiet small" type="button" hidden>Выйти</button>
   </div>
 </header>
 
-<section id="help" class="help" aria-label="Как пользоваться" hidden>
-  <ol>
-    <li>Выберите ролик в списке «Ролики» и посмотрите его.</li>
-    <li>Увидели, что нужно исправить: остановитесь на этом месте и нажмите «Написать правку». Кадр и время сохранятся сами.</li>
-    <li>Когда правку исправят, она станет зелёной. Посмотрите это место и нажмите «Принято» или «Не исправлено».</li>
-    <li>Когда все правки исправлены и приняты, откройте черновик фильма и нажмите «Всё готово: запустить финальный рендер 4K». Дальше студия рисует фильм сама.</li>
-  </ol>
-  <p class="help-keys">С клавиатуры: пробел: пуск и пауза, стрелки влево и вправо: на 5 секунд, запятая и точка: на один кадр, N: написать правку.</p>
-  <button id="helpClose" class="btn" type="button">Понятно, скрыть</button>
-</section>
-
-<section id="who" class="who" aria-labelledby="whoTitle">
-  <div class="who-head">
-    <h2 id="whoTitle">Кто работает сейчас</h2>
-    <span id="whoSummary" class="who-summary"></span>
-    <button id="whoMore" class="btn quiet small" type="button" hidden></button>
-    <button id="whoToggle" class="btn quiet only-narrow" type="button" aria-expanded="false">Показать</button>
-  </div>
+<section id="who" class="who" aria-label="Кто работает сейчас">
   <div id="whoBody" class="who-body">
+    <div class="who-head">
+      <h2 id="whoTitle">Кто работает сейчас</h2>
+      <button id="whoMore" class="btn quiet small" type="button" hidden></button>
+    </div>
     <div id="workers" class="workers"></div>
     <div id="queue" class="queue" hidden></div>
   </div>
+</section>
+
+<section id="help" class="help" aria-label="Справка" hidden>
+  <ol>
+    <li>Выберите ролик слева.</li>
+    <li>Увидели, что нужно исправить: нажмите «Правка здесь» на ролике или клавишу N. Ролик встанет, кадр и время сохранятся сами, останется написать текст.</li>
+    <li>Исправленная правка становится зелёной. Посмотрите это место и нажмите «Принято» или «Не исправлено».</li>
+    <li>Все правки приняты: на черновике фильма нажмите «Всё готово: запустить финальный рендер 4K».</li>
+  </ol>
+  <p class="help-keys">Клавиши: пробел: пуск и пауза, стрелки: на 5 секунд, запятая и точка: на один кадр, N: правка, Ctrl+Enter: сохранить правку.</p>
+  <button id="helpClose" class="btn small" type="button">Закрыть</button>
 </section>
 
 <main class="main">
@@ -71,13 +73,8 @@
     </div>
     <div id="player" hidden>
       <div class="stage-head">
-        <div class="stage-title">
-          <h1 id="vTitle"></h1>
-          <div id="vMeta" class="muted"></div>
-        </div>
-        <div id="noteBar" class="note-bar">
-          <button id="noteBtn" class="btn primary big" type="button">Написать правку</button>
-        </div>
+        <h1 id="vTitle"></h1>
+        <div id="vMeta" class="muted"></div>
       </div>
       <div id="newVersion" class="banner" hidden>
         <span>Вышла новая версия этого ролика.</span>
@@ -89,6 +86,7 @@
       <div id="reviewBox" class="review" hidden></div>
       <div class="video-wrap">
         <video id="video" controls playsinline preload="metadata"></video>
+        <button id="noteOver" class="note-over" type="button" title="Остановить ролик и написать правку к этому кадру (клавиша N)">Правка здесь</button>
         <div id="videoError" class="video-error" hidden>Ролик не загрузился. Проверьте интернет и обновите страницу.</div>
       </div>
       <div id="timeline" class="timeline" aria-label="Шкала ролика: сцены и правки">
@@ -97,7 +95,24 @@
         <div id="tlHead" class="tl-head"></div>
       </div>
       <div id="markInfo" class="mark-info" hidden></div>
-      <div id="place" class="place" aria-live="off"></div>
+      <div class="controls">
+        <div id="noteBar" class="note-bar">
+          <button id="noteBtn" class="btn primary" type="button">Написать правку <kbd>N</kbd></button>
+        </div>
+        <div class="steps-row" role="group" aria-label="Перемотка">
+          <button class="btn small" type="button" data-seek="-5" title="Назад на 5 секунд (стрелка влево)">-5 с</button>
+          <button class="btn small" type="button" data-frame="-1" title="Кадр назад (запятая)">кадр &lsaquo;</button>
+          <button class="btn small" type="button" data-frame="1" title="Кадр вперёд (точка)">кадр &rsaquo;</button>
+          <button class="btn small" type="button" data-seek="5" title="Вперёд на 5 секунд (стрелка вправо)">+5 с</button>
+        </div>
+        <div id="place" class="place" aria-live="off"></div>
+        <div id="speed" class="seg" role="group" aria-label="Скорость">
+          <button type="button" data-speed="0.5">0.5x</button>
+          <button type="button" data-speed="1" class="on">1x</button>
+          <button type="button" data-speed="1.5">1.5x</button>
+          <button type="button" data-speed="2">2x</button>
+        </div>
+      </div>
       <div id="composer" class="composer" hidden>
         <div class="c-frame">
           <img id="cFrame" alt="Кадр, к которому пишется правка">
@@ -114,34 +129,12 @@
           </div>
         </div>
       </div>
-      <div class="controls">
-        <div class="steps-row" role="group" aria-label="Перемотка">
-          <button class="btn" type="button" data-seek="-5">Назад 5 с</button>
-          <button class="btn" type="button" data-frame="-1">Кадр назад</button>
-          <button class="btn" type="button" data-frame="1">Кадр вперёд</button>
-          <button class="btn" type="button" data-seek="5">Вперёд 5 с</button>
-        </div>
-        <div id="speed" class="seg" role="group" aria-label="Скорость">
-          <span class="seg-label">Скорость</span>
-          <button type="button" data-speed="0.5">0.5x</button>
-          <button type="button" data-speed="1" class="on">1x</button>
-          <button type="button" data-speed="1.5">1.5x</button>
-          <button type="button" data-speed="2">2x</button>
-        </div>
-      </div>
-      <div class="legend" aria-hidden="true">
-        <span>Кружки на шкале, правки:</span>
-        <span class="lg open">открыта</span>
-        <span class="lg in_progress">в работе</span>
-        <span class="lg fixed">исправлена</span>
-        <span class="lg verified">проверена</span>
-      </div>
     </div>
   </section>
 
   <section id="notesPanel" class="panel notes" aria-labelledby="notesTitle">
     <div class="panel-head">
-      <h2 id="notesTitle">Правки к этому ролику</h2>
+      <h2 id="notesTitle">Правки</h2>
     </div>
     <div id="filter" class="seg wide" role="group" aria-label="Какие правки показать">
       <button type="button" data-filter="all" class="on">Все</button>
