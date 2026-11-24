@@ -1,4 +1,4 @@
-// Заметки владельца и агента: studio/data/notes.json (массив), снимки кадров в data/frames.
+// Заметки владельца, менеджера (с сайта проверки: author 'manager', by: имя) и агента: studio/data/notes.json (массив), снимки кадров в data/frames.
 import fs from 'node:fs';
 import path from 'node:path';
 import {
@@ -7,6 +7,14 @@ import {
 } from './common.mjs';
 
 export const STATUS_RU = { open: 'открыто', in_progress: 'в работе', fixed: 'исправлено', verified: 'проверено' };
+/** кто написал заметку или запись её истории: «агент», «владелец», «менеджер ИМЯ» (менеджер пишет с сайта проверки) */
+export function authorRu(x) {
+  if (x?.author === 'agent') return 'агент';
+  if (x?.author === 'manager') return x.by ? `менеджер ${x.by}` : 'менеджер';
+  return 'владелец';
+}
+const AUTHORS = ['owner', 'agent', 'manager'];
+const byOf = (author, by) => (author === 'manager' && by != null && String(by).trim() ? String(by).trim().slice(0, 80) : undefined);
 
 export function loadNotes() {
   const v = readJson(NOTES_FILE, null);
@@ -87,13 +95,13 @@ export function createNote(notes, input) {
   if (!text) throw new Error('нужен текст заметки');
   const status = input.status ?? 'open';
   if (!STATUSES.includes(status)) throw new Error(`status: одно из ${STATUSES.join(', ')}`);
-  const author = input.author === 'agent' ? 'agent' : 'owner';
+  const author = AUTHORS.includes(input.author) ? input.author : 'owner';
   const id = nextId(notes);
   const now = new Date().toISOString();
   const time = numOrUndef(input.time);
   const scene = input.scene ? String(input.scene) : undefined;
   const note = clean({
-    id, created: now, updated: now, author, scene, time, shot: numOrUndef(input.shot), episodeTime: numOrUndef(input.episodeTime),
+    id, created: now, updated: now, author, by: byOf(author, input.by), scene, time, shot: numOrUndef(input.shot), episodeTime: numOrUndef(input.episodeTime),
     group: input.group ? String(input.group) : undefined, text, status,
     image: storeImage(input.image, id, scene, time),
   });
@@ -105,8 +113,8 @@ export function createNote(notes, input) {
 export function patchNote(notes, id, patch) {
   const note = notes.find((n) => String(n.id) === String(id));
   if (!note) { const e = new Error(`нет заметки ${id}`); e.status = 404; throw e; }
-  const who = patch.author === 'agent' ? 'agent' : patch.author === 'owner' ? 'owner' : undefined;
-  const entry = { time: new Date().toISOString(), author: who || 'owner' };
+  const who = AUTHORS.includes(patch.author) ? patch.author : 'owner';
+  const entry = clean({ time: new Date().toISOString(), author: who, by: byOf(who, patch.by) });
   let changed = false;
   if (patch.status !== undefined && patch.status !== note.status) {
     if (!STATUSES.includes(patch.status)) { const e = new Error(`status: одно из ${STATUSES.join(', ')}`); e.status = 400; throw e; }

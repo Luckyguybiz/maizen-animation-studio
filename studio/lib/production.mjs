@@ -6,7 +6,8 @@ import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { SERIES, TAKES, EXT, readJson, fileInfo, statSafe } from './common.mjs';
 import { parseCheck } from './state.mjs';
-import { filmReview } from './review.mjs';
+import { filmReview, byRu } from './review.mjs';
+import { finalState, finalWords } from './finalrun.mjs';
 
 export const TARGET_SECONDS = 22 * 60;
 const natural = (a, b) => a.localeCompare(b, 'ru', { numeric: true, sensitivity: 'base' });
@@ -208,6 +209,8 @@ export async function productionState(epName = 'episode1', { events = [], runnin
 
   const pub = exists ? publishState(epName) : null;
   const rv = film ? filmReview(epName) : null;
+  // финальный рендер, который сервер запускает сам после одобрения (lib/finalrun.mjs)
+  const fin = rv?.approved ? finalState(epName, { print: rv.print }) : null;
   const evs = events.filter(epEvent(epName));
   const lastOf = (stages) => evs.filter((e) => stages.includes(String(e.stage === 'gpu' && e.kind ? e.kind : e.stage).toLowerCase())).sort((a, b) => b.id - a.id)[0] || null;
   const stageOf = (r) => String(r.stage === 'gpu' && r.kind ? r.kind : r.stage).toLowerCase();   // ожидание видеокарты относится к своему этапу
@@ -257,11 +260,11 @@ export async function productionState(epName = 'episode1', { events = [], runnin
         details: [rv?.draftFresh ? `черновик 1280x720 по текущему плану: ${rv.draft.name}` : rv?.draft ? `черновик ${rv.draft.name} нарисован по старому плану: нужен новый (изменённые планы перерисуются, остальные из кэша)` : 'черновика ещё нет: python series/tools/render-film.py --quality draft',
           ...(rv?.pieces?.length && !rv.draftFresh ? [`готово кусков черновика: ${rv.pieces.length}`] : [])],
       }),
-      step('review', 'Одобрение владельца', {
+      step('review', 'Одобрение (владелец или менеджер)', {
         stages: ['review'],
         status: rv?.approved ? 'done' : rv?.state === 'changes' ? 'warn' : rv?.draftFresh ? 'active' : 'todo',
         progress: rv?.approved ? 1 : null,
-        summary: rv?.approved ? `черновик одобрен ${new Date(rv.record.time).toLocaleString('ru-RU')}${rv.record.by === 'owner-chat' ? ` (словами в чате: «${rv.record.quote}»)` : ''}` : rv?.state === 'changes' ? 'владелец просит правки: заметки на вкладке «Заметки», потом новый черновик' : rv?.draftFresh ? 'черновик готов: посмотрите его и нажмите «Одобрить черновик» или напишите заметки по месту в ролике' : 'ждёт черновика',
+        summary: rv?.approved ? `черновик одобрен ${byRu(rv.record.by, true)} ${new Date(rv.record.time).toLocaleString('ru-RU')}${rv.record.by === 'owner-chat' ? ` («${rv.record.quote}»)` : ''}` : rv?.state === 'changes' ? `${byRu(rv.record?.by)} просит правки: заметки на вкладке «Заметки», потом новый черновик` : rv?.draftFresh ? 'черновик готов: владелец или менеджер смотрит его и запускает финальный рендер или пишет заметки по месту в ролике' : 'ждёт черновика',
         warn: rv?.staleApproval ? 'план изменён после одобрения: нужен новый черновик и новое одобрение' : null,
         review: rv,
       }),
@@ -273,9 +276,17 @@ export async function productionState(epName = 'episode1', { events = [], runnin
     })]),
     film ? step('final', 'Чистовой 4K', {
       stages: ['final', 'render4k', 'uhd'],
-      status: rv?.final && rv.approved && Date.parse(rv.final.mtime) >= film.mtimeMs - 2000 ? 'done' : rv?.approved ? 'active' : 'todo',
-      progress: rv?.final && rv.approved && Date.parse(rv.final.mtime) >= film.mtimeMs - 2000 ? 1 : null,
-      summary: rv?.approved ? (rv.final && Date.parse(rv.final.mtime) >= film.mtimeMs - 2000 ? `render/${rv.final.name}: ${film.width}x${film.height}` : `можно рисовать ${film.width}x${film.height}: python series/tools/render-film.py --quality final`) : 'начнётся после одобрения черновика владельцем',
+      // пока идёт финальный рендер, запущенный студией, шаг «в работе», даже если прошлый файл 4K ещё лежит
+      status: fin?.state === 'running' ? 'active' : rv?.final && rv.approved && Date.parse(rv.final.mtime) >= film.mtimeMs - 2000 ? 'done' : rv?.approved ? 'active' : 'todo',
+      progress: fin?.state === 'running' ? (fin.pieces ? (fin.phase === 'join' ? fin.pieces : (fin.piece || 1) - 1) / (fin.pieces + 1) : null)
+        : rv?.final && rv.approved && Date.parse(rv.final.mtime) >= film.mtimeMs - 2000 ? 1 : null,
+      summary: rv?.approved
+        ? (fin?.state === 'running' ? `${finalWords(fin)} (${film.width}x${film.height}, запущен студией после одобрения)`
+          : rv.final && Date.parse(rv.final.mtime) >= film.mtimeMs - 2000 ? `render/${rv.final.name}: ${film.width}x${film.height}`
+            : fin?.state === 'error' ? `${finalWords(fin)} (запущен студией после одобрения)`
+              : `можно рисовать ${film.width}x${film.height}: python series/tools/render-film.py --quality final`)
+        : 'начнётся сам после одобрения черновика владельцем или менеджером',
+      warn: fin?.state === 'error' ? 'финальный рендер остановился с ошибкой: журнал render/render-final.log' : null,
     }) : step('final', 'Чистовой 4K', {
       stages: ['final', 'render4k', 'uhd'],
       // the scenes drawn in 1080p and the film brought to 4K by the master (assemble.py master) count as 4K too

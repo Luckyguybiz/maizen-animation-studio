@@ -386,7 +386,15 @@ try {
         // Пачка кадров: модель описывает картинки, не зная плана; сверку с планом делают правила в коде
         // (studio/lib/critic.mjs). Так модель не пересказывает план вместо картинки и не цепляется к синонимам.
         const judge = async (part, plan, verdicts, raw) => {
-          const d1 = await chat(id, { prompt: C.describePrompt(part), images: part.map((f) => f.file), system: C.describeSystem(plan, extra), max: a.max || 260 * part.length + 200, temp: a.temp ?? 0.1, json: true });
+          const ask1 = () => chat(id, { prompt: C.describePrompt(part), images: part.map((f) => f.file), system: C.describeSystem(plan, extra), max: a.max || 260 * part.length + 200, temp: a.temp ?? 0.1, json: true });
+          let d1;
+          // сервер модели пропал посреди проверки (видели 2026-11-24: ECONNRESET на 3-м ролике из 6): поднимаем заново и повторяем пачку один раз
+          try { d1 = await ask1(); } catch (e) {
+            if (!/нет связи с сервером/.test(e.message)) throw e;
+            say(`сервер модели пропал (${e.message}), поднимаю заново и повторяю пачку`);
+            await up(id, { persistent: !!a.keep });
+            d1 = await ask1();
+          }
           const descs = C.parseDescriptions(d1, part);
           if (!descs) { raw.push(d1); return; }
           verdicts.push(...C.judge(part, descs, plan));
@@ -396,6 +404,8 @@ try {
           const verdicts = [], raw = [];
           for (let i = 0; i < frames.length; i += C.BATCH) await judge(frames.slice(i, i + C.BATCH), plan, verdicts, raw);
           const rep = C.formatReport(title, verdicts, raw, { verbose: !!a.verbose });
+          const miss = plan ? C.missingLooks(plan) : [];
+          if (miss.length) rep.text += `\nНет внешности ролей ${miss.join(', ')} в studio/critic-cast.json: этих персонажей критик не узнаёт. Допиши их.`;
           // --report-dir: отчёт в JSON и кадры с замечаниями (для автокритика студии, bin/ai-watch.mjs)
           if (str(a['report-dir']) && video) {
             const dir = a['report-dir']; const stem = path.basename(video, path.extname(video));
@@ -421,6 +431,8 @@ try {
         for (const v of videos) {
           const plan = a['no-plan'] ? null : C.loadPlan(v, str(a.plan));
           if (plan && !plan.fits) say(`внимание: план ${plan.file} длится ${plan.total.toFixed(1)} с, ролик ${plan.videoDur.toFixed(1)} с; времена планов могут не совпасть`);
+          const miss = plan ? C.missingLooks(plan) : [];
+          if (miss.length) say(`внимание: нет внешности ролей ${miss.join(', ')} в studio/critic-cast.json: этих персонажей критик не проверяет`);
           const fr = C.pickFrames(v, plan, a.selftest ? 8 : limit);
           if (a.selftest) {
             // самопроверка: половине кадров подставлен чужой план, критик должен это заметить

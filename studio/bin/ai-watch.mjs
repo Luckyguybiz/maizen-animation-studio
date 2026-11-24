@@ -21,6 +21,7 @@ import { fileURLToPath } from 'node:url';
 import { sendEvent, readJson, writeJsonAtomic, LOGS } from '../lib/common.mjs';
 import * as W from '../lib/aiwatch.mjs';
 import { loadPlan } from '../lib/critic.mjs';
+import * as Q from '../lib/gpuq.mjs';
 
 const SELF = fileURLToPath(import.meta.url);
 const AI = process.env.MAIZEN_AI_BIN || path.join(path.dirname(SELF), 'ai.mjs');   // MAIZEN_AI_BIN: подмена для проверки сторожа без видеокарты
@@ -119,7 +120,9 @@ async function criticJob(batch, state) {
     const dest = W.criticReportFile(b.key, b.file);
     const framesDir = path.join(path.dirname(dest), 'frames');
     fs.mkdirSync(framesDir, { recursive: true });
-    for (const it of rep.items) if (it.frame && fs.existsSync(it.frame)) { const to = path.join(framesDir, path.basename(it.frame)); fs.copyFileSync(it.frame, to); it.frame = to; }
+    // кадры с именем как у отчёта: у pieces/piece-01 и pieces-draft/piece-01 они не должны затирать друг друга
+    const stem = path.basename(b.file, path.extname(b.file)); const own = W.videoStem(b.file);
+    for (const it of rep.items) if (it.frame && fs.existsSync(it.frame)) { const to = path.join(framesDir, path.basename(it.frame).replace(stem, own)); fs.copyFileSync(it.frame, to); it.frame = to; }
     writeJsonAtomic(dest, { ...rep, scene: b.key });
     Object.assign(rec, { reviewedMtime: b.mtimeMs, reviewedSize: b.size, fails: 0, report: dest });
     const s = rep.summary;
@@ -199,6 +202,9 @@ function scan(state, first) {
       const changed = rec.reviewedMtime !== v.mtimeMs || rec.reviewedSize !== v.size;
       const stable = now - v.mtimeMs > STABLE_MS && rec.seenSize === v.size;
       rec.seenSize = v.size;
+      // чистовой 4K фильма (render/pieces) рисуется по одобренному черновику, а черновик критик уже проверил:
+      // 12 кусков по 4K заняли бы видеокарту ещё на полтора часа. По заявке (ai.mjs report --video) проверяется и он.
+      if (tg.kind === 'film' && path.basename(path.dirname(v.file)) === 'pieces') { if (changed) { rec.reviewedMtime = v.mtimeMs; rec.reviewedSize = v.size; rec.skipped = 'чистовой 4K: проверяется черновик'; } continue; }
       if (changed && stable && (rec.fails || 0) < MAX_FAILS) {
         // ролик должен совпадать по длине с plan.json: иначе это другая версия или склейка, критик по плану не сработает
         if (loadPlan(v.file)) critic.push({ ...v, rel, key }); else { rec.reviewedMtime = v.mtimeMs; rec.reviewedSize = v.size; rec.skipped = 'длительность не совпала с plan.json'; }
@@ -225,7 +231,7 @@ function scan(state, first) {
       state.videos[rel] = state.videos[rel] || {};
       if (f.fresh) { state.videos[rel].fails = 0; f.fresh = false; }
       if ((state.videos[rel].fails || 0) >= MAX_FAILS) { f.drop = true; continue; }
-      if (!critic.some((c) => c.file === f.video)) critic.push({ file: f.video, name: path.basename(f.video), mtimeMs: st.mtimeMs, size: st.size, rel, key: W.targetOfVideo(f.video)?.key || W.sceneKeyOf(dir) });
+      { const c0 = critic.find((c) => c.file === f.video); if (c0) c0.forced = true; else critic.push({ file: f.video, name: path.basename(f.video), mtimeMs: st.mtimeMs, size: st.size, rel, key: W.targetOfVideo(f.video)?.key || W.sceneKeyOf(dir), forced: true }); }
     } else if (f.kind === 'lines' && fs.existsSync(f.plan)) {
       const rel = path.relative(path.dirname(path.dirname(SELF)), f.plan).split(path.sep).join('/');
       state.plans[rel] = state.plans[rel] || {};
@@ -236,6 +242,17 @@ function scan(state, first) {
   }
   for (let i = carry.length - 1; i >= 0; i--) if (carry[i].drop || (carry[i].kind === 'critic' ? !fs.existsSync(carry[i].video) : !fs.existsSync(carry[i].plan))) carry.splice(i, 1);
   return { critic, lines };
+}
+
+const DEFER_MAX = 45 * 60000;
+let deferSince = 0;
+/** рендер в очереди видеокарты (идёт или ждёт): его подпись, иначе '' */
+function renderBusy() {
+  try {
+    const q = Q.queueState({ clean: false });
+    const t = [...q.running, ...q.waiting].find((x) => x.stage !== 'ai' && !String(x.session || '').startsWith('Студия:'));
+    return t ? String(t.label || t.stage || 'рендер').slice(0, 80) : '';
+  } catch { return ''; }
 }
 
 log(`сторож запущен, pid ${process.pid}`);
@@ -251,9 +268,17 @@ for (;;) {
     status.pending = [...critic.map((c) => `критик: ${c.key} (${c.name})`), ...lines.map((l) => `реплики: ${l.key}`)];
     status.backoffUntil = backoffUntil > Date.now() ? new Date(backoffUntil).toISOString() : null;
     writeStatus();
+    // идёт рендер (его билет в очереди видеокарты): критик ждёт конца, чтобы не вклиниваться между кусками фильма
+    // и не удлинять черновик для владельца. Не дольше DEFER_MAX: тогда встаёт в очередь как обычно.
+    const busy = renderBusy();
+    if (critic.length && busy && !deferSince) deferSince = Date.now();
+    if (!critic.length || !busy) deferSince = 0;
+    // заявка агента (ai.mjs report: он ждёт ответа) идёт сразу, без ожидания конца рендера
+    const defer = critic.length && busy && !critic.some((c) => c.forced) && Date.now() - deferSince < DEFER_MAX;
+    if (defer) { status.pending = status.pending.map((p) => (p.startsWith('критик') ? `${p}: ждёт конца рендера (${busy})` : p)); writeStatus(); }
     if (Date.now() >= backoffUntil) {
-      if (critic.length) {
-        const batch = critic.slice(0, 6);
+      if (critic.length && !defer) {
+        const batch = [...critic.filter((x) => x.forced), ...critic.filter((x) => !x.forced)].slice(0, 6);
         await criticJob(batch, state); saveState(state);
         // выполненное убираем из заявок (если работа отложена из-за занятой карты, заявки остаются)
         if (Date.now() >= backoffUntil) for (const b of batch) { const i = carry.findIndex((f) => f.kind === 'critic' && path.resolve(f.video) === path.resolve(b.file)); if (i >= 0) carry.splice(i, 1); }

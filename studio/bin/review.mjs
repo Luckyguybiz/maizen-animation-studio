@@ -1,13 +1,16 @@
 #!/usr/bin/env node
-// Одобрение черновика владельцем (порядок: черновик -> одобрение владельца в студии -> чистовой 4K).
-//   node studio/bin/review.mjs status [--ep episode1] [--json]   что нарисовано и что решил владелец
+// Одобрение черновика (порядок: черновик -> одобрение владельца или менеджера -> чистовой 4K, он запускается сам).
+//   node studio/bin/review.mjs status [--ep episode1] [--json]   что нарисовано, что решили и как идёт финальный рендер
 //   node studio/bin/review.mjs gate [--ep episode1] [--print P]  код 0: чистовой можно; код 6: нельзя (и почему)
 //   node studio/bin/review.mjs owner-said --ep episode1 --quote "слова владельца из чата"
 //        одобрение, данное владельцем словами в чате, а не кнопкой: цитата обязательна и видна в студии.
 //        Агент сам себе одобрение не ставит; без слов владельца эта команда не применяется.
-// Одобряет владелец кнопкой «Одобрить черновик» на вкладке «Эпизод». Подробно: studio/README.md, раздел «Черновик и одобрение».
+// Одобряет владелец (вкладка «Эпизод» или страница /review) или менеджер (сайт проверки) кнопкой «Всё готово: запустить
+// финальный рендер 4K». После одобрения сервер студии сам запускает чистовой (lib/finalrun.mjs): второй раз руками его
+// запускать не надо. Подробно: studio/README.md, раздел «Черновик, одобрение и финальный рендер».
 import { parseArgv, api } from '../lib/common.mjs';
-import { filmReview, decide } from '../lib/review.mjs';
+import { filmReview, decide, byRu } from '../lib/review.mjs';
+import { finalState, finalWords } from '../lib/finalrun.mjs';
 
 const a = parseArgv(process.argv.slice(2), ['json', 'help']);
 const [cmd] = a._;
@@ -18,7 +21,8 @@ function tell(r) {
   const out = [`${ep}: ${r.stateRu} (план ${r.print})`];
   if (r.draft) out.push(`  черновик: ${r.draft.name}, ${new Date(r.draft.mtime).toLocaleString('ru-RU')}${r.draftFresh ? ', по текущему плану' : `, по старому плану ${r.draft.source || '?'}`}`);
   if (r.pieces.length) out.push(`  кусков черновика: ${r.pieces.length}`);
-  if (r.record) out.push(`  решение: ${r.record.status === 'approved' ? 'одобрено' : 'нужны правки'} ${new Date(r.record.time).toLocaleString('ru-RU')} (${r.record.by}${r.record.quote ? `: «${r.record.quote}»` : ''}) по плану ${r.record.source}${r.staleApproval ? ', план с тех пор изменён' : ''}`);
+  if (r.record) out.push(`  решение: ${r.record.status === 'approved' ? `одобрено ${byRu(r.record.by, true)}` : `нужны правки (${byRu(r.record.by)})`} ${new Date(r.record.time).toLocaleString('ru-RU')}${r.record.quote ? `: «${r.record.quote}»` : ''} по плану ${r.record.source}${r.staleApproval ? ', план с тех пор изменён' : ''}`);
+  if (r.approved) out.push(`  ${finalWords(finalState(ep, { print: r.print }))}`);
   return out.join('\n');
 }
 
@@ -33,19 +37,21 @@ if (!cmd || a.help) {
   // --print: the print the caller is about to draw (render-film.py) must be the approved one
   const want = typeof a.print === 'string' ? a.print : null;
   if (r?.approved && want && want !== r.print) { console.error(`чистовой 4K не начат: рисуется отпечаток ${want}, одобрен ${r.print}`); process.exitCode = 6; }
-  else if (r?.approved) { console.log(`чистовой можно: черновик плана ${r.print} одобрен (${r.record.by}, ${new Date(r.record.time).toLocaleString('ru-RU')})`); process.exitCode = 0; }
+  else if (r?.approved) { console.log(`чистовой можно: черновик плана ${r.print} одобрен ${byRu(r.record.by, true)}, ${new Date(r.record.time).toLocaleString('ru-RU')}`); process.exitCode = 0; }
   else {
-    console.error(`чистовой 4K не начат: владелец ещё не одобрил черновик текущего плана.\n${tell(r)}\n` +
-      'Порядок: черновик (python series/tools/render-film.py --quality draft) -> владелец смотрит его на вкладке «Эпизод» и жмёт «Одобрить черновик» -> чистовой.');
+    console.error(`чистовой 4K не начат: черновик текущего плана ещё не одобрен ни владельцем, ни менеджером.\n${tell(r)}\n` +
+      'Порядок: черновик (python series/tools/render-film.py --quality draft) -> владелец или менеджер смотрит его и жмёт «Всё готово: запустить финальный рендер 4K» -> чистовой запускается сам.');
     process.exitCode = 6;
   }
 } else if (cmd === 'owner-said') {
   const quote = typeof a.quote === 'string' ? a.quote.trim() : '';
   if (quote.length < 3) { console.error('нужна цитата владельца: --quote "..."'); process.exitCode = 2; }
   else {
-    let r;
-    try { r = (await api('POST', '/api/review', { ep, action: 'approve', by: 'owner-chat', quote })).review; }
+    let r, viaServer = false;
+    try { r = (await api('POST', '/api/review', { ep, action: 'approve', by: 'owner-chat', quote })).review; viaServer = true; }
     catch (e) { if (e.http) { console.error(e.message); process.exitCode = 1; } else r = decide(ep, 'approve', { by: 'owner-chat', quote }); }
     if (r) console.log(tell(r));
+    if (r && viaServer) console.log('Финальный рендер 4K сервер студии запускает сам сразу после одобрения: второй раз его запускать не надо.');
+    else if (r) console.log('Сервер студии не отвечает: одобрение записано в файл, финальный рендер сам не начался (python series/tools/render-film.py --quality final).');
   }
 } else { console.error(`нет команды ${cmd}`); process.exitCode = 2; }

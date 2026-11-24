@@ -1,19 +1,21 @@
-// Одобрение черновика владельцем: порядок «черновик -> одобрение владельца -> чистовой 4K».
+// Одобрение черновика: порядок «черновик -> одобрение (владелец или менеджер) -> чистовой 4K».
 //
 // Черновик фильма рисуется в 1280x720 из того же плана (series/<эп>/render/film.json): render-film.py --quality draft
 // пишет render/film-draft.mp4 и render/film-draft.src (отпечаток того, что показывает черновик: filmPrint ниже).
-// Владелец смотрит черновик в студии и жмёт «Одобрить» или пишет заметки. Одобрение помнит отпечаток плана:
+// Владелец (в студии) или менеджер (на сайте проверки) смотрит черновик и жмёт «Всё готово: запустить финальный рендер 4K»
+// или пишет заметки. Сразу после одобрения сервер сам запускает чистовой (lib/finalrun.mjs). Одобрение помнит отпечаток плана:
 // план поменялся после одобрения, и оно устарело (нужен новый черновик изменённых планов и новое одобрение).
 // Чистовой 4K (render-film.py --quality final) без одобрения текущего плана не начинается.
 //
 // Хранится в studio/data/review.json: { "<эп>": { film: { status, source, draft, time, by, quote?, history: [...] } } }
+// by: 'owner' (кнопка в студии), 'owner-chat' (слова владельца в чате, с цитатой), 'manager:<имя>' (кнопка на сайте проверки).
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { DATA, SERIES, readJson, writeJsonAtomic, fileInfo, statSafe } from './common.mjs';
 
 export const REVIEW_FILE = path.join(DATA, 'review.json');
-export const REVIEW_RU = { none: 'черновика нет', drawing: 'черновик рисуется', waiting: 'ждёт владельца', approved: 'одобрено', changes: 'нужны правки', stale: 'план изменён после черновика' };
+export const REVIEW_RU = { none: 'черновика нет', drawing: 'черновик рисуется', waiting: 'ждёт решения', approved: 'одобрено', changes: 'нужны правки', stale: 'план изменён после черновика' };
 
 /** отпечаток того, что показывает фильм: план, render/tune.json, все файлы библиотеки, все медиафайлы, названные в плане.
  *  Тот же считает series/tools/film_print.py (render-film.py): строки по порядку, sha256, 12 знаков. Поменялся голос,
@@ -56,6 +58,14 @@ export function filmPrint(planFile) {
   return print;
 }
 
+/** кто решил, словами: byRu('manager:Аня') -> «менеджер Аня»; byRu(by, true) -> «менеджером Аня» (одобрено кем) */
+export function byRu(by, instrumental = false) {
+  const m = /^manager:(.+)$/s.exec(String(by || ''));
+  if (m) return `${instrumental ? 'менеджером' : 'менеджер'} ${m[1]}`;
+  if (by === 'owner-chat') return instrumental ? 'владельцем словами в чате' : 'владелец словами в чате';
+  return instrumental ? 'владельцем' : 'владелец';
+}
+
 export function loadReview() { const v = readJson(REVIEW_FILE, null); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; }
 
 function paths(ep) {
@@ -63,7 +73,7 @@ function paths(ep) {
   return { render, plan: path.join(render, 'film.json'), draft: path.join(render, 'film-draft.mp4'), draftSrc: path.join(render, 'film-draft.src'), final: path.join(render, 'film-4k.mp4'), pieces: path.join(render, 'pieces-draft') };
 }
 
-/** состояние проверки фильма эпизода: что нарисовано, по какому плану, что решил владелец */
+/** состояние проверки фильма эпизода: что нарисовано, по какому плану, что решили и кто (владелец или менеджер) */
 export function filmReview(ep) {
   const p = paths(ep);
   if (!statSafe(p.plan)) return null;
@@ -86,14 +96,16 @@ export function filmReview(ep) {
     ep, print, state, stateRu: REVIEW_RU[state], approved, draftFresh,
     draft: draft ? { ...draft, source: draftSrc } : null, pieces,
     final: fileInfo(p.final),
-    record: rec, staleApproval: !!(rec && rec.status === 'approved' && rec.source !== print),
+    record: rec, by: rec ? byRu(rec.by) : null, staleApproval: !!(rec && rec.status === 'approved' && rec.source !== print),
   };
 }
 
-/** решение владельца: approve (одобрить черновик текущего плана) или changes (нужны правки) */
+/** решение владельца или менеджера (by: 'owner', 'owner-chat', 'manager:<имя>'): approve (одобрить черновик текущего
+ *  плана) или changes (нужны правки) */
 export function decide(ep, action, { by = 'owner', quote, note } = {}) {
   if (!/^episode\d+$/i.test(ep)) throw Object.assign(new Error('ep: episodeN'), { status: 400 });
   if (!['approve', 'changes'].includes(action)) throw Object.assign(new Error('action: approve или changes'), { status: 400 });
+  by = String(by || 'owner').slice(0, 100);
   const cur = filmReview(ep);
   if (!cur) throw Object.assign(new Error(`нет плана фильма series/${ep}/render/film.json`), { status: 404 });
   if (action === 'approve' && !cur.draftFresh) throw Object.assign(new Error('одобрять нечего: черновика по текущему плану ещё нет'), { status: 409 });

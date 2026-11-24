@@ -77,6 +77,8 @@ function probe(file, mtimeMs) {
     });
   });
   probeCache.set(key, p);
+  // длина не прочиталась (файл ещё пишется или ffprobe не успел на занятой машине): через 20 с спросим снова
+  p.then((d) => { if (d == null) setTimeout(() => { if (probeCache.get(key) === p) probeCache.delete(key); }, 20000).unref(); });
   if (probeCache.size > 400) probeCache.delete(probeCache.keys().next().value);
   return p;
 }

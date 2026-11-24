@@ -57,7 +57,7 @@ export const STAGES = {
   audio: ['звук', '#ff8fc8'], mix: ['звук', '#ff8fc8'], lipsync: ['губы', '#ff8fc8'], join: ['сборка', '#4fd1c5'], episode: ['сборка', '#4fd1c5'], master: ['мастер', '#4fd1c5'],
   sheet: ['лист кадров', '#b48cff'], skins: ['скины', '#e0a96d'], models: ['модели', '#e0a96d'], faces: ['лица', '#e0a96d'],
   notes: ['заметки', '#f2b54b'], studio: ['студия', '#9aa4b5'], test: ['тест', '#9aa4b5'], setup: ['подготовка', '#9aa4b5'],
-  gpu: ['очередь GPU', '#e8c46a'], ai: ['ИИ', '#9fd3ff'], publish: ['публикация', '#ff9f7a'], thumbs: ['обложки', '#ff9f7a'], llm: ['LLM', '#9fd3ff'], download: ['загрузка', '#9aa4b5'],
+  gpu: ['очередь GPU', '#e8c46a'], deadline: ['срок', '#ff6b6b'], ai: ['ИИ', '#9fd3ff'], publish: ['публикация', '#ff9f7a'], thumbs: ['обложки', '#ff9f7a'], llm: ['LLM', '#9fd3ff'], download: ['загрузка', '#9aa4b5'],
 };
 export const stageInfo = (s) => STAGES[String(s || '').toLowerCase()] || [String(s || '?'), '#9aa4b5'];
 export const stageChip = (s) => { const [label, color] = stageInfo(s); return h('span', { class: 'stage', style: { background: color } }, label); };

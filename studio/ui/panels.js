@@ -90,7 +90,43 @@ function renderGpuMini() {
   fill(el, h('a', { href: '#sessions', title: 'очередь видеокарты: вкладка «Сессии»' },
     h('span', { class: 'gq-dot' }), `GPU: идёт ${g.running.length}${g.waiting.length ? `, ждут ${g.waiting.length}` : ''}`));
 }
+// ---- сроки задач (studio/bin/deadline.mjs): сколько осталось, просрочка красным, продления
+const fmtLeft = (min) => { const m = Math.round(Math.abs(min)); return m >= 60 ? `${Math.floor(m / 60)} ч ${m % 60} мин` : `${m} мин`; };
+function deadlineText(d) {
+  if (d.state === 'done') return `закрыт ${clock(d.doneAt)}`;
+  return d.left >= 0 ? `осталось ${fmtLeft(d.left)}` : `просрочен на ${fmtLeft(d.left)}`;
+}
+function liveDeadline(d) {
+  // остаток считается здесь же по часам окна: полоса идёт и без новых событий
+  if (!d || d.done) return d;
+  const now = Date.now(), start = Date.parse(d.started), end = Date.parse(d.deadline), left = (end - now) / 60000;
+  const state = left < 0 ? 'over' : left < Math.max(5, 0.15 * (end - start) / 60000) ? 'soon' : 'ok';
+  return { ...d, left, share: Math.max(0, Math.min(1, (now - start) / Math.max(1, end - start))), state };
+}
+function deadlineBlock(d0) {
+  const d = liveDeadline(d0);
+  if (!d) return h('div', { class: 'dl dl-none' }, h('span', { class: 'chip' }, 'без срока'), h('span', { class: 'muted' }, ' задача без предела по времени: deadline.mjs set'));
+  const cls = { ok: 'ok', soon: 'warn', over: 'bad', done: 'info' }[d.state];
+  return h('div', { class: `dl dl-${d.state}` },
+    h('div', { class: 'dl-head' }, h('span', { class: `chip ${cls}` }, d.state === 'done' ? 'срок закрыт' : 'срок'), h('b', { class: 'dl-task', title: d.task }, d.task), h('span', { class: 'grow' }),
+      h('span', { class: `dl-left ${cls}` }, deadlineText(d))),
+    d.state !== 'done' ? h('div', { class: `bar dl-bar ${d.state}` }, h('i', { style: { width: `${Math.round(d.share * 100)}%` } })) : null,
+    h('div', { class: 'muted dl-foot' }, `с ${clock(d.started)} до ${clock(d.deadline)}, дано ${d.minutes} мин`,
+      d.extended?.length ? h('span', { class: 'dl-ext', title: d.extended.map((x) => `${clock(x.at)} +${x.minutes} мин: ${x.why}`).join(' / ') }, `, продлён ${d.extended.length} раз`) : null,
+      d.result ? `. ${d.result}` : null));
+}
+function renderDeadlines() {
+  const el = $('#deadlines');
+  if (!el || !R.lanes) return;
+  const open = R.lanes.lanes.filter((l) => l.deadline && !l.deadline.done).map((l) => ({ l, d: liveDeadline(l.deadline) }));
+  el.hidden = !open.length;
+  fill(el, open.map(({ l, d }) => h('span', { class: `dl-pill dl-${d.state}`, title: `${l.name}: ${d.task}` },
+    h('span', { class: 'dl-who' }, l.name.split(' ')[0]), ' ', deadlineText(d))));
+}
+setInterval(() => { renderDeadlines(); if (R.tab === 'sessions') document.querySelectorAll('.lane').length && renderSessions(); }, 30000);
+
 function renderBadges() {
+  renderDeadlines();
   const sb = $('#sessBadge');
   if (sb && R.lanes) { const busy = R.lanes.lanes.filter((l) => l.state === 'busy' || l.state === 'waiting').length; sb.textContent = busy ? String(busy) : ''; }
   const mb = $('#machBadge');
@@ -233,6 +269,7 @@ function laneCard(l) {
   return h('div', { class: `lane st-${l.state}`, style: { borderTopColor: color } },
     h('div', { class: 'lane-head' }, h('span', { class: 'lane-dot', style: { background: color } }), h('div', { class: 'lane-name' }, h('b', null, l.name === NO_SESSION ? 'Без имени' : l.name), h('small', null, l.role || '')),
       h('span', { class: `chip ${stateCls}` }, l.stateText)),
+    deadlineBlock(l.deadline),
     c ? h('div', { class: 'lane-cur' },
       h('div', { class: 'run-head' }, h('span', { class: `st-ico ${c.status}` }, EV_ICON[c.status] || '?'), stageChip(c.stage), c.scene ? h('b', null, CTX.sceneTitle(c.scene)) : null, c.shot != null ? h('span', { class: 'muted' }, `план ${c.shot}`) : null, h('span', { class: 'grow' }),
         h('span', { class: 'muted' }, c.ended ? `${c.status === 'error' ? 'ошибка' : 'готово'} ${ago(c.ended)}` : span(c.started))),

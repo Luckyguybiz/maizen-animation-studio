@@ -47,7 +47,10 @@ export function detect(env = process.env) {
 export function hello(session, opts = {}, env = process.env) {
   if (!session) throw new Error('нужно имя сессии: --session "ИМЯ"');
   const all = loadAgents();
-  const rec = { ...(all[session] || {}), ...detect(env) };
+  const seen = detect(env);
+  // another tool named (a local model, Codex): the Claude Code profile and subscription of the caller are not its own
+  if (typeof opts.tool === 'string' && opts.tool.trim() && opts.tool.trim() !== seen.tool) for (const k of ['tool', 'app', 'account', 'plan', 'profile']) delete seen[k];
+  const rec = { ...(all[session] || {}), ...seen };
   for (const k of FIELDS) if (typeof opts[k] === 'string' && opts[k].trim()) rec[k] = opts[k].trim().slice(0, 80);
   if (rec.account && rec.account.includes('@') && !rec.account.includes('***')) rec.account = maskEmail(rec.account);
   rec.updated = new Date().toISOString();

@@ -113,7 +113,7 @@ function renderBadges() {
   const open = S.notes.filter((n) => n.status === 'open' || n.status === 'in_progress').length;
   const nb = $('#notesBadge');
   nb.textContent = open || '';
-  nb.classList.toggle('hot', S.notes.some((n) => n.status === 'open' && n.author === 'owner'));
+  nb.classList.toggle('hot', S.notes.some((n) => n.status === 'open' && (n.author === 'owner' || n.author === 'manager')));
   const v = S.st.voice;
   $('#voiceBadge').textContent = v.lines.length ? `${v.takeCount}/${v.lines.length}` : '';
   const ep = S.st.episodes.at(-1);
@@ -635,11 +635,11 @@ function noteCard(n, { time, onPick, board } = {}) {
       h('b', null, `#${n.id}`),
       onPick && time != null ? h('span', { class: 'mono muted' }, fmtT(time)) : whereLink(n),
       n.group ? h('span', { class: 'tag' }, n.group) : null,
-      h('span', { class: `author ${n.author}` }, n.author === 'agent' ? 'агент' : 'владелец'),
+      h('span', { class: `author ${n.author}` }, n.author === 'agent' ? 'агент' : n.author === 'manager' ? `менеджер${n.by ? ' ' + n.by : ''}` : 'владелец'),
       h('span', { class: 'sp' }),
       statusSelect(n)),
     textEl,
-    hist.map((x) => h('div', { class: `note-hist ${x.author}` }, h('b', null, `${x.author === 'agent' ? 'Агент' : 'Владелец'}${x.status ? ', ' + STATUS[x.status] : ''}:`), x.msg)),
+    hist.map((x) => h('div', { class: `note-hist ${x.author}` }, h('b', null, `${x.author === 'agent' ? 'Агент' : x.author === 'manager' ? `Менеджер${x.by ? ' ' + x.by : ''}` : 'Владелец'}${x.status ? ', ' + STATUS[x.status] : ''}:`), x.msg)),
     board && !editing ? h('div', { class: 'note-actions' },
       h('span', { class: 'muted', style: { fontSize: '11.5px', flex: 1 } }, when(n.updated || n.created)),
       h('button', { class: 'btn small ghost', onclick: (e) => { e.stopPropagation(); S.editing = n.id; rerenderNotes(); } }, 'изменить'),

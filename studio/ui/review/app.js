@@ -1,0 +1,1054 @@
+// Страница проверки роликов: менеджер (через вход по коду) и владелец (локально) смотрят ролики, пишут правки
+// к месту в ролике и видят, кто сейчас работает. Один файл на две страницы: login.html и index.html.
+// Данные: GET /api/site раз в 5 секунд. Страница живёт под строгой CSP: никаких innerHTML со стилями,
+// позиции на шкале ставятся через el.style (CSSOM), это CSP не запрещает.
+
+const $ = (id) => document.getElementById(id);
+
+/** элемент: h('div', {class, onclick, title, ...}, дети...). Строки становятся текстом, null пропускается. */
+function h(tag, props, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (v === null || v === undefined || v === false) continue;
+    if (k === 'class') el.className = v;
+    else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else if (k === 'style') Object.assign(el.style, v);
+    else el.setAttribute(k, v === true ? '' : String(v));
+  }
+  for (const kid of kids.flat(3)) {
+    if (kid === null || kid === undefined || kid === false) continue;
+    el.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
+  }
+  return el;
+}
+
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch { /* личный режим: живём без памяти */ } },
+};
+
+// ---------- слова и числа
+const plural = (n, one, few, many) => { const a = Math.abs(n) % 100, b = a % 10; return a > 10 && a < 20 ? many : b === 1 ? one : b >= 2 && b <= 4 ? few : many; };
+const pad = (n) => String(n).padStart(2, '0');
+/** место в ролике: 0:07, 12:05, 1:02:03 */
+export function fmtT(sec) {
+  const s = Math.max(0, Math.floor(Number(sec) || 0));
+  const hh = Math.floor(s / 3600), mm = Math.floor((s % 3600) / 60), ss = s % 60;
+  return hh ? `${hh}:${pad(mm)}:${pad(ss)}` : `${mm}:${pad(ss)}`;
+}
+/** длина словами: 41 с, 8 мин 12 с */
+export function fmtDur(sec) {
+  const s = Math.round(Number(sec) || 0);
+  if (!s) return '';
+  if (s < 60) return `${s} с`;
+  const m = Math.floor(s / 60), r = s % 60;
+  return r ? `${m} мин ${r} с` : `${m} мин`;
+}
+const MONTHS = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+/** когда: сегодня в 14:20, вчера в 9:05, 22 ноября */
+export function when(iso, now = new Date()) {
+  const d = new Date(iso);
+  if (!iso || Number.isNaN(d.getTime())) return '';
+  const day = (x) => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
+  const diff = Math.round((day(now) - day(d)) / 86400000);
+  const hm = `${d.getHours()}:${pad(d.getMinutes())}`;
+  if (diff === 0) return `сегодня в ${hm}`;
+  if (diff === 1) return `вчера в ${hm}`;
+  return `${d.getDate()} ${MONTHS[d.getMonth()]}${d.getFullYear() !== now.getFullYear() ? ' ' + d.getFullYear() : ''}`;
+}
+/** как давно: только что, 5 мин назад, 2 ч назад, дальше дата */
+export function ago(iso, now = Date.now()) {
+  const t = Date.parse(iso);
+  if (!Number.isFinite(t)) return '';
+  const m = Math.floor((now - t) / 60000);
+  if (m < 1) return 'только что';
+  if (m < 60) return `${m} мин назад`;
+  if (m < 24 * 60) return `${Math.floor(m / 60)} ч назад`;
+  return when(iso, new Date(now));
+}
+const minutesWords = (min) => { const m = Math.max(0, Math.round(min)); return m >= 60 ? `${Math.floor(m / 60)} ч ${m % 60} мин` : `${m} мин`; };
+const r3 = (x) => Math.round(Number(x) * 1000) / 1000;
+
+const STATUS = { open: 'открыта', in_progress: 'в работе', fixed: 'исправлена: проверьте', verified: 'проверена' };
+const STATUS_CHIP = { open: 'red', in_progress: 'yellow', fixed: 'green', verified: 'grey' };
+const WORKER_STATE = { busy: 'работает', waiting: 'ждёт видеокарту', quiet: 'тихо', idle: 'между задачами', none: 'пока ничего не сообщала', error: 'ошибка' };
+const STEP_STATE = { done: 'готово', active: 'в работе', warn: 'нужно внимание', todo: 'ещё не начато' };
+
+// ---------- чистая логика (её же проверяет node по образцу данных)
+
+/** название части фильма без повторов: «Сцена s12 Погоня», «Сцена 1», «Пляж: part12» */
+export function partLabel(part) {
+  const short = String(part.scene || '').split('/').pop();
+  const title = String(part.title || '').trim();
+  if (!title || title === short) return `Сцена ${short}`;
+  if (/^сцена/i.test(title) || title.includes(short)) return title;
+  return `Сцена ${short} ${title}`;
+}
+
+/** куда ляжет правка, написанная в момент t ролика v (по договору с сервером) */
+export function placeAt(v, t) {
+  t = Math.max(0, Number(t) || 0);
+  if (v.kind === 'film') {
+    const part = (v.parts || []).find((p) => t >= p.start - 1e-6 && t < p.start + p.dur + 1e-6);
+    if (part) return { scene: part.scene, time: r3(Math.max(0, t - part.start)), episodeTime: r3(t), part };
+    return { scene: v.id, time: r3(t), episodeTime: r3(t), part: null };
+  }
+  const shots = v.shots || [];
+  const shot = shots.find((s) => t >= s.start - 1e-6 && t < s.start + s.dur) || (shots.length ? shots[shots.length - 1] : null);
+  return { scene: v.id, time: r3(t), ...(shot ? { shot: shot.n } : {}) };
+}
+
+/** то же место словами: что показать человеку */
+export function placeWords(v, t) {
+  const p = placeAt(v, t);
+  if (v.kind === 'film') return p.part ? `${partLabel(p.part)}, ${fmtT(p.time)}` : fmtT(t);
+  return p.shot != null ? `План ${p.shot}, ${fmtT(t)}` : fmtT(t);
+}
+
+/** правки ролика с местом на его шкале, по времени; правки без времени в конце.
+ *  У фильма, части которого перерисованы после сборки (partsStale), частей нет: правки к его сценам (partScenes) идут
+ *  без места на шкале (lost), а правки к самому фильму стоят по времени в ролике. */
+export function notesFor(v, notes) {
+  const out = [];
+  if (v.kind === 'film') {
+    const parts = new Map(), lost = new Map();
+    for (const p of v.parts || []) if (!parts.has(p.scene)) parts.set(p.scene, p);
+    for (const p of v.partScenes || []) if (!lost.has(p.scene)) lost.set(p.scene, p);
+    for (const n of notes || []) {
+      const part = parts.get(n.scene);
+      if (part) out.push({ n, part, at: n.time == null ? null : part.start + Math.min(Math.max(0, n.time), part.dur || Infinity) });
+      else if (n.scene === v.id) out.push({ n, part: null, at: n.time ?? n.episodeTime ?? null });
+      else if (lost.has(n.scene)) out.push({ n, part: null, lost: lost.get(n.scene), at: null });
+    }
+  } else {
+    for (const n of notes || []) if (n.scene === v.id) out.push({ n, part: null, at: n.time ?? null });
+  }
+  return out.sort((a, b) => (a.at == null) - (b.at == null) || (a.at ?? 0) - (b.at ?? 0) || (Number(a.n.id) || 0) - (Number(b.n.id) || 0));
+}
+
+/** общие правки: без сцены или к сцене, ролика которой в списке нет. Без этой строки их на сайте не было бы видно. Новые сверху. */
+export function generalNotes(videos, notes) {
+  const taken = new Set();
+  for (const v of videos || []) {
+    taken.add(v.id);
+    for (const p of v.parts || []) taken.add(p.scene);
+    for (const p of v.partScenes || []) taken.add(p.scene);
+  }
+  return (notes || []).filter((n) => !n.scene || !taken.has(n.scene))
+    .map((n) => ({ n, part: null, at: null, general: true }))
+    .sort((a, b) => String(b.n.created || '').localeCompare(String(a.n.created || '')) || (Number(b.n.id) || 0) - (Number(a.n.id) || 0));
+}
+
+export const FILTERS = {
+  all: () => true,
+  open: (n) => n.status === 'open' || n.status === 'in_progress',
+  fixed: (n) => n.status === 'fixed' || n.status === 'verified',
+};
+
+/** метки на карточке ролика простыми словами: [{text, color}] */
+export function videoChips(v) {
+  const chips = [];
+  const c = v.notes || {};
+  const open = (c.open || 0) + (c.in_progress || 0);
+  if (v.pending) chips.push({ text: 'записывается', color: 'yellow' });
+  if (v.review?.approved) {
+    const f = v.final?.state;
+    chips.push(f === 'running' ? { text: v.final.waiting ? 'финальный рендер ждёт видеокарту' : 'финальный рендер идёт', color: 'blue' }
+      : f === 'done' ? { text: 'финальный рендер готов', color: 'green' }
+        : f === 'error' ? { text: 'финальный рендер: ошибка', color: 'red' } : { text: 'одобрено', color: 'green' });
+  } else if (v.review?.state === 'waiting') chips.push({ text: 'ждёт решения', color: 'blue' });
+  if (open) chips.push({ text: `есть правки: ${open}`, color: 'red' });
+  else if (c.total) chips.push({ text: 'всё исправлено', color: 'green' });
+  return chips;
+}
+
+/** состояние финального рендера простыми словами (final из /api/site) */
+export function finalWords(f) {
+  if (!f || f.state === 'none') return 'Финальный рендер ещё не запущен';
+  if (f.state === 'running') {
+    const where = f.phase === 'join' ? ': собирается весь фильм' : f.piece ? `: кусок ${f.piece} из ${f.pieces}` : '';
+    return f.waiting ? `Финальный рендер ждёт видеокарту${where}` : `Финальный рендер идёт${where}`;
+  }
+  if (f.state === 'done') return 'Финальный рендер готов';
+  return `Финальный рендер: ошибка: ${f.message || 'причина не записана'}`;
+}
+
+export function authorWords(x) {
+  if (x.author === 'agent') return 'агент';
+  if (x.author === 'manager') return x.by ? `менеджер ${x.by}` : 'менеджер';
+  return 'владелец';
+}
+
+/** что показать из переписки: последний ответ агента и то, что люди написали после него (не больше двух) */
+export function repliesOf(note) {
+  const msgs = (note.history || []).filter((e) => e && e.msg);
+  let i = -1;
+  msgs.forEach((e, k) => { if (e.author === 'agent') i = k; });
+  return i < 0 ? msgs.slice(-2) : [msgs[i], ...msgs.slice(i + 1).slice(-2)];
+}
+
+/** строка о том, кто работает: программа, модель, подписка, система и компьютер */
+export function agentWords(a) {
+  if (!a) return '';
+  const sub = [a.plan, a.account].filter(Boolean).join(', ');
+  return [
+    a.tool,
+    a.model ? `модель ${a.model}` : '',
+    sub ? `подписка: ${sub}` : '',
+    [a.os, a.host ? `компьютер ${a.host}` : ''].filter(Boolean).join(', '),
+  ].filter(Boolean).join(' · ');
+}
+
+export function deadlineWords(d) {
+  if (!d || d.state === 'done' || !Number.isFinite(Number(d.left))) return null;
+  if (d.state === 'over' || d.left < 0) return { text: `срок вышел ${minutesWords(-d.left)} назад`, cls: 'over' };
+  return { text: `осталось ${minutesWords(d.left)}`, cls: d.state === 'soon' ? 'soon' : '' };
+}
+
+/** эпизод черновика по id ролика: episode1-film -> episode1 */
+export const reviewEp = (id) => /^(episode\d+)-film$/i.exec(String(id || ''))?.[1] || null;
+
+// ---------- сеть
+async function api(method, url, body) {
+  let res;
+  try {
+    res = await fetch(url, {
+      method, credentials: 'same-origin', cache: 'no-store',
+      headers: body !== undefined ? { 'content-type': 'application/json' } : {},
+      body: body !== undefined ? JSON.stringify(body) : undefined,
+    });
+  } catch {
+    throw Object.assign(new Error('Нет связи со студией. Проверьте интернет и попробуйте ещё раз.'), { status: 0 });
+  }
+  let data = null;
+  try { data = await res.json(); } catch { /* ответ без тела */ }
+  if (!res.ok) throw Object.assign(new Error(data?.error || `Студия ответила ошибкой ${res.status}`), { status: res.status });
+  return data;
+}
+
+// =====================================================================================================
+// вход
+// =====================================================================================================
+function initLogin() {
+  const form = $('loginForm'), code = $('code'), err = $('loginError'), btn = $('loginBtn'), show = $('codeShow');
+  const fail = (text) => { err.textContent = text; err.hidden = false; };
+  show.addEventListener('click', () => {
+    const open = code.type === 'password';
+    code.type = open ? 'text' : 'password';
+    show.textContent = open ? 'Скрыть' : 'Показать';
+    show.setAttribute('aria-pressed', String(open));
+  });
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const value = code.value.trim();
+    err.hidden = true;
+    if (!value) { fail('Введите код доступа.'); code.focus(); return; }
+    btn.disabled = true; btn.textContent = 'Проверяем...';
+    try {
+      await api('POST', '/api/login', { code: value });
+      location.replace('/' + location.hash);            // ссылка на ролик (#v=...) переживает вход
+    } catch (e2) {
+      if (e2.status === 401) fail('Код не подошёл. Проверьте, что он введён целиком, без пробелов.');
+      else if (e2.status === 429) fail('Слишком много попыток. Подождите 10 минут и попробуйте снова.');
+      else if (e2.status === 0) fail(e2.message);
+      else fail('Войти не получилось. Попробуйте ещё раз чуть позже.');
+      btn.disabled = false; btn.textContent = 'Войти';
+      code.focus(); code.select();
+    }
+  });
+  // уже вошли раньше: сразу к роликам
+  api('GET', '/api/site').then(() => location.replace('/' + location.hash), () => { code.focus(); });
+}
+/** на страницу входа, не теряя ссылку на ролик */
+const toLogin = () => location.replace('/login' + location.hash);
+
+// =====================================================================================================
+// проверка роликов
+// =====================================================================================================
+const FPS = 30;                 // шаг «на кадр»: ролики студии идут в 30 кадров в секунду
+const GENERAL = '@general';     // строка «Общие правки (без ролика)» в списке роликов
+const S = {
+  site: null,
+  selId: null,                  // выбранный ролик (или GENERAL)
+  last: null,                   // выбранный ролик, каким он был в прошлом ответе студии
+  gone: false,                  // выбранный ролик пропал из списка: его перерисовывают, он вернётся
+  loadedId: null,               // ролик, который сейчас в плеере
+  curUrl: null,                 // адрес, который сейчас в плеере (новая версия ролика приходит с другим адресом)
+  openReplies: new Set(),       // длинные ответы, раскрытые кнопкой «показать целиком»
+  filter: 'all',
+  hiNote: null,                 // подсвеченная правка
+  markNote: null,               // правка, показанная под шкалой после нажатия на метку
+  showAllWorkers: false,
+  reply: null,                  // {id, kind: 'reopen'|'comment'}: открытое поле ответа в списке правок
+  composer: null,               // {videoId, t, place, image}
+  confirmApprove: false,
+  groups: {},                   // раскрытые и свёрнутые группы сцен
+  stepsOpen: false,
+  epoch: 0,                     // растёт после каждого сохранения: ответы опроса, начатые раньше, не берём
+  sigs: {},
+};
+let video = null;
+
+const isGeneral = () => S.selId === GENERAL;
+/** выбранный ролик; пока его перерисовывают и в списке его нет, остаётся тот, что был */
+const cur = () => (isGeneral() ? null : S.site?.videos?.find((v) => v.id === S.selId) || (S.gone && S.last && S.last.id === S.selId ? S.last : null));
+const general = () => generalNotes(S.site?.videos, S.site?.notes);
+const dur = () => (video && Number.isFinite(video.duration) && video.duration > 0 ? video.duration : Number(cur()?.duration) || 0);
+const frac = (t) => { const d = dur(); return d > 0 ? Math.max(0, Math.min(1, t / d)) : 0; };
+const pct = (x) => `${(x * 100).toFixed(3)}%`;
+
+/** перерисовать кусок страницы, только если его данные изменились */
+function once(key, data, draw) {
+  const sig = JSON.stringify(data);
+  if (S.sigs[key] === sig) return;
+  S.sigs[key] = sig;
+  draw();
+}
+
+let toastTimer = null;
+function toast(text, bad = false) {
+  const el = $('toast');
+  el.textContent = text; el.className = bad ? 'toast bad' : 'toast'; el.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.hidden = true; }, bad ? 5000 : 2600);
+}
+
+// ---------- опрос
+let pollTimer = null, polling = false;
+async function refresh() {
+  clearTimeout(pollTimer);
+  if (polling) return;
+  polling = true;
+  const epoch = S.epoch;
+  let next = document.hidden ? 30000 : 5000;
+  try {
+    const site = await api('GET', '/api/site');
+    if (epoch === S.epoch) { S.site = site; $('conn').hidden = true; render(); }
+    else next = 400;
+  } catch (e) {
+    if (e.status === 401) { toLogin(); return; }
+    $('conn').hidden = false;
+    if (!S.site) $('loading').textContent = 'Не получилось загрузить ролики. Пробуем ещё раз...';
+  } finally {
+    polling = false;
+    pollTimer = setTimeout(refresh, next);
+  }
+}
+
+function render() {
+  const site = S.site;
+  if (!site) return;
+  renderMe();
+  renderWorkers();
+  pickVideo();
+  renderVideos();
+  renderSteps();
+  renderStage();
+  renderNotes();
+}
+
+function renderMe() {
+  const me = S.site.me || {};
+  once('me', me, () => {
+    $('me').textContent = me.role === 'owner' ? 'Вы: владелец' : me.name ? `Вы: ${me.name}, менеджер` : '';
+    $('logoutBtn').hidden = me.role === 'owner';
+  });
+}
+
+// ---------- кто работает сейчас
+function renderWorkers() {
+  const ws = S.site.workers || [];
+  const isActive = (w) => w.state === 'busy' || w.state === 'waiting' || w.state === 'error';
+  const active = ws.filter(isActive), rest = ws.filter((w) => !isActive(w));
+  const q = S.site.queue || { running: [], waiting: [] };
+  const data = [ws.map((w) => [w.name, w.role, w.state, w.stateText, w.doing, w.progress, w.agent, w.deadline && [w.deadline.state, Math.round(w.deadline.left), w.deadline.task]]), q, S.showAllWorkers, Math.floor(Date.now() / 60000)];
+  once('workers', data, () => {
+    const busy = ws.filter((w) => w.state === 'busy').length, waiting = ws.filter((w) => w.state === 'waiting').length;
+    const parts = [];
+    if (busy) parts.push(`${busy} ${plural(busy, 'работает', 'работают', 'работают')}`);
+    if (waiting) parts.push(`${waiting} ${plural(waiting, 'ждёт', 'ждут', 'ждут')} видеокарту`);
+    $('whoSummary').textContent = parts.length ? parts.join(', ') : ws.length ? 'сейчас никто не работает' : '';
+    const shown = S.showAllWorkers ? [...active, ...rest] : active;
+    $('workers').replaceChildren(...(shown.length ? shown.map(workerCard)
+      : [h('div', { class: 'who-none' }, ws.length ? 'Сейчас никто не работает.' : 'Пока ни одна сессия ничего не сообщала.')]));
+    const more = $('whoMore');
+    more.hidden = !rest.length;
+    more.textContent = S.showAllWorkers ? 'Скрыть тех, кто молчит' : `ещё ${rest.length}`;
+    more.title = S.showAllWorkers ? '' : 'Показать и те сессии, которые сейчас ничего не делают';
+    renderQueue(q);
+  });
+}
+
+function workerCard(w) {
+  const state = WORKER_STATE[w.state] || w.stateText || '';
+  const quietSince = (w.state === 'quiet' || w.state === 'idle') && w.updated ? `, последнее: ${ago(w.updated)}` : '';
+  const dl = deadlineWords(w.deadline);
+  const agent = agentWords(w.agent);
+  const hasBar = typeof w.progress === 'number' && Number.isFinite(w.progress) && (w.state === 'busy' || w.state === 'waiting');
+  const p = hasBar ? Math.max(0, Math.min(1, w.progress)) : 0;
+  return h('article', { class: `worker ${w.state || ''}` },
+    h('div', { class: 'w-top' }, h('span', { class: 'dot' }), h('span', { class: 'w-name' }, w.name), h('span', { class: 'w-state' }, state + quietSince)),
+    w.doing ? h('div', { class: 'w-doing', title: w.doing }, w.doing) : w.role ? h('div', { class: 'w-doing muted', title: w.role }, w.role) : null,
+    hasBar ? h('div', { class: 'w-bar' }, h('div', { class: 'bar' }, h('i', { style: { width: pct(p) } })), h('span', null, `${Math.round(p * 100)}%`)) : null,
+    h('div', { class: agent ? 'w-agent' : 'w-agent unknown', title: w.agent?.app ? `Запущена через: ${w.agent.app}` : null }, agent || 'не сообщила, кто она'),
+    dl ? h('div', { class: `w-deadline ${dl.cls}`, title: w.deadline.task ? `Задача: ${w.deadline.task}` : null }, `Срок задачи: ${dl.text}`) : null);
+}
+
+function renderQueue(q) {
+  const el = $('queue');
+  const running = q.running || [], waiting = q.waiting || [];
+  if (!running.length && !waiting.length) { el.hidden = true; el.replaceChildren(); return; }
+  const who = (t) => `${t.label || 'задача'}${t.session ? ` (${t.session})` : ''}`;
+  el.hidden = false;
+  el.replaceChildren(
+    running.length ? h('div', null, h('b', null, 'Видеокарта занята: '), running.map(who).join('; ')) : h('div', null, h('b', null, 'Видеокарта свободна')),
+    waiting.length ? h('div', null, h('b', null, `В очереди: ${waiting.length}. `), waiting.slice(0, 3).map(who).join('; '), waiting.length > 3 ? ' и другие' : '') : null);
+}
+
+// ---------- ролики
+/** ролик из адреса страницы: #v=<id> */
+function hashVideo() {
+  try { return new URLSearchParams(location.hash.slice(1)).get('v'); } catch { return null; }
+}
+
+function pickVideo() {
+  const vs = S.site.videos || [];
+  if (isGeneral()) { S.gone = false; return; }
+  const found = S.selId ? vs.find((v) => v.id === S.selId) : null;
+  if (found) { S.last = found; S.gone = false; return; }
+  // Выбранный ролик пропал из списка на один опрос: его перерисовывают, и файл на миг исчезает. На другой ролик не
+  // прыгаем (человек мог писать правку): выбор остаётся, ролик вернётся сам.
+  if (S.selId && S.last && S.last.id === S.selId) { S.gone = true; return; }
+  const known = (id) => id === GENERAL || vs.some((v) => v.id === id);
+  const want = [hashVideo(), store.get('review.video')].find((id) => id && known(id));
+  const first = want === GENERAL ? null : want ? vs.find((v) => v.id === want) : vs.find((v) => v.review?.state === 'waiting') || vs[0];
+  S.selId = want === GENERAL ? GENERAL : first ? first.id : null;
+  S.last = first || null; S.gone = false;
+}
+
+function selectVideo(id) {
+  if (id === S.selId) { closeChooser(); return; }
+  if (S.composer && $('cText').value.trim()) { toast('Сначала сохраните или отмените начатую правку', true); return; }
+  closeComposer();
+  S.selId = id; S.hiNote = null; S.markNote = null; S.reply = null; S.confirmApprove = false; S.filter = 'all';
+  S.last = (S.site?.videos || []).find((v) => v.id === id) || null; S.gone = false;
+  store.set('review.video', id);
+  try { history.replaceState(null, '', `#v=${encodeURIComponent(id)}`); } catch { /* */ }
+  closeChooser();
+  render();
+  $('stage').scrollIntoView({ block: 'nearest' });
+}
+
+function closeChooser() {
+  $('videosPanel').classList.remove('open');
+  $('videosToggle').textContent = 'Выбрать другой';
+  $('videosToggle').setAttribute('aria-expanded', 'false');
+}
+
+function videoCard(v) {
+  const meta = [fmtDur(v.duration), v.updated ? `обновлён ${when(v.updated)}` : ''].filter(Boolean).join(' · ');
+  const chips = videoChips(v);
+  return h('button', { class: v.id === S.selId ? 'vcard sel' : 'vcard', type: 'button', 'aria-current': v.id === S.selId ? 'true' : null, onclick: () => selectVideo(v.id) },
+    h('span', { class: 'v-title' }, v.title || v.id),
+    meta ? h('span', { class: 'v-meta' }, meta) : null,
+    chips.length ? h('span', { class: 'chips' }, chips.map((c) => h('span', { class: `chip ${c.color}` }, c.text))) : null);
+}
+
+/** строка «Общие правки (без ролика)»: правки, которых нет ни у одного ролика списка */
+function generalCard(list) {
+  const open = list.filter((x) => FILTERS.open(x.n)).length, fixed = list.filter((x) => x.n.status === 'fixed').length;
+  const sel = isGeneral();
+  return h('button', { class: sel ? 'vcard sel' : 'vcard', type: 'button', 'aria-current': sel ? 'true' : null, onclick: () => selectVideo(GENERAL) },
+    h('span', { class: 'v-title' }, 'Общие правки (без ролика)'),
+    h('span', { class: 'v-meta' }, `всего ${list.length}`),
+    h('span', { class: 'chips' },
+      open ? h('span', { class: 'chip red' }, `открытых: ${open}`) : null,
+      fixed ? h('span', { class: 'chip green' }, `ждут проверки: ${fixed}`) : null,
+      !open && !fixed ? h('span', { class: 'chip grey' }, 'всё проверено') : null));
+}
+
+function renderVideos() {
+  const vs = S.site.videos || [];
+  const gen = general();
+  const data = [vs.map((v) => [v.id, v.title, v.kind, v.group, v.duration, v.updated, v.notes, v.review?.state, v.review?.approved, v.final?.state, v.final?.waiting, v.pending]), S.selId, S.groups, new Date().getDate(), gen.map((x) => x.n.status).join()];
+  once('videos', data, () => {
+    const films = vs.filter((v) => v.kind === 'film'), scenes = vs.filter((v) => v.kind !== 'film');
+    const kids = [];
+    if (films.length) kids.push(h('div', { class: 'v-group-title' }, 'Фильмы'), ...films.map(videoCard));
+    if (gen.length || isGeneral()) kids.push(h('div', { class: 'v-group-title' }, 'Без ролика'), generalCard(gen));
+    const groups = new Map();
+    for (const v of scenes) { const g = v.group || 'Сцены'; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(v); }
+    let i = 0;
+    for (const [g, list] of groups) {
+      const openByDefault = list.some((v) => v.id === S.selId) || (!films.length && i === 0);
+      const open = S.groups[g] ?? openByDefault;
+      const openNotes = list.reduce((a, v) => a + (v.notes?.open || 0) + (v.notes?.in_progress || 0), 0);
+      const det = h('details', { class: 'v-group', open },
+        h('summary', null, `Отдельные сцены: ${g}, ${list.length} ${plural(list.length, 'ролик', 'ролика', 'роликов')}${openNotes ? `, правок: ${openNotes}` : ''}`),
+        h('div', { class: 'v-group-list' }, list.map(videoCard)));
+      det.addEventListener('toggle', () => { S.groups[g] = det.open; });
+      kids.push(det);
+      i++;
+    }
+    $('videoList').replaceChildren(...kids);
+    const v = cur();
+    $('videosCurrent').textContent = isGeneral() ? 'Общие правки (без ролика)' : v ? v.title || v.id : '';
+    $('videosToggle').hidden = vs.length + (gen.length ? 1 : 0) < 2;
+  });
+}
+
+function renderSteps() {
+  const steps = S.site.steps || [];
+  once('steps', steps.map((s) => [s.key, s.title, s.status, s.summary]), () => {
+    if (!steps.length) { $('steps').replaceChildren(); return; }
+    const done = steps.filter((s) => s.status === 'done').length;
+    const det = h('details', { class: 'steps-box', open: S.stepsOpen },
+      h('summary', null, `Этапы эпизода: готово ${done} из ${steps.length}`),
+      steps.map((s) => h('div', { class: `step ${s.status || 'todo'}` }, h('span', { class: 'dot' }),
+        h('span', null, `${s.title}: ${STEP_STATE[s.status] || s.status || ''}`, s.summary ? h('span', { class: 'step-sum' }, s.summary) : null))));
+    det.addEventListener('toggle', () => { S.stepsOpen = det.open; });
+    $('steps').replaceChildren(det);
+  });
+}
+
+// ---------- просмотр
+function renderStage() {
+  const v = cur();
+  $('loading').hidden = true;
+  $('empty').hidden = !!v || isGeneral();
+  $('generalBox').hidden = !isGeneral();
+  $('player').hidden = !v;
+  if (!v) { if (S.loadedId) unloadVideo(); return; }      // общие правки: плеер не нужен, ролик в нём останавливаем
+  once('stageHead', [v.id, v.title, v.kind, v.duration, v.updated, new Date().getDate()], () => {
+    $('vTitle').textContent = v.title || v.id;
+    $('vMeta').textContent = [v.kind === 'film' ? 'Фильм' : 'Отдельная сцена', fmtDur(v.duration), v.updated ? `обновлён ${when(v.updated)}` : ''].filter(Boolean).join(' · ');
+  });
+  // Сам ролик: меняем источник только при выборе другого ролика; новая версия того же ролика ждёт кнопки.
+  // Файл, который ещё пишется (pending), в плеер не берём: он недописан и оборвётся. Ролик, который пропал из списка
+  // (gone), оставляем как есть: он вернётся сам.
+  const pending = !!v.pending && !S.gone;
+  if (S.loadedId !== v.id) {
+    if (S.loadedId) unloadVideo();
+    if (!pending && !S.gone) loadVideo(v, 0);
+  } else if (!pending && !S.gone && v.url !== S.curUrl) {
+    const idle = video.paused && video.currentTime < 0.5 && !S.composer;
+    if (idle) loadVideo(v, 0); else $('newVersion').hidden = false;
+  }
+  const loaded = S.loadedId === v.id;
+  $('goneBanner').hidden = !S.gone;
+  $('pendingBanner').hidden = !pending;
+  $('staleBanner').hidden = !v.partsStale || S.gone;
+  $('player').classList.toggle('nofilm', !loaded);
+  $('noteBtn').disabled = !loaded || S.gone;
+  renderReview(v);
+  renderTimeline(v);
+  renderMarkInfo(v);
+  tick();
+}
+
+function unloadVideo() {
+  S.loadedId = null; S.curUrl = null;
+  $('newVersion').hidden = true;
+  $('videoError').hidden = true;
+  try { video.pause(); video.removeAttribute('src'); video.load(); } catch { /* */ }
+}
+
+function loadVideo(v, at) {
+  const url = v.url;
+  S.loadedId = v.id;
+  S.curUrl = url;
+  $('newVersion').hidden = true;
+  $('videoError').hidden = true;
+  const rate = video.playbackRate || 1;
+  video.src = url;
+  video.load();
+  video.addEventListener('loadedmetadata', () => {
+    video.playbackRate = rate;
+    if (at > 0) video.currentTime = Math.min(at, Math.max(0, video.duration - 0.05));
+    S.sigs.timeline = null;
+    const v = cur(); if (v) { renderTimeline(v); tick(); }
+  }, { once: true });
+}
+
+/** Решение по черновику фильма и финальный рендер. Решает и владелец, и менеджер: менеджер даёт правки, а когда всё
+ *  хорошо, нажимает «Всё готово: запустить финальный рендер 4K». После этого студия сама начинает финальный рендер,
+ *  и блок показывает, как он идёт. */
+function renderReview(v) {
+  const box = $('reviewBox');
+  const r = v.review, f = v.final || { state: 'none' };
+  const ep = reviewEp(v.id);
+  const open = (v.notes?.open || 0) + (v.notes?.in_progress || 0);
+  const film4k = ep ? (S.site.videos || []).find((x) => x.id === `${ep}-film4k`) : null;
+  once('review', [v.id, r, f, open, S.confirmApprove, !!film4k, S.gone, new Date().getDate()], () => {
+    if (!r || !ep || r.state === 'none') { box.hidden = true; box.replaceChildren(); return; }
+    const send = (action) => async () => {
+      for (const b of box.querySelectorAll('button')) b.disabled = true;
+      try {
+        const res = await api('POST', '/api/review', { ep, action });
+        S.epoch++; S.confirmApprove = false;
+        v.review = res?.review ? { ...r, ...res.review } : { ...r, ...(action === 'approve' ? { state: 'approved', approved: true } : { state: 'changes', approved: false }) };
+        if (res?.final) v.final = res.final;
+        toast(action !== 'approve' ? 'Отмечено: нужны правки' : res?.final?.state === 'running' ? 'Финальный рендер запущен' : 'Черновик одобрен');
+      } catch (err) {
+        if (err.status === 401) { toLogin(); return; }
+        toast(err.status === 429 ? err.message : `Не получилось: ${err.message}`, true);
+      }
+      S.sigs.review = null;
+      render(); refresh();
+    };
+    const ask = (label, cls = 'btn good wrap') => h('button', { class: cls, type: 'button', onclick: () => { S.confirmApprove = true; renderReview(v); } }, label);
+    const confirmRow = () => h('div', { class: 'row' },
+      h('button', { class: 'btn good', type: 'button', onclick: send('approve') }, 'Да, запустить'),
+      h('button', { class: 'btn', type: 'button', onclick: () => { S.confirmApprove = false; renderReview(v); } }, 'Отмена'));
+    const confirmText = () => h('p', { class: 'strong' }, open
+      ? `Остались открытые правки: ${open}. Всё равно запустить финальный рендер 4K?`
+      : 'Запустить финальный рендер 4K? Он идёт несколько часов и начнётся сразу.');
+    const decided = r.by ? `${r.by}${r.time ? `, ${when(r.time)}` : ''}` : '';
+    let cls = 'review', kids;
+    if (r.approved || r.state === 'approved') {
+      // черновик одобрен: показываем, как идёт финальный рендер
+      const again = (label) => (S.confirmApprove ? [confirmText(), confirmRow()] : h('div', { class: 'row' }, ask(label),
+        h('button', { class: 'btn small', type: 'button', onclick: send('changes') }, 'Передумали: нужны правки')));
+      const who = decided ? h('p', null, `Черновик одобрил: ${decided}.`) : null;
+      if (f.state === 'running') {
+        cls = 'review ask';
+        kids = [h('h3', null, finalWords(f)), who,
+          h('p', null, f.waiting ? 'Видеокарта занята другой задачей. Рендер продолжится сам, когда она освободится.' : 'Рендер идёт несколько часов. Эта строка обновляется сама, страницу можно закрыть.')];
+      } else if (f.state === 'done') {
+        cls = 'review ok';
+        kids = [h('h3', null, 'Финальный рендер готов'), who,
+          film4k ? h('div', { class: 'row' }, h('button', { class: 'btn good', type: 'button', onclick: () => selectVideo(film4k.id) }, 'Смотреть фильм 4K'))
+            : h('p', null, 'Фильм 4K появится в списке роликов сам.')];
+      } else if (f.state === 'error') {
+        cls = 'review bad';
+        kids = [h('h3', null, 'Финальный рендер остановился с ошибкой'), h('p', null, `Ошибка: ${f.message || 'причина не записана'}`), who, again('Запустить финальный рендер ещё раз')];
+      } else {
+        cls = 'review ok';
+        kids = [h('h3', null, 'Черновик одобрен, финальный рендер ещё не запущен'), who, again('Запустить финальный рендер 4K')];
+      }
+    } else if (r.draftFresh && (r.state === 'waiting' || r.state === 'changes')) {
+      // черновик по текущему плану есть: можно решать
+      cls = 'review ask';
+      const asked = r.state === 'changes';
+      kids = [h('h3', null, asked ? 'Отмечено: нужны правки' : 'Черновик готов: посмотрите и решите'),
+        asked ? h('p', null, `${decided ? `Правки попросил: ${decided}. ` : ''}Сессии исправляют ролик, новый черновик появится здесь сам.`) : null,
+        S.confirmApprove ? confirmText() : h('p', null, open
+          ? `Открытых правок: ${open}. Финальный рендер запускают, когда все правки исправлены и приняты.`
+          : 'Открытых правок нет. Если в ролике всё хорошо, запустите финальный рендер. Если нет, напишите правки и нажмите «Нужны правки».'),
+        S.confirmApprove ? confirmRow() : h('div', { class: 'row' }, ask('Всё готово: запустить финальный рендер 4K'),
+          asked ? null : h('button', { class: 'btn', type: 'button', onclick: send('changes') }, 'Нужны правки'))];
+    } else if (r.state === 'changes') {
+      kids = [h('h3', null, 'Нужны правки'), h('p', null, `${decided ? `Правки попросил: ${decided}. ` : ''}Сессии исправляют ролик. Новый черновик появится здесь сам.`)];
+    } else if (r.state === 'drawing') {
+      kids = [h('h3', null, 'Новый черновик рисуется'), h('p', null, 'Сейчас показан прошлый вариант. Новый появится здесь сам, и тогда его можно будет принять.')];
+    } else if (r.state === 'stale') {
+      kids = [h('h3', null, 'Ролик изменили после этого черновика'), h('p', null, 'Здесь показан прошлый вариант. Ждём новый черновик.')];
+    } else {
+      kids = [h('h3', null, `Черновик: ${r.stateRu || r.state}`)];
+    }
+    box.className = cls;
+    box.replaceChildren(...kids.flat(2).filter(Boolean));
+    box.hidden = false;
+  });
+}
+
+function seek(t, { play = false } = {}) {
+  if (!video) return;
+  const d = dur();
+  const to = Math.max(0, Math.min(d > 0 ? d - 0.01 : t, t));
+  try { video.currentTime = to; } catch { /* ролик ещё не загрузился */ }
+  if (play) video.play().catch(() => {});
+  tick();
+}
+const stepFrames = (n) => { video.pause(); seek(Math.round(video.currentTime * FPS + n) / FPS + 0.001); };
+
+function renderTimeline(v) {
+  const list = notesFor(v, S.site.notes);
+  const d = dur();
+  const segs = v.kind === 'film' ? (v.parts || []).map((p) => ({ start: p.start, dur: p.dur, label: partLabel(p), short: String(p.scene).split('/').pop() }))
+    : (v.shots || []).map((s) => ({ start: s.start, dur: s.dur, label: `План ${s.n}`, short: String(s.n) }));
+  once('timeline', [v.id, d, segs, list.map((x) => [x.n.id, x.at, x.n.status]), S.hiNote], () => {
+    $('tlParts').replaceChildren(...(d > 0 ? segs : []).map((s) => {
+      const w = s.dur / d;
+      return h('div', { class: 'tl-part', title: `${s.label}, начало ${fmtT(s.start)}`, style: { left: pct(frac(s.start)), width: pct(Math.min(w, 1 - frac(s.start))) } }, w > 0.035 ? s.short : '');
+    }));
+    $('tlMarks').replaceChildren(...(d > 0 ? list : []).filter((x) => x.at != null).map((x) => h('button', {
+      class: `tl-mark ${x.n.status}${S.hiNote === x.n.id ? ' hi' : ''}`, type: 'button', style: { left: pct(frac(x.at)) },
+      title: `${fmtT(x.at)}, ${STATUS[x.n.status] || ''}: ${String(x.n.text || '').slice(0, 140)}`,
+      'aria-label': `Правка на ${fmtT(x.at)}, ${STATUS[x.n.status] || ''}`,
+      onpointerdown: (e) => e.stopPropagation(),
+      onclick: (e) => { e.stopPropagation(); openMark(x); },
+    })));
+    S.sigs.curSeg = null;
+  });
+}
+
+/** нажали метку на шкале: перейти к месту, подсветить правку, показать её под шкалой */
+function openMark(x) {
+  video.pause();
+  seek(x.at);
+  S.hiNote = x.n.id; S.markNote = x.n.id;
+  if (!FILTERS[S.filter](x.n)) S.filter = 'all';
+  render();
+  scrollNoteInPanel(x.n.id);
+}
+
+function scrollNoteInPanel(id) {
+  const panel = $('notesPanel'), el = document.getElementById(`note-${id}`);
+  if (!el || panel.scrollHeight <= panel.clientHeight + 4) return;      // на телефоне список не прокручивается сам: страницу не дёргаем
+  panel.scrollTo({ top: Math.max(0, el.offsetTop - 110), behavior: 'smooth' });
+}
+
+function renderMarkInfo(v) {
+  const box = $('markInfo');
+  const x = S.markNote == null ? null : notesFor(v, S.site.notes).find((y) => y.n.id === S.markNote);
+  once('markInfo', x ? [x.n.id, x.n.status, x.n.text, x.at] : null, () => {
+    if (!x) { box.hidden = true; box.replaceChildren(); return; }
+    box.hidden = false;
+    box.replaceChildren(
+      h('div', { class: 'mi-body' },
+        h('div', { class: 'n-top' }, h('b', null, fmtT(x.at)), h('span', { class: `chip ${STATUS_CHIP[x.n.status] || 'grey'}` }, STATUS[x.n.status] || x.n.status), h('span', { class: 'n-by' }, authorWords(x.n))),
+        h('div', { class: 'mi-text' }, x.n.text),
+        h('button', { class: 'btn small', type: 'button', onclick: () => { const el = document.getElementById(`note-${x.n.id}`); if (el) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } }, 'Показать в списке правок')),
+      h('button', { class: 'btn quiet small', type: 'button', 'aria-label': 'Закрыть', onclick: () => { S.markNote = null; S.hiNote = null; render(); } }, 'Закрыть'));
+  });
+}
+
+/** бегунок, место словами и подсветка текущей сцены: зовётся часто, поэтому трогает только изменившееся */
+function tick() {
+  const v = cur();
+  if (!v || !video) return;
+  const t = video.currentTime || 0, d = dur();
+  $('tlHead').style.left = pct(frac(t));
+  const words = placeWords(v, t);
+  const inPart = v.kind === 'film' && words !== fmtT(t);
+  const total = d > 0 ? (inPart ? `в ролике ${fmtT(t)} из ${fmtT(d)}` : `из ${fmtT(d)}`) : '';
+  const text = `${words}|${total}`;
+  if (S.sigs.place !== text) {
+    S.sigs.place = text;
+    $('place').replaceChildren('Сейчас: ', words, h('small', null, total));
+  }
+  const segs = v.kind === 'film' ? v.parts || [] : v.shots || [];
+  const idx = segs.findIndex((s) => t >= s.start - 1e-6 && t < s.start + s.dur);
+  if (S.sigs.curSeg !== idx) {
+    S.sigs.curSeg = idx;
+    const kids = $('tlParts').children;
+    for (let i = 0; i < kids.length; i++) kids[i].classList.toggle('cur', i === idx);
+  }
+}
+
+// ---------- написать правку
+function grabFrame() {
+  const w = video.videoWidth, hgt = video.videoHeight;
+  if (!w || !hgt || video.readyState < 2) return null;
+  const k = Math.min(1, 1280 / w);
+  const c = document.createElement('canvas');
+  c.width = Math.max(1, Math.round(w * k)); c.height = Math.max(1, Math.round(hgt * k));
+  try {
+    c.getContext('2d').drawImage(video, 0, 0, c.width, c.height);
+    for (const q of [0.86, 0.7, 0.5]) {
+      const url = c.toDataURL('image/jpeg', q);
+      if (url.startsWith('data:image/jpeg') && url.length < 3_900_000) return url;      // сервер берёт картинку до 4 МБ
+    }
+  } catch { /* кадр снять нельзя: правка уйдёт без картинки */ }
+  return null;
+}
+
+function openComposer() {
+  const v = cur();
+  if (!v || !video) return;
+  if (S.composer) { $('cText').focus(); return; }
+  if (S.gone || S.loadedId !== v.id) return;            // ролик перерисовывается или ещё пишется: кадра и места нет
+  video.pause();
+  const t = video.currentTime || 0;
+  const { part, ...place } = placeAt(v, t);
+  const image = grabFrame();
+  S.composer = { videoId: v.id, t, place, image };
+  $('cFrame').hidden = !image; $('cNoFrame').hidden = !!image;
+  if (image) $('cFrame').src = image; else $('cFrame').removeAttribute('src');
+  // у фильма, части которого перерисованы после сборки, сцена этого места не известна: правка ляжет на время в ролике
+  $('cPlace').textContent = `Правка к месту: ${placeWords(v, t)}${v.kind === 'film' && part ? ` (в ролике ${fmtT(t)})` : v.partsStale ? ' в ролике. Сцена для этой версии ролика не известна: правка запишется ко времени в ролике' : ''}`;
+  $('cError').hidden = true;
+  $('composer').hidden = false; $('noteBar').hidden = true;
+  $('cText').focus();
+  $('composer').scrollIntoView({ block: 'nearest' });
+}
+
+function closeComposer() {
+  if (!S.composer) return;
+  S.composer = null;
+  $('composer').hidden = true; $('noteBar').hidden = false;
+  $('cText').value = ''; $('cError').hidden = true;
+  $('cFrame').removeAttribute('src');
+}
+
+async function saveComposer() {
+  const c = S.composer;
+  if (!c) return;
+  const text = $('cText').value.trim();
+  const err = $('cError');
+  if (!text) { err.textContent = 'Напишите, что нужно исправить.'; err.hidden = false; $('cText').focus(); return; }
+  const btn = $('cSave');
+  btn.disabled = true; btn.textContent = 'Сохраняем...';
+  err.hidden = true;
+  try {
+    const res = await api('POST', '/api/notes', { text, ...c.place, ...(c.image ? { image: c.image } : {}) });
+    S.epoch++;
+    const me = S.site.me || {};
+    const { imagePath, ...saved } = res?.note || {};
+    const note = { id: `new-${Date.now()}`, created: new Date().toISOString(), author: me.role === 'owner' ? 'owner' : 'manager', by: me.role === 'owner' ? undefined : me.name, text, status: 'open', ...c.place, imageUrl: c.image || undefined, ...saved };
+    S.site.notes = [...(S.site.notes || []), note];
+    S.hiNote = note.id; S.markNote = null; S.filter = S.filter === 'fixed' ? 'all' : S.filter;
+    closeComposer();
+    if (res?.imageDropped) { note.imageUrl = undefined; toast('Правка сохранена без кадра: место для кадров на студии закончилось', true); }
+    else toast('Правка сохранена');
+    render();
+    scrollNoteInPanel(note.id);
+    refresh();
+  } catch (e) {
+    if (e.status === 401) { toLogin(); return; }
+    err.textContent = e.status === 413 ? 'Кадр получился слишком большим. Попробуйте ещё раз.' : e.status === 429 ? e.message : `Сохранить не получилось. ${e.message}`;
+    err.hidden = false;
+  } finally {
+    btn.disabled = false; btn.textContent = 'Сохранить';
+  }
+}
+
+// ---------- правки к ролику
+async function patchNote(id, patch, okText) {
+  try {
+    await api('PATCH', `/api/notes/${encodeURIComponent(id)}`, patch);
+    S.epoch++;
+    const n = (S.site.notes || []).find((x) => x.id === id);
+    if (n) {
+      const me = S.site.me || {};
+      const entry = { time: new Date().toISOString(), author: me.role === 'owner' ? 'owner' : 'manager', by: me.role === 'owner' ? undefined : me.name, ...(patch.status ? { from: n.status, status: patch.status } : {}), ...(patch.msg ? { msg: patch.msg } : {}) };
+      if (patch.status) n.status = patch.status;
+      n.history = [...(n.history || []), entry];
+    }
+    S.reply = null;
+    toast(okText);
+    S.sigs.notes = null;
+    render(); refresh();
+    return true;
+  } catch (e) {
+    if (e.status === 401) { toLogin(); return false; }
+    toast(e.status === 429 ? e.message : `Не получилось: ${e.message}`, true);
+    return false;
+  }
+}
+
+function replyForm(n) {
+  const reopen = S.reply.kind === 'reopen';
+  const ta = h('textarea', { rows: 3, maxlength: 4000, id: 'replyText', placeholder: reopen ? 'Например: лицо всё ещё закрыто рукой' : 'Что ещё важно знать тому, кто исправляет' });
+  const err = h('div', { class: 'error', role: 'alert', hidden: true });
+  const send = h('button', { class: 'btn primary', type: 'button' }, reopen ? 'Вернуть в работу' : 'Отправить');
+  const close = () => { S.reply = null; S.sigs.notes = null; renderNotes(); };
+  send.addEventListener('click', async () => {
+    const msg = ta.value.trim();
+    if (!msg) { err.textContent = reopen ? 'Напишите, что осталось не так: без этого исправить не смогут.' : 'Напишите уточнение.'; err.hidden = false; ta.focus(); return; }
+    send.disabled = true;
+    const ok = await patchNote(n.id, reopen ? { status: 'open', msg } : { msg }, reopen ? 'Правка возвращена в работу' : 'Уточнение отправлено');
+    if (!ok) send.disabled = false;
+  });
+  ta.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) send.click(); if (e.key === 'Escape') { e.stopPropagation(); close(); } });
+  return h('div', { class: 'n-form' },
+    h('label', { for: 'replyText' }, reopen ? 'Что осталось не так?' : 'Уточнение к правке'),
+    ta, err,
+    h('div', { class: 'row' }, send, h('button', { class: 'btn', type: 'button', onclick: close }, 'Отмена')));
+}
+
+function noteCard(x, v) {
+  const n = x.n;
+  const go = () => {
+    if (x.at == null) return;
+    video.pause(); seek(x.at);
+    S.hiNote = n.id; S.markNote = null;
+    render();
+    $('player').querySelector('.video-wrap').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  };
+  const where = x.part ? partLabel(x.part)
+    : x.lost ? `${partLabel(x.lost)}: место в этой версии ролика не известно`
+      : x.general ? (n.scene ? `Сцена ${n.scene}: ролика сейчас нет в списке` : n.group || '')
+        : v && v.kind !== 'film' && n.shot != null ? `план ${n.shot}` : '';
+  // длинный ответ (обычно агента) показан в четыре строки, целиком по кнопке; раскрытое помнится, пока страница открыта
+  const replies = repliesOf(n).map((e, i) => {
+    const key = `${n.id}:${e.time || i}`;
+    const long = String(e.msg).length > 240 || String(e.msg).split('\n').length > 4;
+    const text = h('span', { class: long && !S.openReplies.has(key) ? 'clamp' : null }, e.msg);
+    const more = long ? h('button', { class: 'n-more', type: 'button', 'aria-expanded': String(S.openReplies.has(key)) }, S.openReplies.has(key) ? 'свернуть' : 'показать целиком') : null;
+    if (more) more.addEventListener('click', () => {
+      const openNow = !S.openReplies.has(key);
+      if (openNow) S.openReplies.add(key); else S.openReplies.delete(key);
+      text.classList.toggle('clamp', !openNow);
+      more.textContent = openNow ? 'свернуть' : 'показать целиком';
+      more.setAttribute('aria-expanded', String(openNow));
+    });
+    return h('div', { class: 'n-reply' },
+      h('b', null, `${e.author === 'agent' ? 'Ответ агента' : authorWords(e).replace(/^./, (ch) => ch.toUpperCase())}${e.time ? `, ${when(e.time)}` : ''}`),
+      text, more);
+  });
+  const replying = S.reply && S.reply.id === n.id;
+  const ask = (kind) => () => { S.reply = { id: n.id, kind }; S.sigs.notes = null; renderNotes(); const ta = $('replyText'); if (ta) ta.focus(); };
+  let actions = null;
+  if (replying) actions = replyForm(n);
+  else if (String(n.id).startsWith('new-')) actions = null;            // только что сохранена: ждём настоящий номер от студии
+  else if (n.status === 'fixed') actions = h('div', { class: 'n-actions' },
+    // запрос не прошёл (нет связи, предел правок): кнопка снова работает, а не остаётся серой
+    h('button', { class: 'btn good', type: 'button', onclick: async (e) => { const b = e.currentTarget; b.disabled = true; const ok = await patchNote(n.id, { status: 'verified' }, 'Принято'); if (!ok) b.disabled = false; } }, 'Принято'),
+    h('button', { class: 'btn', type: 'button', onclick: ask('reopen') }, 'Не исправлено'));
+  else if (n.status === 'verified') actions = h('div', { class: 'n-actions' }, h('button', { class: 'btn quiet small', type: 'button', onclick: ask('reopen') }, 'Вернуть в работу'));
+  else actions = h('div', { class: 'n-actions' }, h('button', { class: 'btn quiet small', type: 'button', onclick: ask('comment') }, 'Добавить уточнение'));
+  // кадр не загрузился (файл убрали): карточка остаётся без картинки, а не с битым значком
+  const lost = (e) => { const card = e.currentTarget.closest('.note'); e.currentTarget.closest('.n-thumb').remove(); if (card) card.classList.add('noimg'); };
+  return h('article', { class: `note ${n.status}${n.imageUrl ? '' : ' noimg'}${S.hiNote === n.id ? ' hi' : ''}`, id: `note-${n.id}` },
+    n.imageUrl ? h('button', { class: 'n-thumb', type: 'button', title: 'Перейти к этому месту ролика', onclick: go }, h('img', { src: n.imageUrl, alt: 'Кадр правки', loading: 'lazy', onerror: lost })) : null,
+    h('div', { class: 'n-body' },
+      h('div', { class: 'n-top' },
+        x.at != null ? h('button', { class: 'n-time', type: 'button', title: 'Перейти к этому месту ролика', onclick: go }, fmtT(x.at)) : h('span', { class: 'n-noplace' }, x.general ? (n.scene ? 'ролика нет' : 'общая правка') : 'без места в ролике'),
+        h('span', { class: `chip ${STATUS_CHIP[n.status] || 'grey'}` }, STATUS[n.status] || n.status)),
+      where ? h('div', { class: 'n-place' }, where) : null,
+      h('div', { class: 'n-text' }, n.text),
+      h('div', { class: 'n-by' }, `Написал: ${authorWords(n)}${n.created ? `, ${when(n.created)}` : ''}`),
+      replies,
+      actions));
+}
+
+function renderNotes() {
+  const v = cur();
+  const list = isGeneral() ? general() : v ? notesFor(v, S.site.notes) : [];
+  const title = isGeneral() ? 'Общие правки (без ролика)' : 'Правки к этому ролику';
+  if ($('notesTitle').textContent !== title) $('notesTitle').textContent = title;
+  const counts = { all: list.length, open: list.filter((x) => FILTERS.open(x.n)).length, fixed: list.filter((x) => FILTERS.fixed(x.n)).length };
+  once('filter', [counts, S.filter], () => {
+    const names = { all: 'Все', open: 'Открытые', fixed: 'Исправленные' };
+    for (const b of $('filter').querySelectorAll('button')) {
+      const f = b.dataset.filter;
+      b.textContent = `${names[f]} ${counts[f]}`;
+      b.classList.toggle('on', f === S.filter);
+      b.setAttribute('aria-pressed', String(f === S.filter));
+    }
+  });
+  // пока человек пишет ответ в списке, список не перестраиваем: текст не должен пропасть
+  if (S.reply && $('replyText') && S.sigs.notes != null) return;
+  const shown = list.filter((x) => FILTERS[S.filter](x.n));
+  const data = [S.selId, S.filter, S.hiNote, S.reply, shown.map((x) => [x.n.id, x.at, x.n.status, x.n.text, x.n.imageUrl && String(x.n.imageUrl).slice(0, 120), x.n.author, x.n.by, x.n.created, (x.n.history || []).length, x.lost?.scene]), new Date().getDate()];
+  once('notes', data, () => {
+    const box = $('noteList');
+    if (!v && !isGeneral()) { box.replaceChildren(); return; }
+    if (!shown.length) {
+      const text = !list.length ? (isGeneral() ? 'Общих правок нет.' : 'К этому ролику пока нет правок. Остановите ролик на нужном месте и нажмите «Написать правку».')
+        : S.filter === 'open' ? 'Открытых правок нет: всё исправлено или проверено.' : 'Исправленных правок пока нет.';
+      box.replaceChildren(h('div', { class: 'note-empty' }, text));
+      return;
+    }
+    box.replaceChildren(...shown.map((x) => noteCard(x, v)));
+  });
+}
+
+// ---------- события страницы
+function initReview() {
+  video = $('video');
+
+  // как пользоваться: закрыли один раз, и подсказка больше не показывается сама
+  const help = $('help');
+  help.hidden = store.get('review.help') === 'closed';
+  $('helpClose').addEventListener('click', () => { help.hidden = true; store.set('review.help', 'closed'); });
+  $('helpBtn').addEventListener('click', () => { help.hidden = !help.hidden; if (help.hidden) store.set('review.help', 'closed'); else help.scrollIntoView({ block: 'nearest' }); });
+
+  $('logoutBtn').addEventListener('click', async () => { try { await api('POST', '/api/logout', {}); } catch { /* всё равно на вход */ } location.replace('/login'); });
+
+  $('whoMore').addEventListener('click', () => { S.showAllWorkers = !S.showAllWorkers; renderWorkers(); });
+  $('whoToggle').addEventListener('click', () => {
+    const open = $('who').classList.toggle('open');
+    $('whoToggle').textContent = open ? 'Свернуть' : 'Показать';
+    $('whoToggle').setAttribute('aria-expanded', String(open));
+  });
+  $('videosToggle').addEventListener('click', () => {
+    const open = $('videosPanel').classList.toggle('open');
+    $('videosToggle').textContent = open ? 'Свернуть' : 'Выбрать другой';
+    $('videosToggle').setAttribute('aria-expanded', String(open));
+  });
+
+  $('filter').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-filter]');
+    if (!b) return;
+    S.filter = b.dataset.filter; S.reply = null; S.sigs.notes = null;
+    renderNotes();
+  });
+
+  // перемотка и скорость
+  document.querySelector('.steps-row').addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.seek) seek(video.currentTime + Number(b.dataset.seek));
+    else if (b.dataset.frame) stepFrames(Number(b.dataset.frame));
+  });
+  $('speed').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-speed]');
+    if (!b) return;
+    video.playbackRate = Number(b.dataset.speed);
+    for (const x of $('speed').querySelectorAll('button')) x.classList.toggle('on', x === b);
+  });
+
+  // шкала: нажать или провести пальцем
+  const tl = $('timeline');
+  let drag = false;
+  const seekAt = (e) => { const r = tl.getBoundingClientRect(); if (r.width > 0) seek(((e.clientX - r.left) / r.width) * dur()); };
+  tl.addEventListener('pointerdown', (e) => { if (e.button > 0) return; drag = true; try { tl.setPointerCapture(e.pointerId); } catch { /* */ } seekAt(e); });
+  tl.addEventListener('pointermove', (e) => { if (drag) seekAt(e); });
+  const stop = () => { drag = false; };
+  tl.addEventListener('pointerup', stop); tl.addEventListener('pointercancel', stop);
+
+  // плеер
+  let raf = 0;
+  const loop = () => { tick(); raf = video.paused || video.ended ? 0 : requestAnimationFrame(loop); };
+  video.addEventListener('play', () => { if (!raf) raf = requestAnimationFrame(loop); });
+  for (const ev of ['timeupdate', 'seeked', 'seeking', 'pause', 'durationchange']) video.addEventListener(ev, tick);
+  video.addEventListener('error', () => { if (video.getAttribute('src')) $('videoError').hidden = false; });
+  video.addEventListener('loadeddata', () => { $('videoError').hidden = true; });
+  $('newVersionBtn').addEventListener('click', () => { const v = cur(); if (v && !v.pending && !S.gone) loadVideo(v, video.currentTime || 0); });
+
+  // правка
+  $('noteBtn').addEventListener('click', openComposer);
+  $('cSave').addEventListener('click', saveComposer);
+  $('cCancel').addEventListener('click', closeComposer);
+  $('cText').addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); saveComposer(); } });
+
+  // клавиши: пробел, стрелки, запятая и точка, N
+  document.addEventListener('keydown', (e) => {
+    if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+    const el = e.target;
+    const typing = el instanceof HTMLElement && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' || el.isContentEditable);
+    if (e.code === 'Escape') { if (S.composer) closeComposer(); return; }
+    if (typing || !cur()) return;
+    const onVideo = el === video;                                         // у самого плеера пробел и стрелки свои
+    const onControl = el instanceof HTMLElement && !!el.closest('button, summary, a');
+    if (e.code === 'Space') { if (onVideo || onControl) return; e.preventDefault(); if (video.paused) video.play().catch(() => {}); else video.pause(); }
+    else if (e.code === 'ArrowLeft' || e.code === 'ArrowRight') {
+      if (onVideo) return;
+      e.preventDefault();
+      const sign = e.code === 'ArrowLeft' ? -1 : 1;
+      if (e.shiftKey) stepFrames(sign); else seek(video.currentTime + sign * 5);
+    }
+    else if (e.code === 'Comma') { e.preventDefault(); stepFrames(-1); }
+    else if (e.code === 'Period') { e.preventDefault(); stepFrames(1); }
+    else if (e.code === 'KeyN') { e.preventDefault(); openComposer(); }
+  });
+
+  // ссылка на ролик (#v=<id>) открыта в уже открытой странице или адрес поменяли руками
+  window.addEventListener('hashchange', () => {
+    const id = hashVideo();
+    if (!id || id === S.selId || !S.site) return;
+    if (id === GENERAL || (S.site.videos || []).some((v) => v.id === id)) selectVideo(id);
+  });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+  window.addEventListener('beforeunload', (e) => { if ((S.composer && $('cText').value.trim()) || ($('replyText') && $('replyText').value.trim())) { e.preventDefault(); e.returnValue = ''; } });
+  refresh();
+}
+
+if (typeof document !== 'undefined') {
+  const page = document.body.dataset.page;
+  if (page === 'login') initLogin();
+  else if (page === 'review') initReview();
+}

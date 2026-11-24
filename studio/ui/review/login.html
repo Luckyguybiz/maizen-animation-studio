@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0f1216">
+<title>Вход: Maizen Animation Studio</title>
+<link rel="icon" href="/icon.png">
+<link rel="stylesheet" href="/review/style.css">
+</head>
+<body data-page="login" class="login-page">
+<main class="login-card">
+  <img class="login-icon" src="/icon.png" alt="" width="64" height="64">
+  <h1>Maizen Animation Studio</h1>
+  <p class="login-lead">Здесь смотрят ролики студии и пишут к ним правки. Введите код доступа, который вам дал владелец.</p>
+  <form id="loginForm" class="login-form" autocomplete="on" novalidate>
+    <label for="code">Код доступа</label>
+    <div class="code-row">
+      <input id="code" name="code" type="password" inputmode="text" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="200" required>
+      <button id="codeShow" class="btn" type="button" aria-pressed="false">Показать</button>
+    </div>
+    <div id="loginError" class="error" role="alert" hidden></div>
+    <button id="loginBtn" class="btn primary big" type="submit">Войти</button>
+  </form>
+  <p class="login-foot">Код нужен один раз: на этом устройстве вход запоминается на 30 дней.</p>
+</main>
+<script type="module" src="/review/app.js"></script>
+</body>
+</html>

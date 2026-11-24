@@ -2,13 +2,17 @@
 // события агента (data/events.jsonl) и заметки (data/notes.json) с живой лентой через Server-Sent Events.
 //
 //   node studio/server.mjs            (порт 4747, переменная STUDIO_PORT меняет порт)
+//
+// Второй порт, «ворота» (4760, STUDIO_GATE_PORT): сайт проверки для менеджера. Он стоит за HTTPS-туннелем, поэтому
+// каждый запрос на нём считается запросом из интернета: вход по коду (lib/gate.mjs), короткий список адресов, остальное 404.
 import http from 'node:http';
 import fs from 'node:fs';
 import fsp from 'node:fs/promises';
 import { execFile } from 'node:child_process';
 import path from 'node:path';
+import os from 'node:os';
 import {
-  STUDIO, PROJECT, SERIES, SCENES, VOICE_WORK, DATA, UI, EVENTS_FILE, NOTES_FILE, HOST, PORT, ROOTS, GPU_DIR, KNOWN_SESSIONS, NO_SESSION,
+  STUDIO, PROJECT, SERIES, SCENES, VOICE_WORK, DATA, FRAMES, UI, EVENTS_FILE, NOTES_FILE, HOST, PORT, ROOTS, GPU_DIR, KNOWN_SESSIONS, NO_SESSION, EXT,
   ensureDirs, normalizeEvent, appendEventLine, resolveFileUrl, fileUrl, kindOf, statSafe, isInside,
 } from './lib/common.mjs';
 import { buildState, episodeToScene, shotAt } from './lib/state.mjs';
@@ -20,7 +24,10 @@ import { deadlinesForLanes } from './lib/deadlines.mjs';
 import { queueState, readTickets, writeConfig, removeTicket, ensureGpuDirs, TICKETS } from './lib/gpuq.mjs';
 import { productionState, publishState, episodeDirs } from './lib/production.mjs';
 import { modelsState } from './lib/models.mjs';
-import { filmReview, decide } from './lib/review.mjs';
+import { filmReview, decide, byRu } from './lib/review.mjs';
+import { startFinal, finalState } from './lib/finalrun.mjs';
+import * as G from './lib/gate.mjs';
+import { loadAgents } from './lib/agents.mjs';
 
 const VERSION = '2.0.0';
 const STARTED = new Date().toISOString();
@@ -321,7 +328,7 @@ const MIME = {
   '.json': 'application/json; charset=utf-8', '.jsonl': 'text/plain; charset=utf-8', '.log': 'text/plain; charset=utf-8', '.txt': 'text/plain; charset=utf-8',
   '.md': 'text/plain; charset=utf-8', '.py': 'text/plain; charset=utf-8', '.ts': 'text/plain; charset=utf-8',
   '.mp4': 'video/mp4', '.webm': 'video/webm', '.mov': 'video/quicktime', '.mkv': 'video/x-matroska',
-  '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.gif': 'image/gif', '.svg': 'image/svg+xml', '.ico': 'image/x-icon',
+  '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.gif': 'image/gif', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.woff2': 'font/woff2',
   '.wav': 'audio/wav', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.flac': 'audio/flac', '.m4a': 'audio/mp4',
 };
 const ALLOWED_HOSTS = new Set([`127.0.0.1:${PORT}`, `localhost:${PORT}`, `[::1]:${PORT}`]);
@@ -342,13 +349,13 @@ async function readBody(req, limit = 40 * 1024 * 1024) {
   try { return JSON.parse(text); } catch { const e = new Error('тело запроса: нужен JSON'); e.status = 400; throw e; }
 }
 
-async function sendFile(req, res, abs) {
+async function sendFile(req, res, abs, extra = null) {
   let st;
   try { st = await fsp.stat(abs); } catch { return fail(res, 404, 'нет файла'); }
   if (!st.isFile()) return fail(res, 404, 'нет файла');
   const type = MIME[path.extname(abs).toLowerCase()] || 'application/octet-stream';
   const etag = `W/"${st.size.toString(16)}-${Math.floor(st.mtimeMs).toString(16)}"`;
-  const head = { 'content-type': type, 'accept-ranges': 'bytes', etag, 'last-modified': st.mtime.toUTCString(), 'cache-control': 'no-cache', 'x-content-type-options': 'nosniff' };
+  const head = { 'content-type': type, 'accept-ranges': 'bytes', etag, 'last-modified': st.mtime.toUTCString(), 'cache-control': 'no-cache', 'x-content-type-options': 'nosniff', ...(extra || {}) };
   const size = st.size;
   const range = req.headers.range;
   if (range && (!req.headers['if-range'] || req.headers['if-range'] === etag)) {
@@ -422,18 +429,41 @@ function statusEvent(note, entry) {
   const head = parts.join(': ');
   const ev = normalizeEvent({
     stage: 'notes', scene: note.scene, status: entry.status === 'fixed' || entry.status === 'verified' ? 'done' : 'progress',
-    message: entry.msg ? `${head}. ${entry.author === 'agent' ? 'Агент' : 'Владелец'}: ${entry.msg}` : `${head} (${entry.author === 'agent' ? 'агент' : 'владелец'})`,
+    message: entry.msg ? `${head}. ${N.authorRu(entry).replace(/^./, (c) => c.toUpperCase())}: ${entry.msg}` : `${head} (${N.authorRu(entry)})`,
     note: note.id, source: entry.author,
   });
   appendEventLine(ev);
   pumpEvents();
 }
 
+/** новая заметка: файл, живая лента, событие. Один путь для страницы студии и для сайта проверки. */
+async function addNote(input) {
+  const note = N.createNote(notes, await prepareNoteInput(input));
+  writeNotes();
+  const d = N.decorate(note);
+  broadcast('notes', { op: 'create', note: d });
+  appendEventLine(normalizeEvent({ stage: 'notes', scene: note.scene, status: 'progress', message: `новая заметка #${note.id} (${N.authorRu(note)}): ${note.text}`, note: note.id, source: note.author, image: d.imagePath }));
+  pumpEvents();
+  return d;
+}
+/** правка заметки: файл, живая лента, событие о статусе или ответе */
+function changeNote(id, patch) {
+  const r = N.patchNote(notes, id, patch);
+  writeNotes();
+  const d = N.decorate(r.note);
+  broadcast('notes', { op: 'update', note: d });
+  if (r.entry.status || r.entry.msg) statusEvent(r.note, r.entry);
+  return d;
+}
+/** со страницы студии пишут владелец и агент; «менеджер» бывает только с сайта проверки (ворота) */
+const localAuthor = (body) => ({ ...body, author: body.author === 'agent' ? 'agent' : body.author === 'owner' ? 'owner' : undefined, by: undefined });
+
 async function handleApi(req, res, url) {
   const p = url.pathname;
   const m = req.method;
   if (p === '/api/ping') return json(res, 200, { ok: true, name: 'maizen-studio', version: VERSION, started: STARTED, pid: process.pid, port: PORT });
   if (p === '/api/state' && m === 'GET') return json(res, 200, await stateBody());
+  if (p === '/api/site' && m === 'GET') return json(res, 200, await siteBody({ name: 'владелец', role: 'owner' }));   // сайт проверки для владельца, без входа
   if (p === '/api/events' && m === 'GET') return sse(req, res, url);
   if (p === '/api/events' && m === 'POST') {
     const body = await readBody(req);
@@ -461,25 +491,16 @@ async function handleApi(req, res, url) {
     }
     if (m === 'POST' && !idInPath) {
       const body = await readBody(req);
-      let note;
-      try { note = N.createNote(notes, await prepareNoteInput(body)); } catch (e) { return fail(res, 400, e.message); }
-      writeNotes();
-      const d = N.decorate(note);
-      broadcast('notes', { op: 'create', note: d });
-      appendEventLine(normalizeEvent({ stage: 'notes', scene: note.scene, status: 'progress', message: `новая заметка #${note.id} (${note.author === 'agent' ? 'агент' : 'владелец'}): ${note.text}`, note: note.id, source: note.author, image: d.imagePath }));
-      pumpEvents();
+      let d;
+      try { d = await addNote(localAuthor(body)); } catch (e) { return fail(res, 400, e.message); }
       return json(res, 201, { ok: true, note: d });
     }
     if (m === 'PATCH') {
       const body = await readBody(req);
       const id = idInPath ?? body.id;
       if (id == null) return fail(res, 400, 'нужен id');
-      let r;
-      try { r = N.patchNote(notes, id, body); } catch (e) { return fail(res, e.status || 400, e.message); }
-      writeNotes();
-      const d = N.decorate(r.note);
-      broadcast('notes', { op: 'update', note: d });
-      if (r.entry.status || r.entry.msg) statusEvent(r.note, r.entry);
+      let d;
+      try { d = changeNote(id, localAuthor(body)); } catch (e) { return fail(res, e.status || 400, e.message); }
       return json(res, 200, { ok: true, note: d });
     }
     if (m === 'DELETE' && idInPath) {
@@ -550,29 +571,26 @@ async function handleApi(req, res, url) {
     if (!ep) return fail(res, 400, 'ep: episodeN');
     const body = await productionState(ep, { events: recent, running: runningList() });
     body.sceneNotes = Object.fromEntries(body.scenes.map((s) => [s.noteScene, N.countNotes(notes.filter((n) => n.scene === s.noteScene))]));
-    // открытые заметки владельца по фильму эпизода (сцены episodeN/...): пока они есть, одобрять рано
-    body.openOwnerNotes = notes.filter((n) => n.author === 'owner' && (n.status === 'open' || n.status === 'in_progress') && String(n.scene || '').startsWith(`${ep}/`)).length;
+    // открытые заметки владельца и менеджера по фильму эпизода (сцены episodeN/...): пока они есть, одобрять рано
+    body.openOwnerNotes = notes.filter((n) => (n.author === 'owner' || n.author === 'manager') && (n.status === 'open' || n.status === 'in_progress') && String(n.scene || '').startsWith(`${ep}/`)).length;
     return json(res, 200, body);
   }
-  // одобрение черновика владельцем (lib/review.mjs): без него чистовой 4K не начинается
+  // одобрение черновика (lib/review.mjs): без него чистовой 4K не начинается; после него сервер сам запускает чистовой
   if (p === '/api/review' && m === 'GET') {
     const ep = epParam();
     if (!ep) return fail(res, 400, 'ep: episodeN');
-    return json(res, 200, { review: filmReview(ep) });
+    const review = filmReview(ep);
+    return json(res, 200, { review, final: finalFor(ep, review) });
   }
   if (p === '/api/review' && m === 'POST') {
     const body = await readBody(req);
     const ep = /^episode\d+$/i.test(String(body.ep || '')) ? String(body.ep) : null;
     if (!ep) return fail(res, 400, 'ep: episodeN');
-    const by = body.by === 'owner-chat' ? 'owner-chat' : 'owner';
+    const by = body.by === 'owner-chat' ? 'owner-chat' : 'owner';   // на этом порту решает владелец; менеджер решает на воротах
     if (by === 'owner-chat' && !(typeof body.quote === 'string' && body.quote.trim().length >= 3)) return fail(res, 400, 'одобрение из чата: нужна цитата владельца (quote)');
-    let review;
-    try { review = decide(ep, body.action, { by, quote: body.quote, note: body.note }); } catch (e) { return fail(res, e.status || 400, e.message); }
-    const what = body.action === 'approve' ? `черновик одобрен${by === 'owner-chat' ? ` словами в чате: «${String(body.quote).slice(0, 120)}»` : ' в студии'}, можно чистовой 4K` : 'по черновику нужны правки: заметки владельца';
-    appendEventLine(normalizeEvent({ stage: 'review', scene: ep, status: body.action === 'approve' ? 'done' : 'progress', message: `${ep}: ${what}`, source: 'owner' }));
-    pumpEvents();
-    productionChanged(ep);
-    return json(res, 200, { ok: true, review });
+    let r;
+    try { r = reviewDecision(ep, body.action, { by, quote: body.quote, note: body.note }); } catch (e) { return fail(res, e.status || 400, e.message); }
+    return json(res, 200, { ok: true, review: r.review, final: r.final, finalStart: r.started });
   }
   if (p === '/api/publish' && m === 'GET') {
     const ep = epParam();
@@ -581,6 +599,399 @@ async function handleApi(req, res, url) {
   }
   return fail(res, 404, 'нет такого пути API');
 }
+
+// ------------------------------------------------------------------ сайт проверки: что видит менеджер (GET /api/site)
+// Один ответ на всю страницу ui/review: ролики, заметки, кто работает, очередь, шаги эпизода. Наружу не уходят полные
+// пути диска, списки файлов и журналы: поля берутся по списку, из текста пути вырезаются.
+const REVIEW_UI = path.join(UI, 'review');
+const scrub = G.makeScrubber([PROJECT, SERIES, DATA, VOICE_WORK, STUDIO, 'D:\\maizen-models', os.homedir()]);
+const pick = (o, keys) => { const out = {}; for (const k of keys) if (o[k] !== undefined && o[k] !== null) out[k] = o[k]; return out; };
+
+function siteNote(n) {
+  const d = N.decorate(n);
+  const out = pick(d, ['id', 'created', 'updated', 'author', 'by', 'scene', 'time', 'shot', 'episodeTime', 'group', 'status']);
+  out.text = scrub(d.text);
+  if (d.imageUrl && d.imageUrl.startsWith('/files/data/frames/')) out.imageUrl = d.imageUrl;
+  if (Array.isArray(d.history)) out.history = d.history.map((h) => ({ ...pick(h, ['time', 'author', 'by', 'from', 'status', 'edited']), ...(h.msg ? { msg: scrub(h.msg) } : {}) }));
+  return out;
+}
+
+/** решение по черновику для страницы проверки: состояние, кто решил и когда */
+const siteReview = (rv) => ({ ...pick(rv, ['state', 'stateRu', 'approved', 'draftFresh', 'by']), ...(rv.record?.time ? { time: rv.record.time } : {}) });
+
+/** финальный рендер эпизода для страниц: состояние из lib/finalrun.mjs, ждёт ли он сейчас видеокарту, текст без путей диска */
+const isFinalOf = (ep) => (x) => String(x.stage === 'gpu' && x.kind ? x.kind : x.stage).toLowerCase() === 'final' && x.scene === ep;
+const finalByHand = (ep) => runningList().some((r) => !r.ended && !r.stale && isFinalOf(ep)(r));
+function finalFor(ep, rv = filmReview(ep)) {
+  if (!rv) return null;
+  const f = finalState(ep, { print: rv.print });
+  if (f.state === 'running') {
+    const q = queueState({ clean: false });
+    if (!q.running.some(isFinalOf(ep)) && q.waiting.some(isFinalOf(ep))) f.waiting = true;
+  } else if (f.state === 'none' && rv.approved && finalByHand(ep)) {
+    f.state = 'running'; f.external = true;   // чистовой запустила сессия своей командой, не студия
+  }
+  if (f.message) f.message = scrub(f.message);
+  if (f.by) f.by = byRu(f.by);
+  return f;
+}
+
+/** решение по черновику фильма (оба порта): запись, событие в ленту, а после одобрения сам запуск финального рендера 4K.
+ *  by: 'owner', 'owner-chat' или 'manager:<имя>'. Ошибки decide (нет плана, нет черновика) летят наружу со status. */
+function reviewDecision(ep, action, { by, quote, note }) {
+  const review = decide(ep, action, { by, quote, note });
+  siteCache = null;   // страница проверки сразу видит новое решение, а не память трёхсекундной давности
+  const who = byRu(by);
+  let started = null, what;
+  if (action === 'approve') {
+    started = finalByHand(ep) ? { started: false, reason: 'running', why: 'чистовой уже рисует сессия' } : startFinal(ep, { print: review.print, by });
+    const fin = started.started ? 'финальный рендер 4K запущен' : started.reason === 'running' ? 'финальный рендер 4K уже идёт' : `финальный рендер 4K не запустился: ${started.why}`;
+    what = `черновик одобрен (${who}${by === 'owner-chat' ? `: «${String(quote).slice(0, 120)}»` : ''}), ${fin}`;
+    log(`${ep}: черновик одобрен (${who}); ${fin}${started.pid ? `, pid ${started.pid}` : ''}`);
+  } else {
+    what = `по черновику нужны правки (${who})`;
+  }
+  appendEventLine(normalizeEvent({ stage: 'review', scene: ep, status: action === 'approve' ? (started.started || started.reason === 'running' ? 'done' : 'error') : 'progress', message: `${ep}: ${what}`, source: String(by).startsWith('manager:') ? 'manager' : 'owner' }));
+  pumpEvents();
+  productionChanged(ep);
+  return { review, final: finalFor(ep, review), started };
+}
+
+/** ролики и шаги эпизода читаются с диска: одно чтение на 3 секунды, сколько бы страниц ни спрашивало */
+let siteCache = null;
+function siteHeavy() {
+  const now = Date.now();
+  if (siteCache && now - siteCache.at < 3000) return siteCache.p;
+  const p = (async () => {
+    const st = await buildState();
+    const sceneById = new Map(st.scenes.map((s) => [s.id, s]));
+    const videoUrl = (v) => (v?.url && v.url.startsWith('/files/series/') && EXT.video.has(path.extname(v.name).toLowerCase()) ? v.url : null);
+    const newest = (a, b) => String(b.updated || '').localeCompare(String(a.updated || ''));
+    // файл ролика ещё пишется: ffprobe не прочитал его длину или файл менялся в последние 15 секунд. Страница такой не грузит.
+    const isPending = (video) => video.duration == null || now - Date.parse(video.mtime) < 15000;
+    const films = [];
+    for (const e of st.episodes) {
+      const url = videoUrl(e.video);
+      if (!url) continue;
+      const m = /^(episode(\d+))(?:-film(4k)?)?$/i.exec(e.id);
+      const parts = (e.parts || []).map((x) => ({ scene: x.scene, start: x.start, dur: x.dur, title: x.title || sceneById.get(x.scene)?.title || x.scene }));
+      const v = {
+        id: e.id, title: e.title, kind: 'film', group: m ? `Эпизод ${m[2]}` : e.title, url, name: e.video.name, duration: e.video.duration ?? e.duration ?? null, updated: e.video.mtime,
+        parts,
+        mine: new Set([e.id, ...parts.map((x) => x.scene)]),   // чьи заметки считать за этим фильмом (наружу не уходит)
+      };
+      if (isPending(e.video)) v.pending = true;
+      // Части перерисованы после склейки фильма: их нынешние длины уже не те, из которых он склеен, и место в ролике попало
+      // бы не в ту сцену. Признаки: сумма длин частей расходится с длиной ролика больше чем на 0,5 с или ролик какой-нибудь
+      // части новее файла фильма. Тогда части не отдаём: правка ляжет на сам фильм и время в нём.
+      const filmMs = Date.parse(e.video.mtime);
+      const sum = parts.reduce((a, x) => a + (Number(x.dur) || 0), 0);
+      const stale = parts.length > 0 && ((e.video.duration != null && Math.abs(sum - e.video.duration) > 0.5)
+        || parts.some((x) => { const pv = sceneById.get(x.scene)?.video; return !!pv && Date.parse(pv.mtime) > filmMs; }));
+      if (stale) { v.parts = []; v.partsStale = true; v.partScenes = parts.map((x) => ({ scene: x.scene, title: x.title })); }
+      // решение и финальный рендер есть только у черновика фильма эпизода (план series/<эп>/render/film.json)
+      if (m && /-film$/i.test(e.id)) { const rv = filmReview(m[1]); if (rv) { v.review = siteReview(rv); v.final = finalFor(m[1], rv); } }
+      films.push(v);
+    }
+    const scenes = [];
+    for (const s of st.scenes) {
+      const url = videoUrl(s.video);
+      if (!url) continue;
+      const film = films.find((f) => f.id === s.id.split('/')[0]) || films.find((f) => f.mine.has(s.id));
+      scenes.push({
+        id: s.id, title: s.title, kind: 'scene', group: film ? film.group : s.id.includes('/') ? s.id.split('/')[0] : 'Сцены', url, name: s.video.name, duration: s.video.duration ?? s.duration ?? null, updated: s.video.mtime,
+        ...(isPending(s.video) ? { pending: true } : {}),
+        ...pick(s, ['width', 'height']),
+        shots: s.shots.map((x) => ({ n: x.n, start: x.start, dur: x.dur })),
+        mine: new Set([s.id]),
+      });
+    }
+    let steps = [];
+    try { steps = (await productionState('episode1', { events: recent, running: runningList() })).steps.map((x) => ({ key: x.key, title: x.title, status: x.status, summary: scrub(x.summary || '') })); }
+    catch (e) { log(`сайт проверки: шаги эпизода не прочитаны: ${e.message}`); }
+    return { videos: [...films.sort(newest), ...scenes.sort(newest)], steps };
+  })();
+  siteCache = { at: now, p };
+  p.catch(() => { if (siteCache && siteCache.p === p) siteCache = null; });
+  return p;
+}
+
+function siteWorkers() {
+  const agents = loadAgents();
+  return lanesBody().lanes.map((l) => {
+    const cur = l.current && !l.current.ended ? l.current : null;
+    const dl = l.deadline;
+    const w = {
+      name: l.name, role: l.role || '', state: l.state, stateText: l.stateText,
+      doing: scrub(cur ? (cur.message || cur.label || [cur.stage, cur.scene].filter(Boolean).join(' ')) : dl && !dl.done ? dl.task || '' : '') || '',
+      progress: cur && cur.progress != null ? cur.progress : null,
+      updated: l.last || cur?.updated || null,
+    };
+    if (dl) w.deadline = { task: scrub(dl.task || ''), left: dl.left, deadline: dl.deadline, state: dl.state };
+    const a = agents[l.name];
+    if (a && typeof a === 'object') w.agent = pick(a, ['tool', 'app', 'model', 'account', 'plan', 'os', 'host', 'profile', 'updated']);
+    return w;
+  });
+}
+
+async function siteBody(me) {
+  const { videos, steps } = await siteHeavy();
+  const counts = (pred) => { const c = N.countNotes(notes.filter(pred)); return { open: c.open || 0, in_progress: c.in_progress || 0, fixed: c.fixed || 0, verified: c.verified || 0, total: c.total }; };
+  const q = queueState({ clean: false });
+  return {
+    me: { name: me.name, role: me.role }, now: new Date().toISOString(),
+    videos: videos.map(({ mine, ...v }) => ({ ...v, notes: counts((n) => mine.has(n.scene)) })),
+    notes: notes.map(siteNote),
+    workers: siteWorkers(),
+    queue: {
+      running: q.running.map((t) => ({ label: scrub(t.label || ''), session: t.session || NO_SESSION, started: t.started || null })),
+      waiting: q.waiting.map((t) => ({ label: scrub(t.label || ''), session: t.session || NO_SESSION, position: t.position })),
+    },
+    steps,
+  };
+}
+
+// ------------------------------------------------------------------ ворота: порт сайта проверки, за HTTPS-туннелем
+// Любой Host, любой адрес клиента: это интернет. Без входа открыты только страница входа и её файлы. Со входом: страница,
+// /api/site, видео и картинки серии, кадры заметок, новая заметка, ответ на заметку и решение по черновику фильма
+// («всё готово: финальный рендер» или «нужны правки»). Всё остальное: 404.
+const gate = G.createGate({ log });
+const loginLimiter = G.createLimiter();
+const loginTurns = G.createTurns({ delayMs: 2000, max: 60 });        // при подборе кода: одна проверка раз в две секунды
+const userRate = G.createRate({ max: 30, windowMs: 10 * 60 * 1000 }); // правки, ответы и решения одного человека
+const GATE_NOTE_BODY = 6 * 1024 * 1024, GATE_IMAGE_BYTES = 4 * 1024 * 1024;
+const FRAMES_LIMIT = (Number(process.env.STUDIO_FRAMES_LIMIT_MB) || 2048) * 1024 * 1024;   // кадры заметок, data/frames: 2 ГБ
+
+/** сколько места заняли кадры заметок (data/frames): считается не чаще раза в минуту */
+let framesSize = { at: 0, bytes: 0 };
+function framesBytes() {
+  if (Date.now() - framesSize.at < 60000) return framesSize.bytes;
+  let bytes = 0;
+  const walk = (dir, depth) => {
+    let list; try { list = fs.readdirSync(dir, { withFileTypes: true }); } catch { return; }
+    for (const d of list) {
+      if (d.isDirectory()) { if (depth > 0) walk(path.join(dir, d.name), depth - 1); }
+      else bytes += statSafe(path.join(dir, d.name))?.size || 0;
+    }
+  };
+  walk(FRAMES, 2);
+  framesSize = { at: Date.now(), bytes };
+  return bytes;
+}
+
+/** предел на человека: 30 правок, ответов и решений за 10 минут. true: ответ 429 уже отправлен. */
+function gateBusy(res, me) {
+  const wait = userRate.take(String(me.name).toLowerCase());
+  if (!wait) return false;
+  res.setHeader('retry-after', String(wait));
+  fail(res, 429, `Слишком много правок за короткое время. Подождите ${Math.max(1, Math.ceil(wait / 60))} мин и попробуйте снова.`);
+  return true;
+}
+const GATE_PRIVATE = { 'cache-control': 'private, no-cache' };
+const REVIEW_ASSET = new Set(['.html', '.js', '.mjs', '.css', '.json', '.png', '.jpg', '.jpeg', '.webp', '.gif', '.svg', '.ico', '.woff2']);
+const SCENE_ID = /^[\p{L}\p{N}_-]{1,60}(?:\/[\p{L}\p{N}_-]{1,60})?$/u;
+const PNG_HEAD = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+const gateError = (status, message) => Object.assign(new Error(message), { status });
+
+async function gateBody(req, limit) {
+  if (Number(req.headers['content-length']) > limit) throw gateError(413, 'слишком большой запрос');
+  const body = await readBody(req, limit);
+  if (!body || typeof body !== 'object' || Array.isArray(body)) throw gateError(400, 'тело запроса: нужен объект JSON');
+  return body;
+}
+
+/** кадр заметки с сайта: только data:image/jpeg или png, до 4 МБ, и это действительно картинка (путь к файлу не пройдёт) */
+function gateImage(v) {
+  const m = typeof v === 'string' ? /^data:image\/(jpeg|png);base64,([A-Za-z0-9+/]+={0,2})$/.exec(v) : null;
+  if (!m) throw gateError(400, 'image: нужен data:image/jpeg или data:image/png в base64');
+  const buf = Buffer.from(m[2], 'base64');
+  if (buf.length > GATE_IMAGE_BYTES) throw gateError(413, 'image: кадр больше 4 МБ');
+  const isJpeg = buf.length > 3 && buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff;
+  const isPng = buf.length > 8 && buf.subarray(0, 8).equals(PNG_HEAD);
+  if (m[1] === 'jpeg' ? !isJpeg : !isPng) throw gateError(400, 'image: это не картинка jpeg или png');
+  return v;
+}
+
+/** поля заметки менеджера: только названные в списке, автор и имя ставит сервер */
+function gateNoteInput(body, me) {
+  const text = typeof body.text === 'string' ? body.text.trim() : '';
+  if (!text) throw gateError(400, 'нужен текст заметки');
+  if (text.length > 4000) throw gateError(400, 'текст заметки: не больше 4000 знаков');
+  const out = { text, author: 'manager', by: me.name };
+  if (body.scene != null && body.scene !== '') {
+    if (typeof body.scene !== 'string' || !SCENE_ID.test(body.scene)) throw gateError(400, 'scene: имя ролика или сцены');
+    out.scene = body.scene;
+  }
+  for (const k of ['time', 'shot', 'episodeTime']) {
+    if (body[k] == null || body[k] === '') continue;
+    const v = typeof body[k] === 'number' || typeof body[k] === 'string' ? Number(body[k]) : NaN;
+    if (!Number.isFinite(v) || v < 0 || v > 1e6) throw gateError(400, `${k}: число секунд или номер плана`);
+    out[k] = v;
+  }
+  if (body.image != null && body.image !== '') out.image = gateImage(body.image);
+  return out;
+}
+
+/** настоящий путь файла (после ссылок и коротких имён) внутри корня, иначе null */
+async function realInside(abs, root) {
+  try { const [a, r] = await Promise.all([fsp.realpath(abs), fsp.realpath(root)]); return isInside(a, r) ? a : null; } catch { return null; }
+}
+function gateParts(rest) {
+  let parts;
+  try { parts = rest.split('/').map(decodeURIComponent); } catch { return null; }
+  return parts.length && parts.every(G.safeSegment) ? parts : null;
+}
+
+/** /files/series/<путь>: видео и картинки серии; /files/data/frames/<путь>: кадры заметок. Больше ничего. */
+async function gateFiles(req, res, pathname) {
+  const rest = pathname.slice('/files/'.length);
+  const slash = rest.indexOf('/');
+  let parts = slash > 0 ? gateParts(rest.slice(slash + 1)) : null;
+  if (!parts) return fail(res, 404, 'нет файла');
+  let root, kinds;
+  if (rest.slice(0, slash) === 'series') { root = SERIES; kinds = [EXT.video, EXT.image]; }
+  else if (rest.slice(0, slash) === 'data' && parts[0] === 'frames' && parts.length > 1) { root = FRAMES; kinds = [EXT.image]; parts = parts.slice(1); }
+  else return fail(res, 404, 'нет файла');
+  const allowed = (f) => kinds.some((set) => set.has(path.extname(f).toLowerCase()));
+  const abs = path.join(root, ...parts);
+  if (!isInside(abs, root) || !allowed(abs)) return fail(res, 404, 'нет файла');
+  const real = await realInside(abs, root);
+  if (!real || !allowed(real)) return fail(res, 404, 'нет файла');
+  return sendFile(req, res, real, GATE_PRIVATE);
+}
+
+/** /review/<файл>: только файлы страницы из ui/review */
+async function gateStatic(req, res, pathname) {
+  const parts = gateParts(pathname.slice('/review/'.length));
+  if (!parts || !REVIEW_ASSET.has(path.extname(parts.at(-1)).toLowerCase())) return fail(res, 404, 'нет файла');
+  const abs = path.join(REVIEW_UI, ...parts);
+  if (!isInside(abs, REVIEW_UI)) return fail(res, 404, 'нет файла');
+  return sendFile(req, res, abs);
+}
+
+async function gateLogin(req, res) {
+  const addr = G.clientAddr(req);
+  const wait = loginLimiter.blocked(addr);
+  if (wait) {
+    res.setHeader('retry-after', String(wait));
+    return fail(res, 429, `слишком много попыток входа: попробуйте через ${Math.ceil(wait / 60)} мин`);
+  }
+  const stamp = loginLimiter.hit(addr);   // попытка считается неудачной, пока код не подошёл
+  const body = await gateBody(req, 8 * 1024);
+  const check = async () => (typeof body.code === 'string' ? gate.verifyCode(body.code) : null);
+  let user;
+  if (loginLimiter.slow()) {
+    // неудач со всех адресов много: идёт подбор. Никому не отказываем (верный код должен войти), а проверяем по одной
+    // попытке раз в две секунды. Очередь не бесконечна: когда в ней уже 60 попыток, просим зайти через минуту.
+    const turn = loginTurns.run(check);
+    if (!turn) {
+      res.setHeader('retry-after', '60');
+      return fail(res, 429, 'сейчас слишком много попыток входа: попробуйте через минуту');
+    }
+    user = await turn;
+  } else user = await check();
+  // пока код проверялся, его могли сменить или человека убрать (access.mjs): login перечитывает файл и тогда не пускает
+  const token = user ? gate.login(user) : null;
+  if (!token) {
+    log(`ворота: неверный код входа, адрес ${addr}`);
+    return fail(res, 401, 'код не подошёл');
+  }
+  loginLimiter.forgive(addr, stamp);
+  res.setHeader('set-cookie', G.sessionCookie(req, token));
+  log(`ворота: вошёл ${user.name}, адрес ${addr}`);
+  return json(res, 200, { ok: true, me: gate.me(user) });
+}
+
+const gateServer = http.createServer(async (req, res) => {
+  G.secureHeaders(res);
+  try {
+    if (!String(req.url || '').startsWith('/') || String(req.url).startsWith('//')) return fail(res, 404, 'нет такой страницы');
+    const url = new URL(req.url, 'http://gate.invalid');
+    const p = url.pathname, m = req.method;
+    const read = m === 'GET' || m === 'HEAD';
+    // туннель говорит, как пришёл клиент (x-forwarded-proto). По https: браузер запоминает, что сайт только по https.
+    // По http: страницу переводим на https, а запрос с телом (код входа, правка) не принимаем и тело не читаем.
+    const proto = G.forwardedProto(req);
+    if (proto === 'https') res.setHeader('Strict-Transport-Security', G.HSTS);
+    else if (proto) {
+      const host = G.safeHost(req);
+      if (read && host) { res.writeHead(308, { location: `https://${host}${url.pathname}${url.search}`, 'cache-control': 'no-store' }); return res.end(); }
+      return fail(res, read ? 400 : 403, 'только по https');
+    }
+    if (!read) {
+      if (m !== 'POST' && m !== 'PATCH') return fail(res, 405, 'метод не поддерживается');
+      if (!G.sameOrigin(req)) return fail(res, 403, 'чужая страница');
+      if (!G.isJsonType(req)) return fail(res, 415, 'нужен content-type: application/json');
+    }
+    // ---- без входа: страница входа, её файлы, значок, сам вход
+    if (read && p === '/login') return await sendFile(req, res, path.join(REVIEW_UI, 'login.html'));
+    if (read && p.startsWith('/review/')) return await gateStatic(req, res, p);
+    if (read && p === '/icon.png') return await sendFile(req, res, path.join(STUDIO, 'icon.png'));
+    if (read && p === '/favicon.ico') return await sendFile(req, res, path.join(STUDIO, 'icon.ico'));
+    if (m === 'POST' && p === '/api/login') return await gateLogin(req, res);
+    if (m === 'POST' && p === '/api/logout') {
+      gate.logout(req);
+      res.setHeader('set-cookie', G.clearCookie(req));
+      return json(res, 200, { ok: true });
+    }
+    // ---- дальше только со входом
+    const me = gate.auth(req);
+    if (read && p === '/') {
+      if (!me) { res.writeHead(302, { location: '/login', 'cache-control': 'no-store' }); return res.end(); }
+      return await sendFile(req, res, path.join(REVIEW_UI, 'index.html'));
+    }
+    if (read && p === '/api/site') return me ? json(res, 200, await siteBody(me)) : fail(res, 401, 'нужен вход');
+    if (read && p.startsWith('/files/')) return me ? await gateFiles(req, res, p) : fail(res, 401, 'нужен вход');
+    if (m === 'POST' && p === '/api/notes') {
+      if (!me) return fail(res, 401, 'нужен вход');
+      if (gateBusy(res, me)) return;
+      const input = gateNoteInput(await gateBody(req, GATE_NOTE_BODY), me);
+      // место под кадры кончилось (2 ГБ в data/frames): правка сохраняется без кадра, время и сцена остаются
+      const imageDropped = !!input.image && framesBytes() > FRAMES_LIMIT;
+      if (imageDropped) delete input.image;
+      const d = await addNote(input);
+      if (input.image) framesSize.bytes += Math.floor(input.image.length * 0.75);
+      log(`ворота: заметка #${d.id} от ${me.name}${imageDropped ? ' (без кадра: data/frames больше предела)' : ''}`);
+      return json(res, 201, { ok: true, note: siteNote(d), ...(imageDropped ? { imageDropped: true } : {}) });
+    }
+    // решение по черновику фильма: менеджер говорит «всё готово» (и финальный рендер 4K начинается сам) или «нужны правки»
+    if (m === 'POST' && p === '/api/review') {
+      if (!me) return fail(res, 401, 'нужен вход');
+      if (gateBusy(res, me)) return;
+      const body = await gateBody(req, 8 * 1024);
+      const ep = typeof body.ep === 'string' && /^episode\d+$/i.test(body.ep) ? body.ep : null;
+      if (!ep) return fail(res, 400, 'ep: episodeN');
+      if (body.action !== 'approve' && body.action !== 'changes') return fail(res, 400, 'action: approve (всё готово) или changes (нужны правки)');
+      const r = reviewDecision(ep, body.action, { by: me.role === 'owner' ? 'owner' : `manager:${me.name}` });
+      log(`ворота: ${me.name}: ${ep}, ${body.action === 'approve' ? 'всё готово, финальный рендер' : 'нужны правки'}`);
+      return json(res, 200, { ok: true, review: siteReview(r.review), final: r.final });
+    }
+    const pm = m === 'PATCH' ? /^\/api\/notes\/(\d{1,9})$/.exec(p) : null;
+    if (pm) {
+      if (!me) return fail(res, 401, 'нужен вход');
+      if (gateBusy(res, me)) return;
+      // менеджер может вернуть заметку в работу, отметить проверенной или ответить; текст и удаление не для него
+      const body = await gateBody(req, 64 * 1024);
+      const patch = { author: 'manager', by: me.name };
+      if (body.status !== undefined && body.status !== null) {
+        if (body.status !== 'open' && body.status !== 'verified') return fail(res, 400, 'status: open (вернуть в работу) или verified (проверено)');
+        patch.status = body.status;
+      }
+      if (body.msg !== undefined && body.msg !== null) {
+        if (typeof body.msg !== 'string') return fail(res, 400, 'msg: текст ответа');
+        if (body.msg.trim()) patch.msg = body.msg.trim().slice(0, 4000);
+      }
+      if (patch.status === undefined && !patch.msg) return fail(res, 400, 'нужен status (open или verified) или msg (ответ)');
+      return json(res, 200, { ok: true, note: siteNote(changeNote(pm[1], patch)) });
+    }
+    return fail(res, 404, 'нет такой страницы');
+  } catch (e) {
+    // текст внутренней ошибки наружу не уходит: в нём бывают пути диска
+    if (!e.status) log('ворота: ошибка запроса', req.method, req.url, e.stack || e);
+    if (!res.headersSent) fail(res, e.status || 500, e.status ? e.message : 'ошибка сервера');
+    else try { res.end(); } catch { /* */ }
+  }
+});
 
 const server = http.createServer(async (req, res) => {
   try {
@@ -604,6 +1015,7 @@ const server = http.createServer(async (req, res) => {
       return await sendFile(req, res, abs);
     }
     if (url.pathname === '/' || url.pathname === '/index.html') return await sendFile(req, res, path.join(UI, 'index.html'));
+    if (url.pathname === '/review' || url.pathname === '/review/') return await sendFile(req, res, path.join(REVIEW_UI, 'index.html'));   // сайт проверки для владельца, без входа
     if (url.pathname === '/favicon.ico' || url.pathname === '/icon.ico') return await sendFile(req, res, path.join(STUDIO, 'icon.ico'));
     if (url.pathname === '/icon.png') return await sendFile(req, res, path.join(STUDIO, 'icon.png'));
     const abs = path.join(UI, ...url.pathname.split('/').filter(Boolean).map(decodeURIComponent));
@@ -625,4 +1037,10 @@ server.listen(PORT, HOST, () => {
   log(`Maizen Animation Studio: http://${HOST}:${PORT}/  (pid ${process.pid})`);
   log(`события: ${EVENTS_FILE}`);
   log(`заметки: ${NOTES_FILE} (${notes.length})`);
+});
+gateServer.on('error', (e) => { log(e.code === 'EADDRINUSE' ? `ворота: порт ${G.GATE_PORT} занят, сайт проверки не поднят` : `ворота: ошибка ${e.message}`); });
+gateServer.listen(G.GATE_PORT, HOST, () => {
+  log(`сайт проверки (ворота): http://${HOST}:${G.GATE_PORT}/  пользователей: ${gate.userCount()}${gate.userCount() ? '' : ' (добавить: node studio/bin/access.mjs add --name ИМЯ)'}`);
+  const asked = String(process.env.STUDIO_GATE_PROXY || '').trim().toLowerCase();
+  log(`ворота: адрес клиента берётся ${G.PROXY_MODE === 'cloudflare' ? 'из cf-connecting-ip (Cloudflare)' : G.PROXY_MODE === 'xff' ? 'из x-forwarded-for' : 'из сокета'}${asked && asked !== G.PROXY_MODE ? `; STUDIO_GATE_PROXY=${asked} не понят (cloudflare, xff или none)` : ''}`);
 });

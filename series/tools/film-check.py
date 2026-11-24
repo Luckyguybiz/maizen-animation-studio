@@ -49,7 +49,7 @@ NOTES = os.path.join(ROOT, 'studio', 'data', 'notes.json')
 
 
 def open_notes(film=None):
-    """the owner's notes still open: on a scene of the film, or on no scene (the whole series)"""
+    """the notes of the owner and of the manager (the review site) still open: on a scene of the film, or on no scene (the whole series)"""
     try:
         notes = json.load(open(NOTES, encoding='utf-8'))
     except Exception:  # noqa: BLE001
@@ -59,7 +59,7 @@ def open_notes(film=None):
     for n in notes if isinstance(notes, list) else notes.get('notes', []):
         if n.get('status') not in ('open', 'in_progress', 'в работе'):
             continue
-        if n.get('author') != 'owner':
+        if n.get('author') not in ('owner', 'manager'):
             continue
         if ids is not None and n.get('scene') and n['scene'] not in ids and not str(n['scene']).startswith('episode1'):
             continue
@@ -96,9 +96,9 @@ def main():
     # the owner's open notes in the studio (studio/data/notes.json) on the scenes of the film: a film with them is not
     # finished (they are told here, film.py --finish refuses the master while they are open)
     notes = open_notes(film)
-    print(f'заметки владельца открыты: {len(notes)}')
+    print(f'заметки владельца и менеджера открыты: {len(notes)}')
     for n in notes:
-        print(f"[note #{n['id']}] {n.get('scene') or 'общая'} {n.get('time') or ''} план {n.get('shot') or ''}: {n['text'][:180]}")
+        print(f"[note #{n['id']}]{' менеджер ' + str(n.get('by') or '') if n.get('author') == 'manager' else ''} {n.get('scene') or 'общая'} {n.get('time') or ''} план {n.get('shot') or ''}: {n['text'][:180]}")
     for it in items:
         if only and it['kind'] not in only:
             continue

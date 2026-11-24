@@ -23,9 +23,11 @@ export function makePidIndex() {
   };
 }
 
-export function buildLanes({ events, running, jobs = [], queue = null, now = Date.now() }) {
+export function buildLanes({ events, running, jobs = [], queue = null, deadlines = {}, now = Date.now() }) {
   const names = new Map(KNOWN_SESSIONS.map((s) => [s.name, { name: s.name, role: s.role, known: true }]));
   const work = events.filter((e) => e.stage !== 'notes');
+  // сессия с открытым сроком видна всегда
+  for (const n of Object.keys(deadlines)) if (!names.has(n)) names.set(n, { name: n, role: '', known: false });
   for (const e of work) {
     const n = e.session || NO_SESSION;
     if (!names.has(n)) {
@@ -56,7 +58,7 @@ export function buildLanes({ events, running, jobs = [], queue = null, now = Dat
     }
     if (current?.status === 'error' && current.ended && now - Date.parse(current.ended) < 5 * 60000 && state !== 'busy') { state = 'error'; stateText = 'ошибка'; }
     lanes.push({
-      ...meta, state, stateText, last,
+      ...meta, state, stateText, last, deadline: deadlines[meta.name] || null,
       current: current ? { stage: current.stage, scene: current.scene, shot: current.shot, status: current.status, progress: current.progress, message: current.message, started: current.started, updated: current.updated, ended: current.ended || null, stale: !!current.stale, imageUrl: current.imageUrl || null, label: current.label || null } : null,
       active: active.map((r) => ({ stage: r.stage, scene: r.scene, progress: r.progress, message: r.message, updated: r.updated, stale: !!r.stale, started: r.started })),
       // последние дела: по одной строке на запуск (ход одного рендера не забивает список)

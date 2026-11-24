@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0f1216">
+<title>Проверка роликов: Maizen Animation Studio</title>
+<link rel="icon" href="/icon.png">
+<link rel="stylesheet" href="/review/style.css">
+</head>
+<body data-page="review">
+
+<header class="top">
+  <div class="brand">
+    <img src="/icon.png" alt="" width="40" height="40">
+    <div class="brand-text"><b>Maizen Animation Studio</b><span>Проверка роликов</span></div>
+  </div>
+  <div class="top-right">
+    <span id="conn" class="conn" role="status" hidden>Нет связи со студией, пробуем снова</span>
+    <span id="me" class="me"></span>
+    <button id="helpBtn" class="btn quiet" type="button">Как пользоваться</button>
+    <button id="logoutBtn" class="btn quiet" type="button" hidden>Выйти</button>
+  </div>
+</header>
+
+<section id="help" class="help" aria-label="Как пользоваться" hidden>
+  <ol>
+    <li>Выберите ролик в списке «Ролики» и посмотрите его.</li>
+    <li>Увидели, что нужно исправить: остановитесь на этом месте и нажмите «Написать правку». Кадр и время сохранятся сами.</li>
+    <li>Когда правку исправят, она станет зелёной. Посмотрите это место и нажмите «Принято» или «Не исправлено».</li>
+    <li>Когда все правки исправлены и приняты, откройте черновик фильма и нажмите «Всё готово: запустить финальный рендер 4K». Дальше студия рисует фильм сама.</li>
+  </ol>
+  <p class="help-keys">С клавиатуры: пробел: пуск и пауза, стрелки влево и вправо: на 5 секунд, запятая и точка: на один кадр, N: написать правку.</p>
+  <button id="helpClose" class="btn" type="button">Понятно, скрыть</button>
+</section>
+
+<section id="who" class="who" aria-labelledby="whoTitle">
+  <div class="who-head">
+    <h2 id="whoTitle">Кто работает сейчас</h2>
+    <span id="whoSummary" class="who-summary"></span>
+    <button id="whoMore" class="btn quiet small" type="button" hidden></button>
+    <button id="whoToggle" class="btn quiet only-narrow" type="button" aria-expanded="false">Показать</button>
+  </div>
+  <div id="whoBody" class="who-body">
+    <div id="workers" class="workers"></div>
+    <div id="queue" class="queue" hidden></div>
+  </div>
+</section>
+
+<main class="main">
+
+  <section id="videosPanel" class="panel videos" aria-labelledby="videosTitle">
+    <div class="panel-head">
+      <h2 id="videosTitle">Ролики</h2>
+      <button id="videosToggle" class="btn quiet only-narrow" type="button" aria-expanded="false">Выбрать другой</button>
+    </div>
+    <div id="videosCurrent" class="videos-current only-narrow"></div>
+    <div id="videosBody" class="videos-body">
+      <div id="videoList" class="video-list"></div>
+      <div id="steps" class="steps"></div>
+    </div>
+  </section>
+
+  <section id="stage" class="stage" aria-label="Просмотр ролика">
+    <div id="loading" class="empty">Загружаем ролики студии...</div>
+    <div id="empty" class="empty" hidden>Пока нет ни одного ролика. Как только сессия нарисует ролик, он появится здесь сам.</div>
+    <div id="generalBox" class="general" hidden>
+      <h1>Общие правки (без ролика)</h1>
+      <p>Здесь правки, которые не привязаны к месту в ролике из списка: общие замечания и правки к сценам, ролика которых сейчас нет. Они в списке справа (на телефоне ниже). Исправленные принимают так же: «Принято» или «Не исправлено».</p>
+    </div>
+    <div id="player" hidden>
+      <div class="stage-head">
+        <div class="stage-title">
+          <h1 id="vTitle"></h1>
+          <div id="vMeta" class="muted"></div>
+        </div>
+        <div id="noteBar" class="note-bar">
+          <button id="noteBtn" class="btn primary big" type="button">Написать правку</button>
+        </div>
+      </div>
+      <div id="newVersion" class="banner" hidden>
+        <span>Вышла новая версия этого ролика.</span>
+        <button id="newVersionBtn" class="btn" type="button">Показать новую</button>
+      </div>
+      <div id="goneBanner" class="banner warn" role="status" hidden>Этот ролик сейчас перерисовывается, он вернётся сам.</div>
+      <div id="pendingBanner" class="banner warn" role="status" hidden>Ролик сейчас записывается, появится сам.</div>
+      <div id="staleBanner" class="banner warn" hidden>Части этого ролика перерисованы после его сборки, поэтому сцены на шкале не показаны: для этой версии ролика сцена не известна. Правка запишется ко времени в ролике.</div>
+      <div id="reviewBox" class="review" hidden></div>
+      <div class="video-wrap">
+        <video id="video" controls playsinline preload="metadata"></video>
+        <div id="videoError" class="video-error" hidden>Ролик не загрузился. Проверьте интернет и обновите страницу.</div>
+      </div>
+      <div id="timeline" class="timeline" aria-label="Шкала ролика: сцены и правки">
+        <div id="tlMarks" class="tl-marks"></div>
+        <div id="tlParts" class="tl-parts"></div>
+        <div id="tlHead" class="tl-head"></div>
+      </div>
+      <div id="markInfo" class="mark-info" hidden></div>
+      <div id="place" class="place" aria-live="off"></div>
+      <div id="composer" class="composer" hidden>
+        <div class="c-frame">
+          <img id="cFrame" alt="Кадр, к которому пишется правка">
+          <div id="cNoFrame" class="muted" hidden>Кадр снять не получилось. Правка сохранится без картинки, время и сцена запишутся.</div>
+        </div>
+        <div class="c-body">
+          <div id="cPlace" class="c-place"></div>
+          <label for="cText">Что здесь нужно исправить?</label>
+          <textarea id="cText" rows="4" maxlength="4000" placeholder="Например: здесь не видно лица героя"></textarea>
+          <div id="cError" class="error" role="alert" hidden></div>
+          <div class="row">
+            <button id="cSave" class="btn primary" type="button">Сохранить</button>
+            <button id="cCancel" class="btn" type="button">Отмена</button>
+          </div>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="steps-row" role="group" aria-label="Перемотка">
+          <button class="btn" type="button" data-seek="-5">Назад 5 с</button>
+          <button class="btn" type="button" data-frame="-1">Кадр назад</button>
+          <button class="btn" type="button" data-frame="1">Кадр вперёд</button>
+          <button class="btn" type="button" data-seek="5">Вперёд 5 с</button>
+        </div>
+        <div id="speed" class="seg" role="group" aria-label="Скорость">
+          <span class="seg-label">Скорость</span>
+          <button type="button" data-speed="0.5">0.5x</button>
+          <button type="button" data-speed="1" class="on">1x</button>
+          <button type="button" data-speed="1.5">1.5x</button>
+          <button type="button" data-speed="2">2x</button>
+        </div>
+      </div>
+      <div class="legend" aria-hidden="true">
+        <span>Кружки на шкале, правки:</span>
+        <span class="lg open">открыта</span>
+        <span class="lg in_progress">в работе</span>
+        <span class="lg fixed">исправлена</span>
+        <span class="lg verified">проверена</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="notesPanel" class="panel notes" aria-labelledby="notesTitle">
+    <div class="panel-head">
+      <h2 id="notesTitle">Правки к этому ролику</h2>
+    </div>
+    <div id="filter" class="seg wide" role="group" aria-label="Какие правки показать">
+      <button type="button" data-filter="all" class="on">Все</button>
+      <button type="button" data-filter="open">Открытые</button>
+      <button type="button" data-filter="fixed">Исправленные</button>
+    </div>
+    <div id="noteList" class="note-list"></div>
+  </section>
+
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script type="module" src="/review/app.js"></script>
+</body>
+</html>

@@ -75,7 +75,16 @@ export function sceneVideos(dir) {
   return out.sort((a, b) => b.mtimeMs - a.mtimeMs);
 }
 
-export function criticReportFile(key, video) { return path.join(CRITIC_DIR, safeKey(key), `${path.basename(video, path.extname(video))}.json`); }
+/**
+ * имя ролика для отчёта: у фильма ролики лежат в подпапках (pieces, pieces-draft, preview) с одинаковыми именами,
+ * поэтому к имени добавляется подпапка: pieces-draft__piece-01
+ */
+export function videoStem(video) {
+  const dir = path.dirname(path.resolve(video)); const stem = path.basename(video, path.extname(video));
+  const top = fs.existsSync(path.join(dir, 'film.json')) || fs.existsSync(path.join(dir, 'plan.json'));
+  return top ? stem : `${path.basename(dir)}__${stem}`;
+}
+export function criticReportFile(key, video) { return path.join(CRITIC_DIR, safeKey(key), `${videoStem(video)}.json`); }
 export function linesReportFile(key) { return path.join(LINES_DIR, `${safeKey(key)}.json`); }
 
 /** отчёт критика по ролику; fresh: сделан именно для этой версии файла */
