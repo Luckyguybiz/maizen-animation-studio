@@ -190,7 +190,7 @@ HEAD = [WATER_JJ[0], 5.4, WATER_JJ[1] - 0.6]
 t = shot(1.8, {
     'JJ': actor(*WATER_JJ, 180, 'angry_fists', 'anger', act=[{'t': 0.0, 'lift': 0.6}] + busy('angry_fists', 'shrug', 0.5, 1.8, 0.5), dy=-2.5),
 }, cam('JJ', [WATER_JJ[0] - 2, 5.6, WATER_JJ[1] + 8], [WATER_JJ[0], 2.4, WATER_JJ[1]], 42),
-    props=[prop('lifering', [WATER_JJ[0], 1.2, WATER_JJ[1]], scale=RING)],
+    props=[prop('lifering', [WATER_JJ[0], 0.1, WATER_JJ[1]], scale=RING)],
     fx=[{'type': 'splash', 't': 0.0, 'at': [WATER_JJ[0], SEA_Y + 0.2, WATER_JJ[1]], 'count': 16},
         {'type': 'splash', 't': 0.35, 'at': HEAD, 'count': 8, 'fall': 3},
         fx('sweat', 'JJ', 0.3, color=[90, 160, 255], count=7), fx('sweat', 'JJ', 1.0, color=[90, 160, 255], count=6),

@@ -47,6 +47,13 @@ function findEdge() {
   return null;
 }
 
+// the watch of the local models (studio/bin/ai-watch.mjs): the critic on every new video of a scene or piece of the
+// film, the reading of changed lines; `start` does nothing when it already runs
+try {
+  const w = path.join(STUDIO, 'bin', 'ai-watch.mjs');
+  if (fs.existsSync(w)) spawn(process.execPath, [w, 'start'], { cwd: path.dirname(STUDIO), detached: true, windowsHide: true, stdio: 'ignore' }).unref();
+} catch { /* the studio works without it */ }
+
 const url = `${BASE_URL}/`;
 const edge = findEdge();
 if (edge) {

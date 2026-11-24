@@ -21,6 +21,7 @@ EXTRA = {
         (15, 0.25, 'JJ', 'OW!'),
         (30, 1.1, 'SIS', 'Sorry, little brother!'),
         (13, 0.3, 'SIS', 'Heave... HO!'),
+        (1, 1.9, 'MIKF', 'Extra... cheese...'),
     ],
     'part2v': [
         (2, 0.1, 'JJ', 'Hey, a volleyball court!'),
