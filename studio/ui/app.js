@@ -976,15 +976,25 @@ function connect() {
   for (const type of ['res', 'gpu', 'sessions', 'production']) es.addEventListener(type, (m) => { try { Panels.onEvent(type, JSON.parse(m.data)); } catch (e) { console.error(e); } });
   es.addEventListener('stage', (m) => { try { const d = JSON.parse(m.data); stageView?.onEvent(d); } catch (e) { console.error(e); } });
   es.addEventListener('reload', () => {
-    // страницу студии поправили: перезагрузка, но не посреди записи заметки
-    const busy = () => SV?.compose || stageView?.busy() || S.editing != null || (document.activeElement?.tagName === 'TEXTAREA' && document.activeElement.value);
-    const tryReload = () => {
-      if (busy()) { setTimeout(tryReload, 3000); return; }
+    // страницу студии поправили. Окно на виду не перезагружается само (владелец смотрит «Вживую», его не выкидываем):
+    // внизу плашка «перезагрузить». Окно не на виду (свёрнуто, другая вкладка) перезагружается тихо, но не посреди записи заметки.
+    const busy = () => SV?.compose || stageView?.busy() || S.editing != null || (document.activeElement?.tagName === 'TEXTAREA' && document.activeElement.value) || (document.activeElement?.tagName === 'INPUT' && document.activeElement.value);
+    const doReload = () => {
       try { if (SV) sessionStorage.setItem('studio-seek', JSON.stringify({ id: SV.id, t: SV.video.currentTime })); } catch { /* */ }
       try { stageView?.remember(); } catch { /* */ }
       location.reload();
     };
-    tryReload();
+    const whenHidden = () => { if (!document.hidden) return; if (busy()) { setTimeout(whenHidden, 3000); return; } doReload(); };
+    if (document.hidden) { whenHidden(); return; }
+    let bar = $('#update-bar');
+    if (!bar) {
+      bar = h('div', { id: 'update-bar', class: 'update-bar' },
+        h('span', null, 'Студия обновилась: поправили вид. Перезагрузите, когда удобно.'),
+        h('button', { class: 'btn small primary', onclick: () => doReload() }, 'Перезагрузить'));
+      document.body.append(bar);
+      document.addEventListener('visibilitychange', whenHidden);
+    }
+    bar.dataset.time = clock(new Date().toISOString());
   });
   es.onerror = () => setConn(false);
 }
