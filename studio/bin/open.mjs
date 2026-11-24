@@ -53,6 +53,12 @@ try {
   const w = path.join(STUDIO, 'bin', 'ai-watch.mjs');
   if (fs.existsSync(w)) spawn(process.execPath, [w, 'start'], { cwd: path.dirname(STUDIO), detached: true, windowsHide: true, stdio: 'ignore' }).unref();
 } catch { /* the studio works without it */ }
+// the outside address of the review site (studio/bin/tunnel.mjs): while the owner has it on (data/tunnel.json), its
+// forward to the owner's server is kept up; `start` does nothing when it already runs
+try {
+  const t = path.join(STUDIO, 'bin', 'tunnel.mjs');
+  if (fs.existsSync(t) && fs.existsSync(path.join(DATA, 'tunnel.json'))) spawn(process.execPath, [t, 'start'], { cwd: path.dirname(STUDIO), detached: true, windowsHide: true, stdio: 'ignore' }).unref();
+} catch { /* the studio works without it */ }
 
 const url = `${BASE_URL}/`;
 const edge = findEdge();
