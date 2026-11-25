@@ -23,6 +23,7 @@
 // выход с кодом 4), --ignore-foreign (не ждать чужих тяжёлых задач). Остальные ключи до -- уходят в run.mjs:
 // --cwd, --out, --watch, --image, --video, --audio, --msg, --done-msg, --shot, --rate, --no-progress, --progress-re, --shell, --quiet.
 import { spawn, execFile } from 'node:child_process';
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgv, sessionName, sendEvent, api, serverUp } from '../lib/common.mjs';
@@ -92,7 +93,6 @@ if (sub === 'history') {
   // историю очереди, чтобы оценка «займёт ~N мин» была с первого дня; уже засеянные журналы не повторяются
   const { HISTORY } = await import('../lib/gpuq.mjs');
   const { DATA } = await import('../lib/common.mjs');
-  const fs = await import('node:fs');
   if (argv.includes('--seed')) {
     const have = new Set(readHistory(100000).map((h) => h.log).filter(Boolean));
     const dir = path.join(DATA, 'logs');
@@ -185,7 +185,10 @@ for (const t of put.running) say(`такая же задача уже идёт: 
 if (ticket.plans.length) say(`план${ticket.plans.length > 1 ? 'ы' : ''} под присмотром: ${ticket.plans.map((p) => path.basename(path.dirname(p.file)) + '/' + path.basename(p.file)).join(', ')} (изменится, пока ждёт: билет снимется сам)`);
 // рендер render-blocky, пока ждёт: раскладка плана по кэшу (что рисовать, что взять готовым) уточняет оценку
 const blocky = command.findIndex((x) => /render-blocky\.ts$/i.test(x));
-if (blocky >= 0 && !command.some((x) => ['--check', '--stills', '--sizes', '--frame', '--cache-plan'].includes(x))) {
+// (only an engine that knows --cache-plan: an older one takes the key for nothing and would draw the video outside the
+// queue into the very file the ticket is to write)
+const knowsPlan = (tool) => { try { return fs.readFileSync(path.resolve(cwd, tool), 'utf8').includes("'--cache-plan'"); } catch { return false; } };
+if (blocky >= 0 && !command.some((x) => ['--check', '--stills', '--sizes', '--frame', '--cache-plan'].includes(x)) && knowsPlan(command[blocky])) {
   const cp = spawn(process.execPath, [...command.slice(blocky), '--cache-plan'], { cwd, windowsHide: true, stdio: ['ignore', 'pipe', 'ignore'] });
   let text = '';
   cp.stdout.on('data', (d) => { text += d; });
