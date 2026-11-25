@@ -39,10 +39,10 @@ EXTRA = {
     'part3': [
         (4, 0.2, 'MIK', 'Mmm, watermelon! Want some, JJ?'),
         (5, 0.1, 'JJ', 'Zzz... no thanks... zzz...'),
-        (7, 0.1, 'MIK', 'Dig, dig, dig!'),
+        (7, 0.1, 'MIK', 'More sand! More sand!'),
         (7, 1.3, 'MIK', 'Sis, help me bury him!'),
         (9, 0.1, 'MIK', 'Pat, pat... a six-pack!'),
-        (1, 1.6, 'SIS', 'Race you to the water!'),
+        (1, 1.6, 'SIS', 'Race you, boys!'),
     ],
     'part4': [
         (8, 0.1, 'P1', 'Make way, losers!'),
@@ -59,7 +59,7 @@ EXTRA = {
         (8, 0.1, 'P1', 'Hup!'),
         (9, 0.1, 'JJ', 'Hey, watch out!'),
         (15, 0.1, 'P2', 'Go get him, little buddy!'),
-        (16, 0.1, 'JJ', 'La la la... tower number two!'),
+        (16, 0.1, 'JJ', 'Tower number two!'),
         (17, 0.1, 'JJ', "What's that clicking?"),
         (29, 0.1, 'P1', 'Grab the barrel!'),
         (30, 0.1, 'BOSS', 'Charge!'),

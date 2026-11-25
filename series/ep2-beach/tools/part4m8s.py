@@ -26,9 +26,9 @@ accept('wall tower_fall@1', 'башенка поднимается из песк
 
 # 2. it leans... and falls flat; Mikey: nooo
 t = shot(1.6, {'MIK': actor(*M, 90, 'push_hands', 'surprise', act=[{'t': 0.6, 'pose': 'shocked_freeze', 'face': 'cry'}])},
-         cam('MIK', [M[0] + 1, 3.8, M[1] + 6], [C2[0] - 1, 2.0, C2[1]], 42, shake=0.3, shake_t=0.5),
+         cam('MIK', [M[0] - 6.5, 4.2, M[1] + 6], [M[0] - 1.8, 2.8, M[1]], 46, shake=0.3, shake_t=0.5),
          props=[prop('tower_fall', [C2[0], 0, C2[1]], to=[C2[0] + 2.4, -1.4, C2[1] + 0.4], tm=0.2, dur=0.35, spin=40, scale=0.22, t1=0.6)],
-         fx=[fx('poof', 'MIK', 0.55), fx('tears', 'MIK', 0.7, dur=0.9)])
+         fx=[fx('poof', 'MIK', 0.55), fx('tears', 'MIK', 0.7, dur=0.9)], back=True)
 say(t + 0.6, 'MIK', 'Nooo!', 0.8)
 cue(t + 0.5, 'block/sand/sand12', 0)
 accept('wall tower_fall@2', 'башенка падает в песок')

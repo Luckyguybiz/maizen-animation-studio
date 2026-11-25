@@ -248,7 +248,7 @@ BX, BZ = WATER_JJ[0] + 9, WATER_JJ[1] + 1
 t = shot(2.0, {
     'BOSSW': actor(BX, BZ, 160, 'evil_rub_hands', 'smug', act=busy('evil_rub_hands', 'arms_crossed_smug', 0.0, 2.0, 0.5), dy=-2.5),
 }, cam('BOSSW', [BX - 2, 3.4, BZ + 7.5], [BX, 3.0, BZ], 40, move='push', amt=0.15),
-    props=[prop('fin_helmet', [BX - 0.7, 4.0, BZ + 0.3], scale=0.13)],
+    props=[prop('fin_helmet', [BX - 0.5, 2.9, BZ + 0.3], scale=0.11)],
     fx=[fx('emote', 'BOSSW', 0.8, icon='like', dur=1.0), {'type': 'splash', 't': 0.0, 'on': 'BOSSW', 'count': 6}])
 say(t + 0.4, 'BOSSW', 'Hehehe...', 1.2)
 cue(t + 0.1, 'mob/pillager/idle1', -4)

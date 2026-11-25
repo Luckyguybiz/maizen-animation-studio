@@ -227,7 +227,7 @@ cue(t + 0.35, 'block/bell/bell_use01', 0)
 BW = (FIN_AT[0], FIN_AT[1] + 1)
 t = shot(1.8, {'BOSS': actor(*BW, 200, 'dizzy_sway', 'dizzy', act=shake(0.0, 1.8, 1.0), dy=-2.5)},
          cam('BOSS', [BW[0] - 3, 3.6, BW[1] + 8], [BW[0], 2.8, BW[1]], 42),
-         props=[prop('fin_helmet', [BW[0], 3.8, BW[1]], to=[BW[0] + 8, 8, BW[1] - 6], tm=0.0, dur=0.7, spin=500, scale=0.13, t1=0.75)],
+         props=[prop('fin_helmet', [BW[0], 2.9, BW[1]], to=[BW[0] + 8, 8, BW[1] - 6], tm=0.0, dur=0.7, spin=500, scale=0.13, t1=0.75)],
          fx=[fx('dizzy', 'BOSS', 0.2, dur=1.5), fx('splash', 'BOSS', 0.0)])
 cue(t, 'liquid/splash', -4)
 cue(t + 0.4, 'mob/pillager/hurt2', -6)

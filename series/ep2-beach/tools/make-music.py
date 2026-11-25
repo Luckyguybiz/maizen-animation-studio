@@ -13,7 +13,7 @@ import soundfile as sf
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SND = os.path.join(os.path.dirname(HERE), 'sounds', 'note')
-OUT = 'E:/ai-voice/work/ep2/music'
+OUT = 'E:/ai-voice/work/ep2-11labs/music'
 SR = 48000
 
 # the pitch each sample has as recorded (MIDI), as the game's note blocks have them (F#)
@@ -166,6 +166,39 @@ def length_of(pid):
     return sum(s['dur'] for s in plan['shots'])
 
 
+# the music of the series: the library of Kevin MacLeod (incompetech.com, CC BY 4.0; series/sounds/music-km), the
+# owner's choice of 25.11; the tracks of a mood by turns, so parts do not repeat one another
+KM_DIR = os.path.join(os.path.dirname(os.path.dirname(HERE)), 'sounds', 'music-km')
+KM = {
+    'beach': ['Carefree', 'Fun in a Bottle'],
+    'silly': ['Monkeys Spinning Monkeys', 'Quirky Dog', 'Fluffing a Duck', 'Merry Go'],
+    'tense': ['Sneaky Snitch', 'Hidden Agenda', 'Scheming Weasel faster', 'Sneaky Adventure'],
+    'fanfare': ['The Builder', 'Hyperfun'],
+    'epic': ['Run Amok', 'Pixel Peeker Polka - faster'],
+    'sunset': ['Life of Riley', 'Carefree'],
+}
+USED = []
+_km = {}
+
+
+def mood_track(mood, k=0, j=0):
+    """a track of the mood from the library, mono 48 kHz; which one goes by the part and the section"""
+    names = KM.get(mood)
+    if not names:
+        return None
+    name = names[(k + j) % len(names)]
+    if name not in _km:
+        import subprocess, tempfile
+        tmp = os.path.join(tempfile.gettempdir(), 'km-' + name.replace(' ', '_') + '.wav')
+        if not os.path.exists(tmp):
+            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', os.path.join(KM_DIR, name + '.mp3'), '-ac', '1', '-ar', str(SR), tmp], check=True)
+        x, _ = sf.read(tmp)
+        _km[name] = x.astype(np.float32)
+    if name not in USED:
+        USED.append(name)
+    return _km[name]
+
+
 def fade(x, t0, t1, up):
     i0, i1 = int(t0 * SR), int(t1 * SR)
     ramp = np.linspace(0, 1, max(1, i1 - i0)) if up else np.linspace(1, 0, max(1, i1 - i0))
@@ -180,7 +213,18 @@ def main():
         tr = Track(end)
         for j, (a, b, mood) in enumerate(secs):
             part = Track(end)
-            play(part, a, b + 0.6, mood, seed=100 * k + j)
+            mt = mood_track(mood, k, j)
+            if mt is not None:
+                # the section is a slice of the mood's ElevenLabs track (the owner, 25.11: real music), each part and
+                # section taking it from another place so the film does not repeat the same opening
+                need = int((b - a + 0.6) * SR)
+                off = 0
+                piece = mt[off:off + need]
+                i0 = int(a * SR)
+                n = min(len(piece), len(part.buf) - i0)
+                part.buf[i0:i0 + n] += piece[:n]
+            else:
+                play(part, a, b + 0.6, mood, seed=100 * k + j)
             seg = part.buf
             # each section fades in over a beat and out over half a second past its end
             mask = np.zeros_like(seg)
@@ -194,6 +238,12 @@ def main():
         fade(x, end - 1.0, end + 1.0, False)
         sf.write(f'{OUT}/{pid}.wav', np.stack([x, x], axis=1), SR)
         print(pid, f'{end:.1f} s', [s[2] for s in secs])
+    # the credits the licence asks for (CC BY 4.0): every track used, by its author
+    with open(os.path.join(os.path.dirname(HERE), 'music', 'CREDITS.txt'), 'w', encoding='utf-8') as f:
+        f.write('Music by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0, http://creativecommons.org/licenses/by/4.0/' + chr(10))
+        for n in USED:
+            f.write(f'"{n}" Kevin MacLeod (incompetech.com)' + chr(10))
+    print('tracks:', ', '.join(USED))
 
 
 if __name__ == '__main__':

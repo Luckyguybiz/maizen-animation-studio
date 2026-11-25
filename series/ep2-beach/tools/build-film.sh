@@ -6,7 +6,7 @@
 #   bash ep2-beach/tools/build-film.sh [part ...]       (from the series folder; no parts = all)
 set -euo pipefail
 cd "$(dirname "$0")"
-EP="$(cd .. && pwd)"
+EP="$(cd .. && (pwd -W 2>/dev/null || pwd))"
 ENGINE="$(cd ../../../sancho-engine && pwd)"
 PARTS=("$@")
 [ ${#PARTS[@]} -eq 0 ] && PARTS=(part12 part2v part3 part4 part4m part5 part6 part7 part8 part8s part8b part9)

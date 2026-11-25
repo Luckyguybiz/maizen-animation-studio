@@ -144,7 +144,7 @@ say(t + 0.2, 'JJ', 'Huh?', 0.6)
 # 42. he sees his new body: he likes it
 t = shot(1.8, {
     'JJ': actor(*JJ_BED, 0, 'lying_back', 'joy', act=shake(0.2, 1.5, 0.7)),
-}, cam('JJ', E(4.5, 3.2, 3.0), E(0, 0.8, -1.5), 44), props=[BODY],
+}, cam('JJ', E(1.8, 4.6, -5.5), E(0, 0.8, 0.8), 46), props=[BODY],  # from his feet: his face and the new body (the owner could not see his face)
     fx=[fx('sparkles', 'JJ', 0.3)])
 say(t + 0.2, 'JJ', 'Whoa! Look at me!', 1.2)
 
@@ -186,7 +186,7 @@ t = shot(1.4, {
     'MIK': actor(*P(-26, -10), -90, 'sit_ground', 'sad', act=shake(0.1, 1.2, 1.0)),
 }, cam('MIK', E(-31.0, 2.8, -9.0), E(-26, 2.0, -10), 40),
     fx=[fx('sweat', 'MIK', 0.2)])
-say(t + 0.3, 'MIK', 'Pfft... sand...', 1.0)
+say(t + 0.3, 'MIK', 'Ugh... sand everywhere!', 1.0)
 
 # 48. JJ laughs at him, the sister too
 t = shot(1.8, {

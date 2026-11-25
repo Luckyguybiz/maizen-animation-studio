@@ -9,9 +9,9 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 EP = os.path.dirname(HERE)
 SND = os.path.join(EP, 'sounds').replace('\\', '/')
-VOICE = 'E:/ai-voice/work/ep2'          # the takes of the lines (make-voices-ep2.py); a path without Cyrillic for the audio tools
+VOICE = 'E:/ai-voice/work/ep2-11labs'          # the takes of the lines (make-voices-ep2.py); a path without Cyrillic for the audio tools
 LINES_OUT = os.path.join(EP, 'voice', 'lines.json')
-MUSIC = 'E:/ai-voice/work/ep2/music'          # make-music.py: one track per part
+MUSIC = 'E:/ai-voice/work/ep2-11labs/music'          # make-music.py: one track per part
 B = 2.5
 
 # places, studs
@@ -301,7 +301,7 @@ def fidget(gap=0.6):
             a['act'] = acts
 
 
-def air(need=1.6):
+def air(need=1.52):
     """the music gets the end of a part to itself (the standard's air: 1.5 s without speech after the last line)"""
     if not S['lines']:
         return
@@ -374,6 +374,10 @@ def front_cams(away=115):
         if any(w in str(a.get('pose', '')) for w in SLEEP) or any(x.get('do') == 'snore' for x in a.get('act', [])):
             continue
         ax, az, yaw = a['place'][0], a['place'][1], a['place'][2]
+        # a lens from above (steeper than 50 degrees) shows no back: it stays as it is
+        hd = math.hypot(c['eye'][0] - c['look'][0], c['eye'][2] - c['look'][2])
+        if c['eye'][1] - c['look'][1] > 1.2 * hd:
+            continue
         f = (-math.sin(math.radians(yaw)), -math.cos(math.radians(yaw)))
         for x in a.get('act', []):
             if 'walk' in x and x['walk']:
@@ -470,11 +474,27 @@ def done(music=None):
     missing = sorted({c['file'] for c in S['cues'] if not os.path.exists(c['file'])})
     if missing:
         raise SystemExit(f'{pid}: no sound files: ' + ', '.join(m.rsplit('/sounds/', 1)[-1] for m in missing))
+    # the shot that changed against the plan as it was: the studio's «Вживую» follows the agent there (the owner, 25.11:
+    # he wants to see live how the agent stages a scene)
+    old = None
+    try:
+        old = json.load(open(os.path.join(out, 'plan.json'), encoding='utf-8'))['shots']
+    except Exception:
+        pass
     with open(os.path.join(out, 'plan.json'), 'w', encoding='utf-8') as f:
         json.dump(plan, f, ensure_ascii=False, indent=1)
     # the effects of the game every action asks for (the engine's map), with their sounds
     import subprocess
     subprocess.run(['node', os.path.join(HERE, 'auto-effects.mjs'), os.path.join(out, 'plan.json')], check=True)
+    if old is not None:
+        new = json.load(open(os.path.join(out, 'plan.json'), encoding='utf-8'))['shots']
+        strip = lambda s: json.dumps({k: v for k, v in s.items() if k not in ('dur',)}, sort_keys=True)
+        changed = [k + 1 for k in range(max(len(old), len(new))) if k >= len(old) or k >= len(new) or strip(old[k]) != strip(new[k])]
+        if changed:
+            what = f"планы {', '.join(map(str, changed[:8]))}{' ...' if len(changed) > 8 else ''}" + (f'; планов {len(old)} -> {len(new)}' if len(old) != len(new) else '')
+            subprocess.run(['node', os.path.join(EP, '..', '..', 'studio', 'bin', 'event.mjs'), '--session', 'Анимация параллельно с сессией',
+                            '--stage', 'plan', '--scene', f'ep2-beach/{pid}', '--shot', str(changed[0]), '--status', 'progress',
+                            '--msg', f'ставлю {pid}: изменены {what}', '--quiet'], check=False)
     # the lines for the voice script: every part adds its own, the others kept
     os.makedirs(os.path.dirname(LINES_OUT), exist_ok=True)
     allines = json.load(open(LINES_OUT, encoding='utf-8')) if os.path.exists(LINES_OUT) else []

@@ -303,6 +303,9 @@ def mikey_boxes():
 def mikey_beach():
     mask, ring = mikey_boxes()
     base = {k: v for k, v in read_json('mikey.json').items() if k not in ('extras', 'boxes', 'hero')}
+    # the mouth by the emotion (the critic, 24.11: Mikey grinned in sad, crying and scared shots, his mouth was the
+    # skin's own in every face)
+    base['look'] = dict(base.get('look', {}), restMouth='drawn', talkMouth='drawn')
     shutil.copyfile(os.path.join(SKINS, 'mikey.png'), os.path.join(SKINS, 'mikey_beach.png'))
     shutil.copyfile(os.path.join(SKINS, 'mikey.png'), os.path.join(SKINS, 'mikey_float.png'))
     put_json('mikey_beach.json', {'hero': {'name': 'Mikey Beach'}, **base, 'boxes': mask})

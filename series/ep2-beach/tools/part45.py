@@ -93,7 +93,7 @@ t = shot(2.4, {
     'BOSS': actor(BOSS_P[0] + 2, BOSS_P[1] + 14, 0, 'stand_neutral', 'smug', act=[{'t': 0.0, 'walk': [list(BOSS_P)], 'dur': 2.0}, {'t': 2.0, 'pose': 'arms_crossed_smug'}]),
     'P1': actor(P1_P[0], P1_P[1] + 14, 0, 'stand_neutral', 'smug', act=[{'t': 0.1, 'walk': [list(P1_P)], 'dur': 2.0}, {'t': 2.1, 'pose': 'evil_rub_hands'}]),
     'P2': actor(P2_P[0], P2_P[1] + 12, 0, 'stand_neutral', 'smug', act=[{'t': 0.2, 'walk': [list(P2_P)], 'dur': 1.8}, {'t': 2.0, 'pose': 'arms_crossed'}]),
-}, cam('BOSS', [C3[0] - 6, 4.0, C3[1] + 26], [C3[0], 3.4, C3[1] + 6], 46, move='push', amt=0.15))
+}, cam('BOSS', [C3[0] - 5, 4.4, C3[1] - 9], [C3[0], 3.2, C3[1] + 8], 48, move='push', amt=0.12), back=True)
 cue(t + 0.2, 'mob/pillager/idle1', -6)
 cue(t + 1.0, 'note/bass', -6)
 cue(t + 1.5, 'note/bass', -6)
@@ -136,7 +136,7 @@ for k in (0.2, 0.7):
 
 # 67b. ...JJ and the sister, close, scoop the sand into a heap, sand flying
 t = shot(1.0, {**team('joy', 'joy', jj=busy('dig', 'push_hands', 0.0, 1.0, 0.5), sis=busy('push_hands', 'dig', 0.0, 1.0, 0.5))},
-         cam('JJ', [C1[0] - 1, 3.4, C1[1] + 7], [C1[0], 1.6, C1[1]], 44),
+         cam('JJ', [(JJ_P[0] + SIS_P[0]) / 2, 4.2, (JJ_P[1] + SIS_P[1]) / 2 + 7.5], [(JJ_P[0] + SIS_P[0]) / 2, 2.0, (JJ_P[1] + SIS_P[1]) / 2], 50), back=True,
          fx=[fx('crumbs', 'JJ', 0.1, tex='sand'), fx('crumbs', 'SIS', 0.5, tex='sand')])
 cue(t + 0.1, 'block/sand/sand5', -6)
 cue(t + 0.5, 'block/sand/sand6', -6)
@@ -153,6 +153,8 @@ done()
 # ================================================================ part 5: building, and three dirty tricks
 part('part5')
 accept('wall JJ@18', 'краб висит у JJ на ноге')
+accept('hand MIK@27', 'Майки на миг вскидывает руку, втыкая флажок')
+accept('still P2', 'второй разбойник в кадре 2 секунды, стоит 0,2 с, пока смотрит на краба')
 
 # 68. JJ shapes a wall, the sister fills it
 t = shot(2.0, team(), cam('JJ', [C1[0] - 10, 9.0, C1[1] + 22], [C1[0] + 6, 2.6, C1[1] - 2], 48),

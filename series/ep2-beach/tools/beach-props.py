@@ -66,21 +66,14 @@ def shark_fin(swim=True):
             c.append([x, y, 1, 'gray_concrete'])
     if not swim:
         return [cell for cell in c if cell[0] < 12]
-    # foam at the waterline round the fin and the tail, and the wake opening behind
-    for x in range(-3, 13):
-        for z in (-2, -1, 2, 3):
-            if (x + z) % 3:
-                c.append([x, 0, z, 'white_concrete'])
-    for x in (-3, -2):
-        for z in (0, 1):
-            c.append([x, 0, z, 'white_concrete'])
-    for x in range(18, 26):
-        for z in (-1, 2):
-            c.append([x, 0, z, 'white_concrete'])
-    for k, x in enumerate(range(13, 34, 2)):
-        w = 3 + k
-        for z in (-w, -w + 1, w + 1, w + 2):
-            c.append([x, 0, z, 'white_concrete' if k % 2 == 0 else 'light_blue_concrete'])
+    # a thin line of foam where the fin cuts the water (the first look was a white raft under it), a few flecks behind
+    for x in range(-2, 12):
+        if x % 2 == 0:
+            c.append([x, 0, -1, 'white_concrete']); c.append([x, 0, 2, 'white_concrete'])
+    c.append([-2, 0, 0, 'white_concrete']); c.append([-2, 0, 1, 'white_concrete'])
+    for k, x in enumerate(range(13, 31, 3)):
+        w = 2 + k
+        c.append([x, 0, -w, 'white_concrete']); c.append([x, 0, w + 1, 'white_concrete'])
     return c
 
 

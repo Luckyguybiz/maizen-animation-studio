@@ -13,6 +13,7 @@ south side, the pillagers on the north (the sea behind them), the umpire's chair
 from ep2lib import *
 
 part('part2v')
+accept('hand SIS@25', 'сестра замахивается для подачи, рука на миг у лица')
 NX, NZ = -262.5, 20.0                 # the middle of the net, studs
 JJ_P, SIS_P = (NX - 5.0, NZ + 9.0), (NX + 5.0, NZ + 9.5)
 BOSS_P, P1_P, P2_P = (NX, NZ - 8.5), (NX - 6.0, NZ - 10.0), (NX + 6.0, NZ - 9.5)
