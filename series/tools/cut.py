@@ -8,9 +8,12 @@ EDL (series/<фильм>/edit/edl.json):
    "sources": {"part12": "series/ep2-beach/scenes/part12", ...},      папка с <id>.mp4 и plan.json, или
                                                                        {"video": ..., "plan": ..., "stems": {"voices": ..., "cues": ...}}
    "clips": [{"src": "part12", "in": 0.0, "out": 60.0},              секунды источника, по кадрам
-             {"src": "part3", "shots": [3, 9], "trim_in": 0.2, "trim_out": 0.4, "note": "почему"}],
+             {"src": "part3", "shots": [3, 9], "trim_in": 0.2, "trim_out": 0.4, "note": "почему"},
+             {"src": "x05", "tighten": {"min": 0.8, "before": 0.25, "after": 0.45}}],   паузы в планах сжаты
    "music": [{"at": 0.0 | "clip": 1, "track": "Carefree", "from": 0.0, "gain": -16}, ...],   поверх монтажа;
                                                          «clip» ставит смену трека на начало клипа N
+   "inserts": [{"over": {"src": "x05", "t": 34.2}, "src": "x05", "in": 50.1, "out": 51.1, "note": "реакция"}],
+                 перебивка картинкой: звук монтажа идёт дальше, на экране кадры другого места
    "duck": 8, "lufs": -14}
 
 Что делает:
@@ -258,6 +261,44 @@ def loud(f):
     return float(j['input_i']), float(j['input_tp'])
 
 
+def tighten(src, c, fps):
+    """клип с "tighten": {"min": 0.8, "before": 0.25, "after": 0.45} режется по планам: у каждого плана тишина в начале
+    и в конце (нет реплики и нет звука игры) длиннее min укорачивается до before перед первым звуком и after после
+    последнего. Планы без единого звука (немое действие) не трогаются; план не короче 1.0 с. Соседние куски без среза
+    между ними сливаются. Звук: реплики по длине дубля, звуки игры по моменту (фоновые длиннее 2 с не считаются)."""
+    tg = c['tighten'] if isinstance(c['tighten'], dict) else {}
+    MIN, BEF, AFT, SHORT = tg.get('min', 0.8), tg.get('before', 0.25), tg.get('after', 0.45), tg.get('shortest', 1.0)
+    p = src['plan']
+    busy = [(a, b) for a, b, _ in speech(src)]
+    for q in (p.get('audio') or {}).get('cues', []):
+        d = q.get('dur')
+        if d is None or d <= 2:
+            busy.append((q['t'], q['t'] + min(d or 0.4, 0.6)))
+    f0, f1 = clip_range(src, c, fps)
+    A, B = f0 / fps, f1 / fps
+    pieces = []
+    for k, st in enumerate(src['starts']):
+        en = st + p['shots'][k]['dur']
+        a0, b0 = max(st, A), min(en, B)
+        if b0 - a0 <= 0.5 / fps:
+            continue
+        inside = [(max(x, a0), min(y, b0)) for x, y in busy if y > a0 and x < b0]
+        if inside:
+            first, last = min(x for x, _ in inside), max(y for _, y in inside)
+            na = first - BEF if first - a0 > MIN else a0
+            nb = last + AFT if b0 - last > MIN else b0
+            if nb - na < SHORT:   # не короче SHORT: добираем поровну с обеих сторон в пределах плана
+                pad = (SHORT - (nb - na)) / 2
+                na, nb = max(a0, na - pad), min(b0, nb + pad)
+            a0, b0 = na, nb
+        if pieces and abs(pieces[-1][1] - a0) < 0.5 / fps:
+            pieces[-1][1] = b0
+        else:
+            pieces.append([a0, b0])
+    note = c.get('note', '')
+    return [{'src': c['src'], 'in': x, 'out': y, 'note': (note + ' ' if note else '') + 'сжато', '_edl_n': c['_edl_n']} for x, y in pieces]
+
+
 def main():
     a = sys.argv[1:]
     if not a or a[0].startswith('--'):
@@ -272,25 +313,35 @@ def main():
     os.makedirs(cache, exist_ok=True)
     src = load_sources(edl)
 
-    # 1. клипы по кадрам и сверка резов с репликами
-    clips, problems, t = [], [], 0.0
+    # 1. клипы по кадрам и сверка резов с репликами; клип с "tighten" раскладывается на сжатые куски
+    wanted = []
     for i, c in enumerate(edl['clips']):
+        c = {**c, '_edl_n': i + 1}
+        wanted += tighten(src[c['src']], c, fps) if c.get('tighten') else [c]
+    first_of = {}
+    clips, problems, t = [], [], 0.0
+    ranges = [clip_range(src[c['src']], c, fps) for c in wanted]
+    for i, c in enumerate(wanted):
+        first_of.setdefault(c['_edl_n'], i)
         s = src[c['src']]
-        f0, f1 = clip_range(s, c, fps)
+        f0, f1 = ranges[i]
+        # стык с соседним клипом того же источника встык (выход одного = вход другого) звук не режет: не проверяется
+        joined_in = i > 0 and wanted[i - 1]['src'] == c['src'] and ranges[i - 1][1] == f0
+        joined_out = i + 1 < len(wanted) and wanted[i + 1]['src'] == c['src'] and ranges[i + 1][0] == f1
         for edge, fr in (('вход', f0), ('выход', f1)):
-            if fr in (0, round(s['dur'] * fps)) or c.get('cut_line'):
+            if fr in (0, round(s['dur'] * fps)) or c.get('cut_line') or (edge == 'вход' and joined_in) or (edge == 'выход' and joined_out):
                 continue
             p = cut_problem(s, fr / fps)
             if p:
-                problems.append(f'клип {i + 1} ({c["src"]}) {edge}: {p}')
+                problems.append(f'клип {c["_edl_n"]} ({c["src"]}) {edge}: {p}')
         n = f1 - f0
-        clips.append({'n': i + 1, 'src': c['src'], 'f0': f0, 'f1': f1, 'in': f0 / fps, 'out': f1 / fps, 't0': t, 't1': t + n / fps, 'note': c.get('note', '')})
+        clips.append({'n': i + 1, 'edl': c['_edl_n'], 'src': c['src'], 'f0': f0, 'f1': f1, 'in': f0 / fps, 'out': f1 / fps, 't0': t, 't1': t + n / fps, 'note': c.get('note', '')})
         t += n / fps
     total = t
     # музыка может стоять на начале клипа («clip»: номер клипа с 1): после срезов её время пересчитывается само
     for m in edl.get('music', []):
         if 'clip' in m:
-            m['at'] = round(clips[m['clip'] - 1]['t0'], 3)
+            m['at'] = round(clips[first_of[m['clip']]]['t0'], 3)
     print(f'клипов {len(clips)}, длина {int(total // 60)}:{total % 60:04.1f} ({total:.1f} с), источников {len(src)}')
     for p in problems:
         print('  РЕЗ ПО СЛОВУ:', p)
@@ -316,6 +367,45 @@ def main():
             if c['in'] - 1e-3 <= ln['t'] < c['out']:
                 plan_out['lines'].append({**{k: v for k, v in ln.items() if k in ('who', 'text', 'voice')}, 't': round(ln['t'] - c['in'] + c['t0'], 3)})
         plan_out['_scenes'].append({'id': f'{c["n"]}:{c["src"]}', 't0': round(c['t0'], 3), 't1': round(c['t1'], 3), 'shot0': first, 'shot1': len(plan_out['shots'])})
+    # перебивки картинкой (J/L-склейка): кадры другого места источника поверх монтажа, звук монтажа не меняется.
+    # "inserts": [{"over": {"src": "x05", "t": 34.2}, "src": "x05", "in": 50.1, "out": 51.1, "note": "реакция Майки"}]:
+    # с момента 34.2 с источника x05 (там, где он стоит в монтаже) на 1.0 с идёт картинка x05 50.1-51.1
+    inserts = []
+    for k, ins in enumerate(edl.get('inserts', []), 1):
+        o = ins['over']
+        host = next((c for c in clips if c['src'] == o['src'] and c['in'] - 1e-6 <= o['t'] < c['out']), None)
+        if not host:
+            raise SystemExit(f'перебивка {k}: момент {o["src"]} {o["t"]} с не вошёл в монтаж')
+        F = round((host['t0'] + o['t'] - host['in']) * fps)
+        n = round((ins['out'] - ins['in']) * fps)
+        if F + n > round(host['t1'] * fps):
+            raise SystemExit(f'перебивка {k}: длиннее остатка клипа {host["n"]} ({host["src"]})')
+        if ins['src'] not in src:
+            raise SystemExit(f'перебивка {k}: нет источника {ins["src"]}')
+        inserts.append({'k': k, 'F': F, 'n': n, 'src': ins['src'], 'f0': round(ins['in'] * fps), 'note': ins.get('note', '')})
+    inserts.sort(key=lambda x: x['F'])
+    for x, y in zip(inserts, inserts[1:]):
+        if x['F'] + x['n'] > y['F']:
+            raise SystemExit(f'перебивки {x["k"]} и {y["k"]} накладываются')
+    if inserts:
+        # в плане монтажа перебивка режет план, поверх которого стоит: склейки для темпа считаются по картинке
+        shots, t = [], 0.0
+        for sh in plan_out['shots']:
+            a0, b0 = t, t + sh['dur']
+            cuts = [x for x in inserts if a0 - 1e-6 <= x['F'] / fps < b0]
+            pos = a0
+            for x in cuts:
+                s0, s1 = x['F'] / fps, (x['F'] + x['n']) / fps
+                if s0 - pos > 0.5 / fps:
+                    shots.append({**sh, 'dur': round(s0 - pos, 4)})
+                shots.append({'dur': round(s1 - s0, 4), 'cam': {'rig': 'close'}, '_src': [x['src'], 'перебивка']})
+                pos = s1
+            if b0 - pos > 0.5 / fps:
+                shots.append({**sh, 'dur': round(b0 - pos, 4)})
+            t = b0
+        plan_out['shots'] = shots
+        plan_out['_inserts'] = inserts
+        print(f'перебивок картинкой: {len(inserts)}')
     if '--plan-out' in a:
         po = rel(a[a.index('--plan-out') + 1])
         json.dump(plan_out, open(po, 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
@@ -323,18 +413,30 @@ def main():
     if '--check' in a:
         return
 
-    # 2. картинка: клипы по кадрам, склейка встык
-    parts = []
-    for c in clips:
-        s = src[c['src']]
-        key = hashlib.sha1(f'{s["video"]}|{os.path.getmtime(s["video"])}|{c["f0"]}|{c["f1"]}|{W}x{H}'.encode()).hexdigest()[:12]
-        f = os.path.join(cache, f'clip-{c["src"]}-{c["f0"]}-{c["f1"]}-{key}.mp4')
+    # 2. картинка: клипы по кадрам (с перебивками поверх), склейка встык
+    def segment(sid, f0, f1):
+        s = src[sid]
+        key = hashlib.sha1(f'{s["video"]}|{os.path.getmtime(s["video"])}|{f0}|{f1}|{W}x{H}'.encode()).hexdigest()[:12]
+        f = os.path.join(cache, f'clip-{sid}-{f0}-{f1}-{key}.mp4')
         if not os.path.exists(f):
-            n = c['f1'] - c['f0']
-            run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-ss', f'{c["in"]:.4f}', '-i', s['video'], '-frames:v', str(n), '-an',
+            run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-ss', f'{f0 / fps:.4f}', '-i', s['video'], '-frames:v', str(f1 - f0), '-an',
                  '-vf', f'scale={W}:{H}:flags=lanczos,fps={fps},format=yuv420p', '-c:v', 'libx264', '-preset', 'medium', '-crf', '16', '-r', str(fps), f + '.tmp.mp4'])
             os.replace(f + '.tmp.mp4', f)
-        parts.append(f)
+        return f
+
+    parts = []
+    for c in clips:
+        M0 = round(c['t0'] * fps)
+        pos = c['f0']
+        for x in inserts:
+            if M0 <= x['F'] < M0 + (c['f1'] - c['f0']):
+                at = c['f0'] + (x['F'] - M0)
+                if at > pos:
+                    parts.append(segment(c['src'], pos, at))
+                parts.append(segment(x['src'], x['f0'], x['f0'] + x['n']))
+                pos = at + x['n']
+        if c['f1'] > pos:
+            parts.append(segment(c['src'], pos, c['f1']))
     lst = os.path.join(cache, f'{name}.concat.txt')
     open(lst, 'w', encoding='utf-8').write(''.join(f"file '{p.replace(os.sep, '/')}'\n" for p in parts))
     video = os.path.join(cache, f'{name}.video.mp4')
