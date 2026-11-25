@@ -92,6 +92,7 @@ beat face JJ | JJ: Oh no! EVERYBODY knows! | JJ face fear @0.2 | JJ pose scared_
 beat medium MIK | MIK: Don't panic! Act normal. Eat some cake. | MIK pose carry_front | MIK face smug @0.2
 beat close JJ | JJ: Cake?! At a time like this?! | JJ pose angry_fists @0.3 | JJ face anger @0.2 | fx angry JJ @0.4
 beat full MIK dur=2.4 | MIK face joy @0.1 | MIK pose eat_bite @0.3 | MIK: Easy! Like this! Mmm, yummy! | snd random/pop @0.6 -6
+beat wide VIL2 dur=2.0 | VIL2 pose point_laugh @0.2 | VIL3 pose cheer_arms_up @0.4 | JJ pose sad_slump @0.5 | JJ face sad @0.5 | MIK hold cake scale=0.45 | fx hearts VIL2 @0.3 dur=1.4 rate=2 | snd mob/villager/idle2 @0.3 -8
 
 === s06 | Сестра появляется с кольцом | light=blocky-plain
 cast JJ MIK SIS
@@ -111,6 +112,7 @@ beat medium MIK | MIK walk -105,-16 @0.1 dur=0.6 | MIK pose cop_stop @0.7 | MIK 
 beat low MIK dur=1.8 | MIK pose power_spread @0.1 | MIK face anger @0.1 | SIS pose jolt_startle @0.3 | SIS face surprise @0.3 | fx dust MIK @0.2 tex=stone_bricks | snd note/bass @0.2 -8
 beat low SIS | SIS face anger @0.1 | SIS pose angry_fists @0.2 | SIS: Out of my way, little turtle! | fx angry SIS @0.4 | SIS drop
 beat face MIK | MIK face smug @0.2 | MIK: Make me! | MIK pose power_spread @0.3
+beat wide MIK dur=1.8 | MIK pose power_spread @0.1 | SIS pose angry_fists @0.2 | fx angry SIS @0.3 | fx spell SIS @0.5 dur=1.2 color=150,60,200 | JJ pose scared_hands_up @0.6 | cam shake=0.3 shake_t=0.9 | snd mob/evocation_illager/cast1 @0.5 -8
 
 === s07 | Залп сердец мимо цели | light=blocky-plain
 cast JJ MIK SIS
@@ -126,6 +128,7 @@ beat wide SIS dur=2.0 | fx hearts SIS @0.1 at=-106,3,-9.6 dur=1.8 rate=3 | fx sp
 beat medium MIK | MIK: Now, JJ! RUN! | MIK pose point_side_happy @0.2 | MIK face anger @0.1
 beat wide JJ dur=2.6 | JJ walk -92,-12.5 -84,-6 run @0.1 dur=3.6 | MIK walk -100,-15.5 -92,-14 -84,-9 run @0.2 dur=2.9 | fx crumbs JJ @0.15 tex=stone_bricks | fx dust JJ @1.2 tex=stone_bricks
 beat face SIS | SIS: Come back here, my love! | SIS face joy @0.3 | SIS pose wave_hi @0.4 | fx hearts SIS @0.3 dur=1.2 rate=2
+beat low SIS dur=1.8 | SIS pose angry_fists @0.1 | SIS lift 0.4 @0.3 | SIS lift 0.4 @0.8 | fx angry SIS @0.2 | fx dust SIS @0.9 tex=stone_bricks | snd step/stone1 @0.5 -8 | snd step/stone1 @1.0 -8
 
 === s08 | Погоня через рынок | light=blocky-plain
 cast JJ MIK SIS VIL
@@ -166,6 +169,7 @@ beat full SIS dur=1.8 | SIS grow 0.05 @1.2 | fx poof SIS @1.2 | snd random/pop @
 beat medium JJ dur=1.8 cast=JJ,MIK | set JJ pose=stand_worried | set MIK pose=stand_neutral | JJ face calm @0.3 | MIK face joy @0.4
 beat close MIK | MIK: Hehe! Good hiding spot, right? | MIK face smug @0.2 | MIK pose proud_hands_hips @0.2
 beat close JJ az=-45 | JJ: She always comes back! | JJ face worry @0.2 | JJ pose sad_slump @0.4
+beat wide JJ dur=2.0 | JJ walk -90,-22 @0.2 dur=0.8 | MIK walk -87.5,-22 @0.4 dur=0.8 | JJ pose look_left @1.1 | MIK pose look_over_shoulder @1.3 | snd step/stone1 @0.4 -12 | snd step/stone1 @0.9 -12
 
 === s10 | Вечер: каждый идёт домой | light=blocky-sunset
 cast JJ MIK
