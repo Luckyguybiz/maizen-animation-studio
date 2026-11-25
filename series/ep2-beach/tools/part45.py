@@ -148,6 +148,7 @@ t = shot(1.0, {'BOSS': actor(*BOSS_P, 0, 'dig', 'smug', act=busy('dig', 'push_ha
          fx=[fx('crumbs', 'BOSS', 0.1, tex='sand'), fx('crumbs', 'P1', 0.4, tex='sand')])
 cue(t + 0.1, 'block/sand/sand8', -6)
 cue(t + 0.4, 'mob/pillager/idle2', -10)
+exec(action('part4'))
 done()
 
 # ================================================================ part 5: building, and three dirty tricks
@@ -453,4 +454,5 @@ accept('ground DSIS@45', 'сестра в ярости парит над пес�
 # looked at them across their castle go round to their side, the castle beside them, not before their faces
 for k, eye, look in ((4, [96.0, 5.2, 19.0], [100.5, 2.8, 7.5]), (23, [96.4, 5.4, 18.5], [99.5, 3.0, 7.5]), (26, [46.6, 3.8, 17.0], [51.0, 2.8, 7.5])):
     S['shots'][k - 1]['cam'].update(eye=eye, look=look)
+exec(action('part5'))
 done()

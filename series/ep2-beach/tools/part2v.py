@@ -324,6 +324,7 @@ for k in range(1, k_now() + 1):
     accept(f'wall vball@{k}', 'мяч пролетает над сеткой и сквозь её прутья')
 
 accept('hand BOSS@4', 'главарь ловит мяч у лица')
+exec(action('part2v'))
 for sh in S['shots']:
     sh.setdefault('props', []).append(prop('vnet', [NX, 0, NZ], scale=0.125))
 

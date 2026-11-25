@@ -37,7 +37,7 @@ VOICE_OF = {'JJ': 'jj', 'SIS': 'sister', 'DSIS': 'sister', 'MIK': 'mikey', 'MIKF
 
 
 def part(pid):
-    S.update({'shots': [], 'lines': [], 'cues': [], 'T': 0.0, 'id': pid, 'accept': [], 'captions': [], 'said': 0})
+    S.update({'shots': [], 'lines': [], 'cues': [], 'T': 0.0, 'id': pid, 'accept': [], 'captions': [], 'said': 0, 'after': None, 'inserts': [], 'accept_final': []})
 
 
 def cut_lines():
@@ -72,6 +72,23 @@ def cam(on, eye, look, fov=45, **kw):
     return c
 
 
+class after:
+    """shots staged inside `with after(k):` go in after shot k of the part as it is written (1-based; 0 = first), in
+    the order they are staged; the lines, sounds and titles after them move on, the gaps the plan accepts by shot number
+    are renumbered. For the action the scenarist writes in place of the lines the editor cut (the owner, 25.11: «речи
+    на треть меньше, добавить действия»): the shots of a part keep their numbers while it is staged, so the cut map,
+    the extra lines and the gazes still point at them. Inside, shot() returns 0 and cue() times are from the shot."""
+    def __init__(self, k):
+        self.k = k
+
+    def __enter__(self):
+        S['after'] = self.k
+        return self
+
+    def __exit__(self, *a):
+        S['after'] = None
+
+
 def shot(dur, actors, c, fx=None, props=None, light=None, **kw):
     s = {'dur': round(dur, 3), 'at': [0, 0, 0, 0], 'actors': actors, 'cam': c}
     if fx:
@@ -81,15 +98,60 @@ def shot(dur, actors, c, fx=None, props=None, light=None, **kw):
     if light:
         s['light'] = light
     s.update(kw)
+    if S.get('after') is not None:
+        s['_after'] = S['after']
+        s['_cues'] = []
+        S.setdefault('inserts', []).append(s)
+        return 0.0
     S['shots'].append(s)
     t0 = S['T']
     S['T'] += dur
     return t0
 
 
+def apply_inserts():
+    """put the shots staged with `after(k)` in their places (see `after`)"""
+    import re
+    ins = S.pop('inserts', [])
+    if not ins:
+        return 0
+    groups = {}
+    for s in ins:
+        groups.setdefault(s.pop('_after'), []).append(s)
+    for k in sorted(groups, reverse=True):
+        new = groups[k]
+        start = sum(x['dur'] for x in S['shots'][:k])
+        add = sum(x['dur'] for x in new)
+        for l in S['lines']:
+            if l['t'] >= start - 1e-6:
+                l['t'] = round(l['t'] + add, 3)
+        for c in S['cues']:
+            if c['t'] >= start - 1e-6:
+                c['t'] = round(c['t'] + add, 3)
+        for c in S['captions']:
+            if c['t0'] >= start - 1e-6:
+                c['t0'] = round(c['t0'] + add, 3)
+                c['t1'] = round(c['t1'] + add, 3)
+        t = start
+        for x in new:
+            for c in x.pop('_cues'):
+                c['t'] = round(c['t'] + t, 3)
+                S['cues'].append(c)
+            t += x['dur']
+        S['shots'][k:k] = new
+        n = len(new)
+        S['accept'] = [dict(a, gap=re.sub(r'@(\d+)$', lambda m: '@' + str(int(m.group(1)) + n if int(m.group(1)) > k else int(m.group(1))), a['gap'])) for a in S['accept']]
+        S['T'] += add
+    S['accept'] += S.pop('accept_final', [])
+    return len(ins)
+
+
 def cue(t, name, gain=-6.0, **kw):
     c = {'t': round(t, 3), 'file': snd(name), 'gain': gain}
     c.update(kw)
+    if S.get('after') is not None and S.get('inserts'):
+        S['inserts'][-1]['_cues'].append(c)
+        return
     S['cues'].append(c)
 
 
@@ -174,6 +236,26 @@ def worn_crab(part='Head', at=(0, -0.15, -0.75), turn=(0, 90, 0), scale=1 / 26, 
     return out
 
 
+def lens(who_at, look_at, dist=7.0, h=4.4, side=2.0, aim=None):
+    """eye and look of a lens before a body at `who_at` that faces `look_at` (studs, [x, z]): `dist` studs out along its
+    gaze, `side` to its right, at the height `h`, aimed at its head (or `aim`)"""
+    import math
+    dx, dz = look_at[0] - who_at[0], look_at[1] - who_at[1]
+    n = math.hypot(dx, dz) or 1
+    fx_, fz_ = dx / n, dz / n
+    return [who_at[0] + dist * fx_ - side * fz_, h, who_at[1] + dist * fz_ + side * fx_], [who_at[0], aim if aim is not None else h - 0.2, who_at[1]]
+
+
+def top(at, h=12.0):
+    """eye and look of a lens straight down over a point (studs, [x, z])"""
+    return [at[0] + 0.4, h, at[1] + 0.6], [at[0], 0.0, at[1]]
+
+
+def action(name):
+    """the scenarist's action for a part (tools/act_<part>.py), staged in the part's own names: exec'd by the part"""
+    return open(os.path.join(HERE, f'act_{name}.py'), encoding='utf-8').read()
+
+
 def bob(acts, t0, t1, every=0.9, lift=0.2):
     """a body on the water rocks on the waves: small rises from t0 to t1 where its actions do not lift it already"""
     busy_lift = [(a.get('t', 0), a.get('t', 0) + a.get('dur', 0.5)) for a in acts if 'lift' in a]
@@ -247,6 +329,11 @@ def shake(t0, dur, hz=1.0):
 
 def accept(gap, why):
     S['accept'].append({'gap': gap, 'why': why})
+
+
+def accept_final(gap, why):
+    """an accepted gap by the shot's number in the finished part (after the action is put in): not renumbered"""
+    S.setdefault('accept_final', []).append({'gap': gap, 'why': why})
 
 
 def stretch_ways(shot, old, new):
@@ -619,6 +706,13 @@ def done(music=None):
         from extra_lines import GAZE
         for k, (on, who) in GAZE.get(pid, {}).items():
             S['shots'][k - 1]['gaze'] = {'on': on, 'who': who}
+    except ImportError:
+        pass
+    try:
+        added = apply_inserts()
+        if added:
+            print(f'{pid}: {added} shots of action put in after the shots they follow')
+            game_creatures()
     except ImportError:
         pass
     lying_snores()

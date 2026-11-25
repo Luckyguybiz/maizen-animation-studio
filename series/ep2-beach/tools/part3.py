@@ -354,4 +354,5 @@ accept('wall MIK@28', 'Майки перепрыгивает горку песк
 for w in ('JJ', 'SIS'):
     accept(f'slide {w}@24', 'разворот на месте к ведущему')
 
+exec(action('part3'))
 done()

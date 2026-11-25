@@ -82,6 +82,7 @@ t = shot(2.2, {'MIK': actor(*M, 90, 'proud_hands_hips', 'anger', act=[{'t': 0.8,
 say(t + 0.8, 'MIK', 'Shoo! Shoo! My flag!', 1.2)
 cue(t + 0.6, 'mob/parrot/idle3', -6)
 accept('wall MIK@4', 'Майки несёт ведро и падает с ним')
+exec(action('part4m'))
 done()
 
 # ================================================================ part 8s: the snack stand
@@ -172,4 +173,5 @@ t = shot(2.6, {'MIKF': actor(WX, -40.0, 180, 'idle_relaxed', 'joy', act=busy('id
 cue(t + 0.4, 'note/harp', -10)
 for w in ('wall', 'ground'):
     accept(f'{w} MIKF@9', 'Майки на кольце в воде')
+exec(action('part8s'))
 done()

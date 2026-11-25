@@ -213,6 +213,7 @@ t = shot(1.2, {'SIS': actor(*SIS_S, 20, 'stand_smile', 'surprise', act=[{'t': 0.
          cam('SIS', [SIS_S[0] + 2, 4.6, SIS_S[1] - 5.5], [SIS_S[0], 4.4, SIS_S[1]], 38),
          fx=[fx('emote', 'SIS', 0.1, icon='exclaim', dur=0.9)])
 say(t + 0.2, 'SIS', 'That fin again!', 0.9)
+exec(action('part6'))
 # the sister's rage holds her up in the air (the owner, 25.11, #86, #87: «девушка левитирует», «нужно эффекты добавить»):
 # whenever she floats, the power that lifts her is seen: red sparks of magic round her body, a column of them under her
 # feet down to the sand, sand whirling up from the ground under her, red sparks bursting off her now and then
@@ -405,6 +406,7 @@ t = shot(1.4, {'HOST': actor(*LUMP_H, yaw_to(LUMP_H, MIK7), 'point_forward', 'jo
          cam('HOST', *front(LUMP_H, MIK7, 6.0, 4.6, 2.0), 42), yaw_ok=True)
 say(t + 0.1, 'HOST', 'To the stage!', 0.9)
 cue(t + 0.3, 'note/trumpet', -6)
+exec(action('part7'))
 done()
 
 # ================================================================ part 8: the end
@@ -476,6 +478,7 @@ accept('slide MIK@3', 'Майки прыгает на сцене с лопатк
 accept('slide JJ@6', 'прыжки от радости на сцене')
 accept('slide SIS@6', 'прыжки от радости на сцене')
 
+exec(action('part8'))
 done()
 
 # ================================================================ part 8b: the sunset (after the snack stand, part8s)
@@ -587,4 +590,5 @@ cue(t + 1.0, 'note/harp', -9)
 for w in ('wall', 'ground'):
     for who in ('JJ', 'SIS', 'MIKF'):
         accept(f'{w} {who}@14', 'герои стоят в воде на закате')
+exec(action('part8b'))
 done()

@@ -1035,6 +1035,281 @@
    ]
   },
   {
+   "dur": 1.5,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "HOST": {
+     "place": [
+      -165,
+      14,
+      21.8
+     ],
+     "pose": "reach_table",
+     "face": "joy",
+     "act": [
+      {
+       "t": 0.6,
+       "pose": "open_palms_explain"
+      },
+      {
+       "t": 0.05,
+       "turn": 3,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 0.1,
+       "lift": 0.07,
+       "dur": 0.63,
+       "sway": true
+      },
+      {
+       "t": 0.95,
+       "turn": -3,
+       "dur": 0.44,
+       "sway": true
+      },
+      {
+       "t": 1,
+       "lift": 0.07,
+       "dur": 0.38,
+       "sway": true
+      }
+     ]
+    },
+    "JJ": {
+     "place": [
+      -169,
+      4,
+      -158.2
+     ],
+     "pose": "stand_smile",
+     "face": "joy",
+     "act": [
+      {
+       "t": 0.7,
+       "pose": "eat_bite",
+       "face": "closed"
+      },
+      {
+       "t": 0.05,
+       "turn": 3,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 0.1,
+       "lift": 0.07,
+       "dur": 0.63,
+       "sway": true
+      },
+      {
+       "t": 0.95,
+       "turn": -3,
+       "dur": 0.44,
+       "sway": true
+      },
+      {
+       "t": 1,
+       "lift": 0.07,
+       "dur": 0.38,
+       "sway": true
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "eye": [
+     -161,
+     4.4,
+     8
+    ],
+    "look": [
+     -167,
+     3.8,
+     9
+    ],
+    "fov": 48
+   },
+   "fx": [
+    {
+     "type": "eat",
+     "on": "JJ",
+     "t": 0.75
+    },
+    {
+     "type": "splash",
+     "on": "JJ",
+     "t": 0.8,
+     "count": 6
+    }
+   ],
+   "props": [
+    {
+     "kind": "slice",
+     "at": [
+      -166.6,
+      2.6,
+      10.4
+     ],
+     "to": [
+      -167.8,
+      2.6,
+      9.4
+     ],
+     "tm": 0.1,
+     "dur": 0.5,
+     "scale": 0.25
+    },
+    {
+     "kind": "slice",
+     "at": [
+      -165,
+      2.6,
+      10.4
+     ],
+     "to": [
+      -166.2,
+      2.6,
+      9.4
+     ],
+     "tm": 0.1,
+     "dur": 0.5,
+     "scale": 0.25
+    },
+    {
+     "kind": "slice",
+     "at": [
+      -163.4,
+      2.6,
+      10.4
+     ],
+     "to": [
+      -164.6,
+      2.6,
+      9.4
+     ],
+     "tm": 0.1,
+     "dur": 0.5,
+     "scale": 0.25
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -275,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -252.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -230,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -207.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -185,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -162.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -140,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -117.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -95,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -72.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -50,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -27.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    }
+   ]
+  },
+  {
    "dur": 2.96,
    "at": [
     0,
@@ -5261,7 +5536,7 @@
      "dur": 1.7,
      "key": "drag",
      "auto": true,
-     "seed": 1098
+     "seed": 1229
     },
     {
      "tex": "sand",
@@ -5271,7 +5546,263 @@
      "power": 0.67,
      "key": "land",
      "auto": true,
-     "seed": 1099
+     "seed": 1230
+    }
+   ],
+   "props": [
+    {
+     "kind": "seabuoy",
+     "at": [
+      -275,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -252.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -230,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -207.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -185,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -162.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -140,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -117.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -95,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -72.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -50,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -27.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    }
+   ]
+  },
+  {
+   "dur": 2.5,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "MIKF": {
+     "place": [
+      -156.5,
+      -14,
+      180
+     ],
+     "pose": "run_happy",
+     "face": "anger",
+     "act": [
+      {
+       "t": 0,
+       "walk": [
+        [
+         -156.5,
+         -30
+        ]
+       ],
+       "dur": 1.2,
+       "run": true
+      },
+      {
+       "t": 1.25,
+       "pose": "swim_a",
+       "lift": 0.5,
+       "dur": 0.4
+      },
+      {
+       "t": 1.65,
+       "move": [
+        0,
+        -5
+       ],
+       "dur": 0.85
+      },
+      {
+       "t": 1.7,
+       "pose": "swim_a"
+      },
+      {
+       "t": 1.95,
+       "pose": "swim_b"
+      },
+      {
+       "t": 2.2,
+       "pose": "swim_a"
+      }
+     ],
+     "wear": [
+      {
+       "kind": "duckring",
+       "part": "Torso",
+       "at": [
+        0,
+        -0.45,
+        0
+       ],
+       "scale": 0.09,
+       "turn": [
+        0,
+        0,
+        0
+       ]
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "MIKF",
+    "eye": [
+     -146.5,
+     4,
+     -24
+    ],
+    "look": [
+     -156.5,
+     2,
+     -27
+    ],
+    "fov": 54
+   },
+   "fx": [
+    {
+     "type": "splash",
+     "t": 1.6,
+     "at": [
+      -156.5,
+      0.30000000000000004,
+      -31
+     ],
+     "count": 24
+    },
+    {
+     "type": "splash",
+     "on": "MIKF",
+     "t": 1.9
+    },
+    {
+     "type": "splash",
+     "on": "MIKF",
+     "t": 2.15
+    },
+    {
+     "type": "splash",
+     "on": "MIKF",
+     "t": 2.4
+    },
+    {
+     "tex": "sand",
+     "type": "land",
+     "on": "MIKF",
+     "t": 1.65,
+     "power": 0.42,
+     "key": "land",
+     "auto": true,
+     "seed": 1360
+    },
+    {
+     "tex": "sand",
+     "type": "drag",
+     "on": "MIKF",
+     "t": 1.65,
+     "dur": 0.85,
+     "key": "drag",
+     "auto": true,
+     "seed": 1361
     }
    ],
    "props": [
@@ -5682,7 +6213,7 @@
    "voice": "E:/ai-voice/work/ep2-11labs/part8s_01.wav"
   },
   {
-   "t": 11.61,
+   "t": 13.11,
    "who": "MIK",
    "text": "HEY! My slice!",
    "dur": 1.72,
@@ -5690,7 +6221,7 @@
    "voice": "E:/ai-voice/work/ep2-11labs/part8s_04.wav"
   },
   {
-   "t": 13.83,
+   "t": 15.33,
    "who": "SIS",
    "text": "Hahaha! Run, Mikey, run!",
    "dur": 2.14,
@@ -5698,7 +6229,7 @@
    "voice": "E:/ai-voice/work/ep2-11labs/part8s_05.wav"
   },
   {
-   "t": 8.7,
+   "t": 10.2,
    "who": "MIK",
    "text": "Aaand... CHOMP!",
    "dur": 2.51,
@@ -5706,7 +6237,7 @@
    "voice": "E:/ai-voice/work/ep2-11labs/part8s_x01.wav"
   },
   {
-   "t": 18.57,
+   "t": 22.57,
    "who": "MIKF",
    "text": "Come back, birdie! Pleeease!",
    "dur": 2.23,
@@ -5714,7 +6245,7 @@
    "voice": "E:/ai-voice/work/ep2-11labs/part8s_x02.wav"
   },
   {
-   "t": 20.27,
+   "t": 24.27,
    "who": "SIS",
    "text": "He'll be fine... probably.",
    "dur": 2,
@@ -5805,92 +6336,142 @@
     "gain": -9
    },
    {
-    "t": 9.15,
+    "t": 8.7,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/random/click.ogg",
+    "gain": -8
+   },
+   {
+    "t": 9.35,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/random/eat1.ogg",
+    "gain": -4
+   },
+   {
+    "t": 10.65,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/mob/parrot/idle4.ogg",
     "gain": -4
    },
    {
-    "t": 9.2,
+    "t": 10.7,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/entity/player/attack/sweep4.ogg",
     "gain": -6
    },
    {
-    "t": 13.68,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand1.ogg",
-    "gain": -12
-   },
-   {
-    "t": 13.98,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand4.ogg",
-    "gain": -12
-   },
-   {
-    "t": 14.28,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand7.ogg",
-    "gain": -12
-   },
-   {
-    "t": 14.58,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand10.ogg",
-    "gain": -12
-   },
-   {
-    "t": 14.88,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand1.ogg",
-    "gain": -12
-   },
-   {
     "t": 15.18,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand4.ogg",
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand1.ogg",
     "gain": -12
    },
    {
     "t": 15.48,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand4.ogg",
+    "gain": -12
+   },
+   {
+    "t": 15.78,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand7.ogg",
     "gain": -12
    },
    {
-    "t": 16.57,
+    "t": 16.08,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand10.ogg",
+    "gain": -12
+   },
+   {
+    "t": 16.38,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand1.ogg",
+    "gain": -12
+   },
+   {
+    "t": 16.68,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand4.ogg",
+    "gain": -12
+   },
+   {
+    "t": 16.98,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand7.ogg",
+    "gain": -12
+   },
+   {
+    "t": 18.07,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/liquid/splash.ogg",
     "gain": -4
    },
    {
-    "t": 16.67,
+    "t": 18.17,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/gravel1.ogg",
     "gain": -13
    },
    {
-    "t": 16.99,
+    "t": 18.49,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/gravel2.ogg",
     "gain": -13
    },
    {
-    "t": 17.31,
+    "t": 18.81,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/gravel3.ogg",
     "gain": -13
    },
    {
-    "t": 17.37,
+    "t": 18.87,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/liquid/swim2.ogg",
     "gain": -8
    },
    {
-    "t": 17.63,
+    "t": 19.13,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/gravel4.ogg",
     "gain": -13
    },
    {
-    "t": 17.95,
+    "t": 19.45,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/gravel1.ogg",
     "gain": -13
    },
    {
-    "t": 18.27,
+    "t": 19.77,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/gravel2.ogg",
     "gain": -13
    },
    {
-    "t": 18.87,
+    "t": 20.17,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand1.ogg",
+    "gain": -10
+   },
+   {
+    "t": 20.47,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand3.ogg",
+    "gain": -10
+   },
+   {
+    "t": 20.77,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand4.ogg",
+    "gain": -10
+   },
+   {
+    "t": 21.07,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand5.ogg",
+    "gain": -10
+   },
+   {
+    "t": 21.57,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/liquid/splash.ogg",
+    "gain": -4
+   },
+   {
+    "t": 21.62,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/gravel1.ogg",
+    "gain": -13
+   },
+   {
+    "t": 21.94,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/gravel2.ogg",
+    "gain": -13
+   },
+   {
+    "t": 22.26,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/gravel3.ogg",
+    "gain": -13
+   },
+   {
+    "t": 22.87,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/note/harp.ogg",
     "gain": -10
    }
@@ -5908,15 +6489,15 @@
  },
  "accept": [
   {
-   "gap": "slide MIK@7",
+   "gap": "slide MIK@8",
    "why": "Майки бежит по песку за чайкой"
   },
   {
-   "gap": "wall MIK@7",
+   "gap": "wall MIK@8",
    "why": "Майки с разбега забегает в воду"
   },
   {
-   "gap": "ground MIK@7",
+   "gap": "ground MIK@8",
    "why": "Майки с разбега забегает в воду"
   },
   {
@@ -5928,36 +6509,52 @@
    "why": "сестра протягивает изумруд через прилавок"
   },
   {
-   "gap": "sight MIKF@8",
+   "gap": "sight MIKF@9",
    "why": "брызги на миг закрывают Майки, когда он плюхается в воду"
   },
   {
-   "gap": "wall MIKF@8",
-   "why": "Майки плюхается на кольцо в воде и гребёт"
-  },
-  {
-   "gap": "ground MIKF@8",
-   "why": "Майки плюхается на кольцо в воде и гребёт"
-  },
-  {
-   "gap": "slide MIKF@8",
-   "why": "Майки плюхается на кольцо в воде и гребёт"
-  },
-  {
    "gap": "wall MIKF@9",
-   "why": "Майки на кольце в воде"
+   "why": "Майки плюхается на кольцо в воде и гребёт"
   },
   {
    "gap": "ground MIKF@9",
+   "why": "Майки плюхается на кольцо в воде и гребёт"
+  },
+  {
+   "gap": "slide MIKF@9",
+   "why": "Майки плюхается на кольцо в воде и гребёт"
+  },
+  {
+   "gap": "wall MIKF@11",
    "why": "Майки на кольце в воде"
   },
   {
-   "gap": "ground MIKF@8",
-   "why": "в воде по пояс: море в движке из блоков, ноги в нём и в песке под ним"
+   "gap": "ground MIKF@11",
+   "why": "Майки на кольце в воде"
   },
   {
-   "gap": "wall MIKF@8",
-   "why": "в воде по пояс: море в движке из блоков, ноги в нём и в песке под ним"
+   "gap": "slide MIKF@10",
+   "why": "Майки бежит в море и плюхается на воду в уточке"
+  },
+  {
+   "gap": "wall MIKF@10",
+   "why": "Майки бежит в море и плюхается на воду в уточке"
+  },
+  {
+   "gap": "ground MIKF@10",
+   "why": "Майки бежит в море и плюхается на воду в уточке"
+  },
+  {
+   "gap": "wall HOST@5",
+   "why": "ведущий тянется через прилавок с дольками"
+  },
+  {
+   "gap": "sight MIKF@10",
+   "why": "Майки пробегает мимо столбика"
+  },
+  {
+   "gap": "hand MIKF@10",
+   "why": "Майки гребёт руками"
   },
   {
    "gap": "ground MIKF@9",
@@ -5965,6 +6562,14 @@
   },
   {
    "gap": "wall MIKF@9",
+   "why": "в воде по пояс: море в движке из блоков, ноги в нём и в песке под ним"
+  },
+  {
+   "gap": "ground MIKF@11",
+   "why": "в воде по пояс: море в движке из блоков, ноги в нём и в песке под ним"
+  },
+  {
+   "gap": "wall MIKF@11",
    "why": "в воде по пояс: море в движке из блоков, ноги в нём и в песке под ним"
   },
   {
