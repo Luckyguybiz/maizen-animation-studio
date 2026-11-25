@@ -11,7 +11,8 @@
 // или ждёт билет, чья команда или метка называет sancho-engine (без суффикса); рабочая копия движка не чистая; ветка не
 // продолжает work/win (нужен перенос). Проверка плана (--check) слиянию не мешает: она не рисует.
 // Перед слиянием прогон всех планов обязателен (engine-check.mjs на обоих движках одновременно): команда спрашивает
-// файл сравнения ключом --checked <after.json> и отказывает, если он старше 30 минут или снят не с этой вершины ветки.
+// файл сравнения ключом --checked <after.json> и отказывает, если он старше 30 минут или снят не с этой вершины ветки
+// (или с коммита с тем же содержимым файлов: откат правки проверен прогоном коммита, к которому он возвращает).
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -72,7 +73,11 @@ const checked = typeof a.checked === 'string' ? path.resolve(a.checked) : null;
 if (!checked || !fs.existsSync(checked)) fail(4, 'нужен прогон всех планов этой веткой: node studio/tools/engine-check.mjs --engine <копия> --out после.json (одновременно с прогоном рабочего движка), затем --checked после.json');
 const run = JSON.parse(fs.readFileSync(checked, 'utf8'));
 const ageMin = (Date.now() - fs.statSync(checked).mtimeMs) / 60000;
-if (run.engine?.head !== tip) fail(4, `прогон ${path.basename(checked)} снят с ${run.engine?.head || '?'}, а вершина ${branch} это ${tip}: прогони заново`);
+// (прогон годится и тогда, когда снят с другого коммита с тем же содержимым файлов: откат правки возвращает дерево
+// уже проверенного коммита, а новый прогон это ещё восемь минут процессора; 26.11.2026, откат af47405)
+const treeOf = (x) => { try { return git('rev-parse', `${x}^{tree}`); } catch { return null; } };
+const sameFiles = !!run.engine?.head && treeOf(run.engine.head) !== null && treeOf(run.engine.head) === treeOf(tip);
+if (run.engine?.head !== tip && !sameFiles) fail(4, `прогон ${path.basename(checked)} снят с ${run.engine?.head || '?'}, а вершина ${branch} это ${tip}: прогони заново`);
 if (run.engine?.dirty) fail(4, `прогон ${path.basename(checked)} снят с незакоммиченными правками: закоммить и прогони заново`);
 if (ageMin > 30) fail(4, `прогон ${path.basename(checked)} старше 30 минут (${Math.round(ageMin)} мин): планы сцен за это время изменились, прогони заново`);
 const errors = Object.entries(run.plans || {}).filter(([, p]) => p.error).map(([id]) => id);
