@@ -19,6 +19,7 @@ import {
 import { buildState, episodeToScene, shotAt } from './lib/state.mjs';
 import * as N from './lib/notes.mjs';
 import * as Soft from './lib/soft.mjs';
+import { lastEval as lastLearnEval } from './lib/learn.mjs';
 import { createStage, serveEngine } from './lib/stage.mjs';
 import { createResources } from './lib/resources.mjs';
 import { makePidIndex, buildLanes } from './lib/sessions.mjs';
@@ -401,7 +402,21 @@ function softBody() {
   const classes = Soft.loadClasses();
   return {
     items: Soft.queue(notes, { all: true }), stats: Soft.stats(notes), statuses: Soft.SOFT_STATUS_RU,
+    learn: learnSummary(),
     classes: Object.fromEntries(Object.entries(classes).map(([id, c]) => [id, { name: c.name, rule: c.rule || '', lesson: c.lesson || '' }])),
+  };
+}
+/** последний замер локальных моделей (bin/learn.mjs eval, AI-MODELS.md «Как модели учатся»): коротко, для блока «Софт» */
+function learnSummary() {
+  const e = lastLearnEval();
+  if (!e) return null;
+  const n = e.notes || {}, c = e.critic || {};
+  return {
+    time: e.time, gold: n.gold ?? 0,
+    words: n.words ? { cls: n.words.cls, n: n.words.n, pct: n.words.clsPct } : null,
+    model: n.model && n.model.n ? { cls: n.model.cls, n: n.model.n, pct: n.model.clsPct } : null,
+    fewShot: !!e.config?.notesFewShot, hints: !!e.config?.criticHints,
+    critic: { notes: c.notes ?? 0, caught: c.caught ?? 0, finds: c.finds ?? 0, real: c.real ?? 0, false: c.false ?? 0, open: c.open ?? 0, run: c.run ? { hit: c.run.plain.hit, pos: c.run.plain.pos, falseAlarm: c.run.plain.falseAlarm, neg: c.run.plain.neg } : null },
   };
 }
 /** инженер поменял статус класса (notes.mjs engine set пишет data/soft.json): окна обновляют блок */

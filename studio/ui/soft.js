@@ -90,5 +90,16 @@ function render() {
     ? h('div', { class: 'soft-freq muted' }, 'Чаще всего в заметках: ', top.map((r, i) => h('span', { title: `всего ${r.total}, открыто ${r.open}, может повториться ${r.recur}, помечено общими ${r.general}` }, `${i ? ', ' : ''}${r.name} ${r.total}`)),
       st.unclassified ? ` (без класса ${st.unclassified})` : '')
     : null;
-  fill(V.el, head(items), h('div', { class: 'soft-body' }, table, sugBlock, freq));
+  // как учатся модели студии: последний замер разметчика заметок и критика кадров (learn.mjs eval)
+  const L = d.learn;
+  const learn = L
+    ? h('div', { class: 'soft-freq muted', title: `замер ${when(L.time)}; проверочных меток заметок ${L.gold}. Подробно: node studio/bin/learn.mjs eval` },
+      'ИИ студии учится на правках: ',
+      `класс заметки верен по словам ${L.words ? `${L.words.cls} из ${L.words.n}` : 'нет замера'}`,
+      L.model ? `, ИИ ${L.model.cls} из ${L.model.n}` : ', ИИ ещё не размечал',
+      `; проверка кадров: находок ${L.critic.finds}, настоящих ${L.critic.real}, ложных ${L.critic.false}, не сверено ${L.critic.open}`,
+      L.critic.run ? `; на проверочных кадрах видит ${L.critic.run.hit} из ${L.critic.run.pos} ошибок, ложно ${L.critic.run.falseAlarm} из ${L.critic.run.neg}` : '',
+      L.fewShot || L.hints ? `; прошлые случаи в подсказках: ${[L.fewShot ? 'заметки' : '', L.hints ? 'кадры' : ''].filter(Boolean).join(', ')}` : '')
+    : null;
+  fill(V.el, head(items), h('div', { class: 'soft-body' }, table, sugBlock, freq, learn));
 }

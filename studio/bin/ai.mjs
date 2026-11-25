@@ -28,6 +28,8 @@ import { spawn, execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { STUDIO, DATA, LOGS, sendEvent, parseArgv, readJson, writeJsonAtomic, stamp, EXT } from '../lib/common.mjs';
 import * as C from '../lib/critic.mjs';
+import * as W from '../lib/aiwatch.mjs';
+import * as Learn from '../lib/learn.mjs';
 
 const REG = readJson(path.join(STUDIO, 'models.json'), null);
 if (!REG) { console.error('нет studio/models.json'); process.exit(1); }
@@ -41,7 +43,7 @@ const GPU_QUEUE = path.join(path.dirname(SELF), 'gpu.mjs');
 const SERVE = REG.models.filter((m) => m.serve);
 const byId = (id) => REG.models.find((m) => m.id === id);
 
-const FLAGS = ['json', 'help', 'quiet', 'keep', 'no-queue', 'no-plan', 'verbose', 'selftest', 'think', 'force', 'all'];
+const FLAGS = ['json', 'help', 'quiet', 'keep', 'no-queue', 'no-plan', 'verbose', 'selftest', 'think', 'force', 'all', 'hints', 'no-hints'];
 const a = parseArgv(process.argv.slice(3), FLAGS);
 const cmd = process.argv[2];
 const say = (...x) => { if (!a.quiet) console.error(...x); };
@@ -333,9 +335,12 @@ try {
       const text = await withModel(id, () => chat(id, { prompt, images, system: str(a.system), max: a.max, temp: a.temp, json: !!a.json }));
       console.log(text);
     }
+  } else if (cmd === 'learn') {
+    // как модели учатся: набор данных и замер (bin/learn.mjs; ai.mjs learn eval = learn.mjs eval)
+    const r = spawn(process.execPath, [path.join(path.dirname(SELF), 'learn.mjs'), ...process.argv.slice(3)], { stdio: 'inherit', windowsHide: true });
+    await new Promise((res) => r.on('close', (code) => { process.exitCode = code ?? 1; res(); }));
   } else if (cmd === 'report') {
     // Отчёты автоматики (их пишет bin/ai-watch.mjs): критик кадров по роликам сцены или кускам фильма и вычитка реплик.
-    const W = await import('../lib/aiwatch.mjs');
     if (!W.watcherPid()) { spawn(process.execPath, [path.join(path.dirname(SELF), 'ai-watch.mjs'), 'start'], { detached: true, stdio: 'ignore', windowsHide: true }).unref(); say('сторож моделей не работал, запускаю'); }
     const key = str(a.scene) || (str(a.video) ? (W.targetOfVideo(a.video)?.key) : a._[0]);
     const fmtLines = (r) => !r ? 'вычитка реплик: ещё не делалась' : `вычитка реплик${r.fresh ? '' : ' (план с тех пор менялся, отчёт устарел)'}: реплик ${r.lines}, замечаний ${r.summary.issues}${r.items.map((x) => `\n- реплика ${x.n} (${x.who}, ${x.t} с) «${x.text}»: ${x.problem}${x.fix ? `\n    исправление: ${x.fix}` : ''}`).join('')}`;
@@ -388,8 +393,18 @@ try {
       await withModel(id, async () => {
         // Пачка кадров: модель описывает картинки, не зная плана; сверку с планом делают правила в коде
         // (studio/lib/critic.mjs). Так модель не пересказывает план вместо картинки и не цепляется к синонимам.
+        // Что зрители уже находили в этой серии (lib/learn.mjs criticHints): подставляется в запрос, только если замер
+        // показал, что с этим критик ловит больше и не врёт чаще (learn/config.json criticHints; --hints включает для пробы)
+        const hintOn = !!a.hints || (!a['no-hints'] && Learn.loadConfig().criticHints);
+        const hints = new Map();
+        const extraOf = (plan) => {
+          if (!hintOn) return extra;
+          const key = plan?.file ? W.sceneKeyOf(path.dirname(plan.file)) : '';
+          if (!hints.has(key)) { let h = ''; try { h = Learn.criticHints(key); } catch { /* набора ещё нет */ } hints.set(key, h); }
+          return [extra, hints.get(key)].filter(Boolean).join('. ');
+        };
         const judge = async (part, plan, verdicts, raw) => {
-          const ask1 = () => chat(id, { prompt: C.describePrompt(part), images: part.map((f) => f.file), system: C.describeSystem(plan, extra), max: a.max || 260 * part.length + 200, temp: a.temp ?? 0.1, json: true });
+          const ask1 = () => chat(id, { prompt: C.describePrompt(part), images: part.map((f) => f.file), system: C.describeSystem(plan, extraOf(plan)), max: a.max || 260 * part.length + 200, temp: a.temp ?? 0.1, json: true });
           let d1;
           // сервер модели пропал посреди проверки (видели 2026-11-24: ECONNRESET на 3-м ролике из 6): поднимаем заново и повторяем пачку один раз
           try { d1 = await ask1(); } catch (e) {
@@ -400,6 +415,19 @@ try {
           }
           const descs = C.parseDescriptions(d1, part);
           if (!descs) { raw.push(d1); return; }
+          // Модель описала не все кадры пачки (набор данных 25.11.2026: в 3 пачках из 4 она ответила про один кадр из
+          // восьми, и 164 из 260 «сомнений» критика были «модель не описала этот кадр»). Недостающие кадры спрашиваем
+          // ещё раз, по четыре; что не описано и со второго раза, остаётся сомнением.
+          const lost = descs.map((d, i) => (d.missing ? i : -1)).filter((i) => i >= 0);
+          for (let k = 0; k < lost.length; k += 4) {
+            const idx = lost.slice(k, k + 4), sub = idx.map((i) => part[i]);
+            try {
+              const d2 = await chat(id, { prompt: C.describePrompt(sub), images: sub.map((f) => f.file), system: C.describeSystem(plan, extraOf(plan)), max: a.max || 260 * sub.length + 200, temp: a.temp ?? 0.1, json: true });
+              const again = C.parseDescriptions(d2, sub);
+              if (again) idx.forEach((i, j) => { if (!again[j].missing) descs[i] = again[j]; });
+            } catch (e) { say(`повтор недостающих кадров не вышел: ${e.message}`); }
+          }
+          if (lost.length) say(`модель описала не все кадры пачки: ${lost.length} из ${part.length} спрошены ещё раз, без описания осталось ${descs.filter((d) => d.missing).length}`);
           verdicts.push(...C.judge(part, descs, plan));
         };
         let reportN = 0;
