@@ -201,7 +201,7 @@
    ]
   },
   {
-   "dur": 1.6,
+   "dur": 2.0,
    "at": [
     0,
     0,
@@ -498,6 +498,260 @@
    ]
   },
   {
+   "dur": 2.5,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "MIKS": {
+     "place": [
+      -38.3,
+      -15.6,
+      180
+     ],
+     "pose": "sad_slump",
+     "face": "closed",
+     "act": [
+      {
+       "t": 0.0,
+       "do": "snore"
+      }
+     ]
+    },
+    "SIS": {
+     "place": [
+      -45.0,
+      -13.2,
+      -90
+     ],
+     "pose": "sneak",
+     "face": "smug",
+     "act": [
+      {
+       "t": 0.05,
+       "walk": [
+        [
+         -39.6,
+         -13.0
+        ]
+       ],
+       "dur": 0.9,
+       "gait": "run"
+      },
+      {
+       "t": 1.0,
+       "pose": "evil_rub_hands",
+       "dur": 0.2
+      },
+      {
+       "t": 1.05,
+       "turn": 55,
+       "dur": 0.3
+      },
+      {
+       "t": 1.4,
+       "pose": "wave_hi",
+       "face": "joy",
+       "dur": 0.2
+      },
+      {
+       "t": 2.1,
+       "pose": "evil_rub_hands",
+       "face": "smug",
+       "dur": 0.2
+      }
+     ]
+    },
+    "JJP": {
+     "place": [
+      -51.25,
+      -33.95,
+      180,
+      1.606
+     ],
+     "pose": "sleep_back",
+     "face": "calm",
+     "eyes": "closed",
+     "neck": [
+      30,
+      0,
+      0
+     ]
+    }
+   },
+   "cam": {
+    "on": "SIS",
+    "eye": [
+     -31.0,
+     5.6,
+     -5.5
+    ],
+    "look": [
+     -40.0,
+     3.8,
+     -14.4
+    ],
+    "fov": 46,
+    "move": "push",
+    "amt": 0.08
+   },
+   "light": "blocky-moon",
+   "fx": [
+    {
+     "type": "crumbs",
+     "on": "SIS",
+     "t": 0.1,
+     "tex": "dirt"
+    },
+    {
+     "type": "kick",
+     "on": "SIS",
+     "t": 0.2,
+     "tex": "dirt"
+    },
+    {
+     "type": "dust",
+     "on": "SIS",
+     "t": 0.95,
+     "tex": "dirt"
+    }
+   ],
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 1.5,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "MIKS": {
+     "place": [
+      -38.3,
+      -15.6,
+      180
+     ],
+     "pose": "sad_slump",
+     "face": "closed",
+     "act": [
+      {
+       "t": 0.0,
+       "do": "snore"
+      },
+      {
+       "t": 0.45,
+       "lift": 0.1,
+       "dur": 0.3
+      }
+     ]
+    },
+    "SIS": {
+     "place": [
+      -39.6,
+      -13.0,
+      -35
+     ],
+     "pose": "evil_rub_hands",
+     "face": "smug",
+     "act": [
+      {
+       "t": 0.2,
+       "pose": "point_forward",
+       "face": "joy",
+       "dur": 0.2
+      },
+      {
+       "t": 0.9,
+       "pose": "hand_to_mouth",
+       "face": "laugh",
+       "dur": 0.2
+      }
+     ]
+    },
+    "JJP": {
+     "place": [
+      -51.25,
+      -33.95,
+      180,
+      1.606
+     ],
+     "pose": "sleep_back",
+     "face": "calm",
+     "eyes": "closed",
+     "neck": [
+      30,
+      0,
+      0
+     ]
+    }
+   },
+   "cam": {
+    "on": "MIKS",
+    "eye": [
+     -34.6,
+     4.8,
+     -11.2
+    ],
+    "look": [
+     -38.6,
+     4.3,
+     -15.0
+    ],
+    "fov": 40,
+    "move": "push",
+    "amt": 0.1
+   },
+   "light": "blocky-moon",
+   "fx": [
+    {
+     "type": "note",
+     "on": "MIKS",
+     "t": 0.6,
+     "dur": 0.6
+    }
+   ],
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
    "dur": 2.2,
    "at": [
     0,
@@ -508,9 +762,9 @@
    "actors": {
     "SIS": {
      "place": [
-      -56.0,
-      -13.4,
-      -67
+      -39.6,
+      -13.0,
+      78
      ],
      "pose": "evil_rub_hands",
      "face": "wink",
@@ -547,7 +801,7 @@
       },
       {
        "t": 1.75,
-       "turn": 67,
+       "turn": -78,
        "dur": 0.3
       }
      ]
@@ -605,13 +859,19 @@
     {
      "type": "crumbs",
      "on": "SIS",
-     "t": 0.15,
+     "t": 0.12,
      "tex": "dirt"
     },
     {
      "type": "kick",
      "on": "SIS",
-     "t": 0.25,
+     "t": 0.2,
+     "tex": "dirt"
+    },
+    {
+     "type": "kick",
+     "on": "SIS",
+     "t": 0.8,
      "tex": "dirt"
     },
     {
@@ -694,6 +954,118 @@
      "t": 0.4,
      "dur": 1.2,
      "rate": 3
+    }
+   ],
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 2.0,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "SIS": {
+     "place": [
+      -51.25,
+      -15.5,
+      0
+     ],
+     "pose": "hide_peek",
+     "face": "love",
+     "act": [
+      {
+       "t": 0.2,
+       "pose": "lean_in",
+       "face": "love",
+       "dur": 0.3
+      },
+      {
+       "t": 0.9,
+       "pose": "cast_hearts",
+       "face": "joy",
+       "dur": 0.3
+      },
+      {
+       "t": 1.5,
+       "face": "laugh",
+       "lift": 0.15,
+       "dur": 0.3
+      }
+     ]
+    },
+    "JJP": {
+     "place": [
+      -51.25,
+      -33.95,
+      180,
+      1.606
+     ],
+     "pose": "sleep_back",
+     "face": "calm",
+     "eyes": "closed",
+     "neck": [
+      30,
+      0,
+      0
+     ]
+    }
+   },
+   "cam": {
+    "on": "SIS",
+    "eye": [
+     -56.5,
+     4.6,
+     -10.0
+    ],
+    "look": [
+     -51.25,
+     3.6,
+     -15.8
+    ],
+    "fov": 46,
+    "move": "push",
+    "amt": 0.1
+   },
+   "light": "blocky-moon",
+   "fx": [
+    {
+     "type": "runes",
+     "on": "SIS",
+     "t": 0.9,
+     "dur": 1.0,
+     "hand": "Right",
+     "color": [
+      255,
+      120,
+      200
+     ]
+    },
+    {
+     "type": "hearts",
+     "on": "SIS",
+     "t": 0.5,
+     "dur": 1.4,
+     "rate": 4
     }
    ],
    "props": [
@@ -932,7 +1304,7 @@
       1.606
      ],
      "pose": "sleep_back",
-     "face": "joy",
+     "face": "closed",
      "eyes": "closed",
      "neck": [
       30,
@@ -944,6 +1316,21 @@
        "t": 0.0,
        "do": "snore",
        "lying": true
+      },
+      {
+       "t": 0.3,
+       "lift": 0.15,
+       "dur": 0.3
+      },
+      {
+       "t": 0.8,
+       "lift": 0.18,
+       "dur": 0.35
+      },
+      {
+       "t": 1.35,
+       "lift": 0.12,
+       "dur": 0.3
       }
      ]
     }
@@ -973,6 +1360,17 @@
      "t": 0.0,
      "dur": 1.8,
      "rate": 3
+    },
+    {
+     "type": "note",
+     "on": "JJP",
+     "t": 0.8,
+     "dur": 0.6,
+     "color": [
+      255,
+      120,
+      200
+     ]
     }
    ],
    "props": [
@@ -1194,6 +1592,11 @@
       {
        "t": 0.15,
        "pose": "angry_shout_point"
+      },
+      {
+       "t": 1.1,
+       "lift": 0.14,
+       "dur": 0.35
       }
      ]
     },
@@ -1372,11 +1775,11 @@
        "t": 0.1,
        "walk": [
         [
-         -46.3,
+         -41.3,
          -15.0
         ]
        ],
-       "dur": 1.4,
+       "dur": 1.2,
        "gait": "run"
       }
      ]
@@ -1471,6 +1874,188 @@
      "type": "angry",
      "on": "SIS",
      "t": 0.5
+    }
+   ],
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 2.5,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "MIKS": {
+     "place": [
+      -41.3,
+      -15.0,
+      90
+     ],
+     "pose": "angry_fists",
+     "face": "anger",
+     "act": [
+      {
+       "t": 0.05,
+       "walk": [
+        [
+         -45.099999999999994,
+         -15.0
+        ]
+       ],
+       "dur": 0.3,
+       "gait": "run"
+      },
+      {
+       "t": 0.4,
+       "move": [
+        -1.2,
+        0.0
+       ],
+       "dur": 0.35
+      },
+      {
+       "t": 0.45,
+       "pose": "cop_stop",
+       "face": "anger",
+       "dur": 0.2
+      },
+      {
+       "t": 1.0,
+       "pose": "power_spread",
+       "face": "anger",
+       "dur": 0.25
+      },
+      {
+       "t": 1.9,
+       "lift": 0.12,
+       "dur": 0.3
+      }
+     ]
+    },
+    "SIS": {
+     "place": [
+      -51.25,
+      -15.5,
+      -90
+     ],
+     "pose": "power_spread",
+     "face": "smug",
+     "act": [
+      {
+       "t": 0.5,
+       "face": "surprise",
+       "lift": 0.2,
+       "dur": 0.25
+      },
+      {
+       "t": 0.9,
+       "turn": 15,
+       "dur": 0.25
+      },
+      {
+       "t": 1.4,
+       "pose": "angry_fists",
+       "face": "anger",
+       "dur": 0.2
+      },
+      {
+       "t": 1.8,
+       "turn": -15,
+       "dur": 0.25
+      },
+      {
+       "t": 2.1,
+       "pose": "power_spread",
+       "dur": 0.25
+      }
+     ]
+    },
+    "JJP": {
+     "place": [
+      -51.25,
+      -33.95,
+      180,
+      1.606
+     ],
+     "pose": "sleep_back",
+     "face": "calm",
+     "eyes": "closed",
+     "neck": [
+      30,
+      0,
+      0
+     ]
+    }
+   },
+   "cam": {
+    "on": "MIKS",
+    "eye": [
+     -47.5,
+     6.6,
+     -2.5
+    ],
+    "look": [
+     -48.2,
+     3.4,
+     -15.4
+    ],
+    "fov": 54
+   },
+   "light": "blocky-moon",
+   "fx": [
+    {
+     "type": "crumbs",
+     "on": "MIKS",
+     "t": 0.07,
+     "tex": "dirt"
+    },
+    {
+     "type": "drag",
+     "on": "MIKS",
+     "t": 0.35,
+     "dur": 0.4,
+     "tex": "dirt"
+    },
+    {
+     "type": "dust",
+     "on": "MIKS",
+     "t": 0.4,
+     "tex": "dirt"
+    },
+    {
+     "type": "dust",
+     "on": "MIKS",
+     "t": 0.75,
+     "tex": "dirt"
+    },
+    {
+     "type": "angry",
+     "on": "MIKS",
+     "t": 1.0
+    },
+    {
+     "type": "angry",
+     "on": "SIS",
+     "t": 1.4
     }
    ],
    "props": [
@@ -1708,6 +2293,143 @@
      "type": "smoke",
      "on": "MIKS",
      "t": 0.2
+    }
+   ],
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 1.5,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "MIKS": {
+     "place": [
+      -46.3,
+      -15.0,
+      90
+     ],
+     "pose": "recoil_back",
+     "face": "fear",
+     "act": [
+      {
+       "t": 0.28,
+       "pose": "flinch",
+       "lift": 0.15,
+       "dur": 0.15
+      },
+      {
+       "t": 0.9,
+       "face": "surprise"
+      },
+      {
+       "t": 1.1,
+       "pose": "recoil_back",
+       "face": "anger",
+       "dur": 0.25
+      }
+     ]
+    },
+    "JJP": {
+     "place": [
+      -51.25,
+      -33.95,
+      180,
+      1.606
+     ],
+     "pose": "sleep_back",
+     "face": "calm",
+     "eyes": "closed",
+     "neck": [
+      30,
+      0,
+      0
+     ]
+    }
+   },
+   "cam": {
+    "on": "MIKS",
+    "eye": [
+     -49.6,
+     4.9,
+     -11.6
+    ],
+    "look": [
+     -46.3,
+     4.2,
+     -15.0
+    ],
+    "fov": 38
+   },
+   "light": "blocky-moon",
+   "fx": [
+    {
+     "type": "heart_shot",
+     "on": "MIKS",
+     "t": 0.0,
+     "to": [
+      -46.599999999999994,
+      4.5,
+      -15.0
+     ],
+     "count": 4,
+     "gap": 0.1,
+     "flight": 0.3,
+     "size": 1.6,
+     "at": [
+      -50.25,
+      4.4,
+      -15.5
+     ]
+    },
+    {
+     "type": "heart_shot",
+     "on": "MIKS",
+     "t": 0.35,
+     "to": [
+      -47.3,
+      11.0,
+      -14.0
+     ],
+     "count": 4,
+     "gap": 0.1,
+     "flight": 0.5,
+     "size": 1.4,
+     "at": [
+      -46.599999999999994,
+      4.5,
+      -15.0
+     ]
+    },
+    {
+     "type": "sparkles",
+     "on": "MIKS",
+     "t": 0.35
+    },
+    {
+     "type": "angry",
+     "on": "MIKS",
+     "t": 1.1
     }
    ],
    "props": [
@@ -2364,7 +3086,7 @@
    ]
   },
   {
-   "dur": 2.4,
+   "dur": 1.9,
    "at": [
     0,
     0,
@@ -2530,8 +3252,8 @@
   {
    "t": 0.15,
    "who": "MIKS",
-   "text": "All quiet tonight. Nobody's getting in.",
-   "dur": 2.1,
+   "text": "All quiet.",
+   "dur": 1.0,
    "sub": false
   },
   {
@@ -2544,133 +3266,84 @@
   {
    "t": 4.35,
    "who": "MIKS",
-   "text": "Zzz... zzz...",
-   "dur": 1.2,
+   "text": "Mmm, five more minutes.",
+   "dur": 1.7,
    "sub": false
   },
   {
-   "t": 5.95,
-   "who": "SIS",
-   "text": "Hehe... he's asleep.",
-   "dur": 1.4,
-   "sub": false
-  },
-  {
-   "t": 8.4,
+   "t": 8.8,
    "who": "SIS",
    "text": "Shhh...",
    "dur": 0.8,
    "sub": false
   },
   {
-   "t": 9.75,
-   "who": "SIS",
-   "text": "Sweet dreams, bodyguard...",
-   "dur": 1.6,
-   "sub": false
-  },
-  {
-   "t": 11.95,
-   "who": "SIS",
-   "text": "Hello, my sweet JJ...",
-   "dur": 1.5,
-   "sub": false
-  },
-  {
-   "t": 13.7,
+   "t": 20.1,
    "who": "SIS",
    "text": "Fall in love with ME, JJ!",
    "dur": 1.6,
    "sub": false
   },
   {
-   "t": 17.35,
-   "who": "JJP",
-   "text": "Mmm... hehe...",
-   "dur": 1.2,
-   "sub": false
-  },
-  {
-   "t": 19.15,
+   "t": 25.55,
    "who": "MIKS",
    "text": "Huh?!",
    "dur": 0.6,
    "sub": false
   },
   {
-   "t": 20.6,
-   "who": "SIS",
-   "text": "Hehehe...",
-   "dur": 0.9,
-   "sub": false
-  },
-  {
-   "t": 21.9,
+   "t": 28.3,
    "who": "MIKS",
    "text": "HEY! Get away from JJ!",
    "dur": 1.4,
    "sub": false
   },
   {
-   "t": 23.55,
+   "t": 29.95,
    "who": "SIS",
    "text": "Uh-oh!",
    "dur": 0.7,
    "sub": false
   },
   {
-   "t": 24.95,
-   "who": "MIKS",
-   "text": "You're not getting JJ!",
-   "dur": 1.4,
-   "sub": false
-  },
-  {
-   "t": 27.3,
+   "t": 36.2,
    "who": "SIS",
    "text": "Stay out of this, turtle!",
    "dur": 1.5,
    "sub": false
   },
   {
-   "t": 28.95,
-   "who": "MIKS",
-   "text": "Whoa!",
-   "dur": 0.5,
-   "sub": false
-  },
-  {
-   "t": 29.9,
+   "t": 40.3,
    "who": "MIKS",
    "text": "Not on my watch!",
    "dur": 1.2,
    "sub": false
   },
   {
-   "t": 33.2,
+   "t": 43.6,
    "who": "SIS",
    "text": "Ugh... my head...",
    "dur": 1.1,
    "sub": false
   },
   {
-   "t": 34.65,
+   "t": 45.05,
    "who": "SIS",
    "text": "I'll be back, JJ!",
    "dur": 1.1,
    "sub": false
   },
   {
-   "t": 36.7,
+   "t": 47.1,
    "who": "MIKS",
    "text": "And stay away from my best friend!",
    "dur": 1.4,
    "sub": false
   },
   {
-   "t": 38.4,
+   "t": 48.8,
    "who": "JJP",
-   "text": "Zzz...",
+   "text": "Mmm...",
    "dur": 1.0,
    "sub": false
   }
@@ -2678,72 +3351,132 @@
  "audio": {
   "cues": [
    {
-    "t": 12.2,
+    "t": 6.5,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/bass.ogg",
+    "gain": -8
+   },
+   {
+    "t": 11.4,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/bass.ogg",
+    "gain": -6
+   },
+   {
+    "t": 11.9,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/bass.ogg",
+    "gain": -8
+   },
+   {
+    "t": 12.9,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/random/pop.ogg",
+    "gain": -8
+   },
+   {
+    "t": 14.75,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/bass.ogg",
+    "gain": -10
+   },
+   {
+    "t": 16.6,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/bass.ogg",
     "gain": -3
    },
    {
-    "t": 12.6,
+    "t": 17.0,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/bass.ogg",
     "gain": -4
    },
    {
-    "t": 13.75,
+    "t": 18.9,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/mob/evocation_illager/cast1.ogg",
+    "gain": -14
+   },
+   {
+    "t": 20.15,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/mob/evocation_illager/cast1.ogg",
     "gain": -8
    },
    {
-    "t": 14.2,
+    "t": 20.6,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/pling.ogg",
     "gain": -8
    },
    {
-    "t": 15.5,
+    "t": 21.9,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/pling.ogg",
     "gain": -8
    },
    {
-    "t": 16.3,
+    "t": 22.7,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/icechime.ogg",
     "gain": -10
    },
    {
-    "t": 19.25,
+    "t": 24.4,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/harp2.ogg",
+    "gain": -10
+   },
+   {
+    "t": 25.65,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/random/orb.ogg",
     "gain": -6
    },
    {
-    "t": 26.3,
+    "t": 27.0,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/mob/evocation_illager/cast1.ogg",
+    "gain": -12
+   },
+   {
+    "t": 32.7,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/mob/evocation_illager/cast2.ogg",
     "gain": -6
    },
    {
-    "t": 27.7,
+    "t": 34.05,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/random/bow.ogg",
+    "gain": -6
+   },
+   {
+    "t": 34.6,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/bass.ogg",
+    "gain": -8
+   },
+   {
+    "t": 36.6,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/random/fizz.ogg",
     "gain": -6
    },
    {
-    "t": 28.88,
+    "t": 37.78,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/random/explode1.ogg",
     "gain": -14
    },
    {
-    "t": 30.25,
+    "t": 39.0,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/random/orb.ogg",
+    "gain": -4
+   },
+   {
+    "t": 39.2,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/random/orb.ogg",
+    "gain": -8
+   },
+   {
+    "t": 40.65,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/random/successful_hit.ogg",
     "gain": -4
    },
    {
-    "t": 31.45,
+    "t": 41.85,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/damage/hit1.ogg",
     "gain": -4
    },
    {
-    "t": 32.15,
+    "t": 42.55,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/damage/fallsmall.ogg",
     "gain": -4
    },
    {
-    "t": 40.9,
+    "t": 50.8,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/random/levelup.ogg",
     "gain": -12
    }
@@ -2829,6 +3562,14 @@
    "why": "JJ спит в кровати, его видно в окно с улицы: фон, не действие"
   },
   {
+   "gap": "idle JJP@7",
+   "why": "JJ спит в кровати, его видно в окно с улицы: фон, не действие"
+  },
+  {
+   "gap": "frozen JJP@7",
+   "why": "JJ спит в кровати, его видно в окно с улицы: фон, не действие"
+  },
+  {
    "gap": "idle JJP@8",
    "why": "JJ спит в кровати, его видно в окно с улицы: фон, не действие"
   },
@@ -2837,27 +3578,19 @@
    "why": "JJ спит в кровати, его видно в окно с улицы: фон, не действие"
   },
   {
+   "gap": "idle JJP@10",
+   "why": "JJ спит в кровати, его видно в окно с улицы: фон, не действие"
+  },
+  {
+   "gap": "frozen JJP@10",
+   "why": "JJ спит в кровати, его видно в окно с улицы: фон, не действие"
+  },
+  {
    "gap": "idle JJP@11",
    "why": "JJ спит в кровати, его видно в окно с улицы: фон, не действие"
   },
   {
    "gap": "frozen JJP@11",
-   "why": "JJ спит в кровати, его видно в окно с улицы: фон, не действие"
-  },
-  {
-   "gap": "idle JJP@12",
-   "why": "JJ спит в кровати, его видно в окно с улицы: фон, не действие"
-  },
-  {
-   "gap": "frozen JJP@12",
-   "why": "JJ спит в кровати, его видно в окно с улицы: фон, не действие"
-  },
-  {
-   "gap": "idle JJP@13",
-   "why": "JJ спит в кровати, его видно в окно с улицы: фон, не действие"
-  },
-  {
-   "gap": "frozen JJP@13",
    "why": "JJ спит в кровати, его видно в окно с улицы: фон, не действие"
   },
   {
@@ -2933,12 +3666,60 @@
    "why": "JJ спит в кровати, его видно в окно с улицы: фон, не действие"
   },
   {
+   "gap": "idle JJP@23",
+   "why": "JJ спит в кровати, его видно в окно с улицы: фон, не действие"
+  },
+  {
+   "gap": "frozen JJP@23",
+   "why": "JJ спит в кровати, его видно в окно с улицы: фон, не действие"
+  },
+  {
    "gap": "idle JJP@24",
    "why": "JJ спит в кровати, его видно в окно с улицы: фон, не действие"
   },
   {
    "gap": "frozen JJP@24",
    "why": "JJ спит в кровати, его видно в окно с улицы: фон, не действие"
+  },
+  {
+   "gap": "idle JJP@25",
+   "why": "JJ спит в кровати, его видно в окно с улицы: фон, не действие"
+  },
+  {
+   "gap": "frozen JJP@25",
+   "why": "JJ спит в кровати, его видно в окно с улицы: фон, не действие"
+  },
+  {
+   "gap": "idle JJP@26",
+   "why": "JJ спит в кровати, его видно в окно с улицы: фон, не действие"
+  },
+  {
+   "gap": "frozen JJP@26",
+   "why": "JJ спит в кровати, его видно в окно с улицы: фон, не действие"
+  },
+  {
+   "gap": "idle JJP@27",
+   "why": "JJ спит в кровати, его видно в окно с улицы: фон, не действие"
+  },
+  {
+   "gap": "frozen JJP@27",
+   "why": "JJ спит в кровати, его видно в окно с улицы: фон, не действие"
+  },
+  {
+   "gap": "idle JJP@29",
+   "why": "JJ спит в кровати, его видно в окно с улицы: фон, не действие"
+  },
+  {
+   "gap": "frozen JJP@29",
+   "why": "JJ спит в кровати, его видно в окно с улицы: фон, не действие"
+  },
+  {
+   "gap": "veil SIS@9",
+   "why": "сестра заглядывает в окно снаружи, кадр из комнаты: стекло между объективом и ней по замыслу"
+  },
+  {
+   "gap": "slide SIS@6",
+   "why": "сестра на цыпочках подкрадывается к Майки: ступни сдвигаются на 0,36 стада за 6 стад пути"
   }
  ]
 }

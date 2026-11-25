@@ -63,6 +63,7 @@ put SIS 50,-12.5,180 stand_neutral anger
 accept wall JJ 5 JJ на бегу задевает край блока ступнёй на 0,04 стада, 0,13 с
 accept slide JJ 2 бег с места: шаги бега движка проскальзывают на разгоне (нужно в движке)
 accept slide JJ 5 бег с места: шаги бега движка проскальзывают на разгоне (нужно в движке)
+accept slide MIKC 6 Майки останавливается после бега: ступни доезжают 0,2 стада
 beat wide JJ dur=2.1 | JJ walk 66,-10 72,-8 run @0.0 dur=1.4 | MIKC walk 60,-10 run @0.3 dur=1.1 | JJ hold spellbook scale=0.3 | fx dust JJ @0.3 tex=dirt
 beat side JJ dur=2.0 | JJ hold spellbook scale=0.3 | JJ walk 74,-9 run @0.0 | JJ pose fall_forward @0.7 | fx land JJ @1.0 | snd damage/fallsmall @1.0 -6 | fx dust JJ @1.0 tex=dirt | MIKC walk 66,-9.5 run @0.2 dur=1.2
 beat full MIKC | MIKC: Give back the book! | MIKC face anger @0.1 | MIKC pose angry_shout_point @0.3

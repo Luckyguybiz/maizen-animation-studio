@@ -46,30 +46,9 @@ FILM_ACCEPT = [
 ]
 # the hand-made scenes mended where the film's check found them (a shot's actor: acts added; gaps accepted with reason)
 OLD_PATCH = {
-    'scene1': {
-        # JJ's raised right arm crossed his face from this lens: he points and puffs his chest instead of both arms up and a jump
-        'poses': {20: {'JJ': {0.3: 'point_side_happy', 0.9: 'proud_chest_out'}}},
-        'accept': [{'gap': 'veil MIK@9', 'why': 'вид сквозь окно, заданный в постановке сцены: стекло между объективом и героем по замыслу'},
-                   {'gap': 'slide MIK@11', 'why': 'Майки разворачивается к JJ на месте: ступни сдвигаются на долю шага (0.54 при норме принятия до 0.6)'}],
-    },
-    'scene2': {
-        'acts': {13: {'MIKS': [{'t': 1.1, 'lift': 0.14, 'dur': 0.35}]}},
-        # the sleeper's last shot is shorter: the next scene speaks sooner (the norm of silence)
-        'durs': {23: 1.9},
-        # the owner (#54): JJ is asleep while the sister charms him; his eyes stay shut, he smiles in his dream
-        # (the face «closed»: «joy» has no picture with the eyes shut, the eyes stayed open in the draft of 25.11)
-        'set': {10: {'JJP': {'eyes': 'closed', 'face': 'closed'}}},
-        'accept': [{'gap': 'veil SIS@7', 'why': 'сестра заглядывает в окно снаружи, кадр из комнаты: стекло между объективом и ней по замыслу'}],
-    },
-    'scene3': {
-        'acts': {11: {'SIS': [{'t': 0.85, 'lift': 0.18, 'dur': 0.35}]}, 7: {'MIKS': [{'t': 1.15, 'lift': 0.14, 'dur': 0.35}]},
-                 16: {'MIKC': [{'t': 1.05, 'lift': 0.14, 'dur': 0.35}]}},
-        'accept': [{'gap': 'gaze MIKS@10', 'why': 'сестра появляется у Майки за спиной с «Boo!»: он оборачивается к ней на 0,7 с плана, испуг по замыслу'},
-                   {'gap': 'frozen MIKC@13', 'why': 'Майки лежит на спине после удара заклинанием: тело на земле, живут лицо и сердечки'},
-                   {'gap': 'slide SIS@2', 'why': 'сестра потирает руки и меняет стойку: ступни сдвигаются на долю шага'},
-                   {'gap': 'fore JJP@21', 'why': 'спящего JJ видно с улицы сквозь окно: рама и стена вокруг окна по замыслу кадра'},
-                   {'gap': 'veil JJP@19', 'why': 'вид сквозь окно, заданный в постановке сцены: стекло между объективом и героем по замыслу'}, {'gap': 'veil SIS@20', 'why': 'вид сквозь окно, заданный в постановке сцены: стекло между объективом и героем по замыслу'}, {'gap': 'veil JJP@21', 'why': 'вид сквозь окно, заданный в постановке сцены: стекло между объективом и героем по замыслу'}],
-    },
+    # scene1: its fixes live in make-scene1.py since the cut of 25.11 (the shots' numbers moved)
+    # scene2: its fixes live in make-scene2.py since the cut of 25.11 (the shots' numbers moved)
+    # scene3: its fixes live in make-scene3.py since the cut of 25.11 (the shots' numbers moved)
 }
 OLD_VOICE = {'JJ': 'jj', 'JJP': 'jj', 'MIK': 'mikey', 'MIKS': 'mikey', 'MIKC': 'mikey', 'SIS': 'sister'}
 # the gaps a scene accepted for itself that are the film's own measures: a scene cannot accept them for the film

@@ -163,7 +163,7 @@ cue(t + 0.32, 'random/explode1', -16)
 cue(t + 0.35, 'random/levelup', -10)
 cue(t + 0.85, 'mob/evocation_illager/cast1', -10)
 cue(t + 1.4, 'random/orb', -10)
-say(t + 0.15, 'SIS', 'I got stronger! Hehehe!', 1.5)
+say(t + 0.15, 'SIS', 'I got stronger!', 1.1)
 
 # 5. he squares up, from below
 t = shot(1.4, {
@@ -185,18 +185,35 @@ say(t + 0.15, 'SIS', 'Take this!', 0.8)
 
 # 7. he grins: missed me!
 t = shot(1.4, {
-    'MIKS': actor(GUARD[0] + 2.0, GUARD[1] - 0.4, M_AT_P, 'angry_fists', 'smug', act=[{'t': 0.3, 'pose': 'point_laugh', 'face': 'laugh'}]),
+    'MIKS': actor(GUARD[0] + 2.0, GUARD[1] - 0.4, M_AT_P, 'angry_fists', 'smug', act=[{'t': 0.3, 'pose': 'point_laugh', 'face': 'laugh'}, {'t': 1.15, 'lift': 0.14, 'dur': 0.35}]),
 }, cam('MIKS', ahead((GUARD[0] + 2.0, GUARD[1] - 0.4), P, 5.0, 4.4), [GUARD[0] + 2.0, 4.2, GUARD[1] - 0.4], 42))
 say(t + 0.15, 'MIKS', 'Ha! Missed me!', 1.0)
 
+# 7b (В1, the scenarist 25.11: in place of «You're not getting past me!»). He guards the door with his body: a block to
+# the left, a block to the right, a step forward and a fighting stance
+D7 = (GUARD[0] + 2.0, GUARD[1] - 0.4)
+_st = ahead(D7, P, 0.8)
+D8 = (round(_st[0], 3), round(_st[2], 3))            # where the step forward ends (the run starts there)
+t = shot(2.0, {
+    'MIKS': actor(*D7, M_AT_P, 'angry_fists', 'anger', act=[{'t': 0.15, 'pose': 'cop_stop', 'turn': -25, 'dur': 0.25, 'lift': 0.12},
+                                                       {'t': 0.65, 'pose': 'push_hands', 'turn': 50, 'dur': 0.3, 'lift': 0.12},
+                                                       {'t': 1.2, 'turn': -25, 'dur': 0.25, 'move': [D8[0] - D7[0], D8[1] - D7[1]], 'pose': 'angry_fists'},
+                                                       {'t': 1.2, 'lift': 0.15, 'dur': 0.25}]),
+}, cam('MIKS', ahead(D7, P, 7.0, 4.2), [D7[0], 3.6, D7[1]], 44),
+    fx=[fx('land', 'MIKS', 1.45, power=0.4), fx('angry', 'MIKS', 1.5)])
+cue(t + 0.2, 'random/bow', -8)
+cue(t + 0.7, 'random/bow', -8)
+N_GUARD = len(shots)
+
 # 8. he runs at her; she shrinks into a puff and is gone
 t = shot(2.2, {
-    'MIKS': actor(GUARD[0] + 2.0, GUARD[1] - 0.4, M_AT_P, 'angry_fists', 'anger', act=[{'t': 0.05, 'walk': [list(R)], 'dur': 1.5, 'gait': 'run'}]),
+    'MIKS': actor(*D8, M_AT_P, 'angry_fists', 'anger', act=[{'t': 0.05, 'walk': [list(R)], 'dur': 1.5, 'gait': 'run'}]),
     'SIS': actor(*P, S_AT_M, 'cast_hearts', 'smug', act=[{'t': 1.05, 'pose': 'evil_rub_hands', 'face': 'joy'}, {'t': 1.3, 'grow': 0.05}]),
 }, cam('MIKS', [-30.2, 5.2, -0.6], [-42.6, 3.8, -9.0], 50),
     fx=[fx('crumbs', 'MIKS', 0.1, tex='dirt'), fx('kick', 'MIKS', 0.2, tex='dirt'), fx('dust', 'MIKS', 1.55, tex='dirt'), fx('poof', 'SIS', 1.35)])
 cue(t + 1.35, 'random/pop', -4)
-say(t + 0.15, 'MIKS', "You're not getting past me!", 1.3)
+N_RUN = len(shots)
+# (scene3-7 «You're not getting past me!» taken out: the guarding is the shot before)
 
 # 9. where did she go?
 t = shot(1.4, {
@@ -213,10 +230,11 @@ t = shot(1.4, {
     fx=[fx('poof', 'SIS', 0.15), fx('emote', 'MIKS', 0.75, icon='exclaim', dur=0.6)])
 cue(t + 0.15, 'random/pop', -4)
 say(t + 0.15, 'SIS', 'Boo!', 0.6)
+N_BOO = len(shots)
 
 # 11. close: a blown kiss, one big heart
 t = shot(1.6, {
-    'SIS': actor(*Q, Q_AT_R, 'scream_arms_up', 'joy', act=[{'t': 0.1, 'pose': 'cast_hearts', 'face': 'wink'}]),
+    'SIS': actor(*Q, Q_AT_R, 'scream_arms_up', 'joy', act=[{'t': 0.1, 'pose': 'cast_hearts', 'face': 'wink'}, {'t': 0.85, 'lift': 0.18, 'dur': 0.35}]),
 }, cam('SIS', ahead(Q, R, 4.4, 4.4), [Q[0], 4.3, Q[1]], 42, move='push', amt=0.15),
     fx=[fx('heart_shot', 'SIS', 0.5, to='MIKS', count=1, flight=0.9, size=5, color=PINK)])
 cue(t + 0.5, 'note/bell', -4)
@@ -233,11 +251,29 @@ say(t + 0.1, 'MIKS', 'Wha-?!', 0.5)
 
 # 12b. from above: he lies on his back, dazed, hearts and stars over his head
 t = shot(1.6, {
-    'MIKC': actor(*R, R_AT_Q + 180, 'lying_back', 'dizzy', act=[{'t': 0.4, 'lift': 0.2}, {'t': 0.6, 'face': 'love'}, {'t': 1.0, 'lift': 0.2}]),
+    # (he lands on his back: the body bounces on the ground with the thud and rocks from side to side, dazed, a harp
+    # note when the hearts come)
+    'MIKC': actor(*R, R_AT_Q + 180, 'lying_back', 'dizzy', act=[{'t': 0.0, 'lift': 0.35, 'dur': 0.3}, {'t': 0.3, 'turn': 20, 'dur': 0.3},
+                                                             {'t': 0.4, 'lift': 0.2}, {'t': 0.6, 'face': 'love'}, {'t': 0.65, 'turn': -35, 'dur': 0.35},
+                                                             {'t': 1.0, 'lift': 0.2}, {'t': 1.05, 'turn': 15, 'dur': 0.3}]),
 }, cam('MIKC', [R[0] + 2.4, 7.5, R[1] + 3.2], [R[0], 0.6, R[1]], 46, move='push', amt=0.12, back=True),
-    fx=[fx('dizzy', 'MIKC', 0.0, dur=1.6), fx('hearts', 'MIKC', 0.6, dur=1.0, rate=2.5)])
+    fx=[fx('land', 'MIKC', 0.3, power=0.6), fx('dizzy', 'MIKC', 0.0, dur=1.6), fx('hearts', 'MIKC', 0.6, dur=1.0, rate=2.5)])
 cue(t + 0.05, 'damage/fallsmall', -4)
-say(t + 0.15, 'MIKC', 'Ugh... hearts... everywhere...', 1.3)
+cue(t + 0.3, 'damage/fallsmall', -9)
+cue(t + 1.0, 'note/harp', -10)
+N_DOWN = len(shots)
+# (scene3-12 «Ugh... hearts... everywhere...» taken out: the charm is the next shot)
+
+# 12c (В2, the scenarist 25.11: in place of «Ugh... hearts... everywhere...»). Close: hearts fly round his head, a pink
+# flash floods his glasses, and with a pop in a puff on the top of his head the bow is there
+t = shot(2.5, {
+    'MIKC': actor(*R, R_AT_Q, 'dizzy_sway', 'dizzy', act=[{'t': 0.8, 'face': 'love', 'lift': 0.15, 'dur': 0.3}, {'t': 1.5, 'pose': 'hand_on_chest'},
+                                                       {'t': 1.55, 'lift': 0.2, 'dur': 0.3}]),
+}, cam('MIKC', ahead(R, Q, 3.8, 4.7), [R[0], 4.6, R[1]], 40, move='push', amt=0.08),
+    fx=[fx('hearts', 'MIKC', 0.0, dur=2.5, rate=4), fx('dizzy', 'MIKC', 0.0, dur=0.8), fx('flash', 'MIKC', 0.8, color=[255, 150, 210]),
+        fx('poof', 'MIKC', 1.5), fx('sparkles', 'MIKC', 1.55, color=PINK, count=8)])
+cue(t + 0.8, 'note/harp2', -6)
+cue(t + 1.5, 'random/pop', -4)
 
 # 13. charmed: heart eyes, a pink bow, hearts round his head
 t = shot(2.2, {
@@ -246,22 +282,22 @@ t = shot(2.2, {
     fx=[fx('hearts', 'MIKC', 0.0, dur=2.2, rate=2.5), fx('sparkles', 'MIKC', 0.2, color=PINK)])
 cue(t + 0.1, 'note/harp', -8)
 cue(t + 0.6, 'note/harp2', -8)
-say(t + 0.15, 'MIKC', "Ooh... she's so... pretty...", 1.8)
+say(t + 0.15, 'MIKC', "Ooh, she's so pretty...", 1.3)
 
 # 14. she laughs
 t = shot(1.6, {
     'SIS': actor(*Q, Q_AT_R, 'evil_rub_hands', 'joy', act=[{'t': 0.2, 'pose': 'laugh_bend', 'face': 'laugh'}, {'t': 1.0, 'pose': 'evil_rub_hands'}]),
 }, cam('SIS', ahead(Q, R, 4.6, 4.3), [Q[0], 4.1, Q[1]], 42),
     fx=[fx('sparkles', 'SIS', 0.2, color=PURPLE)])
-say(t + 0.15, 'SIS', 'Hehehe! Now you work for ME!', 1.4)
+say(t + 0.15, 'SIS', 'Now you work for ME!', 1.3)
 
 # 15. he bows to her, from the side
 t = shot(1.6, {
-    'MIKC': actor(*R, R_AT_Q, 'hand_on_chest', 'love', act=[{'t': 0.2, 'pose': 'bow_low'}]),
+    'MIKC': actor(*R, R_AT_Q, 'hand_on_chest', 'love', act=[{'t': 0.2, 'pose': 'bow_low'}, {'t': 1.05, 'lift': 0.14, 'dur': 0.35}]),
     'SIS': actor(*Q, Q_AT_R, 'evil_rub_hands', 'joy', act=[{'t': 0.7, 'pose': 'proud_hands_hips', 'face': 'smug'}]),
 }, cam('MIKC', [-36.6, 5.0, -4.7], [-42.9, 3.8, -9.75], 46),
     fx=[fx('hearts', 'MIKC', 0.0, dur=1.6, rate=1.5)])
-say(t + 0.15, 'MIKC', 'Yes... my queen...', 1.2)
+say(t + 0.15, 'MIKC', 'Yes, my queen...', 1.0)
 
 # 16. her plan: she points at the house
 t = shot(2.6, {
@@ -269,14 +305,17 @@ t = shot(2.6, {
     'MIKC': actor(*R, R_AT_Q, 'bow_low', 'love', act=[{'t': 0.6, 'pose': 'proud_chest_out'}, {'t': 1.6, 'pose': 'hands_hips'}, {'t': 2.2, 'lift': 0.25}]),
 }, cam('SIS', [-35.0, 4.6, -10.5], [-42.9, 4.0, -9.75], 46, move='push', amt=0.1),
     fx=[fx('hearts', 'MIKC', 0.0, dur=2.6, rate=1.5)])
-say(t + 0.15, 'SIS', "Tomorrow I marry JJ. And you'll help me!", 2.0)
+say(t + 0.15, 'SIS', "Tomorrow you'll help me marry JJ!", 2.0)
 
-# 17. inside: JJ wakes up
-t = shot(1.6, {
-    'JJP': scenekit.sleeper(act=[{'t': 0.35, 'eyes': 'open', 'face': 'surprise', 'lift': 0.25}, {'t': 1.0, 'face': 'worry'}]),
+# 17 (В3, the scenarist 25.11: in place of «Huh? Voices?»). Inside, on JJ in his bed: his eyes snap open and he sits
+# up with a jerk
+t = shot(1.5, {
+    'JJP': scenekit.sleeper(act=[{'t': 0.3, 'eyes': 'open', 'face': 'surprise'}, {'t': 0.6, 'pose': 'sit_jolt', 'lift': 0.3, 'dur': 0.3},
+                                 {'t': 1.1, 'face': 'worry'}]),
 }, cam('JJP', [-47.0, 5.2, -31.0], [-50.6, 2.0, -34.6], 46, move='push', amt=0.12, back=True), light=HALL,
-    fx=[fx('emote', 'JJP', 0.5, icon='question', dur=1.0)])
-say(t + 0.15, 'JJP', 'Huh? Voices?', 1.0)
+    fx=[fx('emote', 'JJP', 0.65, icon='exclaim', dur=0.8)])
+cue(t + 0.6, 'note/bass', -4)
+# (scene3-17 «Huh? Voices?» taken out)
 
 # 18. at the window: he looks out, through the glass
 t = shot(2.4, {
@@ -285,6 +324,7 @@ t = shot(2.4, {
     fx=[fx('emote', 'JJP', 1.4, icon='exclaim', dur=0.8), fx('sweat', 'JJP', 1.4)])
 cue(t + 1.4, 'note/bass', -3)
 say(t + 0.15, 'JJP', 'MIKEY?!', 0.9)
+N_WIN = len(shots)
 
 # 19. what he sees: the two under the window, waving up at him (note 50, «более качественно надо рукой помахать
 # интересней»: the whole body waves, not the arm alone: both look at JJ in the window, rock from side to side and hop;
@@ -305,6 +345,7 @@ t = shot(1.6, {
         fx('hearts', 'SIS', 1.15, dur=0.45, rate=3), fx('sparkles', 'SIS', 1.15, color=PINK, count=6)])
 cue(t + 1.15, 'note/harp', -10)
 say(t + 0.15, 'SIS', 'Good night, my future husband!', 1.4)
+N_WAVE = len(shots)
 
 # 20. JJ: noooo! (note 51, «можно больше эмоций слез добавить»: he screams with his arms up and the wailing face, streams
 # down both cheeks, panic drops fly off his head, then he breaks down, his shoulders heaving with each sob, two fountains
@@ -318,6 +359,7 @@ t = shot(2.6, {
     fx=[fx('tears', 'JJP', 0.1, dur=2.5, rate=14, color=[150, 215, 255]), fx('tears', 'JJP', 0.9, dur=1.7, rate=10, color=[150, 215, 255]),
         fx('sweat', 'JJP', 0.25)])
 say(t + 0.1, 'JJP', 'Noooooo!', 1.0)
+N_NO = len(shots)
 
 plan = {
     'id': 'scene3-charmed',
@@ -339,8 +381,16 @@ plan = {
                   'woodIn': [[-52.5, -37.5, -32.5, -20.0]], 'gain': -12},
         'sources': {'game': SND},
     },
-    'accept': [{'gap': 'slide SIS@8', 'why': 'она сжимается в облачко дыма: ступни сходятся к середине, это трюк'},
-               {'gap': 'slide SIS@10', 'why': 'она вырастает из облачка дыма за его спиной: ступни расходятся, это трюк'}]
+    'accept': [{'gap': 'slide MIKS@8', 'why': 'Майки ставит блоки руками и шагает вперёд: ступни сдвигаются на 0,23 стада'},
+               {'gap': f'slide SIS@{N_RUN}', 'why': 'она сжимается в облачко дыма: ступни сходятся к середине, это трюк'},
+               {'gap': f'slide SIS@{N_BOO}', 'why': 'она вырастает из облачка дыма за его спиной: ступни расходятся, это трюк'},
+               # (moved here from film.py's OLD_PATCH['scene3'], the shots renumbered after the scenarist's inserts of 25.11)
+               {'gap': f'gaze MIKS@{N_BOO}', 'why': 'сестра появляется у Майки за спиной с «Boo!»: он оборачивается к ней на 0,7 с плана, испуг по замыслу'},
+               {'gap': f'frozen MIKC@{N_DOWN}', 'why': 'Майки лежит на спине после удара заклинанием: тело на земле, живут лицо и сердечки'},
+               {'gap': 'slide SIS@2', 'why': 'сестра потирает руки и меняет стойку: ступни сдвигаются на долю шага'},
+               {'gap': f'fore JJP@{N_NO}', 'why': 'спящего JJ видно с улицы сквозь окно: рама и стена вокруг окна по замыслу кадра'}]
+              + [{'gap': g, 'why': 'вид сквозь окно, заданный в постановке сцены: стекло между объективом и героем по замыслу'}
+                 for g in (f'veil JJP@{N_WIN}', f'veil SIS@{N_WAVE}', f'veil JJP@{N_NO}')]
               + [{'gap': f'{k} JJP@{i}', 'why': 'JJ спит в кровати, его видно в окно с улицы: фон, не действие'} for i in OUTSIDE for k in ('idle', 'frozen')],
 }
 os.makedirs(OUT, exist_ok=True)
