@@ -90,7 +90,7 @@ export function placeAt(v, t) {
   t = Math.max(0, Number(t) || 0);
   if (v.kind === 'film') {
     const part = (v.parts || []).find((p) => t >= p.start - 1e-6 && t < p.start + p.dur + 1e-6);
-    if (part) return { scene: part.scene, time: r3(Math.max(0, t - part.start)), episodeTime: r3(t), part };
+    if (part) return { scene: part.scene, time: r3(Math.max(0, t - part.start) + (part.at || 0)), episodeTime: r3(t), part };   // at: клип монтажа начинается не с начала части
     return { scene: v.id, time: r3(t), episodeTime: r3(t), part: null };
   }
   const shots = v.shots || [];
@@ -112,11 +112,15 @@ export function notesFor(v, notes) {
   const out = [];
   if (v.kind === 'film') {
     const parts = new Map(), lost = new Map();
-    for (const p of v.parts || []) if (!parts.has(p.scene)) parts.set(p.scene, p);
+    for (const p of v.parts || []) { if (!parts.has(p.scene)) parts.set(p.scene, []); parts.get(p.scene).push(p); }
     for (const p of v.partScenes || []) if (!lost.has(p.scene)) lost.set(p.scene, p);
     for (const n of notes || []) {
-      const part = parts.get(n.scene);
-      if (part) out.push({ n, part, at: n.time == null ? null : part.start + Math.min(Math.max(0, n.time), part.dur || Infinity) });
+      // часть может стоять в монтаже несколькими клипами (at: её время в начале клипа): берётся клип, куда попадает время
+      // правки; место вырезано из монтажа: правка остаётся у части без места на шкале
+      const list = parts.get(n.scene);
+      const part = list ? (n.time == null ? list[0] : list.find((p) => n.time >= (p.at || 0) - 1e-6 && n.time < (p.at || 0) + (p.dur || Infinity) + 1e-6) || (list.length === 1 && !list[0].at ? list[0] : null)) : null;
+      if (part) out.push({ n, part, at: n.time == null ? null : part.start + Math.min(Math.max(0, n.time - (part.at || 0)), part.dur || Infinity) });
+      else if (list) out.push({ n, part: null, lost: { scene: n.scene, title: list[0].title }, at: null });
       else if (n.scene === v.id) out.push({ n, part: null, at: n.time ?? n.episodeTime ?? null });
       else if (lost.has(n.scene)) out.push({ n, part: null, lost: lost.get(n.scene), at: null });
     }

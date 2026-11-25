@@ -33,7 +33,9 @@ function collect(st) {
     const sceneIds = new Set((e.parts || []).map((p) => p.scene));
     const parts = st.scenes.filter((s) => s.video && (sceneIds.has(s.id) || s.id.startsWith(`${e.id}/`)));
     for (const s of parts) used.add(s.id);
-    add(/^episode\d+$/i.test(e.id) ? `${e.title}: ранняя проба из сцен` : e.title, 'ролик целиком и его части', [{ ...ofEp(e, 'Весь ролик целиком'), whole: true }, ...parts.map((s) => ({ id: s.id, title: s.title, url: s.video.url, duration: s.video.duration ?? s.duration, updated: s.video.mtime }))]);
+    // монтаж (на одобрение идёт он): один ролик, части в нём порезаны; склейка частей аниматорами: ролик и его части для проверки
+    if (e.montage) { add(e.title, 'монтаж фильма: его смотрят и одобряют владелец и менеджер; части ниже, в склейке аниматоров', [{ ...ofEp(e, 'Монтаж целиком'), whole: true }]); continue; }
+    add(/^episode\d+$/i.test(e.id) ? `${e.title}: ранняя проба из сцен` : e.title, e.join ? 'склейка частей для проверки аниматорами (на одобрение идёт монтаж) и сами части' : 'ролик целиком и его части', [{ ...ofEp(e, e.join ? 'Склейка целиком' : 'Весь ролик целиком'), whole: true }, ...parts.map((s) => ({ id: s.id, title: s.title, url: s.video.url, duration: s.video.duration ?? s.duration, updated: s.video.mtime }))]);
   }
   add('Остальные сцены', '', st.scenes.filter((s) => s.video && !used.has(s.id)).map((s) => ({ id: s.id, title: s.title, url: s.video.url, duration: s.video.duration ?? s.duration, updated: s.video.mtime })));
   return groups;

@@ -330,7 +330,7 @@ function whereAt(t, time) {
   }
   const p = t.data.parts.find((x) => time >= x.start - 1e-6 && time < x.start + x.dur) || (time >= dur() - 0.05 ? t.data.parts.at(-1) : null);
   if (p) {
-    const sc = sceneById(p.scene), st = Math.max(0, time - p.start), shot = shotAt(sc, st);
+    const sc = sceneById(p.scene), st = Math.max(0, time - p.start) + (p.at || 0), shot = shotAt(sc, st);   // at: клип монтажа начинается не с начала части
     const name = sc?.title || (p.title ? `${p.scene.split('/').pop()} ${p.title}` : p.scene);
     return { scene: p.scene, time: st, episodeTime: time, shot, short: `${name}, ${fmtT(st)}${shot ? `, план ${shot}` : ''}`, label: `${t.data.title} ${fmtT(time)}: ${name}, ${fmtT(st)}${shot ? `, план ${shot}` : ''}` };
   }
@@ -359,9 +359,10 @@ function noteSceneTime(n) {
 function noteTimeIn(t, n) {
   if (t.kind === 'scene') return n.scene === t.id ? noteSceneTime(n) : null;
   if (n.scene === 'episode') return n.time ?? null;
-  const p = t.data.parts.find((x) => x.scene === n.scene);
   const st = noteSceneTime(n);
-  return p && st != null ? p.start + st : null;
+  // часть может стоять в ролике несколькими клипами монтажа (at: время части в начале клипа) или быть вырезана
+  const p = t.data.parts.find((x) => x.scene === n.scene && (st == null || (st >= (x.at || 0) - 1e-6 && st < (x.at || 0) + x.dur + 1e-6)));
+  return p && st != null ? p.start + st - (p.at || 0) : null;
 }
 function notesOf(t) {
   if (t.kind === 'scene') return S.notes.filter((n) => n.scene === t.id);
@@ -381,7 +382,7 @@ function drawTrack() {
     sv.segs.replaceChildren(...t.data.parts.map((p) => h('div', { class: 'seg-shot part', style: { left: at(p.start), width: wid(p.dur) }, title: `${sceneTitle(p.scene)}: ${fmtT(p.start)}, ${fmtDur(p.dur)}` }, h('span', null, sceneTitle(p.scene)))));
   }
   const colors = S.st.voice.colors || {};
-  const lines = t.kind === 'scene' ? t.data.lines.map((l) => ({ ...l, off: 0 })) : t.data.parts.flatMap((p) => (sceneById(p.scene)?.lines || []).map((l) => ({ ...l, off: p.start })));
+  const lines = t.kind === 'scene' ? t.data.lines.map((l) => ({ ...l, off: 0 })) : t.data.parts.flatMap((p) => (sceneById(p.scene)?.lines || []).filter((l) => l.t >= (p.at || 0) - 1e-6 && l.t < (p.at || 0) + p.dur).map((l) => ({ ...l, off: p.start - (p.at || 0) })));
   sv.speech.replaceChildren(...lines.map((l) => h('i', { style: { left: at(l.off + l.t), width: wid(l.dur || 1), background: colors[l.who] || '#8a93a4' }, title: `${l.who}: ${l.text}` })));
   const marks = notesOf(t).map((n) => ({ n, time: noteTimeIn(t, n) })).filter((x) => x.time != null);
   sv.marks.replaceChildren(...marks.map(({ n, time }) => h('div', {

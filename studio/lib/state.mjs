@@ -177,9 +177,26 @@ function listOtherSceneIds() {
   }
   return out;
 }
+/**
+ * Монтаж фильма (решение владельца 25.11.2026: на одобрение идёт монтаж, а не склейка частей аниматором):
+ * series/<фильм>/edit/<фильм>-montage.mp4 и карта рядом, <имя>.map.json, clips: [{n, src, in, out, t0, t1}].
+ * Часть монтажа это клип: с t0 по t1 ролика идёт источник src со своего времени in. Поле at части: время в источнике
+ * в начале клипа; заметка в момент T ложится на сцену src и время at + (T - start).
+ */
+async function montageOf(g) {
+  const file = path.join(SERIES, g, 'edit', `${g}-montage.mp4`);
+  const video = await videoInfo(file);
+  const map = video ? readJson(file.replace(/\.mp4$/i, '.map.json'), null) : null;
+  if (!video || !Array.isArray(map?.clips) || !map.clips.length) return null;
+  const r3 = (x) => Math.round(Number(x) * 1000) / 1000;
+  const parts = map.clips.map((c) => ({ scene: `${g}/${c.src}`, start: r3(c.t0), dur: r3(c.t1 - c.t0), at: r3(c.in), clip: c.n, cut: c.note || undefined }));
+  return { video, parts, seconds: Number(map.seconds) || null };
+}
 async function otherFilms(scenes) {
   const out = [];
   for (const g of otherVideoDirs()) {
+    const montage = await montageOf(g);
+    if (montage) out.push({ id: g, n: null, title: `${OTHER_TITLES[g]}: монтаж`, videos: [montage.video], video: montage.video, duration: montage.video.duration || montage.seconds, parts: montage.parts, updated: montage.video.mtime, montage: true });
     let names; try { names = fs.readdirSync(path.join(SERIES, g, 'film')).filter((f) => EXT.video.has(path.extname(f).toLowerCase())); } catch { continue; }
     const videos = (await Promise.all(names.map((f) => videoInfo(path.join(SERIES, g, 'film', f))))).filter(Boolean).sort((a, b) => b.mtime.localeCompare(a.mtime));
     if (!videos.length) continue;
@@ -196,7 +213,10 @@ async function otherFilms(scenes) {
       parts.push({ scene: id, start: r2(t), dur });
       t += dur;
     }
-    out.push({ id: g, n: null, title: OTHER_TITLES[g], videos, video: main, duration: main.duration || r2(t), parts, updated: videos[0].mtime });
+    // есть монтаж: склейка частей остаётся аниматорам для проверки отдельным роликом, на одобрение идёт монтаж
+    out.push(montage
+      ? { id: `${g}-join`, n: null, title: `${OTHER_TITLES[g]}: склейка частей (проверка аниматоров)`, videos, video: main, duration: main.duration || r2(t), parts, updated: videos[0].mtime, join: true }
+      : { id: g, n: null, title: OTHER_TITLES[g], videos, video: main, duration: main.duration || r2(t), parts, updated: videos[0].mtime });
   }
   return out;
 }
@@ -330,7 +350,7 @@ export async function buildState() {
 /** время в эпизоде -> сцена и время в ней */
 export function episodeToScene(ep, t) {
   if (!ep) return null;
-  for (const p of ep.parts) if (t >= p.start - 1e-6 && t < p.start + p.dur + 1e-6) return { scene: p.scene, time: r2(t - p.start) };
+  for (const p of ep.parts) if (t >= p.start - 1e-6 && t < p.start + p.dur + 1e-6) return { scene: p.scene, time: r2(t - p.start + (p.at || 0)) };   // at: клип монтажа начинается не с начала части
   return null;
 }
 

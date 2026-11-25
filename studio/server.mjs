@@ -776,20 +776,25 @@ function siteHeavy() {
       const url = videoUrl(e.video);
       if (!url) continue;
       const m = /^(episode(\d+))(?:-film(4k)?)?$/i.exec(e.id);
-      const parts = (e.parts || []).map((x) => ({ scene: x.scene, start: x.start, dur: x.dur, title: x.title || sceneById.get(x.scene)?.title || x.scene }));
+      const parts = (e.parts || []).map((x) => ({ scene: x.scene, start: x.start, dur: x.dur, ...(x.at ? { at: x.at } : {}), title: x.title || sceneById.get(x.scene)?.title || x.scene }));
       const v = {
         id: e.id, title: e.title, kind: 'film', group: m ? `Эпизод ${m[2]}` : e.title, url, name: e.video.name, duration: e.video.duration ?? e.duration ?? null, updated: e.video.mtime,
         parts,
         mine: new Set([e.id, ...parts.map((x) => x.scene)]),   // чьи заметки считать за этим фильмом (наружу не уходит)
       };
       if (isPending(e.video)) v.pending = true;
+      if (e.montage) v.montage = true;
+      // склейка частей аниматорами при готовом монтаже: только для их проверки, в свёрнутой группе, не на одобрение
+      if (e.join) { pieces.push({ ...v, kind: 'piece', group: 'Склейка частей (проверка аниматоров)', old: true, parts: undefined, shots: [] }); continue; }
       // Части перерисованы после склейки фильма: их нынешние длины уже не те, из которых он склеен, и место в ролике попало
       // бы не в ту сцену. Признаки: сумма длин частей расходится с длиной ролика больше чем на 0,5 с или ролик какой-нибудь
       // части новее файла фильма. Тогда части не отдаём: правка ляжет на сам фильм и время в нём.
       const filmMs = Date.parse(e.video.mtime);
       const sum = parts.reduce((a, x) => a + (Number(x.dur) || 0), 0);
+      // у монтажа место считается по его карте (клип -> часть и время в ней): карта остаётся верной, пока монтаж не
+      // пересобран, даже если часть потом перерисована; правку внутри части монтажёр передаёт её аниматору
       const stale = parts.length > 0 && ((e.video.duration != null && Math.abs(sum - e.video.duration) > 0.5)
-        || parts.some((x) => { const pv = sceneById.get(x.scene)?.video; return !!pv && Date.parse(pv.mtime) > filmMs; }));
+        || (!e.montage && parts.some((x) => { const pv = sceneById.get(x.scene)?.video; return !!pv && Date.parse(pv.mtime) > filmMs; })));
       if (stale) { v.parts = []; v.partsStale = true; v.partScenes = parts.map((x) => ({ scene: x.scene, title: x.title })); }
       // решение и финальный рендер есть только у черновика фильма эпизода (план series/<эп>/render/film.json)
       if (m && /-film$/i.test(e.id)) { const rv = filmReview(m[1]); if (rv) { v.review = siteReview(rv); v.final = finalFor(m[1], rv); } }
