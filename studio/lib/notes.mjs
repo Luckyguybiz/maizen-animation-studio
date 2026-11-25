@@ -172,3 +172,39 @@ export function countNotes(notes) {
   for (const n of notes) c[n.status] = (c[n.status] || 0) + 1;
   return c;
 }
+
+// ------------------------------------------------------------------ пачка правок
+// Менеджер 25.11.2026 (через владельца): «когда пишешь правку, он начинает генерить её моментально; делаешь новую
+// через пару секунд — он снова сразу переделывает всё; дублируется действие». Человек смотрит ролик и пишет правки
+// одну за другой; агент, который бросается править по первой, переделывает и перерисовывает на каждую. Правки с сайта
+// проверки и из студии собираются в пачку: пока автор пишет к тому же фильму (от прошлой его правки меньше
+// SETTLE_MS), пачка открыта, и агенты по ней не правят и не перерисовывают. Заметки «вживую» (владелец смотрит, как
+// агент ставит сцену, и поправляет по ходу) в пачку не идут: их правят сразу.
+export const SETTLE_MS = 3 * 60000;
+/** фильм заметки: ep2-beach/part3 -> ep2-beach, episode1/s04 -> episode1 */
+export const filmOfNote = (n) => String(n.scene || '').split('/')[0] || '';
+const isLive = (n) => /^вживую/i.test(String(n.group || ''));
+/** открытые пачки: [{ film, author, by, until (мс), last (мс), ids }] */
+export function settling(notes, now = Date.now()) {
+  const groups = new Map();
+  for (const n of notes) {
+    if (!n || isLive(n) || (n.author !== 'manager' && n.author !== 'owner') || !filmOfNote(n)) continue;
+    const key = `${n.author}|${n.by || ''}|${filmOfNote(n)}`;
+    (groups.get(key) || groups.set(key, []).get(key)).push(n);
+  }
+  const out = [];
+  for (const list of groups.values()) {
+    list.sort((p, q) => Date.parse(p.created) - Date.parse(q.created));
+    const last = Date.parse(list.at(-1).created);
+    if (!(now - last < SETTLE_MS)) continue;
+    // пачка: последние правки автора, между которыми не было перерыва длиннее SETTLE_MS
+    const ids = [];
+    for (let i = list.length - 1; i >= 0; i--) {
+      if (i < list.length - 1 && Date.parse(list[i + 1].created) - Date.parse(list[i].created) >= SETTLE_MS) break;
+      ids.unshift(list[i].id);
+    }
+    const n = list.at(-1);
+    out.push({ film: filmOfNote(n), author: n.author, by: n.by || '', last, until: last + SETTLE_MS, ids });
+  }
+  return out;
+}

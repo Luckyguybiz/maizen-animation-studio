@@ -81,7 +81,14 @@ async function list() {
   const all = r ? r.counts : N.countNotes(N.loadNotes());
   console.log(`заметок ${notes.length} из ${all.total} (открыто ${all.open}, в работе ${all.in_progress}, исправлено ${all.fixed}, проверено ${all.verified})${offline ? ' [сервер не отвечает, читаю файл]' : ''}`);
   warnManager(notes);
-  for (const n of notes) console.log(line(n));
+  // пачка правок (lib/notes.mjs, settling): автор ещё пишет правки к фильму, по ним пока не правим и не перерисовываем
+  const hhmm = (ms) => new Date(ms).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+  const batches = N.settling(N.loadNotes()).filter((b) => typeof a.scene !== 'string' || a.scene.split('/')[0] === b.film);
+  const inBatch = new Map(batches.flatMap((b) => b.ids.map((id) => [String(id), b])));
+  for (const b of batches) {
+    console.log(`ПАЧКА ПИШЕТСЯ: ${N.authorRu(b)} ещё пишет правки к ${b.film} (в пачке ${b.ids.length}, последняя в ${hhmm(b.last)}). По заметкам ${b.ids.map((i) => '#' + i).join(', ')} пока НЕ правь и НЕ перерисовывай: жди до ${hhmm(b.until)} (3 минуты тишины от автора), читать и планировать можно. Когда пачка закроется, правь все её заметки одним заходом и перерисовывай один раз.`);
+  }
+  for (const n of notes) { const b = inBatch.get(String(n.id)); console.log(b ? line(n).replace(/^(#\S+ \[[^\]]+\])/, `$1 [пачка пишется до ${hhmm(b.until)}: не правь]`) : line(n)); }
 }
 
 async function show(id) {

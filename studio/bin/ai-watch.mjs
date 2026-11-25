@@ -371,6 +371,8 @@ function renderBusy() {
   } catch { return ''; }
 }
 
+const LEARN_EVERY = 10 * 60000;
+let learnBuilt = 0;
 log(`сторож запущен, pid ${process.pid}`);
 let first = !fs.existsSync(W.STATE_FILE);
 for (;;) {
@@ -381,7 +383,8 @@ for (;;) {
     await softWords();
     const soft = softPending(state);
     // набор данных, на котором модели учатся (lib/learn.mjs): пересобирается, когда изменились заметки, отчёты или метки
-    try { const st = Learn.sourceStamp(); if (st !== learnStamp) { Learn.build({ log }); learnStamp = Learn.sourceStamp(); } } catch (e) { log(`набор данных: ${e.message}`); }
+    // (пачкой, не на каждую заметку: менеджер пишет правки одну за другой, набор пересобирается не чаще раза в LEARN_EVERY)
+    try { const st = Learn.sourceStamp(); if (st !== learnStamp && Date.now() - learnBuilt >= LEARN_EVERY) { Learn.build({ log }); learnStamp = Learn.sourceStamp(); learnBuilt = Date.now(); } } catch (e) { log(`набор данных: ${e.message}`); }
     if (first) { log(`первый запуск: запомнил ${Object.keys(state.videos).length} роликов и ${Object.keys(state.plans).length} планов без проверки`); first = false; }
     saveState(state);
     status.lastScan = new Date().toISOString();

@@ -933,7 +933,30 @@ async function siteBody(me) {
   const q = queueState({ clean: false });
   const forOwner = me.role === 'owner';
   // менеджеру: без названий моделей, сервисов и подписок; о работнике сказано только «ИИ-агент»
-  const shape = (body) => (forOwner ? body : { ...hideModels(body), me: body.me, workers: hideModels(body.workers).map((w) => ({ ...w, agent: { tool: 'ИИ-агент' } })) });
+  // И без техники (менеджер 25.11.2026: «начинает генерить моментально… дублируется действие»: он читал в блоке «кто
+  // работает» сырые строки агентов «ставлю part3: изменены планы 2, 3…», «== render part3», билеты замеров в очереди).
+  // Менеджеру показаны только те, кто делает фильмы, одной понятной строкой, и очередь только с их роликами.
+  const filmRole = (w) => /^(Аниматор|Монтажёр|Сценарист)/.test(w.role || '');
+  const plain = (w) => {
+    const d = String(w.doing || '');
+    let m;
+    if (w.state === 'waiting' || /ждёт видеокарту/i.test(d)) return 'ждёт своей очереди на отрисовку';
+    if ((m = /^ставлю ([\w-]+)/i.exec(d))) return `правит сцену ${m[1]}`;
+    if ((m = /render\s+([\w-]+)/i.exec(d)) || (m = /перерисовк[а-я]*\s+([\w-]+)/i.exec(d))) return `рисует ${m[1]}`;
+    if (/рендер|рису|кадр|черновик/i.test(d)) return 'рисует ролик';
+    if ((m = /срок \d+ мин[^:]*:\s*(.+)$/i.exec(d))) return m[1].slice(0, 90);
+    return d.replace(/\s*\(движок [^)]*\)/g, '').slice(0, 90);
+  };
+  const forManager = (body) => {
+    const names = new Set(body.workers.filter(filmRole).map((w) => w.name));
+    const ticket = (t) => ({ ...t, label: String(t.label || '').replace(/\s*\(движок [^)]*\)/g, '') });
+    return {
+      ...body,
+      workers: body.workers.filter(filmRole).map(({ deadline: _d, ...w }) => ({ ...w, doing: plain(w), agent: { tool: 'ИИ-агент' } })),
+      queue: { running: body.queue.running.filter((t) => names.has(t.session)).map(ticket), waiting: body.queue.waiting.filter((t) => names.has(t.session)).map(ticket) },
+    };
+  };
+  const shape = (body) => (forOwner ? body : forManager({ ...hideModels(body), me: body.me, workers: hideModels(body.workers) }));
   return shape({
     me: { name: me.name, role: me.role, ...(me.local ? { local: true } : {}) }, now: new Date().toISOString(),
     videos: videos.map(({ mine, ...v }) => ({ ...v, notes: counts((n) => mine.has(n.scene)) })),

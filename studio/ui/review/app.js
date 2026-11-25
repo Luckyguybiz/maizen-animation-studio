@@ -69,6 +69,8 @@ export function ago(iso, now = Date.now()) {
 const minutesWords = (min) => { const m = Math.max(0, Math.round(min)); return m >= 60 ? `${Math.floor(m / 60)} ч ${m % 60} мин` : `${m} мин`; };
 const r3 = (x) => Math.round(Number(x) * 1000) / 1000;
 
+/** сколько тишины от автора закрывает пачку правок (как SETTLE_MS в studio/lib/notes.mjs) */
+const BATCH_MS = 3 * 60000;
 const STATUS = { open: 'открыта', in_progress: 'в работе', fixed: 'исправлена: проверьте', verified: 'проверена' };
 const STATUS_CHIP = { open: 'red', in_progress: 'yellow', fixed: 'green', verified: 'grey' };
 const WORKER_STATE = { busy: 'работает', waiting: 'ждёт видеокарту', quiet: 'тихо', idle: 'между задачами', none: 'пока ничего не сообщала', error: 'ошибка' };
@@ -410,9 +412,10 @@ function renderQueue(q) {
   if (!running.length && !waiting.length) { el.hidden = true; el.replaceChildren(); return; }
   const who = (t) => `${t.label || 'задача'}${t.session ? ` (${t.session})` : ''}`;
   el.hidden = false;
-  el.replaceChildren(
+  // (без пустого места: replaceChildren(null) пишет на страницу слово «null», менеджер видел его после очереди)
+  el.replaceChildren(...[
     running.length ? h('div', null, h('b', null, 'Видеокарта занята: '), running.map(who).join('; ')) : h('div', null, h('b', null, 'Видеокарта свободна')),
-    waiting.length ? h('div', null, h('b', null, `В очереди: ${waiting.length}. `), waiting.slice(0, 3).map(who).join('; '), waiting.length > 3 ? ' и другие' : '') : null);
+    waiting.length ? h('div', null, h('b', null, `В очереди: ${waiting.length}. `), waiting.slice(0, 3).map(who).join('; '), waiting.length > 3 ? ' и другие' : '') : null].filter(Boolean));
 }
 
 // ---------- ролики
@@ -866,7 +869,7 @@ async function saveComposer() {
     S.hiNote = note.id; S.markNote = null; S.filter = S.filter === 'fixed' ? 'all' : S.filter;
     closeComposer();
     if (res?.imageDropped) { note.imageUrl = undefined; toast('Правка сохранена без кадра: место для кадров на студии закончилось', true); }
-    else toast('Правка сохранена');
+    else toast('Правка сохранена. Исправлять начнут все ваши правки сразу, когда вы закончите писать');
     render();
     scrollNoteInPanel(note.id);
     refresh();
@@ -994,6 +997,19 @@ function renderNotes() {
       b.setAttribute('aria-pressed', String(f === S.filter));
     }
   });
+  // пачка: пока человек пишет правки одну за другой, исправлять по ним не начинают (lib/notes.mjs, settling): говорим
+  // ему об этом, чтобы он не ждал переделки после каждой
+  {
+    const me = S.site.me || {}, mine = (S.site.notes || []).filter((n) => n.status === 'open' && (me.role === 'owner' ? n.author === 'owner' : n.author === 'manager' && n.by === me.name));
+    const last = Math.max(0, ...mine.map((n) => Date.parse(n.created) || 0)), until = last + BATCH_MS, open = Date.now() < until;
+    // (в пачке последние правки подряд: между соседними меньше BATCH_MS)
+    const times = mine.map((n) => Date.parse(n.created) || 0).sort((p, q) => q - p);
+    let fresh = open ? 1 : 0;
+    while (open && fresh < times.length && times[fresh - 1] - times[fresh] < BATCH_MS) fresh++;
+    const el = $('batchInfo');
+    el.hidden = !open;
+    if (open) el.textContent = `Ваши правки приняты (${fresh}). Исправлять начнут все сразу после ${new Date(until).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })}, если вы не напишете ещё: пишите спокойно, новая правка ничего не перезапускает.`;
+  }
   // пока человек пишет ответ в списке, список не перестраиваем: текст не должен пропасть
   if (S.reply && $('replyText') && S.sigs.notes != null) return;
   const shown = list.filter((x) => FILTERS[S.filter](x.n));
