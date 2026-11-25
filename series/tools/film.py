@@ -57,7 +57,8 @@ OLD_PATCH = {
         # the sleeper's last shot is shorter: the next scene speaks sooner (the norm of silence)
         'durs': {23: 1.9},
         # the owner (#54): JJ is asleep while the sister charms him; his eyes stay shut, he smiles in his dream
-        'set': {10: {'JJP': {'eyes': 'closed'}}},
+        # (the face «closed»: «joy» has no picture with the eyes shut, the eyes stayed open in the draft of 25.11)
+        'set': {10: {'JJP': {'eyes': 'closed', 'face': 'closed'}}},
         'accept': [{'gap': 'veil SIS@7', 'why': 'сестра заглядывает в окно снаружи, кадр из комнаты: стекло между объективом и ней по замыслу'}],
     },
     'scene3': {
