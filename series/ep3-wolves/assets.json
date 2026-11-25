@@ -3,20 +3,30 @@
  "film": "ep3-wolves",
  "_doc": "Лист фильма: герои, костюмы, предметы, мобы и места, подготовленные до анимации (studio/README.md, «Лист героев и реквизита»). Правит аниматор; собрать заново из планов: node studio/tools/assets.mjs collect --film ep3-wolves. В плане сцены можно использовать только то, что есть в листе.",
  "_draft": "Составлен по сценарию script/a1-a5.txt и README (планов ещё нет, поэтому plans: 0 и нет first). В note у каждой строки: ЕСТЬ (где лежит) или СДЕЛАТЬ (что нужно), сцены и число планов по сценарию. Чего нет в движке и вопросы владельцу: studio/night/mac-ep3-wolves.md.",
- "updated": "2026-11-25T23:24:23.957Z",
+ "updated": "2026-11-25T23:49:28.570Z",
  "by": "Mac: ep3-wolves",
  "heroes": [
   {
    "role": "jj_baby",
    "outfit": 1,
    "hero": "Малыш JJ",
-   "costume": "большие красные наушники, один башмак",
+   "costume": "красные наушники, один башмак",
    "ids": [
     "BJJ"
    ],
    "plans": 0,
    "card": "assets/hero-jj_baby-1.png",
-   "note": "СДЕЛАТЬ: новый скин (JJ в детском росте, 0,6 от взрослого), наушники деталью на голове. Сцены s01-s19, около 122 планов."
+   "note": "ЕСТЬ: скин и наушники (series/ep3-wolves/skins/jj_baby), сняты пробным кадром. Сцены s01-s19, около 122 планов. Детского роста (0,6) в движке пока нет."
+  },
+  {
+   "role": "jj_baby_before",
+   "outfit": 1,
+   "hero": "Малыш JJ",
+   "costume": "красные наушники, оба башмака (до грозы)",
+   "ids": [],
+   "plans": 0,
+   "card": "assets/hero-jj_baby_before-1.png",
+   "note": "ЕСТЬ: скин (series/ep3-wolves/skins/jj_baby_before). В сценарии у него нет своего имени: BJJ один на весь акт 1, а башмак теряется только в реке. Для s02-s04 нужен свой идентификатор, иначе малыш там уже в одном башмаке."
   },
   {
    "role": "jj_baby_plain",
@@ -28,7 +38,7 @@
    ],
    "plans": 0,
    "card": "assets/hero-jj_baby_plain-1.png",
-   "note": "СДЕЛАТЬ: тот же скин без наушников. Только s02, 6 планов."
+   "note": "ЕСТЬ: скин (series/ep3-wolves/skins/jj_baby_plain). Только s02, 6 планов."
   },
   {
    "role": "jj_baby_wolf",
@@ -40,7 +50,7 @@
    ],
    "plans": 0,
    "card": "assets/hero-jj_baby_wolf-1.png",
-   "note": "СДЕЛАТЬ: новый скин и детали (серая шубка, капюшон, уши, наушники). Главный костюм фильма: s19-s48, около 162 планов. В этом же костюме сидит в клетке, купается (s45) и спит в кровати (s48)."
+   "note": "ЕСТЬ: скин, уши и наушники (series/ep3-wolves/skins/jj_baby_wolf), сняты пробным кадром. Главный костюм фильма: s19-s48, около 162 планов. В этом же костюме сидит в клетке, купается (s45) и спит в кровати (s48)."
   },
   {
    "role": "jj_dad",
@@ -52,7 +62,7 @@
    ],
    "plans": 0,
    "card": "assets/hero-jj_dad-1.png",
-   "note": "СДЕЛАТЬ: новый скин взрослого (каштановые волосы, короткая борода). 25 сцен, около 162 планов. Мокрого костюма в сценарии нет: дождь идёт эффектом."
+   "note": "ЕСТЬ: скин (series/ep3-wolves/skins/jj_dad): каштановые волосы, короткая борода, ремень, коричневые ботинки. 25 сцен, около 162 планов. Мокрого костюма в сценарии нет: дождь идёт эффектом."
   },
   {
    "role": "mikey_baby",
@@ -64,19 +74,7 @@
    ],
    "plans": 0,
    "card": "assets/hero-mikey_baby-1.png",
-   "note": "СДЕЛАТЬ: новый скин (Майки в детском росте). 15 сцен, около 89 планов."
-  },
-  {
-   "role": "mikey_baby_shell",
-   "outfit": 1,
-   "hero": "Малыш Майки",
-   "costume": "спрятался в панцирь (катится как мяч)",
-   "ids": [
-    "BMKS"
-   ],
-   "plans": 0,
-   "card": "assets/hero-mikey_baby_shell-1.png",
-   "note": "СДЕЛАТЬ: это модель, а не скин (один панцирь без головы и ног, крутится: turn 720 и 1080). s15, s17, s23, s31, 9 планов. Говорит голосом BMK."
+   "note": "ЕСТЬ: скин Майки (series/ep3-wolves/skins/mikey_baby). 15 сцен, около 89 планов. Детского роста (0,6) в движке пока нет."
   },
   {
    "role": "mikey_baby_bush",
@@ -88,7 +86,19 @@
    ],
    "plans": 0,
    "card": "assets/hero-mikey_baby_bush-1.png",
-   "note": "СДЕЛАТЬ: модель (куст листвы с зелёными ножками, ходит). s29, s30, 6 планов. Говорит голосом BMK."
+   "note": "ЕСТЬ: костюм (series/ep3-wolves/skins/mikey_baby_bush): куб листвы поверх тела и головы, свои зелёные ножки. s29, s30, 6 планов. Говорит голосом BMK."
+  },
+  {
+   "role": "pillager",
+   "outfit": 1,
+   "hero": "Разбойник",
+   "costume": "соня PIL2: в шлеме",
+   "ids": [
+    "PIL2"
+   ],
+   "plans": 0,
+   "card": "assets/hero-pillager-1.png",
+   "note": "ЕСТЬ: скин с пляжа, копия в series/ep3-wolves/skins. Около 36 планов. В s23 у него застревает шлем."
   },
   {
    "role": "pillager_boss",
@@ -100,32 +110,19 @@
    ],
    "plans": 0,
    "card": "assets/hero-pillager_boss-1.png",
-   "note": "ЕСТЬ: скин series/ep2-beach/skins/pillager_boss.png со шлемом и повязкой. 11 сцен, около 45 планов."
+   "note": "ЕСТЬ: скин с пляжа со шлемом и повязкой, копия в series/ep3-wolves/skins. 11 сцен, около 45 планов."
   },
   {
-   "role": "pillager",
+   "role": "pillager_plain",
    "outfit": 1,
    "hero": "Разбойник",
-   "costume": "разбойники: PIL добрый простак, PIL2 соня",
+   "costume": "добрый простак PIL: без шлема",
    "ids": [
-    "PIL",
-    "PIL2"
+    "PIL"
    ],
    "plans": 0,
-   "card": "assets/hero-pillager-1.png",
-   "note": "ЕСТЬ: скин series/ep2-beach/skins/pillager.png со шлемом. Вопрос владельцу: два разных характера в одном костюме, в кадре их не различить. Около 41 и 36 планов."
-  },
-  {
-   "role": "villager_vendor",
-   "outfit": 1,
-   "hero": "Житель",
-   "costume": "продавец зонтиков",
-   "ids": [
-    "VIL"
-   ],
-   "plans": 0,
-   "card": "assets/hero-villager_vendor-1.png",
-   "note": "ЕСТЬ: скин series/skins/villager_vendor.png со шляпой. 5 сцен, около 30 планов."
+   "card": "assets/hero-pillager_plain-1.png",
+   "note": "ЕСТЬ: тот же скин без шлема (series/ep3-wolves/skins/pillager_plain), чтобы двух разбойников было видно в кадре (решение аниматора по слову владельца «делай, не спрашивай»). Около 41 плана."
   },
   {
    "role": "villager",
@@ -138,6 +135,18 @@
    "plans": 0,
    "card": "assets/hero-villager-1.png",
    "note": "ЕСТЬ: скин series/skins/villager.png. 4 сцены, около 17 планов."
+  },
+  {
+   "role": "villager_vendor",
+   "outfit": 1,
+   "hero": "Житель",
+   "costume": "продавец зонтиков",
+   "ids": [
+    "VIL"
+   ],
+   "plans": 0,
+   "card": "assets/hero-villager_vendor-1.png",
+   "note": "ЕСТЬ: скин series/skins/villager_vendor.png со шляпой. 5 сцен, около 30 планов."
   }
  ],
  "items": [
@@ -152,8 +161,8 @@
    "plans": 0,
    "first": null,
    "card": "assets/item-baby_shoe.png",
-   "note": "СДЕЛАТЬ картинку 16x16 (как кольцо: studio/tools/custom-item.mjs). Второй башмак на ноге у JJ. s08, s10, s19b, s32 (6 планов).",
-   "cardFrom": "stub"
+   "note": "ЕСТЬ: картинка 16x16 и файлы предмета в series/ep3-wolves/items/baby_shoe. Второй башмак на ноге у JJ. s08, s10, s19b, s32 (6 планов).",
+   "cardFrom": "texture"
   },
   {
    "kind": "barrel",
@@ -343,12 +352,12 @@
    "plans": 0,
    "first": null,
    "card": "assets/item-drawing.png",
-   "note": "СДЕЛАТЬ картинку 16x16. s16 (2 плана): шутка держится на том, что рисунок виден.",
-   "cardFrom": "stub"
+   "note": "ЕСТЬ: картинка 16x16 и файлы предмета в series/ep3-wolves/items/drawing. s16 (2 плана): шутка держится на том, что рисунок виден.",
+   "cardFrom": "texture"
   },
   {
    "kind": "headphones",
-   "what": "своя модель: большие красные наушники",
+   "what": "своя модель: красные наушники в руке",
    "source": "model",
    "use": [
     "hand"
@@ -356,7 +365,7 @@
    "plans": 0,
    "first": null,
    "card": "assets/item-headphones.png",
-   "note": "СДЕЛАТЬ. В руке у папы в s02 (1 план); на голове малыша это деталь костюма jj_baby и jj_baby_wolf.",
+   "note": "СДЕЛАТЬ предметом для руки: папа держит их в s02 (1 план). На голове малыша они уже есть деталью костюмов jj_baby, jj_baby_before и jj_baby_wolf.",
    "cardFrom": "stub"
   },
   {
@@ -413,6 +422,24 @@
    "card": "assets/item-lily_pad.png",
    "note": "ЕСТЬ в игре (картинка серая, зелёный цвет даёт игра). Малыш Майки сидит на кувшинке: s14.",
    "cardFrom": "texture"
+  },
+  {
+   "kind": "mikey_shell",
+   "what": "своя модель: панцирь малыша Майки",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "plans": 0,
+   "first": {
+    "plan": "costume-test",
+    "shot": 11,
+    "t": 0.5
+   },
+   "card": "assets/item-mikey_shell.png",
+   "note": "ЕСТЬ: модель из клеток (series/ep3-wolves/tools/wolf_props.py), снята пробным кадром. В сценарии это роль BMKS (ходит, крутится, щенок катает его как мяч): s15, s17, s23, s31, 9 планов. Костюмом её сделать нельзя: прозрачный скин движок рисует чёрным.",
+   "frame": "assets/frame-mikey_shell.jpg",
+   "cardFrom": "frame"
   },
   {
    "kind": "minecart",
@@ -586,8 +613,8 @@
    "plans": 0,
    "first": null,
    "card": "assets/item-wolf_hood.png",
-   "note": "СДЕЛАТЬ картинку 16x16. Волчица несёт в пасти: s19 (1 план), потом это костюм jj_baby_wolf.",
-   "cardFrom": "stub"
+   "note": "ЕСТЬ: картинка 16x16 и файлы предмета в series/ep3-wolves/items/wolf_hood. Волчица несёт в пасти: s19 (1 план), потом это костюм jj_baby_wolf.",
+   "cardFrom": "texture"
   }
  ],
  "mobs": [
@@ -643,7 +670,7 @@
    "plans": 0,
    "first": null,
    "card": "assets/mob-wolf_black.png",
-   "note": "СДЕЛАТЬ в движке: модели волка нет (сейчас существа движка: летучая мышь и житель), текстур entity/wolf нет в копии игры в git. 17 сцен, около 100 планов. На нём верхом едут папа и Майки (s36); по реплике у него крем на носу (s19).",
+   "note": "СДЕЛАТЬ в движке: модели волка нет (сейчас существа движка: летучая мышь и житель), текстур entity/wolf нет в копии игры в git. 17 сцен, около 100 планов. На нём верхом едут папа и Майки (s36). Крем на носу в s19 показывать: нужна вторая текстура морды.",
    "cardFrom": "stub"
   },
   {
