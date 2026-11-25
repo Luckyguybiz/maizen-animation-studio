@@ -114,13 +114,18 @@ function fromVideo(file, plan, thr) {
 }
 
 function build() {
-  const vids = fs.readdirSync(RAW).filter((x) => x.endsWith('.json')).map((x) => fromRaw(path.join(RAW, x)));
+  const raws = fs.readdirSync(RAW).filter((x) => x.endsWith('.json')).map((x) => [x, JSON.parse(fs.readFileSync(path.join(RAW, x), 'utf8'))]);
+  const vids = raws.filter(([, j]) => !j.speech_only).map(([x, j]) => ({ ...fromRaw(path.join(RAW, x)), style: j.style }));
+  // words: only the videos where the heroes talk (style dialogue); the mumbling styles have no words to compare with
+  const talk = raws.filter(([, j]) => j.style === 'dialogue' && j.speech).map(([, j]) => ({ id: j.id, wpm: j.speech.wpm,
+    talking_minutes: j.speech.words_per_minute.filter((w) => w >= 10).length / j.speech.words_per_minute.length,
+    minute_wpm: q(j.speech.words_per_minute.filter((w) => w >= 10), 0.5) }));
   const precise = vids.filter((v) => !/0\.5 с/.test(v.source || ''));
   const pool = (key) => precise.flatMap((v) => v.minutes.map((m) => m[key]));
   const cpm = precise.map((v) => v.cuts_per_min);
   const bench = {
     made: new Date().toISOString(),
-    note: 'склейки по разметке vidiq_video_watch (нижняя граница: модель может пропускать планы короче ~1 с); слова по субтитрам YouTube (нижняя граница). Цель минуты: не меньше медианы минут эталона; хук: не меньше медианы планов за 30 с.',
+    note: 'склейки по разметке vidiq_video_watch (нижняя граница: модель может пропускать планы короче ~1 с); слова по субтитрам YouTube только у выпусков с диалогом (нижняя граница, около -20%). Цель минуты: не меньше медианы минут эталона; хук: не меньше медианы планов за 30 с.',
     videos: vids.map(({ minutes, ...v }) => ({ ...v, minute_cuts_list: minutes.map((m) => m.cuts) })),
     target: {
       cuts_per_min: { median: r1(q(cpm, 0.5)), best: r1(Math.max(...cpm)) },
@@ -133,7 +138,9 @@ function build() {
         return [k, m.length ? { share, median: r2(q(m.map((x) => x.median), 0.5)), p90: r2(q(m.map((x) => x.p90), 0.5)) } : null];
       })),
       hook_30s_shots: q(precise.map((v) => v.hook_30s.shots), 0.5),
-      wpm: { median: r1(q(vids.filter((v) => v.wpm != null).map((v) => v.wpm), 0.5)), max: r1(Math.max(...vids.filter((v) => v.wpm != null).map((v) => v.wpm))) },
+      wpm: { median: r1(q(talk.map((v) => v.wpm), 0.5)), max: r1(Math.max(...talk.map((v) => v.wpm))), minute_median: q(talk.map((v) => v.minute_wpm), 0.5),
+        talking_minutes: r2(q(talk.map((v) => v.talking_minutes), 0.5)), videos: talk,
+        note: 'только выпуски с диалогом; счёт по блокам субтитров занижает слова примерно на 20% (MSToons AtrWORlBZ5g: 50.9 против 64 в standard.ts)' },
       precise_videos: precise.map((v) => v.id),
     },
   };

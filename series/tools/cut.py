@@ -1,0 +1,377 @@
+"""Монтаж по готовому материалу (решение владельца 25.11.2026: аниматор сдаёт нарисованное в монтаж, монтажёр берёт
+материал и монтирует; перерисовки нет). Лист монтажных решений (EDL) -> смонтированный ролик.
+
+    python series/tools/cut.py series/ep2-beach/edit/edl.json [--out NAME] [--check] [--plan-out FILE]
+
+EDL (series/<фильм>/edit/edl.json):
+  {"film": "ep2-beach", "fps": 30, "size": [1920, 1080],
+   "sources": {"part12": "series/ep2-beach/scenes/part12", ...},      папка с <id>.mp4 и plan.json, или
+                                                                       {"video": ..., "plan": ...}
+   "clips": [{"src": "part12", "in": 0.0, "out": 60.0},              секунды источника, по кадрам
+             {"src": "part3", "shots": [3, 9], "trim_in": 0.2, "trim_out": 0.4, "note": "почему"}],
+   "music": [{"at": 0.0 | "clip": 1, "track": "Carefree", "from": 0.0, "gain": -16}, ...],   поверх монтажа;
+                                                         «clip» ставит смену трека на начало клипа N
+   "duck": 8, "lufs": -14}
+
+Что делает:
+- реплики не режутся посреди слова: каждый вход и выход клипа сверяется с репликами плана источника (время реплики и
+  длина её дубля); рез внутри реплики допустим только в паузе дубля (тишина от 0.12 с по silencedetect), иначе ошибка;
+  `"cut_line": true` у клипа разрешает рез внутри реплики (явно, с причиной в note);
+- звук собирается из плана источника заново, раздельными дорожками: голоса (дубли реплик) и звуки (cues), как сводит
+  движок (render-blocky), но без музыки части; музыка кладётся поверх всего монтажа одним проходом (EDL music),
+  уступает голосу (sidechain, duck), громкость -14 LUFS, истинный пик до -1 дБ;
+- картинка: каждый клип вырезается по кадрам (точное число кадров), склейка встык;
+- рядом с роликом карта монтажа <NAME>.map.json (время монтажа -> источник, время в источнике, планы) и, с --plan-out,
+  план монтажа (планы с обрезанными длинами, реплики со сдвигом): по нему считает темп studio/bin/tempo.mjs и по нему
+  же «запекается» финал.
+--check только сверяет EDL (источники, кадры, резы по репликам) и печатает длину, ничего не собирает.
+Ролик пишется во временный файл и подменяется готовым (урок студии: менеджер смотрит ролик, пока идёт сборка).
+"""
+import hashlib
+import json
+import math
+import os
+import re
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+MUSIC = os.path.join(ROOT, 'series', 'sounds', 'music-km')
+STEREO = 'aresample=48000,aformat=channel_layouts=stereo'
+GAP = 0.12        # пауза в дубле, в которой можно резать реплику, с
+FADE = 0.006      # микрозатухание на резе звука, чтобы не щёлкало
+
+
+def run(args, **kw):
+    r = subprocess.run(args, capture_output=True, text=True, encoding='utf-8', errors='replace', **kw)
+    if r.returncode:
+        raise SystemExit(f'ошибка {args[0]}: {r.stderr[-800:]}')
+    return r
+
+
+def probe_dur(f):
+    return float(run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]).stdout.strip())
+
+
+def frames_of(f):
+    out = run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-count_packets', '-show_entries', 'stream=nb_read_packets', '-of', 'csv=p=0', f]).stdout
+    return int(out.strip())
+
+
+def rel(p):
+    return p if os.path.isabs(p) else os.path.join(ROOT, p)
+
+
+def load_sources(edl):
+    out = {}
+    for sid, spec in edl['sources'].items():
+        if isinstance(spec, str):
+            d = rel(spec)
+            spec = {'video': os.path.join(d, f'{sid}.mp4'), 'plan': os.path.join(d, 'plan.json')}
+        video, plan = rel(spec['video']), rel(spec['plan']) if spec.get('plan') else None
+        if not os.path.exists(video):
+            raise SystemExit(f'источник {sid}: нет ролика {video}')
+        p = json.load(open(plan, encoding='utf-8')) if plan and os.path.exists(plan) else None
+        starts, t = [], 0.0
+        for s in (p or {}).get('shots', []):
+            starts.append(t)
+            t += s['dur']
+        out[sid] = {'id': sid, 'video': video, 'plan_file': plan, 'plan': p, 'starts': starts, 'plan_len': t,
+                    'dur': probe_dur(video)}
+    return out
+
+
+_gaps = {}
+
+
+def take_gaps(f):
+    """паузы внутри дубля (начало, конец), с от начала дубля"""
+    if f not in _gaps:
+        r = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', f, '-af', f'silencedetect=n=-38dB:d={GAP}', '-f', 'null', '-'],
+                           capture_output=True, text=True, encoding='utf-8', errors='replace')
+        st = [float(x) for x in re.findall(r'silence_start: ([\d.]+)', r.stderr)]
+        en = [float(x) for x in re.findall(r'silence_end: ([\d.]+)', r.stderr)]
+        _gaps[f] = list(zip(st, en))
+    return _gaps[f]
+
+
+_len = {}
+
+
+def take_len(f):
+    if f not in _len:
+        _len[f] = probe_dur(f)
+    return _len[f]
+
+
+def speech(src):
+    """реплики источника: (начало, конец, реплика) по длине дубля"""
+    p = src['plan'] or {}
+    out = []
+    for ln in p.get('lines', []):
+        f = ln.get('voice')
+        if not f or not os.path.exists(f):
+            continue
+        dur = ln['stop'] if ln.get('stop') is not None else take_len(f)
+        out.append((ln['t'], ln['t'] + dur, ln))
+    return out
+
+
+def cut_problem(src, t):
+    """рез в момент t источника: None, если не режет слово; иначе что режет"""
+    for a, b, ln in speech(src):
+        if a + 0.02 < t < b - 0.02:
+            inside = t - a
+            if any(g0 - 0.01 <= inside <= g1 + 0.01 for g0, g1 in take_gaps(ln['voice'])):
+                return None
+            return f'рез на {t:.2f} с внутри реплики {ln["who"]}: «{ln["text"][:50]}» ({a:.2f}-{b:.2f} с)'
+    return None
+
+
+def clip_range(src, c, fps):
+    if 'shots' in c:
+        a, b = c['shots']
+        if not src['starts']:
+            raise SystemExit(f'клип {c}: у источника {src["id"]} нет плана, планы не найти')
+        t0 = src['starts'][a - 1]
+        t1 = src['starts'][b - 1] + src['plan']['shots'][b - 1]['dur']
+    else:
+        t0, t1 = c.get('in', 0.0), c.get('out', src['dur'])
+    t0 += c.get('trim_in', 0.0)
+    t1 -= c.get('trim_out', 0.0)
+    f0, f1 = round(t0 * fps), round(t1 * fps)
+    f1 = min(f1, round(src['dur'] * fps))
+    if f1 <= f0:
+        raise SystemExit(f'клип {c}: пустой ({t0:.2f}-{t1:.2f} с)')
+    return f0, f1
+
+
+def stems(src, cache):
+    """голоса и звуки источника отдельно, длиной в источник, как их сводит движок, без музыки"""
+    p = src['plan'] or {}
+    audio = p.get('audio') or {}
+    key = hashlib.sha1(json.dumps([p.get('lines', []), audio.get('cues', []), src['dur']], sort_keys=True).encode()).hexdigest()[:12]
+    out = {}
+    for name in ('voices', 'cues'):
+        f = os.path.join(cache, f'{src["id"]}.{name}.{key}.wav')
+        out[name] = f
+        if os.path.exists(f):
+            continue
+        items = []
+        if name == 'voices':
+            for ln in p.get('lines', []):
+                v = ln.get('voice')
+                if not v or not os.path.exists(v):
+                    continue
+                ms = round(ln['t'] * 1000)
+                broken = f'atrim=0:{ln["stop"]:.3f},afade=t=out:st={max(0, ln["stop"] - 0.05):.3f}:d=0.05,' if ln.get('stop') is not None else ''
+                items.append((v, f'{broken}{STEREO},volume={ln.get("gain", 0)}dB,adelay={ms}|{ms}'))
+        else:
+            for c in audio.get('cues', []):
+                if not os.path.exists(c['file']):
+                    raise SystemExit(f'звук: нет файла {c["file"]}')
+                ms = round(c['t'] * 1000)
+                cut = ''
+                if c.get('from') is not None or c.get('dur') is not None:
+                    fr = c.get('from', 0)
+                    cut = f'atrim={fr:.3f}' + (f':{fr + c["dur"]:.3f}' if c.get('dur') is not None else '') + ',asetpts=PTS-STARTPTS,'
+                    if c.get('dur') is not None:
+                        cut += f'afade=t=out:st={max(0, c["dur"] - 0.08):.3f}:d=0.08,'
+                items.append((c['file'], f'{STEREO},{cut}volume={c.get("gain", 0)}dB,adelay={ms}|{ms}'))
+        L = src['dur']
+        if not items:
+            run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-f', 'lavfi', '-i', f'anullsrc=r=48000:cl=stereo', '-t', f'{L:.3f}', '-c:a', 'pcm_f32le', f])
+            continue
+        parts = []
+        for b in range(0, len(items), 40):
+            batch = items[b:b + 40]
+            fo = f + f'.{len(parts)}.wav'
+            fc = ';'.join(f'[{i}:a]{flt}[s{i}]' for i, (_, flt) in enumerate(batch)) + ';' + ''.join(f'[s{i}]' for i in range(len(batch))) + \
+                f'amix=inputs={len(batch)}:normalize=0:duration=longest,atrim=0:{L:.3f},apad=whole_dur={L:.3f}[a]'
+            run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', *sum((['-i', x] for x, _ in batch), []), '-filter_complex', fc, '-map', '[a]', '-ar', '48000', '-ac', '2', '-c:a', 'pcm_f32le', fo])
+            parts.append(fo)
+        if len(parts) == 1:
+            os.replace(parts[0], f)
+        else:
+            run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', *sum((['-i', x] for x in parts), []), '-filter_complex',
+                 ''.join(f'[{i}:a]' for i in range(len(parts))) + f'amix=inputs={len(parts)}:normalize=0:duration=longest[a]', '-map', '[a]', '-c:a', 'pcm_f32le', f])
+            for x in parts:
+                os.remove(x)
+    return out
+
+
+def music_bed(edl, total, out):
+    """музыка поверх монтажа: куски по EDL, смена со скрещиванием 0.4 с, первый с нарастанием, последний с затуханием"""
+    pieces = sorted(edl.get('music', []), key=lambda m: m['at'])
+    if not pieces:
+        run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo', '-t', f'{total:.3f}', '-c:a', 'pcm_f32le', out])
+        return []
+    xf, inputs, chain, used = 0.4, [], [], []
+    for i, m in enumerate(pieces):
+        a0 = m['at']
+        b0 = pieces[i + 1]['at'] if i + 1 < len(pieces) else total
+        if b0 <= a0:
+            continue
+        f = m['track'] if os.path.isabs(m['track']) else os.path.join(MUSIC, m['track'] + '.mp3')
+        if not os.path.exists(f):
+            raise SystemExit(f'музыка: нет трека {f} (только библиотека series/sounds/music-km)')
+        last = i + 1 >= len(pieces)
+        dur = b0 - a0 + (0 if last else xf)
+        fi = m.get('fade_in', 0.8 if i == 0 else xf)
+        fo = 2.5 if last else xf
+        ms = round(a0 * 1000)
+        inputs += ['-stream_loop', '-1', '-i', f]
+        k = len(used)
+        chain.append(f'[{k}:a]{STEREO},atrim={m.get("from", 0):.3f}:{m.get("from", 0) + dur:.3f},asetpts=PTS-STARTPTS,volume={m.get("gain", -16)}dB,'
+                     f'afade=t=in:d={fi},afade=t=out:st={max(0, dur - fo):.3f}:d={fo},adelay={ms}|{ms}[m{k}]')
+        used.append((m['track'], a0, b0))
+    chain.append(''.join(f'[m{k}]' for k in range(len(used))) + f'amix=inputs={len(used)}:normalize=0:duration=longest,atrim=0:{total:.3f},apad=whole_dur={total:.3f}[a]')
+    run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', *inputs, '-filter_complex', ';'.join(chain), '-map', '[a]', '-ar', '48000', '-ac', '2', '-c:a', 'pcm_f32le', out])
+    return used
+
+
+def loud(f):
+    r = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', f, '-vn', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'],
+                       capture_output=True, text=True, encoding='utf-8', errors='replace')
+    m = re.search(r'\{[^{}]*"input_i"[^{}]*\}', r.stderr)
+    j = json.loads(m.group(0))
+    return float(j['input_i']), float(j['input_tp'])
+
+
+def main():
+    a = sys.argv[1:]
+    if not a or a[0].startswith('--'):
+        raise SystemExit(__doc__)
+    edl_file = rel(a[0])
+    edl = json.load(open(edl_file, encoding='utf-8'))
+    fps = edl.get('fps', 30)
+    W, H = edl.get('size', [1920, 1080])
+    edit = os.path.dirname(edl_file)
+    name = a[a.index('--out') + 1] if '--out' in a else edl.get('name', 'montage')
+    cache = os.path.join(edit, 'cache')
+    os.makedirs(cache, exist_ok=True)
+    src = load_sources(edl)
+
+    # 1. клипы по кадрам и сверка резов с репликами
+    clips, problems, t = [], [], 0.0
+    for i, c in enumerate(edl['clips']):
+        s = src[c['src']]
+        f0, f1 = clip_range(s, c, fps)
+        for edge, fr in (('вход', f0), ('выход', f1)):
+            if fr in (0, round(s['dur'] * fps)) or c.get('cut_line'):
+                continue
+            p = cut_problem(s, fr / fps)
+            if p:
+                problems.append(f'клип {i + 1} ({c["src"]}) {edge}: {p}')
+        n = f1 - f0
+        clips.append({'n': i + 1, 'src': c['src'], 'f0': f0, 'f1': f1, 'in': f0 / fps, 'out': f1 / fps, 't0': t, 't1': t + n / fps, 'note': c.get('note', '')})
+        t += n / fps
+    total = t
+    # музыка может стоять на начале клипа («clip»: номер клипа с 1): после срезов её время пересчитывается само
+    for m in edl.get('music', []):
+        if 'clip' in m:
+            m['at'] = round(clips[m['clip'] - 1]['t0'], 3)
+    print(f'клипов {len(clips)}, длина {int(total // 60)}:{total % 60:04.1f} ({total:.1f} с), источников {len(src)}')
+    for p in problems:
+        print('  РЕЗ ПО СЛОВУ:', p)
+    if problems:
+        raise SystemExit(f'{len(problems)} резов посреди реплики: сдвинь вход/выход в паузу или поставь "cut_line": true с причиной')
+
+    # план монтажа: планы источников в пределах клипов (обрезанные), реплики со сдвигом
+    plan_out = {'id': f'{edl.get("film", "film")}-montage', 'fps': fps, 'width': W, 'height': H, 'shots': [], 'lines': [], '_scenes': [], '_clips': clips}
+    for c in clips:
+        s = src[c['src']]
+        p = s['plan'] or {}
+        first = len(plan_out['shots']) + 1
+        for k, st in enumerate(s['starts']):
+            a0, b0 = max(st, c['in']), min(st + p['shots'][k]['dur'], c['out'])
+            if b0 - a0 > 0.5 / fps:   # кусочек соседнего плана меньше полукадра от округления по кадрам не считается
+                sh = {kk: vv for kk, vv in p['shots'][k].items() if kk in ('cam', 'dur')}
+                sh['dur'] = round(b0 - a0, 4)
+                sh['_src'] = [c['src'], k + 1]
+                plan_out['shots'].append(sh)
+        if not s['starts']:
+            plan_out['shots'].append({'dur': round(c['out'] - c['in'], 4), '_src': [c['src'], 0]})
+        for ln in p.get('lines', []):
+            if c['in'] - 1e-3 <= ln['t'] < c['out']:
+                plan_out['lines'].append({**{k: v for k, v in ln.items() if k in ('who', 'text', 'voice')}, 't': round(ln['t'] - c['in'] + c['t0'], 3)})
+        plan_out['_scenes'].append({'id': f'{c["n"]}:{c["src"]}', 't0': round(c['t0'], 3), 't1': round(c['t1'], 3), 'shot0': first, 'shot1': len(plan_out['shots'])})
+    if '--plan-out' in a:
+        po = rel(a[a.index('--plan-out') + 1])
+        json.dump(plan_out, open(po, 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
+        print('план монтажа:', po)
+    if '--check' in a:
+        return
+
+    # 2. картинка: клипы по кадрам, склейка встык
+    parts = []
+    for c in clips:
+        s = src[c['src']]
+        key = hashlib.sha1(f'{s["video"]}|{os.path.getmtime(s["video"])}|{c["f0"]}|{c["f1"]}|{W}x{H}'.encode()).hexdigest()[:12]
+        f = os.path.join(cache, f'clip-{c["src"]}-{c["f0"]}-{c["f1"]}-{key}.mp4')
+        if not os.path.exists(f):
+            n = c['f1'] - c['f0']
+            run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-ss', f'{c["in"]:.4f}', '-i', s['video'], '-frames:v', str(n), '-an',
+                 '-vf', f'scale={W}:{H}:flags=lanczos,fps={fps},format=yuv420p', '-c:v', 'libx264', '-preset', 'medium', '-crf', '16', '-r', str(fps), f + '.tmp.mp4'])
+            os.replace(f + '.tmp.mp4', f)
+        parts.append(f)
+    lst = os.path.join(cache, f'{name}.concat.txt')
+    open(lst, 'w', encoding='utf-8').write(''.join(f"file '{p.replace(os.sep, '/')}'\n" for p in parts))
+    video = os.path.join(cache, f'{name}.video.mp4')
+    run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy', video])
+    nf = frames_of(video)
+    want = sum(c['f1'] - c['f0'] for c in clips)
+    if nf != want:
+        raise SystemExit(f'в склейке {nf} кадров вместо {want}')
+
+    # 3. звук: голоса и звуки по клипам, музыка поверх, громкость
+    tracks = {}
+    for kind in ('voices', 'cues'):
+        ins, fc = [], []
+        for i, c in enumerate(clips):
+            st = stems(src[c['src']], cache)[kind]
+            ins += ['-i', st]
+            d = c['out'] - c['in']
+            fc.append(f'[{i}:a]atrim={c["in"]:.4f}:{c["out"]:.4f},asetpts=PTS-STARTPTS,afade=t=in:d={FADE},afade=t=out:st={max(0, d - FADE):.4f}:d={FADE}[c{i}]')
+        fc.append(''.join(f'[c{i}]' for i in range(len(clips))) + f'concat=n={len(clips)}:v=0:a=1[a]')
+        out = os.path.join(cache, f'{name}.{kind}.wav')
+        run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', *ins, '-filter_complex', ';'.join(fc), '-map', '[a]', '-c:a', 'pcm_f32le', out])
+        tracks[kind] = out
+    bed = os.path.join(cache, f'{name}.music.wav')
+    used = music_bed(edl, total, bed)
+    duck = edl.get('duck', 8)
+    ratio = min(20, max(1.2, 1 / (1 - min(0.95, duck / 22))))
+    raw = os.path.join(cache, f'{name}.mix.wav')
+    run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-i', tracks['voices'], '-i', tracks['cues'], '-i', bed, '-filter_complex',
+         f'[0:a]asplit=2[v][key];[2:a][key]sidechaincompress=threshold=0.02:ratio={ratio:.2f}:attack=40:release=450[m];'
+         f'[v][1:a][m]amix=inputs=3:normalize=0:duration=longest,atrim=0:{total:.4f},apad=whole_dur={total:.4f}[a]',
+         '-map', '[a]', '-ar', '48000', '-ac', '2', '-c:a', 'pcm_s24le', raw])
+    lufs = edl.get('lufs', -14)
+    before, _ = loud(raw)
+    gain, ceiling = lufs - before, -2.0
+    master = os.path.join(cache, f'{name}.master.wav')
+    out = os.path.join(edit, f'{name}.mp4')
+    tmp = out + '.tmp.mp4'
+    for attempt in range(4):
+        for _ in range(3):
+            run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-i', raw, '-af', f'volume={gain:.2f}dB,aresample=192000,alimiter=limit={10 ** (ceiling / 20):.4f}:level=false:attack=4:release=60,aresample=48000',
+                 '-ar', '48000', '-ac', '2', '-c:a', 'pcm_s24le', master])
+            i_, tp = loud(master)
+            if abs(lufs - i_) <= 0.3:
+                break
+            gain += lufs - i_
+        run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-i', video, '-i', master, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '320k', '-movflags', '+faststart', tmp])
+        i_, tp = loud(tmp)
+        if tp <= -1.0:
+            break
+        ceiling -= tp - (-1.0) + 0.3
+    os.replace(tmp, out)
+    json.dump({'edl': os.path.relpath(edl_file, ROOT), 'video': os.path.relpath(out, ROOT), 'seconds': round(total, 3), 'lufs': round(i_, 1), 'true_peak': round(tp, 1),
+               'music': [{'track': m, 't0': round(x, 2), 't1': round(y, 2)} for m, x, y in used], 'clips': clips},
+              open(os.path.join(edit, f'{name}.map.json'), 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
+    print(f'готово: {out}, {int(total // 60)}:{total % 60:04.1f}, {i_:.1f} LUFS, пик {tp:.1f} дБ, музыка: ' + ', '.join(f'{m} {x:.0f}-{y:.0f} с' for m, x, y in used))
+
+
+if __name__ == '__main__':
+    main()

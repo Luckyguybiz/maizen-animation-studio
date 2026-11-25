@@ -1,6 +1,6 @@
 {
- "made": "2026-11-25T12:04:42.861Z",
- "note": "склейки по разметке vidiq_video_watch (нижняя граница: модель может пропускать планы короче ~1 с); слова по субтитрам YouTube (нижняя граница). Цель минуты: не меньше медианы минут эталона; хук: не меньше медианы планов за 30 с.",
+ "made": "2026-11-25T12:07:35.674Z",
+ "note": "склейки по разметке vidiq_video_watch (нижняя граница: модель может пропускать планы короче ~1 с); слова по субтитрам YouTube только у выпусков с диалогом (нижняя граница, около -20%). Цель минуты: не меньше медианы минут эталона; хук: не меньше медианы планов за 30 с.",
  "videos": [
   {
    "id": "bNCg-8eWpT0",
@@ -66,6 +66,7 @@
    },
    "wpm": 20.7,
    "interjection_share": 0.46,
+   "style": "mumble",
    "minute_cuts_list": [
     31,
     28,
@@ -150,6 +151,7 @@
    },
    "wpm": 50.2,
    "interjection_share": 0.13,
+   "style": "dialogue",
    "minute_cuts_list": [
     27,
     26,
@@ -232,6 +234,7 @@
    },
    "wpm": 12,
    "interjection_share": 0.7,
+   "style": "mumble",
    "minute_cuts_list": [
     17,
     18,
@@ -319,6 +322,7 @@
     "median": 2,
     "first": "We 2 с"
    },
+   "style": "unknown",
    "minute_cuts_list": [
     24,
     24,
@@ -400,6 +404,7 @@
    },
    "wpm": 4.1,
    "interjection_share": 0.6,
+   "style": "mumble",
    "minute_cuts_list": [
     27,
     26,
@@ -468,6 +473,7 @@
    },
    "wpm": 42.9,
    "interjection_share": 0.15,
+   "style": "dialogue",
    "minute_cuts_list": [
     28,
     28,
@@ -526,8 +532,31 @@
   },
   "hook_30s_shots": 15,
   "wpm": {
-   "median": 20.7,
-   "max": 50.2
+   "median": 50.2,
+   "max": 50.9,
+   "minute_median": 52,
+   "talking_minutes": 0.91,
+   "videos": [
+    {
+     "id": "AtrWORlBZ5g",
+     "wpm": 50.9,
+     "talking_minutes": 1,
+     "minute_wpm": 52
+    },
+    {
+     "id": "FSCGy0YaUaE",
+     "wpm": 50.2,
+     "talking_minutes": 0.9090909090909091,
+     "minute_wpm": 56
+    },
+    {
+     "id": "zDEe155PAsc",
+     "wpm": 42.9,
+     "talking_minutes": 0.8888888888888888,
+     "minute_wpm": 49
+    }
+   ],
+   "note": "только выпуски с диалогом; счёт по блокам субтитров занижает слова примерно на 20% (MSToons AtrWORlBZ5g: 50.9 против 64 в standard.ts)"
   },
   "precise_videos": [
    "bNCg-8eWpT0",
