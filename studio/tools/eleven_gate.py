@@ -5,6 +5,7 @@
     import eleven_gate
     G = eleven_gate.Gate(film='episode1', tool='voice-eleven', session=..., approved=..., reroll=...)
     r = G.call(api, f'/v1/text-to-speech/{voice}/with-timestamps?output_format=pcm_44100', body, key=line_key)
+    r = G.call(api, path, body, key=line_key, reroll='первый дубль лепет')   # второй дубль этой реплики, с причиной
 
 `api(path, body)` это своя функция запроса инструмента (ключ ELEVENLABS_API_KEY читает она, ворота ключа не видят).
 Ворота решают до запроса (лимиты в studio/budget.json):
@@ -112,8 +113,11 @@ class Gate:
                 return 'free'
         return 'unknown'
 
-    def call(self, send, path, body=None, key=None):
-        """запрос через ворота: ответ службы или тот же ответ с диска. `key`: имя реплики у инструмента (для счёта дублей)"""
+    def call(self, send, path, body=None, key=None, reroll=None):
+        """запрос через ворота: ответ службы или тот же ответ с диска. `key`: имя реплики у инструмента (для счёта дублей).
+        `reroll`: причина второго дубля именно этого вызова (у ворот одного запуска общий счёт букв: первые и повторные
+        дубли вместе не больше charsPerOrder)"""
+        reroll = (reroll or '').strip() or self.reroll
         kind = self._kind(path)
         if kind == 'free' and (body is None or '/settings' in path):
             return send(path, body)
@@ -129,7 +133,7 @@ class Gate:
             if model not in self.cfg['models']:
                 self._refuse(f'модель {model}: новые дубли только {", ".join(self.cfg["models"])}', row)
             hit = self._cached(h)
-            if hit is not None and not self.reroll:
+            if hit is not None and not reroll:
                 _write({**row, 'cached': True, 'chars': 0, 'saved': len(text)})
                 return hit
             if not self.film:
@@ -143,7 +147,7 @@ class Gate:
             rows = journal_rows()
             line = key or h
             paid = [r for r in rows if r.get('film') == self.film and (r.get('key') or r.get('hash')) == line and not r.get('cached') and not r.get('refused') and not r.get('failed')]
-            if len(paid) >= int(self.cfg.get('takesPerLine', 1)) and not self.reroll:
+            if len(paid) >= int(self.cfg.get('takesPerLine', 1)) and not reroll:
                 self._refuse(f'у реплики {line} уже есть {len(paid)} оплаченный дубль: второй только с причиной (reroll="почему")', row)
             today = _now().date().isoformat()
             day = sum(int(r.get('chars') or 0) for r in rows if str(r.get('time', '')).startswith(today) and not r.get('refused') and not r.get('cached') and not r.get('failed'))
@@ -162,7 +166,7 @@ class Gate:
                 _write({**row, 'failed': str(e)[:200], 'chars': 0})
             raise
         with _LOCK:
-            _write({**row, **({'reroll': self.reroll} if self.reroll else {}), **({'approved': self.approved[:200]} if self.approved else {})})
+            _write({**row, **({'reroll': reroll[:200]} if reroll else {}), **({'approved': self.approved[:200]} if self.approved else {})})
             self._store(h, r)
         return r
 

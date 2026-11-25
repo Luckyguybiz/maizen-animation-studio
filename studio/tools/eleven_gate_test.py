@@ -48,9 +48,16 @@ assert len(sent) == 1 and r2 == r, 'второй такой же заказ до
 refused(lambda: g.call(send, TTS, body('Hello there, my friend!'), key='l1'), 'reroll')
 G.Gate('episode1', 'test', check_review=yes, reroll='текст реплики изменён сценаристом').call(send, TTS, body('Hello there, my friend!'), key='l1')
 assert len(sent) == 2
+# причина второго дубля на один вызов: тот же экземпляр ворот, общий счёт букв запуска
+g1 = G.Gate('episode1', 'test', check_review=yes)
+g1.call(send, TTS, body('A first take of it.'), key='l7')
+refused(lambda: g1.call(send, TTS, body('A first take of it.', seed=5) | {'text': 'A second take of it.'}, key='l7'), 'reroll')
+g1.call(send, TTS, body('A second take of it.'), key='l7', reroll='первый дубль лепет')
+assert g1.spent == len('A first take of it.') + len('A second take of it.'), g1.spent
+sent_before = len(sent)
 # настройки голоса бесплатны и мимо журнала
 g.call(send, '/v1/voices/VOICE1/settings')
-assert len(sent) == 3
+assert len(sent) == sent_before + 1
 # лимит букв за запуск и за сутки
 g2 = G.Gate('episode1', 'test', check_review=yes)
 g2.cfg = {**g2.cfg, 'charsPerOrder': 30}
@@ -71,6 +78,6 @@ except RuntimeError:
     pass
 G.Gate('episode1', 'test', check_review=yes).call(send, TTS, body('This one fails.'), key='l6')   # после сбоя дубль ещё не оплачен
 s = G.status()
-assert s['orders'] == 4 and s['cached'] == 1 and s['saved'] == len('Hello there, friend!'), s
-assert s['byFilm']['episode1']['rerolls'] == 1 and len(s['refused']) >= 7, s
+assert s['orders'] == 6 and s['cached'] == 1 and s['saved'] == len('Hello there, friend!'), s
+assert s['byFilm']['episode1']['rerolls'] == 2 and len(s['refused']) >= 7, s
 print('ворота ElevenLabs: все проверки прошли;', f"оплачено {s['orders']}, из кэша {s['cached']}, отказов {len(G.journal_rows()) - s['orders'] - s['cached'] - 1}")
