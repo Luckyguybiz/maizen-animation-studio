@@ -46,7 +46,7 @@ def sheets(video, n, tmp):
 
 
 def ask(sheet, session):
-    r = subprocess.run(['node', os.path.join(ROOT, 'studio', 'bin', 'ai.mjs'), 'ask', '--image', sheet, '--json', '--keep', '--max', '2500', '--temp', '0',
+    r = subprocess.run(['node', os.path.join(ROOT, 'studio', 'bin', 'ai.mjs'), 'ask', '--image', sheet, '--json', '--max', '2500', '--temp', '0',
                         '--session', session, '--quiet', PROMPT], capture_output=True, text=True, encoding='utf-8', errors='replace')
     text = r.stdout.strip()
     try:

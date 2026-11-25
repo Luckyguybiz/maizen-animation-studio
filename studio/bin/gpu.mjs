@@ -26,7 +26,7 @@ import { spawn, execFile } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseArgv, sessionName, sendEvent, api, serverUp } from '../lib/common.mjs';
+import { parseArgv, sessionName, sendEvent, api, serverUp, readJson, DATA } from '../lib/common.mjs';
 import { queueState, readConfig, writeConfig, writeTicket, removeTicket, tryAcquire, newTicketId, ensureGpuDirs, readTickets, alive,
   enqueue, ticketSig, planFilesOf, changedPlan, markGone, appendHistory, estimate, minutesText, readHistory, updateTicket, dropTicket } from '../lib/gpuq.mjs';
 
@@ -236,7 +236,7 @@ function freeVramGb() {
 }
 
 const t0 = Date.now();
-let lastNote = 0, lastPos = null, announced = false, lastPlanCheck = Date.now();
+let lastNote = 0, lastPos = null, announced = false, lastPlanCheck = Date.now(), lastIdleCheck = 0;
 for (;;) {
   if (cancelled) return 130;
   const busy = await foreignBusy();
@@ -247,6 +247,19 @@ for (;;) {
   try { r = await tryAcquire(id, { busyForeign: busy, vramOk, vramWhy: vramOk ? '' : `свободно ${free.toFixed(1)} ГБ видеопамяти, нужно ${needVram}` }); } catch (e) { say(e.message); r = { ok: false }; }
   if (r.gone) { say(`билет ${id} снят с очереди${r.why ? `: ${r.why}` : ''}`); process.off('exit', cleanup); await ev('error', `снято с очереди: ${label}${r.why ? ` (${r.why})` : ''}`); return 3; }
   if (r.ok) break;
+  // первый в очереди ждёт видеопамяти, задач очереди на карте нет, а её держит языковая модель, оставленная в памяти
+  // (ai.mjs up или --keep) и не спрошенная дольше 3 минут: модель выгружается (25.11.2026: модель с --keep держала
+  // 5,8 ГБ, и очередь стояла 17 минут при свободном месте)
+  if (!vramOk && r.why && !(r.q?.running || []).length && Date.now() - lastIdleCheck > 15000) {
+    lastIdleCheck = Date.now();
+    const s = readJson(path.join(DATA, 'ai-server.json'), null);
+    const idleMs = s ? Date.now() - Date.parse(s.lastUsed || s.started) : 0;
+    if (s && alive(s.pid) && idleMs > 3 * 60000) {
+      say(`видеопамять держит модель ${s.id}${s.owner ? ` («${s.owner}»)` : ''}, без запросов ${mm(idleMs)}: выгружаю её для задач очереди`);
+      await new Promise((res) => execFile(process.execPath, [path.join(HERE, 'ai.mjs'), 'down'], { windowsHide: true, timeout: 60000 }, () => res()));
+      await ev('progress', `${label}: выгружена простаивающая модель ${s.id}, держала видеопамять`);
+    }
+  }
   // план, который эта задача нарисует, изменился, пока она ждала: её прежняя версия никому не нужна
   if (ticket.plans.length && Date.now() - lastPlanCheck > 5000) {
     lastPlanCheck = Date.now();
