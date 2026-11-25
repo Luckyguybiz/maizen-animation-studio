@@ -1,15 +1,20 @@
-"""Checks every ElevenLabs take of the second video: it is recognised back into text (ElevenLabs Scribe) and compared with
-its line; it must not be silent or clipped. Prints the takes whose words differ.
+"""Checks every ElevenLabs take of the second video: it is recognised back into text and compared with its line; it must
+not be silent or clipped. Prints the takes whose words differ.
 
-    python check-voices-11labs.py
+The recogniser is local (Qwen3-ASR, as voice-ep1.py hears its takes), not the service's speech-to-text: a check spends
+no credits of the owner's account (the owner's budget rule of 25.11.2026, studio/tools/eleven_gate.py). It needs the
+GPU, so it runs through the queue:
+
+    node studio/bin/gpu.mjs run --session "Монтажёр" --label "проверка дублей пляжа" -- E:/ai-voice/.venv/Scripts/python.exe series/ep2-beach/tools/check-voices-11labs.py [--only id,id]
 """
 import json
 import os
 import re
-import urllib.request
-import uuid
+import sys
 import wave
 from difflib import SequenceMatcher
+
+os.environ.setdefault('HF_HOME', r'E:\ai-voice\cache\hf')
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LINES = json.load(open(os.path.join(os.path.dirname(HERE), 'voice', 'lines.json'), encoding='utf-8'))
@@ -20,35 +25,42 @@ def words(s):
     return re.sub(r'[^a-z ]', ' ', s.lower()).split()
 
 
-def stt(path):
-    b = uuid.uuid4().hex
-    body = (f'--{b}\r\nContent-Disposition: form-data; name="model_id"\r\n\r\nscribe_v1\r\n'
-            f'--{b}\r\nContent-Disposition: form-data; name="file"; filename="t.wav"\r\nContent-Type: audio/wav\r\n\r\n').encode()
-    body += open(path, 'rb').read() + f'\r\n--{b}--\r\n'.encode()
-    req = urllib.request.Request('https://api.elevenlabs.io/v1/speech-to-text', data=body,
-                                 headers={'xi-api-key': os.environ['ELEVENLABS_API_KEY'], 'Content-Type': f'multipart/form-data; boundary={b}'})
-    for k in range(4):
-        try:
-            with urllib.request.urlopen(req, timeout=90) as r:
-                return json.load(r).get('text', '')
-        except Exception:
-            if k == 3:
-                raise
-            import time
-            time.sleep(5)
+def hear(paths):
+    """the text the local recogniser hears in every take, in batches of 8"""
+    import torch
+    from qwen_asr import Qwen3ASRModel
+    asr = Qwen3ASRModel.from_pretrained('Qwen/Qwen3-ASR-1.7B', dtype=torch.bfloat16, device_map='cuda:0', local_files_only=True)
+    out = {}
+    for i in range(0, len(paths), 8):
+        batch = paths[i:i + 8]
+        for p, r in zip(batch, asr.transcribe(audio=batch, language=['English'] * len(batch))):
+            out[p] = getattr(r, 'text', str(r))
+    return out
 
 
-bad = 0
-for l in LINES:
-    p = f"{TAKES}/{l['id']}.wav"
-    with wave.open(p) as w:
-        dur = w.getnframes() / w.getframerate()
-    heard = stt(p)
-    a, h = words(l['text']), words(heard)
-    # sounds (zzz, hehe, grrr) are not words: only lines with real words are compared
-    real = [x for x in a if not re.fullmatch(r'(z+|h[ae]+(h[ae]+)*|g?r+|a+h*|o+w*|w+h?o+a+|blub|sniff|hmm+|pfft|eep|hup|ta|da|hrrah|yeow?ch|ye+o+w+c+h)', x)]
-    score = SequenceMatcher(None, ' '.join(a), ' '.join(h)).ratio() if real else 1.0
-    if dur < 0.3 or (real and score < 0.6):
-        bad += 1
-        print(f"CHECK {l['id']} ({l['voice']}, {dur:.2f}s, {score:.2f}): «{l['text']}» -> «{heard}»", flush=True)
-print(f'{len(LINES)} takes, {bad} to look at')
+def main():
+    a = sys.argv[1:]
+    only = set(a[a.index('--only') + 1].split(',')) if '--only' in a else None
+    lines = [l for l in LINES if not only or l['id'] in only]
+    paths = [f"{TAKES}/{l['id']}.wav" for l in lines]
+    heard = hear([p for p in paths if os.path.exists(p)])
+    bad = 0
+    for l, p in zip(lines, paths):
+        if not os.path.exists(p):
+            bad += 1
+            print(f"CHECK {l['id']} ({l['voice']}): нет дубля {p}", flush=True)
+            continue
+        with wave.open(p) as w:
+            dur = w.getnframes() / w.getframerate()
+        a_, h = words(l['text']), words(heard.get(p, ''))
+        # sounds (zzz, hehe, grrr) are not words: only lines with real words are compared
+        real = [x for x in a_ if not re.fullmatch(r'(z+|h[ae]+(h[ae]+)*|g?r+|a+h*|o+w*|w+h?o+a+|blub|sniff|hmm+|pfft|eep|hup|ta|da|hrrah|yeow?ch|ye+o+w+c+h)', x)]
+        score = SequenceMatcher(None, ' '.join(a_), ' '.join(h)).ratio() if real else 1.0
+        if dur < 0.3 or (real and score < 0.6):
+            bad += 1
+            print(f"CHECK {l['id']} ({l['voice']}, {dur:.2f}s, {score:.2f}): «{l['text']}» -> «{heard.get(p, '')}»", flush=True)
+    print(f'{len(lines)} takes, {bad} to look at')
+
+
+if __name__ == '__main__':
+    main()

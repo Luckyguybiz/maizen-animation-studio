@@ -49,8 +49,8 @@ def shake(t0, dur, hz=1.0):
 def sway(t0, t1):
     """ep2lib.sway (tried without its little lift: the weight shifted by the turn of the body alone (the owner, 25.11, #150:
     «у всех во всём видео дрожат колени»: the lift of 0.07 every 0.9 s read as trembling knees)"""
-    # (the lift stays for now: the engine's rule idle counts it as the body's life; without it every standing hero is
-    # «idle». The knees of #150 wait for the engineer's and the coordinator's decision on the norms)
+    # (decided 25.11.2026 by the coordinator on the owner's notes: ep2lib.sway has no lift any more, and the engine's
+    # rules idle, still and frozen do not ask a body that listens or looks on to move)
     return ep2lib.sway(t0, t1)
 
 
@@ -303,7 +303,24 @@ def stand_after_runs():
             a['act'] = acts + add
 
 
+BANDITS = ('BOSS', 'BOSSW', 'P1', 'P2', 'V1', 'V2')
+
+
+def bandit_faces():
+    """the face «laugh» on the bandits' skins (and the villagers they dress as) draws closed eyes and pink cheeks: a
+    blush, not a laugh (the manager, 25.11, #178: «очень странная эмоция, ничего не понятно»). They grin instead."""
+    for s in S['shots']:
+        for who, a in s['actors'].items():
+            if who in BANDITS:
+                if a.get('face') == 'laugh':
+                    a['face'] = 'smug'
+                for x in a.get('act', []):
+                    if x.get('face') == 'laugh':
+                        x['face'] = 'smug'
+
+
 def finish(music=None):
+    bandit_faces()
     stand_after_runs()
     rest_after_moves()
     for k, sh in enumerate(S['shots'], 1):
