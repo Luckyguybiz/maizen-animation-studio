@@ -32,6 +32,26 @@ def armed(acts):
 
 
 DIG = lambda d0=0.0: busy('dig', 'look_down', d0, 8.0, 0.4)
+MEGA = [hold('megaphone', scale=0.3)]
+
+
+def strokes(who, t0, t1, step=0.55, deep='dig', up='hold_item_forward'):
+    """a digger at work (the owner, 25.11: «если персонаж что-то делает, он должен это делать»): the spade goes into
+    the sand (deep), comes up with sand (up), sand flies off it, a sound of the sand at every stroke; the strokes differ
+    a little in their beat"""
+    acts, fxs, sounds, t, k = [], [], [], t0, 0
+    while t < t1 - 0.2:
+        acts += [{'t': round(t, 2), 'pose': deep, 'work': True}, {'t': round(t + step * 0.5, 2), 'pose': up, 'lift': 0.05, 'dur': 0.2, 'work': True}]
+        fxs.append(fx('crumbs', who, round(t + step * 0.5, 2), tex='sand'))
+        sounds.append(round(t + step * 0.45, 2))
+        t += step * (1.0 + 0.15 * ((k % 3) - 1))
+        k += 1
+    return acts, fxs, sounds
+
+
+def sand_cues(t, times, gain=-8):
+    for k, x in enumerate(times):
+        cue(t + x, f'block/sand/sand{1 + (5 * k) % 21}', gain)
 
 # 1. wide: the open sand by the pier; the host with a spade, everyone in a row before him (establishing)
 t = beat(armed({'HOST': A('HOST', 'point_forward', 'joy', look='SIS', act=busy('point_forward', 'open_palms_explain', 0.0, 5.0, 0.7)),
@@ -41,13 +61,21 @@ t = beat(armed({'HOST': A('HOST', 'point_forward', 'joy', look='SIS', act=busy('
          [('HOST', 'Game one! I buried a treasure chest somewhere right here!', 0.3)], gaze=False, establish=True)
 cue(t + 0.2, 'note/trumpet', -10)
 
-# 1b. the rules, by the score board on its posts: three games, a point each
+# 1b. the score board (action-x.md x05 №1, in place of the cut rules): the host plants the board on its posts and
+# knocks on it with his megaphone; its plate reads the score
 BOARD = prop('sign', [POS['HOST'][0] + 6.5, 0, POS['HOST'][1] + 0.5], scale=0.45, yaw=180)
-t = talk('HOST', 'The rules! Three games, one point each. The score goes on this board!', 'SIS', 'point_side_happy', 'joy',
-         alt='open_palms_explain', others={'JJ': ('stand_smile', 'joy'), 'SIS': ('stand_smile', 'joy')}, props=[BOARD], d=9.0)
-armed(S['shots'][-1]['actors'])
-cue(t + 0.3, 'mob/villager/yes3', -10)
-accept('wall sign@2', 'табло стоит на песке рядом с ведущим')
+HB = (POS['HOST'][0] + 4.0, POS['HOST'][1] - 0.5)
+t = beat({'HOST': A('HOST', 'reach_table', 'joy', at=HB, look=(HB[0] + 3, HB[1] + 1), props=MEGA,
+                    act=[{'t': 0.7, 'pose': 'push_hands'}, {'t': 0.95, 'pose': 'hold_item_forward'}, {'t': 1.2, 'pose': 'push_hands'}, {'t': 1.45, 'pose': 'point_side_happy'}])},
+         wide('HOST', [HB[0] + 1.0, 5.0, HB[1] - 11.0], [HB[0] + 1.5, 3.0, HB[1] + 1.0], 46), [], gaze=False, dur=2.2,
+         props=[prop('sign', [POS['HOST'][0] + 6.5, 4.0, POS['HOST'][1] + 0.5], to=[POS['HOST'][0] + 6.5, 0, POS['HOST'][1] + 0.5], tm=0.1, dur=0.5, scale=0.45, yaw=180)],
+         fx=[fx('dust', 'HOST', 0.6)])
+cue(t + 0.6, 'block/sand/sand10', -6)
+cue(t + 0.75, 'random/click', -4)
+cue(t + 1.25, 'random/click', -4)
+S['captions'].append({'t0': round(t + 0.8, 2), 't1': round(t + 2.2, 2), 'text': 'KIDS 0 : 0 NEIGHBORS', 'color': '#ffd75f'})
+accept('wall sign@{}'.format(len(S['shots'])), 'ведущий ставит табло на песок')
+accept('wall HOST@{}'.format(len(S['shots'])), 'ведущий стучит рупором по табло')
 
 # 2. the host: dig it up! go!
 t = talk('HOST', 'Grab a spade and dig it up! Ready... GO!', 'JJ', 'open_palms_explain', 'joy', alt='point_side_happy',
@@ -55,26 +83,72 @@ t = talk('HOST', 'Grab a spade and dig it up! Ready... GO!', 'JJ', 'open_palms_e
 armed(S['shots'][-1]['actors'])
 cue(S['T'] - 0.8, 'note/didgeridoo', -4)
 
-# 3. JJ and the sister
-talk('JJ', "Let's dig, sis!", 'SIS', 'dig', 'joy', alt='look_down', more=[('SIS', 'Dig fast, JJ! Faster!')],
-     others={'SIS': A('SIS', 'dig', 'joy', look='JJ', act=DIG(0.1))})
-armed(S['shots'][-1]['actors'])
+# 3. (action-x.md x05 №2) at the host's megaphone down, all drive their spades into the sand at once; the sister:
+# dig fast, JJ
+ALL = ('JJ', 'SIS', 'MIK', 'V1', 'V2')
+acts3, fx3, snd3 = {}, [], []
+for k, w in enumerate(ALL):
+    a_, f_, s_ = strokes(w, 0.3 + 0.05 * k, 3.0, step=0.6)
+    acts3[w] = A(w, 'hold_item_forward', 'joy' if w in ('JJ', 'SIS', 'MIK') else 'smug', look=CHEST if w != 'MIK' else 'SIS', act=a_)
+    fx3 += f_
+    snd3 += s_[:2]
+t = beat(armed(acts3), wide('SIS', [-6.0, 7.0, -6.0], [2.0, 1.5, 10.0], 52), [('SIS', 'Dig fast, JJ! Faster!', 1.2)], gaze=False, dur=3.0,
+         props=[heap_at(w, 0.4, 2.6) for w in ALL], fx=fx3)
+sand_cues(t, sorted(snd3)[:8], -8)
+accept(f'wall heap@{len(S["shots"])}', 'кучи песка растут у копающих')
 
-# 4. from above: everyone digs, the heaps of sand growing beside each digger
-t = beat(armed({w: A(w, 'dig', 'joy' if w in ('JJ', 'SIS', 'MIK') else 'smug', look=CHEST if w != 'MIK' else (7.0, 2.0), act=DIG(0.1 * k))
-                for k, w in enumerate(('JJ', 'SIS', 'MIK', 'V1', 'V2'))}),
-         wide('MIK', [2.0, 22.0, -10.0], [2.0, 0.0, 11.0], 56),
-         [('MIK', 'Dig dig dig dig dig!', 0.2), ('JJ', 'Where is it?', 1.8)], gaze=False,
-         props=[heap_at(w, 0.2, 2.6) for w in ('JJ', 'SIS', 'MIK', 'V1', 'V2')],
-         fx=[fx('crumbs', w, 0.2 + 0.4 * k, tex='sand') for k, w in enumerate(('JJ', 'SIS', 'MIK', 'V1', 'V2'))])
-for k in range(7):
-    cue(t + 0.2 + 0.4 * k, f'block/sand/sand{1 + 3 * k}', -8)
-HEAPS = [heap_at(w) for w in ('JJ', 'SIS', 'MIK', 'V1', 'V2')]
+# 4. from above: everyone digs, stroke by stroke, the heaps of sand growing beside each digger
+acts4, fx4, snd4 = {}, [], []
+for k, w in enumerate(ALL):
+    a_, f_, s_ = strokes(w, 0.1 * k, 2.6, step=0.5 + 0.05 * k)
+    acts4[w] = A(w, 'dig', 'joy' if w in ('JJ', 'SIS', 'MIK') else 'smug', look=CHEST if w != 'MIK' else (7.0, 2.0), act=a_)
+    fx4 += f_
+    snd4 += s_
+t = beat(armed(acts4), wide('MIK', [2.0, 22.0, -10.0], [2.0, 0.0, 11.0], 56), [], gaze=False, dur=2.6,
+         props=[heap_at(w, 0.2, 2.6) for w in ALL], fx=fx4)
+sand_cues(t, sorted(snd4)[::2], -10)
+accept(f'wall heap@{len(S["shots"])}', 'кучи песка растут у копающих')
+HEAPS = [heap_at(w) for w in ALL]
+
+# 4b. (№3) close: Mikey's golden spade a blur, sand flying in a fan
+a_, f_, s_ = strokes('MIK', 0.0, 1.2, step=0.22)
+t = beat({'MIK': A('MIK', 'dig', 'joy', look=(POS['MIK'][0], POS['MIK'][1] - 3), props=[dict(GOLD)], act=a_)},
+         lens('MIK', (POS['MIK'][0], POS['MIK'][1] - 3), d=7.0, side=60, h=4.0, lh=3.0), [], gaze=False, dur=1.2,
+         props=[heap_at('MIK')], fx=f_ + [fx('sparkles', 'MIK', 0.4)])
+sand_cues(t, s_, -6)
+
+# 4c. (№4) JJ pulls a ball out of his hole, shrugs, tosses it over his shoulder
+JB = POS['JJ']
+t = beat({'JJ': A('JJ', 'dig', 'joy', look=CHEST, act=[{'t': 0.3, 'pose': 'hold_item_forward'}, {'t': 0.65, 'pose': 'shrug', 'face': 'calm'}, {'t': 0.9, 'pose': 'point_side_happy'}])},
+         lens('JJ', CHEST, d=7.6, side=55), [], gaze=False, dur=1.4, props=[heap_at('JJ'),
+         prop('ball', [JB[0] + 1.6, 0.2, JB[1] - 1.2], to=[JB[0] + 1.6, 2.2, JB[1] - 1.0], tm=0.2, dur=0.4, scale=0.3, t1=0.9),
+         prop('ball', [JB[0] + 1.6, 2.2, JB[1] - 1.0], to=[JB[0] + 7.0, 0.3, JB[1] - 3.0], tm=0.9, dur=0.5, arc=1.0, scale=0.3, t0=0.9)],
+         fx=[fx('crumbs', 'JJ', 0.2, tex='sand')])
+cue(t + 0.3, 'random/pop', -6)
+cue(t + 0.95, 'entity/player/attack/sweep1', -10)
+accept('wall ball@{}'.format(len(S['shots'])), 'JJ вынимает мяч из ямы')
+accept('wall JJ@{}'.format(len(S['shots'])), 'JJ берёт мяч в руки')
+
+# 4d. (№5) the second «villager» pulls up a bucket and holds it up, proud
+VB = POS['V2']
+t = beat({'V2': A('V2', 'dig', 'smug', look=CHEST, act=[{'t': 0.35, 'pose': 'hold_out_r', 'face': 'joy', 'lift': 0.1, 'dur': 0.3}], props=[hold('bucket', scale=0.35, t0=0.35)])},
+         lens('V2', CHEST, d=7.6, side=-55), [], gaze=False, dur=1.2, props=[heap_at('V2')], fx=[fx('crumbs', 'V2', 0.3, tex='sand'), fx('sparkles', 'V2', 0.5)])
+cue(t + 0.35, 'block/sand/sand12', -6)
 
 # 5. the «villager» boss whispers to his mate: follow the girl, she's smart
-talk('V1', 'Follow the girl. She is the smart one.', 'V2', 'arms_crossed_smug', 'smug', alt='evil_rub_hands',
+talk('V1', 'Follow the girl. She is the smart one.', 'V2', 'arms_crossed_smug', 'smug', alt='evil_rub_hands', side=-56,
      more=[('V2', 'Got it... neighbor.')], others={'V2': ('dig', 'smug')}, props=HEAPS[3:])
 armed(S['shots'][-1]['actors'])
+
+# 5a. (№6) the boss knocks the bucket out of his mate's hands and points down: dig on!
+t = beat({'V1': A('V1', 'arms_crossed_smug', 'anger', look='V2', act=[{'t': 0.3, 'pose': 'push_hands'}, {'t': 0.8, 'pose': 'point_side_happy'}]),
+          'V2': A('V2', 'hold_out_r', 'joy', look='V1', props=[hold('bucket', scale=0.35, t1=0.45)], act=[{'t': 0.45, 'pose': 'flinch', 'face': 'surprise'}, {'t': 1.0, 'pose': 'dig', 'face': 'sad'}])},
+         two('V1', 'V2', lean=0.2), [], gaze=False, dur=1.6,
+         props=HEAPS[3:] + [prop('bucket', [VB[0], 5.0, VB[1]], to=[VB[0] + 4.0, 0.3, VB[1] + 3.0], tm=0.45, dur=0.6, arc=2.0, spin=360, scale=0.35, t0=0.45)],
+         fx=[fx('crit', 'V2', 0.45)])
+cue(t + 0.45, 'random/pop', -4)
+cue(t + 1.05, 'item/bucket/empty1', -10)
+accept('wall bucket@{}'.format(len(S['shots'])), 'ведро вылетает из рук жителя')
 
 # 5b. a clunk under JJ's spade... a bucket. the sister laughs
 J0 = POS['JJ']
@@ -85,11 +159,6 @@ t = beat(armed({'JJ': A('JJ', 'dig', 'joy', look=CHEST, act=[{'t': 0.0, 'pose': 
 S['shots'][-1]['actors']['JJ']['props'] = [hold('bucket', scale=0.35, t0=1.0)]
 cue(t + 0.5, 'random/anvil_land', -16)
 cue(t + 2.3, 'note/bass', -6)
-
-talk('SIS', 'Nice treasure, JJ! Keep digging!', 'JJ', 'laugh_bend', 'laugh', alt='point_laugh',
-     others={'JJ': A('JJ', 'sad_slump', 'sad', look='SIS')}, props=HEAPS[0:2])
-armed(S['shots'][-1]['actors'])
-S['shots'][-1]['actors']['JJ']['props'] = [hold('bucket', scale=0.35)]
 
 # 5c. Mikey heaves up something big: an old barrel. it stinks
 M = POS['MIK']
@@ -106,12 +175,15 @@ accept('wall barrel@{}'.format(len(S['shots'])), 'старая бочка под
 # 5d. the fake villager creeps right up behind the sister, too close
 SIS0, V20 = POS['SIS'], POS['V2']
 POS['V2'] = (SIS0[0] + 1.3, SIS0[1] + 2.6)
-t = beat(armed({'SIS': A('SIS', 'dig', 'calm', look=CHEST, act=busy('dig', 'look_down', 0.0, 1.3, 0.45) + [{'t': 1.35, 'pose': 'stand_worried'}]),
+t = beat(armed({'SIS': A('SIS', 'look_down', 'calm', look=CHEST, act=[{'t': 0.2, 'pose': 'dig'}, {'t': 0.7, 'pose': 'reach_table'}, {'t': 1.2, 'pose': 'push_hands'},
+                                                                         {'t': 1.45, 'pose': 'head_tilt_curious', 'face': 'surprise'}]),
                 'V2': A('V2', 'sneak', 'smug', at=(V20[0], V20[1] + 1.0), look='SIS', props=[], act=[{'t': 0.0, 'walk': [list(POS['V2'])], 'dur': 1.6}, {'t': 1.7, 'pose': 'head_tilt_curious'}])}),
          wide('SIS', [SIS0[0] + 2.0, 5.4, SIS0[1] - 9.5], [SIS0[0] + 0.8, 3.2, SIS0[1] + 1.2], 46),
          [('SIS', 'Come on, treasure... where are you hiding?', 0.3)], gaze=False, props=HEAPS[1:2],
-         fx=[fx('crumbs', 'SIS', 0.4, tex='sand'), fx('crumbs', 'SIS', 1.6, tex='sand')])
-S['shots'][-1]['actors']['SIS']['props'] = []   # she digs with her hands here: the spade before her face from this lens
+         fx=[fx('crumbs', 'SIS', 0.25, tex='sand'), fx('crumbs', 'SIS', 0.75, tex='sand'), fx('crumbs', 'SIS', 1.25, tex='sand')], dur=2.2)
+S['shots'][-1]['actors']['SIS']['props'] = []   # she taps with her hand on the sand here: the spade before her face from this lens
+for k in (0.25, 0.75, 1.25):
+    cue(t + k, 'random/click', -6)
 steps(t, 1.6, gain=-16)
 accept('slide V2@{}'.format(len(S['shots'])), 'переодетый разбойник крадётся за сестрой')
 
@@ -125,24 +197,41 @@ POS['V2'] = V20
 
 # 5f. JJ and the sister as a team: she digs, he throws the sand away
 POS['JJ'] = (SIS0[0] - 3.4, SIS0[1] - 1.8)
-t = beat(armed({'JJ': A('JJ', 'dig', 'joy', look='SIS', act=busy('dig', 'throw_up_r', 0.0, 4.0, 0.4)),
-                'SIS': A('SIS', 'dig', 'joy', look=CHEST, act=busy('dig', 'look_down', 0.1, 4.0, 0.4))}),
-         two('JJ', 'SIS', lean=0.2, flip=True), [('JJ', 'Sis! You dig, I throw the sand away!', 0.2), ('SIS', 'Teamwork! Go go go!')], gaze=False,
-         props=HEAPS[0:2], fx=[fx('crumbs', 'JJ', 0.4 + 0.8 * k, tex='sand') for k in range(4)] + [fx('crumbs', 'SIS', 0.8 + 0.8 * k, tex='sand') for k in range(3)])
-for k in range(5):
-    cue(t + 0.3 + 0.7 * k, f'block/sand/sand{4 + 3 * k}', -8)
+VJ = (POS['JJ'][0] - 2.6, POS['JJ'][1] + 2.6)   # the boss in disguise, sneaking up behind JJ
+aj, fj, sj = strokes('JJ', 0.1, 3.2, step=0.7, deep='dig', up='throw_up_r')
+asi, fsi, ssi = strokes('SIS', 0.3, 3.2, step=0.6)
+t = beat(armed({'JJ': A('JJ', 'dig', 'joy', look='SIS', act=aj),
+                'SIS': A('SIS', 'dig', 'joy', look=CHEST, act=asi),
+                'V1': A('V1', 'sneak', 'smug', at=VJ, look='JJ', props=[], act=[{'t': 1.2, 'pose': 'shocked_freeze', 'face': 'surprise'}, {'t': 2.0, 'pose': 'stand_worried', 'face': 'dizzy'}])}),
+         two('JJ', 'SIS', lean=0.2, flip=True), [('SIS', 'Teamwork! Go go go!', 1.0)], gaze=False, dur=3.2,
+         props=HEAPS[0:2] + [prop('pile', [VJ[0], 4.6, VJ[1]], to=[VJ[0], 5.3, VJ[1]], tm=0.8, dur=2.0, scale=0.1, ease='out', t0=0.8)],
+         fx=fj + fsi + [fx('crumbs', 'V1', 0.9, tex='sand'), fx('crumbs', 'V1', 1.6, tex='sand'), fx('crumbs', 'V1', 2.3, tex='sand')])
+sand_cues(t, sj + ssi, -8)
+accept('wall pile@{}'.format(len(S['shots'])), 'песок от JJ падает «жителю» на голову и растёт горкой')
+accept('wall V1@{}'.format(len(S['shots'])), 'горка песка на голове жителя')
+accept('slide V1@{}'.format(len(S['shots'])), 'житель крадётся за JJ')
 POS['JJ'] = J0
 
-# 6. Mikey digs like a machine with his golden spade, sand spraying, sinking lower and lower
-t = beat({'MIK': A('MIK', 'dig', 'joy', look=(M[0], M[1] - 3), props=[dict(GOLD)],
-                   act=busy('dig', 'look_down', 0.0, 3.0, 0.2))},
-         lens('MIK', (M[0], M[1] - 3), d=7.6, side=50, h=4.2, lh=3.2),
-         [('MIK', 'Faster! FASTER! Golden spade power!', 0.2)], gaze=False, props=[heap_at('MIK', 0.0, 2.8, s=0.36)],
-         fx=[fx('crumbs', 'MIK', k * 0.4, tex='sand') for k in range(7)] + [fx('sparkles', 'MIK', 0.5)])
-for k in range(8):
-    cue(t + k * 0.35, f'block/sand/sand{2 + 2 * k}', -6)
-accept(f'ground MIK@{len(S["shots"])}', 'Майки закапывается в свою яму')
-accept(f'wall MIK@{len(S["shots"])}', 'Майки закапывается в свою яму')
+# 6. (№9) Mikey goes down into his hole in three jerks, a fountain of sand at each
+HOLE0 = (M[0] + 0.6, M[1] + 0.4)
+for k, dy in enumerate((-0.6, -1.3, -2.0)):
+    a_, f_, s_ = strokes('MIK', 0.0, 0.75, step=0.2)
+    t = beat({'MIK': A('MIK', 'dig', 'joy', at=HOLE0, look=(M[0], M[1] - 3), props=[dict(GOLD)], act=a_, dy=dy)},
+             lens('MIK', (M[0], M[1] - 3), d=7.6, side=50 - 20 * k, h=3.6, lh=2.4 + dy), [], gaze=False, dur=0.75,
+             props=[heap_at('MIK', s=0.36)], fx=f_ + [fx('dust', 'MIK', 0.1)])
+    sand_cues(t, s_, -5)
+    for g in ('ground', 'wall', 'slide', 'hand'):
+        accept(f'{g} MIK@{len(S["shots"])}', 'Майки закапывается в свою яму рывками')
+
+# 6b. (№10) from above: over the rim of the hole only the tip of the golden spade, flinging sand, round and round
+t = beat({'MIK': A('MIK', 'dig', 'joy', at=HOLE0, look=(M[0], M[1] - 3), dy=-4.6, act=[{'t': 0.05, 'turn': 300, 'dur': 1.4}])},
+         wide('MIK', [HOLE0[0] + 1.0, 9.0, HOLE0[1] - 4.0], [HOLE0[0], 0.0, HOLE0[1]], 44), [], gaze=False, dur=1.5,
+         props=[prop('spade_gold', [HOLE0[0] + 0.6, 0.6, HOLE0[1]], to=[HOLE0[0] - 0.6, 0.6, HOLE0[1]], tm=0.0, dur=1.4, spin=720, scale=0.03),
+                heap_at('MIK', s=0.36)],
+         fx=[fx('crumbs', 'MIK', k * 0.3, tex='sand') for k in range(5)])
+sand_cues(t, [0.1, 0.4, 0.7, 1.0, 1.3], -8)
+for g in ('ground', 'wall', 'sight'):
+    accept(f'{g} MIK@{len(S["shots"])}', 'Майки целиком в яме, видна только лопатка')
 
 # the rim of his hole: heaps of sand round him that hide his legs (the body down in the hole); `skip` leaves a side open
 HOLE = (M[0] + 0.6, M[1] + 0.4)
@@ -166,35 +255,35 @@ accept(f'wall MIK@{len(S["shots"])}', 'Майки застрял в яме, ви
 
 # 8. JJ runs over and pulls him out by the hands: hnnngh... POP!
 POS['JJ'] = (HOLE[0] - 3.9, HOLE[1])
-t = beat({'JJ': A('JJ', 'push_hands', 'anger', look='MIK', act=busy('push_hands', 'stand_worried', 0.0, 1.9, 0.3) + [{'t': 2.1, 'pose': 'sit_ground', 'face': 'surprise'}]),
+t = beat({'JJ': A('JJ', 'push_hands', 'anger', look='MIK', act=[{'t': 0.0, 'pose': 'push_hands'}, {'t': 0.5, 'move': [-0.3, 0.0], 'dur': 0.4}, {'t': 1.0, 'pose': 'hands_up_small'}, {'t': 1.3, 'move': [-0.3, 0.0], 'dur': 0.4}, {'t': 2.1, 'pose': 'sit_ground', 'face': 'surprise', 'move': [-0.6, 0.0], 'dur': 0.3}]),
           'MIK': A('MIK', 'hole_peek', 'worry', look='JJ', dy=-1.9, at=(M[0] + 0.6, M[1] + 0.4), act=[{'t': 2.0, 'pose': 'arms_up', 'face': 'joy', 'lift': 2.8, 'dur': 0.5}])},
-         two('JJ', 'MIK', lean=0.35, d=9.5, flip=True), [('JJ', "Hang on, Mikey! I've got you... pull!", 0.1), ('JJ', 'There you go!', 2.0)], gaze=False, dur=3.0,
-         props=rim(skip=('w',)), fx=[fx('sweat', 'JJ', 0.3), fx('poof', 'MIK', 2.05), fx('crumbs', 'MIK', 2.1, tex='sand')])
+         two('JJ', 'MIK', lean=0.35, d=9.5, flip=True), [('JJ', "Hang on, Mikey! I've got you... pull!", 0.1), ('JJ', 'There you go!', 2.0)], gaze=False, dur=4.2,
+         props=rim(skip=('w',)), fx=[fx('sweat', 'JJ', 0.3), fx('poof', 'MIK', 2.05), fx('crumbs', 'MIK', 2.1, tex='sand'),
+                                     fx('crumbs', 'MIK', 3.0, tex='sand'), fx('crumbs', 'MIK', 3.4, tex='sand'), fx('dizzy', 'MIK', 2.9)])
+S['shots'][-1]['actors']['MIK']['act'] += [{'t': 2.6, 'pose': 'sit_dizzy', 'face': 'dizzy'}, {'t': 2.9, 'turn': 25, 'dur': 0.25}, {'t': 3.15, 'turn': -50, 'dur': 0.25}, {'t': 3.4, 'turn': 25, 'dur': 0.25}]
+cue(t + 3.0, 'block/sand/sand16', -8)
+cue(t + 3.4, 'block/sand/sand17', -8)
 cue(t + 2.05, 'random/pop', -2)
 cue(t + 2.1, 'block/sand/sand18', -4)
 for w in ('wall', 'ground'):
     accept(f'{w} MIK@{len(S["shots"])}', 'JJ вытягивает Майки из ямы')
 accept(f'slide JJ@{len(S["shots"])}', 'JJ тянет Майки и падает на спину')
 
-# 9. Mikey, sitting in the sand, dizzy: thanks, it was dark down there
-POS['MIK'] = (M[0] - 0.4, M[1] + 3.2)
-talk('MIK', 'Thanks, JJ! It was dark down there!', 'JJ', 'sit_dizzy', 'dizzy', alt='sit_relaxed',
-     others={'JJ': A('JJ', 'sit_ground', 'laugh', look='MIK')}, fx_=[fx('dizzy', 'MIK', 0.2)], props=[heap_at('MIK', s=0.36)])
-S['shots'][-1]['actors']['MIK']['props'] = [dict(GOLD)]
-
 # 10. the sister's spade hits something: clunk
 POS['SIS'] = (CHEST[0], CHEST[1] + 2.6)
 t = talk('SIS', 'Wait... I hit something!', 'V2', 'dig', 'surprise', alt='look_down', side=56,
          act=[{'t': 0.0, 'pose': 'dig'}, {'t': 0.3, 'pose': 'flinch', 'face': 'surprise'}, {'t': 0.8, 'pose': 'look_down'}],
-         others={'V2': ('dig', 'surprise')}, props=HEAPS[1:2], fx_=[fx('crit', 'SIS', 0.3)])
+         others={'V2': ('dig', 'surprise')}, props=HEAPS[1:2], fx_=[fx('crit', 'SIS', 0.3), fx('spark', 'SIS', 0.35)])
 armed(S['shots'][-1]['actors'])
 cue(t + 0.3, 'random/anvil_land', -14)
+cue(t + 0.4, 'random/orb', -10)
 
 # 11. the chest comes up out of the sand
-t = beat(armed({'SIS': A('SIS', 'dig', 'joy', look=CHEST, act=[{'t': 0.0, 'pose': 'dig'}, {'t': 1.0, 'pose': 'hands_up_small', 'face': 'joy'}])}),
+t = beat({'SIS': A('SIS', 'dig', 'joy', look=CHEST, act=[{'t': 0.0, 'pose': 'dig'}, {'t': 1.0, 'pose': 'hold_up_trophy', 'face': 'joy', 'lift': 0.2, 'dur': 0.3}],
+                   props=[hold('prize', scale=0.25, t0=1.0)])},
          wide('SIS', [CHEST[0] - 4.0, 6.0, CHEST[1] - 7.5], [CHEST[0], 1.8, CHEST[1] + 1.5], 46),
          [('SIS', 'I found it! The treasure!', 1.0)], gaze=False,
-         props=[prop('prize', [CHEST[0] - 0.6, -2.4, CHEST[1]], to=[CHEST[0] - 0.6, 0, CHEST[1]], tm=0.2, dur=0.8, scale=0.4, ease='out')],
+         props=[prop('prize', [CHEST[0] - 0.6, -2.4, CHEST[1]], to=[CHEST[0] - 0.6, 0, CHEST[1]], tm=0.2, dur=0.8, scale=0.4, ease='out', t1=1.0)],
          fx=[fx('crumbs', 'SIS', 0.2, tex='sand'), fx('sparkles', 'SIS', 1.0)])
 cue(t + 0.3, 'block/sand/sand20', -4)
 cue(t + 1.0, 'block/chest/open', -4)
@@ -208,9 +297,19 @@ talk('HOST', 'The girl found the treasure! Point for her team!', 'SIS', 'point_s
      others={'SIS': ('hands_up_small', 'joy')}, props=[CH])
 cue(S['T'] - 1.6, 'mob/villager/yes2', -10)
 
-# 13. the sister, proud, to JJ: did you see that? JJ: the best digger
+# 12b. (№14) the host turns the board round: 1 : 0
+HB2 = (POS['HOST'][0] + 2.0, POS['HOST'][1] + 1.0)
+t = beat({'HOST': A('HOST', 'reach_table', 'joy', at=HB2, look=(HB2[0] + 3, HB2[1]), props=MEGA, act=[{'t': 0.4, 'pose': 'push_hands'}, {'t': 0.8, 'pose': 'point_side_happy'}])},
+         wide('HOST', [HB2[0] + 1.0, 5.0, HB2[1] - 10.0], [HB2[0] + 2.0, 3.0, HB2[1] + 1.0], 46), [], gaze=False, dur=1.5,
+         props=[prop('sign', [HB2[0] + 3.0, 0, HB2[1] + 0.5], scale=0.45, yaw=180, spin=180)])
+cue(t + 0.4, 'note/pling', -6)
+cue(t + 0.45, 'random/click', -6)
+S['captions'].append({'t0': round(t + 0.5, 2), 't1': round(t + 1.5, 2), 'text': 'KIDS 1 : 0 NEIGHBORS', 'color': '#ffd75f'})
+accept('wall HOST@{}'.format(len(S['shots'])), 'ведущий переворачивает табло')
+
+# 13. the sister, proud, shows JJ two thumbs; JJ: the best digger
 POS.update(JJ=(CHEST[0] - 3.6, CHEST[1] + 3.6))
-talk('SIS', 'Did you see that, JJ?', 'JJ', 'proud_hands_hips', 'smug', alt='hands_on_hips',
+talk('SIS', 'Did you see that, JJ?', 'JJ', 'hands_up_small', 'smug', alt='proud_hands_hips',
      more=[('JJ', "You're the best digger, sis!")], others={'JJ': ('hands_up_small', 'joy')}, props=[CH],
      fx_=[fx('sparkles', 'SIS', 0.2), fx('hearts', 'SIS', 1.6)])
 
@@ -238,10 +337,20 @@ cue(t + 0.2, 'mob/pillager/idle1', -10)
 talk('SIS', 'Since when do villagers meow?', 'V1', 'arms_crossed_annoyed', 'smug', alt='head_tilt_curious',
      others={'JJ': ('stand_smile', 'laugh')}, props=[CH],
      fx_=[fx('emote', 'SIS', 0.2, icon='question', dur=1.0)])
-for k in (5, 15, 16, 17, 20):
-    accept(f'wall heap@{k}', 'куча песка растёт из песка, пока копают')
-for k in (15, 16, 17):
-    accept(f'slide MIK@{k}', 'Майки копает и проваливается в яму')
-for k, w in ((17, 'MIK'),):
-    S['shots'][k - 1]['actors'][w].setdefault('act', []).extend(shake(0.05, S['shots'][k - 1]['dur'] - 0.1, 0.8))
+def calm_gestures():
+    """no twitching between two poses as a stand-in for doing something (the owner, 25.11: «просто дёргается, а само
+    действие никак не показано»; the engine's rule fidget): where a body of a shot only goes back and forth between
+    two poses (a talker's gesture, a listener's), it keeps its first change and the rest goes; the body lives by its
+    sway. A stroke of work (marked `work`) is left alone"""
+    for sh in S['shots']:
+        for a in sh['actors'].values():
+            acts = a.get('act', [])
+            pure = [x for x in acts if 'pose' in x and not x.get('work') and not (set(x) - {'t', 'pose', 'face'})]
+            names = {x['pose'] for x in pure} | {a.get('pose')}
+            if len(pure) >= 3 and len(names) <= 2:
+                keep = sorted(pure, key=lambda x: x.get('t', 0))[:1]
+                a['act'] = [x for x in acts if x not in pure or x in keep]
+
+
+calm_gestures()
 finish()

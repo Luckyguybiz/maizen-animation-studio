@@ -111,10 +111,15 @@ t = beat({'HOST': A('HOST', 'point_right', 'joy', look=(75.0, 55.0), dy=SY, act=
          fx=[fx('sparkles', 'HOST', 0.4), fx('sparkles', 'HOST', 1.6)])
 cue(t + 0.4, 'random/levelup', -14)
 
-# 4. JJ, all fired up
-talk('JJ', 'Beach games? YES! Let\'s go, sis!', 'SIS', 'hands_up_small', 'joy', alt='proud_hands_hips',
-     others={'SIS': ('arms_crossed', 'calm'), 'MIK': A('MIK', 'stand_smile', 'joy', look='JJ', props=GOLD)},
-     fx_=[fx('sparkles', 'JJ', 0.3)])
+# 4. (its line is cut: action-x.md x04 №1) JJ jumps with both fists up and grabs his sister's hand; she pulls it free
+# and crosses her arms
+t = beat({'JJ': A('JJ', 'hands_up_small', 'joy', look='SIS', act=[{'t': 0.1, 'pose': 'jump_joy', 'lift': 0.7, 'dur': 0.45}, {'t': 0.6, 'pose': 'hold_out_r'}]),
+          'SIS': A('SIS', 'stand_smile', 'calm', look='JJ', act=[{'t': 0.75, 'pose': 'pull_back', 'face': 'anger'}, {'t': 1.05, 'pose': 'arms_crossed'}]),
+          'MIK': A('MIK', 'stand_smile', 'joy', look='JJ', props=GOLD)},
+         two('JJ', 'SIS', lean=0.15), [], gaze=False, dur=1.6, fx=[fx('sparkles', 'JJ', 0.2)])
+cue(t + 0.1, 'entity/player/attack/sweep1', -10)
+cue(t + 0.75, 'step/cloth3', -8)
+here('ground JJ', 'slide SIS', why='JJ подпрыгивает от радости, сестра выдёргивает руку')
 
 # 5. the sister: this time *I* win something
 talk('SIS', 'This time I win something. Everybody only cheers for YOU, JJ.', 'JJ', 'arms_crossed_annoyed', 'sad', alt='hands_on_hips',
@@ -140,7 +145,7 @@ here('hand MIK', why='Майки крутит пальцем у виска')
 quiet()
 
 # B3. shadow boxing: two quick punches, a jump with a full turn
-t = beat({'SIS': A('SIS', 'punch_r', 'anger', at=SW, look='JJ', act=[{'t': 0.2, 'pose': 'angry_fists'}, {'t': 0.4, 'pose': 'punch_r'}, {'t': 0.7, 'pose': 'angry_fists'}, {'t': 0.9, 'pose': 'punch_r'},
+t = beat({'SIS': A('SIS', 'punch_r', 'anger', at=SW, look='JJ', act=[{'t': 0.2, 'pose': 'wind_up_r'}, {'t': 0.4, 'pose': 'punch_r', 'move': [0.0, -0.4], 'dur': 0.2}, {'t': 0.7, 'pose': 'kick_front'}, {'t': 0.95, 'pose': 'push_hands', 'move': [0.0, -0.4], 'dur': 0.2},
                                                                    {'t': 1.3, 'pose': 'jump_joy', 'lift': 1.0, 'dur': 0.6}, {'t': 1.3, 'turn': 360, 'dur': 0.6}, {'t': 2.0, 'pose': 'proud_hands_hips'}])},
          lens('SIS', 'JJ', d=9.0, side=55, at=SW), dur=2.5, gaze=False, fx=[fx('crit', 'SIS', 0.45), fx('crit', 'SIS', 0.95), fx('land', 'SIS', 1.9)])
 cue(t + 0.4, 'entity/player/attack/sweep3', -8)
@@ -171,7 +176,7 @@ t = beat({'JJ': A('JJ', 'laugh_bend', 'laugh', look='MIK', act=[{'t': 1.4, 'pose
 cue(t + 0.6, 'random/anvil_land', -18)
 cue(t + 1.45, 'random/pop', -4)
 cue(t + 1.65, 'damage/fallsmall', -6)
-here('wall ball', 'ground JJ', 'wall JJ', why='мяч отскакивает от арки сцены и падает JJ на лоб')
+here('wall ball', 'ground JJ', 'wall JJ', 'slide JJ', why='мяч отскакивает от арки сцены и падает JJ на лоб, JJ садится')
 quiet()
 
 # B6. Mikey taps his temple no more: he hides his golden spade behind his back and takes a step back
@@ -248,11 +253,28 @@ POS['BOSS'] = (HUT[0] - 1.8, HUT[1])          # (he gets up and comes back betwe
 t = beat({'BOSS': A('BOSS', 'power_spread', 'smug', look='P1', act=[{'t': 0.1, 'turn': 340, 'dur': 0.7}, {'t': 0.9, 'pose': 'hands_up_small'}]),
           'P1': A('P1', 'power_spread', 'surprise', look='BOSS', act=[{'t': 0.15, 'turn': 20, 'dur': 0.7}, {'t': 0.9, 'pose': 'hands_up_small'}])},
          wide('BOSS', [HUT[0], 5.6, HUT[1] - 10.5], [HUT[0], 3.2, HUT[1]], 48),
-         [('BOSS', 'Disguise... ON!', 0.1)], gaze=False, dur=1.6,
-         fx=[fx('poof', 'BOSS', 0.85), fx('poof', 'P1', 0.9), fx('sparkles', 'BOSS', 0.9), fx('sparkles', 'P1', 1.0)])
-cue(t + 0.85, 'random/fizz', -4)
+         [('BOSS', 'Disguise... ON!', 0.1)], gaze=False, dur=2.4,
+         # (the owner, #163: a richer change: the cloud builds in puffs, a flash, sparks, bits of the old clothes fly off)
+         fx=[fx('poof', 'BOSS', 0.6), fx('poof', 'P1', 0.7), fx('poof', 'BOSS', 0.9), fx('poof', 'P1', 1.0), fx('flash', 'BOSS', 1.05),
+             fx('crit', 'BOSS', 1.1), fx('crit', 'P1', 1.15), fx('runes', 'BOSS', 0.8, dur=1.2, color=[90, 90, 110]), fx('runes', 'P1', 0.85, dur=1.2, color=[90, 90, 110]),
+             fx('sparkles', 'BOSS', 1.3), fx('sparkles', 'P1', 1.4), fx('poof', 'BOSS', 1.6), fx('poof', 'P1', 1.7)],
+         props=[prop('pile', [HUT[0] - 2.4, 5.5, HUT[1] - 1.5], to=[HUT[0] - 5.0, 0.2, HUT[1] - 4.0], tm=1.1, dur=0.9, arc=2.5, spin=400, scale=0.12, t0=1.1),
+                prop('pile', [HUT[0] + 2.4, 5.5, HUT[1] - 1.5], to=[HUT[0] + 5.5, 0.2, HUT[1] - 3.0], tm=1.15, dur=0.9, arc=2.5, spin=-400, scale=0.12, t0=1.15)])
+cue(t + 0.6, 'random/fizz', -6)
 cue(t + 0.9, 'entity/player/attack/sweep3', -8)
+cue(t + 1.05, 'random/pop', -4)
+cue(t + 1.3, 'random/levelup', -16)
 here('slide BOSS', why='главарь крутится на месте')
+here('wall pile', why='клочья старой одежды разлетаются в облаке')
+
+# 12b. a pause in the thinning cloud: two villagers blink at each other, then a slow, shared grin
+POS.update(V1=POS['BOSS'], V2=POS['P1'])
+t = beat({'V1': A('V1', 'shocked_freeze', 'surprise', look='V2', act=[{'t': 0.5, 'face': 'closed'}, {'t': 0.65, 'face': 'surprise'}, {'t': 1.2, 'pose': 'evil_rub_hands', 'face': 'smug'}]),
+          'V2': A('V2', 'shocked_freeze', 'surprise', look='V1', act=[{'t': 0.55, 'face': 'closed'}, {'t': 0.7, 'face': 'surprise'}, {'t': 1.3, 'pose': 'evil_rub_hands', 'face': 'smug'}])},
+         two('V1', 'V2', d=8.0, lean=0.0), [], gaze=False, dur=2.0,
+         fx=[fx('poof', 'V1', 0.0), fx('poof', 'V2', 0.1), fx('sparkles', 'V1', 1.2)])
+cue(t + 0.5, 'random/click', -10)
+cue(t + 1.2, 'mob/villager/haggle2', -10)
 
 # C4. the smoke clears: two villagers. They look themselves over, feel their noses
 POS.update(V1=POS['BOSS'], V2=POS['P1'])
@@ -336,4 +358,20 @@ for k, why in SILENT:
 accept('silence', 'вставки действия без слов по сценарию x02-x04-action.md: тишину называет сценарий, под ней музыка и звуки игры')
 accept('speech', 'вставки действия без слов по сценарию x02-x04-action.md (заказ координатора 25.11: добрать длину действием)')
 accept('wpm', 'вставки действия без слов по сценарию x02-x04-action.md')
+def calm_gestures():
+    """no twitching between two poses as a stand-in for doing something (the owner, 25.11: «просто дёргается, а само
+    действие никак не показано»; the engine's rule fidget): where a body of a shot only goes back and forth between
+    two poses (a talker's gesture, a listener's), it keeps its first change and the rest goes; the body lives by its
+    sway. A stroke of work (marked `work`) is left alone"""
+    for sh in S['shots']:
+        for a in sh['actors'].values():
+            acts = a.get('act', [])
+            pure = [x for x in acts if 'pose' in x and not x.get('work') and not (set(x) - {'t', 'pose', 'face'})]
+            names = {x['pose'] for x in pure} | {a.get('pose')}
+            if len(pure) >= 3 and len(names) <= 2:
+                keep = sorted(pure, key=lambda x: x.get('t', 0))[:1]
+                a['act'] = [x for x in acts if x not in pure or x in keep]
+
+
+calm_gestures()
 finish()
