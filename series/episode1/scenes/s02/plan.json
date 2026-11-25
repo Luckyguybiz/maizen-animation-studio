@@ -499,7 +499,7 @@
    }
   },
   {
-   "dur": 2.066666666666667,
+   "dur": 2.3333333333333335,
    "at": [
     0,
     0,
@@ -538,31 +538,31 @@
        "pose": "hold_item_forward"
       },
       {
-       "t": 0.31,
+       "t": 0.38,
        "lift": 0.16,
        "dur": 0.25,
        "ease": "linear"
       },
       {
-       "t": 0.74,
+       "t": 0.85,
        "lift": 0.16,
        "dur": 0.25,
        "ease": "linear"
       },
       {
-       "t": 1.1,
+       "t": 1.2,
        "lift": 0.16,
        "dur": 0.25,
        "ease": "linear"
       },
       {
-       "t": 1.23,
+       "t": 1.41,
        "lift": 0.16,
        "dur": 0.25,
        "ease": "linear"
       },
       {
-       "t": 1.76,
+       "t": 2.02,
        "lift": 0.16,
        "dur": 0.33,
        "ease": "linear"
@@ -575,7 +575,7 @@
     "rig": "face",
     "auto": false,
     "az": -14,
-    "dist": 0.98,
+    "dist": 1.3,
     "aim": -0.45,
     "push": 0.12,
     "orbit": -6,
@@ -717,7 +717,7 @@
    "light": "blocky-plain"
   },
   {
-   "dur": 2.566666666666667,
+   "dur": 1.3,
    "at": [
     0,
     0,
@@ -752,25 +752,25 @@
        "face": "joy"
       },
       {
-       "t": 0.52,
+       "t": 0.47,
        "lift": 0.6,
        "dur": 0.3,
        "ease": "linear"
       },
       {
-       "t": 1.04,
+       "t": 0.87,
        "lift": 0.16,
        "dur": 0.25,
        "ease": "linear"
       },
       {
-       "t": 1.4,
+       "t": 1.34,
        "lift": 0.16,
        "dur": 0.25,
        "ease": "linear"
       },
       {
-       "t": 2.25,
+       "t": 2.33,
        "lift": 0.16,
        "dur": 0.33,
        "ease": "linear"
@@ -800,7 +800,7 @@
     {
      "type": "land",
      "on": "JJ",
-     "t": 0.82,
+     "t": 0.77,
      "power": 0.5,
      "tex": "dirt",
      "key": "land",
@@ -813,6 +813,127 @@
     "on": "JJ",
     "who": []
    },
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ],
+     "yaw": 96
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ],
+     "yaw": -96
+    }
+   ]
+  },
+  {
+   "dur": 1.3333333333333333,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      -46.5,
+      -31,
+      120
+     ],
+     "pose": "hold_item_forward",
+     "face": "surprise",
+     "props": [
+      {
+       "kind": "letter",
+       "hand": "Right",
+       "scale": 0.34
+      }
+     ],
+     "act": [
+      {
+       "t": -1.12,
+       "lift": 0.16,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": -1.1,
+       "face": "joy"
+      },
+      {
+       "t": -0.83,
+       "lift": 0.6,
+       "dur": 0.3,
+       "ease": "linear"
+      },
+      {
+       "t": -0.43,
+       "lift": 0.16,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 0.04,
+       "lift": 0.16,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 1.03,
+       "lift": 0.16,
+       "dur": 0.33,
+       "ease": "linear"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "rig": "face",
+    "auto": false,
+    "az": 14,
+    "dist": 1.3,
+    "aim": -0.45,
+    "push": 0.12,
+    "orbit": 6,
+    "ease": "smooth"
+   },
+   "light": "blocky-plain",
+   "gaze": {
+    "on": "JJ",
+    "who": []
+   },
+   "continued": true,
+   "fx": [
+    {
+     "type": "sparkles",
+     "on": "JJ",
+     "t": -1.1,
+     "count": 4,
+     "key": "face joy",
+     "auto": true,
+     "seed": 1048
+    },
+    {
+     "type": "land",
+     "on": "JJ",
+     "t": -0.53,
+     "power": 0.5,
+     "tex": "dirt",
+     "key": "land",
+     "auto": true,
+     "seed": 1049
+    }
+   ],
    "props": [
     {
      "kind": "jj_door_w",
@@ -900,11 +1021,11 @@
     "on": "JJ",
     "rig": "face",
     "auto": false,
-    "az": 14,
-    "dist": 0.98,
+    "az": -14,
+    "dist": 1.3,
     "aim": -0.45,
     "push": 0.12,
-    "orbit": 6,
+    "orbit": -6,
     "ease": "smooth"
    },
    "fx": [
@@ -912,7 +1033,7 @@
      "type": "sweat",
      "on": "JJ",
      "t": 0.6,
-     "seed": 1179
+     "seed": 1310
     }
    ],
    "light": "blocky-plain",
@@ -942,7 +1063,7 @@
    ]
   },
   {
-   "dur": 2.1,
+   "dur": 2.1333333333333333,
    "at": [
     0,
     0,
@@ -968,7 +1089,7 @@
      "act": [
       {
        "t": 0.18,
-       "lift": 0.1,
+       "lift": 0.16,
        "dur": 0.25,
        "ease": "linear"
       },
@@ -977,20 +1098,20 @@
        "face": "fear"
       },
       {
-       "t": 0.63,
-       "lift": 0.1,
+       "t": 0.64,
+       "lift": 0.16,
        "dur": 0.25,
        "ease": "linear"
       },
       {
-       "t": 1.09,
-       "lift": 0.1,
+       "t": 1.04,
+       "lift": 0.16,
        "dur": 0.25,
        "ease": "linear"
       },
       {
-       "t": 1.79,
-       "lift": 0.1,
+       "t": 1.83,
+       "lift": 0.16,
        "dur": 0.33,
        "ease": "linear"
       }
@@ -999,14 +1120,12 @@
    },
    "cam": {
     "on": "JJ",
-    "rig": "face",
+    "rig": "close",
     "auto": false,
-    "az": -8,
-    "dist": 0.74,
-    "aim": -0.45,
-    "push": 0.08,
-    "orbit": -6,
-    "ease": "smooth",
+    "az": 20,
+    "dist": 0.9,
+    "orbit": 16,
+    "push": 0.05,
     "punch": 0.25,
     "punch_t": 0.6
    },
@@ -1017,7 +1136,7 @@
      "t": 0.6,
      "icon": "exclaim",
      "dur": 1.2,
-     "seed": 1310
+     "seed": 1441
     },
     {
      "type": "sweat",
@@ -1025,7 +1144,7 @@
      "t": 0.5,
      "key": "face fear",
      "auto": true,
-     "seed": 1311
+     "seed": 1442
     }
    ],
    "light": "blocky-plain",
@@ -1118,7 +1237,7 @@
     "auto": false,
     "az": 0,
     "dist": 0.9,
-    "orbit": 16,
+    "orbit": -16,
     "push": 0.05,
     "shake": 0.6,
     "shake_t": 0.2
@@ -1129,7 +1248,7 @@
      "on": "JJ",
      "t": 0.2,
      "dur": 2.2,
-     "seed": 1441
+     "seed": 1572
     },
     {
      "type": "tears",
@@ -1138,7 +1257,7 @@
      "dur": 0.9,
      "key": "face cry",
      "auto": true,
-     "seed": 1442
+     "seed": 1573
     },
     {
      "type": "land",
@@ -1148,7 +1267,7 @@
      "tex": "dirt",
      "key": "land",
      "auto": true,
-     "seed": 1443
+     "seed": 1574
     },
     {
      "type": "land",
@@ -1158,7 +1277,7 @@
      "tex": "dirt",
      "key": "land",
      "auto": true,
-     "seed": 1444
+     "seed": 1575
     }
    ],
    "light": "blocky-plain",
@@ -1232,28 +1351,28 @@
    "sub": false
   },
   {
-   "t": 15.28,
+   "t": 15.547,
    "who": "JJ",
    "text": "\"Dear JJ... You are invited...\"",
    "voice": "E:/ai-voice/work/ep1/takes/ee6be8dcf050c624fbe5.wav",
    "sub": false
   },
   {
-   "t": 17.847,
+   "t": 18.18,
    "who": "JJ",
    "text": "\"...to OUR wedding! Tomorrow!\"",
    "voice": "E:/ai-voice/work/ep1/takes/135c3d9a077460bf8faf.wav",
    "sub": false
   },
   {
-   "t": 20.047,
+   "t": 20.38,
    "who": "JJ",
    "text": "\"Love, your Dark Sister.\"",
    "voice": "E:/ai-voice/work/ep1/takes/1d4118a3048dee263bc1.wav",
    "sub": false
   },
   {
-   "t": 22.147,
+   "t": 22.513,
    "who": "JJ",
    "text": "WHAAAAT?! NOOOO!",
    "voice": "E:/ai-voice/work/ep1/takes/96adbd7198902cc71d69.wav",
@@ -1288,17 +1407,17 @@
     "gain": -6
    },
    {
-    "t": 13.6,
+    "t": 13.867,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/mob/bat/takeoff.ogg",
     "gain": -8
    },
    {
-    "t": 20.467,
+    "t": 20.8,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/bass.ogg",
     "gain": -3
    },
    {
-    "t": 22.067,
+    "t": 22.433,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/bassattack.ogg",
     "gain": -3
    }
@@ -1325,7 +1444,9 @@
   }
  ],
  "_notes": [
-  "план 11: объектив close заменён на medium: лиц уже 3 из 10, больше доли стандарта"
+  "план 8: длинный план с репликой разрезан на 1.30 с вторым ракурсом close",
+  "план 11: объектив face заменён на medium: лиц уже 3 из 10, больше доли стандарта",
+  "план 12: объектив close заменён на medium: лиц уже 3 из 11, больше доли стандарта"
  ],
  "_beatOf": [
   0,
@@ -1335,6 +1456,7 @@
   4,
   5,
   6,
+  7,
   7,
   8,
   9,

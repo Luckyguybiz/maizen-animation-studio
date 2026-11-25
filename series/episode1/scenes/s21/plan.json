@@ -46,7 +46,7 @@
      "place": [
       58,
       -36.5,
-      90
+      149.349
      ],
      "pose": "hide_peek",
      "face": "fear",
@@ -149,6 +149,12 @@
     "push": 0.05
    },
    "light": "blocky-pink",
+   "gaze": {
+    "on": "SIS",
+    "who": [
+     "JJ"
+    ]
+   },
    "props": [
     {
      "kind": "jj_door_w",
@@ -181,7 +187,7 @@
      "place": [
       58,
       -36.5,
-      90
+      149.349
      ],
      "pose": "hide_peek",
      "face": "fear",
@@ -330,7 +336,7 @@
     "rig": "face",
     "auto": false,
     "az": -14,
-    "dist": 0.98,
+    "dist": 1.3,
     "aim": -0.45,
     "push": 0.12,
     "orbit": -6,
@@ -384,7 +390,7 @@
      "place": [
       58,
       -36.5,
-      90
+      149.349
      ],
      "pose": "hide_peek",
      "face": "fear",
@@ -904,7 +910,7 @@
     "rig": "face",
     "auto": false,
     "az": 60,
-    "dist": 0.98,
+    "dist": 1.3,
     "aim": -0.45,
     "push": 0.12,
     "orbit": 6,
@@ -1058,7 +1064,7 @@
     "rig": "face",
     "auto": false,
     "az": -8,
-    "dist": 0.74,
+    "dist": 1.2,
     "aim": -0.45,
     "push": 0.08,
     "orbit": -6,
@@ -1592,7 +1598,7 @@
      "place": [
       58,
       -36.5,
-      148.392
+      136.736
      ],
      "pose": "hide_peek",
      "face": "fear",
@@ -1690,7 +1696,7 @@
      "place": [
       54,
       -30,
-      -31.608
+      116.565
      ],
      "pose": "point_forward",
      "face": "surprise",
@@ -1744,6 +1750,13 @@
     "push": 0.05
    },
    "light": "blocky-pink",
+   "gaze": {
+    "on": "SIS",
+    "who": [
+     "JJ",
+     "MIKC"
+    ]
+   },
    "props": [
     {
      "kind": "jj_door_w",
@@ -1776,7 +1789,7 @@
      "place": [
       58,
       -36.5,
-      148.392
+      136.736
      ],
      "pose": "hide_peek",
      "face": "fear",
@@ -1819,7 +1832,7 @@
      "place": [
       54,
       -33,
-      -38.66
+      -48.814
      ],
      "pose": "vamp_creep",
      "face": "smug",
@@ -1937,6 +1950,13 @@
     }
    ],
    "light": "blocky-pink",
+   "gaze": {
+    "on": "JJ",
+    "who": [
+     "SIS",
+     "MIKC"
+    ]
+   },
    "props": [
     {
      "kind": "jj_door_w",
@@ -1969,7 +1989,7 @@
      "place": [
       50,
       -23.5,
-      131.987
+      -22.834
      ],
      "pose": "hide_peek",
      "face": "fear",
@@ -2011,7 +2031,7 @@
      "place": [
       54,
       -33,
-      -38.66
+      -48.814
      ],
      "pose": "vamp_creep",
      "face": "smug",
@@ -2039,7 +2059,7 @@
      "place": [
       54,
       -30,
-      -31.608
+      0
      ],
      "pose": "point_forward",
      "face": "surprise",
@@ -2081,7 +2101,7 @@
     "on": "SIS",
     "rig": "medium",
     "auto": false,
-    "az": -60,
+    "az": -90,
     "dist": 1,
     "push": 0.16,
     "orbit": 6,
@@ -2096,6 +2116,13 @@
     }
    ],
    "light": "blocky-pink",
+   "gaze": {
+    "on": "SIS",
+    "who": [
+     "JJ",
+     "MIKC"
+    ]
+   },
    "props": [
     {
      "kind": "jj_door_w",
@@ -2167,7 +2194,7 @@
      "place": [
       52,
       -25,
-      165.964
+      169.695
      ],
      "pose": "jolt_startle",
      "face": "surprise",
@@ -2196,7 +2223,7 @@
      "place": [
       54,
       -30,
-      -31.608
+      165.964
      ],
      "pose": "point_forward",
      "face": "surprise",
@@ -2268,6 +2295,13 @@
     }
    ],
    "light": "blocky-plain",
+   "gaze": {
+    "on": "JJ",
+    "who": [
+     "SIS",
+     "MIKC"
+    ]
+   },
    "props": [
     {
      "kind": "jj_door_w",
@@ -2368,7 +2402,24 @@
   },
   "cues": []
  },
- "accept": [],
+ "accept": [
+  {
+   "gap": "gaze MIKC@9",
+   "why": "сестра уходит вглубь комнаты, говоря: Майки провожает её взглядом до предела поворота шеи"
+  },
+  {
+   "gap": "gaze SIS@10",
+   "why": "JJ убегает с криком: сестра и Майки смотрят ему вслед до предела поворота шеи"
+  },
+  {
+   "gap": "gaze MIKC@10",
+   "why": "JJ убегает с криком: Майки смотрит ему вслед до предела поворота шеи"
+  },
+  {
+   "gap": "gaze MIKC@11",
+   "why": "сестра бросается за книгой мимо Майки: он оборачивается ей вслед"
+  }
+ ],
  "_steps": [
   {
    "id": "1",

@@ -249,6 +249,14 @@ export function buildScene(sc, takes) {
     // who listens looks at who speaks (the standard's rule gaze), unless the beat walks or names its own look
     const walks = Object.values(beat.acts ?? {}).some((xs) => xs.some((x) => x.walk || x.move));
     if (beat.say && !beat.gaze && !walks && !beat.touch) beat.gaze = { on: beat.say.who };
+    // (a beat that walks: who stands still turns to the speaker all the same, who walks goes on its way; the owner of
+    // 25.11.2026: «персонажи всё время смотрят не в ту сторону»)
+    else if (beat.say && !beat.gaze && !beat.touch) {
+      const goers = new Set(Object.entries(beat.acts ?? {}).filter(([, xs]) => xs.some((x) => x.walk || x.move)).map(([k]) => k));
+      const names = beat.cast ? [beat.on, ...beat.cast] : [...st.actors.keys()];
+      const who = names.filter((x) => x !== beat.say.who && !goers.has(x) && !(beat.set && beat.set[x] === null));
+      if (who.length && st.actors.has(beat.say.who)) beat.gaze = { on: beat.say.who, who };
+    }
     const before = st.shots.length;
     try { st.beat(beat); } catch (e) { throw new Error(`${where}: ${e.message}`); }
     for (let k = before; k < st.shots.length; k++) { beatOf[k] = i; doorsOf[k] = doorState; }

@@ -819,7 +819,7 @@
     "rig": "face",
     "auto": false,
     "az": -14,
-    "dist": 0.98,
+    "dist": 1.3,
     "aim": -0.45,
     "push": 0.12,
     "orbit": -6,
@@ -1268,6 +1268,12 @@
     }
    ],
    "light": "blocky-plain",
+   "gaze": {
+    "on": "JJ",
+    "who": [
+     "SIS"
+    ]
+   },
    "props": [
     {
      "kind": "jj_door_w",
@@ -1698,7 +1704,7 @@
     "rig": "face",
     "auto": false,
     "az": -14,
-    "dist": 0.98,
+    "dist": 1.3,
     "aim": -0.45,
     "push": 0.12,
     "orbit": -6,
@@ -1733,7 +1739,7 @@
    ]
   },
   {
-   "dur": 2.6,
+   "dur": 2.4,
    "at": [
     0,
     0,
@@ -1772,31 +1778,25 @@
        "ease": "linear"
       },
       {
-       "t": 0.58,
+       "t": 0.69,
        "lift": 0.16,
        "dur": 0.25,
        "ease": "linear"
       },
       {
-       "t": 0.98,
+       "t": 1.2,
        "lift": 0.16,
        "dur": 0.25,
        "ease": "linear"
       },
       {
-       "t": 1.48,
+       "t": 1.53,
        "lift": 0.16,
        "dur": 0.25,
        "ease": "linear"
       },
       {
-       "t": 1.79,
-       "lift": 0.16,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": 2.29,
+       "t": 2.08,
        "lift": 0.16,
        "dur": 0.33,
        "ease": "linear"
@@ -1831,13 +1831,7 @@
        "ease": "smooth"
       },
       {
-       "t": 2.18,
-       "pose": "angry_shout_point",
-       "dur": 0.39,
-       "ease": "smooth"
-      },
-      {
-       "t": 2.22,
+       "t": 2.01,
        "lift": 0.27999999999999997,
        "dur": 0.28,
        "ease": "linear"
@@ -1872,16 +1866,16 @@
        "ease": "smooth"
       },
       {
+       "t": 2.01,
+       "lift": 0.196,
+       "dur": 0.28,
+       "ease": "linear"
+      },
+      {
        "t": 2.13,
        "pose": "stand_neutral",
        "dur": 0.39,
        "ease": "smooth"
-      },
-      {
-       "t": 2.22,
-       "lift": 0.196,
-       "dur": 0.28,
-       "ease": "linear"
       }
      ]
     }
@@ -2206,7 +2200,7 @@
      "place": [
       78,
       -12,
-      88.977
+      110.556
      ],
      "pose": "hide_peek",
      "face": "fear",
@@ -2280,7 +2274,7 @@
      "place": [
       50,
       -12.5,
-      -91.023
+      -99.926
      ],
      "pose": "angry_shout_point",
      "face": "anger",
@@ -2364,6 +2358,13 @@
     }
    ],
    "light": "blocky-plain",
+   "gaze": {
+    "on": "MIKC",
+    "who": [
+     "JJ",
+     "SIS"
+    ]
+   },
    "props": [
     {
      "kind": "jj_door_w",
@@ -2396,7 +2397,7 @@
      "place": [
       78,
       -12,
-      88.977
+      110.556
      ],
      "pose": "hide_peek",
      "face": "fear",
@@ -2572,7 +2573,7 @@
     "rig": "face",
     "auto": false,
     "az": -14,
-    "dist": 0.98,
+    "dist": 1.3,
     "aim": -0.45,
     "push": 0.12,
     "orbit": -6,
@@ -2629,7 +2630,7 @@
      "place": [
       78,
       -12,
-      88.977
+      110.556
      ],
      "pose": "hide_peek",
      "face": "fear",
@@ -2886,21 +2887,21 @@
    "sub": false
   },
   {
-   "t": 15.58,
+   "t": 15.38,
    "who": "SIS",
    "text": "MIKEY! Stop playing! I need you for the wedding cake!",
    "voice": "E:/ai-voice/work/ep1/takes/a61a1e5fca6fdf65ef69.wav",
    "sub": false
   },
   {
-   "t": 19.78,
+   "t": 19.58,
    "who": "MIKC",
    "text": "Coming, my queen!",
    "voice": "E:/ai-voice/work/ep1/takes/12fe021c715f0e253385.wav",
    "sub": false
   },
   {
-   "t": 21.68,
+   "t": 21.48,
    "who": "JJ",
    "text": "Phew... saved by the cake. Now, the ingredients!",
    "voice": "E:/ai-voice/work/ep1/takes/44fa459c1e9d7fc822f1.wav",
@@ -2931,6 +2932,10 @@
   {
    "gap": "slide JJ@5",
    "why": "резкая смена позы (испуг, прыжок, рывок): ступни сдвигаются на долю шага"
+  },
+  {
+   "gap": "lens в блоке@6",
+   "why": "один кадр (0,03 с) быстрого облёта бегущего JJ: объектив задевает край блока; другие ракурсы бита дают дольше и хуже"
   }
  ],
  "_steps": [
