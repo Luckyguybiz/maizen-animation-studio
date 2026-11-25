@@ -260,8 +260,9 @@ S['shots'][-1]['actors']['HOST']['props'] = [MEGA]
 
 # 17. the boss: RUN! the two leap off the back of the hill and run for the beach, the spade with them
 RUNTO = (H[0] - 2.0, H[1] - 24.0)
-t = beat({'BOSS': top('BOSS', 'run_scared', 'fear', RUNTO, act=[{'t': 0.5, 'move': [-1.0, -6.0], 'dur': 0.6, 'lift': 1.2}, {'t': 1.2, 'move': [-1.0, -14.0], 'dur': 1.2}]),
-          'P1': top('P1', 'run_scared', 'fear', RUNTO, props=[hold(side='Left', **SPADE)], act=[{'t': 0.7, 'move': [0.0, -6.0], 'dur': 0.6, 'lift': 1.2}, {'t': 1.4, 'move': [0.0, -14.0], 'dur': 1.2}])},
+# (the manager #230: they ran on air off the top: the engine does not take a body down a slope; they run off the hill's foot)
+t = beat({'BOSS': A('BOSS', 'run_scared', 'fear', at=(H[0] - 1.5, H[1] - 8.0), look=RUNTO, act=[{'t': 0.3, 'walk': [[RUNTO[0] - 1.0, RUNTO[1]]], 'dur': 2.0, 'run': True}]),
+          'P1': A('P1', 'run_scared', 'fear', at=(H[0] + 1.5, H[1] - 7.0), look=RUNTO, props=[hold(side='Left', **SPADE)], act=[{'t': 0.45, 'walk': [[RUNTO[0] + 1.0, RUNTO[1]]], 'dur': 2.0, 'run': True}])},
          wide('P1', [H[0] + 17, 9.5, H[1] - 4], [H[0] - 1, 5.0, H[1] - 8], 54), [('BOSS', 'RUN!', 0.15), ('BOSS', 'Run, run, RUN!', 0.9)], gaze=False,
          props=[HILL], fx=[fx('dust', 'BOSS', 1.1), fx('dust', 'P1', 1.3)])
 steps(t + 1.2, 1.4, gain=-8)

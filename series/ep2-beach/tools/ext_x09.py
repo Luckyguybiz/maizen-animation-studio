@@ -89,7 +89,7 @@ for w in ('BOSS', 'P1'):
 # 4. JJ takes the short way: over a sun lounger in one leap
 LX, LZ = -53.75, 8.75                        # the lounger west of the light blue umbrella (blocks x -22, z 2..4)
 t = beat({'JJ': A('JJ', 'run_happy', 'anger', at=(LX + 6.0, LZ), look=(LX - 12.0, LZ),
-                  act=[{'t': 0.0, 'walk': [[LX - 6.0, LZ]], 'dur': 1.6, 'run': True}, {'t': 0.45, 'lift': 2.4, 'dur': 0.6}]),
+                  act=[{'t': 0.0, 'walk': [[LX - 6.0, LZ]], 'dur': 1.6, 'run': True}, {'t': 0.4, 'lift': 3.6, 'dur': 0.7}]),   # (#231: over the lounger, not through it)
           'SIS': A('SIS', 'run_happy', 'anger', at=(LX + 6.0, LZ + 5.5), look=(LX - 12.0, LZ + 5.5),
                    act=[{'t': 0.1, 'walk': [[LX + 1.0, LZ + 6.5], [LX - 3.0, LZ + 6.0], [LX - 6.5, LZ + 2.0]], 'dur': 1.7, 'run': True}])},
          wide('JJ', [LX - 2.0, 4.5, LZ - 11.0], [LX, 3.0, LZ], 50),
@@ -115,8 +115,9 @@ accept('slide MIK@5', 'Майки бежит и спотыкается о куч
 accept('wall MIK@5', 'Майки спотыкается о кучку песка')
 
 # 6. ...and lands on his shell's belly and slides down the sand like a sled, faster than anyone
-t = beat({'MIK': A('MIK', 'lying_face_down', 'joy', at=(PILE[0] - 2.0, PILE[1]), look=(PILE[0] - 30.0, PILE[1]),
-                   act=[{'t': 0.0, 'move': [-24.0, 0.0], 'dur': 2.2}]),
+# (the manager #232: a slide on the belly moved oddly: he sprints instead, a green streak)
+t = beat({'MIK': A('MIK', 'run_happy', 'joy', at=(PILE[0] - 2.0, PILE[1]), look=(PILE[0] - 30.0, PILE[1]),
+                   act=[{'t': 0.0, 'walk': [[PILE[0] - 26.0, PILE[1]]], 'dur': 2.0, 'run': True}]),
           'JJ': A('JJ', 'run_happy', 'anger', at=(PILE[0] - 13.0, PILE[1] + 2.2), look=(PILE[0] - 30.0, PILE[1]),
                   act=[{'t': 0.9, 'pose': 'jolt_startle', 'face': 'surprise', 'move': [0.0, 2.5], 'dur': 0.4, 'lift': 1.0}, {'t': 1.5, 'pose': 'point_side_happy', 'face': 'laugh'}]),
           'SIS': A('SIS', 'run_happy', 'anger', at=(PILE[0] - 13.5, PILE[1] - 2.2), look=(PILE[0] - 30.0, PILE[1]),
@@ -142,7 +143,7 @@ t = beat({'JJ': A('JJ', 'shocked_freeze', 'surprise', look='SIS', act=[{'t': 0.4
 POS.update(BOSS=(-72.0, LANE - 6.0), P1=(-68.5, LANE - 2.0))
 t = beat({'BOSS': A('BOSS', 'look_right', 'fear', look=(-40.0, LANE), act=[{'t': 0.3, 'pose': 'scared_hands_up'}, {'t': 1.6, 'pose': 'point_side_happy', 'face': 'fear'}]),
           'P1': A('P1', 'shocked_freeze', 'fear', look='BOSS', props=[hold(side='Left', **SPADE)], act=shake(0.2, 3.0, 2.0)),
-          'MIK': A('MIK', 'lying_face_down', 'joy', at=(-50.0, LANE - 1.0), look=(-70.0, LANE - 3.0), act=[{'t': 0.0, 'move': [-14.0, -2.0], 'dur': 0.9}])},
+          'MIK': A('MIK', 'run_happy', 'joy', at=(-50.0, LANE - 1.0), look=(-70.0, LANE - 3.0), act=[{'t': 0.0, 'walk': [[-64.0, LANE - 3.0]], 'dur': 0.9, 'run': True}])},
          lens('BOSS', (-40.0, LANE), d=8.5, side=-40, fov=42),
          [('BOSS', "The turtle! He's coming for us!", 0.2), ('BOSS', 'To the pier! GO!')], gaze=False,
          fx=[fx('emote', 'BOSS', 0.2, icon='exclaim', dur=0.8), fx('sweat', 'P1', 0.6), fx('poof', 'MIK', 0.9), fx('dust', 'MIK', 0.3)],
@@ -261,17 +262,17 @@ accept(f'wall duckring@{len(S["shots"])}', 'круг отскакивает от
 t = beat({'P1': A('P1', 'shocked_freeze', 'fear', look=(3.5, -104.0), dy=DECK, props=[hold(t1=0.4, **SPADE)],
                   act=[{'t': 0.3, 'pose': 'jolt_startle', 'lift': 0.5}, {'t': 0.8, 'pose': 'scared_hands_up'}])},
          lens('P1', 'JJ', d=8.0, side=-50, dy=DECK), [('P1', 'BOSS! Oh no, the spade!', 0.2)], gaze=False,
-         props=[prop('spade_gold', [7.5, DECK + 4.5, -92.0], to=[5.0, DECK + 4.0, -79.0], tm=0.4, dur=1.2, arc=7.0, spin=540, scale=0.09, t0=0.4)])
+         props=[prop('spade_gold', [7.5, DECK + 4.5, -92.0], to=[5.0, DECK + 4.0, -79.0], tm=0.4, dur=1.2, arc=7.0, spin=540, scale=0.035, t0=0.4)])
 cue(t + 0.4, 'entity/player/attack/sweep6', -6)
 accept(f'wall spade_gold@{len(S["shots"])}', 'лопатка летит над пирсом')
 
 # 18. ...and Mikey, running up at last, catches it: my spade!
 POS['MIK'] = (5.0, -76.0)
 t = beat({'MIK': A('MIK', 'hands_up_small', 'surprise', look='P1', dy=DECK, at=(5.0, -70.0),
-                   act=[{'t': 0.0, 'walk': [list(POS['MIK'])], 'dur': 0.6, 'run': True}, {'t': 0.65, 'pose': 'hands_up_small'}, {'t': 0.9, 'pose': 'hold_item_forward', 'face': 'joy'}],
-                   props=[hold(t0=0.9, **SPADE)])},
+                   act=[{'t': 0.0, 'walk': [list(POS['MIK'])], 'dur': 0.6, 'run': True}, {'t': 0.62, 'pose': 'hold_item_forward', 'face': 'surprise'}, {'t': 1.1, 'face': 'joy'}],
+                   props=[hold(t0=0.85, **SPADE)])},
          lens('MIK', 'P1', d=7.5, side=50, dy=DECK), [('MIK', 'Got it! MY golden spade!', 0.9)], gaze=False,
-         props=[prop('spade_gold', [5.0, DECK + 7.0, -77.5], to=[5.0, DECK + 5.0, -76.5], tm=0.0, dur=0.9, scale=0.09, t1=0.9)],
+         props=[prop('spade_gold', [5.0, DECK + 8.0, -77.0], to=[5.0, DECK + 3.6, -76.9], tm=0.0, dur=0.85, scale=0.035, t1=0.85)],   # (#234: into his hands)
          fx=[fx('sparkles', 'MIK', 1.0), fx('hearts', 'MIK', 1.4)])
 cue(t + 0.9, 'random/levelup', -12)
 accept(f'slide MIK@{len(S["shots"])}', 'Майки вбегает на пирс')

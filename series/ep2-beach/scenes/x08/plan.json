@@ -7724,37 +7724,30 @@
    "actors": {
     "BOSS": {
      "place": [
-      76.8,
-      25.8,
-      8.7,
-      7.5
+      73.5,
+      17,
+      1.8
      ],
      "pose": "stand_worried",
      "face": "fear",
      "act": [
       {
-       "t": 0.5,
-       "move": [
-        -1,
-        -6
+       "t": 0.3,
+       "walk": [
+        [
+         72,
+         1
+        ]
        ],
-       "dur": 0.6,
-       "lift": 1.2
+       "dur": 2,
+       "run": true
       },
       {
-       "t": 1.2,
-       "move": [
-        -1,
-        -14
-       ],
-       "dur": 1.2
-      },
-      {
-       "t": 0.5,
+       "t": 0.3,
        "pose": "run_scared"
       },
       {
-       "t": 2.4,
+       "t": 2.3,
        "pose": "stand_worried",
        "dur": 0.25
       }
@@ -7762,37 +7755,30 @@
     },
     "P1": {
      "place": [
-      75.6,
-      24,
-      6.4,
-      7.5
+      76.5,
+      18,
+      11.6
      ],
      "pose": "stand_worried",
      "face": "fear",
      "act": [
       {
-       "t": 0.7,
-       "move": [
-        0,
-        -6
+       "t": 0.45,
+       "walk": [
+        [
+         74,
+         1
+        ]
        ],
-       "dur": 0.6,
-       "lift": 1.2
+       "dur": 2,
+       "run": true
       },
       {
-       "t": 1.4,
-       "move": [
-        0,
-        -14
-       ],
-       "dur": 1.47
-      },
-      {
-       "t": 0.7,
+       "t": 0.45,
        "pose": "run_scared"
       },
       {
-       "t": 2.6,
+       "t": 2.45,
        "pose": "stand_worried",
        "dur": 0.25
       }
@@ -7830,46 +7816,6 @@
      "type": "dust",
      "on": "P1",
      "t": 1.3
-    },
-    {
-     "tex": "sand",
-     "type": "land",
-     "on": "BOSS",
-     "t": 1.1,
-     "power": 1,
-     "key": "land",
-     "auto": true,
-     "seed": 2801
-    },
-    {
-     "tex": "sand",
-     "type": "drag",
-     "on": "BOSS",
-     "t": 1.2,
-     "dur": 1.2,
-     "key": "drag",
-     "auto": true,
-     "seed": 2802
-    },
-    {
-     "tex": "sand",
-     "type": "land",
-     "on": "P1",
-     "t": 1.3,
-     "power": 1,
-     "key": "land",
-     "auto": true,
-     "seed": 2803
-    },
-    {
-     "tex": "sand",
-     "type": "drag",
-     "on": "P1",
-     "t": 1.4,
-     "dur": 1.47,
-     "key": "drag",
-     "auto": true,
-     "seed": 2804
     }
    ],
    "props": [
@@ -9338,34 +9284,9 @@
     "gain": -8
    },
    {
-    "t": 66.89,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/gravel1.ogg",
-    "gain": -13
-   },
-   {
-    "t": 67.09,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/gravel1.ogg",
-    "gain": -13
-   },
-   {
-    "t": 67.21,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/gravel2.ogg",
-    "gain": -13
-   },
-   {
     "t": 67.24,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand8.ogg",
     "gain": -8
-   },
-   {
-    "t": 67.41,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/gravel2.ogg",
-    "gain": -13
-   },
-   {
-    "t": 67.53,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/gravel3.ogg",
-    "gain": -13
    },
    {
     "t": 67.59,
@@ -9373,29 +9294,9 @@
     "gain": -8
    },
    {
-    "t": 67.73,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/gravel3.ogg",
-    "gain": -13
-   },
-   {
-    "t": 67.85,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/gravel4.ogg",
-    "gain": -13
-   },
-   {
     "t": 67.94,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand1.ogg",
     "gain": -8
-   },
-   {
-    "t": 68.05,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/gravel4.ogg",
-    "gain": -13
-   },
-   {
-    "t": 68.37,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/gravel1.ogg",
-    "gain": -13
    },
    {
     "t": 68.71,
@@ -9962,22 +9863,6 @@
   },
   {
    "gap": "wall BOSS@24",
-   "why": "стоит на вершине кучи песка, ноги в песке"
-  },
-  {
-   "gap": "ground BOSS@25",
-   "why": "стоит на вершине кучи песка (модель кучи)"
-  },
-  {
-   "gap": "wall BOSS@25",
-   "why": "стоит на вершине кучи песка, ноги в песке"
-  },
-  {
-   "gap": "ground P1@25",
-   "why": "стоит на вершине кучи песка (модель кучи)"
-  },
-  {
-   "gap": "wall P1@25",
    "why": "стоит на вершине кучи песка, ноги в песке"
   },
   {

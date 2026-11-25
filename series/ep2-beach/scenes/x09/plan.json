@@ -923,9 +923,9 @@
        "run": true
       },
       {
-       "t": 0.45,
-       "lift": 2.4,
-       "dur": 0.6
+       "t": 0.4,
+       "lift": 3.6,
+       "dur": 0.7
       },
       {
        "t": 1.6,
@@ -999,8 +999,8 @@
      "tex": "sand",
      "type": "land",
      "on": "JJ",
-     "t": 1.05,
-     "power": 2,
+     "t": 1.1,
+     "power": 3,
      "key": "land",
      "auto": true,
      "seed": 574
@@ -1348,39 +1348,47 @@
       -2,
       90
      ],
-     "pose": "lying_face_down",
+     "pose": "run_happy",
      "face": "joy",
      "act": [
       {
        "t": 0,
-       "move": [
-        -24,
-        0
+       "walk": [
+        [
+         -58,
+         -2
+        ]
        ],
-       "dur": 2.2
+       "dur": 2,
+       "run": true
       },
       {
-       "t": 2.25,
+       "t": 2,
+       "pose": "stand_smile",
+       "dur": 0.25
+      },
+      {
+       "t": 2.05,
        "turn": 3,
        "dur": 0.72,
        "sway": true
       },
       {
-       "t": 3.15,
+       "t": 2.95,
        "turn": -6,
        "dur": 0.72,
        "sway": true
       },
       {
-       "t": 4.05,
+       "t": 3.85,
        "turn": 6,
        "dur": 0.72,
        "sway": true
       },
       {
-       "t": 4.95,
+       "t": 4.75,
        "turn": -3,
-       "dur": 0.49,
+       "dur": 0.65,
        "sway": true
       }
      ]
@@ -1546,23 +1554,13 @@
     },
     {
      "tex": "sand",
-     "type": "drag",
-     "on": "MIK",
-     "t": 0,
-     "dur": 2.2,
-     "key": "drag",
-     "auto": true,
-     "seed": 836
-    },
-    {
-     "tex": "sand",
      "type": "land",
      "on": "JJ",
      "t": 1.3,
      "power": 0.83,
      "key": "land",
      "auto": true,
-     "seed": 837
+     "seed": 836
     },
     {
      "tex": "sand",
@@ -1572,7 +1570,7 @@
      "power": 0.83,
      "key": "land",
      "auto": true,
-     "seed": 838
+     "seed": 837
     }
    ],
    "props": [
@@ -2327,16 +2325,24 @@
       -4,
       84.3
      ],
-     "pose": "lying_face_down",
+     "pose": "run_happy",
      "face": "joy",
      "act": [
       {
        "t": 0,
-       "move": [
-        -14,
-        -2
+       "walk": [
+        [
+         -64,
+         -6
+        ]
        ],
-       "dur": 0.9
+       "dur": 0.9,
+       "run": true
+      },
+      {
+       "t": 0.9,
+       "pose": "stand_smile",
+       "dur": 0.25
       },
       {
        "t": 0.95,
@@ -2401,16 +2407,6 @@
      "type": "dust",
      "on": "MIK",
      "t": 0.3
-    },
-    {
-     "tex": "sand",
-     "type": "drag",
-     "on": "MIK",
-     "t": 0,
-     "dur": 0.9,
-     "key": "drag",
-     "auto": true,
-     "seed": 1098
     }
    ],
    "props": [
@@ -5940,7 +5936,7 @@
      "dur": 1.2,
      "arc": 7,
      "spin": 540,
-     "scale": 1.44,
+     "scale": 0.56,
      "t0": 0.4
     },
     {
@@ -6132,12 +6128,12 @@
        "run": true
       },
       {
-       "t": 0.65,
-       "pose": "hands_up_small"
+       "t": 0.62,
+       "pose": "hold_item_forward",
+       "face": "surprise"
       },
       {
-       "t": 0.9,
-       "pose": "hold_item_forward",
+       "t": 1.1,
        "face": "joy"
       },
       {
@@ -6191,7 +6187,7 @@
       {
        "kind": "spade_gold",
        "hand": "Right",
-       "t0": 0.9,
+       "t0": 0.85,
        "scale": 0.03
       }
      ]
@@ -6228,18 +6224,18 @@
      "kind": "spade_gold",
      "at": [
       5,
-      9.5,
-      -77.5
+      10.5,
+      -77
      ],
      "to": [
       5,
-      7.5,
-      -76.5
+      6.1,
+      -76.9
      ],
      "tm": 0,
-     "dur": 0.9,
-     "scale": 1.44,
-     "t1": 0.9
+     "dur": 0.85,
+     "scale": 0.56,
+     "t1": 0.85
     },
     {
      "kind": "seabuoy",
@@ -8632,7 +8628,7 @@
     "gain": -10
    },
    {
-    "t": 8.78,
+    "t": 8.83,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/damage/fallsmall.ogg",
     "gain": -8
    },
@@ -8657,24 +8653,9 @@
     "gain": -6
    },
    {
-    "t": 10.77,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/gravel1.ogg",
-    "gain": -13
-   },
-   {
-    "t": 11.09,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/gravel2.ogg",
-    "gain": -13
-   },
-   {
     "t": 11.17,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand9.ogg",
     "gain": -6
-   },
-   {
-    "t": 11.41,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/gravel3.ogg",
-    "gain": -13
    },
    {
     "t": 11.57,
@@ -8687,49 +8668,14 @@
     "gain": -6
    },
    {
-    "t": 11.73,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/gravel4.ogg",
-    "gain": -13
-   },
-   {
     "t": 11.97,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand11.ogg",
     "gain": -6
    },
    {
-    "t": 12.05,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/gravel1.ogg",
-    "gain": -13
-   },
-   {
     "t": 12.37,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand12.ogg",
     "gain": -6
-   },
-   {
-    "t": 12.37,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/gravel2.ogg",
-    "gain": -13
-   },
-   {
-    "t": 12.69,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/gravel3.ogg",
-    "gain": -13
-   },
-   {
-    "t": 17.84,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/gravel1.ogg",
-    "gain": -13
-   },
-   {
-    "t": 18.16,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/gravel2.ogg",
-    "gain": -13
-   },
-   {
-    "t": 18.48,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/gravel3.ogg",
-    "gain": -13
    },
    {
     "t": 18.74,
@@ -9362,22 +9308,6 @@
   },
   {
    "gap": "idle MIK@5",
-   "why": "лежит, сидит или закопан в песок: покой задуман"
-  },
-  {
-   "gap": "frozen MIK@6",
-   "why": "лежит, сидит или закопан в песок: покой задуман"
-  },
-  {
-   "gap": "idle MIK@6",
-   "why": "лежит, сидит или закопан в песок: покой задуман"
-  },
-  {
-   "gap": "frozen MIK@9",
-   "why": "лежит, сидит или закопан в песок: покой задуман"
-  },
-  {
-   "gap": "idle MIK@9",
    "why": "лежит, сидит или закопан в песок: покой задуман"
   },
   {
