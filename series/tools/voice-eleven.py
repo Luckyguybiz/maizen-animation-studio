@@ -30,7 +30,10 @@ SERIES = os.path.dirname(HERE)
 VOICE = os.path.join(SERIES, 'episode1', 'voice')
 TAKES = 'E:/ai-voice/work/ep1/takes'
 SND = os.path.join(SERIES, 'sounds').replace('\\', '/')
-MODEL = 'eleven_multilingual_v2'
+# the owner, 25.11.2026: every new take by Eleven v4 (v2 is the old model; it spent the most credits and sounds flatter).
+# Keys in wanted.json still say eleven_multilingual_v2 (stagekit.mjs VOICE_MODEL): that is a cache label of the line, not
+# the model a new take is ordered with, so the takes already in the film keep their keys
+MODEL = 'eleven_v4'
 RATE = 44100
 # the owner's picks of 24.11.2026 (series/episode1/voice/eleven-samples): JJ «jmv», Mikey «Mikey»
 VOICES = {
@@ -51,7 +54,15 @@ def api(path, body=None, tries=4):
                                      headers={'xi-api-key': key, 'content-type': 'application/json'}, method='POST' if body is not None else 'GET')
         try:
             with urllib.request.urlopen(req, timeout=120) as r:
-                return json.loads(r.read())
+                raw = r.read()
+            try:
+                return json.loads(raw)
+            except ValueError:
+                # not JSON: the page «Access restricted» the service sometimes sends by region (25.11.2026); retry, then fail
+                if attempt < tries - 1:
+                    time.sleep(30 * (attempt + 1))
+                    continue
+                raise RuntimeError(f'ElevenLabs: ответ не JSON, похоже на отказ по региону: {raw[:120]!r}')
         except urllib.error.HTTPError as e:
             msg = e.read()[:300].decode('utf-8', 'replace')
             if e.code in (429, 500, 502, 503) and attempt < tries - 1:

@@ -46,6 +46,8 @@ export const SPEAKERS = {
   VIL: { color: '#d8b48c', voice: VOICE.villager }, VIL2: { color: '#d8b48c', voice: VOICE.villager }, VIL3: { color: '#d8b48c', voice: VOICE.villager }, PRI: { color: '#e8d8a8', voice: VOICE.villager },
 };
 // the voices by ElevenLabs from 24.11.2026 (series/tools/voice-eleven.py); the Qwen takes were keyed «qwen3-tts-1.7b»
+// model here is only part of the take key (the takes already ordered keep their keys); the takes themselves are ordered
+// by series/tools/voice-eleven.py, with Eleven v4 since 25.11.2026 (the owner's decision)
 export const VOICE_MODEL = { model: 'eleven_multilingual_v2', stability: 0.5, similarity: 0.75 };
 // the sister keeps her Qwen voice (the owner's pick of 24.11.2026: «sister_current_qwen»): her wanted lines name the
 // key of her Qwen take (qwen), voice-eleven.py puts that take under the new key

@@ -16,7 +16,7 @@ import wave
 HERE = os.path.dirname(os.path.abspath(__file__))
 LINES = os.path.join(os.path.dirname(HERE), 'voice', 'lines.json')
 OUT = 'E:/ai-voice/work/ep2-11labs'
-MODEL = 'eleven_multilingual_v2'
+MODEL = 'eleven_v4'   # the owner, 25.11.2026: every new take by Eleven v4
 # library voices (characters and animation where there is one); their names in the ElevenLabs library
 VOICES = {
     'jj': ('3awdZuMlVRRgxD1QCGlw', 'jmv: JJ voice of the account, chosen by the owner 24.11'),
