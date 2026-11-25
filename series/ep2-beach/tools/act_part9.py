@@ -20,7 +20,7 @@ with after(2):
     HAND = (X0 + 1.2, Z0 - 0.2)
     t = shot(1.5, {'BOSS': actor(*P(-1.4, -2.6), yaw_to(P(-1.4, -2.6), HAND), 'reach_table', 'smug'),
                    'MIK': actor(*MIK_B, 0, 'lying_back', 'closed', act=snore(0.0, 1.5), props=GOLD)},
-             cam('BOSS', [X0 + 3.5, 2.4, Z0 - 3.5], [X0 + 0.8, 1.0, Z0 - 0.8], 40), light=MOON,
+             cam('BOSS', [X0 + 7.5, 5.5, Z0 - 6.0], [X0 + 0.2, 0.8, Z0 - 1.4], 46), back=True, light=MOON,
              props=[prop('sandpile1', [HAND[0] + 0.3, 0, HAND[1] - 1.0], scale=0.18)]
              + critter(['crab_step1', 'crab', 'crab_step2', 'crab_snap'], [HAND[0] + 0.3, -0.4, HAND[1] - 1.0], to=[HAND[0] + 0.3, 0.0, HAND[1] - 1.0], t0=0.4, every=0.14, tm=0.5, dur=0.6, scale=CRAB, yaw=180))
     cue(t + 0.5, 'block/sand/sand2', -10)

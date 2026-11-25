@@ -34,7 +34,7 @@ with after(7):
         cue(t + k, f'block/sand/sand{5 + int(k * 2)}', -5)
     t = shot(1.5, {'SIS': actor(*SIS_D, yaw_to(SIS_D, JJ_MID), 'dig', 'joy', act=[{'t': 0.1, 'pose': 'push_hands'}, {'t': 0.6, 'pose': 'dig'}, {'t': 1.0, 'pose': 'push_hands'}]),
                    'JJ': actor(*JJ_BED, 0, 'lying_back', 'closed', act=snore(0.0, 1.5))},
-             cam('SIS', E(5.5, 3.0, -2.5), E(1.2, 1.0, -0.8), 40),
+             cam('SIS', E(6.5, 4.2, -4.5), E(1.0, 1.0, -0.6), 44), back=True,
              props=[dict(MOUND, scale=0.16)], fx=[fx('crumbs', 'SIS', 0.6, tex='sand'), fx('crumbs', 'SIS', 1.0, tex='sand')])
     cue(t + 0.6, 'block/sand/sand6', -5)
     cue(t + 1.0, 'block/sand/sand7', -5)

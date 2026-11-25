@@ -17,13 +17,13 @@ with after(5):
 K0 = (P1_P[0] - 1.0, P1_P[1] + 1.0)
 with after(8):
     t = shot(1.5, {'P1': actor(*K0, yaw_to(K0, TOWER), 'stand_neutral', 'smug', act=[{'t': 0.5, 'pose': 'kick_front'}, {'t': 0.9, 'pose': 'stand_neutral'}])},
-             cam('P1', [K0[0] - 2.5, 1.4, K0[1] + 2.0], [K0[0] - 0.5, 0.8, K0[1] - 0.5], 44),
+             cam('P1', [K0[0] - 5.5, 2.4, K0[1] + 4.5], [K0[0] - 1.5, 1.0, K0[1] - 1.0], 46),
              props=[prop('vball', [K0[0] - 0.6, 0, K0[1] - 0.8], to=[K0[0] - 6, 0, K0[1] - 3], tm=0.6, dur=0.9, scale=0.035, spin=500)])
     cue(t + 0.6, 'random/pop', -6)
     t = shot(2.0, {'JJ': actor(*JJ_P, yaw_to(JJ_P, C1), 'dig', 'joy', act=[{'t': 0.2, 'pose': 'push_hands'}, {'t': 0.8, 'pose': 'dig'}, {'t': 1.4, 'pose': 'push_hands'}])}, cam('JJ', [TOWER[0] + 14, 0.8, TOWER[1] + 2], [TOWER[0] + 4, 0.6, TOWER[1]], 50, move='push', amt=0.4),
              props=[prop('vball', [TOWER[0] + 12, 0, TOWER[1] + 1.5], to=[TOWER[0] + 0.8, 0, TOWER[1]], tm=0.0, dur=2.0, scale=0.035, spin=1200),
                     prop('tower_fall', [TOWER[0], 0, TOWER[1]], scale=0.2), castle('castle_jj1', C1)])
-    t = shot(1.2, {'JJ': actor(*JJ_P, yaw_to(JJ_P, C1), 'dig', 'joy', act=[{'t': 0.2, 'pose': 'push_hands'}, {'t': 0.8, 'pose': 'dig'}, {'t': 1.4, 'pose': 'push_hands'}])}, cam('JJ', [TOWER[0] + 2.5, 2.0, TOWER[1] + 3.5], [TOWER[0], 2.0, TOWER[1]], 44, shake=0.3, shake_t=0.1),
+    t = shot(1.2, {'JJ': actor(*JJ_P, yaw_to(JJ_P, C1), 'dig', 'joy', act=[{'t': 0.2, 'pose': 'push_hands'}, {'t': 0.8, 'pose': 'dig'}, {'t': 1.4, 'pose': 'push_hands'}])}, cam('JJ', [TOWER[0] + 5.0, 3.0, TOWER[1] + 6.5], [TOWER[0] - 0.5, 1.4, TOWER[1]], 46, shake=0.3, shake_t=0.1),
              props=[prop('vball', [TOWER[0] + 0.8, 0, TOWER[1]], to=[TOWER[0] + 2.0, 0, TOWER[1] + 1.0], tm=0.1, dur=0.4, scale=0.035, t1=0.6),
                     prop('tower_fall', [TOWER[0], 0, TOWER[1]], scale=0.2, t1=0.2),
                     prop('tower_fall', [TOWER[0], 0, TOWER[1]], to=[TOWER[0] - 2.5, 0.0, TOWER[1] - 0.5], tm=0.2, dur=0.6, spin=60, scale=0.2, t0=0.2, t1=0.9),

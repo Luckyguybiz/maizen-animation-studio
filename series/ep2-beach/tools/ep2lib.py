@@ -600,6 +600,8 @@ def front_cams(away=115):
         c['eye'] = [round(ex, 3), c['eye'][1], round(ez, 3)]
         c['look'] = [round(lx, 3), c['look'][1], round(lz, 3)]
         moved += 1
+        if os.environ.get('EP2_CAMS'):
+            print('FLIP', S.get('id'), S['shots'].index(sh) + 1, c.get('on'), file=__import__('sys').stderr)
     return moved
 
 

@@ -6,13 +6,13 @@
 START = {k: (v[0], v[1] + 6.0) for k, v in (('JJ', JJ_P), ('SIS', SIS_P), ('MIK', MIK_P), ('BOSS', BOSS_P), ('P1', P1_P))}
 with after(11):
     t = shot(1.5, {w: actor(*START[w], 180, 'crouch_hide', 'anger') for w in ('JJ', 'SIS', 'MIK')},
-             cam('MIK', [C2[0] - 6, 1.8, C2[1] + 2], [C2[0], 3.0, C2[1] + 14], 52))
+             cam('MIK', [C2[0] - 6, 1.8, C2[1] + 2], [C2[0], 3.0, C2[1] + 14], 52), back=True)
     cue(t + 0.5, 'note/bass', -8)
     goal = {'JJ': JJ_P, 'SIS': SIS_P, 'MIK': MIK_P, 'BOSS': BOSS_P, 'P1': P1_P}
     t = shot(1.5, {w: actor(*START[w], 0, 'run_happy', 'joy' if w in ('JJ', 'SIS', 'MIK') else 'smug',
                             act=[{'t': 0.1 + 0.05 * i, 'walk': [list(goal[w])], 'dur': 1.1, 'run': True}, {'t': 1.3, 'pose': 'dig'}])
                    for i, w in enumerate(('JJ', 'SIS', 'MIK', 'BOSS', 'P1'))},
-             cam('MIK', [C2[0], 9.0, C2[1] + 26], [C2[0], 1.5, C2[1] + 2], 60),
+             cam('MIK', [C2[0], 9.0, C2[1] + 26], [C2[0], 1.5, C2[1] + 2], 60), back=True,
              fx=[fx('dust', w, 0.2, tex='sand') for w in ('JJ', 'SIS', 'MIK', 'BOSS', 'P1')])
     cue(t + 0.1, 'note/pling', -6)
     for k in (0.3, 0.6, 0.9):
@@ -22,7 +22,7 @@ with after(11):
 # a neat little tower; he lifts the bucket, the tower slumps
 with after(14):
     t = shot(1.0, {'JJ': actor(*JJ_P, yaw_to(JJ_P, C1), 'dig', 'anger', act=[{'t': 0.3, 'pose': 'push_hands'}, {'t': 0.6, 'pose': 'dig'}], wear=[{'kind': 'spade', 'part': 'Right Arm', 'at': [0, -0.9, -0.1], 'scale': 0.07, 'turn': [180, 0, 0]}])},
-             cam('JJ', [JJ_P[0] + 2.0, 1.6, JJ_P[1] + 3.0], [JJ_P[0] + 1.0, 0.8, JJ_P[1] - 0.6], 44),
+             cam('JJ', *lens(JJ_P, C1, 7.0, 3.6, 3.0, aim=1.6), 46),
              fx=[fx('crumbs', 'JJ', 0.3, tex='sand'), fx('dust', 'JJ', 0.3, tex='sand')])
     cue(t + 0.3, 'block/sand/sand4', -4)
     t = shot(1.0, {'SIS': actor(*SIS_P, yaw_to(SIS_P, C1), 'dig', 'joy', act=[{'t': 0.45, 'pose': 'push_hands'}],
