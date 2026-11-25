@@ -24,6 +24,7 @@ async function loadState() {
     const restarted = S.st && S.st.started !== st.started;
     S.st = st;
     S.notes = st.notes;
+    renderBatchBar();
     S.running = st.running;
     for (const e of st.events) S.events.set(e.id, e);
     if (restarted || !S.loadedOnce) S.files = [...st.files];
@@ -624,6 +625,33 @@ function whereLink(n) {
   }
   return h('span', { class: 'where', title: 'открыть это место', onclick: (e) => { e.stopPropagation(); go(`scenes/${target}${t != null ? '@' + t.toFixed(2) : ''}`); } }, label);
 }
+/** статус правки словами для человека (считает студия: human { kind, text с %T, time, link }); lib/noteflow.mjs */
+function humanLine(hs) {
+  if (!hs || !hs.text) return '';
+  if (!hs.time) return hs.text.replace(/ \(до %t\)| \(начата %T\)| %T/g, '').replace('%t', '');
+  const d = new Date(hs.time), n = new Date(), hm = d.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+  const day = (x) => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime(), diff = Math.round((day(n) - day(d)) / 86400000);
+  const phrase = diff === 0 ? `в ${hm}` : diff === 1 ? `вчера в ${hm}` : `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')} в ${hm}`;
+  return hs.text.replace('%t', hm).replace('%T', phrase);
+}
+/** полоска внизу окна, пока владелец пишет правки: сколько принято, когда уйдут в работу, кнопка «Я закончил правки» */
+let batchBarEl = null, batchBusy = false;
+function renderBatchBar() {
+  const mine = (S.notes || []).filter((n) => n.author === 'owner' && n.human?.kind === 'writing');
+  const until = Math.max(0, ...mine.map((n) => n.human.time || 0)), open = mine.length > 0 && Date.now() < until && !S.st?.guest;
+  if (!batchBarEl) { batchBarEl = h('div', { class: 'batch-bar', hidden: true }); document.body.append(batchBarEl); setInterval(renderBatchBar, 5000); }
+  batchBarEl.hidden = !open;
+  if (!open) return;
+  const films = [...new Set(mine.map((n) => String(n.scene || '').split('/')[0]).filter(Boolean))];
+  batchBarEl.replaceChildren(
+    h('span', null, `Правки приняты: ${mine.length}. Пишите спокойно, исправлять начнут все сразу, когда закончите. Сами уйдут в работу в ${new Date(until).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })}.`),
+    h('button', { class: 'btn primary', disabled: batchBusy, onclick: async () => {
+      batchBusy = true; renderBatchBar();
+      try { const r = await api('POST', '/api/notes/settle', films.length === 1 ? { film: films[0] } : {}); toast(r.closed?.length ? `Правки переданы в работу: ${r.closed.length}` : 'Правки уже переданы', 'info'); }
+      catch (err) { toast(`Не получилось: ${err.message}`, 'error'); }
+      finally { batchBusy = false; renderBatchBar(); }
+    } }, batchBusy ? 'Передаём...' : 'Я закончил правки'));
+}
 function noteCard(n, { time, onPick, board } = {}) {
   const editing = S.editing === n.id;
   const hist = (n.history || []).filter((x) => x.msg).slice(-2);
@@ -652,6 +680,8 @@ function noteCard(n, { time, onPick, board } = {}) {
       h('span', { class: 'sp' }),
       statusSelect(n)),
     textEl,
+    n.human && !editing ? h('div', { class: `note-human ${n.human.kind}` }, humanLine(n.human),
+      n.human.kind === 'ready' && n.human.link ? h('span', { class: 'where', title: 'открыть это место в перерисованном ролике', onclick: (e) => { e.stopPropagation(); go(`scenes/${n.human.link.id}${n.human.link.time != null ? '@' + Number(n.human.link.time).toFixed(2) : ''}`); } }, 'смотреть') : null) : null,
     hist.map((x) => h('div', { class: `note-hist ${x.author}` }, h('b', null, `${x.author === 'agent' ? 'Агент' : x.author === 'manager' ? `Менеджер${x.by ? ' ' + x.by : ''}` : 'Владелец'}${x.status ? ', ' + STATUS[x.status] : ''}:`), x.msg)),
     board && !editing ? h('div', { class: 'note-actions' },
       h('span', { class: 'muted', style: { fontSize: '11.5px', flex: 1 } }, when(n.updated || n.created)),
@@ -668,6 +698,7 @@ function upsertNote(note) {
 function removeNote(id) { S.notes = S.notes.filter((n) => n.id !== id); rerenderNotes(); }
 function rerenderNotes() {
   renderBadges();
+  renderBatchBar();
   stageView?.notesChanged();
   Panels.notesChanged?.();
   if (S.tab === 'scenes') { renderTimeline(); if (SV) { drawTrack(); renderSideNotes(); } }

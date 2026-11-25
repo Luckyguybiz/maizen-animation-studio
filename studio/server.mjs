@@ -18,6 +18,7 @@ import {
 } from './lib/common.mjs';
 import { buildState, episodeToScene, shotAt } from './lib/state.mjs';
 import * as N from './lib/notes.mjs';
+import * as Flow from './lib/noteflow.mjs';
 import * as Soft from './lib/soft.mjs';
 import { lastEval as lastLearnEval } from './lib/learn.mjs';
 import { pipelineState } from './lib/pipeline.mjs';
@@ -26,7 +27,7 @@ import { createStage, serveEngine } from './lib/stage.mjs';
 import { createResources } from './lib/resources.mjs';
 import { makePidIndex, buildLanes } from './lib/sessions.mjs';
 import { deadlinesForLanes } from './lib/deadlines.mjs';
-import { queueState, readTickets, writeConfig, removeTicket, ensureGpuDirs, TICKETS } from './lib/gpuq.mjs';
+import { queueState, readTickets, writeConfig, removeTicket, ensureGpuDirs, TICKETS, estimate, readHistory } from './lib/gpuq.mjs';
 import { machineConfig, heavyOutsideAsync, limitTreeAsync } from './lib/machine.mjs';
 import { productionState, publishState, episodeDirs } from './lib/production.mjs';
 import { modelsState } from './lib/models.mjs';
@@ -56,7 +57,7 @@ function reloadNotesFromDisk() {
   if (text === notesStamp) return;
   notesStamp = text;
   notes = N.loadNotes();
-  broadcast('notes', { op: 'reload', notes: notes.map(N.decorate) });
+  broadcast('notes', { op: 'reload', notes: outNotes() });
   log('заметки: файл изменён снаружи, перечитан');
 }
 function reimportReviews() {
@@ -483,9 +484,92 @@ function learnSummary() {
 /** инженер поменял статус класса (notes.mjs engine set пишет data/soft.json): окна обновляют блок */
 function softChanged() { broadcast('soft', { time: new Date().toISOString() }); }
 
+
+// ---------------------------------------------------------------- путь правки (lib/noteflow.mjs)
+// Раздача правок хозяевам после закрытия пачки и статус правки словами для человека. Что знает студия о роликах и
+// очереди, собирается в один раз на проход (flowCtx): когда перерисован ролик сцены, когда очередь дорисует его,
+// какая сессия работала последней.
+let lastSt = null, lastStAt = 0, flowSig = '', flowCache = null, flowCacheAt = 0, titlesCache = null, titlesAt = 0;
+function filmTitles() {
+  if (!titlesCache || Date.now() - titlesAt > 300000) {
+    try { titlesCache = Object.fromEntries(pipelineState().films.map((f) => [f.id, f.title])); titlesAt = Date.now(); } catch { titlesCache = titlesCache || {}; }
+  }
+  return titlesCache;
+}
+function flowCtx(now = Date.now()) {
+  if (flowCache && now - flowCacheAt < 2000) return flowCache;
+  const st = lastSt, lastSeen = {}, videos = new Map(), wholes = new Map();
+  for (const e of recent) if (e.session) { const t = Date.parse(e.time) || 0; if (t > (lastSeen[e.session] || 0)) lastSeen[e.session] = t; }
+  if (st) {
+    for (const s of st.scenes) if (s.video?.mtime) videos.set(s.id, { id: s.id, mtime: Date.parse(s.video.mtime) });
+    // ролик фильма целиком: у эпизода 1 черновик фильма, у пляжа сборка частей (монтаж и куски не в счёт)
+    for (const e of st.episodes) if (e.video?.mtime && !e.piece && !e.montage) { const film = e.film || e.id.replace(/-film$/, ''); if (/-film$/.test(e.id) || e.film) wholes.set(film, { id: e.id, mtime: Date.parse(e.video.mtime), parts: e.parts || [] }); }
+  }
+  let tickets = [], hist = [];
+  try { const q = queueState({ clean: false }); tickets = [...q.running.map((t) => ({ ...t, running: true })), ...q.waiting]; hist = readHistory(); } catch { /* очередь не прочиталась: без оценки */ }
+  const etaOf = (scene) => {
+    const film = N.filmOfNote({ scene });
+    let at = now, eta = null;
+    for (const t of tickets) {
+      if (t.stage === 'ai') continue;
+      const sec = estimate(t, hist)?.seconds ?? 180;
+      at += t.running ? Math.max(20, sec - (now - (Date.parse(t.started) || now)) / 1000) * 1000 : sec * 1000;
+      if (t.scene && (t.scene === scene || t.scene === film || String(scene).startsWith(`${t.scene}/`))) eta = at;
+    }
+    return eta ? Math.ceil(eta / 60000) * 60000 : null;
+  };
+  const videoOf = (scene) => {
+    const film = N.filmOfNote({ scene }), own = videos.get(scene), whole = wholes.get(film);
+    return own ? { ...own, t: 'scene' } : whole ? { id: whole.id, mtime: whole.mtime, t: 'film' } : null;
+  };
+  const partAt = (film, time) => { const p = (wholes.get(film)?.parts || []).find((x) => time >= x.start && time < x.start + x.dur); return p ? String(p.scene).split('/')[1] || null : null; };
+  const titles = filmTitles();
+  flowCache = { notes, batches: N.settling(notes, now), lastSeen, filmTitle: (f) => titles[f] || f, partAt, videoOf, etaOf };
+  flowCacheAt = now;
+  return flowCache;
+}
+/** правка для страниц: адрес кадра и статус словами для человека (human: { kind, text с %T, time, link }) */
+function humanOf(n, c = flowCtx()) {
+  const hs = Flow.humanStatus(n, c);
+  if (!hs) return null;
+  if (hs.link) { const v = c.videoOf(n.scene); hs.link = v ? { id: v.id, time: v.t === 'film' ? (n.episodeTime ?? n.time ?? null) : (n.time ?? null) } : null; }
+  return hs;
+}
+const outNote = (n, c = flowCtx()) => { const d = N.decorate(n), hs = humanOf(n, c); return hs ? { ...d, human: hs } : d; };
+const outNotes = (list = notes) => { const c = flowCtx(); return list.map((n) => outNote(n, c)); };
+/** раз в 15 секунд: раздать правки закрытых пачек, обновить окна, если статус какой-то правки для человека сменился */
+async function flowTick() {
+  try {
+    if (!lastSt || Date.now() - lastStAt > 60000) { lastSt = await buildState(); lastStAt = Date.now(); }
+    flowCache = null;
+    const c = flowCtx();
+    const sent = Flow.dispatch(notes, c);
+    if (sent.length) {
+      writeNotes();
+      const by = new Map();
+      for (const x of sent) (by.get(x.to.session) || by.set(x.to.session, []).get(x.to.session)).push(x);
+      for (const [session, list] of by) appendEventLine(normalizeEvent({ stage: 'notes', status: 'progress', scene: N.filmOfNote(list[0].note), message: `правки переданы: «${session}» (${list[0].to.roleRu}): ${list.map((x) => `#${x.note.id}`).join(' ')}`, source: 'studio' }));
+      pumpEvents();
+      flowCache = null;
+    }
+    const sig = JSON.stringify(notes.map((n) => { const hs = Flow.humanStatus(n, flowCtx()); return hs ? [n.id, hs.kind, hs.time] : 0; }));
+    if (sent.length || sig !== flowSig) { const first = !flowSig; flowSig = sig; if (!first || sent.length) broadcast('notes', { op: 'reload', notes: outNotes() }); }
+    return sent;
+  } catch (e) { log('путь правки:', e.message); return []; }
+}
+setInterval(flowTick, 15000).unref();
+/** автор закончил писать правки: его пачка закрывается сразу и раздаётся (кнопка «Я закончил правки») */
+async function settleNow(who, film) {
+  const ids = N.settleBatch(notes, who, film || null);
+  if (ids.length) { writeNotes(); log(`заметки: пачка закрыта автором (${N.authorRu(who)}), правок ${ids.length}`); }
+  const sent = await flowTick();
+  return { ok: true, closed: ids.map(Number), sent: sent.map((x) => ({ id: x.note.id, what: x.to.what, role: x.to.roleRu })) };
+}
+
 async function stateBody() {
   const st = await buildState();
-  const decorated = notes.map(N.decorate);
+  lastSt = st; lastStAt = Date.now();
+  const decorated = outNotes();
   return {
     name: 'maizen-studio', version: VERSION, started: STARTED, now: new Date().toISOString(),
     paths: { project: PROJECT, series: SERIES, scenes: SCENES, voiceWork: VOICE_WORK, studio: STUDIO, data: DATA, events: EVENTS_FILE, notes: NOTES_FILE },
@@ -540,7 +624,8 @@ async function addNote(input) {
   if (same) return N.decorate(same);
   const note = N.createNote(notes, await prepareNoteInput(input));
   writeNotes();
-  const d = N.decorate(note);
+  flowCache = null;
+  const d = outNote(note);
   broadcast('notes', { op: 'create', note: d });
   appendEventLine(normalizeEvent({ stage: 'notes', scene: note.scene, status: 'progress', message: `новая заметка #${note.id} (${N.authorRu(note)}): ${note.text}`, note: note.id, source: note.author, image: d.imagePath }));
   pumpEvents();
@@ -550,7 +635,8 @@ async function addNote(input) {
 function changeNote(id, patch) {
   const r = N.patchNote(notes, id, patch);
   writeNotes();
-  const d = N.decorate(r.note);
+  flowCache = null;
+  const d = outNote(r.note);
   broadcast('notes', { op: 'update', note: d });
   if (r.entry.status || r.entry.msg) statusEvent(r.note, r.entry);
   return d;
@@ -593,16 +679,30 @@ async function handleApi(req, res, url) {
       try { N.patchNote(notes, it.id, { soft: { guess: it.guess }, author: 'agent' }); ok.push(it.id); }
       catch (e) { errors.push(`#${it?.id}: ${e.message}`); }
     }
-    if (ok.length) { writeNotes(); broadcast('notes', { op: 'reload', notes: notes.map(N.decorate) }); }
+    if (ok.length) { writeNotes(); broadcast('notes', { op: 'reload', notes: outNotes() }); }
     return json(res, 200, { ok, errors });
   }
+  // автор закончил писать правки: пачка закрывается сразу и раздаётся (кнопка «Я закончил правки»)
+  if (p === '/api/notes/settle' && m === 'POST') {
+    const body = await readBody(req);
+    return json(res, 200, await settleNow({ author: 'owner' }, typeof body?.film === 'string' ? body.film : null));
+  }
+  // сессия забрала переданные ей правки (notes.mjs wait): второй раз о них не будят
+  if (p === '/api/notes/told' && m === 'POST') {
+    const body = await readBody(req);
+    if (typeof body?.session !== 'string' || !body.session.trim()) return fail(res, 400, 'session: имя сессии');
+    const list = Flow.untold(notes, body.session.trim());
+    if (list.length && body.mark !== false) { const at = new Date().toISOString(); for (const n of list) n.assigned.told = at; writeNotes(); }
+    return json(res, 200, { notes: outNotes(list) });
+  }
+  if (p === '/api/notes/flow' && m === 'GET') return json(res, 200, { summary: Flow.summary(notes), batches: N.settling(notes) });
   if (p === '/api/notes' || p.startsWith('/api/notes/')) {
     const idInPath = p.startsWith('/api/notes/') ? decodeURIComponent(p.slice('/api/notes/'.length)) : null;
     if (m === 'GET') {
-      if (idInPath) { const n = notes.find((x) => String(x.id) === idInPath); return n ? json(res, 200, N.decorate(n)) : fail(res, 404, 'нет заметки'); }
+      if (idInPath) { const n = notes.find((x) => String(x.id) === idInPath); return n ? json(res, 200, outNote(n)) : fail(res, 404, 'нет заметки'); }
       const q = Object.fromEntries(url.searchParams);
       if (q.open != null) q.open = q.open !== '0' && q.open !== 'false';
-      const list = N.filterNotes(notes, q).map(N.decorate);
+      const list = outNotes(N.filterNotes(notes, q));
       return json(res, 200, { notes: list, counts: N.countNotes(notes) });
     }
     if (m === 'POST' && !idInPath) {
@@ -772,6 +872,8 @@ function siteNote(n) {
   const out = pick(d, ['id', 'created', 'updated', 'author', 'by', 'scene', 'time', 'shot', 'episodeTime', 'group', 'status']);
   out.text = scrub(d.text);
   if (d.imageUrl && d.imageUrl.startsWith('/files/data/frames/')) out.imageUrl = d.imageUrl;
+  const hs = humanOf(n);
+  if (hs) out.human = { ...hs, text: scrub(hs.text) };
   if (Array.isArray(d.history)) out.history = d.history.map((h) => ({ ...pick(h, ['time', 'author', 'by', 'from', 'status', 'edited']), ...(h.msg ? { msg: scrub(h.msg) } : {}) }));
   return out;
 }
@@ -1252,6 +1354,16 @@ const gateServer = http.createServer(async (req, res) => {
       if (input.image) framesSize.bytes += Math.floor(input.image.length * 0.75);
       log(`ворота: заметка #${d.id} от ${me.name}${imageDropped ? ' (без кадра: data/frames больше предела)' : ''}`);
       return json(res, 201, { ok: true, note: siteNote(d), ...(imageDropped ? { imageDropped: true } : {}) });
+    }
+    // «Я закончил правки»: пачка этого человека закрывается сразу и раздаётся исполнителям
+    if (m === 'POST' && p === '/api/notes/settle') {
+      if (!me) return fail(res, 401, 'нужен вход');
+      if (gateBusy(res, me)) return;
+      const body = await gateBody(req, 8 * 1024);
+      const film = typeof body.film === 'string' && FILM_ID.test(body.film) ? body.film : null;
+      const r = await settleNow(me.role === 'owner' ? { author: 'owner' } : { author: 'manager', by: me.name }, film);
+      log(`ворота: ${me.name} закончил правки: закрыто ${r.closed.length}, передано ${r.sent.length}`);
+      return json(res, 200, { ok: true, closed: r.closed.length, sent: r.sent.length });
     }
     // решение по черновику фильма: менеджер говорит «всё готово» (и финальный рендер 4K начинается сам) или «нужны правки»
     if (m === 'POST' && p === '/api/review') {

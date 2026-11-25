@@ -783,3 +783,14 @@ pre.desc { white-space: pre-wrap; font-family: inherit; font-size: 13px; margin:
 .ready-fold > summary:hover { background: var(--panel2); color: var(--text); }
 .ready-list > .ready-fold { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 4px 8px 8px; margin-bottom: 10px; }
 .ready-old { border-top: 1px solid var(--line); padding-top: 6px; margin-top: 6px; }
+
+/* статус правки словами для человека (lib/noteflow.mjs) и полоска «Я закончил правки» */
+.note-human { margin: 5px 0 2px; padding: 4px 8px; border-radius: 6px; font-size: 12.5px; line-height: 1.35; background: var(--panel2); border-left: 3px solid var(--muted); display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.note-human.writing { border-left-color: #78c8ff; }
+.note-human.sent, .note-human.accepted, .note-human.working { border-left-color: #e0b24a; }
+.note-human.rendering, .note-human.fixed { border-left-color: #8fd18f; }
+.note-human.ready, .note-human.verified { border-left-color: var(--green2); }
+.note-human .where { cursor: pointer; text-decoration: underline; color: var(--text); }
+.batch-bar { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 60; display: flex; align-items: center; gap: 14px; max-width: min(920px, 92vw); padding: 10px 14px; border-radius: 12px; background: #1b2633; border: 1px solid #78c8ff; box-shadow: 0 8px 30px rgba(0, 0, 0, .5); font-size: 13.5px; line-height: 1.35; }
+.batch-bar[hidden] { display: none; }
+.batch-bar .btn { white-space: nowrap; }

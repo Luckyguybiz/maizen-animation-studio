@@ -5,6 +5,9 @@
 //   node studio/bin/notes.mjs set <id>[,<id>...] fixed|verified|in_progress|open [--msg "что сделано"]
 //   node studio/bin/notes.mjs reply <id> --msg "ответ"          (сообщение без смены статуса)
 //   node studio/bin/notes.mjs add --text "..." [--scene scene1] [--time 12.5] [--image PATH]   (заметка агента)
+//   node studio/bin/notes.mjs wait --session "ИМЯ" [--minutes 50]   ждать правки, переданные этой сессии (в фоне: выход будит)
+//   node studio/bin/notes.mjs dispatch [--json]                     кому переданы открытые правки, какие пачки ещё пишутся
+//   node studio/bin/notes.mjs settle [--film ep2-beach]             закрыть пачку владельца сейчас (кнопка «Я закончил правки»)
 // --open: всё, что ещё не исправлено (open и in_progress). Через сервер, а если он не отвечает, прямо в data/notes.json.
 //
 // Очередь «Софт» (общие ошибки для сессии «Инженер студии», studio/ENGINEER.md):
@@ -18,6 +21,7 @@ import path from 'node:path';
 import { api, parseArgv, STATUSES, fmtTime, sendEvent, sessionName } from '../lib/common.mjs';
 import * as N from '../lib/notes.mjs';
 import * as Soft from '../lib/soft.mjs';
+import * as Flow from '../lib/noteflow.mjs';
 
 const a = parseArgv(process.argv.slice(2), ['open', 'json', 'help', 'all', 'suggested']);
 const [cmd, ...rest] = a._;
@@ -28,6 +32,9 @@ const usage = () => {
     'node studio/bin/notes.mjs set ID[,ID...] fixed|verified|in_progress|open [--msg TEXT]',
     'node studio/bin/notes.mjs reply ID --msg TEXT',
     'node studio/bin/notes.mjs add --text TEXT [--scene ID] [--time SEC] [--image PATH]',
+    'node studio/bin/notes.mjs wait --session ИМЯ [--minutes 50]      ждать правки, переданные этой сессии',
+    'node studio/bin/notes.mjs dispatch [--json]                     кому переданы открытые правки',
+    'node studio/bin/notes.mjs settle [--film ID]                    закрыть пачку владельца сейчас',
     '',
     'Очередь «Софт» (общие ошибки для «Инженера студии», studio/ENGINEER.md):',
     'node studio/bin/notes.mjs engine ID[,ID...] --why TEXT [--cls КЛАСС] [--session ИМЯ]',
@@ -63,9 +70,62 @@ function line(n) {
   const out = [`${head}: ${n.text}`];
   const img = n.imagePath || (n.image ? N.decorate(n).imagePath : null);
   if (img) out.push(`    кадр: ${img}`);
+  if (n.assigned && (n.status === 'open' || n.status === 'in_progress')) out.push(`    передана: «${n.assigned.session}» (${n.assigned.what || ''}), ${loc(n.assigned.at)}`);
   const last = (n.history || []).filter((h) => h.msg).at(-1);
   if (last) out.push(`    ${N.authorRu(last)} ${loc(last.time)}: ${last.msg}`);
   return out.join('\n');
+}
+
+
+// ---------------------------------------------------------------- путь правки (lib/noteflow.mjs)
+/** ждать правки, переданные этой сессии: выходит, как только они есть (или вышло время); запускают в фоне, выход будит */
+async function waitMine() {
+  const session = sessionName(typeof a.session === 'string' ? a.session : undefined);
+  if (!session || session === 'без имени') { console.error('назови сессию: --session "ИМЯ"'); process.exitCode = 2; return; }
+  const end = Date.now() + (Number(a.minutes) > 0 ? Number(a.minutes) : 50) * 60000;
+  for (;;) {
+    let list;
+    const r = await call('POST', '/api/notes/told', { session });
+    if (r) list = r.notes;
+    else {
+      // сервер молчит: раздаём и отмечаем сами, прямо в файле
+      const notes = N.loadNotes();
+      const sent = Flow.dispatch(notes, {});
+      list = Flow.untold(notes, session);
+      const at = new Date().toISOString();
+      for (const n of list) n.assigned.told = at;
+      if (sent.length || list.length) N.saveNotes(notes);
+      list = list.map(N.decorate);
+    }
+    if (list.length) {
+      console.log(`ПРАВКИ ДЛЯ «${session}»: ${list.length}. Пачка закрыта, автор закончил писать: правь все одним заходом, потом одна перерисовка.`);
+      warnManager(list);
+      for (const n of list) console.log(line(n));
+      console.log('Взял в работу: node studio/bin/notes.mjs set <id>,<id> in_progress. Исправил: set <id> fixed --msg "что сделано".');
+      return;
+    }
+    if (Date.now() >= end) { console.log(`правок для «${session}» за это время не передавали`); return; }
+    await new Promise((res) => setTimeout(res, 15000));
+  }
+}
+/** кому переданы открытые правки (сводка для координатора) и какие пачки ещё пишутся */
+async function dispatchSummary() {
+  const r = await call('GET', '/api/notes/flow');
+  const notes = N.loadNotes();
+  const sum = r ? r.summary : Flow.summary(notes), batches = r ? r.batches : N.settling(notes);
+  if (a.json) return console.log(JSON.stringify({ summary: sum, batches }, null, 1));
+  const hhmm = (ms) => new Date(ms).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+  for (const b of batches) console.log(`пачка пишется: ${N.authorRu(b)}, ${b.film}, правок ${b.ids.length}, закроется в ${hhmm(b.until)}`);
+  if (!sum.length) console.log('переданных открытых правок нет');
+  for (const s of sum) console.log(`«${s.session}» (${s.role}): открыто ${s.open}${s.untold ? `, из них сессия ещё не знает о ${s.untold}` : ''}, в работе ${s.working}: ${s.ids.map((i) => '#' + i).join(' ')}`);
+}
+/** закрыть пачку автора сейчас (то же, что кнопка «Я закончил правки») */
+async function settle() {
+  const who = a.author === 'manager' ? { author: 'manager', by: typeof a.by === 'string' ? a.by : '' } : { author: 'owner' };
+  const film = typeof a.film === 'string' ? a.film : null;
+  let r = who.author === 'owner' ? await call('POST', '/api/notes/settle', { film }) : null;
+  if (!r) { const notes = N.loadNotes(); const ids = N.settleBatch(notes, who, film); const sent = Flow.dispatch(notes, {}); if (ids.length || sent.length) N.saveNotes(notes); r = { closed: ids, sent: sent.map((x) => ({ id: x.note.id, what: x.to.what, role: x.to.roleRu })) }; }
+  console.log(r.closed.length ? `пачка закрыта: правок ${r.closed.length}; передано ${r.sent.length}${r.sent.length ? ': ' + r.sent.map((x) => `#${x.id} ${x.what} (${x.role})`).join('; ') : ''}` : 'открытой пачки нет');
 }
 
 async function list() {
@@ -194,6 +254,9 @@ try {
   if (!cmd || a.help) { usage(); process.exit(cmd ? 0 : 2); }
   else if (cmd === 'engine') await engine(rest);
   else if (cmd === 'list' || cmd === 'ls') await list();
+  else if (cmd === 'wait') await waitMine();
+  else if (cmd === 'dispatch') await dispatchSummary();
+  else if (cmd === 'settle') await settle();
   else if (cmd === 'show') { if (!rest[0]) { usage(); process.exit(2); } await show(rest[0]); }
   else if (cmd === 'set') {
     const [ids, status] = rest;

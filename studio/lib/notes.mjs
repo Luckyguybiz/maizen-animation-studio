@@ -200,14 +200,30 @@ export function settling(notes, now = Date.now()) {
     list.sort((p, q) => Date.parse(p.created) - Date.parse(q.created));
     const last = Date.parse(list.at(-1).created);
     if (!(now - last < SETTLE_MS)) continue;
+    // автор сам закрыл пачку кнопкой «Я закончил правки» (settleBatch): ждать три минуты незачем
+    if (list.at(-1).settled) continue;
     // пачка: последние правки автора, между которыми не было перерыва длиннее SETTLE_MS
     const ids = [];
     for (let i = list.length - 1; i >= 0; i--) {
       if (i < list.length - 1 && Date.parse(list[i + 1].created) - Date.parse(list[i].created) >= SETTLE_MS) break;
+      if (list[i].settled) break;   // (закрытая раньше пачка: новая начинается после неё)
       ids.unshift(list[i].id);
     }
     const n = list.at(-1);
     out.push({ film: filmOfNote(n), author: n.author, by: n.by || '', last, until: last + SETTLE_MS, ids });
   }
   return out;
+}
+
+/**
+ * Автор закончил писать правки (кнопка «Я закончил правки»): его открытые пачки закрываются сразу, не дожидаясь
+ * SETTLE_MS. who: { author: 'owner' | 'manager', by: имя менеджера }, film: только к этому фильму (иначе ко всем).
+ * Возвращает номера правок закрытых пачек.
+ */
+export function settleBatch(notes, who, film = null, now = Date.now()) {
+  const mine = settling(notes, now).filter((b) => b.author === who.author && (b.by || '') === (who.by || '') && (!film || b.film === film));
+  const ids = new Set(mine.flatMap((b) => b.ids.map(String)));
+  const at = new Date(now).toISOString();
+  for (const n of notes) if (ids.has(String(n.id))) n.settled = at;
+  return [...ids];
 }

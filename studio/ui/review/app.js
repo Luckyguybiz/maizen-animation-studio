@@ -883,6 +883,29 @@ async function saveComposer() {
 }
 
 // ---------- правки к ролику
+const clock = (ms) => new Date(ms).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+/** статус правки словами для человека (его считает студия: human { kind, text с %T, time }); время в часах зрителя */
+function humanLine(hs) {
+  if (!hs || !hs.text) return '';
+  if (!hs.time) return hs.text.replace(/ \(до %t\)| \(начата %T\)| %T/g, '').replace('%t', '');
+  const d = new Date(hs.time), n = new Date(), hm = d.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+  const day = (x) => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime(), diff = Math.round((day(n) - day(d)) / 86400000);
+  const phrase = diff === 0 ? `в ${hm}` : diff === 1 ? `вчера в ${hm}` : `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')} в ${hm}`;
+  return hs.text.replace('%t', hm).replace('%T', phrase);
+}
+/** «Я закончил правки»: пачка закрывается сразу, правки уходят исполнителям */
+async function settleBatch() {
+  if (S.settling) return;
+  S.settling = true; S.sigs.batch = null; renderNotes();
+  try {
+    const r = await api('POST', '/api/notes/settle', {});
+    toast(r.closed ? `Правки переданы в работу: ${r.closed}` : 'Правки уже переданы');
+    await refresh();
+  } catch (e) {
+    if (e.status === 401) { toLogin(); return; }
+    toast(e.status === 429 ? e.message : `Не получилось: ${e.message}`, true);
+  } finally { S.settling = false; S.sigs.batch = null; S.sigs.notes = null; renderNotes(); }
+}
 async function patchNote(id, patch, okText) {
   try {
     await api('PATCH', `/api/notes/${encodeURIComponent(id)}`, patch);
@@ -977,6 +1000,7 @@ function noteCard(x, v) {
         h('span', { class: `chip ${STATUS_CHIP[n.status] || 'grey'}` }, STATUS[n.status] || n.status)),
       where ? h('div', { class: 'n-place' }, where) : null,
       h('div', { class: 'n-text' }, n.text),
+      n.human ? h('div', { class: `n-human ${n.human.kind}` }, humanLine(n.human), n.human.kind === 'ready' && x.at != null ? h('button', { class: 'n-more', type: 'button', onclick: go }, 'смотреть это место') : null) : null,
       h('div', { class: 'n-by' }, `Написал: ${authorWords(n)}${n.created ? `, ${when(n.created)}` : ''}`),
       replies,
       actions));
@@ -1000,20 +1024,23 @@ function renderNotes() {
   // пачка: пока человек пишет правки одну за другой, исправлять по ним не начинают (lib/notes.mjs, settling): говорим
   // ему об этом, чтобы он не ждал переделки после каждой
   {
-    const me = S.site.me || {}, mine = (S.site.notes || []).filter((n) => n.status === 'open' && (me.role === 'owner' ? n.author === 'owner' : n.author === 'manager' && n.by === me.name));
-    const last = Math.max(0, ...mine.map((n) => Date.parse(n.created) || 0)), until = last + BATCH_MS, open = Date.now() < until;
-    // (в пачке последние правки подряд: между соседними меньше BATCH_MS)
-    const times = mine.map((n) => Date.parse(n.created) || 0).sort((p, q) => q - p);
-    let fresh = open ? 1 : 0;
-    while (open && fresh < times.length && times[fresh - 1] - times[fresh] < BATCH_MS) fresh++;
+    // (что правка ещё в пачке, говорит студия: human.kind 'writing' и время, до которого ждут; кнопка «Я закончил правки»
+    // закрывает пачку сразу: правки уходят исполнителям, не дожидаясь трёх минут)
+    const me = S.site.me || {}, mine = (S.site.notes || []).filter((n) => n.human?.kind === 'writing' && (me.role === 'owner' ? n.author === 'owner' : n.author === 'manager' && n.by === me.name));
+    const until = Math.max(0, ...mine.map((n) => n.human.time || 0)), open = mine.length > 0 && Date.now() < until;
     const el = $('batchInfo');
-    el.hidden = !open;
-    if (open) el.textContent = `Ваши правки приняты (${fresh}). Исправлять начнут все сразу после ${new Date(until).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })}, если вы не напишете ещё: пишите спокойно, новая правка ничего не перезапускает.`;
+    once('batch', [open, mine.length, until, S.settling], () => {
+      el.hidden = !open;
+      if (!open) { el.replaceChildren(); return; }
+      el.replaceChildren(
+        h('span', null, `Ваши правки приняты (${mine.length}). Пишите спокойно: исправлять начнут все сразу, когда вы закончите. Если ничего не добавите, передадим их в работу в ${clock(until)}.`),
+        h('button', { class: 'btn good small batch-done', type: 'button', disabled: !!S.settling, onclick: settleBatch }, S.settling ? 'Передаём...' : 'Я закончил правки: передать в работу сейчас'));
+    });
   }
   // пока человек пишет ответ в списке, список не перестраиваем: текст не должен пропасть
   if (S.reply && $('replyText') && S.sigs.notes != null) return;
   const shown = list.filter((x) => FILTERS[S.filter](x.n));
-  const data = [S.selId, S.filter, S.hiNote, S.reply, shown.map((x) => [x.n.id, x.at, x.n.status, x.n.text, x.n.imageUrl && String(x.n.imageUrl).slice(0, 120), x.n.author, x.n.by, x.n.created, (x.n.history || []).length, x.lost?.scene]), new Date().getDate()];
+  const data = [S.selId, S.filter, S.hiNote, S.reply, shown.map((x) => [x.n.id, x.at, x.n.status, x.n.text, x.n.imageUrl && String(x.n.imageUrl).slice(0, 120), x.n.human && [x.n.human.kind, x.n.human.time], x.n.author, x.n.by, x.n.created, (x.n.history || []).length, x.lost?.scene]), new Date().getDate()];
   once('notes', data, () => {
     const box = $('noteList');
     if (!v && !isGeneral()) { box.replaceChildren(); return; }

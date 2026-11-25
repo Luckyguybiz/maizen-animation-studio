@@ -311,3 +311,14 @@ textarea:focus, input:focus { outline: 1px solid var(--accent); outline-offset: 
 }
 
 @media (max-width: 799px) { .note-bar kbd { display: none; } }
+
+/* статус правки словами для человека: где она сейчас и когда ждать */
+.n-human { margin: 5px 0 3px; padding: 5px 8px; border-radius: 6px; font-size: 12.5px; line-height: 1.35; background: rgba(255, 255, 255, .05); border-left: 3px solid var(--dim); }
+.n-human.writing { border-left-color: #78c8ff; background: rgba(120, 200, 255, .08); }
+.n-human.sent, .n-human.accepted { border-left-color: #e0b24a; }
+.n-human.working { border-left-color: #e0b24a; background: rgba(224, 178, 74, .09); }
+.n-human.rendering, .n-human.fixed { border-left-color: #8fd18f; }
+.n-human.ready, .n-human.verified { border-left-color: #58c46e; background: rgba(88, 196, 110, .1); }
+.n-human .n-more { margin-left: 8px; }
+.batch-info { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.batch-info .batch-done { margin-left: auto; white-space: nowrap; }
