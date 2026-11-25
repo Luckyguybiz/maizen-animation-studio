@@ -263,7 +263,7 @@ accept(f'sight JJ@{k}', 'плавник проплывает между JJ и о
 # 21. the reveal, for us only: the boss comes up out of the water, the fin fixed on the top of his helmet (#92: worn on
 # his head, so it is clear the fin was him all along), a snorkel and a ring; he winks at the lens
 BX, BZ = WATER_JJ[0] + 9, WATER_JJ[1] + 1
-FIN_HAT = {'kind': 'fin_helmet', 'part': 'Head', 'at': [0, 0.55, 0.1], 'scale': 0.1, 'turn': [0, -90, 0]}
+FIN_HAT = {'kind': 'fin_helmet', 'part': 'Head', 'at': [0, 0.85, 0.1], 'scale': 0.1, 'turn': [0, -90, 0]}
 t = shot(2.0, {
     'BOSSW': actor(BX, BZ, 160, 'evil_rub_hands', 'smug', act=[{'t': 0.0, 'lift': 0.8, 'dur': 0.5}] + busy('evil_rub_hands', 'arms_crossed_smug', 0.3, 2.0, 0.5),
                    dy=-2.5, wear=[FIN_HAT]),

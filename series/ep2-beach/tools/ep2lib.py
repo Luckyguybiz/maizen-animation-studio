@@ -199,7 +199,7 @@ def busy(a, b, t0, t1, step=0.5, face=None):
     return out
 
 
-def sway(t0, t1, deg=3.0, every=0.9):
+def sway(t0, t1, deg=3.0, every=0.9, lift=0.07):
     """a body at rest shifts its weight: the whole body turns a few degrees to one side, to the other, and at the end
     back to where it stood, with a breath of a lift each time (in place of the engine's cycle «shake», which swings the
     head ±30 degrees: the manager, 25.11, #114, #119, #121-#123)"""
@@ -210,7 +210,8 @@ def sway(t0, t1, deg=3.0, every=0.9):
         d = min(every, t1 - t)
         if abs(target - at) > 1e-6:
             out.append({'t': round(t, 2), 'turn': round(target - at, 2), 'dur': round(d * 0.8, 2), 'sway': True})
-        out.append({'t': round(t + 0.05, 2), 'lift': 0.07, 'dur': round(d * 0.7, 2), 'sway': True})
+        if lift:
+            out.append({'t': round(t + 0.05, 2), 'lift': lift, 'dur': round(d * 0.7, 2), 'sway': True})
         at = target
         t += every
         k += 1
@@ -222,14 +223,10 @@ def snore(t0, dur):
 
 
 def shake(t0, dur, hz=1.0):
-    # the engine's cycle «shake» swings the head ±30 degrees at 1.6 x hz (a «no, no»): the manager, 25.11 (#114, #119,
-    # #121-#123), saw heads jerking all through the beach. A shudder of the body instead: small hops in its beat
-    out, t, step = [], t0, 1.0 / max(1.5, 2 * hz)
-    while t < t0 + dur - 0.05:
-        out.append({'t': round(t, 2), 'lift': 0.08, 'dur': round(step, 2)})
-        t += step
-    return out
-
+    """a shudder (fear, cold, a sneeze): the body turns a little to one side and the other, quickly, and comes back. Not
+    the engine's cycle «shake» (it swings the head ±30 degrees: #114, #119, #121-#123) and not hops (they read as
+    trembling knees: the owner, #136)"""
+    return sway(t0, t0 + dur, deg=6.0, every=max(0.4, 0.8 / max(hz, 0.5)), lift=0.05)
 
 def accept(gap, why):
     S['accept'].append({'gap': gap, 'why': why})

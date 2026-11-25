@@ -355,13 +355,16 @@ def pillagers():
     for name in ('pillager', 'pillager_boss'):
         im.save(os.path.join(SKINS, f'{name}.png'))
     iron = lambda n, i, j: (120, 124, 130) if (i + j) % 4 == 0 else (150, 154, 160)
-    save(box_picture(9, 3, 9, iron), 'pillager-helmet.png')
-    gold = lambda n, i, j: (250, 200, 50) if j == 1 and n not in ('top', 'bottom') else iron(n, i, j)
-    save(box_picture(9, 3, 9, gold), 'pillager_boss-helmet.png')
+    save(box_picture(10, 4, 10, iron), 'pillager-helmet.png')
+    gold = lambda n, i, j: (250, 200, 50) if j == 2 and n not in ('top', 'bottom') else iron(n, i, j)
+    save(box_picture(10, 4, 10, gold), 'pillager_boss-helmet.png')
     save(box_picture(3, 2, 1, lambda n, i, j: (12, 12, 12)), 'pillager_boss-patch.png')
     base = read_json('villager.json')
     look = dict(base['look']); look.update({'iris': [30, 30, 34], 'irisDark': [30, 30, 34]})
-    helmet = lambda img: {'name': 'helmet', 'attach': 'Head', 'size': [9, 3, 9], 'offset': [0, 3.6, 0], 'image': img}
+    # the helmet a little wider than the villager's hat layer (8 + 2 x 0.5 = 9 pixels: at 9 the two faces fought on the
+    # sides of the head) and low enough to cover the forehead and the hat layer's edge over it (the owner, 25.11, #139:
+    # «в скине на голове баги, текстуры отходят на лбу»)
+    helmet = lambda img: {'name': 'helmet', 'attach': 'Head', 'size': [10, 4, 10], 'offset': [0, 3.3, 0], 'image': img}
     put_json('pillager.json', {**base, 'hero': {'name': 'Pillager'}, 'look': look, 'boxes': [helmet('pillager-helmet.png')]})
     put_json('pillager_boss.json', {**base, 'hero': {'name': 'Pillager Boss'}, 'look': look,
                                     'boxes': [helmet('pillager_boss-helmet.png'),
