@@ -37,7 +37,21 @@ VOICE_OF = {'JJ': 'jj', 'SIS': 'sister', 'DSIS': 'sister', 'MIK': 'mikey', 'MIKF
 
 
 def part(pid):
-    S.update({'shots': [], 'lines': [], 'cues': [], 'T': 0.0, 'id': pid, 'accept': [], 'captions': []})
+    S.update({'shots': [], 'lines': [], 'cues': [], 'T': 0.0, 'id': pid, 'accept': [], 'captions': [], 'said': 0})
+
+
+def cut_lines():
+    """the lines taken out of the beach (the owner, 25.11: «речи на треть меньше, добавить действия»): the ids of the
+    takes the editor's map crosses out (series/ep2-beach/cut-map.md: «`<id>` ...: убрать»). A cut line is not said and
+    its take not used; the ids of the other lines stay as they are (a take is named by its place in the part)"""
+    import re
+    f = os.path.join(EP, 'cut-map.md')
+    if not os.path.exists(f):
+        return set()
+    return set(re.findall(r'`([a-z0-9]+_x?\d+)`[^`\n]*?: убрать', open(f, encoding='utf-8').read()))
+
+
+CUT = cut_lines()
 
 
 def snd(name):
@@ -174,8 +188,11 @@ def bob(acts, t0, t1, every=0.9, lift=0.2):
 def say(t, who, text, dur, key=None):
     """a line: shown only as mouth movement (no subtitles, as the owner asked for the first video); its take, when the
     voice script has made it, sets how long it lasts and moves the mouth by its loudness"""
-    n = len([l for l in S['lines']]) + 1
+    S['said'] = S.get('said', 0) + (0 if key else 1)
+    n = S['said']
     lid = key or f"{S['id']}_{n:02d}"
+    if lid in CUT:
+        return
     l = {'t': round(t, 3), 'who': who, 'text': text, 'dur': dur, 'sub': False, 'id': lid}
     take = f'{VOICE}/{lid}.wav'
     l['room'] = dur
