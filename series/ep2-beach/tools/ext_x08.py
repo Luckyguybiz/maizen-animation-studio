@@ -237,7 +237,7 @@ t = beat({'JJ': top('JJ', 'point_side_happy', 'anger', RUNTO, act=busy('point_si
 
 # 20. the three slide down the hill and run after them, sand flying
 t = beat({w: A(w, 'run_happy', 'anger', at=(H[0] + dx, H[1] - 10.0), look=RUNTO,
-               act=[{'t': 0.1 + 0.15 * k, 'move': [0.0, -16.0], 'dur': 1.6, 'lift': 0.4}])
+               act=[{'t': 0.1 + 0.15 * k, 'walk': [[H[0] + dx, H[1] - 26.0]], 'dur': 1.6, 'run': True}])   # (the owner #152: a run, legs and all, not a slide)
           for k, (w, dx) in enumerate((('JJ', -2.0), ('SIS', 0.0), ('MIK', 2.0)))},
          wide('JJ', [H[0] - 22, 6.0, H[1] - 22], [H[0] - 1, 3.0, H[1] - 15], 54), [], dur=1.8, gaze=False,
          props=[HILL], fx=[fx('dust', 'JJ', 0.3), fx('dust', 'SIS', 0.5), fx('dust', 'MIK', 0.7)])

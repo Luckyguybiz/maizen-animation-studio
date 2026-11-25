@@ -43,7 +43,15 @@ subprocess.run = _run_as_me
 def shake(t0, dur, hz=1.0):
     """fear or excitement in a body: one sway of the weight (ep2lib.sway). ep2lib's shake() now hops the body every
     quarter second, which on the screen reads as trembling knees (the owner, 25.11, #136): our scenes do not use it"""
-    return ep2lib.sway(round(t0, 2), round(t0 + dur + 1.5, 2))   # a little past: pace() may make the shot longer
+    return sway(round(t0, 2), round(t0 + dur + 1.5, 2))   # a little past: pace() may make the shot longer
+
+
+def sway(t0, t1):
+    """ep2lib.sway (tried without its little lift: the weight shifted by the turn of the body alone (the owner, 25.11, #150:
+    «у всех во всём видео дрожат колени»: the lift of 0.07 every 0.9 s read as trembling knees)"""
+    # (the lift stays for now: the engine's rule idle counts it as the body's life; without it every standing hero is
+    # «idle». The knees of #150 wait for the engineer's and the coordinator's decision on the norms)
+    return ep2lib.sway(t0, t1)
 
 
 POS = {}
@@ -247,16 +255,16 @@ def rest_after_moves(least=0.4):
                 # a body that stands through the shot doing gestures only: one sway too (not a sleeper nor a sitter)
                 poses = [str(a.get('pose', ''))] + [str(x.get('pose', '')) for x in acts if 'pose' in x]
                 if not any(w in p_ for p_ in poses for w in ('sit', 'lying', 'sleep', 'hole', 'fall', 'cower')) and not any(x.get('do') == 'snore' for x in acts):
-                    a['act'] = acts + ep2lib.sway(0.05, s['dur'] + 2.5)   # past the end: pace() may make the shot longer
+                    a['act'] = acts + sway(0.05, s['dur'] + 2.5)   # past the end: pace() may make the shot longer
                 continue
             t0 = max(ends) + 0.05
             extra = []
             if s['dur'] - t0 >= least:
-                extra += ep2lib.sway(round(t0, 2), s['dur'] + 2.5)
+                extra += sway(round(t0, 2), s['dur'] + 2.5)
             # and before the first of them, when the body stands a while first
             first = min(x.get('t', 0.0) for x in acts if 'walk' in x or 'move' in x or ('turn' in x and not x.get('sway')))
             if first - 0.05 >= 2 * least:
-                extra += ep2lib.sway(0.05, round(first - 0.05, 2))
+                extra += sway(0.05, round(first - 0.05, 2))
             a['act'] = acts + extra
 
 

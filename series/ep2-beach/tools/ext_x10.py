@@ -48,7 +48,7 @@ talk('SIS', 'Me? Really?! Me?!', 'HOST', 'hands_up_small', 'surprise', alt='hand
 
 # 5. the host pushes the chest over to her
 t = beat({'HOST': on_stage('HOST', 'push_hands', 'joy', 'SIS', act=busy('push_hands', 'open_palms_explain', 0.0, 3.0, 0.6)),
-          'SIS': on_stage('SIS', 'stand_smile', 'joy', 'HOST', act=[{'t': 1.0, 'pose': 'jump_joy', 'lift': 0.5}])},
+          'SIS': on_stage('SIS', 'stand_smile', 'joy', 'HOST', act=[{'t': 1.0, 'pose': 'jump_joy', 'lift': 0.5, 'dur': 0.5}, {'t': 1.55, 'pose': 'hands_up_small'}])},
          two('HOST', 'SIS', lean=0.2, dy=Y), [('HOST', 'For the throw that caught the bandits!', 0.2)], gaze=False,
          fx=[fx('sparkles', 'SIS', 1.1), fx('sparkles', 'HOST', 0.4)])
 cue(t + 0.3, 'block/chest/open', -8)
@@ -103,8 +103,8 @@ for k in (0.0, 0.25, 0.5, 0.9):
 
 # 13. the sister: now... who wants watermelon? I'm buying! JJ and Mikey: me! me!
 t = beat({'SIS': on_stage('SIS', 'point_side_happy', 'joy', 'JJ', act=busy('point_side_happy', 'hands_hips', 0.0, 4.0, 0.7)),
-          'JJ': on_stage('JJ', 'hands_up_small', 'laugh', 'SIS', act=[{'t': 1.9, 'pose': 'jump_joy', 'lift': 0.5}]),
-          'MIK': on_stage('MIK', 'hands_up_small', 'laugh', 'SIS', props=SPADE, act=[{'t': 2.0, 'pose': 'jump_joy', 'lift': 0.5}])},
+          'JJ': on_stage('JJ', 'hands_up_small', 'laugh', 'SIS', act=[{'t': 1.9, 'pose': 'jump_joy', 'lift': 0.5, 'dur': 0.5}, {'t': 2.45, 'pose': 'hands_up_small'}]),
+          'MIK': on_stage('MIK', 'hands_up_small', 'laugh', 'SIS', props=SPADE, act=[{'t': 2.0, 'pose': 'jump_joy', 'lift': 0.5, 'dur': 0.5}, {'t': 2.55, 'pose': 'hands_up_small'}])},
          wide('SIS', [ST[0] - 4.0, 6.6, ST[1] - 14.0], [ST[0] - 2.5, 5.8, ST[1]], 48),
          [('SIS', 'Now... who wants watermelon? I\'m buying!', 0.2), ('JJ', 'Me! Me! Me!', 2.6)],
          fx=[fx('hearts', 'MIK', 2.2)])
