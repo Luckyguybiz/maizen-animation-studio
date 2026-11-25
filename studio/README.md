@@ -73,6 +73,8 @@ studio/
   lib/critic.mjs       критик кадров: описание кадра вслепую, потом сверка с планом
   bin/ai-watch.mjs     сторож моделей: сам ставит критика на новые ролики сцен и куски фильма, сам вычитывает реплики (lib/aiwatch.mjs, отчёты в data/ai)
   tools/download-models.ps1, tools/install-runtimes.sh, tools/pause-downloads.ps1   загрузка весов, окружения, пауза загрузок
+  tools/engine-check.mjs  проверка движка (render-blocky --check) на всех нынешних планах и сравнение двух прогонов по нормам (ENGINEER.md)
+  tools/lib-swap.mjs      подмена библиотеки мира собранной рядом (lib-new) без порчи идущих рендеров: проверка, ожидание, переименование, откат
   ui/                  страница без сборки: index.html, style.css, app.js, util.js, panels.js, stage.js, ready.js, soft.js (блок «Софт»)
   ui/review/           сайт проверки для менеджера: index.html, login.html, app.js, style.css
   data/events.jsonl    лента: по строке JSON на событие, только дописывать
