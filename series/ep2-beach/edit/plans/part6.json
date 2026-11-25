@@ -1,0 +1,5983 @@
+{
+ "id": "ep2-part6",
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "steps": {
+  "look": "reference"
+ },
+ "life": true,
+ "cast": {
+  "BOSS": {
+   "role": "pillager_boss",
+   "outfit": 1
+  },
+  "DSIS": {
+   "role": "jj_sister_beach_dark",
+   "outfit": 1
+  },
+  "HOST": {
+   "role": "host",
+   "outfit": 1
+  },
+  "JJ": {
+   "role": "jj_beach",
+   "outfit": 1
+  },
+  "MIK": {
+   "role": "mikey_beach",
+   "outfit": 1
+  },
+  "P1": {
+   "role": "pillager",
+   "outfit": 1
+  },
+  "P2": {
+   "role": "pillager",
+   "outfit": 1
+  },
+  "SIS": {
+   "role": "jj_sister_beach",
+   "outfit": 1
+  }
+ },
+ "speakers": {
+  "BOSS": {
+   "color": "#b0b0b0"
+  },
+  "DSIS": {
+   "color": "#ff5050"
+  },
+  "HOST": {
+   "color": "#ffd75f"
+  },
+  "JJ": {
+   "color": "#5fc8ff"
+  },
+  "MIK": {
+   "color": "#9be15d"
+  },
+  "P1": {
+   "color": "#b0b0b0"
+  },
+  "P2": {
+   "color": "#b0b0b0"
+  },
+  "SIS": {
+   "color": "#ff8cc8"
+  }
+ },
+ "shots": [
+  {
+   "dur": 2.64,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "DSIS": {
+     "place": [
+      54.5,
+      24.5,
+      180,
+      3
+     ],
+     "pose": "float_hover",
+     "face": "anger",
+     "act": [
+      {
+       "t": 0,
+       "pose": "float_hover"
+      },
+      {
+       "t": 0.5,
+       "pose": "power_spread"
+      },
+      {
+       "t": 1,
+       "pose": "float_hover"
+      },
+      {
+       "t": 1.5,
+       "pose": "power_spread"
+      },
+      {
+       "t": 0.05,
+       "turn": 3,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 0.1,
+       "lift": 0.07,
+       "dur": 0.63,
+       "sway": true
+      },
+      {
+       "t": 0.95,
+       "turn": -6,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 1,
+       "lift": 0.07,
+       "dur": 0.63,
+       "sway": true
+      },
+      {
+       "t": 1.85,
+       "turn": 3,
+       "dur": 0.63,
+       "sway": true
+      },
+      {
+       "t": 1.9,
+       "lift": 0.07,
+       "dur": 0.55,
+       "sway": true
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "DSIS",
+    "eye": [
+     70.5,
+     6,
+     38.5
+    ],
+    "look": [
+     54.5,
+     5.5,
+     24.5
+    ],
+    "fov": 50,
+    "move": "push",
+    "amt": 0.15
+   },
+   "fx": [
+    {
+     "type": "runes",
+     "on": "DSIS",
+     "t": 0,
+     "dur": 1.9,
+     "hand": "Right",
+     "color": [
+      230,
+      40,
+      40
+     ]
+    },
+    {
+     "type": "runes",
+     "on": "DSIS",
+     "t": 0,
+     "dur": 1.9,
+     "hand": "Left",
+     "color": [
+      230,
+      40,
+      40
+     ]
+    },
+    {
+     "type": "crumbs",
+     "on": "DSIS",
+     "t": 0.3,
+     "tex": "sand"
+    },
+    {
+     "type": "crumbs",
+     "on": "DSIS",
+     "t": 1.1,
+     "tex": "sand"
+    },
+    {
+     "type": "spell",
+     "on": "DSIS",
+     "t": 0,
+     "dur": 4,
+     "rate": 18,
+     "color": [
+      230,
+      40,
+      40
+     ]
+    },
+    {
+     "type": "spell",
+     "t": 0,
+     "dur": 4,
+     "rate": 14,
+     "color": [
+      230,
+      40,
+      40
+     ],
+     "at": [
+      54.5,
+      1.6500000000000001,
+      24.5
+     ]
+    },
+    {
+     "type": "spell",
+     "t": 0,
+     "dur": 4,
+     "rate": 10,
+     "color": [
+      255,
+      140,
+      60
+     ],
+     "at": [
+      54.5,
+      0.4,
+      24.5
+     ]
+    },
+    {
+     "type": "smoke",
+     "on": "DSIS",
+     "t": 0,
+     "dur": 4,
+     "rate": 3,
+     "color": [
+      120,
+      20,
+      20
+     ],
+     "size": 0.9
+    },
+    {
+     "type": "crumbs",
+     "t": 0,
+     "at": [
+      54.5,
+      0.3,
+      24.5
+     ],
+     "tex": "sand"
+    },
+    {
+     "type": "crumbs",
+     "t": 0.5,
+     "at": [
+      54.5,
+      0.3,
+      24.5
+     ],
+     "tex": "sand"
+    },
+    {
+     "type": "crumbs",
+     "t": 1,
+     "at": [
+      54.5,
+      0.3,
+      24.5
+     ],
+     "tex": "sand"
+    },
+    {
+     "type": "crumbs",
+     "t": 1.5,
+     "at": [
+      54.5,
+      0.3,
+      24.5
+     ],
+     "tex": "sand"
+    },
+    {
+     "type": "crumbs",
+     "t": 2,
+     "at": [
+      54.5,
+      0.3,
+      24.5
+     ],
+     "tex": "sand"
+    },
+    {
+     "type": "crumbs",
+     "t": 2.5,
+     "at": [
+      54.5,
+      0.3,
+      24.5
+     ],
+     "tex": "sand"
+    },
+    {
+     "type": "crumbs",
+     "t": 3,
+     "at": [
+      54.5,
+      0.3,
+      24.5
+     ],
+     "tex": "sand"
+    },
+    {
+     "type": "crumbs",
+     "t": 3.5,
+     "at": [
+      54.5,
+      0.3,
+      24.5
+     ],
+     "tex": "sand"
+    },
+    {
+     "type": "spark",
+     "on": "DSIS",
+     "t": 0.3,
+     "color": [
+      230,
+      40,
+      40
+     ],
+     "count": 10
+    },
+    {
+     "type": "spark",
+     "on": "DSIS",
+     "t": 1,
+     "color": [
+      230,
+      40,
+      40
+     ],
+     "count": 10
+    },
+    {
+     "type": "spark",
+     "on": "DSIS",
+     "t": 1.7,
+     "color": [
+      230,
+      40,
+      40
+     ],
+     "count": 10
+    },
+    {
+     "type": "spark",
+     "on": "DSIS",
+     "t": 2.4,
+     "color": [
+      230,
+      40,
+      40
+     ],
+     "count": 10
+    },
+    {
+     "type": "spark",
+     "on": "DSIS",
+     "t": 3.1,
+     "color": [
+      230,
+      40,
+      40
+     ],
+     "count": 10
+    }
+   ],
+   "light": "blocky-sunset",
+   "establish": true,
+   "props": [
+    {
+     "kind": "seabuoy",
+     "at": [
+      -27.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      17.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      40,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      62.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      85,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      107.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      130,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      152.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    }
+   ]
+  },
+  {
+   "dur": 1.52,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "DSIS": {
+     "place": [
+      54.5,
+      24.5,
+      180,
+      3
+     ],
+     "pose": "float_hover",
+     "face": "shout",
+     "act": [
+      {
+       "t": 0.1,
+       "pose": "power_spread",
+       "lift": 0.4
+      },
+      {
+       "t": 0.05,
+       "turn": 3,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 0.1,
+       "lift": 0.07,
+       "dur": 0.63,
+       "sway": true
+      },
+      {
+       "t": 0.95,
+       "turn": -3,
+       "dur": 0.46,
+       "sway": true
+      },
+      {
+       "t": 1,
+       "lift": 0.07,
+       "dur": 0.4,
+       "sway": true
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "DSIS",
+    "eye": [
+     55.5,
+     7,
+     29.5
+    ],
+    "look": [
+     54.5,
+     7.3,
+     24.5
+    ],
+    "fov": 38,
+    "punch": 0.3,
+    "punch_t": 0.1,
+    "shake": 0.4,
+    "shake_t": 0.15
+   },
+   "fx": [
+    {
+     "type": "flash",
+     "on": "DSIS",
+     "t": 0.12,
+     "color": [
+      255,
+      80,
+      80
+     ]
+    },
+    {
+     "type": "spell",
+     "on": "DSIS",
+     "t": 0,
+     "dur": 3,
+     "rate": 18,
+     "color": [
+      230,
+      40,
+      40
+     ]
+    },
+    {
+     "type": "spell",
+     "t": 0,
+     "dur": 3,
+     "rate": 14,
+     "color": [
+      230,
+      40,
+      40
+     ],
+     "at": [
+      54.5,
+      1.6500000000000001,
+      24.5
+     ]
+    },
+    {
+     "type": "spell",
+     "t": 0,
+     "dur": 3,
+     "rate": 10,
+     "color": [
+      255,
+      140,
+      60
+     ],
+     "at": [
+      54.5,
+      0.4,
+      24.5
+     ]
+    },
+    {
+     "type": "smoke",
+     "on": "DSIS",
+     "t": 0,
+     "dur": 3,
+     "rate": 3,
+     "color": [
+      120,
+      20,
+      20
+     ],
+     "size": 0.9
+    },
+    {
+     "type": "crumbs",
+     "t": 0,
+     "at": [
+      54.5,
+      0.3,
+      24.5
+     ],
+     "tex": "sand"
+    },
+    {
+     "type": "crumbs",
+     "t": 0.5,
+     "at": [
+      54.5,
+      0.3,
+      24.5
+     ],
+     "tex": "sand"
+    },
+    {
+     "type": "crumbs",
+     "t": 1,
+     "at": [
+      54.5,
+      0.3,
+      24.5
+     ],
+     "tex": "sand"
+    },
+    {
+     "type": "crumbs",
+     "t": 1.5,
+     "at": [
+      54.5,
+      0.3,
+      24.5
+     ],
+     "tex": "sand"
+    },
+    {
+     "type": "crumbs",
+     "t": 2,
+     "at": [
+      54.5,
+      0.3,
+      24.5
+     ],
+     "tex": "sand"
+    },
+    {
+     "type": "crumbs",
+     "t": 2.5,
+     "at": [
+      54.5,
+      0.3,
+      24.5
+     ],
+     "tex": "sand"
+    },
+    {
+     "type": "spark",
+     "on": "DSIS",
+     "t": 0.3,
+     "color": [
+      230,
+      40,
+      40
+     ],
+     "count": 10
+    },
+    {
+     "type": "spark",
+     "on": "DSIS",
+     "t": 1,
+     "color": [
+      230,
+      40,
+      40
+     ],
+     "count": 10
+    },
+    {
+     "type": "spark",
+     "on": "DSIS",
+     "t": 1.7,
+     "color": [
+      230,
+      40,
+      40
+     ],
+     "count": 10
+    },
+    {
+     "type": "spark",
+     "on": "DSIS",
+     "t": 2.4,
+     "color": [
+      230,
+      40,
+      40
+     ],
+     "count": 10
+    }
+   ],
+   "light": "blocky-sunset",
+   "props": [
+    {
+     "kind": "seabuoy",
+     "at": [
+      -50,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -27.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      17.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      40,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      62.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      85,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      107.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      130,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      152.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    }
+   ]
+  },
+  {
+   "dur": 2.2,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "DSIS": {
+     "place": [
+      54.5,
+      24.5,
+      0,
+      3
+     ],
+     "pose": "power_spread",
+     "face": "anger",
+     "act": [
+      {
+       "t": 0,
+       "pose": "power_spread"
+      },
+      {
+       "t": 0.4,
+       "pose": "push_hands"
+      },
+      {
+       "t": 0.8,
+       "pose": "power_spread"
+      },
+      {
+       "t": 1.2,
+       "pose": "push_hands"
+      },
+      {
+       "t": 1.6,
+       "pose": "power_spread"
+      },
+      {
+       "t": 2,
+       "pose": "push_hands"
+      },
+      {
+       "t": 0.05,
+       "turn": 3,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 0.1,
+       "lift": 0.07,
+       "dur": 0.63,
+       "sway": true
+      },
+      {
+       "t": 0.95,
+       "turn": -6,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 1,
+       "lift": 0.07,
+       "dur": 0.63,
+       "sway": true
+      },
+      {
+       "t": 1.85,
+       "turn": 3,
+       "dur": 0.28,
+       "sway": true
+      },
+      {
+       "t": 1.9,
+       "lift": 0.07,
+       "dur": 0.25,
+       "sway": true
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "DSIS",
+    "eye": [
+     48.5,
+     6,
+     46
+    ],
+    "look": [
+     52.5,
+     4,
+     6
+    ],
+    "fov": 52
+   },
+   "fx": [
+    {
+     "type": "crumbs",
+     "on": "DSIS",
+     "t": 0.3,
+     "tex": "sand"
+    },
+    {
+     "type": "crumbs",
+     "on": "DSIS",
+     "t": 0.9,
+     "tex": "sand"
+    },
+    {
+     "type": "crumbs",
+     "on": "DSIS",
+     "t": 1.5,
+     "tex": "sand"
+    },
+    {
+     "type": "spell",
+     "on": "DSIS",
+     "t": 0,
+     "dur": 4.2,
+     "rate": 18,
+     "color": [
+      230,
+      40,
+      40
+     ]
+    },
+    {
+     "type": "spell",
+     "t": 0,
+     "dur": 4.2,
+     "rate": 14,
+     "color": [
+      230,
+      40,
+      40
+     ],
+     "at": [
+      54.5,
+      1.6500000000000001,
+      24.5
+     ]
+    },
+    {
+     "type": "spell",
+     "t": 0,
+     "dur": 4.2,
+     "rate": 10,
+     "color": [
+      255,
+      140,
+      60
+     ],
+     "at": [
+      54.5,
+      0.4,
+      24.5
+     ]
+    },
+    {
+     "type": "smoke",
+     "on": "DSIS",
+     "t": 0,
+     "dur": 4.2,
+     "rate": 3,
+     "color": [
+      120,
+      20,
+      20
+     ],
+     "size": 0.9
+    },
+    {
+     "type": "crumbs",
+     "t": 0,
+     "at": [
+      54.5,
+      0.3,
+      24.5
+     ],
+     "tex": "sand"
+    },
+    {
+     "type": "crumbs",
+     "t": 0.5,
+     "at": [
+      54.5,
+      0.3,
+      24.5
+     ],
+     "tex": "sand"
+    },
+    {
+     "type": "crumbs",
+     "t": 1,
+     "at": [
+      54.5,
+      0.3,
+      24.5
+     ],
+     "tex": "sand"
+    },
+    {
+     "type": "crumbs",
+     "t": 1.5,
+     "at": [
+      54.5,
+      0.3,
+      24.5
+     ],
+     "tex": "sand"
+    },
+    {
+     "type": "crumbs",
+     "t": 2,
+     "at": [
+      54.5,
+      0.3,
+      24.5
+     ],
+     "tex": "sand"
+    },
+    {
+     "type": "crumbs",
+     "t": 2.5,
+     "at": [
+      54.5,
+      0.3,
+      24.5
+     ],
+     "tex": "sand"
+    },
+    {
+     "type": "crumbs",
+     "t": 3,
+     "at": [
+      54.5,
+      0.3,
+      24.5
+     ],
+     "tex": "sand"
+    },
+    {
+     "type": "crumbs",
+     "t": 3.5,
+     "at": [
+      54.5,
+      0.3,
+      24.5
+     ],
+     "tex": "sand"
+    },
+    {
+     "type": "spark",
+     "on": "DSIS",
+     "t": 0.3,
+     "color": [
+      230,
+      40,
+      40
+     ],
+     "count": 10
+    },
+    {
+     "type": "spark",
+     "on": "DSIS",
+     "t": 1,
+     "color": [
+      230,
+      40,
+      40
+     ],
+     "count": 10
+    },
+    {
+     "type": "spark",
+     "on": "DSIS",
+     "t": 1.7,
+     "color": [
+      230,
+      40,
+      40
+     ],
+     "count": 10
+    },
+    {
+     "type": "spark",
+     "on": "DSIS",
+     "t": 2.4,
+     "color": [
+      230,
+      40,
+      40
+     ],
+     "count": 10
+    },
+    {
+     "type": "spark",
+     "on": "DSIS",
+     "t": 3.1,
+     "color": [
+      230,
+      40,
+      40
+     ],
+     "count": 10
+    },
+    {
+     "type": "spark",
+     "on": "DSIS",
+     "t": 3.8,
+     "color": [
+      230,
+      40,
+      40
+     ],
+     "count": 10
+    }
+   ],
+   "props": [
+    {
+     "kind": "castle_great1",
+     "at": [
+      52.5,
+      -11,
+      6
+     ],
+     "scale": 0.85,
+     "to": [
+      52.5,
+      0,
+      6
+     ],
+     "tm": 0.1,
+     "dur": 1.6,
+     "ease": "out"
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -27.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      17.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      40,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      62.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      85,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      107.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      130,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    }
+   ],
+   "light": "blocky-sunset",
+   "back": true
+  },
+  {
+   "dur": 1.38,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      46.5,
+      24.5,
+      -20
+     ],
+     "pose": "sit_ground",
+     "face": "surprise",
+     "act": [
+      {
+       "t": 0.05,
+       "lift": 0.05,
+       "dur": 0.56,
+       "sway": true
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "eye": [
+     45,
+     3,
+     19
+    ],
+    "look": [
+     46.5,
+     2.2,
+     24.5
+    ],
+    "fov": 38
+   },
+   "fx": [
+    {
+     "type": "emote",
+     "on": "JJ",
+     "t": 0.1,
+     "icon": "exclaim",
+     "dur": 0.8
+    }
+   ],
+   "light": "blocky-sunset",
+   "props": [
+    {
+     "kind": "seabuoy",
+     "at": [
+      -72.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -50,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -27.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      17.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      40,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      62.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      85,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      107.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      130,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      152.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    }
+   ]
+  },
+  {
+   "dur": 2.4,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "DSIS": {
+     "place": [
+      54.5,
+      24.5,
+      0,
+      3
+     ],
+     "pose": "power_spread",
+     "face": "anger",
+     "act": [
+      {
+       "t": 0,
+       "pose": "push_hands"
+      },
+      {
+       "t": 0.4,
+       "pose": "power_spread"
+      },
+      {
+       "t": 0.8,
+       "pose": "push_hands"
+      },
+      {
+       "t": 1.2,
+       "pose": "power_spread"
+      },
+      {
+       "t": 1.6,
+       "pose": "push_hands"
+      },
+      {
+       "t": 0.05,
+       "turn": 3,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 0.1,
+       "lift": 0.07,
+       "dur": 0.63,
+       "sway": true
+      },
+      {
+       "t": 0.95,
+       "turn": -6,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 1,
+       "lift": 0.07,
+       "dur": 0.63,
+       "sway": true
+      },
+      {
+       "t": 1.85,
+       "turn": 3,
+       "dur": 0.44,
+       "sway": true
+      },
+      {
+       "t": 1.9,
+       "lift": 0.07,
+       "dur": 0.38,
+       "sway": true
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "DSIS",
+    "eye": [
+     74.5,
+     8,
+     13
+    ],
+    "look": [
+     52.5,
+     6,
+     43
+    ],
+    "fov": 52
+   },
+   "fx": [
+    {
+     "type": "crumbs",
+     "on": "DSIS",
+     "t": 0.4,
+     "tex": "sand"
+    },
+    {
+     "type": "spell",
+     "on": "DSIS",
+     "t": 0,
+     "dur": 3.8,
+     "rate": 18,
+     "color": [
+      230,
+      40,
+      40
+     ]
+    },
+    {
+     "type": "spell",
+     "t": 0,
+     "dur": 3.8,
+     "rate": 14,
+     "color": [
+      230,
+      40,
+      40
+     ],
+     "at": [
+      54.5,
+      1.6500000000000001,
+      24.5
+     ]
+    },
+    {
+     "type": "spell",
+     "t": 0,
+     "dur": 3.8,
+     "rate": 10,
+     "color": [
+      255,
+      140,
+      60
+     ],
+     "at": [
+      54.5,
+      0.4,
+      24.5
+     ]
+    },
+    {
+     "type": "smoke",
+     "on": "DSIS",
+     "t": 0,
+     "dur": 3.8,
+     "rate": 3,
+     "color": [
+      120,
+      20,
+      20
+     ],
+     "size": 0.9
+    },
+    {
+     "type": "crumbs",
+     "t": 0,
+     "at": [
+      54.5,
+      0.3,
+      24.5
+     ],
+     "tex": "sand"
+    },
+    {
+     "type": "crumbs",
+     "t": 0.5,
+     "at": [
+      54.5,
+      0.3,
+      24.5
+     ],
+     "tex": "sand"
+    },
+    {
+     "type": "crumbs",
+     "t": 1,
+     "at": [
+      54.5,
+      0.3,
+      24.5
+     ],
+     "tex": "sand"
+    },
+    {
+     "type": "crumbs",
+     "t": 1.5,
+     "at": [
+      54.5,
+      0.3,
+      24.5
+     ],
+     "tex": "sand"
+    },
+    {
+     "type": "crumbs",
+     "t": 2,
+     "at": [
+      54.5,
+      0.3,
+      24.5
+     ],
+     "tex": "sand"
+    },
+    {
+     "type": "crumbs",
+     "t": 2.5,
+     "at": [
+      54.5,
+      0.3,
+      24.5
+     ],
+     "tex": "sand"
+    },
+    {
+     "type": "crumbs",
+     "t": 3,
+     "at": [
+      54.5,
+      0.3,
+      24.5
+     ],
+     "tex": "sand"
+    },
+    {
+     "type": "spark",
+     "on": "DSIS",
+     "t": 0.3,
+     "color": [
+      230,
+      40,
+      40
+     ],
+     "count": 10
+    },
+    {
+     "type": "spark",
+     "on": "DSIS",
+     "t": 1,
+     "color": [
+      230,
+      40,
+      40
+     ],
+     "count": 10
+    },
+    {
+     "type": "spark",
+     "on": "DSIS",
+     "t": 1.7,
+     "color": [
+      230,
+      40,
+      40
+     ],
+     "count": 10
+    },
+    {
+     "type": "spark",
+     "on": "DSIS",
+     "t": 2.4,
+     "color": [
+      230,
+      40,
+      40
+     ],
+     "count": 10
+    },
+    {
+     "type": "spark",
+     "on": "DSIS",
+     "t": 3.1,
+     "color": [
+      230,
+      40,
+      40
+     ],
+     "count": 10
+    }
+   ],
+   "props": [
+    {
+     "kind": "castle_great1",
+     "at": [
+      52.5,
+      0,
+      6
+     ],
+     "scale": 0.85,
+     "t1": 0.2
+    },
+    {
+     "kind": "castle_great2",
+     "at": [
+      52.5,
+      -9,
+      6
+     ],
+     "scale": 0.85,
+     "to": [
+      52.5,
+      0,
+      6
+     ],
+     "tm": 0.2,
+     "dur": 1.2,
+     "ease": "out"
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -50,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -27.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      17.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      40,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      62.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      85,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      107.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      130,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      152.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      175,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      197.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    }
+   ],
+   "light": "blocky-sunset"
+  },
+  {
+   "dur": 2.49,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "MIK": {
+     "place": [
+      73.3,
+      8,
+      -230
+     ],
+     "pose": "hold_item_forward",
+     "face": "surprise",
+     "act": [
+      {
+       "t": 0.2,
+       "pose": "shocked_freeze"
+      },
+      {
+       "t": 0.05,
+       "turn": 3,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 0.1,
+       "lift": 0.07,
+       "dur": 0.63,
+       "sway": true
+      },
+      {
+       "t": 0.95,
+       "turn": -6,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 1,
+       "lift": 0.07,
+       "dur": 0.63,
+       "sway": true
+      },
+      {
+       "t": 1.85,
+       "turn": 3,
+       "dur": 0.51,
+       "sway": true
+      },
+      {
+       "t": 1.9,
+       "lift": 0.07,
+       "dur": 0.45,
+       "sway": true
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "MIK",
+    "eye": [
+     69.3,
+     4.5,
+     12
+    ],
+    "look": [
+     73.3,
+     4.3,
+     8
+    ],
+    "fov": 40
+   },
+   "fx": [
+    {
+     "type": "emote",
+     "on": "MIK",
+     "t": 0.2,
+     "icon": "exclaim",
+     "dur": 0.7
+    }
+   ],
+   "props": [
+    {
+     "kind": "pile",
+     "at": [
+      77.5,
+      0,
+      7.5
+     ],
+     "scale": 0.4
+    },
+    {
+     "kind": "shovel",
+     "at": [
+      71.5,
+      2,
+      6.6
+     ],
+     "to": [
+      71.1,
+      0,
+      6.4
+     ],
+     "tm": 0.2,
+     "dur": 0.4,
+     "scale": 0.35,
+     "spin": 90
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -50,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -27.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      17.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      40,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      62.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      85,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      107.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      130,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      152.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      175,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      197.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    }
+   ],
+   "light": "blocky-sunset"
+  },
+  {
+   "dur": 2.2,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "DSIS": {
+     "place": [
+      54.5,
+      24.5,
+      0,
+      3
+     ],
+     "pose": "power_spread",
+     "face": "anger",
+     "act": [
+      {
+       "t": 0,
+       "pose": "power_spread"
+      },
+      {
+       "t": 0.45,
+       "pose": "push_hands"
+      },
+      {
+       "t": 0.9,
+       "pose": "power_spread"
+      },
+      {
+       "t": 1.35,
+       "pose": "push_hands"
+      },
+      {
+       "t": 1.8,
+       "pose": "power_spread"
+      },
+      {
+       "t": 0.05,
+       "turn": 3,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 0.1,
+       "lift": 0.07,
+       "dur": 0.63,
+       "sway": true
+      },
+      {
+       "t": 0.95,
+       "turn": -6,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 1,
+       "lift": 0.07,
+       "dur": 0.63,
+       "sway": true
+      },
+      {
+       "t": 1.85,
+       "turn": 3,
+       "dur": 0.28,
+       "sway": true
+      },
+      {
+       "t": 1.9,
+       "lift": 0.07,
+       "dur": 0.25,
+       "sway": true
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "DSIS",
+    "eye": [
+     46.5,
+     1.5,
+     40
+    ],
+    "look": [
+     52.5,
+     14,
+     6
+    ],
+    "fov": 56,
+    "move": "push",
+    "amt": 0.1
+   },
+   "props": [
+    {
+     "kind": "castle_great2",
+     "at": [
+      52.5,
+      0,
+      6
+     ],
+     "scale": 0.85,
+     "t1": 0.15
+    },
+    {
+     "kind": "castle_great3",
+     "at": [
+      52.5,
+      -10,
+      6
+     ],
+     "scale": 0.85,
+     "to": [
+      52.5,
+      0,
+      6
+     ],
+     "tm": 0.15,
+     "dur": 1.2,
+     "ease": "pop"
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -50,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -27.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      17.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      40,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      62.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      85,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      107.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      130,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    }
+   ],
+   "light": "blocky-sunset",
+   "back": true,
+   "fx": [
+    {
+     "type": "spell",
+     "on": "DSIS",
+     "t": 0,
+     "dur": 4.2,
+     "rate": 18,
+     "color": [
+      230,
+      40,
+      40
+     ]
+    },
+    {
+     "type": "spell",
+     "t": 0,
+     "dur": 4.2,
+     "rate": 14,
+     "color": [
+      230,
+      40,
+      40
+     ],
+     "at": [
+      54.5,
+      1.6500000000000001,
+      24.5
+     ]
+    },
+    {
+     "type": "spell",
+     "t": 0,
+     "dur": 4.2,
+     "rate": 10,
+     "color": [
+      255,
+      140,
+      60
+     ],
+     "at": [
+      54.5,
+      0.4,
+      24.5
+     ]
+    },
+    {
+     "type": "smoke",
+     "on": "DSIS",
+     "t": 0,
+     "dur": 4.2,
+     "rate": 3,
+     "color": [
+      120,
+      20,
+      20
+     ],
+     "size": 0.9
+    },
+    {
+     "type": "crumbs",
+     "t": 0,
+     "at": [
+      54.5,
+      0.3,
+      24.5
+     ],
+     "tex": "sand"
+    },
+    {
+     "type": "crumbs",
+     "t": 0.5,
+     "at": [
+      54.5,
+      0.3,
+      24.5
+     ],
+     "tex": "sand"
+    },
+    {
+     "type": "crumbs",
+     "t": 1,
+     "at": [
+      54.5,
+      0.3,
+      24.5
+     ],
+     "tex": "sand"
+    },
+    {
+     "type": "crumbs",
+     "t": 1.5,
+     "at": [
+      54.5,
+      0.3,
+      24.5
+     ],
+     "tex": "sand"
+    },
+    {
+     "type": "crumbs",
+     "t": 2,
+     "at": [
+      54.5,
+      0.3,
+      24.5
+     ],
+     "tex": "sand"
+    },
+    {
+     "type": "crumbs",
+     "t": 2.5,
+     "at": [
+      54.5,
+      0.3,
+      24.5
+     ],
+     "tex": "sand"
+    },
+    {
+     "type": "crumbs",
+     "t": 3,
+     "at": [
+      54.5,
+      0.3,
+      24.5
+     ],
+     "tex": "sand"
+    },
+    {
+     "type": "crumbs",
+     "t": 3.5,
+     "at": [
+      54.5,
+      0.3,
+      24.5
+     ],
+     "tex": "sand"
+    },
+    {
+     "type": "spark",
+     "on": "DSIS",
+     "t": 0.3,
+     "color": [
+      230,
+      40,
+      40
+     ],
+     "count": 10
+    },
+    {
+     "type": "spark",
+     "on": "DSIS",
+     "t": 1,
+     "color": [
+      230,
+      40,
+      40
+     ],
+     "count": 10
+    },
+    {
+     "type": "spark",
+     "on": "DSIS",
+     "t": 1.7,
+     "color": [
+      230,
+      40,
+      40
+     ],
+     "count": 10
+    },
+    {
+     "type": "spark",
+     "on": "DSIS",
+     "t": 2.4,
+     "color": [
+      230,
+      40,
+      40
+     ],
+     "count": 10
+    },
+    {
+     "type": "spark",
+     "on": "DSIS",
+     "t": 3.1,
+     "color": [
+      230,
+      40,
+      40
+     ],
+     "count": 10
+    },
+    {
+     "type": "spark",
+     "on": "DSIS",
+     "t": 3.8,
+     "color": [
+      230,
+      40,
+      40
+     ],
+     "count": 10
+    }
+   ]
+  },
+  {
+   "dur": 1.75,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "SIS": {
+     "place": [
+      54.5,
+      24.5,
+      180
+     ],
+     "pose": "float_hover",
+     "face": "joy",
+     "act": [
+      {
+       "t": 0.3,
+       "pose": "stand_smile"
+      },
+      {
+       "t": 0.9,
+       "pose": "hands_hips"
+      },
+      {
+       "t": 0.05,
+       "turn": 3,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 0.1,
+       "lift": 0.07,
+       "dur": 0.63,
+       "sway": true
+      },
+      {
+       "t": 0.95,
+       "turn": -3,
+       "dur": 0.64,
+       "sway": true
+      },
+      {
+       "t": 1,
+       "lift": 0.07,
+       "dur": 0.56,
+       "sway": true
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "SIS",
+    "eye": [
+     56.5,
+     4.4,
+     32.5
+    ],
+    "look": [
+     54.5,
+     4,
+     24.5
+    ],
+    "fov": 42
+   },
+   "fx": [
+    {
+     "type": "sparkles",
+     "on": "SIS",
+     "t": 0.2
+    }
+   ],
+   "props": [
+    {
+     "kind": "seabuoy",
+     "at": [
+      -50,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -27.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      17.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      40,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      62.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      85,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      107.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      130,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      152.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    }
+   ]
+  },
+  {
+   "dur": 1.76,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "SIS": {
+     "place": [
+      54.5,
+      24.5,
+      180
+     ],
+     "pose": "hands_hips",
+     "face": "smug",
+     "act": [
+      {
+       "t": 0,
+       "pose": "hands_hips"
+      },
+      {
+       "t": 0.35,
+       "pose": "push_hands"
+      },
+      {
+       "t": 0.7,
+       "pose": "hands_hips"
+      },
+      {
+       "t": 1.05,
+       "pose": "push_hands"
+      },
+      {
+       "t": 0.05,
+       "turn": 3,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 0.1,
+       "lift": 0.07,
+       "dur": 0.63,
+       "sway": true
+      },
+      {
+       "t": 0.95,
+       "turn": -3,
+       "dur": 0.65,
+       "sway": true
+      },
+      {
+       "t": 1,
+       "lift": 0.07,
+       "dur": 0.57,
+       "sway": true
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "SIS",
+    "eye": [
+     52.5,
+     4.6,
+     30
+    ],
+    "look": [
+     54.5,
+     4.4,
+     24.5
+    ],
+    "fov": 38
+   },
+   "props": [
+    {
+     "kind": "seabuoy",
+     "at": [
+      -50,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -27.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      17.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      40,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      62.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      85,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      107.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      130,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      152.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    }
+   ]
+  },
+  {
+   "dur": 2.21,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      46.5,
+      24.5,
+      -40
+     ],
+     "pose": "stand_smile",
+     "face": "love",
+     "act": [
+      {
+       "t": 0,
+       "pose": "hands_on_hips"
+      },
+      {
+       "t": 0.45,
+       "pose": "hands_up_small"
+      },
+      {
+       "t": 0.9,
+       "pose": "hands_on_hips"
+      },
+      {
+       "t": 0.05,
+       "turn": 3,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 0.1,
+       "lift": 0.07,
+       "dur": 0.63,
+       "sway": true
+      },
+      {
+       "t": 0.95,
+       "turn": -6,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 1,
+       "lift": 0.07,
+       "dur": 0.63,
+       "sway": true
+      },
+      {
+       "t": 1.85,
+       "turn": 3,
+       "dur": 0.29,
+       "sway": true
+      },
+      {
+       "t": 1.9,
+       "lift": 0.07,
+       "dur": 0.25,
+       "sway": true
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "eye": [
+     52.669,
+     4.6,
+     24.935
+    ],
+    "look": [
+     46.5,
+     4.4,
+     24.5
+    ],
+    "fov": 40
+   },
+   "fx": [
+    {
+     "type": "hearts",
+     "on": "JJ",
+     "t": 0.1
+    }
+   ],
+   "props": [
+    {
+     "kind": "seabuoy",
+     "at": [
+      -50,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -27.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      17.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      40,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      62.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      85,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      107.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      130,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      152.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    }
+   ]
+  },
+  {
+   "dur": 2.35,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BOSS": {
+     "place": [
+      97,
+      13,
+      -83.2
+     ],
+     "pose": "look_up_at_giant",
+     "face": "fear",
+     "act": [
+      {
+       "t": 0,
+       "turn": -6,
+       "dur": 0.32,
+       "sway": true
+      },
+      {
+       "t": 0.05,
+       "lift": 0.05,
+       "dur": 0.28,
+       "sway": true
+      },
+      {
+       "t": 0.4,
+       "turn": 12,
+       "dur": 0.32,
+       "sway": true
+      },
+      {
+       "t": 0.45,
+       "lift": 0.05,
+       "dur": 0.28,
+       "sway": true
+      },
+      {
+       "t": 0.8,
+       "turn": -6,
+       "dur": 0.32,
+       "sway": true
+      },
+      {
+       "t": 0.85,
+       "lift": 0.05,
+       "dur": 0.28,
+       "sway": true
+      }
+     ]
+    },
+    "P1": {
+     "place": [
+      100.5,
+      14.5,
+      70
+     ],
+     "pose": "look_up_at_giant",
+     "face": "fear",
+     "act": [
+      {
+       "t": 0.1,
+       "turn": -6,
+       "dur": 0.32,
+       "sway": true
+      },
+      {
+       "t": 0.15,
+       "lift": 0.05,
+       "dur": 0.28,
+       "sway": true
+      },
+      {
+       "t": 0.5,
+       "turn": 12,
+       "dur": 0.32,
+       "sway": true
+      },
+      {
+       "t": 0.55,
+       "lift": 0.05,
+       "dur": 0.28,
+       "sway": true
+      },
+      {
+       "t": 0.9,
+       "turn": -6,
+       "dur": 0.32,
+       "sway": true
+      },
+      {
+       "t": 0.95,
+       "lift": 0.05,
+       "dur": 0.28,
+       "sway": true
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BOSS",
+    "eye": [
+     99,
+     3,
+     22
+    ],
+    "look": [
+     97,
+     4.5,
+     13
+    ],
+    "fov": 44
+   },
+   "fx": [
+    {
+     "type": "sweat",
+     "on": "BOSS",
+     "t": 0.1
+    },
+    {
+     "type": "sweat",
+     "on": "P1",
+     "t": 0.2
+    }
+   ],
+   "props": [
+    {
+     "kind": "castle_bad",
+     "at": [
+      102.5,
+      0,
+      7.5
+     ],
+     "scale": 0.4
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      17.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      40,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      62.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      85,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      107.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      130,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      152.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      175,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      197.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      220,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    }
+   ],
+   "gaze": {
+    "on": "P1",
+    "who": [
+     "BOSS"
+    ]
+   }
+  },
+  {
+   "dur": 1.35,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BOSS": {
+     "place": [
+      97,
+      13,
+      60
+     ],
+     "pose": "look_up_at_giant",
+     "face": "shout",
+     "act": [
+      {
+       "t": 0.3,
+       "pose": "scared_hands_up"
+      },
+      {
+       "t": 0.05,
+       "turn": 3,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 0.1,
+       "lift": 0.07,
+       "dur": 0.63,
+       "sway": true
+      },
+      {
+       "t": 0.95,
+       "turn": -3,
+       "dur": 0.32,
+       "sway": true
+      },
+      {
+       "t": 1,
+       "lift": 0.07,
+       "dur": 0.28,
+       "sway": true
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BOSS",
+    "eye": [
+     94,
+     4,
+     19
+    ],
+    "look": [
+     97,
+     4.6,
+     13
+    ],
+    "fov": 40,
+    "punch": 0.25,
+    "punch_t": 0.3
+   },
+   "fx": [
+    {
+     "type": "emote",
+     "on": "BOSS",
+     "t": 0.3,
+     "icon": "exclaim",
+     "dur": 0.8
+    }
+   ],
+   "props": [
+    {
+     "kind": "castle_bad",
+     "at": [
+      102.5,
+      0,
+      7.5
+     ],
+     "scale": 0.4
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -27.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      17.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      40,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      62.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      85,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      107.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      130,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      152.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      175,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      197.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    }
+   ]
+  },
+  {
+   "dur": 1.84,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "SIS": {
+     "place": [
+      54.5,
+      24.5,
+      -60
+     ],
+     "pose": "hands_hips",
+     "face": "surprise",
+     "act": [
+      {
+       "t": 0,
+       "pose": "hands_hips"
+      },
+      {
+       "t": 0.5,
+       "pose": "shocked_freeze"
+      },
+      {
+       "t": 1,
+       "pose": "hands_hips"
+      },
+      {
+       "t": 1.5,
+       "pose": "shocked_freeze"
+      },
+      {
+       "t": 0.05,
+       "turn": 3,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 0.1,
+       "lift": 0.07,
+       "dur": 0.63,
+       "sway": true
+      },
+      {
+       "t": 0.95,
+       "turn": -3,
+       "dur": 0.71,
+       "sway": true
+      },
+      {
+       "t": 1,
+       "lift": 0.07,
+       "dur": 0.62,
+       "sway": true
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "SIS",
+    "eye": [
+     76.5,
+     9,
+     31.5
+    ],
+    "look": [
+     96.5,
+     4,
+     7.5
+    ],
+    "fov": 54,
+    "shake": 0.5,
+    "shake_t": 0.8
+   },
+   "fx": [
+    {
+     "type": "flash",
+     "on": "SIS",
+     "t": 0.8,
+     "color": [
+      255,
+      230,
+      180
+     ]
+    }
+   ],
+   "props": [
+    {
+     "kind": "castle_great3",
+     "at": [
+      52.5,
+      0,
+      6
+     ],
+     "scale": 0.85
+    },
+    {
+     "kind": "castle_bad",
+     "at": [
+      102.5,
+      0,
+      7.5
+     ],
+     "scale": 0.4,
+     "t1": 0.8
+    },
+    {
+     "kind": "heap",
+     "at": [
+      102.5,
+      0,
+      7.5
+     ],
+     "scale": 0.6,
+     "t0": 0.8
+    },
+    {
+     "kind": "tower_fall",
+     "at": [
+      62.5,
+      6,
+      6
+     ],
+     "to": [
+      102.5,
+      0,
+      7.5
+     ],
+     "tm": 0,
+     "dur": 0.8,
+     "arc": 10,
+     "spin": 90,
+     "scale": 0.8,
+     "t1": 0.85
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -27.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      17.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      40,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      62.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      85,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      107.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      130,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      152.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      175,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    }
+   ]
+  },
+  {
+   "dur": 2.12,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BOSS": {
+     "place": [
+      101.3,
+      7.5,
+      180,
+      -1.8
+     ],
+     "pose": "hole_peek",
+     "face": "dizzy",
+     "act": [
+      {
+       "t": 0,
+       "turn": -6,
+       "dur": 0.64,
+       "sway": true
+      },
+      {
+       "t": 0.05,
+       "lift": 0.05,
+       "dur": 0.56,
+       "sway": true
+      },
+      {
+       "t": 0.8,
+       "turn": 6,
+       "dur": 0.64,
+       "sway": true
+      },
+      {
+       "t": 0.85,
+       "lift": 0.05,
+       "dur": 0.56,
+       "sway": true
+      },
+      {
+       "t": 1.8,
+       "lift": 0.2,
+       "dur": 0.32,
+       "ease": "smooth"
+      }
+     ]
+    },
+    "P1": {
+     "place": [
+      103.9,
+      8.1,
+      -253,
+      -1.8
+     ],
+     "pose": "hole_peek",
+     "face": "dizzy",
+     "act": [
+      {
+       "t": 0.1,
+       "turn": -6,
+       "dur": 0.53,
+       "sway": true
+      },
+      {
+       "t": 0.15,
+       "lift": 0.05,
+       "dur": 0.47,
+       "sway": true
+      },
+      {
+       "t": 0.77,
+       "turn": 12,
+       "dur": 0.53,
+       "sway": true
+      },
+      {
+       "t": 0.82,
+       "lift": 0.05,
+       "dur": 0.47,
+       "sway": true
+      },
+      {
+       "t": 1.43,
+       "turn": -6,
+       "dur": 0.29,
+       "sway": true
+      },
+      {
+       "t": 1.48,
+       "lift": 0.05,
+       "dur": 0.26,
+       "sway": true
+      }
+     ]
+    },
+    "P2": {
+     "place": [
+      102.5,
+      9.7,
+      -301.4,
+      -1.8
+     ],
+     "pose": "hole_peek",
+     "face": "dizzy",
+     "act": [
+      {
+       "t": 0.2,
+       "turn": -6,
+       "dur": 0.71,
+       "sway": true
+      },
+      {
+       "t": 0.25,
+       "lift": 0.05,
+       "dur": 0.62,
+       "sway": true
+      },
+      {
+       "t": 1.09,
+       "turn": 6,
+       "dur": 0.57,
+       "sway": true
+      },
+      {
+       "t": 1.14,
+       "lift": 0.05,
+       "dur": 0.5,
+       "sway": true
+      },
+      {
+       "t": 1.8,
+       "lift": 0.2,
+       "dur": 0.32,
+       "ease": "smooth"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BOSS",
+    "eye": [
+     101.5,
+     7.5,
+     15.5
+    ],
+    "look": [
+     102.5,
+     1.2,
+     8
+    ],
+    "fov": 42
+   },
+   "fx": [
+    {
+     "type": "dizzy",
+     "on": "BOSS",
+     "t": 0.1,
+     "dur": 1.6
+    },
+    {
+     "type": "dizzy",
+     "on": "P1",
+     "t": 0.2,
+     "dur": 1.5
+    }
+   ],
+   "props": [
+    {
+     "kind": "heap",
+     "at": [
+      102.5,
+      0,
+      7.5
+     ],
+     "scale": 0.6
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -27.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      17.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      40,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      62.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      85,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      107.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      130,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      152.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      175,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      197.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      220,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    }
+   ],
+   "gaze": {
+    "on": "BOSS",
+    "who": [
+     "P1",
+     "P2"
+    ]
+   }
+  },
+  {
+   "dur": 1.56,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "SIS": {
+     "place": [
+      54.5,
+      24.5,
+      -70
+     ],
+     "pose": "hands_hips",
+     "face": "smug",
+     "act": [
+      {
+       "t": 0,
+       "pose": "shrug"
+      },
+      {
+       "t": 0.5,
+       "pose": "hands_hips"
+      },
+      {
+       "t": 1,
+       "pose": "shrug"
+      },
+      {
+       "t": 0.05,
+       "turn": 3,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 0.1,
+       "lift": 0.07,
+       "dur": 0.63,
+       "sway": true
+      },
+      {
+       "t": 0.95,
+       "turn": -3,
+       "dur": 0.49,
+       "sway": true
+      },
+      {
+       "t": 1,
+       "lift": 0.07,
+       "dur": 0.43,
+       "sway": true
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "SIS",
+    "eye": [
+     59.5,
+     4.5,
+     27.5
+    ],
+    "look": [
+     54.5,
+     4.3,
+     24.5
+    ],
+    "fov": 38
+   },
+   "fx": [
+    {
+     "type": "sweat",
+     "on": "SIS",
+     "t": 0.1
+    }
+   ],
+   "props": [
+    {
+     "kind": "seabuoy",
+     "at": [
+      -50,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -27.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      17.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      40,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      62.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      85,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      107.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      130,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      152.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      175,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    }
+   ]
+  },
+  {
+   "dur": 2.77,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      52.1,
+      24.5,
+      -90
+     ],
+     "pose": "laugh_bend",
+     "face": "laugh",
+     "act": [
+      {
+       "t": 0.5,
+       "pose": "hug_side_l"
+      },
+      {
+       "t": 0.65,
+       "lift": 0.05,
+       "dur": 0.56,
+       "sway": true
+      }
+     ]
+    },
+    "SIS": {
+     "place": [
+      54.5,
+      24.5,
+      90
+     ],
+     "pose": "stand_smile",
+     "face": "joy",
+     "act": [
+      {
+       "t": 0.6,
+       "pose": "hug_side_r"
+      },
+      {
+       "t": 0.75,
+       "lift": 0.05,
+       "dur": 0.56,
+       "sway": true
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "eye": [
+     53.3,
+     4.4,
+     31.5
+    ],
+    "look": [
+     53.3,
+     4,
+     24.5
+    ],
+    "fov": 42
+   },
+   "gaze": {
+    "on": "JJ",
+    "who": [
+     "SIS"
+    ]
+   },
+   "props": [
+    {
+     "kind": "seabuoy",
+     "at": [
+      -50,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -27.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      17.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      40,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      62.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      85,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      107.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      130,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      152.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    }
+   ]
+  },
+  {
+   "dur": 3,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "HOST": {
+     "place": [
+      77.5,
+      25.5,
+      90
+     ],
+     "pose": "stand_neutral",
+     "face": "surprise",
+     "act": [
+      {
+       "t": 0,
+       "walk": [
+        [
+         67,
+         10
+        ]
+       ],
+       "dur": 1.4
+      },
+      {
+       "t": 1.5,
+       "pose": "reach_table",
+       "face": "joy"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "HOST",
+    "eye": [
+     76.5,
+     5,
+     18
+    ],
+    "look": [
+     64.5,
+     4,
+     10
+    ],
+    "fov": 46
+   },
+   "props": [
+    {
+     "kind": "castle_great3",
+     "at": [
+      52.5,
+      0,
+      6
+     ],
+     "scale": 0.85
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -50,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -27.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      17.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      40,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      62.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      85,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      107.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      130,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      152.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      175,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      197.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    }
+   ],
+   "fx": [
+    {
+     "tex": "sand",
+     "type": "sparkles",
+     "on": "HOST",
+     "t": 1.5,
+     "count": 4,
+     "key": "face joy",
+     "auto": true,
+     "seed": 2277
+    }
+   ]
+  },
+  {
+   "dur": 3.1,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "MIK": {
+     "place": [
+      73.3,
+      8,
+      180
+     ],
+     "pose": "sad_slump",
+     "face": "sad",
+     "act": [
+      {
+       "t": 0,
+       "pose": "sad_slump"
+      },
+      {
+       "t": 0.7,
+       "pose": "stand_worried"
+      },
+      {
+       "t": 1.4,
+       "pose": "sad_slump"
+      },
+      {
+       "t": 0.05,
+       "turn": 3,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 0.1,
+       "lift": 0.07,
+       "dur": 0.63,
+       "sway": true
+      },
+      {
+       "t": 0.95,
+       "turn": -6,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 1,
+       "lift": 0.07,
+       "dur": 0.63,
+       "sway": true
+      },
+      {
+       "t": 1.85,
+       "turn": 6,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 1.9,
+       "lift": 0.07,
+       "dur": 0.63,
+       "sway": true
+      },
+      {
+       "t": 2.75,
+       "turn": -3,
+       "dur": 0.28,
+       "sway": true
+      },
+      {
+       "t": 2.8,
+       "lift": 0.07,
+       "dur": 0.25,
+       "sway": true
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "MIK",
+    "eye": [
+     77.3,
+     7,
+     24
+    ],
+    "look": [
+     74.3,
+     2,
+     8
+    ],
+    "fov": 48
+   },
+   "props": [
+    {
+     "kind": "pile",
+     "at": [
+      77.5,
+      0,
+      7.5
+     ],
+     "scale": 0.4
+    },
+    {
+     "kind": "castle_great3",
+     "at": [
+      52.5,
+      0,
+      6
+     ],
+     "scale": 0.85
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -27.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      17.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      40,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      62.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      85,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      107.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      130,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      152.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      175,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    }
+   ]
+  },
+  {
+   "dur": 2.7,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "MIK": {
+     "place": [
+      73.3,
+      8,
+      -110
+     ],
+     "pose": "sad_slump",
+     "face": "sad",
+     "act": [
+      {
+       "t": 0.2,
+       "pose": "reach_table"
+      },
+      {
+       "t": 0.8,
+       "pose": "sad_slump"
+      },
+      {
+       "t": 1.4,
+       "pose": "reach_table"
+      },
+      {
+       "t": 0.05,
+       "turn": 3,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 0.1,
+       "lift": 0.07,
+       "dur": 0.63,
+       "sway": true
+      },
+      {
+       "t": 0.95,
+       "turn": -6,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 1,
+       "lift": 0.07,
+       "dur": 0.63,
+       "sway": true
+      },
+      {
+       "t": 1.85,
+       "turn": 3,
+       "dur": 0.68,
+       "sway": true
+      },
+      {
+       "t": 1.9,
+       "lift": 0.07,
+       "dur": 0.59,
+       "sway": true
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "MIK",
+    "eye": [
+     70.3,
+     4.2,
+     14
+    ],
+    "look": [
+     74.3,
+     3,
+     8
+    ],
+    "fov": 40
+   },
+   "fx": [
+    {
+     "type": "sweat",
+     "on": "MIK",
+     "t": 0.3
+    }
+   ],
+   "props": [
+    {
+     "kind": "pile",
+     "at": [
+      77.5,
+      0,
+      7.5
+     ],
+     "scale": 0.4
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -50,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -27.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      17.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      40,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      62.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      85,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      107.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      130,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      152.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      175,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      197.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    }
+   ]
+  },
+  {
+   "dur": 1.66,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      46.5,
+      24.5,
+      -60
+     ],
+     "pose": "stand_smile",
+     "face": "worry",
+     "act": [
+      {
+       "t": 0,
+       "pose": "stand_worried"
+      },
+      {
+       "t": 0.6,
+       "pose": "head_tilt_curious"
+      },
+      {
+       "t": 1.2,
+       "pose": "stand_worried"
+      },
+      {
+       "t": 0.05,
+       "turn": 3,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 0.1,
+       "lift": 0.07,
+       "dur": 0.63,
+       "sway": true
+      },
+      {
+       "t": 0.95,
+       "turn": -3,
+       "dur": 0.57,
+       "sway": true
+      },
+      {
+       "t": 1,
+       "lift": 0.07,
+       "dur": 0.5,
+       "sway": true
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "eye": [
+     51,
+     4.6,
+     28.5
+    ],
+    "look": [
+     46.5,
+     4.4,
+     24.5
+    ],
+    "fov": 40
+   },
+   "props": [
+    {
+     "kind": "seabuoy",
+     "at": [
+      -50,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -27.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      17.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      40,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      62.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      85,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      107.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      130,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      152.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    }
+   ]
+  },
+  {
+   "dur": 2,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "MIK": {
+     "place": [
+      73.3,
+      8,
+      180
+     ],
+     "pose": "sad_slump",
+     "face": "sad",
+     "act": [
+      {
+       "t": 0,
+       "pose": "sad_slump"
+      },
+      {
+       "t": 0.7,
+       "pose": "stand_worried"
+      },
+      {
+       "t": 1.4,
+       "pose": "sad_slump"
+      },
+      {
+       "t": 0.05,
+       "turn": 3,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 0.1,
+       "lift": 0.07,
+       "dur": 0.63,
+       "sway": true
+      },
+      {
+       "t": 0.95,
+       "turn": -3,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 1,
+       "lift": 0.07,
+       "dur": 0.63,
+       "sway": true
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "MIK",
+    "eye": [
+     71.3,
+     4,
+     20
+    ],
+    "look": [
+     73.3,
+     3,
+     -12
+    ],
+    "fov": 46
+   },
+   "fx": [
+    {
+     "type": "splash",
+     "t": 0,
+     "at": [
+      103.3,
+      0.30000000000000004,
+      -62
+     ],
+     "count": 6
+    },
+    {
+     "type": "splash",
+     "t": 0.4,
+     "at": [
+      98.1,
+      0.30000000000000004,
+      -57.2
+     ],
+     "count": 6
+    },
+    {
+     "type": "splash",
+     "t": 0.8,
+     "at": [
+      92.9,
+      0.30000000000000004,
+      -52.4
+     ],
+     "count": 6
+    },
+    {
+     "type": "splash",
+     "t": 1.2,
+     "at": [
+      87.7,
+      0.30000000000000004,
+      -47.6
+     ],
+     "count": 6
+    },
+    {
+     "type": "splash",
+     "t": 1.6,
+     "at": [
+      82.5,
+      0.30000000000000004,
+      -42.8
+     ],
+     "count": 6
+    }
+   ],
+   "props": [
+    {
+     "kind": "pile",
+     "at": [
+      77.5,
+      0,
+      7.5
+     ],
+     "scale": 0.4
+    },
+    {
+     "kind": "fin",
+     "at": [
+      103.3,
+      0.1,
+      -62
+     ],
+     "to": [
+      96.8,
+      0.1,
+      -56
+     ],
+     "tm": 0,
+     "dur": 0.5,
+     "arc": 0.1,
+     "scale": 0.14,
+     "yaw": 42.7,
+     "spin": 0,
+     "t1": 0.5
+    },
+    {
+     "kind": "fin",
+     "at": [
+      96.8,
+      0.1,
+      -56
+     ],
+     "to": [
+      90.3,
+      0.1,
+      -50
+     ],
+     "tm": 0.5,
+     "dur": 0.5,
+     "arc": -0.06,
+     "scale": 0.14,
+     "yaw": 42.7,
+     "spin": 0,
+     "t0": 0.5,
+     "t1": 1
+    },
+    {
+     "kind": "fin",
+     "at": [
+      90.3,
+      0.1,
+      -50
+     ],
+     "to": [
+      83.8,
+      0.1,
+      -44
+     ],
+     "tm": 1,
+     "dur": 0.5,
+     "arc": 0.1,
+     "scale": 0.14,
+     "yaw": 42.7,
+     "spin": 0,
+     "t0": 1,
+     "t1": 1.5
+    },
+    {
+     "kind": "fin",
+     "at": [
+      83.8,
+      0.1,
+      -44
+     ],
+     "to": [
+      77.3,
+      0.1,
+      -38
+     ],
+     "tm": 1.5,
+     "dur": 0.5,
+     "arc": -0.06,
+     "scale": 0.14,
+     "yaw": 42.7,
+     "spin": 0,
+     "t0": 1.5
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -50,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -27.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      17.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      40,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      62.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      85,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      107.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      130,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      152.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      175,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    }
+   ]
+  },
+  {
+   "dur": 2.88,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "SIS": {
+     "place": [
+      54.5,
+      24.5,
+      -20
+     ],
+     "pose": "stand_smile",
+     "face": "surprise",
+     "act": [
+      {
+       "t": 0.1,
+       "pose": "point_side_happy"
+      },
+      {
+       "t": 0.05,
+       "turn": 3,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 0.1,
+       "lift": 0.07,
+       "dur": 0.63,
+       "sway": true
+      },
+      {
+       "t": 0.95,
+       "turn": -6,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 1,
+       "lift": 0.07,
+       "dur": 0.63,
+       "sway": true
+      },
+      {
+       "t": 1.85,
+       "turn": 3,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 1.9,
+       "lift": 0.07,
+       "dur": 0.63,
+       "sway": true
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "SIS",
+    "eye": [
+     56.5,
+     4.6,
+     19
+    ],
+    "look": [
+     54.5,
+     4.4,
+     24.5
+    ],
+    "fov": 38
+   },
+   "fx": [
+    {
+     "type": "emote",
+     "on": "SIS",
+     "t": 0.1,
+     "icon": "exclaim",
+     "dur": 0.9
+    }
+   ],
+   "props": [
+    {
+     "kind": "seabuoy",
+     "at": [
+      -50,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -27.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      17.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      40,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      62.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      85,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      107.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      130,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      152.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      175,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    }
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "t": 2.74,
+   "who": "DSIS",
+   "text": "HAAA!",
+   "dur": 0.65,
+   "sub": false,
+   "voice": "E:/ai-voice/work/ep2-11labs/part6_01.wav"
+  },
+  {
+   "t": 6.46,
+   "who": "JJ",
+   "text": "Whoa...",
+   "dur": 0.93,
+   "sub": false,
+   "voice": "E:/ai-voice/work/ep2-11labs/part6_02.wav"
+  },
+  {
+   "t": 16.78,
+   "who": "SIS",
+   "text": "There. Much better.",
+   "dur": 1.21,
+   "sub": false,
+   "voice": "E:/ai-voice/work/ep2-11labs/part6_03.wav"
+  },
+  {
+   "t": 18.44,
+   "who": "JJ",
+   "text": "Sis, you're amazing!",
+   "dur": 1.76,
+   "sub": false,
+   "voice": "E:/ai-voice/work/ep2-11labs/part6_04.wav"
+  },
+  {
+   "t": 23.05,
+   "who": "BOSS",
+   "text": "Uh-oh.",
+   "dur": 0.7,
+   "sub": false,
+   "voice": "E:/ai-voice/work/ep2-11labs/part6_05.wav"
+  },
+  {
+   "t": 28.31,
+   "who": "SIS",
+   "text": "Oops! Hehe.",
+   "dur": 1.11,
+   "sub": false,
+   "voice": "E:/ai-voice/work/ep2-11labs/part6_06.wav"
+  },
+  {
+   "t": 29.87,
+   "who": "JJ",
+   "text": "Hahaha! Serves them right!",
+   "dur": 2.32,
+   "sub": false,
+   "voice": "E:/ai-voice/work/ep2-11labs/part6_07.wav"
+  },
+  {
+   "t": 32.69,
+   "who": "HOST",
+   "text": "Magnificent!",
+   "dur": 1.25,
+   "sub": false,
+   "voice": "E:/ai-voice/work/ep2-11labs/part6_08.wav"
+  },
+  {
+   "t": 38.79,
+   "who": "MIK",
+   "text": "Mine is... kinda small.",
+   "dur": 1.95,
+   "sub": false,
+   "voice": "E:/ai-voice/work/ep2-11labs/part6_09.wav"
+  },
+  {
+   "t": 41.54,
+   "who": "JJ",
+   "text": "Poor Mikey...",
+   "dur": 1.11,
+   "sub": false,
+   "voice": "E:/ai-voice/work/ep2-11labs/part6_10.wav"
+  },
+  {
+   "t": 45.2,
+   "who": "SIS",
+   "text": "That fin again!",
+   "dur": 1.11,
+   "sub": false,
+   "voice": "E:/ai-voice/work/ep2-11labs/part6_11.wav"
+  },
+  {
+   "t": 4.26,
+   "who": "DSIS",
+   "text": "Watch... THIS!",
+   "dur": 1.49,
+   "sub": false,
+   "voice": "E:/ai-voice/work/ep2-11labs/part6_x01.wav"
+  },
+  {
+   "t": 7.84,
+   "who": "DSIS",
+   "text": "Towers! Walls! A dragon!",
+   "dur": 1.95,
+   "sub": false,
+   "voice": "E:/ai-voice/work/ep2-11labs/part6_x02.wav"
+  },
+  {
+   "t": 10.24,
+   "who": "MIK",
+   "text": "Whoa, she's a sand tornado!",
+   "dur": 2.04,
+   "sub": false,
+   "voice": "E:/ai-voice/work/ep2-11labs/part6_x03.wav"
+  },
+  {
+   "t": 12.83,
+   "who": "DSIS",
+   "text": "HYAAAH!",
+   "dur": 0.65,
+   "sub": false,
+   "voice": "E:/ai-voice/work/ep2-11labs/part6_x04.wav"
+  },
+  {
+   "t": 14.93,
+   "who": "SIS",
+   "text": "Phew... done.",
+   "dur": 1.3,
+   "sub": false,
+   "voice": "E:/ai-voice/work/ep2-11labs/part6_x05.wav"
+  },
+  {
+   "t": 24.35,
+   "who": "SIS",
+   "text": "Hey, boys! Like it?",
+   "dur": 1.39,
+   "sub": false,
+   "voice": "E:/ai-voice/work/ep2-11labs/part6_x06.wav"
+  },
+  {
+   "t": 26.19,
+   "who": "BOSS",
+   "text": "Run away! Run away!",
+   "dur": 1.67,
+   "sub": false,
+   "voice": "E:/ai-voice/work/ep2-11labs/part6_x07.wav"
+  },
+  {
+   "t": 35.64,
+   "who": "MIK",
+   "text": "Uh... Mr. Judge? Over here!",
+   "dur": 2.65,
+   "sub": false,
+   "voice": "E:/ai-voice/work/ep2-11labs/part6_x08.wav"
+  },
+  {
+   "t": 43.1,
+   "who": "MIK",
+   "text": "Sniff...",
+   "dur": 0.7,
+   "sub": false,
+   "voice": "E:/ai-voice/work/ep2-11labs/part6_x09.wav"
+  },
+  {
+   "t": 20.65,
+   "who": "P1",
+   "text": "Boss... look up...",
+   "dur": 1.9,
+   "sub": false,
+   "voice": "E:/ai-voice/work/ep2-11labs/part6_x10.wav"
+  },
+  {
+   "t": 2.74,
+   "who": "JJ",
+   "text": "Whoa... sis?!",
+   "dur": 1.07,
+   "sub": false,
+   "voice": "E:/ai-voice/work/ep2-11labs/part6_x11.wav"
+  },
+  {
+   "t": 0.2,
+   "who": "DSIS",
+   "text": "Nobody... breaks... our castle!",
+   "dur": 2.09,
+   "sub": false,
+   "voice": "E:/ai-voice/work/ep2-11labs/part6_x12.wav"
+  }
+ ],
+ "audio": {
+  "cues": [
+   {
+    "t": 0,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/ambient/weather/thunder1.ogg",
+    "gain": -8
+   },
+   {
+    "t": 0.5,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand11.ogg",
+    "gain": -4
+   },
+   {
+    "t": 2.76,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/random/explode2.ogg",
+    "gain": -8
+   },
+   {
+    "t": 4.26,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/note/bassattack.ogg",
+    "gain": -4
+   },
+   {
+    "t": 4.36,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand13.ogg",
+    "gain": -2
+   },
+   {
+    "t": 4.66,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand14.ogg",
+    "gain": -2
+   },
+   {
+    "t": 4.96,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand16.ogg",
+    "gain": -2
+   },
+   {
+    "t": 5.26,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand17.ogg",
+    "gain": -2
+   },
+   {
+    "t": 5.56,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand19.ogg",
+    "gain": -2
+   },
+   {
+    "t": 8.04,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand3.ogg",
+    "gain": -2
+   },
+   {
+    "t": 8.34,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand5.ogg",
+    "gain": -2
+   },
+   {
+    "t": 8.64,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand7.ogg",
+    "gain": -2
+   },
+   {
+    "t": 8.94,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand9.ogg",
+    "gain": -2
+   },
+   {
+    "t": 10.69,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/random/anvil_land.ogg",
+    "gain": -14
+   },
+   {
+    "t": 12.83,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand20.ogg",
+    "gain": 0
+   },
+   {
+    "t": 14.03,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/ui/toast/challenge_complete.ogg",
+    "gain": -6
+   },
+   {
+    "t": 15.03,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/random/orb.ogg",
+    "gain": -6
+   },
+   {
+    "t": 23,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/bubble_column/upwards_ambient1.ogg",
+    "gain": -8
+   },
+   {
+    "t": 25.05,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/random/explode3.ogg",
+    "gain": -4
+   },
+   {
+    "t": 25.1,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand21.ogg",
+    "gain": 0
+   },
+   {
+    "t": 26.39,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/mob/pillager/hurt1.ogg",
+    "gain": -6
+   },
+   {
+    "t": 35.74,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/note/harp.ogg",
+    "gain": -8
+   },
+   {
+    "t": 43.3,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/note/bass.ogg",
+    "gain": -4
+   },
+   {
+    "t": 44.1,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/note/bass.ogg",
+    "gain": -4
+   }
+  ],
+  "sources": {
+   "game": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds",
+   "voice": "E:/ai-voice/work/ep2-11labs"
+  },
+  "music": {
+   "file": "E:/ai-voice/work/ep2-11labs/music/part6.wav",
+   "gain": -9,
+   "fadeIn": 0.3,
+   "fadeOut": 1
+  }
+ },
+ "accept": [
+  {
+   "gap": "ground DSIS@1",
+   "why": "сестра парит в воздухе"
+  },
+  {
+   "gap": "ground DSIS@2",
+   "why": "сестра парит в воздухе"
+  },
+  {
+   "gap": "ground DSIS@3",
+   "why": "сестра парит в воздухе"
+  },
+  {
+   "gap": "ground DSIS@5",
+   "why": "сестра парит в воздухе"
+  },
+  {
+   "gap": "ground DSIS@7",
+   "why": "сестра парит в воздухе"
+  },
+  {
+   "gap": "wall castle_great1@3",
+   "why": "замок поднимается из песка"
+  },
+  {
+   "gap": "wall castle_great2@5",
+   "why": "замок поднимается из песка"
+  },
+  {
+   "gap": "wall castle_great3@7",
+   "why": "замок поднимается из песка"
+  },
+  {
+   "gap": "hand BOSS@14",
+   "why": "разбойники закопаны в кучу песка по шею: из неё торчат только головы, это гэг"
+  },
+  {
+   "gap": "slide BOSS@14",
+   "why": "разбойники закопаны в песок по шею, качают головами"
+  },
+  {
+   "gap": "slide P1@14",
+   "why": "разбойники закопаны в песок по шею, качают головами"
+  },
+  {
+   "gap": "slide P2@14",
+   "why": "разбойники закопаны в песок по шею, качают головами"
+  },
+  {
+   "gap": "wall BOSS@14",
+   "why": "разбойники закопаны в песок по шею"
+  },
+  {
+   "gap": "wall P1@14",
+   "why": "разбойники закопаны в песок по шею"
+  },
+  {
+   "gap": "wall P2@14",
+   "why": "разбойники закопаны в песок по шею"
+  },
+  {
+   "gap": "ground BOSS@14",
+   "why": "разбойники закопаны в песок по шею"
+  },
+  {
+   "gap": "ground P1@14",
+   "why": "разбойники закопаны в песок по шею"
+  },
+  {
+   "gap": "ground P2@14",
+   "why": "разбойники закопаны в песок по шею"
+  },
+  {
+   "gap": "slide JJ@10",
+   "why": "JJ обнимает сестру сбоку, переступает"
+  },
+  {
+   "gap": "ground BOSS@14",
+   "why": "в воде по пояс: море в движке из блоков, ноги в нём и в песке под ним"
+  },
+  {
+   "gap": "wall BOSS@14",
+   "why": "в воде по пояс: море в движке из блоков, ноги в нём и в песке под ним"
+  },
+  {
+   "gap": "ground P1@14",
+   "why": "в воде по пояс: море в движке из блоков, ноги в нём и в песке под ним"
+  },
+  {
+   "gap": "wall P1@14",
+   "why": "в воде по пояс: море в движке из блоков, ноги в нём и в песке под ним"
+  },
+  {
+   "gap": "ground P2@14",
+   "why": "в воде по пояс: море в движке из блоков, ноги в нём и в песке под ним"
+  },
+  {
+   "gap": "wall P2@14",
+   "why": "в воде по пояс: море в движке из блоков, ноги в нём и в песке под ним"
+  },
+  {
+   "gap": "frozen JJ@4",
+   "why": "лежит, сидит или закопан в песок: покой задуман"
+  },
+  {
+   "gap": "idle JJ@4",
+   "why": "лежит, сидит или закопан в песок: покой задуман"
+  },
+  {
+   "gap": "frozen BOSS@14",
+   "why": "лежит, сидит или закопан в песок: покой задуман"
+  },
+  {
+   "gap": "idle BOSS@14",
+   "why": "лежит, сидит или закопан в песок: покой задуман"
+  },
+  {
+   "gap": "frozen P1@14",
+   "why": "лежит, сидит или закопан в песок: покой задуман"
+  },
+  {
+   "gap": "idle P1@14",
+   "why": "лежит, сидит или закопан в песок: покой задуман"
+  },
+  {
+   "gap": "frozen P2@14",
+   "why": "лежит, сидит или закопан в песок: покой задуман"
+  },
+  {
+   "gap": "idle P2@14",
+   "why": "лежит, сидит или закопан в песок: покой задуман"
+  },
+  {
+   "gap": "face art mikey_beach",
+   "why": "лицо sick у Майки в этом видео не играет; Майки зелёный, и зелень sick движка меняет тон на 79% его кожи (у Майки эпизода 1 так же: mikey_suit, mikey_charmed)"
+  },
+  {
+   "gap": "face art mikey_float",
+   "why": "лицо sick у Майки в этом видео не играет; Майки зелёный, и зелень sick движка меняет тон на 79% его кожи (у Майки эпизода 1 так же: mikey_suit, mikey_charmed)"
+  }
+ ]
+}

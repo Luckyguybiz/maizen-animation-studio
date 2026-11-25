@@ -80,6 +80,10 @@ def load_sources(edl):
         for s in (p or {}).get('shots', []):
             starts.append(t)
             t += s['dur']
+        vlen = probe_dur(video)
+        if p and abs(t - vlen) > 2.5 / 30:
+            raise SystemExit(f'источник {sid}: план {t:.2f} с, а ролик {vlen:.2f} с: план не тот, по которому нарисован ролик '
+                             f'(аниматор уже переставил сцену?); заморозь план сданного ролика в edit/plans/{sid}.json')
         out[sid] = {'id': sid, 'video': video, 'plan_file': plan, 'plan': p, 'starts': starts, 'plan_len': t,
                     'dur': probe_dur(video), 'stems': spec.get('stems')}
     return out
