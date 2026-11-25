@@ -33,13 +33,13 @@ JJ_BED = P(0, 0)
 SIS_AT = P(5.5, 1.5)
 MIK_AT = P(-5.5, 1.5)
 JJ_MID = P(0, -0.5)                     # the middle of the sleeper's body: what the diggers look at
-FACE = E(0, 1.25, 2.3)                  # the face of JJ lying on his back, looking up
+FACE = E(0, 1.55, 2.25)                 # the tip of JJ's nose, lying on his back: the chicken stands on it, over his face
 MOUND = prop('mound', E(0, 0.35, -0.9), scale=0.32)
 BODY = prop('sandbody', E(0, 0.35, -0.9), scale=0.26)
 MELON = prop('slice', E(-4.2, 0, 3.8), scale=0.35)
 SPADE = lambda **kw: [dict({'kind': 'spade', 'hand': 'Right', 'scale': 0.07}, **kw)]
 WSPADE = lambda **kw: [dict({'kind': 'spade_wood', 'hand': 'Right', 'scale': 0.07}, **kw)]
-CHICK = 1 / 18                           # the chicken a little smaller than the game's (1/16): it stands on a face
+CHICK = 1 / 34                           # half the game's chicken: it stands on his nose, his face round it
 FLAP = ['chicken_flap1', 'chicken_flap2']
 PECK = ['chicken', 'chicken_peck']
 
@@ -272,13 +272,13 @@ mid = ((JJ_L[0] + HOST_AT[0]) / 2, (JJ_L[1] + HOST_AT[1]) / 2)
 dx, dz = HOST_AT[0] - JJ_L[0], HOST_AT[1] - JJ_L[1]
 n = math.hypot(dx, dz)
 ux, uz = dx / n, dz / n
-eye = (mid[0] - 1.05 * n * uz, mid[1] + 1.05 * n * ux)
+eye = (mid[0] - 0.62 * n * uz + -0.15 * n * ux, mid[1] + 0.62 * n * ux + -0.15 * n * uz)
 t = shot(2.0, {
     'HOST': actor(HX + 14, HZ, 90, 'stand_smile', 'joy', act=[{'t': 0.0, 'walk': [list(HOST_AT)], 'dur': 1.9}], props=[{'kind': 'megaphone', 'hand': 'Right', 'scale': 0.3}]),
     'JJ': actor(*JJ_L, yaw_to(JJ_L, HOST_AT), 'stand_smile', 'surprise', act=busy('stand_smile', 'head_tilt_curious', 0.3, 2.0, 0.6)),
     'SIS': actor(*SIS_L2, yaw_to(SIS_L2, HOST_AT), 'stand_smile', 'surprise', act=busy('stand_smile', 'hands_hips', 0.2, 2.0, 0.7)),
     'MIK': actor(*MIKX, 90, 'lying_face_down', 'dizzy', act=shake(0.0, 2.0, 0.8)),
-}, cam('HOST', [eye[0], 5.0, eye[1]], [mid[0], 3.2, mid[1]], 54), props=[HILLP],
+}, cam('HOST', [eye[0], 4.6, eye[1]], [mid[0], 3.2, mid[1]], 58), props=[HILLP],
     gaze={'on': 'HOST', 'who': ['JJ', 'SIS']})
 cue(t + 0.2, 'block/bell/bell_use01', -8)
 

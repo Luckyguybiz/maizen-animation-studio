@@ -33,19 +33,27 @@ def tts(text, voice):
         f'https://api.elevenlabs.io/v1/text-to-speech/{voice}?output_format=pcm_44100',
         data=json.dumps({'text': text, 'model_id': MODEL, 'voice_settings': SETTINGS}).encode(),
         headers={'xi-api-key': os.environ['ELEVENLABS_API_KEY'], 'Content-Type': 'application/json'})
+    last = ''
     for attempt in range(6):
         try:
             with urllib.request.urlopen(req, timeout=60) as r:
-                pcm = r.read()
-            # the service now and then answers with a take of a few hundredths of a second (25.11: «Mine! I've got
-            # it!» came back 0.02 s twice, then whole): such a take is asked for again
-            if len(pcm) >= 0.25 * 88200 or attempt == 5:
-                return pcm
-            time.sleep(2)
+                pcm, kind = r.read(), r.headers.get('Content-Type', '')
         except Exception as e:  # noqa: BLE001 (rate limits and network: wait and try again)
-            if attempt == 3:
-                raise
+            last = f'{type(e).__name__}: {e}'
             time.sleep(3 + 4 * attempt)
+            continue
+        # the service may answer with a page instead of sound (25.11: «Access restricted», a page of HTML that was
+        # written as a take of 0.02 s) or with a take of a few hundredths of a second: neither is a take; ask again,
+        # and in the end fail without writing anything
+        head = pcm[:200].lstrip().lower()
+        if 'audio' not in kind and 'octet-stream' not in kind or head.startswith((b'<', b'{')):
+            last = f'не звук ({kind or "без типа"}): {pcm[:120]!r}'
+        elif len(pcm) < 0.2 * 88200:
+            last = f'дубль короче 0,2 с ({len(pcm) / 88200:.2f} с)'
+        else:
+            return pcm
+        time.sleep(2 + 2 * attempt)
+    raise RuntimeError(f'озвучка не дала дубль: {last}')
 
 
 def main():
@@ -56,11 +64,20 @@ def main():
     lines = json.load(open(LINES, encoding='utf-8'))
     todo = [l for l in lines if (not only or l['id'] in only) and (redo or not os.path.exists(f"{OUT}/{l['id']}.wav"))]
     print(f'{len(todo)} of {len(lines)} lines to speak')
+    failed = []
     for k, l in enumerate(todo, 1):
-        pcm = tts(l['text'], VOICES[l['voice']][0])
+        try:
+            pcm = tts(l['text'], VOICES[l['voice']][0])
+        except RuntimeError as e:
+            print(f"{k}/{len(todo)} {l['id']}: НЕТ ДУБЛЯ, файл не записан: {e}", flush=True)
+            failed.append(l['id'])
+            continue
         with wave.open(f"{OUT}/{l['id']}.wav", 'wb') as w:
             w.setnchannels(1); w.setsampwidth(2); w.setframerate(44100); w.writeframes(pcm)
         print(f"{k}/{len(todo)} {l['id']} {l['voice']} {len(pcm) / 88200:.2f}s  {l['text']}", flush=True)
+    if failed:
+        print(f"без дублей {len(failed)}: {','.join(failed)}")
+        sys.exit(3)
 
 
 if __name__ == '__main__':

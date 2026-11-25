@@ -103,4 +103,11 @@ t = shot(3.2, {'MIK': actor(*MIK_B, 0, 'lying_back', 'closed', act=snore(0.0, 3.
 cue(t + 0.3, 'note/harp', -10)
 cue(t + 1.3, 'note/harp', -11)
 cue(t + 2.3, 'note/bell', -12)
+# the golden spade of the game in sleeping Mikey's hand, along his body (it stood upright beside him as blocks)
+for sh in S['shots']:
+    sh['props'] = [q for q in sh.get('props', []) if q.get('kind') != 'shovel_gold']
+    if not sh['props']:
+        sh.pop('props')
+    if 'MIK' in sh['actors']:
+        sh['actors']['MIK']['props'] = [{'kind': 'spade_gold', 'hand': 'Right', 'scale': 0.09}]
 done()
