@@ -543,10 +543,12 @@ function renderStage() {
   const loaded = S.loadedId === v.id;
   $('goneBanner').hidden = !S.gone;
   $('pendingBanner').hidden = !pending;
-  $('pendingBanner').textContent = v.rendering ? 'Этот кусок сейчас рисуется: ролик появится сам, как только будет готов.' : 'Ролик сейчас записывается, появится сам.';
+  $('pendingBanner').textContent = v.rendering ? 'Этот кусок сейчас рисуется: ролик появится сам, как только будет готов. Правки писать можно.' : 'Ролик сейчас записывается, появится сам. Правки писать можно.';
   $('staleBanner').hidden = !v.partsStale || S.gone;
   $('player').classList.toggle('nofilm', !loaded);
-  $('noteBtn').disabled = !loaded || S.gone;
+  // правку можно написать всегда (менеджер 25.11.2026: «иногда пропадает возможность вносить»): пока ролик
+  // перерисовывается или записывается, правка ложится на открытую версию, а если её нет — на ролик целиком
+  $('noteBtn').disabled = false;
   renderReview(v);
   renderTimeline(v);
   renderMarkInfo(v);
@@ -765,16 +767,18 @@ function openComposer() {
   const v = cur();
   if (!v || !video) return;
   if (S.composer) { $('cText').focus(); return; }
-  if (S.gone || S.loadedId !== v.id) return;            // ролик перерисовывается или ещё пишется: кадра и места нет
-  video.pause();
-  const t = video.currentTime || 0;
+  // ролик перерисовывается или ещё пишется и в плеере его нет: правка без кадра, к началу ролика (время можно написать
+  // словами); открытая версия остаётся в плеере и годится для правки и во время перерисовки
+  const here = S.loadedId === v.id;
+  if (here) video.pause();
+  const t = here ? video.currentTime || 0 : 0;
   const { part, ...place } = placeAt(v, t);
-  const image = grabFrame();
+  const image = here ? grabFrame() : null;
   S.composer = { videoId: v.id, t, place, image };
   $('cFrame').hidden = !image; $('cNoFrame').hidden = !!image;
   if (image) $('cFrame').src = image; else $('cFrame').removeAttribute('src');
   // у фильма, части которого перерисованы после сборки, сцена этого места не известна: правка ляжет на время в ролике
-  $('cPlace').textContent = `Правка к месту: ${placeWords(v, t)}${v.kind === 'film' && part ? ` (в ролике ${fmtT(t)})` : v.partsStale ? ' в ролике. Сцена для этой версии ролика не известна: правка запишется ко времени в ролике' : ''}`;
+  $('cPlace').textContent = !here ? 'Ролик сейчас обновляется, кадра нет: правка запишется к ролику целиком. Напишите в тексте, к какому месту она (например, «1:20, акула»).' : `Правка к месту: ${placeWords(v, t)}${v.kind === 'film' && part ? ` (в ролике ${fmtT(t)})` : v.partsStale ? ' в ролике. Сцена для этой версии ролика не известна: правка запишется ко времени в ролике' : ''}`;
   $('cError').hidden = true;
   $('composer').hidden = false; $('noteBar').hidden = true;
   $('player').classList.add('composing');   // ролик становится ниже: текст правки и ролик видны вместе, без прокрутки

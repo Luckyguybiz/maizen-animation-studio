@@ -50,8 +50,12 @@ for p in "${ORDER[@]}"; do
 done
 OUT="$EP/film/ep2-beach.mp4"
 mkdir -p "$EP/film"
+# the film is written beside it and takes the real name only when whole (25.11.2026: the join wrote over the film the
+# manager was watching on the review site for 4.5 min: the player broke and the site hid the note button)
+TMP="$OUT.tmp"
 ffmpeg -hide_banner -loglevel error -y -f concat -safe 0 -i "$LIST" \
   -vf "scale=1920:1080:flags=lanczos,setsar=1" -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -r 30 \
-  -af "aresample=48000,loudnorm=I=-14:TP=-1.5:LRA=11" -c:a aac -b:a 192k -ar 48000 "$OUT"
+  -af "aresample=48000,loudnorm=I=-14:TP=-1.5:LRA=11" -c:a aac -b:a 192k -ar 48000 -movflags +faststart -f mp4 "$TMP"
+mv -f "$TMP" "$OUT"
 ffprobe -v error -show_entries format=duration -of default=nw=1 "$OUT"
 echo "film: $OUT"
