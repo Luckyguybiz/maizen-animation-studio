@@ -110,4 +110,6 @@ t = beat({'SIS': on_stage('SIS', 'point_side_happy', 'joy', 'JJ', act=busy('poin
          fx=[fx('hearts', 'MIK', 2.2)])
 for w in ('JJ', 'MIK'):
     accept(f'ground {w}@13', 'прыгают от радости на сцене')
+accept('slide SIS@5', 'сестра подпрыгивает от радости на месте')
+accept('slide JJ@13', 'JJ подпрыгивает от радости на месте')
 finish()

@@ -149,4 +149,5 @@ talk('JJ', 'What is it, sis?', 'SIS', 'head_tilt_curious', 'surprise', alt='stan
      more=[('SIS', 'Nothing... yet.')], others={'SIS': ('arms_crossed', 'anger')})
 accept('slide SIS@6', 'сестра переминается на месте')
 accept('slide BOSS@12', 'главарь переминается на месте')
+accept('slide JJ@6', 'JJ переминается на месте')
 finish()

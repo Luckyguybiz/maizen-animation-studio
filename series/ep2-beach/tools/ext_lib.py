@@ -183,7 +183,31 @@ def steps(t0, dur, n=None, base='block/sand/sand', gain=-12):
         cue(round(t0 + k * dur / n, 2), f'{base}{1 + (k * 7) % have}', gain)
 
 
+def rest_after_moves(least=0.4):
+    """ep2lib.fidget gives a body no sway in a shot where it walks, moves or turns (a sway over a walk slid its feet);
+    our heroes often walk up and then stand and talk: after their last step or turn they shift their weight as ep2lib's
+    sway does (the standard's still and frozen), once, from the end of that motion to the end of the shot"""
+    for s in S['shots']:
+        for a in s['actors'].values():
+            acts = a.get('act', [])
+            if any(x.get('sway') for x in acts):
+                continue
+            ends = [x.get('t', 0.0) + x.get('dur', 0.5) for x in acts if 'walk' in x or 'move' in x or ('turn' in x and not x.get('sway'))]
+            if not ends:
+                continue
+            t0 = max(ends) + 0.05
+            extra = []
+            if s['dur'] - t0 >= least:
+                extra += ep2lib.sway(round(t0, 2), s['dur'])
+            # and before the first of them, when the body stands a while first
+            first = min(x.get('t', 0.0) for x in acts if 'walk' in x or 'move' in x or ('turn' in x and not x.get('sway')))
+            if first - 0.05 >= 2 * least:
+                extra += ep2lib.sway(0.05, round(first - 0.05, 2))
+            a['act'] = acts + extra
+
+
 def finish(music=None):
+    rest_after_moves()
     # the music to the very end of the scene, no fade of a second into silence at the cut (the manager, 25.11: «тишина
     # после сцены выдаёт генерацию»)
     track = f"{ep2lib.MUSIC}/{S['id']}.wav"

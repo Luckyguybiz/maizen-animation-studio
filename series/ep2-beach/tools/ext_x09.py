@@ -289,4 +289,7 @@ accept('slide P1@11', 'разбойник переминается на мест
 accept('slide BOSS@11', 'главарь переминается на месте')
 for k, w in ((5, 'MIK'),):
     S['shots'][k - 1]['actors'][w].setdefault('act', []).extend(shake(0.05, S['shots'][k - 1]['dur'] - 0.1, 0.8))
+S['shots'][11]['actors']['P1'].setdefault('act', []).extend(sway(0.05, S['shots'][11]['dur']))   # he shifts his weight as he waits
+for k in (8, 13, 14, 22):   # the longest shots he stands in: a breath of the body as well
+    S['shots'][k - 1]['actors']['P1'].setdefault('act', []).extend(shake(0.4, S['shots'][k - 1]['dur'] - 0.5, 0.6))
 finish()
