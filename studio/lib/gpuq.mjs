@@ -210,7 +210,8 @@ export function planFilesOf(command, cwd, explicit = []) {
       const text = fs.readFileSync(f);
       const j = JSON.parse(text.toString('utf8'));
       if (!explicit.includes(a) && !Array.isArray(j?.shots)) continue;
-      out.push({ file: f, sha: createHash('sha256').update(text).digest('hex').slice(0, 16) });
+      const st = fs.statSync(f);
+      out.push({ file: f, sha: createHash('sha256').update(text).digest('hex').slice(0, 16), mtime: st.mtimeMs, size: st.size });
     } catch { /* не файл плана */ }
   }
   return out;
@@ -218,9 +219,13 @@ export function planFilesOf(command, cwd, explicit = []) {
 /** первый план из списка, который изменился с постановки билета: { file, now } или null */
 export function changedPlan(plans) {
   for (const p of plans || []) {
+    // (the bytes are read only when the file's time or size moved: a film's plan is large and a wait is long)
+    try { const st = fs.statSync(p.file); if (p.mtime !== undefined && st.mtimeMs === p.mtime && st.size === p.size) continue; } catch { /* gone: told below */ }
     let now = null;
     try { now = createHash('sha256').update(fs.readFileSync(p.file)).digest('hex').slice(0, 16); } catch { now = 'нет файла'; }
     if (now !== p.sha) return { file: p.file, now };
+    // the same bytes written again: remember the new time, so the next look reads nothing
+    try { const st = fs.statSync(p.file); p.mtime = st.mtimeMs; p.size = st.size; } catch { /* */ }
   }
   return null;
 }
