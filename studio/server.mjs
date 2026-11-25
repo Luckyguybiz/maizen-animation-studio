@@ -18,6 +18,7 @@ import {
 } from './lib/common.mjs';
 import { buildState, episodeToScene, shotAt } from './lib/state.mjs';
 import * as N from './lib/notes.mjs';
+import * as Soft from './lib/soft.mjs';
 import { createStage, serveEngine } from './lib/stage.mjs';
 import { createResources } from './lib/resources.mjs';
 import { makePidIndex, buildLanes } from './lib/sessions.mjs';
@@ -316,6 +317,7 @@ try {
   fs.watch(DATA, (_t, name) => {
     if (name === 'events.jsonl') setImmediate(pumpEvents);
     else if (name === 'notes.json') { clearTimeout(reloadNotesFromDisk.t); reloadNotesFromDisk.t = setTimeout(reloadNotesFromDisk, 250); }
+    else if (name === 'soft.json') { clearTimeout(softChanged.t); softChanged.t = setTimeout(softChanged, 250); }
   });
 } catch (e) { log(`не могу следить за ${DATA}: ${e.message}`); }
 setInterval(() => pumpEvents(), 1000).unref();   // запасной путь: fs.watch бывает неточен
@@ -393,6 +395,17 @@ function sse(req, res, url) {
   clients.add(res);
   req.on('close', () => clients.delete(res));
 }
+
+/** очередь «Софт»: классы ошибок, помеченные общими заметки, предложения ИИ, частота классов (lib/soft.mjs) */
+function softBody() {
+  const classes = Soft.loadClasses();
+  return {
+    items: Soft.queue(notes, { all: true }), stats: Soft.stats(notes), statuses: Soft.SOFT_STATUS_RU,
+    classes: Object.fromEntries(Object.entries(classes).map(([id, c]) => [id, { name: c.name, rule: c.rule || '', lesson: c.lesson || '' }])),
+  };
+}
+/** инженер поменял статус класса (notes.mjs engine set пишет data/soft.json): окна обновляют блок */
+function softChanged() { broadcast('soft', { time: new Date().toISOString() }); }
 
 async function stateBody() {
   const st = await buildState();
@@ -487,6 +500,18 @@ async function handleApi(req, res, url) {
     const list = recent.filter((e) => e.id > since);
     return json(res, 200, { events: list.slice(-limit), running: runningList(), files: recentFiles.slice(-limit) });
   }
+  // классы заметок пачкой от сторожа ai-watch (очередь «Софт»): одна запись файла и одно обновление окон на пачку
+  if (p === '/api/notes/soft' && m === 'POST') {
+    const body = await readBody(req, 2 * 1024 * 1024);
+    if (!Array.isArray(body?.items) || body.items.length > 1000) return fail(res, 400, 'items: [{id, guess}] (до 1000)');
+    const ok = [], errors = [];
+    for (const it of body.items) {
+      try { N.patchNote(notes, it.id, { soft: { guess: it.guess }, author: 'agent' }); ok.push(it.id); }
+      catch (e) { errors.push(`#${it?.id}: ${e.message}`); }
+    }
+    if (ok.length) { writeNotes(); broadcast('notes', { op: 'reload', notes: notes.map(N.decorate) }); }
+    return json(res, 200, { ok, errors });
+  }
   if (p === '/api/notes' || p.startsWith('/api/notes/')) {
     const idInPath = p.startsWith('/api/notes/') ? decodeURIComponent(p.slice('/api/notes/'.length)) : null;
     if (m === 'GET') {
@@ -537,6 +562,7 @@ async function handleApi(req, res, url) {
   if (p === '/api/resources' && m === 'GET') return json(res, 200, resources.snapshot());
   if (p === '/api/sessions' && m === 'GET') return json(res, 200, lanesBody());
   if (p === '/api/deadlines' && m === 'GET') return json(res, 200, deadlinesForLanes());
+  if (p === '/api/soft' && m === 'GET') return json(res, 200, softBody());   // очередь «Софт» (lib/soft.mjs, ENGINEER.md)
   if (p === '/api/models' && m === 'GET') return json(res, 200, modelsState());
   if (p === '/api/downloads' && m === 'GET') return json(res, 200, downloadsBody());
   if (p === '/api/downloads' && m === 'POST') {
@@ -856,9 +882,10 @@ function gateBusy(res, me) {
 }
 const GATE_JSON = new Set(['.json']);
 // студия вживую на сайте проверки: та же страница студии, только чтение. Что вошедший может запросить:
-const GUEST_UI = new Map([['/style.css', 'style.css'], ['/app.js', 'app.js'], ['/panels.js', 'panels.js'], ['/stage.js', 'stage.js'], ['/util.js', 'util.js']]);
+// каждый модуль, который грузит ui/app.js: без ready.js (25.11) страница у вошедшего не открывалась вовсе
+const GUEST_UI = new Map(['style.css', 'app.js', 'panels.js', 'stage.js', 'util.js', 'ready.js', 'soft.js'].map((f) => [`/${f}`, f]));
 const GUEST_API = new Set(['/api/state', '/api/events', '/api/feed', '/api/stage/plans', '/api/stage/meta', '/api/stage/frames', '/api/resources', '/api/sessions',
-  '/api/deadlines', '/api/models', '/api/downloads', '/api/gpu', '/api/production', '/api/review', '/api/publish']);
+  '/api/deadlines', '/api/models', '/api/downloads', '/api/gpu', '/api/production', '/api/review', '/api/publish', '/api/soft']);
 let studioPage = null;   // { mtime, csp }: страница студии несёт встроенную карту модулей, её отпечаток идёт в защиту страницы
 function studioCsp() {
   const file = path.join(UI, 'index.html');

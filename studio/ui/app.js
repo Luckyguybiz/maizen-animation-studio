@@ -5,6 +5,7 @@ import {
 } from './util.js';
 import * as Panels from './panels.js';
 import * as Ready from './ready.js';
+import * as Soft from './soft.js';
 const CHANGE = { add: 'новый', change: 'изменён', remove: 'удалён' };
 const QUALITY = { draft: ['черновик', 'warn'], final: ['чистовой', 'ok'], master: ['мастер', 'ok'] };
 const VOICE_NAMES = { jj: 'JJ', jjd: 'JJ (вариант D)', mikey: 'Майки', sister: 'Тёмная сестра' };
@@ -644,6 +645,7 @@ function noteCard(n, { time, onPick, board } = {}) {
       h('b', null, `#${n.id}`),
       onPick && time != null ? h('span', { class: 'mono muted' }, fmtT(time)) : whereLink(n),
       n.group ? h('span', { class: 'tag' }, n.group) : null,
+      board ? Soft.chip(n) : null,
       h('span', { class: `author ${n.author}` }, n.author === 'agent' ? 'агент' : n.author === 'manager' ? `менеджер${n.by ? ' ' + n.by : ''}` : 'владелец'),
       h('span', { class: 'sp' }),
       statusSelect(n)),
@@ -667,7 +669,15 @@ function rerenderNotes() {
   stageView?.notesChanged();
   Panels.notesChanged?.();
   if (S.tab === 'scenes') { renderTimeline(); if (SV) { drawTrack(); renderSideNotes(); } }
-  if (S.tab === 'notes') renderBoardCols();
+  if (S.tab === 'notes') { renderBoardCols(); Soft.refresh(); }
+}
+/** заметка из блока «Софт»: показать её карточку на доске (фильтры доски сбрасываются, если она скрыта ими) */
+function pickBoardNote(id) {
+  let card = $(`#tab-notes .board .note[data-id="${id}"]`);
+  if (!card) { S.board = { scene: '', author: '', q: '', hideVerified: false }; renderBoard(); card = $(`#tab-notes .board .note[data-id="${id}"]`); }
+  if (!card) return;
+  card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  card.classList.add('hl'); setTimeout(() => card.classList.remove('hl'), 2500);
 }
 
 // ------------------------------------------------------------------ доска заметок
@@ -677,7 +687,7 @@ function renderBoard() {
   if (!boardEls) {
     const sceneSel = h('select', { onchange: () => { S.board.scene = sceneSel.value; renderBoardCols(); } });
     const authorSel = h('select', { onchange: () => { S.board.author = authorSel.value; renderBoardCols(); } },
-      h('option', { value: '' }, 'все авторы'), h('option', { value: 'owner' }, 'владелец'), h('option', { value: 'agent' }, 'агент'));
+      h('option', { value: '' }, 'все авторы'), h('option', { value: 'owner' }, 'владелец'), h('option', { value: 'manager' }, 'менеджер'), h('option', { value: 'agent' }, 'агент'));
     const q = h('input', { type: 'search', placeholder: 'поиск по тексту', oninput: () => { S.board.q = q.value.trim().toLowerCase(); renderBoardCols(); } });
     const hideV = h('label', { class: 'muted', style: { display: 'flex', gap: '6px', alignItems: 'center' } },
       h('input', { type: 'checkbox', onchange: (e) => { S.board.hideVerified = e.target.checked; renderBoardCols(); } }), 'скрыть проверенные');
@@ -690,12 +700,13 @@ function renderBoard() {
         catch (e) { toast(e.message, 'bad'); }
       } }, 'Добавить заметку')));
     const cols = h('div', { class: 'board' });
-    root.replaceChildren(h('div', { class: 'board-bar' }, h('h2', null, 'Заметки'), h('span', { class: 'muted', id: 'boardCount' }), h('span', { class: 'grow' }), sceneSel, authorSel, q, hideV), add, cols);
-    boardEls = { sceneSel, addScene, cols };
+    root.replaceChildren(h('div', { class: 'board-bar' }, h('h2', null, 'Заметки'), h('span', { class: 'muted', id: 'boardCount' }), h('span', { class: 'grow' }), sceneSel, authorSel, q, hideV), Soft.block(pickBoardNote, () => renderBoardCols()), add, cols);
+    boardEls = { sceneSel, addScene, cols, authorSel, q, hideV };
   }
   const opts = [['', 'все сцены'], ...S.st.scenes.map((s) => [s.id, s.title]), ['episode', 'эпизод целиком'], ['none', 'без сцены']];
   boardEls.sceneSel.replaceChildren(...opts.map(([v, l]) => h('option', { value: v }, l)));
   boardEls.sceneSel.value = S.board.scene;
+  boardEls.authorSel.value = S.board.author; boardEls.q.value = S.board.q; boardEls.hideV.querySelector('input').checked = S.board.hideVerified;
   const addCur = boardEls.addScene.value;
   boardEls.addScene.replaceChildren(h('option', { value: '' }, 'без сцены'), ...S.st.scenes.map((s) => h('option', { value: s.id }, s.title)));
   boardEls.addScene.value = addCur;
@@ -982,6 +993,7 @@ function connect() {
     rerenderNotes();
   });
   for (const type of ['res', 'gpu', 'sessions', 'production']) es.addEventListener(type, (m) => { try { Panels.onEvent(type, JSON.parse(m.data)); } catch (e) { console.error(e); } });
+  es.addEventListener('soft', () => Soft.refresh());   // инженер поменял статус класса в очереди «Софт»
   es.addEventListener('stage', (m) => { try { const d = JSON.parse(m.data); stageView?.onEvent(d); } catch (e) { console.error(e); } });
   es.addEventListener('reload', () => {
     // страницу студии поправили. Окно на виду не перезагружается само (владелец смотрит «Вживую», его не выкидываем):

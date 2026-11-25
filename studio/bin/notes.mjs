@@ -6,11 +6,20 @@
 //   node studio/bin/notes.mjs reply <id> --msg "ответ"          (сообщение без смены статуса)
 //   node studio/bin/notes.mjs add --text "..." [--scene scene1] [--time 12.5] [--image PATH]   (заметка агента)
 // --open: всё, что ещё не исправлено (open и in_progress). Через сервер, а если он не отвечает, прямо в data/notes.json.
+//
+// Очередь «Софт» (общие ошибки для сессии «Инженер студии», studio/ENGINEER.md):
+//   node studio/bin/notes.mjs engine <id>[,<id>...] --why "почему повторится" [--cls КЛАСС] [--session ИМЯ]   пометить общей
+//   node studio/bin/notes.mjs engine list [--all] [--suggested] [--json]     очередь по классам
+//   node studio/bin/notes.mjs engine stats                                     сколько заметок каждого класса
+//   node studio/bin/notes.mjs engine set КЛАСС open|in_progress|fixed|verified [--msg ..] [--rule ..] [--lesson ..] [--commit ..]
+//   node studio/bin/notes.mjs engine unmark <id>[,<id>...]                     убрать из очереди
+//   node studio/bin/notes.mjs engine classes                                   классы, их правила и уроки
 import path from 'node:path';
-import { api, parseArgv, STATUSES, fmtTime } from '../lib/common.mjs';
+import { api, parseArgv, STATUSES, fmtTime, sendEvent, sessionName } from '../lib/common.mjs';
 import * as N from '../lib/notes.mjs';
+import * as Soft from '../lib/soft.mjs';
 
-const a = parseArgv(process.argv.slice(2), ['open', 'json', 'help', 'all']);
+const a = parseArgv(process.argv.slice(2), ['open', 'json', 'help', 'all', 'suggested']);
 const [cmd, ...rest] = a._;
 const usage = () => {
   console.log([
@@ -19,6 +28,14 @@ const usage = () => {
     'node studio/bin/notes.mjs set ID[,ID...] fixed|verified|in_progress|open [--msg TEXT]',
     'node studio/bin/notes.mjs reply ID --msg TEXT',
     'node studio/bin/notes.mjs add --text TEXT [--scene ID] [--time SEC] [--image PATH]',
+    '',
+    'Очередь «Софт» (общие ошибки для «Инженера студии», studio/ENGINEER.md):',
+    'node studio/bin/notes.mjs engine ID[,ID...] --why TEXT [--cls КЛАСС] [--session ИМЯ]',
+    'node studio/bin/notes.mjs engine list [--all] [--suggested] [--json]',
+    'node studio/bin/notes.mjs engine stats [--json]',
+    'node studio/bin/notes.mjs engine set КЛАСС open|in_progress|fixed|verified [--msg TEXT] [--rule TEXT] [--lesson TEXT] [--commit HASH]',
+    'node studio/bin/notes.mjs engine unmark ID[,ID...]',
+    'node studio/bin/notes.mjs engine classes',
   ].join('\n'));
 };
 
@@ -35,9 +52,14 @@ const MANAGER_WARNING = 'Заметки менеджера: это правки 
 const fromManager = (n) => n?.author === 'manager' || (n?.history || []).some((h) => h.author === 'manager' && h.msg);
 function warnManager(notes, print = console.log) { if (notes.some(fromManager)) print(MANAGER_WARNING); }
 
+function softTag(n) {
+  if (n.soft?.general) return ` <Софт: ${Soft.className(n.soft.general.cls)}>`;
+  if (n.soft?.guess) return ` <${n.soft.guess.by || 'ИИ'}: ${Soft.className(n.soft.guess.cls)}${n.soft.guess.recur ? ', может повториться' : ''}>`;
+  return '';
+}
 function line(n) {
   const where = [n.scene, n.time != null ? fmtTime(n.time) : null, n.shot != null ? `план ${n.shot}` : null].filter(Boolean).join(' ');
-  const head = `#${n.id} [${n.status}]${where ? ' ' + where : ''}${n.group ? ` {${n.group}}` : ''} (${N.authorRu(n)})`;
+  const head = `#${n.id} [${n.status}]${where ? ' ' + where : ''}${n.group ? ` {${n.group}}` : ''} (${N.authorRu(n)})${softTag(n)}`;
   const out = [`${head}: ${n.text}`];
   const img = n.imagePath || (n.image ? N.decorate(n).imagePath : null);
   if (img) out.push(`    кадр: ${img}`);
@@ -86,8 +108,84 @@ async function patch(ids, body) {
   }
 }
 
+// ------------------------------------------------------------------ очередь «Софт»
+const who = () => sessionName(typeof a.session === 'string' ? a.session : undefined);
+async function allNotes() { const r = await call('GET', '/api/notes'); return r ? r.notes : N.loadNotes(); }
+const st = (s) => Soft.SOFT_STATUS_RU[s] || s;
+const ids = (v) => String(v || '').split(',').map((x) => x.trim().replace(/^#/, '')).filter((x) => /^\d+$/.test(x));
+
+async function engineMark(list) {
+  if (typeof a.why !== 'string' || !a.why.trim()) { console.error('нужна причина: --why "почему ошибка повторится" (что в механизме её даёт)'); process.exitCode = 2; return; }
+  const forced = typeof a.cls === 'string' ? Soft.resolveClass(a.cls) : null;
+  if (typeof a.cls === 'string' && !forced) { console.error(`нет класса ${a.cls}; классы: ${Soft.classIds().join(', ')}`); process.exitCode = 2; return; }
+  const notes = await allNotes();
+  for (const id of list) {
+    const n = notes.find((x) => String(x.id) === id);
+    if (!n) { console.error(`нет заметки ${id}`); process.exitCode = 1; continue; }
+    const cls = forced || n.soft?.guess?.cls || Soft.keywordGuess(n.text).cls;
+    await patch([id], { soft: { general: { cls, why: a.why.trim(), by: who() } }, author: 'agent' });
+    await sendEvent({ stage: 'soft', status: 'done', session: who(), scene: n.scene, note: n.id, message: `заметка #${n.id} в очередь «Софт» (${Soft.className(cls)}): ${a.why.trim()}` }).catch(() => {});
+  }
+}
+
+function printItem(it, { suggested }) {
+  console.log(`[${st(it.status)}] ${it.name} (${it.cls}): заметок ${it.notes.length}${it.open ? `, открыто ${it.open}` : ''}${it.suggested.length ? `; ИИ предлагает ещё ${it.suggested.length}` : ''}`);
+  if (it.rule) console.log(`    ловит: ${it.rule}`);
+  if (it.lesson) console.log(`    урок: «${it.lesson}»`);
+  if (it.commit || it.msg) console.log(`    инженер: ${[it.msg, it.commit && `коммит ${it.commit}`].filter(Boolean).join('; ')}${it.updated ? ` (${loc(it.updated)})` : ''}`);
+  for (const n of it.notes) console.log(`    #${n.id} [${n.status}]${n.scene ? ' ' + n.scene : ''}: ${n.text}${n.why ? `\n        почему общая (${n.markedBy || '?'}): ${n.why}` : ''}`);
+  if (suggested) for (const n of it.suggested) console.log(`    ? #${n.id} [${n.status}]${n.scene ? ' ' + n.scene : ''}: ${n.text}  (${n.guessBy || 'ИИ'}: ${n.why || ''})`);
+}
+
+async function engineList() {
+  const notes = await allNotes();
+  const items = Soft.queue(notes, { all: !!a.all });
+  if (a.json) { warnManager(notes, console.error); return console.log(JSON.stringify(items, null, 1)); }
+  const marked = items.reduce((s, it) => s + it.notes.length, 0), sug = items.reduce((s, it) => s + it.suggested.length, 0);
+  console.log(`Софт: что чинится. Классов ${items.length}, заметок помечено общими ${marked}, ИИ предлагает ещё ${sug}${a.suggested ? '' : ' (показать: --suggested)'}${a.all ? '' : '; исправленные классы без открытых заметок скрыты (--all)'}${offline ? ' [сервер не отвечает, читаю файл]' : ''}`);
+  const shown = (n) => items.some((it) => it.notes.some((x) => x.id === n.id) || (a.suggested && it.suggested.some((x) => x.id === n.id)));
+  warnManager(notes.filter(shown));
+  for (const it of items) if (it.notes.length || a.suggested || a.all) printItem(it, { suggested: !!a.suggested });
+}
+
+async function engineStats() {
+  const notes = await allNotes();
+  const s = Soft.stats(notes);
+  if (a.json) return console.log(JSON.stringify(s, null, 1));
+  console.log(`классы заметок: всего ${s.notes}, без класса ${s.unclassified} (класс ставит сторож ai-watch)`);
+  for (const r of s.classes) console.log(`  ${String(r.total).padStart(3)}  ${r.name} (${r.cls}): открыто ${r.open}, может повториться ${r.recur}, помечено общими ${r.general}`);
+}
+
+async function engine(rest) {
+  const [sub, ...more] = rest;
+  if (sub === 'list' || sub === 'ls' || !sub) return engineList();
+  if (sub === 'stats') return engineStats();
+  if (sub === 'classes') {
+    for (const [id, c] of Object.entries(Soft.loadClasses())) console.log(`${id.padEnd(8)} ${c.name}${c.recur ? '' : ' (обычно разовая)'}\n         ловит: ${c.rule || '-'}${c.lesson ? `\n         урок: «${c.lesson}»` : ''}`);
+    return;
+  }
+  if (sub === 'set') {
+    const [cls, status] = more;
+    if (!cls || !Soft.SOFT_STATUSES.includes(status)) { console.error(`notes.mjs engine set КЛАСС ${Soft.SOFT_STATUSES.join('|')} [--msg ..] [--rule ..] [--lesson ..] [--commit ..]`); process.exitCode = 2; return; }
+    const opt = (k) => (typeof a[k] === 'string' ? a[k] : undefined);
+    const r = Soft.setClass(cls, { status, msg: opt('msg'), rule: opt('rule'), lesson: opt('lesson'), commit: opt('commit'), by: who() });
+    console.log(`${Soft.className(r.cls)} (${r.cls}): ${st(r.status)}${r.rule ? `; ловит: ${r.rule}` : ''}${r.lesson ? `; урок: «${r.lesson}»` : ''}${r.commit ? `; коммит ${r.commit}` : ''}`);
+    await sendEvent({ stage: 'soft', status: 'done', session: who(), message: `Софт: ${Soft.className(r.cls)}: ${st(r.status)}${opt('msg') ? '. ' + opt('msg') : ''}` }).catch(() => {});
+    return;
+  }
+  if (sub === 'unmark') {
+    const list = ids(more[0]);
+    if (!list.length) { usage(); process.exitCode = 2; return; }
+    return patch(list, { soft: { general: null }, author: 'agent' });
+  }
+  const list = ids(sub);
+  if (!list.length) { usage(); process.exitCode = 2; return; }
+  return engineMark(list);
+}
+
 try {
   if (!cmd || a.help) { usage(); process.exit(cmd ? 0 : 2); }
+  else if (cmd === 'engine') await engine(rest);
   else if (cmd === 'list' || cmd === 'ls') await list();
   else if (cmd === 'show') { if (!rest[0]) { usage(); process.exit(2); } await show(rest[0]); }
   else if (cmd === 'set') {

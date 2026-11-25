@@ -273,6 +273,37 @@ textarea { resize: vertical; width: 100%; min-height: 70px; }
 .col.drop { outline: 2px dashed var(--blue); }
 .col .note { flex-direction: column; }
 .col .note .note-img { width: 100%; }
+
+/* ---------------------------------------------------------------- очередь «Софт» (ui/soft.js) */
+.soft { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid #c9a0ff; border-radius: 12px; margin-bottom: 14px; }
+.soft-head { display: flex; align-items: center; gap: 10px; padding: 9px 12px; cursor: pointer; user-select: none; }
+.soft-head h3 { margin: 0; font-size: 14px; }
+.soft-head .grow { flex: 1; }
+.soft-arrow { color: var(--muted); width: 12px; }
+.soft-hint { font-size: 12px; }
+.soft-body { padding: 0 12px 12px; display: flex; flex-direction: column; gap: 8px; }
+.soft-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.soft-table th { text-align: left; color: var(--muted); font-weight: 500; padding: 4px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.soft-table td { padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.soft-table tr:last-child td { border-bottom: 0; }
+.soft-notes { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; max-width: 340px; }
+.soft-rule { font-family: var(--mono); font-size: 12px; color: #d9c8ff; max-width: 260px; }
+.soft-lesson { max-width: 260px; }
+.soft-eng { max-width: 240px; }
+.soft-st { font-weight: 600; white-space: nowrap; }
+.soft-note { font-family: var(--mono); font-size: 11.5px; padding: 0 6px; border-radius: 99px; border: 1px solid var(--line2); background: var(--panel2); color: var(--text); cursor: pointer; }
+.soft-note:hover { background: var(--line2); }
+.soft-note.sug { border-style: dashed; color: var(--muted); }
+.soft-more { font-size: 11.5px; }
+.soft-sug .btn { padding-left: 0; }
+.soft-sug-list { display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; padding-left: 4px; }
+.soft-sug-list .soft-note { margin-right: 3px; }
+.soft-freq { font-size: 12px; }
+.soft-empty { font-size: 12.5px; }
+.tag.soft-g { color: #e2d4ff; border-color: rgba(201, 160, 255, .6); background: rgba(201, 160, 255, .12); }
+.tag.soft-s { color: var(--muted); border-style: dashed; }
+.tag.soft-s.recur { color: #d9c8ff; }
+.author.manager { background: rgba(255, 143, 200, .15); color: #ffc6e3; }
 .add-note { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; margin-bottom: 14px; }
 .add-note .opts { display: flex; flex-direction: column; gap: 8px; }
 

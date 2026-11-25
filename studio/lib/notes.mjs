@@ -5,6 +5,7 @@ import {
   SERIES, DATA, FRAMES, NOTES_FILE, NOTES_TRASH, STATUSES, PROJECT,
   readJson, writeJsonAtomic, saveDataUrl, copyInto, fileUrl, statSafe, isInside,
 } from './common.mjs';
+import { applySoft, cleanSoftPatch } from './soft.mjs';
 
 export const STATUS_RU = { open: 'открыто', in_progress: 'в работе', fixed: 'исправлено', verified: 'проверено' };
 /** кто написал заметку или запись её истории: «агент», «владелец», «менеджер ИМЯ» (менеджер пишет с сайта проверки) */
@@ -126,6 +127,9 @@ export function patchNote(notes, id, patch) {
   if (patch.image !== undefined) { note.image = storeImage(patch.image, note.id, note.scene, note.time); changed = true; }
   const msg = patch.msg ?? patch.message;
   if (msg != null && String(msg).trim()) { entry.msg = String(msg).trim().slice(0, 4000); changed = true; }
+  // очередь «Софт» (lib/soft.mjs): класс от ИИ и пометка «общая»; время правки заметки и её история от этого не меняются,
+  // чтобы разметка сторожа не перетасовывала доску и не шла в ленту
+  if (patch.soft !== undefined) { const softChanged = applySoft(note, cleanSoftPatch(patch.soft)); if (!changed) return { note, entry, statusChanged: false, softChanged }; }
   if (changed) {
     note.updated = entry.time;
     if (entry.status || entry.msg || entry.edited) (note.history ||= []).push(entry);
