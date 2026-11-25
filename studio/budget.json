@@ -1,0 +1,14 @@
+{
+  "_doc": "Лимиты трат (решение владельца 25.11.2026: без лишних дублей и рендеров). Читает studio/tools/eleven_gate.py (единый вход заказов ElevenLabs) и studio/bin/budget.mjs (сводка для студии). Менять лимиты: владелец или координатор.",
+  "eleven": {
+    "models": ["eleven_v4"],
+    "speech": ["/v1/text-to-speech/"],
+    "free": ["/v1/voices", "/v1/user", "/v1/models"],
+    "forbidden": ["/v1/music", "/v1/sound-generation", "/v1/voices/add", "/v1/voice-generation", "/v1/text-to-voice"],
+    "needsApprovedAnimation": true,
+    "takesPerLine": 1,
+    "charsPerOrder": 6000,
+    "charsPerDay": 20000,
+    "cacheDir": "studio/data/budget/eleven-cache"
+  }
+}
