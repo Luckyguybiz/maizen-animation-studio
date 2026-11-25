@@ -4,6 +4,7 @@
 # sound brought to -14 LUFS.
 #
 #   bash ep2-beach/tools/build-film.sh [part ...]       (from the series folder; no parts = all of ours)
+#   bash ep2-beach/tools/build-film.sh --join           (only join the videos there are, in the film's order)
 #
 # The order of the film is scenes/film-order.txt, one scene a line (25.11: the old parts part* and the new scenes x* of
 # the session «Ночь: пляж, новые сцены», which draws its own x*/<x>.mp4); without it the old order of the twelve parts.
@@ -18,11 +19,14 @@ if [ -f "$ORDER_FILE" ]; then
 else
   ORDER=(part12 part2v part3 part4 part4m part5 part6 part7 part8 part8s part8b part9)
 fi
+JOIN_ONLY=0
+[ "${1:-}" = "--join" ] && { JOIN_ONLY=1; shift; }
 PARTS=("$@")
 if [ ${#PARTS[@]} -eq 0 ]; then
   for p in "${ORDER[@]}"; do [[ "$p" == part* ]] && PARTS+=("$p"); done
 fi
 
+if [ $JOIN_ONLY -eq 0 ]; then
 plans() { for s in part12.py part2v.py part3.py part45.py part678.py part4m8s.py part9.py; do python "$s"; done; }
 plans                                                    # the plans pick up the voice takes and grow to fit them
 E:/ai-voice/.venv/Scripts/python.exe make-music.py      # the music follows the plans' lengths
@@ -35,6 +39,8 @@ for p in "${PARTS[@]}"; do
       --lib "$EP/lib" 2>&1 | grep -v -i "experimental\|trace-warn\|кадров" | tail -3 ) || true
   [ -f "$EP/scenes/$p/$p.mp4" ] || { echo "no video for $p"; exit 1; }
 done
+
+fi
 
 # join every scene that has a video, in story order
 LIST="$EP/scenes/film-list.txt"

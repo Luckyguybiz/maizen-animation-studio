@@ -131,6 +131,9 @@ def flowery(x, y):
     return FLOWER if (x * 3 + y * 5) % 11 == 0 else SHIRT
 
 
+JJ_MOUTH = {'mouth': [204, 32, 44], 'mouthLine': [24, 18, 18], 'tongue': [255, 138, 164]}
+
+
 def jj_beach():
     im = load('jj.png')
     # no hood on the beach: the head of his second skin (variant B, the hair without the hood)
@@ -163,7 +166,11 @@ def jj_beach():
     for rect in (LEG_R, LEG_L):
         paint_limb(im, rect, lambda r, x: SHORTS if r < 5 else (JJ_SKIN if r < 9 else None), top=SHORTS)
     save(im, 'jj_beach.png')
-    put_json('jj_beach.json', {'hero': {'name': 'JJ Beach'}, **{k: v for k, v in read_json('jj.json').items() if k != 'extras'}})
+    base = {k: v for k, v in read_json('jj.json').items() if k != 'extras'}
+    # the smooth mouth of the reference's JJ, the same as in the first video (the owner's notes #9, #53; the engine's
+    # mouthLine, sancho-engine 1a42b65): red inside, a dark line round it, a pink tongue
+    base['look'] = dict(base.get('look', {}), **JJ_MOUTH)
+    put_json('jj_beach.json', {'hero': {'name': 'JJ Beach'}, **base})
 
 
 # ---------------------------------------------------------------- the sister on the beach
