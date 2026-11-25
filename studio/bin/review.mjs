@@ -1,5 +1,10 @@
 #!/usr/bin/env node
-// Одобрение черновика (порядок: черновик -> одобрение владельца или менеджера -> чистовой 4K, он запускается сам).
+// Порядок фильма (правило владельца 25.11.2026): анимация -> одобрение анимации -> финальный рендер анимации -> монтаж и
+// звук -> одобрение монтажа. Монтаж делается только после принятого финала анимации.
+//   node studio/bin/review.mjs gate --ep ep2-beach --for montage   код 0: финал анимации принят, монтировать можно;
+//                                                                   код 6: нельзя (и почему). Это ворота series/tools/cut.py.
+//   node studio/bin/review.mjs owner-said --ep ep2-beach --what montage --quote "..."   одобрение монтажа словами владельца
+// Одобрение черновика анимации (порядок: черновик -> одобрение владельца или менеджера -> чистовой, он запускается сам).
 //   node studio/bin/review.mjs status [--ep episode1] [--json]   что нарисовано, что решили и как идёт финальный рендер
 //   node studio/bin/review.mjs gate [--ep episode1] [--print P]  код 0: чистовой можно; код 6: нельзя (и почему)
 //   node studio/bin/review.mjs owner-said --ep episode1 --quote "слова владельца из чата"
@@ -9,15 +14,26 @@
 // финальный рендер 4K». После одобрения сервер студии сам запускает чистовой (lib/finalrun.mjs): второй раз руками его
 // запускать не надо. Подробно: studio/README.md, раздел «Черновик, одобрение и финальный рендер».
 import { parseArgv, api } from '../lib/common.mjs';
-import { filmReview, decide, byRu } from '../lib/review.mjs';
+import { filmReview, decide, byRu, animationFinal, montageReview } from '../lib/review.mjs';
 import { finalState, finalWords } from '../lib/finalrun.mjs';
 
 const a = parseArgv(process.argv.slice(2), ['json', 'help']);
 const [cmd] = a._;
 const ep = typeof a.ep === 'string' ? a.ep : 'episode1';
 
+function tellMontage() {
+  const fin = animationFinal(ep), m = montageReview(ep);
+  return [`  финал анимации: ${fin.accepted ? 'ПРИНЯТ' : 'не принят'} (${fin.why})`,
+    `  монтаж: ${m.stateRu}${m.record && !m.early ? `; решение: ${m.record.status === 'approved' ? `одобрен ${byRu(m.record.by, true)}` : `нужны правки (${byRu(m.record.by)})`} ${new Date(m.record.time).toLocaleString('ru-RU')}` : ''}`].join('\n');
+}
 function tell(r) {
-  if (!r) return `${ep}: плана фильма (render/film.json) нет`;
+  if (!r) return `${ep}: нет ни плана фильма (render/film.json), ни списка частей (scenes/film-list.txt)`;
+  if (r.kind === 'parts') {
+    const out = [`${ep}: анимация (сборка ${r.parts} частей): ${r.stateRu} (отпечаток ${r.print})`];
+    if (r.draft) out.push(`  сборка: ${r.draft.name}, ${new Date(r.draft.mtime).toLocaleString('ru-RU')}`);
+    if (r.record) out.push(`  решение: ${r.record.status === 'approved' ? `одобрено ${byRu(r.record.by, true)}` : `нужны правки (${byRu(r.record.by)})`} ${new Date(r.record.time).toLocaleString('ru-RU')}${r.staleApproval ? ' (части изменились после одобрения: оно устарело)' : ''}`);
+    return out.join('\n');
+  }
   const out = [`${ep}: ${r.stateRu} (план ${r.print})`];
   if (r.draft) out.push(`  черновик: ${r.draft.name}, ${new Date(r.draft.mtime).toLocaleString('ru-RU')}${r.draftFresh ? ', по текущему плану' : `, по старому плану ${r.draft.source || '?'}`}`);
   if (r.pieces.length) out.push(`  кусков черновика: ${r.pieces.length}`);
@@ -31,7 +47,16 @@ if (!cmd || a.help) {
   process.exitCode = cmd ? 0 : 2;
 } else if (cmd === 'status') {
   const r = filmReview(ep);
-  console.log(a.json ? JSON.stringify(r, null, 1) : tell(r));
+  console.log(a.json ? JSON.stringify({ animation: r, animationFinal: animationFinal(ep), montage: montageReview(ep) }, null, 1) : `${tell(r)}\n${tellMontage()}`);
+} else if (cmd === 'gate' && a.for === 'montage') {
+  // ворота монтажа: монтировать можно только фильм, у которого принят финал анимации
+  const fin = animationFinal(ep);
+  if (fin.accepted) { console.log(`монтировать можно: ${ep}: ${fin.why}`); process.exitCode = 0; }
+  else {
+    console.error(`монтаж не начат: у фильма ${ep} не принят финал анимации (${fin.why}).\n` +
+      'Порядок (правило владельца 25.11.2026): аниматор собирает анимацию -> владелец или менеджер одобряет её на сайте проверки -> финальный рендер анимации -> монтаж и звук -> одобрение монтажа.');
+    process.exitCode = 6;
+  }
 } else if (cmd === 'gate') {
   const r = filmReview(ep);
   // --print: the print the caller is about to draw (render-film.py) must be the approved one
@@ -48,8 +73,11 @@ if (!cmd || a.help) {
   if (quote.length < 3) { console.error('нужна цитата владельца: --quote "..."'); process.exitCode = 2; }
   else {
     let r, viaServer = false;
-    try { r = (await api('POST', '/api/review', { ep, action: 'approve', by: 'owner-chat', quote })).review; viaServer = true; }
-    catch (e) { if (e.http) { console.error(e.message); process.exitCode = 1; } else r = decide(ep, 'approve', { by: 'owner-chat', quote }); }
+    const what = a.what === 'montage' ? 'montage' : 'animation';
+    try { r = (await api('POST', '/api/review', { ep, action: 'approve', by: 'owner-chat', quote, what })).review; viaServer = true; }
+    catch (e) { if (e.http) { console.error(e.message); process.exitCode = 1; } else r = decide(ep, 'approve', { by: 'owner-chat', quote, what }); }
+    if (r && what === 'montage') { console.log(`${ep}: ${r.stateRu}`); r = null; }
+    if (r && r.kind === 'parts') { console.log(tell(r)); console.log('Анимация одобрена: части уже в финальном размере, фильм можно монтировать.'); r = null; }
     if (r) console.log(tell(r));
     if (r && viaServer) console.log('Финальный рендер 4K сервер студии запускает сам сразу после одобрения: второй раз его запускать не надо.');
     else if (r) console.log('Сервер студии не отвечает: одобрение записано в файл, финальный рендер сам не начался (python series/tools/render-film.py --quality final).');

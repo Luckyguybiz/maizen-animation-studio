@@ -589,11 +589,59 @@ function loadVideo(v, at) {
 function renderReview(v) {
   const box = $('reviewBox');
   const r = v.review, f = v.final || { state: 'none' };
-  const ep = reviewEp(v.id);
+  const ep = r?.ep || reviewEp(v.id);
   const open = (v.notes?.open || 0) + (v.notes?.in_progress || 0);
   const film4k = ep ? (S.site.videos || []).find((x) => x.id === `${ep}-film4k`) : null;
   once('review', [v.id, r, f, open, S.confirmApprove, !!film4k, S.gone, new Date().getDate()], () => {
     if (!r || !ep || r.state === 'none') { box.hidden = true; box.replaceChildren(); return; }
+    // Два других решения (правило владельца 25.11.2026: монтаж только после принятого финала анимации): одобрение
+    // анимации фильма из частей (сборка аниматора; части уже в финальном размере, рендера после решения нет) и одобрение
+    // монтажа. Кнопки те же по смыслу: «готово» или «нужны правки».
+    if (r.what === 'montage' || r.kind === 'parts') {
+      const mont = r.what === 'montage';
+      const sendD = (action) => async () => {
+        for (const b of box.querySelectorAll('button')) b.disabled = true;
+        try {
+          const res = await api('POST', '/api/review', { ep, action, what: mont ? 'montage' : 'animation' });
+          S.epoch++;
+          v.review = res?.review ? { ...r, ...res.review } : { ...r, ...(action === 'approve' ? { state: 'approved', approved: true } : { state: 'changes', approved: false }) };
+          toast(action !== 'approve' ? 'Отмечено: нужны правки' : mont ? 'Монтаж одобрен' : 'Анимация одобрена');
+        } catch (err) {
+          if (err.status === 401) { toLogin(); return; }
+          toast(err.status === 429 ? err.message : `Не получилось: ${err.message}`, true);
+        }
+        S.sigs.review = null;
+        render(); refresh();
+      };
+      const who = r.by ? `${r.by}${r.time ? `, ${when(r.time)}` : ''}` : '';
+      let cls2 = 'review', kids2;
+      if (r.approved || r.state === 'approved') {
+        cls2 = 'review ok';
+        kids2 = [h('h3', null, mont ? 'Монтаж одобрен' : 'Анимация одобрена'), who ? h('p', null, `Одобрил: ${who}.`) : null,
+          h('p', null, mont ? 'Дальше выпуск: обложка, название, описание.' : 'Дальше монтаж и звук: монтажёр собирает фильм из этого материала. Монтаж появится здесь на одобрение сам.'),
+          h('div', { class: 'row' }, h('button', { class: 'btn small', type: 'button', onclick: sendD('changes') }, 'Передумали: нужны правки'))];
+      } else if (r.draftFresh && (r.state === 'waiting' || r.state === 'changes')) {
+        cls2 = 'review ask';
+        const asked = r.state === 'changes';
+        kids2 = [h('h3', null, asked ? 'Отмечено: нужны правки' : mont ? 'Монтаж готов: посмотрите и решите' : 'Анимация готова: посмотрите и решите'),
+          asked ? h('p', null, `${who ? `Правки попросил: ${who}. ` : ''}Сессии исправляют ролик, новая версия появится здесь сама.`) : null,
+          h('p', null, mont
+            ? (open ? `Открытых правок: ${open}. Монтаж принимают, когда все правки исправлены и приняты.` : 'Если в монтаже всё хорошо (темп, резы, музыка, звук), примите его. Если нет, напишите правки и нажмите «Нужны правки».')
+            : (open ? `Открытых правок: ${open}. Анимацию принимают, когда все правки исправлены и приняты.` : 'Это сборка всех частей подряд, без монтажа: проверьте картинку, героев и движение. Резы, темп и музыка будут в монтаже, его делают после этого решения.')),
+          h('div', { class: 'row' }, h('button', { class: 'btn good wrap', type: 'button', onclick: sendD('approve') }, mont ? 'Монтаж готов: принять' : 'Анимация готова: принять'),
+            asked ? null : h('button', { class: 'btn', type: 'button', onclick: sendD('changes') }, 'Нужны правки'))];
+      } else if (r.state === 'changes') {
+        kids2 = [h('h3', null, 'Нужны правки'), h('p', null, `${who ? `Правки попросил: ${who}. ` : ''}Сессии исправляют ролик. Новая версия появится здесь сама.`)];
+      } else if (r.state === 'stale') {
+        kids2 = [h('h3', null, 'Части перерисованы после этой сборки'), h('p', null, 'Здесь показан прошлый вариант. Аниматор соберёт новый, и тогда его можно будет принять.')];
+      } else {
+        kids2 = [h('h3', null, r.stateRu || r.state)];
+      }
+      box.className = cls2;
+      box.replaceChildren(...kids2.flat(2).filter(Boolean));
+      box.hidden = false;
+      return;
+    }
     const send = (action) => async () => {
       for (const b of box.querySelectorAll('button')) b.disabled = true;
       try {

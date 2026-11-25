@@ -1,5 +1,6 @@
-// Конвейер фильма (решение владельца 25.11.2026, studio/ROLES.md): Сценарий → Анимация → Монтаж и звук → Одобрение →
-// Финал → Выпуск. Где каждый фильм сейчас, считается по файлам ролика и по событиям сдачи:
+// Конвейер фильма (правило владельца 25.11.2026: «монтаж делается только после принятого финального рендера анимации»;
+// studio/ROLES.md): Сценарий → Голоса → Анимация → Одобрение анимации → Финал анимации → Монтаж и звук → Одобрение
+// монтажа → Выпуск. Где каждый фильм сейчас, считается по файлам ролика, по решениям (lib/review.mjs) и по событиям:
 //   сценарист сдал сценарий:  событие --stage script --status done --scene <ролик>
 //   аниматор сдал в монтаж:   событие --stage montage --status done --scene <фильм> от сессии с ролью «аниматор»
 // Шаги и роли берутся из studio/roles.json (pipeline). Показ: вкладка «Эпизод», полоса «Конвейер»; GET /api/pipeline.
@@ -9,15 +10,16 @@ import { SERIES, EVENTS_FILE, statSafe, readJson } from './common.mjs';
 import { loadRoles, sessionRole, globRe } from './roles.mjs';
 import { loadAgents } from './agents.mjs';
 import { loadNotes } from './notes.mjs';
+import { filmReview, animationFinal, montageReview } from './review.mjs';
 
 const FILM_DIR = /^(episode\d+|ep\d+-[\w-]+)$/i;
 const TITLES = { episode1: 'Эпизод 1', 'ep2-beach': 'Пляж', 'ep3-wolves': 'Волки', 'ep4-pandas': 'Панды', 'ep5-golem': 'Голем' };
 
 // ---- события сдачи: лента только дописывается, поэтому читаем её с того места, где остановились
-const scan = { offset: 0, script: new Map(), toMontage: new Map(), toMontagePart: new Map(), montage: new Map() };
+const scan = { offset: 0, script: new Map(), voice: new Map(), toMontage: new Map(), toMontagePart: new Map(), montage: new Map() };
 function handovers() {
   let st; try { st = fs.statSync(EVENTS_FILE); } catch { return scan; }
-  if (st.size < scan.offset) { scan.offset = 0; scan.script.clear(); scan.toMontage.clear(); scan.toMontagePart.clear(); scan.montage.clear(); }
+  if (st.size < scan.offset) { scan.offset = 0; scan.script.clear(); scan.voice.clear(); scan.toMontage.clear(); scan.toMontagePart.clear(); scan.montage.clear(); }
   if (st.size === scan.offset) return scan;
   const fd = fs.openSync(EVENTS_FILE, 'r');
   try {
@@ -28,12 +30,13 @@ function handovers() {
     scan.offset += Buffer.byteLength(text.slice(0, end + 1));
     const agents = loadAgents();
     for (const line of text.slice(0, end).split('\n')) {
-      if (!line.includes('"done"') || !(line.includes('"montage"') || line.includes('"script"'))) continue;
+      if (!line.includes('"done"') || !(line.includes('"montage"') || line.includes('"script"') || line.includes('"voice"'))) continue;
       let e; try { e = JSON.parse(line); } catch { continue; }
       if (e.status !== 'done' || !e.scene) continue;
       const film = String(e.scene).split('/')[0];
       const rec = { time: e.time, session: e.session || '', message: String(e.message || '').slice(0, 200) };
       if (e.stage === 'script') scan.script.set(film, rec);
+      else if (e.stage === 'voice' && sessionRole(e.session || '', agents)?.role === 'editor') scan.voice.set(film, rec);
       else if (e.stage === 'montage') {
         const role = sessionRole(e.session || '', agents)?.role;
         // сдать можно весь фильм (--scene ep2-beach) или одну часть (--scene ep2-beach/x05)
@@ -50,7 +53,7 @@ const ls = (dir) => { try { return fs.readdirSync(dir, { withFileTypes: true });
 const newest = (files) => files.map((f) => ({ f, st: statSafe(f) })).filter((x) => x.st).sort((a, b) => b.st.mtimeMs - a.st.mtimeMs)[0] || null;
 const dur = (sec) => (sec == null ? '' : `${Math.floor(sec / 60)}:${String(Math.round(sec % 60)).padStart(2, '0')}`);
 
-function filmState(id, { review }) {
+function filmState(id) {
   const dir = path.join(SERIES, id), h = handovers();
   const scriptFiles = ls(path.join(dir, 'script')).filter((d) => d.isFile()).length + ['storyboard.md', 'story-for-review.txt', 'script.json'].filter((f) => statSafe(path.join(dir, f))).length;
   const sceneDirs = ls(path.join(dir, 'scenes')).filter((d) => d.isDirectory());
@@ -68,37 +71,48 @@ function filmState(id, { review }) {
   const released = statSafe(path.join(dir, 'publish', 'released.txt'));
   const notes = loadNotes().filter((n) => (n.author === 'owner' || n.author === 'manager') && n.scene && String(n.scene).split('/')[0] === id);
   const openNotes = notes.filter((n) => n.status === 'open' || n.status === 'in_progress').length;
-  const rv = review ? review(id) : null;
-  const approved = rv?.state === 'approved' || rv?.status === 'approved' || !!statSafe(path.join(dir, 'edit', 'approved.json'));
 
-  // части фильма: чья (сессия-аниматор, в чью зону входит план), нарисована ли, сдана ли в монтаж, стоит ли в монтаже
+  // два решения по фильму и ворота монтажа (lib/review.mjs): одобрение анимации, финал анимации, одобрение монтажа
+  let rv = null, fin = { accepted: false, why: '' }, mr = { state: 'none', stateRu: '' };
+  try { rv = filmReview(id); fin = animationFinal(id); mr = montageReview(id); } catch { /* решений ещё нет */ }
+  const montageCounts = !!montageVideo && !mr.early;   // монтаж, собранный до принятого финала анимации, не в счёт
+
+  // реплики и их дубли: по плану фильма или по планам сцен (у реплики с дублем есть поле voice)
+  let linesAll = 0, linesVoiced = 0;
+  const countLines = (file) => { const pl = readJson(file, null); for (const l of pl?.lines || []) { if (!l || typeof l.text !== 'string' || !l.text.trim()) continue; linesAll++; if (l.voice) linesVoiced++; } };
+  if (filmPlan) countLines(path.join(dir, 'render', 'film.json')); else for (const d of sceneDirs) countLines(path.join(dir, 'scenes', d.name, 'plan.json'));
+
+  // части фильма: чья (сессия-аниматор, в чью зону входит план), нарисована ли, принята ли в анимации, стоит ли в монтаже
   const R0 = loadRoles();
-  const clips = readJson(path.join(dir, 'edit', `${id}-montage.map.json`), null)?.clips || [];
-  const handedFilm = h.toMontage.get(id);
+  const clips = montageCounts ? readJson(path.join(dir, 'edit', `${id}-montage.map.json`), null)?.clips || [] : [];
+  const newer = new Set(rv?.newer || []);
   const parts = sceneDirs.filter((d) => statSafe(path.join(dir, 'scenes', d.name, 'plan.json'))).map((d) => {
     const rel = `series/${id}/scenes/${d.name}/plan.json`;
-    const owner = Object.entries(R0.sessions).filter(([, s]) => s.role === 'animator' && (s.scope || []).some((g) => globRe(g).test(rel))).map(([n]) => n);
+    const owner = Object.entries(R0.sessions).filter(([, x]) => x.role === 'animator' && (x.scope || []).some((g) => globRe(g).test(rel))).map(([n]) => n);
     const video = newest(ls(path.join(dir, 'scenes', d.name)).filter((f) => f.isFile() && /\.mp4$/i.test(f.name) && !/draft|\.new\.mp4$/i.test(f.name)).map((f) => path.join(dir, 'scenes', d.name, f.name)));
-    const handedPart = h.toMontagePart.get(`${id}/${d.name}`);
-    const handedAt = handedPart?.time || (handedFilm && video && video.st.mtimeMs <= Date.parse(handedFilm.time) + 60000 ? handedFilm.time : null);
     const inMontage = clips.filter((c) => c.src === d.name).length;
-    const state = inMontage ? 'montage' : handedAt ? 'handed' : video || (filmPlan && pieces) ? 'drawn' : 'planned';
-    return { id: d.name, owner: owner[0] || null, state, clips: inMontage, redrawn: !!(handedFilm && video && !handedPart && video.st.mtimeMs > Date.parse(handedFilm.time) + 60000) };
+    const state = inMontage ? 'montage' : rv?.approved ? 'approved' : video || (filmPlan && pieces) ? 'drawn' : 'planned';
+    return { id: d.name, owner: owner[0] || null, state, clips: inMontage, redrawn: newer.has(d.name) };
   });
 
   const steps = {};
+  const voiceDone = h.voice.get(id);
   // 1. сценарий
-  steps.script = { done: !!h.script.get(id) || planned > 0, started: scriptFiles > 0, note: scriptFiles ? `файлов сценария ${scriptFiles}${h.script.get(id) ? ', сдан аниматору' : planned ? '' : ', аниматору не сдан'}` : 'сценария ещё нет' };
-  // 2. анимация
-  const handed = h.toMontage.get(id);
-  steps.animation = { done: !!handed, started: planned > 0 || !!filmPlan, note: planned || filmPlan ? `сцен с планом ${planned}, ${filmPlan ? `кусков черновика ${pieces}` : `нарисовано ${drawn}`}${handed ? `; сдано в монтаж (${handed.session})` : '; в монтаж не сдано'}` : 'сцен ещё нет', at: handed?.time || null };
-  // 3. монтаж и звук
-  steps.montage = { done: !!montageVideo && (approved || !!finalVideo), started: !!edl || !!montageVideo, note: montageVideo ? `монтаж собран${montageSec ? `, ${dur(montageSec)}` : ''}` : edl ? 'лист решений есть, ролик монтажа не собран' : handed ? 'материал сдан, монтаж не начат' : 'ждёт материал', at: montageVideo ? new Date(montageVideo.st.mtimeMs).toISOString() : null };
-  // 4. одобрение
-  steps.approval = { done: approved, started: !!montageVideo || !!rv, note: approved ? 'одобрено' : openNotes ? `открытых заметок ${openNotes}` : montageVideo ? 'ждёт решения владельца или менеджера' : 'ждёт черновик монтажа' };
-  // 5. финал
-  steps.final = { done: !!finalVideo && approved, started: !!finalVideo, note: finalVideo ? `финальный ролик есть (${new Date(finalVideo.st.mtimeMs).toLocaleDateString('ru-RU')})` : approved ? 'одобрено, финал не нарисован' : 'после одобрения' };
-  // 6. выпуск
+  steps.script = { done: !!h.script.get(id) || planned > 0 || linesVoiced > 0, started: scriptFiles > 0, note: scriptFiles ? `файлов сценария ${scriptFiles}${h.script.get(id) ? ', сдан' : planned ? '' : ', не сдан'}` : 'сценария ещё нет' };
+  // 2. голоса (монтажёр, по замороженному тексту; аниматор ставит по их длинам)
+  steps.voices = { done: linesAll > 0 && linesVoiced === linesAll, started: linesVoiced > 0 || !!voiceDone, note: linesAll ? `реплик в планах ${linesAll}, с дублем ${linesVoiced}${linesAll > linesVoiced ? `, без дубля ${linesAll - linesVoiced}` : ''}` : voiceDone ? 'дубли сданы, планов ещё нет' : 'дублей ещё нет' };
+  // 3. анимация: готова, когда её сборка ждёт решения или уже одобрена
+  const submitted = !!rv && (rv.state === 'waiting' || rv.approved);
+  steps.animation = { done: submitted, started: planned > 0 || !!filmPlan, note: planned || filmPlan ? `сцен с планом ${planned}, ${filmPlan ? `кусков черновика ${pieces}` : `нарисовано ${drawn}`}${rv ? `; ${rv.stateRu}` : '; сборки на одобрение ещё нет'}` : 'сцен ещё нет' };
+  // 4. одобрение анимации
+  steps.animation_ok = { done: !!rv?.approved, started: !!rv && (rv.state === 'waiting' || rv.state === 'changes'), note: rv?.approved ? `одобрена (${rv.by})` : rv?.state === 'changes' ? `нужны правки (${rv.by})${openNotes ? `, открытых заметок ${openNotes}` : ''}` : rv?.state === 'waiting' ? `ждёт решения владельца или менеджера${openNotes ? `, открытых заметок ${openNotes}` : ''}` : openNotes ? `открытых заметок ${openNotes}; ждёт сборку анимации` : 'ждёт сборку анимации', at: rv?.approved ? rv.record?.time : null };
+  // 5. финал анимации
+  steps.final = { done: fin.accepted, started: !!rv?.approved, note: fin.accepted ? (rv?.kind === 'parts' ? 'принят: части нарисованы в финальном размере' : 'финальный рендер готов') : rv?.approved ? 'одобрено, финальный рендер идёт или ждёт' : 'после одобрения анимации', at: fin.at || null };
+  // 6. монтаж и звук: только после принятого финала анимации
+  steps.montage = { done: montageCounts && (mr.state === 'waiting' || mr.approved), started: fin.accepted && (!!edl || montageCounts), note: !fin.accepted ? (montageVideo ? 'ждёт финал анимации; собранный раньше монтаж не в счёт' : 'ждёт финал анимации') : montageCounts ? `монтаж собран${montageSec ? `, ${dur(montageSec)}` : ''}` : montageVideo ? 'монтаж собран до принятого финала: пересобрать из финального материала' : edl ? 'лист решений есть, монтаж не собран' : 'финал анимации принят, монтаж не начат', at: montageCounts ? new Date(montageVideo.st.mtimeMs).toISOString() : null };
+  // 7. одобрение монтажа
+  steps.montage_ok = { done: !!mr.approved, started: montageCounts && (mr.state === 'waiting' || mr.state === 'changes'), note: mr.approved ? `одобрен (${mr.by})` : montageCounts ? (mr.state === 'changes' ? `нужны правки (${mr.by})` : 'ждёт решения владельца или менеджера') : 'ждёт монтаж', at: mr.approved ? mr.record?.time : null };
+  // 8. выпуск
   steps.release = { done: !!released, started: publish.length > 0, note: released ? 'выпущен' : publish.length ? `к выпуску готово файлов ${publish.length}` : 'обложек и описания ещё нет' };
 
   const order = loadRoles().pipeline;
@@ -114,9 +128,9 @@ function filmState(id, { review }) {
 }
 
 /** все фильмы серии и их место на конвейере; review(ep): решение по черновику, если есть (lib/review.mjs filmReview) */
-export function pipelineState({ review = null } = {}) {
+export function pipelineState() {
   const films = ls(SERIES).filter((d) => d.isDirectory() && FILM_DIR.test(d.name)).map((d) => d.name)
     .sort((a, b) => Number(/\d+/.exec(a)?.[0] || 0) - Number(/\d+/.exec(b)?.[0] || 0));
   const R = loadRoles();
-  return { stages: R.pipeline.map((s) => ({ id: s.id, name: s.name, role: s.who || R.roles[s.role]?.name || s.role, out: s.out, next: s.next })), films: films.map((id) => { try { return filmState(id, { review }); } catch (e) { return { id, title: TITLES[id] || id, error: e.message, steps: [] }; } }) };
+  return { stages: R.pipeline.map((s) => ({ id: s.id, name: s.name, role: s.who || R.roles[s.role]?.name || s.role, out: s.out, next: s.next })), films: films.map((id) => { try { return filmState(id); } catch (e) { return { id, title: TITLES[id] || id, error: e.message, steps: [] }; } }) };
 }

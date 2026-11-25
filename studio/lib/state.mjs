@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { SERIES, SCENES, VOICE_WORK, TAKES, EXT, readJson, fileInfo, statSafe, fileUrl } from './common.mjs';
+import { animationFinal } from './review.mjs';
 import { criticReportFile } from './aiwatch.mjs';
 
 /** итог автопроверки кадров ролика (отчёт сторожа): { problem, unsure, ok, reviewed, fresh }; fresh: отчёт по этой версии файла */
@@ -196,7 +197,12 @@ async function otherFilms(scenes) {
   const out = [];
   for (const g of otherVideoDirs()) {
     const montage = await montageOf(g);
-    if (montage) out.push({ id: g, n: null, title: `${OTHER_TITLES[g]}: монтаж`, videos: [montage.video], video: montage.video, duration: montage.video.duration || montage.seconds, parts: montage.parts, updated: montage.video.mtime, montage: true });
+    // Правило владельца 25.11.2026: монтаж делается только после принятого финала анимации. Пока финал анимации не
+    // принят, главный ролик фильма (id фильма) это сборка аниматора, по ней одобряют анимацию; монтаж, собранный раньше,
+    // не на одобрение (early). После принятого финала главный ролик это монтаж, по нему одобряют монтаж.
+    let fin = { accepted: false }; try { fin = animationFinal(g); } catch { /* решений ещё нет */ }
+    const onApproval = !!montage && fin.accepted && Date.parse(montage.video.mtime) >= Date.parse(fin.at);
+    if (montage) out.push({ id: onApproval ? g : `${g}-montage`, film: g, n: null, title: `${OTHER_TITLES[g]}: монтаж${onApproval ? '' : ' (собран до принятия анимации)'}`, videos: [montage.video], video: montage.video, duration: montage.video.duration || montage.seconds, parts: montage.parts, updated: montage.video.mtime, montage: true, ...(onApproval ? {} : { early: true }) });
     let names; try { names = fs.readdirSync(path.join(SERIES, g, 'film')).filter((f) => EXT.video.has(path.extname(f).toLowerCase())); } catch { continue; }
     const videos = (await Promise.all(names.map((f) => videoInfo(path.join(SERIES, g, 'film', f))))).filter(Boolean).sort((a, b) => b.mtime.localeCompare(a.mtime));
     if (!videos.length) continue;
@@ -214,9 +220,9 @@ async function otherFilms(scenes) {
       t += dur;
     }
     // есть монтаж: склейка частей остаётся аниматорам для проверки отдельным роликом, на одобрение идёт монтаж
-    out.push(montage
-      ? { id: `${g}-join`, n: null, title: `${OTHER_TITLES[g]}: склейка частей (проверка аниматоров)`, videos, video: main, duration: main.duration || r2(t), parts, updated: videos[0].mtime, join: true }
-      : { id: g, n: null, title: OTHER_TITLES[g], videos, video: main, duration: main.duration || r2(t), parts, updated: videos[0].mtime });
+    out.push(onApproval
+      ? { id: `${g}-join`, film: g, n: null, title: `${OTHER_TITLES[g]}: сборка анимации (принята)`, videos, video: main, duration: main.duration || r2(t), parts, updated: videos[0].mtime, join: true }
+      : { id: g, film: g, n: null, title: `${OTHER_TITLES[g]}: анимация (сборка частей)`, videos, video: main, duration: main.duration || r2(t), parts, updated: videos[0].mtime });
   }
   return out;
 }

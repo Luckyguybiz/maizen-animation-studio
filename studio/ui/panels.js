@@ -377,7 +377,7 @@ function pipelineBlock() {
   const P = R.pipe;
   if (!P || !P.films) return null;
   return h('div', { class: 'panel conveyor' },
-    h('div', { class: 'conveyor-head' }, h('h3', null, 'Конвейер'), h('span', { class: 'muted' }, 'где каждый фильм: сценарий, анимация, монтаж и звук, одобрение, финал, выпуск; кто что делает: studio/ROLES.md')),
+    h('div', { class: 'conveyor-head' }, h('h3', null, 'Конвейер'), h('span', { class: 'muted' }, 'где каждый фильм; монтаж делается только после принятого финала анимации; кто что делает: studio/ROLES.md')),
     h('div', { class: 'tscroll' }, h('table', { class: 'conveyor-table' },
       h('thead', null, h('tr', null, h('th', null, 'Фильм'), P.stages.map((s, i) => h('th', { title: `${s.out}${s.next ? `
 дальше: ${s.next}` : ''}` }, `${i + 1}. ${s.name}`, h('small', null, s.role))))),
@@ -387,16 +387,16 @@ function pipelineBlock() {
       partsRow(f, P.stages.length)].filter(Boolean))))));
 }
 // части фильма под его строкой: чья часть, нарисована ли, сдана ли в монтаж, стоит ли в монтаже
-const PART_RU = { planned: 'план есть, не нарисована', drawn: 'нарисована, в монтаж не сдана', handed: 'сдана в монтаж', montage: 'стоит в монтаже' };
+const PART_RU = { planned: 'план есть, не нарисована', drawn: 'нарисована, анимация ещё не одобрена', approved: 'в одобренной анимации', montage: 'стоит в монтаже' };
 function partsRow(f, cols) {
   const parts = f.parts || [];
   if (!parts.length) return null;
   const n = (st) => parts.filter((x) => x.state === st).length;
   const open = R.pipeOpen?.[f.id];
-  const sum = [`частей ${parts.length}`, n('montage') ? `в монтаже ${n('montage')}` : '', n('handed') ? `сдано, в монтаж не вошло ${n('handed')}` : '', n('drawn') ? `нарисовано, не сдано ${n('drawn')}` : '', n('planned') ? `только план ${n('planned')}` : '', parts.some((x) => x.redrawn) ? `перерисовано после сдачи ${parts.filter((x) => x.redrawn).length}` : ''].filter(Boolean).join(', ');
+  const sum = [`частей ${parts.length}`, n('montage') ? `в монтаже ${n('montage')}` : '', n('approved') ? `анимация одобрена ${n('approved')}` : '', n('drawn') ? `нарисовано, не одобрено ${n('drawn')}` : '', n('planned') ? `только план ${n('planned')}` : '', parts.some((x) => x.redrawn) ? `перерисовано после сборки ${parts.filter((x) => x.redrawn).length}` : ''].filter(Boolean).join(', ');
   return h('tr', { class: 'cv-parts' }, h('td', { colspan: String(cols + 1) },
     h('button', { class: 'btn small ghost', onclick: () => { (R.pipeOpen ||= {})[f.id] = !open; renderEpisode(); } }, `${open ? '▾' : '▸'} ${sum}`),
-    open ? h('div', { class: 'cv-chips' }, parts.map((x) => h('span', { class: `cv-chip p-${x.state}${x.redrawn ? ' redrawn' : ''}`, title: `${x.id}: ${PART_RU[x.state]}${x.clips ? ` (клипов ${x.clips})` : ''}${x.redrawn ? '; перерисована после сдачи в монтаж' : ''}${x.owner ? `\nаниматор: ${x.owner}` : ''}` }, x.id, x.owner ? h('small', null, x.owner.replace(/^Ночь:\s*/, '')) : null))) : null));
+    open ? h('div', { class: 'cv-chips' }, parts.map((x) => h('span', { class: `cv-chip p-${x.state}${x.redrawn ? ' redrawn' : ''}`, title: `${x.id}: ${PART_RU[x.state]}${x.clips ? ` (клипов ${x.clips})` : ''}${x.redrawn ? '; перерисована после сборки анимации: нужна новая сборка' : ''}${x.owner ? `\nаниматор: ${x.owner}` : ''}` }, x.id, x.owner ? h('small', null, x.owner.replace(/^Ночь:\s*/, '')) : null))) : null));
 }
 
 function renderEpisode() {
