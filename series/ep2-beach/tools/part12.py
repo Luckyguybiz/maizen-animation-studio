@@ -262,6 +262,22 @@ accept(f'wall fin@{k}', 'пена следа плавника')
 accept(f'hand JJ@{k}', 'плавник проплывает между JJ и объективом')
 accept(f'sight JJ@{k}', 'плавник проплывает между JJ и объективом')
 
+# 20b. (the owner, #237: show him coming up out of the water, so it is clear it was him): only the fin cuts the water
+# towards the lens and stops; in the next shot he bursts up under it
+B_FROM = (BX0 := WATER_JJ[0] + 9) + 6, WATER_JJ[1] + 1 + 3
+t = shot(1.4, {
+    'BOSSW': actor(*B_FROM, yaw_to(B_FROM, (WATER_JJ[0] + 9, WATER_JJ[1] + 1)), 'swim_a', 'smug', act=[{'t': 0.0, 'move': [-6.0, -3.0], 'dur': 1.0}], dy=-4.6,
+                   wear=[{'kind': 'fin_helmet', 'part': 'Head', 'at': [0, 0.85, 0.1], 'scale': 0.1, 'turn': [0, -90, 0]}]),
+}, cam('BOSSW', [WATER_JJ[0] + 9 - 4.0, 2.2, WATER_JJ[1] + 1 - 5.4], [WATER_JJ[0] + 9 + 3, 0.8, WATER_JJ[1] + 1 + 1.5], 44), back=True,   # three quarters ahead of the fin: it comes at us side on
+    fx=[{'type': 'splash', 't': round(0.1 + q * 0.3, 2), 'on': 'BOSSW', 'count': 6} for q in range(4)])
+cue(t + 0.1, 'liquid/swim2', -8)
+cue(t + 1.1, 'ambient/underwater/additions/bubbles4', -10)
+k = k_now()
+for g in ('slide', 'wall', 'ground'):
+    accept(f'{g} BOSSW@{k}', 'главарь плывёт под водой, над водой только плавник на шлеме')
+accept(f'sight BOSSW@{k}', 'главарь под водой, видно только плавник на шлеме')
+S['shots'][-1]['yaw_ok'] = True       # staged in the engine's way of yaw
+
 # 21. the reveal, for us only: the boss comes up out of the water, the fin fixed on the top of his helmet (#92: worn on
 # his head, so it is clear the fin was him all along), a snorkel and a ring; he winks at the lens
 BX, BZ = WATER_JJ[0] + 9, WATER_JJ[1] + 1
@@ -327,9 +343,9 @@ for w in ('JJ', 'MIKF'):
 # 26. the three on the sand, all turned to JJ, who drips (the owner, 24.11: they talk to each other, they look at him)
 SH = (WATER_JJ[0] + 3, -22.0)
 t = shot(1.8, {
-    'JJ': actor(SH[0], SH[1], 180, 'sad_slump', 'sad', act=busy('sad_slump', 'shrug', 0.2, 1.8, 0.6)),
-    'MIKF': actor(SH[0] - 3.4, SH[1] + 0.5, 110, 'stand_smile', 'joy', act=busy('fist_pump', 'stand_smile', 0.0, 1.8, 0.5)),
-    'SIS': actor(SH[0] + 3.4, SH[1] + 0.5, 250, 'stand_smile', 'joy', act=busy('hands_hips', 'stand_smile', 0.0, 1.8, 0.45)),
+    'JJ': actor(SH[0], SH[1], 180, 'sad_slump', 'sad', act=[{'t': 0.3, 'turn': 25, 'dur': 0.25}, {'t': 0.6, 'turn': -25, 'dur': 0.25}, {'t': 1.1, 'pose': 'shrug'}]),   # he shakes the water off, then shrugs
+    'MIKF': actor(SH[0] - 3.4, SH[1] + 0.5, 110, 'stand_smile', 'joy', act=[{'t': 0.3, 'pose': 'fist_pump'}, {'t': 1.2, 'pose': 'stand_smile'}]),   # Mikey cheers once
+    'SIS': actor(SH[0] + 3.4, SH[1] + 0.5, 250, 'stand_smile', 'joy', act=[{'t': 0.5, 'pose': 'hand_to_mouth', 'face': 'laugh'}]),   # she hides a laugh
 }, cam('JJ', [SH[0] + 1, 4.6, SH[1] + 11], [SH[0], 3.6, SH[1]], 44),
     fx=[fx('sweat', 'JJ', 0.2, color=[90, 160, 255], count=6), fx('sweat', 'JJ', 0.9, color=[90, 160, 255], count=6), fx('tears', 'JJ', 0.4, dur=1.0)],
     gaze={'on': 'JJ', 'who': ['MIKF', 'SIS']})

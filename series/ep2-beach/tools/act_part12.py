@@ -24,6 +24,13 @@ with after(2):
              cam('MIKF', [MX - 16, 7.0, MZ + 14], [MX, 0.5, MZ], 50), props=props, fx=fxs)
     for k in (0.2, 0.9, 1.6, 2.3):
         cue(t + k, 'note/bass', -6)
+    # (the owner, #236: one more shot with his face, a question: what is that?): close on Mikey, one eye opens, «?»,
+    # the fin slides by behind him, he shrugs it off and sleeps on
+    F2 = swim('fin', (MX - 7, MZ - 5), (MX + 7, MZ - 6), 2.4, scale=FIN_SCALE)
+    t = shot(2.4, {'MIKF': actor(MX, MZ, 160, 'idle_relaxed', 'closed', act=snore(0.0, 0.6) + [{'t': 0.7, 'face': 'surprise'}, {'t': 1.7, 'face': 'closed'}] + snore(1.8, 0.6), dy=-1.9)},
+             cam('MIKF', [MX + 3.6, 2.8, MZ + 4.6], [MX, 1.9, MZ], 36), props=F2[0], fx=F2[1] + [fx('emote', 'MIKF', 0.8, icon='question', dur=0.9)])
+    cue(t + 0.75, 'random/pop', -12)
+    cue(t + 1.1, 'liquid/swim1', -12)
     tight = [(MX + 4 * _m.cos(_m.radians(a)), MZ + 4 * _m.sin(_m.radians(a))) for a in range(180, 180 + 361, 60)]
     props, fxs = [], []
     for i in range(len(tight) - 1):
@@ -38,7 +45,7 @@ with after(2):
              cam('MIKF', *top((MX, MZ), 13.0), 52), props=props, fx=fxs + [{'type': 'splash', 't': 0.35, 'on': 'MIKF', 'count': 12}])
     cue(t + 0.35, 'liquid/splash2', -8)
 for g in ('wall', 'ground', 'slide'):
-    for k in (3, 4, 5):
+    for k in (3, 4, 5, 6):
         accept_final(f'{g} MIKF@{k}', 'Майки спит на уточке в воде')
 
 # 4-5, after shot 11: JJ races along the pier, the lens travelling beside him; a leap over the last planks to its end
