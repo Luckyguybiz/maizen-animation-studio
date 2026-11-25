@@ -379,14 +379,21 @@ props = {
 }
 # the things of the episode (held ones have `hand`: they sit in a fist, scaled in the plan; the rest stand in a place)
 props.update({
-    'letter': {'cells': [[0, 0, 0, 'white_carpet']], 'origin': [0.5, 0.03, 0.5], 'hand': 80},
-    'potion': {'cells': [[0, 0, 0, 'pink_stained_glass']], 'origin': [0.5, 0.0, 0.5], 'hand': 0},
-    'spellbook': {'cells': [[0, 0, 0, 'bookshelf']], 'origin': [0.5, 0.0, 0.5], 'hand': 0},
-    'ring': {'cells': [[0, 0, 0, 'gold_block']], 'origin': [0.5, 0.0, 0.5], 'hand': 0},
-    'golden': {'cells': [[0, 0, 0, 'gold_block']], 'origin': [0.5, 0.0, 0.5], 'hand': 0},
-    'glow': {'cells': [[0, 0, 0, 'glowstone']], 'origin': [0.5, 0.0, 0.5], 'hand': 0},
-    'flower': {'cells': [[0, 0, 0, 'pink_tulip']], 'origin': [0.5, 0.0, 0.5], 'hand': 0},
-    'bouquet': {'cells': [[0, 0, 0, 'poppy']], 'origin': [0.5, 0.0, 0.5], 'hand': 0},
+    # the things in a hand are the game's own items, held as the game holds them (the engine of 25.11, 339369f; the owner's
+    # notes #141, #144: «объект… должен быть в пальцах, а не внутри руки»); the book of the game is big: at 0.6
+    'letter': {'item': 'paper'},
+    'potion': {'item': 'potion'},
+    'spellbook': {'item': 'book', 'size': 0.6},
+    'ring': {'item': 'gold_nugget'},
+    'golden': {'item': 'gold_ingot'},
+    'glow': {'item': 'glowstone_dust'},
+    'flower': {'item': 'pink_tulip'},
+    'bouquet': {'item': 'poppy'},
+    # the blocks of the wedding's dressing (series/tools/stagekit.mjs, set=wedding) stay blocks
+    'flower_block': {'cells': [[0, 0, 0, 'pink_tulip']], 'origin': [0.5, 0.0, 0.5]},
+    'bouquet_block': {'cells': [[0, 0, 0, 'poppy']], 'origin': [0.5, 0.0, 0.5]},
+    'glow_block': {'cells': [[0, 0, 0, 'glowstone']], 'origin': [0.5, 0.0, 0.5]},
+    'golden_block': {'cells': [[0, 0, 0, 'gold_block']], 'origin': [0.5, 0.0, 0.5]},
     'aisle': {'cells': [[0, 0, i, 'red_carpet'] for i in range(8)], 'origin': [0.5, 0.0, 0.0]},
     'arch': {'cells': [[0, y, 0, 'cherry_leaves'] for y in range(4)] + [[3, y, 0, 'cherry_leaves'] for y in range(4)]
                      + [[x, 4, 0, 'cherry_leaves'] for x in range(4)], 'origin': [2.0, 0.0, 0.5]},

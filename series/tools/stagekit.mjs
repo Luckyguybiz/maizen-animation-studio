@@ -70,14 +70,14 @@ function doorsFor(state) {
 const SETS = {
   wedding: [
     { kind: 'arch', at: [-111.25, 0, -6], yaw: 0, scale: 1 },
-    { kind: 'glow', at: [-113.25, 2.5, -27], scale: 0.28 }, { kind: 'glow', at: [-109.25, 2.5, -27], scale: 0.28 },
-    { kind: 'golden', at: [-111.25, 2.5, -27], scale: 0.2 },
+    { kind: 'glow_block', at: [-113.25, 2.5, -27], scale: 0.28 }, { kind: 'glow_block', at: [-109.25, 2.5, -27], scale: 0.28 },
+    { kind: 'golden_block', at: [-111.25, 2.5, -27], scale: 0.2 },
     // behind the arch of the altar, a row by turns
-    ...[-118, -115, -107.5, -104.5].map((x, i) => ({ kind: i % 2 ? 'bouquet' : 'flower', at: [x, 0, -34], scale: 0.9 })),
+    ...[-118, -115, -107.5, -104.5].map((x, i) => ({ kind: i % 2 ? 'bouquet_block' : 'flower_block', at: [x, 0, -34], scale: 0.9 })),
     // the edges of the place, out of the ways the heroes go
-    ...[-31, -27].flatMap((z, i) => [{ kind: i % 2 ? 'bouquet' : 'flower', at: [-121, 0, z], scale: 0.9 }, { kind: i % 2 ? 'flower' : 'bouquet', at: [-101, 0, z], scale: 0.9 }]),
+    ...[-31, -27].flatMap((z, i) => [{ kind: i % 2 ? 'bouquet_block' : 'flower_block', at: [-121, 0, z], scale: 0.9 }, { kind: i % 2 ? 'flower_block' : 'bouquet_block', at: [-101, 0, z], scale: 0.9 }]),
     // both sides of the far arch
-    ...[-8.5, -3.5].flatMap((z, i) => [{ kind: i % 2 ? 'bouquet' : 'flower', at: [-117.5, 0, z], scale: 0.9 }, { kind: i % 2 ? 'flower' : 'bouquet', at: [-105, 0, z], scale: 0.9 }]),
+    ...[-8.5, -3.5].flatMap((z, i) => [{ kind: i % 2 ? 'bouquet_block' : 'flower_block', at: [-117.5, 0, z], scale: 0.9 }, { kind: i % 2 ? 'flower_block' : 'bouquet_block', at: [-105, 0, z], scale: 0.9 }]),
   ],
 };
 

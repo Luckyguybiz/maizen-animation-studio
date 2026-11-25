@@ -188,6 +188,8 @@ cast JJ
 put JJ -112.5,-22,0 stand_neutral calm
 accept slide JJ 7 JJ подпрыгивает к окну и падает на спину
 accept slide JJ 8 JJ поднимается с земли с трофеем: смена позы
+accept wall JJ 7 JJ подпрыгивает к окну за огоньком: макушка касается рамы окна до 0,3 стада
+accept wall JJ 8 JJ у окна после прыжка: макушка у рамы на первые 0,25 с
 beat wide JJ dur=2.4 | JJ face joy @0.1 | JJ walk -112.5,-27 @0.2 | tag 0.1 2.3 3/3 GLOWING STONE
 beat close JJ | JJ: A glowing stone! But where? | JJ face worry @0.2 | JJ pose look_up @0.6
 beat medium JJ dur=1.8 | JJ turn 90 @0.2 | JJ turn -180 @0.9 | fx emote JJ @0.4 icon=question dur=1.0

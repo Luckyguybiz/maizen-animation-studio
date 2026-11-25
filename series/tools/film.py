@@ -140,6 +140,9 @@ GROUND = ('sit', 'fall', 'lie', 'lying', 'sleep', 'kneel')
 def wake_hold(shot, t0, t1):
     """the actors of a shot held longer (t0 -> t1, seconds of the shot) are not left frozen: a light bob every 0.9 s
     (an actor on the ground is let be: its pose does not bob)"""
+    # (off since the engine of 25.11, 339369f: a hero at rest breathes, blinks and turns its head by itself; the bob every
+    # 0.9 s was the «knees that shake» of the beach, studio/night/engine-rules/ENGINE-READY.md)
+    return
     for who, a in shot.get('actors', {}).items():
         poses = [a.get('pose') or ''] + [x.get('pose') for x in a.get('act', []) if x.get('pose') and x.get('t', 0) <= t0]
         if any(str(poses[-1]).startswith(g) for g in GROUND) or a.get('eyes') == 'closed':
