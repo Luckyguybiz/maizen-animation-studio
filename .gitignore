@@ -28,10 +28,23 @@ series/ep2-beach/scenes/**/*.png
 series/ep2-beach/checks/
 series/ep2-beach/tests/**/*.png
 
-# the studio's runtime data (events, logs, the app window's browser profile)
+# run logs of one machine (renders, builds of a library and of a film, voice orders): every machine writes its own, and
+# two machines would only fight over them. A scene's check.log stays in git: the studio reads the plan's state from it.
+series/**/render*.log
+series/**/build-film*.log
+series/**/film-build*.log
+series/**/lib-build*.log
+series/**/lib-build*.err
+series/**/lib-new*.log
+series/**/voice/eleven*.log
+
+# the studio's runtime data (events, logs, the app window's browser profile); kept in git: the notes and the frames
+# they point at (image: frames/...), the queue of shared defects, the owner's and the manager's decisions on a film
 studio/data/*
 !studio/data/notes.json
 !studio/data/soft.json
+!studio/data/review.json
+!studio/data/frames/
 studio/node_modules/
 
 # caches

@@ -13,6 +13,16 @@ Order of a rebuild of the town (series/tests/town/lib):
     node studio/tools/lib-swap.mjs --lib series/tests/town/lib
 
 Checked 25.11.2026: a build so made is the library in use byte for byte, but for these files and the manifest.
+
+On another machine there is no library in use (series/**/lib/ is not in git): the same files are kept in git in
+series/tools/town-lib-extras/ (a copy of 26.11.2026, 34 files, 250 KB), and that folder goes as the first argument:
+
+    python series/tools/town-lib-extras.py series/tools/town-lib-extras series/tests/town/lib-new
+    (no library yet, so no swap: rename series/tests/town/lib-new to series/tests/town/lib)
+
+The game's textures of the build (.cache/blocky/textures-26.3 of the engine) are not in git either: they are unpacked
+from the user's own copy of the game (studio/README.md, «Продолжить на другом устройстве»).
+A pose added to the library in use by hand must be copied here too, or the other machine will not have it.
 """
 import hashlib
 import json

@@ -62,7 +62,7 @@ node studio/tools/assets.mjs status                          состав, ка�
 
 ## Продолжить на другом устройстве
 
-Всё, что агенту нужно знать, лежит в файлах репозитория и отправляется на GitHub: правила (`CLAUDE.md`), студия (`studio/README.md`, `studio/AI-MODELS.md`, `studio/MONTAGE.md`, `studio/LESSONS.md`), планы и журналы работы (`studio/night/`), сценарии и планы роликов (`series/`), заметки владельца и менеджера (`studio/data/notes.json`).
+Всё, что агенту нужно знать, лежит в файлах репозитория и отправляется на GitHub: правила (`CLAUDE.md`), студия (`studio/README.md`, `studio/AI-MODELS.md`, `studio/MONTAGE.md`, `studio/LESSONS.md`), планы и журналы работы (`studio/night/`), сценарии и планы роликов (`series/`), заметки владельца и менеджера с кадрами, на которые они показывают (`studio/data/notes.json`, `studio/data/frames/`), решения владельца и менеджера по фильмам (`studio/data/review.json`), листы героев и реквизита (`series/<фильм>/assets.json`).
 
 1. Склонировать два репозитория: `Luckyguybiz/maizen-animation-studio` (ветка `main`) в папку проекта и `Luckyguybiz/sancho-engine` (ветка `work/win`) внутрь неё в папку `sancho-engine`; в движке `npm install`.
 2. Открыть Claude Code в папке проекта (подписка та же): `CLAUDE.md` подхватится сам. Роли сессий лежат в git (`studio/roles.json`, `studio/ROLES.md`): каждая сессия говорит `node studio/bin/session.mjs hello --session "ИМЯ" --model ...` и получает свою роль по имени (у сессии с новым именем: `--role animator|editor|engineer|writer|coordinator --what "..."`). Первым делом прочитать последний план и журнал в `studio/night/`, `studio/LESSONS.md` и открытые заметки (`node studio/bin/notes.mjs list --open`).
@@ -72,12 +72,21 @@ node studio/tools/assets.mjs status                          состав, ка�
 
 | Что | Где | Как вернуть |
 |---|---|---|
+| Распакованная игра 26.3: текстуры и модели предметов, из них собирается библиотека города (12 МБ) | `sancho-engine/.cache/blocky/textures-26.3` | из своей установленной игры той же версии: сборка библиотеки с `--jar <игра>/versions/26.3/26.3.jar --cache .cache/blocky/textures-26.3` вместо `--textures` (на Mac игра в `~/Library/Application Support/minecraft`), потом свои предметы: `node studio/tools/custom-item.mjs sancho-engine/.cache/blocky/textures-26.3`; или скопировать папку. В git игра не кладётся (ADR 0012 движка). Пляжу не нужно: его текстуры в `series/ep2-beach/textures` |
+| Собранные библиотеки миров (город 315 МБ, пляж 390 МБ) | `series/tests/town/lib`, `series/ep2-beach/lib` | пересобрать из git: город по шапке `series/tools/town-lib-extras.py` (свои позы, шрифт и коробки костюмов лежат в `series/tools/town-lib-extras/`), пляж по `series/ep2-beach/README.md`; или скопировать папки |
 | Дубли голосов (около 0,8 ГБ) | `E:/ai-voice/work` | скопировать папку; без неё фильм собирается без голосов |
+| Ролики референсов | `D:/maizen-refs` | не нужны: профили движения лежат в `studio/motion-ref/` |
 | Библиотека музыки | `series/sounds/music-km` | `python series/tools/fetch-music.py` |
 | Локальные модели | `D:/maizen-models` | `studio/tools/download-models.ps1` (раздел в `studio/AI-MODELS.md`) |
 | Нарисованные ролики (`*.mp4`) | `series/**` | перерисовать или скопировать |
-| Журналы, отчёты проверки, входы сайта | `studio/data/` (кроме `notes.json`) | создаются заново; коды доступа выдать снова (`studio/bin/access.mjs`) |
+| Журналы, отчёты проверки, входы сайта | `studio/data/` (кроме заметок с кадрами, очереди «Софт» и решений по фильмам: они в git) | создаются заново; коды доступа выдать снова (`studio/bin/access.mjs`) |
+| Лента событий: сдачи шагов конвейера, сроки, очередь видеокарты | `studio/data/events.jsonl` и соседние файлы | не переносятся: шаг конвейера на новой машине сдать заново (`event.mjs --stage ... --status done --scene <фильм>`) |
+| Журналы запусков: рендер, сборка библиотеки и фильма, заказ голосов | `series/**/render*.log`, `lib-build*.log`, `build-film*.log`, `voice/eleven*.log` | не нужны: у каждой машины свои (`.gitignore`); `check.log` сцены лежит в git, студия читает из него состояние плана |
 | Память самого агента | профиль Claude на этом компьютере | не переносится; всё важное записывается в файлы выше |
+
+Движок целиком на GitHub: рабочая ветка `work/win` и ветки инженера (`work/reach`, `work/rules`, `work/frozen`) отправлены, неотправленных коммитов нет (проверено 26.11.2026).
+
+**Не переведено под другую систему:** пути дисков этой машины (`E:/ai-voice`, `D:/maizen-models`, `D:/maizen-refs`) записаны прямо в инструментах голосов, музыки и моделей (31 файл в `series/tools`, `series/*/tools`, `studio/tools`, `studio/lib`), запуск студии и ограничение нагрузки написаны под Windows. На Mac их нужно задать заново.
 
 ## Запуск
 
