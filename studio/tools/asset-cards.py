@@ -41,7 +41,7 @@ def card(picture, title, line2, line3):
         pw, ph = picture.size
         k = min((W - 40) / pw, (H - 150) / ph)
         k = int(k) if k >= 1 else k
-        pic = picture.resize((max(1, int(pw * k)), max(1, int(ph * k))), Image.NEAREST)
+        pic = picture.resize((max(1, int(pw * k)), max(1, int(ph * k))), Image.NEAREST if pw <= 64 else Image.LANCZOS)
         im.paste(pic, ((W - pic.size[0]) // 2, 16 + (H - 150 - pic.size[1]) // 2), pic if pic.mode == 'RGBA' else None)
     y = H - 122
     d.text((20, y), title, font=fit(d, title, 34, True, W - 40), fill=INK)
@@ -84,10 +84,8 @@ def main():
         made += 1
     for group, label in (('items', 'предмет'), ('mobs', 'моб')):
         for it in sheet.get(group, []):
-            # a card made by a render of the film (cards --render) is not replaced by a stub
-            if it.get('cardFrom') == 'render' and it.get('card') and os.path.exists(os.path.join(film, it['card'])):
-                continue
             pic = None
+            from_frame = False
             if it.get('item'):
                 for sub in ('item', 'block'):
                     f = os.path.join(game, sub, it['item'] + '.png')
@@ -98,12 +96,18 @@ def main():
             name = '%s-%s.png' % ('item' if group == 'items' else 'mob', it['kind'])
             use = {'hand': 'в руке', 'scene': 'на сцене', 'worn': 'надет'}
             line3 = ', '.join(use.get(u, u) for u in it.get('use', [])) + (' | кадры: ' + ', '.join(it['frames']) if it.get('frames') else '')
+            # a model or a mob: the frame of the film where it is first seen (assets.mjs cards --render)
+            if pic is None and it.get('frame') and os.path.exists(os.path.join(film, it['frame'])):
+                pic = Image.open(os.path.join(film, it['frame'])).convert('RGB')
+                from_frame = True
+                first = it.get('first') or {}
+                line3 += ' | кадр: %sплан %s' % ('' if first.get('plan') in (None, 'film') else str(first.get('plan')) + ', ', first.get('shot', '?'))
             if pic is None:
                 stub += 1
-                line3 += ' | карточка: кадр из фильма (cards --render)'
+                line3 = (line3 + ' | нужен кадр из фильма')[:70]
             card(pic, it['kind'], it.get('what') or label, line3).save(os.path.join(out_dir, name))
             it['card'] = 'assets/' + name
-            it['cardFrom'] = 'texture' if pic is not None else 'stub'
+            it['cardFrom'] = 'frame' if from_frame else 'texture' if pic is not None else 'stub'
             made += 1
     tmp = sheet_file + '.tmp'
     json.dump(sheet, io.open(tmp, 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, indent=1)

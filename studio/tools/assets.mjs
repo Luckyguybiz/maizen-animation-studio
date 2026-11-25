@@ -4,6 +4,8 @@
 //
 //   node studio/tools/assets.mjs collect --film episode1 [--session ИМЯ]   собрать или дополнить лист по нынешним планам
 //   node studio/tools/assets.mjs cards --film episode1                     карточки: скин героя спереди, предмет крупно
+//   node studio/tools/assets.mjs cards --film episode1 --render            своим моделям и мобам: кадр из фильма, где предмет
+//                                                                          впервые в кадре (рендер, сам встаёт в очередь видеокарты)
 //   node studio/tools/assets.mjs check --film episode1 [--plans part3,x05] чего планы используют, а в листе нет (код 6)
 //   node studio/tools/assets.mjs status [--film episode1]                  состав листа, карточки, одобрение
 //
@@ -17,6 +19,10 @@ import { fileURLToPath } from 'node:url';
 import { parseArgv, writeJsonAtomic, sessionName } from '../lib/common.mjs';
 import { collectSheet, filmPaths, loadSheet, sheetMisses, sheetState, sheetPrint } from '../lib/assets.mjs';
 import { assetsReview } from '../lib/review.mjs';
+import { viaQueue } from '../lib/heavy.mjs';
+import { PROJECT } from '../lib/common.mjs';
+import { filmPlans } from '../lib/assets.mjs';
+import os from 'node:os';
 
 const a = parseArgv(process.argv.slice(3), ['help', 'json']);
 const cmd = process.argv[2];
@@ -31,6 +37,41 @@ if (cmd === 'collect') {
   const n = (k) => (sheet[k] || []).filter((x) => !x.unused).length;
   console.log(`${ep}: лист ${before ? 'дополнен' : 'собран'}: костюмов ${n('heroes')}, предметов ${n('items')}, мобов ${n('mobs')}, мест ${sheet.places.length}; отпечаток ${sheetPrint(sheet)}${before && sheetPrint(before) !== sheetPrint(sheet) ? ' (состав изменился: одобрение листа нужно заново)' : ''}`);
   console.log(`файл: ${path.relative(process.cwd(), P.sheet)}; карточки: node studio/tools/assets.mjs cards --film ${ep}`);
+} else if (cmd === 'cards' && process.argv.includes('--render')) {
+  // кадры из фильма для своих моделей и мобов (у них нет картинки 16x16): план, где предмет впервые в кадре, рисуется
+  // одним кадром на предмет; тяжёлая задача, поэтому через очередь (одна тяжёлая задача на машину)
+  const ep = need(), P = filmPaths(ep);
+  if (viaQueue({ label: `карточки листа ${ep}: кадры из фильма`, stage: 'render', scene: ep })) await new Promise(() => {});
+  const sheet = loadSheet(ep);
+  if (!sheet) { console.error(`у фильма ${ep} нет листа`); process.exit(2); }
+  const want = [...(sheet.items || []), ...(sheet.mobs || [])].filter((x) => !x.unused && x.first && x.cardFrom !== 'texture');
+  const plans = new Map(filmPlans(ep).map((p) => [p.id, p.file]));
+  const TOOL = path.join(PROJECT, 'sancho-engine', 'packages/backends/own/tools/render-blocky.ts');
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'maizen-cards-'));
+  fs.mkdirSync(P.cards, { recursive: true });
+  let done = 0;
+  for (const [planId, file] of plans) {
+    const mine = want.filter((x) => x.first.plan === planId);
+    if (!mine.length) continue;
+    const shots = [...new Set(mine.map((x) => x.first.shot))].sort((p, q) => p - q), dir = path.join(tmp, planId);
+    let out = '';
+    try { out = execFileSync(process.execPath, ['--no-warnings', TOOL, file, path.join(tmp, 'x.mp4'), '--lib', P.lib, '--stills', dir, '--at', shots.map((n) => `${n}@0.4`).join(','), '--bare'], { encoding: 'utf8', windowsHide: true, timeout: 20 * 60000, cwd: PROJECT, stdio: ['ignore', 'pipe', 'pipe'] }); }
+    catch (e) { console.error(`${planId}: кадры не сняты: ${String(e.stderr || e.message).split(/\r?\n/).filter(Boolean).slice(-2).join(' ')}`); continue; }
+    // строки вывода: «t21_25.png план 15 (+0.32 с)»
+    const byShot = new Map([...out.matchAll(/(t[\d_]+\.png) план (\d+)/g)].map((m) => [Number(m[2]), m[1]]));
+    for (const x of mine) {
+      const f = byShot.get(x.first.shot);
+      if (!f || !fs.existsSync(path.join(dir, f))) continue;
+      const name = `frame-${x.kind}.png`;
+      fs.copyFileSync(path.join(dir, f), path.join(P.cards, name));
+      x.frame = `assets/${name}`; done++;
+    }
+    console.log(`${planId}: кадров ${byShot.size} (планы ${shots.join(', ')})`);
+  }
+  writeJsonAtomic(P.sheet, sheet);
+  fs.rmSync(tmp, { recursive: true, force: true });
+  console.log(`${ep}: кадров из фильма для карточек ${done} из ${want.length}`);
+  process.stdout.write(execFileSync('python', [path.join(HERE, 'asset-cards.py'), ep], { encoding: 'utf8', windowsHide: true, timeout: 300000 }));
 } else if (cmd === 'cards') {
   const ep = need();
   const out = execFileSync('python', [path.join(HERE, 'asset-cards.py'), ep], { encoding: 'utf8', windowsHide: true, timeout: 300000 });
