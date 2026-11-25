@@ -1,7 +1,7 @@
 # Episode 1, act 4: the wedding. The square at noon: the altar north of the fountain (x -113.75..-108.75, z -27),
 # the arch behind it (z -30), the red aisle (z -24..-14), guests at both sides.
 
-=== s26 | Площадь: свадьба готовится | light=blocky-plain
+=== s26 | Площадь: свадьба готовится | light=blocky-plain set=wedding ambient=petals
 cast SIS MIKC VIL2 VIL3 PRI
 put SIS -109,-22,180 hands_hips smug
 put MIKC -104,-16,90 carry_front love
@@ -33,7 +33,7 @@ beat medium MIKC | MIKC pose pull_back @0.3 | MIKC: Come on, groom! Time to get 
 beat close JJ | JJ: Okay, okay! I'll go... | JJ face smug @0.5 | JJ: ...hehe, just as I planned.
 beat wide MIKC dur=2.4 | MIKC walk -92,-14 run @0.1 dur=1.6 | JJ walk -90,-16 run @0.2 dur=1.6 | fx dust JJ @0.4 tex=stone_bricks | JJ@0.15: Whoa!
 
-=== s28 | У алтаря | light=blocky-plain
+=== s28 | У алтаря | light=blocky-plain set=wedding ambient=petals
 cast JJ SIS MIKC VIL2 VIL3 PRI
 put JJ -113.5,-23.5,0 stand_worried worry
 put SIS -109,-23.5,0 stand_smile joy
@@ -55,7 +55,7 @@ beat face JJ | JJ face fear @0.1 | JJ: I... I... | fx sweat JJ @0.2 | cam punch=
 beat close SIS | SIS: Say "I do", sweetie! | SIS face smug @0.2 | SIS pose evil_rub_hands @0.3
 beat face JJ | JJ face anger @0.2 | JJ: I... throw THIS! | JJ hold potion scale=0.25 | JJ pose hold_up_trophy @0.3 | cam shake=0.4 shake_t=0.5
 
-=== s29 | Зелье в Майки | light=blocky-plain
+=== s29 | Зелье в Майки | light=blocky-plain set=wedding ambient=petals
 cast JJ SIS MIKC MIKS PRI
 put JJ -113.5,-23.5,-90 hold_up_trophy anger
 put SIS -109,-23.5,0 jolt_startle surprise
@@ -73,7 +73,7 @@ beat face MIKS | MIKS: And why am I holding... FLOWERS?! | MIKS hold bouquet sca
 beat close JJ | JJ face joy @0.2 | JJ: Mikey! You're back! The cure worked! | fx sparkles JJ @0.3 | JJ pose cheer_arms_up @0.3
 beat medium MIKS | MIKS drop | MIKS: Cure? Wait... is this... a WEDDING?! | MIKS face surprise @0.3 | MIKS pose hands_up_small @0.3 | fx emote MIKS @0.4 icon=exclaim dur=1.0
 
-=== s30 | Майки останавливает свадьбу | light=blocky-plain
+=== s30 | Майки останавливает свадьбу | light=blocky-plain set=wedding ambient=petals
 cast JJ SIS MIKS VIL2 VIL3 PRI
 put JJ -113.5,-23.5,-90 stand_smile joy
 put SIS -109,-23.5,180 scream_arms_up anger
@@ -91,7 +91,7 @@ beat wide VIL3 dur=2.0 | VIL3 face fear @0.1 | VIL3 walk -92,-14 run @0.2 dur=1.
 beat medium SIS az=-30 | SIS pose power_spread @0.2 | fx runes SIS @0.2 dur=1.2 hand=Right color=150,60,200 | fx runes SIS @0.2 dur=1.2 hand=Left color=150,60,200 | SIS: If I can't have JJ... NOBODY CAN! | snd mob/evocation_illager/cast2 @0.3 -5
 beat close MIKS | MIKS: JJ! Get behind me! | MIKS pose cop_stop @0.2 | MIKS face anger @0.1 | MIKS walk -108,-21 @0.0 dur=0.5
 
-=== s31 | Бой у фонтана | light=blocky-plain
+=== s31 | Бой у фонтана | light=blocky-plain set=wedding ambient=petals
 cast JJ SIS MIKS
 put JJ -116,-21,90 scared_hands_up fear
 put SIS -106,-26.5,180 power_spread anger
@@ -107,7 +107,7 @@ beat close JJ | JJ face worry @0.1 | JJ: Mikey needs help! But how? | fx sweat J
 beat close JJ az=-40 | JJ face joy @0.2 | JJ: The wedding cake! | fx emote JJ @0.2 icon=idea dur=1.2 | snd note/pling @0.2 -6
 beat medium JJ | JJ walk -118,-24 @0.0 dur=0.5 | JJ pose point_forward @0.6 | JJ face smug @0.6 | JJ: Hang on, Mikey! I have a plan!
 
-=== s32 | Торт в лицо | light=blocky-plain
+=== s32 | Торт в лицо | light=blocky-plain set=wedding ambient=petals
 cast JJ SIS MIKS
 put JJ -118,-22,-90 carry_front smug
 put SIS -112.5,-22,90 power_spread anger
@@ -123,7 +123,7 @@ beat medium MIKS | MIKS walk -106,-20 @0.0 dur=0.8 | MIKS: Hahaha! Bullseye! | M
 beat close JJ | JJ face joy @0.2 | JJ: Sorry, sis! It was a really good cake! | JJ pose shrug @0.3
 beat medium SIS | set SIS pose=sit_dizzy face=dizzy | fx dizzy SIS @0.0 dur=2 | SIS: Ugh... my beautiful... dress... | SIS face anger @1.0
 
-=== s33 | Последние капли зелья | light=blocky-plain
+=== s33 | Последние капли зелья | light=blocky-plain set=wedding ambient=petals
 cast JJ SIS MIKS
 put JJ -116,-22,-90 stand_neutral worry
 put SIS -112.5,-22,90 sit_dizzy anger
@@ -139,7 +139,7 @@ beat side JJ nocut | JJ drop | JJ pose throw_up_r @0.1 | prop potion -115.6,5.2,
 beat wide SIS dur=2.4 | fx flash SIS @0.05 color=255,160,220 | fx smoke SIS @0.1 | fx spell SIS @0.2 dur=1.4 color=60,20,80 | snd random/explode1 @0.05 -12 | cam shake=0.5 shake_t=0.05 | SIS face dizzy @0.1 | SIS@0.15: Grr!
 beat medium SIS | SIS face closed @0.1 | fx sparkles SIS @0.3 color=255,255,255 | snd random/levelup @0.4 -10 | MIKS@0.15: Uh-oh! | gaze SIS
 
-=== s34 | Сестра снова настоящая | light=blocky-plain
+=== s34 | Сестра снова настоящая | light=blocky-plain set=wedding ambient=petals
 cast JJ SIS SISL MIKS
 put JJ -116,-22,-90 stand_worried worry
 put SIS -112.5,-22,90 sit_dizzy closed
@@ -200,7 +200,7 @@ beat wide JJ dur=1.8 | JJ@0.15: Phew... | snd note/harp @0.3 -10 | snd note/harp
 beat medium MIK | MIK hold cake scale=0.45 | MIK pose sit_raise_hand @0.3 | MIK: Mmm... wedding cake tastes better without a wedding. | MIK face joy @0.2
 beat close JJ | JJ: Haha. Thanks for saving me, Mikey. | JJ face joy @0.2
 beat close MIK | MIK: Hey, you saved ME first! With the cake... and the potion... and the hug! | MIK face smug @0.2 | MIK pose sit_spread_r @0.3
-beat medium SISL | SISL: Boys, that spellbook stays at the bottom of the fountain. No more love spells. Promise! | SISL face joy @0.2 | SISL pose hand_on_chest @0.4
+beat medium SISL | SISL: Boys, that spellbook stays at the bottom of the fountain. No more love spells. Promise! | SISL face joy @0.2 | SISL pose proud_hands_hips @0.4
 beat close JJ | JJ: Good! And next time someone sends me a letter... | JJ face smug @0.2
 beat face MIK | MIK: ...I'm reading it FIRST! | MIK face laugh @0.2 | MIK pose point_laugh @0.3
 beat wide JJ dur=3.0 nocut | JJ face laugh @0.2 | MIK face laugh @0.2 | SISL face laugh @0.3 | SISL pose laugh_bend @0.4 | fx hearts JJ @0.5 dur=2 rate=1 | snd note/harp @0.5 -8 | snd note/bell @2.2 -8 | JJ@0.15: Hehe! | MIK: Haha!

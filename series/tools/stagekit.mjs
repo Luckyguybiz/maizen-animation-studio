@@ -64,6 +64,23 @@ function doorsFor(state) {
   if (state && typeof state === 'object') return [{ ...DOORS[0], to: [...DOORS[0].at], tm: state.burst, dur: 0.3, spin: 100, ease: 'pop' }, { ...DOORS[1], to: [...DOORS[1].at], tm: state.burst, dur: 0.3, spin: -100, ease: 'pop' }];
   return DOORS;
 }
+// sets of props a scene's header names (set=NAME): the dressing of a place every scene there shares. The wedding (the
+// owner, #130 of 25.11.2026: «не сильно выглядит как свадебная церемония, нужно прям сильно украсить местность»): a
+// second arch down the aisle, glowing lanterns on the altar, flowers and bouquets round the altar and along the aisle
+const SETS = {
+  wedding: [
+    { kind: 'arch', at: [-111.25, 0, -6], yaw: 0, scale: 1 },
+    { kind: 'glow', at: [-113.25, 2.5, -27], scale: 0.45 }, { kind: 'glow', at: [-109.25, 2.5, -27], scale: 0.45 },
+    { kind: 'golden', at: [-111.25, 2.5, -27], scale: 0.3 },
+    // behind the arch of the altar, a row by turns
+    ...[-118, -115, -107.5, -104.5].map((x, i) => ({ kind: i % 2 ? 'bouquet' : 'flower', at: [x, 0, -34], scale: 0.9 })),
+    // the edges of the place, out of the ways the heroes go
+    ...[-31, -27, -23].flatMap((z, i) => [{ kind: i % 2 ? 'bouquet' : 'flower', at: [-121, 0, z], scale: 0.9 }, { kind: i % 2 ? 'flower' : 'bouquet', at: [-101, 0, z], scale: 0.9 }]),
+    // both sides of the far arch
+    ...[-8.5, -3.5].flatMap((z, i) => [{ kind: i % 2 ? 'bouquet' : 'flower', at: [-117.5, 0, z], scale: 0.9 }, { kind: i % 2 ? 'flower' : 'bouquet', at: [-105, 0, z], scale: 0.9 }]),
+  ],
+};
+
 // the lens of a beat changed by the fixer (fix.mjs): series/episode1/fix/<scene>.json, { beat index: { az, lens } }
 function loadFixes(id) {
   const f = path.join(EP, 'fix', `${id}.json`);
@@ -107,7 +124,8 @@ export function parseScript(text, file) {
     if (line.startsWith('===')) {
       const parts = line.slice(3).split('|').map((s) => s.trim());
       const { o } = kv((parts[2] ?? '').split(/\s+/).filter(Boolean));
-      sc = { id: parts[0], title: parts[1] ?? '', light: o.light ?? 'blocky-plain', music: o.music ?? null, doors: o.doors ?? 'closed', ground: o.ground ?? (o.light === 'blocky-pink' ? 'quartz_block_top' : null), cast: [], put: {}, props: [], beats: [], where };
+      sc = { id: parts[0], title: parts[1] ?? '', light: o.light ?? 'blocky-plain', music: o.music ?? null, doors: o.doors ?? 'closed', ground: o.ground ?? (o.light === 'blocky-pink' ? 'quartz_block_top' : null), cast: [], put: {}, props: [...(SETS[o.set] ?? [])], beats: [], where, ...(o.ambient ? { ambient: o.ambient } : {}) };
+      if (o.set && !SETS[o.set]) throw new Error(`${where}: набора «${o.set}» нет (есть: ${Object.keys(SETS).join(', ')})`);
       scenes.push(sc);
       continue;
     }
@@ -189,7 +207,9 @@ function clause(b, c, where) {
         addAct(b, who, { t, walk: pts, ...(o.dur !== undefined ? { dur: o.dur } : {}), ...(run ? { gait: 'run' } : {}) });
         continue;
       }
-      case 'pose': addAct(b, who, { t, pose: more[0], ...o }); continue;
+      // (the owner, #131 of 25.11.2026: «движение конечностей чуть лагает»: without a length the core blended a pose in
+      // 0.22 s easing out, arms flew up in two frames; the script's poses blend as the stager's own gestures do)
+      case 'pose': addAct(b, who, { t, pose: more[0], dur: 0.35, ease: 'smooth', ...o }); continue;
       case 'face': addAct(b, who, { t, face: more[0] }); continue;
       case 'turn': addAct(b, who, { t, turn: Number(more[0]), dur: o.dur ?? 0.35 }); continue;
       case 'lift': addAct(b, who, { t, lift: Number(more[0]), ...(o.dur !== undefined ? { dur: o.dur } : {}) }); continue;
@@ -229,7 +249,8 @@ export function buildScene(sc, takes) {
   const xs = Object.values(standing).map((p) => p.place[0]);
   const onSquare = xs.length && xs.every((x) => x > -150 && x < -66);
   const ground = sc.ground ?? (onSquare ? 'stone_bricks' : null);
-  st.scene([0, 0, 0, 0], standing, sc.light, ground ? { ground } : {});
+  // (ambient=petals: the game's petals in the air of every shot of the scene)
+  st.scene([0, 0, 0, 0], standing, sc.light, { ...(ground ? { ground } : {}), ...(sc.ambient ? { ambient: { fx: { type: sc.ambient, rate: 7 } } } : {}) });
   st.step('1');
   const fixes = loadFixes(sc.id), beatOf = [], doorsOf = [];
   let doorState = sc.doors;
