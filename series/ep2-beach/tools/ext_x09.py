@@ -1,0 +1,287 @@
+"""x09 «Погоня» (after x08, before x10): the bandits run off with Mikey's golden spade, across the sand and through the
+umbrellas; JJ leaps a sun lounger; Mikey trips over a pile of sand and slides on his shell, faster than anyone, which
+scares the bandits off towards the pier. They run up the pier to its very end: a dead end. The sister picks up the life
+ring: «Remember this morning, JJ?» — «Please don't hit me again!» This time she does not miss: the ring hits the boss,
+he topples off the end of the pier, splash. The other drops the spade, it flies in an arc and Mikey catches it; the
+second bandit jumps in after his boss. Far out in the sea: «This isn't over!» The three on the pier: bullseye.
+"""
+from ext_lib import *
+
+part('x09')
+SPADE = dict(kind='spade_gold', scale=0.09)
+LANE = -3.0                                  # the open sand between the towels and the loungers (studs z)
+DECK = 2.5                                   # the top of the pier's planks
+PE = (5.0, -98.0)                            # the pier's end, on its middle line
+RING = 0.13
+
+import math
+DUO = []
+
+
+def duo(a, b, d=8.5, dy=DECK, h=EYE, lh=HEAD - 0.3, fov=42, sign=1):
+    """a lens square in front of two who face each other, both turned towards it a little afterwards (turn_toward):
+    their faces to the lens, not the backs of their heads"""
+    pa, pb = where(a), where(b)
+    sep = max(0.5, math.hypot(pb[0] - pa[0], pb[1] - pa[1]))
+    nx, nz = -(pb[1] - pa[1]) / sep, (pb[0] - pa[0]) / sep
+    if nz * sign < 0:
+        nx, nz = -nx, -nz
+    mx, mz = (pa[0] + pb[0]) / 2, (pa[1] + pb[1]) / 2
+    DUO.append(len(S['shots']) + 1)
+    return cam(a, [mx + nx * d, h + dy, mz + nz * d], [mx, lh + dy, mz], fov)
+
+
+def turn_toward(most=30):
+    for k in DUO:
+        sh = S['shots'][k - 1]
+        e = sh['cam']['eye']
+        for a in sh['actors'].values():
+            pl = a['place']
+            want = math.degrees(math.atan2(-(e[0] - pl[0]), -(e[2] - pl[1])))
+            off = (want - pl[2] + 540) % 360 - 180
+            pl[2] = round(pl[2] + max(-most, min(most, off)), 1)
+
+# 1. wide: the bandits race across the sand away from the field, the golden spade in the hand of the second
+t = beat({'BOSS': A('BOSS', 'run_scared', 'fear', at=(31.0, -3.0), look=(6.0, -6.0), act=[{'t': 0.0, 'walk': [[6.0, -6.0]], 'dur': 2.4, 'run': True}]),
+          'P1': A('P1', 'run_scared', 'fear', at=(33.0, -5.5), look=(9.0, -8.0), props=[hold(side='Left', **SPADE)],
+                  act=[{'t': 0.1, 'walk': [[9.0, -8.5]], 'dur': 2.4, 'run': True}])},
+         wide('BOSS', [10.0, 7.0, -26.0], [22.0, 2.5, 0.0], 54, move='pull', amt=0.1),
+         [('BOSS', 'Faster! Faster! To the umbrellas! Move it!', 0.3)], gaze=False, establish=True,
+         fx=[fx('dust', 'BOSS', 0.6), fx('dust', 'P1', 1.2)])
+steps(t, 2.4, gain=-8)
+for w in ('BOSS', 'P1'):
+    accept(f'slide {w}@1', 'разбойники бегут по песку')
+
+# 2. the three after them: stop right there!
+t = beat({'SIS': A('SIS', 'run_happy', 'anger', at=(31.0, -1.5), look=(14.0, -4.0), act=[{'t': 0.0, 'walk': [[16.0, -3.0]], 'dur': 1.9, 'run': True}]),
+          'JJ': A('JJ', 'run_happy', 'anger', at=(33.0, -4.0), look=(14.0, -4.0), act=[{'t': 0.1, 'walk': [[18.0, -6.0]], 'dur': 1.9, 'run': True}]),
+          'MIK': A('MIK', 'run_happy', 'anger', at=(32.0, 2.0), look=(14.0, -4.0), act=[{'t': 0.2, 'walk': [[24.0, -1.0]], 'dur': 1.9, 'run': True}])},
+         wide('SIS', [12.0, 5.5, -12.0], [25.0, 3.2, 4.0], 52),
+         [('SIS', 'Stop right there, you cheaters!', 0.2)], gaze=False, fx=[fx('dust', 'SIS', 0.5), fx('dust', 'JJ', 0.9), fx('dust', 'MIK', 1.3)])
+steps(t, 1.9, gain=-8)
+for w in ('SIS', 'JJ', 'MIK'):
+    accept(f'slide {w}@2', 'погоня по песку')
+
+# 3. among the umbrellas: the bandits weave between the poles
+t = beat({'BOSS': A('BOSS', 'run_scared', 'fear', at=(-14.0, LANE), look=(-70.0, LANE), act=[{'t': 0.0, 'walk': [[-30.0, LANE - 1.5], [-46.0, LANE + 1.0], [-62.0, LANE - 1.0]], 'dur': 2.6, 'run': True}]),
+          'P1': A('P1', 'run_scared', 'fear', at=(-18.0, LANE + 2.0), look=(-70.0, LANE), props=[hold(side='Left', **SPADE)],
+                  act=[{'t': 0.1, 'walk': [[-34.0, LANE + 0.5], [-50.0, LANE + 2.5], [-64.0, LANE + 1.0]], 'dur': 2.6, 'run': True}])},
+         wide('BOSS', [-34.0, 6.5, -24.0], [-32.0, 3.0, LANE + 1.0], 60),
+         [('P1', 'Hide behind the umbrellas!', 0.3), ('BOSS', 'They are RIGHT behind us!', 1.6)], gaze=False,
+         fx=[fx('dust', 'BOSS', 0.4), fx('dust', 'P1', 1.4)])
+steps(t, 2.6, gain=-8)
+for w in ('BOSS', 'P1'):
+    accept(f'slide {w}@3', 'разбойники петляют между зонтиками')
+
+# 4. JJ takes the short way: over a sun lounger in one leap
+LX, LZ = -53.75, 8.75                        # the lounger west of the light blue umbrella (blocks x -22, z 2..4)
+t = beat({'JJ': A('JJ', 'run_happy', 'anger', at=(LX + 6.0, LZ), look=(LX - 12.0, LZ),
+                  act=[{'t': 0.0, 'walk': [[LX - 6.0, LZ]], 'dur': 1.6, 'run': True}, {'t': 0.45, 'lift': 2.4, 'dur': 0.6}])},
+         wide('JJ', [LX - 2.0, 4.5, LZ - 11.0], [LX, 3.0, LZ], 50),
+         [('JJ', 'Shortcut! HUP!', 0.2), ('JJ', 'Ha! Still got it!', 1.4)], gaze=False,
+         fx=[fx('dust', 'JJ', 0.4), fx('land', 'JJ', 1.05)])
+cue(t + 0.45, 'entity/player/attack/sweep1', -10)
+cue(t + 1.05, 'damage/fallsmall', -10)
+steps(t, 2.0, gain=-10)
+accept('slide JJ@4', 'JJ перепрыгивает шезлонг на бегу')
+accept('wall JJ@4', 'JJ перепрыгивает шезлонг на бегу')
+
+# 5. Mikey, last, runs into a pile of sand and goes flying
+PILE = (-32.0, LANE + 1.0)
+t = beat({'MIK': A('MIK', 'run_happy', 'anger', at=(PILE[0] + 10.0, PILE[1]), look=(PILE[0] - 10.0, PILE[1]),
+                   act=[{'t': 0.0, 'walk': [[PILE[0] + 1.6, PILE[1]]], 'dur': 0.9, 'run': True}, {'t': 0.95, 'pose': 'fall_forward', 'face': 'surprise', 'lift': 0.6}])},
+         wide('MIK', [PILE[0] + 2.0, 6.0, PILE[1] + 9.5], [PILE[0] + 2.0, 2.0, PILE[1]], 46),
+         [('MIK', 'Wait for me, guys! Whoa-oa!', 0.1)], gaze=False,
+         props=[prop('pile', [PILE[0] - 0.5, 0, PILE[1] - 0.5], scale=0.5)], fx=[fx('crumbs', 'MIK', 0.95, tex='sand')])
+cue(t + 0.95, 'block/sand/sand7', -2)
+accept('slide MIK@5', 'Майки бежит и спотыкается о кучку песка')
+accept('wall MIK@5', 'Майки спотыкается о кучку песка')
+
+# 6. ...and lands on his shell's belly and slides down the sand like a sled, faster than anyone
+t = beat({'MIK': A('MIK', 'lying_face_down', 'joy', at=(PILE[0] - 2.0, PILE[1]), look=(PILE[0] - 30.0, PILE[1]),
+                   act=[{'t': 0.0, 'move': [-24.0, 0.0], 'dur': 2.2}])},
+         wide('MIK', [PILE[0] - 34.0, 3.5, PILE[1] - 5.0], [PILE[0] - 14.0, 1.0, PILE[1]], 50),
+         [('MIK', 'Wheeeeee! Turtle express!', 0.2)], gaze=False,
+         fx=[fx('dust', 'MIK', 0.2), fx('dust', 'MIK', 0.8), fx('dust', 'MIK', 1.4), fx('crumbs', 'MIK', 0.5, tex='sand')])
+for k in range(5):
+    cue(t + 0.4 * k, f'block/sand/sand{8 + k}', -6)
+accept('slide MIK@6', 'Майки скользит на животе по песку, как на санках')
+
+# 7. JJ and the sister stop as he zooms past them
+POS.update(JJ=(-60.0, LANE + 5.0), SIS=(-58.0, LANE - 1.0))
+t = beat({'JJ': A('JJ', 'shocked_freeze', 'surprise', look='SIS', act=[{'t': 0.4, 'pose': 'point_side_happy', 'face': 'laugh'}] + shake(0.6, 2.4, 1.2)),
+          'SIS': A('SIS', 'shocked_freeze', 'surprise', look='JJ', act=[{'t': 0.2, 'pose': 'head_tilt_curious'}] + shake(0.4, 2.4, 1.2))},
+         duo('SIS', 'JJ', dy=0.0, sign=-1), [('SIS', 'Was that... Mikey?', 0.2), ('JJ', 'Hahaha! Go, Mikey, GO!')], gaze=False)
+
+# 8. the bandits look back: a turtle shooting at them across the sand. To the pier!
+POS.update(BOSS=(-72.0, LANE - 6.0), P1=(-68.5, LANE - 2.0))
+t = beat({'BOSS': A('BOSS', 'look_right', 'fear', look=(-40.0, LANE), act=[{'t': 0.3, 'pose': 'scared_hands_up'}, {'t': 1.6, 'pose': 'point_side_happy', 'face': 'fear'}]),
+          'P1': A('P1', 'shocked_freeze', 'fear', look='BOSS', props=[hold(side='Left', **SPADE)], act=shake(0.2, 3.0, 2.0))},
+         lens('BOSS', (-40.0, LANE), d=8.5, side=-40, fov=42),
+         [('BOSS', "The turtle! He's coming for us!", 0.2), ('BOSS', 'To the pier! GO!')], gaze=False,
+         fx=[fx('emote', 'BOSS', 0.2, icon='exclaim', dur=0.8), fx('sweat', 'P1', 0.6)])
+
+# 9. up the steps of the pier onto its planks
+t = beat({'BOSS': A('BOSS', 'run_scared', 'fear', at=(3.5, -26.0), look=(3.5, -60.0), dy=DECK, act=[{'t': 0.0, 'walk': [[3.5, -52.0]], 'dur': 1.9, 'run': True}]),
+          'P1': A('P1', 'run_scared', 'fear', at=(6.5, -24.0), look=(6.5, -60.0), dy=DECK, props=[hold(side='Left', **SPADE)],
+                  act=[{'t': 0.1, 'walk': [[6.5, -49.0]], 'dur': 1.9, 'run': True}])},
+         wide('BOSS', [-14.0, 7.0, -30.0], [4.0, 4.0, -42.0], 52),
+         [('BOSS', 'Up the pier! Run, run, run!', 0.3)], gaze=False, back=True)
+for k in range(6):
+    cue(t + 0.3 * k, f'step/wood{1 + k % 6}', -8)
+for w in ('BOSS', 'P1'):
+    accept(f'slide {w}@9', 'разбойники бегут по доскам пирса')
+
+# 10. down the pier to its end, towards the lens (it waits at the end, low)
+t = beat({'BOSS': A('BOSS', 'run_scared', 'fear', at=(3.5, -64.0), look=(3.5, -100.0), dy=DECK, act=[{'t': 0.0, 'walk': [[3.5, -94.0]], 'dur': 2.0, 'run': True}]),
+          'P1': A('P1', 'run_scared', 'fear', at=(6.5, -61.0), look=(6.5, -100.0), dy=DECK, props=[hold(side='Left', **SPADE)],
+                  act=[{'t': 0.1, 'walk': [[6.5, -92.0]], 'dur': 2.0, 'run': True}])},
+         wide('BOSS', [5.0, 6.5, -101.5], [5.0, 4.5, -78.0], 50),
+         [('BOSS', 'Hehehe! They will never catch us h-', 0.2)], gaze=False)
+for k in range(6):
+    cue(t + 0.3 * k, f'step/wood{1 + k % 6}', -8)
+for w in ('BOSS', 'P1'):
+    accept(f'slide {w}@10', 'разбойники бегут по доскам пирса')
+
+# 11. the end of the pier: water on three sides. Uh-oh. Dead end.
+POS.update(BOSS=(3.5, -94.0), P1=(6.5, -92.0))
+accept('wall SIS@15', 'сестра берёт круг с досок')
+accept('wall SIS@17', 'круг срывается с руки сестры')
+t = beat({'BOSS': A('BOSS', 'look_down', 'surprise', yaw=0, dy=DECK, act=[{'t': 0.4, 'pose': 'shocked_freeze'}, {'t': 1.2, 'turn': 180, 'dur': 0.5}, {'t': 1.8, 'pose': 'stand_worried', 'face': 'fear'}]),
+          'P1': A('P1', 'look_down', 'fear', yaw=0, dy=DECK, props=[hold(**SPADE)], act=[{'t': 1.4, 'turn': 180, 'dur': 0.5}] + shake(0.0, 4.0, 2.0))},
+         wide('BOSS', [-8.0, 7.0, -88.0], [5.0, 3.6, -95.0], 46),
+         [('BOSS', 'Uh-oh. Dead end.', 0.3)], gaze=False,
+         fx=[fx('sweat', 'BOSS', 0.4), fx('sweat', 'P1', 1.3)])
+
+# 11b. the second, face to face with his boss: I can't swim very well
+t = beat({'P1': A('P1', 'stand_worried', 'fear', look='BOSS', dy=DECK, props=[hold(**SPADE)], act=shake(0.0, 3.0, 2.0)),
+          'BOSS': A('BOSS', 'stand_worried', 'fear', look='P1', dy=DECK)},
+         duo('P1', 'BOSS'), [('P1', "Boss... I can't swim very well...")], gaze={'on': 'P1', 'who': ['BOSS']},
+         fx=[fx('sweat', 'P1', 0.4)])
+
+# 12. JJ and the sister arrive on the pier and stop: nowhere to run
+POS.update(JJ=(3.5, -78.0), SIS=(6.5, -79.0))
+t = beat({'JJ': A('JJ', 'angry_fists', 'anger', look='BOSS', dy=DECK, act=busy('angry_fists', 'point_side_happy', 0.0, 4.0, 0.6)),
+          'SIS': A('SIS', 'hands_on_hips', 'anger', look='BOSS', dy=DECK, act=busy('hands_on_hips', 'angry_fists', 0.1, 4.0, 0.7)),
+          'BOSS': A('BOSS', 'stand_worried', 'fear', look='JJ', dy=DECK), 'P1': A('P1', 'stand_worried', 'fear', look='JJ', dy=DECK, props=[hold(**SPADE)])},
+         lens('JJ', 'BOSS', d=8.0, side=-50, dy=DECK), [('JJ', 'Nowhere to run now! Give back the spade!', 0.2)],
+         gaze={'on': 'JJ', 'who': ['SIS', 'BOSS', 'P1']})
+steps(t, 0.6, base='step/wood', gain=-10)
+
+# 12b. the boss holds the spade out over the water: stay back, or it goes swimming
+t = beat({'BOSS': A('BOSS', 'angry_shout_point', 'anger', look='JJ', dy=DECK, act=busy('angry_shout_point', 'stand_worried', 0.0, 5.0, 0.6)),
+          'P1': A('P1', 'hold_out_r', 'fear', look='JJ', dy=DECK, props=[hold(**SPADE)], act=shake(0.0, 5.0, 2.0)),
+          'JJ': A('JJ', 'angry_fists', 'anger', look='BOSS', dy=DECK)},
+         lens('BOSS', 'JJ', d=8.5, side=45, dy=DECK), [('BOSS', 'Stay back! Or the spade goes for a swim!'), ('JJ', "You wouldn't dare!")],
+         gaze={'on': 'BOSS', 'who': ['P1']}, fx=[fx('sweat', 'P1', 0.5)])
+
+# 13. the sister sees the life ring lying on the planks and picks it up
+RING_AT = [8.0, DECK + 0.3, -80.5]
+t = beat({'SIS': A('SIS', 'look_down', 'calm', look='JJ', dy=DECK, act=[{'t': 0.3, 'pose': 'reach_table'}, {'t': 0.8, 'pose': 'hold_item_forward', 'face': 'smug'}],
+                   props=[hold('lifering', scale=RING, t0=0.8)]),
+          'JJ': A('JJ', 'angry_fists', 'anger', look='SIS', dy=DECK)},
+         duo('SIS', 'JJ'), [('SIS', 'Hey, JJ... remember this morning?', 0.9)],
+         props=[prop('lifering', RING_AT, t1=0.8, scale=RING)])
+accept(f'wall lifering@{len(S["shots"])}', 'сестра поднимает круг с досок')
+
+# 14. JJ, hands up: please don't hit me again!
+t = beat({'JJ': A('JJ', 'scared_hands_up', 'fear', look='SIS', dy=DECK, act=busy('scared_hands_up', 'hands_up_small', 0.0, 4.0, 0.5)),
+          'SIS': A('SIS', 'hold_item_forward', 'smug', look='JJ', dy=DECK, props=[hold('lifering', scale=RING)])},
+         duo('JJ', 'SIS'), [('JJ', "Uh-oh. Sis... please don't hit ME again!")], fx=[fx('sweat', 'JJ', 0.3)])
+
+# 15. she winds up: this time I don't miss
+t = beat({'SIS': A('SIS', 'wind_up_r', 'anger', look='BOSS', dy=DECK, props=[hold('lifering', scale=RING, t1=1.3)],
+                   act=[{'t': 0.0, 'pose': 'wind_up_r'}, {'t': 1.3, 'pose': 'push_hands'}, {'t': 1.7, 'pose': 'point_side_happy'}])},
+         lens('SIS', 'BOSS', d=7.5, side=100, dy=DECK), [('SIS', "This time... I don't miss!", 0.1)],
+         props=[prop('lifering', [6.0, DECK + 4.0, -80.5], to=[4.5, DECK + 3.4, -91.0], tm=1.3, dur=0.5, arc=1.5, spin=720, scale=RING, t0=1.3)],
+         fx=[fx('angry', 'SIS', 0.2)])
+cue(t + 1.3, 'entity/player/attack/sweep5', -4)
+
+# 16. the ring hits the boss square in the chest: he teeters at the edge, arms whirling, and goes over backwards
+t = beat({'BOSS': A('BOSS', 'stand_worried', 'fear', look='SIS', dy=DECK,
+                    act=[{'t': 0.15, 'pose': 'flinch', 'face': 'surprise'}] + busy('scared_hands_up', 'hands_up_small', 0.4, 1.4, 0.15) +
+                        [{'t': 1.45, 'pose': 'fall_back', 'face': 'fear', 'move': [0.0, -9.0], 'dur': 0.6, 'lift': 1.0}])},
+         wide('BOSS', [20.0, 6.5, -88.0], [4.0, 3.8, -96.0], 48, shake=0.3, shake_t=0.2),
+         [('BOSS', 'OOF! Whoa- whoa- WHOAAA!', 0.2)], gaze=False,
+         props=[prop('lifering', [4.5, DECK + 3.4, -91.0], to=[3.0, DECK + 0.4, -89.0], tm=0.15, dur=0.4, spin=300, scale=RING)],
+         fx=[fx('crit', 'BOSS', 0.15), fx('sweat', 'BOSS', 0.5),
+             {'type': 'splash', 't': 2.05, 'at': [3.5, 0.3, -106.0], 'count': 30, 'fall': 0}, {'type': 'splash', 't': 2.2, 'at': [3.5, 0.3, -106.0], 'count': 20}])
+cue(t + 0.15, 'damage/hit2', -4)
+cue(t + 2.05, 'liquid/heavy_splash', -2)
+for g in ('slide', 'ground', 'wall', 'sight'):
+    accept(f'{g} BOSS@{len(S["shots"])}', 'круг попадает главарю в грудь, он падает спиной с края пирса в воду')
+accept(f'wall lifering@{len(S["shots"])}', 'круг отскакивает от главаря на доски')
+
+# 17. the other jumps, the spade flies out of his hand in a high arc...
+t = beat({'P1': A('P1', 'shocked_freeze', 'fear', look=(3.5, -104.0), dy=DECK, props=[hold(t1=0.4, **SPADE)],
+                  act=[{'t': 0.3, 'pose': 'jolt_startle', 'lift': 0.5}, {'t': 0.8, 'pose': 'scared_hands_up'}])},
+         lens('P1', 'JJ', d=8.0, side=-50, dy=DECK), [('P1', 'BOSS! Oh no, the spade!', 0.2)], gaze=False,
+         props=[prop('spade_gold', [7.5, DECK + 4.5, -92.0], to=[5.0, DECK + 4.0, -79.0], tm=0.4, dur=1.2, arc=7.0, spin=540, scale=0.09, t0=0.4)])
+cue(t + 0.4, 'entity/player/attack/sweep6', -6)
+accept(f'wall spade_gold@{len(S["shots"])}', 'лопатка летит над пирсом')
+
+# 18. ...and Mikey, running up at last, catches it: my spade!
+POS['MIK'] = (5.0, -76.0)
+t = beat({'MIK': A('MIK', 'hands_up_small', 'surprise', look='P1', dy=DECK, at=(5.0, -70.0),
+                   act=[{'t': 0.0, 'walk': [list(POS['MIK'])], 'dur': 0.6, 'run': True}, {'t': 0.65, 'pose': 'hands_up_small'}, {'t': 0.9, 'pose': 'hold_item_forward', 'face': 'joy'}],
+                   props=[hold(t0=0.9, **SPADE)])},
+         lens('MIK', 'P1', d=7.5, side=50, dy=DECK), [('MIK', 'Got it! MY golden spade!', 0.9)], gaze=False,
+         props=[prop('spade_gold', [5.0, DECK + 7.0, -77.5], to=[5.0, DECK + 5.0, -76.5], tm=0.0, dur=0.9, scale=0.09, t1=0.9)],
+         fx=[fx('sparkles', 'MIK', 1.0), fx('hearts', 'MIK', 1.4)])
+cue(t + 0.9, 'random/levelup', -12)
+accept(f'slide MIK@{len(S["shots"])}', 'Майки вбегает на пирс')
+accept(f'wall spade_gold@{len(S["shots"])}', 'лопатка падает Майки в руки')
+accept('wall P1@19', 'разбойник прижимает лопатку к себе на бегу')
+
+# 19. the second bandit looks at the water, at them, at the water: wait for me, boss! a jump and a splash
+t = beat({'P1': A('P1', 'stand_worried', 'fear', look='JJ', dy=DECK,
+                  act=[{'t': 0.2, 'turn': 0, 'dur': 0.3}, {'t': 1.2, 'pose': 'fall_forward', 'move': [0.0, -9.0], 'dur': 0.7, 'lift': 2.0}])},
+         wide('P1', [20.0, 6.0, -86.0], [6.0, 3.8, -95.0], 48),
+         [('P1', 'Wait for me, boss! Cannonball!', 0.2)], gaze=False,
+         fx=[{'type': 'splash', 't': 1.9, 'at': [6.5, 0.3, -104.0], 'count': 30, 'fall': 0}])
+cue(t + 1.9, 'liquid/splash', -2)
+for g in ('slide', 'ground', 'wall', 'sight'):
+    accept(f'{g} P1@{len(S["shots"])}', 'разбойник прыгает с конца пирса в воду')
+
+# 20. far out: two heads in the water, paddling away; the boss shakes his fist
+t = beat({'BOSSW': A('BOSSW', 'angry_fists', 'anger', at=(2.0, -118.0), look=(5.0, -90.0), dy=-1.9, act=busy('angry_fists', 'angry_shout_point', 0.0, 3.0, 0.5)),
+          'P1': A('P1', 'stand_worried', 'fear', at=(7.0, -121.0), look=(2.0, -118.0), dy=-1.9)},
+         wide('BOSSW', [5.0, 9.0, -97.0], [4.0, 0.5, -119.0], 46),
+         [('BOSSW', "This isn't over! You hear me?!", 0.2)], gaze=False,
+         fx=[{'type': 'splash', 't': 0.1, 'at': [2.0, 0.3, -118.0], 'count': 8}, {'type': 'splash', 't': 1.1, 'at': [7.0, 0.3, -121.0], 'count': 8}])
+cue(t + 0.3, 'liquid/swim1', -10)
+for w in ('BOSSW', 'P1'):
+    for g in ('ground', 'wall'):
+        accept(f'{g} {w}@{len(S["shots"])}', 'разбойники в море по шею (вода из блоков)')
+
+# 20b. JJ, looking out at them: a shark with no fin
+t = beat({'JJ': A('JJ', 'point_side_happy', 'laugh', look='SIS', dy=DECK, act=busy('point_side_happy', 'laugh_bend', 0.0, 4.0, 0.6)),
+          'SIS': A('SIS', 'laugh_bend', 'laugh', look='JJ', dy=DECK, act=busy('laugh_bend', 'point_laugh', 0.0, 4.0, 0.5))},
+         duo('JJ', 'SIS'), [('JJ', 'Look, sis! A shark with no fin! Hahaha!')], gaze={'on': 'JJ', 'who': ['SIS']})
+
+# 21. on the pier: the three, the spade, bullseye
+POS.update(JJ=(3.0, -80.0), SIS=(6.0, -81.0), MIK=(1.0, -76.5))
+t = beat({'SIS': A('SIS', 'proud_hands_hips', 'smug', look='JJ', dy=DECK, act=busy('proud_hands_hips', 'proud_chest_out', 0.0, 3.0, 0.8)),
+          'JJ': A('JJ', 'laugh_bend', 'laugh', look='SIS', dy=DECK, act=busy('laugh_bend', 'point_side_happy', 0.0, 3.0, 0.5)),
+          'MIK': A('MIK', 'hold_item_forward', 'joy', look='SIS', dy=DECK, props=[hold(**SPADE)])},
+         duo('SIS', 'JJ', d=9.5, fov=46), [('SIS', 'Bullseye! Hehe.', 0.2), ('JJ', 'Sis, that was AWESOME!')],
+         gaze=False, fx=[fx('sparkles', 'SIS', 0.3)])
+
+# 22. Mikey hugs his spade
+talk('MIK', 'You are never leaving my hand again, golden spade!', 'JJ', 'hold_item_forward', 'love', alt='hands_up_small', side=-56,
+     others={'JJ': A('JJ', 'stand_smile', 'joy', look='MIK', dy=DECK), 'SIS': A('SIS', 'stand_smile', 'joy', look='MIK', dy=DECK)},
+     fx_=[fx('hearts', 'MIK', 0.3)])
+sh = S['shots'][-1]
+sh['actors']['MIK']['place'].append(DECK)
+sh['actors']['MIK']['props'] = [hold(**SPADE)]
+sh['cam']['eye'][1] += DECK
+sh['cam']['look'][1] += DECK
+
+# 23. the sister: come on, the host is waiting for us
+POS.update(JJ=(3.0, -80.0), SIS=(6.0, -81.0))
+t = beat({'SIS': A('SIS', 'point_side_happy', 'joy', look='JJ', dy=DECK, act=busy('point_side_happy', 'wave_hi', 0.0, 4.0, 0.7)),
+          'JJ': A('JJ', 'stand_smile', 'joy', look='SIS', dy=DECK)},
+         duo('SIS', 'JJ', sign=-1), [('SIS', 'Come on, boys! The host is waiting for us!')], gaze={'on': 'SIS', 'who': ['JJ']})
+
+turn_toward(0)
+finish()

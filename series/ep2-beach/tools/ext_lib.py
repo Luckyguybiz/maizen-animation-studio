@@ -1,0 +1,199 @@
+"""The helpers of the new scenes of the beach (x01, x02 ...; the night of 25.11.2026, sub-session «Ночь: пляж, новые
+сцены»). On top of ep2lib (imported as it is, not changed): places by name, a body turned to whom it looks at, the
+lens of a speaker (in front of his face, a little to the side, the owner's «камера в спину» and «лица слишком близко»
+kept: the head and the shoulders, never the face alone), the two-shot, a shot of lines whose length follows the lines,
+the gaze of the listeners on the speaker (the owner's #99, #105-#109: «смотрят не туда»).
+
+    from ext_lib import *
+    part('x01'); POS.update(JJ=(...), ...)
+    talk('JJ', "Line", to='SIS', pose='wave_hi', face='joy', others={'SIS': ('stand_smile', 'joy')})
+    finish()
+"""
+import math
+import os
+import subprocess
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import ep2lib  # noqa: E402
+from ep2lib import *  # noqa: E402,F401,F403
+from ep2lib import S, actor, cam, shot, say, cue, fx, prop, accept, busy, shake, done, B, EP  # noqa: E402
+
+ME = 'Ночь: пляж, новые сцены'
+os.environ['EP2_SESSION'] = ME             # done() names the session of its «Вживую» events by it (ep2lib, 25.11)
+# the bandits in disguise: villagers of the game (the role is in the lib and in studio/critic-cast.json); they speak
+# with the bandits' voice, which gives them away
+ep2lib.CAST.update({'V1': 'villager', 'V2': 'villager'})
+ep2lib.COLORS.update({'V1': '#9a7a5a', 'V2': '#9a7a5a'})
+ep2lib.VOICE_OF.update({'V1': 'boss', 'V2': 'boss'})
+
+# done() tells the studio which shot changed under the name of the session that wrote ep2lib: ours goes out as ours
+_run = subprocess.run
+
+
+def _run_as_me(cmd, *a, **k):
+    if isinstance(cmd, list):
+        cmd = [ME if c == 'Анимация параллельно с сессией' else c for c in cmd]
+    return _run(cmd, *a, **k)
+
+
+subprocess.run = _run_as_me
+
+POS = {}
+# a scene may say which side of a talk the lens is better on (a wall or a stand on the other): a score of the eye, the
+# lower the better; the lens then takes the better of its two mirror places
+PREFER = None
+HEAD = 4.15          # the height of a standing hero's head (studs): what a lens on him looks at
+EYE = 4.7            # the height of the lens of a standing talk
+
+
+def part(pid):
+    global PREFER
+    ep2lib.part(pid)
+    POS.clear()
+    PREFER = None
+
+
+def prefer(fn):
+    global PREFER
+    PREFER = fn
+
+
+def where(x):
+    if isinstance(x, str):
+        return POS[x]
+    return x
+
+
+def yaw_to(a, b):
+    """the yaw that turns a body at a to face b (0 faces -z, 90 faces -x)"""
+    a, b = where(a), where(b)
+    return round(math.degrees(math.atan2(-(b[0] - a[0]), -(b[1] - a[1]))), 1)
+
+
+def A(who, pose='stand_neutral', face='calm', look=None, at=None, act=None, yaw=None, **kw):
+    """an actor at his place (POS or `at`), turned to `look` (a name or a point) unless a yaw is given"""
+    p = where(at) if at is not None else POS[who]
+    if yaw is None:
+        yaw = yaw_to(p, look) if look is not None else 180
+    return actor(p[0], p[1], yaw, pose, face, act=act, **kw)
+
+
+def lens(who, look, d=7.6, side=56, h=EYE, lh=HEAD, fov=40, at=None, dy=0.0, lx=0.0):
+    """the lens of a talk: in front of `who`, on the way to whom he looks at, turned `side` degrees off it (so the
+    other's body is not between), `d` studs off; it looks at his head. dy lifts all (the pier, the stage)."""
+    p = where(at) if at is not None else POS[who]
+    t = where(look)
+    base = math.atan2(t[1] - p[1], t[0] - p[0])
+    eyes = []
+    for sd in ((side, -side) if PREFER else (side,)):
+        ang = base + math.radians(sd)
+        eyes.append([p[0] + d * math.cos(ang), h + dy, p[1] + d * math.sin(ang)])
+    eye = min(eyes, key=PREFER) if PREFER else eyes[0]
+    return cam(who, eye, [p[0] + lx, lh + dy, p[1]], fov)
+
+
+def two(on, other, d=None, lean=0.3, h=5.0, lh=3.7, fov=44, flip=False, dy=0.0):
+    """both in one frame, from the side of the line between them, drawn a little towards `other` so that `on` shows
+    more of his face"""
+    pa, pb = where(on), where(other)
+    sep = max(0.5, math.hypot(pb[0] - pa[0], pb[1] - pa[1]))
+    ux, uz = (pb[0] - pa[0]) / sep, (pb[1] - pa[1]) / sep
+    nx, nz = (-uz, ux) if not flip else (uz, -ux)
+    d = d or max(9.0, 1.3 * sep + 5.0)
+    mx, mz = (pa[0] + pb[0]) / 2, (pa[1] + pb[1]) / 2
+    eye = [mx + nx * d + ux * d * lean, h + dy, mz + nz * d + uz * d * lean]
+    return cam(on, eye, [mx, lh + dy, mz], fov)
+
+
+def wide(on, eye, look, fov=50, **kw):
+    return cam(on, list(eye), list(look), fov, **kw)
+
+
+def est(text):
+    """how long a line takes before its take exists (the take, once made, sets it)"""
+    return round(max(0.8, 0.068 * len(text) + 0.45), 2)
+
+
+def beat(actors, c, lines=(), dur=None, gaze=True, **kw):
+    """one shot with its lines: (who, text) or (who, text, second in the shot); the shot lasts as the lines need. The
+    listeners of the shot look at whoever speaks first (the gaze of the shot; `gaze=False`: none, a dict: as given)."""
+    plan, t = [], 0.12
+    for l in lines:
+        who, text = l[0], l[1]
+        off = l[2] if len(l) > 2 else t
+        plan.append((off, who, text))
+        t = off + est(text) + 0.12
+    need = (t + 0.25) if lines else 0.0
+    d = round(max(dur or 0.0, need, 1.0), 2)
+    t0 = shot(d, actors, c, **kw)
+    sh = S['shots'][-1]
+    if isinstance(gaze, dict):
+        sh['gaze'] = gaze
+    elif gaze and plan and plan[0][1] in actors:
+        sp = plan[0][1]
+        who = [w for w in actors if w != sp]
+        if who:
+            sh['gaze'] = {'on': sp, 'who': who}
+    for off, who, text in plan:
+        say(t0 + off, who, text, est(text))
+    return t0
+
+
+def talk(who, text, to, pose="open_palms_explain", face="joy", others=None, act=None, d=7.6, side=56, fov=40,
+         more=(), props=None, fx_=None, dur=None, alt=None, dy=0.0, **kw):
+    """a speaker in his lens, turned to `to`; `others`: {name: (pose, face)} or {name: dict(actor)} who are there
+    (turned to the speaker); `alt` a second pose for the speaker's gesture in turns (no idle body); `dy` lifts the
+    speaker, the others given as (pose, face) and the lens (the stage, the pier)"""
+    acts = {}
+    lines = [(who, text)] + list(more)
+    need = max(dur or 0, sum(est(l[1]) + 0.15 for l in lines) + 0.4)
+    a_act = act if act is not None else busy(pose, alt or 'stand_smile', 0.0, need, 0.7)
+    up = {'dy': dy} if dy else {}
+    acts[who] = A(who, pose, face, look=to, act=a_act, **up)
+    for o, spec in (others or {}).items():
+        if isinstance(spec, dict):
+            acts[o] = spec
+        else:
+            acts[o] = A(o, spec[0], spec[1], look=who, **up)
+    if to in POS and to not in acts:
+        acts[to] = A(to, 'stand_smile', 'calm', look=who, **up)
+    extra = {}
+    if props:
+        extra['props'] = props
+    if fx_:
+        extra['fx'] = fx_
+    extra.update(kw)
+    return beat(acts, lens(who, to, d=d, side=side, fov=fov, dy=dy), lines, dur=dur, **extra)
+
+
+def hold(kind, side='Right', **kw):
+    """a thing in the hand of a body (the owner, #96: «в руку персонажу, чтобы он не закрывал голову»)"""
+    p = {'kind': kind, 'hand': side}
+    p.update(kw)
+    return p
+
+
+def steps(t0, dur, n=None, base='block/sand/sand', gain=-12):
+    """the sound of steps on the sand from t0 for dur seconds"""
+    import glob
+    n = n or max(2, int(dur / 0.3))
+    have = max(1, len(glob.glob(os.path.join(EP, 'sounds', base + '[0-9]*.ogg'))))
+    for k in range(n):
+        cue(round(t0 + k * dur / n, 2), f'{base}{1 + (k * 7) % have}', gain)
+
+
+def finish(music=None):
+    done(music)
+    pid = S['id']
+    # the engine's check of the plan (gaps and the standard) into the scene's check.log, as tools/check-all.sh does
+    eng = os.path.abspath(os.path.join(EP, '..', '..', 'sancho-engine'))
+    plan = os.path.join(EP, 'scenes', pid, 'plan.json')
+    log = os.path.join(EP, 'scenes', pid, 'check.log')
+    if '--nocheck' not in sys.argv:
+        with open(log, 'w', encoding='utf-8') as f:
+            subprocess.run(['node', 'packages/backends/own/tools/render-blocky.ts', plan, os.devnull, '--lib', os.path.join(EP, 'lib'), '--check'],
+                           cwd=eng, stdout=f, stderr=subprocess.STDOUT)
+        txt = open(log, encoding='utf-8').read()
+        keep = [l for l in txt.splitlines() if l.startswith(('план', 'стандарт', '  ', 'пропуск', 'нарушен'))]
+        print('\n'.join(keep[:40]))
