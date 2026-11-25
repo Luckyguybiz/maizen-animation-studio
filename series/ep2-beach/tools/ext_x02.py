@@ -61,10 +61,11 @@ cue(t + 0.15, 'random/pop', -6)
 quiet()
 
 # A3. he scoops two handfuls and throws them back; the first ducks
-t = beat({'P2': A('P2', 'dig', 'anger', look='P1', act=[{'t': 0.2, 'pose': 'dig'}, {'t': 0.8, 'pose': 'throw_up_r'}, {'t': 1.4, 'pose': 'angry_fists'}]),
+# the scoop is the engine's dig (c59db8b): the hand goes into the sand before him, then the throw (coordinator 26.11: x02 plan 4)
+t = beat({'P2': A('P2', 'stand_neutral', 'anger', look='P1', act=[{'t': 0.1, 'dig': dig_spot('P2', 'P1', 1.2), 'dur': 0.6, 'every': 0.55}, {'t': 0.8, 'pose': 'throw_up_r'}, {'t': 1.4, 'pose': 'angry_fists'}]),
           'P1': A('P1', 'angry_fists', 'anger', look='P2', act=[{'t': 0.85, 'pose': 'cower', 'face': 'fear'}, {'t': 1.6, 'pose': 'stand_worried'}])},
          two('P2', 'P1', d=9.5, lean=0.1, flip=True), dur=2.0, gaze=False, props=[BAR],
-         fx=[fx('crumbs', 'P2', 0.3, tex='sand'), fx('crumbs', 'P2', 0.85, tex='sand')])
+         fx=[fx('crumbs', 'P2', 0.85, tex='sand')])
 cue(t + 0.85, 'random/bow', -8)
 here('slide P1', why='разбойник пригибается от песка')
 quiet()

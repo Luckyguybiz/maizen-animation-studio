@@ -830,12 +830,18 @@
       45.6,
       -91.6
      ],
-     "pose": "dig",
+     "pose": "stand_neutral",
      "face": "anger",
      "act": [
       {
-       "t": 0.2,
-       "pose": "dig"
+       "t": 0.1,
+       "dig": [
+        -268.4,
+        0,
+        45.634
+       ],
+       "dur": 0.6,
+       "every": 0.55
       },
       {
        "t": 0.8,
@@ -928,14 +934,48 @@
     {
      "type": "crumbs",
      "on": "P2",
-     "t": 0.3,
+     "t": 0.85,
      "tex": "sand"
     },
     {
+     "tex": "sand",
      "type": "crumbs",
      "on": "P2",
-     "t": 0.85,
-     "tex": "sand"
+     "t": 0.27,
+     "at": [
+      -268.4,
+      0,
+      45.634
+     ],
+     "count": 5,
+     "speed": 1.6,
+     "up": 3,
+     "key": "dig",
+     "auto": true,
+     "seed": 574
+    },
+    {
+     "tex": "sand",
+     "type": "crumbs",
+     "on": "P2",
+     "t": 0.5,
+     "at": [
+      -268.43,
+      1.5,
+      46.73
+     ],
+     "dir": [
+      -0.07,
+      0,
+      2.6
+     ],
+     "fall": 1.5,
+     "count": 6,
+     "speed": 0.8,
+     "up": 1.4,
+     "key": "dig toss",
+     "auto": true,
+     "seed": 575
     },
     {
      "tex": "sand",
@@ -944,7 +984,7 @@
      "t": 0.85,
      "key": "face fear",
      "auto": true,
-     "seed": 574
+     "seed": 576
     }
    ],
    "props": [
@@ -6563,6 +6603,11 @@
     "t": 10.01,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/random/pop.ogg",
     "gain": -6
+   },
+   {
+    "t": 11.63,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/sand1.ogg",
+    "gain": -10
    },
    {
     "t": 12.21,

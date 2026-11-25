@@ -55,63 +55,23 @@
       8,
       -83.8
      ],
-     "pose": "dig",
+     "pose": "stand_neutral",
      "face": "anger",
      "act": [
       {
-       "t": 0.5,
-       "pose": "look_down"
-      },
-      {
-       "t": 1.2,
-       "pose": "dig"
+       "t": 0.05,
+       "dig": [
+        99.4,
+        0,
+        8.34
+       ],
+       "dur": 2.05,
+       "every": 0.85
       },
       {
        "t": 2.2,
        "pose": "shrug",
        "face": "sad"
-      },
-      {
-       "t": 0.05,
-       "turn": 3,
-       "dur": 0.72,
-       "sway": true
-      },
-      {
-       "t": 0.95,
-       "turn": -6,
-       "dur": 0.72,
-       "sway": true
-      },
-      {
-       "t": 1.85,
-       "turn": 6,
-       "dur": 0.72,
-       "sway": true
-      },
-      {
-       "t": 2.75,
-       "turn": -6,
-       "dur": 0.72,
-       "sway": true
-      },
-      {
-       "t": 3.65,
-       "turn": 6,
-       "dur": 0.72,
-       "sway": true
-      },
-      {
-       "t": 4.55,
-       "turn": -6,
-       "dur": 0.72,
-       "sway": true
-      },
-      {
-       "t": 5.45,
-       "turn": 3,
-       "dur": 0.28,
-       "sway": true
       }
      ],
      "props": [
@@ -128,62 +88,22 @@
       8,
       83.8
      ],
-     "pose": "dig",
+     "pose": "stand_neutral",
      "face": "worry",
      "act": [
       {
-       "t": 0.9,
-       "pose": "look_down"
-      },
-      {
-       "t": 1.6,
-       "pose": "dig"
+       "t": 0.17,
+       "dig": [
+        105.71,
+        0,
+        7.35
+       ],
+       "dur": 2.13,
+       "every": 0.91
       },
       {
        "t": 2.4,
        "pose": "sad_slump"
-      },
-      {
-       "t": 0.05,
-       "turn": 3,
-       "dur": 0.72,
-       "sway": true
-      },
-      {
-       "t": 0.95,
-       "turn": -6,
-       "dur": 0.72,
-       "sway": true
-      },
-      {
-       "t": 1.85,
-       "turn": 6,
-       "dur": 0.72,
-       "sway": true
-      },
-      {
-       "t": 2.75,
-       "turn": -6,
-       "dur": 0.72,
-       "sway": true
-      },
-      {
-       "t": 3.65,
-       "turn": 6,
-       "dur": 0.72,
-       "sway": true
-      },
-      {
-       "t": 4.55,
-       "turn": -6,
-       "dur": 0.72,
-       "sway": true
-      },
-      {
-       "t": 5.45,
-       "turn": 3,
-       "dur": 0.28,
-       "sway": true
       }
      ],
      "props": [
@@ -200,63 +120,23 @@
       12.5,
       0
      ],
-     "pose": "dig",
+     "pose": "stand_neutral",
      "face": "worry",
      "act": [
       {
-       "t": 0.3,
-       "pose": "look_down"
-      },
-      {
-       "t": 1,
-       "pose": "dig"
+       "t": 0.29,
+       "dig": [
+        103,
+        0,
+        11.05
+       ],
+       "dur": 1.61,
+       "every": 0.97
       },
       {
        "t": 2,
        "pose": "hand_on_chest",
        "face": "sad"
-      },
-      {
-       "t": 0.05,
-       "turn": 3,
-       "dur": 0.72,
-       "sway": true
-      },
-      {
-       "t": 0.95,
-       "turn": -6,
-       "dur": 0.72,
-       "sway": true
-      },
-      {
-       "t": 1.85,
-       "turn": 6,
-       "dur": 0.72,
-       "sway": true
-      },
-      {
-       "t": 2.75,
-       "turn": -6,
-       "dur": 0.72,
-       "sway": true
-      },
-      {
-       "t": 3.65,
-       "turn": 6,
-       "dur": 0.72,
-       "sway": true
-      },
-      {
-       "t": 4.55,
-       "turn": -6,
-       "dur": 0.72,
-       "sway": true
-      },
-      {
-       "t": 5.45,
-       "turn": 3,
-       "dur": 0.28,
-       "sway": true
       }
      ],
      "props": [
@@ -286,28 +166,244 @@
    },
    "fx": [
     {
+     "tex": "sand",
      "type": "crumbs",
      "on": "BOSS",
-     "t": 0.2,
-     "tex": "sand"
+     "t": 0.31,
+     "at": [
+      99.4,
+      0,
+      8.34
+     ],
+     "count": 5,
+     "speed": 1.6,
+     "up": 3,
+     "key": "dig",
+     "auto": true,
+     "seed": 181
     },
     {
-     "type": "crumbs",
-     "on": "P2",
-     "t": 1,
-     "tex": "sand"
-    },
-    {
-     "type": "crumbs",
-     "on": "BOSS",
-     "t": 1.2,
-     "tex": "sand"
-    },
-    {
+     "tex": "sand",
      "type": "crumbs",
      "on": "P1",
-     "t": 1.6,
-     "tex": "sand"
+     "t": 0.44,
+     "at": [
+      105.71,
+      0,
+      7.35
+     ],
+     "count": 5,
+     "speed": 1.6,
+     "up": 3,
+     "key": "dig",
+     "auto": true,
+     "seed": 182
+    },
+    {
+     "tex": "sand",
+     "type": "crumbs",
+     "on": "P2",
+     "t": 0.58,
+     "at": [
+      103,
+      0,
+      11.05
+     ],
+     "count": 5,
+     "speed": 1.6,
+     "up": 3,
+     "key": "dig",
+     "auto": true,
+     "seed": 183
+    },
+    {
+     "tex": "sand",
+     "type": "crumbs",
+     "on": "BOSS",
+     "t": 0.66,
+     "at": [
+      99.52,
+      1.5,
+      9.43
+     ],
+     "dir": [
+      0.28,
+      0,
+      2.58
+     ],
+     "fall": 1.5,
+     "count": 6,
+     "speed": 0.8,
+     "up": 1.4,
+     "key": "dig toss",
+     "auto": true,
+     "seed": 184
+    },
+    {
+     "tex": "sand",
+     "type": "crumbs",
+     "on": "P1",
+     "t": 0.83,
+     "at": [
+      105.83,
+      1.5,
+      6.26
+     ],
+     "dir": [
+      0.28,
+      0,
+      -2.58
+     ],
+     "fall": 1.5,
+     "count": 6,
+     "speed": 0.8,
+     "up": 1.4,
+     "key": "dig toss",
+     "auto": true,
+     "seed": 185
+    },
+    {
+     "tex": "sand",
+     "type": "crumbs",
+     "on": "P2",
+     "t": 0.99,
+     "at": [
+      104.1,
+      1.5,
+      11.05
+     ],
+     "dir": [
+      2.6,
+      0,
+      0
+     ],
+     "fall": 1.5,
+     "count": 6,
+     "speed": 0.8,
+     "up": 1.4,
+     "key": "dig toss",
+     "auto": true,
+     "seed": 186
+    },
+    {
+     "tex": "sand",
+     "type": "crumbs",
+     "on": "BOSS",
+     "t": 1.16,
+     "at": [
+      99.4,
+      0,
+      8.34
+     ],
+     "count": 5,
+     "speed": 1.6,
+     "up": 3,
+     "key": "dig",
+     "auto": true,
+     "seed": 187
+    },
+    {
+     "tex": "sand",
+     "type": "crumbs",
+     "on": "P1",
+     "t": 1.35,
+     "at": [
+      105.71,
+      0,
+      7.35
+     ],
+     "count": 5,
+     "speed": 1.6,
+     "up": 3,
+     "key": "dig",
+     "auto": true,
+     "seed": 188
+    },
+    {
+     "tex": "sand",
+     "type": "crumbs",
+     "on": "BOSS",
+     "t": 1.51,
+     "at": [
+      99.52,
+      1.5,
+      9.43
+     ],
+     "dir": [
+      0.28,
+      0,
+      2.58
+     ],
+     "fall": 1.5,
+     "count": 6,
+     "speed": 0.8,
+     "up": 1.4,
+     "key": "dig toss",
+     "auto": true,
+     "seed": 189
+    },
+    {
+     "tex": "sand",
+     "type": "crumbs",
+     "on": "P2",
+     "t": 1.55,
+     "at": [
+      103,
+      0,
+      11.05
+     ],
+     "count": 5,
+     "speed": 1.6,
+     "up": 3,
+     "key": "dig",
+     "auto": true,
+     "seed": 190
+    },
+    {
+     "tex": "sand",
+     "type": "crumbs",
+     "on": "P1",
+     "t": 1.74,
+     "at": [
+      105.83,
+      1.5,
+      6.26
+     ],
+     "dir": [
+      0.28,
+      0,
+      -2.58
+     ],
+     "fall": 1.5,
+     "count": 6,
+     "speed": 0.8,
+     "up": 1.4,
+     "key": "dig toss",
+     "auto": true,
+     "seed": 191
+    },
+    {
+     "tex": "sand",
+     "type": "crumbs",
+     "on": "P2",
+     "t": 1.96,
+     "at": [
+      104.1,
+      1.5,
+      11.05
+     ],
+     "dir": [
+      2.6,
+      0,
+      0
+     ],
+     "fall": 1.5,
+     "count": 6,
+     "speed": 0.8,
+     "up": 1.4,
+     "key": "dig toss",
+     "auto": true,
+     "seed": 192
     }
    ],
    "props": [
@@ -4669,46 +4765,18 @@
       8,
       -83.8
      ],
-     "pose": "dig",
+     "pose": "stand_neutral",
      "face": "smug",
      "act": [
       {
-       "t": 0.9,
-       "pose": "look_down"
-      },
-      {
-       "t": 1.4,
-       "pose": "dig"
-      },
-      {
        "t": 0.05,
-       "turn": 3,
-       "dur": 0.72,
-       "sway": true
-      },
-      {
-       "t": 0.95,
-       "turn": -6,
-       "dur": 0.72,
-       "sway": true
-      },
-      {
-       "t": 1.85,
-       "turn": 6,
-       "dur": 0.72,
-       "sway": true
-      },
-      {
-       "t": 2.75,
-       "turn": -6,
-       "dur": 0.72,
-       "sway": true
-      },
-      {
-       "t": 3.65,
-       "turn": 3,
-       "dur": 0.68,
-       "sway": true
+       "dig": [
+        99.4,
+        0,
+        8.34
+       ],
+       "dur": 1.85,
+       "every": 0.85
       }
      ],
      "props": [
@@ -4755,6 +4823,46 @@
     {
      "tex": "sand",
      "type": "crumbs",
+     "on": "BOSS",
+     "t": 0.31,
+     "at": [
+      99.4,
+      0,
+      8.34
+     ],
+     "count": 5,
+     "speed": 1.6,
+     "up": 3,
+     "key": "dig",
+     "auto": true,
+     "seed": 2277
+    },
+    {
+     "tex": "sand",
+     "type": "crumbs",
+     "on": "BOSS",
+     "t": 0.66,
+     "at": [
+      99.52,
+      1.5,
+      9.43
+     ],
+     "dir": [
+      0.28,
+      0,
+      2.58
+     ],
+     "fall": 1.5,
+     "count": 6,
+     "speed": 0.8,
+     "up": 1.4,
+     "key": "dig toss",
+     "auto": true,
+     "seed": 2278
+    },
+    {
+     "tex": "sand",
+     "type": "crumbs",
      "on": "P1",
      "t": 1.05,
      "count": 4,
@@ -4762,7 +4870,24 @@
      "up": 5,
      "key": "dig",
      "auto": true,
-     "seed": 2277
+     "seed": 2279
+    },
+    {
+     "tex": "sand",
+     "type": "crumbs",
+     "on": "BOSS",
+     "t": 1.16,
+     "at": [
+      99.4,
+      0,
+      8.34
+     ],
+     "count": 5,
+     "speed": 1.6,
+     "up": 3,
+     "key": "dig",
+     "auto": true,
+     "seed": 2280
     },
     {
      "tex": "sand",
@@ -4774,19 +4899,30 @@
      "up": 5,
      "key": "dig",
      "auto": true,
-     "seed": 2278
+     "seed": 2281
     },
     {
      "tex": "sand",
      "type": "crumbs",
      "on": "BOSS",
-     "t": 1.45,
-     "count": 4,
-     "speed": 2.4,
-     "up": 5,
-     "key": "dig",
+     "t": 1.51,
+     "at": [
+      99.52,
+      1.5,
+      9.43
+     ],
+     "dir": [
+      0.28,
+      0,
+      2.58
+     ],
+     "fall": 1.5,
+     "count": 6,
+     "speed": 0.8,
+     "up": 1.4,
+     "key": "dig toss",
      "auto": true,
-     "seed": 2279
+     "seed": 2282
     }
    ],
    "props": [
@@ -4949,58 +5085,22 @@
       8,
       -83.8
      ],
-     "pose": "dig",
+     "pose": "stand_neutral",
      "face": "smug",
      "act": [
       {
-       "t": 0.15,
-       "pose": "look_down"
-      },
-      {
-       "t": 0.45,
-       "pose": "dig"
+       "t": 0.05,
+       "dig": [
+        99.4,
+        0,
+        8.34
+       ],
+       "dur": 0.8,
+       "every": 0.85
       },
       {
        "t": 0.9,
        "pose": "reach_table"
-      },
-      {
-       "t": 1.3,
-       "pose": "dig"
-      },
-      {
-       "t": 1.75,
-       "pose": "look_down"
-      },
-      {
-       "t": 0.05,
-       "turn": 3,
-       "dur": 0.72,
-       "sway": true
-      },
-      {
-       "t": 0.95,
-       "turn": -6,
-       "dur": 0.72,
-       "sway": true
-      },
-      {
-       "t": 1.85,
-       "turn": 6,
-       "dur": 0.72,
-       "sway": true
-      },
-      {
-       "t": 2.75,
-       "turn": -6,
-       "dur": 0.72,
-       "sway": true
-      },
-      {
-       "t": 3.65,
-       "turn": 3,
-       "dur": 0.72,
-       "sway": true
       }
      ],
      "props": [
@@ -5028,22 +5128,44 @@
    },
    "fx": [
     {
+     "tex": "sand",
      "type": "crumbs",
      "on": "BOSS",
-     "t": 0.45,
-     "tex": "sand"
+     "t": 0.31,
+     "at": [
+      99.4,
+      0,
+      8.34
+     ],
+     "count": 5,
+     "speed": 1.6,
+     "up": 3,
+     "key": "dig",
+     "auto": true,
+     "seed": 2408
     },
     {
+     "tex": "sand",
      "type": "crumbs",
      "on": "BOSS",
-     "t": 1.3,
-     "tex": "sand"
-    },
-    {
-     "type": "crumbs",
-     "on": "BOSS",
-     "t": 1.75,
-     "tex": "sand"
+     "t": 0.66,
+     "at": [
+      99.52,
+      1.5,
+      9.43
+     ],
+     "dir": [
+      0.28,
+      0,
+      2.58
+     ],
+     "fall": 1.5,
+     "count": 6,
+     "speed": 0.8,
+     "up": 1.4,
+     "key": "dig toss",
+     "auto": true,
+     "seed": 2409
     }
    ],
    "props": [
@@ -5483,13 +5605,9 @@
       8,
       83.8
      ],
-     "pose": "reach_table",
+     "pose": "stand_neutral",
      "face": "joy",
      "act": [
-      {
-       "t": 0.3,
-       "pose": "dig"
-      },
       {
        "t": 0.8,
        "pose": "reach_table"
@@ -5527,13 +5645,22 @@
        "turn": 3,
        "dur": 0.52,
        "sway": true
+      },
+      {
+       "t": 0.05,
+       "dig": [
+        105.712,
+        0.0,
+        7.346
+       ],
+       "dur": 1.6,
+       "every": 0.85
       }
      ],
      "props": [
       {
        "kind": "spade",
-       "hand": "Right",
-       "scale": 0.03
+       "hand": "Right"
       }
      ]
     }
@@ -5553,18 +5680,6 @@
     "fov": 46
    },
    "fx": [
-    {
-     "type": "crumbs",
-     "on": "P1",
-     "t": 0.3,
-     "tex": "sand"
-    },
-    {
-     "type": "crumbs",
-     "on": "P1",
-     "t": 0.8,
-     "tex": "sand"
-    },
     {
      "type": "sparkles",
      "on": "P1",
@@ -6445,14 +6560,44 @@
     "gain": -8
    },
    {
+    "t": 0.31,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/sand1.ogg",
+    "gain": -10
+   },
+   {
+    "t": 0.44,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/sand1.ogg",
+    "gain": -10
+   },
+   {
+    "t": 0.58,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/sand1.ogg",
+    "gain": -10
+   },
+   {
     "t": 1,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand10.ogg",
     "gain": -8
    },
    {
+    "t": 1.16,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/sand2.ogg",
+    "gain": -10
+   },
+   {
     "t": 1.2,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand11.ogg",
     "gain": -8
+   },
+   {
+    "t": 1.35,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/sand2.ogg",
+    "gain": -10
+   },
+   {
+    "t": 1.55,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/sand2.ogg",
+    "gain": -10
    },
    {
     "t": 1.6,
@@ -6625,6 +6770,11 @@
     "gain": -6
    },
    {
+    "t": 40.17,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/sand1.ogg",
+    "gain": -10
+   },
+   {
     "t": 40.26,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand18.ogg",
     "gain": -4
@@ -6633,6 +6783,16 @@
     "t": 40.66,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand3.ogg",
     "gain": -4
+   },
+   {
+    "t": 41.02,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/sand2.ogg",
+    "gain": -10
+   },
+   {
+    "t": 42.17,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/sand1.ogg",
+    "gain": -10
    },
    {
     "t": 42.31,

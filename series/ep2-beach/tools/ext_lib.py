@@ -335,6 +335,81 @@ SETTLE = {'joy': ('proud_hands_hips', 'hand_on_chest'), 'laugh': ('hands_up_smal
 STILL_POSES = ('sit', 'lying', 'sleep', 'hole', 'fall', 'cower', 'run')
 
 
+def write_plan(plan_file, plan, tries=8):
+    """the plan written whole; a moment when the studio's watcher holds the file open (Windows: Errno 22/13) waits and
+    tries again (26.11: x01, x02 failed so in the middle of a build)"""
+    import json as _j
+    import time as _t
+    for k in range(tries):
+        try:
+            with open(plan_file, 'w', encoding='utf-8') as f:
+                _j.dump(plan, f, ensure_ascii=False, indent=1)
+            return
+        except OSError:
+            if k == tries - 1:
+                raise
+            _t.sleep(0.5 + 0.5 * k)
+
+
+DIG_POSES = ('dig', 'look_down', 'push_hands', 'hold_item_forward', 'pull_back')
+SPADES = ('spade', 'spade_gold', 'spade_wood')
+
+
+def dig_spot(who, look, ahead=1.45):
+    """the point on the sand before a body turned to `look`: where the engine's dig puts the hand or blade"""
+    import math as _m
+    x, z = POS[who][0], POS[who][1]
+    yaw = yaw_to(who, look)
+    return [round(x - _m.sin(_m.radians(yaw)) * ahead, 3), 0.0, round(z - _m.cos(_m.radians(yaw)) * ahead, 3)]
+
+
+def dig_with_spades(plan_file):
+    """a hero who digs with a spade in his hand digs as the engine digs (its act `dig`, c59db8b): he squats, the blade
+    goes into the sand before him a little to the side of his hand, a push, a throw onto the heap beside him when there
+    is one (the owner, 25.11: «если копают, лопаты должны в песок вставляться»; the manager #193, #200). The poses in
+    turn, the little lifts and his own crumbs go: the engine's auto-effects lay the crumbs and the sound of the game."""
+    import json as _j
+    import math as _m
+    plan = _j.load(open(plan_file, encoding='utf-8'))
+    n = 0
+    for sh in plan['shots']:
+        diggers = []
+        for who, a in sh['actors'].items():
+            acts = a.get('act') or []
+            held = [p for p in (a.get('props') or []) if p.get('kind') in SPADES and p.get('hand')]
+            poses = [a.get('pose')] + [x.get('pose') for x in acts if 'pose' in x]
+            if not held or 'dig' not in poses or any('walk' in x or 'move' in x or 'dig' in x for x in acts):
+                continue
+            diggers.append((who, a, held[0]))
+        for k, (who, a, sp) in enumerate(diggers):
+            x, z, yaw = a['place'][0], a['place'][1], a['place'][2]
+            dy = a['place'][3] if len(a['place']) > 3 else 0.0
+            fx_, fz = -_m.sin(_m.radians(yaw)), -_m.cos(_m.radians(yaw))
+            rx, rz = _m.cos(_m.radians(yaw)), -_m.sin(_m.radians(yaw))
+            side = 1 if sp.get('hand', 'Right') == 'Right' else -1
+            pt = [round(x + fx_ * 1.45 + rx * 0.5 * side, 3), round(max(0.0, dy), 3), round(z + fz * 1.45 + rz * 0.5 * side, 3)]
+            heap = None
+            for p in sh.get('props') or []:
+                if p.get('kind') in ('heap', 'pile', 'mound', 'bucket') and 'to' not in p:
+                    px, py, pz = p['at']
+                    d = _m.hypot(px - x, pz - z)
+                    if 1.5 < d < 6.0 and (heap is None or d < heap[0]):
+                        heap = (d, [round(px, 3), round(py + 1.0, 3), round(pz, 3)])
+            keep = [e for e in (a.get('act') or []) if not (e.get('pose') in DIG_POSES or ('lift' in e and not e.get('sway')))]
+            t0 = round(0.05 + 0.12 * k, 2)
+            dig = {'t': t0, 'dig': pt, 'dur': round(max(0.9, sh['dur'] - t0 - 0.15), 2), 'every': round(0.85 + 0.08 * k, 2)}
+            if heap:
+                dig['heap'] = heap[1]
+            a['pose'] = 'stand_neutral'
+            a['act'] = keep + [dig]
+            sp.pop('scale', None)
+            sh['fx'] = [f for f in (sh.get('fx') or []) if not (f.get('on') == who and f.get('type') == 'crumbs')]
+            n += 1
+    if n:
+        write_plan(plan_file, plan)
+        print(f"{os.path.basename(os.path.dirname(plan_file))}: {n} diggers dig with their spades in the sand")
+
+
 def settle_tails(plan_file, least=1.0):
     """a silent tail of a shot (the scene's last music after its last line, a shot held after its line) gets a reaction:
     every standing body takes two different gestures of its mood, one after the other (the engine's idle and pause: no
@@ -363,7 +438,7 @@ def settle_tails(plan_file, least=1.0):
             n += 1
         t0 += sh['dur']
     if n:
-        _j.dump(plan, open(plan_file, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+        write_plan(plan_file, plan)
 
 
 _WORLD = []
@@ -474,7 +549,7 @@ def clear_lenses(plan_file, near=12.0, radius=1.3, front=3.6):
                 c['eye'] = [ex, round(ey + 3.5, 3), ez]
                 moved += 1
     if moved:
-        _j.dump(plan, open(plan_file, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+        write_plan(plan_file, plan)
         print(f"{os.path.basename(os.path.dirname(plan_file))}: {moved} lenses moved off another's head or hand")
 
 
@@ -493,6 +568,7 @@ def finish(music=None):
         music = {'file': track, 'gain': -9.0, 'fadeIn': 0.1, 'fadeOut': 0.3}
     done(music)
     pid = S['id']
+    dig_with_spades(os.path.join(EP, 'scenes', pid, 'plan.json'))
     settle_tails(os.path.join(EP, 'scenes', pid, 'plan.json'))
     # a second angle for every long shot of two lines (the editor, 25.11), cut by the engine's own splitShot
     pref = []
