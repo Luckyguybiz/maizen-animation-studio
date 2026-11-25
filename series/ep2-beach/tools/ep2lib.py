@@ -119,6 +119,35 @@ def swim(kind, a, b, dur, t0=0.0, scale=1.0, seg=0.45, arc=0.1, splash=0.4, yaw=
     return props, fxs
 
 
+def yaw_to(frm, to):
+    """the yaw that turns a body at `frm` to face `to` (studs, [x, z]): the engine's yaw 0 faces -z, 90 faces -x (the
+    owner, 25.11: «персонажи в разные стороны смотрят»: the old plans took 90 for +x and turned heroes their backs)"""
+    import math
+    return round(math.degrees(math.atan2(-(to[0] - frm[0]), -(to[1] - frm[1]))), 1)
+
+
+def critter(frames, at, to=None, t0=0.0, t1=None, every=0.12, tm=0.0, dur=None, scale=1 / 12, yaw=None, arc=0.0, y=0.0):
+    """a creature that moves by the frames of its model (game_cells.py: chicken, chicken_step1 ...), shown in turn every
+    `every` seconds from t0 to t1, all of them on the same way (from `at` to `to` between tm and tm + dur, turned along
+    it: the front of a model is -x). Returns props."""
+    import math
+    at = [at[0], y, at[1]] if len(at) == 2 else list(at)
+    if to is not None:
+        to = [to[0], y, to[1]] if len(to) == 2 else list(to)
+        if yaw is None:
+            yaw = round(math.degrees(math.atan2(to[2] - at[2], -(to[0] - at[0]))), 1)
+    t1 = t1 if t1 is not None else 8.0          # to the end of the shot, however long its lines make it (pace)
+    out, t, k = [], t0, 0
+    while t < t1 - 1e-3:
+        e = {'t0': round(t, 3), 't1': round(min(t1, t + every), 3)}
+        if to is not None:
+            e.update(to=to, tm=tm, dur=dur if dur is not None else t1 - tm, arc=arc)
+        out.append(prop(frames[k % len(frames)], at, scale=scale, yaw=yaw or 0, **e))
+        t += every
+        k += 1
+    return out
+
+
 def bob(acts, t0, t1, every=0.9, lift=0.2):
     """a body on the water rocks on the waves: small rises from t0 to t1 where its actions do not lift it already"""
     busy_lift = [(a.get('t', 0), a.get('t', 0) + a.get('dur', 0.5)) for a in acts if 'lift' in a]
@@ -416,7 +445,16 @@ def lying_snores():
     into a pillow that is not there (the owner, 24.11: JJ asleep on the towel lay crooked)"""
     for s in S['shots']:
         for a in s['actors'].values():
-            lying = 'lying' in str(a.get('pose', '')) or any('lying' in str(x.get('pose', '')) for x in a.get('act', []))
+            # the engine's lying_back has no drop: the body lay a block and a half over the towel (the owner, 25.11:
+            # «ливитирует jj»); sleep_back is the same lie with its drop to the ground
+            if a.get('pose') == 'lying_back':
+                a['pose'] = 'sleep_back'
+            for x in a.get('act', []):
+                if x.get('pose') == 'lying_back':
+                    x['pose'] = 'sleep_back'
+    for s in S['shots']:
+        for a in s['actors'].values():
+            lying = any(w in str(a.get('pose', '')) for w in ('lying', 'sleep_back')) or any(w in str(x.get('pose', '')) for x in a.get('act', []) for w in ('lying', 'sleep_back'))
             if lying:
                 for x in a.get('act', []):
                     if x.get('do') == 'snore':
@@ -492,7 +530,7 @@ def done(music=None):
         changed = [k + 1 for k in range(max(len(old), len(new))) if k >= len(old) or k >= len(new) or strip(old[k]) != strip(new[k])]
         if changed:
             what = f"планы {', '.join(map(str, changed[:8]))}{' ...' if len(changed) > 8 else ''}" + (f'; планов {len(old)} -> {len(new)}' if len(old) != len(new) else '')
-            subprocess.run(['node', os.path.join(EP, '..', '..', 'studio', 'bin', 'event.mjs'), '--session', 'Анимация параллельно с сессией',
+            subprocess.run(['node', os.path.join(EP, '..', '..', 'studio', 'bin', 'event.mjs'), '--session', os.environ.get('EP2_SESSION', 'Ночь: пляж, правки'),
                             '--stage', 'plan', '--scene', f'ep2-beach/{pid}', '--shot', str(changed[0]), '--status', 'progress',
                             '--msg', f'ставлю {pid}: изменены {what}', '--quiet'], check=False)
     # the lines for the voice script: every part adds its own, the others kept

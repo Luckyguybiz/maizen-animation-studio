@@ -169,5 +169,33 @@ PROPS = {
     'castle_great2': {'cells': castle(11, 4, True, 8, 'red', with_flag=False)},
     'castle_great3': {'cells': castle(11, 4, True, 8, 'red', keep=(1, 11))},
     'heap': {'cells': [[x, y, z, 'sand'] for x in range(5) for z in range(5) for y in range(3) if abs(x - 2) + abs(z - 2) + y <= 4]},
+    # the pit Mikey digs and the sand it throws up, in stages (the owner, 25.11: «песок должен потихоньку заполнять»)
+    'sandpile1': {'cells': [[x, 0, z, 'sand'] for x in range(3) for z in range(3) if (x - 1) ** 2 + (z - 1) ** 2 <= 1]},
+    'sandpile2': {'cells': [[x, y, z, 'sand'] for x in range(5) for z in range(5) for y in range(2) if abs(x - 2) + abs(z - 2) + 2 * y <= 3]},
+    'sandpile3': {'cells': [[x, y, z, 'sand'] for x in range(7) for z in range(7) for y in range(3) if abs(x - 3) + abs(z - 3) + 2 * y <= 5]},
+    # the sign of the contest (the owner, 25.11: «странная раскадровка, непонятно зачем тут все эти предметы»): a board on
+    # two posts with a picture of a sand castle with a red flag on a sky of light blue, a white frame
+    'contest_sign': {'cells': [[x, y, 0, 'oak_fence'] for x in (0, 6) for y in (0, 1)]
+                     + [[x, y, 0, 'white_concrete' if x in (-1, 7) or y in (2, 8) else
+                         ('sandstone' if (y <= 4 and 1 <= x <= 5) or (y in (5, 6) and x in (1, 3, 5)) else
+                          'red_wool' if (x == 4 and y == 7) else 'oak_fence' if (x == 3 and y == 7) else 'light_blue_concrete')]
+                        for x in range(-1, 8) for y in range(2, 9)]},
+    # the hill of sand Mikey trips over (the owner, 25.11: «вспоткнулся об гору песка»)
+    'sandhill': {'cells': [[x, y, z, 'sand'] for x in range(9) for z in range(7) for y in range(4) if abs(x - 4) * 0.8 + abs(z - 3) + 1.6 * y <= 5.5]},
     'tower_fall': {'cells': [[x, y, z, 'sandstone'] for x in range(2) for z in range(2) for y in range(7)] + flag(0, 7, 0, 'red')},
 }
+
+# models of the game and of the beach in fine cells (game_cells.py, 25.11): the chicken of the game from its own model
+# and texture in frames of its motion, the crab in frames, the duck float, the volleyball and its net, the shovel of the
+# game held in a hand. A cell is a texel: a shot scales them (1/16 = the game's own size).
+import sys as _sys
+_sys.path.insert(0, HERE)
+import game_cells as _gc
+for _k, _v in {**_gc.chicken_frames(), **_gc.crab_frames()}.items():
+    PROPS[_k] = {'cells': _v}
+PROPS['duckring'] = {'cells': _gc.duck_float()}
+PROPS['vball'] = {'cells': _gc.volleyball()}
+PROPS['vnet'] = {'cells': _gc.volley_net()}
+PROPS['spade'] = {'cells': _gc.item_cells('iron_shovel'), 'hand': 0}
+PROPS['spade_gold'] = {'cells': _gc.item_cells('golden_shovel'), 'hand': 0}
+PROPS['spade_wood'] = {'cells': _gc.item_cells('wooden_shovel'), 'hand': 0}
