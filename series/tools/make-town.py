@@ -384,7 +384,8 @@ props.update({
     'letter': {'item': 'paper'},
     'potion': {'item': 'potion'},
     'spellbook': {'item': 'book', 'size': 0.6},
-    'ring': {'item': 'gold_nugget'},
+    # the ring: a picture of the studio's own drawn as an item of the game (studio/tools/custom-items/ring; #206)
+    'ring': {'item': 'ring', 'size': 0.5},
     'golden': {'item': 'gold_ingot'},
     'glow': {'item': 'glowstone_dust'},
     'flower': {'item': 'pink_tulip'},

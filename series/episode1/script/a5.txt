@@ -102,9 +102,9 @@ beat face JJ move=push | JJ: Wait, bells?! The wedding is starting NOW?! | JJ fa
 
 === s28b | Бесконечная речь священника | light=blocky-plain set=wedding ambient=petals
 # the bride and the groom face each other before the altar (the owner, #194)
-cast JJ SIS MIKC VIL2 VIL3 PRI
+cast JJ SISB MIKC VIL2 VIL3 PRI
 put JJ -112.6,-23.4,-90 hold_up_trophy anger
-put SIS -109.9,-23.4,90 evil_rub_hands smug
+put SISB -109.9,-23.4,90 evil_rub_hands smug
 put MIKC -105,-20,0 stand_smile love
 put VIL2 -118,-18,-90 stand_smile love
 put VIL3 -104.5,-12,-90 stand_neutral calm
@@ -115,14 +115,14 @@ prop aisle -111.25,0,-24 0 0.5
 accept wall VIL3 5 спящий гость: рука у края блока на 0,03 стада
 accept wall VIL3 6 спящий гость: рука у края блока на 0,02 стада
 beat medium PRI | PRI: Hmm-hmm! HMM! | PRI hold spellbook scale=0.25 | PRI face anger @0.1 | PRI pose point_up @0.2 | fx emote PRI @0.2 icon=exclaim dur=1.0 | snd mob/villager/idle2 @0.1 -6 | gaze JJ
-beat medium JJ | JJ hold potion scale=0.25 | JJ: Oops! Sorry. Go on. | JJ face worry @0.1 | JJ pose hand_behind @0.2 | fx sweat JJ @0.3 | SIS face joy @0.4 | SIS pose stand_smile @0.4 | MIKC lift 0.3 @0.6
-beat wide PRI | PRI hold spellbook scale=0.25 | PRI: Hmm-hmm-hmm... Hmmmm... Hmm-hmm-hmm-hmm... | PRI pose open_palms_explain @0.2 | VIL2 face closed @0.8 | VIL3 face closed @0.6 | VIL3 pose sad_slump @1.2 | MIKC face love @0.4 | MIKC pose hand_on_chest @0.5 | MIKC lift 0.2 @1.5 | SIS face joy @0.3 | SIS pose evil_rub_hands @1.5 | JJ face worry @0.3 | snd note/harp @0.3 -10
+beat medium JJ | JJ hold potion scale=0.25 | JJ: Oops! Sorry. Go on. | JJ face worry @0.1 | JJ pose hand_behind @0.2 | fx sweat JJ @0.3 | SISB face joy @0.4 | SISB pose stand_smile @0.4 | MIKC lift 0.3 @0.6
+beat wide PRI | PRI hold spellbook scale=0.25 | PRI: Hmm-hmm-hmm... Hmmmm... Hmm-hmm-hmm-hmm... | PRI pose open_palms_explain @0.2 | VIL2 face closed @0.8 | VIL3 face closed @0.6 | VIL3 pose sad_slump @1.2 | MIKC face love @0.4 | MIKC pose hand_on_chest @0.5 | MIKC lift 0.2 @1.5 | SISB face joy @0.3 | SISB pose evil_rub_hands @1.5 | JJ face worry @0.3 | snd note/harp @0.3 -10
 beat medium VIL3 dur=1.8 | VIL3 face closed @0.1 | VIL3 pose sad_slump @0.3 | VIL3 pose jolt_startle @1.2 | VIL3 eyes open @1.2 | VIL3 face closed @1.6 | snd note/didgeridoo @0.3 -12
 beat full VIL2 | VIL2: Hmmmmmm... | VIL2 face closed @0.1 | VIL2 pose scream_arms_up @0.2 | VIL2 pose sad_slump @1.2 | VIL3 face closed @0.1 | VIL3 snore @0.4 | snd mob/villager/idle3 @0.2 -8
-beat behind JJ dur=1.8 | set JJ at=-113.5,-23.5,0 | JJ hold potion scale=0.25 | JJ pose hand_behind | JJ turn -35 @0.2 | JJ turn 35 @1.3 | JJ face smug @0.4 | fx sparkles JJ @0.5 color=255,140,220 | SIS pose hands_hips @0.2 | SIS lift 0.2 @0.9
+beat behind JJ dur=1.8 | set JJ at=-113.5,-23.5,0 | JJ hold potion scale=0.25 | JJ pose hand_behind | JJ turn -35 @0.2 | JJ turn 35 @1.3 | JJ face smug @0.4 | fx sparkles JJ @0.5 color=255,140,220 | SISB pose hands_hips @0.2 | SISB lift 0.2 @0.9
 beat close MIKC | set MIKC pose=cry_standing at=-105,-20,0 | MIKC: I ALWAYS cry at weddings! | MIKC face cry @0.1 | fx tears MIKC @0.2 dur=2 | MIKC lift 0.3 @0.8 | MIKC lift 0.3 @1.5
-beat face SIS | SIS: Just say I DO already! | SIS face anger @0.1 | SIS pose angry_fists @0.2 | fx angry SIS @0.3 | cam punch=0.2 punch_t=0.4 | snd note/bassattack @0.4 -6
-beat medium PRI | PRI: Hmm... Hmm-hmm? | PRI face surprise @0.1 | PRI pose point_forward @0.3 | gaze JJ | VIL3 eyes open @0.3 | VIL3 face surprise @0.3 | VIL3 lift 0.5 @0.3 | fx emote PRI @0.2 icon=question dur=1.0 | MIKC face love @0.3 | MIKC pose stand_smile @0.4 | SIS face joy @0.3 | SIS pose evil_rub_hands @0.4 | VIL2 face love @0.5 | VIL2 pose stand_smile @0.5
+beat face SISB | SISB: Just say I DO already! | SISB face anger @0.1 | SISB pose angry_fists @0.2 | fx angry SISB @0.3 | cam punch=0.2 punch_t=0.4 | snd note/bassattack @0.4 -6
+beat medium PRI | PRI: Hmm... Hmm-hmm? | PRI face surprise @0.1 | PRI pose point_forward @0.3 | gaze JJ | VIL3 eyes open @0.3 | VIL3 face surprise @0.3 | VIL3 lift 0.5 @0.3 | fx emote PRI @0.2 icon=question dur=1.0 | MIKC face love @0.3 | MIKC pose stand_smile @0.4 | SISB face joy @0.3 | SISB pose evil_rub_hands @0.4 | VIL2 face love @0.5 | VIL2 pose stand_smile @0.5
 beat face JJ | JJ hold potion scale=0.25 | JJ: Finally! I DO... throw THIS! | JJ face anger @0.1 | JJ pose hold_up_trophy @0.3 | cam shake=0.4 shake_t=0.5 | snd note/bass @0.3 -6
 
 # Episode 1: the party at the square, right after s36. The cured sister gets rid of the book of love spells for good:

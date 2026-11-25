@@ -34,7 +34,7 @@ function pathToUrl(p) { return 'file:///' + p.replace(/\\/g, '/'); }
 export const CAST = {
   JJ: { role: 'jj', outfit: 1 }, JJP: { role: 'jj_pajama', outfit: 1 },
   MIK: { role: 'mikey', outfit: 1 }, MIKS: { role: 'mikey_suit', outfit: 1 }, MIKC: { role: 'mikey_charmed', outfit: 1 },
-  SIS: { role: 'jj_sister_dark', outfit: 1 }, SIS2: { role: 'jj_sister_dark', outfit: 1 }, SIS3: { role: 'jj_sister_dark', outfit: 1 }, SISL: { role: 'jj_sister', outfit: 1 },
+  SIS: { role: 'jj_sister_dark', outfit: 1 }, SISB: { role: 'jj_sister_dark_bride', outfit: 1 }, SIS2: { role: 'jj_sister_dark', outfit: 1 }, SIS3: { role: 'jj_sister_dark', outfit: 1 }, SISL: { role: 'jj_sister', outfit: 1 },
   VIL: { role: 'villager_vendor', outfit: 1 }, VIL2: { role: 'villager', outfit: 1 }, VIL3: { role: 'villager', outfit: 1 }, PRI: { role: 'villager', outfit: 1 },
 };
 // the voice of each speaker (our own voices, Qwen3-TTS, make-voices.py) and its colour of words
@@ -42,7 +42,7 @@ const VOICE = { jj: 'jj', mikey: 'mikey', sister: 'sister', villager: 'villager'
 export const SPEAKERS = {
   JJ: { color: '#5fc8ff', voice: VOICE.jj }, JJP: { color: '#5fc8ff', voice: VOICE.jj },
   MIK: { color: '#9be15d', voice: VOICE.mikey }, MIKS: { color: '#9be15d', voice: VOICE.mikey }, MIKC: { color: '#ff8fc8', voice: VOICE.mikey },
-  SIS: { color: '#c88cff', voice: VOICE.sister }, SIS2: { color: '#c88cff', voice: VOICE.sister }, SIS3: { color: '#c88cff', voice: VOICE.sister }, SISL: { color: '#ffb0d0', voice: VOICE.sister },
+  SIS: { color: '#c88cff', voice: VOICE.sister }, SISB: { color: '#c88cff', voice: VOICE.sister }, SIS2: { color: '#c88cff', voice: VOICE.sister }, SIS3: { color: '#c88cff', voice: VOICE.sister }, SISL: { color: '#ffb0d0', voice: VOICE.sister },
   VIL: { color: '#d8b48c', voice: VOICE.villager }, VIL2: { color: '#d8b48c', voice: VOICE.villager }, VIL3: { color: '#d8b48c', voice: VOICE.villager }, PRI: { color: '#e8d8a8', voice: VOICE.villager },
 };
 // the voices by ElevenLabs from 24.11.2026 (series/tools/voice-eleven.py); the Qwen takes were keyed «qwen3-tts-1.7b»
@@ -51,7 +51,7 @@ export const SPEAKERS = {
 export const VOICE_MODEL = { model: 'eleven_multilingual_v2', stability: 0.5, similarity: 0.75 };
 // the sister keeps her Qwen voice (the owner's pick of 24.11.2026: «sister_current_qwen»): her wanted lines name the
 // key of her Qwen take (qwen), voice-eleven.py puts that take under the new key
-const STYLE = { JJ: 'fidgety', JJP: 'fidgety', MIK: 'calm', MIKS: 'commanding', MIKC: 'floating', SIS: 'commanding', SIS2: 'commanding', SIS3: 'commanding', SISL: 'calm', VIL: 'calm', VIL2: 'calm', VIL3: 'calm', PRI: 'calm' };
+const STYLE = { JJ: 'fidgety', JJP: 'fidgety', MIK: 'calm', MIKS: 'commanding', MIKC: 'floating', SIS: 'commanding', SISB: 'commanding', SIS2: 'commanding', SIS3: 'commanding', SISL: 'calm', VIL: 'calm', VIL2: 'calm', VIL3: 'calm', PRI: 'calm' };
 const SND = path.join(SERIES, 'sounds').replace(/\\/g, '/');
 const sound = (name) => { const f = `${SND}/${name}.ogg`; return fs.existsSync(f) ? f : null; };
 
