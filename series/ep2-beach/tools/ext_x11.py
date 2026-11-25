@@ -83,7 +83,7 @@ S['shots'][-1]['actors']['HOST']['props'] = MEGA
 
 # 13. the sister watches them walk off: totally not bandits... hmm
 POS.update(JJ=(H[0] - 9.0, H[1] - 12.0), SIS=(H[0] - 6.5, H[1] - 12.5))
-t = talk('SIS', 'Totally not bandits... Hmm.', 'BOSS', 'head_tilt_curious', 'anger', alt='arms_crossed', props=[SIGN],
+t = talk('SIS', "Totally not bandits... I don't believe it.", 'BOSS', 'head_tilt_curious', 'anger', alt='arms_crossed', props=[SIGN],
          others={'JJ': A('JJ', 'stand_smile', 'joy', look='SIS')}, fx_=[fx('emote', 'SIS', 0.6, icon='question', dur=0.9)])
 # 14. JJ: come on, sis, let's build!
 talk('JJ', "Come on, sis! Let's go build!", 'SIS', 'point_side_happy', 'joy', alt='wave_hi', props=[SIGN],

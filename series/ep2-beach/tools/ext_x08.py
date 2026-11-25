@@ -70,7 +70,7 @@ S['shots'][-1]['actors']['MIK']['props'] = [hold(**SPADE)]
 # 3. the two «villagers», side by side: the top is ours, neighbour
 t = beat({'V1': A('V1', 'evil_rub_hands', 'smug', look='V2', act=busy('evil_rub_hands', 'arms_crossed_smug', 0.0, 5.0, 0.6)),
           'V2': A('V2', 'stand_smile', 'smug', look='V1', act=busy('stand_smile', 'evil_rub_hands', 0.0, 5.0, 0.6))},
-         duo('V1', 'V2', dy=0.0), [('V1', 'The top is ours, neighbor.'), ('V2', 'Yes, neighbor. Hehe.')], gaze=False, props=[HILL])
+         duo('V1', 'V2', dy=0.0), [('V1', 'The top is ours, neighbor.'), ('V2', 'Yes, neighbor.')], gaze=False, props=[HILL])
 
 # 4. the sister to JJ, low: watch those two
 talk('SIS', 'Watch those two, JJ. Something smells fishy.', 'JJ', 'arms_crossed_annoyed', 'anger', alt='point_side_happy',
@@ -91,7 +91,7 @@ for k, (w, p) in enumerate(SLOPE.items()):
         a['props'] = [hold(**SPADE)]
     acts[w] = a
 t = beat(acts, wide('SIS', [H[0] - 4, 13.0, H[1] + 26], [H[0], 4.0, H[1] + 2], 52),
-         [('SIS', 'Hup! Hup! Hup! Almost there!', 0.2)], gaze=False, props=[HILL], back=True,
+         [('SIS', 'Almost there! Keep climbing!', 0.2)], gaze=False, props=[HILL], back=True,
          fx=[fx('crumbs', w, 0.3 + 0.4 * k, tex='sand') for k, w in enumerate(SLOPE)] + [fx('dust', 'V1', 1.0)])
 for k in range(6):
     cue(t + 0.3 * k, f'block/sand/sand{2 + 3 * k}', -8)
@@ -110,7 +110,7 @@ def top(w, pose, face, look, act=None, **kw):
 # 7. on top: JJ and the first «villager» shove each other, hands to hands
 t = beat({'JJ': top('JJ', 'push_hands', 'anger', 'V2', act=busy('push_hands', 'hands_up_small', 0.0, 4.0, 0.35)),
           'V2': top('V2', 'push_hands', 'anger', 'JJ', act=busy('pull_back', 'push_hands', 0.0, 4.0, 0.35))},
-         duo('JJ', 'V2'), [('V2', 'Out of my way, boy!'), ('JJ', 'No way! Hnnngh!')], gaze=False, props=[HILL],
+         duo('JJ', 'V2'), [('V2', 'Out of my way, boy!'), ('JJ', 'No way! Push!')], gaze=False, props=[HILL],
          fx=[fx('crumbs', 'JJ', 0.4, tex='sand'), fx('sweat', 'V2', 1.2)])
 cue(t + 0.4, 'entity/player/attack/weak1', -8)
 cue(t + 1.2, 'entity/player/attack/weak2', -8)
@@ -126,7 +126,7 @@ accept('slide V1@8', 'сестра отталкивает «жителя», ег
 # 8b. JJ and the sister back to back on the top: these villagers push like... bandits
 t = beat({'JJ': top('JJ', 'push_hands', 'anger', 'SIS', act=busy('push_hands', 'stand_worried', 0.0, 5.0, 0.5)),
           'SIS': top('SIS', 'arms_crossed_annoyed', 'anger', 'JJ', act=busy('arms_crossed_annoyed', 'point_side_happy', 0.0, 5.0, 0.7))},
-         duo('JJ', 'SIS'), [('JJ', 'These villagers push really hard, sis!'), ('SIS', 'Villagers? Hmm... I am not so sure.')], gaze=False, props=[HILL])
+         duo('JJ', 'SIS'), [('JJ', 'These villagers push really hard, sis!'), ('SIS', 'Villagers? I am not so sure.')], gaze=False, props=[HILL])
 
 # 9. Mikey squeezes between them... a bump and he teeters on the edge
 t = beat({'MIK': top('MIK', 'hold_item_forward', 'joy', 'V1', props=[hold(**SPADE)], act=[{'t': 0.6, 'pose': 'scared_hands_up', 'face': 'fear'}, {'t': 1.0, 'pose': 'hands_up_small'}] + shake(0.6, 1.6, 3.0)),
@@ -140,7 +140,7 @@ BOT = (H[0] + 1.0, H[1] + 7.6)
 t = beat({'MIK': A('MIK', 'lying_face_down', 'dizzy', at=BOT, look=H, act=[{'t': 0.0, 'move': [0.0, 0.4], 'dur': 0.5}, {'t': 0.9, 'pose': 'sit_dizzy'}] + shake(1.0, 2.0, 1.0),
                    props=[hold(**SPADE)])},
          wide('MIK', [BOT[0] - 5.5, 4.0, BOT[1] + 7.0], [BOT[0], 1.8, BOT[1] + 1.0], 44),
-         [('MIK', 'Wheee... ow. Sand in my shell.', 0.3)], gaze=False, props=[HILL],
+         [('MIK', 'Ow. Sand in my shell.', 0.3)], gaze=False, props=[HILL],
          fx=[fx('dust', 'MIK', 0.1), fx('crumbs', 'MIK', 0.3, tex='sand'), fx('dizzy', 'MIK', 1.0)])
 cue(t + 0.1, 'block/sand/sand18', -2)
 cue(t + 0.5, 'damage/fallsmall', -8)

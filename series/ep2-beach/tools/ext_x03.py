@@ -31,7 +31,7 @@ talk('P2', 'My arms hurt already. Look at our tiny pile!', 'BOSS', 'sad_slump', 
      others={'BOSS': ('dig', 'anger'), 'P1': ('sad_slump', 'sad')}, props=[MOUND], fx_=[fx('sweat', 'P2', 0.3)])
 
 # 3. the boss stands up: then don't dig. borrow! (he points at the festival's heap of sand)
-t = talk('BOSS', "Then don't dig. BORROW! Hehehe.", 'P2', 'point_side_happy', 'smug', alt='evil_rub_hands',
+t = talk('BOSS', "Then don't dig. We'll BORROW some!", 'P2', 'point_side_happy', 'smug', alt='evil_rub_hands',
          others={'P1': ('head_tilt_curious', 'surprise'), 'P2': ('head_tilt_curious', 'surprise')}, props=[MOUND])
 cue(t + 0.4, 'mob/pillager/idle2', -12)
 
@@ -41,7 +41,7 @@ t = beat({'P1': A('P1', 'carry_front', 'smug', look=P1W, props=[hold('bucket', s
                   act=[{'t': 0.0, 'walk': [list(P1W)], 'dur': 2.2}, {'t': 2.3, 'pose': 'dig', 'face': 'smug'}]),
           'HOST': A('HOST', 'hands_on_hips', 'joy', look=(52.5, 7.5), act=busy('hands_on_hips', 'head_tilt_curious', 0.0, 4.0, 0.9))},
          wide('P1', [100.0, 6.5, 40.0], [104.0, 2.5, 22.0], 50),
-         [('P1', 'Tiptoe... tiptoe... borrowing...', 0.4)], gaze=False, props=[HEAP])
+         [('P1', 'Quietly... quietly... just borrowing...', 0.4)], gaze=False, props=[HEAP])
 steps(t + 0.1, 2.1, gain=-14)
 for k in (4, 5, 8):
     accept(f'wall P1@{k}', 'разбойник черпает песок из кучи, стоит к ней вплотную')
@@ -64,7 +64,7 @@ t = beat({'P1': A('P1', 'power_spread', 'calm', look='HOST', props=[hold('bucket
 # 7. the host pats the «statue» on the head and walks on, humming
 t = beat({'HOST': A('HOST', 'hands_on_hips', 'joy', look='P1', act=[{'t': 0.2, 'pose': 'wave_hi'}, {'t': 1.4, 'walk': [[84.0, 28.0]], 'dur': 1.6}]),
           'P1': A('P1', 'power_spread', 'worry', look='HOST', props=[hold('bucket', scale=0.35)], act=shake(0.0, 3.0, 0.8))},
-         two('HOST', 'P1', lean=0.1), [('HOST', 'Such fine art at our festival! La la la...', 0.2)], props=[HEAP])
+         two('HOST', 'P1', lean=0.1), [('HOST', 'Such fine art at our festival! Lovely!', 0.2)], props=[HEAP])
 steps(t + 1.4, 1.6, gain=-14)
 accept('slide HOST@7', 'ведущий уходит по песку дальше вдоль поля')
 
@@ -89,7 +89,7 @@ t = beat({'P1': A('P1', 'run_happy', 'worry', at=A2, look=A1, props=[hold('bucke
           'P2': A('P2', 'run_happy', 'worry', at=A1, look=A2, props=[hold('bucket', scale=0.35)],
                   act=[{'t': 0.0, 'walk': [[A1[0] - 2.0, A1[1]], [A2[0] - 2.0, A2[1]], [A1[0] - 2.0, A1[1]]], 'dur': 3.0, 'run': True}])},
          wide('P1', [C3[0] - 9.0, 7.0, C3[1] + 22.0], [C3[0] + 4.0, 2.4, C3[1] + 13.0], 52),
-         [('P2', 'Hup hup hup hup!', 0.2), ('P1', 'Out of my way!', 1.8)], gaze=False, props=[HEAP, MOUND],
+         [('P2', 'Faster! Faster! Faster!', 0.2), ('P1', 'Out of my way!', 1.8)], gaze=False, props=[HEAP, MOUND],
          fx=[fx('sweat', 'P1', 0.5), fx('sweat', 'P2', 1.5), fx('dust', 'P1', 1.0), fx('dust', 'P2', 2.0)])
 steps(t, 3.0, gain=-10)
 for w in ('P1', 'P2'):
@@ -118,7 +118,7 @@ accept('sight BOSS@11', 'главаря на миг накрывает песк�
 # 12. the boss, up to his chest in sand, spits: pfft! sorry boss
 SANDY = prop('heap', [BO[0], 0, BO[1] - 1.8], scale=0.32)   # behind him from the lens: sand to his waist, his face clear
 POS.update(P1=(CR[0] + 2.2, CR[1] + 1.0), P2=(CR[0] - 0.5, CR[1] + 3.0))
-talk('BOSS', 'Pfft! PFFT! Sand... in my... helmet...', 'P1', 'shocked_freeze', 'dizzy', alt='angry_fists', dy=-1.2,
+talk('BOSS', 'Ugh! Sand... in my... helmet...', 'P1', 'shocked_freeze', 'dizzy', alt='angry_fists', dy=-1.2,
      others={'P1': A('P1', 'sit_dizzy', 'worry', look='BOSS'), 'P2': A('P2', 'sit_dizzy', 'worry', look='BOSS')},
      props=[SANDY], fx_=[fx('crumbs', 'BOSS', 0.2, tex='sand'), fx('dizzy', 'BOSS', 0.5)])
 accept('ground BOSS@12', 'главарь по грудь в куче песка')
@@ -144,7 +144,7 @@ POS.update(BOSS=(C3[0] - 4.6, C3[1] + 0.5), P1=(C3[0] + 4.6, C3[1] + 0.5), P2=(C
 t = beat({'BOSS': A('BOSS', 'dig', 'smug', look=C3, act=busy('dig', 'push_hands', 0.0, 3.0, 0.35)),
           'P1': A('P1', 'push_hands', 'smug', look=C3, act=busy('push_hands', 'dig', 0.0, 3.0, 0.35)),
           'P2': A('P2', 'dig', 'smug', look=C3, act=busy('dig', 'push_hands', 0.1, 3.0, 0.35))},
-         wide('BOSS', [C3[0] + 2, 9.5, C3[1] + 17], [C3[0], 2.0, C3[1]], 48),
+         wide('P2', [C3[0] + 2, 9.5, C3[1] + 17], [C3[0], 2.0, C3[1]], 48),
          [('P2', 'Look at it grow!', 0.3)], gaze=False,
          props=[prop('castle_bad', [C3[0], -4.0, C3[1]], to=[C3[0], 0, C3[1]], tm=0.2, dur=2.2, scale=SC, ease='out')],
          fx=[fx('crumbs', 'BOSS', 0.3, tex='sand'), fx('crumbs', 'P1', 0.9, tex='sand'), fx('crumbs', 'P2', 1.5, tex='sand'), fx('sparkles', 'P2', 2.2)])
@@ -153,8 +153,9 @@ for k in (0.3, 0.9, 1.5):
 accept('wall castle_bad@15', 'замок разбойников растёт из песка')
 
 # 16. the boss, hands on hips before the finished castle: now THAT is a castle
-t = talk('BOSS', 'Now THAT is a castle. Hehehe!', 'P1', 'proud_hands_hips', 'smug', alt='evil_rub_hands',
+t = talk('BOSS', 'Now THAT is a castle.', 'P1', 'proud_hands_hips', 'smug', alt='evil_rub_hands',
          others={'P1': ('evil_rub_hands', 'smug'), 'P2': ('evil_rub_hands', 'smug')},
          props=[prop('castle_bad', [C3[0], 0, C3[1]], scale=SC)], fx_=[fx('sparkles', 'BOSS', 0.4)])
 cue(t + 0.3, 'mob/pillager/celebrate3', -12)
+accept('slide HOST@5', 'ведущий поворачивается на месте к «статуе»')
 finish()

@@ -20,7 +20,7 @@ t = beat({'JJ': A('JJ', 'stand_smile', 'joy', at=(SX - 6, -8), look='HOST', act=
           'MIK': A('MIK', 'run_happy', 'joy', at=(SX + 5, -10), look='HOST', act=[{'t': 0.0, 'walk': [list(POS['MIK'])], 'dur': 1.5, 'run': True}, {'t': 1.6, 'pose': 'hands_up_small'}]),
           'HOST': A('HOST', 'stand_smile', 'joy', look='JJ', act=busy('wave_hi', 'stand_smile', 0.3, 3.0, 0.7))},
          wide('MIK', [SX - 16, 9.0, SZ - 32], [SX, 3.0, SZ - 7], 50, move='push', amt=0.12),
-         [('MIK', 'Food! Food! Food!', 0.2), ('JJ', 'Slow down, Mikey!', 1.7)], gaze=False, establish=True)
+         [('MIK', "I'm so hungry! Food, please!", 0.2), ('JJ', 'Slow down, Mikey!', 1.7)], gaze=False, establish=True)
 steps(t + 0.1, 2.3)
 accept('slide MIK@1', 'Майки бежит к ларьку по песку')
 
@@ -33,7 +33,7 @@ cue(S['T'] - 2.0, 'mob/villager/yes1', -10)
 talk('JJ', 'Heh... it was nothing, really.', 'HOST', 'shrug', 'joy', alt='stand_smile', fx_=[fx('sweat', 'JJ', 0.4)], side=-56)
 
 # 4. Mikey acts it out
-talk('MIK', 'He was SO brave! Splash, splash, rescue!', 'JJ', 'hands_up_small', 'joy', alt='point_side_happy', side=-56,
+talk('MIK', 'He was SO brave! He jumped right in and saved me!', 'JJ', 'hands_up_small', 'joy', alt='point_side_happy', side=-56,
      fx_=[fx('sparkles', 'MIK', 0.6)])
 
 # 5. a hero eats for free: a cake slides onto the counter
@@ -74,7 +74,7 @@ cue(S['T'] - 1.6, 'mob/villager/no1', -10)
 # 11. JJ offers to share; she turns her nose up and away (her back to him on purpose: she sulks)
 t = beat({'JJ': A('JJ', 'hold_item_forward', 'joy', look='SIS', props=[hold('cake', scale=0.4)], act=busy('hold_item_forward', 'stand_smile', 0.0, 2.6, 0.8)),
           'SIS': A('SIS', 'arms_crossed_annoyed', 'anger', yaw=yaw_to('SIS', 'JJ') + 150, act=[{'t': 0.0, 'turn': yaw_to('SIS', 'JJ') + 150, 'dur': 0.4}] + shake(0.5, 2.0, 1.2))},
-         two('JJ', 'SIS', lean=0.15, flip=True), [('JJ', 'Want to share, sis?'), ('SIS', 'Hmph! No thank you.')], gaze=False)
+         two('JJ', 'SIS', lean=0.15, flip=True), [('JJ', 'Want to share, sis?'), ('SIS', 'No, thank you. Keep your cake.')], gaze=False)
 cue(t + 1.4, 'step/cloth1', -8)
 
 # 12. Mikey, eyes on the cake: hearts
@@ -91,7 +91,7 @@ LAND = [M[0] - 1.2, 0.35, M[1] - 3.2]
 t = beat({'JJ': A('JJ', 'hold_item_forward', 'joy', look='MIK', props=[hold('cake', scale=0.4, t1=1.55)],
                   act=[{'t': 1.55, 'pose': 'flinch', 'face': 'surprise'}, {'t': 2.1, 'pose': 'shocked_freeze'}]),
           'MIK': A('MIK', 'hold_out_r', 'joy', look='JJ', act=[{'t': 0.3, 'pose': 'look_up', 'face': 'closed'}, {'t': 1.5, 'pose': 'jolt_startle', 'face': 'shout', 'lift': 0.3}, {'t': 2.1, 'pose': 'shocked_freeze', 'face': 'surprise'}])},
-         two('MIK', 'JJ', lean=0.25), [('MIK', 'Ah... ah... ACHOO!', 0.2)], dur=2.8,
+         two('MIK', 'JJ', lean=0.25), [('MIK', "Oh no... I'm gonna sneeze!", 0.2)], dur=2.8,
          props=[prop('cake', [J[0] + 1.6, 3.3, J[1] + 0.6], to=LAND, tm=1.55, dur=0.55, arc=1.8, spin=220, scale=0.4, t0=1.55)],
          fx=[fx('poof', 'MIK', 1.5), fx('crumbs', 'MIK', 2.1, tex='sand')])
 cue(t + 1.5, 'entity/player/attack/sweep2', -6)
@@ -100,7 +100,7 @@ cue(t + 2.1, 'block/sand/sand6', 0)
 # 15. from above: the cake upside down in the sand, the two look down at it
 t = beat({'JJ': A('JJ', 'look_down', 'sad', look=(LAND[0], LAND[2])), 'MIK': A('MIK', 'look_down', 'worry', look=(LAND[0], LAND[2]))},
          wide('JJ', [LAND[0] + 2.0, 7.5, LAND[2] - 6.5], [LAND[0], 1.0, LAND[2] + 1.0], 46),
-         [('JJ', 'My... cake...')], gaze=False, props=[prop('cake', LAND, scale=0.4)], dur=1.8)
+         [('JJ', 'Oh no... my cake!')], gaze=False, props=[prop('cake', LAND, scale=0.4)], dur=1.8)
 accept('ground cake@15', 'торт упал и лежит в песке')
 
 # 16. Mikey: five-second rule! he snatches it up
@@ -111,7 +111,7 @@ S['shots'][-1]['actors']['MIK']['props'] = [hold('cake', scale=0.4, t0=0.45)]
 cue(t + 0.4, 'block/sand/sand9', -6)
 
 # 17. he bites: crunch, sand flies
-t = talk('MIK', 'Mmm... crunchy!', 'JJ', 'eat_bite', 'joy', alt='hold_item_forward', side=-75,
+t = talk('MIK', 'Yum... a little crunchy!', 'JJ', 'eat_bite', 'joy', alt='hold_item_forward', side=-75,
          act=[{'t': 0.0, 'pose': 'hold_item_forward'}, {'t': 0.5, 'pose': 'eat_bite'}, {'t': 0.62, 'pose': 'hold_item_forward'}, {'t': 1.2, 'pose': 'eat_bite'}, {'t': 1.32, 'pose': 'hold_item_forward'}], fx_=[fx('eat', 'MIK', 0.1), fx('crumbs', 'MIK', 0.5, tex='sand'), fx('eat', 'MIK', 0.9)],
          dur=2.0)
 S['shots'][-1]['actors']['MIK']['props'] = [hold('cake', scale=0.4)]
@@ -120,11 +120,11 @@ for k in (0.1, 0.5, 0.9):
 cue(t + 0.6, 'block/sand/sand13', -8)
 
 # 18. the sister laughs at last
-talk('SIS', 'Hahaha! A hero cake with extra sand!', 'MIK', 'laugh_bend', 'laugh', alt='point_laugh', side=56,
+talk('SIS', "A hero cake with extra sand! That's so funny!", 'MIK', 'laugh_bend', 'laugh', alt='point_laugh', side=56,
      others={'JJ': ('laugh_bend', 'laugh')})
 
 # 19. JJ laughs too
-talk('JJ', 'Hahaha! Enjoy, Mikey!', 'SIS', 'laugh_bend', 'laugh', alt='point_laugh', side=-56,
+talk('JJ', 'Enjoy your sandy cake, Mikey!', 'SIS', 'laugh_bend', 'laugh', alt='point_laugh', side=-56,
      others={'SIS': ('laugh_bend', 'laugh')})
 
 # 20. the host, arms crossed: that was the last free cake
@@ -136,7 +136,7 @@ BO, PO = POS['BOSS'], POS['P1']
 t = beat({'BOSS': A('BOSS', 'arms_crossed_smug', 'smug', look='JJ', act=busy('arms_crossed_smug', 'evil_rub_hands', 0.0, 7.0, 0.6)),
           'P1': A('P1', 'evil_rub_hands', 'smug', look='BOSS', act=busy('evil_rub_hands', 'arms_crossed_smug', 0.1, 7.0, 0.55))},
          wide('BOSS', [BO[0] - 1.0, 4.9, BO[1] - 9.5], [BO[0] + 1.0, 3.8, BO[1] + 1.2], 42),
-         [('BOSS', 'Enjoy your cake, little hero... hehehe.')], gaze={'on': 'BOSS', 'who': ['P1']})
+         [('BOSS', 'Enjoy your cake, little hero. Enjoy it while you can.')], gaze={'on': 'BOSS', 'who': ['P1']})
 cue(t + 0.3, 'mob/pillager/idle1', -12)
 S['shots'][-1]['actors']['JJ'] = A('JJ', 'laugh_bend', 'laugh', look='MIK')
 finish()

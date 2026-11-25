@@ -65,13 +65,13 @@ accept('ground SIS@6', 'сестра прыгает от радости на с�
 talk('JJ', 'My sister... the real hero of the beach!', 'SIS', 'proud_hands_hips', 'joy', alt='hands_up_small', dy=Y)
 
 # 8. she looks down, shy: sorry about the ring
-talk('SIS', 'Hehe... you\'re not so bad either. And sorry about the ring this morning.', 'JJ', 'look_down', 'love', alt='hand_on_chest',
+talk('SIS', "You're not so bad either. And sorry about the ring this morning.", 'JJ', 'look_down', 'love', alt='hand_on_chest',
      dy=Y, fx_=[fx('hearts', 'SIS', 1.2)])
 
 # 9. JJ: just don't throw anything at my head again; both laugh
 t = beat({'JJ': on_stage('JJ', 'point_laugh', 'laugh', 'SIS', act=busy('point_laugh', 'laugh_bend', 0.0, 4.0, 0.5)),
           'SIS': on_stage('SIS', 'laugh_bend', 'laugh', 'JJ', act=busy('laugh_bend', 'stand_smile', 0.1, 4.0, 0.5))},
-         two('JJ', 'SIS', lean=0.15, dy=Y, flip=True), [('JJ', "Just don't throw anything at my head again!"), ('SIS', 'Hahaha! No promises!')],
+         two('JJ', 'SIS', lean=0.15, dy=Y, flip=True), [('JJ', "Just don't throw anything at my head again!"), ('SIS', 'No promises!')],
          gaze=False)
 
 # 10. a hug; Mikey runs in: group hug!
@@ -80,7 +80,7 @@ t = beat({'JJ': on_stage('JJ', 'hug_side_r', 'love', 'SIS', act=busy('hug_side_r
           'SIS': on_stage('SIS', 'hug_side_l', 'love', 'JJ', act=busy('hug_side_l', 'hug_tight', 0.0, 3.5, 0.9)),
           'MIK': on_stage('MIK', 'run_happy', 'laugh', 'JJ', props=SPADE, act=[{'t': 0.2, 'walk': [list(MH)], 'dur': 0.9, 'run': True}, {'t': 1.2, 'pose': 'hug_side_l', 'lift': 0.4}])},
          wide('JJ', [ST[0] - 2.0, 6.8, ST[1] - 11.0], [ST[0] - 2.4, 5.6, ST[1] + 0.5], 46),
-         [('SIS', 'Thanks, little brother.', 0.2), ('JJ', 'Oof! Mikey! Hahaha!', 1.7)], gaze=False,
+         [('SIS', 'Thanks, little brother.', 0.2), ('JJ', 'Mikey! You squished us!', 1.7)], gaze=False,
          fx=[fx('hearts', 'JJ', 0.3), fx('hearts', 'MIK', 1.4)])
 steps(t + 0.2, 0.9, base='step/wood', gain=-10)
 for w in ('JJ', 'SIS', 'MIK'):

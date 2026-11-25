@@ -40,7 +40,7 @@ talk('HOST', 'The first one to touch the tower wins a point!', 'MIK', 'point_sid
      others={'SIS': ('stand_smile', 'joy')}, props=None, d=8.5)
 
 # 3. JJ stretches: the fastest kid on this beach
-talk('JJ', "I'm the fastest kid on this beach!", 'MIK', 'proud_hands_hips', 'smug', alt='arms_up',
+talk('JJ', "I'm the fastest kid on this beach!", 'MIK', 'proud_hands_hips', 'smug', alt='hands_up_small',
      others={'MIK': A('MIK', 'stand_smile', 'joy', look='JJ', props=SPADE)}, fx_=[fx('sparkles', 'JJ', 0.5)])
 
 # 4. Mikey, the golden spade in his hand: and I'm the fastest turtle... kind of
@@ -48,7 +48,7 @@ talk('MIK', "And I'm the fastest turtle! ...Kind of.", 'JJ', 'hands_up_small', '
 S['shots'][-1]['actors']['MIK']['props'] = SPADE
 
 # 5. the «villager», smug: good luck, little neighbours
-t = talk('V1', 'Hrrm. Good luck, little neighbors... hehe.', 'MIK', 'arms_crossed_smug', 'smug', alt='evil_rub_hands',
+t = talk('V1', 'Good luck, little neighbors.', 'MIK', 'arms_crossed_smug', 'smug', alt='evil_rub_hands',
          others={'MIK': A('MIK', 'head_tilt_curious', 'worry', look='V1', props=SPADE)})
 cue(t + 0.3, 'mob/villager/idle2', -12)
 
@@ -92,7 +92,7 @@ accept('sight MIK@10', 'Майки бежит позади всех, его на
 # 11. behind an umbrella: the second «villager» crouches with a beach ball
 BALL0 = [POS['V2'][0] - 1.6, 0.6, POS['V2'][1] - 2.4]
 t = beat({'V2': A('V2', 'sneak', 'smug', look=TRIP, act=busy('sneak', 'evil_rub_hands', 0.0, 4.0, 0.7))},
-         lens('V2', TRIP, d=7.0, side=50), [('V2', 'Here comes the little hero... hehehe.', 0.2)],
+         lens('V2', TRIP, d=7.0, side=50), [('V2', 'Here comes the little hero...', 0.2)],
          props=[prop('ball', BALL0, scale=0.3)])
 cue(t + 0.4, 'mob/villager/idle3', -12)
 
@@ -154,7 +154,7 @@ t = beat({'V1': A('V1', 'run_happy', 'laugh', at=(JJD[0] + 12, LANE['V1']), yaw=
           'JJ': A('JJ', 'stand_worried', 'surprise', look=(JJD[0], LANE['V1'])),
           'MIK': A('MIK', 'stand_worried', 'surprise', look=(JJD[0], LANE['V1']), props=SPADE)},
          wide('V1', [JJD[0] - 2.0, 4.6, -31.0], [JJD[0], 2.6, -16.0], 54),
-         [('V1', 'Hehehe! Sorry-y! Bye-bye!', 0.3)], gaze=False, dur=2.3, fx=[fx('dust', 'V1', 0.6)])
+         [('V1', 'Sorry! Bye-bye, slowpokes!', 0.3)], gaze=False, dur=2.3, fx=[fx('dust', 'V1', 0.6)])
 steps(t, 2.0, gain=-10)
 cue(t + 0.3, 'mob/pillager/celebrate4', -12)
 
@@ -178,7 +178,7 @@ t = talk('HOST', 'A point for... our new villager friend!', 'V1', 'point_side_ha
 cue(t + 0.4, 'mob/villager/yes3', -12)
 
 # 21. the sister, arms crossed, eyes narrow
-talk('SIS', 'Hmm... that was a very fast villager.', 'V1', 'arms_crossed_annoyed', 'worry', alt='head_tilt_curious',
+talk('SIS', 'That was a very fast villager.', 'V1', 'arms_crossed_annoyed', 'worry', alt='head_tilt_curious',
      others={'V1': A('V1', 'proud_hands_hips', 'smug', look='SIS')})
 
 # 22. JJ limps in with Mikey under his arm: we made it... second
@@ -204,7 +204,7 @@ talk('SIS', 'A ball? I saw a hat behind that umbrella...', 'JJ', 'head_tilt_curi
 POS['V1'] = (TOWER[0] + 2.0, TOWER[1] + 1.0)
 t = beat({'V1': A('V1', 'look_up', 'smug', look=(TOWER[0] + 2.0, TOWER[1] - 5.0), act=busy('look_up', 'arms_crossed_smug', 0.0, 3.0, 0.8)),
           'SIS': A('SIS', 'arms_crossed_annoyed', 'worry', look='V1')},
-         lens('V1', 'SIS', d=7.6, side=-40), [('V1', 'Hmm hmm hmm... no idea. Nice weather.', 0.2)],
+         lens('V1', 'SIS', d=7.6, side=-40), [('V1', 'No idea. Nice weather today.', 0.2)],
          gaze={'on': 'V1', 'who': ['SIS']}, fx=[fx('sweat', 'V1', 0.6)])
 cue(t + 0.2, 'note/flute', -14)
 
@@ -221,4 +221,6 @@ for w, k, why in (('JJ', 8, 'бегуны пригнулись на старте
                   ('V2', 11, 'житель крадётся за зонтиком'), ('V2', 12, 'житель толкает мяч по песку'), ('JJ', 14, 'JJ садится на песке после падения'),
                   ('JJ', 17, 'Майки поднимает JJ с песка')):
     accept(f'slide {w}@{k}', why)
+for k, w in ((15, 'JJ'),):
+    S['shots'][k - 1]['actors'][w].setdefault('act', []).append({'t': 0.05, 'cycle': 'shake', 'cdur': round(S['shots'][k - 1]['dur'] - 0.1, 2), 'hz': 1.3})
 finish()

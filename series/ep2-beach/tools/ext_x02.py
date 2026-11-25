@@ -18,7 +18,7 @@ t = beat({'BOSS': A('BOSS', 'sneak', 'smug', at=(BX + 14, BZ + 3), look='P1', ac
           'P1': A('P1', 'sneak', 'smug', at=(BX + 18, BZ + 5), act=[{'t': 0.3, 'walk': [list(POS['P1'])], 'dur': 2.3}]),
           'P2': A('P2', 'sneak', 'smug', at=(BX + 20, BZ - 1), act=[{'t': 0.5, 'walk': [[BX - 5.5, BZ - 1.2], list(POS['P2'])], 'dur': 2.6}])},
          wide('BOSS', [BX + 8, 10.0, BZ - 22], [BX + 3, 2.5, BZ + 4], 50, move='push', amt=0.1),
-         [('BOSS', 'Tiptoe... tiptoe...', 0.4), ('BOSS', 'Psst! Over here! Nobody can see us.', 3.0)], gaze=False, establish=True, props=[BAR])
+         [('BOSS', 'Quiet now... nice and quiet...', 0.4), ('BOSS', 'Over here! Nobody can see us.', 3.0)], gaze=False, establish=True, props=[BAR])
 steps(t + 0.2, 2.6, gain=-14)
 for w in ('BOSS', 'P1', 'P2'):
     accept(f'slide {w}@1', 'разбойники крадутся по песку за домиками')
@@ -41,7 +41,7 @@ accept('wall fin_helmet@4', 'главарь достаёт шлем с плав�
 HELD = [hold('fin_helmet', scale=0.32)]
 
 # 5. the first bandit: a shark fin? ooh!
-talk('P1', 'A shark fin? Ooooh!', 'BOSS', 'hands_up_small', 'surprise', alt='head_tilt_curious',
+talk('P1', 'A shark fin? Wow!', 'BOSS', 'hands_up_small', 'surprise', alt='head_tilt_curious',
      others={'BOSS': ('hold_item_forward', 'smug'), 'P2': ('head_tilt_curious', 'surprise')}, props=[BAR], fx_=[fx('emote', 'P1', 0.3, icon='exclaim', dur=0.8)])
 
 # 6. the boss: the shark this morning was ME
@@ -53,7 +53,7 @@ cue(t + 0.4, 'mob/pillager/celebrate1', -10)
 t = beat({'P1': A('P1', 'laugh_bend', 'laugh', look='P2', act=busy('laugh_bend', 'point_laugh', 0.0, 2.4, 0.4)),
           'P2': A('P2', 'point_laugh', 'laugh', look='P1', act=busy('point_laugh', 'laugh_bend', 0.1, 2.4, 0.45)),
           'BOSS': A('BOSS', 'hold_item_forward', 'laugh', look='P1')},
-         wide('P1', [BX, 5.0, BZ - 8.5], [BX, 3.4, BZ + 1.2], 46), [('P2', 'Hahaha! Like a baby!'), ('P1', 'Waaah! Shark! Hahaha!')], gaze=False, props=[BAR])
+         wide('P1', [BX, 5.0, BZ - 8.5], [BX, 3.4, BZ + 1.2], 46), [('P2', 'Like a baby! That is so funny!'), ('P1', 'Help me! A shark! That is what he yelled!')], gaze=False, props=[BAR])
 cue(t + 0.3, 'mob/pillager/celebrate2', -12)
 
 # 8. the second: so what now, boss?
@@ -68,7 +68,7 @@ talk('BOSS', 'The sandcastle contest. We win the golden spade... any way we can.
 t = beat({'BOSS': A('BOSS', 'evil_rub_hands', 'smug', look='P1', act=busy('evil_rub_hands', 'arms_crossed_smug', 0.0, 2.2, 0.5)),
           'P1': A('P1', 'evil_rub_hands', 'smug', look='BOSS', act=busy('evil_rub_hands', 'laugh_bend', 0.1, 2.2, 0.5)),
           'P2': A('P2', 'evil_rub_hands', 'smug', look='BOSS', act=busy('laugh_bend', 'evil_rub_hands', 0.0, 2.2, 0.5))},
-         wide('BOSS', [BX + 1.5, 5.2, BZ - 9.0], [BX, 3.4, BZ + 1.5], 48), [('BOSS', 'Hehehe... hehehe!')],
+         wide('BOSS', [BX + 1.5, 5.2, BZ - 9.0], [BX, 3.4, BZ + 1.5], 48), [('BOSS', 'Oh, this is going to be good.')],
          gaze={'on': 'BOSS', 'who': ['P1', 'P2']}, props=[BAR])
 
 # 11. a voice round the corner: Mikey wanders up with his cake
@@ -105,7 +105,7 @@ steps(t, 0.9, gain=-14)
 t = beat({'MIK': A('MIK', 'eat_bite', 'joy', look=(BX - 12, BZ + 1), props=[hold('cake', scale=0.4)],
                    act=[{'t': 0.0, 'pose': 'hold_item_forward'}, {'t': 0.3, 'pose': 'eat_bite'}, {'t': 0.45, 'pose': 'hold_item_forward'},
                         {'t': 1.4, 'walk': [[BX + 10, BZ + 3]], 'dur': 1.4}])},
-         lens('MIK', (BX - 12, BZ + 1), d=7.5, side=30), [('MIK', 'Mmm... still crunchy.', 0.5)], props=[BAR], gaze=False,
+         lens('MIK', (BX - 12, BZ + 1), d=7.5, side=30), [('MIK', 'Still a little crunchy.', 0.5)], props=[BAR], gaze=False,
          fx=[fx('eat', 'MIK', 0.3), fx('crumbs', 'MIK', 0.4, tex='sand')])
 cue(t + 0.3, 'random/eat2', -6)
 steps(t + 1.4, 1.4, gain=-14)
@@ -122,7 +122,7 @@ t = beat({'BOSS': A('BOSS', 'hole_peek', 'worry', look=(BX + 14, BZ - 2), act=[{
 POS.update(P1=(HIDE[0] + 1.4, HIDE[1] - 9.0), P2=(HIDE[0] - 1.4, HIDE[1] - 9.0))
 t = beat({'P1': A('P1', 'hug_side_l', 'fear', look='P2', act=busy('hug_side_l', 'stand_worried', 0.0, 4.0, 0.5)),
           'P2': A('P2', 'hug_side_r', 'fear', look='P1', act=busy('stand_worried', 'hug_side_r', 0.0, 4.0, 0.5))},
-         wide('P2', [HIDE[0], 5.0, HIDE[1] - 17.0], [HIDE[0], 3.6, HIDE[1] - 9.0], 44), [('P2', 'Too close, boss!'), ('P1', 'My heart goes boom boom!')], gaze=False,
+         wide('P2', [HIDE[0], 5.0, HIDE[1] - 17.0], [HIDE[0], 3.6, HIDE[1] - 9.0], 44), [('P2', 'Too close, boss!'), ('P1', 'My heart is beating so fast!')], gaze=False,
          fx=[fx('sweat', 'P1', 0.3), fx('sweat', 'P2', 1.2)])
 
 accept('wall P2@1', 'разбойник проходит вплотную к бочке')

@@ -148,7 +148,7 @@ def talk(who, text, to, pose="open_palms_explain", face="joy", others=None, act=
     acts = {}
     lines = [(who, text)] + list(more)
     need = max(dur or 0, sum(est(l[1]) + 0.15 for l in lines) + 0.4)
-    a_act = act if act is not None else busy(pose, alt or 'stand_smile', 0.0, need, 0.7)
+    a_act = act if act is not None else busy(pose, alt or 'stand_smile', 0.0, need, 1.3)   # a gesture held a while, not a twitch (the manager, #127)
     up = {'dy': dy} if dy else {}
     acts[who] = A(who, pose, face, look=to, act=a_act, **up)
     for o, spec in (others or {}).items():
@@ -184,6 +184,11 @@ def steps(t0, dur, n=None, base='block/sand/sand', gain=-12):
 
 
 def finish(music=None):
+    # the music to the very end of the scene, no fade of a second into silence at the cut (the manager, 25.11: «тишина
+    # после сцены выдаёт генерацию»)
+    track = f"{ep2lib.MUSIC}/{S['id']}.wav"
+    if music is None and os.path.exists(track):
+        music = {'file': track, 'gain': -9.0, 'fadeIn': 0.1, 'fadeOut': 0.3}
     done(music)
     pid = S['id']
     # the engine's check of the plan (gaps and the standard) into the scene's check.log, as tools/check-all.sh does

@@ -110,7 +110,7 @@ cue(t + 0.9, 'entity/player/attack/sweep3', -8)
 # 13. the smoke clears: two villagers. «good day, neighbor!»
 POS.update(V1=POS['BOSS'], V2=POS['P1'])
 # (each in his own lens: listening, a head turns to the speaker, so a shared lens showed one of them in profile)
-t = talk('V1', 'Hmm-hmm! Good day, neighbor!', 'V2', 'proud_hands_hips', 'joy', alt='hands_up_small',
+t = talk('V1', "Good day, neighbor! Lovely day, isn't it?", 'V2', 'proud_hands_hips', 'joy', alt='hands_up_small',
          others={'V2': ('hands_up_small', 'joy')}, fx_=[fx('poof', 'V1', 0.0), fx('poof', 'V2', 0.05)])
 cue(t + 0.4, 'mob/villager/idle2', -8)
 t = talk('V2', 'Hrrm! Lovely weather, neighbor!', 'V1', 'hands_up_small', 'joy', alt='stand_smile',
@@ -118,8 +118,8 @@ t = talk('V2', 'Hrrm! Lovely weather, neighbor!', 'V1', 'hands_up_small', 'joy',
 cue(t + 0.3, 'mob/villager/idle3', -8)
 
 # 14. they snicker... in the bandits' voice
-talk('V1', 'Hehehe! Nobody will know!', 'V2', 'evil_rub_hands', 'smug', alt='laugh_bend',
-     more=[('V2', 'Shh! Villagers do not laugh like that!')], others={'V2': ('stand_worried', 'worry')})
+talk('V1', 'Nobody will ever know! Ha ha!', 'V2', 'evil_rub_hands', 'smug', alt='laugh_bend',
+     more=[('V2', 'Quiet! Villagers do not laugh like bandits!')], others={'V2': ('stand_worried', 'worry')})
 
 # ---------------------------------------------------------------- back at the stage: the sign-up
 POS.update(V1=(90.5, 46.0), V2=(94.0, 46.5))
@@ -141,10 +141,12 @@ host('Welcome, new friends! The more the merrier!', look='V1', pose='open_palms_
 S['shots'][-1]['actors'].update({'V1': A('V1', 'stand_smile', 'joy', look='HOST'), 'V2': A('V2', 'stand_smile', 'joy', look='HOST')})
 
 # 17. the sister narrows her eyes at them
-talk('SIS', 'Hmm... new friends?', 'V1', 'head_tilt_curious', 'anger', alt='arms_crossed',
+talk('SIS', "New friends? I don't think so...", 'V1', 'head_tilt_curious', 'anger', alt='arms_crossed',
      others={'JJ': ('stand_smile', 'joy')}, fx_=[fx('emote', 'SIS', 0.2, icon='question', dur=1.0)])
 
 # 18. JJ: what is it, sis? — nothing... yet
 talk('JJ', 'What is it, sis?', 'SIS', 'head_tilt_curious', 'surprise', alt='stand_smile',
      more=[('SIS', 'Nothing... yet.')], others={'SIS': ('arms_crossed', 'anger')})
+accept('slide SIS@6', 'сестра переминается на месте')
+accept('slide BOSS@12', 'главарь переминается на месте')
 finish()

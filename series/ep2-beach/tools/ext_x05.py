@@ -72,21 +72,21 @@ for k in range(7):
 HEAPS = [heap_at(w) for w in ('JJ', 'SIS', 'MIK', 'V1', 'V2')]
 
 # 5. the «villager» boss whispers to his mate: follow the girl, she's smart
-talk('V1', 'Psst. Follow the girl. She is the smart one.', 'V2', 'arms_crossed_smug', 'smug', alt='evil_rub_hands',
-     more=[('V2', 'Got it... neighbor. Hehe.')], others={'V2': ('dig', 'smug')}, props=HEAPS[3:])
+talk('V1', 'Follow the girl. She is the smart one.', 'V2', 'arms_crossed_smug', 'smug', alt='evil_rub_hands',
+     more=[('V2', 'Got it... neighbor.')], others={'V2': ('dig', 'smug')}, props=HEAPS[3:])
 armed(S['shots'][-1]['actors'])
 
 # 5b. a clunk under JJ's spade... a bucket. the sister laughs
 J0 = POS['JJ']
 t = beat(armed({'JJ': A('JJ', 'dig', 'joy', look=CHEST, act=[{'t': 0.0, 'pose': 'dig'}, {'t': 0.5, 'pose': 'flinch', 'face': 'surprise'},
                                                                  {'t': 1.0, 'pose': 'hold_item_forward', 'face': 'joy'}, {'t': 2.2, 'pose': 'sad_slump', 'face': 'sad'}])}),
-         lens('JJ', CHEST, d=7.6, side=-56), [('JJ', 'Clunk! I found it! The trea...', 0.6), ('JJ', 'Oh. A bucket.', 2.3)], gaze=False,
+         lens('JJ', CHEST, d=7.6, side=-56), [('JJ', 'I found it! I found the trea...', 0.6), ('JJ', 'Oh. A bucket.', 2.3)], gaze=False,
          props=HEAPS[0:1], fx=[fx('crit', 'JJ', 0.5), fx('crumbs', 'JJ', 0.9, tex='sand')])
 S['shots'][-1]['actors']['JJ']['props'] = [hold('bucket', scale=0.35, t0=1.0)]
 cue(t + 0.5, 'random/anvil_land', -16)
 cue(t + 2.3, 'note/bass', -6)
 
-talk('SIS', 'Hahaha! Nice treasure, JJ! Keep digging!', 'JJ', 'laugh_bend', 'laugh', alt='point_laugh',
+talk('SIS', 'Nice treasure, JJ! Keep digging!', 'JJ', 'laugh_bend', 'laugh', alt='point_laugh',
      others={'JJ': A('JJ', 'sad_slump', 'sad', look='SIS')}, props=HEAPS[0:2])
 armed(S['shots'][-1]['actors'])
 S['shots'][-1]['actors']['JJ']['props'] = [hold('bucket', scale=0.35)]
@@ -166,9 +166,9 @@ accept(f'wall MIK@{len(S["shots"])}', 'Майки застрял в яме, ви
 
 # 8. JJ runs over and pulls him out by the hands: hnnngh... POP!
 POS['JJ'] = (HOLE[0] - 3.9, HOLE[1])
-t = beat({'JJ': A('JJ', 'pull_back', 'anger', look='MIK', act=busy('pull_back', 'push_hands', 0.0, 1.9, 0.3) + [{'t': 2.1, 'pose': 'sit_ground', 'face': 'surprise'}]),
+t = beat({'JJ': A('JJ', 'push_hands', 'anger', look='MIK', act=busy('push_hands', 'stand_worried', 0.0, 1.9, 0.3) + [{'t': 2.1, 'pose': 'sit_ground', 'face': 'surprise'}]),
           'MIK': A('MIK', 'hole_peek', 'worry', look='JJ', dy=-1.9, at=(M[0] + 0.6, M[1] + 0.4), act=[{'t': 2.0, 'pose': 'arms_up', 'face': 'joy', 'lift': 2.8, 'dur': 0.5}])},
-         two('JJ', 'MIK', lean=0.1, d=9.5, flip=True), [('JJ', 'Hang on, Mikey! Hnnnngh...', 0.1), ('JJ', 'POP!', 2.0)], gaze=False, dur=3.0,
+         two('JJ', 'MIK', lean=0.35, d=9.5, flip=True), [('JJ', "Hang on, Mikey! I've got you... pull!", 0.1), ('JJ', 'There you go!', 2.0)], gaze=False, dur=3.0,
          props=rim(skip=('w',)), fx=[fx('sweat', 'JJ', 0.3), fx('poof', 'MIK', 2.05), fx('crumbs', 'MIK', 2.1, tex='sand')])
 cue(t + 2.05, 'random/pop', -2)
 cue(t + 2.1, 'block/sand/sand18', -4)
@@ -210,18 +210,18 @@ cue(S['T'] - 1.6, 'mob/villager/yes2', -10)
 
 # 13. the sister, proud, to JJ: did you see that? JJ: the best digger
 POS.update(JJ=(CHEST[0] - 3.6, CHEST[1] + 3.6))
-talk('SIS', 'Ha! Did you see that, JJ?', 'JJ', 'proud_hands_hips', 'smug', alt='hands_on_hips',
+talk('SIS', 'Did you see that, JJ?', 'JJ', 'proud_hands_hips', 'smug', alt='hands_on_hips',
      more=[('JJ', "You're the best digger, sis!")], others={'JJ': ('hands_up_small', 'joy')}, props=[CH],
      fx_=[fx('sparkles', 'SIS', 0.2), fx('hearts', 'SIS', 1.6)])
 
 # 14. the fake villager growls... in the boss's voice
 POS.update(V1=(CHEST[0] + 7.0, CHEST[1] + 4.0), V2=(CHEST[0] + 9.5, CHEST[1] + 1.8))
-t = talk('V1', 'Grrrrr...', 'V2', 'angry_fists', 'anger', alt='arms_crossed_annoyed', more=[('V2', 'Boss! Your voice!')],
+t = talk('V1', 'That little girl... argh!', 'V2', 'angry_fists', 'anger', alt='arms_crossed_annoyed', more=[('V2', 'Boss! Your voice!')],
          others={'V2': ('stand_worried', 'fear')}, fx_=[fx('angry', 'V1', 0.1)])
 cue(t + 0.1, 'mob/pillager/idle4', -10)
 
 # 15. he coughs: ahem... congratulations!
-talk('V1', 'Ahem! I mean... congratulations, neighbor! Hmm-hmm!', 'SIS', 'wave_hi', 'joy', alt='stand_smile',
+talk('V1', 'I mean... congratulations, neighbor!', 'SIS', 'wave_hi', 'joy', alt='stand_smile',
      others={'SIS': ('arms_crossed', 'anger')}, fx_=[fx('sweat', 'V1', 0.3)])
 
 # 16. the host: the score
@@ -230,8 +230,8 @@ cue(t + 0.4, 'note/bell', -10)
 
 # 17. the second growl: the «villager» boss cannot help it, his mate nudges him, he turns it into a... meow
 POS.update(V1=(CHEST[0] + 7.0, CHEST[1] + 4.0), V2=(CHEST[0] + 9.5, CHEST[1] + 1.8))
-t = talk('V1', 'Zero?! GRRRRR...', 'V2', 'angry_fists', 'anger', alt='arms_crossed_annoyed',
-         more=[('V1', '...I mean... meow? Purr, purr!')], others={'V2': ('push_hands', 'fear')}, fx_=[fx('angry', 'V1', 0.1), fx('sweat', 'V1', 1.6)])
+t = talk('V1', 'Zero?! Zero points?! Argh!', 'V2', 'angry_fists', 'anger', alt='arms_crossed_annoyed',
+         more=[('V1', "I mean... meow? I'm a happy villager!")], others={'V2': ('push_hands', 'fear')}, fx_=[fx('angry', 'V1', 0.1), fx('sweat', 'V1', 1.6)])
 cue(t + 0.2, 'mob/pillager/idle1', -10)
 
 # 18. the sister, arms crossed: since when do villagers meow?
@@ -242,4 +242,6 @@ for k in (5, 15, 16, 17, 20):
     accept(f'wall heap@{k}', 'куча песка растёт из песка, пока копают')
 for k in (15, 16, 17):
     accept(f'slide MIK@{k}', 'Майки копает и проваливается в яму')
+for k, w in ((17, 'MIK'),):
+    S['shots'][k - 1]['actors'][w].setdefault('act', []).append({'t': 0.05, 'cycle': 'shake', 'cdur': round(S['shots'][k - 1]['dur'] - 0.1, 2), 'hz': 1.3})
 finish()

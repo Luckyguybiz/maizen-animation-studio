@@ -62,7 +62,10 @@ def main():
             tr.buf += part.buf * mask
         x = tr.buf[:int((end + 1.0) * mm.SR)]
         x /= max(1e-6, np.abs(x).max()) / 0.8
-        mm.fade(x, end - 1.0, end + 1.0, False)
+        # the music plays to the very end of the scene and only dips at the cut (the manager, 25.11: a quiet tail
+        # after a scene gives the film away as generated)
+        x = x[:int((end + 0.05) * mm.SR)]
+        mm.fade(x, end - 0.3, end + 0.05, False)
         sf.write(f'{mm.OUT}/{pid}.wav', np.stack([x, x], axis=1), mm.SR)
         print(pid, f'{end:.1f} s', [s[2] for s in PARTS[pid]])
     with open(os.path.join(os.path.dirname(HERE), 'music', 'CREDITS-new-scenes.txt'), 'w', encoding='utf-8') as f:

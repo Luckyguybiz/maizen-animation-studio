@@ -57,7 +57,7 @@ cue(S['T'] - 0.6, 'note/bell', -6)
 
 # 7. Mikey: a blur of bites, crumbs flying
 t = beat({'MIK': A('MIK', 'hold_item_forward', 'joy', look='V2', props=[hold('cake', scale=CK)], act=EAT(0.1, 5, 0.42))},
-         lens('MIK', 'V2', d=7.6, side=88), [('MIK', 'Om nom nom nom nom!', 0.2)], dur=2.4,
+         lens('MIK', 'V2', d=7.6, side=88), [('MIK', 'Cake, cake, cake! So good!', 0.2)], dur=2.4,
          fx=[fx('eat', 'MIK', 0.1), fx('crumbs', 'MIK', 0.6, tex='sand'), fx('eat', 'MIK', 1.0), fx('eat', 'MIK', 1.8)],
          props=cakes([-2.4, -1.2, 2.4]))
 for k in (0.1, 0.5, 0.9, 1.3, 1.7):
@@ -86,7 +86,7 @@ t = beat({'V1': A('V1', 'sneak', 'smug', at=(SX + 13.0, 6.5), look='MIK',
                   act=[{'t': 0.0, 'walk': [list(POS['V1'])], 'dur': 1.6}, {'t': 1.7, 'pose': 'evil_rub_hands'}]),
           'MIK': A('MIK', 'hold_item_forward', 'joy', look='V2', props=[hold('cake', scale=CK)], act=EAT(0.2, 4, 0.5))},
          wide('V1', [SX + 12.0, 4.8, -5.0], [SX + 7.0, 3.0, 5.0], 46),
-         [('MIK', 'Om nom nom... so good... om nom...', 0.3)],
+         [('MIK', 'So good... more cake... more!', 0.3)],
          props=cakes([-2.4, -1.2]), fx=[fx('eat', 'MIK', 0.2), fx('eat', 'MIK', 1.2)])
 steps(t, 1.6, gain=-16)
 accept('slide V1@11', 'житель крадётся за спиной у Майки')
@@ -95,7 +95,7 @@ accept('slide V1@11', 'житель крадётся за спиной у Май
 POS['V1'] = (SX + 5.0, 7.2)
 t = beat({'V1': A('V1', 'reach_table', 'smug', look=(SX + 2.2, CZ), act=[{'t': 0.2, 'pose': 'reach_table'}, {'t': 1.0, 'pose': 'evil_rub_hands'}])},
          wide('V1', [SX + 1.0, 5.0, -1.5], [SX + 3.6, 3.4, 8.0], 44),
-         [('V1', 'A special cake for you, turtle... hehe. Swap-a-roo!', 0.3)], gaze=False,
+         [('V1', 'A special cake for you, turtle. Enjoy!', 0.3)], gaze=False,
          props=cakes([-2.4, -1.2]) + [dict(SAND, t0=0.6)])
 cue(t + 0.6, 'block/sand/sand5', -8)
 cue(t + 0.3, 'mob/pillager/idle3', -14)
@@ -110,7 +110,7 @@ cue(t + 1.1, 'block/sand/sand13', 0)
 
 # 14. ...crunch. Pfft! PFFT! sand! AGAIN?!
 t = beat({'MIK': A('MIK', 'shocked_freeze', 'dizzy', look='V2', act=[{'t': 0.4, 'pose': 'angry_fists', 'face': 'shout'}] + shake(0.0, 2.6, 2.5))},
-         lens('MIK', 'V2', d=7.6, side=60), [('MIK', 'Pfft! PFFT! Sand! AGAIN?!', 0.2)],
+         lens('MIK', 'V2', d=7.6, side=60), [('MIK', 'Ugh! Sand! AGAIN?!', 0.2)],
          fx=[fx('crumbs', 'MIK', 0.2, tex='sand'), fx('crumbs', 'MIK', 0.8, tex='sand'), fx('dizzy', 'MIK', 1.2)],
          props=cakes([-2.4, -1.2]))
 cue(t + 0.2, 'block/sand/sand14', -4)
@@ -118,7 +118,7 @@ cue(t + 0.8, 'block/sand/sand15', -4)
 
 # 15. the second «villager» swallows the last bite: done! burp!
 t = beat({'V2': A('V2', 'hold_item_forward', 'joy', look='HOST', act=[{'t': 0.1, 'pose': 'eat_bite'}, {'t': 0.3, 'pose': 'hands_up_small', 'face': 'joy'}, {'t': 1.3, 'pose': 'proud_hands_hips'}])},
-         lens('V2', 'HOST', d=7.6, side=60), [('V2', 'Done! *BURP*', 0.4)], dur=2.0,
+         lens('V2', 'HOST', d=7.6, side=60), [('V2', 'Done! I win!', 0.4)], dur=2.0,
          fx=[fx('sparkles', 'V2', 0.4)])
 cue(t + 1.0, 'random/burp', -2)
 
@@ -142,8 +142,8 @@ talk('SIS', 'Wait... why does THAT villager have a bucket of sand?', 'V1', 'poin
 
 # 20. the «villager» hides the bucket behind his back and laughs: the boss's own laugh
 t = beat({'V1': A('V1', 'arms_crossed_smug', 'laugh', look='SIS', props=[hold('bucket', scale=0.35, side='Left', t1=0.5)],
-                  act=[{'t': 0.5, 'pose': 'laugh_bend'}, {'t': 1.6, 'pose': 'shocked_freeze', 'face': 'fear'}, {'t': 2.1, 'pose': 'look_up', 'face': 'smug'}])},
-         lens('V1', 'SIS', d=9.0, side=-50), [('V1', 'Hehehe! I mean... hrrm. La la la...', 0.3)], fx=[fx('sweat', 'V1', 1.7)])
+                  act=[{'t': 0.5, 'pose': 'laugh_bend'}, {'t': 1.6, 'pose': 'shocked_freeze', 'face': 'fear'}, {'t': 2.1, 'pose': 'arms_crossed_smug', 'face': 'smug'}])},
+         wide('V1', [POS['V1'][0] - 2.5, 5.0, POS['V1'][1] - 8.5], [POS['V1'][0], 4.0, POS['V1'][1]], 42), [('V1', 'Hehehe! I mean... hrrm. La la la...', 0.3)], fx=[fx('sweat', 'V1', 1.7)])
 cue(t + 0.3, 'mob/pillager/celebrate1', -10)
 
 # 21. the sister's eyes go narrow: that laugh... I KNOW that laugh!
