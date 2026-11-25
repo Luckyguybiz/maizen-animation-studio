@@ -22,6 +22,9 @@ EXTRA = {
         (30, 1.1, 'SIS', 'Sorry, little brother!'),
         (13, 0.3, 'SIS', 'Heave... HO!'),
         (1, 1.9, 'MIKF', 'Extra... cheese...'),
+        # the manager, #113: they jump at the scream with no sound: a gasp each
+        (5, 0.1, 'JJ', 'Whoa! A shark?!'),
+        (6, 0.05, 'SIS', 'Eeek!'),
     ],
     'part2v': [
         (3, 0.1, 'JJ', 'Hey, a volleyball court!'),

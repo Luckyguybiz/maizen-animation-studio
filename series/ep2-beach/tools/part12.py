@@ -134,8 +134,11 @@ cue(t + 0.2, 'entity/player/attack/sweep1', -6)
 
 # 12. wide over the pier: the ring whirls down at JJ standing at the end
 t = shot(1.3, {
-    'JJ': actor(PE[0], PE[1] + 3, 0, 'stand_worried', 'anger', act=[{'t': 0.0, 'pose': 'look_up'}] + shake(0.3, 0.8, 2.0), dy=2.5),
-}, cam('JJ', [PE[0] + 14, 7.0, PE[1] + 16], [PE[0] - 2, 4.0, PE[1] + 2], 46),
+    # (the manager, #114: his head jerked; he must look like someone catching a thing from above): arms up to it, his
+    # eyes on it the whole way down, no shake of the head
+    'JJ': actor(PE[0], PE[1] + 3, 0, 'look_up', 'surprise', act=[{'t': 0.15, 'pose': 'arms_up'}, {'t': 0.9, 'pose': 'hands_up_small'}], dy=2.5, life=False),
+}, cam('JJ', [PE[0] + 15, 5.0, PE[1] + 17], [PE[0] + 1, 9.5, PE[1] + 4], 54),   # low, up at him and at what falls to him
+    gaze={'at': [PE[0] + 1.0, 13.0, PE[1] + 6.0], 'who': ['JJ']},
     props=[prop('duckring', [PE[0] + 10, 22, PE[1] + 30], to=[PE[0], 14, PE[1] + 3], tm=0.0, dur=1.3, arc=3, spin=900, scale=RING)])
 cue(t, 'entity/player/attack/sweep2', -8)
 
@@ -350,4 +353,6 @@ accept('slide SIS@5', 'сестра вскакивает с полотенца')
 for k in (4, 8):
     accept(f'slide MIKF@{k}', 'Майки сидит на надувном кольце на воде, его крутит и подбрасывает')
 
+accept('hand SIS@12', 'сестра замахивается уточкой для броска: уточка на миг у лица')
+accept('hand BOSSW@23', 'плавник надет на шлем главаря: он над лицом, лицо видно')
 done()
