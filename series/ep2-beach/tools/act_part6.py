@@ -16,9 +16,9 @@ with after(3):
 # tower pops out of the sand; the second, higher; the gate's arch folds up by itself; the flag snaps up on top; from above
 # the dust settles in a ring round the whole great castle
 with after(4):
-    t = shot(2.0, {'DSIS': actor(*SIS_S, 180, 'power_spread', 'anger', dy=3.0),
-                   'JJ': actor(JJ_S[0] - 2, JJ_S[1] + 3, yaw_to((JJ_S[0] - 2, JJ_S[1] + 3), SIS_S), 'flinch_cover', 'fear'),
-                   'HOST': actor(HOST_F[0] + 4, HOST_F[1] + 4, yaw_to((HOST_F[0] + 4, HOST_F[1] + 4), SIS_S), 'flinch_cover', 'fear')},
+    t = shot(2.0, {'DSIS': actor(*SIS_S, 180, 'power_spread', 'anger', act=[{'t': 0.1, 'turn': 40, 'dur': 1.8}], dy=3.0),   # she turns slowly in the whirl
+                   'JJ': actor(JJ_S[0] - 2, JJ_S[1] + 3, yaw_to((JJ_S[0] - 2, JJ_S[1] + 3), SIS_S), 'flinch_cover', 'fear', act=[{'t': 0.4, 'move': [0.0, 1.2], 'dur': 0.8}]),   # a step back from the wind
+                   'HOST': actor(HOST_F[0] + 4, HOST_F[1] + 4, yaw_to((HOST_F[0] + 4, HOST_F[1] + 4), SIS_S), 'flinch_cover', 'fear', act=[{'t': 0.6, 'move': [0.8, 0.8], 'dur': 0.8}])},
              cam('DSIS', [SIS_S[0] - 4, 5.0, SIS_S[1] + 18], [SIS_S[0], 4.0, SIS_S[1]], 54), light=SUN,
              fx=AURA() + RING_SAND(0.0) + RING_SAND(0.8) + [fx('smoke', 'DSIS', 0.0, dur=2.0, rate=6, color=[220, 200, 150], size=1.6)])
     cue(t, 'entity/player/attack/sweep3', -6)

@@ -8,7 +8,7 @@ EXTRA = {
         (3, 0.1, 'MIKF', "Huh? What's that?"),
         (10, 0.1, 'JJ', "I'm coming, buddy!"),
         (12, 0.1, 'SIS', 'JJ! Catch this!'),
-        (14, 0.1, 'JJ', 'Wait... not at me!'),
+        (14, 0.1, 'JJ', 'Mikey? Where are you?'),   # the manager, #172: he must not know the duck flies at him (was «Wait... not at me!»)
         (16, 0.1, 'JJ', 'Whoaaa!'),
         (20, 0.1, 'JJ', 'Uh oh... nice sharky...'),
         (21, 0.1, 'JJ', 'Gulp!'),

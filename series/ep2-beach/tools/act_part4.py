@@ -21,7 +21,7 @@ with after(11):
 # 3-5, after shot 14: JJ's shovel bites into the sand; the sister fills her bucket and slaps it; Mikey turns his bucket over:
 # a neat little tower; he lifts the bucket, the tower slumps
 with after(14):
-    t = shot(1.0, {'JJ': actor(*JJ_P, yaw_to(JJ_P, C1), 'dig', 'anger', act=[{'t': 0.3, 'pose': 'push_hands'}, {'t': 0.6, 'pose': 'dig'}], wear=[{'kind': 'spade', 'part': 'Right Arm', 'at': [0, -0.9, -0.1], 'scale': 0.07, 'turn': [180, 0, 0]}])},
+    t = shot(1.0, {'JJ': actor(*JJ_P, yaw_to(JJ_P, C1), 'dig', 'anger', act=[{'t': 0.3, 'pose': 'push_hands'}, {'t': 0.6, 'pose': 'dig'}], props=[{'kind': 'spade', 'hand': 'Right'}])},
              cam('JJ', *lens(JJ_P, C1, 7.0, 3.6, 3.0, aim=1.6), 46),
              fx=[fx('crumbs', 'JJ', 0.3, tex='sand'), fx('dust', 'JJ', 0.3, tex='sand')])
     cue(t + 0.3, 'block/sand/sand4', -4)

@@ -99,7 +99,8 @@ accept('slide JJ@10', 'бег по доскам пирса: шаги идут б
 # 9. wide: he runs along the pier to its end
 t = shot(1.5, {
     'JJ': actor(5.0, -60.0, 0, 'run_happy', 'anger', act=[{'t': 0.0, 'walk': [[5.0, -94.0]], 'dur': 1.5, 'run': True}], dy=2.5),
-}, cam('JJ', [9.0, 6.0, -104.0], [5.0, 4.0, -70.0], 46))   # from the pier's end: he runs at us, his face to us (#142: he ran off sideways, then stood frozen)
+    'MIKF': actor(MX, MZ, 160, 'idle_relaxed', 'cry', act=[{'t': 0.0, 'pose': 'scared_hands_up'}], dy=-1.9),
+}, cam('JJ', [-6.0, 9.0, -48.0], [22.0, 2.0, -80.0], 50), back=True)   # (the manager, #170: he ran at the lens looking into it, and Mikey was nowhere): from behind him, over the pier, Mikey crying on his duck out to sea at the right, the way JJ runs
 for k in range(0, 15, 3):
     cue(t + k / 10, f'step/wood{1 + (k // 3) % 6}', -10)
 
@@ -123,12 +124,13 @@ t = shot(1.3, {
 cue(t + 0.1, 'random/pop', -6)
 accept(f'wall SIS@{k_now()}', 'сестра держит спасательный круг у руки')
 
-# 11. the throw: the ring spins off over the beach in a high arc; far off on the pier's end JJ waves at Mikey (the
-# owner, 24.11: JJ was gone from the pier in this shot)
+# 11. the throw: the ring spins off over the beach in a high arc; far off on the pier's end JJ looks out to sea for Mikey
+# (the owner, 24.11: JJ was gone from the pier in this shot; the manager, #171: he stood in a pose nobody could read)
 t = shot(1.0, {
     'SIS': actor(BEACH[0] + 4, BEACH[1] + 1, 0, 'wind_up_r', 'joy', act=[{'t': 0.15, 'pose': 'throw_up_r'}]),
-    'JJ': actor(PE[0], PE[1] + 3, 0, 'arms_up', 'anger', dy=2.5),
+    'JJ': actor(PE[0], PE[1] + 3, 0, 'stand_worried', 'worry', dy=2.5, life=False),
 }, cam('SIS', [BEACH[0] - 4, 5.0, BEACH[1] + 9], [BEACH[0] - 2, 5.0, BEACH[1] - 30], 50), back=True,   # over her shoulder to the pier: the throw and JJ far off (the lens had gone round to her face, the pier behind it)
+    gaze={'at': [MX, 1.0, MZ], 'who': ['JJ']},
     props=[prop('duckring', [BEACH[0] + 4.5, 5.0, BEACH[1] - 0.5], to=[BEACH[0] + 2, 13, BEACH[1] - 30], tm=0.2, dur=0.8, arc=6, spin=720, scale=RING)])
 cue(t + 0.2, 'entity/player/attack/sweep1', -6)
 
@@ -137,7 +139,7 @@ t = shot(1.3, {
     # (the manager, #114: his head jerked; the pose stays, he looks out over the water for Mikey, the ring coming down
     # on him from behind): no shake, no breathing nod of the head, his eyes on the sea where Mikey is
     'JJ': actor(PE[0], PE[1] + 3, 0, 'stand_worried', 'worry', dy=2.5, life=False),
-}, cam('JJ', [PE[0] - 3.5, 6.2, PE[1] + 10.5], [PE[0] + 1.0, 5.2, PE[1] + 3], 44),   # closer, clear of the pier's posts, three quarters: he looks off to the sea
+}, cam('JJ', [PE[0] - 3.5, 6.2, PE[1] + 10.5], [PE[0] + 0.2, 5.8, PE[1] + 3], 44),   # (the manager, #172: he was soft) the lens on his head, so the focus holds him   # closer, clear of the pier's posts, three quarters: he looks off to the sea
     gaze={'at': [SEA_MIK[0], 1.0, SEA_MIK[1]], 'who': ['JJ']},
     props=[prop('duckring', [PE[0] + 10, 22, PE[1] + 30], to=[PE[0], 14, PE[1] + 3], tm=0.0, dur=1.3, arc=3, spin=900, scale=RING)])
 cue(t, 'entity/player/attack/sweep2', -8)
@@ -267,7 +269,7 @@ FIN_HAT = {'kind': 'fin_helmet', 'part': 'Head', 'at': [0, 0.85, 0.1], 'scale': 
 t = shot(2.0, {
     'BOSSW': actor(BX, BZ, 160, 'evil_rub_hands', 'smug', act=[{'t': 0.0, 'lift': 0.8, 'dur': 0.5}] + busy('evil_rub_hands', 'arms_crossed_smug', 0.3, 2.0, 0.5),
                    dy=-2.5, wear=[FIN_HAT]),
-}, cam('BOSSW', [BX - 7.5, 3.8, BZ + 4.5], [BX, 3.6, BZ], 42, move='push', amt=0.15),   # three quarters: the fin in profile on his helmet
+}, cam('BOSSW', *lens((BX, BZ), (BX - 0.34, BZ + 0.94), 6.5, 2.6, 2.0, aim=2.6), 42, move='push', amt=0.15),   # (the manager, #173: it was not clear what happened) before him, he in the middle of the frame, the fin on his helmet against the sky
     fx=[fx('emote', 'BOSSW', 0.8, icon='like', dur=1.0), {'type': 'splash', 't': 0.0, 'on': 'BOSSW', 'count': 12}, {'type': 'splash', 't': 0.3, 'on': 'BOSSW', 'count': 6}])
 say(t + 0.4, 'BOSSW', 'Hehehe...', 1.2)
 cue(t + 0.1, 'mob/pillager/idle1', -4)

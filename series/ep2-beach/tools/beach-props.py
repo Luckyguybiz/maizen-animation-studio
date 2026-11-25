@@ -198,6 +198,12 @@ PROPS['vball'] = {'cells': _gc.volleyball(), 'hand': 0}
 PROPS['vnet'] = {'cells': _gc.volley_net()}
 # 'hand' turns the item about the forearm: 90 = out of the fist forward, the blade to what is dug (0 put it along the arm
 # over the shoulder, behind the back: the owner's notes #133, #134)
-PROPS['spade'] = {'cells': _gc.item_cells('iron_shovel'), 'hand': 90}
-PROPS['spade_gold'] = {'cells': _gc.item_cells('golden_shovel'), 'hand': 90}
-PROPS['spade_wood'] = {'cells': _gc.item_cells('wooden_shovel'), 'hand': 90}
+# items of the game (the engine holds them as the game does: its own display transforms, its size; 25.11.2026, the
+# owner: «лопату и все предметы должны держать как в майнкрафте»). Before: cells of the item's picture with 'hand': 90
+PROPS['spade'] = {'item': 'iron_shovel'}
+PROPS['spade_gold'] = {'item': 'golden_shovel'}
+PROPS['spade_wood'] = {'item': 'wooden_shovel'}
+# the melon slice (the manager, #176: it sat inside the hand; it was a melon block) and the old shovels of cells
+PROPS['slice'] = {'item': 'melon_slice'}
+PROPS['shovel'] = {'item': 'iron_shovel'}
+PROPS['shovel_gold'] = {'item': 'golden_shovel'}

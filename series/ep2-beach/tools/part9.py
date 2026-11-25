@@ -8,7 +8,7 @@ part('part9')
 X0, Z0 = TOWEL
 MOON = 'blocky-moon'
 MIK_B = (X0, Z0)
-SPADE = prop('shovel_gold', [X0 + 1.4, 0.6, Z0 - 0.4], scale=0.3)
+SPADE = prop('shovel_gold', [X0 + 1.4, 0.6, Z0 - 0.4], scale=0.08)
 CRAB_AT = [X0 + 3.0, 0, Z0 - 4.5]
 # the crab (the owner, 25.11, #85: «нужна моделька реальная и качественно анимацию сделать всю»): a crab of boxes in the
 # game's way (game_cells.crab_frames), walking sideways on its legs by frames, snapping its claws; on the boss's nose it

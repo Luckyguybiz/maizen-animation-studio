@@ -91,7 +91,7 @@ part('part8s')
 SX, SZ = -165.0, 14.0
 SELLER = (SX, SZ)
 JJ_A, SIS_A, MIK_A = (SX - 4.0, SZ - 10.0), (SX + 0.5, SZ - 10.5), (SX + 4.5, SZ - 10.0)
-SLICES = [prop('slice', [SX + dx, 2.6, SZ - 3.6], scale=0.25) for dx in (-1.6, 0.0, 1.6)]
+SLICES = [prop('slice', [SX + dx, 2.6, SZ - 3.6], scale=0.035) for dx in (-1.6, 0.0, 1.6)]
 
 # 1. wide: the three walk up to the striped stand, the host behind the counter in an apron of a smile
 t = shot(2.4, {'JJ': actor(JJ_A[0] - 2, JJ_A[1] - 8, 180, 'stand_smile', 'joy', act=[{'t': 0.0, 'walk': [list(JJ_A)], 'dur': 2.2}]),
@@ -117,8 +117,8 @@ for i in range(3):
     cue(t + 0.3 + 0.3 * i, 'random/pop', -8)
 
 # 4. they eat: crunch, hearts
-t = shot(2.0, {'JJ': actor(*JJ_A, 20, 'eat_bite', 'joy', act=busy('eat_bite', 'stand_smile', 0.0, 2.0, 0.4)),
-               'SIS': actor(*SIS_A, -20, 'eat_bite', 'joy', act=busy('stand_smile', 'eat_bite', 0.1, 2.0, 0.45))},
+t = shot(2.0, {'JJ': actor(*JJ_A, 20, 'eat_bite', 'joy', act=[{'t': 0.7, 'pose': 'stand_smile'}, {'t': 1.2, 'pose': 'eat_bite'}]),   # a bite, he chews, the next bite
+               'SIS': actor(*SIS_A, -20, 'stand_smile', 'joy', act=[{'t': 0.4, 'pose': 'eat_bite'}, {'t': 1.0, 'pose': 'stand_smile'}])},
          cam('JJ', [SX - 3.2, 5.8, SZ - 17.5], [SX - 1.7, 3.9, SZ - 10], 42),
          fx=[fx('eat', 'JJ', 0.1), fx('eat', 'SIS', 0.6), fx('hearts', 'SIS', 1.2)])
 for k in (0.1, 0.5, 0.9, 1.3):
@@ -128,7 +128,7 @@ say(t + 0.9, 'JJ', 'Mmm! So sweet!', 1.0)
 # 5. Mikey opens wide... and a gull swoops down and snatches his slice
 t = shot(1.6, {'MIK': actor(*MIK_A, 180, 'hold_item_forward', 'joy', act=[{'t': 0.0, 'face': 'shout'}, {'t': 0.3, 'pose': 'hands_up_small'}, {'t': 0.7, 'pose': 'shocked_freeze', 'face': 'surprise'}])},
          cam('MIK', [MIK_A[0] - 4.5, 6.3, MIK_A[1] - 6.0], [MIK_A[0], 4.0, MIK_A[1]], 40, shake=0.3, shake_t=0.6),
-         props=[prop('slice', [MIK_A[0] + 0.2, 4.4, MIK_A[1] - 1.2], to=[MIK_A[0] - 8, 12, MIK_A[1] - 10], tm=0.6, dur=0.8, arc=2, scale=0.25),
+         props=[prop('slice', [MIK_A[0] + 0.2, 4.4, MIK_A[1] - 2.2], to=[MIK_A[0] - 8, 12, MIK_A[1] - 10], tm=0.6, dur=0.8, arc=2, scale=0.035),
                 prop('gull', [MIK_A[0] + 10, 10, MIK_A[1] - 4], to=[MIK_A[0] + 0.2, 5.2, MIK_A[1] - 1.2], tm=0.0, dur=0.6, scale=0.25, t1=0.6),
                 prop('gull', [MIK_A[0] + 0.2, 5.2, MIK_A[1] - 1.2], to=[MIK_A[0] - 8, 12.8, MIK_A[1] - 10], tm=0.6, dur=0.8, arc=2, scale=0.25, t0=0.6)], side=True)
 cue(t + 0.55, 'mob/parrot/idle4', -4)
@@ -142,8 +142,8 @@ say(t + 0.05, 'MIK', 'HEY! My slice!', 0.9)
 
 # 7. he chases the gull down the beach to the sea; JJ and the sister laugh
 # (Mikey has run off between the shots: the two laugh after him, the gull flying off with his slice over them)
-t = shot(2.2, {'JJ': actor(*JJ_A, 20, 'laugh_bend', 'laugh', act=busy('laugh_bend', 'point_laugh', 0.0, 2.2, 0.45)),
-               'SIS': actor(*SIS_A, 0, 'laugh_bend', 'laugh', act=busy('point_laugh', 'laugh_bend', 0.1, 2.2, 0.45))},
+t = shot(2.2, {'JJ': actor(*JJ_A, 20, 'laugh_bend', 'laugh', act=[{'t': 0.7, 'pose': 'point_laugh'}, {'t': 1.4, 'pose': 'laugh_bend'}]),   # doubled up, he points, doubles up again
+               'SIS': actor(*SIS_A, 0, 'point_laugh', 'laugh', act=[{'t': 0.5, 'pose': 'laugh_bend'}, {'t': 1.3, 'pose': 'point_laugh'}])},
          cam('JJ', [SX - 3, 6.5, SZ - 22], [SX - 1, 3.6, SZ - 10], 50),
          props=[prop('gull', [MIK_A[0] - 4, 9, MIK_A[1] - 14], to=[MIK_A[0] + 10, 12, -50], tm=0.0, dur=2.2, scale=0.25)])
 say(t + 0.3, 'SIS', 'Hahaha! Run, Mikey, run!', 1.4)

@@ -36,10 +36,11 @@ JJ_MID = P(0, -0.5)                     # the middle of the sleeper's body: what
 FACE = E(0, 1.55, 2.25)                 # the tip of JJ's nose, lying on his back: the chicken stands on it, over his face
 MOUND = prop('mound', E(0, 0.35, -0.9), scale=0.32)
 BODY = prop('sandbody', E(0, 0.35, -0.9), scale=0.26)
-MELON = prop('slice', E(-4.2, 0, 3.8), scale=0.35)
+MELON = prop('slice', E(-4.2, 0, 3.8), scale=0.04)
 # a digger's shovel worn on the forearm as its continuation, the blade down into the sand (held by the fist across the
 # forearm, the shovel of a digger whose arm reaches forward pointed up past the face: the coordinator, 25.11)
-DIG = lambda kind: {'kind': kind, 'part': 'Right Arm', 'at': [0, -0.9, -0.1], 'scale': 0.07, 'turn': [180, 0, 0]}
+# a shovel in the right hand, held as the game holds it (the engine, 25.11.2026; before: worn on the forearm by hand)
+DIG = lambda kind: {'kind': kind, 'hand': 'Right'}
 CHICK = 1 / 34                           # half the game's chicken: it stands on his nose, his face round it
 FLAP = ['chicken_flap1', 'chicken_flap2']
 PECK = ['chicken', 'chicken_peck']
@@ -123,7 +124,7 @@ say(t + 0.3, 'MIK', 'Hehehe...', 1.0)
 MIK_DIG = P(-3.2, 0)
 t = shot(2.4, {
     'JJ': actor(*JJ_BED, 0, 'lying_back', 'closed', act=snore(0.0, 2.4)),
-    'MIK': actor(*MIK_DIG, yaw_to(MIK_DIG, JJ_MID), 'dig', 'joy', act=busy('dig', 'push_hands', 0.0, 2.4, 0.4), wear=[DIG('spade')]),
+    'MIK': actor(*MIK_DIG, yaw_to(MIK_DIG, JJ_MID), 'dig', 'joy', act=busy('dig', 'push_hands', 0.0, 2.4, 0.4), props=[DIG('spade')]),
 }, cam('MIK', E(-1.4, 10.0, 0.6), E(-1.4, 0, 0), 46),
     props=piles(E(-7.0, 0, -2.6), 0.2, 1.6) + mound_grows(1.2, 2.4, 0.06, 0.14, 2),
     fx=[fx('crumbs', 'MIK', k, tex='sand') for k in (0.0, 0.4, 0.8, 1.2, 1.6, 2.0)] + [fx('dust', 'MIK', k, tex='sand') for k in (0.5, 1.5)],
@@ -135,8 +136,8 @@ for k in (0.0, 0.4, 0.8, 1.2, 1.6, 2.0):
 SIS_DIG = P(3.2, 0)
 t = shot(2.6, {
     'JJ': actor(*JJ_BED, 0, 'lying_back', 'closed', act=snore(0.0, 2.6)),
-    'MIK': actor(*MIK_DIG, yaw_to(MIK_DIG, JJ_MID), 'dig', 'laugh', act=busy('dig', 'push_hands', 0.0, 2.6, 0.4), wear=[DIG('spade')]),
-    'SIS': actor(*SIS_DIG, yaw_to(SIS_DIG, JJ_MID), 'dig', 'laugh', act=busy('push_hands', 'dig', 0.1, 2.6, 0.45), wear=[DIG('spade_wood')]),
+    'MIK': actor(*MIK_DIG, yaw_to(MIK_DIG, JJ_MID), 'dig', 'laugh', act=busy('dig', 'push_hands', 0.0, 2.6, 0.4), props=[DIG('spade')]),
+    'SIS': actor(*SIS_DIG, yaw_to(SIS_DIG, JJ_MID), 'dig', 'laugh', act=busy('push_hands', 'dig', 0.1, 2.6, 0.45), props=[DIG('spade_wood')]),
 }, cam('SIS', E(-0.5, 4.2, -10.0), E(0, 1.6, 0.5), 48, move='push', amt=0.1),
     props=mound_grows(0.0, 2.4, 0.14, 0.32, 4) + [prop('sandpile3', E(-7.0, 0, -2.6), scale=0.25)],
     fx=[fx('crumbs', 'MIK', 0.3, tex='sand'), fx('crumbs', 'SIS', 0.8, tex='sand'), fx('crumbs', 'MIK', 1.4, tex='sand'),
@@ -179,8 +180,8 @@ cue(t + 1.3, 'mob/chicken/step1', -8)
 
 # 39. it pecks his nose; he wrinkles it and sneezes, the chicken jumps
 t = shot(1.3, {
-    'JJ': actor(*JJ_BED, 0, 'lying_back', 'closed', act=snore(0.0, 0.6) + [{'t': 0.6, 'face': 'surprise', 'cycle': 'shake', 'cdur': 0.5, 'hz': 3.0}]),
-}, cam('JJ', E(-2.5, 3.4, 6.0), E(0, 1.0, 1.4), 40, shake=0.3, shake_t=0.65),
+    'JJ': actor(*JJ_BED, 0, 'lying_back', 'closed', act=snore(0.0, 0.6) + [{'t': 0.6, 'face': 'surprise', 'lift': 0.2, 'dur': 0.2}]),
+}, cam('JJ', E(-4.5, 4.6, 8.5), E(0, 1.0, 1.4), 44, shake=0.3, shake_t=0.65),   # (the manager, #185: nobody could tell what happened) wider: the chicken at his nose and his face both clear; the sneeze a jolt of the body, not the head's jerk
     props=[BODY] + critter(PECK, FACE, t0=0.0, t1=0.65, every=0.16, scale=CHICK, yaw=180)
     + critter(FLAP, FACE, to=[FACE[0], FACE[1] + 1.2, FACE[2]], t0=0.65, every=0.08, tm=0.65, dur=0.3, scale=CHICK, yaw=180, arc=0.5))
 cue(t + 0.1, 'mob/chicken/say2', -6)
@@ -232,7 +233,8 @@ HILLP = prop('sandhill', [HILL[0], 0, HILL[1]], scale=0.17, yaw=90)
 t = shot(2.4, {
     'MIK': actor(*P(-6, -10), 90, 'run_scared', 'laugh', act=[{'t': 0.0, 'walk': [list(P(-24.5, -10))], 'dur': 2.3, 'run': True}]),
     'JJ': actor(*P(1, -7), 90, 'angry_fists', 'anger', act=[{'t': 0.1, 'walk': [list(P(-17, -7))], 'dur': 2.3, 'run': True}]),
-}, cam('JJ', E(-36, 4.4, -8.5), E(-14, 3.0, -10), 30, move='pull', amt=0.2), props=[HILLP])
+}, cam('JJ', E(-36, 4.4, -8.5), E(-14, 3.0, -10), 30, move='pull', amt=0.2), props=[HILLP],
+    fx=[fx('dust', w, k, tex='sand') for w in ('MIK', 'JJ') for k in (0.3, 0.9, 1.5, 2.1)])   # (#186) sand from their heels
 for k in range(0, 23, 3):
     cue(t + k / 10, f'block/sand/sand{1 + k % 12}', -12)
 say(t + 0.3, 'MIK', 'Hahaha! Catch me!', 1.4)
@@ -336,7 +338,8 @@ t = shot(1.8, {
     'MIK': actor(*MIKX, -60, 'run_happy', 'joy', act=[{'t': 0.0, 'walk': [list(RUN_TO[0])], 'dur': 1.7, 'run': True}]),
     'JJ': actor(*JJ_L, -60, 'run_happy', 'joy', act=[{'t': 0.3, 'walk': [list(RUN_TO[1])], 'dur': 1.5, 'run': True}]),
     'SIS': actor(*SIS_L2, -60, 'run_happy', 'joy', act=[{'t': 0.4, 'walk': [list(RUN_TO[2])], 'dur': 1.4, 'run': True}]),
-}, cam('JJ', E(1.0, 3.8, -9.0), E(-16, 3.0, -9.0), 46), props=[HILLP])
+}, cam('JJ', E(1.0, 3.8, -9.0), E(-16, 3.0, -9.0), 46), props=[HILLP],
+    fx=[fx('dust', w, k, tex='sand') for w in ('MIK', 'JJ', 'SIS') for k in (0.3, 0.8, 1.3)])   # (#186) sand from their heels
 for k in range(0, 18, 3):
     cue(t + k / 10, f'block/sand/sand{1 + k % 12}', -12)
 

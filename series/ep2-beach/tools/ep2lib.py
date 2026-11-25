@@ -161,10 +161,18 @@ def fx(kind, on, at, **kw):
     return f
 
 
+# the things that are items of the game in the library (beach-props.py, `item`): held, they are the game's own size
+# whatever `scale` says; lying or flying by themselves they are one block at scale 1, where the cells of before were
+# 16 to a block, so their `scale` is taken 16 times
+ITEMS = {'spade', 'spade_gold', 'spade_wood', 'slice', 'shovel', 'shovel_gold'}
+
+
 def prop(kind, at, **kw):
     p = {'kind': kind, 'at': [round(v, 3) for v in at]}
     for k, v in kw.items():
         p[k] = [round(x, 3) for x in v] if isinstance(v, (list, tuple)) else v
+    if kind in ITEMS and 'hand' not in p and isinstance(p.get('scale'), (int, float)):
+        p['scale'] = round(p['scale'] * 16, 3)
     return p
 
 
@@ -286,22 +294,22 @@ def say(t, who, text, dur, key=None):
 
 
 def busy(a, b, t0, t1, step=0.5, face=None):
-    """two poses in turn from t0 to t1 every `step` seconds: the engine's rule against a body standing idle"""
-    out, t, k = [], t0, 0
-    while t < t1 - 0.05:
-        e = {'t': round(t, 2), 'pose': a if k % 2 == 0 else b}
-        if face and k == 0:
-            e['face'] = face
-        out.append(e)
-        t += step
-        k += 1
-    return out
+    """the body takes the pose `a` at t0 and holds it. Before 25.11.2026 this put two poses in turn every `step` seconds
+    to pass the engine's rule against a body standing idle; on the screen it read as twitching (the owner, #151, #169:
+    «они просто стоят на месте и просто дёргаются»). A body that listens or looks on is at rest for the engine now
+    (its rules idle, still and frozen do not ask it to move), and work is shown by what is done: a thing that moves, an
+    effect of the game, a step, a hand that goes to the thing. `b`, `t1` and `step` stay for the calls that name them."""
+    e = {'t': round(t0, 2), 'pose': a}
+    if face:
+        e['face'] = face
+    return [e]
 
 
-def sway(t0, t1, deg=3.0, every=0.9, lift=0.07):
+def sway(t0, t1, deg=3.0, every=0.9, lift=0.0):
     """a body at rest shifts its weight: the whole body turns a few degrees to one side, to the other, and at the end
-    back to where it stood, with a breath of a lift each time (in place of the engine's cycle «shake», which swings the
-    head ±30 degrees: the manager, 25.11, #114, #119, #121-#123)"""
+    back to where it stood (in place of the engine's cycle «shake», which swings the head ±30 degrees: the manager, 25.11,
+    #114, #119, #121-#123). Without the little lift of before (0.07 every 0.9 s): on the screen it was trembling knees
+    (the owner, 25.11, #150), and the engine no longer asks a body at rest to move"""
     out, t, k, at = [], t0, 0, 0.0
     while t + 0.3 < t1:
         last = t + every >= t1 - 0.3

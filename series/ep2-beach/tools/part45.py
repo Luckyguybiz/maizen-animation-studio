@@ -179,8 +179,10 @@ t = shot(1.8, {
     'BOSS': actor(*BOSS_P, 90, 'dig', 'smug', act=busy('dig', 'look_down', 0.0, 1.8, 0.35)),
     'P1': actor(*P1_P, -90, 'dig', 'smug', act=busy('look_down', 'dig', 0.0, 1.8, 0.35)),
     'P2': actor(*P2_P, 180, 'dig', 'smug', act=busy('dig', 'look_down', 0.1, 1.8, 0.35)),
-}, cam('BOSS', [C3[0] + 3, 5.0, C3[1] + 14], [C3[0], 2.6, C3[1]], 46), props=[BAD],
+}, cam('BOSS', [C3[0] + 3, 5.0, C3[1] + 14], [C3[0], 2.6, C3[1]], 46),
+    props=[dict(BAD, at=[C3[0], -1.5, C3[1]], to=[C3[0], 0, C3[1]], tm=0.0, dur=1.7)],   # the castle grows under their hands (work shown by the thing, not by two poses in turn)
     fx=[fx('crumbs', 'P1', 0.3, tex='sand'), fx('crumbs', 'BOSS', 0.9, tex='sand')])
+accept(f'wall castle_bad@{len(S["shots"])}', 'замок разбойников вырастает из песка')
 
 # 72. JJ's castle grows: towers
 t = shot(1.8, team(), cam('SIS', [C1[0] + 5, 4.4, C1[1] + 10], [C1[0], 2.8, C1[1]], 44), props=[castle('castle_jj2')],
@@ -393,7 +395,7 @@ say(t + 0.5, 'HOST', 'One minute left!', 1.0)
 cue(t + 0.5, 'block/bell/bell_use02', -6)
 
 # 106. Mikey looks over at crying JJ
-t = shot(1.2, {'MIK': actor(*MIK_P, -110, 'stand_worried', 'sad', act=busy('stand_worried', 'sad_slump', 0.0, 1.2, 0.6))},
+t = shot(1.2, {'MIK': actor(*MIK_P, -110, 'stand_worried', 'sad', act=[{'t': 0.5, 'pose': 'sad_slump'}])},   # his shoulders drop once
          cam('MIK', [MIK_P[0] - 5, 4.5, MIK_P[1] + 4], [MIK_P[0], 4.3, MIK_P[1]], 40))
 
 # 107. the sister lowers her head; the music drops away

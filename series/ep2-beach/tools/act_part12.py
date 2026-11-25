@@ -43,11 +43,13 @@ for g in ('wall', 'ground', 'slide'):
 
 # 4-5, after shot 11: JJ races along the pier, the lens travelling beside him; a leap over the last planks to its end
 with after(11):
-    t = shot(2.5, {'JJ': actor(5.0, -62.0, 0, 'run_happy', 'anger', act=[{'t': 0.0, 'walk': [[5.0, -90.0]], 'dur': 2.45, 'run': True}], dy=2.5)},
+    # (the manager, #170: he must run to the water where Mikey is): Mikey crying on his duck out at sea, JJ's eyes on him
+    t = shot(2.5, {'JJ': actor(5.0, -62.0, 0, 'run_happy', 'anger', act=[{'t': 0.0, 'walk': [[5.0, -90.0]], 'dur': 2.45, 'run': True}], dy=2.5),
+                   'MIKF': actor(MX, MZ, 160, 'idle_relaxed', 'cry', act=[{'t': 0.0, 'pose': 'scared_hands_up'}], dy=-1.9)},
              cam('JJ', [15.0, 4.6, -70.0], [5.0, 3.6, -80.0], 50, move='push', amt=0.2))
     for k in range(0, 25, 3):
         cue(t + k / 10, f'step/wood{1 + (k // 3) % 6}', -10)
-    t = shot(1.5, {'JJ': actor(5.0, -90.0, 0, 'run_happy', 'anger', act=[{'t': 0.0, 'walk': [[5.0, -95.0]], 'dur': 0.9, 'run': True}, {'t': 0.2, 'lift': 1.4, 'dur': 0.7, 'pose': 'hands_up_small'}, {'t': 0.95, 'pose': 'scared_hands_up'}], dy=2.5)},
+    t = shot(1.5, {'JJ': actor(5.0, -90.0, 0, 'run_happy', 'anger', act=[{'t': 0.0, 'walk': [[5.0, -95.0]], 'dur': 0.9, 'run': True}, {'t': 0.2, 'lift': 1.4, 'dur': 0.7, 'pose': 'hands_up_small'}, {'t': 0.95, 'pose': 'stand_worried'}], dy=2.5)},
              cam('JJ', [16.0, 4.0, -101.0], [5.0, 5.0, -92.0], 52))   # low over the water past the pier's end, up at his leap
     cue(t + 0.2, 'random/bow', -8)
     cue(t + 0.9, 'step/wood3', -6)
@@ -64,8 +66,9 @@ with after(13):
              props=[prop('duckring', [SIS0[0] + 0.5, 6.0, SIS0[1] - 1.0], to=[SIS0[0] - 2, 16, SIS0[1] - 30], tm=1.25, dur=0.75, arc=4, spin=900, scale=RING, t0=1.25)])
     cue(t + 0.3, 'entity/player/attack/sweep3', -6)
     cue(t + 1.25, 'entity/player/attack/sweep1', -6)
-    t = shot(2.0, {'JJ': actor(PE[0], PE[1] + 3, 0, 'stand_worried', 'surprise', act=[{'t': 1.4, 'pose': 'jolt_startle'}], dy=2.5)},
-             cam('JJ', [PE[0] + 22, 9.0, PE[1] + 26], [PE[0] + 2, 5.0, PE[1] + 6], 54),
+    # (the manager, #172: he must not know what flies at him): he looks out to sea for Mikey, the jolt only when it lands
+    t = shot(2.0, {'JJ': actor(PE[0], PE[1] + 3, 0, 'stand_worried', 'worry', act=[{'t': 1.5, 'pose': 'jolt_startle', 'face': 'surprise'}], dy=2.5)},
+             cam('JJ', [PE[0] + 22, 9.0, PE[1] + 26], [PE[0] + 2, 5.0, PE[1] + 6], 54), gaze={'at': [MX, 1.0, MZ], 'who': ['JJ']},
              props=[prop('duckring', [PE[0] + 14, 20, PE[1] + 40], to=[PE[0], 8.0, PE[1] + 3], tm=0.0, dur=1.5, arc=6, spin=1100, scale=RING)])
     cue(t + 1.5, 'random/pop', -4)
 accept_final('slide SIS@19', 'сестра раскручивается на месте')

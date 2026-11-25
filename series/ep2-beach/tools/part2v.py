@@ -226,26 +226,29 @@ say(t + 0.2, 'MIK', 'Point... for... nobody...', 1.3)
 
 # 21. the next rally (the owner: it was not clear what happened): low at the net, a pillager slithers under it on his
 # belly, grinning
-t = shot(1.2, {'P2': actor(NX + 1, NZ - 2, 0, 'lying_face_down', 'smug', act=[{'t': 0.0, 'move': [0.0, 4.0], 'dur': 1.1}])},
-         cam('P2', [NX + 6, 1.6, NZ + 5], [NX + 1, 0.8, NZ], 44), fx=[fx('emote', 'P2', 0.3, icon='like', dur=0.8)])
+# (the manager, #175: a man lying on the sand there made no sense): he ducks under the net bent double, on tiptoe
+t = shot(1.2, {'P2': actor(NX + 1, NZ - 2, 0, 'sneak', 'smug', act=[{'t': 0.0, 'move': [0.0, 4.0], 'dur': 1.1}])},
+         cam('P2', [NX + 6, 3.2, NZ + 12], [NX + 1, 2.2, NZ + 1], 48), back=True, fx=[fx('emote', 'P2', 0.6, icon='like', dur=0.6)])   # he comes out from under the net at us
 for k in (0.1, 0.5, 0.9):
     cue(t + k, f'block/sand/sand{6 + int(k * 5)}', -10)
 for g in ('slide', 'wall', 'ground'):
-    accept(f'{g} P2@{k_now()}', 'разбойник ползёт на животе под сеткой')
+    accept(f'{g} P2@{k_now()}', 'разбойник пригнувшись пролезает под сеткой')
+accept(f'hand P2@{k_now()}', 'разбойник пролезает под сеткой: она идёт по его лицу')
 
 # 22. JJ runs for the ball; the pillager's leg shoots out; JJ trips and slams face down into the sand
 TRIP = (NX + 1, NZ + 3)
-t = shot(1.8, {'P2': actor(TRIP[0] - 1.2, TRIP[1], -90, 'lying_face_down', 'smug', act=[{'t': 0.45, 'pose': 'kick_front'}, {'t': 0.9, 'pose': 'lying_face_down', 'face': 'laugh'}]),
+t = shot(1.8, {'P2': actor(TRIP[0] - 1.2, TRIP[1], -90, 'crouch_hide', 'smug', act=[{'t': 0.45, 'pose': 'kick_front'}, {'t': 0.9, 'pose': 'crouch_hide', 'face': 'laugh'}]),
                'JJ': actor(TRIP[0] + 4, TRIP[1] + 4, 315, 'run_happy', 'joy', act=[{'t': 0.0, 'walk': [[TRIP[0] + 0.6, TRIP[1] + 0.4]], 'dur': 0.5, 'run': True},
                                                                                     {'t': 0.5, 'pose': 'fall_forward', 'face': 'surprise', 'lift': 0.8, 'move': [-1.0, -2.9], 'dur': 0.45},
                                                                                     {'t': 0.95, 'pose': 'lying_face_down', 'face': 'dizzy'}])},
          cam('JJ', [TRIP[0] + 8.0, 3.0, TRIP[1] + 0.8], [TRIP[0], 1.4, TRIP[1] - 0.8], 46, shake=0.4, shake_t=0.95), back=True,
+         gaze={'at': [TRIP[0] + 1.0, 2.0, TRIP[1] + 1.0], 'who': ['P2']},
          fx=[fx('dust', 'JJ', 0.95, tex='sand'), fx('crumbs', 'JJ', 0.95, tex='sand'), fx('dizzy', 'JJ', 1.1, dur=0.6)])
 cue(t + 0.45, 'entity/player/attack/knockback1', -6)
 cue(t + 0.95, 'damage/fallsmall', -4)
 for w in ('slide', 'wall', 'ground'):
     accept(f'{w} JJ@{k_now()}', 'JJ спотыкается о ногу разбойника и падает лицом в песок')
-    accept(f'{w} P2@{k_now()}', 'разбойник лежит на песке и выставляет ногу')
+    accept(f'{w} P2@{k_now()}', 'разбойник сидит на корточках и выставляет ногу')
 
 S['shots'][-1]['yaw_ok'] = True       # staged in the engine's way of yaw (25.11)
 # 23. the pillagers laugh: our point
@@ -316,7 +319,7 @@ cue(t + 0.1, 'mob/pillager/idle3', -6)
 t = shot(2.4, {'BOSS': actor(BOSS_P[0], BOSS_P[1] - 3, 90, 'angry_fists', 'anger', act=[{'t': 0.0, 'walk': [[BOSS_P[0] + 24, BOSS_P[1] - 6]], 'dur': 2.3}]),
                'P1': actor(*P1_P, 90, 'stand_neutral', 'sad', act=[{'t': 0.1, 'walk': [[P1_P[0] + 24, P1_P[1] - 4]], 'dur': 2.3}]),
                'MIK': actor(NX + 4, JJ_P[1] + 2, 0, 'stand_smile', 'joy', act=[{'t': 1.0, 'pose': 'hand_on_chest', 'face': 'sad'}] + shake(1.2, 1.0, 2.0)),
-               'JJ': actor(NX - 1.4, JJ_P[1], 30, 'stand_smile', 'joy', act=busy('stand_smile', 'shrug', 0.0, 2.4, 0.5))},
+               'JJ': actor(NX - 1.4, JJ_P[1], 30, 'stand_smile', 'joy', act=[{'t': 1.9, 'pose': 'shrug'}])},   # one shrug as they go (in place of two poses in turn)
          cam('MIK', [NX + 6, 4.6, JJ_P[1] + 10], [NX + 2, 3.6, JJ_P[1] - 6], 50))
 say(t + 1.1, 'MIK', "I'm hungry...", 1.0)
 cue(t + 1.0, 'random/burp', -14)

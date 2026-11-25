@@ -5,11 +5,13 @@
 # his back on the towel, arms wide
 with after(2):
     F0 = P(-1, 16)
+    # (the manager, #186: it did not look like a real run): sand flying from their heels
     t = shot(2.0, {'SIS': actor(*P(4, 14), yaw_to(P(4, 14), P(4.5, 3)), 'run_happy', 'joy', act=[{'t': 0.0, 'walk': [list(P(4.5, 3))], 'dur': 1.3, 'run': True}, {'t': 1.35, 'pose': 'hold_high'}]),
                    'JJ': actor(*P(0, 15), yaw_to(P(0, 15), JJ_BED), 'run_happy', 'joy', act=[{'t': 0.0, 'walk': [list(JJ_BED)], 'dur': 1.4, 'run': True}, {'t': 1.45, 'pose': 'lying_back', 'face': 'joy'}]),
                    'MIK': actor(*P(-4, 16), yaw_to(P(-4, 16), P(-4.5, 4)), 'run_happy', 'joy', act=[{'t': 0.0, 'walk': [list(P(-4.5, 4))], 'dur': 1.6, 'run': True}])},
              cam('JJ', E(9, 4.6, -4), E(0, 2.4, 6), 54),
-             props=[prop('spade', E(5.2, 0, 2.6), scale=0.07, t0=1.4)])
+             props=[prop('spade', E(5.2, 0, 2.6), scale=0.07, t0=1.4)],
+             fx=[fx('dust', w, k, tex='sand') for w in ('SIS', 'JJ', 'MIK') for k in (0.2, 0.6, 1.0)])
     for k in (0.2, 0.6, 1.0, 1.4):
         cue(t + k, f'block/sand/sand{2 + int(k * 4)}', -10)
     cue(t + 1.45, 'block/sand/sand3', -6)
@@ -26,9 +28,9 @@ with after(7):
     t = shot(2.0, {'JJ': actor(*JJ_BED, 0, 'lying_back', 'closed', act=snore(0.0, 2.0)),
                    'MIK': actor(*MIK_D, yaw_to(MIK_D, JJ_MID), 'dig', 'smug', act=[{'t': 0.1, 'pose': 'push_hands'}, {'t': 0.45, 'pose': 'dig'},
                                                                                       {'t': 0.75, 'pose': 'push_hands'}, {'t': 1.1, 'pose': 'dig'},
-                                                                                      {'t': 1.4, 'pose': 'push_hands'}], wear=[DIG('spade')])},
+                                                                                      {'t': 1.4, 'pose': 'push_hands'}], props=[DIG('spade')])},
              cam('MIK', E(-3.0, 4.0, -7.5), E(-1.5, 1.6, -0.5), 48),
-             props=mound_grows(0.2, 1.8, 0.05, 0.14, 3),
+             props=mound_grows(0.2, 1.8, 0.14, 0.155, 3),   # (the manager, #183: the sand jumped between shots) on from the heap the shot before
              fx=[fx('crumbs', 'MIK', k, tex='sand') for k in (0.45, 1.1, 1.75)])
     for k in (0.45, 1.1, 1.75):
         cue(t + k, f'block/sand/sand{5 + int(k * 2)}', -5)
@@ -40,7 +42,7 @@ with after(7):
     cue(t + 1.0, 'block/sand/sand7', -5)
     t = shot(2.0, {'JJ': actor(*JJ_BED, 0, 'lying_back', 'closed', act=snore(0.0, 2.0))},
              cam('JJ', *top((X0, Z0 - 0.5), 11.0), 46),
-             props=[dict(MOUND, scale=0.2, t1=0.6), dict(MOUND, scale=0.28, t0=0.6, t1=1.3), dict(BODY, t0=1.3)],
+             props=[dict(MOUND, scale=0.16, t1=0.6), dict(MOUND, scale=0.17, t0=0.6, t1=1.3), dict(MOUND, scale=0.18, t0=1.3)],   # (#183) the heap grows on to where the next shot takes it up
              fx=[fx('poof', 'JJ', 0.6, color=[230, 215, 160]), fx('poof', 'JJ', 1.3, color=[230, 215, 160])])
     for k in (0.0, 0.6, 1.3):
         cue(t + k, 'random/pop', -7)

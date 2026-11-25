@@ -1,11 +1,11 @@
 # The scenarist's action for part 5 (series/ep2-beach/script/action-parts.md, 25.11): the three dirty tricks, without
 # words. Exec'd by part45.py before the part's done(), in its names.
-DIGW = {'kind': 'spade', 'part': 'Right Arm', 'at': [0, -0.9, -0.1], 'scale': 0.07, 'turn': [180, 0, 0]}
+DIGW = {'kind': 'spade', 'hand': 'Right'}     # held as the game holds it
 TOWER = (C1[0] + 2.2, C1[1] - 2.4)          # JJ's tower at the corner of his plot
 
 # 1, after shot 5: they build in a beat, he throws sand with his shovel, she pats it down; thumbs up to each other
 with after(5):
-    t = shot(2.0, {'JJ': actor(*JJ_P, yaw_to(JJ_P, C1), 'dig', 'joy', act=[{'t': 0.1, 'pose': 'push_hands'}, {'t': 0.5, 'pose': 'dig'}, {'t': 0.9, 'pose': 'push_hands'}, {'t': 1.4, 'pose': 'hold_out_r'}], wear=[dict(DIGW, t1=1.35)]),
+    t = shot(2.0, {'JJ': actor(*JJ_P, yaw_to(JJ_P, C1), 'dig', 'joy', act=[{'t': 0.1, 'pose': 'push_hands'}, {'t': 0.5, 'pose': 'dig'}, {'t': 0.9, 'pose': 'push_hands'}, {'t': 1.4, 'pose': 'hold_out_r'}], props=[dict(DIGW, t1=1.35)]),
                    'SIS': actor(*SIS_P, yaw_to(SIS_P, C1), 'dig', 'joy', act=[{'t': 0.3, 'pose': 'push_hands'}, {'t': 0.7, 'pose': 'dig'}, {'t': 1.1, 'pose': 'push_hands'}, {'t': 1.45, 'pose': 'hold_out_r'}])},
              cam('JJ', [C1[0], 5.0, C1[1] + 11], [C1[0], 2.2, C1[1]], 50), props=[castle('castle_jj1', C1)],
              fx=[fx('crumbs', 'JJ', k, tex='sand') for k in (0.1, 0.9)] + [fx('crumbs', 'SIS', k, tex='sand') for k in (0.3, 1.1)])
