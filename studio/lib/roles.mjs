@@ -108,7 +108,9 @@ export function roleText(roleId, session = null) {
   if (s?.scope?.length) lines.push(`Твоя зона: ${s.scope.join(', ')}.`);
   if (d.in) lines.push(`На входе: ${d.in}.`);
   if (d.out) lines.push(`На выходе: ${d.out}.`);
+  if (d.done) lines.push(`Готово, когда: ${d.done}.`);
   if (d.handover) lines.push(`Сдача: ${d.handover}.`);
+  if (d.ask) lines.push(`Кого спрашивать: ${d.ask}.`);
   lines.push('Перед коммитом: node studio/bin/roles.mjs check --session "<имя>" (чужие файлы не правь, проси их хозяина). Все роли: studio/ROLES.md.');
   return lines.join('\n');
 }

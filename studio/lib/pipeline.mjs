@@ -6,7 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { SERIES, EVENTS_FILE, statSafe, readJson } from './common.mjs';
-import { loadRoles, sessionRole } from './roles.mjs';
+import { loadRoles, sessionRole, globRe } from './roles.mjs';
 import { loadAgents } from './agents.mjs';
 import { loadNotes } from './notes.mjs';
 
@@ -14,10 +14,10 @@ const FILM_DIR = /^(episode\d+|ep\d+-[\w-]+)$/i;
 const TITLES = { episode1: 'Эпизод 1', 'ep2-beach': 'Пляж', 'ep3-wolves': 'Волки', 'ep4-pandas': 'Панды', 'ep5-golem': 'Голем' };
 
 // ---- события сдачи: лента только дописывается, поэтому читаем её с того места, где остановились
-const scan = { offset: 0, script: new Map(), toMontage: new Map(), montage: new Map() };
+const scan = { offset: 0, script: new Map(), toMontage: new Map(), toMontagePart: new Map(), montage: new Map() };
 function handovers() {
   let st; try { st = fs.statSync(EVENTS_FILE); } catch { return scan; }
-  if (st.size < scan.offset) { scan.offset = 0; scan.script.clear(); scan.toMontage.clear(); scan.montage.clear(); }
+  if (st.size < scan.offset) { scan.offset = 0; scan.script.clear(); scan.toMontage.clear(); scan.toMontagePart.clear(); scan.montage.clear(); }
   if (st.size === scan.offset) return scan;
   const fd = fs.openSync(EVENTS_FILE, 'r');
   try {
@@ -36,7 +36,10 @@ function handovers() {
       if (e.stage === 'script') scan.script.set(film, rec);
       else if (e.stage === 'montage') {
         const role = sessionRole(e.session || '', agents)?.role;
-        if (role === 'editor') scan.montage.set(film, rec); else scan.toMontage.set(film, rec);
+        // сдать можно весь фильм (--scene ep2-beach) или одну часть (--scene ep2-beach/x05)
+        if (role === 'editor') scan.montage.set(film, rec);
+        else if (String(e.scene).includes('/')) scan.toMontagePart.set(String(e.scene), rec);
+        else scan.toMontage.set(film, rec);
       }
     }
   } finally { fs.closeSync(fd); }
@@ -68,6 +71,21 @@ function filmState(id, { review }) {
   const rv = review ? review(id) : null;
   const approved = rv?.state === 'approved' || rv?.status === 'approved' || !!statSafe(path.join(dir, 'edit', 'approved.json'));
 
+  // части фильма: чья (сессия-аниматор, в чью зону входит план), нарисована ли, сдана ли в монтаж, стоит ли в монтаже
+  const R0 = loadRoles();
+  const clips = readJson(path.join(dir, 'edit', `${id}-montage.map.json`), null)?.clips || [];
+  const handedFilm = h.toMontage.get(id);
+  const parts = sceneDirs.filter((d) => statSafe(path.join(dir, 'scenes', d.name, 'plan.json'))).map((d) => {
+    const rel = `series/${id}/scenes/${d.name}/plan.json`;
+    const owner = Object.entries(R0.sessions).filter(([, s]) => s.role === 'animator' && (s.scope || []).some((g) => globRe(g).test(rel))).map(([n]) => n);
+    const video = newest(ls(path.join(dir, 'scenes', d.name)).filter((f) => f.isFile() && /\.mp4$/i.test(f.name) && !/draft|\.new\.mp4$/i.test(f.name)).map((f) => path.join(dir, 'scenes', d.name, f.name)));
+    const handedPart = h.toMontagePart.get(`${id}/${d.name}`);
+    const handedAt = handedPart?.time || (handedFilm && video && video.st.mtimeMs <= Date.parse(handedFilm.time) + 60000 ? handedFilm.time : null);
+    const inMontage = clips.filter((c) => c.src === d.name).length;
+    const state = inMontage ? 'montage' : handedAt ? 'handed' : video || (filmPlan && pieces) ? 'drawn' : 'planned';
+    return { id: d.name, owner: owner[0] || null, state, clips: inMontage, redrawn: !!(handedFilm && video && !handedPart && video.st.mtimeMs > Date.parse(handedFilm.time) + 60000) };
+  });
+
   const steps = {};
   // 1. сценарий
   steps.script = { done: !!h.script.get(id) || planned > 0, started: scriptFiles > 0, note: scriptFiles ? `файлов сценария ${scriptFiles}${h.script.get(id) ? ', сдан аниматору' : planned ? '' : ', аниматору не сдан'}` : 'сценария ещё нет' };
@@ -90,9 +108,9 @@ function filmState(id, { review }) {
     // первый несделанный шаг идёт сейчас; несделанный шаг после него, по которому уже есть файлы, начат заранее
     const state = x.done ? 'done' : !current ? 'now' : x.started ? 'begun' : 'wait';
     if (state === 'now') current = s.id;
-    return { id: s.id, name: s.name, role: loadRoles().roles[s.role]?.name || s.role, state, note: x.note, at: x.at || null };
+    return { id: s.id, name: s.name, role: s.who || loadRoles().roles[s.role]?.name || s.role, state, note: x.note, at: x.at || null };
   });
-  return { id, title: TITLES[id] || id, current, steps: list, openNotes };
+  return { id, title: TITLES[id] || id, current, steps: list, openNotes, parts };
 }
 
 /** все фильмы серии и их место на конвейере; review(ep): решение по черновику, если есть (lib/review.mjs filmReview) */
@@ -100,5 +118,5 @@ export function pipelineState({ review = null } = {}) {
   const films = ls(SERIES).filter((d) => d.isDirectory() && FILM_DIR.test(d.name)).map((d) => d.name)
     .sort((a, b) => Number(/\d+/.exec(a)?.[0] || 0) - Number(/\d+/.exec(b)?.[0] || 0));
   const R = loadRoles();
-  return { stages: R.pipeline.map((s) => ({ id: s.id, name: s.name, role: R.roles[s.role]?.name || s.role, out: s.out, next: s.next })), films: films.map((id) => { try { return filmState(id, { review }); } catch (e) { return { id, title: TITLES[id] || id, error: e.message, steps: [] }; } }) };
+  return { stages: R.pipeline.map((s) => ({ id: s.id, name: s.name, role: s.who || R.roles[s.role]?.name || s.role, out: s.out, next: s.next })), films: films.map((id) => { try { return filmState(id, { review }); } catch (e) { return { id, title: TITLES[id] || id, error: e.message, steps: [] }; } }) };
 }

@@ -1,15 +1,51 @@
 {
  "_about": "Роли студии (решение владельца 25.11.2026): кто что делает и не делает, чьи файлы, что на входе и на выходе, как сдаёт работу дальше. Описание словами: studio/ROLES.md. Читает: studio/bin/roles.mjs (кто владелец файла, проверка «чужие файлы»), session.mjs hello (роль сессии), студия (роль на полосе сессии, конвейер фильма). Шаблоны путей от корня проекта: ** любая глубина, * внутри имени. Порядок проверки: common (всем), shared (названным ролям по согласию), owns роли. Правит этот файл инженер студии по слову координатора.",
-
  "pipeline": [
-  { "id": "script", "name": "Сценарий", "role": "writer", "out": "сценарий ролика: сцены, реплики, шутки, хук", "next": "аниматору: сообщение и событие --stage script --status done" },
-  { "id": "animation", "name": "Анимация", "role": "animator", "out": "нарисованный материал: ролики частей или куски черновика и их plan.json", "next": "монтажёру: событие --stage montage --status done --scene <фильм> и сообщение (файлы, длины, известные промахи)" },
-  { "id": "montage", "name": "Монтаж и звук", "role": "editor", "out": "монтаж по листу решений (edit/edl.json): ролик монтажа, голоса, звуки, музыка, сведение, громкость, замер темпа", "next": "владельцу и менеджеру: черновик монтажа во вкладке «Готовое» и на сайте проверки" },
-  { "id": "approval", "name": "Одобрение", "role": "owner", "out": "заметки к месту в ролике, решение «всё готово» или «нужны правки»", "next": "правка монтажа монтажёру, правка внутри части её аниматору; одобрено: финал" },
-  { "id": "final", "name": "Финал", "role": "editor", "out": "финальный ролик 1920x1080 по одобренному монтажу", "next": "выпуск" },
-  { "id": "release", "name": "Выпуск", "role": "owner", "out": "обложки, название, описание, главы; ролик на канале", "next": "" }
+  {
+   "id": "script",
+   "name": "Сценарий",
+   "role": "writer",
+   "out": "сценарий ролика: сцены, реплики, шутки, хук",
+   "next": "аниматору: сообщение и событие --stage script --status done"
+  },
+  {
+   "id": "animation",
+   "name": "Анимация",
+   "role": "animator",
+   "out": "нарисованный материал: ролики частей или куски черновика и их plan.json",
+   "next": "монтажёру: событие --stage montage --status done --scene <фильм> и сообщение (файлы, длины, известные промахи)"
+  },
+  {
+   "id": "montage",
+   "name": "Монтаж и звук",
+   "role": "editor",
+   "out": "монтаж по листу решений (edit/edl.json): ролик монтажа, голоса, звуки, музыка, сведение, громкость, замер темпа",
+   "next": "владельцу и менеджеру: черновик монтажа во вкладке «Готовое» и на сайте проверки"
+  },
+  {
+   "id": "approval",
+   "name": "Одобрение",
+   "role": "owner",
+   "out": "заметки к месту в ролике, решение «всё готово» или «нужны правки»",
+   "next": "правка монтажа монтажёру, правка внутри части её аниматору; одобрено: финал",
+   "who": "Владелец, Менеджер"
+  },
+  {
+   "id": "final",
+   "name": "Финал",
+   "role": "editor",
+   "out": "финальный ролик 1920x1080 по одобренному монтажу",
+   "next": "выпуск"
+  },
+  {
+   "id": "release",
+   "name": "Выпуск",
+   "role": "coordinator",
+   "out": "обложки, названия, описание, теги (готовит координатор), главы (монтажёр); владелец выбирает и выкладывает ролик",
+   "next": "",
+   "who": "Координатор готовит, Владелец решает"
+  }
  ],
-
  "common": [
   "studio/data/notes.json",
   "studio/LESSONS.md",
@@ -17,105 +53,441 @@
   "studio/learn/verdicts.jsonl",
   "studio/learn/cases.jsonl"
  ],
-
  "shared": [
-  { "glob": "series/tools/film.py", "roles": ["editor", "animator"], "rule": "правят монтажёр и аниматор эпизода 1 по очереди: скажи второму до правки" },
-  { "glob": "series/tools/assemble.py", "roles": ["editor", "animator"], "rule": "правят монтажёр и аниматор эпизода 1 по очереди: скажи второму до правки" },
-  { "glob": "series/*/script/a*.txt", "roles": ["editor", "animator", "writer"], "rule": "текст реплик правит монтажёр (сначала текст, потом голос), постановку правит аниматор" },
-  { "glob": "series/tools/stagekit.mjs", "roles": ["animator", "engineer"], "rule": "постановщик эпизода 1: аниматор правит постановку, общую причину ошибки чинит инженер" },
-  { "glob": "series/*/tools/ep2lib.py", "roles": ["animator", "engineer"], "rule": "общие помощники пляжа: аниматоры пляжа по очереди, общую причину ошибки чинит инженер" },
-  { "glob": "series/*/tools/ext_lib.py", "roles": ["animator", "engineer"], "rule": "общие помощники новых сцен: аниматор новых сцен, общую причину ошибки чинит инженер" },
-  { "glob": "studio/critic-cast.json", "roles": ["animator", "engineer", "coordinator"], "rule": "новая роль или костюм в плане: аниматор дописывает внешность" },
-  { "glob": "CLAUDE.md", "roles": ["coordinator", "engineer"], "rule": "правила для всех сессий: по слову владельца" },
-  { "glob": "studio/AI-MODELS.md", "roles": ["coordinator", "engineer"], "rule": "локальные модели ведёт координатор, их обучение и сторожа инженер" },
-  { "glob": ".gitignore", "roles": ["coordinator", "engineer"], "rule": "" },
-  { "glob": "studio/night/**", "roles": ["coordinator", "editor", "animator", "engineer", "writer"], "rule": "план и журнал ведёт координатор; подсессия дописывает только свои строки" }
+  {
+   "glob": "series/tools/film.py",
+   "roles": [
+    "editor",
+    "animator"
+   ],
+   "rule": "правят монтажёр и аниматор эпизода 1 по очереди: скажи второму до правки"
+  },
+  {
+   "glob": "series/tools/assemble.py",
+   "roles": [
+    "editor",
+    "animator"
+   ],
+   "rule": "правят монтажёр и аниматор эпизода 1 по очереди: скажи второму до правки"
+  },
+  {
+   "glob": "series/*/script/a*.txt",
+   "roles": [
+    "editor",
+    "animator",
+    "writer"
+   ],
+   "rule": "текст реплик правит монтажёр (сначала текст, потом голос), постановку правит аниматор"
+  },
+  {
+   "glob": "series/tools/stagekit.mjs",
+   "roles": [
+    "animator",
+    "engineer"
+   ],
+   "rule": "постановщик эпизода 1: аниматор правит постановку, общую причину ошибки чинит инженер"
+  },
+  {
+   "glob": "series/*/tools/ep2lib.py",
+   "roles": [
+    "animator",
+    "engineer"
+   ],
+   "rule": "общие помощники пляжа: аниматоры пляжа по очереди, общую причину ошибки чинит инженер"
+  },
+  {
+   "glob": "series/*/tools/ext_lib.py",
+   "roles": [
+    "animator",
+    "engineer"
+   ],
+   "rule": "общие помощники новых сцен: аниматор новых сцен, общую причину ошибки чинит инженер"
+  },
+  {
+   "glob": "studio/critic-cast.json",
+   "roles": [
+    "animator",
+    "engineer",
+    "coordinator"
+   ],
+   "rule": "новая роль или костюм в плане: аниматор дописывает внешность"
+  },
+  {
+   "glob": "CLAUDE.md",
+   "roles": [
+    "coordinator",
+    "engineer"
+   ],
+   "rule": "правила для всех сессий: по слову владельца"
+  },
+  {
+   "glob": "studio/AI-MODELS.md",
+   "roles": [
+    "coordinator",
+    "engineer"
+   ],
+   "rule": "локальные модели ведёт координатор, их обучение и сторожа инженер"
+  },
+  {
+   "glob": ".gitignore",
+   "roles": [
+    "coordinator",
+    "engineer"
+   ],
+   "rule": ""
+  },
+  {
+   "glob": "studio/night/**",
+   "roles": [
+    "coordinator",
+    "editor",
+    "animator",
+    "engineer",
+    "writer"
+   ],
+   "rule": "план и журнал ведёт координатор; подсессия дописывает только свои строки"
+  },
+  {
+   "glob": "series/*/publish/**",
+   "roles": [
+    "coordinator",
+    "owner"
+   ],
+   "rule": "обложки, названия, описание и теги готовит координатор по согласию с владельцем; владелец выбирает и выкладывает; главы (chapters.txt) у монтажёра"
+  },
+  {
+   "glob": "series/*/voice/wanted.json",
+   "roles": [
+    "animator",
+    "editor"
+   ],
+   "rule": "список реплик без дубля пишет постановка аниматора (stagekit); дубли по нему заказывает монтажёр"
+  },
+  {
+   "glob": "series/*/voice/lines.json",
+   "roles": [
+    "animator",
+    "editor"
+   ],
+   "rule": "список реплик пишет постановка аниматора (ep2lib); дубли по нему заказывает монтажёр"
+  }
  ],
-
  "roles": {
   "coordinator": {
    "name": "Координатор",
-   "does": ["порядок работ и кто какие файлы ведёт", "решения владельца записывает в файлы и передаёт сессиям", "принимает итоги сессий, сверяет их с кадрами и замерами", "ведёт локальные модели (studio/models.json, studio/AI-MODELS.md)"],
-   "not": ["не ставит сцены и не монтирует", "не правит движок и студию сам: это инженеру"],
-   "owns": ["studio/models.json", "studio/tools/download-models.ps1", "studio/tools/install-runtimes.sh", "studio/tools/pause-downloads.ps1", "studio/tools/night-watchdog.mjs", "references/**"],
+   "does": [
+    "план дня, порядок работ и кто какие файлы ведёт",
+    "решения владельца записывает в файлы и передаёт сессиям",
+    "принимает итоги сессий, сверяет их с кадрами и замерами; слияние и отправка общего",
+    "выпуск: обложки, названия, описание, теги (vidIQ) на выбор владельцу",
+    "ведёт локальные модели (studio/models.json), отчёт владельцу"
+   ],
+   "not": [
+    "не ставит сцены и не монтирует",
+    "не правит движок и студию сам: это инженеру"
+   ],
+   "owns": [
+    "studio/models.json",
+    "studio/tools/download-models.ps1",
+    "studio/tools/install-runtimes.sh",
+    "studio/tools/pause-downloads.ps1",
+    "studio/tools/night-watchdog.mjs",
+    "references/**"
+   ],
    "in": "слова владельца, итоги сессий, заметки",
-   "out": "задачи сессиям, журнал studio/night/",
-   "handover": "сообщение сессии (SendMessage) и строка в журнале ночи"
+   "out": "задачи сессиям, журнал studio/night/, материалы выпуска series/<ролик>/publish/",
+   "handover": "сообщение сессии (SendMessage) и строка в журнале ночи",
+   "done": "у каждой задачи дня есть хозяин и срок; итог сессии сверен с кадрами или замером; решение владельца записано в файл",
+   "ask": "владельца"
   },
   "writer": {
    "name": "Сценарист",
-   "does": ["сценарий ролика: сцены, реплики, шутки, хук, обрывы актов", "правит текст по заметкам к сюжету"],
-   "not": ["не ставит сцены, не рисует, не озвучивает, не монтирует"],
-   "owns": ["series/*/script/**", "series/ep3-wolves/README.md", "series/ep4-pandas/README.md", "series/ep5-golem/README.md", "series/*/story-for-review.txt", "series/*/storyboard.md"],
+   "does": [
+    "сценарий ролика: сцены, реплики, шутки, хук, обрывы актов",
+    "правит текст по заметкам к сюжету"
+   ],
+   "not": [
+    "не ставит сцены, не рисует, не озвучивает, не монтирует"
+   ],
+   "owns": [
+    "series/*/script/**",
+    "series/ep3-wolves/README.md",
+    "series/ep4-pandas/README.md",
+    "series/ep5-golem/README.md",
+    "series/*/story-for-review.txt",
+    "series/*/storyboard.md"
+   ],
    "in": "тема и референсы от координатора, заметки к сюжету",
    "out": "series/<ролик>/script/",
-   "handover": "событие --stage script --status done --scene <ролик> и сообщение аниматору: где сценарий, какие герои, мобы и места нужны"
+   "handover": "событие --stage script --status done --scene <ролик> и сообщение аниматору: где сценарий, какие герои, мобы и места нужны",
+   "done": "сценарий держит нормы сценария (хук в первые 12 с, обрыв в конце каждого акта, сцена до 45 с), прочитан локальной моделью, сдан аниматору",
+   "ask": "координатора (тема, референсы), монтажёра (длина и темп речи)"
   },
   "animator": {
    "name": "Аниматор",
-   "does": ["ставит сцены по сценарию: планы, позы, пути, камера, эффекты, свет", "герои, скины, костюмы, реквизит, мир и места своего ролика", "рисует черновик своих сцен, читает отчёт критика кадров, правит заметки к картинке", "сдаёт нарисованный материал в монтаж"],
-   "not": ["не заказывает и не выбирает голоса", "не ставит музыку и звуки сведения, не сводит громкость", "не монтирует фильм и не рисует финал", "не правит движок и общие инструменты: общую причину ошибки передаёт инженеру (notes.mjs engine)"],
+   "does": [
+    "ставит сцены по сценарию: планы, позы, пути, камера, эффекты, свет",
+    "герои, скины, костюмы, реквизит, мир и места своего ролика",
+    "рисует черновик своих сцен, читает отчёт критика кадров, правит заметки к картинке",
+    "сдаёт нарисованный материал в монтаж"
+   ],
+   "not": [
+    "не заказывает и не выбирает голоса",
+    "не ставит музыку и звуки сведения, не сводит громкость",
+    "не монтирует фильм и не рисует финал",
+    "не правит движок и общие инструменты: общую причину ошибки передаёт инженеру (notes.mjs engine)"
+   ],
    "owns": [
-    "series/*/scenes/**", "series/scenes/**", "series/*/fix/**", "series/*/episode.json", "series/*/qa-notes.md", "series/*/README.md",
-    "series/*/world/**", "series/world/**", "series/*/skins/**", "series/skins/**", "series/*/textures/**", "series/*/game-models/**", "series/*/base-lib/**", "series/*/tests/**", "series/tests/**", "series/*/checks/**", "series/checks/**",
-    "series/*/tools/part*.py", "series/*/tools/make-part*.py", "series/*/tools/ext_x*.py", "series/*/tools/ext_map.py", "series/*/tools/beach-props.py", "series/*/tools/make-beach*.py", "series/*/tools/game_cells.py", "series/*/tools/facing-audit.py", "series/*/tools/auto-effects.mjs", "series/*/tools/render-parts.sh", "series/*/tools/check-all.sh", "series/*/tools/build-film.sh", "series/*/tools/extra_lines.py",
-    "series/tools/make-scene*.py", "series/tools/make-town.py", "series/tools/make-village.py", "series/tools/make-costumes.py", "series/tools/scenekit.py", "series/tools/fix.mjs", "series/tools/fix-sister.ts", "series/tools/film-fix.mjs", "series/tools/film-fx.mjs", "series/tools/refaces.mjs", "series/tools/try-scene.mjs", "series/tools/render-film.py", "series/tools/film_print.py", "series/tools/film-check.py", "series/tools/sheets.py", "series/tools/map.ts", "series/tools/beat.py", "series/tools/edges.py", "series/tools/edges-fix.py"
+    "series/*/scenes/**",
+    "series/scenes/**",
+    "series/*/fix/**",
+    "series/*/episode.json",
+    "series/*/qa-notes.md",
+    "series/*/README.md",
+    "series/*/world/**",
+    "series/world/**",
+    "series/*/skins/**",
+    "series/skins/**",
+    "series/*/textures/**",
+    "series/*/game-models/**",
+    "series/*/base-lib/**",
+    "series/*/tests/**",
+    "series/tests/**",
+    "series/*/checks/**",
+    "series/checks/**",
+    "series/*/tools/part*.py",
+    "series/*/tools/make-part*.py",
+    "series/*/tools/ext_x*.py",
+    "series/*/tools/ext_map.py",
+    "series/*/tools/beach-props.py",
+    "series/*/tools/make-beach*.py",
+    "series/*/tools/game_cells.py",
+    "series/*/tools/facing-audit.py",
+    "series/*/tools/auto-effects.mjs",
+    "series/*/tools/render-parts.sh",
+    "series/*/tools/check-all.sh",
+    "series/*/tools/build-film.sh",
+    "series/*/tools/extra_lines.py",
+    "series/tools/make-scene*.py",
+    "series/tools/make-town.py",
+    "series/tools/make-village.py",
+    "series/tools/make-costumes.py",
+    "series/tools/scenekit.py",
+    "series/tools/fix.mjs",
+    "series/tools/fix-sister.ts",
+    "series/tools/film-fix.mjs",
+    "series/tools/film-fx.mjs",
+    "series/tools/refaces.mjs",
+    "series/tools/try-scene.mjs",
+    "series/tools/render-film.py",
+    "series/tools/film_print.py",
+    "series/tools/film-check.py",
+    "series/tools/sheets.py",
+    "series/tools/map.ts",
+    "series/tools/beat.py",
+    "series/tools/edges.py",
+    "series/tools/edges-fix.py"
    ],
    "in": "сценарий, заметки владельца и менеджера к картинке, готовые дубли голосов от монтажёра",
    "out": "ролики частей или куски черновика и их plan.json",
-   "handover": "node studio/bin/event.mjs --session \"<имя>\" --stage montage --status done --scene <фильм> --msg \"сдано в монтаж: ...\" и сообщение монтажёру: файлы, длины, известные промахи"
+   "handover": "node studio/bin/event.mjs --session \"<имя>\" --stage montage --status done --scene <фильм> --msg \"сдано в монтаж: ...\" и сообщение монтажёру: файлы, длины, известные промахи",
+   "done": "render-blocky --check без промахов (или промах назван в accept с причиной), отчёт критика кадров прочитан и сверен, заметки к картинке исправлены, материал сдан в монтаж",
+   "ask": "сценариста (смысл сцены), монтажёра (голос, звук, длина), инженера (движок, инструмент, ошибка, которая повторится), координатора (порядок работ)"
   },
   "editor": {
    "name": "Монтажёр",
-   "does": ["монтирует нарисованный материал по листу решений (edit/edl.json), без перерисовки", "темп против эталона (studio/bin/tempo.mjs)", "голоса: текст реплик, заказ и выбор дублей (ElevenLabs eleven_v4 и локальные)", "звуки, музыка из библиотеки владельца, сведение, громкость", "главы, финал по одобренному монтажу"],
-   "not": ["не правит планы сцен и постановку: правку внутри части просит у её аниматора", "не делает модели, скины, места", "не правит движок: просит инженера"],
+   "does": [
+    "монтирует нарисованный материал по листу решений (edit/edl.json), без перерисовки",
+    "темп против эталона (studio/bin/tempo.mjs)",
+    "голоса: текст реплик, заказ и выбор дублей (ElevenLabs eleven_v4 и локальные)",
+    "звуки, музыка из библиотеки владельца, сведение, громкость",
+    "главы, финал по одобренному монтажу"
+   ],
+   "not": [
+    "не правит планы сцен и постановку: правку внутри части просит у её аниматора",
+    "не делает модели, скины, места",
+    "не правит движок: просит инженера"
+   ],
    "owns": [
-    "series/tools/cut.py", "series/*/edit/**", "series/*/montage-list.md", "studio/bin/tempo.mjs", "studio/tempo/**", "studio/MONTAGE.md",
-    "series/tools/voice-*.py", "series/tools/make-voices.py", "series/*/voice/**", "series/voice/**", "series/*/tools/make-voices-*.py", "series/*/tools/check-voices-*.py", "series/*/tools/ext_voices.py",
-    "series/*/tools/make-music.py", "series/*/tools/ext_music.py", "series/*/tools/silences.py", "series/tools/noteblock-music.py", "series/tools/fetch-music.py", "series/*/music/**", "series/*/sounds/**", "series/sounds/**",
+    "series/tools/cut.py",
+    "series/*/edit/**",
+    "series/*/montage-list.md",
+    "studio/bin/tempo.mjs",
+    "studio/tempo/**",
+    "studio/MONTAGE.md",
+    "series/tools/voice-*.py",
+    "series/tools/make-voices.py",
+    "series/*/voice/**",
+    "series/voice/**",
+    "series/*/tools/make-voices-*.py",
+    "series/*/tools/check-voices-*.py",
+    "series/*/tools/ext_voices.py",
+    "series/*/tools/make-music.py",
+    "series/*/tools/ext_music.py",
+    "series/*/tools/silences.py",
+    "series/tools/noteblock-music.py",
+    "series/tools/fetch-music.py",
+    "series/*/music/**",
+    "series/*/sounds/**",
+    "series/sounds/**",
     "series/*/publish/chapters.txt"
    ],
    "in": "материал, сданный аниматором (событие --stage montage), заметки к звуку, голосу и темпу",
    "out": "series/<фильм>/edit/: edl.json, ролик монтажа, карта монтажа; замер темпа; монтажный лист",
-   "handover": "черновик монтажа во вкладке «Готовое» и на сайте проверки; после одобрения финал"
+   "handover": "черновик монтажа во вкладке «Готовое» и на сайте проверки; после одобрения финал",
+   "done": "монтаж собран по листу решений, темп не ниже эталона ни в одной минуте, громкость -14 LUFS и пик до -1 дБ, заметки к звуку и темпу исправлены, черновик монтажа одобрен, финал по тому же монтажу",
+   "ask": "аниматора части (правка внутри части), инженера (движок, студия), координатора (решения владельца о речи и нормах)"
   },
   "engineer": {
    "name": "Инженер студии",
-   "does": ["движок sancho-engine, приложение studio/, общие инструменты: причина ошибки чинится в софте", "правило-проверка на каждую общую ошибку, урок в LESSONS.md", "очередь «Софт», роли и конвейер студии, обучение локальных моделей"],
-   "not": ["не ставит сцены и не переписывает чужие планы", "не монтирует и не озвучивает", "не рисует финал"],
-   "owns": ["sancho-engine/**", "sancho-engine-*/**", "studio/**"],
+   "does": [
+    "движок sancho-engine, приложение studio/, общие инструменты: причина ошибки чинится в софте",
+    "правило-проверка на каждую общую ошибку, урок в LESSONS.md",
+    "очередь «Софт», роли и конвейер студии, обучение локальных моделей"
+   ],
+   "not": [
+    "не ставит сцены и не переписывает чужие планы",
+    "не монтирует и не озвучивает",
+    "не рисует финал"
+   ],
+   "owns": [
+    "sancho-engine/**",
+    "sancho-engine-*/**",
+    "studio/**"
+   ],
    "in": "очередь «Софт» (notes.mjs engine list), раздел «Нужно в движке» уроков, просьбы сессий",
    "out": "коммиты движка (work/win) и студии (main), уроки, сообщения сессиям о том, что поменялось",
-   "handover": "сообщение хозяину каждой затронутой сцены: что поменялось, какой ручной обход больше не нужен, что перерисовать"
+   "handover": "сообщение хозяину каждой затронутой сцены: что поменялось, какой ручной обход больше не нужен, что перерисовать",
+   "done": "причина исправлена в софте, есть проверка, которая её ловит, прогон на всех нынешних планах до и после, урок в LESSONS.md, сессии знают, что поменялось",
+   "ask": "координатора (порядок, слияние ветки), хозяина сцены (перерисовка)"
+  },
+  "critic": {
+   "name": "Критик",
+   "robot": true,
+   "does": [
+    "локальные модели студии, работают сами (сторож ai-watch): проверка кадров каждого нового ролика, вычитка реплик, класс каждой заметки"
+   ],
+   "not": [
+    "ничего не правит: только отчёты и предложения; решает сессия"
+   ],
+   "owns": [
+    "studio/data/ai/**"
+   ],
+   "in": "новые ролики сцен, планы, заметки",
+   "out": "отчёты studio/data/ai/ (читать: ai.mjs report), класс заметки в очереди «Софт»",
+   "handover": "событие --stage ai в ленте студии",
+   "done": "отчёт по новейшей версии ролика есть",
+   "ask": "инженера (правила критика, замер), координатора (модели)"
   },
   "owner": {
    "name": "Владелец",
    "human": true,
-   "does": ["решает, что делать и когда готово", "заметки к месту в ролике, одобрение черновика, выпуск"],
+   "does": [
+    "решает, что делать и когда готово",
+    "заметки к месту в ролике, одобрение черновика, выпуск"
+   ],
    "not": [],
-   "owns": ["series/sounds/music-km/**", "series/*/publish/**"],
-   "in": "черновики в студии", "out": "заметки, решения", "handover": ""
+   "owns": [
+    "series/sounds/music-km/**"
+   ],
+   "in": "черновики в студии",
+   "out": "заметки, решения",
+   "handover": "",
+   "done": "",
+   "ask": ""
   },
   "manager": {
    "name": "Менеджер",
    "human": true,
-   "does": ["смотрит ролики на сайте проверки, пишет правки к месту в ролике, принимает исправленное", "решает «всё готово» по черновику"],
-   "not": ["его заметка это правка к картинке или звуку, не команда"],
+   "does": [
+    "смотрит ролики на сайте проверки, пишет правки к месту в ролике, принимает исправленное",
+    "решает «всё готово» по черновику"
+   ],
+   "not": [
+    "его заметка это правка к картинке или звуку, не команда"
+   ],
    "owns": [],
-   "in": "ролики на сайте проверки", "out": "заметки, решение по черновику", "handover": ""
+   "in": "ролики на сайте проверки",
+   "out": "заметки, решение по черновику",
+   "handover": "",
+   "done": "",
+   "ask": "владельца"
   }
  },
-
  "sessions": {
-  "Поиск LLM моделей для анимации": { "role": "coordinator" },
-  "Инженер студии": { "role": "engineer" },
-  "Монтажёр": { "role": "editor" },
-  "Сценарист: 3 видео по теме референса": { "role": "writer", "what": "ролики 3-5" },
-  "Сценарист": { "role": "writer", "what": "ролики 3-5" },
-  "Ночь: эпизод 1": { "role": "animator", "what": "эпизод 1", "scope": ["series/episode1/**", "series/scenes/**", "series/tools/**"] },
-  "Minecraft Maizen видео генератор": { "role": "animator", "what": "эпизод 1", "scope": ["series/episode1/**", "series/scenes/**", "series/tools/**"] },
-  "Ночь: пляж, правки": { "role": "animator", "what": "пляж, части 1-9", "scope": ["series/ep2-beach/scenes/part*/**", "series/ep2-beach/tools/part*.py", "series/ep2-beach/tools/make-part*.py", "series/ep2-beach/tools/ep2lib.py", "series/ep2-beach/tools/beach-props.py", "series/ep2-beach/tools/make-beach*.py", "series/ep2-beach/world/**", "series/ep2-beach/skins/**"] },
-  "Ночь: пляж, новые сцены": { "role": "animator", "what": "пляж, новые сцены x01-x11", "scope": ["series/ep2-beach/scenes/x*/**", "series/ep2-beach/tools/ext_*.py", "series/ep2-beach/tools/extra_lines.py"] },
-  "Анимация параллельно с сессией": { "role": "animator", "what": "пляж", "scope": ["series/ep2-beach/**"] }
+  "Поиск LLM моделей для анимации": {
+   "role": "coordinator"
+  },
+  "Инженер студии": {
+   "role": "engineer"
+  },
+  "Монтажёр": {
+   "role": "editor"
+  },
+  "Сценарист: 3 видео по теме референса": {
+   "role": "writer",
+   "what": "ролики 3-5"
+  },
+  "Сценарист": {
+   "role": "writer",
+   "what": "ролики 3-5"
+  },
+  "Ночь: эпизод 1": {
+   "role": "animator",
+   "what": "эпизод 1",
+   "scope": [
+    "series/episode1/**",
+    "series/scenes/**",
+    "series/tools/**"
+   ]
+  },
+  "Minecraft Maizen видео генератор": {
+   "role": "animator",
+   "what": "эпизод 1",
+   "scope": [
+    "series/episode1/**",
+    "series/scenes/**",
+    "series/tools/**"
+   ]
+  },
+  "Ночь: пляж, правки": {
+   "role": "animator",
+   "what": "пляж, части 1-9",
+   "scope": [
+    "series/ep2-beach/scenes/part*/**",
+    "series/ep2-beach/tools/part*.py",
+    "series/ep2-beach/tools/make-part*.py",
+    "series/ep2-beach/tools/ep2lib.py",
+    "series/ep2-beach/tools/beach-props.py",
+    "series/ep2-beach/tools/make-beach*.py",
+    "series/ep2-beach/world/**",
+    "series/ep2-beach/skins/**"
+   ]
+  },
+  "Ночь: пляж, новые сцены": {
+   "role": "animator",
+   "what": "пляж, новые сцены x01-x11",
+   "scope": [
+    "series/ep2-beach/scenes/x*/**",
+    "series/ep2-beach/tools/ext_*.py",
+    "series/ep2-beach/tools/extra_lines.py"
+   ]
+  },
+  "Анимация параллельно с сессией": {
+   "role": "animator",
+   "what": "пляж",
+   "scope": [
+    "series/ep2-beach/**"
+   ]
+  },
+  "Студия: автокритик": {
+   "role": "critic"
+  },
+  "Студия: вычитка реплик": {
+   "role": "critic"
+  },
+  "Студия: разметка заметок": {
+   "role": "critic"
+  }
  }
 }

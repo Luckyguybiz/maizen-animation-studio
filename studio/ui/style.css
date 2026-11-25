@@ -291,6 +291,12 @@ textarea { resize: vertical; width: 100%; min-height: 70px; }
 .cv-done .cv-st { color: var(--green); } .cv-now .cv-st { color: var(--blue); } .cv-begun .cv-st { color: var(--amber); }
 .cv-note { margin-top: 2px; color: var(--text); overflow-wrap: anywhere; }
 .cv-wait .cv-note { color: var(--muted); }
+.conveyor-table tr.cv-parts td { padding: 0 8px 6px; min-width: 0; }
+.cv-chips { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px 0 2px; }
+.cv-chip { font-family: var(--mono); font-size: 11.5px; padding: 1px 7px; border-radius: 6px; border: 1px solid var(--line2); background: var(--bg2); display: inline-flex; gap: 6px; align-items: baseline; }
+.cv-chip small { font-family: inherit; color: var(--muted); font-size: 10.5px; }
+.cv-chip.p-drawn { border-color: var(--blue); } .cv-chip.p-handed { border-color: var(--amber); } .cv-chip.p-montage { border-color: var(--green); }
+.cv-chip.redrawn { border-style: dashed; }
 
 /* ---------------------------------------------------------------- темп против эталона (вкладка «Эпизод») */
 .tempo-film { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; padding: 8px 0; border-top: 1px solid var(--line); }

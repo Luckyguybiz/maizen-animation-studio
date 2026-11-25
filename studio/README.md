@@ -7,7 +7,7 @@
 Всё, что агенту нужно знать, лежит в файлах репозитория и отправляется на GitHub: правила (`CLAUDE.md`), студия (`studio/README.md`, `studio/AI-MODELS.md`, `studio/MONTAGE.md`, `studio/LESSONS.md`), планы и журналы работы (`studio/night/`), сценарии и планы роликов (`series/`), заметки владельца и менеджера (`studio/data/notes.json`).
 
 1. Склонировать два репозитория: `Luckyguybiz/maizen-animation-studio` (ветка `main`) в папку проекта и `Luckyguybiz/sancho-engine` (ветка `work/win`) внутрь неё в папку `sancho-engine`; в движке `npm install`.
-2. Открыть Claude Code в папке проекта (подписка та же): `CLAUDE.md` подхватится сам. Первым делом прочитать последний план и журнал в `studio/night/`, `studio/LESSONS.md` и открытые заметки (`node studio/bin/notes.mjs list --open`).
+2. Открыть Claude Code в папке проекта (подписка та же): `CLAUDE.md` подхватится сам. Роли сессий лежат в git (`studio/roles.json`, `studio/ROLES.md`): каждая сессия говорит `node studio/bin/session.mjs hello --session "ИМЯ" --model ...` и получает свою роль по имени (у сессии с новым именем: `--role animator|editor|engineer|writer|coordinator --what "..."`). Первым делом прочитать последний план и журнал в `studio/night/`, `studio/LESSONS.md` и открытые заметки (`node studio/bin/notes.mjs list --open`).
 3. Ключи задаёт владелец сам, в переменных окружения: `ELEVENLABS_API_KEY` (голоса). Ключи в файлы не пишутся.
 
 **Только на этом компьютере (в git не лежит, на другом устройстве их нужно перенести или сделать заново):**

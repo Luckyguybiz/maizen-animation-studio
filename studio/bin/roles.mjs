@@ -46,7 +46,7 @@ else if (cmd === 'show') {
   const agents = loadAgents();
   for (const n of new Set([...Object.keys(roles.sessions), ...Object.keys(agents)])) { const r = R.sessionRole(n, agents); if (r || !n.startsWith('Студия:')) console.log(`${n}: ${r ? `${r.name}${r.what ? ` (${r.what})` : ''}` : 'роль не названа'}`); }
 } else if (cmd === 'pipeline') {
-  roles.pipeline.forEach((s, i) => console.log(`${i + 1}. ${s.name} (${roles.roles[s.role]?.name || s.role}): ${s.out}${s.next ? `\n     дальше: ${s.next}` : ''}`));
+  roles.pipeline.forEach((s, i) => console.log(`${i + 1}. ${s.name} (${s.who || roles.roles[s.role]?.name || s.role}): ${s.out}${s.next ? `\n     дальше: ${s.next}` : ''}`));
 } else if (cmd === 'check') {
   const session = sessionName(typeof a.session === 'string' ? a.session : undefined);
   let files = rest;
