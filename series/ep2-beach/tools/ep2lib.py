@@ -148,6 +148,18 @@ def critter(frames, at, to=None, t0=0.0, t1=None, every=0.12, tm=0.0, dur=None, 
     return out
 
 
+def worn_crab(part='Head', at=(0, -0.15, -0.75), turn=(0, 90, 0), scale=1 / 26, t0=0.0, t1=8.0, every=0.14):
+    """the crab on a body: on the nose (the head, its front to the face) or in a hand (part 'Right Arm', at the fist),
+    its claws snapping by frames; worn, so it goes where the body goes (the owner, 25.11, #132: «краб левитирует»)"""
+    frames, out, t, k = ['crab_snap', 'crab'], [], t0, 0
+    while t < t1 - 1e-3:
+        out.append({'kind': frames[k % 2], 'part': part, 'at': list(at), 'scale': scale, 'turn': list(turn),
+                    't0': round(t, 2), 't1': round(min(t1, t + every), 2)})
+        t += every
+        k += 1
+    return out
+
+
 def bob(acts, t0, t1, every=0.9, lift=0.2):
     """a body on the water rocks on the waves: small rises from t0 to t1 where its actions do not lift it already"""
     busy_lift = [(a.get('t', 0), a.get('t', 0) + a.get('dur', 0.5)) for a in acts if 'lift' in a]

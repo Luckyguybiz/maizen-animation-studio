@@ -244,9 +244,10 @@ say(t + 0.1, 'JJ', 'Sigh... again.', 1.0)
 
 # 82. the second pillager takes a crab out of his bucket
 t = shot(1.4, {
-    'P2': actor(*P2_P, 200, 'hold_item_forward', 'smug', act=busy('hold_item_forward', 'evil_rub_hands', 0.0, 1.4, 0.5)),
-}, cam('P2', [P2_P[0] - 3, 4.2, P2_P[1] + 6], [P2_P[0], 3.6, P2_P[1]], 40),
-    props=[prop('crab', [P2_P[0] - 2.6, 2.4, P2_P[1] + 1.8], scale=0.3)])
+    # the crab in his hand, snapping (#132: it hung in the air beside him)
+    'P2': actor(*P2_P, 200, 'hold_item_forward', 'smug', act=busy('hold_item_forward', 'evil_rub_hands', 0.0, 1.4, 0.5),
+                wear=worn_crab('Right Arm', (0, -1.25, -0.35), (0, 0, 0))),
+}, cam('P2', [P2_P[0] - 3, 4.2, P2_P[1] + 6], [P2_P[0], 3.6, P2_P[1]], 40))
 cue(t + 0.3, 'mob/armadillo/step1', -4)
 
 # 83. the crab scuttles across the sand
@@ -301,10 +302,12 @@ t = shot(1.3, {
     props=[BAD, prop('crab', [C3[0] - 30, 14, C3[1] - 4], to=[BOSS_P[0], 6.4, BOSS_P[1]], tm=0.0, dur=1.0, scale=0.3, spin=400)])
 
 # 91. ...and grabs the boss by the nose
-t = shot(1.3, {'BOSS': actor(*BOSS_P, 160, 'scream_arms_up', 'cry', act=busy('scream_arms_up', 'scared_hands_up', 0.0, 1.3, 0.3))},
+# (the owner, #132: the crab hung in the air over him): it hangs on by his nose, worn on his head, snapping
+t = shot(1.3, {'BOSS': actor(*BOSS_P, 160, 'scream_arms_up', 'cry', act=busy('scream_arms_up', 'scared_hands_up', 0.0, 1.3, 0.3), wear=worn_crab())},
          cam('BOSS', [BOSS_P[0] - 1, 4.4, BOSS_P[1] + 5.5], [BOSS_P[0], 4.4, BOSS_P[1]], 38, shake=0.3, shake_t=0.05),
-         props=[prop('crab', [BOSS_P[0], 6.4, BOSS_P[1]], scale=0.3)], fx=[fx('tears', 'BOSS', 0.1, dur=1.1)])
+         fx=[fx('tears', 'BOSS', 0.1, dur=1.1)])
 say(t + 0.1, 'BOSS', 'YEOWCH!', 0.9)
+accept(f'hand BOSS@{len(S["shots"])}', 'краб вцепился главарю в нос: это и есть шутка')
 
 # 92. JJ and the sister give each other five
 t = shot(1.4, {
