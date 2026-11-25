@@ -10,6 +10,23 @@ MOON = 'blocky-moon'
 MIK_B = (X0, Z0)
 SPADE = prop('shovel_gold', [X0 + 1.4, 0.6, Z0 - 0.4], scale=0.3)
 CRAB_AT = [X0 + 3.0, 0, Z0 - 4.5]
+# the crab (the owner, 25.11, #85: «нужна моделька реальная и качественно анимацию сделать всю»): a crab of boxes in the
+# game's way (game_cells.crab_frames), walking sideways on its legs by frames, snapping its claws; on the boss's nose it
+# hangs on by its claws (worn on his head) and snaps on
+CRAB = 1 / 26
+WALK = ['crab_step1', 'crab', 'crab_step2', 'crab']
+SNAP = ['crab_snap', 'crab']
+
+
+def nose_crab(t0=0.0, t1=8.0, every=0.14):
+    """the crab hanging on by the nose of who wears it: its frames in turn on the head, its front to the face"""
+    out, t, k = [], t0, 0
+    while t < t1 - 1e-3:
+        out.append({'kind': SNAP[k % 2], 'part': 'Head', 'at': [0, -0.15, -0.75], 'scale': CRAB, 'turn': [0, 90, 0],
+                    't0': round(t, 2), 't1': round(min(t1, t + every), 2)})
+        t += every
+        k += 1
+    return out
 
 
 def P(dx, dz):
@@ -46,7 +63,7 @@ say(t + 0.1, 'BOSS', "Shh... the spade is ours.", 1.6)
 t = shot(2.0, {'BOSS': actor(*P(-1.2, -2.8), 180, 'sneak', 'smug', act=[{'t': 0.3, 'pose': 'reach_table'}]),
                'MIK': actor(*MIK_B, 0, 'lying_back', 'closed', act=snore(0.0, 2.0))},
          cam('BOSS', [X0 + 4.0, 4.0, Z0 + 4.5], [X0, 1.8, Z0 + 1.0], 44, move='push', amt=0.15), light=MOON,
-         props=[SPADE, prop('crab', CRAB_AT, to=[X0 - 0.4, 0, Z0 - 3.6], tm=0.4, dur=1.4, scale=0.3)])
+         props=[SPADE] + critter(WALK, [CRAB_AT[0], CRAB_AT[2]], to=[X0 - 0.4, Z0 - 3.6], t0=0.0, every=0.12, tm=0.4, dur=1.4, scale=CRAB, yaw=-20))
 cue(t + 0.6, 'mob/armadillo/step1', -8)
 cue(t + 1.2, 'mob/armadillo/step2', -8)
 accept('wall BOSS@5', 'главарь тянется к лопатке над спящим Майки')
@@ -54,24 +71,25 @@ for k in (4, 5):
     accept(f'slide BOSS@{k}', 'главарь крадётся на цыпочках')
 
 # 6. snap: the crab again, on his nose
-t = shot(1.2, {'BOSS': actor(*P(-1.2, -2.8), 180, 'reach_table', 'shout', act=[{'t': 0.05, 'pose': 'scream_arms_up', 'lift': 0.5}])},
+t = shot(1.2, {'BOSS': actor(*P(-1.2, -2.8), 180, 'reach_table', 'shout', act=[{'t': 0.05, 'pose': 'scream_arms_up', 'lift': 0.5}], wear=nose_crab())},
          cam('BOSS', [X0 - 1.5, 4.6, Z0 + 3.0], [X0 - 1.2, 4.6, Z0 - 2.8], 38, shake=0.5, shake_t=0.05),
-         light=MOON, props=[prop('crab', [X0 - 1.2, 6.4, Z0 - 2.8], scale=0.3)], fx=[fx('emote', 'BOSS', 0.05, icon='exclaim', dur=0.8)])
+         light=MOON, fx=[fx('emote', 'BOSS', 0.05, icon='exclaim', dur=0.8)])
 say(t + 0.05, 'BOSS', 'YEEEOWCH!', 1.0)
 cue(t + 0.05, 'entity/player/attack/strong2', -2)
 
 # 7. all three run off screaming into the dark
-t = shot(2.2, {'BOSS': actor(*P(-1.2, -2.8), -90, 'run_scared', 'cry', act=[{'t': 0.0, 'walk': [list(P(-24, -11))], 'dur': 2.0, 'run': True}]),
+t = shot(2.2, {'BOSS': actor(*P(-1.2, -2.8), -90, 'run_scared', 'cry', act=[{'t': 0.0, 'walk': [list(P(-24, -11))], 'dur': 2.0, 'run': True}], wear=nose_crab()),
                'P1': actor(*P(-6.5, -6.0), -90, 'run_scared', 'cry', act=[{'t': 0.1, 'walk': [list(P(-28, -13))], 'dur': 2.0, 'run': True}]),
                'P2': actor(*P(0.5, -7.0), -90, 'run_scared', 'cry', act=[{'t': 0.15, 'walk': [list(P(-23, -15))], 'dur': 2.0, 'run': True}])},
          cam('BOSS', [X0 + 6, 4.4, Z0 + 6], [X0 - 10, 2.6, Z0 - 10], 50), light=MOON,
-         props=[prop('crab', [X0 - 1.2, 6.4, Z0 - 2.8], to=[X0 - 24, 6.4, Z0 - 11], tm=0.0, dur=2.0, scale=0.3)],
          fx=[fx('tears', 'BOSS', 0.0, dur=2.0), fx('dust', 'P1', 0.2, tex='sand')])
 say(t + 0.2, 'P1', 'Run! RUUUN!', 1.2)
 for k in range(0, 20, 3):
     cue(t + k / 10, f'block/sand/sand{1 + k % 12}', -10)
 for w in ('BOSS', 'P1', 'P2'):
     accept(f'slide {w}@7', 'разбойники убегают по песку')
+for k in (6, 7):
+    accept(f'hand BOSS@{k}', 'краб вцепился главарю в нос: это и есть шутка, лицо видно вокруг краба')
 
 # 8. Mikey, still asleep, smiles and hugs his spade tighter
 t = shot(2.2, {'MIK': actor(*MIK_B, 0, 'lying_back', 'joy', act=snore(0.2, 2.0))},

@@ -184,11 +184,82 @@ for dx in range(-7, 8):
                 put(IX + dx, 1, IZ + dz, 'sand')
 palm(IX - 2, IZ, 8, (1, 0)); palm(IX + 3, IZ + 1, 6, (0, 1))
 rock(IX + 6, IZ - 3, 2, 91)
+
+
+# the background out at sea (the owner, 25.11, #95: «фон карты надо проработать»): more islands along the horizon, a
+# lighthouse on one, a big green island with a hill and spruces far out, sailboats at anchor
+def isle(cx, cz, rx, rz, palms=(), hill=0, seed=0):
+    rr = random.Random(seed)
+    for dx in range(-rx, rx + 1):
+        for dz in range(-rz, rz + 1):
+            d = (dx / rx) ** 2 + (dz / rz) ** 2
+            if d > 1:
+                continue
+            put(cx + dx, 0, cz + dz, 'sand')
+            if d <= 0.55:
+                put(cx + dx, 1, cz + dz, 'sand')
+            if hill and d <= 0.4:
+                h = 1 + round(hill * (1 - d / 0.4))
+                for y in range(1, h + 1):
+                    put(cx + dx, y, cz + dz, 'dirt')
+                put(cx + dx, h + 1, cz + dz, 'grass_block')
+    for px, pz, h in palms:
+        palm(cx + px, cz + pz, h, rr.choice(((1, 0), (0, 1), (-1, 0), (0, -1))))
+
+
+def spruce(x, y0, z, h):
+    for y in range(y0, y0 + h):
+        put(x, y, z, 'spruce_log[axis=y]')
+    for k, r in enumerate((2, 2, 1, 1, 0)):
+        y = y0 + h - 4 + k
+        for dx in range(-r, r + 1):
+            for dz in range(-r, r + 1):
+                if abs(dx) + abs(dz) <= r + 1 and (dx or dz or k == 4):
+                    put(x + dx, y, z + dz, 'spruce_leaves')
+
+
+def lighthouse(x, z, h=14):
+    for y in range(2, 2 + h):
+        for dx in (-1, 0, 1):
+            for dz in (-1, 0, 1):
+                if dx or dz:
+                    put(x + dx, y, z + dz, 'red_concrete' if (y // 3) % 2 else 'white_concrete')
+    for dx in (-1, 0, 1):
+        for dz in (-1, 0, 1):
+            put(x + dx, 2 + h, z + dz, 'white_concrete')
+    put(x, 3 + h, z, 'glowstone'); lamp(x, 3 + h, z, 2.0, 16)
+    for dx, dz in ((-1, -1), (1, -1), (-1, 1), (1, 1)):
+        put(x + dx, 3 + h, z + dz, 'oak_fence')
+    fill(x - 1, 4 + h, z - 1, x + 1, 4 + h, z + 1, 'red_concrete')
+
+
+def sailboat(x, z, flip=False):
+    s = -1 if flip else 1
+    for k in range(-3, 4):
+        put(x + k, 1, z, 'oak_planks')
+        if abs(k) < 3:
+            put(x + k, 1, z - 1, 'oak_planks'); put(x + k, 1, z + 1, 'oak_planks')
+    for y in range(2, 9):
+        put(x, y, z, 'oak_fence')
+    for y in range(3, 9):
+        for k in range(1, 10 - y):
+            put(x + s * k, y, z, 'white_wool')
+    put(x, 9, z, 'red_wool')
+
+
+isle(150, -58, 9, 6, palms=((-3, 0, 7), (2, 2, 6), (5, -1, 8)), seed=5)
+lighthouse(150 - 6, -58 + 1)
+isle(-140, -66, 5, 4, palms=((0, 0, 7),), seed=6)
+rock(-136, -68, 2, 92)
+isle(30, -150, 22, 12, hill=7, seed=7)
+for k, (dx, dz) in enumerate(((-10, -2), (-4, -5), (3, -3), (9, -1), (-7, 3), (6, 4), (0, 0))):
+    spruce(30 + dx, 3 + (4 if abs(dx) < 8 and abs(dz) < 4 else 1), -150 + dz, 7 + k % 3)
+isle(-60, -120, 8, 5, palms=((-2, 0, 6), (3, 1, 8)), seed=8)
+sailboat(100, -42); sailboat(-70, -55, flip=True); sailboat(210, -90)
 # a line of buoys marking the swimming area: red and white on the water
 # (they are models now, props of every shot: ep2lib.BUOYS, beach-props.sea_buoy)
 # a beach volleyball net west of the snack stand: two posts and a net of bars, a white band on top
-fill(-110, 1, 8, -110, 3, 8, 'oak_fence'); fill(-100, 1, 8, -100, 3, 8, 'oak_fence')
-fill(-109, 2, 8, -101, 2, 8, 'iron_bars'); fill(-109, 3, 8, -101, 3, 8, 'white_wool')
+# (the net itself is a model now, beach-props `vnet`, put in every shot of part 2v: the owner, 25.11, #67)
 fill(-112, 0, 4, -98, 0, 4, 'smooth_sandstone'); fill(-112, 0, 12, -98, 0, 12, 'smooth_sandstone')
 # the umpire's chair east of the net (the owner, 24.11: Mikey should sit on a tower and get hit there): four legs, a
 # seat of slabs, a back and arm rails, a little ladder of trapdoors on its west side

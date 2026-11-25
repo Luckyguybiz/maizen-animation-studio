@@ -193,6 +193,23 @@ t = shot(1.2, {'SIS': actor(*SIS_S, 20, 'stand_smile', 'surprise', act=[{'t': 0.
          cam('SIS', [SIS_S[0] + 2, 4.6, SIS_S[1] - 5.5], [SIS_S[0], 4.4, SIS_S[1]], 38),
          fx=[fx('emote', 'SIS', 0.1, icon='exclaim', dur=0.9)])
 say(t + 0.2, 'SIS', 'That fin again!', 0.9)
+# the sister's rage holds her up in the air (the owner, 25.11, #86, #87: «девушка левитирует», «нужно эффекты добавить»):
+# whenever she floats, the power that lifts her is seen: red sparks of magic round her body, a column of them under her
+# feet down to the sand, sand whirling up from the ground under her, red sparks bursting off her now and then
+for sh in S['shots']:
+    for who, a in sh['actors'].items():
+        pl = a['place']
+        if who != 'DSIS' or len(pl) < 4 or pl[3] <= 0.5:
+            continue
+        x, z, h = pl[0], pl[1], pl[3]
+        d = sh['dur'] + 2.0                       # to the end of the shot, however long its lines make it
+        sh.setdefault('fx', []).extend([
+            fx('spell', 'DSIS', 0.0, dur=d, rate=18, color=RED),
+            {'type': 'spell', 't': 0.0, 'dur': d, 'rate': 14, 'color': RED, 'at': [x, h * 0.55, z]},
+            {'type': 'spell', 't': 0.0, 'dur': d, 'rate': 10, 'color': [255, 140, 60], 'at': [x, 0.4, z]},
+            fx('smoke', 'DSIS', 0.0, dur=d, rate=3, color=[120, 20, 20], size=0.9),
+        ] + [{'type': 'crumbs', 't': round(k * 0.5, 2), 'at': [x, 0.3, z], 'tex': 'sand'} for k in range(int(d / 0.5))]
+          + [fx('spark', 'DSIS', round(0.3 + k * 0.7, 2), color=RED, count=10) for k in range(int(d / 0.7))])
 done()
 
 # ================================================================ part 7: the fin unmasked
@@ -352,10 +369,12 @@ for k in (0.0, 0.25, 0.5, 0.9):
 say(t + 0.3, 'HOST', 'The golden spade goes to... Mikey! For honesty!', 2.0)
 
 # 164. the host hands Mikey the golden spade
-t = shot(1.8, {'HOST': actor(*HOST_ST, -45, 'hold_out_r', 'joy', act=busy('hold_out_r', 'stand_smile', 0.0, 1.8, 0.8), dy=STAGE_Y),
-               'MIK': actor(*MIK_ST, 45, 'stand_smile', 'surprise', act=[{'t': 0.6, 'pose': 'hold_item_forward', 'face': 'joy'}], dy=STAGE_Y)},
-         cam('MIK', [ST[0] + 1.7, 7.0, ST[1] - 8], [ST[0] + 1.7, 6.6, ST[1]], 42),
-         props=[prop('shovel_gold', [ST[0] + 2.4, 5.6, ST[1] - 1.0], to=[ST[0] + 0.8, 5.6, ST[1] - 1.2], tm=0.3, dur=0.5, scale=0.3)])
+# (the golden spade of the game, held: in the host's hand, then in Mikey's, clear of his face)
+t = shot(1.8, {'HOST': actor(*HOST_ST, -45, 'hold_out_r', 'joy', act=busy('hold_out_r', 'stand_smile', 0.0, 1.8, 0.8), dy=STAGE_Y,
+                             props=[{'kind': 'spade_gold', 'hand': 'Right', 'scale': 0.09, 't1': 0.6}]),
+               'MIK': actor(*MIK_ST, 45, 'stand_smile', 'surprise', act=[{'t': 0.6, 'pose': 'stand_smile', 'face': 'joy'}], dy=STAGE_Y,
+                            props=[{'kind': 'spade_gold', 'hand': 'Right', 'scale': 0.09, 't0': 0.6}])},
+         cam('MIK', [ST[0] + 1.7, 7.0, ST[1] - 8], [ST[0] + 1.7, 6.6, ST[1]], 42), fx=[fx('sparkles', 'MIK', 0.6)])
 cue(t + 0.6, 'random/levelup', -8)
 
 # 165. Mikey holds the spade up, crying with joy

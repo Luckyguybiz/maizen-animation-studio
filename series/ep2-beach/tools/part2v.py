@@ -13,13 +13,13 @@ south side, the pillagers on the north (the sea behind them), the umpire's chair
 from ep2lib import *
 
 part('part2v')
-accept('hand SIS@25', 'сестра замахивается для подачи, рука на миг у лица')
+accept('hand SIS@26', 'сестра замахивается для подачи, рука на миг у лица')
 NX, NZ = -262.5, 20.0                 # the middle of the net, studs
 JJ_P, SIS_P = (NX - 5.0, NZ + 9.0), (NX + 5.0, NZ + 9.5)
 BOSS_P, P1_P, P2_P = (NX, NZ - 8.5), (NX - 6.0, NZ - 10.0), (NX + 6.0, NZ - 9.5)
 CH = (-240.0, 22.5)                    # the umpire's chair, the middle of its seat
 SEAT = 6.25                            # how high Mikey sits on it (the seat's slab, 2.5 blocks over the sand)
-VB = 0.06                              # the volleyball's model (beach-props.volleyball), about 1.4 studs across
+VB = 0.035                             # the volleyball's model (game_cells.volleyball: 15 cells), about 1.3 studs across
 
 
 def k_now():
@@ -55,15 +55,33 @@ def seat_ok(k, why='Майки сидит на вышке судьи'):
         accept(f'{g} MIK@{k}', why)
 
 
-# 1. wide and high (the owner: more angles, show who is there): the court among the dunes and palms, the umpire's chair,
-# the pillagers knocking the ball about
-t = shot(2.2, {**pillagers(act_b=busy('hands_up_small', 'push_hands', 0.0, 2.2, 0.4), act_1=busy('push_hands', 'hands_up_small', 0.0, 2.2, 0.4))},
-         cam('BOSS', [NX - 16, 13.0, NZ - 30], [NX + 1, 2.0, NZ - 6], 54, move='push', amt=0.12),
-         props=[ball([BOSS_P[0], 6, BOSS_P[1]], [P1_P[0], 6, P1_P[1]], tm=0.2, dur=0.8, arc=4),
-                ball([P1_P[0], 6, P1_P[1]], [P2_P[0], 6, P2_P[1]], tm=1.0, dur=0.9, arc=4, t0=1.0)], establish=True)
+# 1. wide over the net (the owner, #67: show who is there): from the south over the net and its white bands, the three
+# pillagers on the far side passing the ball with their hands, the sea and the island behind them
+t = shot(2.2, {**pillagers(act_b=[{'t': 0.0, 'pose': 'hands_up_small'}, {'t': 0.15, 'lift': 0.5, 'dur': 0.3}, {'t': 0.5, 'pose': 'stand_neutral'}] + busy('stand_neutral', 'hands_up_small', 0.9, 2.2, 0.45),
+                   act_1=busy('stand_neutral', 'hands_up_small', 0.0, 0.8, 0.4) + [{'t': 0.85, 'pose': 'push_hands'}, {'t': 1.25, 'pose': 'stand_neutral'}],
+                   act_2=busy('stand_neutral', 'hands_up_small', 0.0, 1.7, 0.45) + [{'t': 1.75, 'pose': 'hands_up_small', 'lift': 0.4, 'dur': 0.3}])},
+         cam('BOSS', [NX - 10, 17.0, NZ + 22], [NX, 3.0, NZ - 8], 50, move='push', amt=0.1),
+         props=[ball([BOSS_P[0], 5.8, BOSS_P[1] + 0.4], [P1_P[0] + 0.2, 4.6, P1_P[1] + 0.5], tm=0.2, dur=0.7, arc=4, t1=0.9),
+                ball([P1_P[0] + 0.2, 4.6, P1_P[1] + 0.5], [P2_P[0], 5.9, P2_P[1] + 0.4], tm=0.9, dur=0.85, arc=4.5, t0=0.9)], establish=True)
 cue(t + 0.2, 'entity/player/attack/weak1', -8)
-cue(t + 1.0, 'entity/player/attack/weak2', -8)
-cue(t + 1.8, 'entity/player/attack/weak3', -8)
+cue(t + 0.9, 'entity/player/attack/weak2', -8)
+cue(t + 1.75, 'entity/player/attack/weak3', -8)
+
+# 1b. a second angle (#67): low from the side of the court, the pillagers in profile, the ball off the boss's hands, a
+# bump from his mate's forearms, a set over his head; the net at the edge of the frame
+t = shot(1.8, {**pillagers(act_b=[{'t': 0.0, 'pose': 'hands_up_small'}, {'t': 0.1, 'lift': 0.6, 'dur': 0.3}, {'t': 0.45, 'pose': 'arms_crossed_smug'}],
+                   act_1=[{'t': 0.0, 'pose': 'stand_neutral'}, {'t': 0.55, 'pose': 'push_hands'}, {'t': 0.95, 'pose': 'hands_up_small'}, {'t': 1.4, 'pose': 'stand_neutral'}],
+                   act_2=busy('stand_neutral', 'hands_up_small', 0.0, 1.8, 0.4))},
+         cam('P1', [NX + 8, 3.8, NZ - 1.5], [NX - 3, 3.8, NZ - 9.5], 50),
+         props=[ball([BOSS_P[0], 6.0, BOSS_P[1] + 0.4], [P1_P[0] + 0.3, 4.4, P1_P[1] + 0.6], tm=0.1, dur=0.5, arc=2.5, t1=0.6),
+                ball([P1_P[0] + 0.3, 4.4, P1_P[1] + 0.6], [P1_P[0] + 0.2, 6.2, P1_P[1] + 0.2], tm=0.6, dur=0.45, arc=1.5, t0=0.6, t1=1.05),
+                ball([P1_P[0] + 0.2, 6.2, P1_P[1] + 0.2], [BOSS_P[0] + 1, 9.0, BOSS_P[1] - 1], tm=1.05, dur=0.75, arc=2.0, t0=1.05)])
+cue(t + 0.1, 'entity/player/attack/weak2', -8)
+cue(t + 0.6, 'entity/player/attack/weak1', -8)
+cue(t + 1.05, 'entity/player/attack/weak3', -8)
+for g in ('wall',):
+    accept(f'{g} P1@1', 'мяч отскакивает от рук разбойника')
+    accept(f'{g} P1@2', 'мяч отскакивает от рук разбойника')
 
 # 2. the three walk up to the court, their faces to us
 t = shot(1.6, {'JJ': actor(JJ_P[0], JJ_P[1] + 14, 0, 'stand_smile', 'joy', act=[{'t': 0.0, 'walk': [[JJ_P[0], JJ_P[1] + 4]], 'dur': 1.5}]),
@@ -211,11 +229,11 @@ for g in ('slide', 'wall', 'ground'):
 
 # 22. JJ runs for the ball; the pillager's leg shoots out; JJ trips and slams face down into the sand
 TRIP = (NX + 1, NZ + 3)
-t = shot(1.8, {'P2': actor(TRIP[0] - 1.2, TRIP[1], 90, 'lying_face_down', 'smug', act=[{'t': 0.45, 'pose': 'kick_front'}, {'t': 0.9, 'pose': 'lying_face_down', 'face': 'laugh'}]),
+t = shot(1.8, {'P2': actor(TRIP[0] - 1.2, TRIP[1], -90, 'lying_face_down', 'smug', act=[{'t': 0.45, 'pose': 'kick_front'}, {'t': 0.9, 'pose': 'lying_face_down', 'face': 'laugh'}]),
                'JJ': actor(TRIP[0] + 4, TRIP[1] + 4, 315, 'run_happy', 'joy', act=[{'t': 0.0, 'walk': [[TRIP[0] + 0.6, TRIP[1] + 0.4]], 'dur': 0.5, 'run': True},
-                                                                                    {'t': 0.5, 'pose': 'fall_forward', 'face': 'surprise', 'lift': 0.8, 'move': [-2.2, -2.2], 'dur': 0.45},
+                                                                                    {'t': 0.5, 'pose': 'fall_forward', 'face': 'surprise', 'lift': 0.8, 'move': [-1.0, -2.9], 'dur': 0.45},
                                                                                     {'t': 0.95, 'pose': 'lying_face_down', 'face': 'dizzy'}])},
-         cam('JJ', [TRIP[0] + 7, 3.2, TRIP[1] + 7], [TRIP[0], 1.4, TRIP[1]], 44, shake=0.4, shake_t=0.95), back=True,
+         cam('JJ', [TRIP[0] + 8.0, 3.0, TRIP[1] + 0.8], [TRIP[0], 1.4, TRIP[1] - 0.8], 46, shake=0.4, shake_t=0.95), back=True,
          fx=[fx('dust', 'JJ', 0.95, tex='sand'), fx('crumbs', 'JJ', 0.95, tex='sand'), fx('dizzy', 'JJ', 1.1, dur=0.6)])
 cue(t + 0.45, 'entity/player/attack/knockback1', -6)
 cue(t + 0.95, 'damage/fallsmall', -4)
@@ -223,6 +241,7 @@ for w in ('slide', 'wall', 'ground'):
     accept(f'{w} JJ@{k_now()}', 'JJ спотыкается о ногу разбойника и падает лицом в песок')
     accept(f'{w} P2@{k_now()}', 'разбойник лежит на песке и выставляет ногу')
 
+S['shots'][-1]['yaw_ok'] = True       # staged in the engine's way of yaw (25.11)
 # 23. the pillagers laugh: our point
 t = shot(1.4, {**pillagers('laugh', act_b=busy('point_laugh', 'laugh_bend', 0.0, 1.4, 0.4), act_1=busy('laugh_bend', 'point_laugh', 0.0, 1.4, 0.4),
                            act_2=busy('laugh_bend', 'stand_neutral', 0.0, 1.4, 0.4))},
@@ -274,12 +293,13 @@ cue(t + 0.1, 'note/flute', -2)
 seat_ok(k_now())
 
 # 29. JJ and the sister give each other five, laughing
-t = shot(1.5, {'JJ': actor(NX - 1.4, JJ_P[1], 90, 'stand_smile', 'laugh', act=[{'t': 0.2, 'pose': 'hold_out_r'}, {'t': 0.7, 'pose': 'laugh_bend'}, {'t': 1.1, 'pose': 'stand_smile'}]),
-               'SIS': actor(NX + 1.4, JJ_P[1], -90, 'stand_smile', 'laugh', act=[{'t': 0.2, 'pose': 'hold_out_r'}, {'t': 0.7, 'pose': 'laugh_bend'}, {'t': 1.1, 'pose': 'stand_smile'}])},
+t = shot(1.5, {'JJ': actor(NX - 1.4, JJ_P[1], -90, 'stand_smile', 'laugh', act=[{'t': 0.2, 'pose': 'hold_out_r'}, {'t': 0.7, 'pose': 'laugh_bend'}, {'t': 1.1, 'pose': 'stand_smile'}]),
+               'SIS': actor(NX + 1.4, JJ_P[1], 90, 'stand_smile', 'laugh', act=[{'t': 0.2, 'pose': 'hold_out_r'}, {'t': 0.7, 'pose': 'laugh_bend'}, {'t': 1.1, 'pose': 'stand_smile'}])},
          cam('JJ', [NX, 4.4, JJ_P[1] + 6.5], [NX, 4.0, JJ_P[1]], 42))
 cue(t + 0.45, 'entity/player/attack/knockback2', -6)
 say(t + 0.7, 'SIS', 'Easy!', 0.6)
 
+S['shots'][-1]['yaw_ok'] = True       # staged in the engine's way of yaw (25.11)
 # 30. the boss staggers up and points: this isn't over
 t = shot(2.2, {'BOSS': actor(BOSS_P[0], BOSS_P[1] - 3, 180, 'angry_shout_point', 'anger', act=busy('angry_shout_point', 'angry_fists', 0.0, 2.2, 0.7))},
          cam('BOSS', [BOSS_P[0] - 2, 4.6, BOSS_P[1] + 4], [BOSS_P[0], 4.4, BOSS_P[1] - 3], 40), fx=[fx('angry', 'BOSS', 0.1)])
@@ -296,5 +316,14 @@ say(t + 1.1, 'MIK', "I'm hungry...", 1.0)
 cue(t + 1.0, 'random/burp', -14)
 for k in range(1, k_now() + 1):
     accept(f'wall vball@{k}', 'мяч пролетает над сеткой и сквозь её прутья')
+
+# the referee faces the court now (the yaw of the old staging mirrored): the lens on his left, his pointing arm away from
+# his face
+for k, dz in ((8, -8.0), (29, -6.0)):
+    c = S['shots'][k - 1]['cam']
+    c['eye'] = [c['eye'][0], c['eye'][1], c['eye'][2] + dz]
+accept('hand BOSS@4', 'главарь ловит мяч у лица')
+for sh in S['shots']:
+    sh.setdefault('props', []).append(prop('vnet', [NX, 0, NZ], scale=0.125))
 
 done()

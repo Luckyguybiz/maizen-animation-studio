@@ -383,7 +383,7 @@
      "place": [
       78.4,
       61,
-      -45,
+      45,
       2.5
      ],
      "pose": "hold_out_r",
@@ -413,13 +413,21 @@
        "cdur": 0.75,
        "hz": 1.4
       }
+     ],
+     "props": [
+      {
+       "kind": "spade_gold",
+       "hand": "Right",
+       "scale": 0.09,
+       "t1": 0.6
+      }
      ]
     },
     "MIK": {
      "place": [
       75,
       61,
-      45,
+      -45,
       2.5
      ],
      "pose": "stand_smile",
@@ -427,7 +435,7 @@
      "act": [
       {
        "t": 0.6,
-       "pose": "hold_item_forward",
+       "pose": "stand_smile",
        "face": "joy"
       },
       {
@@ -441,6 +449,14 @@
        "cycle": "shake",
        "cdur": 1.15,
        "hz": 1.4
+      }
+     ],
+     "props": [
+      {
+       "kind": "spade_gold",
+       "hand": "Right",
+       "scale": 0.09,
+       "t0": 0.6
       }
      ]
     }
@@ -459,23 +475,14 @@
     ],
     "fov": 42
    },
-   "props": [
+   "fx": [
     {
-     "kind": "shovel_gold",
-     "at": [
-      77.4,
-      5.6,
-      60
-     ],
-     "to": [
-      75.8,
-      5.6,
-      59.8
-     ],
-     "tm": 0.3,
-     "dur": 0.5,
-     "scale": 0.3
-    },
+     "type": "sparkles",
+     "on": "MIK",
+     "t": 0.6
+    }
+   ],
+   "props": [
     {
      "kind": "seabuoy",
      "at": [
@@ -538,18 +545,6 @@
       -110
      ],
      "scale": 0.22
-    }
-   ],
-   "fx": [
-    {
-     "tex": "sand",
-     "type": "sparkles",
-     "on": "MIK",
-     "t": 0.6,
-     "count": 4,
-     "key": "face joy",
-     "auto": true,
-     "seed": 312
     }
    ]
   },
@@ -722,7 +717,7 @@
      "place": [
       78.4,
       61,
-      -110,
+      110,
       2.5
      ],
      "pose": "point_right",
@@ -764,7 +759,7 @@
      "place": [
       71.8,
       61.5,
-      60,
+      -60,
       2.5
      ],
      "pose": "stand_smile",
@@ -948,7 +943,7 @@
      "place": [
       69,
       61.5,
-      20,
+      -20,
       2.5
      ],
      "pose": "stand_smile",

@@ -441,4 +441,8 @@ accept('slide JJ@20', 'JJ скачет на одной ноге с крабом'
 accept('slide P1@41', 'разбойник пятится в страхе')
 accept('slide JJ@42', 'JJ сидит на песке и поднимает голову')
 accept('ground DSIS@45', 'сестра в ярости парит над песком')
+# the builders face their castles now (the yaw of the old staging mirrored, ep2lib.mirror_legacy_yaw): the lenses that
+# looked at them across their castle go round to their side, the castle beside them, not before their faces
+for k, eye, look in ((4, [96.0, 5.2, 19.0], [100.5, 2.8, 7.5]), (23, [96.4, 5.4, 18.5], [99.5, 3.0, 7.5]), (26, [46.6, 3.8, 17.0], [51.0, 2.8, 7.5])):
+    S['shots'][k - 1]['cam'].update(eye=eye, look=look)
 done()

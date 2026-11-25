@@ -461,8 +461,82 @@ def lying_snores():
                         x['lying'] = True
 
 
+def game_creatures():
+    """the old block props of creatures become models moving by their frames (the owner, 25.11: «курицу из майнкрафта
+    настоящую двигающуюся качественно», «краб... моделька реальная и качественно анимацию»): a gull is the game's chicken
+    flapping (game_cells.chicken_frames), a crab the crab of boxes, walking sideways when it goes somewhere and snapping
+    its claws when it sits (on a nose, on the sand). The size is kept: the old crab was 4 cells wide, the new one 16."""
+    import math
+    for sh in S['shots']:
+        props = sh.get('props')
+        if not props:
+            continue
+        out = []
+        for p in props:
+            kind = p.get('kind')
+            if kind not in ('gull', 'crab'):
+                out.append(p)
+                continue
+            t0, t1 = p.get('t0', 0.0), p.get('t1', 8.0)
+            if kind == 'gull':
+                frames, every, scale = ['chicken_flap1', 'chicken_flap2'], 0.09, 1 / 16
+            elif 'to' in p:
+                frames, every, scale = ['crab_step1', 'crab', 'crab_step2', 'crab'], 0.11, p.get('scale', 0.3) * 0.17
+            else:
+                frames, every, scale = ['crab_snap', 'crab'], 0.16, p.get('scale', 0.3) * 0.17
+            yaw = p.get('yaw', 0)
+            if 'to' in p:
+                dx, dz = p['to'][0] - p['at'][0], p['to'][2] - p['at'][2]
+                if math.hypot(dx, dz) > 0.5:
+                    yaw = round(math.degrees(math.atan2(dz, -dx)), 1) + (90 if kind == 'crab' else 0)   # a crab walks sideways
+            t, k = t0, 0
+            while t < t1 - 1e-3:
+                q = {kk: v for kk, v in p.items() if kk not in ('t0', 't1', 'kind', 'scale', 'yaw', 'spin')}
+                q.update(kind=frames[k % len(frames)], scale=round(scale, 4), yaw=yaw)
+                if k or 't0' in p:
+                    q['t0'] = round(t, 3)
+                if t + every < t1 - 1e-3 or 't1' in p:
+                    q['t1'] = round(min(t1, t + every), 3)
+                out.append(q)
+                t += every
+                k += 1
+        sh['props'] = out
+
+
+# The parts staged before 25.11 took a yaw the mirror way round in x (their 90 meant «faces +x», the engine's 90 faces -x):
+# their heroes who were meant to face each other stood back to back, the lens went round them to their faces (front_cams)
+# and the owner saw «персонажи смотрят не туда, стоят спинами» (#99, #105-#109). Their yaws and turns are mirrored here;
+# a shot staged with yaw_to (or by hand in the engine's way) says so with yaw_ok=True. part3 is staged anew with yaw_to.
+LEGACY_YAW = {'part12', 'part2v', 'part4', 'part4m', 'part5', 'part6', 'part7', 'part8', 'part8s', 'part8b', 'part9'}
+
+
+def mirror_legacy_yaw():
+    if S['id'] not in LEGACY_YAW:
+        return 0
+    n = 0
+    for sh in S['shots']:
+        if sh.pop('yaw_ok', False):
+            continue
+        for a in sh['actors'].values():
+            pl = a['place']
+            if pl[2] % 180:
+                pl[2] = round(-pl[2], 1)
+                n += 1
+            for x in a.get('act', []):
+                if isinstance(x.get('turn'), (int, float)) and x['turn'] % 360:
+                    x['turn'] = -x['turn']
+    return n
+
+
 def done(music=None):
     pid = S['id']
+    game_creatures()
+    for sh in S['shots']:
+        if not S['id'] in LEGACY_YAW:
+            sh.pop('yaw_ok', None)
+    mirrored = mirror_legacy_yaw()
+    if mirrored:
+        print(f'{pid}: {mirrored} yaws of the old staging mirrored to the engine\'s way')
     extra_lines(pid)
     try:
         from extra_lines import GAZE

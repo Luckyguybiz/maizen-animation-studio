@@ -15,7 +15,7 @@ EXTRA = {
         (27, 0.1, 'SIS', 'Hold on, boys! Pulling!'),
         (28, 0.1, 'JJ', "I'm... so... wet..."),
         (11, 0.1, 'JJ', 'Almost there, Mikey!'),
-        (24, 0.1, 'JJ', 'Where did it go?'),
+        (25, 0.1, 'JJ', 'Where did it go?'),
         (2, 0.1, 'MIKF', 'Zzz... snore...'),
         (22, 0.1, 'JJ', 'AAAH! Go away, sharky!'),
         (15, 0.25, 'JJ', 'OW!'),
@@ -24,17 +24,20 @@ EXTRA = {
         (1, 1.9, 'MIKF', 'Extra... cheese...'),
     ],
     'part2v': [
-        (2, 0.1, 'JJ', 'Hey, a volleyball court!'),
-        (8, 0.1, 'MIK', 'Ready... serve!'),
-        (9, 0.1, 'SIS', 'Take this!'),
-        (11, 0.1, 'P1', 'Got it! Hrrah!'),
-        (16, 0.1, 'BOSS', 'Eat sand, kids!'),
-        (17, 0.3, 'MIK', 'Ow! My head!'),
-        (19, 0.1, 'JJ', 'Ooh... that hurt.'),
-        (25, 0.1, 'SIS', 'Special... SERVE!'),
-        (26, 0.1, 'BOSS', 'Whoaaa!'),
-        (27, 0.1, 'P1', 'Boss? Are you okay?'),
-        (22, 0.1, 'JJ', 'I got it! I got... WHOA!'),
+        (3, 0.1, 'JJ', 'Hey, a volleyball court!'),
+        (9, 0.1, 'MIK', 'Ready... serve!'),
+        (10, 0.1, 'SIS', 'Take this!'),
+        (12, 0.1, 'P1', 'Got it! Hrrah!'),
+        (17, 0.1, 'BOSS', 'Eat sand, kids!'),
+        (18, 0.3, 'MIK', 'Ow! My head!'),
+        (20, 0.1, 'JJ', 'Ooh... that hurt.'),
+        (26, 0.1, 'SIS', 'Special... SERVE!'),
+        (27, 0.1, 'BOSS', 'Whoaaa!'),
+        (28, 0.1, 'P1', 'Boss? Are you okay?'),
+        (23, 0.1, 'JJ', 'I got it! I got... WHOA!'),
+        # the two shots at the start (the owner, 25.11, #67: another angle): the pillagers at their game
+        (1, 0.6, 'BOSS', 'Hah! Nobody beats us!'),
+        (2, 0.2, 'P1', "Mine! I've got it!"),
     ],
     'part3': [
         (4, 0.2, 'MIK', 'Mmm, watermelon! Want some, JJ?'),
@@ -130,6 +133,10 @@ EXTRA = {
 # who looks at whom in a shot (the standard's gaze: a listener does not look away from who speaks): per part, shot
 # number -> (who is looked at, who looks)
 GAZE = {
-    'part5': {1: ('JJ', ['SIS']), 5: ('SIS', ['JJ']), 14: ('JJ', ['SIS'])},
+    'part2v': {20: ('JJ', ['SIS']), 27: ('BOSS', ['P1']), 30: ('JJ', ['SIS']), 32: ('MIK', ['JJ'])},
+    'part5': {1: ('JJ', ['SIS']), 5: ('SIS', ['JJ']), 14: ('JJ', ['SIS']), 22: ('SIS', ['JJ']), 25: ('SIS', ['JJ']), 32: ('JJ', ['SIS']),
+              34: ('BOSS', ['P1']), 41: ('BOSS', ['P1']), 4: ('BOSS', ['P2'])},
+    'part4': {14: ('JJ', ['SIS'])},
+    'part6': {14: ('BOSS', ['P2']), 16: ('JJ', ['SIS']), 11: ('P1', ['BOSS'])},
     'part7': {16: ('MIK', ['HOST'])},
 }

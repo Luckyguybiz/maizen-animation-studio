@@ -274,22 +274,23 @@ def volleyball(R=7.5):
     return cells
 
 
-def volley_net(width=40, height=10):
-    """a beach volleyball net (the owner, 25.11: «сетку прям модельку сделать качественной»): two wooden posts, a white
-    band along the top, a mesh of thin black cords with square holes, a band along its foot, ropes to the sand. Cells of a
-    quarter block (a shot's scale 0.25): `width` x `height` cells of net between the posts."""
+def volley_net(width=80, height=8, foot=12, period=2):
+    """a beach volleyball net (the owner, 25.11, #67: «сетку прям модельку сделать качественной»): two posts of stripped
+    wood with white caps, a white band along the top and one along the foot, between them a mesh of thin black cords with
+    square holes. Cells of an eighth of a block (a shot's scale 0.125): `width` x `height` cells of net, its foot `foot`
+    cells over the sand."""
     c = []
-    H0 = 14                                     # the net's foot over the sand, in cells
     for x in (-2, width + 1):
-        for y in range(0, H0 + height + 3):
-            c.append([x, y, 0, 'stripped_oak_log' if os.path.exists(os.path.join(TEX, 'block', 'stripped_oak_log.png')) else 'oak_planks'])
-        c.append([x, H0 + height + 3, 0, 'white_concrete'])
+        for y in range(0, foot + height + 2):
+            c.append([x, y, 0, 'stripped_oak_log'])
+            c.append([x + (1 if x > 0 else -1), y, 0, 'stripped_oak_log'])
+        c.append([x, foot + height + 2, 0, 'white_concrete'])
     for x in range(-1, width + 1):
-        for y in (H0 + height, H0 + height + 1):
+        for y in (foot + height, foot + height + 1):
             c.append([x, y, 0, 'white_concrete'])
-        c.append([x, H0 - 1, 0, 'white_concrete'])
-        for y in range(H0, H0 + height):
-            if x % 3 == 0 or (y - H0) % 3 == 0:
+        c.append([x, foot - 1, 0, 'white_concrete'])
+        for y in range(foot, foot + height):
+            if x % period == 0 or (y - foot) % period == 0:
                 c.append([x, y, 0, 'black_concrete'])
     return c
 

@@ -53,7 +53,7 @@
      "place": [
       45,
       -62,
-      160,
+      -160,
       -1.9
      ],
      "pose": "idle_relaxed",
@@ -433,7 +433,7 @@
      "place": [
       45,
       -62,
-      160,
+      -160,
       -1.9
      ],
      "pose": "idle_relaxed",
@@ -738,7 +738,7 @@
      "place": [
       45,
       -62,
-      252.8,
+      -107.2,
       -1.9
      ],
      "pose": "idle_relaxed",
@@ -1052,7 +1052,7 @@
      "place": [
       45,
       -62,
-      160,
+      -160,
       -1.9
      ],
      "pose": "idle_relaxed",
@@ -1300,7 +1300,7 @@
      "place": [
       16.5,
       -19,
-      10
+      -10
      ],
      "pose": "sit_ground",
      "face": "joy",
@@ -1537,7 +1537,7 @@
      "place": [
       16.5,
       -19,
-      10
+      -10
      ],
      "pose": "jolt_startle",
      "face": "surprise",
@@ -1718,7 +1718,7 @@
      "place": [
       16.5,
       -19,
-      10
+      -10
      ],
      "pose": "jolt_startle",
      "face": "surprise",
@@ -1933,7 +1933,7 @@
      "place": [
       45,
       -62,
-      160,
+      -160,
       -1.9
      ],
      "pose": "idle_relaxed",
@@ -1945,7 +1945,7 @@
       },
       {
        "t": 0.2,
-       "turn": 200,
+       "turn": -200,
        "dur": 1.5
       },
       {
@@ -2291,7 +2291,7 @@
       },
       {
        "t": 0.9,
-       "turn": -60,
+       "turn": 60,
        "dur": 0.3,
        "pose": "run_happy"
       },
@@ -2869,15 +2869,11 @@
       -19,
       0
      ],
-     "pose": "point_side_happy",
+     "pose": "stand_smile",
      "face": "smug",
      "act": [
       {
-       "t": 0.2,
-       "pose": "hold_item_forward"
-      },
-      {
-       "t": 0.8,
+       "t": 0.85,
        "pose": "wind_up_r",
        "face": "joy"
       },
@@ -2888,16 +2884,23 @@
        "hz": 1.4
       },
       {
-       "t": 0.25,
+       "t": 0.05,
        "cycle": "shake",
-       "cdur": 0.55,
+       "cdur": 0.8,
        "hz": 1.4
       },
       {
-       "t": 0.85,
+       "t": 0.9,
        "cycle": "shake",
-       "cdur": 0.99,
+       "cdur": 0.94,
        "hz": 1.4
+      }
+     ],
+     "props": [
+      {
+       "kind": "duckring",
+       "hand": "Right",
+       "scale": 0.07
       }
      ]
     }
@@ -2905,16 +2908,16 @@
    "cam": {
     "on": "SIS",
     "eye": [
-     20.5,
-     4.6,
-     -25
+     21.5,
+     4.2,
+     -25.5
     ],
     "look": [
-     16.5,
-     4,
+     16.9,
+     3.4,
      -19
     ],
-    "fov": 42
+    "fov": 46
    },
    "fx": [
     {
@@ -2926,15 +2929,6 @@
     }
    ],
    "props": [
-    {
-     "kind": "lifering",
-     "at": [
-      15.1,
-      3.4,
-      -18
-     ],
-     "scale": 0.13
-    },
     {
      "kind": "seabuoy",
      "at": [
@@ -3150,7 +3144,7 @@
    },
    "props": [
     {
-     "kind": "lifering",
+     "kind": "duckring",
      "at": [
       17,
       5,
@@ -3165,7 +3159,7 @@
      "dur": 0.8,
      "arc": 6,
      "spin": 720,
-     "scale": 0.13
+     "scale": 0.09
     },
     {
      "kind": "seabuoy",
@@ -3355,7 +3349,7 @@
    },
    "props": [
     {
-     "kind": "lifering",
+     "kind": "duckring",
      "at": [
       15,
       22,
@@ -3370,7 +3364,7 @@
      "dur": 1.3,
      "arc": 3,
      "spin": 900,
-     "scale": 0.13
+     "scale": 0.09
     },
     {
      "kind": "seabuoy",
@@ -3561,6 +3555,24 @@
        "cdur": 0.81,
        "hz": 1.4
       }
+     ],
+     "wear": [
+      {
+       "kind": "duckring",
+       "part": "Torso",
+       "at": [
+        0,
+        -0.45,
+        0
+       ],
+       "scale": 0.09,
+       "turn": [
+        0,
+        0,
+        0
+       ],
+       "t0": 0.85
+      }
      ]
     }
    },
@@ -3598,7 +3610,7 @@
    ],
    "props": [
     {
-     "kind": "lifering",
+     "kind": "duckring",
      "at": [
       5,
       14,
@@ -3612,11 +3624,11 @@
      "tm": 0,
      "dur": 0.2,
      "spin": 200,
-     "scale": 0.13,
+     "scale": 0.09,
      "t1": 0.2
     },
     {
-     "kind": "lifering",
+     "kind": "duckring",
      "at": [
       5,
       8.2,
@@ -3631,12 +3643,12 @@
      "dur": 0.3,
      "ease": "out",
      "spin": 300,
-     "scale": 0.13,
+     "scale": 0.09,
      "t0": 0.2,
      "t1": 0.5
     },
     {
-     "kind": "lifering",
+     "kind": "duckring",
      "at": [
       5.6,
       11.5,
@@ -3651,8 +3663,9 @@
      "dur": 0.35,
      "ease": "in",
      "spin": 200,
-     "scale": 0.13,
-     "t0": 0.5
+     "scale": 0.09,
+     "t0": 0.5,
+     "t1": 0.85
     },
     {
      "kind": "seabuoy",
@@ -3858,6 +3871,23 @@
        "cdur": 1.42,
        "hz": 1.4
       }
+     ],
+     "wear": [
+      {
+       "kind": "duckring",
+       "part": "Torso",
+       "at": [
+        0,
+        -0.45,
+        0
+       ],
+       "scale": 0.09,
+       "turn": [
+        0,
+        0,
+        0
+       ]
+      }
      ]
     }
    },
@@ -3914,22 +3944,6 @@
     }
    ],
    "props": [
-    {
-     "kind": "lifering",
-     "at": [
-      5,
-      5.5,
-      -95
-     ],
-     "to": [
-      14,
-      2,
-      -95
-     ],
-     "tm": 0.7,
-     "dur": 0.5,
-     "scale": 0.13
-    },
     {
      "kind": "seabuoy",
      "at": [
@@ -4176,41 +4190,41 @@
    ],
    "props": [
     {
-     "kind": "lifering",
+     "kind": "duckring",
      "at": [
-      14,
-      0.1,
-      -95
-     ],
-     "to": [
-      14.5,
+      15.5,
       0.1,
       -94.5
+     ],
+     "to": [
+      16,
+      0.1,
+      -94
      ],
      "tm": 0,
      "dur": 0.55,
      "arc": 0.15,
-     "scale": 0.13,
+     "scale": 0.09,
      "yaw": 135,
      "spin": 0,
      "t1": 0.55
     },
     {
-     "kind": "lifering",
+     "kind": "duckring",
      "at": [
-      14.5,
-      0.1,
-      -94.5
-     ],
-     "to": [
-      15,
+      16,
       0.1,
       -94
+     ],
+     "to": [
+      16.5,
+      0.1,
+      -93.5
      ],
      "tm": 0.55,
      "dur": 0.55,
      "arc": -0.09,
-     "scale": 0.13,
+     "scale": 0.09,
      "yaw": 135,
      "spin": 0,
      "t0": 0.55
@@ -4604,6 +4618,23 @@
        "dur": 0.9,
        "ease": "smooth"
       }
+     ],
+     "wear": [
+      {
+       "kind": "duckring",
+       "part": "Torso",
+       "at": [
+        0,
+        0.15,
+        0
+       ],
+       "scale": 0.09,
+       "turn": [
+        0,
+        0,
+        0
+       ]
+      }
      ]
     }
    },
@@ -4682,15 +4713,6 @@
     }
    ],
    "props": [
-    {
-     "kind": "lifering",
-     "at": [
-      20,
-      0.1,
-      -92
-     ],
-     "scale": 0.13
-    },
     {
      "kind": "seabuoy",
      "at": [
@@ -4841,7 +4863,7 @@
      "place": [
       20,
       -92,
-      90,
+      -90,
       -2.5
      ],
      "pose": "angry_fists",
@@ -4892,6 +4914,23 @@
        "cycle": "shake",
        "cdur": 0.85,
        "hz": 1.4
+      }
+     ],
+     "wear": [
+      {
+       "kind": "duckring",
+       "part": "Torso",
+       "at": [
+        0,
+        0.15,
+        0
+       ],
+       "scale": 0.09,
+       "turn": [
+        0,
+        0,
+        0
+       ]
       }
      ]
     }
@@ -5194,7 +5233,7 @@
      "place": [
       20,
       -92,
-      90,
+      -90,
       -2.5
      ],
      "pose": "scared_hands_up",
@@ -5224,13 +5263,30 @@
        "cdur": 1.05,
        "hz": 1.4
       }
+     ],
+     "wear": [
+      {
+       "kind": "duckring",
+       "part": "Torso",
+       "at": [
+        0,
+        0.15,
+        0
+       ],
+       "scale": 0.09,
+       "turn": [
+        0,
+        0,
+        0
+       ]
+      }
      ]
     }
    },
    "cam": {
     "on": "JJ",
     "eye": [
-     15.5,
+     24.5,
      2.3,
      -89.5
     ],
@@ -5251,15 +5307,6 @@
     }
    ],
    "props": [
-    {
-     "kind": "seabuoy",
-     "at": [
-      -162.5,
-      -0.5,
-      -110
-     ],
-     "scale": 0.22
-    },
     {
      "kind": "seabuoy",
      "at": [
@@ -5394,6 +5441,15 @@
       -110
      ],
      "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      197.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
     }
    ]
   },
@@ -5410,10 +5466,10 @@
      "place": [
       19.05,
       -92.05,
-      90,
-      -2.5
+      -90,
+      -2
      ],
-     "pose": "scared_hands_up",
+     "pose": "swim_a",
      "face": "fear",
      "act": [
       {
@@ -5457,6 +5513,50 @@
       },
       {
        "t": 0,
+       "pose": "swim_a"
+      },
+      {
+       "t": 0.28,
+       "pose": "swim_b"
+      },
+      {
+       "t": 0.56,
+       "pose": "swim_a"
+      },
+      {
+       "t": 0.84,
+       "pose": "swim_b"
+      },
+      {
+       "t": 1.12,
+       "pose": "swim_a"
+      },
+      {
+       "t": 1.4,
+       "pose": "swim_b"
+      },
+      {
+       "t": 1.68,
+       "pose": "swim_a"
+      },
+      {
+       "t": 1.96,
+       "pose": "swim_b"
+      },
+      {
+       "t": 2.24,
+       "pose": "swim_a"
+      },
+      {
+       "t": 2.52,
+       "pose": "swim_b"
+      },
+      {
+       "t": 2.8,
+       "pose": "swim_a"
+      },
+      {
+       "t": 0,
        "lift": 0.2,
        "dur": 0.9,
        "ease": "smooth"
@@ -5478,24 +5578,23 @@
        "lift": 0.2,
        "dur": 0.4,
        "ease": "smooth"
-      },
+      }
+     ],
+     "wear": [
       {
-       "t": 0.05,
-       "cycle": "shake",
-       "cdur": 0.85,
-       "hz": 1.4
-      },
-      {
-       "t": 0.95,
-       "cycle": "shake",
-       "cdur": 0.85,
-       "hz": 1.4
-      },
-      {
-       "t": 1.85,
-       "cycle": "shake",
-       "cdur": 0.85,
-       "hz": 1.4
+       "kind": "duckring",
+       "part": "Torso",
+       "at": [
+        0,
+        0.15,
+        0
+       ],
+       "scale": 0.09,
+       "turn": [
+        0,
+        0,
+        0
+       ]
       }
      ]
     }
@@ -5517,7 +5616,17 @@
    "fx": [
     {
      "type": "splash",
-     "t": 0.5,
+     "t": 0,
+     "at": [
+      24,
+      0.30000000000000004,
+      -90
+     ],
+     "count": 6
+    },
+    {
+     "type": "splash",
+     "t": 0.35,
      "at": [
       19.05,
       0.30000000000000004,
@@ -5527,7 +5636,7 @@
     },
     {
      "type": "splash",
-     "t": 0.85,
+     "t": 0.7,
      "at": [
       17,
       0.30000000000000004,
@@ -5537,7 +5646,7 @@
     },
     {
      "type": "splash",
-     "t": 1.2,
+     "t": 1.05,
      "at": [
       19.05,
       0.30000000000000004,
@@ -5547,7 +5656,7 @@
     },
     {
      "type": "splash",
-     "t": 1.55,
+     "t": 1.4,
      "at": [
       24,
       0.30000000000000004,
@@ -5557,7 +5666,7 @@
     },
     {
      "type": "splash",
-     "t": 1.9,
+     "t": 1.75,
      "at": [
       28.95,
       0.30000000000000004,
@@ -5567,7 +5676,7 @@
     },
     {
      "type": "splash",
-     "t": 2.25,
+     "t": 2.1,
      "at": [
       31,
       0.30000000000000004,
@@ -5577,7 +5686,7 @@
     },
     {
      "type": "splash",
-     "t": 2.6,
+     "t": 2.45,
      "at": [
       28.95,
       0.30000000000000004,
@@ -5587,51 +5696,89 @@
     },
     {
      "type": "splash",
-     "t": 0.2,
+     "t": 0.1,
      "on": "JJ",
-     "count": 6
+     "count": 7
     },
     {
      "type": "splash",
-     "t": 0.6,
+     "t": 0.4,
      "on": "JJ",
-     "count": 6
+     "count": 7
+    },
+    {
+     "type": "splash",
+     "t": 0.7,
+     "on": "JJ",
+     "count": 7
     },
     {
      "type": "splash",
      "t": 1,
      "on": "JJ",
-     "count": 6
+     "count": 7
     },
     {
      "type": "splash",
-     "t": 1.4,
+     "t": 1.3,
      "on": "JJ",
-     "count": 6
+     "count": 7
     },
     {
      "type": "splash",
-     "t": 1.8,
+     "t": 1.6,
      "on": "JJ",
-     "count": 6
+     "count": 7
+    },
+    {
+     "type": "splash",
+     "t": 1.9,
+     "on": "JJ",
+     "count": 7
     },
     {
      "type": "splash",
      "t": 2.2,
      "on": "JJ",
-     "count": 6
+     "count": 7
     },
     {
      "type": "splash",
-     "t": 2.6,
+     "t": 2.5,
      "on": "JJ",
-     "count": 6
+     "count": 7
+    },
+    {
+     "type": "splash",
+     "t": 2.8,
+     "on": "JJ",
+     "count": 7
     }
    ],
    "props": [
     {
      "kind": "fin",
      "at": [
+      24,
+      0.1,
+      -90
+     ],
+     "to": [
+      19.05,
+      0.1,
+      -92.05
+     ],
+     "tm": 0,
+     "dur": 0.35,
+     "arc": 0.05,
+     "scale": 0.14,
+     "yaw": -22.5,
+     "spin": 0,
+     "t1": 0.35
+    },
+    {
+     "kind": "fin",
+     "at": [
       19.05,
       0.1,
       -92.05
@@ -5641,14 +5788,14 @@
       0.1,
       -97
      ],
-     "tm": 0.5,
+     "tm": 0.35,
      "dur": 0.35,
      "arc": 0.05,
      "scale": 0.14,
      "yaw": -67.5,
      "spin": 0,
-     "t0": 0.5,
-     "t1": 0.85
+     "t0": 0.35,
+     "t1": 0.7
     },
     {
      "kind": "fin",
@@ -5662,14 +5809,14 @@
       0.1,
       -101.95
      ],
-     "tm": 0.85,
+     "tm": 0.7,
      "dur": 0.35,
      "arc": 0.05,
      "scale": 0.14,
      "yaw": -112.5,
      "spin": 0,
-     "t0": 0.85,
-     "t1": 1.2
+     "t0": 0.7,
+     "t1": 1.05
     },
     {
      "kind": "fin",
@@ -5683,14 +5830,14 @@
       0.1,
       -104
      ],
-     "tm": 1.2,
+     "tm": 1.05,
      "dur": 0.35,
      "arc": 0.05,
      "scale": 0.14,
      "yaw": -157.5,
      "spin": 0,
-     "t0": 1.2,
-     "t1": 1.55
+     "t0": 1.05,
+     "t1": 1.4
     },
     {
      "kind": "fin",
@@ -5704,14 +5851,14 @@
       0.1,
       -101.95
      ],
-     "tm": 1.55,
+     "tm": 1.4,
      "dur": 0.35,
      "arc": 0.05,
      "scale": 0.14,
      "yaw": 157.5,
      "spin": 0,
-     "t0": 1.55,
-     "t1": 1.9
+     "t0": 1.4,
+     "t1": 1.75
     },
     {
      "kind": "fin",
@@ -5725,14 +5872,14 @@
       0.1,
       -97
      ],
-     "tm": 1.9,
+     "tm": 1.75,
      "dur": 0.35,
      "arc": 0.05,
      "scale": 0.14,
      "yaw": 112.5,
      "spin": 0,
-     "t0": 1.9,
-     "t1": 2.25
+     "t0": 1.75,
+     "t1": 2.1
     },
     {
      "kind": "fin",
@@ -5746,14 +5893,14 @@
       0.1,
       -92.05
      ],
-     "tm": 2.25,
+     "tm": 2.1,
      "dur": 0.35,
      "arc": 0.05,
      "scale": 0.14,
      "yaw": 67.5,
      "spin": 0,
-     "t0": 2.25,
-     "t1": 2.6
+     "t0": 2.1,
+     "t1": 2.45
     },
     {
      "kind": "fin",
@@ -5767,14 +5914,13 @@
       0.1,
       -90
      ],
-     "tm": 2.6,
+     "tm": 2.45,
      "dur": 0.35,
      "arc": 0.05,
      "scale": 0.14,
      "yaw": 22.5,
      "spin": 0,
-     "t0": 2.6,
-     "t1": 2.95
+     "t0": 2.45
     },
     {
      "kind": "seabuoy",
@@ -5943,25 +6089,24 @@
      "act": [
       {
        "t": 0,
+       "lift": 0.8,
+       "dur": 0.5
+      },
+      {
+       "t": 0.3,
        "pose": "evil_rub_hands"
       },
       {
-       "t": 0.5,
+       "t": 0.8,
        "pose": "arms_crossed_smug"
       },
       {
-       "t": 1,
+       "t": 1.3,
        "pose": "evil_rub_hands"
       },
       {
-       "t": 1.5,
+       "t": 1.8,
        "pose": "arms_crossed_smug"
-      },
-      {
-       "t": 0,
-       "lift": 0.2,
-       "dur": 0.9,
-       "ease": "smooth"
       },
       {
        "t": 0.9,
@@ -5969,22 +6114,39 @@
        "dur": 0.9,
        "ease": "smooth"
       }
+     ],
+     "wear": [
+      {
+       "kind": "fin_helmet",
+       "part": "Head",
+       "at": [
+        0,
+        0.55,
+        0.1
+       ],
+       "scale": 0.1,
+       "turn": [
+        0,
+        -90,
+        0
+       ]
+      }
      ]
     }
    },
    "cam": {
     "on": "BOSSW",
     "eye": [
-     27,
-     3.4,
-     -83.5
+     21.5,
+     3.8,
+     -86.5
     ],
     "look": [
      29,
-     3,
+     3.6,
      -91
     ],
-    "fov": 40,
+    "fov": 42,
     "move": "push",
     "amt": 0.15
    },
@@ -6000,19 +6162,26 @@
      "type": "splash",
      "t": 0,
      "on": "BOSSW",
+     "count": 12
+    },
+    {
+     "type": "splash",
+     "t": 0.3,
+     "on": "BOSSW",
      "count": 6
+    },
+    {
+     "tex": "sand",
+     "type": "land",
+     "on": "BOSSW",
+     "t": 0.5,
+     "power": 0.67,
+     "key": "land",
+     "auto": true,
+     "seed": 3063
     }
    ],
    "props": [
-    {
-     "kind": "fin_helmet",
-     "at": [
-      28.5,
-      2.9,
-      -90.7
-     ],
-     "scale": 0.11
-    },
     {
      "kind": "seabuoy",
      "at": [
@@ -6160,7 +6329,7 @@
    ]
   },
   {
-   "dur": 1.43,
+   "dur": 1.4,
    "at": [
     0,
     0,
@@ -6172,7 +6341,7 @@
      "place": [
       20,
       -92,
-      90,
+      -90,
       -2.5
      ],
      "pose": "scared_hands_up",
@@ -6185,10 +6354,76 @@
        "hz": 2
       },
       {
-       "t": 1,
-       "cycle": "shake",
-       "cdur": 0.53,
-       "hz": 1.4
+       "t": 0,
+       "lift": 0.2,
+       "dur": 0.9,
+       "ease": "smooth"
+      },
+      {
+       "t": 0.9,
+       "lift": 0.2,
+       "dur": 0.5,
+       "ease": "smooth"
+      }
+     ],
+     "wear": [
+      {
+       "kind": "duckring",
+       "part": "Torso",
+       "at": [
+        0,
+        0.15,
+        0
+       ],
+       "scale": 0.09,
+       "turn": [
+        0,
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    "BOSSW": {
+     "place": [
+      29,
+      -91,
+      -79.1,
+      -2.6
+     ],
+     "pose": "swim_a",
+     "face": "smug",
+     "act": [
+      {
+       "t": 0.05,
+       "walk": [
+        [
+         55,
+         -96
+        ]
+       ],
+       "dur": 1.35,
+       "run": true
+      },
+      {
+       "t": 0,
+       "pose": "swim_a"
+      },
+      {
+       "t": 0.3,
+       "pose": "swim_b"
+      },
+      {
+       "t": 0.6,
+       "pose": "swim_a"
+      },
+      {
+       "t": 0.9,
+       "pose": "swim_b"
+      },
+      {
+       "t": 1.2,
+       "pose": "swim_a"
       },
       {
        "t": 0,
@@ -6199,8 +6434,25 @@
       {
        "t": 0.9,
        "lift": 0.2,
-       "dur": 0.53,
+       "dur": 0.5,
        "ease": "smooth"
+      }
+     ],
+     "wear": [
+      {
+       "kind": "fin_helmet",
+       "part": "Head",
+       "at": [
+        0,
+        0.55,
+        0.1
+       ],
+       "scale": 0.1,
+       "turn": [
+        0,
+        -90,
+        0
+       ]
       }
      ]
     }
@@ -6213,106 +6465,51 @@
      -76
     ],
     "look": [
-     28,
+     29,
      1.5,
      -92
     ],
-    "fov": 46
+    "fov": 48
    },
    "fx": [
     {
      "type": "splash",
      "t": 0.1,
-     "at": [
-      29,
-      0.30000000000000004,
-      -91
-     ],
+     "on": "BOSSW",
      "count": 6
     },
     {
      "type": "splash",
-     "t": 0.5,
-     "at": [
-      39,
-      0.30000000000000004,
-      -93
-     ],
+     "t": 0.35,
+     "on": "BOSSW",
      "count": 6
     },
     {
      "type": "splash",
-     "t": 0.9,
-     "at": [
-      49,
-      0.30000000000000004,
-      -95
-     ],
+     "t": 0.6,
+     "on": "BOSSW",
+     "count": 6
+    },
+    {
+     "type": "splash",
+     "t": 0.85,
+     "on": "BOSSW",
+     "count": 6
+    },
+    {
+     "type": "splash",
+     "t": 1.1,
+     "on": "BOSSW",
+     "count": 6
+    },
+    {
+     "type": "splash",
+     "t": 1.35,
+     "on": "BOSSW",
      "count": 6
     }
    ],
    "props": [
-    {
-     "kind": "fin",
-     "at": [
-      29,
-      0.1,
-      -91
-     ],
-     "to": [
-      39,
-      0.1,
-      -93
-     ],
-     "tm": 0.1,
-     "dur": 0.4,
-     "arc": 0.1,
-     "scale": 0.14,
-     "yaw": -168.7,
-     "spin": 0,
-     "t1": 0.5
-    },
-    {
-     "kind": "fin",
-     "at": [
-      39,
-      0.1,
-      -93
-     ],
-     "to": [
-      49,
-      0.1,
-      -95
-     ],
-     "tm": 0.5,
-     "dur": 0.4,
-     "arc": -0.06,
-     "scale": 0.14,
-     "yaw": -168.7,
-     "spin": 0,
-     "t0": 0.5,
-     "t1": 0.9
-    },
-    {
-     "kind": "fin",
-     "at": [
-      49,
-      0.1,
-      -95
-     ],
-     "to": [
-      59,
-      0.1,
-      -97
-     ],
-     "tm": 0.9,
-     "dur": 0.4,
-     "arc": 0.1,
-     "scale": 0.14,
-     "yaw": -168.7,
-     "spin": 0,
-     "t0": 0.9
-    },
     {
      "kind": "seabuoy",
      "at": [
@@ -6472,7 +6669,7 @@
      "place": [
       20,
       -92,
-      120,
+      -120,
       -2.5
      ],
      "pose": "scared_hands_up",
@@ -6507,6 +6704,23 @@
        "lift": 0.2,
        "dur": 0.9,
        "ease": "smooth"
+      }
+     ],
+     "wear": [
+      {
+       "kind": "duckring",
+       "part": "Torso",
+       "at": [
+        0,
+        0.15,
+        0
+       ],
+       "scale": 0.09,
+       "turn": [
+        0,
+        0,
+        0
+       ]
       }
      ]
     }
@@ -6694,7 +6908,7 @@
      "place": [
       20,
       -92,
-      90,
+      -90,
       -2.5
      ],
      "pose": "shrug",
@@ -6741,13 +6955,30 @@
        "cdur": 0.85,
        "hz": 1.4
       }
+     ],
+     "wear": [
+      {
+       "kind": "duckring",
+       "part": "Torso",
+       "at": [
+        0,
+        0.15,
+        0
+       ],
+       "scale": 0.09,
+       "turn": [
+        0,
+        0,
+        0
+       ]
+      }
      ]
     },
     "MIKF": {
      "place": [
       27,
       -92,
-      120,
+      90,
       -1.9
      ],
      "pose": "idle_relaxed",
@@ -6807,16 +7038,16 @@
    "cam": {
     "on": "JJ",
     "eye": [
-     22.5,
+     21.2,
      3.6,
-     -83.5
+     -84.5
     ],
     "look": [
-     22,
-     2.4,
+     21.6,
+     2.6,
      -92
     ],
-    "fov": 42
+    "fov": 44
    },
    "fx": [
     {
@@ -7018,18 +7249,42 @@
       22,
       -48,
       180,
-      -2.5
+      -2
      ],
-     "pose": "hug_side_r",
+     "pose": "swim_a",
      "face": "joy",
      "act": [
       {
        "t": 0,
        "move": [
         0,
-        8
+        8.5
        ],
        "dur": 1.6
+      },
+      {
+       "t": 0,
+       "pose": "swim_a"
+      },
+      {
+       "t": 0.27,
+       "pose": "swim_b"
+      },
+      {
+       "t": 0.54,
+       "pose": "swim_a"
+      },
+      {
+       "t": 0.81,
+       "pose": "swim_b"
+      },
+      {
+       "t": 1.08,
+       "pose": "swim_a"
+      },
+      {
+       "t": 1.35,
+       "pose": "swim_b"
       },
       {
        "t": 1.3,
@@ -7048,38 +7303,59 @@
        "lift": 0.2,
        "dur": 0.9,
        "ease": "smooth"
-      },
+      }
+     ],
+     "wear": [
       {
-       "t": 0.05,
-       "cycle": "shake",
-       "cdur": 0.85,
-       "hz": 1.4
-      },
-      {
-       "t": 0.95,
-       "cycle": "shake",
-       "cdur": 1.13,
-       "hz": 1.4
+       "kind": "duckring",
+       "part": "Torso",
+       "at": [
+        0,
+        0.15,
+        0
+       ],
+       "scale": 0.09,
+       "turn": [
+        0,
+        0,
+        0
+       ]
       }
      ]
     },
     "MIKF": {
      "place": [
-      24.6,
-      -48,
-      180,
+      24.8,
+      -47,
+      -165,
       -1.9
      ],
      "pose": "idle_relaxed",
      "face": "joy",
      "act": [
       {
-       "t": 0,
+       "t": 0.15,
        "move": [
         0,
-        6
+        5.5
        ],
-       "dur": 1.6
+       "dur": 1.45
+      },
+      {
+       "t": 0,
+       "pose": "dig"
+      },
+      {
+       "t": 0.4,
+       "pose": "idle_relaxed"
+      },
+      {
+       "t": 0.8,
+       "pose": "dig"
+      },
+      {
+       "t": 1.2,
+       "pose": "idle_relaxed"
       },
       {
        "t": 1.3,
@@ -7098,18 +7374,6 @@
        "lift": 0.2,
        "dur": 0.9,
        "ease": "smooth"
-      },
-      {
-       "t": 0.05,
-       "cycle": "shake",
-       "cdur": 0.85,
-       "hz": 1.4
-      },
-      {
-       "t": 0.95,
-       "cycle": "shake",
-       "cdur": 1.13,
-       "hz": 1.4
       }
      ]
     },
@@ -7299,13 +7563,37 @@
     },
     {
      "tex": "sand",
-     "type": "drag",
+     "type": "crumbs",
      "on": "MIKF",
-     "t": 0,
-     "dur": 1.6,
-     "key": "drag",
+     "t": 0.05,
+     "count": 4,
+     "speed": 2.4,
+     "up": 5,
+     "key": "dig",
      "auto": true,
      "seed": 3588
+    },
+    {
+     "tex": "sand",
+     "type": "drag",
+     "on": "MIKF",
+     "t": 0.15,
+     "dur": 1.45,
+     "key": "drag",
+     "auto": true,
+     "seed": 3589
+    },
+    {
+     "tex": "sand",
+     "type": "crumbs",
+     "on": "MIKF",
+     "t": 0.85,
+     "count": 4,
+     "speed": 2.4,
+     "up": 5,
+     "key": "dig",
+     "auto": true,
+     "seed": 3590
     }
    ]
   },
@@ -7357,7 +7645,7 @@
      "place": [
       19.6,
       -21.5,
-      248.4
+      -110
      ],
      "pose": "stand_smile",
      "face": "joy",
@@ -7396,7 +7684,7 @@
      "place": [
       26.4,
       -21.5,
-      111.6
+      -250
      ],
      "pose": "stand_smile",
      "face": "joy",
@@ -7616,7 +7904,7 @@
      "place": [
       26.4,
       -21.5,
-      200
+      -200
      ],
      "pose": "stand_smile",
      "face": "joy",
@@ -7805,7 +8093,7 @@
      "place": [
       23,
       -22,
-      160
+      -160
      ],
      "pose": "angry_fists",
      "face": "anger",
@@ -7851,7 +8139,7 @@
      "place": [
       26.4,
       -21.5,
-      111.6
+      -248.4
      ],
      "pose": "stand_smile",
      "face": "joy",
@@ -8100,7 +8388,7 @@
    "voice": "E:/ai-voice/work/ep2-11labs/part12_07.wav"
   },
   {
-   "t": 43.49,
+   "t": 44.21,
    "who": "JJ",
    "text": "Huh?",
    "dur": 0.65,
@@ -8108,7 +8396,7 @@
    "voice": "E:/ai-voice/work/ep2-11labs/part12_08.wav"
   },
   {
-   "t": 45.39,
+   "t": 45.36,
    "who": "MIKF",
    "text": "JJ! You saved me!",
    "dur": 1.81,
@@ -8116,7 +8404,7 @@
    "voice": "E:/ai-voice/work/ep2-11labs/part12_09.wav"
   },
   {
-   "t": 52.73,
+   "t": 52.7,
    "who": "SIS",
    "text": "Hehe... sorry, JJ!",
    "dur": 1.86,
@@ -8124,7 +8412,7 @@
    "voice": "E:/ai-voice/work/ep2-11labs/part12_10.wav"
   },
   {
-   "t": 55.09,
+   "t": 55.06,
    "who": "JJ",
    "text": "Hahaha!",
    "dur": 0.7,
@@ -8196,7 +8484,7 @@
    "voice": "E:/ai-voice/work/ep2-11labs/part12_x08.wav"
   },
   {
-   "t": 48.3,
+   "t": 48.27,
    "who": "SIS",
    "text": "Hold on, boys! Pulling!",
    "dur": 1.63,
@@ -8204,7 +8492,7 @@
    "voice": "E:/ai-voice/work/ep2-11labs/part12_x09.wav"
   },
   {
-   "t": 50.38,
+   "t": 50.35,
    "who": "JJ",
    "text": "I'm... so... wet...",
    "dur": 1.9,
@@ -8220,7 +8508,7 @@
    "voice": "E:/ai-voice/work/ep2-11labs/part12_x11.wav"
   },
   {
-   "t": 42.01,
+   "t": 43.41,
    "who": "JJ",
    "text": "Where did it go?",
    "dur": 0.98,
@@ -8252,7 +8540,7 @@
    "voice": "E:/ai-voice/work/ep2-11labs/part12_x15.wav"
   },
   {
-   "t": 56.04,
+   "t": 56.01,
    "who": "SIS",
    "text": "Sorry, little brother!",
    "dur": 1.25,
@@ -8489,6 +8777,11 @@
     "gain": -9
    },
    {
+    "t": 39.91,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/liquid/splash.ogg",
+    "gain": -8
+   },
+   {
     "t": 40.01,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/mob/pillager/idle1.ogg",
     "gain": -4
@@ -8499,87 +8792,92 @@
     "gain": -6
    },
    {
-    "t": 45.24,
+    "t": 42.61,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/liquid/swim2.ogg",
+    "gain": -8
+   },
+   {
+    "t": 45.21,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/gravel1.ogg",
     "gain": -13
    },
    {
-    "t": 45.56,
+    "t": 45.53,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/gravel2.ogg",
     "gain": -13
    },
    {
-    "t": 45.88,
+    "t": 45.85,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/gravel3.ogg",
     "gain": -13
    },
    {
-    "t": 48.2,
+    "t": 48.17,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/gravel1.ogg",
     "gain": -13
    },
    {
-    "t": 48.2,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/gravel1.ogg",
-    "gain": -13
-   },
-   {
-    "t": 48.3,
+    "t": 48.27,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/liquid/swim3.ogg",
     "gain": -8
    },
    {
-    "t": 48.52,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/gravel2.ogg",
-    "gain": -13
-   },
-   {
-    "t": 48.52,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/gravel2.ogg",
-    "gain": -13
-   },
-   {
-    "t": 48.84,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/gravel3.ogg",
-    "gain": -13
-   },
-   {
-    "t": 48.84,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/gravel3.ogg",
-    "gain": -13
-   },
-   {
-    "t": 49.16,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/gravel4.ogg",
-    "gain": -13
-   },
-   {
-    "t": 49.16,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/gravel4.ogg",
-    "gain": -13
-   },
-   {
-    "t": 49.48,
+    "t": 48.32,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/gravel1.ogg",
     "gain": -13
    },
    {
-    "t": 49.48,
+    "t": 48.49,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/gravel2.ogg",
+    "gain": -13
+   },
+   {
+    "t": 48.64,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/gravel2.ogg",
+    "gain": -13
+   },
+   {
+    "t": 48.81,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/gravel3.ogg",
+    "gain": -13
+   },
+   {
+    "t": 48.96,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/gravel3.ogg",
+    "gain": -13
+   },
+   {
+    "t": 49.13,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/gravel4.ogg",
+    "gain": -13
+   },
+   {
+    "t": 49.28,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/gravel4.ogg",
+    "gain": -13
+   },
+   {
+    "t": 49.45,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/gravel1.ogg",
     "gain": -13
    },
    {
-    "t": 50.48,
+    "t": 49.6,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/gravel1.ogg",
+    "gain": -13
+   },
+   {
+    "t": 50.45,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/beehive/drip1.ogg",
     "gain": -4
    },
    {
-    "t": 51.08,
+    "t": 51.05,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/beehive/drip2.ogg",
     "gain": -4
    },
    {
-    "t": 55.74,
+    "t": 55.71,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/random/levelup.ogg",
     "gain": -16
    }
@@ -8663,6 +8961,30 @@
   {
    "gap": "hand JJ@22",
    "why": "плавник проплывает между JJ и объективом"
+  },
+  {
+   "gap": "sight JJ@22",
+   "why": "плавник проплывает между JJ и объективом"
+  },
+  {
+   "gap": "wall BOSSW@23",
+   "why": "главарь в воде по пояс"
+  },
+  {
+   "gap": "slide BOSSW@24",
+   "why": "главарь плывёт, в воде видны голова и плавник"
+  },
+  {
+   "gap": "wall BOSSW@24",
+   "why": "главарь плывёт, в воде видны голова и плавник"
+  },
+  {
+   "gap": "ground BOSSW@24",
+   "why": "главарь плывёт, в воде видны голова и плавник"
+  },
+  {
+   "gap": "sight JJ@24",
+   "why": "главарь проплывает между JJ и объективом"
   },
   {
    "gap": "slide MIKF@26",
@@ -8790,6 +9112,14 @@
   },
   {
    "gap": "wall JJ@24",
+   "why": "в воде по пояс: море в движке из блоков, ноги в нём и в песке под ним"
+  },
+  {
+   "gap": "ground BOSSW@24",
+   "why": "в воде по пояс: море в движке из блоков, ноги в нём и в песке под ним"
+  },
+  {
+   "gap": "wall BOSSW@24",
    "why": "в воде по пояс: море в движке из блоков, ноги в нём и в песке под ним"
   },
   {

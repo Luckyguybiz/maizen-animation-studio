@@ -33,10 +33,15 @@ def tts(text, voice):
         f'https://api.elevenlabs.io/v1/text-to-speech/{voice}?output_format=pcm_44100',
         data=json.dumps({'text': text, 'model_id': MODEL, 'voice_settings': SETTINGS}).encode(),
         headers={'xi-api-key': os.environ['ELEVENLABS_API_KEY'], 'Content-Type': 'application/json'})
-    for attempt in range(4):
+    for attempt in range(6):
         try:
             with urllib.request.urlopen(req, timeout=60) as r:
-                return r.read()
+                pcm = r.read()
+            # the service now and then answers with a take of a few hundredths of a second (25.11: «Mine! I've got
+            # it!» came back 0.02 s twice, then whole): such a take is asked for again
+            if len(pcm) >= 0.25 * 88200 or attempt == 5:
+                return pcm
+            time.sleep(2)
         except Exception as e:  # noqa: BLE001 (rate limits and network: wait and try again)
             if attempt == 3:
                 raise
