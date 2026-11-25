@@ -127,8 +127,8 @@ accept(f'wall SIS@{k_now()}', 'сестра держит спасательны�
 # owner, 24.11: JJ was gone from the pier in this shot)
 t = shot(1.0, {
     'SIS': actor(BEACH[0] + 4, BEACH[1] + 1, 0, 'wind_up_r', 'joy', act=[{'t': 0.15, 'pose': 'throw_up_r'}]),
-    'JJ': actor(PE[0], PE[1] + 3, 0, 'scared_hands_up', 'anger', act=busy('scared_hands_up', 'arms_up', 0.0, 1.0, 0.3), dy=2.5),
-}, cam('SIS', [BEACH[0] - 6, 4.4, BEACH[1] + 12], [BEACH[0] + 3, 5.5, BEACH[1] - 6], 56),
+    'JJ': actor(PE[0], PE[1] + 3, 0, 'arms_up', 'anger', dy=2.5),
+}, cam('SIS', [BEACH[0] - 4, 5.0, BEACH[1] + 9], [BEACH[0] - 2, 5.0, BEACH[1] - 30], 50), back=True,   # over her shoulder to the pier: the throw and JJ far off (the lens had gone round to her face, the pier behind it)
     props=[prop('duckring', [BEACH[0] + 4.5, 5.0, BEACH[1] - 0.5], to=[BEACH[0] + 2, 13, BEACH[1] - 30], tm=0.2, dur=0.8, arc=6, spin=720, scale=RING)])
 cue(t + 0.2, 'entity/player/attack/sweep1', -6)
 

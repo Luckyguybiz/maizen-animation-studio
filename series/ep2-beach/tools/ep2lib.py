@@ -188,16 +188,18 @@ def busy(a, b, t0, t1, step=0.5, face=None):
 
 
 def sway(t0, t1, deg=3.0, every=0.9):
-    """a body at rest shifts its weight: the whole body turns a few degrees to one side and back, again and again (in place
-    of the engine's cycle «shake», which swings the head ±30 degrees: the manager, 25.11, #114, #119, #121-#123)"""
-    out, t, k = [], t0, 0
+    """a body at rest shifts its weight: the whole body turns a few degrees to one side, to the other, and at the end
+    back to where it stood, with a breath of a lift each time (in place of the engine's cycle «shake», which swings the
+    head ±30 degrees: the manager, 25.11, #114, #119, #121-#123)"""
+    out, t, k, at = [], t0, 0, 0.0
     while t + 0.3 < t1:
+        last = t + every >= t1 - 0.3
+        target = 0.0 if last else (deg if k % 2 == 0 else -deg)
         d = min(every, t1 - t)
-        turn = deg if k == 0 else (-2 * deg if k % 2 else 2 * deg)
-        if t + every >= t1 - 0.3:                 # the last swing brings it back to where it stood
-            turn = -deg if k % 2 == 0 else deg
-        out.append({'t': round(t, 2), 'turn': turn, 'dur': round(d * 0.8, 2)})
-        out.append({'t': round(t + 0.05, 2), 'lift': 0.07, 'dur': round(d * 0.7, 2)})      # and a breath of the whole body
+        if abs(target - at) > 1e-6:
+            out.append({'t': round(t, 2), 'turn': round(target - at, 2), 'dur': round(d * 0.8, 2), 'sway': True})
+        out.append({'t': round(t + 0.05, 2), 'lift': 0.07, 'dur': round(d * 0.7, 2), 'sway': True})
+        at = target
         t += every
         k += 1
     return out
@@ -250,7 +252,7 @@ def pace(breath=0.35, most=1.6):
         # the added tail is not a still frame (the engine's idle and pause): every body in the shot keeps moving a
         # little through it, the head and the body swaying as it listens or speaks
         for a in S['shots'][k]['actors'].values():
-            a.setdefault('act', []).extend(sway(round(max(0.0, old - 0.3), 2), round(old + need, 2)))
+            pass                      # (the grown tail lives by fidget's one sway over the shot)
         for i in range(k + 1, len(starts)):
             starts[i] += need
         for x in S['lines']:
@@ -340,6 +342,11 @@ def fidget(gap=0.6):
                 accept(f'idle {who}@{k}', 'лежит, сидит или закопан в песок: покой задуман')
                 if any(x.get('do') == 'snore' for x in acts) or any(w in poses[0] for w in SLEEP):
                     continue
+            if a.get('life') is False:
+                # set still on purpose (the manager, #114: «убери дергание головы»): no sway at all
+                for g in ('frozen', 'idle'):
+                    accept(f'{g} {who}@{k}', 'герой нарочно стоит спокойно и смотрит вдаль')
+                continue
             busy_until, holes = 0.0, []
             marks = sorted([x.get('t', 0.0) for x in acts if 'cycle' not in x])
             spans = [(x.get('t', 0.0), x.get('t', 0.0) + x.get('cdur', 0.0)) for x in acts if 'cycle' in x]
@@ -348,12 +355,13 @@ def fidget(gap=0.6):
                 if m - t >= gap and not any(c0 <= t + 0.1 and c1 >= m - 0.1 for c0, c1 in spans):
                     holes.append((t, m))
                 t = max(t, m)
-            for h0, h1 in holes:
-                acts.extend(sway(round(h0 + 0.05, 2), h1))
-            # a body that only changes its pose now and then (no step, no jump) sways through the whole shot as well
+            # one sway over the whole shot where the body has a hole without action or never steps nor jumps (sways laid
+            # over each other added up their turns: the body crept round and shivered, the coordinator, 25.11)
             moves = any(('walk' in x or 'move' in x or 'lift' in x) for x in acts)
+            turns = any('turn' in x and not x.get('sway') for x in acts)
             swayed = sum(x.get('cdur', 0) for x in acts if 'cycle' in x)
-            if not moves and swayed < 0.5 * s['dur']:
+            # a walker or a body that turns round has its own motion; a sway over it slid its feet
+            if not any(x.get('sway') for x in acts) and not any('walk' in x or 'move' in x for x in acts) and not turns                     and (holes or (not moves and swayed < 0.5 * s['dur'])):
                 acts.extend(sway(0.05, s['dur']))
             a['act'] = acts
 
@@ -369,8 +377,7 @@ def air(need=1.52):
         more = round(need - (total - end) + 0.05, 2)
         old = last['dur']
         last['dur'] = round(old + more, 3)
-        for a in last['actors'].values():
-            a.setdefault('act', []).extend(sway(round(max(0.0, old - 0.3), 2), round(old + more, 2)))
+        pass                          # (the grown tail lives by fidget's one sway over the shot)
         S['T'] += more
 
 
