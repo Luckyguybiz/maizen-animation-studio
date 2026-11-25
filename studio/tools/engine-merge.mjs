@@ -31,14 +31,19 @@ function renders() {
     const j = JSON.parse(out || '[]');
     rows = Array.isArray(j) ? j : [j];
   } catch (e) { return { error: `процессы не прочитаны: ${String(e.message).split('\n')[0]}` }; }
-  const mine = rows.filter((p) => p && typeof p.CommandLine === 'string' && /sancho-engine[\\/]packages[\\/]/.test(p.CommandLine) && /render-blocky|cli-blocky|render-film/.test(p.CommandLine) && !/--check(\s|$|")/.test(p.CommandLine));
+  // (рендер часто запускают из папки движка относительным путём, без её имени в команде: всё, что не названо копией
+  // sancho-engine-<тема>, считается рабочим движком)
+  const mine = rows.filter((p) => p && typeof p.CommandLine === 'string' && /render-blocky|cli-blocky|render-film|render-parts/.test(p.CommandLine) && !/sancho-engine-[a-z]/i.test(p.CommandLine) && !/--check(\s|$|")/.test(p.CommandLine));
   return { list: mine.map((p) => ({ pid: p.ProcessId, what: p.CommandLine.replace(/^.*?(render-blocky|cli-blocky|render-film)[^ ]*\s*/, '$1 ').slice(0, 140) })) };
 }
 /** билеты очереди видеокарты, которые рисуют на рабочем движке */
 function tickets() {
   try {
     const q = queueState({ clean: false });
-    const onEngine = (t) => /sancho-engine(?![-\w])/.test(`${t.label || ''} ${(t.cmd || []).join ? (t.cmd || []).join(' ') : t.cmd || ''}`) || ['draft', 'final', 'render', 'film'].includes(t.stage);
+    // (билет рисует на рабочем движке, если он не модель (stage ai) и не назван копией sancho-engine-<тема>: метка
+    // «пляж: перерисовка 12 частей» движка не называет, а рисует именно на нём)
+    const text = (t) => `${t.label || ''} ${Array.isArray(t.cmd) ? t.cmd.join(' ') : t.cmd || ''}`;
+    const onEngine = (t) => t.stage !== 'ai' && !/^LLM |критик|модель /i.test(t.label || '') && !/sancho-engine-[a-z]/i.test(text(t));
     return [...q.running.map((t) => ({ ...t, state: 'идёт' })), ...q.waiting.map((t) => ({ ...t, state: 'ждёт' }))].filter(onEngine).map((t) => ({ id: t.id, state: t.state, label: t.label, session: t.session }));
   } catch { return []; }
 }
