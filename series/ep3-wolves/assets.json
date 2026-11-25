@@ -1,0 +1,822 @@
+{
+ "schema": "maizen-assets/1",
+ "film": "ep3-wolves",
+ "_doc": "Лист фильма: герои, костюмы, предметы, мобы и места, подготовленные до анимации (studio/README.md, «Лист героев и реквизита»). Правит аниматор; собрать заново из планов: node studio/tools/assets.mjs collect --film ep3-wolves. В плане сцены можно использовать только то, что есть в листе.",
+ "_draft": "Составлен по сценарию script/a1-a5.txt и README (планов ещё нет, поэтому plans: 0 и нет first). В note у каждой строки: ЕСТЬ (где лежит) или СДЕЛАТЬ (что нужно), сцены и число планов по сценарию. Чего нет в движке и вопросы владельцу: studio/night/mac-ep3-wolves.md.",
+ "updated": "2026-11-25T23:24:23.957Z",
+ "by": "Mac: ep3-wolves",
+ "heroes": [
+  {
+   "role": "jj_baby",
+   "outfit": 1,
+   "hero": "Малыш JJ",
+   "costume": "большие красные наушники, один башмак",
+   "ids": [
+    "BJJ"
+   ],
+   "plans": 0,
+   "card": "assets/hero-jj_baby-1.png",
+   "note": "СДЕЛАТЬ: новый скин (JJ в детском росте, 0,6 от взрослого), наушники деталью на голове. Сцены s01-s19, около 122 планов."
+  },
+  {
+   "role": "jj_baby_plain",
+   "outfit": 1,
+   "hero": "Малыш JJ",
+   "costume": "без наушников (до папиного подарка)",
+   "ids": [
+    "BJJ0"
+   ],
+   "plans": 0,
+   "card": "assets/hero-jj_baby_plain-1.png",
+   "note": "СДЕЛАТЬ: тот же скин без наушников. Только s02, 6 планов."
+  },
+  {
+   "role": "jj_baby_wolf",
+   "outfit": 1,
+   "hero": "Малыш JJ",
+   "costume": "волчья шубка с ушами, наушники поверх",
+   "ids": [
+    "BJJW"
+   ],
+   "plans": 0,
+   "card": "assets/hero-jj_baby_wolf-1.png",
+   "note": "СДЕЛАТЬ: новый скин и детали (серая шубка, капюшон, уши, наушники). Главный костюм фильма: s19-s48, около 162 планов. В этом же костюме сидит в клетке, купается (s45) и спит в кровати (s48)."
+  },
+  {
+   "role": "jj_dad",
+   "outfit": 1,
+   "hero": "Папа JJ",
+   "costume": "борода, красная клетчатая рубашка, чёрные штаны",
+   "ids": [
+    "DAD"
+   ],
+   "plans": 0,
+   "card": "assets/hero-jj_dad-1.png",
+   "note": "СДЕЛАТЬ: новый скин взрослого (каштановые волосы, короткая борода). 25 сцен, около 162 планов. Мокрого костюма в сценарии нет: дождь идёт эффектом."
+  },
+  {
+   "role": "mikey_baby",
+   "outfit": 1,
+   "hero": "Малыш Майки",
+   "costume": "черепашка в детском росте",
+   "ids": [
+    "BMK"
+   ],
+   "plans": 0,
+   "card": "assets/hero-mikey_baby-1.png",
+   "note": "СДЕЛАТЬ: новый скин (Майки в детском росте). 15 сцен, около 89 планов."
+  },
+  {
+   "role": "mikey_baby_shell",
+   "outfit": 1,
+   "hero": "Малыш Майки",
+   "costume": "спрятался в панцирь (катится как мяч)",
+   "ids": [
+    "BMKS"
+   ],
+   "plans": 0,
+   "card": "assets/hero-mikey_baby_shell-1.png",
+   "note": "СДЕЛАТЬ: это модель, а не скин (один панцирь без головы и ног, крутится: turn 720 и 1080). s15, s17, s23, s31, 9 планов. Говорит голосом BMK."
+  },
+  {
+   "role": "mikey_baby_bush",
+   "outfit": 1,
+   "hero": "Малыш Майки",
+   "costume": "прячется под кустом: куст с ножками",
+   "ids": [
+    "BMKB"
+   ],
+   "plans": 0,
+   "card": "assets/hero-mikey_baby_bush-1.png",
+   "note": "СДЕЛАТЬ: модель (куст листвы с зелёными ножками, ходит). s29, s30, 6 планов. Говорит голосом BMK."
+  },
+  {
+   "role": "pillager_boss",
+   "outfit": 1,
+   "hero": "Главарь разбойников",
+   "costume": "главарь, как в видео 2",
+   "ids": [
+    "BOSS"
+   ],
+   "plans": 0,
+   "card": "assets/hero-pillager_boss-1.png",
+   "note": "ЕСТЬ: скин series/ep2-beach/skins/pillager_boss.png со шлемом и повязкой. 11 сцен, около 45 планов."
+  },
+  {
+   "role": "pillager",
+   "outfit": 1,
+   "hero": "Разбойник",
+   "costume": "разбойники: PIL добрый простак, PIL2 соня",
+   "ids": [
+    "PIL",
+    "PIL2"
+   ],
+   "plans": 0,
+   "card": "assets/hero-pillager-1.png",
+   "note": "ЕСТЬ: скин series/ep2-beach/skins/pillager.png со шлемом. Вопрос владельцу: два разных характера в одном костюме, в кадре их не различить. Около 41 и 36 планов."
+  },
+  {
+   "role": "villager_vendor",
+   "outfit": 1,
+   "hero": "Житель",
+   "costume": "продавец зонтиков",
+   "ids": [
+    "VIL"
+   ],
+   "plans": 0,
+   "card": "assets/hero-villager_vendor-1.png",
+   "note": "ЕСТЬ: скин series/skins/villager_vendor.png со шляпой. 5 сцен, около 30 планов."
+  },
+  {
+   "role": "villager",
+   "outfit": 1,
+   "hero": "Житель",
+   "costume": "житель деревни",
+   "ids": [
+    "VIL2"
+   ],
+   "plans": 0,
+   "card": "assets/hero-villager-1.png",
+   "note": "ЕСТЬ: скин series/skins/villager.png. 4 сцены, около 17 планов."
+  }
+ ],
+ "items": [
+  {
+   "kind": "baby_shoe",
+   "what": "свой предмет: башмачок малыша",
+   "source": "custom",
+   "item": "baby_shoe",
+   "use": [
+    "hand"
+   ],
+   "plans": 0,
+   "first": null,
+   "card": "assets/item-baby_shoe.png",
+   "note": "СДЕЛАТЬ картинку 16x16 (как кольцо: studio/tools/custom-item.mjs). Второй башмак на ноге у JJ. s08, s10, s19b, s32 (6 планов).",
+   "cardFrom": "stub"
+  },
+  {
+   "kind": "barrel",
+   "what": "своя модель: бочка (JJ прячется в ней)",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "plans": 0,
+   "first": null,
+   "card": "assets/item-barrel.png",
+   "note": "ЕСТЬ: модель бочки в библиотеке пляжа. s29-s30: JJ «я бочка», на неё садится разбойник. В сценарии строки prop нет: без бочки шутку не видно.",
+   "cardFrom": "stub"
+  },
+  {
+   "kind": "basket",
+   "what": "своя модель: корзина малыша (она же лодка)",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "plans": 0,
+   "first": null,
+   "card": "assets/item-basket.png",
+   "note": "СДЕЛАТЬ. JJ сидит в ней, папа несёт, она плывёт по реке и едет на спине волчицы: s01, s03-s07, s09, около 55 планов. В s05 корзина не названа строкой prop, хотя JJ плывёт в ней.",
+   "cardFrom": "stub"
+  },
+  {
+   "kind": "bathtub",
+   "what": "своя модель: ванна",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "plans": 0,
+   "first": null,
+   "card": "assets/item-bathtub.png",
+   "note": "СДЕЛАТЬ. Папа купает «мальчика-волка»: s45.",
+   "cardFrom": "stub"
+  },
+  {
+   "kind": "blanket",
+   "what": "своя модель: одеяло, плед пикника",
+   "source": "model",
+   "use": [
+    "hand",
+    "scene"
+   ],
+   "plans": 0,
+   "first": null,
+   "card": "assets/item-blanket.png",
+   "note": "СДЕЛАТЬ (шерсть игры). Плед на пикнике s18; в s34 разбойник даёт одеяло малышу, но в сценарии нет строки hold.",
+   "cardFrom": "stub"
+  },
+  {
+   "kind": "bone",
+   "what": "предмет игры bone (кость)",
+   "source": "game",
+   "item": "bone",
+   "use": [
+    "hand",
+    "scene"
+   ],
+   "plans": 0,
+   "first": null,
+   "card": "assets/item-bone.png",
+   "note": "ЕСТЬ в игре. s11: в пасти у волчицы, на полу, в руке у JJ (2 плана). Предмет в пасти волка движок пока не умеет.",
+   "cardFrom": "texture"
+  },
+  {
+   "kind": "bowl",
+   "what": "предмет игры mushroom_stew (миска каши)",
+   "source": "game",
+   "item": "mushroom_stew",
+   "use": [
+    "hand"
+   ],
+   "plans": 0,
+   "first": null,
+   "card": "assets/item-bowl.png",
+   "note": "ЕСТЬ в игре: беру миску с содержимым (mushroom_stew), пустая bowl читалась бы как пустая. s45 (1 план).",
+   "cardFrom": "texture"
+  },
+  {
+   "kind": "cage",
+   "what": "своя модель: клетка с дверцей и шпилькой",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "plans": 0,
+   "first": null,
+   "card": "assets/item-cage.png",
+   "note": "СДЕЛАТЬ. Лагерь: s28-s30; те же клетки стоят на платформах поезда s34-s38. JJ вытаскивает шпильку дверцы крупным планом (s38).",
+   "cardFrom": "stub"
+  },
+  {
+   "kind": "cage_cart",
+   "what": "своя модель: телега с клеткой",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "plans": 0,
+   "first": null,
+   "card": "assets/item-cage_cart.png",
+   "note": "СДЕЛАТЬ. Увозит волчицу и щенка, едет: s24.",
+   "cardFrom": "stub"
+  },
+  {
+   "kind": "cage_trap",
+   "what": "своя модель: клетка-ловушка",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "plans": 0,
+   "first": null,
+   "card": "assets/item-cage_trap.png",
+   "note": "СДЕЛАТЬ: дверца падает сама. Малыш Майки проходит между прутьев, щенок нет. s20-s22.",
+   "cardFrom": "stub"
+  },
+  {
+   "kind": "cake",
+   "what": "своя модель: торт",
+   "source": "model",
+   "use": [
+    "hand",
+    "scene"
+   ],
+   "plans": 0,
+   "first": null,
+   "card": "assets/item-cake.png",
+   "note": "ЕСТЬ: модель из эпизода 1 и пляжа. На пикнике и в логове, в руках у JJ: s18, s19.",
+   "cardFrom": "stub"
+  },
+  {
+   "kind": "campfire",
+   "what": "своя модель: костёр (блок игры campfire)",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "plans": 0,
+   "first": null,
+   "card": "assets/item-campfire.png",
+   "note": "СДЕЛАТЬ из блока игры, огонь эффектом. Лагерь s28, s29 и папин двор s42.",
+   "cardFrom": "stub"
+  },
+  {
+   "kind": "cookie",
+   "what": "предмет игры cookie (печенье)",
+   "source": "game",
+   "item": "cookie",
+   "use": [
+    "hand",
+    "scene"
+   ],
+   "plans": 0,
+   "first": null,
+   "card": "assets/item-cookie.png",
+   "note": "ЕСТЬ в игре. В руке: s07, s42, s45 (3 плана); на земле тропой из трёх штук: s17.",
+   "cardFrom": "texture"
+  },
+  {
+   "kind": "cookie_bag",
+   "what": "предмет игры bundle (мешочек с печеньем)",
+   "source": "game",
+   "item": "bundle",
+   "use": [
+    "hand"
+   ],
+   "plans": 0,
+   "first": null,
+   "card": "assets/item-cookie_bag.png",
+   "note": "ЕСТЬ в игре: мешочек bundle. У папы в s17 (3 плана).",
+   "cardFrom": "texture"
+  },
+  {
+   "kind": "drawing",
+   "what": "свой предмет: рисунок «картошка в наушниках»",
+   "source": "custom",
+   "item": "drawing",
+   "use": [
+    "hand"
+   ],
+   "plans": 0,
+   "first": null,
+   "card": "assets/item-drawing.png",
+   "note": "СДЕЛАТЬ картинку 16x16. s16 (2 плана): шутка держится на том, что рисунок виден.",
+   "cardFrom": "stub"
+  },
+  {
+   "kind": "headphones",
+   "what": "своя модель: большие красные наушники",
+   "source": "model",
+   "use": [
+    "hand"
+   ],
+   "plans": 0,
+   "first": null,
+   "card": "assets/item-headphones.png",
+   "note": "СДЕЛАТЬ. В руке у папы в s02 (1 план); на голове малыша это деталь костюма jj_baby и jj_baby_wolf.",
+   "cardFrom": "stub"
+  },
+  {
+   "kind": "hollow_log",
+   "what": "своя модель: полое бревно",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "plans": 0,
+   "first": null,
+   "card": "assets/item-hollow_log.png",
+   "note": "СДЕЛАТЬ (дуб игры). JJ пролезает внутри, разбойник застревает: s23.",
+   "cardFrom": "stub"
+  },
+  {
+   "kind": "keys",
+   "what": "предмет игры trial_key (ключи от клеток)",
+   "source": "game",
+   "item": "trial_key",
+   "use": [
+    "scene"
+   ],
+   "plans": 0,
+   "first": null,
+   "card": "assets/item-keys.png",
+   "note": "ЕСТЬ в игре: ключ trial_key. s29 (2 плана): летят с пояса разбойника в суп.",
+   "cardFrom": "texture"
+  },
+  {
+   "kind": "letter",
+   "what": "предмет игры paper (письмо из цирка)",
+   "source": "game",
+   "item": "paper",
+   "use": [
+    "hand"
+   ],
+   "plans": 0,
+   "first": null,
+   "card": "assets/item-letter.png",
+   "note": "ЕСТЬ: как в эпизоде 1. У главаря в s28 (1 план).",
+   "cardFrom": "texture"
+  },
+  {
+   "kind": "lily_pad",
+   "what": "предмет игры lily_pad (кувшинка)",
+   "source": "game",
+   "item": "lily_pad",
+   "use": [
+    "scene"
+   ],
+   "plans": 0,
+   "first": null,
+   "card": "assets/item-lily_pad.png",
+   "note": "ЕСТЬ в игре (картинка серая, зелёный цвет даёт игра). Малыш Майки сидит на кувшинке: s14.",
+   "cardFrom": "texture"
+  },
+  {
+   "kind": "minecart",
+   "what": "своя модель: вагонетка игры",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "plans": 0,
+   "first": null,
+   "card": "assets/item-minecart.png",
+   "note": "СДЕЛАТЬ: в игре вагонетка это существо, модели в движке нет. На ней едут папа и Майки, потом главарь: s36, s39. Едет по рельсам, сворачивает на стрелке, падает с моста.",
+   "cardFrom": "stub"
+  },
+  {
+   "kind": "net",
+   "what": "своя модель: сеть охотников",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "plans": 0,
+   "first": null,
+   "card": "assets/item-net.png",
+   "note": "СДЕЛАТЬ. Падает сверху на волчицу и лежит на ней: s22 (2 плана).",
+   "cardFrom": "stub"
+  },
+  {
+   "kind": "pond_small",
+   "what": "своя модель: прудик во дворе",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "plans": 0,
+   "first": null,
+   "card": "assets/item-pond_small.png",
+   "note": "СДЕЛАТЬ: вода, три кувшинки, камень. Папин подарок Майки: s46.",
+   "cardFrom": "stub"
+  },
+  {
+   "kind": "poster_lost",
+   "what": "своя модель: объявление о пропаже",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "plans": 0,
+   "first": null,
+   "card": "assets/item-poster_lost.png",
+   "note": "СДЕЛАТЬ: листок «Lost: one baby» на доске объявлений (надпись шрифтом слов). s10 (1 строка, читает папа и главарь).",
+   "cardFrom": "stub"
+  },
+  {
+   "kind": "potion",
+   "what": "предмет игры potion (розовое зелье)",
+   "source": "game",
+   "item": "potion",
+   "use": [
+    "hand"
+   ],
+   "plans": 0,
+   "first": null,
+   "card": "assets/item-potion.png",
+   "note": "ЕСТЬ: как в эпизоде 1. По реплике зелье розовое (цвет даёт подкраска игры). s41, s42 (3 плана).",
+   "cardFrom": "texture"
+  },
+  {
+   "kind": "red_mushroom_big",
+   "what": "своя модель: большой красный гриб",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "plans": 0,
+   "first": null,
+   "card": "assets/item-red_mushroom_big.png",
+   "note": "СДЕЛАТЬ из блоков игры (red_mushroom_block, mushroom_stem). JJ сидит под ним в дождь: s27.",
+   "cardFrom": "stub"
+  },
+  {
+   "kind": "soup_pot",
+   "what": "своя модель: котёл с супом",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "plans": 0,
+   "first": null,
+   "card": "assets/item-soup_pot.png",
+   "note": "СДЕЛАТЬ из блока игры cauldron, стоит на костре. s29: в него падают ключи.",
+   "cardFrom": "stub"
+  },
+  {
+   "kind": "steak",
+   "what": "предмет игры cooked_beef (стейк)",
+   "source": "game",
+   "item": "cooked_beef",
+   "use": [
+    "hand",
+    "scene"
+   ],
+   "plans": 0,
+   "first": null,
+   "card": "assets/item-steak.png",
+   "note": "ЕСТЬ в игре. В руке у разбойника s20 (1 план), приманка в клетке всю сцену s21.",
+   "cardFrom": "texture"
+  },
+  {
+   "kind": "stick",
+   "what": "предмет игры stick (палка)",
+   "source": "game",
+   "item": "stick",
+   "use": [
+    "hand"
+   ],
+   "plans": 0,
+   "first": null,
+   "card": "assets/item-stick.png",
+   "note": "ЕСТЬ в игре. JJ бросает палку: s15 (1 план).",
+   "cardFrom": "texture"
+  },
+  {
+   "kind": "torch",
+   "what": "предмет игры torch (факел)",
+   "source": "game",
+   "item": "torch",
+   "use": [
+    "hand"
+   ],
+   "plans": 0,
+   "first": null,
+   "card": "assets/item-torch.png",
+   "note": "ЕСТЬ в игре. Папа ищет ночью: s08, s26 (7 планов).",
+   "cardFrom": "texture"
+  },
+  {
+   "kind": "train",
+   "what": "своя модель: поезд цирка",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "plans": 0,
+   "first": null,
+   "card": "assets/item-train.png",
+   "note": "СДЕЛАТЬ: вагонетка-паровоз и три платформы с клетками. s34, s35, s37, s38: герои стоят и ходят по платформам, поезд едет вместе с ними. Клетки на платформах сценарий отдельно не называет.",
+   "cardFrom": "stub"
+  },
+  {
+   "kind": "umbrella",
+   "what": "своя модель: зонтик продавца",
+   "source": "model",
+   "use": [
+    "hand"
+   ],
+   "plans": 0,
+   "first": null,
+   "card": "assets/item-umbrella.png",
+   "note": "СДЕЛАТЬ. В руке у продавца: s03, s48 (2 плана). В лавке зонтики стоят как часть места.",
+   "cardFrom": "stub"
+  },
+  {
+   "kind": "wolf_hood",
+   "what": "свой предмет: волчья шубка с ушами",
+   "source": "custom",
+   "item": "wolf_hood",
+   "use": [
+    "hand"
+   ],
+   "plans": 0,
+   "first": null,
+   "card": "assets/item-wolf_hood.png",
+   "note": "СДЕЛАТЬ картинку 16x16. Волчица несёт в пасти: s19 (1 план), потом это костюм jj_baby_wolf.",
+   "cardFrom": "stub"
+  }
+ ],
+ "mobs": [
+  {
+   "kind": "chicken",
+   "what": "моб игры: курица (CHK)",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "frames": [
+    "chicken_stand"
+   ],
+   "plans": 0,
+   "first": null,
+   "card": "assets/mob-chicken.png",
+   "note": "СДЕЛАТЬ в движке: модели курицы нет (на пляже она собрана кадрами из клеток, правило mob этого не принимает). Текстура entity/chicken есть. Стоит, бежит, клюёт JJ: s13, 9 планов.",
+   "cardFrom": "stub"
+  },
+  {
+   "kind": "wolf_ashen",
+   "what": "моб игры: волк, пепельный (стая W2, W3)",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "frames": [
+    "wolf_lie",
+    "wolf_sit",
+    "wolf_stand"
+   ],
+   "plans": 0,
+   "first": null,
+   "card": "assets/mob-wolf_ashen.png",
+   "note": "СДЕЛАТЬ в движке: модели волка нет (сейчас существа движка: летучая мышь и житель), текстур entity/wolf нет в копии игры в git. s26, s31, s32, s36, около 9 планов.",
+   "cardFrom": "stub"
+  },
+  {
+   "kind": "wolf_black",
+   "what": "моб игры: волк, чёрный (вожак ALPHA)",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "frames": [
+    "wolf_beg",
+    "wolf_howl",
+    "wolf_lie",
+    "wolf_sit",
+    "wolf_snarl",
+    "wolf_stand"
+   ],
+   "plans": 0,
+   "first": null,
+   "card": "assets/mob-wolf_black.png",
+   "note": "СДЕЛАТЬ в движке: модели волка нет (сейчас существа движка: летучая мышь и житель), текстур entity/wolf нет в копии игры в git. 17 сцен, около 100 планов. На нём верхом едут папа и Майки (s36); по реплике у него крем на носу (s19).",
+   "cardFrom": "stub"
+  },
+  {
+   "kind": "wolf_pale",
+   "what": "моб игры: волк, светлый (волчица LUNA)",
+   "source": "model",
+   "use": [
+    "hand",
+    "scene"
+   ],
+   "frames": [
+    "wolf_howl",
+    "wolf_lie",
+    "wolf_luna",
+    "wolf_sit",
+    "wolf_stand"
+   ],
+   "plans": 0,
+   "first": null,
+   "card": "assets/mob-wolf_pale.png",
+   "note": "СДЕЛАТЬ в движке: модели волка нет (сейчас существа движка: летучая мышь и житель), текстур entity/wolf нет в копии игры в git. 21 сцена, около 123 планов. Несёт в пасти кость и шубку (s11, s19), на неё падает сеть (s22), папа несёт её на руках (wolf_luna: s41, 2 плана).",
+   "cardFrom": "stub"
+  },
+  {
+   "kind": "wolf_pup",
+   "what": "моб игры: волчонок Бисквит (PUP)",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "frames": [
+    "wolf_howl",
+    "wolf_lie",
+    "wolf_sit",
+    "wolf_stand"
+   ],
+   "plans": 0,
+   "first": null,
+   "card": "assets/mob-wolf_pup.png",
+   "note": "СДЕЛАТЬ в движке: модели волка нет (сейчас существа движка: летучая мышь и житель), текстур entity/wolf нет в копии игры в git. Детёныш волка. 13 сцен, около 89 планов. Окрас сценарий не называет: беру светлый, как у матери.",
+   "cardFrom": "stub"
+  }
+ ],
+ "places": [
+  {
+   "id": "dad_cabin",
+   "title": "папин домик: комната (кровать JJ, окно на холм), дверь, двор с костром и скамейкой",
+   "scenes": [
+    "s02",
+    "s19b",
+    "s42",
+    "s43",
+    "s44",
+    "s45",
+    "s46",
+    "s47",
+    "s48"
+   ]
+  },
+  {
+   "id": "village_road",
+   "title": "дорога у деревни: лавка зонтиков, доска объявлений",
+   "scenes": [
+    "s03",
+    "s10",
+    "s16",
+    "s41",
+    "s48"
+   ]
+  },
+  {
+   "id": "old_bridge",
+   "title": "старый мост с рельсами и тропой: целый в начале, сломанный после грозы (рельсы обрываются над рекой)",
+   "scenes": [
+    "s04",
+    "s39",
+    "s40"
+   ]
+  },
+  {
+   "id": "river_reeds",
+   "title": "река: течение, водопад, камыши, бревно-мост, лесная тропа",
+   "scenes": [
+    "s01",
+    "s05",
+    "s06",
+    "s07",
+    "s08",
+    "s17"
+   ]
+  },
+  {
+   "id": "den",
+   "title": "логово: пещера в холме и поляна перед ней",
+   "scenes": [
+    "s09",
+    "s11",
+    "s15",
+    "s19"
+   ]
+  },
+  {
+   "id": "moon_rock",
+   "title": "лунная скала над логовом (три блока высотой)",
+   "scenes": [
+    "s12",
+    "s19b",
+    "s20"
+   ]
+  },
+  {
+   "id": "pond",
+   "title": "пруд с кувшинками и камнем Рокки",
+   "scenes": [
+    "s14"
+   ]
+  },
+  {
+   "id": "meadow",
+   "title": "луг: курица, пикник жителей",
+   "scenes": [
+    "s13",
+    "s18"
+   ]
+  },
+  {
+   "id": "trap_glade",
+   "title": "поляна с ловушкой и лесная дорога: полое бревно, большой гриб",
+   "scenes": [
+    "s20",
+    "s21",
+    "s22",
+    "s23",
+    "s24",
+    "s25",
+    "s27"
+   ]
+  },
+  {
+   "id": "oak",
+   "title": "папин дуб с толстой веткой (четыре блока над землёй)",
+   "scenes": [
+    "s26",
+    "s31",
+    "s32"
+   ]
+  },
+  {
+   "id": "hunters_camp",
+   "title": "лагерь охотников: костёр с котлом, две клетки, палатка, бочка",
+   "scenes": [
+    "s28",
+    "s29",
+    "s30"
+   ]
+  },
+  {
+   "id": "station",
+   "title": "станция: перрон, рельсы до сломанного моста, стрелка с рычагом, тупик со стогом сена",
+   "scenes": [
+    "s34",
+    "s35",
+    "s36",
+    "s37",
+    "s38"
+   ]
+  },
+  {
+   "id": "village_hill",
+   "title": "холм над деревней: стая в полнолуние",
+   "scenes": [
+    "s47"
+   ]
+  }
+ ]
+}
