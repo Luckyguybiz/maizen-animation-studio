@@ -32,10 +32,15 @@ def here(*keys, why):
 
 
 # 1. wide: the bandits sneak in, one after another
-t = beat({'BOSS': A('BOSS', 'sneak', 'smug', at=(BX + 14, BZ + 3), look='P1', act=[{'t': 0.0, 'walk': [list(POS['BOSS'])], 'dur': 2.6}]),
-          'P1': A('P1', 'sneak', 'smug', at=(BX + 18, BZ + 5), act=[{'t': 0.3, 'walk': [list(POS['P1'])], 'dur': 2.3}]),
-          'P2': A('P2', 'sneak', 'smug', at=(BX + 20, BZ - 1), act=[{'t': 0.5, 'walk': [[BX - 5.5, BZ - 1.2], list(POS['P2'])], 'dur': 2.6}])},
-         wide('BOSS', [BX + 8, 10.0, BZ - 22], [BX + 3, 2.5, BZ + 4], 50, move='push', amt=0.1),
+# (the owner #146: «странное расположение, странно стоят»: they come in upright in file along the huts, and each stops in
+# his own pose round the barrel, facing the boss)
+t = beat({'BOSS': A('BOSS', 'stand_smile', 'smug', at=(BX + 12, BZ + 3.5), look='P1',
+                    act=[{'t': 0.0, 'walk': [list(POS['BOSS'])], 'dur': 2.4}, {'t': 2.45, 'pose': 'point_side_happy'}, {'t': 3.6, 'pose': 'hands_on_hips'}]),
+          'P1': A('P1', 'stand_smile', 'smug', at=(BX + 15, BZ + 3.0), look='BOSS',
+                  act=[{'t': 0.3, 'walk': [[BX + 7.0, BZ + 1.5], list(POS['P1'])], 'dur': 2.4}, {'t': 2.75, 'pose': 'arms_crossed_smug'}]),
+          'P2': A('P2', 'stand_smile', 'smug', at=(BX + 18, BZ + 2.5), look='BOSS',
+                  act=[{'t': 0.6, 'walk': [[BX + 4.0, BZ - 2.6], [BX - 2.0, BZ - 2.6], list(POS['P2'])], 'dur': 2.6}, {'t': 3.25, 'pose': 'evil_rub_hands'}])},
+         wide('BOSS', [BX + 6, 7.5, BZ - 19], [BX + 3, 2.8, BZ + 2], 50, move='push', amt=0.1),
          [('BOSS', 'Quiet now... nice and quiet...', 0.4), ('BOSS', 'Over here! Nobody can see us.', 3.0)], gaze=False, establish=True, props=[BAR])
 steps(t + 0.2, 2.6, gain=-14)
 here('slide BOSS', 'slide P1', 'slide P2', why='разбойники крадутся по песку за домиками')
@@ -72,8 +77,8 @@ quiet()
 
 # A5. he grabs both by their helmets and knocks their heads together: clang! both sit down in the sand
 t = beat({'BOSS': A('BOSS', 'angry_fists', 'anger', look='P1', act=[{'t': 0.4, 'pose': 'push_hands'}, {'t': 1.0, 'pose': 'hands_on_hips', 'face': 'smug'}]),
-          'P1': A('P1', 'stand_worried', 'fear', look='BOSS', act=[{'t': 0.5, 'move': [-1.4, 1.4], 'dur': 0.3}, {'t': 0.85, 'pose': 'sit_dizzy', 'face': 'dizzy'}]),
-          'P2': A('P2', 'stand_worried', 'fear', look='BOSS', act=[{'t': 0.5, 'move': [1.4, 1.4], 'dur': 0.3}, {'t': 0.85, 'pose': 'sit_dizzy', 'face': 'dizzy'}])},
+          'P1': A('P1', 'stand_worried', 'fear', look='BOSS', act=[{'t': 0.5, 'move': [-1.4, 1.4], 'dur': 0.3}, {'t': 0.85, 'pose': 'sit_ground', 'face': 'dizzy'}]),
+          'P2': A('P2', 'stand_worried', 'fear', look='BOSS', act=[{'t': 0.5, 'move': [1.4, 1.4], 'dur': 0.3}, {'t': 0.85, 'pose': 'sit_ground', 'face': 'dizzy'}])},
          wide('BOSS', [BX + 1.0, 5.4, BZ - 10.0], [BX, 2.8, BZ + 1.2], 48), dur=2.5, gaze=False, props=[BAR],
          fx=[fx('crit', 'P1', 0.8), fx('dizzy', 'P1', 1.0), fx('dizzy', 'P2', 1.0)])
 cue(t + 0.8, 'random/anvil_land', -16)
@@ -84,7 +89,7 @@ POS.update(P1=(POS['P1'][0] - 1.4, POS['P1'][1] + 1.4), P2=(POS['P2'][0] + 1.4, 
 
 # A6. he dusts his hands, taps his temple («think!») and turns to the barrel
 t = beat({'BOSS': A('BOSS', 'hands_on_hips', 'smug', look='P1', act=[{'t': 0.2, 'pose': 'push_hands'}, {'t': 0.8, 'pose': 'thinking_chin'}, {'t': 1.6, 'pose': 'point_side_happy'}]),
-          'P1': A('P1', 'sit_dizzy', 'dizzy', look='BOSS'), 'P2': A('P2', 'sit_dizzy', 'dizzy', look='BOSS')},
+          'P1': A('P1', 'sit_ground', 'dizzy', look='BOSS'), 'P2': A('P2', 'sit_ground', 'dizzy', look='BOSS')},
          wide('BOSS', [BX - 2.0, 5.0, BZ - 9.0], [BX, 3.4, BZ + 1.5], 44), dur=2.5, gaze=False, props=[BAR],
          fx=[fx('crumbs', 'BOSS', 0.25, tex='sand')])
 cue(t + 0.25, 'block/sand/sand3', -10)
@@ -93,8 +98,8 @@ here('ground P1', 'ground P2', why='сидят оглушённые в песк�
 
 # 4. the boss: volleyball, schmolleyball. look at THIS: the fin comes up out of the barrel; the two get up
 t = talk('BOSS', 'Volleyball, schmolleyball. Look at THIS!', 'P1', 'reach_table', 'smug', alt='hold_item_forward',
-         others={'P1': A('P1', 'sit_dizzy', 'surprise', look='BOSS', act=[{'t': 0.9, 'pose': 'stand_worried', 'lift': 0.3}]),
-                 'P2': A('P2', 'sit_dizzy', 'surprise', look='BOSS', act=[{'t': 1.0, 'pose': 'stand_worried', 'lift': 0.3}])},
+         others={'P1': A('P1', 'sit_ground', 'surprise', look='BOSS', act=[{'t': 0.9, 'pose': 'stand_worried', 'lift': 0.3}]),
+                 'P2': A('P2', 'sit_ground', 'surprise', look='BOSS', act=[{'t': 1.0, 'pose': 'stand_worried', 'lift': 0.3}])},
          props=[BAR],
          act=[{'t': 0.0, 'pose': 'reach_table'}, {'t': 0.6, 'pose': 'hold_item_forward'}, {'t': 1.6, 'pose': 'hold_item_forward'}])
 cue(t + 0.6, 'block/wooden_door/open1', -8)
@@ -136,7 +141,7 @@ here('slide BOSS', 'ground BOSS', 'wall BOSS', why='главарь ползёт 
 quiet()
 
 # B4. the first bandit plays along: he is Mikey, hands up, mouth open
-t = beat({'P1': A('P1', 'scared_hands_up', 'shout', look=tuple(ring[0]), act=busy('scared_hands_up', 'hands_up_small', 0.0, 1.5, 0.5))},
+t = beat({'P1': A('P1', 'hands_up_small', 'surprise', look=tuple(ring[0]), act=[{'t': 0.3, 'pose': 'scared_hands_up', 'face': 'shout', 'lift': 0.3, 'dur': 0.3}])},
          lens('P1', tuple(ring[0]), d=7.6, side=50), dur=1.5, gaze=False, props=[BAR], fx=[fx('sweat', 'P1', 0.3)])
 cue(t + 0.2, 'mob/pillager/idle4', -10)
 quiet()
@@ -144,7 +149,7 @@ quiet()
 # B5. he runs round in little steps away from the fin; the second bends double laughing
 rp = [[P1P[0] + 1.8 * dx, P1P[1] + 1.8 * dz] for dx, dz in ((1, 0), (0, 1), (-1, 0), (0, -1), (1, 0))]
 t = beat({'P1': A('P1', 'run_scared', 'fear', at=tuple(rp[0]), look=tuple(rp[1]), act=[{'t': 0.1, 'walk': rp[1:], 'dur': 2.2, 'run': True}]),
-          'P2': A('P2', 'laugh_bend', 'laugh', look='P1', act=busy('laugh_bend', 'point_laugh', 0.0, 2.5, 0.5)),
+          'P2': A('P2', 'point_laugh', 'laugh', look='P1', act=[{'t': 1.2, 'pose': 'laugh_bend'}]),
           'BOSS': A('BOSS', 'lying_face_down', 'smug', at=(P1P[0] - 3.5, P1P[1] - 1.0), look='P1', act=[{'t': 0.2, 'move': [1.5, 2.5], 'dur': 2.0}])},
          wide('P2', [P1P[0] - 2.0, 6.0, P1P[1] - 13.0], [P1P[0] - 1.5, 2.0, P1P[1]], 50), dur=2.5, gaze=False, props=[BAR])
 cue(t + 0.3, 'mob/pillager/celebrate2', -10)
@@ -157,15 +162,24 @@ quiet()
 POS['BOSS'] = (P1P[0] - 2.0, P1P[1] + 1.5)
 t = beat({'BOSS': A('BOSS', 'power_spread', 'laugh', look='P1', act=[{'t': 0.0, 'lift': 0.8, 'dur': 0.4}, {'t': 1.2, 'pose': 'laugh_bend'}, {'t': 2.4, 'pose': 'power_spread'}]),
           'P1': A('P1', 'shocked_freeze', 'surprise', look='BOSS'), 'P2': A('P2', 'laugh_bend', 'laugh', look='BOSS')},
-         lens('BOSS', 'P1', d=8.0, side=45), [('BOSS', 'This morning, the shark was ME! The turtle screamed like a baby!', 0.4)],
+         lens('BOSS', 'P1', d=7.0, side=-75, h=2.6, lh=4.3, fov=46), [('BOSS', 'This morning, the shark was ME! The turtle screamed like a baby!', 0.4)],
          props=[BAR], fx=[fx('crumbs', 'BOSS', 0.1, tex='sand'), fx('dust', 'BOSS', 0.05)])
 cue(t + 0.4, 'mob/pillager/celebrate1', -10)
 here('ground BOSS', 'wall BOSS', why='главарь выпрыгивает из песка у бочки')
+S['shots'][-1]['actors'].pop('P2', None)     # (the low angle on him alone: the two react in the next shot, #157)
+
+# B6b. (the owner #157: more angles) the two, their faces: the first stunned, the second doubling up
+t = beat({'P1': A('P1', 'shocked_freeze', 'surprise', look='BOSS', act=[{'t': 0.5, 'pose': 'hands_up_small', 'face': 'worry'}]),
+          'P2': A('P2', 'laugh_bend', 'laugh', look='BOSS', act=[{'t': 0.6, 'pose': 'point_laugh'}]),
+          'BOSS': A('BOSS', 'laugh_bend', 'laugh', look='P1')},
+         two('P2', 'P1', d=8.5, lean=0.15, flip=True), dur=1.6, gaze=False, props=[BAR])
+cue(t + 0.6, 'mob/pillager/celebrate2', -12)
+quiet()
 
 # B7. the first sits back on the barrel in surprise and goes down beside it; the two laugh harder still
-t = beat({'P1': A('P1', 'shocked_freeze', 'surprise', at=(BX + 1.8, BZ + 0.2), look='BOSS', act=[{'t': 0.3, 'pose': 'fall_back', 'face': 'surprise'}, {'t': 0.8, 'pose': 'sit_dizzy', 'face': 'dizzy'}]),
-          'P2': A('P2', 'laugh_bend', 'laugh', look='P1', act=busy('laugh_bend', 'point_laugh', 0.0, 2.5, 0.4)),
-          'BOSS': A('BOSS', 'laugh_bend', 'laugh', look='P1', act=busy('laugh_bend', 'point_laugh', 0.2, 2.5, 0.5))},
+t = beat({'P1': A('P1', 'shocked_freeze', 'surprise', at=(BX + 1.8, BZ + 0.2), look='BOSS', act=[{'t': 0.3, 'pose': 'fall_back', 'face': 'surprise'}, {'t': 0.8, 'pose': 'sit_ground', 'face': 'dizzy'}]),
+          'P2': A('P2', 'laugh_bend', 'laugh', look='P1', act=[{'t': 1.0, 'pose': 'point_laugh'}]),
+          'BOSS': A('BOSS', 'point_laugh', 'laugh', look='P1', act=[{'t': 1.3, 'pose': 'laugh_bend'}])},
          wide('P2', [BX + 1.0, 5.4, BZ - 10.0], [BX, 2.6, BZ + 1.0], 48), dur=2.5, gaze=False, props=[BAR],
          fx=[fx('dust', 'P1', 0.8), fx('dizzy', 'P1', 1.0)])
 cue(t + 0.3, 'block/wooden_door/open1', -8)
@@ -176,21 +190,27 @@ quiet()
 POS.update(P1=(BX + 1.8, BZ + 0.2))
 
 # 8. the second pulls the first up: so what now, boss?
-talk('P2', 'So what now, boss?', 'BOSS', 'head_tilt_curious', 'calm', alt='stand_worried',
-     others={'BOSS': ('proud_hands_hips', 'smug'), 'P1': A('P1', 'sit_dizzy', 'joy', look='P2', act=[{'t': 0.3, 'pose': 'stand_smile', 'lift': 0.3}])}, props=[BAR], side=85)
+talk('P2', 'So what now, boss?', 'BOSS', 'shrug', 'calm', alt='open_palms_explain', dur=2.0,
+     act=[{'t': 0.1, 'pose': 'shrug'}, {'t': 1.0, 'pose': 'open_palms_explain'}],
+     others={'BOSS': A('BOSS', 'hold_item_forward', 'smug', look='P2', act=[{'t': 0.9, 'pose': 'point_up'}, {'t': 1.5, 'pose': 'hold_item_forward'}]),
+             'P1': A('P1', 'sit_ground', 'joy', look='P2', act=[{'t': 0.3, 'pose': 'stand_smile', 'lift': 0.3}])}, props=[BAR], side=85, d=6.8, fov=36)
+cue(S['T'] - 1.0, 'note/hat', -8)
+quiet('реплика «So what now, boss?» снята по карте сокращений: вместо неё жест «что теперь?» и ответ главаря жестом (action-x.md)')
 here('ground P1', 'wall P1', 'slide P1', why='разбойник поднимается с песка у бочки')
 POS.update(P1=(BX + 3.6, BZ + 0.8), P2=(BX - 3.6, BZ + 0.6))   # (between the shots the two step back to their places)
 
 # 9. the boss: the contest; we win the golden spade, any way we can
 talk('BOSS', 'The sandcastle contest. We win the golden spade... any way we can.', 'P2', 'evil_rub_hands', 'smug', alt='point_side_happy',
-     others={'P1': ('evil_rub_hands', 'smug'), 'P2': ('evil_rub_hands', 'smug')}, props=[BAR], fx_=[fx('sparkles', 'BOSS', 1.2)])
+     others={'P1': ('evil_rub_hands', 'smug'), 'P2': ('evil_rub_hands', 'smug')}, props=[BAR], fx_=[fx('sparkles', 'BOSS', 1.2)],
+     d=6.4, side=20, fov=34)   # (#157: the boss alone in his frame, the listeners' heads out of its edges)
 
 # 10. the three rub their hands
-t = beat({'BOSS': A('BOSS', 'evil_rub_hands', 'smug', look='P1', act=busy('evil_rub_hands', 'arms_crossed_smug', 0.0, 2.2, 0.5)),
-          'P1': A('P1', 'evil_rub_hands', 'smug', look='BOSS', act=busy('evil_rub_hands', 'laugh_bend', 0.1, 2.2, 0.5)),
-          'P2': A('P2', 'evil_rub_hands', 'smug', look='BOSS', act=busy('laugh_bend', 'evil_rub_hands', 0.0, 2.2, 0.5))},
-         wide('BOSS', [BX + 1.5, 5.2, BZ - 9.0], [BX, 3.4, BZ + 1.5], 48), [('BOSS', 'Oh, this is going to be good.')],
+t = beat({'BOSS': A('BOSS', 'evil_rub_hands', 'smug', look='P1', act=[{'t': 1.2, 'pose': 'arms_crossed_smug'}]),
+          'P1': A('P1', 'evil_rub_hands', 'smug', look='BOSS', act=[{'t': 1.0, 'pose': 'laugh_bend', 'face': 'laugh'}]),
+          'P2': A('P2', 'laugh_bend', 'smug', look='BOSS', act=[{'t': 0.8, 'pose': 'evil_rub_hands'}])},
+         wide('BOSS', [BX + 1.5, 5.2, BZ - 9.0], [BX, 3.4, BZ + 1.5], 48), [('BOSS', 'Oh, this is going to be good.')], dur=2.2,
          gaze={'on': 'BOSS', 'who': ['P1', 'P2']}, props=[BAR])
+cue(t + 0.4, 'mob/pillager/idle3', -12)
 
 # 11. a voice round the corner: Mikey wanders up with his cake
 MW = (BX + 16, BZ + 1.0)
@@ -212,9 +232,9 @@ cue(t + 0.85, 'block/wooden_door/close1', -8)
 here('wall fin_helmet', 'wall P1', why='шлем с плавником летит в бочку мимо разбойника')
 
 # C2. all three rush the hut's door at once and stick in it, shoulder to shoulder, feet churning
-t = beat({'BOSS': A('BOSS', 'push_hands', 'fear', at=(DOOR[0], DOOR[1] - 0.6), yaw=180, act=busy('push_hands', 'flinch', 0.0, 2.5, 0.3)),
-          'P1': A('P1', 'push_hands', 'fear', at=(DOOR[0] + 1.6, DOOR[1] - 0.9), yaw=180, act=busy('flinch', 'push_hands', 0.0, 2.5, 0.3)),
-          'P2': A('P2', 'push_hands', 'fear', at=(DOOR[0] - 1.6, DOOR[1] - 0.9), yaw=180, act=busy('push_hands', 'flinch', 0.05, 2.5, 0.3))},
+t = beat({'BOSS': A('BOSS', 'push_hands', 'fear', at=(DOOR[0], DOOR[1] - 0.6), yaw=180, act=[{'t': 1.2, 'pose': 'pull_back'}, {'t': 1.8, 'pose': 'push_hands', 'face': 'anger'}]),
+          'P1': A('P1', 'push_hands', 'fear', at=(DOOR[0] + 1.6, DOOR[1] - 0.9), yaw=180, act=[{'t': 0.8, 'pose': 'flinch'}]),
+          'P2': A('P2', 'push_hands', 'fear', at=(DOOR[0] - 1.6, DOOR[1] - 0.9), yaw=180, act=[{'t': 1.5, 'pose': 'cower'}])},
          wide('BOSS', [DOOR[0] + 6.0, 5.0, DOOR[1] - 7.0], [DOOR[0], 3.6, DOOR[1]], 46), dur=2.5, gaze=False, back=True,
          fx=[fx('dust', 'P1', 0.2), fx('dust', 'P2', 0.7), fx('dust', 'BOSS', 1.2), fx('sweat', 'BOSS', 0.5)])
 cue(t + 0.1, 'block/wooden_door/open1', -6)
@@ -297,15 +317,6 @@ for k in (1.85, 2.1, 2.35):
     cue(t + k, 'damage/fallsmall', -8)
 for w in ('BOSS', 'P1', 'P2'):
     here(f'ground {w}', f'wall {w}', f'slide {w}', why='трое падают друг на друга, как костяшки домино')
-
-# 15. behind the barrel the three pick themselves up: phew
-t = beat({'BOSS': A('BOSS', 'sit_dizzy', 'worry', look=(BX + 14, BZ - 2), act=[{'t': 0.4, 'pose': 'stand_worried', 'lift': 0.3}, {'t': 1.2, 'pose': 'hands_on_hips', 'face': 'smug'}]),
-          'P1': A('P1', 'sit_dizzy', 'worry', look='BOSS', act=[{'t': 0.6, 'pose': 'stand_worried', 'lift': 0.3}]),
-          'P2': A('P2', 'sit_dizzy', 'fear', look='BOSS', act=[{'t': 0.8, 'pose': 'stand_worried', 'lift': 0.3}])},
-         wide('BOSS', [BX - 3.0, 5.0, BZ - 8.0], [BX, 3.4, HZ], 44), [('BOSS', 'Phew... that was close.', 0.5)],
-         gaze={'on': 'BOSS', 'who': ['P1', 'P2']}, props=[BAR], fx=[fx('sweat', 'BOSS', 0.2)])
-for w in ('BOSS', 'P1', 'P2'):
-    here(f'ground {w}', f'slide {w}', f'wall {w}', why='встают с песка после падения за бочкой')
 
 # the fin: in the boss's hand from the shot he takes it out of the barrel to B1, on his head from B2 until C1 throws it
 for k, sh in enumerate(S['shots'], 1):

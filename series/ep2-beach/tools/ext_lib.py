@@ -64,6 +64,7 @@ EYE = 4.7            # the height of the lens of a standing talk
 
 KNOWN = {}
 CUT = set()
+CUT_TEXT = set()
 
 
 def part(pid):
@@ -75,6 +76,7 @@ def part(pid):
     PREFER = None
     KNOWN.clear()
     CUT.clear()
+    CUT_TEXT.clear()
     # the lines the editor's map takes out (series/ep2-beach/cut-map.md, the owner 25.11: a third less speech, more action):
     # «- пл.N `<id>` WHO: убрать ...» under the scene's heading; the shot keeps its time for the action
     try:
@@ -86,6 +88,8 @@ def part(pid):
                 sec = m.group(1)
             elif sec == pid and row.startswith('- ') and 'убрать' in row:
                 CUT.update(_re.findall(r'`(' + _re.escape(pid) + r'_[0-9a-z]+)`', row))
+                # and by its text: a line the editor has already taken out of voice/lines.json has no id to find
+                CUT_TEXT.update(t.strip() for t in _re.findall(r'«(.+?)»', row))
     except OSError:
         pass
     try:
@@ -107,7 +111,7 @@ def say(t, who, text, dur, key=None):
             nums = [int(i.rsplit('_', 1)[1]) for ids in KNOWN.values() for i in ids if i.rsplit('_', 1)[1].isdigit()]
             nums += [int(i.rsplit('_', 1)[1]) for i in used if i.rsplit('_', 1)[1].isdigit()]
             key = f"{S['id']}_{max(nums, default=0) + 1:02d}"
-    if key in CUT:
+    if key in CUT or text.strip() in CUT_TEXT:
         return None
     return ep2lib.say(t, who, text, dur, key=key)
 
