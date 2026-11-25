@@ -12,7 +12,8 @@ SPADE = dict(kind='spade_gold', scale=0.03)
 LANE = -3.0                                  # the open sand between the towels and the loungers (studs z)
 DECK = 2.5                                   # the top of the pier's planks
 PE = (5.0, -98.0)                            # the pier's end, on its middle line
-RING = 0.13
+RING = 0.09                                   # the duck float (beach-props.duckring, the owner #143: the old ring was left here)
+RING_HAND = 0.07
 
 import math
 DUO = []
@@ -183,23 +184,23 @@ t = beat({'JJ': A('JJ', 'angry_fists', 'anger', look='BOSS', dy=DECK, act=[{'t':
 
 # 13. the sister sees the life ring lying on the planks and picks it up
 RING_AT = [8.0, DECK + 0.3, -80.5]
-t = beat({'SIS': A('SIS', 'look_down', 'calm', look='JJ', dy=DECK, act=[{'t': 0.3, 'pose': 'reach_table'}, {'t': 0.8, 'pose': 'hold_item_forward', 'face': 'smug'}],
-                   props=[hold('lifering', scale=RING, t0=0.8)]),
+t = beat({'SIS': A('SIS', 'look_down', 'calm', look='JJ', dy=DECK, act=[{'t': 0.3, 'pose': 'reach_table'}, {'t': 0.8, 'pose': 'stand_smile', 'face': 'smug'}],
+                   props=[hold('duckring', scale=RING_HAND, t0=0.8, side='Left')]),
           'JJ': A('JJ', 'angry_fists', 'anger', look='SIS', dy=DECK)},
          duo('SIS', 'JJ'), [('SIS', 'Hey, JJ... remember this morning?', 0.9)],
-         props=[prop('lifering', RING_AT, t1=0.8, scale=RING)])
-accept(f'wall lifering@{len(S["shots"])}', 'сестра поднимает круг с досок')
+         props=[prop('duckring', RING_AT, t1=0.8, scale=RING)])
+accept(f'wall duckring@{len(S["shots"])}', 'сестра поднимает круг с досок')
 
 # 14. JJ, hands up: please don't hit me again!
 t = beat({'JJ': A('JJ', 'scared_hands_up', 'fear', look='SIS', dy=DECK, act=busy('scared_hands_up', 'hands_up_small', 0.0, 4.0, 0.5)),
-          'SIS': A('SIS', 'hold_item_forward', 'smug', look='JJ', dy=DECK, props=[hold('lifering', scale=RING)])},
+          'SIS': A('SIS', 'stand_smile', 'smug', look='JJ', dy=DECK, props=[hold('duckring', scale=RING_HAND)])},
          duo('JJ', 'SIS'), [('JJ', "Sis... please don't hit ME again!")], fx=[fx('sweat', 'JJ', 0.3)])
 
 # 15. she winds up: this time I don't miss
-t = beat({'SIS': A('SIS', 'wind_up_r', 'anger', look='BOSS', dy=DECK, props=[hold('lifering', scale=RING, t1=1.3)],
+t = beat({'SIS': A('SIS', 'wind_up_r', 'anger', look='BOSS', dy=DECK, props=[hold('duckring', scale=RING_HAND, t1=1.3)],
                    act=[{'t': 0.0, 'pose': 'wind_up_r'}, {'t': 1.3, 'pose': 'push_hands'}, {'t': 1.7, 'pose': 'point_side_happy'}])},
-         lens('SIS', 'BOSS', d=7.5, side=100, dy=DECK), [('SIS', "This time... I don't miss!", 0.1)],
-         props=[prop('lifering', [6.0, DECK + 4.0, -80.5], to=[4.5, DECK + 3.4, -91.0], tm=1.3, dur=0.5, arc=1.5, spin=720, scale=RING, t0=1.3)],
+         lens('SIS', 'BOSS', d=7.5, side=-100, dy=DECK), [('SIS', "This time... I don't miss!", 0.1)],
+         props=[prop('duckring', [6.0, DECK + 4.0, -80.5], to=[4.5, DECK + 3.4, -91.0], tm=1.3, dur=0.5, arc=1.5, spin=720, scale=RING, t0=1.3)],
          fx=[fx('angry', 'SIS', 0.2)])
 cue(t + 1.3, 'entity/player/attack/sweep5', -4)
 
@@ -209,14 +210,14 @@ t = beat({'BOSS': A('BOSS', 'stand_worried', 'fear', look='SIS', dy=DECK,
                         [{'t': 1.45, 'pose': 'fall_back', 'face': 'fear', 'move': [0.0, -9.0], 'dur': 0.6, 'lift': 1.0}])},
          wide('BOSS', [20.0, 6.5, -88.0], [4.0, 3.8, -96.0], 48, shake=0.3, shake_t=0.2),
          [('BOSS', 'No, no, NO!', 0.2)], gaze=False,
-         props=[prop('lifering', [4.5, DECK + 3.4, -91.0], to=[3.0, DECK + 0.4, -89.0], tm=0.15, dur=0.4, spin=300, scale=RING)],
+         props=[prop('duckring', [4.5, DECK + 3.4, -90.0], to=[3.0, DECK + 0.4, -88.0], tm=0.0, dur=0.35, spin=300, scale=RING)],
          fx=[fx('crit', 'BOSS', 0.15), fx('sweat', 'BOSS', 0.5),
              {'type': 'splash', 't': 2.05, 'at': [3.5, 0.3, -106.0], 'count': 30, 'fall': 0}, {'type': 'splash', 't': 2.2, 'at': [3.5, 0.3, -106.0], 'count': 20}])
 cue(t + 0.15, 'damage/hit2', -4)
 cue(t + 2.05, 'liquid/heavy_splash', -2)
 for g in ('slide', 'ground', 'wall', 'sight'):
     accept(f'{g} BOSS@{len(S["shots"])}', 'круг попадает главарю в грудь, он падает спиной с края пирса в воду')
-accept(f'wall lifering@{len(S["shots"])}', 'круг отскакивает от главаря на доски')
+accept(f'wall duckring@{len(S["shots"])}', 'круг отскакивает от главаря на доски')
 
 # 17. the other jumps, the spade flies out of his hand in a high arc...
 t = beat({'P1': A('P1', 'shocked_freeze', 'fear', look=(3.5, -104.0), dy=DECK, props=[hold(t1=0.4, **SPADE)],
