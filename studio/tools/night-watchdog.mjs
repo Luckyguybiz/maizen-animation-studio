@@ -36,6 +36,10 @@ function check() {
     const raw = JSON.parse(fs.readFileSync(path.join(STUDIO, 'data', 'notes.json'), 'utf8'));
     const notes = Array.isArray(raw) ? raw : raw.notes || [];
     const fresh = notes.filter((n) => (n.author === 'owner' || n.author === 'manager') && Date.parse(n.created) > started);
+    // --quiet N: менеджер пишет правки подряд — будить один раз, когда он N минут ничего не добавлял
+    const quiet = Number(arg('--quiet', 0)) * 60000;
+    const lastAt = Math.max(0, ...fresh.map((n) => Date.parse(n.created) || 0));
+    if (fresh.length && quiet && Date.now() - lastAt < quiet) { /* ждём паузы */ } else
     if (fresh.length) return `заметка: новых заметок владельца или менеджера ${fresh.length}: ${fresh.slice(0, 6).map((n) => `#${n.id} (${n.author === 'manager' ? n.by || 'менеджер' : 'владелец'}, ${n.scene || 'без ролика'})`).join(', ')}`;
   } catch { /* файл заметок пишется */ }
   try {
@@ -46,9 +50,9 @@ function check() {
     }
   } catch { /* очередь занята */ }
   try {
-    const r = spawnSync('curl', ['-s', '-m', '8', 'http://127.0.0.1:4747/api/ping'], { encoding: 'utf8', windowsHide: true });
+    const r = spawnSync('curl', ['-s', '-m', '25', 'http://127.0.0.1:4747/api/ping'], { encoding: 'utf8', windowsHide: true });
     pingFails = /"ok":true/.test(r.stdout || '') ? 0 : pingFails + 1;
-    if (pingFails >= 2) return 'студия: сервер студии не отвечает (node studio/bin/open.mjs --restart --no-window)';
+    if (pingFails >= 3) return 'студия: сервер студии не отвечает (node studio/bin/open.mjs --restart --no-window)';
   } catch { /* curl нет */ }
   try {
     const t = String(node(path.join(STUDIO, 'bin', 'tunnel.mjs'), 'status').stdout || '');

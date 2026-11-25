@@ -207,6 +207,8 @@ function scan(state, first) {
       if (tg.kind === 'film' && path.basename(path.dirname(v.file)) === 'pieces') { if (changed) { rec.reviewedMtime = v.mtimeMs; rec.reviewedSize = v.size; rec.skipped = 'чистовой 4K: проверяется черновик'; } continue; }
       // превью и склейки фильма (render/preview, в том числе episodeN-draft-whole.mp4): те же кадры, что в кусках черновика;
       // 22 минуты повтора заняли бы видеокарту на час (2026-11-25)
+      // весь фильм одним файлом (film-draft.mp4, film-4k.mp4 рядом с film.json): склейка тех же кусков, их критик уже смотрит
+      if (tg.kind === 'film' && path.dirname(path.resolve(v.file)) === path.resolve(tg.dir) && /^film-(draft|4k)\.mp4$/i.test(v.name)) { if (changed) { rec.reviewedMtime = v.mtimeMs; rec.reviewedSize = v.size; rec.skipped = 'весь фильм: проверяются его куски'; } continue; }
       if (tg.kind === 'film' && path.basename(path.dirname(v.file)) === 'preview') { if (changed) { rec.reviewedMtime = v.mtimeMs; rec.reviewedSize = v.size; rec.skipped = 'превью или склейка: проверяются куски черновика'; } continue; }
       if (changed && stable && (rec.fails || 0) < MAX_FAILS) {
         // ролик должен совпадать по длине с plan.json: иначе это другая версия или склейка, критик по плану не сработает
@@ -248,13 +250,17 @@ function scan(state, first) {
 }
 
 const DEFER_MAX = 45 * 60000;
-let deferSince = 0;
-/** рендер в очереди видеокарты (идёт или ждёт): его подпись, иначе '' */
+// рендер кусками ставит в очередь по куску: между кусками очередь на секунды пустеет, и критик занимал видеокарту
+// на 10 минут посреди черновика (25.11.2026). Поэтому рендер считается идущим ещё GAP_MS после последнего билета
+const GAP_MS = 5 * 60000;
+let deferSince = 0, lastRender = { at: 0, label: '' };
+/** рендер в очереди видеокарты (идёт, ждёт или был только что): его подпись, иначе '' */
 function renderBusy() {
   try {
     const q = Q.queueState({ clean: false });
     const t = [...q.running, ...q.waiting].find((x) => x.stage !== 'ai' && !String(x.session || '').startsWith('Студия:'));
-    return t ? String(t.label || t.stage || 'рендер').slice(0, 80) : '';
+    if (t) { lastRender = { at: Date.now(), label: String(t.label || t.stage || 'рендер').slice(0, 80) }; return lastRender.label; }
+    return Date.now() - lastRender.at < GAP_MS ? lastRender.label : '';
   } catch { return ''; }
 }
 

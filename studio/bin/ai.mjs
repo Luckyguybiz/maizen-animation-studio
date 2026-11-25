@@ -349,7 +349,10 @@ try {
     } else {
       let r = W.sceneReport(key);
       if (!r) throw new Error(`нет цели ${key}: нужна папка с plan.json (сцена) или film.json (фильм); список: node studio/bin/ai.mjs report`);
-      const pick = (rep) => (str(a.video) ? rep.videos.filter((v) => path.resolve(v.file) === path.resolve(a.video)) : a.all ? rep.videos : rep.videos.slice(0, 1));
+      // у фильма проверяются куски: весь фильм одним файлом (film-draft.mp4, film-4k.mp4) и превью — склейки тех же кусков,
+      // их проверка заняла бы видеокарту больше чем на час (25.11.2026). Явный --video по-прежнему проверяет что угодно
+      const own = (rep) => (rep.kind !== 'film' ? rep.videos : rep.videos.filter((v) => !/^film-(draft|4k)\.mp4$/i.test(v.name) && path.basename(path.dirname(v.file)) !== 'preview'));
+      const pick = (rep) => (str(a.video) ? rep.videos.filter((v) => path.resolve(v.file) === path.resolve(a.video)) : a.all ? own(rep) : own(rep).slice(0, 1));
       const ask = (entry) => fs.appendFileSync(W.FORCED_FILE, JSON.stringify(entry) + '\n');
       // нет свежего отчёта: заявка сторожу (старые ролики он сам не трогает)
       for (const v of pick(r)) if (!v.critic?.fresh) ask({ kind: 'critic', video: v.file });

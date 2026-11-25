@@ -104,7 +104,23 @@ export function loadFilmPlan(video) {
   const near = (i, j, tol) => Math.abs((cum[j] - cum[i]) - dur) <= tol;   // планы i..j-1 (с нуля)
   let range = null;
   const m = /^(.*?)(\d+)$/.exec(path.basename(video, path.extname(video)));
-  if (m) {
+  if (m && Number(m[2]) > 0) {
+    // начало куска = сумма длин предыдущих кусков той же папки (piece-01 ... piece-(k-1)): не зависит от журналов.
+    // 25.11.2026: новые запуски render-film пишут журнал в studio/data/logs, старый render-draft.log остался от прежнего
+    // плана, и кусок 5 сверялся с планами начала фильма (13 ложных «ошибок»)
+    const k = Number(m[2]), dir = path.dirname(path.resolve(video)), ext = path.extname(video);
+    let off = 0, ok = true;
+    for (let p = 1; p < k && ok; p++) {
+      const prev = path.join(dir, `${m[1]}${String(p).padStart(m[2].length, '0')}${ext}`);
+      const d = fs.existsSync(prev) ? probeDuration(prev) : 0;
+      if (d > 0) off += d; else ok = false;
+    }
+    if (ok) {
+      let i0 = -1; for (let i = 0; i < cum.length; i++) if (Math.abs(cum[i] - off) <= 0.5) { i0 = i; break; }
+      if (i0 >= 0) for (let j = i0 + 1; j <= durs.length; j++) if (near(i0, j, 0.5)) { range = [i0, j]; break; }
+    }
+  }
+  if (m && !range) {
     // журнал рендера фильма рядом с film.json: строки «кусок 3/12 планы 110-172» называют диапазон точно
     // (поле shots в журнале самого куска считает иначе и для диапазона не годится)
     const k = Number(m[2]);
@@ -337,7 +353,9 @@ export function judge(frames, descs, plan) {
           // героями она описала одним, план 616), и никто из описанных не мелкий (мелкую фигуру она выдумывает: спящий JJ
           // под одеялом стал «сестрой в чёрной куртке», план 186). Сверено с кадрами черновика 25.11.2026
           // (пропуск одного героя допустим: подмену в кадре на двоих самопроверка по-прежнему ловит как ошибку)
-          else if (planned.length - chars.length <= 1 && chars.every((c) => !/мелк/i.test(c.size || '') && c.like && c.best.hits >= 3 && c.hitsOf(T) <= 1 && c.scoreOf(T) <= CLEAR * c.best.score)) issues.push({ level: 'problem', issue: `по плану в кадре ${T}, а видно: ${chars.map(lookOf).join(', ')}`, fix: `в кадре не тот персонаж: проверь расстановку и камеру плана${f.shot ? ' ' + f.shot : ''}` });
+          // и нужный герой по плану не лежит: лежащего под одеялом модель не узнаёт и описывает кого-то стоящего
+          // (спящий JJ в пижаме дважды стал «сестрой в чёрной куртке», планы 186 и 209, 25.11.2026)
+          else if (!PLAN_LIE.test(want.actors.find((x) => x.id === T)?.pose || '') && planned.length - chars.length <= 1 && chars.every((c) => !/мелк/i.test(c.size || '') && c.like && c.best.hits >= 3 && c.hitsOf(T) <= 1 && c.scoreOf(T) <= CLEAR * c.best.score)) issues.push({ level: 'problem', issue: `по плану в кадре ${T}, а видно: ${chars.map(lookOf).join(', ')}`, fix: `в кадре не тот персонаж: проверь расстановку и камеру плана${f.shot ? ' ' + f.shot : ''}` });
           else issues.push({ level: 'unsure', issue: `по плану в кадре ${T}, критик его не узнал; видно: ${chars.map(lookOf).join(', ')}`, fix: 'проверь кадр; если персонаж верный, уточни его внешность в studio/critic-cast.json' });
         }
         // лишний персонаж: уверенно похож на героя, которого по плану в кадре нет
@@ -363,7 +381,9 @@ export function judge(frames, descs, plan) {
             else if (PLAN_NEG.test(a.face) && SEEN_POS.test(c.face)) issues.push({ level: 'unsure', issue: `лицо ${a.id}: по плану ${a.face}, видно «${c.face}»`, fix: `поставь ${a.id} лицо ${a.face} или проверь, что оно применилось` });
           }
           if (!a.moving && a.pose && c.pose) {
-            if (PLAN_LIE.test(a.pose) && SEEN_UP.test(c.pose) && !SEEN_LIE.test(c.pose)) issues.push({ level: 'problem', issue: `поза ${a.id}: по плану ${a.pose}, видно «${c.pose}»`, fix: `проверь позу ${a.id}: должен лежать` });
+            // падение (fall_back, fall_down) в кадре середины плана ещё в воздухе: модель видит «прыгает» — только сомнение
+            // (JJ срывается с пирса, часть 12 пляжа, план 16, 25.11.2026)
+            if (PLAN_LIE.test(a.pose) && SEEN_UP.test(c.pose) && !SEEN_LIE.test(c.pose)) issues.push({ level: /fall/i.test(a.pose) ? 'unsure' : 'problem', issue: `поза ${a.id}: по плану ${a.pose}, видно «${c.pose}»`, fix: `проверь позу ${a.id}: должен лежать` });
             else if (!PLAN_LIE.test(a.pose) && /^леж/i.test(c.pose.trim())) issues.push({ level: 'unsure', issue: `поза ${a.id}: по плану ${a.pose}, видно «${c.pose}»`, fix: `проверь позу ${a.id}: по плану он не лежит` });
           }
         }
