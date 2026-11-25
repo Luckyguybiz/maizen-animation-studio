@@ -140,6 +140,28 @@ function saveSnap(ep) {
 /** одобрение держится за нынешний план: прямо (тот же отпечаток) или через записанную подгонку по дублям */
 const holds = (rec, print) => !!rec && rec.status === 'approved' && (rec.source === print || rec.fit?.to === print);
 /**
+ * Подгонка по дублям без команды (просьба монтажёра 25.11.2026): анимация одобрена, отпечаток плана стал другим, а
+ * постановка та же (те же планы, герои, позы, камера и реплики; изменились длины и дубли) и у всех реплик есть дубли.
+ * Тогда одобрение переносится само, как по `review.mjs fit`. Изменилась постановка: одобрение устарело, как и было.
+ * Отказ помнится минуту на отпечаток: сверка читает планы, а спрашивают состояние часто.
+ */
+const autoFitNo = new Map();
+function autoFit(ep, rec, print) {
+  if (!rec || rec.status !== 'approved' || !print || rec.source === print || rec.fit?.to === print) return rec;
+  const key = `${ep}|${print}`;
+  if (Date.now() - (autoFitNo.get(key) || 0) < 60000) return rec;
+  let ok = false;
+  try { ok = voicesState(ep).complete && sameStaging(ep).length === 0; } catch { ok = false; }
+  if (!ok) { autoFitNo.set(key, Date.now()); return rec; }
+  const all = loadReview(), r = all[ep]?.film;
+  if (!r || r.status !== 'approved') return rec;
+  const time = new Date().toISOString();
+  r.fit = { from: r.source, to: print, time, by: 'студия: постановка та же, длины по дублям' };
+  r.history = [...(r.history || []), { time, status: 'fit', by: r.fit.by, source: print, note: `подгонка по дублям (сама): отпечаток ${r.source} -> ${print}` }].slice(-50);
+  writeJsonAtomic(REVIEW_FILE, all);
+  return r;
+}
+/**
  * Подгонка по дублям после одобрения анимации: планы пересобраны под длины дублей, одобрение переносится на них.
  * Условия: анимация одобрена, постановка та же (sameStaging пуст), у всех реплик есть дубли.
  */
@@ -190,7 +212,7 @@ function partsReview(film) {
   const draft = fileInfo(path.join(SERIES, film, 'film', `${film}.mp4`));
   const newer = draft ? parts.filter((x) => { const st = statSafe(x.video); return !st || st.mtimeMs > Date.parse(draft.mtime) + 2000; }).map((x) => x.name) : [];
   const draftFresh = !!draft && !newer.length;
-  const rec = loadReview()[film]?.film || null;
+  const rec = autoFit(film, loadReview()[film]?.film || null, print);
   const approved = holds(rec, print);
   let state;
   if (approved) state = 'approved';
@@ -216,7 +238,7 @@ export function filmReview(ep) {
   const draft = fileInfo(p.draft);
   let draftSrc = null; try { draftSrc = fs.readFileSync(p.draftSrc, 'utf8').trim() || null; } catch { /* */ }
   const pieces = (() => { try { return fs.readdirSync(p.pieces).filter((f) => /^piece-\d+\.mp4$/i.test(f)).sort().map((f) => fileInfo(path.join(p.pieces, f))).filter(Boolean); } catch { return []; } })();
-  const rec = loadReview()[ep]?.film || null;
+  const rec = autoFit(ep, loadReview()[ep]?.film || null, print);
   const draftFresh = !!(draft && draftSrc && draftSrc === print);
   const approved = holds(rec, print);
   let state;
