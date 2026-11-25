@@ -69,7 +69,8 @@ def cache_plan(args):
         return None
     try:
         r = subprocess.run(['node', 'packages/backends/own/tools/render-blocky.ts', *args, '--cache-plan', '--keys'], cwd=ENGINE,
-                           capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=900)
+                           capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=900,
+                           creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))   # (no console window on the owner's screen)
         return json.loads(r.stdout[r.stdout.index('{'):r.stdout.rindex('}') + 1]) if r.returncode == 0 else None
     except Exception:
         return None
