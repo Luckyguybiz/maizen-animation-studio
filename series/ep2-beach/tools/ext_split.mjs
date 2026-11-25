@@ -21,8 +21,10 @@ const PREF = process.argv.includes('--prefer') ? process.argv[process.argv.index
 
 function lensOn(shot, who, to) {
   const a = shot.actors[who], b = shot.actors[to];
-  const [x, z, , dy = 0] = a.place, [tx, tz] = b ? b.place : [x, z - 5];
-  const base = Math.atan2(tz - z, tx - x);
+  const [x, z, yaw = 0, dy = 0] = a.place;
+  // in front of the face: the way the body faces (the engine's yaw: 0 faces -z, 90 faces -x), not the line to the
+  // listener (a body turned by its staging showed its back to a lens put on that line: x08 «Ladies first»)
+  const base = Math.atan2(-Math.cos((yaw * Math.PI) / 180), -Math.sin((yaw * Math.PI) / 180));
   const cands = [SIDE, -SIDE].map((s) => {
     const ang = base + (s * Math.PI) / 180;
     return [x + D * Math.cos(ang), H + Math.max(0, dy), z + D * Math.sin(ang)];

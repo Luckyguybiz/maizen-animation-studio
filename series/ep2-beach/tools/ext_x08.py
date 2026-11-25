@@ -54,7 +54,7 @@ POS.update(HOST=(H[0] - 14.0, H[1] + 6.0), JJ=(H[0] - 6.5, H[1] + 7.5), SIS=(H[0
 FOOT = dict(POS)
 
 # 1. wide: the hill of sand in the middle of the field, the five at its foot, the host with his megaphone
-t = beat({'HOST': A('HOST', 'stand_smile', 'joy', look=H, props=[MEGA], act=busy('open_palms_explain', 'point_side_happy', 0.2, 6.0, 0.8)),
+t = beat({'HOST': A('HOST', 'stand_smile', 'joy', look=H, props=[MEGA], act=[{'t': 0.25, 'pose': 'open_palms_explain'}, {'t': 1.8, 'pose': 'point_side_happy'}]),
           'JJ': A('JJ', 'look_up', 'joy', look=H), 'SIS': A('SIS', 'look_up', 'joy', look=H), 'MIK': A('MIK', 'look_up', 'surprise', look=H, props=[hold('spade_gold', scale=0.03)]),
           'V1': A('V1', 'arms_crossed_smug', 'smug', look=H), 'V2': A('V2', 'arms_crossed', 'calm', look=H)},
          wide('HOST', [H[0] - 6, 12.0, H[1] + 38], [H[0], 3.5, H[1] + 3], 50, move='push', amt=0.12),
@@ -68,8 +68,8 @@ talk('MIK', "I'm taking my golden spade up there!", 'JJ', 'hold_item_forward', '
 S['shots'][-1]['actors']['MIK']['props'] = [hold(**SPADE)]
 
 # 3. the two «villagers», side by side: the top is ours, neighbour
-t = beat({'V1': A('V1', 'evil_rub_hands', 'smug', look='V2', act=busy('evil_rub_hands', 'arms_crossed_smug', 0.0, 5.0, 0.6)),
-          'V2': A('V2', 'stand_smile', 'smug', look='V1', act=busy('stand_smile', 'evil_rub_hands', 0.0, 5.0, 0.6))},
+t = beat({'V1': A('V1', 'evil_rub_hands', 'smug', look='V2', act=[{'t': 0.05, 'pose': 'evil_rub_hands'}, {'t': 1.6, 'pose': 'arms_crossed_smug'}]),
+          'V2': A('V2', 'stand_smile', 'smug', look='V1', act=[{'t': 0.05, 'pose': 'stand_smile'}, {'t': 1.6, 'pose': 'evil_rub_hands'}])},
          duo('V1', 'V2', dy=0.0), [('V1', 'The top is ours, neighbor.'), ('V2', 'Yes, neighbor.')], gaze=False, props=[HILL])
 
 # 4. the sister to JJ, low: watch those two
@@ -81,23 +81,34 @@ t = talk('HOST', 'Ready... set... CLIMB!', 'JJ', 'point_side_happy', 'joy', alt=
 S['shots'][-1]['actors']['HOST']['props'] = [MEGA]
 cue(S['T'] - 0.6, 'note/didgeridoo', -4)
 
-# 6. wide: everybody scrambles up the slopes, sand pouring down
-SLOPE = {'JJ': (H[0] - 7.0, H[1] + 3.0), 'SIS': (H[0] - 2.0, H[1] + 8.0), 'MIK': (H[0] + 3.0, H[1] + 7.0), 'V1': (H[0] + 7.0, H[1] + 3.0), 'V2': (H[0] + 6.0, H[1] - 4.0)}
-acts = {}
-for k, (w, p) in enumerate(SLOPE.items()):
-    a = A(w, 'dig', 'anger' if w in ('V1', 'V2') else 'joy', at=p, look=H, dy=2.5,
-          act=busy('dig', 'push_hands', 0.05 * k, 4.0, 0.3) + [{'t': 0.4 + 0.3 * k, 'lift': 0.6, 'dur': 0.4}])
-    if w == 'MIK':
-        a['props'] = [hold(**SPADE)]
-    acts[w] = a
-t = beat(acts, wide('SIS', [H[0] - 4, 13.0, H[1] + 26], [H[0], 4.0, H[1] + 2], 52),
-         [('SIS', 'Almost there! Keep climbing!', 0.2)], gaze=False, props=[HILL], back=True,
-         fx=[fx('crumbs', w, 0.3 + 0.4 * k, tex='sand') for k, w in enumerate(SLOPE)] + [fx('dust', 'V1', 1.0)])
-for k in range(6):
-    cue(t + 0.3 * k, f'block/sand/sand{2 + 3 * k}', -8)
-for w in SLOPE:
-    accept(f'ground {w}@6', 'карабкается по склону кучи песка (модель кучи)')
-    accept(f'wall {w}@6', 'карабкается по склону кучи песка, ноги в песке')
+# 6. (the owner #151: «нет действия в процессе»; the scriptwriter x08 №2) up the slope on all fours, the four of them:
+# a step up, the sand gives, half a step back, and up again; sand pours down under them
+SLOPE = {'JJ': (H[0] - 7.0, H[1] + 3.0), 'SIS': (H[0] - 2.0, H[1] + 8.0), 'V1': (H[0] + 7.0, H[1] + 3.0), 'V2': (H[0] + 4.0, H[1] + 7.0)}
+
+
+def climb(dy, f0, f1, lens_eye, lens_look, n, hero='SIS'):
+    acts = {}
+    for k, (w, p) in enumerate(SLOPE.items()):
+        a = (p[0] + (H[0] - p[0]) * f0, p[1] + (H[1] - p[1]) * f0)
+        d = ((H[0] - p[0]) * (f1 - f0), (H[1] - p[1]) * (f1 - f0))
+        t0 = 0.12 * k
+        acts[w] = A(w, 'dig', 'anger' if w in ('V1', 'V2') else 'joy', at=a, look=H, dy=dy,
+                    act=[{'t': t0, 'move': [round(d[0] * 0.7, 2), round(d[1] * 0.7, 2)], 'dur': 0.6, 'lift': 0.5},
+                         {'t': t0 + 0.7, 'pose': 'fall_forward', 'face': 'surprise', 'move': [round(-d[0] * 0.3, 2), round(-d[1] * 0.3, 2)], 'dur': 0.35},
+                         {'t': t0 + 1.1, 'pose': 'dig', 'face': 'anger', 'move': [round(d[0] * 0.6, 2), round(d[1] * 0.6, 2)], 'dur': 0.6, 'lift': 0.5}])
+    t = beat(acts, wide(hero, lens_eye, lens_look, 52), [], gaze=False, props=[HILL], back=True, dur=2.2,
+             fx=[fx('crumbs', w, 0.3 + 0.12 * k, tex='sand') for k, w in enumerate(SLOPE)] + [fx('dust', w, 0.8 + 0.12 * k) for k, w in enumerate(SLOPE)])
+    for k in range(4):
+        cue(t + 0.3 + 0.12 * k, f'block/sand/sand{2 + 3 * k + n}', -8)
+        cue(t + 0.8 + 0.12 * k, f'block/sand/sand{3 + 3 * k + n}', -10)
+    for w in SLOPE:
+        for g in ('ground', 'wall', 'slide'):
+            accept(f'{g} {w}@{len(S["shots"])}', 'карабкается по склону кучи песка, песок едет под ногами')
+    accept(f'hand {hero}@{len(S["shots"])}', 'съезжая на полшага, герой на миг прижимается к склону: лицо за песком')
+
+
+climb(3.6, 0.0, 0.35, [H[0] + 22.0, 6.0, H[1] + 12.0], [H[0], 2.5, H[1] + 4.0], 0, 'V1')   # from the side: the climb in profile
+climb(6.2, 0.35, 0.75, [H[0] - 20.0, 9.0, H[1] + 10.0], [H[0], 5.5, H[1] + 2.0], 1, 'JJ')
 
 # on the top: the five pushed together on the flat of the hill
 POS.update(JJ=(H[0] - 1.6, H[1] + 0.6), V2=(H[0] + 0.6, H[1] - 1.0), SIS=(H[0] - 0.4, H[1] + 2.0), V1=(H[0] + 1.8, H[1] + 0.8), MIK=(H[0] + 0.4, H[1] + 2.4))
@@ -108,12 +119,21 @@ def top(w, pose, face, look, act=None, **kw):
 
 
 # 7. on top: JJ and the first «villager» shove each other, hands to hands
-t = beat({'JJ': top('JJ', 'push_hands', 'anger', 'V2', act=busy('push_hands', 'hands_up_small', 0.0, 4.0, 0.35)),
-          'V2': top('V2', 'push_hands', 'anger', 'JJ', act=busy('pull_back', 'push_hands', 0.0, 4.0, 0.35))},
+JV = (POS['V2'][0] - POS['JJ'][0], POS['V2'][1] - POS['JJ'][1])
+JV = (JV[0] / math.hypot(*JV) * 0.6, JV[1] / math.hypot(*JV) * 0.6)
+t = beat({'JJ': top('JJ', 'push_hands', 'anger', 'V2', act=[{'t': 0.3, 'pose': 'push_hands', 'move': list(JV), 'dur': 0.25},
+                                                          {'t': 1.0, 'pose': 'flinch', 'face': 'surprise', 'move': [-JV[0] * 1.6, -JV[1] * 1.6], 'dur': 0.3},
+                                                          {'t': 1.6, 'pose': 'push_hands', 'face': 'anger', 'move': [JV[0] * 1.6, JV[1] * 1.6], 'dur': 0.3}]),
+          'V2': top('V2', 'push_hands', 'anger', 'JJ', act=[{'t': 0.32, 'pose': 'flinch', 'face': 'surprise', 'move': list(JV), 'dur': 0.3},
+                                                          {'t': 1.0, 'pose': 'push_hands', 'face': 'anger', 'move': [-JV[0] * 1.6, -JV[1] * 1.6], 'dur': 0.3},
+                                                          {'t': 1.62, 'pose': 'fall_back', 'face': 'dizzy', 'move': [JV[0] * 1.6, JV[1] * 1.6], 'dur': 0.3}])},
          duo('JJ', 'V2'), [('V2', 'Out of my way, boy!'), ('JJ', 'No way! Push!')], gaze=False, props=[HILL],
-         fx=[fx('crumbs', 'JJ', 0.4, tex='sand'), fx('sweat', 'V2', 1.2)])
-cue(t + 0.4, 'entity/player/attack/weak1', -8)
-cue(t + 1.2, 'entity/player/attack/weak2', -8)
+         fx=[fx('crit', 'V2', 0.32), fx('crit', 'JJ', 1.0), fx('crit', 'V2', 1.62), fx('crumbs', 'JJ', 1.0, tex='sand'), fx('crumbs', 'V2', 1.62, tex='sand')])
+cue(t + 0.32, 'entity/player/attack/weak1', -6)
+cue(t + 1.0, 'entity/player/attack/weak2', -6)
+cue(t + 1.62, 'entity/player/attack/knockback1', -6)
+for w in ('JJ', 'V2'):
+    accept(f'slide {w}@{len(S["shots"])}', 'толкаются на вершине, отступают по песку')
 
 # 8. the sister shoves the boss «villager»: you first, mister villager!
 t = beat({'SIS': top('SIS', 'push_hands', 'anger', 'V1', act=[{'t': 0.5, 'pose': 'push_hands', 'lift': 0.2}] + shake(0.0, 3.0, 1.4)),
@@ -121,19 +141,36 @@ t = beat({'SIS': top('SIS', 'push_hands', 'anger', 'V1', act=[{'t': 0.5, 'pose':
          duo('SIS', 'V1'), [('SIS', 'Ladies first, MISTER villager!', 0.1), ('V1', 'Whoa! Rude!')], gaze=False, props=[HILL],
          fx=[fx('crit', 'V1', 0.65)])
 cue(t + 0.65, 'entity/player/attack/knockback1', -6)
-accept('slide V1@8', 'сестра отталкивает «жителя», его сдвигает по песку')
+accept(f'slide V1@{len(S["shots"])}', 'сестра отталкивает «жителя», его сдвигает по песку')
 
 # 8b. JJ and the sister back to back on the top: these villagers push like... bandits
-t = beat({'JJ': top('JJ', 'push_hands', 'anger', 'SIS', act=busy('push_hands', 'stand_worried', 0.0, 5.0, 0.5)),
-          'SIS': top('SIS', 'arms_crossed_annoyed', 'anger', 'JJ', act=busy('arms_crossed_annoyed', 'point_side_happy', 0.0, 5.0, 0.7))},
-         duo('JJ', 'SIS'), [('JJ', 'These villagers push really hard, sis!'), ('SIS', 'Villagers? I am not so sure.')], gaze=False, props=[HILL])
+# (the owner #151, this very shot: «просто стоят»): JJ shoves the villager off the top, he slides down the slope; the
+# sister braces JJ's back with hers; then they speak
+VO = (POS['V2'][0] + 1.2, POS['V2'][1] - 1.8)
+t = beat({'JJ': top('JJ', 'push_hands', 'anger', 'V2', act=[{'t': 0.4, 'pose': 'push_hands', 'move': [0.6, -0.6], 'dur': 0.3}, {'t': 1.2, 'pose': 'stand_worried', 'face': 'surprise'}]),
+          'SIS': top('SIS', 'push_hands', 'anger', 'JJ', act=[{'t': 0.0, 'pose': 'push_hands'}, {'t': 1.0, 'pose': 'hands_on_hips', 'face': 'smug'}]),
+          'V2': top('V2', 'push_hands', 'anger', 'JJ', at=VO, act=[{'t': 0.45, 'pose': 'fall_back', 'face': 'surprise', 'move': [2.5, -3.5], 'dur': 0.8, 'lift': 0.6}])},
+         duo('JJ', 'SIS'), [('JJ', 'These villagers push really hard, sis!', 1.2), ('SIS', 'Villagers? I am not so sure.')], gaze=False, props=[HILL],
+         fx=[fx('crit', 'V2', 0.45), fx('dust', 'V2', 0.9), fx('crumbs', 'V2', 1.0, tex='sand')])
+cue(t + 0.45, 'entity/player/attack/knockback2', -6)
+cue(t + 1.0, 'block/sand/sand12', -6)
+for g in ('slide', 'ground', 'wall'):
+    accept(f'{g} V2@{len(S["shots"])}', '«житель» съезжает с вершины по склону')
 
 # 9. Mikey squeezes between them... a bump and he teeters on the edge
-t = beat({'MIK': top('MIK', 'hold_item_forward', 'joy', 'V1', props=[hold(**SPADE)], act=[{'t': 0.6, 'pose': 'scared_hands_up', 'face': 'fear'}, {'t': 1.0, 'pose': 'hands_up_small'}] + shake(0.6, 1.6, 3.0)),
-          'V1': top('V1', 'push_hands', 'anger', 'MIK', act=[{'t': 0.5, 'pose': 'push_hands', 'lift': 0.2}] + shake(0.8, 1.6, 1.4))},
+t = beat({'MIK': top('MIK', 'hold_item_forward', 'joy', 'V1', props=[hold(**SPADE)],
+                     act=[{'t': 0.1, 'move': [0.4, -0.4], 'dur': 0.3}, {'t': 0.55, 'pose': 'flinch', 'face': 'surprise', 'move': [-0.3, 0.0], 'dur': 0.15},
+                          {'t': 0.9, 'pose': 'flinch', 'face': 'fear', 'move': [0.3, 0.0], 'dur': 0.15},
+                          {'t': 1.2, 'pose': 'fall_forward', 'face': 'dizzy', 'move': [0.6, 5.0], 'dur': 0.8, 'lift': 0.4}]),
+          'V1': top('V1', 'push_hands', 'anger', 'MIK', act=[{'t': 0.5, 'pose': 'push_hands', 'lift': 0.2}, {'t': 1.3, 'pose': 'point_laugh', 'face': 'laugh'}])},
          duo('MIK', 'V1'), [('MIK', 'Excuse me, coming through! Whoa-oa-oa!', 0.1)], gaze=False, props=[HILL],
-         fx=[fx('sweat', 'MIK', 0.7)])
-cue(t + 0.6, 'entity/player/attack/weak3', -6)
+         fx=[fx('crit', 'MIK', 0.55), fx('crit', 'MIK', 0.9), fx('dust', 'MIK', 1.4), fx('crumbs', 'MIK', 1.5, tex='sand')])
+cue(t + 0.55, 'entity/player/attack/weak3', -6)
+cue(t + 0.9, 'entity/player/attack/weak1', -6)
+cue(t + 1.3, 'damage/fallsmall', -6)
+cue(t + 1.5, 'block/sand/sand15', -6)
+for g in ('slide', 'ground', 'wall'):
+    accept(f'{g} MIK@{len(S["shots"])}', 'Майки получает с двух сторон и катится вниз')
 
 # 10. at the foot: Mikey has slid all the way down on his belly, sand everywhere
 BOT = (H[0] + 1.0, H[1] + 7.6)
@@ -148,11 +185,16 @@ accept(f'slide MIK@{len(S["shots"])}', 'Майки съезжает с кучи 
 accept(f'wall MIK@{len(S["shots"])}', 'Майки лежит у подножия кучи, головой на её склоне')
 
 # 11. he climbs straight back up, the golden spade held high: it flashes in the sun
-t = beat({'MIK': A('MIK', 'hold_item_forward', 'anger', at=(H[0] + 2.0, H[1] + 8.0), look=H, dy=2.5, props=[hold(**SPADE)],
-                   act=[{'t': 0.1, 'lift': 0.8, 'dur': 0.5}, {'t': 0.9, 'pose': 'hands_up_small'}])},
-         wide('MIK', [H[0] + 12.0, 7.0, H[1] + 11.0], [H[0] + 2.0, 5.2, H[1] + 8.0], 44), [("MIK", "I'm coming back up! With my golden spade!", 0.2)], gaze=False,
-         props=[HILL], fx=[fx('sparkles', 'MIK', 0.6), fx('flash', 'MIK', 1.0)])
+t = beat({'MIK': A('MIK', 'hold_item_forward', 'anger', at=(H[0] + 2.0, H[1] + 8.0), look=H, dy=3.5, props=[hold(**SPADE)],
+                   act=[{'t': 0.1, 'pose': 'reach_table', 'face': 'anger'}, {'t': 0.4, 'pose': 'dig', 'move': [-0.4, -1.2], 'dur': 0.5, 'lift': 0.6},
+                        {'t': 1.0, 'pose': 'reach_table'}, {'t': 1.3, 'pose': 'dig', 'move': [-0.4, -1.2], 'dur': 0.5, 'lift': 0.6}])},
+         wide('MIK', [H[0] + 4.0, TOP + 3.2, H[1] + 2.0], [H[0] + 2.0, 4.6, H[1] + 7.5], 50), [("MIK", "I'm coming back up! With my golden spade!", 0.2)], gaze=False,
+         props=[HILL], fx=[fx('sparkles', 'MIK', 0.6), fx('flash', 'MIK', 1.0), fx('crumbs', 'MIK', 0.4, tex='sand'), fx('crumbs', 'MIK', 1.3, tex='sand')])
 cue(t + 1.0, 'random/orb', -8)
+cue(t + 0.4, 'block/sand/sand6', -8)
+cue(t + 1.3, 'block/sand/sand7', -8)
+accept(f'slide MIK@{len(S["shots"])}', 'Майки лезет по склону, втыкая лопатку')
+accept(f'hand MIK@{len(S["shots"])}', 'Майки прижимается к склону, втыкая лопатку: лицо на миг за песком')
 accept(f'ground MIK@{len(S["shots"])}', 'Майки лезет обратно по склону кучи песка')
 accept(f'wall MIK@{len(S["shots"])}', 'Майки лезет обратно по склону кучи песка')
 
@@ -196,14 +238,19 @@ t = beat({'BOSS': top('BOSS', 'shocked_freeze', 'fear', 'SIS', act=[{'t': 0.6, '
          fx=[fx('poof', 'BOSS', 0.0), fx('poof', 'P1', 0.05), fx('sweat', 'BOSS', 0.8)])
 
 # 15b. the two look at each other: your disguise is gone! so is yours!
-t = beat({'P1': top('P1', 'hold_item_forward', 'fear', 'BOSS', props=[hold(**SPADE)], act=busy('hold_item_forward', 'stand_worried', 0.0, 5.0, 0.5)),
-          'BOSS': top('BOSS', 'angry_fists', 'anger', 'P1', act=busy('angry_fists', 'shrug', 0.0, 5.0, 0.6))},
+t = beat({'P1': top('P1', 'hold_item_forward', 'fear', 'BOSS', props=[hold(**SPADE)], act=[{'t': 0.05, 'pose': 'hold_item_forward'}, {'t': 1.6, 'pose': 'stand_worried'}]),
+          'BOSS': top('BOSS', 'angry_fists', 'anger', 'P1', act=[{'t': 0.05, 'pose': 'angry_fists'}, {'t': 1.6, 'pose': 'shrug'}])},
          duo('P1', 'BOSS'), [('P1', 'Boss! Your disguise... it is gone!'), ('BOSS', 'So is yours, genius!')], gaze=False, props=[HILL])
 
 # 16. the host down below through his megaphone: the bandits! again?!
-t = talk('HOST', 'The bandits! AGAIN?!', 'BOSS', 'angry_shout_point', 'shout', alt='angry_fists', props=[HILL, PRIZE],
-         others={'BOSS': top('BOSS', 'shrug', 'worry', 'HOST')}, fx_=[fx('angry', 'HOST', 0.2)], d=9.0)
-S['shots'][-1]['actors']['HOST']['props'] = [MEGA]
+t = talk('HOST', 'The bandits! AGAIN?!', 'BOSS', 'stand_smile', 'joy', props=[HILL, PRIZE],
+         others={'BOSS': top('BOSS', 'shrug', 'worry', 'HOST')}, fx_=[fx('emote', 'HOST', 0.35, icon='exclaim', dur=0.8)], d=9.0,
+         act=[{'t': 0.3, 'pose': 'shocked_freeze', 'face': 'surprise'}, {'t': 1.0, 'pose': 'scared_hands_up', 'face': 'fear'}])
+HP = POS['HOST']
+S['shots'][-1]['actors']['HOST']['props'] = [dict(MEGA, t1=0.4)]
+S['shots'][-1].setdefault('props', []).append(prop('megaphone', [HP[0] + 0.6, 3.2, HP[1] - 0.6], to=[HP[0] + 1.0, 0.3, HP[1] - 1.2], tm=0.4, dur=0.4, spin=200, scale=0.3, t0=0.4))
+cue(S['T'] - 2.0, 'random/pop', -6)
+accept(f'wall HOST@{len(S["shots"])}', 'рупор выпадает из руки ведущего')
 cue(S['T'] - 1.2, 'mob/villager/no2', -8)
 
 # 16b. the host, to everybody: stop them! they have the golden spade!
@@ -223,15 +270,15 @@ for w in ('BOSS', 'P1'):
         accept(f'{g} {w}@{len(S["shots"])}', 'разбойники спрыгивают с кучи песка и убегают к морю')
 
 # 18. the sister, furious, sparks in her eyes: not this time!
-t = beat({'SIS': top('SIS', 'angry_fists', 'anger', 'JJ', act=busy('angry_fists', 'angry_shout_point', 0.0, 4.0, 0.6)),
+t = beat({'SIS': top('SIS', 'angry_fists', 'anger', 'JJ', act=[{'t': 0.05, 'pose': 'angry_fists'}, {'t': 1.6, 'pose': 'angry_shout_point'}]),
           'JJ': top('JJ', 'stand_worried', 'surprise', 'SIS')},
          duo('SIS', 'JJ'), [('SIS', "Oh no you DON'T! Not this time!")], props=[HILL],
          fx=[fx('angry', 'SIS', 0.1), fx('angry', 'SIS', 1.0)])
 cue(t + 0.1, 'note/bass', -6)
 
 # 19. JJ points the way: after them! Mikey at his side
-t = beat({'JJ': top('JJ', 'point_side_happy', 'anger', RUNTO, act=busy('point_side_happy', 'angry_fists', 0.0, 4.0, 0.6)),
-          'MIK': top('MIK', 'angry_fists', 'anger', 'JJ', act=busy('angry_fists', 'angry_shout_point', 0.1, 4.0, 0.5))},
+t = beat({'JJ': top('JJ', 'point_side_happy', 'anger', RUNTO, act=[{'t': 0.05, 'pose': 'point_side_happy'}, {'t': 1.6, 'pose': 'angry_fists'}]),
+          'MIK': top('MIK', 'angry_fists', 'anger', 'JJ', act=[{'t': 0.15000000000000002, 'pose': 'angry_fists'}, {'t': 1.7, 'pose': 'angry_shout_point'}])},
          duo('JJ', 'MIK'),
          [('JJ', 'After them, guys! Get that spade back!'), ('JJ', 'GO GO GO!', 2.7)], gaze={'on': 'JJ', 'who': ['MIK']}, props=[HILL])
 

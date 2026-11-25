@@ -14,7 +14,7 @@ prefer(lambda e: e[2])                       # the lens on the field's side
 MEGA = [hold('megaphone', scale=0.3)]
 
 # 1. wide: the board by the stage, the host with a megaphone; the three run up
-t = beat({'HOST': A('HOST', 'open_palms_explain', 'joy', look=(H[0], H[1] - 10), props=MEGA, act=busy('open_palms_explain', 'point_up', 0.0, 4.0, 0.7)),
+t = beat({'HOST': A('HOST', 'open_palms_explain', 'joy', look=(H[0], H[1] - 10), props=MEGA, act=[{'t': 0.05, 'pose': 'open_palms_explain'}, {'t': 1.6, 'pose': 'point_up'}]),
           'JJ': A('JJ', 'run_happy', 'joy', at=(H[0] - 6, H[1] - 20), look='HOST', act=[{'t': 0.3, 'walk': [list(POS['JJ'])], 'dur': 2.0, 'run': True}]),
           'SIS': A('SIS', 'run_happy', 'joy', at=(H[0] + 4, H[1] - 21), look='HOST', act=[{'t': 0.4, 'walk': [list(POS['SIS'])], 'dur': 2.0, 'run': True}])},
          wide('HOST', [H[0] - 10, 8.0, H[1] - 30], [H[0], 3.5, H[1] - 4], 50, move='push', amt=0.12),
@@ -28,18 +28,39 @@ accept('wall SIS@1', 'сестра пробегает вплотную к сто
 talk('JJ', 'Team JJ! Write it down!', 'HOST', 'proud_hands_hips', 'joy', alt='point_side_happy', props=[SIGN],
      others={'SIS': A('SIS', 'stand_smile', 'calm', at=(H[0] + 4.0, H[1] - 6.6), look='JJ')})
 # 3. the sister pushes in: excuse me? team SISTER!
-talk('SIS', 'Excuse me? Team SISTER!', 'JJ', 'hands_on_hips', 'anger', alt='angry_shout_point', props=[SIGN],
-     fx_=[fx('angry', 'SIS', 0.4)])
-# 4. JJ: team JJ sounds cooler
-talk('JJ', 'Team JJ sounds way cooler!', 'SIS', 'arms_crossed_smug', 'smug', alt='point_side_happy', props=[SIGN])
-# 5. the sister: team sister builds better
-talk('SIS', 'Team Sister builds better castles!', 'JJ', 'angry_fists', 'anger', alt='hands_on_hips', props=[SIGN],
-     fx_=[fx('angry', 'SIS', 0.3)])
+t = talk('SIS', 'Excuse me? Team SISTER!', 'JJ', 'hands_on_hips', 'shout', props=[SIGN],
+         act=[{'t': 0.0, 'lift': 0.5, 'dur': 0.35}, {'t': 0.4, 'pose': 'angry_shout_point', 'face': 'shout'}, {'t': 1.4, 'pose': 'hands_on_hips', 'face': 'anger'}],
+         fx_=[fx('angry', 'SIS', 0.4), fx('angry', 'SIS', 1.3), fx('dust', 'SIS', 0.35)])
+cue(t + 0.35, 'damage/fallsmall', -10)
+# 4. (the scriptwriter x11 №1) both grab the board and pull it each to his side: noses almost touching
+BD = (SIGN['at'][0], SIGN['at'][2] - 1.8)
+POS.update(JJ=(BD[0] - 1.4, BD[1] - 0.6), SIS=(BD[0] + 1.4, BD[1] - 0.6))
+t = beat({'JJ': A('JJ', 'pull_back', 'anger', look='SIS', act=[{'t': 0.2, 'move': [-0.6, 0.0], 'dur': 0.4}, {'t': 0.8, 'pose': 'pull_back', 'face': 'shout', 'move': [0.9, 0.0], 'dur': 0.4},
+                                                              {'t': 1.4, 'pose': 'pull_back', 'face': 'anger', 'move': [-0.7, 0.0], 'dur': 0.4}]),
+          'SIS': A('SIS', 'pull_back', 'anger', look='JJ', act=[{'t': 0.2, 'move': [-0.6, 0.0], 'dur': 0.4}, {'t': 0.8, 'pose': 'pull_back', 'face': 'anger', 'move': [0.9, 0.0], 'dur': 0.4},
+                                                               {'t': 1.4, 'pose': 'pull_back', 'face': 'shout', 'move': [-0.7, 0.0], 'dur': 0.4}])},
+         two('JJ', 'SIS', d=7.5, lean=0.0, flip=True), [], gaze=False, dur=2.5, props=[SIGN],
+         fx=[fx('angry', 'JJ', 0.3), fx('angry', 'SIS', 0.9), fx('sweat', 'JJ', 1.5), fx('crumbs', 'JJ', 0.8, tex='sand'), fx('crumbs', 'SIS', 1.4, tex='sand')])
+for k in (0.2, 0.8, 1.4):
+    cue(t + k, 'block/wooden_door/close1', -10)
+for w in ('JJ', 'SIS'):
+    accept(f'slide {w}@{len(S["shots"])}', 'тянут доску каждый к себе')
+
+# 5. (№2) from above: the pull drags them round and round the board
+ring = lambda a, r_=2.2: [[round(BD[0] + r_ * __import__('math').cos(a + q), 2), round(BD[1] + r_ * __import__('math').sin(a + q), 2)] for q in (0.8, 1.6, 2.4)]
+t = beat({'JJ': A('JJ', 'pull_back', 'anger', look=BD, act=[{'t': 0.0, 'walk': ring(3.14), 'dur': 1.7}, {'t': 1.75, 'pose': 'angry_fists'}]),
+          'SIS': A('SIS', 'pull_back', 'anger', look=BD, act=[{'t': 0.0, 'walk': ring(0.0), 'dur': 1.7}, {'t': 1.75, 'pose': 'angry_fists'}])},
+         wide('JJ', [BD[0] + 0.5, 12.0, BD[1] - 4.0], [BD[0], 0.0, BD[1]], 50), [], gaze=False, dur=2.0, props=[SIGN],
+         fx=[fx('dust', 'JJ', 0.6), fx('dust', 'SIS', 1.1)])
+steps(t, 1.7, gain=-10)
+for w in ('JJ', 'SIS'):
+    for g in ('slide', 'wall'):
+        accept(f'{g} {w}@{len(S["shots"])}', 'ходят по кругу у доски, перетягивая её')
 
 # 6. nose to nose: JJ! sister! JJ! SISTER!
 POS.update(JJ=(H[0] - 1.1, H[1] - 6.0), SIS=(H[0] + 1.1, H[1] - 6.0))
-t = beat({'JJ': A('JJ', 'angry_shout_point', 'shout', look='SIS', act=busy('angry_shout_point', 'angry_fists', 0.0, 4.0, 0.45)),
-          'SIS': A('SIS', 'angry_fists', 'shout', look='JJ', act=busy('angry_fists', 'angry_shout_point', 0.2, 4.0, 0.45))},
+t = beat({'JJ': A('JJ', 'angry_shout_point', 'shout', look='SIS', act=[{'t': 0.05, 'move': [0.25, 0.0], 'dur': 0.2, 'lift': 0.3}, {'t': 0.75, 'pose': 'angry_fists', 'face': 'anger', 'move': [-0.25, 0.0], 'dur': 0.2}]),
+          'SIS': A('SIS', 'angry_fists', 'anger', look='JJ', act=[{'t': 0.75, 'pose': 'angry_shout_point', 'face': 'shout', 'move': [-0.25, 0.0], 'dur': 0.2, 'lift': 0.3}])},
          two('JJ', 'SIS', d=7.0, lean=0.0), [('JJ', 'JJ!', 0.1), ('SIS', 'Sister!', 0.8), ('JJ', 'JJ!!', 1.5), ('SIS', 'SISTER!!', 2.2)],
          gaze=False, props=[SIGN], fx=[fx('angry', 'JJ', 0.2), fx('angry', 'SIS', 0.9), fx('spark', 'JJ', 1.6)])
 for k in (0.1, 0.8, 1.5, 2.2):
@@ -51,9 +72,15 @@ t = talk('HOST', 'How about... Team JJ and Sister?', 'JJ', 'shrug', 'calm', alt=
 S['shots'][-1]['actors']['HOST']['props'] = MEGA
 
 # 8. the two, arms crossed: fine. — fine. but sister first.
-t = beat({'JJ': A('JJ', 'arms_crossed_annoyed', 'anger', look='SIS', act=busy('arms_crossed_annoyed', 'shrug', 0.0, 4.0, 0.8)),
-          'SIS': A('SIS', 'arms_crossed_smug', 'smug', look='JJ', act=busy('arms_crossed_smug', 'hands_on_hips', 0.1, 4.0, 0.8))},
-         two('SIS', 'JJ', d=8.0, lean=0.1), [('JJ', '...Fine.', 0.2), ('SIS', 'Fine. But Sister goes first.', 1.0)], gaze=False, props=[SIGN])
+# rock, paper, scissors: the fists shake three times on the beat (a lift of the arms, not a change of pose), then the throw
+RPS = [{'t': 0.1 + 0.6 * k, 'lift': 0.15, 'dur': 0.3} for k in range(3)] + [{'t': 1.9, 'pose': 'push_hands'}]
+t = beat({'JJ': A('JJ', 'push_hands', 'anger', look='SIS', act=[{'t': 0.0, 'pose': 'angry_fists'}] + RPS + [{'t': 2.3, 'pose': 'sad_slump', 'face': 'sad'}]),
+          'SIS': A('SIS', 'push_hands', 'smug', look='JJ', act=[{'t': 0.0, 'pose': 'angry_fists'}] + RPS + [{'t': 2.3, 'pose': 'jump_joy', 'face': 'laugh', 'lift': 0.7, 'dur': 0.5}, {'t': 2.9, 'pose': 'proud_hands_hips', 'face': 'smug'}])},
+         two('SIS', 'JJ', d=8.0, lean=0.1), [('JJ', '...Fine.', 3.0), ('SIS', 'Fine. But Sister goes first.', 3.5)], gaze=False, props=[SIGN],
+         fx=[fx('hearts', 'SIS', 2.4), fx('tears', 'JJ', 2.5, dur=0.8)])
+for k in range(3):
+    cue(t + 0.1 + 0.6 * k, 'note/pling', -8)
+cue(t + 2.3, 'random/levelup', -14)
 
 # 9. Mikey hops in: team Mikey! party of one!
 MW = POS['MIK']
@@ -77,15 +104,30 @@ t = talk('BOSS', 'Write us down as... Team Totally Not Bandits.', 'HOST', 'evil_
 cue(t + 0.3, 'mob/pillager/idle3', -12)
 
 # 12. the host, beaming: lovely name! welcome!
-talk('HOST', 'What a lovely name! Welcome, boys!', 'BOSS', 'wave_hi', 'joy', alt='open_palms_explain', props=[SIGN], d=9.0,
-     others={'P1': ('stand_smile', 'smug'), 'P2': ('stand_smile', 'smug')})
+LR = lambda d0: [{'t': d0, 'pose': 'look_left'}, {'t': d0 + 0.45, 'pose': 'look_right'}, {'t': d0 + 0.9, 'pose': 'look_left'}, {'t': d0 + 1.35, 'pose': 'evil_rub_hands', 'face': 'smug'}]
+talk('HOST', 'What a lovely name! Welcome, boys!', 'BOSS', 'wave_hi', 'joy', props=[SIGN], d=9.0, dur=2.2,
+     act=[{'t': 0.3, 'pose': 'proud_hands_hips', 'face': 'joy'}],
+     others={'BOSS': A('BOSS', 'stand_smile', 'smug', look='HOST', act=LR(0.1)), 'P1': A('P1', 'stand_smile', 'smug', look='HOST', act=LR(0.2)),
+             'P2': A('P2', 'stand_smile', 'smug', look='HOST', act=LR(0.15))}, fx_=[fx('sparkles', 'HOST', 0.4)])
+S['shots'][-1]['cam'] = wide('BOSS', [H[0] - 1.0, 6.0, H[1] - 19.0], [H[0] + 1.5, 3.2, H[1] - 4.0], 52)   # the three and the host in one frame
+for k in (0.1, 0.55, 1.0):
+    cue(S['T'] - 2.2 + k, 'mob/pillager/idle4', -14)
+cue(S['T'] - 1.9, 'random/levelup', -16)
 S['shots'][-1]['actors']['HOST']['props'] = MEGA
 
 # 13. the sister watches them walk off: totally not bandits... hmm
 POS.update(JJ=(H[0] - 9.0, H[1] - 12.0), SIS=(H[0] - 6.5, H[1] - 12.5))
-t = talk('SIS', "Totally not bandits... I don't believe it.", 'BOSS', 'head_tilt_curious', 'anger', alt='arms_crossed', props=[SIGN],
+t = talk('SIS', "Totally not bandits... I don't believe it.", 'BOSS', 'head_tilt_curious', 'anger', props=[SIGN],
+         act=[{'t': 0.0, 'pose': 'head_tilt_curious'}, {'t': 1.2, 'pose': 'arms_crossed_annoyed', 'face': 'anger', 'lift': 0.25, 'dur': 0.3}],
          others={'JJ': A('JJ', 'stand_smile', 'joy', look='SIS')}, fx_=[fx('emote', 'SIS', 0.6, icon='question', dur=0.9)])
 # 14. JJ: come on, sis, let's build!
-talk('JJ', "Come on, sis! Let's go build!", 'SIS', 'point_side_happy', 'joy', alt='wave_hi', props=[SIGN],
-     others={'SIS': ('head_tilt_curious', 'calm')})
+GO = (H[0] - 14.0, H[1] - 24.0)
+t = beat({'JJ': A('JJ', 'hold_out_r', 'joy', look='SIS', act=[{'t': 0.2, 'pose': 'pull_back', 'face': 'laugh'}, {'t': 0.6, 'walk': [list(GO)], 'dur': 1.6}]),
+          'SIS': A('SIS', 'head_tilt_curious', 'surprise', look='JJ', act=[{'t': 0.4, 'pose': 'hands_up_small', 'face': 'joy'}, {'t': 0.7, 'walk': [[GO[0] + 1.6, GO[1] + 0.8]], 'dur': 1.6}]),
+          'MIK': A('MIK', 'proud_chest_out', 'joy', at=(H[0] - 3.0, H[1] - 9.0), look=GO, act=[{'t': 0.5, 'walk': [[GO[0] + 4.0, GO[1] + 3.0]], 'dur': 2.0}])},
+         wide('JJ', [H[0] - 16.0, 7.0, H[1] - 30.0], [H[0] - 9.0, 2.5, H[1] - 15.0], 50), [], gaze=False, dur=2.6, props=[SIGN],
+         fx=[fx('hearts', 'SIS', 0.5)])
+steps(t + 0.6, 1.8, gain=-10)
+for w in ('JJ', 'SIS', 'MIK'):
+    accept(f'slide {w}@{len(S["shots"])}', 'уходят к участку')
 finish()
