@@ -230,7 +230,9 @@ accept(f'wall duckring@{len(S["shots"])}', 'сестра поднимает кр
 accept(f'hand SIS@{len(S["shots"])}', 'сестра держит круг-уточку у себя: в начале плана он у лица')
 
 # 14. JJ, hands up: please don't hit me again!
-t = beat({'JJ': A('JJ', 'scared_hands_up', 'fear', look='SIS', dy=DECK, act=calm('scared_hands_up', 'hands_up_small', 0.0, 4.0, 0.5)),
+# (he backs off a step and shields himself: an action, not a still pose; the engine's frozen without the knee tremor)
+t = beat({'JJ': A('JJ', 'scared_hands_up', 'fear', look='SIS', dy=DECK, act=[{'t': 0.0, 'pose': 'scared_hands_up'}, {'t': 0.7, 'move': [0.0, 1.4], 'dur': 0.6},
+                                                                       {'t': 1.4, 'pose': 'cower', 'face': 'worry'}, {'t': 2.2, 'pose': 'hands_up_small', 'face': 'fear'}]),
           'SIS': A('SIS', 'stand_smile', 'smug', look='JJ', dy=DECK, props=[hold('duckring', scale=RING_HAND)])},
          duo('JJ', 'SIS'), [('JJ', "Sis... please don't hit ME again!")], fx=[fx('sweat', 'JJ', 0.3)])
 
