@@ -5,7 +5,7 @@ import {
   fmtBytes, fmtRate, fmtNum, api, toast, lbImage, lbText, sparkline, svg,
 } from './util.js';
 
-const R = { res: null, hist: [], gpu: null, lanes: null, prod: null, pub: null, pipe: null, tempo: null, models: null, tab: null, ep: null, ytMode: 'desktop', ytTheme: 'dark', loading: {} };
+const R = { res: null, hist: [], gpu: null, lanes: null, prod: null, pub: null, pipe: null, tempo: null, budget: null, models: null, tab: null, ep: null, ytMode: 'desktop', ytTheme: 'dark', loading: {} };
 let CTX = { notes: () => [], go: () => {}, sceneTitle: (x) => x, lbVideo: () => {} };
 const GB = 1024 ** 3;
 const OURS = new Set(['machine', 'sessions', 'episode', 'publish']);
@@ -25,7 +25,7 @@ export function show(tab) {
   if (!OURS.has(tab)) return;
   if (tab === 'machine') { renderMachine(); refresh('models', '/api/models', renderMachine); refresh('downloads', '/api/downloads', renderMachine); R.dlAt = Date.now(); }
   if (tab === 'sessions') { renderSessions(); refresh('lanes', '/api/sessions', renderSessions); refresh('gpu', '/api/gpu', renderSessions); }
-  if (tab === 'episode') { renderEpisode(); refresh('prod', `/api/production${R.ep ? '?ep=' + R.ep : ''}`, renderEpisode); refresh('pipe', '/api/pipeline', renderEpisode); refresh('tempo', '/api/tempo', renderEpisode); }
+  if (tab === 'episode') { renderEpisode(); refresh('prod', `/api/production${R.ep ? '?ep=' + R.ep : ''}`, renderEpisode); refresh('pipe', '/api/pipeline', renderEpisode); refresh('tempo', '/api/tempo', renderEpisode); refresh('budget', '/api/budget', renderEpisode); }
   if (tab === 'publish') { renderPublish(); refresh('pub', `/api/publish${R.ep ? '?ep=' + R.ep : ''}`, renderPublish); }
 }
 function refresh(key, url, then) {
@@ -371,6 +371,22 @@ function tempoBlock() {
     }));
 }
 
+// бюджет (studio/budget.json, tools/eleven_gate.py): сколько букв заказано в ElevenLabs, лимиты, последние отказы ворот
+function budgetBlock() {
+  const E = R.budget?.eleven;
+  if (!E || !E.limits) return null;
+  const L = E.limits, share = Math.min(1, E.today / Math.max(1, L.charsPerDay));
+  const films = Object.entries(E.byFilm || {});
+  return h('div', { class: 'panel conveyor' },
+    h('div', { class: 'conveyor-head' }, h('h3', null, 'Бюджет'), h('span', { class: 'muted' }, `голоса ElevenLabs: только ${L.models.join(', ')}, ${L.takesPerLine} дубль на реплику, только после одобрения анимации; музыка и звуки не заказываются`)),
+    h('div', { class: 'budget-row' },
+      h('div', { class: 'ep-len', title: 'букв заказано сегодня против суточного лимита' }, h('span', null, `сегодня ${E.today} из ${L.charsPerDay} букв`), h('div', { class: 'bar' }, h('i', { style: { width: `${share * 100}%` } }))),
+      h('span', { class: 'muted' }, `всего заказов ${E.orders}, букв ${E.chars}`),
+      E.cached ? h('span', { class: 'chip ok', title: 'та же реплика тем же голосом уже была заказана: взята с диска, кредиты не потрачены' }, `из кэша ${E.cached} (сбережено ${E.saved} букв)`) : null,
+      films.map(([f, v]) => h('span', { class: 'chip' }, `${f}: ${v.chars} букв${v.rerolls ? `, повторных дублей ${v.rerolls}` : ''}`))),
+    E.journal ? null : h('div', { class: 'muted' }, 'заказов через ворота ещё не было (инструменты озвучки подключаются)'),
+    (E.refused || []).length ? h('div', { class: 'budget-refused' }, E.refused.map((r) => h('div', { class: 'step-warn', title: when(r.time) }, `отказ (${r.tool}${r.film ? `, ${r.film}` : ''}): ${r.why}`))) : null);
+}
 // конвейер фильма (studio/ROLES.md): по строке на фильм, шесть шагов, текущий подсвечен; данные /api/pipeline
 const PIPE_RU = { done: 'готово', now: 'идёт', begun: 'начато', wait: 'ждёт' };
 function pipelineBlock() {
@@ -442,6 +458,7 @@ function renderEpisode() {
   fill(root,
     pipelineBlock(),
     tempoBlock(),
+    budgetBlock(),
     h('div', { class: 'board-bar' }, h('h2', null, `Эпизод ${p.episode.replace(/\D+/g, '')}: производство`), epSel,
       h('div', { class: 'ep-len', title: 'длительность всех планов против цели 22 минуты' },
         h('span', null, `по планам ${fmtT(p.planSeconds).replace(/\.\d$/, '')} из 22:00`),

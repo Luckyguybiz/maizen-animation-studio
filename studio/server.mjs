@@ -21,6 +21,7 @@ import * as N from './lib/notes.mjs';
 import * as Soft from './lib/soft.mjs';
 import { lastEval as lastLearnEval } from './lib/learn.mjs';
 import { pipelineState } from './lib/pipeline.mjs';
+import { budgetState } from './lib/budget.mjs';
 import { createStage, serveEngine } from './lib/stage.mjs';
 import { createResources } from './lib/resources.mjs';
 import { makePidIndex, buildLanes } from './lib/sessions.mjs';
@@ -620,6 +621,7 @@ async function handleApi(req, res, url) {
   if (p === '/api/deadlines' && m === 'GET') return json(res, 200, deadlinesForLanes());
   if (p === '/api/pipeline' && m === 'GET') return json(res, 200, pipelineState());   // конвейер фильма (lib/pipeline.mjs, ROLES.md)
   if (p === '/api/tempo' && m === 'GET') return json(res, 200, tempoBody());   // темп против эталона (studio/tempo, монтажёр)
+  if (p === '/api/budget' && m === 'GET') return json(res, 200, budgetState());   // бюджет: заказы ElevenLabs (lib/budget.mjs, tools/eleven_gate.py)
   if (p === '/api/soft' && m === 'GET') return json(res, 200, softBody());   // очередь «Софт» (lib/soft.mjs, ENGINEER.md)
   if (p === '/api/models' && m === 'GET') return json(res, 200, modelsState());
   if (p === '/api/downloads' && m === 'GET') return json(res, 200, downloadsBody());
