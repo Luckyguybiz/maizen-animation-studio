@@ -216,7 +216,38 @@ def rest_after_moves(least=0.4):
             a['act'] = acts + extra
 
 
+STAND_FOR = {'fear': 'stand_worried', 'worry': 'stand_worried', 'surprise': 'stand_worried', 'anger': 'angry_fists',
+             'shout': 'angry_fists', 'sad': 'sad_slump', 'cry': 'sad_slump'}
+
+
+def stand_after_runs():
+    """a body posed running stands up when its way is over (and stands before its way begins): it never waits in the
+    pose of a stride (the engine's rule midstride; the owner, #142: «странный стоп кадр»)"""
+    for s in S['shots']:
+        for a in s['actors'].values():
+            base = str(a.get('pose', ''))
+            if not base.startswith('run'):
+                continue
+            acts = a.get('act', [])
+            ways = [x for x in acts if 'walk' in x or 'move' in x]
+            stand = STAND_FOR.get(a.get('face'), 'stand_smile')
+            if not ways:
+                a['pose'] = stand
+                continue
+            first = min(x.get('t', 0.0) for x in ways)
+            end = max(x.get('t', 0.0) + x.get('dur', 0.5) for x in ways)
+            poses_at = sorted(x.get('t', 0.0) for x in acts if 'pose' in x)
+            add = []
+            if first > 0.15 and not any(p < first - 0.05 for p in poses_at):
+                a['pose'] = stand
+                add.append({'t': round(first, 2), 'pose': base})
+            if not any(end - 0.05 <= p <= end + 0.4 for p in poses_at):
+                add.append({'t': round(end, 2), 'pose': stand, 'dur': 0.25})
+            a['act'] = acts + add
+
+
 def finish(music=None):
+    stand_after_runs()
     rest_after_moves()
     for k, sh in enumerate(S['shots'], 1):
         for who, a in sh['actors'].items():
