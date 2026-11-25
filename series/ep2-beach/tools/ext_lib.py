@@ -74,6 +74,7 @@ def part(pid):
     ep2lib.part(pid)
     POS.clear()
     PREFER = None
+    KEEP_LENS.clear()
     KNOWN.clear()
     CUT.clear()
     CUT_TEXT.clear()
@@ -365,6 +366,118 @@ def settle_tails(plan_file, least=1.0):
         _j.dump(plan, open(plan_file, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
 
+_WORLD = []
+KEEP_LENS = set()      # shot numbers (of the final plan) whose lens a scene keeps as it is
+
+
+def _blocks_at(bx, by, bz):
+    if not _WORLD:
+        import importlib.util as _iu
+        spec = _iu.spec_from_file_location('ext_map', os.path.join(HERE_TOOLS, 'ext_map.py'))
+        m = _iu.module_from_spec(spec)
+        spec.loader.exec_module(m)
+        # an index of the blocks that stand above the sand: set and fill steps
+        idx = set()
+        for st in m.W:
+            if 'set' in st and st['block'] != 'air' and st['set'][1] >= 1:
+                idx.add(tuple(st['set']))
+            elif 'fill' in st and st['block'] != 'air':
+                x0, y0, z0, x1, y1, z1 = st['fill']
+                if y1 >= 1 and (x1 - x0 + 1) * (y1 - y0 + 1) * (z1 - z0 + 1) < 4000:
+                    for x in range(x0, x1 + 1):
+                        for y in range(max(1, y0), y1 + 1):
+                            for z in range(z0, z1 + 1):
+                                idx.add((x, y, z))
+        _WORLD.append(idx)
+    return (bx, by, bz) in _WORLD[0]
+
+
+def clear_lenses(plan_file, near=12.0, radius=1.3, front=3.6):
+    """the lens of a shot sees its hero, not another's head or hand (the coordinator, 25.11: «передний план закрывает
+    кадр»): where a body of the shot stands within `radius` of the line from the eye to the hero's head, or within
+    `front` of the eye on its side of the hero, the eye walks round the hero at its distance (its look kept) to the
+    nearest clear place. Only close lenses (the eye within `near` of the hero) are moved."""
+    import json as _j
+    import math as _m
+    plan = _j.load(open(plan_file, encoding='utf-8'))
+    moved = 0
+    for k_sh, sh in enumerate(plan['shots'], 1):
+        c = sh['cam']
+        if k_sh in KEEP_LENS:
+            continue
+        hero = sh['actors'].get(c.get('on'))
+        if not hero:
+            continue
+        hx, hz = hero['place'][0], hero['place'][1]
+        hy = c['look'][1]
+        others = [(a['place'][0], a['place'][1]) for w, a in sh['actors'].items() if w != c.get('on')]
+        if not others:
+            continue
+        ex, ey, ez = c['eye']
+        dist = _m.hypot(ex - hx, ez - hz)
+        if dist > near or dist < 1.0:
+            continue
+
+        def blocked(px, pz):
+            for ox, oz in others:
+                vx, vz = hx - px, hz - pz
+                L = _m.hypot(vx, vz)
+                u = max(0.0, min(1.0, ((ox - px) * vx + (oz - pz) * vz) / (L * L)))
+                d = _m.hypot(px + u * vx - ox, pz + u * vz - oz)
+                if d < radius and u < 0.92:
+                    return True
+                if _m.hypot(ox - px, oz - pz) < front:
+                    return True
+                # nearer to the lens than the hero and inside its view: a big head or hand on the edge of the frame
+                do = _m.hypot(ox - px, oz - pz)
+                if do < L + 0.3:
+                    cosang = ((ox - px) * vx + (oz - pz) * vz) / (do * L + 1e-9)
+                    if cosang > _m.cos(_m.radians(34)):
+                        return True
+            return False
+
+        if not blocked(ex, ez):
+            continue
+
+        def walled(px, py, pz, tx, ty, tz):
+            # a block of the world at the eye or on the way to the hero's head (ext_map: set and fill steps)
+            for f in (0.0, 0.25, 0.5, 0.75):
+                x, y, z = px + (tx - px) * f, py + (ty - py) * f, pz + (tz - pz) * f
+                if _blocks_at(_m.floor(x / 2.5), _m.floor(y / 2.5), _m.floor(z / 2.5)):
+                    return True
+            return False
+        base = _m.atan2(ez - hz, ex - hx)
+        for k in range(1, 13):
+            for sgn in (1, -1):
+                ang = base + sgn * _m.radians(12 * k)
+                nx, nz = hx + dist * _m.cos(ang), hz + dist * _m.sin(ang)
+                if not blocked(nx, nz) and not walled(nx, ey, nz, hx, hy, hz):
+                    lx, lz = c['look'][0] - hx, c['look'][2] - hz
+                    rot = sgn * _m.radians(12 * k)
+                    c['eye'] = [round(nx, 3), ey, round(nz, 3)]
+                    c['look'] = [round(hx + lx * _m.cos(rot) - lz * _m.sin(rot), 3), c['look'][1], round(hz + lx * _m.sin(rot) + lz * _m.cos(rot), 3)]
+                    moved += 1
+                    break
+            else:
+                continue
+            break
+        else:
+            # no clear place round him: the lens steps back along its line (1.5 times) and narrows, the hero as big
+            k = 1.5
+            nx, ny, nz = hx + (ex - hx) * k, hy + (ey - hy) * k, hz + (ez - hz) * k
+            if not walled(nx, ny, nz, hx, hy, hz):
+                c['eye'] = [round(nx, 3), round(ny, 3), round(nz, 3)]
+                c['fov'] = round(2 * _m.degrees(_m.atan(_m.tan(_m.radians(c.get('fov', 40) / 2)) / k)), 1)
+                moved += 1
+            elif not walled(ex, ey + 3.5, ez, hx, hy, hz):
+                # nor back: the lens rises and looks down over the near one's head
+                c['eye'] = [ex, round(ey + 3.5, 3), ez]
+                moved += 1
+    if moved:
+        _j.dump(plan, open(plan_file, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+        print(f"{os.path.basename(os.path.dirname(plan_file))}: {moved} lenses moved off another's head or hand")
+
+
 def finish(music=None):
     bandit_faces()
     stand_after_runs()
@@ -390,6 +503,7 @@ def finish(music=None):
         except Exception:
             pass
     subprocess.run(['node', os.path.join(HERE_TOOLS, 'ext_split.mjs'), os.path.join(EP, 'scenes', pid, 'plan.json')] + pref, check=True)
+    clear_lenses(os.path.join(EP, 'scenes', pid, 'plan.json'))
     # the engine's check of the plan (gaps and the standard) into the scene's check.log, as tools/check-all.sh does
     eng = os.path.abspath(os.path.join(EP, '..', '..', 'sancho-engine'))
     plan = os.path.join(EP, 'scenes', pid, 'plan.json')

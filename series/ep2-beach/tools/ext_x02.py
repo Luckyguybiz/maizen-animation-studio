@@ -332,4 +332,5 @@ for k, why in SILENT:
 accept('silence', 'вставки действия без слов по сценарию x02-x04-action.md: тишину называет сценарий, под ней музыка и звуки игры')
 accept('speech', 'вставки действия без слов по сценарию x02-x04-action.md (заказ координатора 25.11: добрать длину действием)')
 accept('wpm', 'вставки действия без слов по сценарию x02-x04-action.md')
+KEEP_LENS.add(27)   # the domino at the hut: a lens moved round it went into the hut
 finish()
