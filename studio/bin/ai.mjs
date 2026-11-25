@@ -111,7 +111,7 @@ async function event(status, message, extra = {}) {
 async function down() {
   const s = state();
   if (!s) { try { fs.rmSync(STATE); } catch {} return false; }
-  try { execFileSync('taskkill', ['/PID', String(s.pid), '/T', '/F'], { stdio: 'ignore' }); } catch {}
+  try { execFileSync('taskkill', ['/PID', String(s.pid), '/T', '/F'], { stdio: 'ignore', windowsHide: true }); } catch {}
   for (let i = 0; i < 40 && pidAlive(s.pid); i++) await sleep(250);
   try { fs.rmSync(STATE); } catch {}
   await event('done', `модель ${s.id} выгружена, видеокарта свободна`, { run: `ai-${s.id}` });
@@ -242,7 +242,7 @@ function throughQueue(id, label) {
   if (str(a.session)) q.push('--session', a.session);
   if (str(a.scene)) q.push('--scene', a.scene);
   q.push('--', process.execPath, SELF, ...process.argv.slice(2));
-  const child = spawn(process.execPath, q, { stdio: 'inherit' });
+  const child = spawn(process.execPath, q, { stdio: 'inherit', windowsHide: true });
   child.on('close', (code) => {
     if (code === 4) console.error('ai: видеокарта занята другими сессиями дольше срока ожидания. Продолжай без модели и скажи об этом в итоге, либо повтори позже.');
     process.exit(code ?? 1);
@@ -316,7 +316,7 @@ try {
         if (!fs.existsSync(py)) note = 'окружение не установлено';
         else {
           try {
-            note = execFileSync(py, ['-c', `import ${r.imports}; import torch; print('torch', torch.__version__, 'cuda', torch.cuda.is_available())`], { timeout: 180000, stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, HF_HOME: path.join(ROOT, '.hf-home') } }).toString().trim().split(/\r?\n/).pop();
+            note = execFileSync(py, ['-c', `import ${r.imports}; import torch; print('torch', torch.__version__, 'cuda', torch.cuda.is_available())`], { timeout: 180000, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true, env: { ...process.env, HF_HOME: path.join(ROOT, '.hf-home') } }).toString().trim().split(/\r?\n/).pop();
             ok = /cuda True/.test(note);
           } catch (e) { note = String(e.stderr || e.message).trim().split(/\r?\n/).pop().slice(0, 110); }
         }

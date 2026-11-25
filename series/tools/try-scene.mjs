@@ -32,7 +32,7 @@ for (const sc of parseScript(fs.readFileSync(file, 'utf8'), file).filter((x) => 
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'try-scene-'));
   const pf = path.join(dir, `${sc.id}.json`);
   fs.writeFileSync(pf, JSON.stringify(plan));
-  const r = spawnSync(process.execPath, ['packages/backends/own/tools/render-blocky.ts', pf, 'x.mp4', '--lib', LIB, '--check'], { cwd: ENGINE, encoding: 'utf8' });
+  const r = spawnSync(process.execPath, ['packages/backends/own/tools/render-blocky.ts', pf, 'x.mp4', '--lib', LIB, '--check'], { cwd: ENGINE, encoding: 'utf8', windowsHide: true });
   const out = (r.stdout ?? '') + (r.stderr ?? '');
   const dur = plan.shots.reduce((t, s) => t + s.dur, 0);
   console.log(`${sc.id}: ${dur.toFixed(1)} с, планов ${plan.shots.length}, реплик ${plan.lines.length} (без дубля ${wanted.length}: длина угадана)`);

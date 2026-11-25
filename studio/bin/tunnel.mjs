@@ -63,7 +63,7 @@ function pidsLike(name, like) {
       const out = execFileSync('powershell', ['-NoProfile', '-Command', `Get-CimInstance Win32_Process -Filter "Name='${name}'" | Where-Object { ${like.map((x) => `$_.CommandLine -like '*${x}*'`).join(' -and ')} } | ForEach-Object { $_.ProcessId }`], { encoding: 'utf8', windowsHide: true, timeout: 20000 });
       return out.split(/\s+/).map(Number).filter((n) => n > 0);
     }
-    return execFileSync('pgrep', ['-f', like.join('.*')], { encoding: 'utf8', timeout: 20000 }).split(/\s+/).map(Number).filter((n) => n > 0);
+    return execFileSync('pgrep', ['-f', like.join('.*')], { encoding: 'utf8', timeout: 20000, windowsHide: true }).split(/\s+/).map(Number).filter((n) => n > 0);
   } catch { return []; }
 }
 /** процессы ssh этого проброса (у ssh из Git номер процесса не тот, что вернул запуск) */

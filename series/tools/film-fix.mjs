@@ -22,7 +22,7 @@ const TRIES = [{ az: 60 }, { az: -60 }, { az: 120 }, { az: -120 }, { az: 30 }, {
 const GROUND = /^(sit|fall|lie|lying|sleep|kneel)/;
 
 const run = (cmd, a) => {
-  const r = spawnSync(cmd, a, { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 26 });
+  const r = spawnSync(cmd, a, { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 26, windowsHide: true });
   return (r.stdout ?? '') + (r.stderr ?? '');
 };
 const readJson = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return d; } };

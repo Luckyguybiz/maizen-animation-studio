@@ -49,7 +49,7 @@ ${extra ? `\nОсобое внимание: ${extra}\n` : ''}
 }
 
 function probeDuration(file) {
-  try { return Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', file]).toString().trim()) || 0; } catch { return 0; }
+  try { return Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', file], { windowsHide: true }).toString().trim()) || 0; } catch { return 0; }
 }
 
 /** план сцены для ролика: явный файл или plan.json рядом с роликом, если длительность совпадает */
@@ -179,7 +179,7 @@ export function intentFor(plan, shot, rel) {
 }
 
 function grab(video, t, out, height) {
-  execFileSync('ffmpeg', ['-v', 'error', '-y', '-ss', Math.max(0, t).toFixed(3), '-i', video, '-frames:v', '1', '-vf', `scale=-2:${height}`, '-q:v', '3', out]);
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-ss', Math.max(0, t).toFixed(3), '-i', video, '-frames:v', '1', '-vf', `scale=-2:${height}`, '-q:v', '3', out], { windowsHide: true });
   return fs.existsSync(out);
 }
 

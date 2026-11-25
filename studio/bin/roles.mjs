@@ -10,8 +10,10 @@
 // Код выхода check: 0 чужих нет; 3 есть чужие файлы (не коммить их: попроси хозяина); 2 ошибка в ключах.
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
+import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PROJECT, parseArgv, sessionName } from '../lib/common.mjs';
+import { windowIssues } from '../lib/nowindow.mjs';
 import { loadAgents } from '../lib/agents.mjs';
 import * as R from '../lib/roles.mjs';
 
@@ -70,6 +72,10 @@ else if (cmd === 'show') {
     if (res.foreign.length) console.log('Чужие файлы не коммить: попроси их хозяина (сообщение сессии) или координатора. Общую причину ошибки в движке и инструментах: node studio/bin/notes.mjs engine <id> --why "...".');
     if (stagedForeign.length && from !== 'стоит в git add') { console.log(`В индексе git (git add) сейчас лежат чужие файлы (${stagedForeign.length}): их поставила другая сессия.`); for (const o of stagedForeign.slice(0, 8)) console.log(`  в индексе  ${o.file}: ${o.why}`); }
     console.log('Коммить только по путям: git commit -m "..." -- <свои файлы>. Никогда `git commit` без путей: индекс один на все сессии, и коммит заберёт чужое.');
+    // Окна консоли (26.11.2026): запуск программы из Node без windowsHide даёт владельцу чёрное окно поверх экрана,
+    // когда этот код зовёт фоновый процесс студии (studio/lib/nowindow.mjs). Смотрим файлы, которые идут в коммит.
+    const windows = files.flatMap((f) => windowIssues(path.resolve(PROJECT, f)).map((i) => `  окно консоли  ${f}:${i.line}: ${i.what}`));
+    if (windows.length) { for (const w of windows) console.log(w); console.log('Запуск без windowsHide открывает владельцу окно консоли: добавь { windowsHide: true } (почему: шапка studio/lib/nowindow.mjs).'); }
   }
   if (res.foreign.length) process.exitCode = 3;
 } else { usage(); process.exitCode = 2; }

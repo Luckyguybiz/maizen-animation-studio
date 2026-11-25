@@ -30,7 +30,7 @@ const scenes = fs.readdirSync(path.join(EP, 'script')).filter((f) => f.endsWith(
 
 function check(planFile) {
   return new Promise((resolve) => {
-    const p = spawn(process.execPath, ['packages/backends/own/tools/render-blocky.ts', planFile, 'x.mp4', '--lib', LIB, '--check'], { cwd: ENGINE });
+    const p = spawn(process.execPath, ['packages/backends/own/tools/render-blocky.ts', planFile, 'x.mp4', '--lib', LIB, '--check'], { cwd: ENGINE, windowsHide: true });
     let out = '';
     p.stdout.on('data', (d) => (out += d)); p.stderr.on('data', (d) => (out += d));
     p.on('close', () => resolve(out));

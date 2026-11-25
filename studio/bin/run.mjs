@@ -182,7 +182,7 @@ if (child) {
   const stop = () => {
     if (interrupted) return;
     interrupted = true;
-    if (process.platform === 'win32') execFile('taskkill', ['/pid', String(child.pid), '/T', '/F'], () => {});
+    if (process.platform === 'win32') execFile('taskkill', ['/pid', String(child.pid), '/T', '/F'], { windowsHide: true }, () => {});
     else child.kill('SIGTERM');
   };
   process.on('SIGINT', stop);

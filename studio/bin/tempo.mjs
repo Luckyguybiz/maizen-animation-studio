@@ -93,9 +93,9 @@ function fromPlan(file) {
 
 function fromVideo(file, plan, thr) {
   const r = spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-i', file, '-an', '-vf', `scale=320:-2,select='gt(scene,${thr})',showinfo`, '-f', 'null', '-'],
-    { encoding: 'utf8', maxBuffer: 1 << 28 });
+    { encoding: 'utf8', maxBuffer: 1 << 28, windowsHide: true });
   const cuts = [...r.stderr.matchAll(/pts_time:([\d.]+)/g)].map((m) => +m[1]);
-  const pr = spawnSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', file], { encoding: 'utf8' });
+  const pr = spawnSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', file], { encoding: 'utf8', windowsHide: true });
   const end = +pr.stdout.trim();
   const starts = [0, ...cuts.filter((c) => c > 0.2)];
   const shots = starts.map((t0, i) => ({ t: t0, dur: (i + 1 < starts.length ? starts[i + 1] : end) - t0, lens: '?', kind: '?' }));

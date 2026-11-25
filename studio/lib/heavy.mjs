@@ -18,7 +18,7 @@ export function viaQueue({ label, stage = 'check', scene, session, maxWait } = {
   if (session || process.env.MAIZEN_SESSION) args.push('--session', session || process.env.MAIZEN_SESSION);
   if (maxWait) args.push('--max-wait', String(maxWait));
   args.push('--', process.execPath, ...process.execArgv, process.argv[1], ...process.argv.slice(2));
-  const child = spawn(process.execPath, args, { stdio: 'inherit' });
+  const child = spawn(process.execPath, args, { stdio: 'inherit', windowsHide: true });
   child.on('close', (code) => process.exit(code ?? 1));
   child.on('error', () => process.exit(127));
   return true;

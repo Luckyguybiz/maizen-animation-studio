@@ -329,7 +329,7 @@ runArgs.push('--', ...command);
 // выключился под пиковой нагрузкой)
 say(limitSelf());
 const tRun = Date.now();
-child = spawn(process.execPath, runArgs, { stdio: 'inherit', env: { ...process.env, MAIZEN_GPU_TICKET: id, MAIZEN_SESSION: session } });
+child = spawn(process.execPath, runArgs, { stdio: 'inherit', windowsHide: true, env: { ...process.env, MAIZEN_GPU_TICKET: id, MAIZEN_SESSION: session } });
 await updateTicket(id, { state: 'running', started: new Date().toISOString(), runPid: child.pid });
 return new Promise((resolve) => {
   child.on('error', (e) => { say(`не запустился run.mjs: ${e.message}`); cleanup(); resolve(127); });

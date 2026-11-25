@@ -57,7 +57,7 @@ if (cmd === 'start') {
 if (cmd === 'stop') {
   const pid = W.watcherPid();
   if (!pid) { console.log('сторож не запущен'); process.exit(0); }
-  try { execFileSync('taskkill', ['/PID', String(pid), '/T', '/F'], { stdio: 'ignore' }); } catch { /* */ }
+  try { execFileSync('taskkill', ['/PID', String(pid), '/T', '/F'], { stdio: 'ignore', windowsHide: true }); } catch { /* */ }
   try { fs.rmSync(W.PID_FILE); } catch { /* */ }
   console.log(`сторож ${pid} остановлен`);
   process.exit(0);

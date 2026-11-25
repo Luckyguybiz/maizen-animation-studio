@@ -67,7 +67,7 @@ if (edge) {
   // --cpu: the window draws without the graphics card (a long render holds the card at full load, and a window that
   // draws through it stands still; the panels need no card, the live stage then draws slower in software)
   const cpu = a.cpu ? ['--disable-gpu', '--disable-gpu-compositing'] : [];
-  spawn(edge, [`--app=${url}`, '--window-size=1600,1000', `--user-data-dir=${profile}`, '--no-first-run', '--no-default-browser-check', '--disable-sync', ...cpu], { detached: true, stdio: 'ignore' }).unref();
+  spawn(edge, [`--app=${url}`, '--window-size=1600,1000', `--user-data-dir=${profile}`, '--no-first-run', '--no-default-browser-check', '--disable-sync', ...cpu], { detached: true, stdio: 'ignore', windowsHide: false /* это и есть окно студии: его прятать нельзя */ }).unref();
   say(`окно студии: ${url}`);
 } else {
   spawn('cmd.exe', ['/c', 'start', '', url], { detached: true, stdio: 'ignore', windowsHide: true }).unref();

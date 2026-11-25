@@ -37,7 +37,7 @@ if (!(await up())) {
   }
   say(`ComfyUI готов за ${Math.round((Date.now() - t0) / 1000)} с`);
 }
-const stop = () => { if (server && !a['keep-server']) { try { execFileSync('taskkill', ['/PID', String(server.pid), '/T', '/F'], { stdio: 'ignore' }); } catch { /* */ } } };
+const stop = () => { if (server && !a['keep-server']) { try { execFileSync('taskkill', ['/PID', String(server.pid), '/T', '/F'], { stdio: 'ignore', windowsHide: true }); } catch { /* */ } } };
 
 try {
   const prefix = `maizen/wan-${Date.now().toString(36)}`;
@@ -81,7 +81,7 @@ try {
   const stem = images[0].filename.replace(/_\d+_\.png$/, '');
   const pattern = path.join(dir, `${stem}_%05d_.png`);
   fs.mkdirSync(path.dirname(path.resolve(a.out)), { recursive: true });
-  execFileSync('ffmpeg', ['-v', 'error', '-y', '-framerate', String(num('fps', 24)), '-start_number', '1', '-i', pattern, '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '17', path.resolve(a.out)]);
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-framerate', String(num('fps', 24)), '-start_number', '1', '-i', pattern, '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '17', path.resolve(a.out)], { windowsHide: true });
   for (const im of images) fs.rmSync(path.join(COMFY, 'output', im.subfolder || '', im.filename), { force: true });
   const sec = Math.round((Date.now() - t0) / 1000);
   say(`готово за ${sec} с: ${images.length} кадров -> ${path.resolve(a.out)}`);
