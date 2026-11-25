@@ -16,7 +16,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { spawn } from 'node:child_process';
+import { spawn, execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { parseArgv, sessionName, sendEvent } from '../lib/common.mjs';
 import * as N from '../lib/notes.mjs';
@@ -134,6 +134,15 @@ function criticFrames() {
   const neg = cases.filter((c) => c.after && fs.existsSync(abs(c.after))).map((c) => ({ file: abs(c.after), note: c.note, cls: c.cls, scene: c.scene, bad: false }));
   return { pos, neg };
 }
+/** кадр в том размере, в каком критик видит кадры ролика (480 строк): кадр заметки снят с экрана крупнее, и восемь
+ *  таких не влезают в контекст модели (25.11.2026: запрос 13566 токенов при контексте 12288) */
+const smallDir = path.join(os.tmpdir(), `maizen-learn-frames-${process.pid}`);
+function small(file) {
+  const out = path.join(smallDir, `${path.basename(path.dirname(file))}-${path.basename(file, path.extname(file))}.jpg`);
+  if (fs.existsSync(out)) return out;
+  try { fs.mkdirSync(smallDir, { recursive: true }); execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', file, '-vf', 'scale=-2:480', '-q:v', '3', out], { windowsHide: true, timeout: 30000 }); } catch { return file; }
+  return fs.existsSync(out) ? out : file;
+}
 /** показать кадры критику пачками по 8: variant 'plain' как сейчас, 'hints' с подсказкой о прошлых ошибках серии */
 async function askCritic(frames, variant) {
   const flagged = new Map();
@@ -141,7 +150,8 @@ async function askCritic(frames, variant) {
     const part = frames.slice(i, i + C.BATCH);
     const hint = variant === 'hints' ? L.criticHints(part[0].scene) : '';
     const ask = async (list) => {
-      const r = await runAi(['ask', '--model', 'qwen3-vl-8b', '--json', '--image', list.map((f) => f.file).join(','), '--system', C.describeSystem(null, hint), '--max', String(260 * list.length + 200), '--temp', '0.1', '--session', who(), '--quiet', C.describePrompt(list)]);
+      const r = await runAi(['ask', '--model', 'qwen3-vl-8b', '--json', '--image', list.map((f) => small(f.file)).join(','), '--system', C.describeSystem(null, hint), '--max', String(260 * list.length + 200), '--temp', '0.1', '--session', who(), '--quiet', C.describePrompt(list)]);
+      if (r.code) console.error(`  критик не ответил (код ${r.code}): ${String(r.err || '').trim().split(/\r?\n/).filter(Boolean).slice(-2).join(' | ').slice(0, 300)}`);
       return r.code ? { code: r.code } : { descs: C.parseDescriptions(r.out, list) };
     };
     const first = await ask(part);
@@ -197,6 +207,7 @@ async function evaluate() {
       else {
         const plain = await askCritic(frames, 'plain'), hints = plain.code ? plain : await askCritic(frames, 'hints');
         await runAi(['down']);
+        fs.rmSync(smallDir, { recursive: true, force: true });
         if (plain.code || hints.code) console.error(`модель не ответила (код ${plain.code || hints.code})`);
         else {
           const sp = criticScore(set, plain.flagged), sh = criticScore(set, hints.flagged);
