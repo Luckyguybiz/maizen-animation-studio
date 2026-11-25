@@ -53,14 +53,17 @@ if (cmd === 'collect') {
   for (const [planId, file] of plans) {
     const mine = want.filter((x) => x.first.plan === planId);
     if (!mine.length) continue;
-    const shots = [...new Set(mine.map((x) => x.first.shot))].sort((p, q) => p - q), dir = path.join(tmp, planId);
+    // (кадр в тот момент плана, когда предмет уже на сцене: first.t; у каждого предмета свой кадр)
+    const moments = [...new Set(mine.map((x) => `${x.first.shot}@${x.first.t ?? 0.4}`))], shots = moments, dir = path.join(tmp, planId);
     let out = '';
-    try { out = execFileSync(process.execPath, ['--no-warnings', TOOL, file, path.join(tmp, 'x.mp4'), '--lib', P.lib, '--stills', dir, '--at', shots.map((n) => `${n}@0.4`).join(','), '--bare'], { encoding: 'utf8', windowsHide: true, timeout: 20 * 60000, cwd: PROJECT, stdio: ['ignore', 'pipe', 'pipe'] }); }
+    try { out = execFileSync(process.execPath, ['--no-warnings', TOOL, file, path.join(tmp, 'x.mp4'), '--lib', P.lib, '--stills', dir, '--at', moments.join(','), '--bare'], { encoding: 'utf8', windowsHide: true, timeout: 20 * 60000, cwd: PROJECT, stdio: ['ignore', 'pipe', 'pipe'] }); }
     catch (e) { console.error(`${planId}: кадры не сняты: ${String(e.stderr || e.message).split(/\r?\n/).filter(Boolean).slice(-2).join(' ')}`); continue; }
     // строки вывода: «t21_25.png план 15 (+0.32 с)»
-    const byShot = new Map([...out.matchAll(/(t[\d_]+\.png) план (\d+)/g)].map((m) => [Number(m[2]), m[1]]));
+    // (the tool names a still by its moment on the grid of frames: the nearest one of the same shot is the thing's)
+    const stills = [...out.matchAll(/(t[\d_]+\.png) план (\d+) \(\+([\d.]+) с\)/g)].map((m) => ({ file: m[1], shot: Number(m[2]), t: Number(m[3]) }));
+    const byShot = { size: stills.length };
     for (const x of mine) {
-      const f = byShot.get(x.first.shot);
+      const f = stills.filter((y) => y.shot === x.first.shot).sort((p, q) => Math.abs(p.t - (x.first.t ?? 0.4)) - Math.abs(q.t - (x.first.t ?? 0.4)))[0]?.file;
       if (!f || !fs.existsSync(path.join(dir, f))) continue;
       const name = `frame-${x.kind}.png`;
       fs.copyFileSync(path.join(dir, f), path.join(P.cards, name));

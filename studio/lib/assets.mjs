@@ -39,6 +39,8 @@ const FRAME = /(_flap\d*|_peck|_up|_down|_open|_shut|_walk\d*|_fly\d*|_\d+|\d+)$
 /** моб по имени предмета сцены: chicken_flap1, chicken_step2 это chicken; bat_mail_up это bat */
 const mobOf = (kind) => MOBS.exec(kind)?.[1]?.toLowerCase() || null;
 
+/** момент плана, когда предмет уже в кадре сцены: чуть после его появления (t0), до ухода (t1) и до конца плана */
+const seenAt = (q, shot) => { const t0 = Number(q.t0) || 0, t1 = Math.min(Number.isFinite(Number(q.t1)) && q.t1 != null ? Number(q.t1) : Infinity, Number(shot.dur) || 1); return Math.round(Math.max(0, Math.min(t0 + Math.min(0.5, (t1 - t0) / 2), (Number(shot.dur) || 1) - 0.1)) * 100) / 100; };
 /** что используют планы фильма: костюмы (роль и наряд, под какими именами), предметы в руке и на сцене, надетое */
 export function usedByPlans(ep) {
   const costumes = new Map(), things = new Map(), scenes = [];
@@ -51,10 +53,10 @@ export function usedByPlans(ep) {
       const where = { plan: p.id, shot: si + 1 };
       for (const [id, a] of Object.entries(s.actors || {})) {
         seen.add(id);
-        for (const q of a.props || []) thing(q.kind, 'hand', { ...where, who: id });
-        for (const w of a.wear || []) thing(w.kind, 'worn', { ...where, who: id });
+        for (const q of a.props || []) thing(q.kind, 'hand', { ...where, who: id, t: seenAt(q, s) });
+        for (const w of a.wear || []) thing(w.kind, 'worn', { ...where, who: id, t: seenAt(w, s) });
       }
-      for (const q of s.props || []) thing(q.kind, 'scene', where);
+      for (const q of s.props || []) thing(q.kind, 'scene', { ...where, t: seenAt(q, s) });
     });
     for (const id of seen) {
       const c = plan.cast?.[id];
