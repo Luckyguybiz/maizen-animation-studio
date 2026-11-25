@@ -3,7 +3,7 @@ piece (about two minutes of the film) is a job of its own in the queue, so the o
 the engine keeps every drawn shot in its cache (sancho-engine/.cache/segments, the key by what the shot shows), so the
 last run over the whole film only joins the shots, lays the words over them and mixes the sound (-14 LUFS).
 
-    python series/tools/render-film.py [--quality draft|final] [--piece 3600] [--only 3] [--final-only]
+    python series/tools/render-film.py [--quality draft|final] [--size 1280x720] [--fps 30] [--piece 3600] [--only 3] [--final-only]
         draft (the default) ->  render/film-draft.mp4 in 1280x720, render/pieces-draft/piece-NN.mp4
         final               ->  render/film-4k.mp4 in the plan's 3840x2160, render/pieces/piece-NN.mp4
 
@@ -12,12 +12,19 @@ and approves it or writes notes, only then the 4K. --quality final asks `node st
 start while the owner has not approved the draft of this very film.json (a plan changed after the approval needs a new
 draft: only its changed shots are drawn again, the rest come from the cache).
 
-draft: the engine's drafts (NVENC, the standard told, not asked) of a copy of film.json in 1280x720 (render/film-draft.json);
+draft: the engine's drafts (NVENC, the standard told, not asked) of a copy of film.json in 1280x720 (render/film-draft.json;
+--size and --fps draw another draft, the default is the same; the measures of 25.11.2026 found 854x480 no faster for this
+film: the renderer's pages are bound by the processor, not by pixels). A piece of the draft is not queued again when it is
+the very video this run would make: render-blocky --cache-plan (no video card) lays the piece against the cache, and its
+signature (the keys of all its segments, the key of its sound, its frames) is the one written beside piece-NN.mp4 when it
+was drawn (piece-NN.sig.json), with nothing left to draw. A piece whose shots moved (a scene put in before it) or whose
+sound changed is made again (from the cache where its segments are there). The final is drawn as before;
 render/film-draft.src keeps the print of what it shows (film_print.py: the plan, tune.json, the library, the voices),
 render/film-draft.shown.json the plan it was drawn from. final draws render/film-final.json, the approved bytes. final asks the standard and refuses a plan with
 misses (render-blocky --final).
 """
 from film_print import film_print
+import hashlib
 import json
 import os
 import subprocess
@@ -53,6 +60,30 @@ def job(label, args, need=3, stage='draft'):
     return r.returncode, out, time.time() - t
 
 
+def cache_plan(args):
+    """what a run of render-blocky would draw and take from the cache, without the video card: the report of --cache-plan
+    --keys, or None (an engine that does not know the key would take it for nothing and draw the video outside the
+    queue, so it is not asked)"""
+    tool = os.path.join(ENGINE, 'packages', 'backends', 'own', 'tools', 'render-blocky.ts')
+    if "'--cache-plan'" not in open(tool, encoding='utf-8').read():
+        return None
+    try:
+        r = subprocess.run(['node', 'packages/backends/own/tools/render-blocky.ts', *args, '--cache-plan', '--keys'], cwd=ENGINE,
+                           capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=900)
+        return json.loads(r.stdout[r.stdout.index('{'):r.stdout.rindex('}') + 1]) if r.returncode == 0 else None
+    except Exception:
+        return None
+
+
+def signature(laid):
+    """what makes a piece's video: the keys of its segments (states, library, renderer, size, words), the key of its sound
+    and its frames in the film"""
+    if not laid or not laid.get('keys'):
+        return None
+    body = json.dumps({'keys': laid['keys'], 'sound': laid.get('sound'), 'from': laid.get('from'), 'to': laid.get('to'), 'size': laid.get('size'), 'fps': laid.get('fps')}, sort_keys=True)
+    return hashlib.sha256(body.encode('utf-8')).hexdigest()[:24]
+
+
 def main():
     a = sys.argv[1:]
     piece = float(a[a.index('--piece') + 1]) if '--piece' in a else 3600
@@ -83,7 +114,10 @@ def main():
         open(plan, 'wb').write(raw)
         pieces_dir, whole = os.path.join(WORK, 'pieces'), os.path.join(WORK, 'film-4k.mp4')
     else:
-        film['width'], film['height'] = DRAFT
+        size = a[a.index('--size') + 1] if '--size' in a else f'{DRAFT[0]}x{DRAFT[1]}'
+        film['width'], film['height'] = (int(x) for x in size.split('x'))
+        if '--fps' in a:
+            film['fps'] = int(a[a.index('--fps') + 1])
         plan = os.path.join(WORK, 'film-draft.json')
         json.dump(film, open(plan, 'w', encoding='utf-8'), ensure_ascii=False)
         pieces_dir, whole = os.path.join(WORK, 'pieces-draft'), os.path.join(WORK, 'film-draft.mp4')
@@ -117,6 +151,18 @@ def main():
                 continue
             out = os.path.join(pieces_dir, f'piece-{k:02d}.mp4')
             same()
+            # (the draft only: a piece already drawn from these very segments and this very sound is not queued again)
+            sig, sig_file = None, out.replace('.mp4', '.sig.json')
+            if quality == 'draft':
+                laid = cache_plan([plan, out, '--lib', LIB, *flag, '--shots', f'{s0}-{s1}'])
+                sig = signature(laid)
+                try:
+                    was = json.load(open(sig_file, encoding='utf-8')) if os.path.exists(out) else None
+                except Exception:
+                    was = None
+                if sig and laid.get('todo') == 0 and was and was.get('sig') == sig:
+                    log(f'кусок {k}/{len(pieces)} планы {s0}-{s1}: тот же ролик (все {laid["shots"]} планов в кэше, звук и границы те же), в очередь не ставится')
+                    continue
             for attempt in range(3):
                 code, said, sec = job(f'{"черновик" if quality == "draft" else "чистовой 4K"} фильма эпизода 1: кусок {k} из {len(pieces)} (планы {s0}-{s1})', [plan, out, '--lib', LIB, *flag, '--shots', f'{s0}-{s1}'], stage=stage)
                 # a file of the cache held for a moment by another program (an antivirus scan): the piece again, its
@@ -127,6 +173,13 @@ def main():
                 time.sleep(20)
             open(out.replace('.mp4', '.log'), 'w', encoding='utf-8').write(said)
             ok = code == 0 and os.path.exists(out)
+            if ok and sig:
+                json.dump({'sig': sig, 'shots': f'{s0}-{s1}', 'at': time.strftime('%Y-%m-%d %H:%M:%S')}, open(sig_file, 'w', encoding='utf-8'))
+            elif not ok:
+                try:
+                    os.remove(sig_file)
+                except OSError:
+                    pass
             log(f'кусок {k}/{len(pieces)} планы {s0}-{s1}, {n} кадров: {"готово" if ok else f"ОШИБКА {code}"} за {sec / 60:.1f} мин ({n / max(sec, 1):.1f} к/с)')
             if not ok:
                 log(said[-1500:])
