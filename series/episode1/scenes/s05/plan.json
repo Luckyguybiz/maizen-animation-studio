@@ -41,7 +41,7 @@
  },
  "shots": [
   {
-   "dur": 2.6,
+   "dur": 2,
    "at": [
     0,
     0,
@@ -59,17 +59,24 @@
      "face": "calm",
      "act": [
       {
-       "t": 0.1,
-       "face": "surprise"
-      },
-      {
-       "t": 0.1,
+       "t": 0,
        "walk": [
         [
          -99,
          -14
         ]
-       ]
+       ],
+       "gait": "run"
+      },
+      {
+       "t": 0.7,
+       "face": "surprise"
+      },
+      {
+       "t": 0.8,
+       "pose": "jolt_startle",
+       "dur": 0.35,
+       "ease": "smooth"
       }
      ]
     },
@@ -90,13 +97,14 @@
      ],
      "act": [
       {
-       "t": 0.2,
+       "t": 0.1,
        "walk": [
         [
          -98,
          -11
         ]
-       ]
+       ],
+       "gait": "run"
       }
      ]
     },
@@ -130,12 +138,6 @@
       {
        "t": 1.58,
        "pose": "idle_relaxed",
-       "dur": 0.42,
-       "ease": "smooth"
-      },
-      {
-       "t": 2.28,
-       "pose": "stand_smile",
        "dur": 0.42,
        "ease": "smooth"
       }
@@ -173,12 +175,6 @@
        "pose": "head_tilt_curious",
        "dur": 0.42,
        "ease": "smooth"
-      },
-      {
-       "t": 2.33,
-       "pose": "stand_smile",
-       "dur": 0.42,
-       "ease": "smooth"
       }
      ]
     }
@@ -192,9 +188,63 @@
     "push": 0.2,
     "orbit": 6,
     "ease": "smooth",
-    "punch": 0.18,
-    "punch_t": 0.1
+    "punch": 0.2,
+    "punch_t": 0.8
    },
+   "fx": [
+    {
+     "type": "emote",
+     "on": "JJ",
+     "t": 0.8,
+     "icon": "exclaim",
+     "dur": 0.9,
+     "seed": 131
+    },
+    {
+     "type": "crumbs",
+     "on": "JJ",
+     "t": 0.05,
+     "tex": "stone_bricks",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 132
+    },
+    {
+     "type": "kick",
+     "on": "JJ",
+     "t": 0.15,
+     "dur": 1.85,
+     "tex": "stone_bricks",
+     "key": "run",
+     "auto": true,
+     "seed": 133
+    },
+    {
+     "type": "crumbs",
+     "on": "MIK",
+     "t": 0.15,
+     "tex": "stone_bricks",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 134
+    },
+    {
+     "type": "kick",
+     "on": "MIK",
+     "t": 0.25,
+     "dur": 1.75,
+     "tex": "stone_bricks",
+     "key": "run",
+     "auto": true,
+     "seed": 135
+    }
+   ],
    "light": "blocky-plain",
    "gaze": {
     "on": "JJ",
@@ -237,7 +287,7 @@
       -14,
       60.945
      ],
-     "pose": "stand_neutral",
+     "pose": "jolt_startle",
      "face": "surprise",
      "act": [
       {
@@ -248,7 +298,7 @@
       },
       {
        "t": 0.63,
-       "pose": "stand_neutral",
+       "pose": "jolt_startle",
        "dur": 0.33,
        "ease": "smooth"
       },
@@ -260,7 +310,7 @@
       },
       {
        "t": 1.73,
-       "pose": "stand_neutral",
+       "pose": "jolt_startle",
        "dur": 0.33,
        "ease": "smooth"
       },
@@ -272,7 +322,7 @@
       },
       {
        "t": 2.83,
-       "pose": "stand_neutral",
+       "pose": "jolt_startle",
        "dur": 0.33,
        "ease": "smooth"
       },
@@ -492,7 +542,7 @@
       -14,
       60.945
      ],
-     "pose": "stand_neutral",
+     "pose": "jolt_startle",
      "face": "surprise",
      "act": [
       {
@@ -681,7 +731,7 @@
       -12,
       -123.69
      ],
-     "pose": "stand_neutral",
+     "pose": "jolt_startle",
      "face": "fear",
      "act": [
       {
@@ -711,7 +761,7 @@
       },
       {
        "t": 1.8,
-       "pose": "stand_neutral",
+       "pose": "jolt_startle",
        "dur": 0.25
       },
       {
@@ -894,7 +944,7 @@
       -12,
       -123.69
      ],
-     "pose": "stand_neutral",
+     "pose": "jolt_startle",
      "face": "fear",
      "act": [
       {
@@ -924,7 +974,7 @@
       },
       {
        "t": 0.6,
-       "pose": "stand_neutral",
+       "pose": "jolt_startle",
        "dur": 0.25
       },
       {
@@ -1103,7 +1153,7 @@
       -12,
       -123.69
      ],
-     "pose": "stand_neutral",
+     "pose": "jolt_startle",
      "face": "worry",
      "act": [
       {
@@ -1114,7 +1164,7 @@
       },
       {
        "t": 0.63,
-       "pose": "stand_neutral",
+       "pose": "jolt_startle",
        "dur": 0.33,
        "ease": "smooth"
       },
@@ -1263,7 +1313,7 @@
       -12,
       -123.69
      ],
-     "pose": "stand_neutral",
+     "pose": "jolt_startle",
      "face": "worry",
      "act": [
       {
@@ -1293,7 +1343,7 @@
       },
       {
        "t": 2.07,
-       "pose": "stand_neutral",
+       "pose": "jolt_startle",
        "dur": 0.25
       },
       {
@@ -1497,7 +1547,7 @@
       -12,
       -123.69
      ],
-     "pose": "stand_neutral",
+     "pose": "jolt_startle",
      "face": "surprise",
      "act": [
       {
@@ -1508,7 +1558,7 @@
       },
       {
        "t": 0.73,
-       "pose": "stand_neutral",
+       "pose": "jolt_startle",
        "dur": 0.33,
        "ease": "smooth"
       },
@@ -1677,7 +1727,7 @@
       -12,
       -123.69
      ],
-     "pose": "stand_neutral",
+     "pose": "jolt_startle",
      "face": "surprise",
      "act": [
       {
@@ -2866,46 +2916,46 @@
    "sub": false
   },
   {
-   "t": 2.78,
+   "t": 2.18,
    "who": "VIL2",
    "text": "Hmm! Hmm-hmm-hmm!",
    "voice": "E:/ai-voice/work/ep1/takes/4ce329f0467f744d4329.wav",
    "sub": false
   },
   {
-   "t": 8.88,
+   "t": 8.28,
    "who": "JJ",
    "text": "Why is everybody looking at me?",
    "voice": "E:/ai-voice/work/ep1/takes/d6dc77629f20eb4e0daf.wav",
    "sub": false
   },
   {
-   "t": 12.813,
+   "t": 12.213,
    "who": "JJ",
    "text": "Flowers? For my wedding?!",
    "sub": false
   },
   {
-   "t": 17.113,
+   "t": 16.513,
    "who": "JJ",
    "text": "Oh no! EVERYBODY knows!",
    "sub": false
   },
   {
-   "t": 19.513,
+   "t": 18.913,
    "who": "MIK",
    "text": "Don't panic! Act normal. Eat some cake.",
    "voice": "E:/ai-voice/work/ep1/takes/61e50a52c9b4b833cb3d.wav",
    "sub": false
   },
   {
-   "t": 22.88,
+   "t": 22.28,
    "who": "JJ",
    "text": "Cake?! At a time like this?!",
    "sub": false
   },
   {
-   "t": 25.58,
+   "t": 24.98,
    "who": "MIK",
    "text": "Easy! Like this! Mmm, yummy!",
    "sub": false
@@ -2919,32 +2969,32 @@
   },
   "cues": [
    {
-    "t": 2.8,
+    "t": 2.2,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/mob/villager/idle1.ogg",
     "gain": -6
    },
    {
-    "t": 6.9,
+    "t": 6.3,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/mob/villager/idle2.ogg",
     "gain": -8
    },
    {
-    "t": 11.433,
+    "t": 10.833,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/mob/villager/idle3.ogg",
     "gain": -6
    },
    {
-    "t": 15.333,
+    "t": 14.733,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/mob/villager/idle2.ogg",
     "gain": -6
    },
    {
-    "t": 26,
+    "t": 25.4,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/random/pop.ogg",
     "gain": -6
    },
    {
-    "t": 28.1,
+    "t": 27.5,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/mob/villager/idle2.ogg",
     "gain": -8
    }

@@ -2133,7 +2133,7 @@
    ]
   },
   {
-   "dur": 1.8,
+   "dur": 1,
    "at": [
     0,
     0,
@@ -2155,28 +2155,14 @@
        "face": "joy"
       },
       {
-       "t": 0.1,
-       "pose": "stand_smile",
+       "t": 0.15,
+       "pose": "fist_pump",
        "dur": 0.35,
        "ease": "smooth"
       },
       {
-       "t": 0.23,
-       "lift": 0.16,
-       "dur": 0.33,
-       "ease": "linear"
-      },
-      {
-       "t": 0.78,
-       "lift": 0.16,
-       "dur": 0.33,
-       "ease": "linear"
-      },
-      {
-       "t": 1.33,
-       "lift": 0.16,
-       "dur": 0.33,
-       "ease": "linear"
+       "t": 0.2,
+       "lift": 0.18
       }
      ]
     },
@@ -2194,30 +2180,20 @@
        "lift": 0.14,
        "dur": 0.42,
        "ease": "linear"
-      },
-      {
-       "t": 0.88,
-       "lift": 0.14,
-       "dur": 0.42,
-       "ease": "linear"
-      },
-      {
-       "t": 1.58,
-       "lift": 0.14,
-       "dur": 0.42,
-       "ease": "linear"
       }
      ]
     }
    },
    "cam": {
     "on": "JJ",
-    "rig": "close",
+    "rig": "face",
     "auto": false,
     "az": 60,
-    "dist": 0.9,
-    "orbit": -16,
-    "push": 0.05
+    "dist": 1.3,
+    "aim": -0.45,
+    "push": 0.12,
+    "orbit": -6,
+    "ease": "smooth"
    },
    "fx": [
     {
@@ -2273,7 +2249,7 @@
       -29,
       -109.983
      ],
-     "pose": "stand_smile",
+     "pose": "fist_pump",
      "face": "joy",
      "act": [
       {
@@ -2284,7 +2260,7 @@
       },
       {
        "t": 0.73,
-       "pose": "stand_smile",
+       "pose": "fist_pump",
        "dur": 0.33,
        "ease": "smooth"
       },
@@ -2296,7 +2272,7 @@
       },
       {
        "t": 1.83,
-       "pose": "stand_smile",
+       "pose": "fist_pump",
        "dur": 0.33,
        "ease": "smooth"
       },
@@ -2341,7 +2317,7 @@
       },
       {
        "t": 1.56,
-       "lift": 0.18,
+       "lift": 0.315,
        "dur": 0.3,
        "ease": "linear"
       },
@@ -2356,14 +2332,12 @@
    },
    "cam": {
     "on": "MIK",
-    "rig": "face",
+    "rig": "close",
     "auto": false,
     "az": 60,
-    "dist": 1.3,
-    "aim": -0.45,
-    "push": 0.12,
-    "orbit": 6,
-    "ease": "smooth",
+    "dist": 0.9,
+    "orbit": 16,
+    "push": 0.05,
     "whip_deg": 10,
     "whip_dur": 0.22,
     "whip_dir": "left"
@@ -2430,12 +2404,12 @@
       -29,
       -109.983
      ],
-     "pose": "stand_smile",
+     "pose": "fist_pump",
      "face": "joy",
      "act": [
       {
        "t": 0.2,
-       "face": "calm"
+       "face": "joy"
       },
       {
        "t": 0.3,
@@ -2462,6 +2436,14 @@
      "face": "joy",
      "act": [
       {
+       "t": 0.2,
+       "face": "joy"
+      },
+      {
+       "t": 0.5,
+       "lift": 0.5
+      },
+      {
        "t": 0.9,
        "walk": [
         [
@@ -2472,7 +2454,8 @@
          -42.4,
          -14
         ]
-       ]
+       ],
+       "gait": "run"
       }
      ]
     }
@@ -2486,6 +2469,40 @@
     "orbit": -16,
     "push": 0.05
    },
+   "fx": [
+    {
+     "type": "land",
+     "on": "MIK",
+     "t": 0.72,
+     "power": 0.42,
+     "tex": "dirt",
+     "key": "land",
+     "auto": true,
+     "seed": 2358
+    },
+    {
+     "type": "crumbs",
+     "on": "MIK",
+     "t": 0.95,
+     "tex": "dirt",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 2359
+    },
+    {
+     "type": "kick",
+     "on": "MIK",
+     "t": 1.05,
+     "dur": 1.75,
+     "tex": "dirt",
+     "key": "run",
+     "auto": true,
+     "seed": 2360
+    }
+   ],
    "light": "blocky-plain",
    "props": [
     {
@@ -2559,13 +2576,13 @@
    "sub": false
   },
   {
-   "t": 30.047,
+   "t": 29.247,
    "who": "MIK",
    "text": "But first, ice cream!",
    "sub": false
   },
   {
-   "t": 32.283,
+   "t": 31.483,
    "who": "MIK",
    "text": "Woo-hoo!",
    "voice": "E:/ai-voice/work/ep1/takes/e983712b912d3d3c5adf.wav",
@@ -2625,12 +2642,12 @@
     "gain": -10
    },
    {
-    "t": 30.367,
+    "t": 29.567,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/pling.ogg",
     "gain": -6
    },
    {
-    "t": 33.933,
+    "t": 33.133,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/block/wooden_door/open2.ogg",
     "gain": -8
    }
@@ -2640,6 +2657,10 @@
   {
    "gap": "wall MIK@18",
    "why": "Майки выбегает в дверь вслед за JJ: плечо проходит по краю открытой створки 0,17 с"
+  },
+  {
+   "gap": "wall JJ@18",
+   "why": "JJ выходит в открытую дверь: плечо проходит по краю створки 0,27 с"
   }
  ],
  "_steps": [
@@ -2653,6 +2674,7 @@
   "план 4: длинный план с репликой разрезан на 1.40 с вторым ракурсом medium",
   "план 8: объектив close заменён на medium: второе лицо подряд, одно из двух без реплики",
   "план 13: объектив face заменён на medium: второе лицо подряд, одно из двух без реплики",
+  "план 17: объектив close заменён на medium: второе лицо подряд, одно из двух без реплики",
   "план 18: объектив close заменён на medium: в плане действие тела"
  ],
  "_beatOf": [
