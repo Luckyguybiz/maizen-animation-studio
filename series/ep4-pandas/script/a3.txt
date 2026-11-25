@@ -1,0 +1,164 @@
+# Episode 4, act 3: the rescue. Mama Bear, the cub and the parrot go to town; JJ swaps Mikey for a melon in a bonnet;
+# the pandas scare the market; the sister finds out and her rage breaks loose. The cliff: the old rope bridge snaps.
+# Places (world «town», studs): the pink room x 37.5..60, z -38..-22.5 (the bed x 37.5..40, z -40..-35; the tea table
+# (55,-33)), its door x 47.5..52.5 at z -20, the porch and the street z -18..8; the ice cream stall (3.75,14.5);
+# the market stalls x -85..-72 at z -22.5..-20, the bamboo fence by them (-78,-12); the square: the fountain
+# x -122..-100, z -10..11. The last two scenes are in the world «jungle»: the old rope bridge x -46..-34 at z 0,
+# the road to it from the west (-60,0).
+
+=== s20 | Спасатели: панда, малыш и попугай | light=blocky-moon ground=grass_block_top
+cast PAN CUB KIWI
+put PAN -64,0,90 panda_lie
+put CUB -58,-3,90 panda_stand
+put KIWI -62,-6,-90,6 parrot_perch
+beat wide PAN dur=2.6 | KIWI@0.3: Kiwi saw everything! The small loud one took Egg! To the town! | KIWI pose parrot_flap @0.3 | snd note/bass @0.4 -8
+beat close PAN | PAN pose panda_sit @0.3 | PAN: Hrrmm... | snd mob/panda/worried2 @0.3 -5 | fx tears PAN @0.6 dur=1.4
+beat medium KIWI | KIWI: Don't cry, big bear! Kiwi lost him once. Kiwi will NOT lose him twice! | KIWI pose parrot_flap @0.4 | fx angry KIWI @0.8
+beat wide PAN dur=2.4 | PAN pose panda_stand @0.3 | PAN: MRRRAA! | snd mob/panda/aggressive2 @0.3 -3 | cam shake=0.3 shake_t=0.4 | KIWI@1.2: That's the spirit! Rescue mission!
+beat face KIWI | KIWI: Rescue mission! Kiwi is the captain! Follow the captain! | KIWI pose parrot_fly @0.3 | fx sparkles KIWI @0.4
+beat wide PAN dur=2.6 | PAN walk -80,0 @0.2 | CUB walk -76,-2 @0.4 | KIWI walk -84,-4 @0.1 | KIWI@0.4: Faster! ...Okay, slower. Bears are slow. Captain waits. | fx dust PAN @0.6 tex=dirt
+
+=== s21 | Чаепитие | light=blocky-pink ground=quartz_block_top
+cast BSISD BMKP
+put BSISD 57,-33,90 sit_ground joy
+put BMKP 53,-33,-90 sit_ground sad
+prop tea_table 55,0,-33 0 1
+prop doll 55,0,-36 0 1
+beat wide BSISD dur=2.6 | BSISD@0.3: Tea time! Princess Pickle, meet Lady Button and Sir Sock. | BSISD pose point_forward @0.4 | snd note/harp @0.2 -10
+beat medium BSISD | BSISD hold teacup scale=0.35 | BSISD pose hold_item_forward @0.3 | BSISD: More tea, Princess? Pinky up. Pandas have manners here. | BSISD face smug @0.3
+beat medium BMKP | BMKP hold teacup scale=0.35 | BMKP pose eat_bite @0.4 | BMKP: It's empty. There's no tea in the tea. | BMKP face surprise @0.9 | fx emote BMKP @1.0 icon=question dur=1.0
+beat face BSISD | BSISD: It's PRETEND tea. You pretend to drink. I pretend you're happy. | BSISD face anger @0.2 | BSISD face joy @1.6
+beat medium BMKP az=25 | BMKP hold toy_cake scale=0.4 | BMKP pose eat_bite @0.3 | fx eat BMKP @0.5 | BMKP: Is the cake pretend too? [coughs] It's wood. I ate wood. Again. | BMKP face dizzy @1.2
+beat face BMKP | BMKP: [whispers] Mama Bear saves me the soft bamboo. I couldn't eat that either. | BMKP face sad @0.2 | fx tears BMKP @0.5 dur=1.6
+beat medium BSISD | BSISD: No crying at tea time! Lady Button never cries! | BSISD pose angry_shout_point @0.2 | BSISD face anger @0.1 | fx angry BSISD @0.4
+
+=== s22 | Подмена: арбуз в чепчике | light=blocky-pink ground=quartz_block_top
+cast BJJ BSISD BMKP BMK
+put BSISD 57,-33,90 sit_ground joy
+put BMKP 53,-33,-90 sit_ground sad
+put BJJ 50,-23,0 hide_peek worry
+put BMK off
+prop tea_table 55,0,-33 0 1
+beat medium BJJ cast=BJJ,BSISD | BJJ walk 51,-27 @0.1 | BJJ: Sis! Dad is giving out ice cream! Double scoop! In the kitchen! | BJJ pose point_side_happy @0.6 | BJJ face joy @0.2
+beat close BSISD cast=BSISD | BSISD: Nice try. Dad says ice cream is only for Sundays. | BSISD face smug @0.2 | BSISD pose arms_crossed @0.2
+beat face BJJ cast=BJJ | BJJ: He said... today is an extra Sunday? | BJJ face fear @0.2 | fx sweat BJJ @0.3
+beat medium BSISD cast=BSISD | BSISD: ...An extra Sunday?! Don't touch my pet. I'll be right back! | BSISD face joy @0.2 | set BSISD pose=stand_neutral | BSISD walk 50,-22 run @1.2
+beat wide BJJ cast=BJJ,BMKP dur=2.4 | BJJ walk 54,-31 run @0.1 | BJJ@0.2: [whispers] Plan B, quick! The key is on her pillow! | BJJ pose pull_back @1.0 | snd block/iron_door/open1 @1.6 -5
+beat close BMKP cast=BMKP | BMKP: Free! JJ, you're the best friend a panda ever... wait. She'll see I'm gone! | BMKP face joy @0.1 | BMKP face fear @1.4
+beat medium BJJ cast=BJJ,BMK | set BMKP off | set BMK at=53,-31,-90 | prop melon_bonnet 53,0,-33 0 1 | BJJ: Not if Princess Pickle is still at the table. | BJJ pose point_forward @0.3 | BJJ face smug @0.2 | fx poof BJJ @0.2 at=53,2,-33
+beat wide BSISD cast=BSISD dur=2.6 | prop melon_bonnet 53,0,-33 0 1 | set BSISD at=50,-24,0 pose=stand_neutral face=anger | BSISD walk 56,-32 @0.2 | BSISD@0.3: No ice cream! JJ lied! ...Oh, Princess. You waited for me. | BSISD face love @1.6
+beat medium BSISD cast=BSISD | prop melon_bonnet 53,0,-33 0 1 | BSISD pose hug @0.3 | BSISD: You've gotten so round. And so quiet. Good pet. | BSISD face love @0.1 | fx hearts BSISD @0.4 dur=1.4 rate=2
+
+=== s23 | Новая шапка | light=blocky-plain ground=stone_bricks
+cast BJJ BMKS DAD BMK
+put BJJ 50,-17,180 sneak worry
+put BMKS 50,-17,180,5
+put DAD 44,-8,-90 stand_neutral calm
+put BMK off
+beat wide BJJ cast=BJJ,BMKS dur=2.4 | BJJ walk 50,-10 @0.2 | BMKS walk 50,-10 @0.2 | BJJ@0.3: [whispers] Stay in the backpack. Don't move. You're a hat. | snd note/bass @0.4 -12
+beat close BMKS cast=BMKS | BMK: [whispers] I've been a ball, a rock and a cupcake. I can be a hat. | fx sweat BMKS @0.3
+beat medium DAD cast=DAD,BJJ | DAD walk 47,-9 @0.1 | DAD: JJ! There you are. Nice... hat? | DAD pose head_tilt_curious @0.9 | DAD face surprise @0.8
+beat face BJJ cast=BJJ | BJJ: Thanks, Dad. It's new. It's a... turtle-neck. For the head. | BJJ face fear @0.2 | fx sweat BJJ @0.3
+beat medium DAD cast=DAD | DAD: Very green. One question, son. Hats don't sneeze. Do they? | DAD face worry @0.2 | fx emote DAD @0.3 icon=question dur=1.0
+beat medium BMKS cast=BMKS | BMK: Achoo! | fx poof BMKS @0.2 | snd mob/panda/sneeze2 @0.2 -5 | cam shake=0.2 shake_t=0.2
+beat medium BJJ cast=BJJ,DAD | BJJ: That was me! I sneezed with my hat! Bye, Dad! | BJJ walk 56,-4 run @0.8 | BMKS walk 56,-4 run @0.8 | BJJ face fear @0.1
+beat wide DAD cast=DAD dur=2.2 | DAD@0.3: ...I need to sleep more. Or less. One of the two. | DAD pose shrug @0.4 | DAD face dizzy @0.3
+
+=== s24 | Панды в городе | light=blocky-plain ground=stone_bricks
+cast PAN CUB KIWI VIL VIL2
+put PAN -60,-8,90 panda_stand
+put CUB -64,-12,90 panda_stand
+put KIWI -66,-6,90,7 parrot_fly
+put VIL -80,-19,180 stand_smile calm
+put VIL2 -72,-10,90 stand_neutral calm
+prop bamboo_fence -78,0,-12 0 1
+beat wide PAN cast=PAN,CUB,KIWI dur=2.6 | PAN walk -68,-9 @0.2 | CUB walk -70,-12 @0.3 | KIWI@0.3: This is the town! Stay low. Stay quiet. Nobody notices a bear. | snd note/bass @0.4 -10
+beat close VIL2 cast=VIL2 | VIL2 face surprise @0.2 | VIL2 pose jolt_startle @0.2 | VIL2: HMM?! | fx emote VIL2 @0.3 icon=exclaim dur=1.0 | snd mob/villager/hit1 @0.2 -5
+beat wide VIL2 cast=VIL2,PAN dur=2.0 | set VIL2 pose=run_scared | VIL2 walk -96,-4 run @0.1 | VIL2@0.2: Hmm! Hmm! Hmm! | fx dust VIL2 @0.3 tex=stone_bricks | KIWI@1.0: Okay. ONE noticed.
+beat medium PAN cast=PAN | PAN walk -76,-11 @0.1 | PAN pose panda_eat @0.9 | PAN: Mmmrr! | snd mob/panda/eat1 @0.9 -4 | fx eat PAN @1.0 | prop bamboo_fence -78,0,-12 0 1
+beat face KIWI cast=KIWI | KIWI: That's a fence! You're eating the fence! We don't have time for lunch! | KIWI pose parrot_flap @0.1 | fx angry KIWI @0.4
+beat close VIL cast=VIL,CUB | CUB walk -80,-17 @0.1 | VIL face fear @0.6 | VIL pose scared_hands_up @0.7 | VIL: Hmm... hmm... | fx sweat VIL @0.8 | snd mob/villager/idle1 @0.6 -6
+beat medium CUB cast=CUB,VIL | CUB hold cake scale=0.45 | CUB pose panda_sit @0.3 | CUB: Mrrr! | snd mob/panda/eat2 @0.6 -5 | fx eat CUB @0.7 | VIL pose fall_back @1.2 | fx dizzy VIL @1.6 dur=0.8
+beat wide PAN cast=PAN,CUB,KIWI dur=2.6 | PAN walk -92,-6 @0.2 | CUB walk -90,-10 @0.4 | KIWI walk -98,-4 @0.1 | KIWI@0.3: That way! No... the OTHER pink house! Why are there two?!
+
+=== s25 | Ярость: «где принцесса?!» | light=blocky-pink ground=quartz_block_top
+cast BSISD
+put BSISD 56,-32,-90 hug love
+prop melon_bonnet 53,0,-33 0 1
+prop tea_table 55,0,-33 0 1
+beat medium BSISD | BSISD: Story time, Princess. Once upon a time there was a girl with the best pet in the... | BSISD pose open_palms_explain @0.3 | BSISD face joy @0.2
+beat medium BSISD | prop melon_bonnet 53,0,-33 0 1 to=53,0,-31 tm=0.6 dur=0.6 spin=200 | BSISD face surprise @0.8 | BSISD: Princess? Your head fell off. | fx emote BSISD @0.9 icon=question dur=1.0 | snd random/pop @0.6 -6
+beat face BSISD | BSISD: This is... a MELON. A melon in a bonnet. | BSISD face anger @0.6 | fx angry BSISD @0.8
+beat low BSISD | BSISD: JJ! | BSISD pose scream_arms_up @0.1 | fx flash BSISD @0.2 color=255,60,60 | fx spell BSISD @0.2 dur=2.0 color=255,40,40 | cam shake=0.6 shake_t=0.2 | snd note/bassattack @0.2 -3
+beat wide BSISD dur=2.4 | BSISD@0.2: [screams] WHERE IS PRINCESS PICKLE?! | BSISD lift 1.5 @0.2 dur=0.6 | fx runes BSISD @0.2 dur=2.0 color=255,40,40 | cam shake=0.5 shake_t=0.4 | prop doll 55,0,-36 0 1 to=58,4,-38 tm=0.4 dur=0.6 spin=300
+beat close BSISD | BSISD hold butterfly_net scale=0.7 | BSISD: Nobody leaves me. Not Bubbles. Not a panda. NOBODY. | BSISD face anger @0.1 | BSISD face cry @1.2 | BSISD face anger @2.0
+beat wide BSISD dur=2.0 | BSISD walk 50,-21 run @0.1 | doors burst @0.9 | BSISD@0.2: I'm coming, JJ! | fx dust BSISD @0.4 tex=quartz_block_top | snd block/wooden_door/open1 @0.9 -3
+
+=== s26 | Погоня через рынок | light=blocky-plain ground=stone_bricks
+cast BJJ BMK BSISD VIL VIL2
+put BJJ -40,0,90 run_scared fear
+put BMK -40,0,90,5 sit_ground fear
+put BSISD -24,-2,90 angry_fists anger
+put VIL -80,-19,180 sit_dizzy dizzy
+put VIL2 -70,4,-90 stand_neutral fear
+beat wide BJJ cast=BJJ,BMK,BSISD dur=2.2 | BJJ walk -54,0 run @0.0 | BMK walk -54,0 run @0.0 | BSISD walk -38,-2 run @0.1 | BMK@0.2: She found the melon! Run, JJ, run! | fx dust BJJ @0.3 tex=stone_bricks
+beat medium BSISD cast=BSISD | BSISD hold butterfly_net scale=0.7 | BSISD: Give back my pet, you little thief! | BSISD face anger @0.1 | fx sparkles BSISD @0.3 color=255,60,60
+beat medium BJJ cast=BJJ,BMK | BJJ walk -62,2 run @0.0 | BMK walk -62,2 run @0.0 | BJJ: He's not a pet! He's got a name! It's Mikey! | BJJ face anger @0.2
+beat low BSISD cast=BSISD,VIL2 | BSISD hold butterfly_net scale=0.7 | BSISD walk -64,3 run @0.0 dur=0.8 | BSISD pose punch_r @0.8 | BSISD: Got you! | VIL2 pose flinch @0.9 | snd random/bow @0.8 -5
+beat close VIL2 cast=VIL2 | VIL2 hold butterfly_net scale=0.7 hand=Head | VIL2 face surprise @0.1 | VIL2: Hmm? Hmm-hmm? | VIL2 pose shrug @0.4 | snd mob/villager/idle2 @0.2 -6
+beat wide BJJ cast=BJJ,BMK,VIL dur=2.2 | BJJ walk -78,-10 -90,-6 run @0.0 | BMK walk -78,-10 -90,-6 run @0.0 | BMK@0.3: Left! Left! No, the bird says left is never left! | VIL@1.2: Hmm?! | fx dust BJJ @0.4 tex=stone_bricks
+beat medium BSISD cast=BSISD | BSISD pose cast_hearts @0.2 | BSISD: Fine. No net. | fx runes BSISD @0.2 dur=1.0 hand=Right color=255,40,40 | fx heart_shot BSISD @0.6 to=-88,3,-8 count=4 gap=0.1 flight=0.6 color=255,40,40 | snd mob/evocation_illager/cast2 @0.3 -6
+beat wide BJJ cast=BJJ,BMK dur=2.0 | BJJ walk -100,-2 run @0.0 | BMK walk -100,-2 run @0.0 | fx flash BJJ @0.6 color=255,60,60 at=-92,2,-6 | snd random/explode1 @0.6 -8 | BJJ@0.7: She's throwing sparks now?! | cam shake=0.3 shake_t=0.6
+
+=== s27 | Фонтан: мама нашлась | light=blocky-plain ground=stone_bricks
+cast BJJ BMK PAN BSISD KIWI CUB
+put BJJ -100,-2,90 run_scared fear
+put BMK -100,-2,90,5 sit_ground fear
+put PAN -116,2,-90 panda_stand
+put CUB -118,6,-90 panda_stand
+put KIWI -112,-4,-90,7 parrot_fly
+put BSISD -84,-2,90 angry_fists anger
+beat wide PAN cast=PAN,KIWI,BJJ,BMK dur=2.4 | BJJ walk -106,0 run @0.0 dur=0.8 | BMK walk -106,0 run @0.0 dur=0.8 | KIWI@0.3: There! Egg! On the small human's head! | PAN walk -112,1 @0.6 | snd note/harp @0.8 -8
+beat face BMK cast=BMK | BMK face joy @0.1 | BMK: [gasps] MAMA! You came! All the way to the pink place! | fx sparkles BMK @0.3
+beat medium PAN cast=PAN,BMK | set BMK at=-109,1,90 pose=hug | PAN pose panda_sit @0.2 | touch push PAN BMK @0.5 | PAN: Hrrmm! Hrrmm! | snd mob/panda/idle3 @0.3 -4 | fx hearts PAN @0.6 dur=1.6 rate=2
+beat close BMK cast=BMK,PAN | BMK: [crying] They put a bonnet on me, Mama. And fed me wood. | BMK face cry @0.1 | fx tears BMK @0.2 dur=1.6
+beat low BSISD cast=BSISD | BSISD walk -96,-1 @0.1 | BSISD: How sweet. Now give. Him. Back. | BSISD face anger @0.2 | fx spell BSISD @0.4 dur=1.6 color=255,40,40
+beat medium PAN cast=PAN,BSISD | PAN pose panda_stand_tall @0.2 | PAN: MRRRAAA! | snd mob/panda/aggressive2 @0.2 -2 | cam shake=0.4 shake_t=0.3
+beat medium BSISD cast=BSISD | BSISD pose cast_hearts @0.2 | BSISD: I'm not scared of you this time, fluffy! | fx runes BSISD @0.2 dur=1.0 hand=Right color=255,40,40 | snd mob/evocation_illager/cast1 @0.3 -6
+beat face PAN cast=PAN | PAN: A... a... | PAN pose panda_sit @0.2 | snd mob/panda/pre_sneeze @0.2 -4 | KIWI@1.0: Uh-oh. Everybody DOWN!
+beat wide PAN cast=PAN,BSISD dur=2.4 | PAN: ACHOO! | snd mob/panda/sneeze1 @0.2 0 | fx sweep PAN @0.2 | cam shake=0.7 shake_t=0.2 | BSISD walk -86,-1 @0.3 dur=0.5 | BSISD pose fall_back @0.4 | fx poof BSISD @0.6 | fx land BSISD @0.9
+beat close BSISD cast=BSISD | set BSISD pose=sit_dizzy | BSISD: My hair. My spell. It sneezed my spell back at me! | BSISD face dizzy @0.1 | fx dizzy BSISD @0.2 dur=1.4 | fx smoke BSISD @0.2
+
+=== s28 | Папа: «у него есть мама» | light=blocky-plain ground=stone_bricks
+cast DAD BSISD BJJ BMK PAN
+put BSISD -86,-1,90 sit_dizzy dizzy
+put DAD -70,2,90 run_scared fear
+put BJJ -104,3,-90 stand_worried worry
+put BMK -109,1,-90 stand_neutral worry
+put PAN -112,1,-90 panda_sit
+beat wide DAD cast=DAD,BSISD dur=2.4 | DAD walk -82,1 run @0.1 | DAD@0.3: What is going on?! Is that a PANDA? Next to my fountain?! | DAD pose scared_hands_up @1.4
+beat medium BSISD cast=BSISD | set BSISD pose=stand_neutral | BSISD: Daddy! That bear stole my pet! | BSISD pose point_forward @0.2 | BSISD face cry @0.2
+beat medium BJJ cast=BJJ,BMK | BJJ: She took him from the jungle, Dad! In the birdcage! He's Mikey. He's my friend. | BJJ pose open_palms_explain @0.3 | BJJ face anger @0.2
+beat medium DAD cast=DAD,BSISD | DAD pose look_down @0.3 | DAD: Sweetie. Look at them. He has a mother. | DAD face sad @0.3 | DAD pose point_forward @1.2
+beat close BSISD cast=BSISD | BSISD: I don't care! Everybody has somebody! JJ has friends. You have your garden! | BSISD face cry @0.1 | fx tears BSISD @0.2 dur=2.0
+beat face BSISD cast=BSISD | BSISD: I had Bubbles. And Bubbles left. Pets are not allowed to leave! | BSISD face cry @0.1 | BSISD face anger @1.6
+beat medium BMK cast=BMK | BMK: [whispers] JJ... she's not mean. She's lonely. Like I was in the pile. | BMK face sad @0.2
+beat low BSISD cast=BSISD,BMK | BSISD walk -107,1 run @0.0 dur=0.7 | touch push BSISD BMK @0.8 | BMK lift 2 @0.9 | BSISD: He's MINE! | fx flash BSISD @0.8 color=255,60,60 | BMK@1.0: Hey! Not again! | cam shake=0.4 shake_t=0.8
+beat wide BSISD cast=BSISD,BMK,DAD dur=2.2 | BSISD walk -84,6 -70,8 run @0.0 | BMK walk -84,6 -70,8 run @0.0 | DAD@0.3: Sweetie, come back! Not the jungle road! | DAD pose reach_window @0.3 | fx dust BSISD @0.3 tex=stone_bricks
+
+=== s29 | Обрыв: старый мост | light=blocky-sunset ground=oak_planks
+cast BSISD BMK BJJ DAD
+put BSISD -45,0,-90 carry_front anger
+put BMK -44,0,90,2 scared_hands_up fear
+put BJJ -54,1,-90 run_scared fear
+put DAD -60,0,-90 run_scared fear
+beat wide BSISD dur=2.6 | BSISD walk -42,0 @0.2 | BMK walk -41,0 @0.2 | BSISD@0.3: We'll live in the jungle. Just you and me. Nobody will find us! | snd note/bass @0.4 -6 | cam shake=0.2 shake_t=1.6
+beat close BMK | BMK: This bridge is wobbly. And I'm a panda, I know wobbly! | BMK face fear @0.1 | fx sweat BMK @0.3
+beat medium BJJ | BJJ walk -48,0 @0.1 | BJJ: Sis, STOP! The ropes are old! Dad said one at a time! | BJJ pose cop_stop @0.8 | BJJ face fear @0.2
+beat face BSISD | BSISD: Stay back, JJ! You only want him for yourself! | BSISD face cry @0.2 | fx tears BSISD @0.3 dur=1.4
+beat medium BJJ | BJJ: No! I want him to go HOME. And I want my sister back! | BJJ face cry @0.3 | BJJ pose open_palms_explain @0.3
+beat face BSISD | BSISD face surprise @0.3 | BSISD: ...You want me back? | fx emote BSISD @0.4 icon=question dur=1.0
+beat low BSISD dur=1.8 | snd random/break @0.3 -2 | snd random/bow @0.6 -3 | cam shake=0.6 shake_t=0.3 | BSISD pose jolt_startle @0.3 | BMK@0.5: The rope! | fx dust BSISD @0.4 tex=oak_planks
+beat wide BSISD dur=2.2 | BSISD lift -8 @0.3 dur=0.9 | BMK lift -8 @0.3 dur=0.9 | BSISD pose scream_arms_up @0.3 | BSISD@0.3: [screams] JJ! | fx splash BSISD @1.3 | snd liquid/splash @1.3 -2
+beat face BJJ | BJJ: [screams] SIS! MIKEY! | BJJ face fear @0.1 | BJJ pose reach_window @0.1 | cam punch=0.3 punch_t=0.4
+beat wide DAD cast=DAD,BJJ dur=2.2 | DAD walk -50,0 run @0.1 | DAD@0.2: She can't swim! My little girl can't swim! | DAD face fear @0.1 | snd note/bassattack @1.4 -3 | snd liquid/water @0.0 -4
