@@ -25,9 +25,11 @@ EDL (series/<фильм>/edit/edl.json):
   уступает голосу (sidechain, duck), громкость -14 LUFS, истинный пик до -1 дБ;
 - картинка: каждый клип вырезается по кадрам (точное число кадров), склейка встык;
 - рядом с роликом карта монтажа <NAME>.map.json (время монтажа -> источник, время в источнике, планы) и, с --plan-out,
-  план монтажа (планы с обрезанными длинами, реплики со сдвигом): по нему считает темп studio/bin/tempo.mjs и по нему
-  же «запекается» финал.
+  план монтажа (планы с обрезанными длинами, реплики со сдвигом): по нему считает темп studio/bin/tempo.mjs.
 --check только сверяет EDL (источники, кадры, резы по репликам) и печатает длину, ничего не собирает.
+Ворота (правило владельца 25.11.2026: монтаж только после принятого финального рендера анимации): без --check сначала
+`node studio/bin/review.mjs gate --ep <film> --for montage`; код 6 (финал анимации не принят): причина, выход с кодом 6,
+ничего не собрано и не записано. Сверка --check работает всегда.
 Ролик пишется во временный файл и подменяется готовым (урок студии: менеджер смотрит ролик, пока идёт сборка).
 """
 import hashlib
@@ -303,12 +305,27 @@ def tighten(src, c, fps):
     return [{'src': c['src'], 'in': x, 'out': y, 'note': (note + ' ' if note else '') + 'сжато', '_edl_n': c['_edl_n']} for x, y in pieces]
 
 
+def gate(film):
+    """Ворота монтажа (правило владельца 25.11.2026: монтаж только после принятого финального рендера анимации):
+    review.mjs gate --for montage, код 0 можно, иначе причина и выход с тем же кодом (6), ничего не собрано."""
+    r = subprocess.run(['node', os.path.join(ROOT, 'studio', 'bin', 'review.mjs'), 'gate', '--ep', film, '--for', 'montage'],
+                       cwd=ROOT, capture_output=True, text=True, encoding='utf-8', errors='replace')
+    if r.returncode != 0:
+        sys.stderr.write((r.stdout + r.stderr).strip() + '\n')
+        sys.stderr.write('cut.py: монтаж не собран (сверка листа без сборки: --check)\n')
+        raise SystemExit(r.returncode)
+
+
 def main():
     a = sys.argv[1:]
     if not a or a[0].startswith('--'):
         raise SystemExit(__doc__)
     edl_file = rel(a[0])
     edl = json.load(open(edl_file, encoding='utf-8'))
+    if '--check' not in a:
+        if not edl.get('film'):
+            raise SystemExit(f'{edl_file}: нет "film" (по нему ворота монтажа ищут решение об анимации)')
+        gate(edl['film'])
     fps = edl.get('fps', 30)
     W, H = edl.get('size', [1920, 1080])
     edit = os.path.dirname(edl_file)
