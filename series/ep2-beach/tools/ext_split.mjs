@@ -41,7 +41,8 @@ let t0 = 0;
 for (const shot of plan.shots) {
   const lines = plan.lines.filter((l) => l.t >= t0 - 1e-6 && l.t < t0 + shot.dur - 1e-6).sort((p, q) => p.t - q.t);
   let done = false;
-  if (shot.dur > min && lines.length >= 2) {
+  // a scene may keep a shot whole (`nosplit: true`): its own lens shows all, a second one has nowhere to stand
+  if (shot.dur > min && lines.length >= 2 && !shot.nosplit) {
     const second = lines[1], at = Math.round((second.t - t0 - 0.12) * FPS) / FPS;
     const speaker = second.who, to = lines[0].who !== speaker ? lines[0].who : Object.keys(shot.actors).find((k) => k !== speaker);
     if (at >= EDGE && shot.dur - at >= EDGE && shot.actors[speaker] && !cutBreaks(shot, at)) {

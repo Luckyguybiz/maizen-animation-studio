@@ -158,7 +158,7 @@ t = beat({'SIS': on_stage('SIS', 'point_side_happy', 'joy', 'JJ', act=calm('poin
           'MIK': on_stage('MIK', 'hands_up_small', 'laugh', 'SIS', props=SPADE, act=[{'t': 2.0, 'pose': 'jump_joy', 'lift': 0.5, 'dur': 0.5}, {'t': 2.55, 'pose': 'hands_up_small'}])},
          wide('SIS', [ST[0] - 4.0, 6.6, ST[1] - 14.0], [ST[0] - 2.5, 5.8, ST[1]], 48),
          [('SIS', 'Now... who wants watermelon? I\'m buying!', 0.2), ('JJ', 'Me! Me! Me!', 2.6)],
-         fx=[fx('hearts', 'MIK', 2.2)])
+         fx=[fx('hearts', 'MIK', 2.2)], nosplit=True)   # (the coordinator: a second lens here showed the sister's head; the wide shows all three)
 for w in ('JJ', 'MIK'):
     accept(f'ground {w}@{len(S["shots"])}', 'прыгают от радости на сцене')
 accept(f'slide JJ@{len(S["shots"])}', 'JJ подпрыгивает от радости на месте')
