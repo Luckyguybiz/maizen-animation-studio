@@ -232,6 +232,19 @@ def accept(gap, why):
     S['accept'].append({'gap': gap, 'why': why})
 
 
+def stretch_ways(shot, old, new):
+    """a shot grown from `old` to `new` seconds (pace, air): a way walked or a thing moving to the old end goes on to the
+    new end, so the body does not stop dead in its stride for the added tail (the owner, 25.11, #142: «странный стоп
+    кадр» — JJ froze running on the pier for the 0.44 s a line added to the shot)"""
+    for a in shot['actors'].values():
+        for x in a.get('act', []):
+            if ('walk' in x or 'move' in x) and x.get('t', 0) + x.get('dur', 0.22) >= old - 0.15:
+                x['dur'] = round(new - 0.05 - x.get('t', 0), 3)
+    for p in shot.get('props', []):
+        if 'to' in p and p.get('tm', 0) + p.get('dur', 0.4) >= old - 0.15 and 't1' not in p:
+            p['dur'] = round(new - 0.05 - p.get('tm', 0), 3)
+
+
 def take_seconds(path):
     import wave
     with wave.open(path) as w:
@@ -258,6 +271,7 @@ def pace(breath=0.35, most=1.6):
         need = round(need, 2)
         old = S['shots'][k]['dur']
         S['shots'][k]['dur'] = round(old + need, 3)
+        stretch_ways(S['shots'][k], old, old + need)
         # the added tail is not a still frame (the engine's idle and pause): every body in the shot keeps moving a
         # little through it, the head and the body swaying as it listens or speaks
         for a in S['shots'][k]['actors'].values():
@@ -386,6 +400,7 @@ def air(need=1.52):
         more = round(need - (total - end) + 0.05, 2)
         old = last['dur']
         last['dur'] = round(old + more, 3)
+        stretch_ways(last, old, old + more)
         pass                          # (the grown tail lives by fidget's one sway over the shot)
         S['T'] += more
 

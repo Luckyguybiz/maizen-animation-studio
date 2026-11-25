@@ -99,7 +99,7 @@ accept('slide JJ@10', 'бег по доскам пирса: шаги идут б
 # 9. wide: he runs along the pier to its end
 t = shot(1.5, {
     'JJ': actor(5.0, -60.0, 0, 'run_happy', 'anger', act=[{'t': 0.0, 'walk': [[5.0, -94.0]], 'dur': 1.5, 'run': True}], dy=2.5),
-}, cam('JJ', [-12.0, 8.0, -56.0], [5.0, 2.0, -82.0], 48))
+}, cam('JJ', [9.0, 6.0, -104.0], [5.0, 4.0, -70.0], 46))   # from the pier's end: he runs at us, his face to us (#142: he ran off sideways, then stood frozen)
 for k in range(0, 15, 3):
     cue(t + k / 10, f'step/wood{1 + (k // 3) % 6}', -10)
 
