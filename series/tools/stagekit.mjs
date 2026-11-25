@@ -70,8 +70,8 @@ function doorsFor(state) {
 const SETS = {
   wedding: [
     { kind: 'arch', at: [-111.25, 0, -6], yaw: 0, scale: 1 },
-    { kind: 'glow', at: [-113.25, 2.5, -27], scale: 0.45 }, { kind: 'glow', at: [-109.25, 2.5, -27], scale: 0.45 },
-    { kind: 'golden', at: [-111.25, 2.5, -27], scale: 0.3 },
+    { kind: 'glow', at: [-113.25, 2.5, -27], scale: 0.28 }, { kind: 'glow', at: [-109.25, 2.5, -27], scale: 0.28 },
+    { kind: 'golden', at: [-111.25, 2.5, -27], scale: 0.2 },
     // behind the arch of the altar, a row by turns
     ...[-118, -115, -107.5, -104.5].map((x, i) => ({ kind: i % 2 ? 'bouquet' : 'flower', at: [x, 0, -34], scale: 0.9 })),
     // the edges of the place, out of the ways the heroes go
