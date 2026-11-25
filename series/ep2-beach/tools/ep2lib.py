@@ -613,6 +613,52 @@ def front_cams(away=115):
     return moved
 
 
+DIG_POSES = ('dig', 'push_hands', 'look_down', 'hold_item_forward')
+
+
+def digs():
+    """who digs, digs as the game's shovel digs (the engine's action `dig`, 25.11.2026; the owner: «если они копают,
+    очевидно лопаты должны в песок вставляться», the manager #193 «копать в присяде», #200): a body in the pose `dig`
+    that stays where it is (no walk) squats, drives the blade into the sand a stud and a half before it and half a stud
+    to its right hand, pushes and throws, every 0.85 s or so, for the whole shot, a shovel in the right hand (a bucket
+    or another thing it holds stays in its hand). Its turns of two poses (dig / push_hands / look_down) and its sways
+    go: the dig is its motion. The sand's crumbs and sound come from the engine's effects, so the plan's crumbs on a
+    digger go too. Not in the water (Mikey paddles there in the pose `dig`)."""
+    import math
+    n = 0
+    for sh in S['shots']:
+        k = 0
+        for who, a in sh['actors'].items():
+            acts = a.get('act', [])
+            poses = [a.get('pose')] + [x.get('pose') for x in acts if x.get('pose')]
+            if a.get('pose') != 'dig' and not (poses and poses[0] in DIG_POSES and 'dig' in poses):
+                continue
+            pl = a['place']
+            if (len(pl) > 3 and pl[3] < 0) or any('walk' in x or 'move' in x for x in acts):
+                continue
+            other = [x for x in acts if x.get('pose') and x['pose'] not in DIG_POSES and x.get('t', 0) > 0.2]
+            t1 = min([x['t'] for x in other] + [sh['dur']])
+            if t1 < 0.9:
+                continue
+            yaw = math.radians(pl[2])
+            f = (-math.sin(yaw), -math.cos(yaw))
+            r = (-f[1], f[0])
+            at = [round(pl[0] + 1.45 * f[0] + 0.5 * r[0], 2), 0.0, round(pl[1] + 1.45 * f[1] + 0.5 * r[1], 2)]
+            t0 = 0.05 + 0.12 * k
+            every = round(0.85 + 0.06 * (k % 3), 2)
+            keep = [x for x in acts if not (x.get('pose') in DIG_POSES or x.get('sway') or ('turn' in x and x.get('sway')))]
+            a['pose'] = 'stand_neutral'
+            a['act'] = [{'t': round(t0, 2), 'dig': at, 'dur': round(max(0.8, t1 - t0 - 0.1), 2), 'every': every}] + keep
+            held = [q for q in a.get('props', []) if q.get('hand')]
+            if not held:
+                a['props'] = [{'kind': 'spade', 'hand': 'Right'}]
+            a.pop('wear', None) if all(str(w.get('kind', '')).startswith('spade') for w in a.get('wear', [])) else None
+            sh['fx'] = [x for x in sh.get('fx', []) if not (x.get('type') == 'crumbs' and x.get('on') == who)]
+            k += 1
+            n += 1
+    return n
+
+
 def lying_snores():
     """a sleeper on his back snores with his chest and chin rising (the engine's `lying`), not with his head going back
     into a pillow that is not there (the owner, 24.11: JJ asleep on the towel lay crooked)"""
@@ -736,6 +782,9 @@ def done(music=None):
     moved = unlate()
     air()
     fidget()
+    dug = digs()
+    if dug:
+        print(f'{pid}: {dug} bodies dig as the game digs')
     if moved:
         print(f'{pid}: {moved} lines moved to start in time')
     for role in ('mikey_beach', 'mikey_float'):
