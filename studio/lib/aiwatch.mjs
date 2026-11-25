@@ -105,6 +105,28 @@ export function sceneReport(key) {
   return { key: t.key, kind: t.kind, dir: t.dir, planFile: t.planFile, videos, newest, critic: newest?.critic || null, lines: lines ? { ...lines, fresh: Math.abs(Date.parse(lines.planMtime) - planMtime) < 2000 } : null };
 }
 
+// Пауза критика кадров (решение владельца 25.11.2026: во время перерисовок видеокарта нужна рендеру).
+// data/ai/pause.json: { critic: true, until: ISO | null, why, by, at }. Пока пауза действует, сторож не ставит проверку
+// кадров (и по заявке тоже), ai.mjs report отвечает «критик на паузе», разметка заметок и вычитка реплик идут только
+// при свободной видеокарте. Истёкшая пауза (until в прошлом) не действует.
+export const PAUSE_FILE = path.join(AI_DIR, 'pause.json');
+export function criticPause() {
+  try {
+    const p = JSON.parse(fs.readFileSync(PAUSE_FILE, 'utf8'));
+    if (!p || p.critic !== true) return null;
+    if (p.until && Date.parse(p.until) <= Date.now()) return null;
+    return p;
+  } catch { return null; }
+}
+export const pauseText = (p) => (p ? `критик кадров на паузе${p.until ? ` до ${new Date(p.until).toLocaleString('ru-RU', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' })}` : ''}: ${p.why || 'причина не названа'}${p.by ? ` (поставил «${p.by}»)` : ''}` : '');
+export function setCriticPause(on, { until = null, why = '', by = '' } = {}) {
+  fs.mkdirSync(AI_DIR, { recursive: true });
+  if (!on) { try { fs.rmSync(PAUSE_FILE); } catch { /* не было */ } return null; }
+  const p = { critic: true, until: until || null, why: String(why || '').slice(0, 300), by: String(by || '').slice(0, 80), at: new Date().toISOString() };
+  fs.writeFileSync(PAUSE_FILE, JSON.stringify(p, null, 1));
+  return p;
+}
+
 export function watcherPid() {
   try { const pid = Number(fs.readFileSync(PID_FILE, 'utf8').trim()); if (!pid) return 0; process.kill(pid, 0); return pid; } catch (e) { return e.code === 'EPERM' ? -1 : 0; }
 }

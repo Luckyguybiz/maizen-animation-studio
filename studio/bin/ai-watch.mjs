@@ -62,7 +62,18 @@ if (cmd === 'stop') {
 }
 if (cmd === 'status') {
   const st = readJson(W.STATUS_FILE, null);
-  console.log(JSON.stringify({ running: !!W.watcherPid(), pid: W.watcherPid() || null, ...(st || {}) }, null, 1));
+  console.log(JSON.stringify({ running: !!W.watcherPid(), pid: W.watcherPid() || null, criticPause: W.criticPause(), ...(st || {}) }, null, 1));
+  process.exit(0);
+}
+if (cmd === 'pause' || cmd === 'resume') {
+  // пауза критика кадров: ai-watch.mjs pause --why "идёт перерисовка" [--hours N | --until 2026-11-26T08:00] [--session ИМЯ]; ai-watch.mjs resume
+  const arg = (k) => { const i = process.argv.indexOf(`--${k}`); return i > 0 ? process.argv[i + 1] : undefined; };
+  if (cmd === 'resume') { W.setCriticPause(false); console.log('пауза критика кадров снята'); process.exit(0); }
+  const hours = Number(arg('hours')), until = arg('until') ? new Date(arg('until')) : hours > 0 ? new Date(Date.now() + hours * 3600000) : null;
+  if (until && Number.isNaN(until.getTime())) { console.error('--until: дата не разобрана (2026-11-26T08:00)'); process.exit(2); }
+  if (!arg('why')) { console.error('назови причину: --why "..."'); process.exit(2); }
+  const p = W.setCriticPause(true, { until: until ? until.toISOString() : null, why: arg('why'), by: arg('session') || process.env.MAIZEN_SESSION || '' });
+  console.log(W.pauseText(p));
   process.exit(0);
 }
 if (cmd === 'review') {
@@ -88,7 +99,7 @@ if (cmd === 'classify') {
   console.log(`поставлено: разметка заметок ${ids.length ? ids.map((i) => '#' + i).join(', ') : '(все, что размечены только по словам)'}${W.watcherPid() ? '' : ' (сторож не запущен: node studio/bin/ai-watch.mjs start)'}`);
   process.exit(0);
 }
-if (cmd !== 'run') { console.error('команды: start | stop | status | review <что> | classify [id,...] | run'); process.exit(2); }
+if (cmd !== 'run') { console.error('команды: start | stop | status | pause --why "..." [--hours N] | resume | review <что> | classify [id,...] | run'); process.exit(2); }
 
 // ------------------------------------------------------------------ run
 if (W.watcherPid() && W.watcherPid() !== process.pid) { log(`уже работает другой сторож (pid ${W.watcherPid()}), выхожу`); process.exit(0); }
@@ -380,6 +391,19 @@ for (;;) {
     // идёт рендер (его билет в очереди видеокарты): критик ждёт конца, чтобы не вклиниваться между кусками фильма
     // и не удлинять черновик для владельца. Не дольше DEFER_MAX: тогда встаёт в очередь как обычно.
     const busy = renderBusy();
+    // пауза критика (data/ai/pause.json): кадры не проверяются совсем, и по заявке тоже; остальное только при свободной видеокарте
+    const paused = W.criticPause();
+    status.criticPause = paused ? W.pauseText(paused) : null;
+    if (paused) {
+      status.pending = status.pending.map((p) => (p.startsWith('критик') ? `${p}: на паузе` : p)); writeStatus();
+      if (Date.now() >= backoffUntil && !busy) {
+        if (lines.length) { await linesJob(lines[0], state); saveState(state); if (Date.now() >= backoffUntil) { const i = carry.findIndex((f) => f.kind === 'lines' && path.resolve(f.plan) === path.resolve(lines[0].plan)); if (i >= 0) carry.splice(i, 1); } }
+        else if (soft.length) { await softJob(soft.slice(0, SOFT_BATCH), state); saveState(state); if (!softPending(state).length) softForced.all = false; }
+        writeStatus();
+      }
+      await sleep(SCAN_MS);
+      continue;
+    }
     if (critic.length && busy && !deferSince) deferSince = Date.now();
     if (!critic.length || !busy) deferSince = 0;
     // заявка агента (ai.mjs report: он ждёт ответа) идёт сразу, без ожидания конца рендера

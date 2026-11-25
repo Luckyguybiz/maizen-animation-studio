@@ -359,11 +359,14 @@ try {
       const own = (rep) => (rep.kind !== 'film' ? rep.videos : rep.videos.filter((v) => !/^film-(draft|4k)\.mp4$/i.test(v.name) && path.basename(path.dirname(v.file)) !== 'preview'));
       const pick = (rep) => (str(a.video) ? rep.videos.filter((v) => path.resolve(v.file) === path.resolve(a.video)) : a.all ? own(rep) : own(rep).slice(0, 1));
       const ask = (entry) => fs.appendFileSync(W.FORCED_FILE, JSON.stringify(entry) + '\n');
+      // пауза критика (ai-watch.mjs pause): проверка кадров не ставится и не ждётся; что уже проверено, показывается
+      const paused = W.criticPause();
+      if (paused) say(`${W.pauseText(paused)}. Кадры сейчас не проверяются: работай без отчёта критика и скажи об этом в итоге`);
       // нет свежего отчёта: заявка сторожу (старые ролики он сам не трогает)
-      for (const v of pick(r)) if (!v.critic?.fresh) ask({ kind: 'critic', video: v.file });
+      for (const v of pick(r)) if (!v.critic?.fresh && !paused) ask({ kind: 'critic', video: v.file });
       if (r.kind === 'scene' && !r.lines?.fresh) ask({ kind: 'lines', plan: r.planFile });
       const waitMs = (Number(a.wait) > 0 ? Number(a.wait) : 0) * 60000; const t0 = Date.now(); let told = 0;
-      while (waitMs && pick(r).some((v) => !v.critic?.fresh) && Date.now() - t0 < waitMs) {
+      while (waitMs && !paused && pick(r).some((v) => !v.critic?.fresh) && Date.now() - t0 < waitMs) {
         if (Date.now() - told > 60000) { say(`жду критика по ${pick(r).filter((v) => !v.critic?.fresh).map((v) => v.name).join(', ')} (${Math.round((Date.now() - t0) / 1000)} с): проверка стоит в очереди видеокарты`); told = Date.now(); }
         await sleep(5000);
         r = W.sceneReport(key);
@@ -373,7 +376,7 @@ try {
         if (!r.videos.length) console.log(`== ${r.key}: роликов нет`);
         for (const v of pick(r)) {
           console.log(`== ${r.key}, ролик ${v.name}`);
-          console.log(!v.critic ? 'критик кадров: ещё не проверял этот ролик (заявка поставлена; повтори с --wait 20)' : `критик кадров${v.critic.fresh ? '' : ' (ролик с тех пор изменился, отчёт устарел; новая проверка в очереди)'}:\n${v.critic.text.replace(/^== .*\n/, '')}`);
+          console.log(!v.critic ? (paused ? `критик кадров: на паузе, этот ролик не проверялся` : 'критик кадров: ещё не проверял этот ролик (заявка поставлена; повтори с --wait 20)') : `критик кадров${v.critic.fresh ? '' : paused ? ' (ролик с тех пор изменился, отчёт устарел; критик на паузе, новой проверки не будет)' : ' (ролик с тех пор изменился, отчёт устарел; новая проверка в очереди)'}:\n${v.critic.text.replace(/^== .*\n/, '')}`);
         }
         if (r.kind === 'scene') console.log(fmtLines(r.lines));
         else if (!a.all && r.videos.length > 1) console.log(`у ${r.key} ещё ${r.videos.length - 1} роликов (${r.videos.slice(1).map((v) => `${v.name}: ${criticLine(v.critic)}`).join('; ')}). Все сразу: --all`);
