@@ -79,8 +79,9 @@ t = beat({'JJ': A('JJ', 'run_happy', 'anger', at=(LX + 6.0, LZ), look=(LX - 12.0
                   act=[{'t': 0.0, 'walk': [[LX - 6.0, LZ]], 'dur': 1.6, 'run': True}, {'t': 0.45, 'lift': 2.4, 'dur': 0.6}])},
          wide('JJ', [LX - 2.0, 4.5, LZ - 11.0], [LX, 3.0, LZ], 50),
          [('JJ', 'Shortcut! HUP!', 0.2), ('JJ', 'Ha! Still got it!', 1.4)], gaze=False,
-         fx=[fx('dust', 'JJ', 0.4), fx('land', 'JJ', 1.05)])
+         fx=[fx('dust', 'JJ', 0.4), fx('dust', 'JJ', 1.1)])   # (no 'land': the lounger's block under him has no particles in the lib)
 cue(t + 0.45, 'entity/player/attack/sweep1', -10)
+accept(f'ground JJ@{len(S["shots"])}', 'JJ перепрыгивает шезлонг, в прыжке ноги в воздухе')
 cue(t + 1.05, 'damage/fallsmall', -10)
 steps(t, 2.0, gain=-10)
 accept('slide JJ@4', 'JJ перепрыгивает шезлонг на бегу')
