@@ -6,7 +6,7 @@
 EDL (series/<фильм>/edit/edl.json):
   {"film": "ep2-beach", "fps": 30, "size": [1920, 1080],
    "sources": {"part12": "series/ep2-beach/scenes/part12", ...},      папка с <id>.mp4 и plan.json, или
-                                                                       {"video": ..., "plan": ...}
+                                                                       {"video": ..., "plan": ..., "stems": {"voices": ..., "cues": ...}}
    "clips": [{"src": "part12", "in": 0.0, "out": 60.0},              секунды источника, по кадрам
              {"src": "part3", "shots": [3, 9], "trim_in": 0.2, "trim_out": 0.4, "note": "почему"}],
    "music": [{"at": 0.0 | "clip": 1, "track": "Carefree", "from": 0.0, "gain": -16}, ...],   поверх монтажа;
@@ -78,7 +78,7 @@ def load_sources(edl):
             starts.append(t)
             t += s['dur']
         out[sid] = {'id': sid, 'video': video, 'plan_file': plan, 'plan': p, 'starts': starts, 'plan_len': t,
-                    'dur': probe_dur(video)}
+                    'dur': probe_dur(video), 'stems': spec.get('stems')}
     return out
 
 
@@ -148,8 +148,27 @@ def clip_range(src, c, fps):
 
 
 def stems(src, cache):
-    """голоса и звуки источника отдельно, длиной в источник, как их сводит движок, без музыки"""
+    """голоса и звуки источника отдельно, длиной в источник, как их сводит движок, без музыки. Если у источника
+    в EDL есть "stems": {"voices": файл или список, "cues": ...} (дорожки движка, render-blocky --stems), берутся они:
+    так в монтаж попадают и шаги, которые движок считает сам (audio.steps); список склеивается по порядку"""
+    if src.get('stems'):
+        out = {}
+        for name in ('voices', 'cues'):
+            given = src['stems'][name]
+            files = [rel(x) for x in (given if isinstance(given, list) else [given])]
+            if len(files) == 1:
+                out[name] = files[0]
+                continue
+            key = hashlib.sha1('|'.join(f'{x}:{os.path.getmtime(x)}' for x in files).encode()).hexdigest()[:12]
+            f = os.path.join(cache, f'{src["id"]}.{name}.engine.{key}.wav')
+            if not os.path.exists(f):
+                run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', *sum((['-i', x] for x in files), []), '-filter_complex',
+                     ''.join(f'[{i}:a]' for i in range(len(files))) + f'concat=n={len(files)}:v=0:a=1[a]', '-map', '[a]', '-c:a', 'pcm_f32le', f])
+            out[name] = f
+        return out
     p = src['plan'] or {}
+    if (p.get('audio') or {}).get('steps'):
+        print(f'  внимание: у источника {src["id"]} есть шаги (audio.steps), из плана их не собрать: нужны дорожки движка ("stems" в EDL)')
     audio = p.get('audio') or {}
     key = hashlib.sha1(json.dumps([p.get('lines', []), audio.get('cues', []), src['dur']], sort_keys=True).encode()).hexdigest()[:12]
     out = {}
