@@ -25,7 +25,10 @@ SERIES = os.path.dirname(HERE)
 EP = os.path.join(SERIES, 'episode1')
 WORK = os.path.join(EP, 'render')
 SND = os.path.join(SERIES, 'sounds').replace('\\', '/')
-VOICE_DIR = 'E:/ai-voice/work/ep1'
+# the folder of the voice takes: E:/ai-voice/work on the Windows PC; on another machine the folder copied there, named by
+# STUDIO_VOICE_DIR (the variable the studio reads too: studio/lib/common.mjs, VOICE_WORK)
+VOICE_ROOT = (os.environ.get('STUDIO_VOICE_DIR') or 'E:/ai-voice/work').replace('\\', '/').rstrip('/')
+VOICE_DIR = f'{VOICE_ROOT}/ep1'
 FIT = f'{VOICE_DIR}/fit'
 # the music: Kevin MacLeod's tracks of the owner's library (fetch-music.py), a new track about every minute (the owner,
 # 24.11.2026: «музыка должна меняться каждую минуту»); every piece is brought to one loudness (audio.level, LUFS before
@@ -174,6 +177,19 @@ def shot_at(plan, t):
     return i
 
 
+NO_TAKE = []   # lines of the hand-made scenes that went into the film without a voice: said aloud at the end of the build
+
+
+def take_file(f):
+    """the file of a take: the path takes.json keeps (written on the PC: E:/ai-voice/work/...), or the same file under
+    this machine's folder of takes (STUDIO_VOICE_DIR) when that path is not here"""
+    if f and not os.path.exists(f):
+        m = re.search(r'ai-voice/work/(.+)$', f.replace('\\', '/'))
+        if m and os.path.exists(f'{VOICE_ROOT}/{m.group(1)}'):
+            return f'{VOICE_ROOT}/{m.group(1)}'
+    return f
+
+
 def voice_old(plan, scene):
     """the takes of a hand-made scene at their own speed; a shot held longer where a take needs more room"""
     takes = load(os.path.join(EP, 'voice', 'takes.json'), {})
@@ -182,7 +198,11 @@ def voice_old(plan, scene):
     for i, l in enumerate(lines):
         key = 'el-' + hashlib.sha1((OLD_VOICE[l['who']] + '|' + l['text']).encode()).hexdigest()[:16]
         tk = takes.get(key)
+        if tk:
+            tk = {**tk, 'file': take_file(tk['file'])}
         if not tk or not os.path.exists(tk['file']):
+            # it was a silent `continue`: a film built on a machine without the takes came out mute and said nothing
+            NO_TAKE.append(f"{scene} {l['who']}: {l['text'][:50]} ({'нет файла ' + tk['file'] if tk else 'нет дубля в takes.json'})")
             continue
         sec = seconds_of(tk['file'])
         _, total = starts_of(plan)
@@ -416,6 +436,12 @@ def build(size):
     for p in film['_music']:
         print(f"  {p['t0']:7.1f}-{p['t1']:7.1f} ({p['t1'] - p['t0']:5.1f} с) {p['mood']}, {p['track']}: {' '.join(p['scenes'])}")
     print('старые сцены задержаны:', {s['id']: s['held'] for s in film['_scenes'] if s['held']})
+    if NO_TAKE:
+        print(f'ВНИМАНИЕ: {len(NO_TAKE)} реплик старых сцен без голоса (папка дублей: {VOICE_DIR}; на другой машине её задаёт STUDIO_VOICE_DIR):', file=sys.stderr)
+        for x in NO_TAKE[:12]:
+            print('  ' + x, file=sys.stderr)
+        if len(NO_TAKE) > 12:
+            print(f'  ... и ещё {len(NO_TAKE) - 12}', file=sys.stderr)
     return film
 
 

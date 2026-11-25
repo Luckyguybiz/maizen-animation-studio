@@ -33,7 +33,10 @@ from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))
 SERIES = os.path.dirname(HERE)
 VOICE = os.path.join(SERIES, 'episode1', 'voice')
-TAKES = 'E:/ai-voice/work/ep1/takes'
+# the folder of the voice takes: E:/ai-voice/work on the Windows PC; on another machine the folder copied there, named by
+# STUDIO_VOICE_DIR (the variable the studio reads too: studio/lib/common.mjs, VOICE_WORK)
+VOICE_ROOT = (os.environ.get('STUDIO_VOICE_DIR') or 'E:/ai-voice/work').replace('\\', '/').rstrip('/')
+TAKES = f'{VOICE_ROOT}/ep1/takes'
 SND = os.path.join(SERIES, 'sounds').replace('\\', '/')
 # the owner, 25.11.2026: every new take by Eleven v4 (v2 is the old model; it spent the most credits and sounds flatter).
 # Keys in wanted.json still say eleven_multilingual_v2 (stagekit.mjs VOICE_MODEL): that is a cache label of the line, not

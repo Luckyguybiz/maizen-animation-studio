@@ -39,6 +39,20 @@ JOURNAL = os.path.join(DATA, 'budget', 'eleven.jsonl')
 _LOCK = threading.Lock()
 
 
+def machine():
+    """какая это машина и можно ли с неё заказывать (studio/machines.json, то же правило, что studio/lib/machines.mjs):
+    журнал трат лежит в данных студии одной машины и суточный лимит считается по нему; две машины с двумя журналами
+    потратили бы вдвое больше лимита. Заказывает машина с voices: true, остальным ворота отказывают"""
+    mid = (os.environ.get('STUDIO_MACHINE') or '').strip().lower() or ('pc' if sys.platform == 'win32' else 'mac' if sys.platform == 'darwin' else 'other')
+    try:
+        all_ = json.load(open(os.path.join(STUDIO, 'machines.json'), encoding='utf-8'))
+    except (OSError, ValueError):
+        all_ = {}
+    m = all_.get(mid) if isinstance(all_.get(mid), dict) else None
+    order = [k for k, v in all_.items() if isinstance(v, dict) and v.get('voices') is True]
+    return {'id': mid, 'title': (m or {}).get('title') or mid, 'voices': bool(m and m.get('voices') is True), 'order': order}
+
+
 class Refused(Exception):
     """ворота не пускают заказ: причина в тексте"""
 
@@ -136,6 +150,9 @@ class Gate:
             if hit is not None and not reroll:
                 _write({**row, 'cached': True, 'chars': 0, 'saved': len(text)})
                 return hit
+            me = machine()
+            if not me['voices']:
+                self._refuse(f'с этой машины ({me["title"]}) голоса не заказываются: журнал трат и суточный лимит одни на студию, заказывает {", ".join(me["order"]) or "машина с voices: true"} (studio/machines.json); попроси монтажёра на той машине', row)
             if not self.film:
                 self._refuse('не назван фильм (film): заказ должен быть привязан к фильму с одобренной анимацией', row)
             if self.cfg.get('needsApprovedAnimation') and not self.approved:
@@ -204,6 +221,7 @@ def status(film=None):
         'cached': sum(1 for r in rows if r.get('cached')), 'saved': sum(int(r.get('saved') or 0) for r in rows if r.get('cached')),
         'refused': [{'time': r.get('time'), 'tool': r.get('tool'), 'why': r.get('refused')} for r in rows if r.get('refused')][-8:],
         'byFilm': {},
+        'machine': machine(),
     }
     for r in paid:
         f = out['byFilm'].setdefault(r.get('film') or '?', {'orders': 0, 'chars': 0, 'rerolls': 0})
@@ -244,6 +262,8 @@ if __name__ == '__main__':
             print(json.dumps(s, ensure_ascii=False))
         else:
             L = s['limits']
+            M = s['machine']
+            print(f'машина: {M["title"]} ({M["id"]}); ' + ('заказ голосов с неё разрешён, журнал трат и суточный лимит считаются здесь' if M['voices'] else f'голоса с неё не заказываются (заказывает {", ".join(M["order"]) or "никто: нет машины с voices: true"}; studio/machines.json), журнал ниже только этой машины'))
             print(f'ElevenLabs: оплачено заказов {s["orders"]}, букв {s["chars"]} (сегодня {s["today"]} из {L["charsPerDay"]}); из кэша {s["cached"]} (сбережено {s["saved"]} букв)')
             for f, v in s['byFilm'].items():
                 print(f'  {f}: заказов {v["orders"]}, букв {v["chars"]}, повторных дублей {v["rerolls"]}')

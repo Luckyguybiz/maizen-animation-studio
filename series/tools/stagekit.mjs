@@ -53,6 +53,8 @@ export const VOICE_MODEL = { model: 'eleven_multilingual_v2', stability: 0.5, si
 // key of her Qwen take (qwen), voice-eleven.py puts that take under the new key
 const STYLE = { JJ: 'fidgety', JJP: 'fidgety', MIK: 'calm', MIKS: 'commanding', MIKC: 'floating', SIS: 'commanding', SISB: 'commanding', SIS2: 'commanding', SIS3: 'commanding', SISL: 'calm', VIL: 'calm', VIL2: 'calm', VIL3: 'calm', PRI: 'calm' };
 const SND = path.join(SERIES, 'sounds').replace(/\\/g, '/');
+// the folder of the voice takes: E:/ai-voice/work on the Windows PC, STUDIO_VOICE_DIR on another machine (as film.py)
+const VOICE_ROOT = (process.env.STUDIO_VOICE_DIR || 'E:/ai-voice/work').replace(/\\/g, '/').replace(/\/$/, '');
 const sound = (name) => { const f = `${SND}/${name}.ogg`; return fs.existsSync(f) ? f : null; };
 
 // JJ's front door: two leaves, props of the town (make-town.py, scenekit.py)
@@ -300,7 +302,7 @@ export function buildScene(sc, takes) {
     for (let k = before; k < st.shots.length; k++) { beatOf[k] = i; doorsOf[k] = doorState; }
     if (doorState && typeof doorState === 'object') doorState = 'open';
   }
-  const plan = st.plan({ cues: [], sources: { game: SND, voice: 'E:/ai-voice/work/ep1' } }, []);
+  const plan = st.plan({ cues: [], sources: { game: SND, voice: `${VOICE_ROOT}/ep1` } }, []);
   // the cuts livelier (the owner, #20: «рывок камеры, наезд или облёт на склейке»): where the hero of the frame changes,
   // every other such cut comes in with a short whip of the lens (10 degrees settling in 0.22 s, by turns from the left
   // and the right); a face that turns to surprise or fear in a medium or wider shot gets a quick push in at that moment

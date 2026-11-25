@@ -6,6 +6,7 @@ import tempfile
 
 tmp = tempfile.mkdtemp(prefix='eleven-gate-')
 os.environ['STUDIO_DATA_DIR'] = tmp
+os.environ['STUDIO_MACHINE'] = 'pc'   # машина, которой заказ разрешён (studio/machines.json)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import eleven_gate as G   # noqa: E402
 
@@ -77,7 +78,16 @@ try:
 except RuntimeError:
     pass
 G.Gate('episode1', 'test', check_review=yes).call(send, TTS, body('This one fails.'), key='l6')   # после сбоя дубль ещё не оплачен
+# другая машина (Mac): заказа нет, потому что журнал трат и суточный лимит одни; готовый дубль из кэша отдаётся
+os.environ['STUDIO_MACHINE'] = 'mac'
+sent_before = len(sent)
+refused(lambda: G.Gate('episode1', 'test', check_review=yes).call(send, TTS, body('A line from the Mac.'), key='l7'), 'не заказываются')
+refused(lambda: G.Gate('episode1', 'test', check_review=yes, approved='владелец: можно').call(send, TTS, body('A line from the Mac.'), key='l7'), 'не заказываются')
+G.Gate('episode1', 'test', check_review=yes).call(send, TTS, body('Hello there, friend!'), key='l1')
+assert len(sent) == sent_before, 'с машины без права заказа запрос ушёл в службу'
+assert G.machine()['id'] == 'mac' and not G.machine()['voices'] and G.machine()['order'] == ['pc'], G.machine()
+os.environ['STUDIO_MACHINE'] = 'pc'
 s = G.status()
-assert s['orders'] == 6 and s['cached'] == 1 and s['saved'] == len('Hello there, friend!'), s
-assert s['byFilm']['episode1']['rerolls'] == 2 and len(s['refused']) >= 7, s
+assert s['orders'] == 6 and s['cached'] == 2 and s['saved'] == 2 * len('Hello there, friend!'), s
+assert s['byFilm']['episode1']['rerolls'] == 2 and len(s['refused']) >= 7 and s['machine']['voices'], s
 print('ворота ElevenLabs: все проверки прошли;', f"оплачено {s['orders']}, из кэша {s['cached']}, отказов {len(G.journal_rows()) - s['orders'] - s['cached'] - 1}")

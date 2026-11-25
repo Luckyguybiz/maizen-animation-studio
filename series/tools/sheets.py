@@ -10,6 +10,26 @@ import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def _font():
+    """the font of the digits on the frames: the studio's own (studio/fonts: DejaVu Sans Bold, a free licence), not
+    Arial of Windows, so that the sheets are made on a Mac too. ffmpeg's drawtext crashes on a font path with Cyrillic
+    (the project's folder on the PC; checked 26.11.2026: exit 0xC0000005), so from such a path the font is copied once
+    into the system's temp folder; drawtext also wants the colon of a drive letter escaped"""
+    src = os.path.join(os.path.dirname(os.path.dirname(HERE)), 'studio', 'fonts', 'DejaVuSans-Bold.ttf')
+    if not src.isascii():
+        import shutil
+        import tempfile
+        dst = os.path.join(tempfile.gettempdir(), 'maizen-fonts', 'DejaVuSans-Bold.ttf')
+        if not os.path.exists(dst) or os.path.getsize(dst) != os.path.getsize(src):
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            shutil.copyfile(src, dst)
+        src = dst
+    return src.replace(os.sep, '/').replace(':', chr(92) + ':')
+
+
+FONT = _font()
 EP = os.path.join(os.path.dirname(HERE), 'episode1')
 WORK = os.path.join(EP, 'render')
 OUT = os.path.join(WORK, 'sheets')
@@ -29,7 +49,7 @@ def sheet(name):
     for i, m in enumerate(mids):
         f = os.path.join(OUT, f'{name}-{i + 1:02d}.jpg')
         subprocess.run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-ss', f'{m:.2f}', '-i', mp4, '-frames:v', '1',
-                        '-vf', f"scale=480:270,drawtext=fontfile='C\:/Windows/Fonts/arialbd.ttf':text='{i + 1}':x=8:y=6:fontsize=28:fontcolor=yellow:borderw=2:bordercolor=black", f], check=True)
+                        '-vf', f"scale=480:270,drawtext=fontfile='{FONT}':text='{i + 1}':x=8:y=6:fontsize=28:fontcolor=yellow:borderw=2:bordercolor=black", f], check=True)
         frames.append(f)
     cols = 4
     rows = (len(frames) + cols - 1) // cols
@@ -75,7 +95,7 @@ def film_sheets(video, only=None, width=480):
             m = starts[n - 1] + film['shots'][n - 1]['dur'] * 0.55
             f = os.path.join(OUT, f'film-{sc["id"]}-{k + 1:02d}.jpg')
             subprocess.run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-ss', f'{m:.3f}', '-i', video, '-frames:v', '1',
-                            '-vf', f"scale={width}:{h},drawtext=fontfile='C\:/Windows/Fonts/arialbd.ttf':text='{k + 1}':x=8:y=6:fontsize=28:fontcolor=yellow:borderw=2:bordercolor=black", f], check=True)
+                            '-vf', f"scale={width}:{h},drawtext=fontfile='{FONT}':text='{k + 1}':x=8:y=6:fontsize=28:fontcolor=yellow:borderw=2:bordercolor=black", f], check=True)
             frames.append(f)
         cols = 4
         args = []
@@ -134,7 +154,7 @@ def piece_sheets(k, width=480):
             m = starts[n - 1] - base + film['shots'][n - 1]['dur'] * 0.55
             f = os.path.join(OUT, f'p{k:02d}-{sc["id"]}-{n:03d}.jpg')
             subprocess.run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-ss', f'{m:.3f}', '-i', video, '-frames:v', '1',
-                            '-vf', f"scale={width}:{h},drawtext=fontfile='C\:/Windows/Fonts/arialbd.ttf':text='{n - sc['shot0'] + 1}':x=8:y=6:fontsize=28:fontcolor=yellow:borderw=2:bordercolor=black", f], check=True)
+                            '-vf', f"scale={width}:{h},drawtext=fontfile='{FONT}':text='{n - sc['shot0'] + 1}':x=8:y=6:fontsize=28:fontcolor=yellow:borderw=2:bordercolor=black", f], check=True)
             frames.append(f)
         out = os.path.join(OUT, f'piece-{k:02d}-{sc["id"]}.jpg')
         if len(frames) == 1:

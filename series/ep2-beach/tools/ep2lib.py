@@ -9,9 +9,12 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 EP = os.path.dirname(HERE)
 SND = os.path.join(EP, 'sounds').replace('\\', '/')
-VOICE = 'E:/ai-voice/work/ep2-11labs'          # the takes of the lines (make-voices-ep2.py); a path without Cyrillic for the audio tools
+# the folder of the voice takes: E:/ai-voice/work on the Windows PC; on another machine the folder copied there, named by
+# STUDIO_VOICE_DIR (the variable the studio reads too: studio/lib/common.mjs, VOICE_WORK)
+VOICE_ROOT = (os.environ.get('STUDIO_VOICE_DIR') or 'E:/ai-voice/work').replace('\\', '/').rstrip('/')
+VOICE = f'{VOICE_ROOT}/ep2-11labs'          # the takes of the lines (make-voices-ep2.py); a path without Cyrillic for the audio tools
 LINES_OUT = os.path.join(EP, 'voice', 'lines.json')
-MUSIC = 'E:/ai-voice/work/ep2-11labs/music'          # make-music.py: one track per part
+MUSIC = f'{VOICE}/music'          # make-music.py: one track per part
 B = 2.5
 
 # places, studs

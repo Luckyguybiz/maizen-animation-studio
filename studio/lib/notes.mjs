@@ -6,6 +6,7 @@ import {
   readJson, writeJsonAtomic, saveDataUrl, copyInto, fileUrl, statSafe, isInside,
 } from './common.mjs';
 import { applySoft, cleanSoftPatch } from './soft.mjs';
+import { nextNoteId } from './machines.mjs';
 
 export const STATUS_RU = { open: 'открыто', in_progress: 'в работе', fixed: 'исправлено', verified: 'проверено' };
 /** кто написал заметку или запись её истории: «агент», «владелец», «менеджер ИМЯ» (менеджер пишет с сайта проверки) */
@@ -29,7 +30,9 @@ export function saveNotes(notes) {
   writeJsonAtomic(NOTES_FILE, notes);
 }
 
-const nextId = (notes) => notes.reduce((m, n) => Math.max(m, Number(n.id) || 0), 0) + 1;
+// the number of a new note: the next one in this machine's own block of numbers (machines.mjs). It was «the largest
+// number plus one»: two machines with one repository gave the same number to two notes
+const nextId = (notes) => nextNoteId(notes);
 const clean = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined && v !== null && v !== ''));
 
 /** строки "N. текст" из series/notes-review-*.md; заголовки "Раздел:" становятся group */

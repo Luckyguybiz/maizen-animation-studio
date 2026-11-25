@@ -21,8 +21,11 @@ EP = os.path.join(SERIES, 'episode1')
 WORK = os.path.join(EP, 'render')
 LIB = os.path.join(SERIES, 'tests', 'town', 'lib')
 SND = os.path.join(SERIES, 'sounds').replace('\\', '/')
-TAKES = 'E:/ai-voice/work/ep1/takes'
-FIT = 'E:/ai-voice/work/ep1/fit'
+# the folder of the voice takes: E:/ai-voice/work on the Windows PC; on another machine the folder copied there, named by
+# STUDIO_VOICE_DIR (the variable the studio reads too: studio/lib/common.mjs, VOICE_WORK)
+VOICE_ROOT = (os.environ.get('STUDIO_VOICE_DIR') or 'E:/ai-voice/work').replace('\\', '/').rstrip('/')
+TAKES = f'{VOICE_ROOT}/ep1/takes'
+FIT = f'{VOICE_ROOT}/ep1/fit'
 MUSIC_GAIN = -21
 
 MOOD = {
@@ -99,7 +102,7 @@ def plans(size):
         audio['music'] = [{'t': 0, 'file': f'{SND}/music/{mood}.ogg', 'gain': MUSIC_GAIN, 'from': round(start, 2)}]
         src = audio.setdefault('sources', {})
         src['game'] = SND
-        src['voice'] = 'E:/ai-voice/work/ep1'
+        src['voice'] = f'{VOICE_ROOT}/ep1'
         plan['width'], plan['height'] = w, h
         name = item.replace('old:', '')
         json.dump(plan, open(os.path.join(WORK, f'{name}.json'), 'w', encoding='utf-8'), indent=1, ensure_ascii=False)

@@ -18,7 +18,10 @@ BG, INK, MUTED = (28, 30, 36), (240, 240, 240), (150, 155, 165)
 
 
 def font(size, bold=False):
-    for f in (['C:/Windows/Fonts/arialbd.ttf'] if bold else []) + ['C:/Windows/Fonts/arial.ttf', '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf']:
+    # the studio's own font (studio/fonts: DejaVu Sans, a free licence, Cyrillic): the same card on Windows and on a Mac.
+    # It was Arial of Windows: on another system the card fell back to a font without Cyrillic
+    own = os.path.join(os.path.dirname(HERE), 'fonts')
+    for f in [os.path.join(own, 'DejaVuSans-Bold.ttf' if bold else 'DejaVuSans.ttf'), os.path.join(own, 'DejaVuSans.ttf')]:
         try:
             return ImageFont.truetype(f, size)
         except Exception:
@@ -28,10 +31,19 @@ def font(size, bold=False):
 
 def fit(draw, text, size, bold, width):
     f = font(size, bold)
-    while size > 12 and draw.textlength(text, font=f) > width:
-        size -= 2
+    while size > 10 and draw.textlength(text, font=f) > width:
+        size -= 1
         f = font(size, bold)
     return f
+
+
+def cut(draw, text, f, width):
+    """a line that is still wider than the card at the smallest size ends with dots instead of running off the edge"""
+    if draw.textlength(text, font=f) <= width:
+        return text
+    while len(text) > 4 and draw.textlength(text + '...', font=f) > width:
+        text = text[:-1]
+    return text.rstrip(' ,|') + '...'
 
 
 def card(picture, title, line2, line3):
@@ -44,9 +56,9 @@ def card(picture, title, line2, line3):
         pic = picture.resize((max(1, int(pw * k)), max(1, int(ph * k))), Image.NEAREST if pw <= 64 else Image.LANCZOS)
         im.paste(pic, ((W - pic.size[0]) // 2, 16 + (H - 150 - pic.size[1]) // 2), pic if pic.mode == 'RGBA' else None)
     y = H - 122
-    d.text((20, y), title, font=fit(d, title, 34, True, W - 40), fill=INK)
-    d.text((20, y + 46), line2, font=fit(d, line2, 22, False, W - 40), fill=INK)
-    d.text((20, y + 78), line3, font=fit(d, line3, 18, False, W - 40), fill=MUTED)
+    for text, dy, size, bold, ink in ((title, 0, 34, True, INK), (line2, 46, 22, False, INK), (line3, 78, 18, False, MUTED)):
+        f = fit(d, text, size, bold, W - 40)
+        d.text((20, y + dy), cut(d, text, f, W - 40), font=f, fill=ink)
     return im
 
 
