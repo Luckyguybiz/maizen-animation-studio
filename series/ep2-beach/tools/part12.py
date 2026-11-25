@@ -318,7 +318,7 @@ t = shot(1.6, {
     'MIKF': actor(WATER_JJ[0] + 4.8, -47.0, 165, 'idle_relaxed', 'joy', act=[{'t': 0.15, 'move': [0.0, 5.5], 'dur': 1.45}] + busy('dig', 'idle_relaxed', 0.0, 1.6, 0.4), dy=-1.9),
     # (the manager, #189: she looked away from the water): she faces the sea and hauls the rope, hand over hand
     'SIS': actor(WATER_JJ[0] + 3, -18.0, 0, 'pull_back', 'joy'),
-}, cam('SIS', [WATER_JJ[0] + 16, 11.0, -6.0], [WATER_JJ[0] + 3, 0, -32.0], 54), back=True)   # over her shoulder: the two coming in to her
+}, cam('JJ', [WATER_JJ[0] + 16, 11.0, -6.0], [WATER_JJ[0] + 3, 0, -32.0], 54), back=True)   # the lens on JJ coming in: the engine turns the hero of a shot to the lens, and she must face the sea   # over her shoulder: the two coming in to her
 cue(t + 0.1, 'liquid/swim3', -8)
 k = k_now()
 for w in ('JJ', 'MIKF'):
