@@ -61,8 +61,9 @@ t = shot(2.2, {**pillagers(act_b=[{'t': 0.0, 'pose': 'hands_up_small'}, {'t': 0.
                    act_1=busy('stand_neutral', 'hands_up_small', 0.0, 0.8, 0.4) + [{'t': 0.85, 'pose': 'push_hands'}, {'t': 1.25, 'pose': 'stand_neutral'}],
                    act_2=busy('stand_neutral', 'hands_up_small', 0.0, 1.7, 0.45) + [{'t': 1.75, 'pose': 'hands_up_small', 'lift': 0.4, 'dur': 0.3}])},
          cam('BOSS', [NX - 10, 17.0, NZ + 22], [NX, 3.0, NZ - 8], 50, move='push', amt=0.1),
-         props=[ball([BOSS_P[0], 5.8, BOSS_P[1] + 0.4], [P1_P[0] + 0.2, 4.6, P1_P[1] + 0.5], tm=0.2, dur=0.7, arc=4, t1=0.9),
-                ball([P1_P[0] + 0.2, 4.6, P1_P[1] + 0.5], [P2_P[0], 5.9, P2_P[1] + 0.4], tm=0.9, dur=0.85, arc=4.5, t0=0.9)], establish=True)
+         # (the owner, #239: the ball stuck in his head): the mate takes it on his forearms before him, not on his head
+         props=[ball([BOSS_P[0], 5.8, BOSS_P[1] + 0.4], [P1_P[0] + 0.2, 3.3, P1_P[1] + 1.3], tm=0.2, dur=0.7, arc=4, t1=0.9),
+                ball([P1_P[0] + 0.2, 3.3, P1_P[1] + 1.3], [P2_P[0], 5.9, P2_P[1] + 0.4], tm=0.9, dur=0.85, arc=4.5, t0=0.9)], establish=True)
 cue(t + 0.2, 'entity/player/attack/weak1', -8)
 cue(t + 0.9, 'entity/player/attack/weak2', -8)
 cue(t + 1.75, 'entity/player/attack/weak3', -8)
@@ -73,8 +74,8 @@ t = shot(1.8, {**pillagers(act_b=[{'t': 0.0, 'pose': 'hands_up_small'}, {'t': 0.
                    act_1=[{'t': 0.0, 'pose': 'stand_neutral'}, {'t': 0.55, 'pose': 'push_hands'}, {'t': 0.95, 'pose': 'hands_up_small'}, {'t': 1.4, 'pose': 'stand_neutral'}],
                    act_2=busy('stand_neutral', 'hands_up_small', 0.0, 1.8, 0.4))},
          cam('P1', [NX + 8, 3.8, NZ - 1.5], [NX - 3, 3.8, NZ - 9.5], 50),
-         props=[ball([BOSS_P[0], 6.0, BOSS_P[1] + 0.4], [P1_P[0] + 0.3, 4.4, P1_P[1] + 0.6], tm=0.1, dur=0.5, arc=2.5, t1=0.6),
-                ball([P1_P[0] + 0.3, 4.4, P1_P[1] + 0.6], [P1_P[0] + 0.2, 6.2, P1_P[1] + 0.2], tm=0.6, dur=0.45, arc=1.5, t0=0.6, t1=1.05),
+         props=[ball([BOSS_P[0], 6.0, BOSS_P[1] + 0.4], [P1_P[0] + 0.3, 3.3, P1_P[1] + 1.3], tm=0.1, dur=0.5, arc=2.5, t1=0.6),
+                ball([P1_P[0] + 0.3, 3.3, P1_P[1] + 1.3], [P1_P[0] + 0.2, 6.2, P1_P[1] + 0.2], tm=0.6, dur=0.45, arc=1.5, t0=0.6, t1=1.05),
                 ball([P1_P[0] + 0.2, 6.2, P1_P[1] + 0.2], [BOSS_P[0] + 1, 9.0, BOSS_P[1] - 1], tm=1.05, dur=0.75, arc=2.0, t0=1.05)])
 cue(t + 0.1, 'entity/player/attack/weak2', -8)
 cue(t + 0.6, 'entity/player/attack/weak1', -8)
@@ -226,18 +227,19 @@ say(t + 0.2, 'MIK', 'Point... for... nobody...', 1.3)
 
 # 21. the next rally (the owner: it was not clear what happened): low at the net, a pillager slithers under it on his
 # belly, grinning
-# (the manager, #175: a man lying on the sand there made no sense): he ducks under the net bent double, on tiptoe
-t = shot(1.2, {'P2': actor(NX + 1, NZ - 2, 0, 'sneak', 'smug', act=[{'t': 0.0, 'move': [0.0, 4.0], 'dur': 1.1}])},
+# (the owner, 26.11, #245, #246: he must crawl, a real crawl, and then catch JJ's foot): on his belly under the net,
+# arm over arm (the strokes of a swim on the sand), grinning
+t = shot(1.2, {'P2': actor(NX + 1, NZ - 2, 0, 'swim_a', 'smug', act=[{'t': 0.0, 'move': [0.0, 4.0], 'dur': 1.1}] + [{'t': round(0.15 + k * 0.25, 2), 'pose': 'swim_b' if k % 2 == 0 else 'swim_a'} for k in range(4)])},
          cam('P2', [NX + 6, 3.2, NZ + 12], [NX + 1, 2.2, NZ + 1], 48), back=True, fx=[fx('emote', 'P2', 0.6, icon='like', dur=0.6)])   # he comes out from under the net at us
 for k in (0.1, 0.5, 0.9):
     cue(t + k, f'block/sand/sand{6 + int(k * 5)}', -10)
 for g in ('slide', 'wall', 'ground'):
-    accept(f'{g} P2@{k_now()}', 'разбойник пригнувшись пролезает под сеткой')
+    accept(f'{g} P2@{k_now()}', 'разбойник ползёт на животе под сеткой')
 accept(f'hand P2@{k_now()}', 'разбойник пролезает под сеткой: она идёт по его лицу')
 
 # 22. JJ runs for the ball; the pillager's leg shoots out; JJ trips and slams face down into the sand
 TRIP = (NX + 1, NZ + 3)
-t = shot(1.8, {'P2': actor(TRIP[0] - 1.2, TRIP[1], -90, 'crouch_hide', 'smug', act=[{'t': 0.45, 'pose': 'kick_front'}, {'t': 0.9, 'pose': 'crouch_hide', 'face': 'laugh'}]),
+t = shot(1.8, {'P2': actor(TRIP[0] - 1.2, TRIP[1], -90, 'swim_a', 'smug', act=[{'t': 0.35, 'pose': 'swim_b'}, {'t': 0.9, 'pose': 'lying_face_down', 'face': 'laugh'}]),   # (#246) his hand shoots out and grabs JJ's foot
                'JJ': actor(TRIP[0] + 4, TRIP[1] + 4, 315, 'run_happy', 'joy', act=[{'t': 0.0, 'walk': [[TRIP[0] + 0.6, TRIP[1] + 0.4]], 'dur': 0.5, 'run': True},
                                                                                     {'t': 0.5, 'pose': 'fall_forward', 'face': 'surprise', 'lift': 0.8, 'move': [-1.0, -2.9], 'dur': 0.45},
                                                                                     {'t': 0.95, 'pose': 'lying_face_down', 'face': 'dizzy'}])},
@@ -248,7 +250,8 @@ cue(t + 0.45, 'entity/player/attack/knockback1', -6)
 cue(t + 0.95, 'damage/fallsmall', -4)
 for w in ('slide', 'wall', 'ground'):
     accept(f'{w} JJ@{k_now()}', 'JJ спотыкается о ногу разбойника и падает лицом в песок')
-    accept(f'{w} P2@{k_now()}', 'разбойник сидит на корточках и выставляет ногу')
+    accept(f'{w} P2@{k_now()}', 'разбойник лежит на песке и хватает JJ за ногу')
+accept(f'blocked JJ@{k_now()}', 'JJ падает за разбойником, который держит его за ногу')
 
 S['shots'][-1]['yaw_ok'] = True       # staged in the engine's way of yaw (25.11)
 # 23. the pillagers laugh: our point
@@ -330,5 +333,42 @@ accept('hand BOSS@4', 'главарь ловит мяч у лица')
 exec(action('part2v'))
 for sh in S['shots']:
     sh.setdefault('props', []).append(prop('vnet', [NX, 0, NZ], scale=0.125))
+
+
+# The ball in the hands (the owner, 26.11, #240, #241, #243, #248: «мяч не в руках, а в нём», «мяч левитирует, надо
+# сначала дать в руки»): a ball that waits in the air for its hit is held in both hands before the chest of who hits it
+# (the nearest body within 3 studs) until the moment of the hit; a ball that comes from far off is already flying
+# from the first frame. A ball held in one fist (in the body) is held in both hands too.
+def balls_in_hands():
+    import math
+    for sh in S['shots']:
+        for who, a in sh['actors'].items():
+            keep = []
+            for q in a.get('props', []):
+                if q.get('kind') == 'vball':
+                    a.setdefault('wear', []).append({'kind': 'vball', 'part': 'Torso', 'at': [0, 0.1, -1.05], 'scale': VB, 'turn': [0, 0, 0],
+                                                     't0': q.get('t0', 0.0), 't1': q.get('t1', 99.0)})
+                    a.setdefault('act', []).append({'t': q.get('t0', 0.0), 'pose': 'hold_item_forward'})
+                else:
+                    keep.append(q)
+            a['props'] = keep
+        for p in sh.get('props', []):
+            if p.get('kind') != 'vball' or not p.get('to') or (p.get('tm') or 0) < 0.15 or p.get('t0'):
+                continue
+            tm = p['tm']
+            near = sorted(((math.hypot(a['place'][0] - p['at'][0], a['place'][1] - p['at'][2]), w) for w, a in sh['actors'].items()), key=lambda x: x[0])
+            if near and near[0][0] < 3.0:
+                a = sh['actors'][near[0][1]]
+                a.setdefault('wear', []).append({'kind': 'vball', 'part': 'Torso', 'at': [0, 0.1, -1.05], 'scale': VB, 'turn': [0, 0, 0], 't0': 0.0, 't1': tm})
+                acts = a.setdefault('act', [])
+                if not any(x.get('pose') and x.get('t', 0) < tm - 0.05 for x in acts):
+                    acts.insert(0, {'t': 0.0, 'pose': 'hold_item_forward'})
+                p['t0'] = tm
+            else:
+                p['dur'] = round(p.get('dur', 0.9) + tm, 2)
+                p['tm'] = 0.0
+
+
+balls_in_hands()
 
 done()
