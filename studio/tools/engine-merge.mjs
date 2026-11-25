@@ -27,12 +27,15 @@ const git = (...args) => execFileSync('git', ['-C', ENGINE, ...args], { encoding
 function renders() {
   let rows = [];
   try {
-    const out = execFileSync('powershell', ['-NoProfile', '-Command', "Get-CimInstance Win32_Process -Filter \"Name='node.exe'\" | Select-Object ProcessId, CommandLine | ConvertTo-Json -Compress"], { encoding: 'utf8', windowsHide: true, maxBuffer: 1 << 26 });
+    const out = execFileSync('powershell', ['-NoProfile', '-Command', "Get-CimInstance Win32_Process -Filter \"Name='node.exe' OR Name='python.exe' OR Name='python3.exe' OR Name='bash.exe' OR Name='sh.exe'\" | Select-Object ProcessId, CommandLine | ConvertTo-Json -Compress"], { encoding: 'utf8', windowsHide: true, maxBuffer: 1 << 26 });
     const j = JSON.parse(out || '[]');
     rows = Array.isArray(j) ? j : [j];
   } catch (e) { return { error: `процессы не прочитаны: ${String(e.message).split('\n')[0]}` }; }
   // (рендер часто запускают из папки движка относительным путём, без её имени в команде: всё, что не названо копией
   // sancho-engine-<тема>, считается рабочим движком)
+  // (26.11.2026: смотрим и python, и bash. Фильм рисуется кусками: render-film.py и render-parts.sh ставят в очередь
+  // по одному куску, и между кусками нет ни билета, ни render-blocky; слияние в такую щель дало бы один ролик на двух
+  // версиях движка. Сам постановщик кусков жив всё это время: он и есть признак «рисуют»)
   const mine = rows.filter((p) => p && typeof p.CommandLine === 'string' && /render-blocky|cli-blocky|render-film|render-parts/.test(p.CommandLine) && !/sancho-engine-[a-z]/i.test(p.CommandLine) && !/--check(\s|$|")/.test(p.CommandLine));
   return { list: mine.map((p) => ({ pid: p.ProcessId, what: p.CommandLine.replace(/^.*?(render-blocky|cli-blocky|render-film)[^ ]*\s*/, '$1 ').slice(0, 140) })) };
 }
