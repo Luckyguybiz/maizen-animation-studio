@@ -91,7 +91,7 @@ part('part8s')
 SX, SZ = -165.0, 14.0
 SELLER = (SX, SZ)
 JJ_A, SIS_A, MIK_A = (SX - 4.0, SZ - 10.0), (SX + 0.5, SZ - 10.5), (SX + 4.5, SZ - 10.0)
-SLICES = [prop('slice', [SX + dx, 2.6, SZ - 3.6], scale=0.035) for dx in (-1.6, 0.0, 1.6)]
+SLICES = [prop('slice', [SX + dx, 3.0, SZ - 3.6], scale=0.035) for dx in (-1.6, 0.0, 1.6)]
 
 # 1. wide: the three walk up to the striped stand, the host behind the counter in an apron of a smile
 t = shot(2.4, {'JJ': actor(JJ_A[0] - 2, JJ_A[1] - 8, 180, 'stand_smile', 'joy', act=[{'t': 0.0, 'walk': [list(JJ_A)], 'dur': 2.2}]),

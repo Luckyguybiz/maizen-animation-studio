@@ -181,7 +181,7 @@ cue(t + 1.3, 'mob/chicken/step1', -8)
 # 39. it pecks his nose; he wrinkles it and sneezes, the chicken jumps
 t = shot(1.3, {
     'JJ': actor(*JJ_BED, 0, 'lying_back', 'closed', act=snore(0.0, 0.6) + [{'t': 0.6, 'face': 'surprise', 'lift': 0.2, 'dur': 0.2}]),
-}, cam('JJ', E(-4.5, 4.6, 8.5), E(0, 1.0, 1.4), 44, shake=0.3, shake_t=0.65),   # (the manager, #185: nobody could tell what happened) wider: the chicken at his nose and his face both clear; the sneeze a jolt of the body, not the head's jerk
+}, cam('JJ', E(-5.5, 5.0, 2.2), E(0, 1.0, 1.2), 44, shake=0.3, shake_t=0.65),   # (the manager, #185: nobody could tell what happened) wider: the chicken at his nose and his face both clear; the sneeze a jolt of the body, not the head's jerk
     props=[BODY] + critter(PECK, FACE, t0=0.0, t1=0.65, every=0.16, scale=CHICK, yaw=180)
     + critter(FLAP, FACE, to=[FACE[0], FACE[1] + 1.2, FACE[2]], t0=0.65, every=0.08, tm=0.65, dur=0.3, scale=CHICK, yaw=180, arc=0.5))
 cue(t + 0.1, 'mob/chicken/say2', -6)

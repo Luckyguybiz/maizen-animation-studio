@@ -316,8 +316,9 @@ S['shots'][-1]['yaw_ok'] = True       # staged in the engine's way of yaw (25.11
 t = shot(1.6, {
     'JJ': actor(WATER_JJ[0] + 2, -48.0, 180, 'swim_a', 'joy', act=[{'t': 0.0, 'move': [0.0, 8.5], 'dur': 1.6}] + busy('swim_a', 'swim_b', 0.0, 1.6, 0.27), dy=-2.0, wear=[DUCK_WET]),
     'MIKF': actor(WATER_JJ[0] + 4.8, -47.0, 165, 'idle_relaxed', 'joy', act=[{'t': 0.15, 'move': [0.0, 5.5], 'dur': 1.45}] + busy('dig', 'idle_relaxed', 0.0, 1.6, 0.4), dy=-1.9),
-    'SIS': actor(WATER_JJ[0] + 3, -18.0, 180, 'pull_back', 'joy', act=busy('pull_back', 'stand_smile', 0.0, 1.6, 0.4)),
-}, cam('SIS', [WATER_JJ[0] + 16, 11.0, -6.0], [WATER_JJ[0] + 3, 0, -32.0], 54))
+    # (the manager, #189: she looked away from the water): she faces the sea and hauls the rope, hand over hand
+    'SIS': actor(WATER_JJ[0] + 3, -18.0, 0, 'pull_back', 'joy'),
+}, cam('SIS', [WATER_JJ[0] + 16, 11.0, -6.0], [WATER_JJ[0] + 3, 0, -32.0], 54), back=True)   # over her shoulder: the two coming in to her
 cue(t + 0.1, 'liquid/swim3', -8)
 k = k_now()
 for w in ('JJ', 'MIKF'):

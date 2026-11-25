@@ -172,8 +172,12 @@ say(t + 0.1, 'JJ', 'Hahaha! Serves them right!', 1.4)
 accept('slide JJ@10', 'JJ обнимает сестру сбоку, переступает')
 
 # 131-132. the host comes with his notepad and feels the castle's wall: perfect
-t = shot(2.2, {'HOST': actor(HOST_F[0] + 6, HOST_F[1], -90, 'stand_neutral', 'surprise', act=[{'t': 0.0, 'walk': [[GREAT[0] + 14.5, GREAT[1] + 4]], 'dur': 1.4}, {'t': 1.5, 'pose': 'reach_table', 'face': 'joy'}])},
-         cam('HOST', [GREAT[0] + 24, 5.0, GREAT[1] + 12], [GREAT[0] + 12, 4.0, GREAT[1] + 4], 46), props=[great('castle_great3')])
+# (the manager, #213: he did something odd): he runs up, stops dead and looks up at the great castle, amazed
+t = shot(2.2, {'HOST': actor(HOST_F[0] + 6, HOST_F[1], -90, 'run_happy', 'surprise', act=[{'t': 0.0, 'walk': [[GREAT[0] + 14.5, GREAT[1] + 4]], 'dur': 1.4, 'run': True},
+                                                                                    {'t': 1.45, 'pose': 'look_up_at_giant', 'face': 'surprise'}, {'t': 1.85, 'pose': 'hands_to_face_shock', 'face': 'joy'}])},
+         cam('HOST', [GREAT[0] + 24, 5.0, GREAT[1] + 12], [GREAT[0] + 12, 4.0, GREAT[1] + 4], 46), props=[great('castle_great3')],
+         fx=[fx('emote', 'HOST', 1.2, icon='exclaim', dur=0.8)])
+accept(f'slide HOST@{len(S["shots"])}', 'ведущий бегом подбегает к замку по песку')
 say(t + 1.4, 'HOST', 'Magnificent!', 0.8)
 
 # 133-134. he turns, and everyone looks at Mikey's plot, where Mikey stands alone
@@ -231,6 +235,15 @@ for sh in S['shots']:
             fx('smoke', 'DSIS', 0.0, dur=d, rate=3, color=[120, 20, 20], size=0.9),
         ] + [{'type': 'crumbs', 't': round(k * 0.5, 2), 'at': [x, 0.3, z], 'tex': 'sand'} for k in range(int(d / 0.5))]
           + [fx('spark', 'DSIS', round(0.3 + k * 0.7, 2), color=RED, count=10) for k in range(int(d / 0.7))])
+# (the manager, #212: the castle of the last shot was gone in the next): once whole, the great castle is a prop of every
+# later shot of the part (a prop exists only in the shots that list it)
+_whole = False
+for sh in S['shots']:
+    kinds = [q.get('kind') for q in sh.get('props', [])]
+    if 'castle_great3' in kinds:
+        _whole = True
+    elif _whole and not any(str(k).startswith('castle_great') for k in kinds):
+        sh.setdefault('props', []).append(great('castle_great3'))
 done()
 
 # ================================================================ part 7: the fin unmasked

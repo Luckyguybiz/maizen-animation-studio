@@ -55,13 +55,10 @@ with after(16):
 with after(25):
     HOP = (JJ_P[0] + 2, JJ_P[1] + 3)
     t = shot(2.0, {'JJ': actor(*HOP, 0, 'scared_hands_up', 'shout', act=[{'t': 0.0, 'walk': [[HOP[0] + 2, HOP[1] + 2], [HOP[0], HOP[1] + 4], [HOP[0] - 2, HOP[1] + 2]], 'dur': 1.3, 'run': True}] + [{'t': round(0.1 + k * 0.3, 2), 'lift': 0.5, 'dur': 0.25} for k in range(4)],
-                               wear=worn_crab('Right Arm', (0, -1.25, -0.35), (0, 0, 0), t1=1.45)),
-                   'SIS': actor(HOP[0] - 3.5, HOP[1] + 2.5, yaw_to((HOP[0] - 3.5, HOP[1] + 2.5), (HOP[0] - 2, HOP[1] + 2)), 'wind_up_r', 'anger', act=[{'t': 1.3, 'pose': 'punch_r'}], props=[{'kind': 'spade', 'hand': 'Right', 'scale': 0.07}]),
-                   'MIK': actor(HOP[0] + 5, HOP[1] + 4, yaw_to((HOP[0] + 5, HOP[1] + 4), HOP), 'hands_cover_eyes', 'fear')},
-             cam('JJ', [HOP[0], 4.8, HOP[1] + 13], [HOP[0], 3.0, HOP[1] + 2], 54),
-             props=[prop('crab', [HOP[0] - 2, 3.6, HOP[1] + 2], to=[C3[0] - 10, 9, C3[1] - 4], tm=1.45, dur=0.55, spin=700, arc=3, scale=0.3, t0=1.45)],
-             fx=[fx('crit', 'SIS', 1.4, count=8)], keep_hands=True)
-    cue(t + 1.4, 'random/bow', -6)
+                               ),   # (the crab is on the boss's head by now: the manager, #208, #209) he hops on his sore foot
+                   'SIS': actor(HOP[0] - 3.5, HOP[1] + 2.5, yaw_to((HOP[0] - 3.5, HOP[1] + 2.5), (HOP[0] - 2, HOP[1] + 2)), 'hands_hips', 'worry', act=[{'t': 1.3, 'pose': 'hold_out_r', 'face': 'joy'}]),
+                   'MIK': actor(HOP[0] + 5, HOP[1] + 4, yaw_to((HOP[0] + 5, HOP[1] + 4), HOP), 'hands_cover_eyes', 'fear', act=[{'t': 1.2, 'pose': 'laugh_bend', 'face': 'laugh'}])},
+             cam('JJ', [HOP[0], 4.8, HOP[1] + 13], [HOP[0], 3.0, HOP[1] + 2], 54), keep_hands=True)
 
 # 9, after shot 29: two pillagers heave the barrel onto their shoulders like a ram and start their run
 with after(29):
@@ -77,15 +74,12 @@ with after(29):
 # 10, after shot 35: the barrel goes straight through the castle: blocks fly, a cloud of dust
 with after(35):
     t = shot(2.0, {'JJ': actor(C1[0] - 7, C1[1] + 6, yaw_to((C1[0] - 7, C1[1] + 6), C1), 'stand_worried', 'fear', act=[{'t': 0.6, 'pose': 'scared_hands_up'}]), 'SIS': actor(C1[0] - 4.5, C1[1] + 7.5, yaw_to((C1[0] - 4.5, C1[1] + 7.5), C1), 'stand_worried', 'fear', act=[{'t': 0.65, 'pose': 'hands_to_face_shock'}])}, cam('JJ', [C1[0] + 12, 5.0, C1[1] + 12], [C1[0], 2.4, C1[1]], 52, shake=0.4, shake_t=0.6),
-             props=[castle('castle_jj3', C1, t1=0.6),
-                    prop('barrel', [C1[0] + 14, 3.0, C1[1] + 2], to=[C1[0] - 14, 3.0, C1[1] - 2], tm=0.0, dur=1.6, scale=0.8, spin=720),
-                    castle('castle_jj1', C1, t0=0.6)]
-             + [prop('sandpile1', [C1[0] + dx, 2.0, C1[1] + dz], to=[C1[0] + dx * 3, 0, C1[1] + dz * 3], tm=0.6, dur=0.7, arc=3, spin=200, scale=0.25, t0=0.6)
-                for dx, dz in ((1.5, 1.0), (-1.2, 1.4), (1.0, -1.6), (-1.6, -0.8))],
-             fx=[{'type': 'poof', 't': 0.6, 'at': [C1[0], 2.0, C1[1]], 'count': 20, 'color': [230, 215, 160]},
-                 {'type': 'crumbs', 't': 0.6, 'at': [C1[0], 2.5, C1[1]], 'tex': 'sand', 'count': 20}])
-    cue(t + 0.6, 'block/sand/sand12', -2)
-    cue(t + 0.9, 'damage/fallsmall', -4)
+             # (the manager, #211: nobody could tell what went on; the castle was gone already): the empty barrel rolls
+             # away over the puddle where the castle stood, the last of its water splashing out
+             props=[castle('puddle', C1), prop('barrel', [C1[0] + 6, 1.2, C1[1] - 4], to=[C1[0] - 12, 1.2, C1[1] + 2], tm=0.1, dur=1.8, scale=0.6, spin=-540)],
+             fx=[{'type': 'splash', 't': round(0.2 + k * 0.4, 2), 'at': [round(C1[0] + 6 - 18 * (0.1 + k * 0.4) / 1.8, 2), 0.4, round(C1[1] - 4 + 6 * (0.1 + k * 0.4) / 1.8, 2)], 'count': 10} for k in range(4)])
+    cue(t + 0.3, 'item/bucket/empty1', -6)
+    cue(t + 1.2, 'liquid/splash2', -8)
 
 # 11, after shot 37: on the ruins a flag sinks slowly; JJ on his knees, his lip shaking; Mikey puts a hand on his shoulder
 with after(37):

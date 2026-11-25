@@ -271,13 +271,15 @@ t = shot(0.8, {'JJ': actor(*JJ_P, 90, 'dig', 'joy')},
 cue(t + 0.3, 'entity/player/attack/strong2', -6)
 
 # 86. his eyes go huge
-t = shot(0.9, {'JJ': actor(*JJ_P, 120, 'dig', 'shout', act=[{'t': 0.0, 'pose': 'jolt_startle', 'lift': 0.4}])},
-         cam('JJ', [JJ_P[0] + 3, 4.4, JJ_P[1] + 5], [JJ_P[0], 4.3, JJ_P[1]], 38, punch=0.3, punch_t=0.0),
+# (the manager, #208: the crab was gone and he did not jump): it hangs on his foot, he leaps up in fright
+t = shot(0.9, {'JJ': actor(*JJ_P, 120, 'dig', 'shout', act=[{'t': 0.0, 'pose': 'scared_hands_up', 'lift': 0.9, 'dur': 0.4}],
+                           wear=worn_crab('Right Leg', (0, -1.7, -0.45), (0, 0, 0)))},
+         cam('JJ', [JJ_P[0] + 4.5, 3.6, JJ_P[1] + 6.5], [JJ_P[0], 2.8, JJ_P[1]], 44, punch=0.3, punch_t=0.0),
          fx=[fx('emote', 'JJ', 0.0, icon='exclaim', dur=0.8)])
 say(t + 0.05, 'JJ', 'OWWW!', 0.7)
 
 # 87. he hops round the sand on one foot, the crab hanging on
-t = shot(2.2, {'JJ': actor(*JJ_P, 120, 'jump_joy', 'cry', act=[{'t': 0.0, 'move': [-6.0, 4.0], 'dur': 2.0}] + [{'t': k / 10, 'lift': 0.6} for k in range(0, 22, 4)] + busy('jump_joy', 'scream_arms_up', 0.0, 2.2, 0.4))},
+t = shot(2.2, {'JJ': actor(*JJ_P, 120, 'jump_joy', 'cry', act=[{'t': 0.0, 'move': [-6.0, 4.0], 'dur': 2.0}] + [{'t': k / 10, 'lift': 0.6} for k in range(0, 22, 4)] + [{'t': 0.0, 'pose': 'scream_arms_up'}], wear=worn_crab('Right Leg', (0, -1.7, -0.45), (0, 0, 0)))},   # the crab on his foot the whole hop (#208)
          cam('JJ', [JJ_P[0] - 3, 4.6, JJ_P[1] + 13], [JJ_P[0] - 3, 3.0, JJ_P[1] + 2], 46),
          fx=[fx('tears', 'JJ', 0.0, dur=2.0)])
 for k in range(0, 22, 4):
@@ -294,15 +296,17 @@ t = shot(1.4, {
     'JJ': actor(*JJ_HOP, 90, 'cry_standing', 'cry'),
     'SIS': actor(JJ_HOP[0] + 2.6, JJ_HOP[1], -90, 'pull_back', 'anger', act=[{'t': 0.3, 'pose': 'point_forward'}, {'t': 0.9, 'pose': 'hands_hips'}]),
 }, cam('SIS', [JJ_HOP[0] + 1, 4.4, JJ_HOP[1] + 8], [JJ_HOP[0] + 1.3, 3.6, JJ_HOP[1]], 44),
-    props=[prop('crab', [JJ_HOP[0] + 1.3, 6.4, JJ_HOP[1] - 0.6], to=[JJ_HOP[0] + 20, 12, JJ_HOP[1] - 6], tm=0.35, dur=0.9, scale=0.3, spin=600)])
+    # (the manager, #209: it flew off from somewhere above): from her hand at his foot, up and away to the pillagers
+    props=[prop('crab', [JJ_HOP[0] + 2.3, 0.6, JJ_HOP[1] + 0.2], to=[JJ_HOP[0] + 2.4, 3.4, JJ_HOP[1] - 0.2], tm=0.0, dur=0.35, scale=0.3, t1=0.35),
+           prop('crab', [JJ_HOP[0] + 2.4, 3.4, JJ_HOP[1] - 0.2], to=[JJ_HOP[0] + 20, 12, JJ_HOP[1] - 6], tm=0.35, dur=0.9, arc=3, scale=0.3, spin=600, t0=0.35)])
 cue(t + 0.35, 'entity/player/attack/sweep2', -6)
 say(t + 0.1, 'SIS', 'Shoo!', 0.6)
 
 # 90. wide: the crab flies right onto the pillagers' plot...
 t = shot(1.3, {
-    'BOSS': actor(*BOSS_P, 90, 'dig', 'smug', act=busy('dig', 'look_down', 0.0, 1.3, 0.4)),
+    'BOSS': actor(*BOSS_P, 90, 'dig', 'smug', act=busy('dig', 'look_down', 0.0, 1.3, 0.4), wear=worn_crab(t0=1.0)),   # (#209) it holds on to his head from where it lands
 }, cam('BOSS', [C3[0] - 12, 6.0, C3[1] + 12], [C3[0] - 4, 3.0, C3[1]], 46),
-    props=[BAD, prop('crab', [C3[0] - 30, 14, C3[1] - 4], to=[BOSS_P[0], 6.4, BOSS_P[1]], tm=0.0, dur=1.0, scale=0.3, spin=400)])
+    props=[BAD, prop('crab', [C3[0] - 30, 14, C3[1] - 4], to=[BOSS_P[0], 5.4, BOSS_P[1]], tm=0.0, dur=1.0, scale=0.3, spin=400, t1=1.0)])   # (#209) it comes down on his head
 
 # 91. ...and grabs the boss by the nose
 # (the owner, #132: the crab hung in the air over him): it hangs on by his nose, worn on his head, snapping
@@ -336,7 +340,9 @@ t = shot(1.8, {
     'BOSS': actor(BR[0] + 3, BR[1], -90, 'carry_box', 'anger', act=[{'t': 0.0, 'walk': [[BR[0] - 9, BR[1] + 4]], 'dur': 1.8}]),
     'P1': actor(BR[0] + 5, BR[1] + 1.6, -90, 'carry_box', 'anger', act=[{'t': 0.0, 'walk': [[BR[0] - 7, BR[1] + 5.6]], 'dur': 1.8}]),
 }, cam('BOSS', [BR[0] - 4, 4.4, BR[1] + 13], [BR[0] - 3, 3.0, BR[1] + 2], 46),
-    props=[prop('barrel', [BR[0] - 1.6, 0, BR[1] + 0.8], to=[BR[0] - 13.6, 0, BR[1] + 4.8], tm=0.0, dur=1.8, scale=0.6)])
+    # (the manager, #210: the barrel went on its own): carried between the two at their hands, water slopping
+    props=[prop('barrel', [BR[0] + 4, 1.4, BR[1] + 0.8], to=[BR[0] - 8, 1.4, BR[1] + 4.8], tm=0.0, dur=1.8, scale=0.6)],
+    fx=[{'type': 'splash', 't': round(0.3 + k * 0.5, 2), 'at': [round(BR[0] + 4 - 12 * (0.3 + k * 0.5) / 1.8, 2), 3.0, round(BR[1] + 0.8 + 4 * (0.3 + k * 0.5) / 1.8, 2)], 'count': 8} for k in range(3)])
 cue(t + 0.2, 'mob/pillager/idle2', -6)
 say(t + 0.2, 'BOSS', 'Hmph! Let\'s see them beat THIS!', 1.5)
 
@@ -348,8 +354,10 @@ t = shot(1.2, {'BOSS': actor(*B2, -120, 'angry_shout_point', 'anger', act=shake(
 # 97. they run at the castle with the barrel
 t = shot(1.0, {
     'BOSS': actor(*B2, -120, 'carry_box', 'anger', act=[{'t': 0.0, 'walk': [[C1[0] + 9, C1[1] - 4]], 'dur': 1.0, 'run': True}]),
+    'P1': actor(B2[0] + 2, B2[1] + 1.6, -120, 'carry_box', 'anger', act=[{'t': 0.0, 'walk': [[C1[0] + 11, C1[1] - 2.4]], 'dur': 1.0, 'run': True}]),
 }, cam('BOSS', [C1[0] + 4, 3.8, C1[1] + 6], [C1[0] + 14, 3.0, C1[1] - 4], 46),
-    props=[prop('barrel', [B2[0] - 3.0, 0, B2[1] - 1.4], to=[C1[0] + 6.0, 0, C1[1] - 5.4], tm=0.0, dur=1.0, scale=0.6)])
+    props=[prop('barrel', [B2[0] + 1, 1.4, B2[1] + 0.8], to=[C1[0] + 10, 1.4, C1[1] - 3.2], tm=0.0, dur=1.0, scale=0.6)])   # (#210) between the two
+accept(f'ground P1@{len(S["shots"])}', 'разбойник с бочкой добегает до края участка: один кадр')
 for k in (0.1, 0.4, 0.7):
     cue(t + k, 'block/sand/sand5', -8)
 
@@ -363,7 +371,7 @@ t = shot(1.8, {**team(face_jj='fear', face_sis='surprise', jj=busy('scared_hands
          cam('JJ', [C1[0] - 3, 6.0, C1[1] + 12], [C1[0] + 2, 2.0, C1[1] - 1], 48, shake=0.3, shake_t=0.3),
          props=[castle('castle_jj3', t1=0.7), castle('puddle', t0=0.7), prop('barrel', [C1[0] + 6.0, 0, C1[1] - 5.4], scale=0.6),
                 prop('wave', [C1[0] + 6, 0, C1[1] - 3], to=[C1[0] - 1, 0, C1[1] + 0.5], tm=0.1, dur=0.6, scale=0.5, t1=0.9)],
-         fx=[fx('splash', 'JJ', 0.6), fx('splash', 'SIS', 0.65)])
+         fx=[fx('splash', 'JJ', 0.6), fx('splash', 'SIS', 0.65)] + [{'type': 'splash', 't': round(0.1 + k * 0.1, 2), 'at': [round(C1[0] + 6 - k * 1.2, 2), 1.2, round(C1[1] - 5 + k * 0.8, 2)], 'count': 16} for k in range(5)])   # (#211) the sea water pours out of the barrel onto the castle
 cue(t + 0.1, 'item/bucket/empty1', -2)
 cue(t + 0.6, 'liquid/heavy_splash', -2)
 cue(t + 0.9, 'random/fizz', -8)
