@@ -172,6 +172,11 @@ def wide(on, eye, look, fov=50, **kw):
     return cam(on, list(eye), list(look), fov, **kw)
 
 
+def ep2lib_cut_texts():
+    """the texts of the lines of this scene that ep2lib cuts by their ids (CUT_TEXT is filled from the map by part())"""
+    return set()
+
+
 def est(text):
     """how long a line takes before its take exists (the take, once made, sets it)"""
     return round(max(0.8, 0.068 * len(text) + 0.45), 2)
@@ -181,6 +186,9 @@ def beat(actors, c, lines=(), dur=None, gaze=True, **kw):
     """one shot with its lines: (who, text) or (who, text, second in the shot); the shot lasts as the lines need. The
     listeners of the shot look at whoever speaks first (the gaze of the shot; `gaze=False`: none, a dict: as given)."""
     plan, t = [], 0.12
+    # a line the editor's map takes out does not hold the shot open: no silent tail where it was (the engine's idle and
+    # pause stop a render)
+    lines = [l for l in lines if l[1].strip() not in CUT_TEXT and l[1].strip() not in ep2lib_cut_texts()]
     for l in lines:
         who, text = l[0], l[1]
         off = l[2] if len(l) > 2 else t
@@ -319,6 +327,44 @@ def bandit_faces():
                         x['face'] = 'smug'
 
 
+SETTLE = {'joy': ('proud_hands_hips', 'hand_on_chest'), 'laugh': ('hands_up_small', 'proud_hands_hips'), 'love': ('hand_on_chest', 'stand_smile'),
+          'smug': ('arms_crossed_smug', 'evil_rub_hands'), 'anger': ('arms_crossed_annoyed', 'angry_fists'), 'shout': ('angry_fists', 'arms_crossed_annoyed'),
+          'worry': ('stand_worried', 'head_tilt_curious'), 'fear': ('stand_worried', 'cower'), 'surprise': ('head_tilt_curious', 'hands_up_small'),
+          'sad': ('sad_slump', 'look_down'), 'cry': ('sad_slump', 'look_down'), 'calm': ('stand_smile', 'head_tilt_curious')}
+STILL_POSES = ('sit', 'lying', 'sleep', 'hole', 'fall', 'cower', 'run')
+
+
+def settle_tails(plan_file, least=1.0):
+    """a silent tail of a shot (the scene's last music after its last line, a shot held after its line) gets a reaction:
+    every standing body takes two different gestures of its mood, one after the other (the engine's idle and pause: no
+    body may stand doing nothing over 1.5 s; not the twitch of two poses in turn)"""
+    import json as _j
+    plan = _j.load(open(plan_file, encoding='utf-8'))
+    t0, n = 0.0, 0
+    for sh in plan['shots']:
+        lines_end = max([l['t'] + l['dur'] - t0 for l in plan['lines'] if t0 <= l['t'] < t0 + sh['dur']] + [0.0])
+        for who, a in sh['actors'].items():
+            acts = a.get('act', [])
+            if any(x.get('do') == 'snore' for x in acts):
+                continue
+            ends = [x.get('t', 0.0) + x.get('dur', 0.35) for x in acts if not x.get('sway') and 'cycle' not in x]
+            last = max(ends + [lines_end])
+            if sh['dur'] - last < least:
+                continue
+            poses = [str(a.get('pose', ''))] + [str(x.get('pose', '')) for x in acts if 'pose' in x]
+            if any(w in poses[-1] for w in STILL_POSES):
+                continue
+            face = next((x['face'] for x in reversed(acts) if 'face' in x), a.get('face', 'calm'))
+            p1, p2 = SETTLE.get(face, SETTLE['calm'])
+            gap = (sh['dur'] - last) / 2
+            acts += [{'t': round(last + 0.1, 2), 'pose': p1, 'dur': 0.35}, {'t': round(last + 0.1 + gap, 2), 'pose': p2, 'dur': 0.35}]
+            a['act'] = acts
+            n += 1
+        t0 += sh['dur']
+    if n:
+        _j.dump(plan, open(plan_file, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+
+
 def finish(music=None):
     bandit_faces()
     stand_after_runs()
@@ -334,6 +380,7 @@ def finish(music=None):
         music = {'file': track, 'gain': -9.0, 'fadeIn': 0.1, 'fadeOut': 0.3}
     done(music)
     pid = S['id']
+    settle_tails(os.path.join(EP, 'scenes', pid, 'plan.json'))
     # a second angle for every long shot of two lines (the editor, 25.11), cut by the engine's own splitShot
     pref = []
     if PREFER:
