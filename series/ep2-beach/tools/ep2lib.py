@@ -584,7 +584,7 @@ def game_creatures():
 # and the owner saw «персонажи смотрят не туда, стоят спинами» (#99, #105-#109). Their yaws and turns are mirrored here;
 # a shot staged with yaw_to (or by hand in the engine's way) says so with yaw_ok=True. part3 is staged anew with yaw_to.
 # (part2v is not here: it was staged again on 24.11 in the engine's way; the referee facing his court showed it, #117)
-LEGACY_YAW = {'part12', 'part4', 'part4m', 'part5', 'part6', 'part7', 'part8', 'part8s', 'part8b', 'part9'}
+LEGACY_YAW = {'part12', 'part4', 'part4m', 'part5', 'part6', 'part8', 'part8s', 'part8b', 'part9'}   # part7 staged anew 25.11
 
 
 def mirror_legacy_yaw():

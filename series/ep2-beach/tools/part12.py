@@ -19,7 +19,7 @@ FIN1 = swim('fin', FIN_FAR, (FIN_NEAR[0] + 14, FIN_NEAR[1] - 3), 2.2, scale=FIN_
 # 1. wide over the sea, a slow push: Mikey asleep on his ring, a fin cutting towards him from the east (the threat at 1 s)
 t = shot(2.2, {
     'MIKF': actor(MX, MZ, 160, 'idle_relaxed', 'closed', act=snore(0.0, 2.2), dy=-1.9),
-}, cam('MIKF', [MX - 14, 9.0, MZ + 26], [MX + 8, 0.5, MZ - 4], 50, move='push', amt=0.15),
+}, cam('MIKF', [MX - 14, 9.0, MZ + 26], [MX + 3, 1.0, MZ - 1], 50, move='push', amt=0.15),   # the lens aims at Mikey: the focus holds the aim (#145: he was blurred)
     props=FIN1[0], fx=FIN1[1], establish=True)
 cue(t, 'ambient/underwater/additions/bubbles1', -14)
 cue(t + 0.3, 'note/bass', -6)

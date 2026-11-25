@@ -130,12 +130,23 @@ cue(t + 0.8, 'random/explode3', -4)
 cue(t + 0.85, 'block/sand/sand21', 0)
 
 # 128. three heads sticking out of the heap, dizzy
-t = shot(1.8, {'BOSS': actor(C3[0] - 1.2, C3[1], 180, 'hole_peek', 'dizzy', act=shake(0.0, 1.8, 1.0), dy=-1.8),
-               'P1': actor(C3[0] + 1.4, C3[1] + 0.6, 160, 'hole_peek', 'dizzy', act=shake(0.1, 1.7, 1.2), dy=-1.8),
-               'P2': actor(C3[0], C3[1] + 2.2, 200, 'hole_peek', 'dizzy', act=shake(0.2, 1.6, 0.9), dy=-1.8)},
-         cam('BOSS', [C3[0] - 1, 7.5, C3[1] + 8], [C3[0], 1.2, C3[1] + 0.5], 42), props=[HEAP],
-         fx=[fx('dizzy', 'BOSS', 0.1, dur=1.6), fx('dizzy', 'P1', 0.2, dur=1.5)])
+t = shot(1.8, {'BOSS': actor(C3[0] - 1.5, C3[1] + 0.2, 180, 'stand_neutral', 'dizzy', act=shake(0.0, 1.8, 1.0), dy=0.7),
+               'P1': actor(C3[0] + 1.5, C3[1] - 0.2, 160, 'stand_neutral', 'dizzy', act=shake(0.1, 1.7, 1.2), dy=0.7),
+               'P2': actor(C3[0] + 0.1, C3[1] - 1.6, 200, 'stand_neutral', 'dizzy', act=shake(0.2, 1.6, 0.9), dy=0.7)},
+         cam('BOSS', [C3[0] + 0.3, 6.4, C3[1] + 8.0], [C3[0], 4.8, C3[1]], 48), props=[HEAP]
+         # (the owner, #159: the lens was wrong; more effects, funnier that they are stuck): low before the three heads,
+         # stars and sweat on all of them, sand spat out, and a chicken strolls over the heap and pecks the boss's helmet
+         + critter(['chicken_step1', 'chicken', 'chicken_step2', 'chicken'], [C3[0] + 4.5, C3[1] - 0.5], to=[C3[0] - 0.6, C3[1] - 0.4],
+                   t0=0.0, t1=0.9, every=0.12, tm=0.0, dur=0.9, scale=1 / 18, y=4.3)
+         + critter(['chicken_peck', 'chicken'], [C3[0] - 0.6, 4.3, C3[1] - 0.4], t0=0.9, every=0.18, scale=1 / 18, yaw=0),
+         fx=[fx('dizzy', 'BOSS', 0.1, dur=1.6), fx('dizzy', 'P1', 0.2, dur=1.5), fx('dizzy', 'P2', 0.3, dur=1.4),
+             fx('sweat', 'P1', 0.4), fx('sweat', 'P2', 0.6), fx('crumbs', 'P2', 0.5, tex='sand'), fx('poof', 'P2', 0.55, color=[230, 215, 160]),
+             fx('crit', 'BOSS', 1.0, count=6), fx('crit', 'BOSS', 1.4, count=6)], yaw_ok=True)
 cue(t + 0.3, 'mob/pillager/hurt1', -6)
+cue(t + 0.2, 'mob/chicken/say1', -8)
+cue(t + 1.0, 'mob/chicken/step1', -6)
+cue(t + 1.4, 'mob/chicken/step2', -6)
+cue(t + 0.55, 'block/sand/sand4', -6)
 accept('hand BOSS@14', 'разбойники закопаны в кучу песка по шею: из неё торчат только головы, это гэг')
 for k in (14,):
     for w in ('BOSS', 'P1', 'P2'):
@@ -181,10 +192,19 @@ t = shot(1.3, {'JJ': actor(*JJ_S, 60, 'stand_smile', 'worry', act=busy('stand_wo
 say(t + 0.2, 'JJ', 'Poor Mikey...', 0.9)
 
 # 139-140. far out at sea behind Mikey, the fin again
-t = shot(2.0, {'MIK': actor(*MIK_P, 180, 'sad_slump', 'sad', act=busy('sad_slump', 'stand_worried', 0.0, 2.0, 0.7))},
-         cam('MIK', [MIK_P[0] - 2, 4.0, MIK_P[1] + 12], [MIK_P[0], 3.0, MIK_P[1] - 20], 46),
-         props=[PILE] + swim('fin', (MIK_P[0] + 30, -62), (MIK_P[0] + 4, -38), 2.0, scale=0.14)[0],
-         fx=swim('fin', (MIK_P[0] + 30, -62), (MIK_P[0] + 4, -38), 2.0, scale=0.14)[1])
+# (the owner, #161: «ничего не кинул в акулу, просто протянул руку»): he sees the fin, winds up and throws his bucket at it:
+# it flies in an arc and lands on the fin with a splash; the fin ducks and swims on
+FIN6_TO = (MIK_P[0] + 4, -38)
+t = shot(2.2, {'MIK': actor(*MIK_P, yaw_to(MIK_P, FIN6_TO), 'sad_slump', 'surprise',
+                            act=[{'t': 0.3, 'pose': 'wind_up_r', 'face': 'anger'}, {'t': 0.8, 'pose': 'throw_up_r'}],
+                            props=[{'kind': 'bucket', 'hand': 'Right', 'scale': 0.35, 't1': 0.85}])},
+         cam('MIK', [MIK_P[0] - 7, 4.4, MIK_P[1] + 5], [MIK_P[0] + 1, 3.0, MIK_P[1] - 6], 58),   # over his shoulder: he, the arc of the bucket, the fin
+         props=[PILE, prop('bucket', [MIK_P[0] + 0.6, 4.2, MIK_P[1] - 0.8], to=[FIN6_TO[0], 1.0, FIN6_TO[1] + 1], tm=0.85, dur=0.9, arc=6, spin=540, scale=0.35, t0=0.85, t1=1.8)]
+         + swim('fin', (MIK_P[0] + 30, -62), FIN6_TO, 2.2, scale=0.14)[0],
+         fx=swim('fin', (MIK_P[0] + 30, -62), FIN6_TO, 2.2, scale=0.14)[1] + [{'type': 'splash', 't': 1.75, 'at': [FIN6_TO[0], SEA_Y + 0.2, FIN6_TO[1] + 1], 'count': 24},
+                                                                             fx('emote', 'MIK', 0.1, icon='exclaim', dur=0.6)], yaw_ok=True, back=True)
+cue(t + 0.85, 'entity/player/attack/sweep1', -6)
+cue(t + 1.75, 'liquid/splash', -4)
 cue(t + 0.3, 'note/bass', -4)
 cue(t + 1.1, 'note/bass', -4)
 
@@ -213,138 +233,176 @@ for sh in S['shots']:
 done()
 
 # ================================================================ part 7: the fin unmasked
+# Staged anew on 25.11 (the owner, #162: «полностью переработать сцену, сделать качественной максимально»; #147: they
+# ran through the rocks): every body turned to what the shot is about (yaw_to), the things in hands and on heads worn
+# (the spade, the fin), actions with things instead of two poses in turn, the lenses on the faces, the pillagers' way
+# into the sea clear of the rocks. The order of the lines is kept: the takes are named by it.
 part('part7')
-EDGE = (MIK_P[0] + 2, -22.0)          # Mikey at the water's edge
-FIN_AT = (EDGE[0] + 4, -30.0)
+EDGE = (MIK_P[0] + 2, -21.0)          # Mikey at the water's edge, on the wet sand
+FIN_AT = (EDGE[0] + 1.5, -29.0)       # the fin in the water right before him
+BW = (FIN_AT[0], FIN_AT[1] - 1.5)     # the boss under it, standing up in the sea
+HERE = (EDGE[0], EDGE[1] + 2.5)       # where the others come to stand, on the sand behind Mikey (clear of the row of posts at z -13.5)
+JJ7, SIS7, HOST7 = (HERE[0] - 4.0, HERE[1] + 1.0), (HERE[0] - 1.0, HERE[1] + 2.0), (HERE[0] + 3.0, HERE[1] + 1.5)
+SPADE7 = {'kind': 'spade', 'hand': 'Right', 'scale': 0.07}
+FIN_HEAD = {'kind': 'fin_helmet', 'part': 'Head', 'at': [0, 0.85, 0.1], 'scale': 0.1, 'turn': [0, -90, 0]}
+FIN_HAND = {'kind': 'fin_helmet', 'part': 'Right Arm', 'at': [0, -1.3, -0.3], 'scale': 0.08, 'turn': [0, -90, 0]}
 
-# 143. wide: Mikey goes down to the water with his bucket; the fin heads straight at him
-t = shot(2.0, {'MIK': actor(MIK_P[0], -6, 0, 'carry_front', 'sad', act=[{'t': 0.0, 'walk': [list(EDGE)], 'dur': 1.6}, {'t': 1.7, 'pose': 'look_down'}])},
-         cam('MIK', [EDGE[0] + 14, 6.0, EDGE[1] + 14], [EDGE[0] + 2, 1.5, EDGE[1] - 4], 48),
-         props=swim('fin', (EDGE[0] + 26, -60), FIN_AT, 2.0, scale=0.14)[0], fx=swim('fin', (EDGE[0] + 26, -60), FIN_AT, 2.0, scale=0.14)[1], establish=True)
-accept('wall HOST@10', 'ведущий держит плавник в руках')
-accept('wall HOST@16', 'ведущий наклоняется к куче Майки и задевает её край')
-accept('wall fin@1', 'пена следа плавника у самой кромки ложится на мокрый песок')
-cue(t + 0.4, 'note/bass', -4)
-cue(t + 1.2, 'note/bass', -3)
 
-# 144. Mikey looks up: the fin right before him
-t = shot(1.0, {'MIK': actor(*EDGE, 0, 'look_down', 'fear', act=[{'t': 0.1, 'pose': 'jolt_startle', 'lift': 0.3}])},
-         cam('MIK', [EDGE[0] - 3, 4.4, EDGE[1] - 6], [EDGE[0], 4.2, EDGE[1]], 40, punch=0.25, punch_t=0.1),
-         props=[prop('fin_helmet', [FIN_AT[0], SEA_Y - 0.4, FIN_AT[1]], scale=0.14)], fx=[fx('sweat', 'MIK', 0.1)])
-say(t + 0.1, 'MIK', 'Eep!', 0.6)
+def front(who_at, look_at, dist=7.0, h=4.4, side=2.0, aim=None):
+    """a lens before a body that faces `look_at`: `dist` studs out along its gaze, `side` to its right"""
+    import math
+    dx, dz = look_at[0] - who_at[0], look_at[1] - who_at[1]
+    n = math.hypot(dx, dz) or 1
+    fx_, fz_ = dx / n, dz / n
+    eye = [who_at[0] + dist * fx_ - side * fz_, h, who_at[1] + dist * fz_ + side * fx_]
+    return eye, [who_at[0], aim if aim is not None else h - 0.2, who_at[1]]
 
-# 145. eyes shut, he swings his spade: BONG
-t = shot(1.2, {'MIK': actor(*EDGE, 20, 'wind_up_r', 'closed', act=[{'t': 0.3, 'pose': 'punch_r', 'face': 'shout'}])},
-         cam('MIK', [EDGE[0] - 6, 3.4, EDGE[1] - 2], [EDGE[0] + 2, 2.6, EDGE[1] - 4], 44, shake=0.5, shake_t=0.35),
-         props=[prop('fin_helmet', [FIN_AT[0], SEA_Y - 0.4, FIN_AT[1]], scale=0.14)], fx=[fx('crit', 'MIK', 0.35), fx('flash', 'MIK', 0.35, color=[255, 255, 255])])
-say(t + 0.3, 'MIK', 'Take THAT!', 0.8)
-cue(t + 0.35, 'block/bell/bell_use01', 0)
 
-# 146-147. the fin flies off: under it, the boss's helmet; he stands up in the water, dizzy
-BW = (FIN_AT[0], FIN_AT[1] + 1)
-t = shot(1.8, {'BOSS': actor(*BW, 200, 'dizzy_sway', 'dizzy', act=shake(0.0, 1.8, 1.0), dy=-2.5)},
-         cam('BOSS', [BW[0] - 3, 3.6, BW[1] + 8], [BW[0], 2.8, BW[1]], 42),
-         props=[prop('fin_helmet', [BW[0], 2.9, BW[1]], to=[BW[0] + 8, 8, BW[1] - 6], tm=0.0, dur=0.7, spin=500, scale=0.13, t1=0.75)],
-         fx=[fx('dizzy', 'BOSS', 0.2, dur=1.5), fx('splash', 'BOSS', 0.0)])
+# 143. wide: Mikey walks down to the water with his bucket; far out, the fin turns towards him
+M0 = (EDGE[0] - 1, EDGE[1] + 12)
+t = shot(2.2, {'MIK': actor(*M0, yaw_to(M0, EDGE), 'carry_front', 'joy',
+                            act=[{'t': 0.0, 'walk': [list(EDGE)], 'dur': 1.8}, {'t': 1.9, 'pose': 'look_down'}],
+                            props=[{'kind': 'bucket', 'hand': 'Right', 'scale': 0.35}])},
+         cam('MIK', [EDGE[0] + 13, 6.5, EDGE[1] + 10], [EDGE[0] + 1, 1.8, EDGE[1] - 6], 50),
+         props=swim('fin', (EDGE[0] + 30, -62), FIN_AT, 2.2, scale=0.14)[0], fx=swim('fin', (EDGE[0] + 30, -62), FIN_AT, 2.2, scale=0.14)[1],
+         establish=True, yaw_ok=True)
+for k in (0.3, 0.8, 1.3):
+    cue(t + k, f'block/sand/sand{3 + int(k * 3)}', -12)
+cue(t + 0.6, 'note/bass', -4)
+cue(t + 1.5, 'note/bass', -3)
+
+# 144. he looks up from his bucket: the fin is right before him (over the fin, on his face)
+t = shot(1.2, {'MIK': actor(*EDGE, yaw_to(EDGE, FIN_AT), 'look_down', 'fear', act=[{'t': 0.15, 'pose': 'jolt_startle', 'lift': 0.3}])},
+         cam('MIK', [FIN_AT[0] + 1.5, 3.4, FIN_AT[1] - 2.0], [EDGE[0], 4.0, EDGE[1]], 42, punch=0.25, punch_t=0.15),
+         props=[prop('fin_helmet', [FIN_AT[0], SEA_Y - 0.4, FIN_AT[1]], scale=0.14, yaw=90)],
+         fx=[fx('sweat', 'MIK', 0.15), fx('emote', 'MIK', 0.15, icon='exclaim', dur=0.8)], yaw_ok=True)
+say(t + 0.1, 'MIK', 'Eep!', 0.6)                      # (cut by the editor's map; said here to keep the takes' names)
+cue(t + 0.15, 'note/bassattack', -4)
+
+# 145. eyes shut, he swings his spade at it: BONG, a ring of crits
+t = shot(1.3, {'MIK': actor(*EDGE, yaw_to(EDGE, FIN_AT), 'wind_up_r', 'closed', act=[{'t': 0.35, 'pose': 'punch_r', 'face': 'shout'}], props=[SPADE7])},
+         cam('MIK', [EDGE[0] - 7.0, 4.0, EDGE[1] - 3.0], [EDGE[0] + 0.8, 2.6, EDGE[1] - 4.5], 48, shake=0.5, shake_t=0.4),   # from his side: the spade and the fin
+         props=[prop('fin_helmet', [FIN_AT[0], SEA_Y - 0.4, FIN_AT[1]], scale=0.14, yaw=90)],
+         fx=[fx('crit', 'MIK', 0.4, count=14), fx('flash', 'MIK', 0.4, color=[255, 255, 255])], yaw_ok=True)
+say(t + 0.35, 'MIK', 'Take THAT!', 0.8)
+cue(t + 0.4, 'block/bell/bell_use01', 0)
+
+# 146-147. the fin flies off his head: under it, the boss's helmet; he stands up out of the sea, dizzy, stars round him
+t = shot(1.9, {'BOSS': actor(*BW, yaw_to(BW, EDGE), 'dizzy_sway', 'dizzy', act=[{'t': 0.0, 'lift': 0.6, 'dur': 0.4}], dy=-2.5,
+                             wear=[dict(FIN_HEAD, t1=0.2)])},
+         cam('BOSS', [BW[0] - 4.5, 3.6, BW[1] + 7.0], [BW[0], 3.0, BW[1]], 42),
+         props=[prop('fin_helmet', [BW[0], 3.4, BW[1]], to=[BW[0] + 9, 9, BW[1] - 7], tm=0.2, dur=0.8, spin=600, scale=0.1, t0=0.2, t1=1.0)],
+         fx=[fx('dizzy', 'BOSS', 0.3, dur=1.5), {'type': 'splash', 't': 0.0, 'on': 'BOSS', 'count': 14}, fx('crit', 'BOSS', 0.2, count=8)], yaw_ok=True)
 cue(t, 'liquid/splash', -4)
 cue(t + 0.4, 'mob/pillager/hurt2', -6)
-for k in (4, 10):
-    accept(f'wall BOSS@{k}', 'главарь стоит в воде по пояс')
-    accept(f'ground BOSS@{k}', 'главарь стоит в воде по пояс')
+for g in ('wall', 'ground'):
+    accept(f'{g} BOSS@4', 'главарь стоит в воде по пояс')
+accept('hand MIK@1', 'Майки несёт ведро перед собой')
+accept('hand MIK@5', 'Майки опускает лопату после удара')
+accept('hand HOST@10', 'ведущий поднимает отобранный плавник')
 
-# 148. Mikey opens one eye
-t = shot(1.0, {'MIK': actor(*EDGE, 20, 'punch_r', 'surprise', act=shake(0.2, 0.8, 1.5))},
-         cam('MIK', [EDGE[0] - 3, 4.5, EDGE[1] + 5], [EDGE[0], 4.3, EDGE[1]], 38), fx=[fx('emote', 'MIK', 0.2, icon='question', dur=0.7)])
-say(t + 0.1, 'MIK', 'Huh?', 0.5)
+# 148. Mikey opens one eye: a pillager?
+t = shot(1.1, {'MIK': actor(*EDGE, yaw_to(EDGE, BW), 'punch_r', 'surprise', act=[{'t': 0.3, 'pose': 'stand_worried'}], props=[SPADE7])},
+         cam('MIK', *front(EDGE, BW, 5.5, 4.4, 1.5), 40), fx=[fx('emote', 'MIK', 0.2, icon='question', dur=0.8)], yaw_ok=True)
+say(t + 0.1, 'MIK', 'Huh?', 0.5)                      # (cut)
 
-# 149. JJ, the sister and the host run up
-RUN = [(EDGE[0] - 6, EDGE[1] + 3), (EDGE[0] - 3, EDGE[1] + 5), (EDGE[0] + 3, EDGE[1] + 5)]
-t = shot(1.8, {'JJ': actor(RUN[0][0], RUN[0][1] + 18, 0, 'run_happy', 'surprise', act=[{'t': 0.0, 'walk': [list(RUN[0])], 'dur': 1.5, 'run': True}]),
-               'SIS': actor(RUN[1][0], RUN[1][1] + 18, 0, 'run_happy', 'surprise', act=[{'t': 0.1, 'walk': [list(RUN[1])], 'dur': 1.5, 'run': True}]),
-               'HOST': actor(RUN[2][0], RUN[2][1] + 16, 0, 'stand_neutral', 'surprise', act=[{'t': 0.2, 'walk': [list(RUN[2])], 'dur': 1.5}])},
-         cam('JJ', [EDGE[0] - 2, 4.2, EDGE[1] - 8], [EDGE[0] - 2, 3.0, EDGE[1] + 8], 50))
+# 149. JJ, the sister and the host run up from the field behind him, their faces to us
+t = shot(1.9, {'JJ': actor(JJ7[0], JJ7[1] + 16, 0, 'run_happy', 'surprise', act=[{'t': 0.0, 'walk': [list(JJ7)], 'dur': 1.6, 'run': True}]),
+               'SIS': actor(SIS7[0], SIS7[1] + 17, 0, 'run_happy', 'surprise', act=[{'t': 0.1, 'walk': [list(SIS7)], 'dur': 1.6, 'run': True}]),
+               'HOST': actor(HOST7[0], HOST7[1] + 15, 0, 'stand_neutral', 'surprise', act=[{'t': 0.2, 'walk': [list(HOST7)], 'dur': 1.6}])},
+         cam('JJ', [HERE[0] + 1, 4.2, HERE[1] - 7], [HERE[0], 3.2, HERE[1] + 8], 52), yaw_ok=True)
 for k in range(0, 16, 3):
     cue(t + k / 10, f'block/sand/sand{1 + k % 12}', -12)
 
-accept('wall JJ@6', 'JJ пробегает мимо столбика ограды поля')
-
-# 150. the sister understands and points
-t = shot(1.4, {'SIS': actor(*RUN[1], -20, 'angry_shout_point', 'anger', act=shake(0.3, 1.0, 1.5))},
-         cam('SIS', [RUN[1][0] - 2, 4.6, RUN[1][1] - 5.5], [RUN[1][0], 4.4, RUN[1][1]], 38))
+# 150. the sister sees it all and points at the boss in the water
+t = shot(1.4, {'SIS': actor(*SIS7, yaw_to(SIS7, BW), 'angry_shout_point', 'anger'),
+               'JJ': actor(*JJ7, yaw_to(JJ7, BW), 'stand_worried', 'surprise')},
+         cam('SIS', *front(SIS7, BW, 6.5, 4.6, 3.0), 44), gaze={'on': 'SIS', 'who': ['JJ']}, yaw_ok=True)
 say(t + 0.1, 'SIS', "You're the shark!", 1.2)
 
-# 151. a white flash of memory: the fin at Mikey's ring this morning
+# 151. a white flash of memory: this morning, the fin at Mikey's ring
 MX, MZ = SEA_MIK
 t = shot(1.6, {'MIKF': actor(MX, MZ, 160, 'idle_relaxed', 'closed', act=snore(0.0, 1.6), dy=-1.9)},
          cam('MIKF', [MX - 10, 7.0, MZ + 18], [MX + 6, 0.5, MZ - 3], 48),
          props=swim('fin', (MX + 30, MZ - 5), (MX + 12, MZ - 3), 1.6, scale=0.14)[0],
-         fx=[fx('flash', 'MIKF', 0.0, color=[255, 255, 255])] + swim('fin', (MX + 30, MZ - 5), (MX + 12, MZ - 3), 1.6, scale=0.14)[1], light='blocky-golden')
+         fx=[fx('flash', 'MIKF', 0.0, color=[255, 255, 255])] + swim('fin', (MX + 30, MZ - 5), (MX + 12, MZ - 3), 1.6, scale=0.14)[1], light='blocky-golden', yaw_ok=True)
 cue(t, 'entity/player/attack/sweep3', -4)
-accept('wall MIKF@8', 'Майки в воде по пояс на кольце')
-accept('ground MIKF@8', 'Майки в воде по пояс на кольце')
+for g in ('wall', 'ground'):
+    accept(f'{g} MIKF@8', 'Майки в воде по пояс на кольце')
 
-# 152. JJ folds his arms
-t = shot(1.2, {'JJ': actor(*RUN[0], -10, 'arms_crossed_annoyed', 'anger', act=busy('arms_crossed_annoyed', 'angry_fists', 0.0, 1.2, 0.5))},
-         cam('JJ', [RUN[0][0] + 1.5, 4.6, RUN[0][1] - 5.5], [RUN[0][0], 4.4, RUN[0][1]], 38), fx=[fx('angry', 'JJ', 0.2)])
-say(t + 0.1, 'JJ', 'You faked it!', 1.0)
+# 152. JJ folds his arms and glares at the boss
+t = shot(1.2, {'JJ': actor(*JJ7, yaw_to(JJ7, BW), 'angry_fists', 'anger', act=[{'t': 0.3, 'pose': 'arms_crossed_annoyed'}])},
+         cam('JJ', *front(JJ7, BW, 5.5, 4.6, 1.5), 40), fx=[fx('angry', 'JJ', 0.3)], yaw_ok=True)
+say(t + 0.1, 'JJ', 'You faked it!', 1.0)              # (cut)
 
-# 153. the host takes the cardboard fin from him
-t = shot(1.6, {'HOST': actor(*RUN[2], -30, 'reach_table', 'anger', act=busy('reach_table', 'hold_item_forward', 0.0, 1.6, 0.6)),
-               'BOSS': actor(BW[0] - 1, BW[1] + 4, 160, 'sad_slump', 'sad', act=busy('sad_slump', 'shrug', 0.0, 1.6, 0.6), dy=-1.0)},
-         cam('HOST', [RUN[2][0] + 7, 4.6, RUN[2][1] - 3], [RUN[2][0] - 1, 3.6, RUN[2][1] - 4], 44),
-         props=[prop('fin_helmet', [RUN[2][0] - 1.2, 1.6, RUN[2][1] - 1.0], scale=0.1)])
+# 153. the boss wades out with his fin in his hand; the host takes it from him and holds it up: cheaters
+BOSS_OUT = (EDGE[0] + 4.5, EDGE[1] - 1.0)
+t = shot(1.8, {'HOST': actor(*HOST7, yaw_to(HOST7, BOSS_OUT), 'reach_table', 'anger', act=[{'t': 0.7, 'pose': 'hold_high'}],
+                             wear=[dict(FIN_HAND, t0=0.7)]),
+               'BOSS': actor(*BOSS_OUT, yaw_to(BOSS_OUT, HOST7), 'hold_out_r', 'sad', act=[{'t': 0.7, 'pose': 'sad_slump'}],
+                             wear=[dict(FIN_HAND, t1=0.7)])},
+         cam('HOST', [(HOST7[0] + BOSS_OUT[0]) / 2 + 6.5, 4.4, (HOST7[1] + BOSS_OUT[1]) / 2 - 3.5], [(HOST7[0] + BOSS_OUT[0]) / 2, 3.8, (HOST7[1] + BOSS_OUT[1]) / 2], 48),   # from the sea side: both in profile, the fin between them
+         gaze={'on': 'BOSS', 'who': ['HOST']}, yaw_ok=True)
 say(t + 0.2, 'HOST', 'Cheaters! You are out!', 1.3)
-accept('ground BOSS@11', 'главарь выходит из воды на мелководье')
+cue(t + 0.7, 'random/pop', -6)
 
-# 154. close: the host points the way off the beach
-t = shot(1.2, {'HOST': actor(*RUN[2], -30, 'point_right', 'anger', act=shake(0.2, 1.0, 1.5))},
-         cam('HOST', [RUN[2][0] - 2.5, 4.8, RUN[2][1] - 6], [RUN[2][0], 4.6, RUN[2][1]], 38))
+# 154. close: the host points off the beach, the boss flinches
+t = shot(1.2, {'HOST': actor(*HOST7, yaw_to(HOST7, BOSS_OUT), 'point_right', 'anger', wear=[FIN_HAND]),
+               'BOSS': actor(*BOSS_OUT, yaw_to(BOSS_OUT, HOST7), 'sad_slump', 'fear', act=[{'t': 0.3, 'pose': 'flinch', 'lift': 0.2}])},
+         cam('HOST', *front(HOST7, BOSS_OUT, 6.0, 4.8, -2.5), 42), yaw_ok=True)
 cue(t + 0.2, 'note/bassattack', -6)
 
-# 155-156. the three pillagers run off crying, straight into the sea: splash
-PL = (C3[0], -10.0)
-t = shot(2.2, {'BOSS': actor(PL[0] - 6, PL[1] + 6, 0, 'run_scared', 'cry', act=[{'t': 0.0, 'walk': [[PL[0] - 6, PL[1] - 18]], 'dur': 2.0, 'run': True}]),
-               'P1': actor(PL[0], PL[1] + 8, 0, 'run_scared', 'cry', act=[{'t': 0.1, 'walk': [[PL[0], PL[1] - 16]], 'dur': 2.0, 'run': True}]),
-               'P2': actor(PL[0] + 6, PL[1] + 7, 0, 'run_scared', 'cry', act=[{'t': 0.2, 'walk': [[PL[0] + 6, PL[1] - 17]], 'dur': 2.0, 'run': True}])},
-         cam('BOSS', [PL[0] - 22, 6.0, PL[1] + 2], [PL[0], 2.0, PL[1] - 10], 52),
-         fx=[fx('splash', 'BOSS', 1.6), fx('splash', 'P1', 1.7), fx('splash', 'P2', 1.8), fx('tears', 'BOSS', 0.0, dur=1.5)])
+# 155-156. the three pillagers run off crying, straight into the sea (a lane clear of the rocks: #147), splash
+PL = (C3[0] + 20, -12.0)
+t = shot(2.3, {'BOSS': actor(PL[0] - 6, PL[1] + 8, 0, 'run_scared', 'cry', act=[{'t': 0.0, 'walk': [[PL[0] - 6, PL[1] - 20]], 'dur': 2.1, 'run': True}]),
+               'P1': actor(PL[0], PL[1] + 10, 0, 'run_scared', 'cry', act=[{'t': 0.1, 'walk': [[PL[0], PL[1] - 18]], 'dur': 2.1, 'run': True}]),
+               'P2': actor(PL[0] + 6, PL[1] + 9, 0, 'run_scared', 'cry', act=[{'t': 0.2, 'walk': [[PL[0] + 6, PL[1] - 19]], 'dur': 2.1, 'run': True}])},
+         cam('BOSS', [PL[0] - 20, 6.0, PL[1] - 2], [PL[0], 2.0, PL[1] - 12], 52),
+         fx=[fx('splash', 'BOSS', 1.7), fx('splash', 'P1', 1.8), fx('splash', 'P2', 1.9), fx('tears', 'BOSS', 0.0, dur=1.6)], yaw_ok=True)
 say(t + 0.2, 'BOSS', 'Waaah! Run!', 1.0)
-for k in (1.6, 1.7, 1.8):
+for k in (1.7, 1.8, 1.9):
     cue(t + k, 'liquid/splash2', -4)
 for w in ('BOSS', 'P1', 'P2'):
     for g in ('slide', 'wall', 'ground'):
         accept(f'{g} {w}@12', 'разбойники убегают в море и плюхаются в воду')
 
-# 157. everyone laughs
-t = shot(1.4, {'JJ': actor(*RUN[0], 30, 'laugh_bend', 'laugh', act=busy('laugh_bend', 'point_laugh', 0.0, 1.4, 0.4)),
-               'SIS': actor(*RUN[1], 10, 'laugh_bend', 'laugh', act=busy('point_laugh', 'laugh_bend', 0.0, 1.4, 0.45)),
-               'MIK': actor(*EDGE, 160, 'laugh_bend', 'laugh', act=busy('laugh_bend', 'fist_pump', 0.0, 1.4, 0.4))},
-         cam('JJ', [EDGE[0] - 3, 4.6, EDGE[1] + 14], [EDGE[0] - 3, 3.6, EDGE[1] + 3], 46))
-say(t + 0.1, 'MIK', 'Hahaha!', 0.8)
+# 157. everyone laughs, turned to each other, Mikey with his spade up
+t = shot(1.4, {'JJ': actor(*JJ7, yaw_to(JJ7, EDGE), 'laugh_bend', 'laugh', act=[{'t': 0.5, 'pose': 'point_laugh'}]),
+               'SIS': actor(*SIS7, yaw_to(SIS7, EDGE), 'point_laugh', 'laugh', act=[{'t': 0.6, 'pose': 'laugh_bend'}]),
+               'MIK': actor(*EDGE, yaw_to(EDGE, (EDGE[0] + 2, EDGE[1] - 8)) + 0, 'hands_up_small', 'laugh', act=[{'t': 0.0, 'lift': 0.5, 'dur': 0.4}], props=[SPADE7])},
+         cam('MIK', [EDGE[0] + 2, 4.4, EDGE[1] - 8], [EDGE[0] - 1, 3.6, (EDGE[1] + JJ7[1]) / 2], 54),   # from the water: all three faces
+         fx=[fx('sparkles', 'MIK', 0.1)], yaw_ok=True)
+say(t + 0.1, 'MIK', 'Hahaha!', 0.8)                   # (cut)
 
-# 158. the host walks to Mikey's lump and studies it
-t = shot(2.0, {'HOST': actor(C2[0] + 6, C2[1] - 6, -90, 'stand_neutral', 'surprise', act=[{'t': 0.0, 'walk': [[C2[0] + 4.5, C2[1] - 1]], 'dur': 0.9}, {'t': 1.0, 'pose': 'thinking_chin'}, {'t': 1.6, 'pose': 'head_tilt_curious'}])},
-         cam('HOST', [C2[0] + 4, 4.4, C2[1] + 9], [C2[0] + 1.5, 3.0, C2[1]], 44), props=[PILE])
+# 158. the host walks over to Mikey's little lump on his plot and studies it, a hand on his chin
+LUMP_H = (C2[0] + 3.0, C2[1] + 1.5)
+H0 = (C2[0] + 8, C2[1] - 4)
+t = shot(2.0, {'HOST': actor(*H0, yaw_to(H0, LUMP_H), 'stand_neutral', 'surprise',
+                             act=[{'t': 0.0, 'walk': [list(LUMP_H)], 'dur': 0.9}, {'t': 1.0, 'pose': 'thinking_chin'}])},
+         cam('HOST', [C2[0] + 2.0, 4.0, C2[1] + 10], [C2[0] + 1.5, 2.6, C2[1]], 46), props=[PILE], yaw_ok=True)
 cue(t + 1.0, 'note/pling', -8)
 
-# 159. Mikey waits, hands together
-t = shot(1.2, {'MIK': actor(C2[0] - 3, C2[1] + 1, 70, 'stand_worried', 'worry', act=busy('stand_worried', 'hand_on_chest', 0.0, 1.2, 0.5))},
-         cam('MIK', [C2[0] - 1, 4.6, C2[1] + 6], [C2[0] - 3, 4.4, C2[1] + 1], 38), fx=[fx('sweat', 'MIK', 0.2)])
+# 159. Mikey waits by his lump, his hands together
+MIK7 = (C2[0] - 3.0, C2[1] + 1.5)
+t = shot(1.2, {'MIK': actor(*MIK7, yaw_to(MIK7, LUMP_H), 'stand_worried', 'worry', act=[{'t': 0.4, 'pose': 'hand_on_chest'}])},
+         cam('MIK', *front(MIK7, LUMP_H, 5.5, 4.6, -1.5), 40), props=[PILE], fx=[fx('sweat', 'MIK', 0.2)], yaw_ok=True)
 
-# 160. the host nods and puts a hand on Mikey's shoulder
-t = shot(1.8, {'HOST': actor(C2[0] + 0.2, C2[1] + 1, -90, 'head_tilt_curious', 'joy', act=[{'t': 0.3, 'cycle': 'shake', 'cdur': 0.5, 'hz': 2.0}, {'t': 0.9, 'pose': 'hold_out_r'}]),
-               'MIK': actor(C2[0] - 3, C2[1] + 1, 90, 'stand_worried', 'worry', act=busy('stand_worried', 'hand_on_chest', 0.0, 1.8, 0.6))},
-         cam('MIK', [C2[0] - 1.4, 4.4, C2[1] + 8], [C2[0] - 1.4, 4.0, C2[1] + 1], 42), props=[PILE])
+# 160. the host turns to him, nods and puts a hand on his shoulder: you built it yourself (#162: the two face each other,
+# the lump between them, the lens to the side of both)
+t = shot(1.8, {'HOST': actor(*LUMP_H, yaw_to(LUMP_H, MIK7), 'head_tilt_curious', 'joy', act=[{'t': 0.9, 'pose': 'hold_out_r'}]),
+               'MIK': actor(*MIK7, yaw_to(MIK7, LUMP_H), 'stand_worried', 'worry', act=[{'t': 1.0, 'face': 'surprise'}])},
+         cam('MIK', [(LUMP_H[0] + MIK7[0]) / 2, 4.4, C2[1] + 10], [(LUMP_H[0] + MIK7[0]) / 2, 3.8, C2[1] + 1.5], 44), props=[PILE],
+         gaze={'on': 'HOST', 'who': ['MIK']}, yaw_ok=True)
 say(t + 0.3, 'HOST', 'Young man... you built it yourself. Honestly.', 1.6)
 
-# 161. Mikey: me?
-t = shot(1.1, {'MIK': actor(C2[0] - 3, C2[1] + 1, 110, 'hand_on_chest', 'surprise', act=shake(0.1, 0.9, 1.5))},
-         cam('MIK', [C2[0] - 1, 4.6, C2[1] + 5.5], [C2[0] - 3, 4.4, C2[1] + 1], 38), fx=[fx('emote', 'MIK', 0.1, icon='question', dur=0.8)])
+# 161. Mikey: me? (his hand to his chest, a question)
+t = shot(1.1, {'MIK': actor(*MIK7, yaw_to(MIK7, LUMP_H), 'hand_on_chest', 'surprise', act=[{'t': 0.0, 'lift': 0.3, 'dur': 0.3}])},
+         cam('MIK', *front(MIK7, LUMP_H, 5.0, 4.6, -1.5), 38), fx=[fx('emote', 'MIK', 0.1, icon='question', dur=0.8)], yaw_ok=True)
 say(t + 0.1, 'MIK', 'Me?!', 0.6)
 
-# 162. the host points at the stage: up you come
-t = shot(1.4, {'HOST': actor(C2[0] + 0.2, C2[1] + 1, 160, 'point_forward', 'joy', act=busy('point_forward', 'open_palms_explain', 0.0, 1.4, 0.6))},
-         cam('HOST', [C2[0] + 2.5, 4.6, C2[1] - 4.5], [C2[0] + 0.2, 4.4, C2[1] + 1], 40))
+# 162. the host points at the stage behind him: up you come
+t = shot(1.4, {'HOST': actor(*LUMP_H, yaw_to(LUMP_H, MIK7), 'point_forward', 'joy', act=[{'t': 0.2, 'pose': 'point_right'}])},
+         cam('HOST', *front(LUMP_H, MIK7, 6.0, 4.6, 2.0), 42), yaw_ok=True)
 say(t + 0.1, 'HOST', 'To the stage!', 0.9)
 cue(t + 0.3, 'note/trumpet', -6)
 done()

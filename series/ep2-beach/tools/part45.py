@@ -425,10 +425,15 @@ t = shot(0.9, {'JJ': actor(*JJ_P, 180, 'sit_cry_ground', 'surprise', act=[{'t': 
 say(t + 0.2, 'JJ', 'Sis...?', 0.6)
 
 # 112. low: she rises into the air
-t = shot(1.8, {'DSIS': actor(*SIS_P, 160, 'power_spread', 'anger', act=[{'t': 0.0, 'pose': 'float_hover'}, {'t': 0.3, 'pose': 'power_spread'}], dy=1.5)},
-         cam('DSIS', [SIS_P[0] - 1, 1.2, SIS_P[1] + 9], [SIS_P[0], 6.0, SIS_P[1]], 46, move='push', amt=0.2), light='blocky-sunset',
+# (the owner, #158: «в кадре почти ничего нет»): low and close before her, she fills the middle of the frame, the power
+# that lifts her seen (red magic round her, a column under her, sand whirling, sparks), the sky dark red
+t = shot(1.8, {'DSIS': actor(*SIS_P, 180, 'power_spread', 'anger', act=[{'t': 0.0, 'pose': 'float_hover'}, {'t': 0.3, 'pose': 'power_spread'}], dy=1.5)},
+         cam('DSIS', [SIS_P[0] + 1.5, 2.2, SIS_P[1] + 7.0], [SIS_P[0], 5.4, SIS_P[1]], 46, move='push', amt=0.2), light='blocky-sunset',
          fx=[fx('runes', 'DSIS', 0.0, dur=1.7, hand='Right', color=[230, 40, 40]), fx('runes', 'DSIS', 0.0, dur=1.7, hand='Left', color=[230, 40, 40]),
-             fx('crumbs', 'DSIS', 0.4, tex='sand')])
+             fx('crumbs', 'DSIS', 0.4, tex='sand'), fx('spell', 'DSIS', 0.0, dur=4.0, rate=18, color=[230, 40, 40]),
+             {'type': 'spell', 't': 0.0, 'dur': 4.0, 'rate': 12, 'color': [255, 140, 60], 'at': [SIS_P[0], 0.4, SIS_P[1]]},
+             fx('smoke', 'DSIS', 0.0, dur=4.0, rate=3, color=[120, 20, 20], size=0.9), fx('spark', 'DSIS', 0.5, color=[230, 40, 40], count=12),
+             fx('spark', 'DSIS', 1.2, color=[230, 40, 40], count=12)], yaw_ok=True)
 say(t + 0.4, 'DSIS', "You'll pay for our castle!", 1.8)
 cue(t + 0.2, 'ambient/weather/thunder3', -6)
 for k in (28, 29, 30):
