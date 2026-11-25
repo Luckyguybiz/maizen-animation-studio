@@ -32,6 +32,7 @@ import { createHash } from 'node:crypto';
 import { DATA, SERIES, readJson, writeJsonAtomic, fileInfo, statSafe } from './common.mjs';
 import { queueState } from './gpuq.mjs';
 
+import { loadSheet, sheetPrint, filmPaths } from './assets.mjs';
 export const REVIEW_FILE = path.join(DATA, 'review.json');
 /** папка фильма в series: episode1, ep2-beach */
 export const FILM_ID = /^(episode\d+|ep\d+-[\w-]+)$/i;
@@ -301,12 +302,38 @@ export function montageReview(ep) {
   return { ep, what: 'montage', kind: 'montage', print, state, stateRu, approved, draftFresh: !early, early, allowed: fin.accepted, why: fin.why, draft: video, record: rec, by: rec ? byRu(rec.by) : null };
 }
 
+/** Одобрение листа героев и реквизита (series/<фильм>/assets.json; правило владельца 26.11.2026: герои, костюмы и
+ *  предметы готовятся до анимации). Отпечаток: состав листа (lib/assets.mjs sheetPrint): лист, в который добавили
+ *  костюм или предмет, ждёт решения заново (stale). */
+export function assetsReview(ep) {
+  const sheet = loadSheet(ep);
+  if (!sheet) return { ep, what: 'assets', kind: 'assets', state: 'none', stateRu: 'листа героев и реквизита ещё нет', approved: false, print: null, record: null, by: null };
+  const print = sheetPrint(sheet), rec = loadReview()[ep]?.assets || null;
+  const approved = !!rec && rec.status === 'approved' && rec.source === print;
+  const state = approved ? 'approved' : rec && rec.status === 'changes' && rec.source === print ? 'changes' : rec && rec.status === 'approved' ? 'stale' : 'waiting';
+  const stateRu = { approved: 'лист героев и реквизита одобрен', changes: 'по листу героев и реквизита нужны правки', stale: 'лист героев и реквизита изменился после одобрения: ждёт решения заново', waiting: 'лист героев и реквизита ждёт решения' }[state];
+  return { ep, what: 'assets', kind: 'assets', print, state, stateRu, approved, record: rec, by: rec ? byRu(rec.by) : null };
+}
+
 /** решение владельца или менеджера (by: 'owner', 'owner-chat', 'manager:<имя>'): approve (одобрить) или changes (нужны
- *  правки). what: 'animation' (по умолчанию: черновик анимации текущего плана или сборка частей) или 'montage'. */
+ *  правки). what: 'animation' (по умолчанию: черновик анимации текущего плана или сборка частей), 'montage' или 'assets'
+ *  (лист героев и реквизита). */
 export function decide(ep, action, { by = 'owner', quote, note, what = 'animation' } = {}) {
   if (!FILM_ID.test(String(ep))) throw Object.assign(new Error('ep: папка фильма (episode1, ep2-beach)'), { status: 400 });
   if (!['approve', 'changes'].includes(action)) throw Object.assign(new Error('action: approve или changes'), { status: 400 });
   by = String(by || 'owner').slice(0, 100);
+  if (what === 'assets') {
+    const m = assetsReview(ep);
+    if (m.state === 'none') throw Object.assign(new Error(`листа героев и реквизита ещё нет: node studio/tools/assets.mjs collect --film ${ep}`), { status: 404 });
+    const all = loadReview(), prev = all[ep]?.assets || {}, time = new Date().toISOString(), status = action === 'approve' ? 'approved' : 'changes';
+    const entry = { time, status, by, source: m.print, ...(quote ? { quote: String(quote).slice(0, 500) } : {}), ...(note ? { note: String(note).slice(0, 1000) } : {}) };
+    all[ep] = { ...(all[ep] || {}), assets: { status, source: m.print, time, by, ...(quote ? { quote: entry.quote } : {}), history: [...(prev.history || []), entry].slice(-50) } };
+    fs.mkdirSync(DATA, { recursive: true });
+    writeJsonAtomic(REVIEW_FILE, all);
+    // отметка в самом листе: по ней проверка плана движка (правило asset) знает, что лист одобрен и не менялся
+    try { const file = filmPaths(ep).sheet, sheet = loadSheet(ep); if (status === 'approved') sheet.approved = { print: m.print, by, time }; else delete sheet.approved; writeJsonAtomic(file, sheet); } catch { /* лист только что убрали */ }
+    return assetsReview(ep);
+  }
   if (what === 'montage') {
     const m = montageReview(ep);
     if (m.state === 'none') throw Object.assign(new Error('монтажа ещё нет'), { status: 404 });

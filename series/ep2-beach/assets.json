@@ -1,0 +1,708 @@
+{
+ "schema": "maizen-assets/1",
+ "film": "ep2-beach",
+ "_doc": "Лист фильма: герои, костюмы, предметы, мобы и места, подготовленные до анимации (studio/README.md, «Лист героев и реквизита»). Правит аниматор; собрать заново из планов: node studio/tools/assets.mjs collect --film ep2-beach. В плане сцены можно использовать только то, что есть в листе.",
+ "updated": "2026-11-25T22:14:07.991Z",
+ "by": "Инженер студии",
+ "heroes": [
+  {
+   "role": "host",
+   "outfit": 1,
+   "hero": "Festival Host",
+   "costume": "",
+   "ids": [
+    "HOST"
+   ],
+   "plans": 17,
+   "card": "assets/hero-host-1.png"
+  },
+  {
+   "role": "jj_beach",
+   "outfit": 1,
+   "hero": "JJ Beach",
+   "costume": "",
+   "ids": [
+    "JJ"
+   ],
+   "plans": 20,
+   "card": "assets/hero-jj_beach-1.png"
+  },
+  {
+   "role": "jj_sister_beach",
+   "outfit": 1,
+   "hero": "JJ Sister Beach",
+   "costume": "",
+   "ids": [
+    "SIS"
+   ],
+   "plans": 20,
+   "card": "assets/hero-jj_sister_beach-1.png"
+  },
+  {
+   "role": "jj_sister_beach_dark",
+   "outfit": 1,
+   "hero": "Dark JJ Sister Beach",
+   "costume": "",
+   "ids": [
+    "DSIS"
+   ],
+   "plans": 2,
+   "card": "assets/hero-jj_sister_beach_dark-1.png"
+  },
+  {
+   "role": "mikey_beach",
+   "outfit": 1,
+   "hero": "Mikey Beach",
+   "costume": "",
+   "ids": [
+    "MIK"
+   ],
+   "plans": 21,
+   "card": "assets/hero-mikey_beach-1.png"
+  },
+  {
+   "role": "mikey_float",
+   "outfit": 1,
+   "hero": "Mikey Float",
+   "costume": "",
+   "ids": [
+    "MIKF"
+   ],
+   "plans": 4,
+   "card": "assets/hero-mikey_float-1.png"
+  },
+  {
+   "role": "pillager",
+   "outfit": 1,
+   "hero": "Pillager",
+   "costume": "",
+   "ids": [
+    "P1",
+    "P2"
+   ],
+   "plans": 13,
+   "card": "assets/hero-pillager-1.png"
+  },
+  {
+   "role": "pillager_boss",
+   "outfit": 1,
+   "hero": "Pillager Boss",
+   "costume": "",
+   "ids": [
+    "BOSS"
+   ],
+   "plans": 14,
+   "card": "assets/hero-pillager_boss-1.png"
+  },
+  {
+   "role": "pillager_boss_swim",
+   "outfit": 1,
+   "hero": "Pillager Boss Swimming",
+   "costume": "",
+   "ids": [
+    "BOSSW"
+   ],
+   "plans": 2,
+   "card": "assets/hero-pillager_boss_swim-1.png"
+  },
+  {
+   "role": "villager",
+   "outfit": 1,
+   "hero": "Villager",
+   "costume": "",
+   "ids": [
+    "V1",
+    "V2"
+   ],
+   "plans": 5,
+   "card": "assets/hero-villager-1.png"
+  }
+ ],
+ "items": [
+  {
+   "kind": "ball",
+   "what": "своя модель",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "plans": 4,
+   "first": {
+    "plan": "part5",
+    "shot": 7
+   },
+   "card": "assets/item-ball.png",
+   "cardFrom": "stub"
+  },
+  {
+   "kind": "barrel",
+   "what": "своя модель",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "plans": 5,
+   "first": {
+    "plan": "x02",
+    "shot": 1
+   },
+   "card": "assets/item-barrel.png",
+   "cardFrom": "stub"
+  },
+  {
+   "kind": "bucket",
+   "what": "своя модель",
+   "source": "model",
+   "use": [
+    "hand",
+    "scene"
+   ],
+   "plans": 9,
+   "first": {
+    "plan": "part4",
+    "shot": 18,
+    "who": "SIS"
+   },
+   "card": "assets/item-bucket.png",
+   "cardFrom": "stub"
+  },
+  {
+   "kind": "cake",
+   "what": "своя модель",
+   "source": "model",
+   "use": [
+    "hand",
+    "scene"
+   ],
+   "plans": 3,
+   "first": {
+    "plan": "x01",
+    "shot": 4,
+    "who": "HOST"
+   },
+   "card": "assets/item-cake.png",
+   "cardFrom": "stub"
+  },
+  {
+   "kind": "castle_bad",
+   "what": "своя модель",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "plans": 4,
+   "first": {
+    "plan": "part4",
+    "shot": 22
+   },
+   "card": "assets/item-castle_bad.png",
+   "cardFrom": "stub"
+  },
+  {
+   "kind": "castle_great",
+   "what": "своя модель",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "frames": [
+    "castle_great1",
+    "castle_great2",
+    "castle_great3"
+   ],
+   "plans": 1,
+   "first": {
+    "plan": "part6",
+    "shot": 3
+   },
+   "card": "assets/item-castle_great.png",
+   "cardFrom": "stub"
+  },
+  {
+   "kind": "castle_jj",
+   "what": "своя модель",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "frames": [
+    "castle_jj1",
+    "castle_jj2",
+    "castle_jj3"
+   ],
+   "plans": 2,
+   "first": {
+    "plan": "part4",
+    "shot": 22
+   },
+   "card": "assets/item-castle_jj.png",
+   "cardFrom": "stub"
+  },
+  {
+   "kind": "contest_sign",
+   "what": "своя модель",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "plans": 1,
+   "first": {
+    "plan": "part3",
+    "shot": 32
+   },
+   "card": "assets/item-contest_sign.png",
+   "cardFrom": "stub"
+  },
+  {
+   "kind": "duckring",
+   "what": "своя модель",
+   "source": "model",
+   "use": [
+    "hand",
+    "scene",
+    "worn"
+   ],
+   "plans": 4,
+   "first": {
+    "plan": "part12",
+    "shot": 17,
+    "who": "SIS"
+   },
+   "card": "assets/item-duckring.png",
+   "cardFrom": "stub"
+  },
+  {
+   "kind": "fin",
+   "what": "своя модель",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "plans": 3,
+   "first": {
+    "plan": "part12",
+    "shot": 1
+   },
+   "card": "assets/item-fin.png",
+   "cardFrom": "stub"
+  },
+  {
+   "kind": "fin_helmet",
+   "what": "своя модель",
+   "source": "model",
+   "use": [
+    "hand",
+    "scene",
+    "worn"
+   ],
+   "plans": 3,
+   "first": {
+    "plan": "part12",
+    "shot": 30,
+    "who": "BOSSW"
+   },
+   "card": "assets/item-fin_helmet.png",
+   "cardFrom": "stub"
+  },
+  {
+   "kind": "heap",
+   "what": "своя модель",
+   "source": "model",
+   "use": [
+    "hand",
+    "scene"
+   ],
+   "plans": 7,
+   "first": {
+    "plan": "x03",
+    "shot": 1
+   },
+   "card": "assets/item-heap.png",
+   "cardFrom": "stub"
+  },
+  {
+   "kind": "megaphone",
+   "what": "своя модель",
+   "source": "model",
+   "use": [
+    "hand",
+    "scene"
+   ],
+   "plans": 9,
+   "first": {
+    "plan": "part3",
+    "shot": 29,
+    "who": "HOST"
+   },
+   "card": "assets/item-megaphone.png",
+   "cardFrom": "stub"
+  },
+  {
+   "kind": "mound",
+   "what": "своя модель",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "plans": 3,
+   "first": {
+    "plan": "part3",
+    "shot": 8
+   },
+   "card": "assets/item-mound.png",
+   "cardFrom": "stub"
+  },
+  {
+   "kind": "pile",
+   "what": "своя модель",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "plans": 8,
+   "first": {
+    "plan": "part4",
+    "shot": 5
+   },
+   "card": "assets/item-pile.png",
+   "cardFrom": "stub"
+  },
+  {
+   "kind": "prize",
+   "what": "своя модель",
+   "source": "model",
+   "use": [
+    "hand",
+    "scene"
+   ],
+   "plans": 8,
+   "first": {
+    "plan": "part3",
+    "shot": 33
+   },
+   "card": "assets/item-prize.png",
+   "cardFrom": "stub"
+  },
+  {
+   "kind": "puddle",
+   "what": "своя модель",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "plans": 1,
+   "first": {
+    "plan": "part5",
+    "shot": 41
+   },
+   "card": "assets/item-puddle.png",
+   "cardFrom": "stub"
+  },
+  {
+   "kind": "sandbody",
+   "what": "своя модель",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "plans": 2,
+   "first": {
+    "plan": "part3",
+    "shot": 14
+   },
+   "card": "assets/item-sandbody.png",
+   "cardFrom": "stub"
+  },
+  {
+   "kind": "sandhill",
+   "what": "своя модель",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "plans": 1,
+   "first": {
+    "plan": "part3",
+    "shot": 25
+   },
+   "card": "assets/item-sandhill.png",
+   "cardFrom": "stub"
+  },
+  {
+   "kind": "sandpile",
+   "what": "своя модель",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "frames": [
+    "sandpile1",
+    "sandpile2",
+    "sandpile3"
+   ],
+   "plans": 5,
+   "first": {
+    "plan": "part3",
+    "shot": 8
+   },
+   "card": "assets/item-sandpile.png",
+   "cardFrom": "stub"
+  },
+  {
+   "kind": "seabuoy",
+   "what": "своя модель",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "plans": 24,
+   "first": {
+    "plan": "part12",
+    "shot": 1
+   },
+   "card": "assets/item-seabuoy.png",
+   "cardFrom": "stub"
+  },
+  {
+   "kind": "shovel",
+   "what": "предмет игры iron_shovel",
+   "source": "game",
+   "item": "iron_shovel",
+   "use": [
+    "scene"
+   ],
+   "plans": 1,
+   "first": {
+    "plan": "part6",
+    "shot": 14
+   },
+   "card": "assets/item-shovel.png",
+   "cardFrom": "texture"
+  },
+  {
+   "kind": "shovel_gold",
+   "what": "предмет игры golden_shovel",
+   "source": "game",
+   "item": "golden_shovel",
+   "use": [
+    "scene"
+   ],
+   "plans": 2,
+   "first": {
+    "plan": "part8",
+    "shot": 3
+   },
+   "card": "assets/item-shovel_gold.png",
+   "cardFrom": "texture"
+  },
+  {
+   "kind": "sign",
+   "what": "своя модель",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "plans": 4,
+   "first": {
+    "plan": "x01",
+    "shot": 19
+   },
+   "card": "assets/item-sign.png",
+   "cardFrom": "stub"
+  },
+  {
+   "kind": "slice",
+   "what": "предмет игры melon_slice",
+   "source": "game",
+   "item": "melon_slice",
+   "use": [
+    "hand",
+    "scene",
+    "worn"
+   ],
+   "plans": 4,
+   "first": {
+    "plan": "x01",
+    "shot": 8,
+    "who": "HOST"
+   },
+   "card": "assets/item-slice.png",
+   "cardFrom": "texture"
+  },
+  {
+   "kind": "spade",
+   "what": "предмет игры iron_shovel",
+   "source": "game",
+   "item": "iron_shovel",
+   "use": [
+    "hand",
+    "scene"
+   ],
+   "plans": 7,
+   "first": {
+    "plan": "part3",
+    "shot": 3
+   },
+   "card": "assets/item-spade.png",
+   "cardFrom": "texture"
+  },
+  {
+   "kind": "spade_gold",
+   "what": "предмет игры golden_shovel",
+   "source": "game",
+   "item": "golden_shovel",
+   "use": [
+    "hand",
+    "scene"
+   ],
+   "plans": 10,
+   "first": {
+    "plan": "part3",
+    "shot": 33,
+    "who": "HOST"
+   },
+   "card": "assets/item-spade_gold.png",
+   "cardFrom": "texture"
+  },
+  {
+   "kind": "spade_wood",
+   "what": "предмет игры wooden_shovel",
+   "source": "game",
+   "item": "wooden_shovel",
+   "use": [
+    "hand"
+   ],
+   "plans": 1,
+   "first": {
+    "plan": "part3",
+    "shot": 13,
+    "who": "SIS"
+   },
+   "card": "assets/item-spade_wood.png",
+   "cardFrom": "texture"
+  },
+  {
+   "kind": "tower_fall",
+   "what": "своя модель",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "plans": 5,
+   "first": {
+    "plan": "part4",
+    "shot": 19
+   },
+   "card": "assets/item-tower_fall.png",
+   "cardFrom": "stub"
+  },
+  {
+   "kind": "vball",
+   "what": "своя модель",
+   "source": "model",
+   "use": [
+    "hand",
+    "scene"
+   ],
+   "plans": 3,
+   "first": {
+    "plan": "part2v",
+    "shot": 1
+   },
+   "card": "assets/item-vball.png",
+   "cardFrom": "stub"
+  },
+  {
+   "kind": "vnet",
+   "what": "своя модель",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "plans": 2,
+   "first": {
+    "plan": "part2v",
+    "shot": 1
+   },
+   "card": "assets/item-vnet.png",
+   "cardFrom": "stub"
+  },
+  {
+   "kind": "wave",
+   "what": "своя модель",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "plans": 1,
+   "first": {
+    "plan": "part5",
+    "shot": 41
+   },
+   "card": "assets/item-wave.png",
+   "cardFrom": "stub"
+  }
+ ],
+ "mobs": [
+  {
+   "kind": "chicken",
+   "what": "моб",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "frames": [
+    "chicken_flap1",
+    "chicken_flap2",
+    "chicken_peck",
+    "chicken_step1",
+    "chicken_step2"
+   ],
+   "plans": 4,
+   "first": {
+    "plan": "part3",
+    "shot": 17
+   },
+   "card": "assets/mob-chicken.png",
+   "cardFrom": "stub"
+  },
+  {
+   "kind": "crab",
+   "what": "моб",
+   "source": "model",
+   "use": [
+    "scene",
+    "worn"
+   ],
+   "frames": [
+    "crab_snap",
+    "crab_step1",
+    "crab_step2"
+   ],
+   "plans": 2,
+   "first": {
+    "plan": "part5",
+    "shot": 19,
+    "who": "P2"
+   },
+   "card": "assets/mob-crab.png",
+   "cardFrom": "stub"
+  },
+  {
+   "kind": "dolphin",
+   "what": "моб",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "plans": 1,
+   "first": {
+    "plan": "part8b",
+    "shot": 10
+   },
+   "card": "assets/mob-dolphin.png",
+   "cardFrom": "stub"
+  }
+ ],
+ "places": []
+}

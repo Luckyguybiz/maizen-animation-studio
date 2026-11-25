@@ -18,7 +18,8 @@
 // финальный рендер 4K». После одобрения сервер студии сам запускает чистовой (lib/finalrun.mjs): второй раз руками его
 // запускать не надо. Подробно: studio/README.md, раздел «Черновик, одобрение и финальный рендер».
 import { parseArgv, api } from '../lib/common.mjs';
-import { filmReview, decide, byRu, animationFinal, montageReview, voicesState, fit, sameStaging } from '../lib/review.mjs';
+import { filmReview, decide, byRu, animationFinal, montageReview, assetsReview, voicesState, fit, sameStaging } from '../lib/review.mjs';
+import { sheetMisses } from '../lib/assets.mjs';
 import { sessionName } from '../lib/common.mjs';
 import { finalState, finalWords } from '../lib/finalrun.mjs';
 
@@ -54,6 +55,16 @@ if (!cmd || a.help) {
 } else if (cmd === 'status') {
   const r = filmReview(ep);
   console.log(a.json ? JSON.stringify({ animation: r, animationFinal: animationFinal(ep), montage: montageReview(ep) }, null, 1) : `${tell(r)}\n${tellMontage()}`);
+} else if (cmd === 'gate' && a.for === 'animation') {
+  // ворота анимации (правило владельца 26.11.2026): ставить и рисовать сцены можно, когда лист героев и реквизита
+  // одобрен и планы используют только то, что в листе
+  const rv = assetsReview(ep), misses = rv.state === 'none' ? [] : sheetMisses(ep);
+  if (rv.approved && !misses.length) { console.log(`анимацию ставить можно: ${rv.stateRu} ${byRu(rv.record.by, true)}, в планах только то, что в листе`); process.exitCode = 0; }
+  else {
+    console.error(`анимация не начинается: ${rv.stateRu}${misses.length ? `; в планах есть то, чего нет в листе (${misses.length}):\n  ${misses.slice(0, 12).map((x) => x.text).join('\n  ')}` : ''}.\n` +
+      'Порядок (правило владельца 26.11.2026): сценарий -> подготовка: лист героев, костюмов и предметов с карточками (node studio/tools/assets.mjs) -> владелец одобряет лист -> анимация.');
+    process.exitCode = 6;
+  }
 } else if (cmd === 'gate' && a.for === 'voices') {
   // ворота заказа голосов: дубли заказываются только для фильма с одобренной анимацией (одобренные реплики)
   const r = filmReview(ep);
@@ -99,10 +110,10 @@ if (!cmd || a.help) {
   if (quote.length < 3) { console.error('нужна цитата владельца: --quote "..."'); process.exitCode = 2; }
   else {
     let r, viaServer = false;
-    const what = a.what === 'montage' ? 'montage' : 'animation';
+    const what = a.what === 'montage' ? 'montage' : a.what === 'assets' ? 'assets' : 'animation';
     try { r = (await api('POST', '/api/review', { ep, action: 'approve', by: 'owner-chat', quote, what })).review; viaServer = true; }
     catch (e) { if (e.http) { console.error(e.message); process.exitCode = 1; } else r = decide(ep, 'approve', { by: 'owner-chat', quote, what }); }
-    if (r && what === 'montage') { console.log(`${ep}: ${r.stateRu}`); r = null; }
+    if (r && (what === 'montage' || what === 'assets')) { console.log(`${ep}: ${r.stateRu}`); r = null; }
     if (r && r.kind === 'parts') { console.log(tell(r)); console.log('Анимация одобрена: части уже в финальном размере, фильм можно монтировать.'); r = null; }
     if (r) console.log(tell(r));
     if (r && viaServer) console.log('Финальный рендер 4K сервер студии запускает сам сразу после одобрения: второй раз его запускать не надо.');

@@ -759,3 +759,12 @@ pre.desc { white-space: pre-wrap; font-family: inherit; font-size: 13px; margin:
   .ready-main { order: -1; }
   .ready-list { max-height: 320px; }
 }
+
+/* лист героев и реквизита (вкладка «Эпизод») */
+.asset-group h4 { margin: 10px 0 6px; font-size: 13px; }
+.asset-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 8px; }
+.asset-card { display: flex; flex-direction: column; gap: 2px; font-size: 12px; min-width: 0; }
+.asset-card img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: top; border-radius: 6px; cursor: zoom-in; image-rendering: pixelated; background: #1c1e24; }
+.asset-card b, .asset-card span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.asset-card.unused { opacity: 0.45; }
+.asset-none { aspect-ratio: 3 / 4; display: flex; align-items: center; justify-content: center; border-radius: 6px; background: #1c1e24; color: #8a8f99; }

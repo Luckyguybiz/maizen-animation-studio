@@ -1,0 +1,438 @@
+{
+ "schema": "maizen-assets/1",
+ "film": "episode1",
+ "_doc": "Лист фильма: герои, костюмы, предметы, мобы и места, подготовленные до анимации (studio/README.md, «Лист героев и реквизита»). Правит аниматор; собрать заново из планов: node studio/tools/assets.mjs collect --film episode1. В плане сцены можно использовать только то, что есть в листе.",
+ "updated": "2026-11-25T22:14:09.252Z",
+ "by": "Инженер студии",
+ "heroes": [
+  {
+   "role": "jj",
+   "outfit": 1,
+   "hero": "JJ",
+   "costume": "",
+   "ids": [
+    "JJ"
+   ],
+   "plans": 1,
+   "card": "assets/hero-jj-1.png"
+  },
+  {
+   "role": "jj_pajama",
+   "outfit": 1,
+   "hero": "JJ Pyjamas",
+   "costume": "",
+   "ids": [
+    "JJP"
+   ],
+   "plans": 1,
+   "card": "assets/hero-jj_pajama-1.png"
+  },
+  {
+   "role": "jj_sister",
+   "outfit": 1,
+   "hero": "JJ Sister",
+   "costume": "",
+   "ids": [
+    "SISL"
+   ],
+   "plans": 1,
+   "card": "assets/hero-jj_sister-1.png"
+  },
+  {
+   "role": "jj_sister_dark",
+   "outfit": 1,
+   "hero": "Dark JJ Sister",
+   "costume": "",
+   "ids": [
+    "SIS",
+    "SIS2",
+    "SIS3"
+   ],
+   "plans": 1,
+   "card": "assets/hero-jj_sister_dark-1.png"
+  },
+  {
+   "role": "jj_sister_dark_bride",
+   "outfit": 1,
+   "hero": "Dark JJ Sister Bride",
+   "costume": "",
+   "ids": [
+    "SISB"
+   ],
+   "plans": 1,
+   "card": "assets/hero-jj_sister_dark_bride-1.png"
+  },
+  {
+   "role": "mikey",
+   "outfit": 1,
+   "hero": "Mikey",
+   "costume": "",
+   "ids": [
+    "MIK"
+   ],
+   "plans": 1,
+   "card": "assets/hero-mikey-1.png"
+  },
+  {
+   "role": "mikey_charmed",
+   "outfit": 1,
+   "hero": "Mikey Charmed",
+   "costume": "",
+   "ids": [
+    "MIKC"
+   ],
+   "plans": 1,
+   "card": "assets/hero-mikey_charmed-1.png"
+  },
+  {
+   "role": "mikey_suit",
+   "outfit": 1,
+   "hero": "Mikey Suit",
+   "costume": "",
+   "ids": [
+    "MIKS"
+   ],
+   "plans": 1,
+   "card": "assets/hero-mikey_suit-1.png"
+  },
+  {
+   "role": "villager",
+   "outfit": 1,
+   "hero": "Villager",
+   "costume": "",
+   "ids": [
+    "PRI",
+    "VIL2",
+    "VIL3"
+   ],
+   "plans": 1,
+   "card": "assets/hero-villager-1.png"
+  },
+  {
+   "role": "villager_vendor",
+   "outfit": 1,
+   "hero": "Ice-cream seller",
+   "costume": "",
+   "ids": [
+    "VIL"
+   ],
+   "plans": 1,
+   "card": "assets/hero-villager_vendor-1.png"
+  }
+ ],
+ "items": [
+  {
+   "kind": "aisle",
+   "what": "своя модель",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "plans": 1,
+   "first": {
+    "plan": "film",
+    "shot": 1
+   },
+   "card": "assets/item-aisle.png",
+   "cardFrom": "stub"
+  },
+  {
+   "kind": "altar",
+   "what": "своя модель",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "plans": 1,
+   "first": {
+    "plan": "film",
+    "shot": 1
+   },
+   "card": "assets/item-altar.png",
+   "cardFrom": "stub"
+  },
+  {
+   "kind": "arch",
+   "what": "своя модель",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "plans": 1,
+   "first": {
+    "plan": "film",
+    "shot": 1
+   },
+   "card": "assets/item-arch.png",
+   "cardFrom": "stub"
+  },
+  {
+   "kind": "bouquet",
+   "what": "предмет игры poppy",
+   "source": "game",
+   "item": "poppy",
+   "use": [
+    "hand",
+    "scene"
+   ],
+   "plans": 1,
+   "first": {
+    "plan": "film",
+    "shot": 72,
+    "who": "VIL3"
+   },
+   "card": "assets/item-bouquet.png",
+   "cardFrom": "texture"
+  },
+  {
+   "kind": "bouquet_block",
+   "what": "своя модель",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "plans": 1,
+   "first": {
+    "plan": "film",
+    "shot": 1
+   },
+   "card": "assets/item-bouquet_block.png",
+   "cardFrom": "stub"
+  },
+  {
+   "kind": "cake",
+   "what": "своя модель",
+   "source": "model",
+   "use": [
+    "hand",
+    "scene"
+   ],
+   "plans": 1,
+   "first": {
+    "plan": "film",
+    "shot": 56,
+    "who": "VIL"
+   },
+   "card": "assets/item-cake.png",
+   "cardFrom": "stub"
+  },
+  {
+   "kind": "flower",
+   "what": "предмет игры pink_tulip",
+   "source": "game",
+   "item": "pink_tulip",
+   "use": [
+    "hand"
+   ],
+   "plans": 1,
+   "first": {
+    "plan": "film",
+    "shot": 459,
+    "who": "JJ"
+   },
+   "card": "assets/item-flower.png",
+   "cardFrom": "texture"
+  },
+  {
+   "kind": "flower_block",
+   "what": "своя модель",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "plans": 1,
+   "first": {
+    "plan": "film",
+    "shot": 1
+   },
+   "card": "assets/item-flower_block.png",
+   "cardFrom": "stub"
+  },
+  {
+   "kind": "glow",
+   "what": "предмет игры glowstone_dust",
+   "source": "game",
+   "item": "glowstone_dust",
+   "use": [
+    "hand"
+   ],
+   "plans": 1,
+   "first": {
+    "plan": "film",
+    "shot": 484,
+    "who": "JJ"
+   },
+   "card": "assets/item-glow.png",
+   "cardFrom": "texture"
+  },
+  {
+   "kind": "glow_block",
+   "what": "своя модель",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "plans": 1,
+   "first": {
+    "plan": "film",
+    "shot": 1
+   },
+   "card": "assets/item-glow_block.png",
+   "cardFrom": "stub"
+  },
+  {
+   "kind": "golden",
+   "what": "предмет игры gold_ingot",
+   "source": "game",
+   "item": "gold_ingot",
+   "use": [
+    "hand"
+   ],
+   "plans": 1,
+   "first": {
+    "plan": "film",
+    "shot": 466,
+    "who": "VIL"
+   },
+   "card": "assets/item-golden.png",
+   "cardFrom": "texture"
+  },
+  {
+   "kind": "golden_block",
+   "what": "своя модель",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "plans": 1,
+   "first": {
+    "plan": "film",
+    "shot": 1
+   },
+   "card": "assets/item-golden_block.png",
+   "cardFrom": "stub"
+  },
+  {
+   "kind": "jj_door_e",
+   "what": "своя модель",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "plans": 1,
+   "first": {
+    "plan": "film",
+    "shot": 1
+   },
+   "card": "assets/item-jj_door_e.png",
+   "cardFrom": "stub"
+  },
+  {
+   "kind": "jj_door_w",
+   "what": "своя модель",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "plans": 1,
+   "first": {
+    "plan": "film",
+    "shot": 1
+   },
+   "card": "assets/item-jj_door_w.png",
+   "cardFrom": "stub"
+  },
+  {
+   "kind": "letter",
+   "what": "предмет игры paper",
+   "source": "game",
+   "item": "paper",
+   "use": [
+    "hand",
+    "scene"
+   ],
+   "plans": 1,
+   "first": {
+    "plan": "film",
+    "shot": 28
+   },
+   "card": "assets/item-letter.png",
+   "cardFrom": "texture"
+  },
+  {
+   "kind": "potion",
+   "what": "предмет игры potion",
+   "source": "game",
+   "item": "potion",
+   "use": [
+    "hand",
+    "scene"
+   ],
+   "plans": 1,
+   "first": {
+    "plan": "film",
+    "shot": 494,
+    "who": "JJ"
+   },
+   "card": "assets/item-potion.png",
+   "cardFrom": "texture"
+  },
+  {
+   "kind": "ring",
+   "what": "свой предмет ring",
+   "source": "custom",
+   "item": "ring",
+   "use": [
+    "hand"
+   ],
+   "plans": 1,
+   "first": {
+    "plan": "film",
+    "shot": 84,
+    "who": "SIS"
+   },
+   "card": "assets/item-ring.png",
+   "cardFrom": "texture"
+  },
+  {
+   "kind": "spellbook",
+   "what": "предмет игры book",
+   "source": "game",
+   "item": "book",
+   "use": [
+    "hand",
+    "scene"
+   ],
+   "plans": 1,
+   "first": {
+    "plan": "film",
+    "shot": 8,
+    "who": "SIS"
+   },
+   "card": "assets/item-spellbook.png",
+   "cardFrom": "texture"
+  }
+ ],
+ "mobs": [
+  {
+   "kind": "bat",
+   "what": "моб",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "frames": [
+    "bat_mail",
+    "bat_mail_up"
+   ],
+   "plans": 1,
+   "first": {
+    "plan": "film",
+    "shot": 28
+   },
+   "card": "assets/mob-bat.png",
+   "cardFrom": "stub"
+  }
+ ],
+ "places": []
+}

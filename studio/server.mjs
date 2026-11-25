@@ -30,7 +30,8 @@ import { queueState, readTickets, writeConfig, removeTicket, ensureGpuDirs, TICK
 import { machineConfig, heavyOutsideAsync, limitTreeAsync } from './lib/machine.mjs';
 import { productionState, publishState, episodeDirs } from './lib/production.mjs';
 import { modelsState } from './lib/models.mjs';
-import { filmReview, decide, byRu, animationFinal, montageReview, FILM_ID, voicesState, fit as fitReview } from './lib/review.mjs';
+import { filmReview, decide, byRu, animationFinal, montageReview, assetsReview, FILM_ID, voicesState, fit as fitReview } from './lib/review.mjs';
+import { sheetState, loadSheet, filmPaths } from './lib/assets.mjs';
 import { startFinal, finalState } from './lib/finalrun.mjs';
 import * as G from './lib/gate.mjs';
 import { loadAgents } from './lib/agents.mjs';
@@ -695,6 +696,16 @@ async function handleApi(req, res, url) {
     return json(res, 200, body);
   }
   // одобрение черновика (lib/review.mjs): без него чистовой 4K не начинается; после него сервер сам запускает чистовой
+  // лист героев и реквизита фильма (lib/assets.mjs; правило владельца 26.11.2026: герои, костюмы и предметы готовятся
+  // до анимации): состав, карточки, чего планы используют мимо листа, решение владельца
+  if (p === '/api/assets' && m === 'GET') {
+    const asked = url.searchParams.get('ep');
+    const ep = asked && FILM_ID.test(asked) ? asked : null;
+    if (!ep) return fail(res, 400, 'ep: папка фильма (episode1, ep2-beach)');
+    const sheet = loadSheet(ep), dir = filmPaths(ep).dir;
+    const withUrl = (list) => (list || []).map((x) => ({ ...x, cardUrl: x.card && statSafe(path.join(dir, x.card)) ? `${fileUrl(path.join(dir, x.card))}?v=${Math.round(statSafe(path.join(dir, x.card)).mtimeMs)}` : null }));
+    return json(res, 200, { ep, state: sheetState(ep), review: assetsReview(ep), sheet: sheet ? { ...sheet, heroes: withUrl(sheet.heroes), items: withUrl(sheet.items), mobs: withUrl(sheet.mobs), places: withUrl(sheet.places) } : null });
+  }
   if (p === '/api/review' && m === 'GET') {
     const asked = url.searchParams.get('ep');
     const ep = asked ? (FILM_ID.test(asked) ? asked : null) : epParam();
@@ -720,7 +731,7 @@ async function handleApi(req, res, url) {
     const by = body.by === 'owner-chat' ? 'owner-chat' : 'owner';   // на этом порту решает владелец; менеджер решает на воротах
     if (by === 'owner-chat' && !(typeof body.quote === 'string' && body.quote.trim().length >= 3)) return fail(res, 400, 'одобрение из чата: нужна цитата владельца (quote)');
     let r;
-    try { r = reviewDecision(ep, body.action, { by, quote: body.quote, note: body.note, what: body.what === 'montage' ? 'montage' : 'animation' }); } catch (e) { return fail(res, e.status || 400, e.message); }
+    try { r = reviewDecision(ep, body.action, { by, quote: body.quote, note: body.note, what: body.what === 'montage' ? 'montage' : body.what === 'assets' ? 'assets' : 'animation' }); } catch (e) { return fail(res, e.status || 400, e.message); }
     return json(res, 200, { ok: true, review: r.review, final: r.final, finalStart: r.started });
   }
   if (p === '/api/publish' && m === 'GET') {
@@ -792,6 +803,14 @@ function reviewDecision(ep, action, { by, quote, note, what: kind = 'animation' 
   siteCache = null;   // страница проверки сразу видит новое решение, а не память трёхсекундной давности
   const who = byRu(by);
   let started = null, what;
+  // лист героев и реквизита: отдельное решение владельца, ничего не запускает
+  if (kind === 'assets') {
+    what = action === 'approve' ? `лист героев и реквизита одобрен (${who}${by === 'owner-chat' ? `: «${String(quote).slice(0, 120)}»` : ''}): в планах можно использовать только то, что в листе` : `по листу героев и реквизита нужны правки (${who})`;
+    log(`${ep}: ${what}`);
+    appendEventLine(normalizeEvent({ stage: 'review', scene: ep, status: action === 'approve' ? 'done' : 'progress', message: `${ep}: ${what}`, source: 'owner' }));
+    pumpEvents();
+    return { review, started: null, final: null };
+  }
   // одобрение монтажа и одобрение анимации фильма из частей финальный рендер не запускают: монтаж уже финальный материал,
   // а части фильма из частей нарисованы в финальном размере (после одобрения анимации фильм можно монтировать)
   if (kind === 'montage' || review.kind === 'parts') {
@@ -1037,7 +1056,7 @@ const GATE_JSON = new Set(['.json']);
 // каждый модуль, который грузит ui/app.js: без ready.js (25.11) страница у вошедшего не открывалась вовсе
 const GUEST_UI = new Map(['style.css', 'app.js', 'panels.js', 'stage.js', 'util.js', 'ready.js', 'soft.js'].map((f) => [`/${f}`, f]));
 const GUEST_API = new Set(['/api/state', '/api/events', '/api/feed', '/api/stage/plans', '/api/stage/meta', '/api/stage/frames', '/api/resources', '/api/sessions',
-  '/api/deadlines', '/api/models', '/api/downloads', '/api/gpu', '/api/production', '/api/review', '/api/publish', '/api/soft', '/api/pipeline', '/api/tempo']);
+  '/api/deadlines', '/api/models', '/api/downloads', '/api/gpu', '/api/production', '/api/review', '/api/publish', '/api/soft', '/api/pipeline', '/api/tempo', '/api/assets']);
 let studioPage = null;   // { mtime, csp }: страница студии несёт встроенную карту модулей, её отпечаток идёт в защиту страницы
 function studioCsp() {
   const file = path.join(UI, 'index.html');

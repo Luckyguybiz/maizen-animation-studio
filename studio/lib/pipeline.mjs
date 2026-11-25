@@ -10,7 +10,8 @@ import { SERIES, EVENTS_FILE, statSafe, readJson } from './common.mjs';
 import { loadRoles, sessionRole, globRe } from './roles.mjs';
 import { loadAgents } from './agents.mjs';
 import { loadNotes } from './notes.mjs';
-import { filmReview, animationFinal, montageReview, voicesState } from './review.mjs';
+import { filmReview, animationFinal, montageReview, assetsReview, voicesState } from './review.mjs';
+import { sheetState } from './assets.mjs';
 
 const FILM_DIR = /^(episode\d+|ep\d+-[\w-]+)$/i;
 const TITLES = { episode1: 'Эпизод 1', 'ep2-beach': 'Пляж', 'ep3-wolves': 'Волки', 'ep4-pandas': 'Панды', 'ep5-golem': 'Голем' };
@@ -99,6 +100,13 @@ function filmState(id) {
   const voiceDone = h.voice.get(id);
   // 1. сценарий
   steps.script = { done: !!h.script.get(id) || planned > 0, started: scriptFiles > 0, note: scriptFiles ? `файлов сценария ${scriptFiles}${h.script.get(id) ? ', сдан' : planned ? '' : ', не сдан'}` : 'сценария ещё нет' };
+  // подготовка: герои и реквизит (аниматор): лист фильма с карточками, одобряет владелец (правило владельца 26.11.2026)
+  {
+    let ss = { exists: false }, ar = { state: 'none', approved: false, stateRu: '' };
+    try { ss = sheetState(id); ar = assetsReview(id); } catch { /* листа ещё нет */ }
+    steps.assets = { done: !!ar.approved && !(ss.misses || []).length, started: !!ss.exists, at: ar.approved ? ar.record?.time : null,
+      note: !ss.exists ? 'листа героев и реквизита ещё нет' : `костюмов ${ss.counts.heroes}, предметов ${ss.counts.items}, мобов ${ss.counts.mobs}; карточек ${ss.cards.have} из ${ss.cards.need}; ${ar.stateRu}${ss.misses.length ? `; в планах вне листа ${ss.misses.length}` : ''}` };
+  }
   // голоса (монтажёр): после одобрения анимации и до финала, только одобренные реплики
   const vs = (() => { try { return voicesState(id); } catch { return { lines: linesAll, voiced: linesVoiced, complete: false }; } })();
   steps.voices = { done: !!rv?.approved && vs.complete, started: !!rv?.approved && (vs.voiced > 0 || !!voiceDone), note: vs.lines ? `реплик ${vs.lines}, с дублем ${vs.voiced}${vs.lines > vs.voiced ? `, без дубля ${vs.lines - vs.voiced}` : ''}${rv?.approved ? '' : '; новые дубли после одобрения анимации'}` : 'реплик в планах ещё нет' };

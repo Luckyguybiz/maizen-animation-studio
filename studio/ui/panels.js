@@ -387,6 +387,51 @@ function budgetBlock() {
     E.journal ? null : h('div', { class: 'muted' }, 'заказов через ворота ещё не было (инструменты озвучки подключаются)'),
     (E.refused || []).length ? h('div', { class: 'budget-refused' }, E.refused.map((r) => h('div', { class: 'step-warn', title: when(r.time) }, `отказ (${r.tool}${r.film ? `, ${r.film}` : ''}): ${r.why}`))) : null);
 }
+// лист героев и реквизита (lib/assets.mjs; правило владельца 26.11.2026: герои, костюмы и предметы готовятся до анимации):
+// по фильму состав листа с карточками, чего планы используют мимо листа, решение владельца; данные /api/assets
+const ASSET_USE = { hand: 'в руке', scene: 'на сцене', worn: 'надет' };
+function loadAssets(ep) {
+  if (!ep || R.loading[`assets:${ep}`]) return;
+  R.loading[`assets:${ep}`] = true;
+  api('GET', `/api/assets?ep=${ep}`).then((d) => { (R.assets ||= {})[ep] = d; if (R.tab === 'episode') renderEpisode(); }).catch(() => {}).finally(() => { R.loading[`assets:${ep}`] = false; });
+}
+function assetsBlock() {
+  const films = (R.pipe?.films || []).map((f) => ({ id: f.id, title: f.title }));
+  if (!films.length) return null;
+  const ep = R.assetsEp && films.some((f) => f.id === R.assetsEp) ? R.assetsEp : (films.find((f) => R.assets?.[f.id]?.sheet) || films[0]).id;
+  for (const f of films) if (!R.assets?.[f.id]) loadAssets(f.id);
+  const A = R.assets?.[ep], sheet = A?.sheet, rv = A?.review, st = A?.state;
+  const decide = async (action) => {
+    if (action === 'approve' && st?.misses?.length && !confirm(`В планах есть то, чего нет в листе: ${st.misses.length}. Всё равно одобрить лист?`)) return;
+    try {
+      await api('POST', '/api/review', { ep, action, what: 'assets' });
+      toast(action === 'approve' ? 'Лист одобрен: в планах можно использовать только то, что в нём' : 'Отмечено: по листу нужны правки', 'ok');
+      delete R.assets[ep]; R.pipe = null; show('episode');
+    } catch (e) { toast(`Не сохранилось: ${e.message}`, 'bad'); }
+  };
+  const card = (x, title, sub) => h('div', { class: `asset-card${x.unused ? ' unused' : ''}`, title: [x.note, x.first ? `впервые: ${x.first.plan === 'film' ? '' : x.first.plan + ', '}план ${x.first.shot}` : '', x.unused ? 'в нынешних планах не используется' : ''].filter(Boolean).join('\n') },
+    x.cardUrl ? h('img', { src: x.cardUrl, alt: title, loading: 'lazy', onclick: () => lbImage(x.cardUrl, title) }) : h('div', { class: 'asset-none' }, 'карточки нет'),
+    h('b', null, title), h('span', { class: 'muted' }, sub));
+  const group = (name, list, each) => (list?.length ? h('div', { class: 'asset-group' }, h('h4', null, `${name}: ${list.filter((x) => !x.unused).length}`), h('div', { class: 'asset-grid' }, list.map(each))) : null);
+  return h('div', { class: 'panel conveyor' },
+    h('div', { class: 'conveyor-head' }, h('h3', null, 'Лист героев и реквизита'),
+      h('span', { class: 'muted' }, 'герои, костюмы, предметы и мобы готовятся до анимации; в планах можно использовать только то, что в одобренном листе'),
+      films.map((f) => h('button', { class: `btn small${f.id === ep ? ' primary' : ' ghost'}`, onclick: () => { R.assetsEp = f.id; renderEpisode(); } }, f.title))),
+    !A ? h('div', { class: 'muted' }, 'загружаю лист...') : !sheet ? h('div', { class: 'muted' }, `у фильма ${ep} листа ещё нет: его собирает аниматор (node studio/tools/assets.mjs collect --film ${ep})`) : [
+      h('div', { class: 'row' },
+        h('span', { class: `chip ${rv.approved ? 'ok' : rv.state === 'changes' ? 'bad' : 'warn'}` }, rv.stateRu + (rv.by && rv.state !== 'waiting' ? ` (${rv.by})` : '')),
+        h('span', { class: 'muted' }, `костюмов ${st.counts.heroes}, предметов ${st.counts.items}, мобов ${st.counts.mobs}, мест ${st.counts.places}; карточек ${st.cards.have} из ${st.cards.need}`),
+        h('span', { class: 'grow' }),
+        !rv.approved ? h('button', { class: 'btn small primary', onclick: () => decide('approve') }, 'Одобрить лист') : null,
+        rv.state !== 'changes' ? h('button', { class: 'btn small', onclick: () => decide('changes') }, 'Нужны правки') : null),
+      st.misses.length ? h('div', { class: 'step-warn' }, `в планах есть то, чего нет в листе (${st.misses.length}): ${st.misses.slice(0, 6).map((m) => m.text.replace(/^asset /, '')).join('; ')}${st.misses.length > 6 ? '; ...' : ''}`) : null,
+      group('Герои и костюмы', sheet.heroes, (x) => card(x, x.hero || x.role, `${x.costume || x.role}${(x.ids || []).length ? ` · ${x.ids.join(', ')}` : ''}`)),
+      group('Предметы', sheet.items, (x) => card(x, x.kind, `${x.what || ''}${(x.use || []).length ? ` · ${x.use.map((u) => ASSET_USE[u] || u).join(', ')}` : ''}`)),
+      group('Мобы', sheet.mobs, (x) => card(x, x.kind, `${(x.frames || []).length ? `кадров ${x.frames.length}` : x.what || 'моб'}`)),
+      group('Места', sheet.places, (x) => card(x, x.title || x.id, x.id)),
+      sheet.places?.length ? null : h('div', { class: 'muted' }, 'места действия в листе не названы: их вписывает аниматор (places в assets.json)'),
+    ]);
+}
 // конвейер фильма (studio/ROLES.md): по строке на фильм, шесть шагов, текущий подсвечен; данные /api/pipeline
 const PIPE_RU = { done: 'готово', now: 'идёт', begun: 'начато', wait: 'ждёт' };
 function pipelineBlock() {
@@ -457,6 +502,7 @@ function renderEpisode() {
   const sc = p.script;
   fill(root,
     pipelineBlock(),
+    assetsBlock(),
     tempoBlock(),
     budgetBlock(),
     h('div', { class: 'board-bar' }, h('h2', null, `Эпизод ${p.episode.replace(/\D+/g, '')}: производство`), epSel,
