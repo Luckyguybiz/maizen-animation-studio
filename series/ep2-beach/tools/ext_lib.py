@@ -20,6 +20,7 @@ from ep2lib import *  # noqa: E402,F401,F403
 from ep2lib import S, actor, cam, shot, say, cue, fx, prop, accept, busy, shake, done, B, EP  # noqa: E402
 
 ME = 'Ночь: пляж, новые сцены'
+HERE_TOOLS = os.path.dirname(os.path.abspath(__file__))
 os.environ['EP2_SESSION'] = ME             # done() names the session of its «Вживую» events by it (ep2lib, 25.11)
 # the bandits in disguise: villagers of the game (the role is in the lib and in studio/critic-cast.json); they speak
 # with the bandits' voice, which gives them away
@@ -286,6 +287,15 @@ def finish(music=None):
         music = {'file': track, 'gain': -9.0, 'fadeIn': 0.1, 'fadeOut': 0.3}
     done(music)
     pid = S['id']
+    # a second angle for every long shot of two lines (the editor, 25.11), cut by the engine's own splitShot
+    pref = []
+    if PREFER:
+        try:
+            lo, hi = PREFER([0.0, 0.0, 0.0]), PREFER([0.0, 0.0, 10.0])
+            pref = ['--prefer', 'zlow' if lo < hi else 'zhigh' if hi < lo else 'none']
+        except Exception:
+            pass
+    subprocess.run(['node', os.path.join(HERE_TOOLS, 'ext_split.mjs'), os.path.join(EP, 'scenes', pid, 'plan.json')] + pref, check=True)
     # the engine's check of the plan (gaps and the standard) into the scene's check.log, as tools/check-all.sh does
     eng = os.path.abspath(os.path.join(EP, '..', '..', 'sancho-engine'))
     plan = os.path.join(EP, 'scenes', pid, 'plan.json')

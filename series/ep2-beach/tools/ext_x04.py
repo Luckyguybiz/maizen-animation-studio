@@ -1,9 +1,15 @@
-"""x04 «Переодевание» (after part8, before x05): the host on the stage opens the afternoon beach games: three games,
-the grand prize the festival chest of emeralds. JJ can't wait; the sister wants to win something herself this time
-(everybody only cheers JJ); Mikey will play with his golden spade. Before a beach hut the two expelled bandits put on
-a disguise: a puff of smoke and they are villagers («Good day, neighbor!»). They sign up with the host, who welcomes
-his new friends; the sister narrows her eyes.
+"""x04 «Переодевание» (after part8, before x05): the host on the stage opens the afternoon beach games; his megaphone
+spits sand instead of words. The grand prize is the festival chest of emeralds. JJ can't wait; the sister wants to win
+something herself this time (everybody only cheers JJ) and warms up so hard her kick sends a ball off the arch onto
+JJ's head; Mikey will play with his golden spade. Before a beach hut the two expelled bandits try a disguise: first a
+barrel (it rolls away with the boss), then a puff of smoke and they are villagers, who have to learn to walk like
+villagers. They sign up with the host, who welcomes his new friends; the sister narrows her eyes.
+
+The action inserts A, B, C: series/ep2-beach/script/x02-x04-action.md (the coordinator's order of 25.11: the film to
+22 minutes with action, not talk).
 """
+import math
+
 from ext_lib import *
 
 part('x04')
@@ -11,40 +17,92 @@ SY = STAGE_Y
 POS.update(HOST=(83.0, 58.5), JJ=(76.5, 43.5), SIS=(80.5, 42.8), MIK=(85.0, 43.8))
 # the prize is the stage's own pedestal of emeralds and gold (world: blocks x 29..31, z 22), no prop on it
 HUT = (-265.0, 45.0)                         # before the fifth beach hut (x02), its door behind them
+GOLD = [hold('spade_gold', scale=0.03)]
+MEGA = [hold('megaphone', scale=0.3)]
+SILENT = []
+
+
+def quiet(why='вставка действия без слов по сценарию x02-x04-action.md'):
+    SILENT.append((len(S['shots']), why))
+
+
+def here(*keys, why):
+    for k in keys:
+        accept(f'{k}@{len(S["shots"])}', why)
+
+
+def host_lens(side=0, d=13.0):
+    """the lens on the host up on the stage, seen from the field in front of it (a little up)"""
+    h = POS['HOST']
+    eye = [h[0] + d * math.sin(math.radians(side)), SY + 5.0, h[1] - d * math.cos(math.radians(side))]
+    return wide('HOST', eye, [h[0], SY + 3.9, h[1]], 30)
 
 
 def host(text, look='SIS', pose='open_palms_explain', alt='point_up', face='joy', more=(), props=None, fx_=None, side=0, d=13.0):
-    """the host up on the stage, seen from the field in front of it (the lens at the edge of the stage, a little up)"""
+    """the host up on the stage talking"""
     others = {w: A(w, 'stand_smile', 'joy', look='HOST') for w in ('JJ', 'SIS', 'MIK')}
     lines = [('HOST', text)] + list(more)
     need = sum(est(l[1]) + 0.15 for l in lines) + 0.4
     acts = {'HOST': A('HOST', pose, face, look=look, dy=SY, act=busy(pose, alt, 0.0, need, 0.7)), **others}
-    h = POS['HOST']
-    import math
-    a = math.radians(-90 + side)             # from the north, turned `side` degrees
-    eye = [h[0] + d * math.cos(a) * 0 + d * math.sin(math.radians(side)), SY + 5.0, h[1] - d * math.cos(math.radians(side))]
     kw = {}
     if fx_:
         kw['fx'] = fx_
-    return beat(acts, wide('HOST', eye, [h[0], SY + 3.9, h[1]], 30), lines, props=(props or None), **kw)
+    return beat(acts, host_lens(side, d), lines, props=(props or None), **kw)
 
 
 # 1. wide over the field to the stage: the host calls everybody (establishing: the stage, the arch, the flags)
 t = beat({'HOST': A('HOST', 'point_up', 'joy', look='JJ', dy=SY, act=busy('point_up', 'open_palms_explain', 0.0, 4.0, 0.7)),
           'JJ': A('JJ', 'stand_smile', 'joy', at=(70.0, 30.0), look='HOST', act=[{'t': 0.0, 'walk': [list(POS['JJ'])], 'dur': 2.6}]),
           'SIS': A('SIS', 'stand_smile', 'calm', at=(78.0, 29.0), look='HOST', act=[{'t': 0.2, 'walk': [list(POS['SIS'])], 'dur': 2.6}]),
-          'MIK': A('MIK', 'stand_smile', 'joy', at=(90.0, 30.0), look='HOST', props=[hold('spade_gold', scale=0.03)],
+          'MIK': A('MIK', 'stand_smile', 'joy', at=(90.0, 30.0), look='HOST', props=GOLD,
                    act=[{'t': 0.1, 'walk': [list(POS['MIK'])], 'dur': 2.6}])},
          wide('HOST', [96.0, 11.0, 66.0 + 0.0 - 50.0], [80.0, 4.0, 50.0], 52, move='push', amt=0.12),
          [('HOST', 'Attention, beach friends! The festival is not over yet!', 0.3)], gaze=False, establish=True)
 steps(t + 0.2, 2.6, gain=-12)
 cue(t + 0.1, 'note/trumpet', -10)
-for w in ('JJ', 'SIS', 'MIK'):
-    accept(f'slide {w}@1', 'герои идут по песку к сцене')
+here('slide JJ', 'slide SIS', 'slide MIK', why='герои идут по песку к сцене')
 
-# 2. the host: this afternoon, the beach games
-t = host('This afternoon... the beach games! Three games, one big prize!', look='JJ', side=-15)
-cue(t + 0.3, 'mob/villager/yes1', -10)
+# ---- x04-A «Рупор с песком» (in place of the second announcement)
+# A2. the host lifts his megaphone to his mouth and takes a big breath
+t = beat({'HOST': A('HOST', 'hold_item_forward', 'joy', look='JJ', dy=SY, props=MEGA, act=[{'t': 0.3, 'pose': 'hold_item_forward', 'lift': 0.2}, {'t': 1.2, 'face': 'shout'}])},
+         host_lens(side=-15), dur=2.0, gaze=False, fx=[fx('sweat', 'HOST', 0.6)])
+cue(t + 0.5, 'note/flute', -12)
+quiet()
+
+# A3. low: out of the megaphone comes not a voice but a jet of sand, right at the lens
+H = POS['HOST']
+MOUTH = [H[0], SY + 4.6, H[1] - 1.6]
+t = beat({'HOST': A('HOST', 'hold_item_forward', 'surprise', look='JJ', dy=SY, props=MEGA)},
+         wide('HOST', [H[0] + 1.0, SY + 2.6, H[1] - 6.0], [H[0], SY + 4.2, H[1]], 42), dur=1.5, gaze=False,
+         props=[prop('heap', MOUTH, to=[H[0] + 1.0, SY + 2.8, H[1] - 5.6], tm=0.2 + 0.25 * k, dur=0.4, scale=0.06, spin=180, t0=0.2 + 0.25 * k, t1=0.6 + 0.25 * k) for k in range(4)],
+         fx=[fx('crumbs', 'HOST', 0.2, tex='sand'), fx('crumbs', 'HOST', 0.6, tex='sand'), fx('dust', 'HOST', 0.4)])
+cue(t + 0.2, 'block/sand/sand12', -2)
+cue(t + 0.5, 'random/fizz', -8)
+here('wall heap', 'ground heap', 'hand HOST', why='из рупора летит струя песка прямо в объектив')
+quiet()
+
+# A4. the sand rains on the three: JJ and the sister shield their heads, Mikey catches it in his mouth and chews
+t = beat({'JJ': A('JJ', 'scared_hands_up', 'surprise', look='HOST', act=busy('scared_hands_up', 'hands_up_small', 0.0, 2.0, 0.6)),
+          'SIS': A('SIS', 'scared_hands_up', 'anger', look='HOST', act=busy('hands_up_small', 'scared_hands_up', 0.1, 2.0, 0.6)),
+          'MIK': A('MIK', 'look_up', 'joy', look='HOST', props=GOLD, act=[{'t': 0.6, 'pose': 'eat_bite'}, {'t': 0.8, 'pose': 'stand_smile'}, {'t': 1.3, 'pose': 'eat_bite'}, {'t': 1.5, 'pose': 'stand_smile'}])},
+         wide('SIS', [80.5, 5.8, 34.0], [80.5, 3.4, 43.2], 48), dur=2.0, gaze=False,
+         fx=[fx('crumbs', 'JJ', 0.1, tex='sand'), fx('crumbs', 'SIS', 0.2, tex='sand'), fx('crumbs', 'MIK', 0.3, tex='sand'), fx('eat', 'MIK', 0.6), fx('eat', 'MIK', 1.3)])
+cue(t + 0.1, 'block/sand/sand4', -6)
+cue(t + 0.6, 'random/eat2', -6)
+quiet()
+
+# A5. he turns the megaphone over and shakes it: a little heap of sand pours out, a ball plops on top. A shrug; he points to the prize
+FEET = [H[0] - 0.6, SY, H[1] - 1.4]
+t = beat({'HOST': A('HOST', 'hold_item_forward', 'surprise', look='JJ', dy=SY, props=MEGA,
+                    act=busy('hold_item_forward', 'push_hands', 0.0, 1.4, 0.25) + [{'t': 1.5, 'pose': 'shrug', 'face': 'calm'}, {'t': 2.1, 'pose': 'point_right', 'face': 'joy'}])},
+         host_lens(side=15, d=11.0), dur=2.5, gaze=False,
+         props=[prop('heap', [FEET[0], FEET[1] - 0.6, FEET[2]], to=FEET, tm=0.1, dur=1.2, scale=0.08),
+                prop('ball', [FEET[0], SY + 4.4, FEET[2]], to=[FEET[0], SY + 0.9, FEET[2]], tm=1.2, dur=0.3, scale=0.2, t0=1.2)],
+         fx=[fx('crumbs', 'HOST', 0.2, tex='sand'), fx('crumbs', 'HOST', 0.7, tex='sand')])
+cue(t + 0.2, 'block/sand/sand13', -6)
+cue(t + 1.5, 'random/pop', -6)
+here('wall heap', 'wall ball', 'ground heap', why='из рупора высыпается горка песка, сверху падает мячик')
+quiet()
 
 # 3. the prize: the festival chest of emeralds, sparkling
 t = beat({'HOST': A('HOST', 'point_right', 'joy', look=(75.0, 55.0), dy=SY, act=busy('point_right', 'open_palms_explain', 0.0, 4.0, 0.8))},
@@ -54,28 +112,87 @@ t = beat({'HOST': A('HOST', 'point_right', 'joy', look=(75.0, 55.0), dy=SY, act=
 cue(t + 0.4, 'random/levelup', -14)
 
 # 4. JJ, all fired up
-O = {'SIS': ('stand_smile', 'calm'), 'MIK': ('stand_smile', 'joy')}
 talk('JJ', 'Beach games? YES! Let\'s go, sis!', 'SIS', 'hands_up_small', 'joy', alt='proud_hands_hips',
-     others={'SIS': ('arms_crossed', 'calm'), 'MIK': A('MIK', 'stand_smile', 'joy', look='JJ', props=[hold('spade_gold', scale=0.03)])},
+     others={'SIS': ('arms_crossed', 'calm'), 'MIK': A('MIK', 'stand_smile', 'joy', look='JJ', props=GOLD)},
      fx_=[fx('sparkles', 'JJ', 0.3)])
 
 # 5. the sister: this time *I* win something
 talk('SIS', 'This time I win something. Everybody only cheers for YOU, JJ.', 'JJ', 'arms_crossed_annoyed', 'sad', alt='hands_on_hips',
      others={'JJ': ('stand_smile', 'surprise')}, fx_=[fx('sweat', 'SIS', 0.6)])
 
-# 6. JJ: you won the castle contest! she: that was the castle
-talk('JJ', 'Hey! You won the castle contest!', 'SIS', 'open_palms_explain', 'joy', alt='shrug',
-     more=[('SIS', 'That was the castle. I want a prize of my OWN.')],
-     others={'SIS': ('arms_crossed_annoyed', 'sad')})
+# ---- x04-B «Разминка сестры» (in place of the argument «you won the castle contest»)
+SP = POS['SIS']
+SW = (SP[0] + 2.0, SP[1] - 1.5)              # she steps aside to warm up
+# B1. she steps aside and stretches: left, right, hands locked over her head
+t = beat({'SIS': A('SIS', 'arms_up', 'smug', at=SW, look='JJ', act=[{'t': 0.0, 'turn': -25, 'dur': 0.5}, {'t': 0.6, 'turn': 50, 'dur': 0.6}, {'t': 1.3, 'turn': -25, 'dur': 0.4}, {'t': 1.4, 'pose': 'hands_on_hips'}])},
+         lens('SIS', 'JJ', d=8.5, side=40, at=SW), dur=2.0, gaze=False)
+for k in (0.1, 0.7, 1.3):
+    cue(t + k, 'note/harp', -10)
+here('hand SIS', why='сестра потягивается, руки в замок над головой (по сценарию)')
+quiet()
+
+# B2. JJ and Mikey trade a look; Mikey taps his temple, JJ giggles
+t = beat({'JJ': A('JJ', 'laugh_bend', 'laugh', look='MIK', act=busy('laugh_bend', 'stand_smile', 0.3, 2.0, 0.5)),
+          'MIK': A('MIK', 'thinking_chin', 'smug', look='JJ', props=GOLD, act=busy('thinking_chin', 'head_tilt_curious', 0.0, 2.0, 0.5))},
+         two('MIK', 'JJ', lean=0.1), dur=2.0, gaze=False)
+cue(t + 0.4, 'mob/turtle/idle1', -14)
+here('hand MIK', why='Майки крутит пальцем у виска')
+quiet()
+
+# B3. shadow boxing: two quick punches, a jump with a full turn
+t = beat({'SIS': A('SIS', 'punch_r', 'anger', at=SW, look='JJ', act=[{'t': 0.2, 'pose': 'angry_fists'}, {'t': 0.4, 'pose': 'punch_r'}, {'t': 0.7, 'pose': 'angry_fists'}, {'t': 0.9, 'pose': 'punch_r'},
+                                                                   {'t': 1.3, 'pose': 'jump_joy', 'lift': 1.0, 'dur': 0.6}, {'t': 1.3, 'turn': 360, 'dur': 0.6}, {'t': 2.0, 'pose': 'proud_hands_hips'}])},
+         lens('SIS', 'JJ', d=9.0, side=55, at=SW), dur=2.5, gaze=False, fx=[fx('crit', 'SIS', 0.45), fx('crit', 'SIS', 0.95), fx('land', 'SIS', 1.9)])
+cue(t + 0.4, 'entity/player/attack/sweep3', -8)
+cue(t + 0.9, 'entity/player/attack/sweep4', -8)
+here('ground SIS', 'slide SIS', why='сестра прыгает с разворотом')
+quiet()
+
+# B4. low: she winds up and kicks a volleyball lying on the sand
+BALL = [SW[0] - 1.2, 0.45, SW[1] - 1.2]
+t = beat({'SIS': A('SIS', 'wind_up_r', 'anger', at=SW, look=(BALL[0], BALL[2]), act=[{'t': 0.6, 'pose': 'kick_front'}, {'t': 0.95, 'pose': 'proud_hands_hips', 'face': 'smug'}])},
+         wide('SIS', [SW[0] - 4.5, 1.8, SW[1] - 3.8], [SW[0], 2.6, SW[1]], 48), dur=2.0, gaze=False,
+         props=[prop('ball', BALL, to=[BALL[0] - 3.0, 9.0, BALL[2] + 16.0], tm=0.65, dur=0.8, arc=3.0, spin=400, scale=0.2)],
+         fx=[fx('crit', 'SIS', 0.65), fx('dust', 'SIS', 0.65)])
+cue(t + 0.65, 'random/bow', -6)
+here('wall SIS', why='сестра бьёт ногой по мячу')
+quiet()
+
+# B5. the ball flies to the stage's arch, rings off it and comes down on JJ's forehead; JJ sits down
+ARCH = [75.0, SY + 18.0, 64.0]
+JP = POS['JJ']
+t = beat({'JJ': A('JJ', 'laugh_bend', 'laugh', look='MIK', act=[{'t': 1.4, 'pose': 'flinch', 'face': 'dizzy'}, {'t': 1.6, 'pose': 'sit_dizzy'}]),
+          'SIS': A('SIS', 'proud_hands_hips', 'smug', at=SW, look=(ARCH[0], ARCH[2]), act=[{'t': 1.5, 'pose': 'scared_hands_up', 'face': 'surprise'}])},
+         wide('JJ', [JP[0] - 12.0, 9.0, JP[1] - 22.0], [JP[0] + 1.0, 6.0, JP[1] + 8.0], 56), dur=2.6, gaze=False,
+         props=[prop('ball', [BALL[0] - 3.0, 9.0, BALL[2] + 16.0], to=ARCH, tm=0.0, dur=0.6, scale=0.2, spin=300, t1=0.6),
+                prop('ball', ARCH, to=[JP[0], 5.4, JP[1]], tm=0.6, dur=0.8, arc=2.0, spin=300, scale=0.2, t0=0.6, t1=1.45),
+                prop('ball', [JP[0], 5.4, JP[1]], to=[JP[0] - 2.5, 0.45, JP[1] - 2.0], tm=1.45, dur=0.5, arc=1.0, spin=200, scale=0.2, t0=1.45)],
+         fx=[fx('crit', 'JJ', 1.45), fx('dizzy', 'JJ', 1.7)])
+cue(t + 0.6, 'random/anvil_land', -18)
+cue(t + 1.45, 'random/pop', -4)
+cue(t + 1.65, 'damage/fallsmall', -6)
+here('wall ball', 'ground JJ', 'wall JJ', why='мяч отскакивает от арки сцены и падает JJ на лоб')
+quiet()
+
+# B6. Mikey taps his temple no more: he hides his golden spade behind his back and takes a step back
+MP = POS['MIK']
+t = beat({'MIK': A('MIK', 'stand_worried', 'fear', look='SIS', props=[hold('spade_gold', scale=0.03, side='Left')], act=[{'t': 0.3, 'move': [1.2, 0.6], 'dur': 0.5}, {'t': 0.9, 'pose': 'stand_worried'}]),
+          'JJ': A('JJ', 'sit_dizzy', 'dizzy', look='SIS')},
+         lens('MIK', 'SIS', d=8.0, side=-50), dur=2.5, gaze=False, fx=[fx('sweat', 'MIK', 0.5)])
+cue(t + 0.4, 'block/sand/sand5', -12)
+here('ground JJ', why='JJ сидит на песке после удара мячом')
+quiet()
+POS['MIK'] = (MP[0] + 1.2, MP[1] + 0.6)
 
 # 7. the sister, a fist: a prize of my own
 talk('SIS', 'Just watch me, little brother!', 'JJ', 'proud_hands_hips', 'smug', alt='hands_on_hips',
-     others={'JJ': ('stand_smile', 'joy')}, fx_=[fx('sparkles', 'SIS', 0.4)])
+     others={'JJ': A('JJ', 'sit_dizzy', 'dizzy', look='SIS', act=[{'t': 0.5, 'pose': 'stand_smile', 'lift': 0.3}])}, fx_=[fx('sparkles', 'SIS', 0.4)])
+here('ground JJ', 'slide JJ', 'wall JJ', why='JJ поднимается с песка')
 
 # 8. Mikey, his golden spade held up: shiny!
 t = talk('MIK', 'And I will play with my golden spade! Shiny!', 'JJ', 'hold_item_forward', 'joy', alt='stand_smile',
          others={'JJ': ('stand_smile', 'laugh')}, fx_=[fx('sparkles', 'MIK', 0.3), fx('sparkles', 'MIK', 1.5)])
-S['shots'][-1]['actors']['MIK']['props'] = [hold('spade_gold', scale=0.03)]
+S['shots'][-1]['actors']['MIK']['props'] = GOLD
 cue(t + 0.3, 'random/orb', -12)
 
 # ---------------------------------------------------------------- before the beach hut: the disguise
@@ -94,9 +211,38 @@ talk('BOSS', 'Villagers can still play the games. So... we will be villagers!', 
      others={'P1': ('head_tilt_curious', 'surprise')}, fx_=[fx('emote', 'BOSS', 0.2, icon='idea', dur=0.9)])
 cue(S['T'] - 2.5, 'note/pling', -8)
 
-# 11. the other: but we are not villagers. the boss: we are NOW
-talk('P1', 'But boss... we are not villagers.', 'BOSS', 'shrug', 'worry', alt='head_tilt_curious',
-     more=[('BOSS', 'We are NOW!')], others={'BOSS': ('evil_rub_hands', 'smug')})
+# ---- x04-C «Походка жителя» (in place of «we are not villagers / we are NOW» and of the weather talk)
+# C1. the boss tries it the simple way first: he gets into the barrel from x02 and walks off in it, helmet and legs out
+BP = POS['BOSS']
+BW = (BP[0] - 4.0, BP[1] - 1.0)
+t = beat({'BOSS': A('BOSS', 'stand_smile', 'smug', look=BW, act=[{'t': 0.2, 'walk': [list(BW)], 'dur': 2.0}]),
+          'P1': A('P1', 'stand_worried', 'worry', look='BOSS')},
+         wide('BOSS', [HUT[0] - 2.0, 5.0, HUT[1] - 11.0], [HUT[0] - 2.5, 2.6, HUT[1]], 48), dur=2.5, gaze=False,
+         props=[prop('barrel', [BP[0], 0.9, BP[1]], to=[BW[0], 0.9, BW[1]], tm=0.2, dur=2.0, scale=0.6)])
+cue(t + 0.1, 'block/wooden_door/open1', -8)
+steps(t + 0.2, 2.0, base='step/wood', gain=-12)
+here('wall BOSS', 'wall barrel', 'sight BOSS', 'slide BOSS', 'hand BOSS', why='главарь идёт, надев на себя бочку')
+quiet()
+POS['BOSS'] = BW
+
+# C2. the other slowly shakes his head: no
+t = beat({'P1': A('P1', 'arms_crossed', 'calm', look='BOSS', act=[{'t': 0.1, 'pose': 'look_left'}, {'t': 0.5, 'pose': 'look_right'}, {'t': 0.9, 'pose': 'look_left'}, {'t': 1.2, 'pose': 'arms_crossed'}])},
+         lens('P1', 'BOSS', d=7.6, side=40), dur=1.5, gaze=False)
+cue(t + 0.3, 'mob/pillager/idle2', -14)
+quiet()
+
+# C3. the boss in the barrel trips, the barrel rolls away across the sand and throws him out flat
+BR = (BW[0] - 5.0, BW[1] - 1.5)
+t = beat({'BOSS': A('BOSS', 'stand_worried', 'surprise', look=BR, act=[{'t': 0.4, 'pose': 'fall_forward', 'face': 'dizzy', 'move': [-1.5, -0.4], 'dur': 0.4}]),
+          'P1': A('P1', 'arms_crossed', 'calm', look='BOSS')},
+         wide('BOSS', [BW[0] + 1.0, 5.0, BW[1] - 10.0], [BW[0] - 2.0, 1.8, BW[1]], 50), dur=2.0, gaze=False,
+         props=[prop('barrel', [BW[0], 0.9, BW[1]], to=[BR[0], 0.6, BR[1]], tm=0.4, dur=1.2, spin=540, scale=0.6)],
+         fx=[fx('dust', 'BOSS', 0.8), fx('dizzy', 'BOSS', 1.0)])
+cue(t + 0.8, 'damage/fallsmall', -6)
+cue(t + 1.0, 'block/wooden_door/close1', -10)
+here('wall BOSS', 'wall barrel', 'ground BOSS', 'slide BOSS', why='главарь в бочке спотыкается, бочка укатывается')
+quiet()
+POS['BOSS'] = (HUT[0] - 1.8, HUT[1])          # (he gets up and comes back between the shots)
 
 # 12. a spin and a puff of smoke round both of them
 t = beat({'BOSS': A('BOSS', 'power_spread', 'smug', look='P1', act=[{'t': 0.1, 'turn': 340, 'dur': 0.7}, {'t': 0.9, 'pose': 'hands_up_small'}]),
@@ -106,16 +252,54 @@ t = beat({'BOSS': A('BOSS', 'power_spread', 'smug', look='P1', act=[{'t': 0.1, '
          fx=[fx('poof', 'BOSS', 0.85), fx('poof', 'P1', 0.9), fx('sparkles', 'BOSS', 0.9), fx('sparkles', 'P1', 1.0)])
 cue(t + 0.85, 'random/fizz', -4)
 cue(t + 0.9, 'entity/player/attack/sweep3', -8)
+here('slide BOSS', why='главарь крутится на месте')
 
-# 13. the smoke clears: two villagers. «good day, neighbor!»
+# C4. the smoke clears: two villagers. They look themselves over, feel their noses
 POS.update(V1=POS['BOSS'], V2=POS['P1'])
-# (each in his own lens: listening, a head turns to the speaker, so a shared lens showed one of them in profile)
-t = talk('V1', "Good day, neighbor! Lovely day, isn't it?", 'V2', 'proud_hands_hips', 'joy', alt='hands_up_small',
-         others={'V2': ('hands_up_small', 'joy')}, fx_=[fx('poof', 'V1', 0.0), fx('poof', 'V2', 0.05)])
+t = beat({'V1': A('V1', 'look_down', 'surprise', look='V2', act=[{'t': 0.6, 'pose': 'head_tilt_curious'}, {'t': 1.2, 'pose': 'look_down'}]),
+          'V2': A('V2', 'look_down', 'surprise', look='V1', act=[{'t': 0.5, 'pose': 'head_tilt_curious', 'face': 'joy'}, {'t': 1.3, 'pose': 'look_down'}])},
+         wide('V1', [HUT[0], 5.0, HUT[1] - 9.5], [HUT[0], 3.4, HUT[1]], 46), dur=2.0, gaze=False,
+         fx=[fx('poof', 'V1', 0.0), fx('poof', 'V2', 0.05)])
 cue(t + 0.4, 'mob/villager/idle2', -8)
-t = talk('V2', 'Hrrm! Lovely weather, neighbor!', 'V1', 'hands_up_small', 'joy', alt='stand_smile',
-         others={'V1': ('proud_hands_hips', 'joy')})
-cue(t + 0.3, 'mob/villager/idle3', -8)
+quiet()
+
+# C5. the first «villager» tries a walk and walks like a bandit: crouched, sneaking, looking round
+VW = (POS['V1'][0] - 5.0, POS['V1'][1] - 1.0)
+t = beat({'V1': A('V1', 'sneak', 'smug', look=VW, act=[{'t': 0.1, 'walk': [list(VW)], 'dur': 2.0}, {'t': 2.15, 'pose': 'look_left'}])},
+         wide('V1', [HUT[0] - 3.0, 4.6, HUT[1] - 10.0], [HUT[0] - 3.5, 2.6, HUT[1] - 0.5], 46), dur=2.5, gaze=False)
+steps(t + 0.1, 2.0, gain=-14)
+here('slide V1', why='житель крадётся на полусогнутых')
+quiet()
+POS['V1'] = VW
+
+# C6. the second slaps the back of his head and shows how: arms folded, back straight
+POS['V2'] = (VW[0] + 2.0, VW[1] + 0.4)
+t = beat({'V2': A('V2', 'push_hands', 'anger', look='V1', act=[{'t': 0.5, 'pose': 'arms_crossed', 'face': 'smug'}]),
+          'V1': A('V1', 'sneak', 'surprise', look='V2', act=[{'t': 0.25, 'pose': 'flinch'}, {'t': 0.7, 'pose': 'stand_worried'}])},
+         two('V2', 'V1', d=8.0, lean=0.15), dur=1.5, gaze=False, fx=[fx('crit', 'V1', 0.25)])
+cue(t + 0.25, 'random/pop', -6)
+quiet()
+
+# C7. the model villager's walk: little steps, body rocking, nose forward («Hrrm» is the villager's own sound here)
+VS = (POS['V2'][0] - 4.0, POS['V2'][1] - 1.0)
+t = beat({'V2': A('V2', 'arms_crossed', 'smug', look=VS, act=[{'t': 0.1, 'walk': [list(VS)], 'dur': 2.2}] + shake(0.1, 2.2))},
+         wide('V2', [POS['V2'][0] - 2.0, 4.6, POS['V2'][1] - 9.0], [POS['V2'][0] - 2.0, 3.0, POS['V2'][1]], 44), dur=2.5, gaze=False)
+cue(t + 0.3, 'mob/villager/idle3', -6)
+steps(t + 0.1, 2.2, n=9, gain=-14)
+here('slide V2', why='житель семенит мелкими шажками')
+quiet()
+POS['V2'] = VS
+
+# C8. now both walk in step, rocking together; the first overdoes it, rocking twice as hard
+WE = (VS[0] - 6.0, VS[1])
+t = beat({'V2': A('V2', 'arms_crossed', 'smug', look=WE, act=[{'t': 0.1, 'walk': [list(WE)], 'dur': 1.8}]),
+          'V1': A('V1', 'arms_crossed', 'joy', at=(VS[0] + 0.5, VS[1] + 2.2), look=WE, act=[{'t': 0.1, 'walk': [[WE[0] + 0.5, WE[1] + 2.2]], 'dur': 1.8}] + [
+              {'t': round(0.1 + 0.3 * k, 2), 'turn': 18 if k % 2 == 0 else -18, 'dur': 0.28} for k in range(6)])},
+         wide('V2', [WE[0] + 3.0, 4.8, WE[1] - 11.0], [WE[0] + 3.0, 2.8, WE[1] + 1.0], 48), dur=2.0, gaze=False)
+steps(t + 0.1, 1.8, n=6, gain=-12)
+here('slide V1', 'slide V2', why='двое жителей идут в ногу')
+quiet()
+POS.update(V2=WE, V1=(WE[0] + 0.5, WE[1] + 2.2))
 
 # 14. they snicker... in the bandits' voice
 talk('V1', 'Nobody will ever know! Ha ha!', 'V2', 'evil_rub_hands', 'smug', alt='laugh_bend',
@@ -132,8 +316,7 @@ t = beat({'V1': A('V1', 'stand_smile', 'joy', at=(101.0, 39.0), look='HOST', act
          wide('V1', [104.0, 6.5, 53.0], [93.0, 3.5, 42.0], 50),
          [('V1', 'Good day! We would like to play the games!', 0.4)], gaze=False)
 steps(t, 1.8, gain=-12)
-for w in ('V1', 'V2'):
-    accept(f'slide {w}@15', 'переодетые разбойники идут к сцене')
+here('slide V1', 'slide V2', why='переодетые разбойники идут к сцене')
 
 # 16. the host: welcome, new friends!
 POS['HOST'] = (83.0, 58.5)
@@ -147,7 +330,10 @@ talk('SIS', "New friends? I don't think so...", 'V1', 'head_tilt_curious', 'ange
 # 18. JJ: what is it, sis? — nothing... yet
 talk('JJ', 'What is it, sis?', 'SIS', 'head_tilt_curious', 'surprise', alt='stand_smile',
      more=[('SIS', 'Nothing... yet.')], others={'SIS': ('arms_crossed', 'anger')})
-accept('slide SIS@6', 'сестра переминается на месте')
-accept('slide BOSS@12', 'главарь переминается на месте')
-accept('slide JJ@6', 'JJ переминается на месте')
+
+for k, why in SILENT:
+    accept(f'empty@{k}', why)
+accept('silence', 'вставки действия без слов по сценарию x02-x04-action.md: тишину называет сценарий, под ней музыка и звуки игры')
+accept('speech', 'вставки действия без слов по сценарию x02-x04-action.md (заказ координатора 25.11: добрать длину действием)')
+accept('wpm', 'вставки действия без слов по сценарию x02-x04-action.md')
 finish()
