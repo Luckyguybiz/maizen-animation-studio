@@ -37,8 +37,9 @@ FACE = E(0, 1.55, 2.25)                 # the tip of JJ's nose, lying on his bac
 MOUND = prop('mound', E(0, 0.35, -0.9), scale=0.32)
 BODY = prop('sandbody', E(0, 0.35, -0.9), scale=0.26)
 MELON = prop('slice', E(-4.2, 0, 3.8), scale=0.35)
-SPADE = lambda **kw: [dict({'kind': 'spade', 'hand': 'Right', 'scale': 0.07}, **kw)]
-WSPADE = lambda **kw: [dict({'kind': 'spade_wood', 'hand': 'Right', 'scale': 0.07}, **kw)]
+# a digger's shovel worn on the forearm as its continuation, the blade down into the sand (held by the fist across the
+# forearm, the shovel of a digger whose arm reaches forward pointed up past the face: the coordinator, 25.11)
+DIG = lambda kind: {'kind': kind, 'part': 'Right Arm', 'at': [0, -0.9, -0.1], 'scale': 0.07, 'turn': [180, 0, 0]}
 CHICK = 1 / 34                           # half the game's chicken: it stands on his nose, his face round it
 FLAP = ['chicken_flap1', 'chicken_flap2']
 PECK = ['chicken', 'chicken_peck']
@@ -122,7 +123,7 @@ say(t + 0.3, 'MIK', 'Hehehe...', 1.0)
 MIK_DIG = P(-3.2, 0)
 t = shot(2.4, {
     'JJ': actor(*JJ_BED, 0, 'lying_back', 'closed', act=snore(0.0, 2.4)),
-    'MIK': actor(*MIK_DIG, yaw_to(MIK_DIG, JJ_MID), 'dig', 'joy', act=busy('dig', 'look_down', 0.0, 2.4, 0.4), props=SPADE()),
+    'MIK': actor(*MIK_DIG, yaw_to(MIK_DIG, JJ_MID), 'dig', 'joy', act=busy('dig', 'push_hands', 0.0, 2.4, 0.4), wear=[DIG('spade')]),
 }, cam('MIK', E(-1.4, 10.0, 0.6), E(-1.4, 0, 0), 46),
     props=piles(E(-7.0, 0, -2.6), 0.2, 1.6) + mound_grows(1.2, 2.4, 0.06, 0.14, 2),
     fx=[fx('crumbs', 'MIK', k, tex='sand') for k in (0.0, 0.4, 0.8, 1.2, 1.6, 2.0)] + [fx('dust', 'MIK', k, tex='sand') for k in (0.5, 1.5)],
@@ -134,8 +135,8 @@ for k in (0.0, 0.4, 0.8, 1.2, 1.6, 2.0):
 SIS_DIG = P(3.2, 0)
 t = shot(2.6, {
     'JJ': actor(*JJ_BED, 0, 'lying_back', 'closed', act=snore(0.0, 2.6)),
-    'MIK': actor(*MIK_DIG, yaw_to(MIK_DIG, JJ_MID), 'dig', 'laugh', act=busy('dig', 'look_down', 0.0, 2.6, 0.4), props=SPADE()),
-    'SIS': actor(*SIS_DIG, yaw_to(SIS_DIG, JJ_MID), 'dig', 'laugh', act=busy('look_down', 'dig', 0.1, 2.6, 0.45), props=WSPADE()),
+    'MIK': actor(*MIK_DIG, yaw_to(MIK_DIG, JJ_MID), 'dig', 'laugh', act=busy('dig', 'push_hands', 0.0, 2.6, 0.4), wear=[DIG('spade')]),
+    'SIS': actor(*SIS_DIG, yaw_to(SIS_DIG, JJ_MID), 'dig', 'laugh', act=busy('push_hands', 'dig', 0.1, 2.6, 0.45), wear=[DIG('spade_wood')]),
 }, cam('SIS', E(-0.5, 4.2, -10.0), E(0, 1.6, 0.5), 48, move='push', amt=0.1),
     props=mound_grows(0.0, 2.4, 0.14, 0.32, 4) + [prop('sandpile3', E(-7.0, 0, -2.6), scale=0.25)],
     fx=[fx('crumbs', 'MIK', 0.3, tex='sand'), fx('crumbs', 'SIS', 0.8, tex='sand'), fx('crumbs', 'MIK', 1.4, tex='sand'),
