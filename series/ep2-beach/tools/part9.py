@@ -35,7 +35,7 @@ def P(dx, dz):
 
 # 1. the beach at night, the moon over the sea; the towel and the sleeping Mikey far off, lanterns on the boardwalk
 t = shot(3.0, {'MIK': actor(*MIK_B, 0, 'lying_back', 'closed', act=snore(0.0, 3.0))},
-         cam('MIK', [X0 + 18, 9.0, Z0 + 26], [X0, 1.0, Z0 - 4], 50, move='push', amt=0.15), light=MOON, props=[SPADE], establish=True)
+         cam('MIK', [X0 + 6, 13.0, Z0 + 13], [X0, 0.5, Z0], 50, move='push', amt=0.15), light=MOON, props=[SPADE], establish=True)   # (the manager, #235: Mikey was gone, hidden by an umbrella): high and near, Mikey asleep on his towel in the middle
 cue(t + 0.3, 'note/harp', -12)
 cue(t + 1.4, 'note/harp', -12)
 
