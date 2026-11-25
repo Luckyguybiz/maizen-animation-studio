@@ -139,26 +139,68 @@ export function sceneReport(key) {
   return { key: t.key, kind: t.kind, dir: t.dir, planFile: t.planFile, videos, newest, critic: newest?.critic || null, lines: lines ? { ...lines, fresh: Math.abs(Date.parse(lines.planMtime) - planMtime) < 2000 } : null };
 }
 
-// Пауза критика кадров (решение владельца 25.11.2026: во время перерисовок видеокарта нужна рендеру).
-// data/ai/pause.json: { critic: true, until: ISO | null, why, by, at }. Пока пауза действует, сторож не ставит проверку
-// кадров (и по заявке тоже), ai.mjs report отвечает «критик на паузе», разметка заметок и вычитка реплик идут только
-// при свободной видеокарте. Истёкшая пауза (until в прошлом) не действует.
+// Пауза работы моделей (решение владельца 25.11.2026: во время перерисовок видеокарта нужна рендеру).
+// data/ai/pause.json: { critic: true, lines: true, classify: true, until: ISO | null, why, by, at }.
+//   critic    проверка кадров роликов (и по заявке тоже); ai.mjs report отвечает «на паузе»
+//   lines     вычитка реплик текстовой моделью
+//   classify  разметка заметок текстовой моделью (класс по словам ставится и на паузе: он без модели)
+// Чего в файле нет, то не на паузе. Истёкшая пауза (until в прошлом) не действует.
+// Урок 25.11.2026, 22:31: на паузе стоял только критик, вычитка реплик пошла посреди перерисовок, висела 7 минут при
+// оценке 53 с, держала видеокарту и память; студия отвечала по 19 с, сайт упал, машина перезагрузилась.
 export const PAUSE_FILE = path.join(AI_DIR, 'pause.json');
-export function criticPause() {
+export const PAUSE_KINDS = { critic: 'критик кадров', lines: 'вычитка реплик', classify: 'разметка заметок' };
+function pauseFile() {
   try {
     const p = JSON.parse(fs.readFileSync(PAUSE_FILE, 'utf8'));
-    if (!p || p.critic !== true) return null;
-    if (p.until && Date.parse(p.until) <= Date.now()) return null;
+    if (!p || (p.until && Date.parse(p.until) <= Date.now())) return null;
     return p;
   } catch { return null; }
 }
-export const pauseText = (p) => (p ? `критик кадров на паузе${p.until ? ` до ${new Date(p.until).toLocaleString('ru-RU', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' })}` : ''}: ${p.why || 'причина не названа'}${p.by ? ` (поставил «${p.by}»)` : ''}` : '');
-export function setCriticPause(on, { until = null, why = '', by = '' } = {}) {
+/** что сейчас на паузе: { critic, lines, classify } (запись паузы или null у каждого), any: запись, если на паузе хоть что-то,
+ *  all: на паузе всё, что делает модель */
+export function pauses() {
+  const p = pauseFile(), on = (k) => (p && p[k] === true ? p : null);
+  const out = { critic: on('critic'), lines: on('lines'), classify: on('classify') };
+  return { ...out, any: out.critic || out.lines || out.classify, all: !!(out.critic && out.lines && out.classify) };
+}
+export const criticPause = () => pauses().critic;
+/** «на паузе: критик кадров, вычитка реплик до 26.11, 08:00: причина (поставил «…»)» */
+export function pauseText(p) {
+  if (!p) return '';
+  const kinds = Object.keys(PAUSE_KINDS).filter((k) => p[k] === true).map((k) => PAUSE_KINDS[k]);
+  return `на паузе: ${kinds.join(', ') || 'ничего'}${p.until ? ` до ${new Date(p.until).toLocaleString('ru-RU', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' })}` : ''}: ${p.why || 'причина не названа'}${p.by ? ` (поставил «${p.by}»)` : ''}`;
+}
+/** поставить на паузу названное (kinds: ['critic', 'lines', 'classify']); уже стоящее остаётся */
+export function setPause(kinds, { until = null, why = '', by = '' } = {}) {
   fs.mkdirSync(AI_DIR, { recursive: true });
-  if (!on) { try { fs.rmSync(PAUSE_FILE); } catch { /* не было */ } return null; }
-  const p = { critic: true, until: until || null, why: String(why || '').slice(0, 300), by: String(by || '').slice(0, 80), at: new Date().toISOString() };
+  const cur = pauseFile() || {};
+  const p = { ...Object.fromEntries(Object.keys(PAUSE_KINDS).filter((k) => cur[k] === true || kinds.includes(k)).map((k) => [k, true])), until: until || null, why: String(why || '').slice(0, 300), by: String(by || '').slice(0, 80), at: new Date().toISOString() };
   fs.writeFileSync(PAUSE_FILE, JSON.stringify(p, null, 1));
   return p;
+}
+/** снять паузу с названного (без списка: со всего); ничего не осталось: файла нет */
+export function clearPause(kinds = Object.keys(PAUSE_KINDS)) {
+  const cur = pauseFile();
+  if (!cur) { try { fs.rmSync(PAUSE_FILE); } catch { /* не было */ } return null; }
+  for (const k of kinds) delete cur[k];
+  if (!Object.keys(PAUSE_KINDS).some((k) => cur[k] === true)) { try { fs.rmSync(PAUSE_FILE); } catch { /* не было */ } return null; }
+  fs.writeFileSync(PAUSE_FILE, JSON.stringify(cur, null, 1));
+  return cur;
+}
+export const setCriticPause = (on, o = {}) => (on ? setPause(['critic'], o) : clearPause(['critic']));
+
+// Предохранитель задач модели (ai.mjs ask, look): задача, которая идёт дольше трёх своих оценок (оценка из истории
+// очереди видеокарты; не меньше FUSE_FLOOR), снимается сама: модель выгружается, видеокарта и память свободны, в
+// data/ai/fuse.jsonl остаётся запись. Причина та же ночь 25.11.2026: вычитка шла 7 минут при оценке 53 с.
+export const FUSE_FILE = path.join(AI_DIR, 'fuse.jsonl');
+export const FUSE_TIMES = 3, FUSE_FLOOR = 180, FUSE_DEFAULT = 20 * 60;
+/** сколько секунд дать задаче: три оценки, но не меньше FUSE_FLOOR; оценки нет: FUSE_DEFAULT */
+export const fuseLimit = (estimateSec) => (estimateSec > 0 ? Math.max(FUSE_TIMES * estimateSec, FUSE_FLOOR) : FUSE_DEFAULT);
+export function fuseRecord(rec) {
+  try { fs.mkdirSync(AI_DIR, { recursive: true }); fs.appendFileSync(FUSE_FILE, JSON.stringify({ at: new Date().toISOString(), ...rec }) + '\n'); } catch { /* запись не должна ронять задачу */ }
+}
+export function fuseLast(n = 5) {
+  try { return fs.readFileSync(FUSE_FILE, 'utf8').trim().split('\n').filter(Boolean).slice(-n).map((l) => JSON.parse(l)); } catch { return []; }
 }
 
 export function watcherPid() {

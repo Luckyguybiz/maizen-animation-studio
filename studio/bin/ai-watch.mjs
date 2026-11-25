@@ -12,6 +12,8 @@
 //
 //   node studio/bin/ai-watch.mjs start            запустить в фоне (если уже работает, ничего не делает)
 //   node studio/bin/ai-watch.mjs stop | status
+//   node studio/bin/ai-watch.mjs pause --why "..." [--what critic,lines,classify] [--hours N | --until 2026-11-26T08:00]
+//                                                  пауза работы моделей (без --what: всё); resume [--what ...] снимает
 //   node studio/bin/ai-watch.mjs review <ролик.mp4 | plan.json | ключ сцены>   поставить проверку вне очереди изменений
 //   node studio/bin/ai-watch.mjs classify [id,id...]   разметить заметки моделью сейчас (без списка: все, что размечены только по словам)
 //   node studio/bin/ai-watch.mjs run              работать в этом окне (так его запускает start)
@@ -62,17 +64,22 @@ if (cmd === 'stop') {
 }
 if (cmd === 'status') {
   const st = readJson(W.STATUS_FILE, null);
-  console.log(JSON.stringify({ running: !!W.watcherPid(), pid: W.watcherPid() || null, criticPause: W.criticPause(), ...(st || {}) }, null, 1));
+  const P = W.pauses();
+  console.log(JSON.stringify({ running: !!W.watcherPid(), pid: W.watcherPid() || null, ...(st || {}), pause: P.any ? W.pauseText(P.any) : null, criticPause: P.critic, fuse: W.fuseLast(3) }, null, 1));
   process.exit(0);
 }
 if (cmd === 'pause' || cmd === 'resume') {
-  // пауза критика кадров: ai-watch.mjs pause --why "идёт перерисовка" [--hours N | --until 2026-11-26T08:00] [--session ИМЯ]; ai-watch.mjs resume
+  // пауза работы моделей: ai-watch.mjs pause --why "идёт перерисовка" [--what critic,lines,classify] [--hours N | --until 2026-11-26T08:00] [--session ИМЯ]
+  // без --what на паузу встаёт всё, что делает модель (критик кадров, вычитка реплик, разметка заметок); resume снимает
   const arg = (k) => { const i = process.argv.indexOf(`--${k}`); return i > 0 ? process.argv[i + 1] : undefined; };
-  if (cmd === 'resume') { W.setCriticPause(false); console.log('пауза критика кадров снята'); process.exit(0); }
+  const all = Object.keys(W.PAUSE_KINDS), what = arg('what') ? String(arg('what')).split(',').map((x) => x.trim()).filter(Boolean) : all;
+  const bad = what.filter((k) => !all.includes(k));
+  if (bad.length) { console.error(`--what: не знаю ${bad.join(', ')}; есть: ${all.join(', ')}`); process.exit(2); }
+  if (cmd === 'resume') { const left = W.clearPause(what); console.log(left ? `снято: ${what.map((k) => W.PAUSE_KINDS[k]).join(', ')}; остаётся ${W.pauseText(left)}` : 'пауза моделей снята'); process.exit(0); }
   const hours = Number(arg('hours')), until = arg('until') ? new Date(arg('until')) : hours > 0 ? new Date(Date.now() + hours * 3600000) : null;
   if (until && Number.isNaN(until.getTime())) { console.error('--until: дата не разобрана (2026-11-26T08:00)'); process.exit(2); }
   if (!arg('why')) { console.error('назови причину: --why "..."'); process.exit(2); }
-  const p = W.setCriticPause(true, { until: until ? until.toISOString() : null, why: arg('why'), by: arg('session') || process.env.MAIZEN_SESSION || '' });
+  const p = W.setPause(what, { until: until ? until.toISOString() : null, why: arg('why'), by: arg('session') || process.env.MAIZEN_SESSION || '' });
   console.log(W.pauseText(p));
   process.exit(0);
 }
@@ -99,7 +106,7 @@ if (cmd === 'classify') {
   console.log(`поставлено: разметка заметок ${ids.length ? ids.map((i) => '#' + i).join(', ') : '(все, что размечены только по словам)'}${W.watcherPid() ? '' : ' (сторож не запущен: node studio/bin/ai-watch.mjs start)'}`);
   process.exit(0);
 }
-if (cmd !== 'run') { console.error('команды: start | stop | status | pause --why "..." [--hours N] | resume | review <что> | classify [id,...] | run'); process.exit(2); }
+if (cmd !== 'run') { console.error('команды: start | stop | status | pause --why "..." [--what critic,lines,classify] [--hours N] | resume [--what ...] | review <что> | classify [id,...] | run'); process.exit(2); }
 
 // ------------------------------------------------------------------ run
 if (W.watcherPid() && W.watcherPid() !== process.pid) { log(`уже работает другой сторож (pid ${W.watcherPid()}), выхожу`); process.exit(0); }
@@ -113,6 +120,15 @@ const writeStatus = () => writeJsonAtomic(W.STATUS_FILE, status);
 const note = (text) => { status.last = [{ time: new Date().toISOString(), text }, ...status.last].slice(0, 12); writeStatus(); };
 let backoffUntil = 0;
 
+/** задачу снял предохранитель (ai.mjs, код 7: шла дольше трёх своих оценок): запись в журнал и в ленту, следующая
+ *  работа модели не раньше чем через полчаса (то, что её замедлило, обычно ещё идёт). Попытка считается неудачной:
+ *  после MAX_FAILS сторож эту работу больше не берёт. */
+function fused(what, which) {
+  backoffUntil = Date.now() + 30 * 60000;
+  const msg = `${what} снята предохранителем: шла дольше трёх своих оценок (${which}); модель выгружена, следующая работа модели не раньше чем через 30 мин`;
+  log(msg); note(msg);
+  sendEvent({ stage: 'ai', status: 'error', message: msg, session: 'Студия: сторож моделей', source: 'agent' }).catch(() => {});
+}
 function runAi(args, label) {
   return new Promise((resolve) => {
     let out = '';
@@ -131,6 +147,7 @@ async function criticJob(batch, state) {
   const r = await runAi(['look', ...batch.map((b) => b.file), '--report-dir', tmp, '--session', 'Студия: автокритик', '--max-wait', '240', '--quiet'], 'Студия: автокритик');
   status.running = null;
   if (r.code === 4 || r.code === 5) { backoffUntil = Date.now() + 10 * 60000; log(`критик отложен на 10 мин (код ${r.code}: ${r.code === 4 ? 'видеокарта занята' : 'мало ОЗУ'})`); fs.rmSync(tmp, { recursive: true, force: true }); return; }
+  if (r.code === 7) fused('критик кадров', batch.map((b) => b.rel).join(', '));
   const reports = fs.readdirSync(tmp).filter((f) => f.endsWith('.json')).map((f) => readJson(path.join(tmp, f), null)).filter(Boolean);
   for (const b of batch) {
     const rec = state.videos[b.rel];
@@ -195,6 +212,7 @@ async function linesJob(job, state) {
   status.running = null;
   fs.rmSync(promptFile, { force: true });
   if (r.code === 4 || r.code === 5) { backoffUntil = Date.now() + 15 * 60000; log(`вычитка отложена на 15 мин (код ${r.code}: ${r.code === 4 ? 'видеокарта занята' : 'мало ОЗУ'})`); return; }
+  if (r.code === 7) fused('вычитка реплик', job.rel);
   let list = null;
   try { const m = /\{[\s\S]*\}/.exec(r.out); list = JSON.parse(m ? m[0] : r.out).lines; } catch { /* */ }
   if (!Array.isArray(list)) {
@@ -274,6 +292,7 @@ async function softJob(batch, state) {
   status.running = null;
   fs.rmSync(promptFile, { force: true });
   if (r.code === 4 || r.code === 5) { backoffUntil = Date.now() + 15 * 60000; log(`разметка отложена на 15 мин (код ${r.code}: ${r.code === 4 ? 'видеокарта занята' : 'мало ОЗУ'})`); return; }
+  if (r.code === 7) fused('разметка заметок', batch.map((n) => '#' + n.id).join(' '));
   const list = Soft.parseClassify(r.out);
   const items = [];
   for (const n of batch) {
@@ -395,10 +414,15 @@ for (;;) {
     // и не удлинять черновик для владельца. Не дольше DEFER_MAX: тогда встаёт в очередь как обычно.
     const busy = renderBusy();
     // пауза критика (data/ai/pause.json): кадры не проверяются совсем, и по заявке тоже; остальное только при свободной видеокарте
-    const paused = W.criticPause();
-    status.criticPause = paused ? W.pauseText(paused) : null;
+    // пауза (data/ai/pause.json): что на паузе, не делается совсем, и по заявке тоже (кадры, вычитка реплик, разметка
+    // заметок моделью: каждое своим флагом); пока на паузе критик (идут перерисовки), остальное только при свободной видеокарте
+    const P = W.pauses(), paused = P.critic;
+    status.criticPause = P.any ? W.pauseText(P.any) : null;
+    const held = (p) => (P.critic && p.startsWith('критик')) || (P.lines && p.startsWith('реплики')) || (P.classify && p.startsWith('разметка'));
+    if (P.any) { status.pending = status.pending.map((p) => (held(p) ? `${p}: на паузе` : p)); writeStatus(); }
+    if (P.lines) lines.length = 0;
+    if (P.classify) soft.length = 0;
     if (paused) {
-      status.pending = status.pending.map((p) => (p.startsWith('критик') ? `${p}: на паузе` : p)); writeStatus();
       if (Date.now() >= backoffUntil && !busy) {
         if (lines.length) { await linesJob(lines[0], state); saveState(state); if (Date.now() >= backoffUntil) { const i = carry.findIndex((f) => f.kind === 'lines' && path.resolve(f.plan) === path.resolve(lines[0].plan)); if (i >= 0) carry.splice(i, 1); } }
         else if (soft.length) { await softJob(soft.slice(0, SOFT_BATCH), state); saveState(state); if (!softPending(state).length) softForced.all = false; }

@@ -43,7 +43,7 @@ const GPU_QUEUE = path.join(path.dirname(SELF), 'gpu.mjs');
 const SERVE = REG.models.filter((m) => m.serve);
 const byId = (id) => REG.models.find((m) => m.id === id);
 
-const FLAGS = ['json', 'help', 'quiet', 'keep', 'no-queue', 'no-plan', 'verbose', 'selftest', 'think', 'force', 'all', 'hints', 'no-hints'];
+const FLAGS = ['json', 'help', 'quiet', 'keep', 'no-queue', 'no-plan', 'verbose', 'selftest', 'think', 'force', 'all', 'hints', 'no-hints', 'no-fuse'];
 const a = parseArgv(process.argv.slice(3), FLAGS);
 const cmd = process.argv[2];
 const say = (...x) => { if (!a.quiet) console.error(...x); };
@@ -264,12 +264,40 @@ async function holdWholeCard() {
     if (t && (Number(t.weight) || 1) < slots) { q.writeTicket({ ...t, weight: slots, note: 'LLM в памяти: занимает всю видеокарту' }); say(`очередь: пока модель в памяти, новые тяжёлые задачи ждут (мест ${slots})`); }
   } catch { /* очередь устроена иначе: работаем как есть */ }
 }
+/**
+ * Предохранитель (урок 25.11.2026, 22:31: вычитка реплик шла 7 минут при оценке 53 с, держала видеокарту и память,
+ * студия отвечала по 19 с, сайт упал, машина перезагрузилась). Задача модели, которая идёт дольше трёх своих оценок
+ * (оценка у билета очереди видеокарты, по прошлым таким же задачам; не меньше 3 минут; без оценки 20 минут;
+ * --max-run МИН задаёт предел сам), снимается: модель выгружается, в studio/data/ai/fuse.jsonl и в ленту студии идёт
+ * запись, команда выходит с кодом 7. --no-fuse отключает (ручной долгий вопрос к большой модели).
+ */
+async function armFuse(id) {
+  if (a['no-fuse']) return () => {};
+  const ticket = process.env.MAIZEN_GPU_TICKET || null;
+  let est = null;
+  try { if (ticket) { const q = await import('../lib/gpuq.mjs'); est = q.readTickets().find((x) => x.id === ticket)?.estimate?.seconds ?? null; } } catch { /* очередь устроена иначе: предел без оценки */ }
+  const limit = Number(a['max-run']) > 0 ? Number(a['max-run']) * 60 : W.fuseLimit(est);
+  const t0 = Date.now();
+  const timer = setTimeout(async () => {
+    const ran = Math.round((Date.now() - t0) / 1000);
+    const msg = `предохранитель: задача модели ${id} (${cmd}) идёт ${ran} с при ${est ? `оценке ${Math.round(est)} с` : 'неизвестной оценке'}, предел ${Math.round(limit)} с: снимаю её и выгружаю модель`;
+    console.error(`ai: ${msg}`);
+    W.fuseRecord({ model: id, cmd, session: str(a.session) || process.env.MAIZEN_SESSION || null, scene: str(a.scene) || null, ticket, estimate: est, limit: Math.round(limit), ran });
+    try { await event('error', msg, { run: `ai-${id}` }); } catch { /* студия не обязательна */ }
+    try { await down(); } catch { /* модель уже ушла */ }
+    process.exit(7);
+  }, limit * 1000);
+  return () => clearTimeout(timer);
+}
 /** загрузка, работа, выгрузка (если модель подняли здесь и нет --keep) */
 async function withModel(id, fn) {
   await holdWholeCard();
-  const { fresh } = await up(id, { persistent: !!a.keep });
-  try { return await fn(); }
-  finally { if (fresh && !a.keep) { await down(); say('модель выгружена'); } }
+  const disarm = await armFuse(id);
+  try {
+    const { fresh } = await up(id, { persistent: !!a.keep });
+    try { return await fn(); }
+    finally { if (fresh && !a.keep) { await down(); say('модель выгружена'); } }
+  } finally { disarm(); }
 }
 
 // ------------------------------------------------------------------ команды
@@ -341,7 +369,14 @@ try {
     await new Promise((res) => r.on('close', (code) => { process.exitCode = code ?? 1; res(); }));
   } else if (cmd === 'report') {
     // Отчёты автоматики (их пишет bin/ai-watch.mjs): критик кадров по роликам сцены или кускам фильма и вычитка реплик.
-    if (!W.watcherPid()) { spawn(process.execPath, [path.join(path.dirname(SELF), 'ai-watch.mjs'), 'start'], { detached: true, stdio: 'ignore', windowsHide: true }).unref(); say('сторож моделей не работал, запускаю'); }
+    // на паузе и кадры, и реплики (ai-watch.mjs pause: идут перерисовки): отчёт только читается, сторож ради него не
+    // поднимается (его поднимает студия при запуске или координатор; иначе чтение отчёта возвращало остановленного
+    // сторожа посреди перерисовок)
+    const P = W.pauses();
+    if (!W.watcherPid()) {
+      if (P.critic && P.lines) say(`сторож моделей не работает, и отчёт его не поднимает: ${W.pauseText(P.any)}`);
+      else { spawn(process.execPath, [path.join(path.dirname(SELF), 'ai-watch.mjs'), 'start'], { detached: true, stdio: 'ignore', windowsHide: true }).unref(); say('сторож моделей не работал, запускаю'); }
+    }
     const key = str(a.scene) || (str(a.video) ? (W.targetOfVideo(a.video)?.key) : a._[0]);
     const fmtLines = (r) => !r ? 'вычитка реплик: ещё не делалась' : `вычитка реплик${r.fresh ? '' : ' (план с тех пор менялся, отчёт устарел)'}: реплик ${r.lines}, замечаний ${r.summary.issues}${r.items.map((x) => `\n- реплика ${x.n} (${x.who}, ${x.t} с) «${x.text}»: ${x.problem}${x.fix ? `\n    исправление: ${x.fix}` : ''}`).join('')}`;
     const criticLine = (c) => !c ? 'не проверялся' : `${c.fresh ? '' : 'устарел: '}проблем ${c.summary.problem}, сомнений ${c.summary.unsure}, без замечаний ${c.summary.ok}`;
@@ -360,11 +395,11 @@ try {
       const pick = (rep) => (str(a.video) ? rep.videos.filter((v) => path.resolve(v.file) === path.resolve(a.video)) : a.all ? own(rep) : own(rep).slice(0, 1));
       const ask = (entry) => fs.appendFileSync(W.FORCED_FILE, JSON.stringify(entry) + '\n');
       // пауза критика (ai-watch.mjs pause): проверка кадров не ставится и не ждётся; что уже проверено, показывается
-      const paused = W.criticPause();
-      if (paused) say(`${W.pauseText(paused)}. Кадры сейчас не проверяются: работай без отчёта критика и скажи об этом в итоге`);
+      const paused = P.critic;
+      if (P.any) say(`${W.pauseText(P.any)}. ${[paused ? 'Кадры сейчас не проверяются' : '', P.lines ? 'реплики не вычитываются' : ''].filter(Boolean).join(', ')}: работай без этого отчёта и скажи об этом в итоге`);
       // нет свежего отчёта: заявка сторожу (старые ролики он сам не трогает)
       for (const v of pick(r)) if (!v.critic?.fresh && !paused) ask({ kind: 'critic', video: v.file });
-      if (r.kind === 'scene' && !r.lines?.fresh) ask({ kind: 'lines', plan: r.planFile });
+      if (r.kind === 'scene' && !r.lines?.fresh && !P.lines) ask({ kind: 'lines', plan: r.planFile });
       const waitMs = (Number(a.wait) > 0 ? Number(a.wait) : 0) * 60000; const t0 = Date.now(); let told = 0;
       while (waitMs && !paused && pick(r).some((v) => !v.critic?.fresh) && Date.now() - t0 < waitMs) {
         if (Date.now() - told > 60000) { say(`жду критика по ${pick(r).filter((v) => !v.critic?.fresh).map((v) => v.name).join(', ')} (${Math.round((Date.now() - t0) / 1000)} с): проверка стоит в очереди видеокарты`); told = Date.now(); }

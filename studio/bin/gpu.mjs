@@ -30,6 +30,8 @@ import { parseArgv, sessionName, sendEvent, api, serverUp, readJson, DATA } from
 import { queueState, readConfig, writeConfig, writeTicket, removeTicket, tryAcquire, newTicketId, ensureGpuDirs, readTickets, alive,
   enqueue, ticketSig, planFilesOf, changedPlan, markGone, appendHistory, estimate, minutesText, readHistory, updateTicket, dropTicket } from '../lib/gpuq.mjs';
 
+import { limitSelf, heavyOutside } from '../lib/machine.mjs';
+
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const argv = process.argv.slice(2);
 const sub = argv[0];
@@ -55,6 +57,11 @@ if (sub === 'status') {
   if (!q.running.length && !q.waiting.length) console.log('  очередь пуста');
   if (await serverUp()) {
     try { const g = await api('GET', '/api/gpu'); for (const j of g.foreign || []) console.log(`  вне очереди: ${j.title} (pid ${j.pid}${j.session ? ', «' + j.session + '»' : ''})`); } catch { /* */ }
+  }
+  // тяжёлое мимо очереди (studio/machine.json, outside): одна тяжёлая задача на машину, и та через очередь
+  if (!argv.includes('--fast')) {
+    const managed = new Set([...q.running, ...q.waiting].flatMap((t) => [t.pid, t.runPid, t.childPid]).filter(Boolean).map(Number));
+    for (const h of heavyOutside(managed)) console.log(`  МИМО ОЧЕРЕДИ, ${h.percent}% процессора: ${h.name} pid ${h.pid} (${h.procs} проц.): ${h.cmd.slice(-120)}`);
   }
   return 0;
 }
@@ -306,6 +313,10 @@ for (const [k, v] of Object.entries(o)) {
   if (v === true) runArgs.push(`--${k}`); else runArgs.push(`--${k}`, String(v));
 }
 runArgs.push('--', ...command);
+// ограничение нагрузки (studio/machine.json): задача и всё, что она запустит (рендер, Chrome, ffmpeg, модель), идут на
+// части ядер с пониженным приоритетом; потомки наследуют это от этого процесса (26.11.2026: компьютер дважды резко
+// выключился под пиковой нагрузкой)
+say(limitSelf());
 const tRun = Date.now();
 child = spawn(process.execPath, runArgs, { stdio: 'inherit', env: { ...process.env, MAIZEN_GPU_TICKET: id, MAIZEN_SESSION: session } });
 await updateTicket(id, { state: 'running', started: new Date().toISOString(), runPid: child.pid });

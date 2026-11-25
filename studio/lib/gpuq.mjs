@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { GPU_DIR, readJson } from './common.mjs';
+import { machineConfig } from './machine.mjs';
 
 export const TICKETS = path.join(GPU_DIR, 'tickets');
 export const CONFIG = path.join(GPU_DIR, 'config.json');
@@ -63,8 +64,11 @@ export function writeTicket(t) {
 }
 export function removeTicket(id) { try { fs.unlinkSync(ticketFile(id)); return true; } catch { return false; } }
 
-/** порядок ожидания: срочные вперёд, дальше кто раньше встал */
-export const byOrder = (a, b) => (Number(b.priority) || 0) - (Number(a.priority) || 0) || String(a.created).localeCompare(String(b.created));
+/** локальная модель (этап ai) идёт только при пустой очереди (studio/machine.json, models.onlyWhenQueueEmpty; решение
+ *  координатора 26.11.2026 после двух отключений компьютера под пиковой нагрузкой): в ожидании она позади всех задач */
+const yields = (t) => (t.stage === 'ai' && machineConfig().models.onlyWhenQueueEmpty ? 1 : 0);
+/** порядок ожидания: модели позади всех, срочные вперёд, дальше кто раньше встал */
+export const byOrder = (a, b) => yields(a) - yields(b) || (Number(b.priority) || 0) - (Number(a.priority) || 0) || String(a.created).localeCompare(String(b.created));
 
 /** очередь как её видит страница и gpu.mjs status: мёртвые билеты убираются */
 export function queueState({ clean = true } = {}) {
@@ -112,7 +116,8 @@ export async function tryAcquire(id, { busyForeign = 0, vramOk = true, vramWhy =
     const foreign = q.foreignCounts ? busyForeign : 0;
     const freeNow = q.slots - q.used - foreign;
     // одна задача весом больше всех мест всё равно идёт, когда видеокарта пуста
-    const fits = freeNow >= need || (q.used === 0 && foreign === 0 && need > q.slots);
+    // (модель не встаёт рядом с идущей задачей, сколько бы мест ни было: только на пустую машину)
+    const fits = (freeNow >= need || (q.used === 0 && foreign === 0 && need > q.slots)) && !(yields(me) && q.running.length > 0);
     if (first?.id === id && fits && !vramOk) {
       // место есть, но мало свободной видеопамяти (например, загружена языковая модель): ждём первым, место не берём
       if (me.why !== vramWhy) { me.why = vramWhy; writeTicket(me); }
