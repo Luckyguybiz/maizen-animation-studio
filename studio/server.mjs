@@ -28,7 +28,7 @@ import { deadlinesForLanes } from './lib/deadlines.mjs';
 import { queueState, readTickets, writeConfig, removeTicket, ensureGpuDirs, TICKETS } from './lib/gpuq.mjs';
 import { productionState, publishState, episodeDirs } from './lib/production.mjs';
 import { modelsState } from './lib/models.mjs';
-import { filmReview, decide, byRu, animationFinal, montageReview, FILM_ID } from './lib/review.mjs';
+import { filmReview, decide, byRu, animationFinal, montageReview, FILM_ID, voicesState, fit as fitReview } from './lib/review.mjs';
 import { startFinal, finalState } from './lib/finalrun.mjs';
 import * as G from './lib/gate.mjs';
 import { loadAgents } from './lib/agents.mjs';
@@ -502,12 +502,13 @@ function statusEvent(note, entry) {
 
 /** новая заметка: файл, живая лента, событие. Один путь для страницы студии и для сайта проверки. */
 async function addNote(input) {
-  // Та же заметка второй раз подряд (двойной щелчок или Ctrl+Enter, пока сохраняется кадр: 25.11.2026 одна правка
-  // владельца записалась шесть раз за секунду): тот же автор, текст, сцена и место за последние 30 с. Новая не создаётся,
-  // отдаётся уже записанная.
+  // Та же заметка второй раз подряд (двойной щелчок, Ctrl+Enter, пока сохраняется кадр, или повтор запроса страницей,
+  // пока сервер перезапускался: 25.11.2026 одна правка владельца записалась шесть раз): тот же автор, текст, сцена и
+  // место за последние 2 минуты. Новая не создаётся, отдаётся уже записанная. Список заметок читается с диска при
+  // запуске, поэтому повтор после перезапуска сервера тоже находит записанную.
   const text0 = String(input.text ?? '').trim(), now0 = Date.now();
   const same = text0 && notes.findLast((n) => n.text === text0 && (n.scene || '') === (input.scene || '') && (n.author || 'owner') === (input.author || 'owner') && (n.by || '') === (input.by || '')
-    && now0 - Date.parse(n.created) < 30000 && Math.abs((Number(n.episodeTime ?? n.time) || 0) - (Number(input.episodeTime ?? input.time) || 0)) < 0.5);
+    && now0 - Date.parse(n.created) < 120000 && Math.abs((Number(n.episodeTime ?? n.time) || 0) - (Number(input.episodeTime ?? input.time) || 0)) < 0.5);
   if (same) return N.decorate(same);
   const note = N.createNote(notes, await prepareNoteInput(input));
   writeNotes();
@@ -677,6 +678,17 @@ async function handleApi(req, res, url) {
     const body = await readBody(req);
     const ep = FILM_ID.test(String(body.ep || '')) ? String(body.ep) : null;
     if (!ep) return fail(res, 400, 'ep: папка фильма (episode1, ep2-beach)');
+    // подгонка по дублям (сессия после пересборки планов под длины дублей): одобрение переносится на новый план, если
+    // постановка та же и у всех реплик дубли; после этого студия сама начинает финальный рендер
+    if (body.action === 'fit') {
+      let review;
+      try { review = fitReview(ep, { by: typeof body.by === 'string' ? body.by : 'agent' }); } catch (e) { return fail(res, e.status || 400, e.message); }
+      siteCache = null;
+      const started = review.kind === 'plan' ? (finalByHand(ep) ? { started: false, reason: 'running', why: 'финальный рендер уже рисует сессия' } : startFinal(ep, { print: review.print, by: review.record?.by })) : { started: false, reason: 'parts', why: 'фильм из частей: части перерисовывает аниматор по подогнанным планам' };
+      appendEventLine(normalizeEvent({ stage: 'review', scene: ep, status: 'done', message: `${ep}: планы подогнаны по дублям, одобрение анимации перенесено на них${started.started ? '; финальный рендер запущен' : ''}`, source: 'agent' }));
+      pumpEvents();
+      return json(res, 200, { ok: true, review, final: finalFor(ep, review), finalStart: started });
+    }
     const by = body.by === 'owner-chat' ? 'owner-chat' : 'owner';   // на этом порту решает владелец; менеджер решает на воротах
     if (by === 'owner-chat' && !(typeof body.quote === 'string' && body.quote.trim().length >= 3)) return fail(res, 400, 'одобрение из чата: нужна цитата владельца (quote)');
     let r;
@@ -761,6 +773,16 @@ function reviewDecision(ep, action, { by, quote, note, what: kind = 'animation' 
     appendEventLine(normalizeEvent({ stage: 'review', scene: ep, status: action === 'approve' ? 'done' : 'progress', message: `${ep}: ${what}`, source: String(by).startsWith('manager') ? 'manager' : 'owner' }));
     pumpEvents();
     return { review, started: null, final: null };
+  }
+  if (action === 'approve' && !voicesState(ep).complete) {
+    // решение владельца 25.11.2026: голос после одобрения черновика анимации и до финального рендера. Дублей ещё нет:
+    // финал не начинается; монтажёр делает голоса, планы подгоняются (review.mjs fit), и тогда студия рисует финал
+    const v = voicesState(ep);
+    what = `анимация одобрена (${who}${by === 'owner-chat' ? `: «${String(quote).slice(0, 120)}»` : ''}); дальше голоса: дублей нет у ${v.lines - v.voiced} реплик из ${v.lines}, потом подгонка и финальный рендер`;
+    log(`${ep}: ${what}`);
+    appendEventLine(normalizeEvent({ stage: 'review', scene: ep, status: 'done', message: `${ep}: ${what}`, source: String(by).startsWith('manager') ? 'manager' : 'owner' }));
+    pumpEvents();
+    return { review, started: { started: false, reason: 'voices', why: 'сначала голоса' }, final: finalFor(ep, review) };
   }
   if (action === 'approve') {
     started = finalByHand(ep) ? { started: false, reason: 'running', why: 'чистовой уже рисует сессия' } : startFinal(ep, { print: review.print, by });

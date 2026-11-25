@@ -1,6 +1,6 @@
 // Конвейер фильма (правило владельца 25.11.2026: «монтаж делается только после принятого финального рендера анимации»;
-// studio/ROLES.md): Сценарий → Голоса → Анимация → Одобрение анимации → Финал анимации → Монтаж и звук → Одобрение
-// монтажа → Выпуск. Где каждый фильм сейчас, считается по файлам ролика, по решениям (lib/review.mjs) и по событиям:
+// голос после одобрения черновика анимации и до финала; studio/ROLES.md): Сценарий → Анимация → Одобрение анимации →
+// Голоса → Подгонка и финал анимации → Монтаж и звук → Одобрение монтажа → Выпуск. Где каждый фильм сейчас, считается по файлам ролика, по решениям (lib/review.mjs) и по событиям:
 //   сценарист сдал сценарий:  событие --stage script --status done --scene <ролик>
 //   аниматор сдал в монтаж:   событие --stage montage --status done --scene <фильм> от сессии с ролью «аниматор»
 // Шаги и роли берутся из studio/roles.json (pipeline). Показ: вкладка «Эпизод», полоса «Конвейер»; GET /api/pipeline.
@@ -10,7 +10,7 @@ import { SERIES, EVENTS_FILE, statSafe, readJson } from './common.mjs';
 import { loadRoles, sessionRole, globRe } from './roles.mjs';
 import { loadAgents } from './agents.mjs';
 import { loadNotes } from './notes.mjs';
-import { filmReview, animationFinal, montageReview } from './review.mjs';
+import { filmReview, animationFinal, montageReview, voicesState } from './review.mjs';
 
 const FILM_DIR = /^(episode\d+|ep\d+-[\w-]+)$/i;
 const TITLES = { episode1: 'Эпизод 1', 'ep2-beach': 'Пляж', 'ep3-wolves': 'Волки', 'ep4-pandas': 'Панды', 'ep5-golem': 'Голем' };
@@ -98,16 +98,17 @@ function filmState(id) {
   const steps = {};
   const voiceDone = h.voice.get(id);
   // 1. сценарий
-  steps.script = { done: !!h.script.get(id) || planned > 0 || linesVoiced > 0, started: scriptFiles > 0, note: scriptFiles ? `файлов сценария ${scriptFiles}${h.script.get(id) ? ', сдан' : planned ? '' : ', не сдан'}` : 'сценария ещё нет' };
-  // 2. голоса (монтажёр, по замороженному тексту; аниматор ставит по их длинам)
-  steps.voices = { done: linesAll > 0 && linesVoiced === linesAll, started: linesVoiced > 0 || !!voiceDone, note: linesAll ? `реплик в планах ${linesAll}, с дублем ${linesVoiced}${linesAll > linesVoiced ? `, без дубля ${linesAll - linesVoiced}` : ''}` : voiceDone ? 'дубли сданы, планов ещё нет' : 'дублей ещё нет' };
+  steps.script = { done: !!h.script.get(id) || planned > 0, started: scriptFiles > 0, note: scriptFiles ? `файлов сценария ${scriptFiles}${h.script.get(id) ? ', сдан' : planned ? '' : ', не сдан'}` : 'сценария ещё нет' };
+  // голоса (монтажёр): после одобрения анимации и до финала, только одобренные реплики
+  const vs = (() => { try { return voicesState(id); } catch { return { lines: linesAll, voiced: linesVoiced, complete: false }; } })();
+  steps.voices = { done: !!rv?.approved && vs.complete, started: !!rv?.approved && (vs.voiced > 0 || !!voiceDone), note: vs.lines ? `реплик ${vs.lines}, с дублем ${vs.voiced}${vs.lines > vs.voiced ? `, без дубля ${vs.lines - vs.voiced}` : ''}${rv?.approved ? '' : '; новые дубли после одобрения анимации'}` : 'реплик в планах ещё нет' };
   // 3. анимация: готова, когда её сборка ждёт решения или уже одобрена
   const submitted = !!rv && (rv.state === 'waiting' || rv.approved);
   steps.animation = { done: submitted, started: planned > 0 || !!filmPlan, note: planned || filmPlan ? `сцен с планом ${planned}, ${filmPlan ? `кусков черновика ${pieces}` : `нарисовано ${drawn}`}${rv ? `; ${rv.stateRu}` : '; сборки на одобрение ещё нет'}` : 'сцен ещё нет' };
   // 4. одобрение анимации
   steps.animation_ok = { done: !!rv?.approved, started: !!rv && (rv.state === 'waiting' || rv.state === 'changes'), note: rv?.approved ? `одобрена (${rv.by})` : rv?.state === 'changes' ? `нужны правки (${rv.by})${openNotes ? `, открытых заметок ${openNotes}` : ''}` : rv?.state === 'waiting' ? `ждёт решения владельца или менеджера${openNotes ? `, открытых заметок ${openNotes}` : ''}` : openNotes ? `открытых заметок ${openNotes}; ждёт сборку анимации` : 'ждёт сборку анимации', at: rv?.approved ? rv.record?.time : null };
   // 5. финал анимации
-  steps.final = { done: fin.accepted, started: !!rv?.approved, note: fin.accepted ? (rv?.kind === 'parts' ? 'принят: части нарисованы в финальном размере' : 'финальный рендер готов') : rv?.approved ? 'одобрено, финальный рендер идёт или ждёт' : 'после одобрения анимации', at: fin.at || null };
+  steps.final = { done: fin.accepted, started: !!rv?.approved && vs.complete, note: fin.accepted ? (rv?.kind === 'parts' ? 'принят: части нарисованы по подогнанным планам в финальном размере' : 'финальный рендер готов') : rv?.approved ? (vs.complete ? (fin.why || 'подгонка и финальный рендер') : 'ждёт голоса') : rv?.staleApproval && vs.complete ? 'планы изменились после одобрения: записать подгонку (review.mjs fit)' : 'после одобрения анимации и голосов', at: fin.at || null };
   // 6. монтаж и звук: только после принятого финала анимации
   steps.montage = { done: montageCounts && (mr.state === 'waiting' || mr.approved), started: fin.accepted && (!!edl || montageCounts), note: !fin.accepted ? (montageVideo ? 'ждёт финал анимации; собранный раньше монтаж не в счёт' : 'ждёт финал анимации') : montageCounts ? `монтаж собран${montageSec ? `, ${dur(montageSec)}` : ''}` : montageVideo ? 'монтаж собран до принятого финала: пересобрать из финального материала' : edl ? 'лист решений есть, монтаж не собран' : 'финал анимации принят, монтаж не начат', at: montageCounts ? new Date(montageVideo.st.mtimeMs).toISOString() : null };
   // 7. одобрение монтажа

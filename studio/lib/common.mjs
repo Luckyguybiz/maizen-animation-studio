@@ -97,7 +97,15 @@ export function readJson(file, fallback = null) {
 export function writeJsonAtomic(file, value) {
   const tmp = `${file}.${process.pid}.tmp`;
   fs.writeFileSync(tmp, JSON.stringify(value, null, 1) + '\n');
-  fs.renameSync(tmp, file);
+  // Windows отказывает в переименовании (EPERM, EBUSY, EACCES), пока другой процесс держит файл открытым (читает его
+  // сторож, антивирус, вторая команда): сервер 25.11.2026 в 18:36 не записал так notes.json. Повтор до полусекунды.
+  for (let attempt = 0; ; attempt++) {
+    try { fs.renameSync(tmp, file); return; }
+    catch (e) {
+      if (attempt >= 8 || !['EPERM', 'EBUSY', 'EACCES'].includes(e.code)) { try { fs.rmSync(tmp, { force: true }); } catch { /* */ } throw e; }
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 30 + attempt * 25);
+    }
+  }
 }
 
 export function stamp(d = new Date()) {

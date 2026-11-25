@@ -1,6 +1,12 @@
-// Порядок фильма (правило владельца 25.11.2026: «монтаж делается только после принятого финального рендера анимации»):
-//   сценарий -> голоса -> анимация (черновик) -> ОДОБРЕНИЕ АНИМАЦИИ -> финальный рендер анимации -> монтаж и звук ->
+// Порядок фильма (решения владельца 25.11.2026: «монтаж делается только после принятого финального рендера анимации»;
+// голос после одобрения черновика анимации и до финального рендера):
+//   сценарий -> анимация (черновик по расчётной длине реплик, без новых дублей) -> ОДОБРЕНИЕ АНИМАЦИИ -> голоса
+//   (только одобренные реплики) -> подгонка планов по дублям и финальный рендер анимации -> монтаж и звук ->
 //   ОДОБРЕНИЕ МОНТАЖА -> выпуск.
+// Подгонка по дублям меняет план (длины планов и время реплик), и отпечаток одобренного черновика к нему уже не
+// подходит. Поэтому при одобрении снимается копия одобренных планов (data/review-snap), а после подгонки записывается
+// `fit`: одобрение переносится на новый план, только если постановка та же (те же планы, герои, реплики; другие лишь
+// длины, время и дубли) и у всех реплик есть дубли. Это проверяет sameStaging, а не слово сессии.
 // Здесь два разных решения владельца или менеджера по каждому фильму:
 //   film     одобрение анимации по сборке аниматора: у фильма с планом (series/<эп>/render/film.json) это черновик
 //            film-draft.mp4, после одобрения сервер сам рисует финал; у фильма из частей (scenes/film-list.txt, части
@@ -82,6 +88,79 @@ export function byRu(by, instrumental = false) {
 
 export function loadReview() { const v = readJson(REVIEW_FILE, null); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; }
 
+// ------------------------------------------------------------------ копия одобренных планов и подгонка по дублям
+const SNAP = path.join(DATA, 'review-snap');
+/** планы фильма: общий план (render/film.json) или план каждой части по порядку списка */
+function planFiles(ep) {
+  const film = path.join(SERIES, ep, 'render', 'film.json');
+  if (statSafe(film)) return [{ name: 'film', file: film }];
+  return partsOf(ep).map((x) => ({ name: x.name, file: x.plan }));
+}
+/** реплики фильма и сколько из них с дублем (у реплики с дублем есть поле voice и файл на месте) */
+export function voicesState(ep) {
+  let lines = 0, voiced = 0; const missing = [];
+  for (const pf of planFiles(ep)) {
+    const pl = readJson(pf.file, null);
+    for (const l of pl?.lines || []) {
+      if (!l || typeof l.text !== 'string' || !l.text.trim()) continue;
+      lines++;
+      if (l.voice && statSafe(l.voice)) voiced++; else if (missing.length < 12) missing.push(`${pf.name === 'film' ? '' : pf.name + ': '}${l.who}: ${String(l.text).slice(0, 50)}`);
+    }
+  }
+  return { lines, voiced, complete: lines > 0 && voiced === lines, missing };
+}
+/** постановка плана без длин: по ней видно, что после подгонки по дублям снято то же самое */
+function stagingOf(pl) {
+  return {
+    shots: (pl?.shots || []).map((s) => ({ on: s.cam?.on ?? null, actors: Object.entries(s.actors || {}).map(([id, a]) => `${id}:${a.pose || ''}`).sort() })),
+    lines: (pl?.lines || []).filter((l) => l && typeof l.text === 'string' && l.text.trim()).map((l) => `${l.who}|${l.text.trim()}`),
+  };
+}
+/** чем нынешние планы отличаются от одобренных по постановке: пустой список = та же постановка */
+export function sameStaging(ep) {
+  const diffs = [];
+  for (const pf of planFiles(ep)) {
+    const was = readJson(path.join(SNAP, ep, `${pf.name}.json`), null), now = readJson(pf.file, null);
+    if (!was) { diffs.push(`${pf.name}: нет копии одобренного плана`); continue; }
+    const a = stagingOf(was), b = stagingOf(now), tag = pf.name === 'film' ? '' : `${pf.name}: `;
+    if (a.shots.length !== b.shots.length) { diffs.push(`${tag}планов было ${a.shots.length}, стало ${b.shots.length}`); continue; }
+    const shot = a.shots.findIndex((s, i) => s.on !== b.shots[i].on || s.actors.join(',') !== b.shots[i].actors.join(','));
+    if (shot >= 0) diffs.push(`${tag}план ${shot + 1}: другие герои, позы или камера`);
+    if (a.lines.length !== b.lines.length) diffs.push(`${tag}реплик было ${a.lines.length}, стало ${b.lines.length}`);
+    else { const li = a.lines.findIndex((l, i) => l !== b.lines[i]); if (li >= 0) diffs.push(`${tag}реплика ${li + 1} другая: «${b.lines[li].split('|')[1].slice(0, 40)}»`); }
+  }
+  return diffs;
+}
+function saveSnap(ep) {
+  const dir = path.join(SNAP, ep);
+  fs.rmSync(dir, { recursive: true, force: true });
+  fs.mkdirSync(dir, { recursive: true });
+  for (const pf of planFiles(ep)) { try { fs.copyFileSync(pf.file, path.join(dir, `${pf.name}.json`)); } catch { /* плана нет */ } }
+}
+/** одобрение держится за нынешний план: прямо (тот же отпечаток) или через записанную подгонку по дублям */
+const holds = (rec, print) => !!rec && rec.status === 'approved' && (rec.source === print || rec.fit?.to === print);
+/**
+ * Подгонка по дублям после одобрения анимации: планы пересобраны под длины дублей, одобрение переносится на них.
+ * Условия: анимация одобрена, постановка та же (sameStaging пуст), у всех реплик есть дубли.
+ */
+export function fit(ep, { by = 'agent' } = {}) {
+  if (!FILM_ID.test(String(ep))) throw Object.assign(new Error('ep: папка фильма (episode1, ep2-beach)'), { status: 400 });
+  const all = loadReview(), rec = all[ep]?.film;
+  const cur = filmReview(ep);
+  if (!cur) throw Object.assign(new Error('нет ни плана фильма, ни списка частей'), { status: 404 });
+  if (!rec || rec.status !== 'approved') throw Object.assign(new Error('подгонять нечего: анимация ещё не одобрена'), { status: 409 });
+  if (cur.approved && rec.source === cur.print) return cur;   // план не менялся: одобрение и так на нём
+  const v = voicesState(ep);
+  if (!v.complete) throw Object.assign(new Error(`подгонка по дублям рано: дублей нет у ${v.lines - v.voiced} реплик из ${v.lines} (${v.missing.slice(0, 3).join('; ')})`), { status: 409 });
+  const diffs = sameStaging(ep);
+  if (diffs.length) throw Object.assign(new Error(`это не подгонка по дублям, постановка изменилась: ${diffs.slice(0, 4).join('; ')}. Нужен новый черновик и новое одобрение анимации.`), { status: 409 });
+  const time = new Date().toISOString();
+  rec.fit = { from: rec.source, to: cur.print, time, by: String(by).slice(0, 100) };
+  rec.history = [...(rec.history || []), { time, status: 'fit', by: rec.fit.by, source: cur.print, note: `подгонка по дублям: отпечаток ${rec.source} -> ${cur.print}` }].slice(-50);
+  writeJsonAtomic(REVIEW_FILE, all);
+  return filmReview(ep);
+}
+
 function paths(ep) {
   const render = path.join(SERIES, ep, 'render');
   return { render, plan: path.join(render, 'film.json'), draft: path.join(render, 'film-draft.mp4'), draftSrc: path.join(render, 'film-draft.src'), final: path.join(render, 'film-4k.mp4'), pieces: path.join(render, 'pieces-draft') };
@@ -112,7 +191,7 @@ function partsReview(film) {
   const newer = draft ? parts.filter((x) => { const st = statSafe(x.video); return !st || st.mtimeMs > Date.parse(draft.mtime) + 2000; }).map((x) => x.name) : [];
   const draftFresh = !!draft && !newer.length;
   const rec = loadReview()[film]?.film || null;
-  const approved = !!(rec && rec.status === 'approved' && rec.source === print);
+  const approved = holds(rec, print);
   let state;
   if (approved) state = 'approved';
   else if (rec && rec.status === 'changes' && rec.source === print && !(draftFresh && Date.parse(draft.mtime) > Date.parse(rec.time))) state = 'changes';
@@ -124,8 +203,8 @@ function partsReview(film) {
   return {
     ep: film, kind: 'parts', what: 'animation', print, state, stateRu, approved, draftFresh, stalled: false,
     draft: draft ? { ...draft, source: print } : null, pieces: [], parts: parts.length, newer,
-    final: approved ? draft : null,
-    record: rec, by: rec ? byRu(rec.by) : null, staleApproval: !!(rec && rec.status === 'approved' && rec.source !== print),
+    final: approved ? draft : null, partFiles: parts,
+    record: rec, by: rec ? byRu(rec.by) : null, staleApproval: !!(rec && rec.status === 'approved' && !approved),
   };
 }
 
@@ -139,7 +218,7 @@ export function filmReview(ep) {
   const pieces = (() => { try { return fs.readdirSync(p.pieces).filter((f) => /^piece-\d+\.mp4$/i.test(f)).sort().map((f) => fileInfo(path.join(p.pieces, f))).filter(Boolean); } catch { return []; } })();
   const rec = loadReview()[ep]?.film || null;
   const draftFresh = !!(draft && draftSrc && draftSrc === print);
-  const approved = !!(rec && rec.status === 'approved' && rec.source === print);
+  const approved = holds(rec, print);
   let state;
   if (approved) state = 'approved';
   // «нужны правки» по этому же отпечатку, пока после решения не нарисован новый черновик
@@ -161,7 +240,7 @@ export function filmReview(ep) {
     ep, kind: 'plan', what: 'animation', print, state, stateRu: stalled ? 'черновик не дорисован: рендер остановлен, фильм не склеен' : REVIEW_RU[state], approved, draftFresh, stalled,
     draft: draft ? { ...draft, source: draftSrc } : null, pieces,
     final: fileInfo(p.final),
-    record: rec, by: rec ? byRu(rec.by) : null, staleApproval: !!(rec && rec.status === 'approved' && rec.source !== print),
+    record: rec, by: rec ? byRu(rec.by) : null, staleApproval: !!(rec && rec.status === 'approved' && !approved),
   };
 }
 
@@ -170,10 +249,19 @@ export function filmReview(ep) {
 export function animationFinal(ep) {
   const r = filmReview(ep);
   if (!r) return { accepted: false, why: 'нет ни плана фильма (render/film.json), ни списка частей (scenes/film-list.txt)' };
-  if (!r.approved) return { accepted: false, why: `анимация не одобрена: ${r.stateRu}`, state: r.state };
-  if (r.kind === 'parts') return { accepted: true, at: r.record.time, why: `анимация одобрена ${byRu(r.record.by, true)}; части нарисованы в финальном размере` };
-  if (!r.final || Date.parse(r.final.mtime) < Date.parse(r.record.time)) return { accepted: false, why: 'анимация одобрена, финальный рендер ещё не готов', state: 'final' };
-  return { accepted: true, at: r.final.mtime, why: `анимация одобрена ${byRu(r.record.by, true)}, финальный рендер готов` };
+  if (!r.approved) return { accepted: false, why: r.staleApproval ? `анимация одобрена, но план после этого изменился: если это подгонка по дублям, запиши её (review.mjs fit --ep ${ep}), иначе нужен новый черновик и новое одобрение` : `анимация не одобрена: ${r.stateRu}`, state: r.state };
+  // голоса делаются после одобрения анимации и до финала: без дублей у всех реплик финала нет
+  const v = voicesState(ep);
+  if (!v.complete) return { accepted: false, why: `анимация одобрена, дублей нет у ${v.lines - v.voiced} реплик из ${v.lines}: дальше голоса (монтажёр), потом подгонка и финальный рендер`, state: 'voices', voices: v };
+  const since = Date.parse(r.record.fit?.time || r.record.time);
+  if (r.kind === 'parts') {
+    // части рисуются сразу в финальном размере: финал это части, нарисованные по нынешним (подогнанным) планам
+    const old = (r.partFiles || []).filter((x) => { const pv = statSafe(x.video), pp = statSafe(x.plan); return !pv || (pp && pv.mtimeMs < pp.mtimeMs - 2000); }).map((x) => x.name);
+    if (old.length) return { accepted: false, why: `анимация одобрена, дубли есть; части не перерисованы по нынешним планам: ${old.slice(0, 6).join(', ')}${old.length > 6 ? ` и ещё ${old.length - 6}` : ''}`, state: 'final' };
+    return { accepted: true, at: new Date(since).toISOString(), why: `анимация одобрена ${byRu(r.record.by, true)}, у всех реплик дубли, части нарисованы в финальном размере` };
+  }
+  if (!r.final || Date.parse(r.final.mtime) < since) return { accepted: false, why: 'анимация одобрена, дубли есть, финальный рендер ещё не готов', state: 'final' };
+  return { accepted: true, at: r.final.mtime, why: `анимация одобрена ${byRu(r.record.by, true)}, у всех реплик дубли, финальный рендер готов` };
 }
 
 /** Одобрение монтажа: series/<фильм>/edit/<фильм>-montage.mp4. Монтаж, собранный до принятого финала анимации, не в
@@ -218,6 +306,7 @@ export function decide(ep, action, { by = 'owner', quote, note, what = 'animatio
   const entry = { time, status, by, source: cur.print, ...(quote ? { quote: String(quote).slice(0, 500) } : {}), ...(note ? { note: String(note).slice(0, 1000) } : {}) };
   all[ep] = { ...(all[ep] || {}), film: { status, source: cur.print, draft: cur.draft?.name || null, time, by, ...(quote ? { quote: entry.quote } : {}), history: [...(prev.history || []), entry].slice(-50) } };
   fs.mkdirSync(DATA, { recursive: true });
+  if (action === 'approve') saveSnap(ep);   // копия одобренных планов: по ней потом сверяется подгонка по дублям
   writeJsonAtomic(REVIEW_FILE, all);
   return filmReview(ep);
 }

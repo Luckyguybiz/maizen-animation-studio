@@ -1,6 +1,10 @@
 #!/usr/bin/env node
-// Порядок фильма (правило владельца 25.11.2026): анимация -> одобрение анимации -> финальный рендер анимации -> монтаж и
-// звук -> одобрение монтажа. Монтаж делается только после принятого финала анимации.
+// Порядок фильма (решения владельца 25.11.2026): анимация (черновик по расчётной длине реплик) -> одобрение анимации ->
+// голоса (только одобренные реплики) -> подгонка по дублям и финальный рендер анимации -> монтаж и звук -> одобрение
+// монтажа. Монтаж делается только после принятого финала анимации.
+//   node studio/bin/review.mjs gate --ep episode1 --for voices    код 0: анимация одобрена, голоса заказывать можно; код 6: нельзя
+//   node studio/bin/review.mjs fit --ep episode1                  планы пересобраны под длины дублей: перенести одобрение на них
+//                                                                 (проверяется: постановка та же, у всех реплик дубли) и начать финал
 //   node studio/bin/review.mjs gate --ep ep2-beach --for montage   код 0: финал анимации принят, монтировать можно;
 //                                                                   код 6: нельзя (и почему). Это ворота series/tools/cut.py.
 //   node studio/bin/review.mjs owner-said --ep ep2-beach --what montage --quote "..."   одобрение монтажа словами владельца
@@ -14,7 +18,8 @@
 // финальный рендер 4K». После одобрения сервер студии сам запускает чистовой (lib/finalrun.mjs): второй раз руками его
 // запускать не надо. Подробно: studio/README.md, раздел «Черновик, одобрение и финальный рендер».
 import { parseArgv, api } from '../lib/common.mjs';
-import { filmReview, decide, byRu, animationFinal, montageReview } from '../lib/review.mjs';
+import { filmReview, decide, byRu, animationFinal, montageReview, voicesState, fit, sameStaging } from '../lib/review.mjs';
+import { sessionName } from '../lib/common.mjs';
 import { finalState, finalWords } from '../lib/finalrun.mjs';
 
 const a = parseArgv(process.argv.slice(2), ['json', 'help']);
@@ -22,8 +27,9 @@ const [cmd] = a._;
 const ep = typeof a.ep === 'string' ? a.ep : 'episode1';
 
 function tellMontage() {
-  const fin = animationFinal(ep), m = montageReview(ep);
-  return [`  финал анимации: ${fin.accepted ? 'ПРИНЯТ' : 'не принят'} (${fin.why})`,
+  const fin = animationFinal(ep), m = montageReview(ep), v = voicesState(ep);
+  return [`  голоса: реплик ${v.lines}, с дублем ${v.voiced}${v.complete ? '' : `, без дубля ${v.lines - v.voiced}`}`,
+    `  финал анимации: ${fin.accepted ? 'ПРИНЯТ' : 'не принят'} (${fin.why})`,
     `  монтаж: ${m.stateRu}${m.record && !m.early ? `; решение: ${m.record.status === 'approved' ? `одобрен ${byRu(m.record.by, true)}` : `нужны правки (${byRu(m.record.by)})`} ${new Date(m.record.time).toLocaleString('ru-RU')}` : ''}`].join('\n');
 }
 function tell(r) {
@@ -48,6 +54,21 @@ if (!cmd || a.help) {
 } else if (cmd === 'status') {
   const r = filmReview(ep);
   console.log(a.json ? JSON.stringify({ animation: r, animationFinal: animationFinal(ep), montage: montageReview(ep) }, null, 1) : `${tell(r)}\n${tellMontage()}`);
+} else if (cmd === 'gate' && a.for === 'voices') {
+  // ворота заказа голосов: дубли заказываются только для фильма с одобренной анимацией (одобренные реплики)
+  const r = filmReview(ep);
+  if (r?.approved || (r?.record?.status === 'approved' && !sameStaging(ep).length)) { console.log(`голоса заказывать можно: анимация ${ep} одобрена ${byRu(r.record.by, true)}`); process.exitCode = 0; }
+  else {
+    console.error(`голоса не заказываются: анимация ${ep} ещё не одобрена (${r ? r.stateRu : 'нет плана фильма'}).\n` +
+      'Порядок (решение владельца 25.11.2026): черновик анимации по расчётной длине реплик -> одобрение анимации -> голоса только для одобренных реплик -> подгонка и финал.');
+    process.exitCode = 6;
+  }
+} else if (cmd === 'fit') {
+  // планы пересобраны под длины дублей: перенос одобрения на них; сервер после этого сам начинает финальный рендер
+  let r, viaServer = false;
+  try { const res = await api('POST', '/api/review', { ep, action: 'fit', by: sessionName(typeof a.session === 'string' ? a.session : undefined) }); r = res.review; viaServer = true; if (res.finalStart) console.log(res.finalStart.started ? 'Финальный рендер запущен студией.' : `Финальный рендер не запущен: ${res.finalStart.why || res.finalStart.reason || ''}`); }
+  catch (e) { if (e.http) { console.error(e.message); process.exitCode = 6; } else { try { r = fit(ep, { by: sessionName(typeof a.session === 'string' ? a.session : undefined) }); } catch (e2) { console.error(e2.message); process.exitCode = 6; } } }
+  if (r) { console.log(tell(r)); console.log(tellMontage()); if (!viaServer) console.log('Сервер студии не отвечает: подгонка записана в файл, финальный рендер сам не начался.'); }
 } else if (cmd === 'gate' && a.for === 'montage') {
   // ворота монтажа: монтировать можно только фильм, у которого принят финал анимации
   const fin = animationFinal(ep);
@@ -62,7 +83,12 @@ if (!cmd || a.help) {
   // --print: the print the caller is about to draw (render-film.py) must be the approved one
   const want = typeof a.print === 'string' ? a.print : null;
   if (r?.approved && want && want !== r.print) { console.error(`чистовой 4K не начат: рисуется отпечаток ${want}, одобрен ${r.print}`); process.exitCode = 6; }
-  else if (r?.approved) { console.log(`чистовой можно: черновик плана ${r.print} одобрен ${byRu(r.record.by, true)}, ${new Date(r.record.time).toLocaleString('ru-RU')}`); process.exitCode = 0; }
+  else if (r?.approved && !voicesState(ep).complete) {
+    const v = voicesState(ep);
+    console.error(`чистовой не начат: анимация одобрена, но дублей нет у ${v.lines - v.voiced} реплик из ${v.lines} (${v.missing.slice(0, 3).join('; ')}). Сначала голоса (монтажёр), потом подгонка (review.mjs fit) и финал.`);
+    process.exitCode = 6;
+  }
+  else if (r?.approved) { console.log(`чистовой можно: черновик плана ${r.print} одобрен ${byRu(r.record.by, true)}, ${new Date(r.record.time).toLocaleString('ru-RU')}, у всех реплик дубли`); process.exitCode = 0; }
   else {
     console.error(`чистовой 4K не начат: черновик текущего плана ещё не одобрен ни владельцем, ни менеджером.\n${tell(r)}\n` +
       'Порядок: черновик (python series/tools/render-film.py --quality draft) -> владелец или менеджер смотрит его и жмёт «Всё готово: запустить финальный рендер 4K» -> чистовой запускается сам.');

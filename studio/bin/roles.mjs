@@ -57,13 +57,19 @@ else if (cmd === 'show') {
     else { files = git(['diff', '--cached', '--name-only']); from = 'стоит в git add'; }
   }
   const res = R.check(session, files, loadAgents());
-  if (a.json) console.log(JSON.stringify(res, null, 1));
+  // Индекс git один на все сессии: `git commit` без путей забирает и то, что поставила в git add другая сессия
+  // (25.11.2026: коммит сессии пляжа унёс семь файлов Сценариста). Чужое в индексе: предупреждение и способ коммита.
+  const staged = git(['diff', '--cached', '--name-only']);
+  const stagedForeign = R.check(session, staged, loadAgents()).foreign;
+  if (a.json) console.log(JSON.stringify({ ...res, stagedForeign }, null, 1));
   else {
     console.log(`«${session}»: ${res.role ? `${res.role.name}${res.role.what ? ` (${res.role.what})` : ''}` : 'роль не названа'}; файлов ${files.length} (${from}): своих и общих ${res.ok.length}, по согласию ${res.ask.length}, чужих ${res.foreign.length}, без владельца ${res.none.length}`);
     for (const o of res.foreign) console.log(`  ЧУЖОЙ  ${o.file}: ${o.why}`);
     for (const o of res.ask) console.log(`  по согласию  ${o.file}: ${o.why}`);
     for (const o of res.none) console.log(`  без владельца  ${o.file}: спроси координатора`);
     if (res.foreign.length) console.log('Чужие файлы не коммить: попроси их хозяина (сообщение сессии) или координатора. Общую причину ошибки в движке и инструментах: node studio/bin/notes.mjs engine <id> --why "...".');
+    if (stagedForeign.length && from !== 'стоит в git add') { console.log(`В индексе git (git add) сейчас лежат чужие файлы (${stagedForeign.length}): их поставила другая сессия.`); for (const o of stagedForeign.slice(0, 8)) console.log(`  в индексе  ${o.file}: ${o.why}`); }
+    console.log('Коммить только по путям: git commit -m "..." -- <свои файлы>. Никогда `git commit` без путей: индекс один на все сессии, и коммит заберёт чужое.');
   }
   if (res.foreign.length) process.exitCode = 3;
 } else { usage(); process.exitCode = 2; }
