@@ -158,4 +158,7 @@ t = talk('BOSS', 'Now THAT is a castle.', 'P1', 'proud_hands_hips', 'smug', alt=
          props=[prop('castle_bad', [C3[0], 0, C3[1]], scale=SC)], fx_=[fx('sparkles', 'BOSS', 0.4)])
 cue(t + 0.3, 'mob/pillager/celebrate3', -12)
 accept('slide HOST@5', 'ведущий поворачивается на месте к «статуе»')
+for k in (6, 7):
+    accept(f'frozen P1@{k}', 'разбойник притворяется статуей: замер задуман')
+    accept(f'idle P1@{k}', 'разбойник притворяется статуей: замер задуман')
 finish()

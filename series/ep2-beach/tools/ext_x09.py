@@ -170,11 +170,16 @@ t = beat({'JJ': A('JJ', 'angry_fists', 'anger', look='BOSS', dy=DECK, act=busy('
 steps(t, 0.6, base='step/wood', gain=-10)
 
 # 12b. the boss holds the spade out over the water: stay back, or it goes swimming
-t = beat({'BOSS': A('BOSS', 'angry_shout_point', 'anger', look='JJ', dy=DECK, act=busy('angry_shout_point', 'stand_worried', 0.0, 5.0, 0.6)),
-          'P1': A('P1', 'hold_out_r', 'fear', look='JJ', dy=DECK, props=[hold(**SPADE)], act=shake(0.0, 5.0, 2.0)),
+# (the owner, #135: one angle too long; two now: the threat over the water, then JJ)
+t = beat({'BOSS': A('BOSS', 'angry_shout_point', 'anger', look='JJ', dy=DECK, act=busy('angry_shout_point', 'stand_worried', 0.0, 3.4, 1.1)),
+          'P1': A('P1', 'hold_out_r', 'fear', look='BOSS', dy=DECK, props=[hold(**SPADE)]),
           'JJ': A('JJ', 'angry_fists', 'anger', look='BOSS', dy=DECK)},
-         lens('BOSS', 'JJ', d=8.5, side=45, dy=DECK), [('BOSS', 'Stay back! Or the spade goes for a swim!'), ('JJ', "You wouldn't dare!")],
+         lens('BOSS', 'JJ', d=9.5, side=60, dy=DECK, fov=46), [('BOSS', 'Stay back! Or the spade goes for a swim!')],
          gaze={'on': 'BOSS', 'who': ['P1']}, fx=[fx('sweat', 'P1', 0.5)])
+t = beat({'JJ': A('JJ', 'angry_fists', 'anger', look='BOSS', dy=DECK, act=[{'t': 0.1, 'pose': 'angry_shout_point'}, {'t': 1.2, 'pose': 'angry_fists'}]),
+          'SIS': A('SIS', 'angry_fists', 'anger', look='JJ', dy=DECK),
+          'BOSS': A('BOSS', 'stand_worried', 'worry', look='JJ', dy=DECK)},
+         lens('JJ', 'BOSS', d=7.6, side=40, dy=DECK), [('JJ', "You wouldn't dare!")], fx=[fx('angry', 'JJ', 0.2)])
 
 # 13. the sister sees the life ring lying on the planks and picks it up
 RING_AT = [8.0, DECK + 0.3, -80.5]
@@ -292,4 +297,9 @@ for k, w in ((5, 'MIK'),):
 S['shots'][11]['actors']['P1'].setdefault('act', []).extend(sway(0.05, S['shots'][11]['dur']))   # he shifts his weight as he waits
 for k in (8, 13, 14, 22):   # the longest shots he stands in: a breath of the body as well
     S['shots'][k - 1]['actors']['P1'].setdefault('act', []).extend(shake(0.4, S['shots'][k - 1]['dur'] - 0.5, 0.6))
+accept('slide P1@8', 'разбойник переминается на месте')
+S['shots'][6]['actors']['SIS'].setdefault('act', []).extend(sway(0.05, S['shots'][6]['dur']))
+for k in (16, 18):
+    accept(f'wall SIS@{k}', 'сестра держит круг у себя, на миг касается его')
+accept('wall P1@20', 'разбойник на бегу прижимает лопатку к себе')
 finish()

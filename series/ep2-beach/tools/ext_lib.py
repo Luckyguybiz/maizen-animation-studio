@@ -39,6 +39,12 @@ def _run_as_me(cmd, *a, **k):
 
 subprocess.run = _run_as_me
 
+def shake(t0, dur, hz=1.0):
+    """fear or excitement in a body: one sway of the weight (ep2lib.sway). ep2lib's shake() now hops the body every
+    quarter second, which on the screen reads as trembling knees (the owner, 25.11, #136): our scenes do not use it"""
+    return ep2lib.sway(round(t0, 2), round(t0 + dur + 1.5, 2))   # a little past: pace() may make the shot longer
+
+
 POS = {}
 # a scene may say which side of a talk the lens is better on (a wall or a stand on the other): a score of the eye, the
 # lower the better; the lens then takes the better of its two mirror places
@@ -194,11 +200,15 @@ def rest_after_moves(least=0.4):
                 continue
             ends = [x.get('t', 0.0) + x.get('dur', 0.5) for x in acts if 'walk' in x or 'move' in x or ('turn' in x and not x.get('sway'))]
             if not ends:
+                # a body that stands through the shot doing gestures only: one sway too (not a sleeper nor a sitter)
+                poses = [str(a.get('pose', ''))] + [str(x.get('pose', '')) for x in acts if 'pose' in x]
+                if not any(w in p_ for p_ in poses for w in ('sit', 'lying', 'sleep', 'hole', 'fall', 'cower')) and not any(x.get('do') == 'snore' for x in acts):
+                    a['act'] = acts + ep2lib.sway(0.05, s['dur'] + 2.5)   # past the end: pace() may make the shot longer
                 continue
             t0 = max(ends) + 0.05
             extra = []
             if s['dur'] - t0 >= least:
-                extra += ep2lib.sway(round(t0, 2), s['dur'])
+                extra += ep2lib.sway(round(t0, 2), s['dur'] + 2.5)
             # and before the first of them, when the body stands a while first
             first = min(x.get('t', 0.0) for x in acts if 'walk' in x or 'move' in x or ('turn' in x and not x.get('sway')))
             if first - 0.05 >= 2 * least:
@@ -208,6 +218,10 @@ def rest_after_moves(least=0.4):
 
 def finish(music=None):
     rest_after_moves()
+    for k, sh in enumerate(S['shots'], 1):
+        for who, a in sh['actors'].items():
+            if any(x.get('sway') for x in a.get('act', [])):
+                accept(f'slide {who}@{k}', 'переносит вес с ноги на ногу')
     # the music to the very end of the scene, no fade of a second into silence at the cut (the manager, 25.11: «тишина
     # после сцены выдаёт генерацию»)
     track = f"{ep2lib.MUSIC}/{S['id']}.wav"

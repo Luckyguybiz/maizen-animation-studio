@@ -165,25 +165,32 @@ t = beat({'V1': top('V1', 'stand_worried', 'love', 'MIK', act=[{'t': 0.4, 'pose'
 cue(t + 0.3, 'random/orb', -10)
 
 # 13. the other «villager» snatches the spade out of Mikey's hand
-t = beat({'V2': top('V2', 'reach_table', 'smug', 'MIK', act=[{'t': 0.4, 'pose': 'pull_back'}, {'t': 0.9, 'pose': 'hold_item_forward'}], props=[hold(t0=0.6, **SPADE)]),
-          'MIK': top('MIK', 'hold_item_forward', 'surprise', 'V2', act=[{'t': 0.6, 'pose': 'shocked_freeze', 'face': 'shout'}, {'t': 1.1, 'pose': 'angry_shout_point', 'face': 'anger'}],
+# (the owner, #138: what happens must read without words: the yank, Mikey falls on his bottom, then he shouts)
+t = beat({'V2': top('V2', 'reach_table', 'smug', 'MIK', act=[{'t': 0.3, 'pose': 'reach_table'}, {'t': 0.6, 'pose': 'pull_back', 'face': 'laugh'}, {'t': 1.3, 'pose': 'hold_item_forward'}], props=[hold(t0=0.6, **SPADE)]),
+          'MIK': top('MIK', 'hold_item_forward', 'joy', 'V2', act=[{'t': 0.6, 'pose': 'fall_back', 'face': 'surprise'}, {'t': 0.95, 'pose': 'sit_point', 'face': 'anger'}],
                      props=[hold(t1=0.6, **SPADE)])},
-         duo('MIK', 'V2'), [('MIK', 'HEY! That is MY golden spade!', 0.8)], gaze=False, props=[HILL],
-         fx=[fx('crit', 'MIK', 0.6), fx('angry', 'MIK', 1.2)])
+         duo('MIK', 'V2'), [('MIK', 'HEY! That is MY golden spade!', 1.0)], gaze=False, props=[HILL],
+         fx=[fx('crit', 'MIK', 0.6), fx('dust', 'MIK', 0.95), fx('angry', 'MIK', 1.2)])
+cue(t + 0.95, 'damage/fallsmall', -6)
 cue(t + 0.6, 'entity/player/attack/sweep3', -6)
 
 # 14. the sister grabs the «villager» by the hat: puff! the disguise is gone
-t = beat({'SIS': top('SIS', 'pull_back', 'anger', 'V1', act=[{'t': 0.2, 'pose': 'reach_table'}, {'t': 0.6, 'pose': 'angry_fists', 'lift': 0.2}]),
-          'V1': top('V1', 'shocked_freeze', 'fear', 'SIS'), 'V2': top('V2', 'hold_item_forward', 'fear', 'SIS', props=[hold(**SPADE)])},
+# (the owner, #138: a cause the eye sees: she splashes a bucket of seawater over them and their «villager» faces wash off)
+VA, SA = POS['V1'], POS['SIS']
+t = beat({'SIS': top('SIS', 'carry_front', 'anger', 'V1', props=[hold('bucket', scale=0.35, t1=0.7)], act=[{'t': 0.5, 'pose': 'throw_up_r'}, {'t': 1.1, 'pose': 'angry_fists'}]),
+          'V1': top('V1', 'shocked_freeze', 'fear', 'SIS', act=[{'t': 1.0, 'pose': 'scared_hands_up'}]),
+          'V2': top('V2', 'hold_item_forward', 'fear', 'SIS', props=[hold(**SPADE)], act=[{'t': 1.0, 'pose': 'cower'}])},
          duo('SIS', 'V1', d=10.5), [('SIS', 'I KNEW it! Show your real faces!', 0.1)], gaze=False, props=[HILL],
-         fx=[fx('poof', 'V1', 1.6), fx('poof', 'V2', 1.7), fx('flash', 'V1', 1.6)])
+         fx=[fx('splash', 'V1', 0.95), fx('splash', 'V2', 1.0), fx('poof', 'V1', 1.6), fx('poof', 'V2', 1.7), fx('flash', 'V1', 1.6)])
+cue(t + 0.6, 'entity/player/attack/sweep2', -6)
+cue(t + 0.95, 'liquid/splash', -2)
 cue(t + 1.6, 'random/fizz', -4)
 cue(t + 1.7, 'random/pop', -6)
 
 # 15. the smoke clears: the bandits, the boss's eye patch and all; the first still has the spade
 POS.update(BOSS=POS['V1'], P1=POS['V2'])
 t = beat({'BOSS': top('BOSS', 'shocked_freeze', 'fear', 'SIS', act=[{'t': 0.6, 'pose': 'shrug', 'face': 'worry'}]),
-          'P1': top('P1', 'hold_item_forward', 'fear', 'BOSS', props=[hold(**SPADE)], act=shake(0.0, 2.6, 2.0)),
+          'P1': top('P1', 'hold_item_forward', 'fear', 'BOSS', props=[hold(**SPADE)]),
           'SIS': top('SIS', 'angry_fists', 'anger', 'BOSS')},
          duo('BOSS', 'SIS', d=10.0), [('BOSS', 'Uh... surprise?', 0.5)], gaze={'on': 'BOSS', 'who': ['P1']}, props=[HILL],
          fx=[fx('poof', 'BOSS', 0.0), fx('poof', 'P1', 0.05), fx('sweat', 'BOSS', 0.8)])
