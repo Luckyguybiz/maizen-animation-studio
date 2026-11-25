@@ -90,7 +90,7 @@ accept('wall JJ@4', 'JJ перепрыгивает шезлонг на бегу'
 # 5. Mikey, last, runs into a pile of sand and goes flying
 PILE = (-32.0, LANE + 1.0)
 t = beat({'MIK': A('MIK', 'run_happy', 'anger', at=(PILE[0] + 10.0, PILE[1]), look=(PILE[0] - 10.0, PILE[1]),
-                   act=[{'t': 0.0, 'walk': [[PILE[0] + 1.6, PILE[1]]], 'dur': 0.9, 'run': True}, {'t': 0.95, 'pose': 'fall_forward', 'face': 'surprise', 'lift': 0.6}])},
+                   act=[{'t': 0.0, 'walk': [[PILE[0] + 1.6, PILE[1]]], 'dur': 0.9, 'run': True}, {'t': 0.95, 'pose': 'fall_forward', 'face': 'surprise', 'lift': 0.6}, {'t': 1.7, 'pose': 'sit_dizzy', 'face': 'dizzy'}, {'t': 2.3, 'pose': 'sit_scared'}])},
          wide('MIK', [PILE[0] + 2.0, 6.0, PILE[1] + 9.5], [PILE[0] + 2.0, 2.0, PILE[1]], 46),
          [('MIK', 'Wait for me, guys! Whoa-oa!', 0.1)], gaze=False,
          props=[prop('pile', [PILE[0] - 0.5, 0, PILE[1] - 0.5], scale=0.5)], fx=[fx('crumbs', 'MIK', 0.95, tex='sand')])
@@ -288,5 +288,5 @@ turn_toward(0)
 accept('slide P1@11', 'разбойник переминается на месте')
 accept('slide BOSS@11', 'главарь переминается на месте')
 for k, w in ((5, 'MIK'),):
-    S['shots'][k - 1]['actors'][w].setdefault('act', []).append({'t': 0.05, 'cycle': 'shake', 'cdur': round(S['shots'][k - 1]['dur'] - 0.1, 2), 'hz': 1.3})
+    S['shots'][k - 1]['actors'][w].setdefault('act', []).extend(shake(0.05, S['shots'][k - 1]['dur'] - 0.1, 0.8))
 finish()

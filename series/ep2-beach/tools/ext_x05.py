@@ -243,5 +243,5 @@ for k in (5, 15, 16, 17, 20):
 for k in (15, 16, 17):
     accept(f'slide MIK@{k}', 'Майки копает и проваливается в яму')
 for k, w in ((17, 'MIK'),):
-    S['shots'][k - 1]['actors'][w].setdefault('act', []).append({'t': 0.05, 'cycle': 'shake', 'cdur': round(S['shots'][k - 1]['dur'] - 0.1, 2), 'hz': 1.3})
+    S['shots'][k - 1]['actors'][w].setdefault('act', []).extend(shake(0.05, S['shots'][k - 1]['dur'] - 0.1, 0.8))
 finish()

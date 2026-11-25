@@ -222,5 +222,5 @@ for w, k, why in (('JJ', 8, 'бегуны пригнулись на старте
                   ('JJ', 17, 'Майки поднимает JJ с песка')):
     accept(f'slide {w}@{k}', why)
 for k, w in ((15, 'JJ'),):
-    S['shots'][k - 1]['actors'][w].setdefault('act', []).append({'t': 0.05, 'cycle': 'shake', 'cdur': round(S['shots'][k - 1]['dur'] - 0.1, 2), 'hz': 1.3})
+    S['shots'][k - 1]['actors'][w].setdefault('act', []).extend(shake(0.05, S['shots'][k - 1]['dur'] - 0.1, 0.8))
 finish()
