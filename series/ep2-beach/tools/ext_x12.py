@@ -164,12 +164,12 @@ accept('ground MIK@12', 'Майки прыгает на рычаг')
 FLY = (C0[0] - 6.0, ST[1] + 6.0)
 t = beat({'MIK': A('MIK', 'arms_up', 'surprise', at=LE, look=FLY,
                    act=[{'t': 0.3, 'pose': 'scared_hands_up', 'face': 'shout', 'move': [FLY[0] - LE[0], FLY[1] - LE[1]], 'dur': 1.6, 'lift': 14.0}])},
-         wide('MIK', [C0[0] + 16.0, 8.0, C0[1] - 22.0], [C0[0] - 2.0, 9.0, C0[1] + 10.0], 56), [('MIK', 'Wrong waaay!', 0.4)], gaze=False, dur=2.5,
+         wide('MIK', [C0[0] + 30.0, 9.0, C0[1] + 6.0], [C0[0] - 2.0, 9.0, C0[1] + 10.0], 58), [('MIK', 'Wrong waaay!', 0.4)], gaze=False, dur=2.5,
          props=[chest(C0), PIV, prop('spade_gold', [C0[0] + 2.6, 0.6, C0[1]], to=[C0[0] + 2.6, 2.2, C0[1]], tm=0.25, dur=0.15, scale=0.06, yaw=90, spin=40)],
-         fx=[fx('poof', 'MIK', 0.3)])
+         fx=[fx('poof', 'MIK', 0.3)], back=True)
 cue(t + 0.3, 'random/bow', -4)
-for g in ('slide', 'wall', 'ground', 'sight'):
-    accept(f'{g} MIK@13', 'рычаг подбрасывает Майки над аркой сцены')
+for g in ('slide', 'wall', 'ground', 'sight', 'hand'):
+    accept(f'{g} MIK@13', 'рычаг подбрасывает Майки над аркой сцены, он машет руками в полёте')
 
 # 14. close: the two heads follow the arc up and down; at the landing both screw up their eyes
 t = beat({'SIS': A('SIS', 'look_up', 'surprise', at=(C0[0] - 1.5, C0[1] - 4.5), look=FLY, act=[{'t': 0.9, 'pose': 'look_left', 'face': 'closed'}]),
@@ -319,7 +319,7 @@ SEAT = {'SIS': (0.0, 0.0), 'JJ': (1.4, 1.0), 'MIK': (2.6, 0.0)}
 riders = {w: A(w, 'sit_ground' if w != 'JJ' else 'sit_scared', 'laugh' if w == 'SIS' else ('fear' if w == 'JJ' else 'joy'),
                at=(R0[0] + dx, R0[1] + dz), yaw=90, dy=0.8, act=[{'t': 0.0, 'move': list(D), 'dur': 2.0}],
                **({'props': SPADE} if w == 'MIK' else {})) for w, (dx, dz) in SEAT.items()}
-t = beat(riders, wide('SIS', [R0[0] + 1.0, 4.5, R0[1] - 9.0], [R0[0] - 1.0, 2.0, R0[1]], 48, move='drift_l', amt=0.6),
+t = beat(riders, wide('SIS', [(R0[0] + R1[0]) / 2 + 6.0, 6.0, R0[1] - 16.0], [(R0[0] + R1[0]) / 2 + 4.0, 1.5, R0[1]], 62),
          [('MIK', 'Faster! Faster!', 0.3)], gaze=False, dur=2.0,
          props=sled((R0[0] + 1.3, R0[1]), (R1[0] + 1.3, R1[1]), 0.0, 2.0), fx=[fx('dust', 'MIK', 0.3), fx('dust', 'MIK', 1.1)])
 cue(t, 'entity/player/attack/sweep4', -8)
@@ -330,7 +330,7 @@ accept('still MIK', 'Майки сидит в санях, гребёт лопа�
 
 # 29. low, as the sled sees it: ahead the volleyball net, growing fast
 t = beat({'SIS': A('SIS', 'sit_ground', 'surprise', at=(NET[0] + 14.0, NET[1] - 0.5), yaw=90, dy=0.8, act=[{'t': 0.0, 'move': [-6.0, 0.0], 'dur': 1.5}])},
-         wide('SIS', [NET[0] + 22.0, 1.6, NET[1] - 0.5], [NET[0], 2.5, NET[1] - 0.5], 50, move='push', amt=0.4), [], gaze=False, dur=1.5,
+         wide('SIS', [NET[0] + 18.0, 4.0, NET[1] - 9.0], [NET[0] + 4.0, 2.0, NET[1]], 52), [], gaze=False, dur=1.5,
          props=[prop('vnet', [NET[0], 0, NET[1]], scale=0.06, yaw=90)])
 cue(t, 'note/bass', -4)
 cue(t + 0.6, 'note/bass', -4)
@@ -404,7 +404,7 @@ POS['HOST'] = (SX, SZ)
 t = beat({'SIS': A('SIS', 'sit_ground', 'joy', at=(K0[0] - 1.3, K0[1]), look=(SX, SZ), dy=0.8, act=[{'t': 0.0, 'move': [0.0, K1[1] - K0[1]], 'dur': 1.2}]),
           'MIK': A('MIK', 'sit_ground', 'joy', at=(K0[0] + 1.3, K0[1] - 1.2), look=(SX, SZ), dy=0.8, props=SPADE, act=[{'t': 0.0, 'move': [0.0, K1[1] - K0[1]], 'dur': 1.2}]),
           'HOST': A('HOST', 'hand_on_chest', 'worry', look=K1, act=[{'t': 1.4, 'pose': 'stand_smile', 'face': 'joy'}], props=MEGA)},
-         wide('SIS', [SX + 12.0, 6.0, SZ - 30.0], [SX, 3.0, SZ - 8.0], 50), [], gaze=False, dur=2.5,
+         wide('SIS', [SX - 14.0, 6.0, SZ - 20.0], [SX, 3.0, SZ - 8.0], 50), [], gaze=False, dur=2.5, back=True,
          props=sled(K0, K1, 0.0, 1.2), fx=[fx('sweat', 'HOST', 0.4), fx('sparkles', 'SIS', 1.3)])
 cue(t + 1.2, 'random/chestopen', -6)
 cue(t + 1.4, 'random/levelup', -16)
