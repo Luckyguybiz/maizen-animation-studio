@@ -46,26 +46,34 @@ def tts(text, voice, key):
 def send(path, body):
     req = urllib.request.Request('https://api.elevenlabs.io' + path, data=json.dumps(body).encode(),
                                  headers={'xi-api-key': os.environ['ELEVENLABS_API_KEY'], 'Content-Type': 'application/json'})
-    last = ''
-    for attempt in range(6):
+    last, why = '', []
+    for attempt in range(14):
         try:
             with urllib.request.urlopen(req, timeout=60) as r:
                 pcm, kind = r.read(), r.headers.get('Content-Type', '')
         except Exception as e:  # noqa: BLE001 (rate limits and network: wait and try again)
             last = f'{type(e).__name__}: {e}'
-            time.sleep(3 + 4 * attempt)
+            why.append(last[:40])
+            time.sleep(min(10, 1 + attempt))
             continue
         # the service may answer with a page instead of sound (25.11: «Access restricted», a page of HTML that was
         # written as a take of 0.02 s) or with a take of a few hundredths of a second: neither is a take; ask again,
-        # and in the end fail without writing anything
+        # and in the end fail without writing anything. The page is the VPN leaving through a region the service
+        # closes (26.11: about half of new connections, not charged): a new request is a new connection, so it is asked
+        # again at once, not after seconds of waiting (series/tools/voice-eleven.py, api)
         head = pcm[:200].lstrip().lower()
         if 'audio' not in kind and 'octet-stream' not in kind or head.startswith((b'<', b'{')):
             last = f'не звук ({kind or "без типа"}): {pcm[:120]!r}'
-        elif len(pcm) < 0.2 * 88200:
+            why.append('страница «Access restricted» (выход VPN)' if b'restricted' in pcm.lower() or head.startswith(b'<') else 'не звук')
+            continue
+        if len(pcm) < 0.2 * 88200:
             last = f'дубль короче 0,2 с ({len(pcm) / 88200:.2f} с)'
-        else:
-            return pcm
-        time.sleep(2 + 2 * attempt)
+            why.append('дубль короче 0,2 с')
+            time.sleep(1)
+            continue
+        if why:
+            print(f'  повторы: {", ".join(why)}', flush=True)
+        return pcm
     raise RuntimeError(f'озвучка не дала дубль: {last}')
 
 

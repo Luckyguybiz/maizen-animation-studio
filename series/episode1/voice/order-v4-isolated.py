@@ -5,6 +5,7 @@ and the takes the draft is drawn from untouched, the swap at stage 2).
     ... --voice jj --script [--budget 8000] [--batch NAME] [--dry]
         lines of the frozen script (script-lines.json, by script-lines.mjs) whose text has no v4 take yet, keyed by
         their stagekit keys; the takes of the batch in both lists (jj and mikey) stay within --budget characters
+    ... --voice jj --script --limit 3     a try on the first 3 lines (timing: the summary line at the end)
     ... --voice jj --install     puts the v4 takes into takes.json under the script's stagekit keys (by text)
     [--approved "слова владельца"]  the owner's words past the studio's gate (an animation not approved yet, a limit)
 Every take goes through the studio's gate (studio/tools/eleven_gate.py, voice-eleven.tts): the episode's animation
@@ -19,7 +20,7 @@ Writes E:/ai-voice/work/ep1/v4-<voice>/<old key>.wav and series/episode1/voice/v
 not ordered again (the run can be repeated after a failure). The key comes from the environment, never written.
 Stage 2: after the texts are in script/a*.txt and extra.json, the new keys from stagekit get these files (by text).
 """
-import base64, importlib.util, json, os, re, sys, threading
+import base64, importlib.util, json, os, re, sys, threading, time
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -38,7 +39,7 @@ def mod(name, file):
 VE = mod('voice_eleven', 'voice-eleven.py')
 VR = mod('voice_reroll', 'voice-reroll.py')
 voice = argv[argv.index('--voice') + 1]
-jobs = int(argv[argv.index('--jobs') + 1]) if '--jobs' in argv else 4
+jobs = int(argv[argv.index('--jobs') + 1]) if '--jobs' in argv else None   # None: by the plan (voice-eleven.jobs_by_plan)
 tj = json.load(open(argv[argv.index('--texts') + 1], encoding='utf-8')) if '--texts' in argv else {}
 texts = tj.get('map', {})
 new = tj.get('new', [])
@@ -104,6 +105,8 @@ else:
     NEW = {'new-' + hashlib.sha1(t.encode()).hexdigest()[:16]: t for t in new}
     todo += list(NEW.items())
 left = [(k, t) for k, t in todo if k not in man]
+if '--limit' in argv:   # a try on the first N lines (the rest stay for the next run)
+    left = left[:int(argv[argv.index('--limit') + 1])]
 chars = sum(len(texts.get(t, t)) for _, t in left)
 miss = [t for t in texts if t not in {o for _, o in todo}]
 if miss:
@@ -143,6 +146,7 @@ def take(text, seed, k, reroll=None):
 
 def one(k, old):
     text = texts.get(old, old)
+    t_line = time.time()
     if stop:
         raise VE.Refused(stop[0])
     if not reserve(len(text)):
@@ -176,10 +180,12 @@ def one(k, old):
     with lock:
         man[k] = rec
         json.dump(man, open(MAN, 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
-        VE.log(f'{len(man)}/{len(todo)} {rec["seconds_old"]}->{rec["seconds"]} с, {rec["hnr_old"]}->{rec["hnr"]} дБ, заказов {orders}: {text[:50]}')
+        VE.log(f'{len(man)}/{len(todo)} {rec["seconds_old"]}->{rec["seconds"]} с, {rec["hnr_old"]}->{rec["hnr"]} дБ, заказов {orders}, {time.time() - t_line:.1f} с: {text[:50]}')
 
 
 errors = []
+jobs = jobs or VE.jobs_by_plan()
+t_run = time.time()
 with ThreadPoolExecutor(jobs) as ex:
     for (k, t), fut in [((k, t), ex.submit(one, k, t)) for k, t in left]:
         try:
@@ -188,6 +194,7 @@ with ThreadPoolExecutor(jobs) as ex:
             errors.append((k, str(e)[:200]))
 recs = [man[k] for k, _ in todo if k in man]
 VE.log(f'готово: {len(recs)}/{len(todo)}, символов потрачено {sum(r["chars"] for r in recs)}, ошибок {len(errors)}')
+VE.log(f'этот запуск: реплик {len(left)} за {time.time() - t_run:.1f} с при {jobs} сразу; {VE.stats_line()}')
 if stop:
     VE.log('ворота не пустили заказ, дальше не заказывалось:', stop[0])
 for e in errors[:10]:

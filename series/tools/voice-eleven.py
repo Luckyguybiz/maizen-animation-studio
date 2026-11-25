@@ -26,7 +26,6 @@ import subprocess
 import sys
 import threading
 import time
-import urllib.request
 import wave
 from concurrent.futures import ThreadPoolExecutor
 
@@ -79,33 +78,105 @@ def tts(voice_id, body, key, reroll=None):
     return GATE.call(api, f'/v1/text-to-speech/{voice_id}/with-timestamps?output_format=pcm_{RATE}', body, key=key, reroll=reroll)
 
 
-def api(path, body=None, tries=4):
+# The way to the service (measured 26.11.2026): the machine reaches api.elevenlabs.io through a VPN, and about half of
+# the new connections leave it through a region the service closes: instead of JSON comes the page «Access restricted |
+# ElevenLabs» (0.6 s, before the service: not charged). A connection that got JSON once keeps getting it (32 of 32 on
+# kept connections). So every thread keeps its own connection; a blocked one is dropped and a new one tried at once (the
+# old way waited 30, 60, 90 s on every such page: about 50 s a take, and a take in eleven failed four times over).
+# Every repeat and its reason go to the log; STATS sums them for the run.
+_LOCAL = threading.local()
+STATS = {'requests': 0, 'seconds': 0.0, 'blocked': 0, 'busy': 0, 'net': 0, 'server': 0}
+_SLOCK = threading.Lock()
+
+
+def _conn(fresh=False):
+    import http.client
+    c = getattr(_LOCAL, 'conn', None)
+    if fresh and c is not None:
+        c.close()
+        c = None
+    if c is None:
+        c = _LOCAL.conn = http.client.HTTPSConnection('api.elevenlabs.io', timeout=120)
+    return c
+
+
+def api(path, body=None, tries=14):
+    """one request to the service over this thread's kept connection: the answer's JSON. A blocked connection (a page,
+    not JSON) is replaced at once; 429 (too many at once or too often) and 5xx wait a moment (Retry-After when given);
+    a broken connection is opened again. Anything else is an error with the service's own words."""
+    import http.client
     key = os.environ['ELEVENLABS_API_KEY']
+    data = json.dumps(body).encode() if body is not None else None
+    why, t0 = [], time.time()
+
+    def count(field):
+        with _SLOCK:
+            STATS[field] += 1
+
     for attempt in range(tries):
-        req = urllib.request.Request('https://api.elevenlabs.io' + path, data=json.dumps(body).encode() if body is not None else None,
-                                     headers={'xi-api-key': key, 'content-type': 'application/json'}, method='POST' if body is not None else 'GET')
+        c = _conn()
         try:
-            with urllib.request.urlopen(req, timeout=120) as r:
-                raw = r.read()
+            c.request('POST' if data is not None else 'GET', path, body=data, headers={'xi-api-key': key, 'content-type': 'application/json'})
+            r = c.getresponse()
+            raw, code, retry_after = r.read(), r.status, r.getheader('Retry-After')
+        except (OSError, http.client.HTTPException) as e:
+            # a kept connection the far end closed, or the network: a new connection (a request cut after it was sent
+            # may have been spoken already: the log says so)
+            why.append(f'сеть ({type(e).__name__})')
+            count('net')
+            _conn(fresh=True)
+            time.sleep(min(4.0, 0.5 * attempt))
+            continue
+        if raw[:1] == b'{' and code == 200:
+            with _SLOCK:
+                STATS['requests'] += 1
+                STATS['seconds'] += time.time() - t0
+            if why:
+                log(f'  повторы запроса {path.split("?")[0][-40:]}: {", ".join(why)}; ответ за {time.time() - t0:.1f} с')
+            return json.loads(raw)
+        if 300 <= code < 400 or (raw[:1] != b'{' and code in (200, 403)):
+            # the page «Access restricted», or the redirect to geo-restriction.elevenlabs.io that leads to it: this
+            # connection leaves through a closed region; a new one at once
+            why.append('страница «Access restricted» (выход VPN)')
+            count('blocked')
+            _conn(fresh=True)
+            continue
+        msg = raw[:300].decode('utf-8', 'replace')
+        if code == 429 or code >= 500:
+            why.append(f'{code} {"занято" if code == 429 else "сервер"}')
+            count('busy' if code == 429 else 'server')
             try:
-                return json.loads(raw)
+                wait = float(retry_after) if retry_after else 0.0
             except ValueError:
-                # not JSON: the page «Access restricted» the service sometimes sends by region (25.11.2026); retry, then fail
-                if attempt < tries - 1:
-                    time.sleep(30 * (attempt + 1))
-                    continue
-                raise RuntimeError(f'ElevenLabs: ответ не JSON, похоже на отказ по региону: {raw[:120]!r}')
-        except urllib.error.HTTPError as e:
-            msg = e.read()[:300].decode('utf-8', 'replace')
-            if e.code in (429, 500, 502, 503) and attempt < tries - 1:
-                time.sleep(5 * (attempt + 1))
-                continue
-            raise RuntimeError(f'ElevenLabs {e.code}: {msg}')
-        except OSError:
-            if attempt < tries - 1:
-                time.sleep(5 * (attempt + 1))
-                continue
-            raise
+                wait = 0.0
+            time.sleep(min(20.0, wait or (1.0 + attempt)))
+            continue
+        raise RuntimeError(f'ElevenLabs {code}: {msg}')
+    raise RuntimeError(f'ElevenLabs: {tries} попыток без ответа ({", ".join(why)})')
+
+
+# requests the service takes at once by plan (ElevenLabs, concurrency by tier); two places are left to other sessions
+CONCURRENCY = {'free': 2, 'starter': 3, 'creator': 5, 'pro': 10, 'scale': 15, 'business': 15}
+
+
+def jobs_by_plan(default=4):
+    """how many takes to order at once: the plan's limit less two (one free request, GET /v1/user/subscription)"""
+    try:
+        tier = (api('/v1/user/subscription').get('tier') or '').lower()
+    except Exception as e:  # noqa: BLE001
+        log(f'тариф не прочитан ({str(e)[:80]}): заказов сразу {default}')
+        return default
+    lim = next((v for k, v in CONCURRENCY.items() if tier.startswith(k)), None)
+    n = max(1, lim - 2) if lim else default
+    log(f'тариф {tier}: сразу до {lim or "?"} запросов, заказов сразу {n}')
+    return n
+
+
+def stats_line():
+    s = STATS
+    n = max(1, s['requests'])
+    return (f'запросов {s["requests"]}, в среднем {s["seconds"] / n:.1f} с на ответ; повторов: страница блокировки {s["blocked"]}, '
+            f'занято (429) {s["busy"]}, сеть {s["net"]}, сервер {s["server"]}')
 
 
 def settings_of(voice_id):
@@ -185,7 +256,7 @@ def main():
     a = sys.argv[1:]
     only = set(a[a.index('--only') + 1].split(',')) if '--only' in a else None
     limit = int(a[a.index('--limit') + 1]) if '--limit' in a else None
-    jobs = int(a[a.index('--jobs') + 1]) if '--jobs' in a else 4
+    jobs = int(a[a.index('--jobs') + 1]) if '--jobs' in a else None
     open_gate('episode1', 'voice-eleven', approved=a[a.index('--approved') + 1] if '--approved' in a else None,
               reroll=a[a.index('--reroll') + 1] if '--reroll' in a else None)
     os.makedirs(TAKES, exist_ok=True)
@@ -242,6 +313,8 @@ def main():
                 log(f'{done[0]}/{len(todo)} {voice}: {text[:50]}')
 
     errors = []
+    jobs = jobs or (jobs_by_plan() if any(w['voice'] != 'villager' for w in todo) else 4)
+    t_run = time.time()
     with ThreadPoolExecutor(jobs) as ex:
         for w, fut in [(w, ex.submit(one, w)) for w in todo]:
             try:
@@ -249,7 +322,7 @@ def main():
             except Exception as e:  # noqa: BLE001
                 errors.append((w['key'], str(e)[:200]))
     json.dump(takes, open(takes_file, 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
-    log(f'готово: озвучено {done[0]} из {len(todo)}, ошибок {len(errors)}')
+    log(f'готово: озвучено {done[0]} из {len(todo)}, ошибок {len(errors)}; за {time.time() - t_run:.1f} с при {jobs} сразу; {stats_line()}')
     if stop:
         log('ворота не пустили заказ, дальше не заказывалось:', stop[0])
     for e in errors[:10]:
