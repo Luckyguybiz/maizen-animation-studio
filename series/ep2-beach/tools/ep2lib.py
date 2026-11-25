@@ -187,12 +187,34 @@ def busy(a, b, t0, t1, step=0.5, face=None):
     return out
 
 
+def sway(t0, t1, deg=3.0, every=0.9):
+    """a body at rest shifts its weight: the whole body turns a few degrees to one side and back, again and again (in place
+    of the engine's cycle «shake», which swings the head ±30 degrees: the manager, 25.11, #114, #119, #121-#123)"""
+    out, t, k = [], t0, 0
+    while t + 0.3 < t1:
+        d = min(every, t1 - t)
+        turn = deg if k == 0 else (-2 * deg if k % 2 else 2 * deg)
+        if t + every >= t1 - 0.3:                 # the last swing brings it back to where it stood
+            turn = -deg if k % 2 == 0 else deg
+        out.append({'t': round(t, 2), 'turn': turn, 'dur': round(d * 0.8, 2)})
+        out.append({'t': round(t + 0.05, 2), 'lift': 0.07, 'dur': round(d * 0.7, 2)})      # and a breath of the whole body
+        t += every
+        k += 1
+    return out
+
+
 def snore(t0, dur):
     return [{'t': t0, 'do': 'snore', 'ddur': dur}]
 
 
 def shake(t0, dur, hz=1.0):
-    return [{'t': t0, 'cycle': 'shake', 'cdur': dur, 'hz': hz}]
+    # the engine's cycle «shake» swings the head ±30 degrees at 1.6 x hz (a «no, no»): the manager, 25.11 (#114, #119,
+    # #121-#123), saw heads jerking all through the beach. A shudder of the body instead: small hops in its beat
+    out, t, step = [], t0, 1.0 / max(1.5, 2 * hz)
+    while t < t0 + dur - 0.05:
+        out.append({'t': round(t, 2), 'lift': 0.08, 'dur': round(step, 2)})
+        t += step
+    return out
 
 
 def accept(gap, why):
@@ -228,7 +250,7 @@ def pace(breath=0.35, most=1.6):
         # the added tail is not a still frame (the engine's idle and pause): every body in the shot keeps moving a
         # little through it, the head and the body swaying as it listens or speaks
         for a in S['shots'][k]['actors'].values():
-            a.setdefault('act', []).append({'t': round(max(0.0, old - 0.3), 2), 'cycle': 'shake', 'cdur': round(need + 0.4, 2), 'hz': 1.4})
+            a.setdefault('act', []).extend(sway(round(max(0.0, old - 0.3), 2), round(old + need, 2)))
         for i in range(k + 1, len(starts)):
             starts[i] += need
         for x in S['lines']:
@@ -307,11 +329,17 @@ def fidget(gap=0.6):
     """the standard's rule against a body standing still (still: under 10% of its time on the screen, frozen: never a
     second in a row): where an actor of a shot has no action for `gap` seconds or more, it sways a little as a listener
     does (a sleeper is left to sleep)"""
-    for s in S['shots']:
-        for a in s['actors'].values():
+    for k, s in enumerate(S['shots'], 1):
+        for who, a in s['actors'].items():
             acts = a.get('act', [])
-            if any(x.get('do') == 'snore' for x in acts) or any(w in str(a.get('pose', '')) for w in SLEEP):
-                continue
+            poses = [str(a.get('pose', ''))] + [str(x.get('pose', '')) for x in acts if 'pose' in x]
+            if any(x.get('do') == 'snore' for x in acts) or any(w in p_ for p_ in poses for w in SLEEP + ('lying', 'sleep_back', 'sit', 'hole', 'pit')):
+                # a sleeper, a body sitting on the sand or buried in it: it rests, its life is the breath of the engine
+                # and the turn of its head to who speaks (no swing of the head: the manager, #114, #119, #121-#123)
+                accept(f'frozen {who}@{k}', 'лежит, сидит или закопан в песок: покой задуман')
+                accept(f'idle {who}@{k}', 'лежит, сидит или закопан в песок: покой задуман')
+                if any(x.get('do') == 'snore' for x in acts) or any(w in poses[0] for w in SLEEP):
+                    continue
             busy_until, holes = 0.0, []
             marks = sorted([x.get('t', 0.0) for x in acts if 'cycle' not in x])
             spans = [(x.get('t', 0.0), x.get('t', 0.0) + x.get('cdur', 0.0)) for x in acts if 'cycle' in x]
@@ -321,12 +349,12 @@ def fidget(gap=0.6):
                     holes.append((t, m))
                 t = max(t, m)
             for h0, h1 in holes:
-                acts.append({'t': round(h0 + 0.05, 2), 'cycle': 'shake', 'cdur': round(h1 - h0 - 0.05, 2), 'hz': 1.4})
+                acts.extend(sway(round(h0 + 0.05, 2), h1))
             # a body that only changes its pose now and then (no step, no jump) sways through the whole shot as well
             moves = any(('walk' in x or 'move' in x or 'lift' in x) for x in acts)
             swayed = sum(x.get('cdur', 0) for x in acts if 'cycle' in x)
             if not moves and swayed < 0.5 * s['dur']:
-                acts.append({'t': 0.05, 'cycle': 'shake', 'cdur': round(s['dur'] - 0.1, 2), 'hz': 1.2})
+                acts.extend(sway(0.05, s['dur']))
             a['act'] = acts
 
 
@@ -342,7 +370,7 @@ def air(need=1.52):
         old = last['dur']
         last['dur'] = round(old + more, 3)
         for a in last['actors'].values():
-            a.setdefault('act', []).append({'t': round(max(0.0, old - 0.3), 2), 'cycle': 'shake', 'cdur': round(more + 0.3, 2), 'hz': 1.4})
+            a.setdefault('act', []).extend(sway(round(max(0.0, old - 0.3), 2), round(old + more, 2)))
         S['T'] += more
 
 

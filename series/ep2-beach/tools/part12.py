@@ -137,7 +137,7 @@ t = shot(1.3, {
     # (the manager, #114: his head jerked; the pose stays, he looks out over the water for Mikey, the ring coming down
     # on him from behind): no shake, no breathing nod of the head, his eyes on the sea where Mikey is
     'JJ': actor(PE[0], PE[1] + 3, 0, 'stand_worried', 'worry', dy=2.5, life=False),
-}, cam('JJ', [PE[0] + 14, 7.0, PE[1] + 16], [PE[0] - 2, 4.0, PE[1] + 2], 46),
+}, cam('JJ', [PE[0] - 3.5, 6.2, PE[1] + 10.5], [PE[0] + 1.0, 5.2, PE[1] + 3], 44),   # closer, clear of the pier's posts, three quarters: he looks off to the sea
     gaze={'at': [SEA_MIK[0], 1.0, SEA_MIK[1]], 'who': ['JJ']},
     props=[prop('duckring', [PE[0] + 10, 22, PE[1] + 30], to=[PE[0], 14, PE[1] + 3], tm=0.0, dur=1.3, arc=3, spin=900, scale=RING)])
 cue(t, 'entity/player/attack/sweep2', -8)
