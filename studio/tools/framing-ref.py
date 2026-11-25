@@ -22,7 +22,7 @@ For EVERY frame answer with an object:
  "head": how much of the frame's height the biggest head takes, a number from 0 to 1 (0 if no head);
  "chars": how many characters are seen;
  "action": one of "talk", "react", "walk", "run", "fight", "fall", "gesture", "object", "still", "effect".
-Answer only a JSON array of exactly 16 such objects, in order."""
+Answer only one JSON object {"frames": [ ...exactly 16 such objects, in order... ]}."""
 
 
 def sheets(video, n, tmp):
