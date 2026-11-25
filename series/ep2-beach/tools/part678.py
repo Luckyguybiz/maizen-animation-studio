@@ -109,7 +109,7 @@ say(t + 0.1, 'JJ', "Sis, you're amazing!", 1.2)
 
 # 123. the pillagers stare up at the castle
 t = shot(1.4, {'BOSS': actor(*BOSS_H, -60, 'look_up_at_giant', 'fear', act=shake(0.0, 1.4, 2.0)),
-               'P1': actor(BOSS_H[0] + 3.5, BOSS_H[1] + 1.5, -70, 'look_up_at_giant', 'fear', act=shake(0.1, 0.5, 2.0) + [{'t': 0.7, 'pose': 'scared_hands_up', 'move': [0.6, 0.4], 'dur': 0.4}])},   # he backs off a step, hands up (a gesture, not knees that shake)
+               'P1': actor(BOSS_H[0] + 3.5, BOSS_H[1] + 1.5, -70, 'look_up_at_giant', 'fear', act=shake(0.1, 0.5, 2.0) + [{'t': 0.7, 'pose': 'scared_hands_up'}])},   # his hands go up (a gesture, not knees that shake)
          cam('BOSS', [BOSS_H[0] + 2, 3.0, BOSS_H[1] + 9], [BOSS_H[0], 4.5, BOSS_H[1]], 44), props=[BAD],
          fx=[fx('sweat', 'BOSS', 0.1), fx('sweat', 'P1', 0.2)])
 
