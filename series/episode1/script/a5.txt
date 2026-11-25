@@ -53,16 +53,17 @@ cast JJ SIS VIL2
 put JJ 69,-23.5,-160 stand_worried fear
 put SIS 54,-11,-90 vamp_creep smug
 put VIL2 off
+accept slide SIS 9 житель толкает сестру объятием: шаг назад от толчка
 beat wide SIS az=-28 | SIS: I'll catch JJ MYSELF! | SIS walk 62,-12 @0.2 | SIS face smug @0.2 | JJ hold spellbook scale=0.3 | fx sparkles SIS @0.5 color=150,60,200 | SIS pose evil_rub_hands @1.5 | SIS lift 0.3 @2.1 | SIS turn 40 @2.9 | SIS turn -40 @3.5 | SIS lift 0.3 @3.8
 beat close JJ az=20 | JJ: Be the wall, JJ. BE the wall! | JJ face fear @0.1 | fx sweat JJ @0.3 | JJ pose stand_neutral @0.9
 beat medium SIS az=-24 | SIS: Sniff sniff... I smell a stinky little brother! | SIS pose vamp_creep @0.1 | SIS walk 66,-12 @0.2 | SIS pose head_tilt_curious @1.2 | fx emote SIS @1.0 icon=question dur=1.2 | SIS turn 35 @2.0 | SIS turn -35 @2.7 | SIS face laugh @2.8 | SIS pose point_forward @3.1
 beat face JJ az=16 | JJ: Stinky?! I showered on Tuesday! | JJ face anger @0.1 | fx angry JJ @0.3 | JJ face fear @1.4
 beat full SIS az=-45 | SIS: I heard that! | SIS pose vamp_creep @0.1 | SIS walk 70.5,-12 @0.2 | SIS turn 90 @1.5 | SIS pose evil_rub_hands @2.0 | SIS lift 0.2 @2.5 | snd note/bass @0.3 -8 | snd note/bass @1.4 -6
-beat low SIS dur=1.8 | SIS pose vamp_creep @0.1 | SIS walk 72.5,-15 @0.1 dur=1.2 | fx sparkles SIS @0.4 color=150,60,200 | JJ face fear @0.3 | fx sweat JJ @0.5 | snd note/bass @0.4 -8
+beat low SIS dur=1.8 | SIS pose vamp_creep @0.1 | SIS walk 73.5,-14.5 @0.1 dur=1.2 | fx sparkles SIS @0.4 color=150,60,200 | JJ face fear @0.3 | fx sweat JJ @0.5 | snd note/bass @0.4 -8
 beat wide VIL2 dur=2.4 az=-28 | set VIL2 at=76,4,0 pose=hold_item_forward face=love | VIL2 hold bouquet scale=0.4 | VIL2: Hmmm! Hmm-hmm! | VIL2 walk 74.5,-8 @0.1 | VIL2 lift 0.3 @2.0 | fx hearts VIL2 @0.2 dur=2 rate=2 | snd mob/villager/idle2 @0.2 -6 | SIS pose head_tilt_curious @0.1 | SIS turn -65 @0.8 | SIS turn -65 @1.2 | SIS face surprise @0.9 | SIS lift 0.4 @1.0 | SIS pose angry_fists @1.7
 beat close SIS | SIS: Ew! YOU again?! Shoo! | SIS face anger @0.1 | SIS pose cop_stop @0.2 | fx angry SIS @0.4 | SIS turn 20 @1.2 | SIS turn -20 @1.7 | VIL2 lift 0.3 @0.6 | VIL2 lift 0.3 @1.4 | fx hearts VIL2 @0.3 dur=1.6 rate=2
-beat medium VIL2 dur=2.0 | VIL2 walk 72,-13 @0.1 dur=0.6 | VIL2 pose hug @0.6 | touch push VIL2 SIS @0.7 | SIS pose scared_hands_up @0.8 | SIS face fear @0.8 | fx hearts VIL2 @0.2 dur=1.6 rate=3 | snd mob/villager/idle2 @0.3 -8
-beat wide SIS dur=2.1 az=28 | SIS: Mikeeey! HELP! | SIS walk 60,-11.5 46,-12.5 run @0.1 dur=1.6 | SIS pose run_scared @0.1 | VIL2 walk 64,-10.5 53,-11.5 run @0.4 dur=1.6 | fx hearts VIL2 @0.3 dur=1.5 rate=2 | fx dust SIS @0.3 tex=dirt | snd mob/villager/idle3 @1.2 -8
+beat medium VIL2 dur=2.0 | VIL2 walk 73.5,-12.5 @0.1 dur=0.6 | VIL2 pose hug @0.6 | touch push VIL2 SIS @0.7 | SIS pose scared_hands_up @0.8 | SIS face fear @0.8 | fx hearts VIL2 @0.2 dur=1.6 rate=3 | snd mob/villager/idle2 @0.3 -8
+beat wide SIS dur=2.1 az=28 | SIS: Mikeeey! HELP! | SIS walk 72,-12 60,-11.5 46,-12.5 run @0.1 dur=1.6 | SIS pose run_scared @0.1 | VIL2 walk 64,-10.5 53,-11.5 run @0.4 dur=1.6 | fx hearts VIL2 @0.3 dur=1.5 rate=2 | fx dust SIS @0.3 tex=dirt | snd mob/villager/idle3 @1.2 -8
 beat medium JJ | set SIS off | set VIL2 off | JJ walk 71.5,-21 @0.0 dur=0.6 | JJ: Now SHE knows how it feels! | JJ face joy @0.2 | JJ pose sad_slump @0.4 | JJ face smug @1.2 | JJ pose fist_pump @1.5 | fx sparkles JJ @0.6
 beat wide JJ dur=1.5 | JJ walk 72.5,-14 68,-8 run @0.1 dur=1.1 | fx dust JJ @0.3 tex=dirt | snd step/grass1 @0.25 -8 | snd step/grass2 @0.6 -8 | snd note/pling @0.95 -8
 
@@ -76,6 +77,8 @@ beat wide JJ dur=1.5 | JJ walk 72.5,-14 68,-8 run @0.1 dur=1.1 | fx dust JJ @0.3
 cast JJ VIL2
 put JJ -72,-2,90 stand_neutral joy
 put VIL2 -100,-16,-90 stand_smile love
+accept slide JJ 10 JJ срывается в бег на 12 стад: ступни проезжают 0,9 стада за весь путь (7%)
+accept slide JJ 11 JJ вздрагивает от колокола и разворачивается
 beat wide JJ dur=2.4 az=-60 | JJ: But what if it doesn't work? | JJ hold potion scale=0.25 | JJ walk -84,-8 run @0.1 dur=1.2 | fx dust JJ @0.3 tex=stone_bricks | JJ face worry @1.2
 beat wide VIL2 dur=2.4 | VIL2: Hmmm... hmmm... | VIL2 walk -93,-11 @0.1 | VIL2 face love @0.1 | fx hearts VIL2 @0.2 dur=2 rate=1.5 | snd note/harp @0.4 -10
 beat close JJ | JJ: Perfect for a test! | JJ face joy @0.2 | fx emote JJ @0.3 icon=idea dur=1.2 | snd note/pling @0.3 -6 | JJ pose point_forward @0.6 | VIL2 lift 0.3 @0.6
@@ -106,6 +109,8 @@ put PRI -111.25,-29.9,180 stand_neutral calm
 prop altar -111.25,0,-27 0 1
 prop arch -111.25,0,-31.5 0 1
 prop aisle -111.25,0,-24 0 0.5
+accept wall VIL3 5 спящий гость: рука у края блока на 0,03 стада
+accept wall VIL3 6 спящий гость: рука у края блока на 0,02 стада
 beat medium PRI | PRI: Hmm-hmm! HMM! | PRI hold spellbook scale=0.25 | PRI face anger @0.1 | PRI pose point_up @0.2 | fx emote PRI @0.2 icon=exclaim dur=1.0 | snd mob/villager/idle2 @0.1 -6 | gaze JJ
 beat medium JJ | JJ hold potion scale=0.25 | JJ: Oops! Sorry. Go on. | JJ face worry @0.1 | JJ pose hand_behind @0.2 | fx sweat JJ @0.3 | SIS face joy @0.4 | SIS pose stand_smile @0.4 | MIKC lift 0.3 @0.6
 beat wide PRI | PRI hold spellbook scale=0.25 | PRI: Hmm-hmm-hmm... Hmmmm... Hmm-hmm-hmm-hmm... | PRI pose open_palms_explain @0.2 | VIL2 face closed @0.8 | VIL3 face closed @0.6 | VIL3 pose sad_slump @1.2 | MIKC face love @0.4 | MIKC pose hand_on_chest @0.5 | MIKC lift 0.2 @1.5 | SIS face joy @0.3 | SIS pose evil_rub_hands @1.5 | JJ face worry @0.3 | snd note/harp @0.3 -10

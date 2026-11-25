@@ -75,7 +75,7 @@ const SETS = {
     // behind the arch of the altar, a row by turns
     ...[-118, -115, -107.5, -104.5].map((x, i) => ({ kind: i % 2 ? 'bouquet' : 'flower', at: [x, 0, -34], scale: 0.9 })),
     // the edges of the place, out of the ways the heroes go
-    ...[-31, -27, -23].flatMap((z, i) => [{ kind: i % 2 ? 'bouquet' : 'flower', at: [-121, 0, z], scale: 0.9 }, { kind: i % 2 ? 'flower' : 'bouquet', at: [-101, 0, z], scale: 0.9 }]),
+    ...[-31, -27].flatMap((z, i) => [{ kind: i % 2 ? 'bouquet' : 'flower', at: [-121, 0, z], scale: 0.9 }, { kind: i % 2 ? 'flower' : 'bouquet', at: [-101, 0, z], scale: 0.9 }]),
     // both sides of the far arch
     ...[-8.5, -3.5].flatMap((z, i) => [{ kind: i % 2 ? 'bouquet' : 'flower', at: [-117.5, 0, z], scale: 0.9 }, { kind: i % 2 ? 'flower' : 'bouquet', at: [-105, 0, z], scale: 0.9 }]),
   ],
@@ -138,7 +138,7 @@ export function parseScript(text, file) {
     if (tok[0] === 'prop') { sc.props.push(propOf(tok.slice(1))); continue; }
     // accept KIND ID BEAT(1-based) why...: a gap that is meant, named by the beat (its first shot); ID `-` for a gap of
     // the shot itself (empty)
-    if (tok[0] === 'accept') { (sc.accept ??= []).push({ kind: tok[1], who: tok[2], beat: Number(tok[3]) - 1, why: tok.slice(4).join(' ') }); continue; }
+    if (tok[0] === 'accept') { (sc.accept ??= []).push({ kind: tok[1].replace(/_/g, ' '), who: tok[2], beat: Number(tok[3]) - 1, why: tok.slice(4).join(' ') }); continue; }
     if (tok[0] !== 'beat') throw new Error(`${where}: не понял «${tok[0]}»`);
     const [, lens, hero, ...opts] = tok;
     const { o } = kv(opts);

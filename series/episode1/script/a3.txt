@@ -8,10 +8,12 @@
 cast JJ MIKC
 put JJ -42.5,-20.5,180 stand_worried worry
 put MIKC -42.5,-9,0 stand_smile love
+accept slide MIKC 10 JJ толкает Майки, тот подпрыгивает от любви: ступни сдвигаются
+accept slide JJ 14 Майки отталкивает JJ: шаг назад от толчка
 beat point JJ dur=2.2 eye=-41,4.8,-12.5 look=-42.5,3.6,-18 fov=54 | JJ walk -42.5,-17.5 @0.1 dur=0.5 | JJ turn -50 @0.7 | JJ turn 100 @1.3 | JJ face worry @0.2 | snd block/wooden_door/open1 @0.1 -8 | snd note/harp @0.3 -10
-beat point JJ eye=-38.5,4.2,-12.5 look=-42.5,3.4,-18.5 fov=50 | JJ: Mikey? You there? | JJ walk -42.5,-15 @0.4 | JJ face worry @0.2
+beat point JJ eye=-38.5,4.2,-12.5 look=-42.5,3.4,-18.5 fov=50 | JJ: Mikey? You there? | JJ walk -42.5,-15 @0.4 | JJ face worry @0.2 | JJ turn 30 @1.3 dur=0.4
 beat wide MIKC | MIKC: Good morning... | MIKC face love @0.1 | fx hearts MIKC @0.2 dur=2 rate=1.5
-beat full MIKC dur=2.2 | MIKC hold bouquet scale=0.4 | MIKC walk -42.5,-11.5 @0.1 dur=1.4 | MIKC lift 0.3 @0.4 | MIKC lift 0.3 @1.0 | fx hearts MIKC @0.1 dur=2.0 rate=2 | snd note/harp2 @0.3 -8
+beat full MIKC dur=2.2 | MIKC hold bouquet scale=0.4 | MIKC walk -42.5,-11.5 @0.1 dur=1.4 | MIKC lift 0.3 @0.4 | MIKC lift 0.3 @1.0 | fx hearts MIKC @0.1 dur=2.0 rate=2 | snd note/harp2 @0.3 -8 | JJ pose head_tilt_curious @1.0 | JJ face surprise @1.0
 beat close JJ dur=1.2 | JJ face joy @0.1 | fx sparkles JJ @0.2 | JJ pose cheer_arms_up @0.3
 beat close MIKC | MIKC: I am in LOVE. | MIKC face love @0.2 | MIKC pose proud_chest_out @0.3
 beat face JJ | JJ face surprise @0.1 | JJ: With who? | fx emote JJ @0.2 icon=question dur=1.2
@@ -58,6 +60,9 @@ cast JJ MIKC
 put JJ -31,-14,90 hide_peek worry
 put MIKC -42.5,4,0 stand_neutral love
 prop cake -43,0,-9.5 0 1
+accept slide JJ 12 JJ опускает плечи и садится: смена позы
+accept slide JJ 13 JJ садится на землю: ступни уходят вперёд с телом
+accept slide JJ 10 бег с места: шаги бега движка проскальзывают на разгоне (нужно в движке)
 beat wide MIKC dur=2.6 | MIKC: What's that smell? Is that CAKE?! | MIKC walk -42.5,-4.5 @0.3 | MIKC face joy @1.0 | fx emote MIKC @1.0 icon=exclaim dur=1.0
 beat close JJ dur=1.2 | JJ face joy @0.1 | fx sweat JJ @0.3
 beat full MIKC | MIKC walk -43,-7.2 @0.1 | MIKC pose eat_bite @0.9 | MIKC: Mmm, yummy! So good! | fx eat MIKC @1.1
@@ -67,7 +72,7 @@ beat close JJ | JJ: You remember! | JJ face joy @0.2 | JJ pose cheer_arms_up @0.
 beat face MIKC | MIKC face love @0.3 | fx hearts MIKC @0.3 dur=1.6 rate=2 | MIKC: My queen would LOVE this cake! | snd note/harp @0.3 -8
 beat full MIKC dur=2.2 | MIKC hold cake scale=0.45 | MIKC pose hold_up_trophy @0.2 | MIKC lift 0.4 @0.5 | fx hearts MIKC @0.3 dur=1.6 rate=2 | fx sparkles MIKC @0.5 | snd random/levelup @0.4 -10
 beat face JJ | JJ face anger @0.1 | JJ: Noooo! | JJ pose scream_arms_up @0.2 | cam shake=0.4 shake_t=0.2 | fx angry JJ @0.3
-beat wide JJ dur=2.4 | JJ walk -41,-8 run @0.1 dur=0.7 | JJ pose fall_forward @0.8 | fx land JJ @1.1 | snd damage/fallsmall @1.1 -6 | fx dust JJ @1.1 tex=dirt | MIKC hold cake scale=0.45 | MIKC walk -42.5,-1 @0.2 dur=1.6
+beat wide JJ dur=2.4 | JJ walk -41,-8 run @0.1 | JJ pose fall_forward @0.8 | fx land JJ @1.1 | snd damage/fallsmall @1.1 -6 | fx dust JJ @1.1 tex=dirt | MIKC hold cake scale=0.45 | MIKC walk -42.5,-1 @0.2 dur=1.6
 beat wide MIKC dur=2.4 | MIKC hold cake scale=0.45 | MIKC pose carry_front @0.1 | MIKC walk -42.5,4 @0.3 | MIKC: Byeee! | JJ wave @0.5 dur=1.2 | JJ face worry @0.3
 beat close JJ | JJ pose sad_slump @0.2 | JJ face sad @0.2 | JJ: Even CAKE doesn't work! | fx tears JJ @0.5 dur=1.6
 beat wide JJ dur=1.8 | JJ pose sit_ground_sad @0.2 | JJ face sad @0.1 | fx dust JJ @0.4 tex=dirt | snd note/bass @0.4 -10
@@ -77,11 +82,14 @@ cast JJ VIL VIL2
 put JJ -88,-1,-90 sit_ground sad
 put VIL -84,-12,180 stand_neutral calm
 put VIL2 -110,-16,90 stand_smile love
+accept slide JJ 8 JJ сидит на земле и наклоняет голову: тело на земле
+accept empty - 5 JJ садится на землю и плачет: слёзы и низкий звук, крупный план реакции
+accept empty - 4 житель удивлённо наклоняет голову, над ним знак вопроса: короткая реакция, лицо уже удивлённое с прошлого плана
 beat wide JJ dur=1.8 | JJ face sad @0.1 | fx tears JJ @0.2 dur=2.2 | snd note/bass @0.5 -10
 beat close JJ | JJ: What do I do? | JJ face cry @0.2 | JJ face worry @1.6 | JJ face cry @2.8
 beat full VIL | VIL walk -88,-4 @0.2 | VIL: Hmm? | VIL face surprise @1.0
-beat medium VIL dur=1.8 | VIL pose head_tilt_curious @0.2 | fx emote VIL @0.3 icon=question dur=1.0 | VIL turn 30 @0.9 dur=0.4
-beat close JJ dur=1.0 | JJ pose sit_ground_sad @0.1 | JJ face cry @0.3 | fx tears JJ @0.3 dur=0.7
+beat medium VIL dur=1.0 | VIL face surprise @0.1 | VIL pose head_tilt_curious @0.2 | fx emote VIL @0.2 icon=question dur=0.8
+beat close JJ dur=1.0 | JJ pose sit_ground_sad @0.1 | JJ lift 0.3 @0.2 | JJ face cry @0.3 | fx tears JJ @0.3 dur=0.7
 accept hang JJ 5 JJ сидит на земле и рассказывает о беде: тело у земли, живут лицо и слёзы
 accept hang JJ 2 JJ сидит на земле у скамейки и плачет: тело у земли, живут лицо и слёзы
 accept slide JJ 5 JJ сидя опускает плечи (sit_ground в sit_ground_sad): ступни у земли сдвигаются
@@ -99,6 +107,7 @@ beat wide JJ dur=2.4 | JJ walk -75,-1 -60,-1 run @0.2 | fx dust JJ @0.4 tex=ston
 === s19 | Розовый дом: крадусь внутрь | light=blocky-plain
 cast JJ
 put JJ 50,-2,0 sneak worry
+accept wall JJ 5 JJ крадётся мимо косяка двери: рука касается края на один кадр
 beat wide JJ dur=2.6 | JJ walk 50,-12 @0.2 | JJ pose sneak @0.2 | snd note/bass @0.4 -10
 beat close JJ | JJ: My sister's lair. | JJ face worry @0.1 | fx sweat JJ @0.3 | JJ pose look_left @0.3
 beat wide JJ dur=2.2 | JJ walk 46,-12.5 @0.1 dur=1.2 | JJ pose sneak @0.1 | JJ pose hide_peek @1.3 | JJ face worry @0.2 | snd step/grass1 @0.4 -12 | snd step/grass2 @0.9 -12
@@ -127,6 +136,8 @@ cast JJ SIS MIKC
 put JJ 58,-36.5,90 hide_peek fear
 put SIS 50,-23,0 stand_smile joy
 put MIKC 52,-24,0 carry_front love
+accept gaze MIKC 9 JJ убегает с криком: Майки смотрит ему вслед до предела поворота шеи
+accept gaze SIS 9 JJ убегает с криком: сестра смотрит ему вслед до предела поворота шеи
 beat wide SIS dur=2.4 | SIS walk 50,-28 @0.2 | SIS: Mikey, put the cake there. | SIS face joy @0.2 | MIKC hold cake scale=0.45 | MIKC walk 54,-30 @0.4
 beat close JJ | JJ face fear @0.1 | fx sweat JJ @0.2 | JJ hold spellbook scale=0.3 | JJ: Oh no oh no oh no...
 beat medium MIKC | MIKC: Yes, my queen! | MIKC pose carry_front @0.1 | MIKC drop | MIKC pose bow_low @0.8
@@ -143,6 +154,8 @@ beat wide JJ dur=1.6 | light blocky-plain | set JJ at=50,-14,180 pose=run_scared
 === s22 | Розовый цветок | light=blocky-plain
 cast JJ
 put JJ 62,-10,0 stand_smile joy
+accept sight JJ 9 первые 0,2 с бега: JJ на миг за краем блока, объектив идёт за ним
+accept lens_в_блоке - 9 первые 0,2 с бега: объектив касается края блока, на картинке не видно
 beat wide JJ dur=1.8 | JJ walk 64,-14 @0.2 | JJ hold spellbook scale=0.3 | snd note/harp @0.3 -10
 beat close JJ | JJ: A pink flower! | JJ face joy @0.3 | tag 0.1 2.4 1/3 PINK FLOWER
 beat medium JJ | JJ drop | JJ pose look_down @0.2 | JJ: The pinkest! | JJ turn 40 @0.8
@@ -173,6 +186,8 @@ beat wide JJ dur=2.0 | JJ hold golden scale=0.25 | JJ walk -72,-14 run @0.1 dur=
 === s24 | Светящийся камень | light=blocky-plain
 cast JJ
 put JJ -112.5,-22,0 stand_neutral calm
+accept slide JJ 7 JJ подпрыгивает к окну и падает на спину
+accept slide JJ 8 JJ поднимается с земли с трофеем: смена позы
 beat wide JJ dur=2.4 | JJ face joy @0.1 | JJ walk -112.5,-27 @0.2 | tag 0.1 2.3 3/3 GLOWING STONE
 beat close JJ | JJ: A glowing stone! But where? | JJ face worry @0.2 | JJ pose look_up @0.6
 beat medium JJ dur=1.8 | JJ turn 90 @0.2 | JJ turn -180 @0.9 | fx emote JJ @0.4 icon=question dur=1.0
@@ -182,7 +197,7 @@ beat full JJ | JJ walk -111.25,-30.6 @0.2 | JJ pose reach_window @0.9 | JJ lift 
 beat wide JJ dur=2.2 | JJ pose reach_window @0.1 | JJ lift 1.6 @0.1 dur=0.4 | JJ lift 1.8 @0.8 dur=0.4 | fx sparkles JJ @1.2 color=255,230,120 | snd random/pop @1.2 -8 | JJ pose fall_back @1.4 | fx land JJ @1.7 | snd damage/fallsmall @1.7 -6
 beat close JJ | JJ hold glow scale=0.25 | JJ pose hold_up_trophy @0.2 | JJ face joy @0.2 | fx sparkles JJ @0.3 color=255,230,120 | snd random/levelup @0.3 -10 | JJ: All three!
 beat medium JJ dur=1.8 | JJ pose fist_pump @0.3 | JJ walk -100,-28 run @1.2 dur=0.8
-beat wide JJ dur=1.8 | JJ hold glow scale=0.25 | JJ walk -96,-26 -88,-20 run @0.0 dur=1.6 | fx sparkles JJ @0.3 color=255,230,120 | fx dust JJ @0.4 tex=stone_bricks | snd step/stone1 @0.3 -10
+beat wide JJ dur=1.8 | JJ hold glow scale=0.25 | JJ walk -96,-26 -95,-18 -88,-17 run @0.0 dur=1.6 | fx sparkles JJ @0.3 color=255,230,120 | fx dust JJ @0.4 tex=stone_bricks | snd step/stone1 @0.3 -10
 
 === s25 | Варим зелье | light=blocky-plain doors=open
 cast JJ
@@ -193,7 +208,7 @@ beat close JJ | JJ: Golden apple... | JJ hold golden scale=0.25 | JJ pose hold_i
 beat medium JJ az=-30 | JJ: ...pink flower... | JJ hold flower scale=0.4 | JJ pose hold_item_forward @0.2 | fx sparkles JJ @0.4 color=255,140,200 | snd random/pop @0.6 -8
 beat close JJ az=30 | JJ: ...and the glowing stone! | JJ hold glow scale=0.25 | JJ pose hold_item_forward @0.2 | fx sparkles JJ @0.4 color=255,230,120 | snd random/pop @0.6 -8
 beat medium JJ | JJ drop | JJ@0.15: Whoa! | JJ pose power_spread @0.2 | fx spell JJ @0.3 dur=1.4 color=255,120,200 | fx runes JJ @0.3 dur=1.2 hand=Right color=255,120,200 | snd mob/evocation_illager/cast2 @0.3 -6
-beat wide JJ dur=2.2 noauto | JJ face surprise @0.1 | JJ pose jolt_startle @0.5 | fx flash JJ @0.5 color=255,180,230 | cam shake=0.5 shake_t=0.5 | snd random/explode1 @0.5 -16 | fx smoke JJ @0.6
+beat wide JJ dur=2.2 noauto | JJ face surprise @0.1 | JJ pose jolt_startle @0.5 | JJ lift 0.5 @0.5 | fx flash JJ @0.5 color=255,180,230 | cam shake=0.5 shake_t=0.5 | snd random/explode1 @0.5 -16 | fx smoke JJ @0.6
 beat medium JJ dur=1.8 | fx smoke JJ @0.0 | JJ pose dizzy_sway @0.1 | JJ face dizzy @0.1 | fx dizzy JJ @0.2 dur=1.2 | JJ pose flinch @1.3 | snd random/fizz @0.2 -8
 beat close JJ | JJ hold potion scale=0.25 | JJ pose hold_up_trophy @0.2 | JJ face joy @0.2 | fx sparkles JJ @0.3 color=255,140,220 | JJ: The CURE! I did it! | snd random/levelup @0.3 -8
 beat face JJ | JJ face anger @0.3 | JJ: Hold on, Mikey! | JJ pose fist_pump @0.5 | cam punch=0.2 punch_t=0.5

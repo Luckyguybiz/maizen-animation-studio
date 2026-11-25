@@ -1867,7 +1867,6 @@
          -8
         ]
        ],
-       "dur": 0.7,
        "gait": "run"
       },
       {
@@ -1875,24 +1874,6 @@
        "pose": "fall_forward",
        "dur": 0.35,
        "ease": "smooth"
-      },
-      {
-       "t": 0.92,
-       "lift": 0.16,
-       "dur": 0.33,
-       "ease": "linear"
-      },
-      {
-       "t": 1.47,
-       "lift": 0.16,
-       "dur": 0.33,
-       "ease": "linear"
-      },
-      {
-       "t": 2.02,
-       "lift": 0.16,
-       "dur": 0.33,
-       "ease": "linear"
       }
      ]
     },
@@ -1935,7 +1916,7 @@
     "on": "JJ",
     "rig": "wide",
     "auto": false,
-    "az": 28,
+    "az": 30,
     "dist": 0.78,
     "push": 0.2,
     "orbit": 6,
@@ -1972,21 +1953,11 @@
      "type": "kick",
      "on": "JJ",
      "t": 0.25,
-     "dur": 0.55,
+     "dur": 2.15,
      "tex": "dirt",
      "key": "run",
      "auto": true,
      "seed": 1706
-    },
-    {
-     "type": "dust",
-     "on": "JJ",
-     "t": 0.8,
-     "tex": "dirt",
-     "count": 3,
-     "key": "brake",
-     "auto": true,
-     "seed": 1707
     }
    ],
    "light": "blocky-plain",
@@ -2566,6 +2537,18 @@
   {
    "gap": "frozen JJ@14",
    "why": "тело на земле (fall_forward): сидит или лежит, живут голова, взгляд и лицо"
+  },
+  {
+   "gap": "slide JJ@15",
+   "why": "JJ опускает плечи и садится: смена позы"
+  },
+  {
+   "gap": "slide JJ@16",
+   "why": "JJ садится на землю: ступни уходят вперёд с телом"
+  },
+  {
+   "gap": "slide JJ@13",
+   "why": "бег с места: шаги бега движка проскальзывают на разгоне (нужно в движке)"
   }
  ],
  "_steps": [

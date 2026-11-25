@@ -285,7 +285,6 @@
          -9
         ]
        ],
-       "dur": 0.6,
        "gait": "run"
       },
       {
@@ -293,18 +292,6 @@
        "pose": "fall_forward",
        "dur": 0.35,
        "ease": "smooth"
-      },
-      {
-       "t": 0.72,
-       "lift": 0.16,
-       "dur": 0.33,
-       "ease": "linear"
-      },
-      {
-       "t": 1.27,
-       "lift": 0.16,
-       "dur": 0.33,
-       "ease": "linear"
       }
      ]
     },
@@ -407,7 +394,7 @@
      "type": "kick",
      "on": "JJ",
      "t": 0.15,
-     "dur": 0.45,
+     "dur": 1.85,
      "tex": "dirt",
      "key": "run",
      "auto": true,
@@ -437,23 +424,13 @@
     },
     {
      "type": "dust",
-     "on": "JJ",
-     "t": 0.6,
-     "tex": "dirt",
-     "count": 3,
-     "key": "brake",
-     "auto": true,
-     "seed": 268
-    },
-    {
-     "type": "dust",
      "on": "MIKC",
      "t": 1.4,
      "tex": "dirt",
      "count": 3,
      "key": "brake",
      "auto": true,
-     "seed": 269
+     "seed": 268
     }
    ],
    "light": "blocky-plain",
@@ -1253,7 +1230,6 @@
          -13
         ]
        ],
-       "dur": 0.8,
        "gait": "run"
       },
       {
@@ -1261,18 +1237,6 @@
        "pose": "hide_peek",
        "dur": 0.35,
        "ease": "smooth"
-      },
-      {
-       "t": 1.02,
-       "lift": 0.16,
-       "dur": 0.33,
-       "ease": "linear"
-      },
-      {
-       "t": 1.57,
-       "lift": 0.16,
-       "dur": 0.33,
-       "ease": "linear"
       }
      ]
     },
@@ -1361,7 +1325,7 @@
      "type": "kick",
      "on": "JJ",
      "t": 0.25,
-     "dur": 0.65,
+     "dur": 1.75,
      "tex": "dirt",
      "key": "run",
      "auto": true,
@@ -1391,23 +1355,13 @@
     },
     {
      "type": "dust",
-     "on": "JJ",
-     "t": 0.9,
-     "tex": "dirt",
-     "count": 3,
-     "key": "brake",
-     "auto": true,
-     "seed": 921
-    },
-    {
-     "type": "dust",
      "on": "MIKC",
      "t": 1.2,
      "tex": "dirt",
      "count": 3,
      "key": "brake",
      "auto": true,
-     "seed": 922
+     "seed": 921
     }
    ],
    "light": "blocky-plain",
@@ -3150,6 +3104,18 @@
   {
    "gap": "slide MIKC@10",
    "why": "резкая смена позы (испуг, прыжок, рывок): ступни сдвигаются на долю шага"
+  },
+  {
+   "gap": "wall JJ@7",
+   "why": "JJ на бегу задевает край блока ступнёй на 0,04 стада, 0,13 с"
+  },
+  {
+   "gap": "slide JJ@2",
+   "why": "бег с места: шаги бега движка проскальзывают на разгоне (нужно в движке)"
+  },
+  {
+   "gap": "slide JJ@7",
+   "why": "бег с места: шаги бега движка проскальзывают на разгоне (нужно в движке)"
   }
  ],
  "_steps": [

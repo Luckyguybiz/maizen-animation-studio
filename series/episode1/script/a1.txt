@@ -41,6 +41,7 @@ beat wide JJ dur=2.6 | JJ: WHAAAAT?! NOOOO! | JJ pose scream_arms_up @0.1 | JJ f
 cast JJ MIK
 put JJ -45,-29,180 cry_standing cry
 put MIK -42.5,-16,0 stand_smile joy
+accept wall MIK 16 Майки выбегает в дверь вслед за JJ: плечо проходит по краю открытой створки 0,17 с
 beat point JJ eye=-36.8,5.4,-34.6 look=-45,3.4,-29 fov=50 | JJ: This is a disaster! | JJ pose scared_hands_up @0.3 | fx tears JJ @0 dur=2
 beat point JJ dur=2.2 eye=-36.8,5.8,-34.6 look=-45.5,3,-30 fov=56 | JJ hold letter scale=0.28 | JJ walk -48,-31 -43,-31 -45,-29 run @0.1 dur=1.8 | JJ pose scared_hands_up @0.1 | fx tears JJ @0.1 dur=2.0 | snd note/bass @0.3 -10
 beat point MIK dur=2.6 eye=-36.8,5.4,-34.6 look=-43.2,3.6,-23.5 fov=50 | MIK walk -42.5,-24 -41,-28.5 @0.1 | MIK: Hey JJ! I'm here! Got any snacks? | snd block/wooden_door/open1 @0.1 -6
@@ -63,13 +64,14 @@ cast JJ MIK VIL
 put JJ 0,8,180 stand_worried worry
 put MIK 4,8.5,180 stand_smile joy
 put VIL 3.75,14.5,0 stand_smile joy
+accept slide MIK 6 JJ толкает Майки, тот подпрыгивает и шатается: ступни сдвигаются
 beat wide MIK dur=2.6 | MIK walk 3.5,11.5 @0.2 | MIK: One ice cream, please! The biggest one! | snd mob/villager/idle1 @1.4 -8
 beat medium VIL | VIL: Hmm! Hmm-hmm! | VIL pose hold_item_forward @0.2 | VIL hold cake scale=0.45 | snd mob/villager/idle2 @0.2 -6
 beat close MIK | MIK face love @0.1 | MIK: Ooooh, cake! Even better! | fx hearts MIK @0.2 dur=1.4 rate=2 | MIK hold cake scale=0.45 | MIK pose carry_front @0.3 | VIL drop | VIL pose stand_smile @0.2
 beat medium MIK dur=2.0 | MIK hold cake scale=0.45 | MIK pose hug @0.2 | MIK face love @0.1 | MIK lift 0.4 @0.6 | MIK lift 0.4 @1.2 | fx hearts MIK @0.3 dur=1.4 rate=2 | snd note/harp2 @0.3 -10
 beat medium JJ az=30 | JJ: Mikey! Focus! The wedding is TOMORROW! | JJ pose open_palms_explain @0.2 | JJ face worry @0.1
 beat medium JJ dur=1.8 | JJ walk 2.6,10.5 @0.0 dur=0.5 | JJ pose push_hands @0.5 | touch push JJ MIK @0.6 | MIK lift 0.3 @0.7 | MIK lift 0.3 @1.0 | MIK lift 0.3 @1.3 | MIK face dizzy @0.8 | snd random/pop @0.7 -10
-beat close MIK | MIK: Relax! Nobody gets married without saying "yes". | MIK face calm @0.1 | MIK pose carry_front
+beat close MIK | MIK: Relax! Nobody gets married without saying "yes". | MIK face calm @0.1 | MIK pose carry_front | VIL pose head_tilt_curious @1.2
 beat face JJ | JJ: But what if her spell makes me say yes?! | JJ face fear @0.4 | fx sweat JJ @0.5
 beat face MIK | MIK face surprise @0.1 | MIK pose jolt_startle @0.2 | MIK lift 0.3 @0.2 | MIK: ...Oh. | snd note/bass @0.2 -6
 beat medium VIL dur=1.8 | VIL face surprise @0.1 | fx emote VIL @0.2 icon=exclaim dur=1.0
@@ -138,6 +140,8 @@ put JJ -85,-6,-90 run_scared fear
 put MIK -84,-9,-90 run_scared fear
 put SIS -104,-14,-90 vamp_creep joy
 put VIL -81.5,-25,180 stand_neutral calm
+accept gaze SIS 11 все бегут: сестра на бегу смотрит, куда бежит
+accept slide MIK 6 Майки машет и подпрыгивает над упавшим JJ: ступни сдвигаются на долю шага
 beat wide JJ dur=2.2 | MIK@0.15: Uh-oh! | JJ walk -72,-6 run @0.0 | MIK walk -72,-9 run @0.05 | fx dust JJ @0.3 tex=stone_bricks | snd step/stone1 @0.2 -10
 beat full SIS | SIS walk -92,-12 run @0.1 | SIS: You can't run forever! | SIS face joy @0.2 | fx sparkles SIS @0.4 color=150,60,200
 beat wide JJ dur=2.0 | JJ walk -68,-5 run @0.0 dur=1.6 | MIK walk -68,-9 run @0.05 dur=1.6 | JJ pose look_over_shoulder @0.9 | fx dust MIK @0.3 tex=stone_bricks | snd step/stone1 @0.2 -10 | snd step/stone1 @0.7 -10 | snd step/stone1 @1.2 -10

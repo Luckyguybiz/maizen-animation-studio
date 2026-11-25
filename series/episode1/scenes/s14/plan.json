@@ -189,6 +189,11 @@
        ]
       },
       {
+       "t": 1.3,
+       "turn": 30,
+       "dur": 0.4
+      },
+      {
        "t": 2.53,
        "lift": 0.16,
        "dur": 0.35
@@ -440,27 +445,37 @@
      "act": [
       {
        "t": 0.18,
-       "pose": "idle_relaxed",
+       "lift": 0.16,
        "dur": 0.33,
-       "ease": "smooth"
+       "ease": "linear"
       },
       {
        "t": 0.73,
-       "pose": "stand_worried",
+       "lift": 0.16,
        "dur": 0.33,
+       "ease": "linear"
+      },
+      {
+       "t": 1,
+       "pose": "head_tilt_curious",
+       "dur": 0.35,
        "ease": "smooth"
+      },
+      {
+       "t": 1,
+       "face": "surprise"
       },
       {
        "t": 1.28,
-       "pose": "stand_worried",
+       "lift": 0.16,
        "dur": 0.33,
-       "ease": "smooth"
+       "ease": "linear"
       },
       {
        "t": 1.83,
-       "pose": "stand_worried",
+       "lift": 0.16,
        "dur": 0.33,
-       "ease": "smooth"
+       "ease": "linear"
       }
      ]
     },
@@ -564,8 +579,8 @@
       -15,
       -180
      ],
-     "pose": "stand_worried",
-     "face": "worry",
+     "pose": "head_tilt_curious",
+     "face": "surprise",
      "act": [
       {
        "t": 0.1,
@@ -2314,7 +2329,16 @@
    }
   ]
  },
- "accept": [],
+ "accept": [
+  {
+   "gap": "slide MIKC@10",
+   "why": "JJ толкает Майки, тот подпрыгивает от любви: ступни сдвигаются"
+  },
+  {
+   "gap": "slide JJ@14",
+   "why": "Майки отталкивает JJ: шаг назад от толчка"
+  }
+ ],
  "_steps": [
   {
    "id": "1",
