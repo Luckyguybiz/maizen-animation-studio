@@ -391,7 +391,10 @@
     "aim": -0.45,
     "push": 0.12,
     "orbit": -6,
-    "ease": "smooth"
+    "ease": "smooth",
+    "whip_deg": 10,
+    "whip_dur": 0.22,
+    "whip_dir": "left"
    },
    "props": [
     {
@@ -993,7 +996,10 @@
     "aim": -0.45,
     "push": 0.12,
     "orbit": 6,
-    "ease": "smooth"
+    "ease": "smooth",
+    "whip_deg": 10,
+    "whip_dur": 0.22,
+    "whip_dir": "right"
    },
    "props": [
     {
@@ -1464,7 +1470,7 @@
    }
   },
   {
-   "dur": 2.033333333333333,
+   "dur": 0.9333333333333333,
    "at": [
     0,
     0,
@@ -1600,7 +1606,10 @@
     "az": 60,
     "dist": 0.9,
     "orbit": -16,
-    "push": 0.05
+    "push": 0.05,
+    "whip_deg": 10,
+    "whip_dur": 0.22,
+    "whip_dir": "left"
    },
    "fx": [
     {
@@ -1670,6 +1679,216 @@
      "MIKS"
     ]
    }
+  },
+  {
+   "dur": 1.1,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      -111.25,
+      -11.5,
+      0
+     ],
+     "pose": "pull_back",
+     "face": "smug",
+     "props": [
+      {
+       "kind": "cake",
+       "hand": "Right",
+       "scale": 0.45
+      }
+     ],
+     "act": [
+      {
+       "t": -0.833,
+       "pose": "carry_front"
+      },
+      {
+       "t": -0.833,
+       "face": "smug"
+      },
+      {
+       "t": -0.753,
+       "lift": 0.16,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": -0.473,
+       "lift": 0.42,
+       "dur": 0.3,
+       "ease": "linear"
+      },
+      {
+       "t": 0.047,
+       "lift": 0.16,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 0.227,
+       "lift": 0.6,
+       "dur": 0.3,
+       "ease": "linear"
+      },
+      {
+       "t": 0.787,
+       "lift": 0.16,
+       "dur": 0.33,
+       "ease": "linear"
+      }
+     ]
+    },
+    "SIS": {
+     "place": [
+      -111.25,
+      -17,
+      -180
+     ],
+     "pose": "fall_forward",
+     "face": "anger",
+     "act": [
+      {
+       "t": -0.703,
+       "lift": 0.14,
+       "dur": 0.39,
+       "ease": "linear"
+      },
+      {
+       "t": -0.053,
+       "lift": 0.14,
+       "dur": 0.39,
+       "ease": "linear"
+      },
+      {
+       "t": 0.597,
+       "lift": 0.14,
+       "dur": 0.39,
+       "ease": "linear"
+      }
+     ]
+    },
+    "MIKS": {
+     "place": [
+      -104,
+      -16,
+      121.827
+     ],
+     "pose": "point_laugh",
+     "face": "laugh",
+     "act": [
+      {
+       "t": -0.753,
+       "pose": "stand_neutral",
+       "dur": 0.39,
+       "ease": "smooth"
+      },
+      {
+       "t": -0.103,
+       "pose": "point_laugh",
+       "dur": 0.39,
+       "ease": "smooth"
+      },
+      {
+       "t": 0.547,
+       "pose": "hands_on_hips",
+       "dur": 0.39,
+       "ease": "smooth"
+      },
+      {
+       "t": 0.717,
+       "lift": 0.196,
+       "dur": 0.28,
+       "ease": "linear"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "rig": "medium",
+    "auto": false,
+    "az": 24,
+    "dist": 1,
+    "push": 0.16,
+    "orbit": 6,
+    "ease": "smooth"
+   },
+   "light": "blocky-plain",
+   "gaze": {
+    "on": "JJ",
+    "who": [
+     "SIS",
+     "MIKS"
+    ]
+   },
+   "continued": true,
+   "fx": [
+    {
+     "type": "land",
+     "on": "JJ",
+     "t": 0.527,
+     "power": 0.5,
+     "tex": "stone_bricks",
+     "key": "land",
+     "auto": true,
+     "seed": 1048
+    }
+   ],
+   "props": [
+    {
+     "kind": "aisle",
+     "at": [
+      -111.25,
+      0,
+      -14
+     ],
+     "yaw": 0,
+     "scale": 0.5
+    },
+    {
+     "kind": "altar",
+     "at": [
+      -111.25,
+      0,
+      -27
+     ],
+     "yaw": 0,
+     "scale": 1
+    },
+    {
+     "kind": "arch",
+     "at": [
+      -111.25,
+      0,
+      -31.5
+     ],
+     "yaw": 0,
+     "scale": 1
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
   }
  ],
  "lines": [
@@ -1750,6 +1969,10 @@
   {
    "gap": "slide SIS@4",
    "why": "резкая смена позы (испуг, прыжок, рывок): ступни сдвигаются на долю шага"
+  },
+  {
+   "gap": "frozen SIS@9",
+   "why": "тело на земле (fall_forward): сидит или лежит, живут голова, взгляд и лицо"
   }
  ],
  "_steps": [
@@ -1760,7 +1983,8 @@
  ],
  "_notes": [
   "план 5: длинный план с репликой разрезан на 1.77 с вторым ракурсом medium",
-  "план 7: объектив face заменён на medium: лиц уже 2 из 6, больше доли стандарта"
+  "план 7: объектив face заменён на medium: лиц уже 2 из 6, больше доли стандарта",
+  "план 8: длинный план с репликой разрезан на 0.93 с вторым ракурсом full"
  ],
  "_beatOf": [
   0,
@@ -1770,6 +1994,7 @@
   4,
   4,
   5,
+  6,
   6
  ],
  "title": "Ковровая дорожка"

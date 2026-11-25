@@ -176,7 +176,7 @@
    ]
   },
   {
-   "dur": 2.3333333333333335,
+   "dur": 1.1,
    "at": [
     0,
     0,
@@ -296,7 +296,10 @@
     "dist": 1,
     "push": 0.16,
     "orbit": -6,
-    "ease": "smooth"
+    "ease": "smooth",
+    "whip_deg": 10,
+    "whip_dur": 0.22,
+    "whip_dir": "left"
    },
    "fx": [
     {
@@ -325,6 +328,175 @@
      "JJ"
     ]
    },
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 1.2333333333333334,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "SIS": {
+     "place": [
+      -104,
+      -24,
+      0
+     ],
+     "pose": "evil_rub_hands",
+     "face": "smug",
+     "act": [
+      {
+       "t": -0.92,
+       "pose": "point_forward",
+       "dur": 0.2
+      },
+      {
+       "t": -0.85,
+       "grow": 1
+      },
+      {
+       "t": -0.7,
+       "face": "joy"
+      },
+      {
+       "t": -0.44,
+       "lift": 0.14,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": -0.2,
+       "pose": "hands_hips",
+       "dur": 0.2
+      },
+      {
+       "t": 0.32,
+       "lift": 0.35,
+       "dur": 0.3,
+       "ease": "linear"
+      },
+      {
+       "t": 0.62,
+       "pose": "evil_rub_hands",
+       "dur": 0.25
+      },
+      {
+       "t": 0.9,
+       "lift": 0.14,
+       "dur": 0.39,
+       "ease": "linear"
+      }
+     ]
+    },
+    "JJ": {
+     "place": [
+      -106,
+      -13,
+      -10.305
+     ],
+     "pose": "stand_worried",
+     "face": "calm",
+     "act": [
+      {
+       "t": -1.02,
+       "pose": "stand_worried",
+       "dur": 0.33,
+       "ease": "smooth"
+      },
+      {
+       "t": -0.77,
+       "lift": 0.16,
+       "dur": 0.35
+      },
+      {
+       "t": -0.47,
+       "pose": "stand_worried",
+       "dur": 0.33,
+       "ease": "smooth"
+      },
+      {
+       "t": 0.08,
+       "lift": 0.1,
+       "dur": 0.3
+      },
+      {
+       "t": 0.08,
+       "pose": "idle_relaxed",
+       "dur": 0.33,
+       "ease": "smooth"
+      },
+      {
+       "t": 0.63,
+       "pose": "stand_worried",
+       "dur": 0.33,
+       "ease": "smooth"
+      },
+      {
+       "t": 0.83,
+       "lift": 0.22399999999999998,
+       "dur": 0.28,
+       "ease": "linear"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "SIS",
+    "rig": "close",
+    "auto": false,
+    "az": 20,
+    "dist": 0.9,
+    "orbit": 16,
+    "push": 0.05
+   },
+   "light": "blocky-plain",
+   "gaze": {
+    "on": "SIS",
+    "who": [
+     "JJ"
+    ]
+   },
+   "continued": true,
+   "fx": [
+    {
+     "type": "poof",
+     "on": "SIS",
+     "t": -0.85,
+     "seed": 262
+    },
+    {
+     "type": "spell",
+     "on": "SIS",
+     "t": -1.1,
+     "dur": 0.8,
+     "color": [
+      150,
+      60,
+      200
+     ],
+     "seed": 263
+    }
+   ],
    "props": [
     {
      "kind": "jj_door_w",
@@ -405,13 +577,13 @@
      ],
      "act": [
       {
-       "t": 0.18,
+       "t": 0.13,
        "lift": 0.14,
        "dur": 0.42,
        "ease": "linear"
       },
       {
-       "t": 0.88,
+       "t": 0.83,
        "lift": 0.14,
        "dur": 0.42,
        "ease": "linear"
@@ -434,13 +606,13 @@
      "face": "joy",
      "act": [
       {
-       "t": 0.08,
-       "pose": "hands_on_hips",
+       "t": 0.23,
+       "pose": "arms_crossed",
        "dur": 0.39,
        "ease": "smooth"
       },
       {
-       "t": 0.73,
+       "t": 0.88,
        "pose": "evil_rub_hands",
        "dur": 0.39,
        "ease": "smooth"
@@ -450,12 +622,6 @@
        "lift": 0.196,
        "dur": 0.28,
        "ease": "linear"
-      },
-      {
-       "t": 1.38,
-       "pose": "stand_neutral",
-       "dur": 0.39,
-       "ease": "smooth"
       }
      ]
     }
@@ -464,11 +630,11 @@
     "on": "JJ",
     "rig": "face",
     "auto": false,
-    "az": 8,
+    "az": -8,
     "dist": 1.2,
     "aim": -0.45,
     "push": 0.08,
-    "orbit": 6,
+    "orbit": -6,
     "ease": "smooth",
     "shake": 0.4,
     "shake_t": 0.15
@@ -480,7 +646,7 @@
      "t": 0.15,
      "icon": "exclaim",
      "dur": 1,
-     "seed": 393
+     "seed": 524
     },
     {
      "type": "sweat",
@@ -488,7 +654,7 @@
      "t": 0.1,
      "key": "face fear",
      "auto": true,
-     "seed": 394
+     "seed": 525
     }
    ],
    "light": "blocky-plain",
@@ -519,7 +685,7 @@
    ]
   },
   {
-   "dur": 2.433333333333333,
+   "dur": 1.3333333333333333,
    "at": [
     0,
     0,
@@ -537,25 +703,25 @@
      "face": "fear",
      "act": [
       {
-       "t": 0.18,
-       "pose": "idle_relaxed",
+       "t": 0.23,
+       "pose": "head_tilt_curious",
        "dur": 0.33,
        "ease": "smooth"
       },
       {
-       "t": 0.73,
+       "t": 0.78,
        "pose": "jolt_startle",
        "dur": 0.33,
        "ease": "smooth"
       },
       {
-       "t": 1.28,
-       "pose": "stand_worried",
+       "t": 1.33,
+       "pose": "hands_on_hips",
        "dur": 0.33,
        "ease": "smooth"
       },
       {
-       "t": 1.83,
+       "t": 1.88,
        "pose": "jolt_startle",
        "dur": 0.33,
        "ease": "smooth"
@@ -585,27 +751,27 @@
      ],
      "act": [
       {
-       "t": 0.13,
+       "t": 0.08,
        "lift": 0.14,
        "dur": 0.42,
        "ease": "linear"
       },
       {
-       "t": 0.83,
+       "t": 0.78,
        "lift": 0.14,
        "dur": 0.42,
        "ease": "linear"
       },
       {
-       "t": 1.53,
+       "t": 1.48,
        "lift": 0.14,
        "dur": 0.42,
        "ease": "linear"
       },
       {
-       "t": 2.04,
-       "lift": 0.196,
-       "dur": 0.28,
+       "t": 2.18,
+       "lift": 0.14,
+       "dur": 0.42,
        "ease": "linear"
       }
      ]
@@ -667,12 +833,15 @@
     "on": "SIS",
     "rig": "face",
     "auto": false,
-    "az": -14,
+    "az": 14,
     "dist": 1.3,
     "aim": -0.45,
     "push": 0.12,
-    "orbit": -6,
-    "ease": "smooth"
+    "orbit": 6,
+    "ease": "smooth",
+    "whip_deg": 10,
+    "whip_dur": 0.22,
+    "whip_dir": "right"
    },
    "fx": [
     {
@@ -684,7 +853,7 @@
       220,
       90
      ],
-     "seed": 524
+     "seed": 655
     }
    ],
    "light": "blocky-plain",
@@ -715,7 +884,202 @@
    ]
   },
   {
-   "dur": 1.6,
+   "dur": 1.1,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      -106,
+      -13,
+      -10.305
+     ],
+     "pose": "jolt_startle",
+     "face": "fear",
+     "act": [
+      {
+       "t": -1.103,
+       "pose": "head_tilt_curious",
+       "dur": 0.33,
+       "ease": "smooth"
+      },
+      {
+       "t": -0.553,
+       "pose": "jolt_startle",
+       "dur": 0.33,
+       "ease": "smooth"
+      },
+      {
+       "t": -0.003,
+       "pose": "hands_on_hips",
+       "dur": 0.33,
+       "ease": "smooth"
+      },
+      {
+       "t": 0.547,
+       "pose": "jolt_startle",
+       "dur": 0.33,
+       "ease": "smooth"
+      },
+      {
+       "t": 0.707,
+       "lift": 0.22399999999999998,
+       "dur": 0.28,
+       "ease": "linear"
+      }
+     ]
+    },
+    "MIK": {
+     "place": [
+      -102.5,
+      -13,
+      7.765
+     ],
+     "pose": "carry_front",
+     "face": "joy",
+     "props": [
+      {
+       "kind": "cake",
+       "hand": "Right",
+       "scale": 0.45
+      }
+     ],
+     "act": [
+      {
+       "t": -1.253,
+       "lift": 0.14,
+       "dur": 0.42,
+       "ease": "linear"
+      },
+      {
+       "t": -0.553,
+       "lift": 0.14,
+       "dur": 0.42,
+       "ease": "linear"
+      },
+      {
+       "t": 0.147,
+       "lift": 0.14,
+       "dur": 0.42,
+       "ease": "linear"
+      },
+      {
+       "t": 0.847,
+       "lift": 0.14,
+       "dur": 0.42,
+       "ease": "linear"
+      }
+     ]
+    },
+    "SIS": {
+     "place": [
+      -104,
+      -24,
+      169.695
+     ],
+     "pose": "evil_rub_hands",
+     "face": "joy",
+     "props": [
+      {
+       "kind": "ring",
+       "hand": "Right",
+       "scale": 0.34
+      }
+     ],
+     "act": [
+      {
+       "t": -1.153,
+       "lift": 0.14,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": -1.033,
+       "pose": "hold_item_forward"
+      },
+      {
+       "t": -0.833,
+       "lift": 0.14,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": -0.353,
+       "lift": 0.14,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 0.327,
+       "lift": 0.18,
+       "dur": 0.3,
+       "ease": "linear"
+      },
+      {
+       "t": 0.777,
+       "lift": 0.14,
+       "dur": 0.39,
+       "ease": "linear"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "SIS",
+    "rig": "close",
+    "auto": false,
+    "az": -20,
+    "dist": 0.9,
+    "orbit": -16,
+    "push": 0.05
+   },
+   "light": "blocky-plain",
+   "gaze": {
+    "on": "SIS",
+    "who": [
+     "JJ",
+     "MIK"
+    ]
+   },
+   "continued": true,
+   "fx": [
+    {
+     "type": "sparkles",
+     "on": "SIS",
+     "t": -0.833,
+     "color": [
+      255,
+      220,
+      90
+     ],
+     "seed": 655
+    }
+   ],
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 1.9,
    "at": [
     0,
     0,
@@ -748,7 +1112,7 @@
       },
       {
        "t": 0.38,
-       "lift": 0.18,
+       "lift": 0.6,
        "dur": 0.3,
        "ease": "linear"
       },
@@ -759,6 +1123,12 @@
       },
       {
        "t": 1.09,
+       "lift": 0.16,
+       "dur": 0.33,
+       "ease": "linear"
+      },
+      {
+       "t": 1.64,
        "lift": 0.16,
        "dur": 0.33,
        "ease": "linear"
@@ -782,13 +1152,19 @@
      ],
      "act": [
       {
-       "t": 0.08,
+       "t": 0.18,
        "lift": 0.14,
        "dur": 0.42,
        "ease": "linear"
       },
       {
-       "t": 0.78,
+       "t": 0.88,
+       "lift": 0.14,
+       "dur": 0.42,
+       "ease": "linear"
+      },
+      {
+       "t": 1.58,
        "lift": 0.14,
        "dur": 0.42,
        "ease": "linear"
@@ -812,13 +1188,25 @@
      ],
      "act": [
       {
-       "t": 0.18,
+       "t": 0.08,
        "lift": 0.14,
        "dur": 0.39,
        "ease": "linear"
       },
       {
-       "t": 0.83,
+       "t": 0.73,
+       "lift": 0.14,
+       "dur": 0.39,
+       "ease": "linear"
+      },
+      {
+       "t": 1.02,
+       "lift": 0.196,
+       "dur": 0.28,
+       "ease": "linear"
+      },
+      {
+       "t": 1.38,
        "lift": 0.14,
        "dur": 0.39,
        "ease": "linear"
@@ -828,21 +1216,29 @@
    },
    "cam": {
     "on": "JJ",
-    "rig": "face",
+    "rig": "close",
     "auto": false,
-    "az": 14,
-    "dist": 1.3,
-    "aim": -0.45,
-    "push": 0.12,
-    "orbit": 6,
-    "ease": "smooth"
+    "az": 20,
+    "dist": 0.9,
+    "orbit": 16,
+    "push": 0.05
    },
    "fx": [
     {
      "type": "sweat",
      "on": "JJ",
      "t": 0.2,
-     "seed": 655
+     "seed": 917
+    },
+    {
+     "type": "land",
+     "on": "JJ",
+     "t": 0.68,
+     "power": 0.5,
+     "tex": "stone_bricks",
+     "key": "land",
+     "auto": true,
+     "seed": 918
     }
    ],
    "light": "blocky-plain",
@@ -891,37 +1287,37 @@
      "face": "surprise",
      "act": [
       {
-       "t": 0.08,
-       "pose": "stand_worried",
-       "dur": 0.33,
-       "ease": "smooth"
-      },
-      {
-       "t": 0.63,
-       "pose": "jolt_startle",
-       "dur": 0.33,
-       "ease": "smooth"
-      },
-      {
-       "t": 1.18,
+       "t": 0.18,
        "pose": "idle_relaxed",
        "dur": 0.33,
        "ease": "smooth"
       },
       {
-       "t": 1.73,
+       "t": 0.73,
        "pose": "jolt_startle",
        "dur": 0.33,
        "ease": "smooth"
       },
       {
-       "t": 2.28,
+       "t": 1.28,
        "pose": "stand_worried",
        "dur": 0.33,
        "ease": "smooth"
       },
       {
-       "t": 2.83,
+       "t": 1.83,
+       "pose": "jolt_startle",
+       "dur": 0.33,
+       "ease": "smooth"
+      },
+      {
+       "t": 2.38,
+       "pose": "idle_relaxed",
+       "dur": 0.33,
+       "ease": "smooth"
+      },
+      {
+       "t": 2.93,
        "pose": "jolt_startle",
        "dur": 0.33,
        "ease": "smooth"
@@ -951,33 +1347,39 @@
      ],
      "act": [
       {
-       "t": 0.23,
+       "t": 0.13,
        "lift": 0.14,
        "dur": 0.42,
        "ease": "linear"
       },
       {
-       "t": 0.93,
+       "t": 0.83,
        "lift": 0.14,
        "dur": 0.42,
        "ease": "linear"
       },
       {
-       "t": 1.63,
+       "t": 1.53,
        "lift": 0.14,
        "dur": 0.42,
        "ease": "linear"
       },
       {
-       "t": 2.33,
+       "t": 2.23,
        "lift": 0.14,
        "dur": 0.42,
        "ease": "linear"
       },
       {
-       "t": 3.03,
+       "t": 2.93,
        "lift": 0.14,
        "dur": 0.42,
+       "ease": "linear"
+      },
+      {
+       "t": 3.18,
+       "lift": 0.196,
+       "dur": 0.28,
        "ease": "linear"
       }
      ]
@@ -1054,7 +1456,10 @@
     "az": -20,
     "dist": 0.9,
     "orbit": -16,
-    "push": 0.05
+    "push": 0.05,
+    "whip_deg": 10,
+    "whip_dur": 0.22,
+    "whip_dir": "left"
    },
    "fx": [
     {
@@ -1063,7 +1468,7 @@
      "t": 0.3,
      "dur": 1.6,
      "rate": 2,
-     "seed": 786
+     "seed": 1048
     }
    ],
    "light": "blocky-plain",
@@ -1186,37 +1591,37 @@
      ],
      "act": [
       {
-       "t": 0.18,
+       "t": 0.08,
        "lift": 0.14,
        "dur": 0.42,
        "ease": "linear"
       },
       {
-       "t": 0.88,
+       "t": 0.78,
        "lift": 0.14,
        "dur": 0.42,
        "ease": "linear"
       },
       {
-       "t": 1.58,
+       "t": 1.48,
        "lift": 0.14,
        "dur": 0.42,
        "ease": "linear"
       },
       {
-       "t": 2.28,
+       "t": 2.18,
        "lift": 0.14,
        "dur": 0.42,
        "ease": "linear"
       },
       {
-       "t": 2.98,
+       "t": 2.88,
        "lift": 0.14,
        "dur": 0.42,
        "ease": "linear"
       },
       {
-       "t": 3.68,
+       "t": 3.58,
        "lift": 0.14,
        "dur": 0.42,
        "ease": "linear"
@@ -1240,37 +1645,37 @@
      ],
      "act": [
       {
-       "t": 0.08,
+       "t": 0.18,
        "lift": 0.14,
        "dur": 0.39,
        "ease": "linear"
       },
       {
-       "t": 0.73,
+       "t": 0.83,
        "lift": 0.14,
        "dur": 0.39,
        "ease": "linear"
       },
       {
-       "t": 1.38,
+       "t": 1.48,
        "lift": 0.14,
        "dur": 0.39,
        "ease": "linear"
       },
       {
-       "t": 2.03,
+       "t": 2.13,
        "lift": 0.14,
        "dur": 0.39,
        "ease": "linear"
       },
       {
-       "t": 2.68,
+       "t": 2.78,
        "lift": 0.14,
        "dur": 0.39,
        "ease": "linear"
       },
       {
-       "t": 3.33,
+       "t": 3.43,
        "lift": 0.14,
        "dur": 0.39,
        "ease": "linear"
@@ -1292,7 +1697,7 @@
      "type": "angry",
      "on": "JJ",
      "t": 0.5,
-     "seed": 917
+     "seed": 1179
     },
     {
      "type": "angry",
@@ -1300,7 +1705,7 @@
      "t": 0.2,
      "key": "face anger",
      "auto": true,
-     "seed": 918
+     "seed": 1180
     },
     {
      "type": "land",
@@ -1310,7 +1715,7 @@
      "tex": "stone_bricks",
      "key": "land",
      "auto": true,
-     "seed": 919
+     "seed": 1181
     },
     {
      "type": "land",
@@ -1320,7 +1725,7 @@
      "tex": "stone_bricks",
      "key": "land",
      "auto": true,
-     "seed": 920
+     "seed": 1182
     },
     {
      "type": "land",
@@ -1330,7 +1735,7 @@
      "tex": "stone_bricks",
      "key": "land",
      "auto": true,
-     "seed": 921
+     "seed": 1183
     }
    ],
    "light": "blocky-plain",
@@ -1453,37 +1858,37 @@
      ],
      "act": [
       {
-       "t": -1.82,
+       "t": -1.92,
        "lift": 0.14,
        "dur": 0.42,
        "ease": "linear"
       },
       {
-       "t": -1.12,
+       "t": -1.22,
        "lift": 0.14,
        "dur": 0.42,
        "ease": "linear"
       },
       {
-       "t": -0.42,
+       "t": -0.52,
        "lift": 0.14,
        "dur": 0.42,
        "ease": "linear"
       },
       {
-       "t": 0.28,
+       "t": 0.18,
        "lift": 0.14,
        "dur": 0.42,
        "ease": "linear"
       },
       {
-       "t": 0.98,
+       "t": 0.88,
        "lift": 0.14,
        "dur": 0.42,
        "ease": "linear"
       },
       {
-       "t": 1.68,
+       "t": 1.58,
        "lift": 0.14,
        "dur": 0.42,
        "ease": "linear"
@@ -1507,37 +1912,37 @@
      ],
      "act": [
       {
-       "t": -1.92,
+       "t": -1.82,
        "lift": 0.14,
        "dur": 0.39,
        "ease": "linear"
       },
       {
-       "t": -1.27,
+       "t": -1.17,
        "lift": 0.14,
        "dur": 0.39,
        "ease": "linear"
       },
       {
-       "t": -0.62,
+       "t": -0.52,
        "lift": 0.14,
        "dur": 0.39,
        "ease": "linear"
       },
       {
-       "t": 0.03,
+       "t": 0.13,
        "lift": 0.14,
        "dur": 0.39,
        "ease": "linear"
       },
       {
-       "t": 0.68,
+       "t": 0.78,
        "lift": 0.14,
        "dur": 0.39,
        "ease": "linear"
       },
       {
-       "t": 1.33,
+       "t": 1.43,
        "lift": 0.14,
        "dur": 0.39,
        "ease": "linear"
@@ -1547,11 +1952,12 @@
    },
    "cam": {
     "on": "JJ",
-    "rig": "medium",
+    "rig": "face",
     "auto": false,
-    "az": -24,
-    "dist": 1,
-    "push": 0.16,
+    "az": -14,
+    "dist": 1.3,
+    "aim": -0.45,
+    "push": 0.12,
     "orbit": -6,
     "ease": "smooth"
    },
@@ -1569,7 +1975,7 @@
      "type": "angry",
      "on": "JJ",
      "t": -1.5,
-     "seed": 917
+     "seed": 1179
     },
     {
      "type": "angry",
@@ -1577,7 +1983,7 @@
      "t": -1.8,
      "key": "face anger",
      "auto": true,
-     "seed": 918
+     "seed": 1180
     },
     {
      "type": "land",
@@ -1587,7 +1993,7 @@
      "tex": "stone_bricks",
      "key": "land",
      "auto": true,
-     "seed": 919
+     "seed": 1181
     },
     {
      "type": "land",
@@ -1597,7 +2003,7 @@
      "tex": "stone_bricks",
      "key": "land",
      "auto": true,
-     "seed": 920
+     "seed": 1182
     },
     {
      "type": "land",
@@ -1607,7 +2013,7 @@
      "tex": "stone_bricks",
      "key": "land",
      "auto": true,
-     "seed": 921
+     "seed": 1183
     }
    ],
    "props": [
@@ -1648,26 +2054,32 @@
      "face": "anger",
      "act": [
       {
-       "t": 0.23,
-       "pose": "head_tilt_curious",
+       "t": 0.08,
+       "pose": "stand_worried",
        "dur": 0.33,
        "ease": "smooth"
       },
       {
-       "t": 0.78,
+       "t": 0.63,
        "pose": "angry_shout_point",
        "dur": 0.33,
        "ease": "smooth"
       },
       {
-       "t": 1.33,
-       "pose": "hands_on_hips",
+       "t": 1.18,
+       "pose": "idle_relaxed",
        "dur": 0.33,
        "ease": "smooth"
       },
       {
-       "t": 1.88,
+       "t": 1.73,
        "pose": "angry_shout_point",
+       "dur": 0.33,
+       "ease": "smooth"
+      },
+      {
+       "t": 2.28,
+       "pose": "stand_worried",
        "dur": 0.33,
        "ease": "smooth"
       },
@@ -1676,12 +2088,6 @@
        "lift": 0.22399999999999998,
        "dur": 0.28,
        "ease": "linear"
-      },
-      {
-       "t": 2.43,
-       "pose": "head_tilt_curious",
-       "dur": 0.33,
-       "ease": "smooth"
       }
      ]
     },
@@ -1755,25 +2161,25 @@
      ],
      "act": [
       {
-       "t": 0.18,
+       "t": 0.23,
        "lift": 0.14,
        "dur": 0.39,
        "ease": "linear"
       },
       {
-       "t": 0.83,
+       "t": 0.88,
        "lift": 0.14,
        "dur": 0.39,
        "ease": "linear"
       },
       {
-       "t": 1.48,
+       "t": 1.53,
        "lift": 0.14,
        "dur": 0.39,
        "ease": "linear"
       },
       {
-       "t": 2.13,
+       "t": 2.18,
        "lift": 0.14,
        "dur": 0.39,
        "ease": "linear"
@@ -1788,7 +2194,10 @@
     "az": 20,
     "dist": 0.9,
     "orbit": 16,
-    "push": 0.05
+    "push": 0.05,
+    "whip_deg": 10,
+    "whip_dur": 0.22,
+    "whip_dir": "right"
    },
    "fx": [
     {
@@ -1797,7 +2206,7 @@
      "t": 0.6,
      "key": "face anger",
      "auto": true,
-     "seed": 1179
+     "seed": 1441
     }
    ],
    "light": "blocky-plain",
@@ -1846,26 +2255,32 @@
      "face": "anger",
      "act": [
       {
-       "t": -0.97,
-       "pose": "head_tilt_curious",
+       "t": -1.12,
+       "pose": "stand_worried",
        "dur": 0.33,
        "ease": "smooth"
       },
       {
-       "t": -0.42,
+       "t": -0.57,
        "pose": "angry_shout_point",
        "dur": 0.33,
        "ease": "smooth"
       },
       {
-       "t": 0.13,
-       "pose": "hands_on_hips",
+       "t": -0.02,
+       "pose": "idle_relaxed",
        "dur": 0.33,
        "ease": "smooth"
       },
       {
-       "t": 0.68,
+       "t": 0.53,
        "pose": "angry_shout_point",
+       "dur": 0.33,
+       "ease": "smooth"
+      },
+      {
+       "t": 1.08,
+       "pose": "stand_worried",
        "dur": 0.33,
        "ease": "smooth"
       },
@@ -1874,12 +2289,6 @@
        "lift": 0.22399999999999998,
        "dur": 0.28,
        "ease": "linear"
-      },
-      {
-       "t": 1.23,
-       "pose": "head_tilt_curious",
-       "dur": 0.33,
-       "ease": "smooth"
       }
      ]
     },
@@ -1953,25 +2362,25 @@
      ],
      "act": [
       {
-       "t": -1.02,
+       "t": -0.97,
        "lift": 0.14,
        "dur": 0.39,
        "ease": "linear"
       },
       {
-       "t": -0.37,
+       "t": -0.32,
        "lift": 0.14,
        "dur": 0.39,
        "ease": "linear"
       },
       {
-       "t": 0.28,
+       "t": 0.33,
        "lift": 0.14,
        "dur": 0.39,
        "ease": "linear"
       },
       {
-       "t": 0.93,
+       "t": 0.98,
        "lift": 0.14,
        "dur": 0.39,
        "ease": "linear"
@@ -2005,7 +2414,7 @@
      "t": -0.6,
      "key": "face anger",
      "auto": true,
-     "seed": 1179
+     "seed": 1441
     }
    ],
    "props": [
@@ -2028,7 +2437,7 @@
    ]
   },
   {
-   "dur": 2.6,
+   "dur": 1.4,
    "at": [
     0,
     0,
@@ -2046,25 +2455,25 @@
      "face": "anger",
      "act": [
       {
-       "t": 0.08,
-       "pose": "stand_worried",
-       "dur": 0.33,
-       "ease": "smooth"
-      },
-      {
-       "t": 0.63,
-       "pose": "angry_shout_point",
-       "dur": 0.33,
-       "ease": "smooth"
-      },
-      {
-       "t": 1.18,
+       "t": 0.18,
        "pose": "idle_relaxed",
        "dur": 0.33,
        "ease": "smooth"
       },
       {
-       "t": 1.73,
+       "t": 0.73,
+       "pose": "angry_shout_point",
+       "dur": 0.33,
+       "ease": "smooth"
+      },
+      {
+       "t": 1.28,
+       "pose": "stand_worried",
+       "dur": 0.33,
+       "ease": "smooth"
+      },
+      {
+       "t": 1.83,
        "pose": "angry_shout_point",
        "dur": 0.33,
        "ease": "smooth"
@@ -2074,12 +2483,6 @@
        "lift": 0.22399999999999998,
        "dur": 0.28,
        "ease": "linear"
-      },
-      {
-       "t": 2.28,
-       "pose": "stand_worried",
-       "dur": 0.33,
-       "ease": "smooth"
       }
      ]
     },
@@ -2093,20 +2496,20 @@
      "face": "anger",
      "act": [
       {
-       "t": 0.13,
-       "pose": "head_tilt_curious",
+       "t": 0.23,
+       "pose": "hands_on_hips",
        "dur": 0.42,
        "ease": "smooth"
       },
       {
-       "t": 0.83,
+       "t": 0.93,
        "pose": "cop_stop",
        "dur": 0.42,
        "ease": "smooth"
       },
       {
-       "t": 1.53,
-       "pose": "hands_on_hips",
+       "t": 1.63,
+       "pose": "head_tilt_curious",
        "dur": 0.42,
        "ease": "smooth"
       },
@@ -2117,7 +2520,7 @@
        "ease": "linear"
       },
       {
-       "t": 2.23,
+       "t": 2.33,
        "pose": "cop_stop",
        "dur": 0.42,
        "ease": "smooth"
@@ -2194,7 +2597,7 @@
      "type": "angry",
      "on": "SIS",
      "t": 0.4,
-     "seed": 1441
+     "seed": 1703
     },
     {
      "type": "angry",
@@ -2202,7 +2605,7 @@
      "t": 0.1,
      "key": "face anger",
      "auto": true,
-     "seed": 1442
+     "seed": 1704
     }
    ],
    "light": "blocky-plain",
@@ -2233,7 +2636,207 @@
    ]
   },
   {
-   "dur": 1.9,
+   "dur": 1.2,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      -106,
+      -13,
+      -10.305
+     ],
+     "pose": "angry_shout_point",
+     "face": "anger",
+     "act": [
+      {
+       "t": -1.22,
+       "pose": "idle_relaxed",
+       "dur": 0.33,
+       "ease": "smooth"
+      },
+      {
+       "t": -0.67,
+       "pose": "angry_shout_point",
+       "dur": 0.33,
+       "ease": "smooth"
+      },
+      {
+       "t": -0.12,
+       "pose": "stand_worried",
+       "dur": 0.33,
+       "ease": "smooth"
+      },
+      {
+       "t": 0.43,
+       "pose": "angry_shout_point",
+       "dur": 0.33,
+       "ease": "smooth"
+      },
+      {
+       "t": 0.8,
+       "lift": 0.22399999999999998,
+       "dur": 0.28,
+       "ease": "linear"
+      }
+     ]
+    },
+    "MIK": {
+     "place": [
+      -105,
+      -16,
+      -7.125
+     ],
+     "pose": "cop_stop",
+     "face": "anger",
+     "act": [
+      {
+       "t": -1.17,
+       "pose": "hands_on_hips",
+       "dur": 0.42,
+       "ease": "smooth"
+      },
+      {
+       "t": -0.47,
+       "pose": "cop_stop",
+       "dur": 0.42,
+       "ease": "smooth"
+      },
+      {
+       "t": 0.23,
+       "pose": "head_tilt_curious",
+       "dur": 0.42,
+       "ease": "smooth"
+      },
+      {
+       "t": 0.8,
+       "lift": 0.196,
+       "dur": 0.28,
+       "ease": "linear"
+      },
+      {
+       "t": 0.93,
+       "pose": "cop_stop",
+       "dur": 0.42,
+       "ease": "smooth"
+      }
+     ]
+    },
+    "SIS": {
+     "place": [
+      -104,
+      -24,
+      -172.235
+     ],
+     "pose": "hold_item_forward",
+     "face": "joy",
+     "act": [
+      {
+       "t": -1.3,
+       "face": "anger"
+      },
+      {
+       "t": -1.22,
+       "lift": 0.14,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": -1.2,
+       "pose": "angry_fists"
+      },
+      {
+       "t": -0.9,
+       "lift": 0.14,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": -0.58,
+       "lift": 0.14,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": -0.26,
+       "lift": 0.14,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 0.34,
+       "lift": 0.35,
+       "dur": 0.3,
+       "ease": "linear"
+      },
+      {
+       "t": 0.87,
+       "lift": 0.14,
+       "dur": 0.39,
+       "ease": "linear"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "SIS",
+    "rig": "close",
+    "auto": false,
+    "az": -20,
+    "dist": 0.9,
+    "orbit": -16,
+    "push": 0.05
+   },
+   "light": "blocky-plain",
+   "gaze": {
+    "on": "SIS",
+    "who": [
+     "JJ",
+     "MIK"
+    ]
+   },
+   "continued": true,
+   "fx": [
+    {
+     "type": "angry",
+     "on": "SIS",
+     "t": -1,
+     "seed": 1703
+    },
+    {
+     "type": "angry",
+     "on": "SIS",
+     "t": -1.3,
+     "key": "face anger",
+     "auto": true,
+     "seed": 1704
+    }
+   ],
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 1.4,
    "at": [
     0,
     0,
@@ -2251,13 +2854,13 @@
      "face": "anger",
      "act": [
       {
-       "t": 0.23,
-       "pose": "head_tilt_curious",
+       "t": 0.08,
+       "pose": "stand_worried",
        "dur": 0.33,
        "ease": "smooth"
       },
       {
-       "t": 0.78,
+       "t": 0.63,
        "pose": "angry_shout_point",
        "dur": 0.33,
        "ease": "smooth"
@@ -2267,12 +2870,6 @@
        "lift": 0.22399999999999998,
        "dur": 0.28,
        "ease": "linear"
-      },
-      {
-       "t": 1.33,
-       "pose": "hands_on_hips",
-       "dur": 0.33,
-       "ease": "smooth"
       }
      ]
     },
@@ -2287,7 +2884,7 @@
      "act": [
       {
        "t": 0.18,
-       "lift": 0.14,
+       "lift": 0.1,
        "dur": 0.25,
        "ease": "linear"
       },
@@ -2301,13 +2898,13 @@
       },
       {
        "t": 0.7,
-       "lift": 0.315,
+       "lift": 0.1,
        "dur": 0.3,
        "ease": "linear"
       },
       {
        "t": 1.02,
-       "lift": 0.14,
+       "lift": 0.1,
        "dur": 0.42,
        "ease": "linear"
       }
@@ -2323,13 +2920,13 @@
      "face": "anger",
      "act": [
       {
-       "t": 0.08,
-       "pose": "hands_on_hips",
+       "t": 0.23,
+       "pose": "arms_crossed",
        "dur": 0.39,
        "ease": "smooth"
       },
       {
-       "t": 0.73,
+       "t": 0.88,
        "pose": "angry_fists",
        "dur": 0.39,
        "ease": "smooth"
@@ -2339,24 +2936,23 @@
        "lift": 0.196,
        "dur": 0.28,
        "ease": "linear"
-      },
-      {
-       "t": 1.38,
-       "pose": "stand_neutral",
-       "dur": 0.39,
-       "ease": "smooth"
       }
      ]
     }
    },
    "cam": {
     "on": "MIK",
-    "rig": "close",
+    "rig": "face",
     "auto": false,
-    "az": -20,
-    "dist": 0.9,
-    "orbit": -16,
-    "push": 0.05
+    "az": 8,
+    "dist": 1.2,
+    "aim": -0.45,
+    "push": 0.08,
+    "orbit": 6,
+    "ease": "smooth",
+    "whip_deg": 10,
+    "whip_dur": 0.22,
+    "whip_dir": "left"
    },
    "light": "blocky-plain",
    "gaze": {
@@ -2416,35 +3012,35 @@
    "sub": false
   },
   {
-   "t": 10.28,
+   "t": 10.58,
    "who": "SIS",
    "text": "Tomorrow we get married! Isn't it wonderful?",
    "voice": "E:/ai-voice/work/ep1/takes/5c4815ed69cfc0282e24.wav",
    "sub": false
   },
   {
-   "t": 13.847,
+   "t": 14.147,
    "who": "JJ",
    "text": "NO WAY! I'm not marrying you! You're my SISTER!",
    "voice": "E:/ai-voice/work/ep1/takes/a6dec72974b905c91115.wav",
    "sub": false
   },
   {
-   "t": 17.78,
+   "t": 18.08,
    "who": "MIK",
    "text": "Back off! He said NO!",
    "voice": "E:/ai-voice/work/ep1/takes/715033455090ff503807.wav",
    "sub": false
   },
   {
-   "t": 20.547,
+   "t": 20.847,
    "who": "SIS",
    "text": "Out of my way, little turtle!",
    "voice": "E:/ai-voice/work/ep1/takes/50ab2ebe0306a5695cfe.wav",
    "sub": false
   },
   {
-   "t": 23.147,
+   "t": 23.447,
    "who": "MIK",
    "text": "Make me!",
    "voice": "E:/ai-voice/work/ep1/takes/025851bcf6017def70f0.wav",
@@ -2483,15 +3079,20 @@
   }
  ],
  "_notes": [
-  "план 7: объектив face заменён на medium: лиц уже 3 из 6, больше доли стандарта",
-  "план 7: длинный план с репликой разрезан на 2.00 с вторым ракурсом full",
-  "план 9: длинный план с репликой разрезан на 1.20 с вторым ракурсом full",
-  "план 12: объектив face заменён на medium: лиц уже 3 из 11, больше доли стандарта"
+  "план 2: длинный план с репликой разрезан на 1.10 с вторым ракурсом medium",
+  "план 5: длинный план с репликой разрезан на 1.33 с вторым ракурсом medium",
+  "план 7: объектив close заменён на medium: лиц уже 2 из 6, больше доли стандарта",
+  "план 9: объектив face заменён на medium: лиц уже 2 из 8, больше доли стандарта",
+  "план 9: длинный план с репликой разрезан на 2.00 с вторым ракурсом close",
+  "план 11: длинный план с репликой разрезан на 1.20 с вторым ракурсом full",
+  "план 13: длинный план с репликой разрезан на 1.40 с вторым ракурсом medium"
  ],
  "_beatOf": [
   0,
   1,
+  1,
   2,
+  3,
   3,
   4,
   5,
@@ -2499,6 +3100,7 @@
   6,
   7,
   7,
+  8,
   8,
   9
  ],

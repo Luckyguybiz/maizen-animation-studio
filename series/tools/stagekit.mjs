@@ -214,7 +214,8 @@ export function buildScene(sc, takes) {
     id: `ep1-${sc.id}`, fps: 30, width: 3840, height: 2160, cast, speakers,
     voice: VOICE_MODEL, take: (k) => takes[k] ?? null, sound,
     life: true, steps: { look: 'reference' }, gestures: Object.fromEntries(sc.cast.map((id) => [id, STYLE[id] ?? 'plain'])),
-    rules: true, motion: 1, swing: 6, breath: 0.42, lineAt: 0.18,
+    // (a line longer than 2.0 s is cut by a second angle (2.0 s, not 2.6: the film's median shot was 2.0 s, the standard's 1.8)
+    rules: true, motion: 1, swing: 6, breath: 0.42, lineAt: 0.18, split: 2.0,
   });
   const standing = {};
   for (const id of sc.cast) {
@@ -263,6 +264,20 @@ export function buildScene(sc, takes) {
     if (doorState && typeof doorState === 'object') doorState = 'open';
   }
   const plan = st.plan({ cues: [], sources: { game: SND, voice: 'E:/ai-voice/work/ep1' } }, []);
+  // the cuts livelier (the owner, #20: «рывок камеры, наезд или облёт на склейке»): where the hero of the frame changes,
+  // every other such cut comes in with a short whip of the lens (10 degrees settling in 0.22 s, by turns from the left
+  // and the right); a face that turns to surprise or fear in a medium or wider shot gets a quick push in at that moment
+  let heroWas = null, whips = 0;
+  for (const s of plan.shots) {
+    const c = s.cam ?? {}, hero = c.on ?? null, rigged = c.rig !== undefined;
+    if (rigged && heroWas !== null && hero !== heroWas && whips++ % 2 === 0) Object.assign(c, { whip_deg: 10, whip_dur: 0.22, whip_dir: whips % 4 === 1 ? 'left' : 'right' });
+    heroWas = hero;
+    if (rigged && c.rig !== 'face' && c.rig !== 'close' && !c.punch) {
+      const fright = Object.entries(s.actors ?? {}).filter(([id]) => id === hero).flatMap(([, a]) => a.act ?? []).find((x) => (x.face === 'surprise' || x.face === 'fear') && (x.t ?? 0) >= 0.1 && (x.t ?? 0) <= s.dur - 0.5);
+      if (fright) Object.assign(c, { punch: 0.18, punch_t: fright.t });
+    }
+    s.cam = c;
+  }
   // the doors of JJ's house and the props of the place stand in every shot; no words on the screen (the owner)
   for (const [k, s] of plan.shots.entries()) {
     const kept = s.props ?? [];
