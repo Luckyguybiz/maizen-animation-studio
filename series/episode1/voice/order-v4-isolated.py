@@ -6,6 +6,9 @@ and the takes the draft is drawn from untouched, the swap at stage 2).
         lines of the frozen script (script-lines.json, by script-lines.mjs) whose text has no v4 take yet, keyed by
         their stagekit keys; the takes of the batch in both lists (jj and mikey) stay within --budget characters
     ... --voice jj --install     puts the v4 takes into takes.json under the script's stagekit keys (by text)
+    [--approved "слова владельца"]  the owner's words past the studio's gate (an animation not approved yet, a limit)
+Every take goes through the studio's gate (studio/tools/eleven_gate.py, voice-eleven.tts): the episode's animation
+approved, eleven_v4, the limits of studio/budget.json; a refusal stops the run (exit 4), a refused second take keeps the first.
 
 Lines: every line of the voice in render/film.json, plus the --texts file's "new" lines (keyed new-<sha1>), (one per take file, as voice-reroll.py finds them), the text replaced by
 --texts {"map": {old: new}} where given. Takes: the same voice, settings (speed 1.0, rule C2) and model (voice-eleven.MODEL)
@@ -111,8 +114,14 @@ spent = [sum(r.get('chars', 0) for m in manifests().values() for r in m.values()
 VE.log(f'символов {chars} (заказ {BATCH}: потрачено {spent[0]} из {BUDGET})')
 if dry:
     sys.exit(0)
+# every take through the studio's gate (studio/tools/eleven_gate.py via voice-eleven.tts): the episode's animation
+# approved (or the owner's words --approved), eleven_v4, the limits of studio/budget.json; the second take of a line is
+# a reroll with the coordinator's rule as its reason
+VE.open_gate('episode1', 'order-v4-isolated', approved=argv[argv.index('--approved') + 1] if '--approved' in argv else None)
+SECOND = 'второй дубль по правилу координатора 25.11: первый лепет или чистота тона ниже 7 дБ'
 settings = VE.settings_of(vid)
 lock = threading.Lock()
+stop = []
 
 
 def reserve(n):
@@ -123,9 +132,8 @@ def reserve(n):
         return True
 
 
-def take(text, seed):
-    r = VE.api(f'/v1/text-to-speech/{vid}/with-timestamps?output_format=pcm_{VE.RATE}',
-               {'text': text, 'model_id': VE.MODEL, 'voice_settings': settings, 'seed': seed})
+def take(text, seed, k, reroll=None):
+    r = VE.tts(vid, {'text': text, 'model_id': VE.MODEL, 'voice_settings': settings, 'seed': seed}, k, reroll=reroll)
     pcm = base64.b64decode(r['audio_base64'])
     al = r.get('alignment') or r.get('normalized_alignment')
     ok = len(pcm) / 2 / VE.RATE < 0.9 + 0.75 * max(1, len(VE.words(text)))
@@ -135,15 +143,28 @@ def take(text, seed):
 
 def one(k, old):
     text = texts.get(old, old)
+    if stop:
+        raise VE.Refused(stop[0])
     if not reserve(len(text)):
         raise RuntimeError(f'лимит {BUDGET} символов: не заказано')
-    a = take(text, 11)
+    try:
+        a = take(text, 11, k)
+    except VE.Refused as e:
+        with lock:
+            spent[0] -= len(text)
+            stop.append(str(e))
+        raise
     orders = 1
     if (not a['ok'] or (a['hnr'] is not None and a['hnr'] < CLEAN)) and reserve(len(text)):
-        b = take(text, 112)
-        orders = 2
-        better = (b['ok'] and not a['ok']) or (b['ok'] == a['ok'] and (b['hnr'] or 0) > (a['hnr'] or 0))
-        a = b if better else a
+        try:
+            b = take(text, 112, k, reroll=SECOND)
+            orders = 2
+            better = (b['ok'] and not a['ok']) or (b['ok'] == a['ok'] and (b['hnr'] or 0) > (a['hnr'] or 0))
+            a = b if better else a
+        except VE.Refused as e:   # the gate keeps the line at one take: the first stays
+            with lock:
+                spent[0] -= len(text)
+            VE.log(f'второй дубль не пущен воротами, остаётся первый: {str(e)[:160]}')
     f = f'{OUT}/{k}.wav'
     VE.write_wav(f, a['pcm'])
     x_old, sr_old = VR.load_wav(takes[k]['file']) if k in takes else (None, None)
@@ -167,6 +188,8 @@ with ThreadPoolExecutor(jobs) as ex:
             errors.append((k, str(e)[:200]))
 recs = [man[k] for k, _ in todo if k in man]
 VE.log(f'готово: {len(recs)}/{len(todo)}, символов потрачено {sum(r["chars"] for r in recs)}, ошибок {len(errors)}')
+if stop:
+    VE.log('ворота не пустили заказ, дальше не заказывалось:', stop[0])
 for e in errors[:10]:
     VE.log('  ошибка', e)
-sys.exit(1 if errors else 0)
+sys.exit(4 if stop else 1 if errors else 0)

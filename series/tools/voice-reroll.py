@@ -1,7 +1,7 @@
 """Хриплые дубли одного голоса: найти замером и перезаказать, оставив самый чистый дубль из нескольких.
 
     python series/tools/voice-reroll.py --voice jj --dry              # только замер и список, сервис не вызывается
-    python series/tools/voice-reroll.py --voice jj [--below 7] [--takes 4] [--limit N]
+    python series/tools/voice-reroll.py --voice jj --why "почему перезаказ" [--below 7] [--takes 1] [--limit N] [--approved "слова владельца"]
 
 Зачем (25.11.2026): замер всех реплик фильма показал, что у JJ 90 реплик из 199 грубее порога 7 дБ, у сестры 12 из 115,
 у Майки 11 из 138. Голос один, дубли разные: чистые 12-21 дБ, хриплые 2-3 дБ. voice-eleven.py из трёх дублей берёт
@@ -14,6 +14,9 @@ E:/ai-voice/work/ep1/takes/_before-reroll, новый встаёт на его �
 После этого фильм надо собрать заново (python series/tools/film.py): длина реплик меняется.
 
 Запускать только с согласия владельца: это тратит символы его аккаунта (около длины текста реплики на каждый дубль).
+Заказ идёт через ворота студии (studio/tools/eleven_gate.py, voice-eleven.tts): перезаказ это повторный дубль, поэтому
+без --why "причина" не запускается; лимиты studio/budget.json, отказ ворот останавливает проход. По умолчанию один новый
+дубль на реплику (правило владельца о бюджете 25.11.2026), больше только --takes N.
 Ключ берётся из окружения (ELEVENLABS_API_KEY), нигде не пишется. Нужен numpy (python из E:/ai-voice/.venv или hf-env).
 
 Чистота тона: отношение гармоник к шуму (HNR) по автокорреляции громких кадров, медиана по реплике. Оценка грубая,
@@ -97,7 +100,7 @@ def main():
     a = sys.argv[1:]
     voice = a[a.index('--voice') + 1] if '--voice' in a else 'jj'
     below = float(a[a.index('--below') + 1]) if '--below' in a else 7.0
-    n_takes = int(a[a.index('--takes') + 1]) if '--takes' in a else 4
+    n_takes = int(a[a.index('--takes') + 1]) if '--takes' in a else 1
     limit = int(a[a.index('--limit') + 1]) if '--limit' in a else None
     seed0 = int(a[a.index('--seed') + 1]) if '--seed' in a else 1009   # второй проход: другое число, иначе придут те же дубли
     dry = '--dry' in a
@@ -127,6 +130,10 @@ def main():
     if dry:
         VE.log('проба: сервис не вызывался, файлы не тронуты')
         return
+    if '--why' not in a:
+        sys.exit('перезаказ это повторный дубль: нужна причина --why "..." (ворота студии, правило владельца о бюджете)')
+    VE.open_gate('episode1', 'voice-reroll', approved=a[a.index('--approved') + 1] if '--approved' in a else None,
+                 reroll=a[a.index('--why') + 1])
     os.makedirs(BACKUP, exist_ok=True)
     settings = VE.settings_of(voice_id)
     try:
@@ -139,8 +146,12 @@ def main():
         n_words = max(1, len(VE.words(text)))
         for k in range(n_takes):
             try:
-                r = VE.api(f'/v1/text-to-speech/{voice_id}/with-timestamps?output_format=pcm_{VE.RATE}',
-                           {'text': text, 'model_id': VE.MODEL, 'voice_settings': settings, 'seed': seed0 + 211 * k + i})
+                r = VE.tts(voice_id, {'text': text, 'model_id': VE.MODEL, 'voice_settings': settings, 'seed': seed0 + 211 * k + i}, key)
+            except VE.Refused as e:
+                VE.log(f'ворота не пустили заказ, проход остановлен: {e}')
+                json.dump(takes, open(takes_file, 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
+                json.dump(earlier + report, open(REPORT, 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
+                sys.exit(4)
             except Exception as e:  # noqa: BLE001
                 VE.log(f'  ошибка заказа «{text[:30]}»: {str(e)[:120]}')
                 continue

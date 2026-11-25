@@ -4,7 +4,11 @@ real person). The key is the environment's ELEVENLABS_API_KEY; it is never writt
 
 Takes go to E:/ai-voice/work/ep2-11labs/<id>.wav (mono 44.1 kHz); ep2lib.py reads the takes from there.
 
-    python make-voices-11labs.py [--only id,id] [--redo]
+    python make-voices-11labs.py [--only id,id] [--redo --reroll "почему заново"] [--approved "слова владельца"]
+
+Every take goes through the studio's gate (studio/tools/eleven_gate.py, the owner's budget rule of 25.11.2026): the
+beach's animation approved (or the owner's words --approved), eleven_v4, one paid take a line (--redo of a line that
+has a take is a second take: only with --reroll "reason"), the limits of studio/budget.json. A refusal stops the run.
 """
 import json
 import os
@@ -14,6 +18,8 @@ import urllib.request
 import wave
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(HERE))), 'studio', 'tools'))
+import eleven_gate  # noqa: E402
 LINES = os.path.join(os.path.dirname(HERE), 'voice', 'lines.json')
 OUT = 'E:/ai-voice/work/ep2-11labs'
 MODEL = 'eleven_v4'   # the owner, 25.11.2026: every new take by Eleven v4
@@ -28,11 +34,18 @@ VOICES = {
 SETTINGS = {'stability': 0.35, 'similarity_boost': 0.8, 'style': 0.45, 'use_speaker_boost': True}
 
 
-def tts(text, voice):
-    req = urllib.request.Request(
-        f'https://api.elevenlabs.io/v1/text-to-speech/{voice}?output_format=pcm_44100',
-        data=json.dumps({'text': text, 'model_id': MODEL, 'voice_settings': SETTINGS}).encode(),
-        headers={'xi-api-key': os.environ['ELEVENLABS_API_KEY'], 'Content-Type': 'application/json'})
+GATE = None
+
+
+def tts(text, voice, key):
+    """a take of the line `key` through the studio's gate"""
+    return GATE.call(send, f'/v1/text-to-speech/{voice}?output_format=pcm_44100',
+                     {'text': text, 'model_id': MODEL, 'voice_settings': SETTINGS}, key=key)
+
+
+def send(path, body):
+    req = urllib.request.Request('https://api.elevenlabs.io' + path, data=json.dumps(body).encode(),
+                                 headers={'xi-api-key': os.environ['ELEVENLABS_API_KEY'], 'Content-Type': 'application/json'})
     last = ''
     for attempt in range(6):
         try:
@@ -60,6 +73,11 @@ def main():
     a = sys.argv[1:]
     only = set(a[a.index('--only') + 1].split(',')) if '--only' in a else None
     redo = '--redo' in a
+    if redo and '--reroll' not in a:
+        sys.exit('--redo заказывает реплику второй раз: нужна причина --reroll "..." (ворота студии, правило владельца о бюджете)')
+    global GATE
+    GATE = eleven_gate.Gate('ep2-beach', 'make-voices-11labs', approved=a[a.index('--approved') + 1] if '--approved' in a else None,
+                            reroll=a[a.index('--reroll') + 1] if '--reroll' in a else None)
     os.makedirs(OUT, exist_ok=True)
     lines = json.load(open(LINES, encoding='utf-8'))
     todo = [l for l in lines if (not only or l['id'] in only) and (redo or not os.path.exists(f"{OUT}/{l['id']}.wav"))]
@@ -67,7 +85,10 @@ def main():
     failed = []
     for k, l in enumerate(todo, 1):
         try:
-            pcm = tts(l['text'], VOICES[l['voice']][0])
+            pcm = tts(l['text'], VOICES[l['voice']][0], l['id'])
+        except eleven_gate.Refused as e:
+            print(f"{k}/{len(todo)} {l['id']}: ворота не пустили заказ, дальше не заказывается: {e}", flush=True)
+            sys.exit(4)
         except RuntimeError as e:
             print(f"{k}/{len(todo)} {l['id']}: НЕТ ДУБЛЯ, файл не записан: {e}", flush=True)
             failed.append(l['id'])

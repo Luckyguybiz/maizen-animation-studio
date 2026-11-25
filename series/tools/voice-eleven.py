@@ -1,7 +1,8 @@
 """The voices of episode 1 by ElevenLabs (the owner's choice of 24.11.2026: «голоса делай через elevenlabs»), in the
 voices of the owner's own ElevenLabs account the owner picked by ear; the villagers keep the game's own sounds.
 
-    python series/tools/voice-eleven.py [--only jj,mikey,villager] [--limit N] [--jobs 4]
+    python series/tools/voice-eleven.py [--only jj,mikey,villager] [--limit N] [--jobs 4] [--approved "слова владельца"]
+                                        [--reroll "почему второй дубль"]
 
 Reads series/episode1/voice/wanted.json (stagekit.mjs, the keys made with VOICE_MODEL.model = eleven_multilingual_v2),
 writes E:/ai-voice/work/ep1/takes/<key>.wav and series/episode1/voice/takes.json {key: {file, seconds, alignment}}:
@@ -9,8 +10,12 @@ the alignment is the service's own time of every character (text-to-speech with 
 the words. The key comes from the environment (ELEVENLABS_API_KEY), never written anywhere.
 
 The owner's rules: the speed is 1.0 in every request (C2: the voice is never sped up; a voice's saved speed is
-replaced by 1.0); a slow take (a line from 15 letters under 11 letters a second) is ordered again with another seed,
-up to three times, and the fastest of the takes that are not a babble stays.
+replaced by 1.0). Every take is ordered through the studio's gate (studio/tools/eleven_gate.py, the owner's budget rule
+of 25.11.2026: eleven_v4 only, the film's animation approved, one paid take a line, the limits of studio/budget.json);
+a refusal stops the run with its reason. One take a line: a slow take (a line from 15 letters under 11 letters a
+second) is ordered again with another seed, up to three times, only with --reroll "reason", and then the fastest of
+the takes that are not a babble stays.
+The other tools that order takes (voice-reroll.py, episode1/voice/order-v4-isolated.py) order through tts() here.
 """
 import base64
 import json
@@ -45,6 +50,36 @@ VOICES = {
 
 def log(*a):
     print(time.strftime('%H:%M:%S'), *a, flush=True)
+
+
+# the studio's gate of every ElevenLabs order (studio/tools/eleven_gate.py): open_gate() once a run, then every take
+# through tts(); eleven_gate.Refused is a refusal (the run stops, nothing is ordered past it)
+sys.path.insert(0, os.path.join(os.path.dirname(SERIES), 'studio', 'tools'))
+import eleven_gate  # noqa: E402
+
+Refused = eleven_gate.Refused
+GATE = None
+_REROLL = {}
+_GLOCK = threading.Lock()
+
+
+def open_gate(film, tool, approved=None, reroll=None):
+    global GATE
+    GATE = eleven_gate.Gate(film, tool, approved=approved, reroll=reroll)
+    _REROLL.clear()
+    return GATE
+
+
+def tts(voice_id, body, key, reroll=None):
+    """a take of the line `key` through the gate; `reroll`: why another take of a line already paid for is ordered (a
+    second take by a tool's own rule; the run's own --reroll covers every take of the run)"""
+    if GATE is None:
+        raise RuntimeError('ворота ElevenLabs не открыты: open_gate(film, tool) до заказа')
+    g = GATE
+    if reroll and not GATE.reroll:
+        with _GLOCK:
+            g = _REROLL.get(reroll) or _REROLL.setdefault(reroll, eleven_gate.Gate(GATE.film, GATE.tool, session=GATE.session or None, approved=GATE.approved or None, reroll=reroll))
+    return g.call(api, f'/v1/text-to-speech/{voice_id}/with-timestamps?output_format=pcm_{RATE}', body, key=key)
 
 
 def api(path, body=None, tries=4):
@@ -86,13 +121,14 @@ def words(s):
     return re.sub(r'[^a-z ]', '', s.lower().replace('-', ' ')).split()
 
 
-def speak(text, voice_id, settings, seed0):
-    """the best of up to three takes: pcm 44.1 kHz and the time of every character"""
+def speak(text, voice_id, settings, seed0, key):
+    """one take, or with the run's --reroll the best of up to three: pcm 44.1 kHz and the time of every character"""
     best = None
     letters = len(re.sub(r'[^A-Za-z]', '', text))
     for attempt in range(3):
-        r = api(f'/v1/text-to-speech/{voice_id}/with-timestamps?output_format=pcm_{RATE}',
-                {'text': text, 'model_id': MODEL, 'voice_settings': settings, 'seed': seed0 + attempt * 101})
+        if attempt and not GATE.reroll:
+            break   # a take again only with a reason (the gate: one paid take a line)
+        r = tts(voice_id, {'text': text, 'model_id': MODEL, 'voice_settings': settings, 'seed': seed0 + attempt * 101}, key)
         pcm = base64.b64decode(r['audio_base64'])
         al = r.get('alignment') or r.get('normalized_alignment')
         sec = len(pcm) / 2 / RATE
@@ -153,6 +189,8 @@ def main():
     only = set(a[a.index('--only') + 1].split(',')) if '--only' in a else None
     limit = int(a[a.index('--limit') + 1]) if '--limit' in a else None
     jobs = int(a[a.index('--jobs') + 1]) if '--jobs' in a else 4
+    open_gate('episode1', 'voice-eleven', approved=a[a.index('--approved') + 1] if '--approved' in a else None,
+              reroll=a[a.index('--reroll') + 1] if '--reroll' in a else None)
     os.makedirs(TAKES, exist_ok=True)
     wanted = json.load(open(os.path.join(VOICE, 'wanted.json'), encoding='utf-8'))
     # the lines of the hand-made scenes 1-3 (extra.json, keyed «old-» for the Qwen takes): «el-» with the same hash
@@ -180,14 +218,21 @@ def main():
     sets = {v: settings_of(i) for v, i in VOICES.items() if i and any(w['voice'] == v for w in todo)}
     lock = threading.Lock()
     done = [0]
+    stop = []
 
     def one(w):
         key, text, voice = w['key'], w['text'], w['voice']
+        if stop:
+            raise Refused(stop[0])
         if voice == 'villager':
             f, sec = villager(text, key)
             rec = {'file': f, 'seconds': round(sec, 3), 'alignment': None}
         else:
-            pcm, al = speak(text, VOICES[voice], sets[voice], 11)
+            try:
+                pcm, al = speak(text, VOICES[voice], sets[voice], 11, key)
+            except Refused as e:
+                stop.append(str(e))
+                raise
             pcm, al, sec = trim(pcm, al)
             f = f'{TAKES}/{key}.wav'
             write_wav(f, pcm)
@@ -208,6 +253,8 @@ def main():
                 errors.append((w['key'], str(e)[:200]))
     json.dump(takes, open(takes_file, 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
     log(f'готово: озвучено {done[0]} из {len(todo)}, ошибок {len(errors)}')
+    if stop:
+        log('ворота не пустили заказ, дальше не заказывалось:', stop[0])
     for e in errors[:10]:
         log('  ошибка', e)
     if errors:
