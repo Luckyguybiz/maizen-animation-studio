@@ -8,8 +8,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { viaQueue } from '../lib/heavy.mjs';
 const [engineArg, planFile, library, fromArg, toArg] = process.argv.slice(2);
 if (!engineArg || !planFile || !library) { console.error('node studio/tools/knee-pops.mjs <папка движка> <plan.json> <библиотека> [с плана] [по план]'); process.exit(2); }
+// (замер грузит одно ядро на минуту-две: как всё тяжёлое, идёт через очередь, одна тяжёлая задача на машину)
+if (viaQueue({ label: `замер коленей: ${path.basename(planFile)}`, stage: 'check' })) await new Promise(() => {});
 const engine = path.resolve(engineArg);
 const core = await import(pathToFileURL(path.join(engine, 'packages/core/src/index.ts')).href);
 const strip = (o) => Object.fromEntries(Object.entries(o).filter(([k]) => !k.startsWith('_')));

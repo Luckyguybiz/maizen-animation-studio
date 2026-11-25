@@ -8,7 +8,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
+import { execFile, execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const FILE = path.join(path.dirname(path.dirname(fileURLToPath(import.meta.url))), 'machine.json');
@@ -46,17 +46,33 @@ export function limitSelf() {
   return `нагрузка ограничена: ${said.join(', ')}`;
 }
 
+/** Ограничить уже идущие деревья процессов (корни `roots`: номера процессов): те же ядра и приоритет, что у limitSelf.
+ *  Для задач, которые стартовали до ограничения или мимо очереди. Возвращает, скольким процессам поставлено. */
+export function limitTree(roots) {
+  if (process.platform !== 'win32' || !roots.length) return 0;
+  const cfg = machineConfig(), cores = cpuCores(cfg);
+  let mask = 0n;
+  for (const i of cores) mask |= 1n << BigInt(i);
+  const prio = ['Idle', 'BelowNormal', 'Normal'].includes(cfg.cpu.priority) ? cfg.cpu.priority : 'BelowNormal';
+  const ps = `$roots = @(${roots.map(Number).filter((n) => n > 0).join(',')}); $kids = @{}; Get-CimInstance Win32_Process | ForEach-Object { $pp = [int]$_.ParentProcessId; if (-not $kids.ContainsKey($pp)) { $kids[$pp] = @() }; $kids[$pp] += [int]$_.ProcessId }; $all = New-Object System.Collections.Generic.List[int]; $all.AddRange([int[]]$roots); for ($i = 0; $i -lt $all.Count; $i++) { foreach ($k in $kids[$all[$i]]) { if ($k -and -not $all.Contains($k)) { $all.Add($k) } } }; $n = 0; foreach ($id in $all) { try { $p = Get-Process -Id $id -ErrorAction Stop; $p.ProcessorAffinity = [IntPtr]${mask.toString()}; $p.PriorityClass = '${prio}'; $n++ } catch { } }; $n`;
+  try { return Number(execFileSync('powershell', ['-NoProfile', '-Command', ps], { encoding: 'utf8', windowsHide: true, timeout: 60000 }).trim()) || 0; } catch { return 0; }
+}
+
 /** Тяжёлые деревья процессов вне очереди. `managed`: номера процессов билетов очереди (сами билеты и их run.mjs).
  *  Один запрос к счётчикам Windows (готовая загрузка в процентах одного ядра), около секунды. Ответ: [{ pid, name, cmd,
  *  percent (всего процессора), procs }] тех, что берут не меньше cfg.outside.percent. */
+const OUTSIDE_PS = "$c = @{}; Get-CimInstance Win32_Process | ForEach-Object { $c[[int]$_.ProcessId] = $_.CommandLine }; Get-CimInstance Win32_PerfFormattedData_PerfProc_Process | Where-Object { $_.IDProcess -gt 4 } | ForEach-Object { [pscustomobject]@{ p = [int]$_.IDProcess; pp = [int]$_.CreatingProcessID; n = $_.Name; c = [int]$_.PercentProcessorTime; l = $c[[int]$_.IDProcess] } } | ConvertTo-Json -Compress";
+const rowsOf = (out) => { try { const j = JSON.parse(out || '[]'); return Array.isArray(j) ? j : [j]; } catch { return []; } };
 export function heavyOutside(managed = new Set(), cfg = machineConfig()) {
   if (process.platform !== 'win32') return [];
-  let rows = [];
-  try {
-    const ps = "$c = @{}; Get-CimInstance Win32_Process | ForEach-Object { $c[[int]$_.ProcessId] = $_.CommandLine }; Get-CimInstance Win32_PerfFormattedData_PerfProc_Process | Where-Object { $_.IDProcess -gt 4 } | ForEach-Object { [pscustomobject]@{ p = [int]$_.IDProcess; pp = [int]$_.CreatingProcessID; n = $_.Name; c = [int]$_.PercentProcessorTime; l = $c[[int]$_.IDProcess] } } | ConvertTo-Json -Compress";
-    const out = execFileSync('powershell', ['-NoProfile', '-Command', ps], { encoding: 'utf8', windowsHide: true, timeout: 30000, maxBuffer: 1 << 26 });
-    const j = JSON.parse(out || '[]'); rows = Array.isArray(j) ? j : [j];
-  } catch { return []; }
+  try { return outsideOf(rowsOf(execFileSync('powershell', ['-NoProfile', '-Command', OUTSIDE_PS], { encoding: 'utf8', windowsHide: true, timeout: 30000, maxBuffer: 1 << 26 })), managed, cfg); } catch { return []; }
+}
+/** то же, не останавливая процесс (для сервера студии) */
+export function heavyOutsideAsync(managed = new Set(), cfg = machineConfig()) {
+  if (process.platform !== 'win32') return Promise.resolve([]);
+  return new Promise((resolve) => execFile('powershell', ['-NoProfile', '-Command', OUTSIDE_PS], { encoding: 'utf8', windowsHide: true, timeout: 30000, maxBuffer: 1 << 26 }, (err, out) => resolve(err ? [] : outsideOf(rowsOf(out), managed, cfg))));
+}
+function outsideOf(rows, managed, cfg) {
   const by = new Map(rows.map((r) => [r.p, r])), kids = new Map();
   for (const r of rows) { if (!by.has(r.pp) || r.pp === r.p) continue; if (!kids.has(r.pp)) kids.set(r.pp, []); kids.get(r.pp).push(r.p); }
   const HEAVY = /^(node|python|pythonw|ffmpeg|ffprobe|chrome|msedge|llama-server|bash|sh)(#\d+)?$/i;
@@ -68,8 +84,9 @@ export function heavyOutside(managed = new Set(), cfg = machineConfig()) {
     let root = r;
     for (let cur = by.get(r.pp), seen = new Set([r.p]); cur && !seen.has(cur.p) && HEAVY.test(cur.n); cur = by.get(cur.pp)) { root = cur; seen.add(cur.p); }
     if (done.has(root.p)) continue;
+    // (задача очереди внутри этого дерева, например оболочка сессии запустила gpu.mjs: её ветка не в счёт)
     const tree = [root.p];
-    for (let i = 0; i < tree.length; i++) for (const k of kids.get(tree[i]) || []) if (!tree.includes(k)) tree.push(k);
+    for (let i = 0; i < tree.length; i++) for (const k of kids.get(tree[i]) || []) if (!tree.includes(k) && !managed.has(k)) tree.push(k);
     for (const p of tree) done.add(p);
     if (inQueue(root.p) || tree.includes(process.pid)) continue;
     const percent = tree.reduce((s, p) => s + (by.get(p)?.c || 0), 0) / n;

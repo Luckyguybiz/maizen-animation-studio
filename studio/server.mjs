@@ -14,7 +14,7 @@ import path from 'node:path';
 import os from 'node:os';
 import {
   STUDIO, PROJECT, SERIES, SCENES, VOICE_WORK, DATA, FRAMES, MEDIA, UI, EVENTS_FILE, NOTES_FILE, HOST, PORT, ROOTS, GPU_DIR, KNOWN_SESSIONS, NO_SESSION, EXT,
-  ensureDirs, normalizeEvent, appendEventLine, resolveFileUrl, fileUrl, kindOf, statSafe, isInside,
+  ensureDirs, normalizeEvent, appendEventLine, resolveFileUrl, fileUrl, kindOf, statSafe, isInside, sendEvent,
 } from './lib/common.mjs';
 import { buildState, episodeToScene, shotAt } from './lib/state.mjs';
 import * as N from './lib/notes.mjs';
@@ -27,6 +27,7 @@ import { createResources } from './lib/resources.mjs';
 import { makePidIndex, buildLanes } from './lib/sessions.mjs';
 import { deadlinesForLanes } from './lib/deadlines.mjs';
 import { queueState, readTickets, writeConfig, removeTicket, ensureGpuDirs, TICKETS } from './lib/gpuq.mjs';
+import { machineConfig, heavyOutsideAsync } from './lib/machine.mjs';
 import { productionState, publishState, episodeDirs } from './lib/production.mjs';
 import { modelsState } from './lib/models.mjs';
 import { filmReview, decide, byRu, animationFinal, montageReview, FILM_ID, voicesState, fit as fitReview } from './lib/review.mjs';
@@ -324,6 +325,29 @@ try {
   });
 } catch (e) { log(`не могу следить за ${DATA}: ${e.message}`); }
 setInterval(() => pumpEvents(), 1000).unref();   // запасной путь: fs.watch бывает неточен
+// Тяжёлое мимо очереди (studio/machine.json, outside; решение координатора 26.11.2026 после двух отключений компьютера
+// под пиковой нагрузкой: одна тяжёлая задача на машину, и та через очередь). Пока в очереди идёт задача, раз в минуту
+// сверяется список процессов: дерево node, python или ffmpeg вне очереди тяжелее порога даёт предупреждение в ленту,
+// не чаще раза в everyMinutes на задачу.
+const outsideSaid = new Map();
+let outsideBusy = false;
+setInterval(async () => {
+  if (outsideBusy) return;
+  outsideBusy = true;
+  try {
+    const q = queueState({ clean: false });
+    if (!q.running.length) return;
+    const cfg = machineConfig();
+    for (const h of await heavyOutsideAsync(ticketPids(), cfg)) {
+      if (Date.now() - (outsideSaid.get(h.pid) || 0) < cfg.outside.everyMinutes * 60000) continue;
+      outsideSaid.set(h.pid, Date.now());
+      const msg = `мимо очереди идёт тяжёлая задача: ${h.name} pid ${h.pid} берёт ${h.percent}% процессора (${h.procs} проц.): ${h.cmd.slice(-140)}. В очереди сейчас: ${q.running.map((t) => t.label).join('; ').slice(0, 160)}. Тяжёлое запускается только через node studio/bin/gpu.mjs run`;
+      log(msg);
+      sendEvent({ stage: 'machine', status: 'error', message: msg, session: 'Студия: нагрузка', source: 'agent' }).catch(() => {});
+    }
+    for (const [pid, at] of outsideSaid) if (Date.now() - at > 3600000) outsideSaid.delete(pid);
+  } catch (e) { log(`нагрузка мимо очереди: ${e.message}`); } finally { outsideBusy = false; }
+}, 60000).unref();
 // правка страницы студии: открытые окна перезагружаются сами
 try {
   let t = null;

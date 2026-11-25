@@ -30,7 +30,7 @@ import { parseArgv, sessionName, sendEvent, api, serverUp, readJson, DATA } from
 import { queueState, readConfig, writeConfig, writeTicket, removeTicket, tryAcquire, newTicketId, ensureGpuDirs, readTickets, alive,
   enqueue, ticketSig, planFilesOf, changedPlan, markGone, appendHistory, estimate, minutesText, readHistory, updateTicket, dropTicket } from '../lib/gpuq.mjs';
 
-import { limitSelf, heavyOutside } from '../lib/machine.mjs';
+import { limitSelf, limitTree, heavyOutside, cpuCores } from '../lib/machine.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const argv = process.argv.slice(2);
@@ -38,7 +38,7 @@ const sub = argv[0];
 const say = (s) => process.stderr.write(`[gpu] ${s}\n`);
 const mm = (ms) => { const s = Math.round(ms / 1000); return s >= 60 ? `${Math.floor(s / 60)} мин ${s % 60} с` : `${s} с`; };
 const USAGE = `node studio/bin/gpu.mjs run --session NAME --label TEXT [--stage S] [--scene ID] [--weight N] [--priority] [--need-vram GB] [--max-wait MIN] [--ignore-foreign] [ключи run.mjs] -- COMMAND [ARGS...]
-node studio/bin/gpu.mjs status [--json] | slots N | foreign on|off | cancel ID | clean | history [--seed]`;
+node studio/bin/gpu.mjs status [--json] | limit [--outside] | slots N | foreign on|off | cancel ID | clean | history [--seed]`;
 const tasks = (n) => (n % 10 === 1 && n % 100 !== 11 ? 'задача' : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'задачи' : 'задач');
 
 function describe(t) { return `${t.label || t.cmd || t.id} («${t.session}»${t.scene ? ', ' + t.scene : ''})`; }
@@ -63,6 +63,17 @@ if (sub === 'status') {
     const managed = new Set([...q.running, ...q.waiting].flatMap((t) => [t.pid, t.runPid, t.childPid]).filter(Boolean).map(Number));
     for (const h of heavyOutside(managed)) console.log(`  МИМО ОЧЕРЕДИ, ${h.percent}% процессора: ${h.name} pid ${h.pid} (${h.procs} проц.): ${h.cmd.slice(-120)}`);
   }
+  return 0;
+}
+if (sub === 'limit') {
+  // ограничить уже идущие задачи очереди (стартовали до ограничения) и, с --outside, тяжёлое мимо очереди: те же ядра
+  // и приоритет, что получает каждая новая задача (studio/machine.json)
+  const q = queueState(), cores = cpuCores();
+  const roots = q.running.flatMap((t) => [t.pid, t.runPid, t.childPid]).filter(Boolean).map(Number);
+  const managed = new Set([...q.running, ...q.waiting].flatMap((t) => [t.pid, t.runPid, t.childPid]).filter(Boolean).map(Number));
+  const outside = argv.includes('--outside') ? heavyOutside(managed) : [];
+  const n = limitTree([...roots, ...outside.map((h) => h.pid)]);
+  console.log(`ограничено процессов: ${n} (ядра ${cores[0]}-${cores[cores.length - 1]}, ${cores.length} шт.); задач очереди ${q.running.length}${outside.length ? `, мимо очереди ${outside.length}: ${outside.map((h) => `${h.name} pid ${h.pid} ${h.percent}%`).join(', ')}` : ''}`);
   return 0;
 }
 if (sub === 'slots') {
