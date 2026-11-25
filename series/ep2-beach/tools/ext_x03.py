@@ -148,14 +148,14 @@ for w in ('P1', 'P2'):
     accept(f'hand {w}@10', 'разбойник разворачивается на бегу, ведро на миг перед лицом')
 PILE3 = pile(3)
 
-# 11. (action №6): low: they run into each other head first, full buckets in their hands: the helmets clang
+# 11. (action №6; the manager #197: all three seen from the side and above): they run into each other head first, full buckets in their hands: the helmets clang
 BO = POS['BOSS']
 CR = (BO[0] + 2.2, BO[1] + 2.0)
 t = beat({'P1': A('P1', 'run_happy', 'surprise', at=(CR[0] + 4.0, CR[1]), look=CR, props=bucket(t1=0.65),
                   act=[{'t': 0.0, 'walk': [[CR[0] + 0.9, CR[1]]], 'dur': 0.6, 'run': True}, {'t': 0.65, 'pose': 'flinch', 'face': 'dizzy'}]),
           'P2': A('P2', 'run_happy', 'surprise', at=(CR[0], CR[1] + 4.0), look=CR, props=bucket(t1=0.65),
                   act=[{'t': 0.0, 'walk': [[CR[0], CR[1] + 0.9]], 'dur': 0.6, 'run': True}, {'t': 0.65, 'pose': 'flinch', 'face': 'dizzy'}])},
-         wide('P1', [CR[0] - 4.0, 1.4, CR[1] - 4.5], [CR[0] + 0.4, 3.6, CR[1] + 0.4], 48), dur=1.5, gaze=False, props=[PILE3],
+         wide('P1', [CR[0] + 7.0, 8.5, CR[1] - 6.5], [CR[0] - 0.5, 2.4, CR[1] + 0.5], 50), dur=1.5, back=True, gaze=False, props=[PILE3],
          fx=[fx('crit', 'P1', 0.65), fx('dizzy', 'P2', 0.8)])
 cue(t + 0.65, 'damage/hit1', -2)
 cue(t + 0.7, 'random/anvil_land', -18)
@@ -168,11 +168,11 @@ for w in ('P1', 'P2'):
 t = beat({'P1': A('P1', 'fall_back', 'dizzy', at=(CR[0] + 0.9, CR[1]), look=CR),
           'P2': A('P2', 'fall_back', 'dizzy', at=(CR[0], CR[1] + 0.9), look=CR),
           'BOSS': A('BOSS', 'arms_crossed_smug', 'smug', look='P2', act=[{'t': 0.4, 'pose': 'look_up', 'face': 'surprise'}, {'t': 1.0, 'pose': 'point_up', 'face': 'dizzy'}])},
-         wide('BOSS', [BO[0] - 3.0, 6.0, BO[1] + 11.0], [BO[0] + 1.5, 2.6, BO[1] + 1.0], 50),
+         wide('BOSS', [BO[0] + 8.0, 9.0, BO[1] - 6.5], [BO[0] + 1.0, 2.2, BO[1] + 1.0], 52),
          [('BOSS', 'Hey, careful wi- ...', 0.2)], gaze=False, dur=2.2,
          props=[PILE3, prop('bucket', [CR[0], 3.0, CR[1]], to=[BO[0] + 0.3, 7.5, BO[1]], tm=0.1, dur=0.5, arc=1.5, spin=200, scale=0.35, t1=0.7),
                 prop('heap', [BO[0], 7.0, BO[1] - 1.8], to=[BO[0], 0, BO[1] - 1.8], tm=0.7, dur=0.3, scale=0.32, t0=0.7)],
-         fx=[fx('poof', 'BOSS', 0.95), fx('crumbs', 'BOSS', 1.0, tex='sand'), fx('dust', 'BOSS', 1.0)])
+         fx=[fx('poof', 'BOSS', 0.95), fx('crumbs', 'BOSS', 1.0, tex='sand'), fx('dust', 'BOSS', 1.0)], back=True)
 cue(t + 0.95, 'block/sand/sand15', 0)
 cue(t + 1.0, 'block/sand/sand16', -2)
 for w in ('P1', 'P2', 'BOSS'):
