@@ -74,7 +74,7 @@ talk('SIS', 'A slice?! He gets a whole cake!', 'HOST', 'angry_fists', 'shout', a
 cue(S['T'] - 1.6, 'mob/villager/no1', -10)
 
 # 11. JJ offers to share; she turns her nose up and away (her back to him on purpose: she sulks)
-t = beat({'JJ': A('JJ', 'hold_item_forward', 'joy', look='SIS', props=[hold('cake', scale=0.4)], act=busy('hold_item_forward', 'stand_smile', 0.0, 2.6, 0.8)),
+t = beat({'JJ': A('JJ', 'hold_item_forward', 'joy', look='SIS', props=[hold('cake', scale=0.4)], act=[{'t': 0.0, 'pose': 'hold_item_forward'}, {'t': 1.50, 'pose': 'stand_smile'}]),
           'SIS': A('SIS', 'arms_crossed_annoyed', 'anger', yaw=yaw_to('SIS', 'JJ') + 150, act=[{'t': 0.0, 'turn': yaw_to('SIS', 'JJ') + 150, 'dur': 0.4}] + shake(0.5, 2.0, 1.2))},
          two('JJ', 'SIS', lean=0.15, flip=True), [('JJ', 'Want to share, sis?'), ('SIS', 'No, thank you. Keep your cake.')], gaze=False)
 cue(t + 1.4, 'step/cloth1', -8)
@@ -143,8 +143,8 @@ cue(t + 0.9, 'mob/villager/no1', -12)
 
 # 21. round the corner of the stand: the bandits watch
 BO, PO = POS['BOSS'], POS['P1']
-t = beat({'BOSS': A('BOSS', 'arms_crossed_smug', 'smug', look='JJ', act=busy('arms_crossed_smug', 'evil_rub_hands', 0.0, 7.0, 0.6)),
-          'P1': A('P1', 'evil_rub_hands', 'smug', look='BOSS', act=busy('evil_rub_hands', 'arms_crossed_smug', 0.1, 7.0, 0.55))},
+t = beat({'BOSS': A('BOSS', 'arms_crossed_smug', 'smug', look='JJ', act=[{'t': 0.0, 'pose': 'arms_crossed_smug'}, {'t': 1.50, 'pose': 'evil_rub_hands'}]),
+          'P1': A('P1', 'evil_rub_hands', 'smug', look='BOSS', act=[{'t': 0.1, 'pose': 'evil_rub_hands'}, {'t': 1.60, 'pose': 'arms_crossed_smug'}])},
          wide('BOSS', [BO[0] - 1.0, 4.9, BO[1] - 9.5], [BO[0] + 1.0, 3.8, BO[1] + 1.2], 42),
          [('BOSS', 'Enjoy your cake, little hero. Enjoy it while you can.')], gaze={'on': 'BOSS', 'who': ['P1']})
 cue(t + 0.3, 'mob/pillager/idle1', -12)

@@ -210,7 +210,8 @@ def talk(who, text, to, pose="open_palms_explain", face="joy", others=None, act=
     acts = {}
     lines = [(who, text)] + list(more)
     need = max(dur or 0, sum(est(l[1]) + 0.15 for l in lines) + 0.4)
-    a_act = act if act is not None else busy(pose, alt or 'stand_smile', 0.0, need, 1.3)   # a gesture held a while, not a twitch (the manager, #127)
+    # one change of gesture in a line, not two poses in turn (the owner, 25.11: «просто дёргается»; the engine's rule fidget)
+    a_act = act if act is not None else [{'t': 0.0, 'pose': pose}, {'t': round(0.55 * need, 2), 'pose': alt or 'stand_smile'}]
     up = {'dy': dy} if dy else {}
     acts[who] = A(who, pose, face, look=to, act=a_act, **up)
     for o, spec in (others or {}).items():

@@ -76,7 +76,7 @@ sand(t, 7, -8)
 
 # 4. her face: angry, sweating: why won't you MOVE
 POS['SIS'] = CS
-talk('SIS', "Why... won't... you... MOVE?!", 'JJ', 'angry_fists', 'shout', alt='pull_back', d=7.0, side=50,
+talk('SIS', "Why... won't... you... MOVE?!", 'JJ', 'angry_fists', 'shout', alt='stand_worried', d=7.0, side=50,
      fx_=[fx('sweat', 'SIS', 0.2), fx('angry', 'SIS', 0.8)], props=[chest(C0)])
 
 # 5. JJ moves her aside with his palm, chest out
