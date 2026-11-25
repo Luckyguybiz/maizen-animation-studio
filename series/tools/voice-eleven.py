@@ -59,27 +59,21 @@ import eleven_gate  # noqa: E402
 
 Refused = eleven_gate.Refused
 GATE = None
-_REROLL = {}
-_GLOCK = threading.Lock()
 
 
 def open_gate(film, tool, approved=None, reroll=None):
     global GATE
     GATE = eleven_gate.Gate(film, tool, approved=approved, reroll=reroll)
-    _REROLL.clear()
     return GATE
 
 
 def tts(voice_id, body, key, reroll=None):
     """a take of the line `key` through the gate; `reroll`: why another take of a line already paid for is ordered (a
-    second take by a tool's own rule; the run's own --reroll covers every take of the run)"""
+    second take by a tool's own rule; the run's own --reroll covers every take of the run). One gate a run: the first
+    and the second takes count together against the letters of the run"""
     if GATE is None:
         raise RuntimeError('ворота ElevenLabs не открыты: open_gate(film, tool) до заказа')
-    g = GATE
-    if reroll and not GATE.reroll:
-        with _GLOCK:
-            g = _REROLL.get(reroll) or _REROLL.setdefault(reroll, eleven_gate.Gate(GATE.film, GATE.tool, session=GATE.session or None, approved=GATE.approved or None, reroll=reroll))
-    return g.call(api, f'/v1/text-to-speech/{voice_id}/with-timestamps?output_format=pcm_{RATE}', body, key=key)
+    return GATE.call(api, f'/v1/text-to-speech/{voice_id}/with-timestamps?output_format=pcm_{RATE}', body, key=key, reroll=reroll)
 
 
 def api(path, body=None, tries=4):
