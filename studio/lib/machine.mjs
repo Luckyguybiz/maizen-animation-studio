@@ -48,14 +48,22 @@ export function limitSelf() {
 
 /** Ограничить уже идущие деревья процессов (корни `roots`: номера процессов): те же ядра и приоритет, что у limitSelf.
  *  Для задач, которые стартовали до ограничения или мимо очереди. Возвращает, скольким процессам поставлено. */
-export function limitTree(roots) {
-  if (process.platform !== 'win32' || !roots.length) return 0;
+function limitScript(roots) {
   const cfg = machineConfig(), cores = cpuCores(cfg);
   let mask = 0n;
   for (const i of cores) mask |= 1n << BigInt(i);
   const prio = ['Idle', 'BelowNormal', 'Normal'].includes(cfg.cpu.priority) ? cfg.cpu.priority : 'BelowNormal';
   const ps = `$roots = @(${roots.map(Number).filter((n) => n > 0).join(',')}); $kids = @{}; Get-CimInstance Win32_Process | ForEach-Object { $pp = [int]$_.ParentProcessId; if (-not $kids.ContainsKey($pp)) { $kids[$pp] = @() }; $kids[$pp] += [int]$_.ProcessId }; $all = New-Object System.Collections.Generic.List[int]; $all.AddRange([int[]]$roots); for ($i = 0; $i -lt $all.Count; $i++) { foreach ($k in $kids[$all[$i]]) { if ($k -and -not $all.Contains($k)) { $all.Add($k) } } }; $n = 0; foreach ($id in $all) { try { $p = Get-Process -Id $id -ErrorAction Stop; $p.ProcessorAffinity = [IntPtr]${mask.toString()}; $p.PriorityClass = '${prio}'; $n++ } catch { } }; $n`;
-  try { return Number(execFileSync('powershell', ['-NoProfile', '-Command', ps], { encoding: 'utf8', windowsHide: true, timeout: 60000 }).trim()) || 0; } catch { return 0; }
+  return ps;
+}
+export function limitTree(roots) {
+  if (process.platform !== 'win32' || !roots.length) return 0;
+  try { return Number(execFileSync('powershell', ['-NoProfile', '-Command', limitScript(roots)], { encoding: 'utf8', windowsHide: true, timeout: 60000 }).trim()) || 0; } catch { return 0; }
+}
+/** то же, не останавливая процесс (для сервера студии) */
+export function limitTreeAsync(roots) {
+  if (process.platform !== 'win32' || !roots.length) return Promise.resolve(0);
+  return new Promise((resolve) => execFile('powershell', ['-NoProfile', '-Command', limitScript(roots)], { encoding: 'utf8', windowsHide: true, timeout: 60000 }, (err, out) => resolve(err ? 0 : Number(String(out).trim()) || 0)));
 }
 
 /** Тяжёлые деревья процессов вне очереди. `managed`: номера процессов билетов очереди (сами билеты и их run.mjs).
@@ -92,7 +100,9 @@ function outsideOf(rows, managed, cfg) {
     const percent = tree.reduce((s, p) => s + (by.get(p)?.c || 0), 0) / n;
     // (окна браузера и приложения владельца не задачи студии: их дерево начинается не с node, python или ffmpeg)
     if (/^(chrome|msedge)/i.test(root.n)) continue;
-    if (percent >= cfg.outside.percent) out.push({ pid: root.p, name: root.n.replace(/#\d+$/, ''), cmd: String(root.l || '').slice(0, 300), percent: Math.round(percent * 10) / 10, procs: tree.length });
+    // (что именно грузит: самый тяжёлый процесс дерева, а не оболочка сессии, из которой его запустили)
+    const top = tree.map((p) => by.get(p)).filter(Boolean).sort((x, y) => (y.c || 0) - (x.c || 0))[0] || root;
+    if (percent >= cfg.outside.percent) out.push({ pid: root.p, name: top.n.replace(/#\d+$/, ''), cmd: String(top.l || root.l || '').slice(0, 300), percent: Math.round(percent * 10) / 10, procs: tree.length });
   }
   return out.sort((a, b) => b.percent - a.percent);
 }

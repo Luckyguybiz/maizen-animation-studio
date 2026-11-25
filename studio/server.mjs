@@ -27,7 +27,7 @@ import { createResources } from './lib/resources.mjs';
 import { makePidIndex, buildLanes } from './lib/sessions.mjs';
 import { deadlinesForLanes } from './lib/deadlines.mjs';
 import { queueState, readTickets, writeConfig, removeTicket, ensureGpuDirs, TICKETS } from './lib/gpuq.mjs';
-import { machineConfig, heavyOutsideAsync } from './lib/machine.mjs';
+import { machineConfig, heavyOutsideAsync, limitTreeAsync } from './lib/machine.mjs';
 import { productionState, publishState, episodeDirs } from './lib/production.mjs';
 import { modelsState } from './lib/models.mjs';
 import { filmReview, decide, byRu, animationFinal, montageReview, FILM_ID, voicesState, fit as fitReview } from './lib/review.mjs';
@@ -326,9 +326,11 @@ try {
 } catch (e) { log(`не могу следить за ${DATA}: ${e.message}`); }
 setInterval(() => pumpEvents(), 1000).unref();   // запасной путь: fs.watch бывает неточен
 // Тяжёлое мимо очереди (studio/machine.json, outside; решение координатора 26.11.2026 после двух отключений компьютера
-// под пиковой нагрузкой: одна тяжёлая задача на машину, и та через очередь). Пока в очереди идёт задача, раз в минуту
-// сверяется список процессов: дерево node, python или ffmpeg вне очереди тяжелее порога даёт предупреждение в ленту,
-// не чаще раза в everyMinutes на задачу.
+// под пиковой нагрузкой; владелец: «распредели по очереди, а не всё сразу», настройки мощности не меняются, так что
+// защита только в софте). Раз в минуту сверяется список процессов: дерево node, python или ffmpeg вне очереди тяжелее
+// порога получает то же ограничение, что задачи очереди (те же ядра, пониженный приоритет: сколько бы тяжёлого ни шло
+// мимо, всё оно вместе с задачей очереди делит половину ядер), и в ленту идёт предупреждение, не чаще раза в
+// everyMinutes на задачу.
 const outsideSaid = new Map();
 let outsideBusy = false;
 setInterval(async () => {
@@ -336,12 +338,12 @@ setInterval(async () => {
   outsideBusy = true;
   try {
     const q = queueState({ clean: false });
-    if (!q.running.length) return;
     const cfg = machineConfig();
     for (const h of await heavyOutsideAsync(ticketPids(), cfg)) {
       if (Date.now() - (outsideSaid.get(h.pid) || 0) < cfg.outside.everyMinutes * 60000) continue;
       outsideSaid.set(h.pid, Date.now());
-      const msg = `мимо очереди идёт тяжёлая задача: ${h.name} pid ${h.pid} берёт ${h.percent}% процессора (${h.procs} проц.): ${h.cmd.slice(-140)}. В очереди сейчас: ${q.running.map((t) => t.label).join('; ').slice(0, 160)}. Тяжёлое запускается только через node studio/bin/gpu.mjs run`;
+      const n = await limitTreeAsync([h.pid]);
+      const msg = `мимо очереди идёт тяжёлая задача: ${h.name} pid ${h.pid} берёт ${h.percent}% процессора (${h.procs} проц.): ${h.cmd.slice(-140)}. ${n ? `Ей поставлено ограничение очереди (процессов ${n})` : 'Ограничить не удалось'}.${q.running.length ? ` В очереди сейчас: ${q.running.map((t) => t.label).join('; ').slice(0, 160)}.` : ''} Тяжёлое запускается только через node studio/bin/gpu.mjs run`;
       log(msg);
       sendEvent({ stage: 'machine', status: 'error', message: msg, session: 'Студия: нагрузка', source: 'agent' }).catch(() => {});
     }
