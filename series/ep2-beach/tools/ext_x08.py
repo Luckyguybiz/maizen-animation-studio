@@ -13,7 +13,7 @@ TOP = 7.5
 HILL = prop('heap', [H[0], 0, H[1]], scale=HS)            # a prop stands centred on its point
 PRIZE = prop('prize', [H[0] - 19.0, 0, H[1] + 2.0], scale=0.45)
 MEGA = {'kind': 'megaphone', 'hand': 'Right', 'scale': 0.3}
-SPADE = dict(kind='spade_gold', scale=0.09)
+SPADE = dict(kind='spade_gold', scale=0.03)
 prefer(lambda e: -e[2])                      # the lens on the stage's side of the field, the sea behind the heroes
 
 import math
@@ -55,7 +55,7 @@ FOOT = dict(POS)
 
 # 1. wide: the hill of sand in the middle of the field, the five at its foot, the host with his megaphone
 t = beat({'HOST': A('HOST', 'stand_smile', 'joy', look=H, props=[MEGA], act=busy('open_palms_explain', 'point_side_happy', 0.2, 6.0, 0.8)),
-          'JJ': A('JJ', 'look_up', 'joy', look=H), 'SIS': A('SIS', 'look_up', 'joy', look=H), 'MIK': A('MIK', 'look_up', 'surprise', look=H, props=[hold('spade_gold', scale=0.09)]),
+          'JJ': A('JJ', 'look_up', 'joy', look=H), 'SIS': A('SIS', 'look_up', 'joy', look=H), 'MIK': A('MIK', 'look_up', 'surprise', look=H, props=[hold('spade_gold', scale=0.03)]),
           'V1': A('V1', 'arms_crossed_smug', 'smug', look=H), 'V2': A('V2', 'arms_crossed', 'calm', look=H)},
          wide('HOST', [H[0] - 6, 12.0, H[1] + 38], [H[0], 3.5, H[1] + 3], 50, move='push', amt=0.12),
          [('HOST', 'Final game! King of the sand hill!', 0.3), ('HOST', 'The last one on top wins the chest!')], gaze=False,
@@ -208,7 +208,7 @@ S['shots'][-1]['actors']['HOST']['props'] = [MEGA]
 RUNTO = (H[0] - 2.0, H[1] - 24.0)
 t = beat({'BOSS': top('BOSS', 'run_scared', 'fear', RUNTO, act=[{'t': 0.5, 'move': [-1.0, -6.0], 'dur': 0.6, 'lift': 1.2}, {'t': 1.2, 'move': [-1.0, -14.0], 'dur': 1.2}]),
           'P1': top('P1', 'run_scared', 'fear', RUNTO, props=[hold(side='Left', **SPADE)], act=[{'t': 0.7, 'move': [0.0, -6.0], 'dur': 0.6, 'lift': 1.2}, {'t': 1.4, 'move': [0.0, -14.0], 'dur': 1.2}])},
-         wide('P1', [H[0] + 17, 9.5, H[1] - 4], [H[0] - 1, 5.0, H[1] - 8], 54), [('BOSS', 'RUN!', 0.15), ('P1', 'Run, run, RUN!', 0.9)], gaze=False,
+         wide('P1', [H[0] + 17, 9.5, H[1] - 4], [H[0] - 1, 5.0, H[1] - 8], 54), [('BOSS', 'RUN!', 0.15), ('BOSS', 'Run, run, RUN!', 0.9)], gaze=False,
          props=[HILL], fx=[fx('dust', 'BOSS', 1.1), fx('dust', 'P1', 1.3)])
 steps(t + 1.2, 1.4, gain=-8)
 for w in ('BOSS', 'P1'):

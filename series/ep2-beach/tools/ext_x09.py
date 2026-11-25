@@ -8,7 +8,7 @@ second bandit jumps in after his boss. Far out in the sea: «This isn't over!» 
 from ext_lib import *
 
 part('x09')
-SPADE = dict(kind='spade_gold', scale=0.09)
+SPADE = dict(kind='spade_gold', scale=0.03)
 LANE = -3.0                                  # the open sand between the towels and the loungers (studs z)
 DECK = 2.5                                   # the top of the pier's planks
 PE = (5.0, -98.0)                            # the pier's end, on its middle line

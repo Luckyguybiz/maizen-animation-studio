@@ -14,7 +14,7 @@ POS.update(JJ=(X0, LANE['JJ']), MIK=(X0, LANE['MIK']), V1=(X0, LANE['V1']), HOST
 TRIP = (-78.0, LANE['JJ'])                               # where the ball meets JJ's feet
 TOWER = (-201.0, -13.5)                                  # before the lifeguard tower's legs (blocks x -82..-79, z -4..-1)
 MEGA = [hold('megaphone')]
-SPADE = [hold('spade_gold', scale=0.09)]
+SPADE = [hold('spade_gold', scale=0.03)]
 prefer(lambda e: abs(e[2] + 2.0))                        # the lens on the land side of the runners, the sea behind them
 _talk = talk
 
@@ -83,7 +83,7 @@ for w in ('JJ', 'MIK', 'V1'):
 
 # 10. from the side: JJ in front, the «villager» behind him, Mikey puffing at the back
 XA = -38.0
-t = beat({'MIK': A('MIK', 'run_happy', 'worry', at=(XA + 9, LANE['MIK']), yaw=90, props=[hold('spade_gold', scale=0.09, side='Left')], act=[{'t': 0.0, 'walk': [[XA - 9, LANE['MIK']]], 'dur': 2.4, 'run': True}])},
+t = beat({'MIK': A('MIK', 'run_happy', 'worry', at=(XA + 9, LANE['MIK']), yaw=90, props=[hold('spade_gold', scale=0.03, side='Left')], act=[{'t': 0.0, 'walk': [[XA - 9, LANE['MIK']]], 'dur': 2.4, 'run': True}])},
          wide('MIK', [XA - 14.0, 4.0, -3.0], [XA - 6.0, 2.6, -16.0], 50),
          [('MIK', 'My legs... are so... short!', 0.3)], gaze=False, dur=2.6, fx=[fx('sweat', 'MIK', 0.5)])
 steps(t, 2.4, gain=-8)

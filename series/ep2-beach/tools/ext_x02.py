@@ -52,7 +52,7 @@ cue(t + 0.4, 'mob/pillager/celebrate1', -10)
 # 7. the two laugh
 t = beat({'P1': A('P1', 'laugh_bend', 'laugh', look='P2', act=busy('laugh_bend', 'point_laugh', 0.0, 2.4, 0.4)),
           'P2': A('P2', 'point_laugh', 'laugh', look='P1', act=busy('point_laugh', 'laugh_bend', 0.1, 2.4, 0.45)),
-          'BOSS': A('BOSS', 'hold_item_forward', 'laugh', look='P1')},
+          'BOSS': A('BOSS', 'hold_item_forward', 'laugh', yaw=0)},   # between the two, his head turns to each as he speaks
          wide('P1', [BX, 5.0, BZ - 8.5], [BX, 3.4, BZ + 1.2], 46), [('P2', 'Like a baby! That is so funny!'), ('P1', 'Help me! A shark! That is what he yelled!')], gaze=False, props=[BAR])
 cue(t + 0.3, 'mob/pillager/celebrate2', -12)
 

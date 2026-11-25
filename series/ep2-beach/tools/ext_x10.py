@@ -10,7 +10,7 @@ ST = (75.0, 61.0)                            # the stage (part678.py): the heroe
 Y = STAGE_Y
 POS.update(HOST=(ST[0] + 5.0, ST[1]), SIS=(ST[0] + 0.5, ST[1] + 0.5), JJ=(ST[0] - 2.8, ST[1] + 0.8), MIK=(ST[0] - 6.0, ST[1] + 0.4))
 prefer(lambda e: e[2])                       # the lens on the field's side, in front of the stage
-SPADE = [hold('spade_gold', scale=0.09)]
+SPADE = [hold('spade_gold', scale=0.03)]
 UP = {'dy': Y}
 
 

@@ -33,7 +33,7 @@ def host(text, look='SIS', pose='open_palms_explain', alt='point_up', face='joy'
 t = beat({'HOST': A('HOST', 'point_up', 'joy', look='JJ', dy=SY, act=busy('point_up', 'open_palms_explain', 0.0, 4.0, 0.7)),
           'JJ': A('JJ', 'stand_smile', 'joy', at=(70.0, 30.0), look='HOST', act=[{'t': 0.0, 'walk': [list(POS['JJ'])], 'dur': 2.6}]),
           'SIS': A('SIS', 'stand_smile', 'calm', at=(78.0, 29.0), look='HOST', act=[{'t': 0.2, 'walk': [list(POS['SIS'])], 'dur': 2.6}]),
-          'MIK': A('MIK', 'stand_smile', 'joy', at=(90.0, 30.0), look='HOST', props=[hold('spade_gold', scale=0.09)],
+          'MIK': A('MIK', 'stand_smile', 'joy', at=(90.0, 30.0), look='HOST', props=[hold('spade_gold', scale=0.03)],
                    act=[{'t': 0.1, 'walk': [list(POS['MIK'])], 'dur': 2.6}])},
          wide('HOST', [96.0, 11.0, 66.0 + 0.0 - 50.0], [80.0, 4.0, 50.0], 52, move='push', amt=0.12),
          [('HOST', 'Attention, beach friends! The festival is not over yet!', 0.3)], gaze=False, establish=True)
@@ -56,7 +56,7 @@ cue(t + 0.4, 'random/levelup', -14)
 # 4. JJ, all fired up
 O = {'SIS': ('stand_smile', 'calm'), 'MIK': ('stand_smile', 'joy')}
 talk('JJ', 'Beach games? YES! Let\'s go, sis!', 'SIS', 'hands_up_small', 'joy', alt='proud_hands_hips',
-     others={'SIS': ('arms_crossed', 'calm'), 'MIK': A('MIK', 'stand_smile', 'joy', look='JJ', props=[hold('spade_gold', scale=0.09)])},
+     others={'SIS': ('arms_crossed', 'calm'), 'MIK': A('MIK', 'stand_smile', 'joy', look='JJ', props=[hold('spade_gold', scale=0.03)])},
      fx_=[fx('sparkles', 'JJ', 0.3)])
 
 # 5. the sister: this time *I* win something
@@ -75,7 +75,7 @@ talk('SIS', 'Just watch me, little brother!', 'JJ', 'proud_hands_hips', 'smug', 
 # 8. Mikey, his golden spade held up: shiny!
 t = talk('MIK', 'And I will play with my golden spade! Shiny!', 'JJ', 'hold_item_forward', 'joy', alt='stand_smile',
          others={'JJ': ('stand_smile', 'laugh')}, fx_=[fx('sparkles', 'MIK', 0.3), fx('sparkles', 'MIK', 1.5)])
-S['shots'][-1]['actors']['MIK']['props'] = [hold('spade_gold', scale=0.09)]
+S['shots'][-1]['actors']['MIK']['props'] = [hold('spade_gold', scale=0.03)]
 cue(t + 0.3, 'random/orb', -12)
 
 # ---------------------------------------------------------------- before the beach hut: the disguise

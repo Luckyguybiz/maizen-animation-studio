@@ -10,7 +10,7 @@ part('x05')
 POS.update(HOST=(2.0, 26.0), JJ=(-5.5, 8.0), SIS=(0.5, 12.5), MIK=(7.0, 5.5), V1=(5.5, 17.0), V2=(9.0, 14.5))
 CHEST = (0.5, 9.0)                            # where the host buried the chest: before the sister
 HEAP_AT = {'JJ': (-9.0, 6.0), 'SIS': (-3.2, 15.0), 'MIK': (10.5, 4.0), 'V1': (3.0, 20.0), 'V2': (14.0, 17.0)}
-SP, GOLD = hold('spade', scale=0.09), hold('spade_gold', scale=0.09)
+SP, GOLD = hold('spade', scale=0.03), hold('spade_gold', scale=0.03)
 SPADES = {'JJ': SP, 'SIS': SP, 'MIK': GOLD, 'V1': SP, 'V2': SP, 'HOST': SP}
 
 
