@@ -5,7 +5,7 @@ import {
   fmtBytes, fmtRate, fmtNum, api, toast, lbImage, lbText, sparkline,
 } from './util.js';
 
-const R = { res: null, hist: [], gpu: null, lanes: null, prod: null, pub: null, models: null, tab: null, ep: null, ytMode: 'desktop', ytTheme: 'dark', loading: {} };
+const R = { res: null, hist: [], gpu: null, lanes: null, prod: null, pub: null, pipe: null, models: null, tab: null, ep: null, ytMode: 'desktop', ytTheme: 'dark', loading: {} };
 let CTX = { notes: () => [], go: () => {}, sceneTitle: (x) => x, lbVideo: () => {} };
 const GB = 1024 ** 3;
 const OURS = new Set(['machine', 'sessions', 'episode', 'publish']);
@@ -25,7 +25,7 @@ export function show(tab) {
   if (!OURS.has(tab)) return;
   if (tab === 'machine') { renderMachine(); refresh('models', '/api/models', renderMachine); refresh('downloads', '/api/downloads', renderMachine); R.dlAt = Date.now(); }
   if (tab === 'sessions') { renderSessions(); refresh('lanes', '/api/sessions', renderSessions); refresh('gpu', '/api/gpu', renderSessions); }
-  if (tab === 'episode') { renderEpisode(); refresh('prod', `/api/production${R.ep ? '?ep=' + R.ep : ''}`, renderEpisode); }
+  if (tab === 'episode') { renderEpisode(); refresh('prod', `/api/production${R.ep ? '?ep=' + R.ep : ''}`, renderEpisode); refresh('pipe', '/api/pipeline', renderEpisode); }
   if (tab === 'publish') { renderPublish(); refresh('pub', `/api/publish${R.ep ? '?ep=' + R.ep : ''}`, renderPublish); }
 }
 function refresh(key, url, then) {
@@ -46,6 +46,7 @@ export function onEvent(type, d) {
     prodTimer = setTimeout(() => {
       prodTimer = null;
       refresh('prod', `/api/production${R.ep ? '?ep=' + R.ep : ''}`, () => { if (R.tab === 'episode') renderEpisode(); });
+      if (open) refresh('pipe', '/api/pipeline', () => { if (R.tab === 'episode') renderEpisode(); });
       refresh('pub', `/api/publish${R.ep ? '?ep=' + R.ep : ''}`, () => { if (R.tab === 'publish') renderPublish(); });
     }, open ? 1500 : 20000);
   }
@@ -321,6 +322,21 @@ function renderQueue() {
 // ------------------------------------------------------------------ Эпизод: производство по шагам
 const STEP_CLS = { done: 'ok', active: 'info', warn: 'warn', todo: '' };
 const STEP_RU = { done: 'готово', active: 'идёт', warn: 'есть замечания', todo: 'не начато' };
+// конвейер фильма (studio/ROLES.md): по строке на фильм, шесть шагов, текущий подсвечен; данные /api/pipeline
+const PIPE_RU = { done: 'готово', now: 'идёт', begun: 'начато', wait: 'ждёт' };
+function pipelineBlock() {
+  const P = R.pipe;
+  if (!P || !P.films) return null;
+  return h('div', { class: 'panel conveyor' },
+    h('div', { class: 'conveyor-head' }, h('h3', null, 'Конвейер'), h('span', { class: 'muted' }, 'где каждый фильм: сценарий, анимация, монтаж и звук, одобрение, финал, выпуск; кто что делает: studio/ROLES.md')),
+    h('div', { class: 'tscroll' }, h('table', { class: 'conveyor-table' },
+      h('thead', null, h('tr', null, h('th', null, 'Фильм'), P.stages.map((s, i) => h('th', { title: `${s.out}${s.next ? `
+дальше: ${s.next}` : ''}` }, `${i + 1}. ${s.name}`, h('small', null, s.role))))),
+      h('tbody', null, P.films.map((f) => h('tr', null,
+        h('td', null, h('b', null, f.title), f.openNotes ? h('div', { class: 'muted' }, `открытых заметок ${f.openNotes}`) : null, f.error ? h('div', { class: 'step-warn' }, f.error) : null),
+        f.steps.map((s) => h('td', { class: `cv cv-${s.state}`, title: s.at ? when(s.at) : '' }, h('span', { class: 'cv-st' }, PIPE_RU[s.state] || s.state), h('div', { class: 'cv-note' }, s.note)))))))));
+}
+
 function renderEpisode() {
   const root = $('#tab-episode');
   const p = R.prod;
@@ -362,6 +378,7 @@ function renderEpisode() {
     })));
   const sc = p.script;
   fill(root,
+    pipelineBlock(),
     h('div', { class: 'board-bar' }, h('h2', null, `Эпизод ${p.episode.replace(/\D+/g, '')}: производство`), epSel,
       h('div', { class: 'ep-len', title: 'длительность всех планов против цели 22 минуты' },
         h('span', null, `по планам ${fmtT(p.planSeconds).replace(/\.\d$/, '')} из 22:00`),

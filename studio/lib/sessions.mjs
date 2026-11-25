@@ -1,6 +1,8 @@
 // Сессии Claude в студии: полоса на каждую сессию (что делает, ход, последние события, её тяжёлые задачи и билеты
 // очереди GPU). Сессия события: поле session (ключ --session у event.mjs, run.mjs, gpu.mjs или MAIZEN_SESSION).
 import { KNOWN_SESSIONS, NO_SESSION } from './common.mjs';
+import { loadAgents } from './agents.mjs';
+import { roleLabel } from './roles.mjs';
 
 const QUIET_MS = 10 * 60 * 1000;
 
@@ -38,6 +40,9 @@ export function buildLanes({ events, running, jobs = [], queue = null, deadlines
   }
   const tickets = queue ? [...queue.running, ...queue.waiting] : [];
   const lanes = [];
+  // роль сессии из studio/roles.json (или названная при hello): «Аниматор: эпизод 1», «Монтажёр»
+  const agents = loadAgents();
+  for (const meta of names.values()) { const r = roleLabel(meta.name, agents); if (r) meta.role = r; }
   for (const meta of names.values()) {
     const mine = (x) => (x.session || NO_SESSION) === meta.name;
     const evs = work.filter(mine).sort((a, b) => b.id - a.id);

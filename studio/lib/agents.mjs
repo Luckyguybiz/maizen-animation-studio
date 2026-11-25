@@ -8,7 +8,7 @@ import path from 'node:path';
 import { DATA, readJson, writeJsonAtomic } from './common.mjs';
 
 export const AGENTS_FILE = path.join(DATA, 'agents.json');
-const FIELDS = ['tool', 'app', 'model', 'account', 'plan', 'os', 'host', 'profile'];
+const FIELDS = ['tool', 'app', 'model', 'account', 'plan', 'os', 'host', 'profile', 'role', 'what'];   // role: роль из studio/roles.json, what: над чем (ролик, части)
 
 export function loadAgents() {
   const v = readJson(AGENTS_FILE, null);
