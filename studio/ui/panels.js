@@ -2,10 +2,10 @@
 // /api/gpu, /api/models, /api/production, /api/publish; живые обновления по SSE (res, gpu, sessions, production).
 import {
   $, h, fill, stageChip, sessionChip, sessionLook, NO_SESSION, EV_ICON, fmtT, fmtDur, clock, when, ago, span, plural, pct,
-  fmtBytes, fmtRate, fmtNum, api, toast, lbImage, lbText, sparkline,
+  fmtBytes, fmtRate, fmtNum, api, toast, lbImage, lbText, sparkline, svg,
 } from './util.js';
 
-const R = { res: null, hist: [], gpu: null, lanes: null, prod: null, pub: null, pipe: null, models: null, tab: null, ep: null, ytMode: 'desktop', ytTheme: 'dark', loading: {} };
+const R = { res: null, hist: [], gpu: null, lanes: null, prod: null, pub: null, pipe: null, tempo: null, models: null, tab: null, ep: null, ytMode: 'desktop', ytTheme: 'dark', loading: {} };
 let CTX = { notes: () => [], go: () => {}, sceneTitle: (x) => x, lbVideo: () => {} };
 const GB = 1024 ** 3;
 const OURS = new Set(['machine', 'sessions', 'episode', 'publish']);
@@ -25,7 +25,7 @@ export function show(tab) {
   if (!OURS.has(tab)) return;
   if (tab === 'machine') { renderMachine(); refresh('models', '/api/models', renderMachine); refresh('downloads', '/api/downloads', renderMachine); R.dlAt = Date.now(); }
   if (tab === 'sessions') { renderSessions(); refresh('lanes', '/api/sessions', renderSessions); refresh('gpu', '/api/gpu', renderSessions); }
-  if (tab === 'episode') { renderEpisode(); refresh('prod', `/api/production${R.ep ? '?ep=' + R.ep : ''}`, renderEpisode); refresh('pipe', '/api/pipeline', renderEpisode); }
+  if (tab === 'episode') { renderEpisode(); refresh('prod', `/api/production${R.ep ? '?ep=' + R.ep : ''}`, renderEpisode); refresh('pipe', '/api/pipeline', renderEpisode); refresh('tempo', '/api/tempo', renderEpisode); }
   if (tab === 'publish') { renderPublish(); refresh('pub', `/api/publish${R.ep ? '?ep=' + R.ep : ''}`, renderPublish); }
 }
 function refresh(key, url, then) {
@@ -322,6 +322,55 @@ function renderQueue() {
 // ------------------------------------------------------------------ Эпизод: производство по шагам
 const STEP_CLS = { done: 'ok', active: 'info', warn: 'warn', todo: '' };
 const STEP_RU = { done: 'готово', active: 'идёт', warn: 'есть замечания', todo: 'не начато' };
+// темп против эталона конкурентов (монтажёр: studio/bin/tempo.mjs, studio/tempo): склейки по минутам, линия цели, красным
+// минуты ниже цели; слова в минуту и доли типов планов против эталона; прежний замер контуром, чтобы видеть, стало ли лучше
+const FILM_RU = { episode1: 'Эпизод 1', 'ep2-beach': 'Пляж', 'ep3-wolves': 'Волки', 'ep4-pandas': 'Панды', 'ep5-golem': 'Голем' };
+function tempoChart(cur, prev, target) {
+  const W = 620, H = 150, L = 28, B = 18, T = 8;
+  const n = Math.max(cur.minutes.length, prev ? prev.minutes.length : 0, 1);
+  const top = Math.max(target || 0, ...cur.minutes.map((m) => m.cuts), ...(prev ? prev.minutes.map((m) => m.cuts) : [0])) * 1.12 || 1;
+  const bw = (W - L - 6) / n, y = (v) => T + (H - T - B) * (1 - v / top);
+  const kids = [];
+  for (const v of [0, Math.round(top / 2 / 5) * 5, Math.round(top / 1.12)]) kids.push(svg('line', { x1: L, x2: W, y1: y(v), y2: y(v), stroke: '#262c37', 'stroke-width': 1 }), svg('text', { x: L - 4, y: y(v) + 3.5, 'text-anchor': 'end', fill: '#8a93a4', 'font-size': 10 }, document.createTextNode(String(v))));
+  cur.minutes.forEach((m, i) => {
+    const low = target != null && m.cuts < target, x = L + i * bw + bw * 0.14;
+    const r = svg('rect', { x, y: y(m.cuts), width: bw * 0.72, height: Math.max(1, y(0) - y(m.cuts)), rx: 2, fill: low ? '#f0605d' : '#5fca6b' });
+    r.append(svg('title', {}, document.createTextNode(`минута ${m.m + 1}: склеек ${m.cuts}${target != null ? ` (цель от ${target})` : ''}${m.words != null ? `, слов ${m.words}` : ''}${m.scenes.length ? `\nсцены: ${m.scenes.join(', ')}` : ''}`)));
+    kids.push(r);
+    if (n <= 26 || i % 2 === 0) kids.push(svg('text', { x: L + i * bw + bw / 2, y: H - 5, 'text-anchor': 'middle', fill: '#8a93a4', 'font-size': 10 }, document.createTextNode(String(m.m + 1))));
+  });
+  if (prev) prev.minutes.forEach((m, i) => kids.push(svg('rect', { x: L + i * bw + bw * 0.06, y: y(m.cuts), width: bw * 0.88, height: Math.max(1, y(0) - y(m.cuts)), rx: 2, fill: 'none', stroke: '#e7eaf0', 'stroke-opacity': 0.55, 'stroke-dasharray': '3 2' })));
+  if (target != null) kids.push(svg('line', { x1: L, x2: W, y1: y(target), y2: y(target), stroke: '#f2b54b', 'stroke-width': 1.5, 'stroke-dasharray': '6 4' }));
+  return svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'tempo-svg', role: 'img' }, ...kids);
+}
+function tempoBlock() {
+  const P = R.tempo;
+  if (!P || !P.films || !Object.keys(P.films).length) return null;
+  const t = P.target || {};
+  const vs = (label, ours, ref, good, unit = '') => h('div', { class: `tempo-vs ${good == null ? '' : good ? 'ok' : 'bad'}` }, h('span', { class: 'muted' }, label), h('b', null, ours == null ? '—' : `${ours}${unit}`), h('span', { class: 'muted' }, ref == null ? '' : `эталон ${ref}${unit}`));
+  return h('div', { class: 'panel conveyor' },
+    h('div', { class: 'conveyor-head' }, h('h3', null, 'Темп против эталона'), h('span', { class: 'muted' }, 'склейки по минутам против лучших выпусков конкурентов; замер делает монтажёр после каждой сборки (studio/bin/tempo.mjs)')),
+    Object.entries(P.films).map(([film, list]) => {
+      const cur = list.at(-1), prev = list.length > 1 ? list.at(-2) : null;
+      const slow = t.minuteCuts != null ? cur.minutes.filter((m) => m.cuts < t.minuteCuts) : [];
+      const kinds = Object.keys(P.kindNames).filter((k) => (cur.kinds && cur.kinds[k]) || (t.kinds && t.kinds[k]));
+      return h('div', { class: 'tempo-film' },
+        h('div', { class: 'tempo-main' },
+          h('div', { class: 'tempo-title' }, h('b', null, FILM_RU[film] || film), h('span', { class: 'muted' }, `замер «${cur.name}»${cur.measured ? `, ${when(cur.measured)}` : ''}, ${fmtDur(cur.seconds)}, планов ${cur.shots ?? '—'}${prev ? `; пунктиром прежний замер «${prev.name}»` : ''}`),
+            t.minuteCuts != null ? h('span', { class: 'tempo-goal' }, `жёлтая линия: цель эталона, от ${t.minuteCuts} склеек в минуту`) : null),
+          tempoChart(cur, prev, t.minuteCuts),
+          slow.length ? h('div', { class: 'tempo-slow' }, `Минуты медленнее эталона (${slow.length}): `, slow.map((m, i) => h('span', { title: m.scenes.join(', ') }, `${i ? '; ' : ''}${m.m + 1}-я: ${m.cuts}${m.scenes.length ? ` (${m.scenes.slice(0, 4).join(', ')})` : ''}`)))
+            : h('div', { class: 'tempo-fine' }, 'По склейкам ни одна минута не медленнее эталона.')),
+        h('div', { class: 'tempo-side' },
+          vs('склеек в минуту', cur.cutsPerMin, t.cutsPerMin, t.cutsPerMin == null ? null : cur.cutsPerMin >= t.cutsPerMin),
+          vs('хук: планов за 30 с', cur.hookShots, t.hookShots, t.hookShots == null || cur.hookShots == null ? null : cur.hookShots >= t.hookShots),
+          vs('медиана плана', cur.median, t.median, t.median == null ? null : cur.median <= t.median, ' с'),
+          vs('слов в минуту', cur.wpm == null ? null : Math.round(cur.wpm), t.wpm == null ? null : Math.round(t.wpm), t.wpm == null || cur.wpm == null ? null : cur.wpm <= t.wpm * 1.3),
+          kinds.length ? h('div', { class: 'tempo-kinds' }, h('div', { class: 'muted' }, 'типы планов, % (наш / эталон)'),
+            kinds.map((k) => { const o = cur.kinds?.[k] ?? 0, e = t.kinds?.[k] ?? 0; return h('div', { class: 'tempo-kind' }, h('span', null, P.kindNames[k]), h('div', { class: 'tempo-bars' }, h('i', { class: 'ours', style: { width: `${Math.min(100, o)}%` } }), h('i', { class: 'ref', style: { width: `${Math.min(100, e)}%` } })), h('span', { class: 'mono' }, `${o} / ${e}`)); })) : null));
+    }));
+}
+
 // конвейер фильма (studio/ROLES.md): по строке на фильм, шесть шагов, текущий подсвечен; данные /api/pipeline
 const PIPE_RU = { done: 'готово', now: 'идёт', begun: 'начато', wait: 'ждёт' };
 function pipelineBlock() {
@@ -379,6 +428,7 @@ function renderEpisode() {
   const sc = p.script;
   fill(root,
     pipelineBlock(),
+    tempoBlock(),
     h('div', { class: 'board-bar' }, h('h2', null, `Эпизод ${p.episode.replace(/\D+/g, '')}: производство`), epSel,
       h('div', { class: 'ep-len', title: 'длительность всех планов против цели 22 минуты' },
         h('span', null, `по планам ${fmtT(p.planSeconds).replace(/\.\d$/, '')} из 22:00`),

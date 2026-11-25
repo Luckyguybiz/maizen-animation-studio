@@ -407,6 +407,38 @@ function softBody() {
     classes: Object.fromEntries(Object.entries(classes).map(([id, c]) => [id, { name: c.name, rule: c.rule || '', lesson: c.lesson || '' }])),
   };
 }
+/**
+ * Темп фильмов против эталона конкурентов (монтажёр: studio/bin/tempo.mjs, studio/tempo/): цель из benchmark.json и два
+ * последних замера каждого фильма из history (замеры по плану; замер детектором по ролику идёт, только если других нет).
+ */
+function tempoBody() {
+  const dir = path.join(STUDIO, 'tempo');
+  const bench = (() => { try { return JSON.parse(fs.readFileSync(path.join(dir, 'benchmark.json'), 'utf8')); } catch { return null; } })();
+  const t = bench?.target || null;
+  const KIND = { d: 'диалог', a: 'действие', c: 'погоня', g: 'шутка', r: 'реакция', e: 'место' };
+  const films = {};
+  let files = []; try { files = fs.readdirSync(path.join(dir, 'history')).filter((f) => f.endsWith('.json')).sort(); } catch { /* замеров нет */ }
+  for (const f of files) {
+    let h; try { h = JSON.parse(fs.readFileSync(path.join(dir, 'history', f), 'utf8')); } catch { continue; }
+    const film = /series[\\/]+([^\\/]+)[\\/]/.exec(String(h.source || ''))?.[1];
+    if (!film || !Array.isArray(h.minutes)) continue;
+    const kinds = h.by_kind || {}, total = Object.values(kinds).reduce((s, x) => s + (x.n || 0), 0);
+    (films[film] ||= []).push({
+      name: f.replace(/^\d{8}-\d{4}-/, '').replace(/\.json$/, ''), measured: h.measured || null, detector: !!h.detector, seconds: h.seconds ?? null, shots: h.shots ?? null,
+      cutsPerMin: h.cuts_per_min ?? null, median: h.median ?? null, p90: h.p90 ?? null, wpm: h.wpm ?? null, hookShots: h.hook_30s?.shots ?? null,
+      minutes: h.minutes.map((m) => ({ m: m.m, cuts: m.cuts, words: m.words ?? null, scenes: (m.scenes || []).map((x) => String(x)).slice(0, 8) })),
+      kinds: total ? Object.fromEntries(Object.entries(kinds).filter(([, x]) => x.n).map(([k, x]) => [k, Math.round((100 * x.n) / total)])) : null,
+    });
+  }
+  for (const k of Object.keys(films)) {
+    const plan = films[k].filter((x) => !x.detector);
+    films[k] = (plan.length ? plan : films[k]).slice(-2);
+  }
+  return {
+    target: t ? { minuteCuts: t.minute_cuts?.median ?? null, hookShots: t.hook_30s_shots ?? null, cutsPerMin: t.cuts_per_min?.median ?? null, median: t.median_shot ?? null, p90: t.p90_shot ?? null, wpm: t.wpm?.median ?? null, kinds: Object.fromEntries(Object.entries(t.by_kind || {}).filter(([, x]) => x.share).map(([k, x]) => [k, x.share])) } : null,
+    kindNames: KIND, made: bench?.made || null, films,
+  };
+}
 /** последний замер локальных моделей (bin/learn.mjs eval, AI-MODELS.md «Как модели учатся»): коротко, для блока «Софт» */
 function learnSummary() {
   const e = lastLearnEval();
@@ -579,6 +611,7 @@ async function handleApi(req, res, url) {
   if (p === '/api/sessions' && m === 'GET') return json(res, 200, lanesBody());
   if (p === '/api/deadlines' && m === 'GET') return json(res, 200, deadlinesForLanes());
   if (p === '/api/pipeline' && m === 'GET') return json(res, 200, pipelineState({ review: (ep) => { try { return filmReview(ep); } catch { return null; } } }));   // конвейер фильма (lib/pipeline.mjs, ROLES.md)
+  if (p === '/api/tempo' && m === 'GET') return json(res, 200, tempoBody());   // темп против эталона (studio/tempo, монтажёр)
   if (p === '/api/soft' && m === 'GET') return json(res, 200, softBody());   // очередь «Софт» (lib/soft.mjs, ENGINEER.md)
   if (p === '/api/models' && m === 'GET') return json(res, 200, modelsState());
   if (p === '/api/downloads' && m === 'GET') return json(res, 200, downloadsBody());
@@ -907,7 +940,7 @@ const GATE_JSON = new Set(['.json']);
 // каждый модуль, который грузит ui/app.js: без ready.js (25.11) страница у вошедшего не открывалась вовсе
 const GUEST_UI = new Map(['style.css', 'app.js', 'panels.js', 'stage.js', 'util.js', 'ready.js', 'soft.js'].map((f) => [`/${f}`, f]));
 const GUEST_API = new Set(['/api/state', '/api/events', '/api/feed', '/api/stage/plans', '/api/stage/meta', '/api/stage/frames', '/api/resources', '/api/sessions',
-  '/api/deadlines', '/api/models', '/api/downloads', '/api/gpu', '/api/production', '/api/review', '/api/publish', '/api/soft', '/api/pipeline']);
+  '/api/deadlines', '/api/models', '/api/downloads', '/api/gpu', '/api/production', '/api/review', '/api/publish', '/api/soft', '/api/pipeline', '/api/tempo']);
 let studioPage = null;   // { mtime, csp }: страница студии несёт встроенную карту модулей, её отпечаток идёт в защиту страницы
 function studioCsp() {
   const file = path.join(UI, 'index.html');
