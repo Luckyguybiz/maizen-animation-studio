@@ -136,7 +136,8 @@ export function parseScript(text, file) {
     if (tok[0] === 'put' && tok[2] === 'off') { sc.put[tok[1]] = 'off'; continue; }
     if (tok[0] === 'put') { const [, id, at, pose, face] = tok; const p = vec(at); sc.put[id] = { place: [p[0], p[1], p[2] ?? 0, ...(p[3] !== undefined ? [p[3]] : [])], pose: pose ?? 'stand_neutral', face: face ?? 'calm' }; continue; }
     if (tok[0] === 'prop') { sc.props.push(propOf(tok.slice(1))); continue; }
-    // accept KIND ID BEAT(1-based) why...: a gap that is meant, named by the beat (its first shot)
+    // accept KIND ID BEAT(1-based) why...: a gap that is meant, named by the beat (its first shot); ID `-` for a gap of
+    // the shot itself (empty)
     if (tok[0] === 'accept') { (sc.accept ??= []).push({ kind: tok[1], who: tok[2], beat: Number(tok[3]) - 1, why: tok.slice(4).join(' ') }); continue; }
     if (tok[0] !== 'beat') throw new Error(`${where}: не понял «${tok[0]}»`);
     const [, lens, hero, ...opts] = tok;
@@ -270,6 +271,19 @@ export function buildScene(sc, takes) {
       }
     }
     if (doors) doorState = doors;
+    // a shot without a line (the owner, 25.11.2026: a third less speech, more action) still holds a reaction with its
+    // sound (the standard's rule `empty`): a face or close shot lasts a reaction (1.0 s), and a beat with no sound of
+    // its own gets a note of the game by the mood of its first face, at the moment of its first face or pose
+    if (!beat.say) {
+      if ((beat.lens === 'face' || beat.lens === 'close') && (beat.dur ?? Infinity) > 1.0) beat.dur = 1.0;
+      if (!beat.snd?.length) {
+        const acts = Object.values(beat.acts ?? {}).flat().filter((x) => x.face || x.pose).sort((p, q) => (p.t ?? 0) - (q.t ?? 0));
+        const mood = acts.find((x) => x.face)?.face ?? 'calm';
+        const name = { joy: 'note/pling', laugh: 'note/pling', smug: 'note/pling', love: 'note/harp', fear: 'note/bass', worry: 'note/bass', cry: 'note/bass', sad: 'note/bass', anger: 'note/bassattack', surprise: 'note/bell' }[mood] ?? 'note/harp2';
+        const f = sound(name);
+        if (f) beat.snd = [[Math.max(0.1, acts[0]?.t ?? 0.2), f, -10]];
+      }
+    }
     // who listens looks at who speaks (the standard's rule gaze), unless the beat walks or names its own look
     const walks = Object.values(beat.acts ?? {}).some((xs) => xs.some((x) => x.walk || x.move));
     if (beat.say && !beat.gaze && !walks && !beat.touch) beat.gaze = { on: beat.say.who };
@@ -320,7 +334,7 @@ export function buildScene(sc, takes) {
   const caps = [...(plan.captions ?? [])].sort((p, q) => p.t0 - q.t0);
   for (let k = 0; k + 1 < caps.length; k++) if (caps[k].t1 > caps[k + 1].t0 - 0.04) caps[k].t1 = Math.round((caps[k + 1].t0 - 0.04) * 1000) / 1000;
   for (const a of fixes._accept ?? []) plan.accept.push(a);
-  for (const a of sc.accept ?? []) beatOf.forEach((b, k) => { if (b === a.beat) plan.accept.push({ gap: `${a.kind} ${a.who}@${k + 1}`, why: a.why }); });
+  for (const a of sc.accept ?? []) beatOf.forEach((b, k) => { if (b === a.beat) plan.accept.push({ gap: a.who === '-' ? `${a.kind}@${k + 1}` : `${a.kind} ${a.who}@${k + 1}`, why: a.why }); });
   for (const l of plan.lines ?? []) l.sub = false;
   // a sleeper flat on its back: the head bent a little forward onto the pillow, the eyes shut, a snore that lifts the chin
   for (const s of plan.shots) for (const [id, a] of Object.entries(s.actors)) {

@@ -8,7 +8,7 @@
 cast JJ MIKC
 put JJ -42.5,-20.5,180 stand_worried worry
 put MIKC -42.5,-9,0 stand_smile love
-beat wide JJ dur=2.2 | JJ turn -50 @0.5 | JJ turn 100 @1.1 | JJ face worry @0.2 | snd block/wooden_door/open1 @0.1 -8 | snd note/harp @0.3 -10
+beat point JJ dur=2.2 eye=-41,4.8,-12.5 look=-42.5,3.6,-18 fov=54 | JJ walk -42.5,-17.5 @0.1 dur=0.5 | JJ turn -50 @0.7 | JJ turn 100 @1.3 | JJ face worry @0.2 | snd block/wooden_door/open1 @0.1 -8 | snd note/harp @0.3 -10
 beat point JJ eye=-38.5,4.2,-12.5 look=-42.5,3.4,-18.5 fov=50 | JJ: Mikey? You there? | JJ walk -42.5,-15 @0.4 | JJ face worry @0.2
 beat wide MIKC | MIKC: Good morning... | MIKC face love @0.1 | fx hearts MIKC @0.2 dur=2 rate=1.5
 beat full MIKC dur=2.2 | MIKC hold bouquet scale=0.4 | MIKC walk -42.5,-11.5 @0.1 dur=1.4 | MIKC lift 0.3 @0.4 | MIKC lift 0.3 @1.0 | fx hearts MIKC @0.1 dur=2.0 rate=2 | snd note/harp2 @0.3 -8
@@ -68,7 +68,7 @@ beat face MIKC | MIKC face love @0.3 | fx hearts MIKC @0.3 dur=1.6 rate=2 | MIKC
 beat full MIKC dur=2.2 | MIKC hold cake scale=0.45 | MIKC pose hold_up_trophy @0.2 | MIKC lift 0.4 @0.5 | fx hearts MIKC @0.3 dur=1.6 rate=2 | fx sparkles MIKC @0.5 | snd random/levelup @0.4 -10
 beat face JJ | JJ face anger @0.1 | JJ: Noooo! | JJ pose scream_arms_up @0.2 | cam shake=0.4 shake_t=0.2 | fx angry JJ @0.3
 beat wide JJ dur=2.4 | JJ walk -41,-8 run @0.1 dur=0.7 | JJ pose fall_forward @0.8 | fx land JJ @1.1 | snd damage/fallsmall @1.1 -6 | fx dust JJ @1.1 tex=dirt | MIKC hold cake scale=0.45 | MIKC walk -42.5,-1 @0.2 dur=1.6
-beat wide MIKC dur=2.4 | MIKC hold cake scale=0.45 | MIKC pose carry_front @0.1 | MIKC walk -42.5,4 @0.3 | MIKC: Byeee!
+beat wide MIKC dur=2.4 | MIKC hold cake scale=0.45 | MIKC pose carry_front @0.1 | MIKC walk -42.5,4 @0.3 | MIKC: Byeee! | JJ wave @0.5 dur=1.2 | JJ face worry @0.3
 beat close JJ | JJ pose sad_slump @0.2 | JJ face sad @0.2 | JJ: Even CAKE doesn't work! | fx tears JJ @0.5 dur=1.6
 beat wide JJ dur=1.8 | JJ pose sit_ground_sad @0.2 | JJ face sad @0.1 | fx dust JJ @0.4 tex=dirt | snd note/bass @0.4 -10
 
@@ -80,14 +80,14 @@ put VIL2 -110,-16,90 stand_smile love
 beat wide JJ dur=1.8 | JJ face sad @0.1 | fx tears JJ @0.2 dur=2.2 | snd note/bass @0.5 -10
 beat close JJ | JJ: What do I do? | JJ face cry @0.2 | JJ face worry @1.6 | JJ face cry @2.8
 beat full VIL | VIL walk -88,-4 @0.2 | VIL: Hmm? | VIL face surprise @1.0
-beat medium VIL dur=1.8 | VIL pose head_tilt_curious @0.2 | fx emote VIL @0.3 icon=question dur=1.0
-beat close JJ dur=1.2 | JJ pose sit_ground_sad @0.1 | JJ face sad @0.1 | JJ face cry @1.6 | JJ face sad @3.0
+beat medium VIL dur=1.8 | VIL pose head_tilt_curious @0.2 | fx emote VIL @0.3 icon=question dur=1.0 | VIL turn 30 @0.9 dur=0.4
+beat close JJ dur=1.0 | JJ pose sit_ground_sad @0.1 | JJ face cry @0.3 | fx tears JJ @0.3 dur=0.7
 accept hang JJ 5 JJ сидит на земле и рассказывает о беде: тело у земли, живут лицо и слёзы
 accept hang JJ 2 JJ сидит на земле у скамейки и плачет: тело у земли, живут лицо и слёзы
 accept slide JJ 5 JJ сидя опускает плечи (sit_ground в sit_ground_sad): ступни у земли сдвигаются
 beat wide VIL2 dur=2.4 | VIL2 walk -98,-14 @0.1 | VIL2 face love @0.1 | fx hearts VIL2 @0.2 dur=2 rate=1.5 | VIL2: Hmmm... hmmm... | snd note/harp @0.4 -10
 beat close VIL2 dur=1.6 | VIL2 face love @0.0 | VIL2 lift 0.3 @0.3 | VIL2 lift 0.3 @0.9 | fx hearts VIL2 @0.0 dur=1.6 rate=3 | snd note/harp2 @0.2 -8
-beat medium VIL dur=1.8 | VIL pose point_forward @0.3 | gaze VIL2
+beat medium VIL dur=1.8 | VIL pose point_forward @0.3 | gaze VIL2 | JJ pose head_tilt_curious @0.4 | JJ face worry @0.3
 beat medium JJ dur=1.8 | JJ turn -90 @0.2 dur=0.4 | JJ face surprise @0.5 | fx emote JJ @0.6 icon=exclaim dur=0.9 | gaze VIL2
 beat close JJ | JJ face surprise @0.2 | JJ: He's charmed too! By the same book! | fx emote JJ @0.3 icon=exclaim dur=1.0
 beat close VIL dur=1.2 | VIL pose point_up @0.2 | fx emote VIL @0.3 icon=idea dur=1.2 | snd note/pling @0.3 -6
@@ -101,7 +101,7 @@ cast JJ
 put JJ 50,-2,0 sneak worry
 beat wide JJ dur=2.6 | JJ walk 50,-12 @0.2 | JJ pose sneak @0.2 | snd note/bass @0.4 -10
 beat close JJ | JJ: My sister's lair. | JJ face worry @0.1 | fx sweat JJ @0.3 | JJ pose look_left @0.3
-beat wide JJ dur=2.2 | JJ walk 46,-14 @0.1 dur=1.2 | JJ pose sneak @0.1 | JJ pose hide_peek @1.3 | JJ face worry @0.2 | snd step/grass1 @0.4 -12 | snd step/grass2 @0.9 -12
+beat wide JJ dur=2.2 | JJ walk 46,-12.5 @0.1 dur=1.2 | JJ pose sneak @0.1 | JJ pose hide_peek @1.3 | JJ face worry @0.2 | snd step/grass1 @0.4 -12 | snd step/grass2 @0.9 -12
 beat point JJ eye=57,4.6,-4 look=50,3.8,-12 fov=46 | JJ turn -40 @0.2 | JJ turn 80 @0.8 | JJ: Nobody's home... I hope. | JJ face fear @0.2
 beat point JJ eye=55.5,3.6,-5.5 look=50,3.2,-15.5 fov=50 | JJ walk 50,-16.5 @0.2 | JJ pose sneak @0.2 | snd step/wood1 @0.8 -12 | snd block/wooden_door/open1 @1.6 -8
 beat wide JJ dur=2.2 | light blocky-pink | set JJ at=50,-24,0 pose=sneak face=surprise | JJ: Whoa! Everything is PINK! | JJ walk 50,-28 @0.6

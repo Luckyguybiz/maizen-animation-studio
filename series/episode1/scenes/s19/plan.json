@@ -59,7 +59,7 @@
     "on": "JJ",
     "rig": "wide",
     "auto": false,
-    "az": 120,
+    "az": -120,
     "dist": 0.78,
     "push": 0.2,
     "orbit": 6,
@@ -86,7 +86,7 @@
    ]
   },
   {
-   "dur": 2.566666666666667,
+   "dur": 2.033333333333333,
    "at": [
     0,
     0,
@@ -120,25 +120,19 @@
        "ease": "smooth"
       },
       {
-       "t": 0.64,
+       "t": 0.58,
        "lift": 0.16,
        "dur": 0.25,
        "ease": "linear"
       },
       {
-       "t": 1.1,
+       "t": 1.13,
        "lift": 0.16,
        "dur": 0.25,
        "ease": "linear"
       },
       {
-       "t": 1.5,
-       "lift": 0.16,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": 2.25,
+       "t": 1.72,
        "lift": 0.16,
        "dur": 0.33,
        "ease": "linear"
@@ -190,7 +184,7 @@
    ]
   },
   {
-   "dur": 1.8666666666666667,
+   "dur": 2.2,
    "at": [
     0,
     0,
@@ -208,9 +202,99 @@
      "face": "worry",
      "act": [
       {
+       "t": 0.1,
+       "walk": [
+        [
+         46,
+         -12.5
+        ]
+       ],
+       "dur": 1.2
+      },
+      {
+       "t": 0.1,
+       "pose": "sneak",
+       "dur": 0.35,
+       "ease": "smooth"
+      },
+      {
+       "t": 0.2,
+       "face": "worry"
+      },
+      {
+       "t": 1.3,
+       "pose": "hide_peek",
+       "dur": 0.35,
+       "ease": "smooth"
+      },
+      {
+       "t": 1.42,
+       "lift": 0.16,
+       "dur": 0.33,
+       "ease": "linear"
+      },
+      {
+       "t": 1.97,
+       "lift": 0.16,
+       "dur": 0.33,
+       "ease": "linear"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "rig": "wide",
+    "auto": false,
+    "az": 160,
+    "dist": 0.78,
+    "push": 0.2,
+    "orbit": 6,
+    "ease": "smooth"
+   },
+   "light": "blocky-plain",
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 1.8666666666666667,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      46,
+      -12.5,
+      82.875
+     ],
+     "pose": "hide_peek",
+     "face": "worry",
+     "act": [
+      {
        "t": 0.18,
-       "pose": "shrug",
-       "dur": 0.2
+       "lift": 0.16,
+       "dur": 0.25,
+       "ease": "linear"
       },
       {
        "t": 0.2,
@@ -234,13 +318,9 @@
       },
       {
        "t": 0.91,
-       "pose": "point_forward",
-       "dur": 0.2
-      },
-      {
-       "t": 1.52,
-       "pose": "look_left",
-       "dur": 0.25
+       "lift": 0.16,
+       "dur": 0.25,
+       "ease": "linear"
       },
       {
        "t": 1.54,
@@ -265,7 +345,7 @@
     ],
     "fov": 46,
     "push": 0.12,
-    "orbit": 6,
+    "orbit": -6,
     "ease": "smooth"
    },
    "fx": [
@@ -275,7 +355,7 @@
      "t": 0.2,
      "key": "face fear",
      "auto": true,
-     "seed": 393
+     "seed": 524
     }
    ],
    "light": "blocky-plain",
@@ -313,11 +393,11 @@
    "actors": {
     "JJ": {
      "place": [
-      50,
-      -12,
-      40
+      46,
+      -12.5,
+      122.875
      ],
-     "pose": "look_left",
+     "pose": "hide_peek",
      "face": "fear",
      "act": [
       {
@@ -352,10 +432,225 @@
     ],
     "fov": 50,
     "push": 0.12,
-    "orbit": -6,
+    "orbit": 6,
     "ease": "smooth"
    },
    "light": "blocky-plain",
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 1.3666666666666667,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      50,
+      -24,
+      0
+     ],
+     "pose": "sneak",
+     "face": "surprise",
+     "act": [
+      {
+       "t": 0.6,
+       "walk": [
+        [
+         50,
+         -28
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "rig": "close",
+    "auto": false,
+    "az": 40,
+    "dist": 0.9,
+    "orbit": -16,
+    "push": 0.05
+   },
+   "light": "blocky-pink",
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 0.8333333333333334,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      50,
+      -24,
+      0
+     ],
+     "pose": "sneak",
+     "face": "surprise",
+     "act": [
+      {
+       "t": -0.767,
+       "walk": [
+        [
+         50,
+         -28
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "rig": "face",
+    "auto": false,
+    "az": 14,
+    "dist": 1.3,
+    "aim": -0.45,
+    "push": 0.12,
+    "orbit": 6,
+    "ease": "smooth"
+   },
+   "light": "blocky-pink",
+   "continued": true,
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 1.2333333333333334,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      50,
+      -28,
+      0
+     ],
+     "pose": "sneak",
+     "face": "surprise",
+     "act": [
+      {
+       "t": 0.18,
+       "lift": 0.16,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 0.3,
+       "face": "smug"
+      },
+      {
+       "t": 0.55,
+       "lift": 0.16,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 0.6,
+       "pose": "stand_worried",
+       "dur": 0.35,
+       "ease": "smooth"
+      },
+      {
+       "t": 0.95,
+       "lift": 0.16,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 1.29,
+       "lift": 0.16,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 2.08,
+       "lift": 0.16,
+       "dur": 0.33,
+       "ease": "linear"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "rig": "close",
+    "auto": false,
+    "az": -20,
+    "dist": 0.9,
+    "orbit": -16,
+    "push": 0.05
+   },
+   "light": "blocky-plain",
+   "gaze": {
+    "on": "JJ",
+    "who": []
+   },
    "props": [
     {
      "kind": "jj_door_w",
@@ -387,91 +682,51 @@
     "JJ": {
      "place": [
       50,
-      -24,
+      -28,
       0
      ],
      "pose": "sneak",
      "face": "surprise",
      "act": [
       {
-       "t": 0.18,
+       "t": -1.053,
        "lift": 0.16,
        "dur": 0.25,
        "ease": "linear"
       },
       {
-       "t": 0.6,
-       "walk": [
-        [
-         50,
-         -28
-        ]
-       ]
-      }
-     ]
-    }
-   },
-   "cam": {
-    "on": "JJ",
-    "rig": "close",
-    "auto": false,
-    "az": 40,
-    "dist": 0.9,
-    "orbit": 16,
-    "push": 0.05
-   },
-   "light": "blocky-pink",
-   "props": [
-    {
-     "kind": "jj_door_w",
-     "at": [
-      -44.75,
-      0,
-      -19.7656
-     ]
-    },
-    {
-     "kind": "jj_door_e",
-     "at": [
-      -40.25,
-      0,
-      -19.7656
-     ]
-    }
-   ]
-  },
-  {
-   "dur": 1.0333333333333334,
-   "at": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "actors": {
-    "JJ": {
-     "place": [
-      50,
-      -24,
-      0
-     ],
-     "pose": "sneak",
-     "face": "surprise",
-     "act": [
+       "t": -0.933,
+       "face": "smug"
+      },
       {
-       "t": -0.987,
+       "t": -0.683,
        "lift": 0.16,
        "dur": 0.25,
        "ease": "linear"
       },
       {
-       "t": -0.567,
-       "walk": [
-        [
-         50,
-         -28
-        ]
-       ]
+       "t": -0.633,
+       "pose": "stand_worried",
+       "dur": 0.35,
+       "ease": "smooth"
+      },
+      {
+       "t": -0.283,
+       "lift": 0.16,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 0.057,
+       "lift": 0.16,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 0.847,
+       "lift": 0.16,
+       "dur": 0.33,
+       "ease": "linear"
       }
      ]
     }
@@ -480,120 +735,9 @@
     "on": "JJ",
     "rig": "medium",
     "auto": false,
-    "az": -24,
+    "az": 24,
     "dist": 1,
     "push": 0.16,
-    "orbit": -6,
-    "ease": "smooth"
-   },
-   "light": "blocky-pink",
-   "continued": true,
-   "props": [
-    {
-     "kind": "jj_door_w",
-     "at": [
-      -44.75,
-      0,
-      -19.7656
-     ]
-    },
-    {
-     "kind": "jj_door_e",
-     "at": [
-      -40.25,
-      0,
-      -19.7656
-     ]
-    }
-   ]
-  },
-  {
-   "dur": 1.7666666666666666,
-   "at": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "actors": {
-    "JJ": {
-     "place": [
-      50,
-      -28,
-      0
-     ],
-     "pose": "sneak",
-     "face": "surprise",
-     "act": [
-      {
-       "t": 0.18,
-       "lift": 0.16,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": 0.3,
-       "face": "smug"
-      },
-      {
-       "t": 0.58,
-       "lift": 0.16,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": 0.6,
-       "pose": "stand_worried",
-       "dur": 0.35,
-       "ease": "smooth"
-      },
-      {
-       "t": 1.05,
-       "lift": 0.16,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": 1.46,
-       "lift": 0.16,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": 1.82,
-       "lift": 0.16,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": 2.24,
-       "lift": 0.16,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": 2.76,
-       "lift": 0.16,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": 3.44,
-       "lift": 0.16,
-       "dur": 0.33,
-       "ease": "linear"
-      }
-     ]
-    }
-   },
-   "cam": {
-    "on": "JJ",
-    "rig": "face",
-    "auto": false,
-    "az": 14,
-    "dist": 1.3,
-    "aim": -0.45,
-    "push": 0.12,
     "orbit": 6,
     "ease": "smooth"
    },
@@ -602,118 +746,6 @@
     "on": "JJ",
     "who": []
    },
-   "props": [
-    {
-     "kind": "jj_door_w",
-     "at": [
-      -44.75,
-      0,
-      -19.7656
-     ]
-    },
-    {
-     "kind": "jj_door_e",
-     "at": [
-      -40.25,
-      0,
-      -19.7656
-     ]
-    }
-   ]
-  },
-  {
-   "dur": 2,
-   "at": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "actors": {
-    "JJ": {
-     "place": [
-      50,
-      -28,
-      0
-     ],
-     "pose": "sneak",
-     "face": "surprise",
-     "act": [
-      {
-       "t": -1.587,
-       "lift": 0.16,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": -1.467,
-       "face": "smug"
-      },
-      {
-       "t": -1.187,
-       "lift": 0.16,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": -1.167,
-       "pose": "stand_worried",
-       "dur": 0.35,
-       "ease": "smooth"
-      },
-      {
-       "t": -0.717,
-       "lift": 0.16,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": -0.307,
-       "lift": 0.16,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": 0.053,
-       "lift": 0.16,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": 0.473,
-       "lift": 0.16,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": 0.993,
-       "lift": 0.16,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": 1.673,
-       "lift": 0.16,
-       "dur": 0.33,
-       "ease": "linear"
-      }
-     ]
-    }
-   },
-   "cam": {
-    "on": "JJ",
-    "rig": "close",
-    "auto": false,
-    "az": -20,
-    "dist": 0.9,
-    "orbit": -16,
-    "push": 0.05
-   },
-   "light": "blocky-plain",
-   "gaze": {
-    "on": "JJ",
-    "who": []
-   },
    "continued": true,
    "props": [
     {
@@ -735,7 +767,7 @@
    ]
   },
   {
-   "dur": 2,
+   "dur": 1.8,
    "at": [
     0,
     0,
@@ -778,9 +810,9 @@
     "on": "JJ",
     "rig": "close",
     "auto": false,
-    "az": 20,
+    "az": -20,
     "dist": 0.9,
-    "orbit": 16,
+    "orbit": -16,
     "push": 0.05
    },
    "fx": [
@@ -790,7 +822,7 @@
      "t": 0.2,
      "icon": "exclaim",
      "dur": 1,
-     "seed": 1179
+     "seed": 1310
     },
     {
      "type": "sparkles",
@@ -806,7 +838,7 @@
       60,
       200
      ],
-     "seed": 1180
+     "seed": 1311
     }
    ],
    "props": [
@@ -907,11 +939,11 @@
     "on": "JJ",
     "rig": "face",
     "auto": false,
-    "az": -14,
+    "az": 14,
     "dist": 1.3,
     "aim": -0.45,
     "push": 0.12,
-    "orbit": -6,
+    "orbit": 6,
     "ease": "smooth"
    },
    "fx": [
@@ -924,7 +956,7 @@
       60,
       200
      ],
-     "seed": 1310
+     "seed": 1441
     }
    ],
    "light": "blocky-plain",
@@ -954,49 +986,32 @@
  ],
  "lines": [
   {
-   "t": 0.15,
-   "who": "JJ",
-   "text": "Phew...",
-   "voice": "E:/ai-voice/work/ep1/takes/f6c3df241db765a3e01e.wav",
-   "sub": false
-  },
-  {
    "t": 2.78,
    "who": "JJ",
-   "text": "The pink house... my sister's lair.",
-   "voice": "E:/ai-voice/work/ep1/takes/d8832793dd861405b631.wav",
+   "text": "My sister's lair.",
    "sub": false
   },
   {
-   "t": 5.347,
+   "t": 7.013,
    "who": "JJ",
    "text": "Nobody's home... I hope.",
    "voice": "E:/ai-voice/work/ep1/takes/3bb8d4eb6e0753aa3804.wav",
    "sub": false
   },
   {
-   "t": 8.813,
+   "t": 10.48,
    "who": "JJ",
-   "text": "Whoa... everything is PINK!",
-   "voice": "E:/ai-voice/work/ep1/takes/0cb86ba299323cc15f6f.wav",
+   "text": "Whoa! Everything is PINK!",
    "sub": false
   },
   {
-   "t": 11.013,
+   "t": 12.68,
    "who": "JJ",
-   "text": "Okay. Find the book, find the cure, get out. Easy.",
-   "voice": "E:/ai-voice/work/ep1/takes/99cd1ba992e787d3c895.wav",
+   "text": "Find the cure. Get out.",
    "sub": false
   },
   {
-   "t": 14.75,
-   "who": "JJ",
-   "text": "There! On the table!",
-   "voice": "E:/ai-voice/work/ep1/takes/5bd4a716d264292c4015.wav",
-   "sub": false
-  },
-  {
-   "t": 16.78,
+   "t": 16.88,
    "who": "JJ",
    "text": "The book of LOVE spells!",
    "voice": "E:/ai-voice/work/ep1/takes/76bcbdf4e8d4c69047f3.wav",
@@ -1016,17 +1031,32 @@
     "gain": -10
    },
    {
-    "t": 7.833,
+    "t": 5.033,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/step/grass1.ogg",
+    "gain": -12
+   },
+   {
+    "t": 5.533,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/step/grass2.ogg",
+    "gain": -12
+   },
+   {
+    "t": 9.5,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/step/wood1.ogg",
     "gain": -12
    },
    {
-    "t": 8.633,
+    "t": 10.3,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/block/wooden_door/open1.ogg",
     "gain": -8
    },
    {
-    "t": 17,
+    "t": 15.05,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/bell.ogg",
+    "gain": -10
+   },
+   {
+    "t": 17.1,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/mob/evocation_illager/cast1.ogg",
     "gain": -12
    }
@@ -1038,7 +1068,11 @@
    "why": "резкая смена позы (испуг, прыжок, рывок): ступни сдвигаются на долю шага"
   },
   {
-   "gap": "slide JJ@7",
+   "gap": "slide JJ@3",
+   "why": "резкая смена позы (испуг, прыжок, рывок): ступни сдвигаются на долю шага"
+  },
+  {
+   "gap": "slide JJ@8",
    "why": "резкая смена позы (испуг, прыжок, рывок): ступни сдвигаются на долю шага"
   }
  ],
@@ -1049,8 +1083,9 @@
   }
  ],
  "_notes": [
-  "план 5: длинный план с репликой разрезан на 1.17 с вторым ракурсом full",
-  "план 7: длинный план с репликой разрезан на 1.77 с вторым ракурсом medium"
+  "план 6: длинный план с репликой разрезан на 1.37 с вторым ракурсом close",
+  "план 8: объектив close заменён на medium: лиц уже 2 из 7, больше доли стандарта",
+  "план 8: длинный план с репликой разрезан на 1.23 с вторым ракурсом full"
  ],
  "_beatOf": [
   0,
@@ -1058,11 +1093,12 @@
   2,
   3,
   4,
-  4,
   5,
   5,
   6,
-  7
+  6,
+  7,
+  8
  ],
  "title": "Розовый дом: крадусь внутрь"
 }
