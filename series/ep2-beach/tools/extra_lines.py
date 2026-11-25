@@ -41,6 +41,8 @@ EXTRA = {
         # the two shots at the start (the owner, 25.11, #67: another angle): the pillagers at their game
         (1, 0.6, 'BOSS', 'Hah! Nobody beats us!'),
         (2, 0.2, 'P1', "Mine! I've got it!"),
+        # the manager, #120: a sound of the fall, no words
+        (19, 0.02, 'MIK', 'Oooof!'),
     ],
     'part3': [
         (4, 0.2, 'MIK', 'Mmm, watermelon! Want some, JJ?'),
@@ -136,7 +138,7 @@ EXTRA = {
 # who looks at whom in a shot (the standard's gaze: a listener does not look away from who speaks): per part, shot
 # number -> (who is looked at, who looks)
 GAZE = {
-    'part2v': {20: ('JJ', ['SIS']), 27: ('BOSS', ['P1']), 30: ('JJ', ['SIS']), 32: ('MIK', ['JJ'])},
+    'part2v': {27: ('BOSS', ['P1']), 30: ('JJ', ['SIS']), 32: ('MIK', ['JJ'])},
     'part5': {1: ('JJ', ['SIS']), 5: ('SIS', ['JJ']), 14: ('JJ', ['SIS']), 22: ('SIS', ['JJ']), 25: ('SIS', ['JJ']), 32: ('JJ', ['SIS']),
               34: ('BOSS', ['P1']), 41: ('BOSS', ['P1']), 4: ('BOSS', ['P2'])},
     'part4': {14: ('JJ', ['SIS'])},

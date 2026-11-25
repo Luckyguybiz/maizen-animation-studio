@@ -134,11 +134,11 @@ cue(t + 0.2, 'entity/player/attack/sweep1', -6)
 
 # 12. wide over the pier: the ring whirls down at JJ standing at the end
 t = shot(1.3, {
-    # (the manager, #114: his head jerked; he must look like someone catching a thing from above): arms up to it, his
-    # eyes on it the whole way down, no shake of the head
-    'JJ': actor(PE[0], PE[1] + 3, 0, 'look_up', 'surprise', act=[{'t': 0.15, 'pose': 'arms_up'}, {'t': 0.9, 'pose': 'hands_up_small'}], dy=2.5, life=False),
-}, cam('JJ', [PE[0] + 15, 5.0, PE[1] + 17], [PE[0] + 1, 9.5, PE[1] + 4], 54),   # low, up at him and at what falls to him
-    gaze={'at': [PE[0] + 1.0, 13.0, PE[1] + 6.0], 'who': ['JJ']},
+    # (the manager, #114: his head jerked; the pose stays, he looks out over the water for Mikey, the ring coming down
+    # on him from behind): no shake, no breathing nod of the head, his eyes on the sea where Mikey is
+    'JJ': actor(PE[0], PE[1] + 3, 0, 'stand_worried', 'worry', dy=2.5, life=False),
+}, cam('JJ', [PE[0] + 14, 7.0, PE[1] + 16], [PE[0] - 2, 4.0, PE[1] + 2], 46),
+    gaze={'at': [SEA_MIK[0], 1.0, SEA_MIK[1]], 'who': ['JJ']},
     props=[prop('duckring', [PE[0] + 10, 22, PE[1] + 30], to=[PE[0], 14, PE[1] + 3], tm=0.0, dur=1.3, arc=3, spin=900, scale=RING)])
 cue(t, 'entity/player/attack/sweep2', -8)
 
@@ -174,15 +174,17 @@ accept(f'wall lifering@{k}', 'круг падает с JJ в воду')
 # 15. low at the water (the owner, 24.11: a funny fall with the effects of a splash): a tower of spray, the ring bobbing
 SPL = [PE[0] + 9, SEA_Y + 0.2, PE[1] + 3]
 t = shot(1.1, {
-    'JJ': actor(PE[0] + 9, PE[1] + 3, 0, 'fall_back', 'fear', act=shake(0.0, 1.0, 1.0), dy=-6.0),
-}, cam('JJ', [PE[0] + 17, 3.6, PE[1] + 12], [PE[0] + 9, 4.0, PE[1] + 3], 44, shake=0.5, shake_t=0.05),
-    props=swim('duckring', (PE[0] + 10.5, PE[1] + 3.5), (PE[0] + 11.5, PE[1] + 4.5), 1.1, scale=RING, splash=0, arc=0.15)[0],
+    # (the manager, #115: the duck must stay on him, it floated off): he bobs up in the spray, the duck round him
+    'JJ': actor(PE[0] + 9, PE[1] + 3, 0, 'tread_a', 'fear', act=busy('tread_a', 'tread_b', 0.0, 3.0, 0.3), dy=-2.6, wear=[DUCK_WET]),
+}, cam('JJ', [PE[0] + 17, 3.6, PE[1] + 12], [PE[0] + 9, 3.0, PE[1] + 3], 44, shake=0.5, shake_t=0.05),
     fx=[{'type': 'splash', 't': 0.05, 'at': SPL, 'count': 30, 'fall': 0}, {'type': 'splash', 't': 0.25, 'at': SPL, 'count': 20},
         {'type': 'poof', 't': 0.1, 'at': [SPL[0], SPL[1] + 1.5, SPL[2]], 'count': 12, 'color': [235, 245, 255]},
         {'type': 'splash', 't': 0.6, 'at': SPL, 'count': 10}])
 cue(t + 0.05, 'liquid/heavy_splash', -2)
 accept(f'wall lifering@{k_now()}', 'круг качается на воде')
-accept(f'hand JJ@{k_now()}', 'JJ под водой, над ним качается круг')
+accept(f'hand JJ@{k_now()}', 'JJ в воде в своей уточке, брызги')
+for g in ('wall', 'ground', 'slide'):
+    accept(f'{g} JJ@{k_now()}', 'JJ в воде по грудь в уточке')
 cue(t + 0.4, 'liquid/splash2', -8)
 
 # 16. the sister: oops (her hand beside her mouth, the face clear)

@@ -507,7 +507,8 @@ def game_creatures():
 # their heroes who were meant to face each other stood back to back, the lens went round them to their faces (front_cams)
 # and the owner saw «персонажи смотрят не туда, стоят спинами» (#99, #105-#109). Their yaws and turns are mirrored here;
 # a shot staged with yaw_to (or by hand in the engine's way) says so with yaw_ok=True. part3 is staged anew with yaw_to.
-LEGACY_YAW = {'part12', 'part2v', 'part4', 'part4m', 'part5', 'part6', 'part7', 'part8', 'part8s', 'part8b', 'part9'}
+# (part2v is not here: it was staged again on 24.11 in the engine's way; the referee facing his court showed it, #117)
+LEGACY_YAW = {'part12', 'part4', 'part4m', 'part5', 'part6', 'part7', 'part8', 'part8s', 'part8b', 'part9'}
 
 
 def mirror_legacy_yaw():

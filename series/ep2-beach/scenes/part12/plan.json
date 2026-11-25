@@ -3338,20 +3338,13 @@
      "place": [
       5,
       -95,
-      -131.6,
+      -99.5,
       2.5
      ],
-     "pose": "look_up",
-     "face": "surprise",
+     "pose": "stand_worried",
+     "face": "worry",
+     "life": false,
      "act": [
-      {
-       "t": 0.15,
-       "pose": "arms_up"
-      },
-      {
-       "t": 0.9,
-       "pose": "hands_up_small"
-      },
       {
        "t": 1,
        "cycle": "shake",
@@ -3359,28 +3352,27 @@
        "hz": 1.4
       },
       {
-       "t": 0.2,
+       "t": 0.05,
        "cycle": "shake",
-       "cdur": 0.7,
+       "cdur": 1.75,
        "hz": 1.4
       }
-     ],
-     "life": false
+     ]
     }
    },
    "cam": {
     "on": "JJ",
     "eye": [
-     20,
-     5,
-     -81
+     19,
+     7,
+     -82
     ],
     "look": [
-     6,
-     9.5,
-     -94
+     3,
+     4,
+     -96
     ],
-    "fov": 54
+    "fov": 46
    },
    "props": [
     {
@@ -3535,22 +3527,13 @@
       -110
      ],
      "scale": 0.22
-    },
-    {
-     "kind": "seabuoy",
-     "at": [
-      197.5,
-      -0.5,
-      -110
-     ],
-     "scale": 0.22
     }
    ],
    "gaze": {
     "at": [
-     6,
-     13,
-     -92
+     45,
+     1,
+     -62
     ],
     "who": [
      "JJ"
@@ -4149,22 +4132,73 @@
       14,
       -95,
       0,
-      -6
+      -2.6
      ],
-     "pose": "fall_back",
+     "pose": "tread_a",
      "face": "fear",
      "act": [
       {
        "t": 0,
-       "cycle": "shake",
-       "cdur": 1,
-       "hz": 1
+       "pose": "tread_a"
+      },
+      {
+       "t": 0.3,
+       "pose": "tread_b"
+      },
+      {
+       "t": 0.6,
+       "pose": "tread_a"
+      },
+      {
+       "t": 0.9,
+       "pose": "tread_b"
+      },
+      {
+       "t": 1.2,
+       "pose": "tread_a"
+      },
+      {
+       "t": 1.5,
+       "pose": "tread_b"
+      },
+      {
+       "t": 1.8,
+       "pose": "tread_a"
+      },
+      {
+       "t": 2.1,
+       "pose": "tread_b"
+      },
+      {
+       "t": 2.4,
+       "pose": "tread_a"
+      },
+      {
+       "t": 2.7,
+       "pose": "tread_b"
       },
       {
        "t": 0,
        "lift": 0.2,
        "dur": 0.9,
        "ease": "smooth"
+      }
+     ],
+     "wear": [
+      {
+       "kind": "duckring",
+       "part": "Torso",
+       "at": [
+        0,
+        0.15,
+        0
+       ],
+       "scale": 0.09,
+       "turn": [
+        0,
+        0,
+        0
+       ]
       }
      ]
     }
@@ -4178,7 +4212,7 @@
     ],
     "look": [
      14,
-     4,
+     3,
      -95
     ],
     "fov": 44,
@@ -4234,46 +4268,6 @@
     }
    ],
    "props": [
-    {
-     "kind": "duckring",
-     "at": [
-      15.5,
-      0.1,
-      -94.5
-     ],
-     "to": [
-      16,
-      0.1,
-      -94
-     ],
-     "tm": 0,
-     "dur": 0.55,
-     "arc": 0.15,
-     "scale": 0.09,
-     "yaw": 135,
-     "spin": 0,
-     "t1": 0.55
-    },
-    {
-     "kind": "duckring",
-     "at": [
-      16,
-      0.1,
-      -94
-     ],
-     "to": [
-      16.5,
-      0.1,
-      -93.5
-     ],
-     "tm": 0.55,
-     "dur": 0.55,
-     "arc": -0.09,
-     "scale": 0.09,
-     "yaw": 135,
-     "spin": 0,
-     "t0": 0.55
-    },
     {
      "kind": "seabuoy",
      "at": [
@@ -8997,7 +8991,19 @@
   },
   {
    "gap": "hand JJ@17",
-   "why": "JJ под водой, над ним качается круг"
+   "why": "JJ в воде в своей уточке, брызги"
+  },
+  {
+   "gap": "wall JJ@17",
+   "why": "JJ в воде по грудь в уточке"
+  },
+  {
+   "gap": "ground JJ@17",
+   "why": "JJ в воде по грудь в уточке"
+  },
+  {
+   "gap": "slide JJ@17",
+   "why": "JJ в воде по грудь в уточке"
   },
   {
    "gap": "wall lifering@19",

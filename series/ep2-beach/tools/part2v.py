@@ -92,9 +92,13 @@ for k in (0.2, 0.6, 1.0, 1.4):
     cue(t + k, f'block/sand/sand{3 + int(k * 5)}', -12)
 
 # 3. the boss catches the ball and turns round, smug
-t = shot(1.8, {'BOSS': actor(*BOSS_P, 0, 'hands_up_small', 'smug', act=[{'t': 0.0, 'turn': 180, 'dur': 0.4}, {'t': 0.5, 'pose': 'arms_crossed_smug'}])},
+# (the manager, #116: the ball stood still in the air): it comes in an arc from his mate into his hands, he catches it
+# and holds it in his hand as he turns round
+t = shot(1.8, {'BOSS': actor(*BOSS_P, 0, 'hands_up_small', 'smug', act=[{'t': 0.35, 'turn': 180, 'dur': 0.4}, {'t': 0.8, 'pose': 'stand_neutral'}],
+                             props=[{'kind': 'vball', 'hand': 'Right', 'scale': VB, 't0': 0.35}])},
          cam('BOSS', [BOSS_P[0] - 2, 4.6, BOSS_P[1] + 7], [BOSS_P[0], 4.4, BOSS_P[1]], 40),
-         props=[prop('vball', [BOSS_P[0] + 0.9, 3.4, BOSS_P[1] - 0.6], scale=VB, t1=0.5)])
+         props=[ball([P1_P[0], 6.0, P1_P[1] - 1], [BOSS_P[0] + 0.3, 5.6, BOSS_P[1] - 0.6], tm=0.0, dur=0.35, arc=2.0, t1=0.35)])
+cue(t + 0.35, 'entity/player/attack/weak1', -8)
 say(t + 0.4, 'BOSS', 'Well, well... beach babies.', 1.3)
 accept(f'wall BOSS@{k_now()}', 'главарь держит мяч в руке')
 
@@ -172,8 +176,8 @@ for g in ('slide', 'ground'):
     accept(f'{g} P2@{k_now()}', 'разбойник отпрыгивает от мяча и садится в песок')
 
 # 14. Mikey up on his chair points: point to JJ
-t = shot(1.4, referee('sit_point', act=busy('sit_point', 'sit_wave', 0.0, 1.4, 0.45)),
-         cam('MIK', [CH[0] - 6, 6.6, CH[1] + 3], [CH[0], 7.0, CH[1]], 40))
+t = shot(1.4, referee('sit_point', 'laugh', act=busy('sit_point', 'sit_wave', 0.0, 1.4, 0.45)),
+         cam('MIK', [CH[0] - 4.2, 7.6, CH[1] + 2.0], [CH[0], 8.2, CH[1]], 40), fx=[fx('emote', 'MIK', 0.1, icon='exclaim', dur=1.0), fx('sparkles', 'MIK', 0.3)])
 say(t + 0.1, 'MIK', 'Point, JJ!', 0.8)
 seat_ok(k_now())
 
@@ -202,10 +206,12 @@ seat_ok(k_now(), 'мяч сбивает Майки с вышки судьи')
 
 # 18. behind the chair: Mikey lands flat on the sand in a puff, then sits up dizzy
 LAND = (CH[0] + 5.0, CH[1])
-t = shot(1.4, {'MIK': actor(*LAND, 90, 'lying_back', 'dizzy', act=[{'t': 0.0, 'lift': 0.4, 'dur': 0.25}, {'t': 0.7, 'pose': 'sit_dizzy'}] + shake(0.8, 0.6, 1.5))},
-         cam('MIK', [LAND[0] + 4, 3.0, LAND[1] + 5], [LAND[0], 1.2, LAND[1]], 42),
-         fx=[fx('dust', 'MIK', 0.25, tex='sand'), fx('dizzy', 'MIK', 0.3, dur=1.0)])
-cue(t + 0.25, 'block/sand/sand17', 0)
+# (the manager, #118: he hung in the air as he began to fall): the shot opens as he hits the sand, a puff and a shake
+t = shot(1.4, {'MIK': actor(*LAND, 90, 'lying_back', 'dizzy', act=[{'t': 0.7, 'pose': 'sit_dizzy'}] + shake(0.8, 0.6, 1.5))},
+         cam('MIK', [LAND[0] + 4, 3.0, LAND[1] + 5], [LAND[0], 1.2, LAND[1]], 42, shake=0.4, shake_t=0.0),
+         fx=[fx('dust', 'MIK', 0.0, tex='sand'), fx('crumbs', 'MIK', 0.05, tex='sand'), fx('dizzy', 'MIK', 0.3, dur=1.0)])
+cue(t + 0.0, 'block/sand/sand17', 0)
+cue(t + 0.0, 'damage/fallsmall', -4)
 accept(f'wall MIK@{k_now()}', 'Майки падает спиной на песок')
 
 # 19. JJ and the sister on their side of the net wince, both turned to the chair (the sister on the near side of him)
@@ -286,8 +292,8 @@ t = shot(1.6, {'BOSS': actor(BOSS_P[0], BOSS_P[1] - 5, 180, 'lying_back', 'dizzy
 cue(t + 0.2, 'mob/pillager/hurt1', -6)
 
 # 28. Mikey, back up on his chair: game, JJ's team wins
-t = shot(1.6, referee('sit_wave', act=busy('sit_wave', 'sit_point', 0.0, 1.6, 0.4)),
-         cam('MIK', [CH[0] - 6, 6.6, CH[1] + 3], [CH[0], 7.0, CH[1]], 40), fx=[fx('sparkles', 'MIK', 0.2)])
+t = shot(1.6, referee('sit_wave', 'laugh', act=busy('sit_wave', 'sit_point', 0.0, 1.6, 0.4)),
+         cam('MIK', [CH[0] - 4.2, 7.6, CH[1] + 2.0], [CH[0], 8.2, CH[1]], 40), fx=[fx('sparkles', 'MIK', 0.2), fx('hearts', 'MIK', 0.6)])
 say(t + 0.1, 'MIK', "Game! JJ's team wins!", 1.3)
 cue(t + 0.1, 'note/flute', -2)
 seat_ok(k_now())
@@ -317,11 +323,6 @@ cue(t + 1.0, 'random/burp', -14)
 for k in range(1, k_now() + 1):
     accept(f'wall vball@{k}', 'мяч пролетает над сеткой и сквозь её прутья')
 
-# the referee faces the court now (the yaw of the old staging mirrored): the lens on his left, his pointing arm away from
-# his face
-for k, dz in ((8, -8.0), (29, -6.0)):
-    c = S['shots'][k - 1]['cam']
-    c['eye'] = [c['eye'][0], c['eye'][1], c['eye'][2] + dz]
 accept('hand BOSS@4', 'главарь ловит мяч у лица')
 for sh in S['shots']:
     sh.setdefault('props', []).append(prop('vnet', [NX, 0, NZ], scale=0.125))

@@ -194,7 +194,7 @@ import game_cells as _gc
 for _k, _v in {**_gc.chicken_frames(), **_gc.crab_frames()}.items():
     PROPS[_k] = {'cells': _v}
 PROPS['duckring'] = {'cells': _gc.duck_float(), 'hand': 0}
-PROPS['vball'] = {'cells': _gc.volleyball()}
+PROPS['vball'] = {'cells': _gc.volleyball(), 'hand': 0}
 PROPS['vnet'] = {'cells': _gc.volley_net()}
 PROPS['spade'] = {'cells': _gc.item_cells('iron_shovel'), 'hand': 0}
 PROPS['spade_gold'] = {'cells': _gc.item_cells('golden_shovel'), 'hand': 0}
