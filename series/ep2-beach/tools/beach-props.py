@@ -196,6 +196,8 @@ for _k, _v in {**_gc.chicken_frames(), **_gc.crab_frames()}.items():
 PROPS['duckring'] = {'cells': _gc.duck_float(), 'hand': 0}
 PROPS['vball'] = {'cells': _gc.volleyball(), 'hand': 0}
 PROPS['vnet'] = {'cells': _gc.volley_net()}
-PROPS['spade'] = {'cells': _gc.item_cells('iron_shovel'), 'hand': 0}
-PROPS['spade_gold'] = {'cells': _gc.item_cells('golden_shovel'), 'hand': 0}
-PROPS['spade_wood'] = {'cells': _gc.item_cells('wooden_shovel'), 'hand': 0}
+# 'hand' turns the item about the forearm: 90 = out of the fist forward, the blade to what is dug (0 put it along the arm
+# over the shoulder, behind the back: the owner's notes #133, #134)
+PROPS['spade'] = {'cells': _gc.item_cells('iron_shovel'), 'hand': 90}
+PROPS['spade_gold'] = {'cells': _gc.item_cells('golden_shovel'), 'hand': 90}
+PROPS['spade_wood'] = {'cells': _gc.item_cells('wooden_shovel'), 'hand': 90}
