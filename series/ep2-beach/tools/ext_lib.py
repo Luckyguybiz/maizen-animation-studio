@@ -53,11 +53,37 @@ HEAD = 4.15          # the height of a standing hero's head (studs): what a lens
 EYE = 4.7            # the height of the lens of a standing talk
 
 
+KNOWN = {}
+
+
 def part(pid):
+    """a new scene; the ids of its lines are kept from voice/lines.json by speaker and text (a line cut or added in the
+    middle no longer shifts the ids, and with them the takes, of every line after it)"""
     global PREFER
     ep2lib.part(pid)
     POS.clear()
     PREFER = None
+    KNOWN.clear()
+    try:
+        import json as _j
+        for l in _j.load(open(ep2lib.LINES_OUT, encoding='utf-8')):
+            if l['part'] == pid:
+                KNOWN.setdefault((l['who'], l['text']), []).append(l['id'])
+    except (OSError, ValueError):
+        pass
+
+
+def say(t, who, text, dur, key=None):
+    if key is None:
+        used = {l['id'] for l in S['lines']}
+        free = [i for i in KNOWN.get((who, text), []) if i not in used]
+        if free:
+            key = free[0]
+        else:
+            nums = [int(i.rsplit('_', 1)[1]) for ids in KNOWN.values() for i in ids if i.rsplit('_', 1)[1].isdigit()]
+            nums += [int(i.rsplit('_', 1)[1]) for i in used if i.rsplit('_', 1)[1].isdigit()]
+            key = f"{S['id']}_{max(nums, default=0) + 1:02d}"
+    return ep2lib.say(t, who, text, dur, key=key)
 
 
 def prefer(fn):
