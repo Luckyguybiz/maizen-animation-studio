@@ -137,8 +137,8 @@ beat wide JJ dur=1.8 | MIK@0.15: Go, go, go! | MIK: Haha! | JJ walk -70,-12 -74,
 
 === s09 | Прятки за прилавком | light=blocky-plain
 cast JJ MIK SIS VIL
-put JJ -90,-26,180 hide_peek fear
-put MIK -87.5,-26,180 hide_peek worry
+put JJ -90,-26,180 sit_scared fear
+put MIK -87.5,-26,180 sit_scared worry
 put SIS -94,-14,-90 vamp_creep joy
 put VIL -81.5,-25,180 stand_neutral calm
 beat close JJ | JJ: Shhh... she's coming! | JJ face fear @0.1 | fx sweat JJ @0.2
@@ -147,7 +147,7 @@ beat face MIK | MIK face worry @0.1 | MIK: Don't. Make. A. Sound. | fx sweat MIK
 beat medium VIL | VIL face surprise @0.1 | VIL pose head_tilt_curious @0.2 | VIL: Hmm? | gaze SIS
 beat close SIS | SIS: You, villager! Did you see my husband? | SIS pose point_forward @0.2 | SIS face anger @0.2
 beat close VIL | VIL pose shrug @0.2 | VIL: Hmm-hmm. | VIL face calm @0.1 | snd mob/villager/idle1 @0.2 -6
-beat face JJ | JJ face fear @0.1 | JJ pose hide_peek | fx sweat JJ @0.1 | cam punch=0.15 punch_t=0.3 | JJ: Eep!
+beat face JJ | JJ face fear @0.1 | fx sweat JJ @0.1 | cam punch=0.15 punch_t=0.3 | JJ: Eep!
 beat medium SIS | SIS face anger @0.1 | SIS: Ugh! Fine! I'll find you later, JJ! | fx angry SIS @0.3 | SIS pose angry_fists @0.3
 beat full SIS | SIS@0.15: Grr! | SIS grow 0.05 @1.2 | fx poof SIS @1.2 | snd random/pop @1.2 -3 | fx spell SIS @0.8 dur=0.6 color=150,60,200
 beat medium JJ cast=JJ,MIK | set JJ pose=stand_worried | set MIK pose=stand_neutral | JJ: Phew... she's gone. | JJ face calm @0.3 | MIK face joy @0.4
