@@ -1,44 +1,93 @@
-// Вкладка «Готовое»: все ролики, которые уже есть на диске, одним списком по группам, и плеер, который идёт по ним подряд.
-// Владелец, 2026-11-25: «чтобы я мог смотреть что уже готово, вот прям всё». Данные: /api/state (episodes и scenes).
+// Вкладка «Готовое»: что смотреть. Сверху то, что ждёт решения владельца или менеджера, ниже фильмы (части свёрнуты под
+// фильмом), в самом низу свёрнутая группа старых версий.
+// Владелец, 25.11.2026: «чтобы я мог смотреть что уже готово, вот прям всё». 26.11.2026: не мог найти, что смотреть:
+// вкладка начиналась со старого черновика, старого финала и превью, а ролик на одобрение шёл после них.
+// Данные: /api/state (episodes и scenes) и /api/pipeline (на каком шаге фильм: что сейчас на одобрении).
 import { h, fmtDur, when } from './util.js';
 
-const V = { root: null, video: null, list: null, head: null, items: [], cur: null, auto: true, go: null };
+const V = { root: null, video: null, list: null, head: null, items: [], cur: null, auto: true, go: null, pipe: null, pipeAt: 0, st: null, open: new Set(), picked: false };
 
-/** ролики из состояния студии: группы в порядке «что смотреть первым» */
+const newer = (a, b) => Date.parse(a || 0) > Date.parse(b || 0);
+/** шаг фильма из конвейера: { state, note } */
+const stepOf = (film, id) => (V.pipe?.films || []).find((f) => f.id === film)?.steps?.find((s) => s.id === id) || null;
+const filmTitle = (film, fallback) => (V.pipe?.films || []).find((f) => f.id === film)?.title || fallback || film;
+
+/** ролики из состояния студии: что ждёт решения, фильмы, старые версии */
 function collect(st) {
-  const groups = [];
-  const add = (title, hint, items) => { if (items.length) groups.push({ title, hint, items }); };
-  const ofEp = (e, title) => ({ id: e.id, title: title || e.title, url: e.video?.url || null, duration: e.video?.duration ?? e.duration ?? null, updated: e.video?.mtime || e.updated, rendering: !!e.rendering, progress: e.progress ?? null, critic: e.critic || null });
+  const item = (e, title, more = {}) => ({ id: e.id, title, url: e.video?.url || null, duration: e.video?.duration ?? e.duration ?? null, updated: e.video?.mtime || e.updated, rendering: !!e.rendering, progress: e.progress ?? null, critic: e.critic || null, ...more });
+  const sceneItem = (s) => ({ id: s.id, title: s.title, url: s.video.url, duration: s.video.duration ?? s.duration, updated: s.video.mtime });
+  const waiting = [], soon = [], films = [], old = [];
+  const used = new Set();
   const pieces = st.episodes.filter((e) => e.piece);
-  const epNames = [...new Set(pieces.map((e) => e.piece.episode))];
-  for (const ep of epNames) {
-    const n = /\d+/.exec(ep)?.[0] || '';
+  for (const e of pieces) used.add(e.id);
+
+  // ---- фильмы одним планом движка (эпизод 1): черновик целиком и его куски
+  for (const ep of [...new Set(pieces.map((e) => e.piece.episode))]) {
+    const name = filmTitle(ep, `Эпизод ${/\d+/.exec(ep)?.[0] || ''}`);
     const of = (kind) => pieces.filter((e) => e.piece.episode === ep && e.piece.kind === kind);
-    const short = (e) => ofEp(e, e.title.replace(/^Эпизод \d+: [^,]+, /, '').replace(/^кусок/, 'Кусок'));
-    const film = st.episodes.find((e) => e.id === `${ep}-film`);
-    // свой черновик-склейка (render/preview/<эп>-draft-whole.mp4: куски подряд без перерисовки), пока движок не собрал film-draft.mp4
-    const isWhole = (e) => /draft-whole/i.test(e.piece.name);
-    const glued = film ? null : of('preview').find(isWhole);
-    const drafts = of('draft');
-    const stale = glued && drafts.some((e) => e.video && Date.parse(e.video.mtime) > Date.parse(glued.video?.mtime || 0));
-    const whole = (film ? [ofEp(film, 'Весь черновик одним видео')] : glued ? [ofEp(glued, stale ? 'Весь черновик одним видео (куски уже новее)' : 'Весь черновик одним видео')] : []).map((x) => ({ ...x, whole: true }));
-    add(`Эпизод ${n}: черновик`, whole.length ? 'весь эпизод одним видео, ниже он же кусками по 2 минуты; ждёт вашего одобрения' : 'куски по 2 минуты, одним видео ещё не склеен; ждёт вашего одобрения', [...whole, ...drafts.map(short)]);
-    const film4k = st.episodes.find((e) => e.id === `${ep}-film4k`);
-    add(`Эпизод ${n}: финал`, film4k ? 'финальный фильм' : 'старые куски прежнего финала в 4K', [...(film4k ? [{ ...ofEp(film4k, 'Весь финальный фильм'), whole: true }] : []), ...of('4k').map(short)]);
-    add(`Эпизод ${n}: превью`, 'короткие сборки для показа', of('preview').filter((e) => !isWhole(e)).map(short));
+    const short = (e) => item(e, e.title.replace(/^Эпизод \d+: [^,]+, /, '').replace(/^кусок/, 'Кусок'));
+    const film = st.episodes.find((e) => e.id === `${ep}-film`), film4k = st.episodes.find((e) => e.id === `${ep}-film4k`);
+    for (const e of [film, film4k]) if (e) used.add(e.id);
+    const drafts = of('draft').filter((e) => e.video);
+    // черновик целиком устарел, если хоть один кусок нарисован после него: идёт перерисовка
+    const fresh = film?.video ? drafts.filter((e) => newer(e.video.mtime, film.video.mtime)) : [];
+    const stale = !!(film?.video && fresh.length);
+    const ok = stepOf(ep, 'animation_ok'), anim = stepOf(ep, 'animation'), fin = stepOf(ep, 'final');
+    const group = { key: ep, title: name, items: [], parts: [], partsTitle: 'Куски черновика по 2 минуты' };
+    if (film?.video && !stale) {
+      const it = item(film, 'Черновик целиком', { whole: true });
+      group.items.push(it);
+      if (ok?.state === 'begun') waiting.push({ ...it, film: name, what: 'анимация на одобрение', why: 'черновик анимации целиком' });
+    }
+    if (stale) {
+      group.hint = `черновик перерисовывается: новых кусков ${fresh.length} из ${drafts.length}; целиком появится, когда дорисуются все`;
+      soon.push(`${name}: черновик дорисовывается (новых кусков ${fresh.length} из ${drafts.length})`);
+      old.push({ title: `${name}: прошлый черновик целиком`, hint: `собран ${when(film.video.mtime)}, с тех пор куски перерисованы`, items: [item(film, 'Прошлый черновик целиком', { whole: true })] });
+    } else if (!film?.video && anim && anim.state !== 'done' && anim.state !== 'wait') soon.push(`${name}: анимация в работе`);
+    group.parts = drafts.map((e) => ({ ...short(e), mark: stale ? (fresh.includes(e) ? 'новый' : 'прошлый') : null }));
+    if (film4k?.video) {
+      const it = item(film4k, 'Финал анимации целиком', { whole: true });
+      group.items.push(it);
+      if (fin?.state === 'begun' || fin?.state === 'now') waiting.push({ ...it, film: name, what: 'финал анимации', why: 'финальный рендер' });
+    }
+    if (group.items.length || group.parts.length) films.push(group);
+    // прежний финал кусками, превью и склейки для показа: старые версии
+    const k4 = of('4k').filter((e) => e.video);
+    if (k4.length && !film4k?.video) old.push({ title: `${name}: куски прежнего финала в 4K`, hint: 'нарисованы до правок, новый финал будет после одобрения анимации', items: k4.map(short) });
+    const prev = of('preview').filter((e) => e.video);
+    if (prev.length) old.push({ title: `${name}: превью и пробные склейки`, hint: 'короткие сборки для показа, собраны раньше', items: prev.map(short) });
   }
-  const used = new Set(pieces.map((e) => e.id));
+
+  // ---- фильмы из частей (пляж) и их монтаж; ранние пробы
   for (const e of st.episodes) {
-    if (used.has(e.id) || /-film(4k)?$/.test(e.id) || !e.video) continue;
+    if (used.has(e.id) || !e.video) continue;
+    const film = e.film || e.id.replace(/-montage$/, '');
+    const name = filmTitle(film, e.title.split(':')[0]);
     const sceneIds = new Set((e.parts || []).map((p) => p.scene));
-    const parts = st.scenes.filter((s) => s.video && (sceneIds.has(s.id) || s.id.startsWith(`${e.id}/`)));
+    const parts = e.montage ? [] : st.scenes.filter((s) => s.video && (sceneIds.has(s.id) || s.id.startsWith(`${e.id}/`)));
     for (const s of parts) used.add(s.id);
-    // монтаж (на одобрение идёт он): один ролик, части в нём порезаны; склейка частей аниматорами: ролик и его части для проверки
-    if (e.montage) { add(e.title, e.early ? 'собран до принятого финала анимации: не на одобрение (правило владельца: монтаж только после него)' : 'монтаж фильма после принятого финала анимации: его смотрят и одобряют владелец и менеджер', [{ ...ofEp(e, 'Монтаж целиком'), whole: true }]); continue; }
-    add(/^episode\d+$/i.test(e.id) ? `${e.title}: ранняя проба из сцен` : e.title, e.join ? 'сборка частей, по которой анимацию приняли, и сами части' : e.film ? 'сборка всех частей аниматорами: по ней владелец и менеджер одобряют анимацию; ниже сами части' : 'ролик целиком и его части', [{ ...ofEp(e, e.join ? 'Склейка целиком' : 'Весь ролик целиком'), whole: true }, ...parts.map((s) => ({ id: s.id, title: s.title, url: s.video.url, duration: s.video.duration ?? s.duration, updated: s.video.mtime }))]);
+    used.add(e.id);
+    if (e.montage) {
+      if (e.early) { old.push({ title: `${name}: монтаж, собранный до принятия анимации`, hint: 'не на одобрение: монтаж делается после принятого финала анимации', items: [item(e, 'Монтаж целиком', { whole: true })] }); continue; }
+      const it = item(e, 'Монтаж целиком', { whole: true });
+      let g = films.find((x) => x.key === film);
+      if (!g) films.push(g = { key: film, title: name, items: [], parts: [] });
+      g.items.unshift(it);
+      if (stepOf(film, 'montage_ok')?.state === 'begun') waiting.push({ ...it, film: name, what: 'монтаж на одобрение', why: 'монтаж фильма' });
+      continue;
+    }
+    if (!e.film && /^episode\d+$/i.test(e.id)) { old.push({ title: `${name}: ранняя проба из сцен`, hint: 'первые сцены, собранные до фильма', items: [item(e, 'Проба целиком', { whole: true }), ...parts.map(sceneItem)] }); continue; }
+    const it = item(e, e.join ? 'Склейка частей, по которой анимацию приняли' : 'Анимация целиком', { whole: true });
+    let g = films.find((x) => x.key === film);
+    if (!g) films.push(g = { key: film, title: name, items: [], parts: [] });
+    g.items.push(it);
+    g.parts = parts.map(sceneItem);
+    g.partsTitle = 'Части фильма';
+    if (stepOf(film, 'animation_ok')?.state === 'begun') waiting.push({ ...it, film: name, what: 'анимация на одобрение', why: 'сборка всех частей' });
   }
-  add('Остальные сцены', '', st.scenes.filter((s) => s.video && !used.has(s.id)).map((s) => ({ id: s.id, title: s.title, url: s.video.url, duration: s.video.duration ?? s.duration, updated: s.video.mtime })));
-  return groups;
+  const rest = st.scenes.filter((s) => s.video && !used.has(s.id)).map(sceneItem);
+  if (rest.length) old.push({ title: 'Отдельные сцены и пробы', hint: '', items: rest });
+  return { waiting, soon, films, old };
 }
 
 /** итог автопроверки кадров: только по этой версии файла; сомнения это «посмотри сам», а не ошибка */
@@ -59,10 +108,12 @@ function play(item, autoplay = true) {
   paint();
 }
 
+/** следующий ролик того же списка (части фильма идут подряд; после ролика целиком дальше не идём: части его повторяют) */
 function next(step = 1) {
-  const flat = V.items.filter((x) => x.url);
-  const i = flat.findIndex((x) => x.id === V.cur);
-  const n = flat[i + step];
+  const cur = V.items.find((x) => x.id === V.cur);
+  if (!cur) return;
+  const flat = V.items.filter((x) => x.url && x.seq === cur.seq);
+  const n = flat[flat.findIndex((x) => x.id === V.cur) + step];
   if (n) play(n);
 }
 
@@ -72,46 +123,93 @@ function paint() {
     h('b', null, cur ? `${cur.group}: ${cur.title}` : 'Выберите ролик слева'),
     cur ? h('span', { class: 'muted' }, ` ${fmtDur(cur.duration)}${cur.updated ? `, обновлено ${when(cur.updated)}` : ''}`) : null,
     h('span', { class: 'grow' }),
-    h('button', { class: 'btn small ghost', onclick: () => next(-1), title: 'предыдущий ролик' }, 'назад'),
-    h('button', { class: 'btn small ghost', onclick: () => next(1), title: 'следующий ролик' }, 'дальше'),
-    h('label', { class: 'ready-auto', title: 'после конца ролика сам включается следующий' }, h('input', { type: 'checkbox', checked: V.auto, onchange: (e) => { V.auto = e.target.checked; } }), ' подряд'),
+    h('button', { class: 'btn small ghost', onclick: () => next(-1), title: 'предыдущий ролик этого списка' }, 'назад'),
+    h('button', { class: 'btn small ghost', onclick: () => next(1), title: 'следующий ролик этого списка' }, 'дальше'),
+    h('label', { class: 'ready-auto', title: 'после конца части сама включается следующая часть' }, h('input', { type: 'checkbox', checked: V.auto, onchange: (e) => { V.auto = e.target.checked; } }), ' подряд'),
     cur ? h('button', { class: 'btn small', onclick: () => V.go(`scenes/${cur.id}`), title: 'открыть этот ролик во вкладке «Сцены»: там можно оставить правку на нужной секунде' }, 'Оставить правку') : null);
-  for (const el of V.list.querySelectorAll('.ready-item')) el.classList.toggle('on', el.dataset.id === V.cur);
+  for (const el of V.list.querySelectorAll('[data-id]')) el.classList.toggle('on', el.dataset.id === V.cur);
+}
+
+const row = (x) => h('button', { class: `ready-item ${x.url ? '' : 'off'}`, 'data-id': x.id, disabled: !x.url, onclick: () => play(V.items.find((y) => y.id === x.id)) },
+  h('span', { class: 'ready-t' }, x.title),
+  x.mark ? h('span', { class: `chip ${x.mark === 'новый' ? 'ok' : ''}` }, x.mark) : null,
+  x.rendering ? h('span', { class: 'chip warn' }, `рисуется${x.progress != null ? ` ${Math.round(x.progress * 100)}%` : ''}`) : null,
+  checkChip(x.critic),
+  h('span', { class: 'muted' }, x.url ? fmtDur(x.duration) : 'файла ещё нет'));
+
+/** свёрнутый список, который помнит, открыт ли он (список перерисовывается при каждом обновлении студии) */
+function fold(key, summary, ...kids) {
+  const d = h('details', { class: 'ready-fold' }, h('summary', null, summary), ...kids);
+  d.open = V.open.has(key);
+  d.addEventListener('toggle', () => { if (d.open) V.open.add(key); else V.open.delete(key); });
+  return d;
+}
+
+function render() {
+  const st = V.st;
+  if (!st) return;
+  const { waiting, soon, films, old } = collect(st);
+  // порядок «подряд»: у каждого списка свой номер, чтобы после ролика плеер не уходил в чужой список
+  let seq = 0;
+  const items = [];
+  const reg = (list, group, one = false) => { if (!one) seq++; for (const x of list) { if (one) seq++; items.push({ ...x, group, seq }); } };
+  for (const f of films) { reg(f.items, f.title, true); reg(f.parts, f.title); }
+  for (const g of old) reg(g.items, g.title);
+  V.items = items;
+  const sum = (list) => list.filter((x) => x.url).reduce((a, x) => a + (x.duration || 0), 0);
+  const top = V.list.scrollTop;
+  V.list.replaceChildren(
+    h('div', { class: 'ready-wait' },
+      h('div', { class: 'ready-wait-t' }, 'Ждёт вашего решения'),
+      ...waiting.map((w) => h('div', { class: 'ready-wait-item', 'data-id': w.id },
+        h('div', { class: 'ready-wait-name' }, h('b', null, w.film), `: ${w.what}`),
+        h('div', { class: 'muted' }, `${w.why}, ${fmtDur(w.duration)}${w.updated ? `, собрано ${when(w.updated)}` : ''}`),
+        h('div', { class: 'ready-wait-btns' },
+          h('button', { class: 'btn ready-watch', onclick: () => play(V.items.find((y) => y.id === w.id)) }, 'Смотреть'),
+          h('button', { class: 'btn small ghost', onclick: () => V.go('episode'), title: 'решение (одобрить или нужны правки) во вкладке «Эпизод», блок «Конвейер»' }, 'Одобрить или вернуть')))),
+      waiting.length ? null : h('div', { class: 'muted' }, 'Сейчас на одобрении ничего нет.'),
+      ...soon.map((t) => h('div', { class: 'ready-soon muted' }, `Скоро: ${t}`))),
+    ...films.map((f) => h('div', { class: 'ready-group' },
+      h('div', { class: 'ready-gt' }, h('b', null, f.title)),
+      f.hint ? h('div', { class: 'ready-hint muted' }, f.hint) : null,
+      ...f.items.map(row),
+      f.parts.length ? fold(`parts:${f.key}`, `${f.partsTitle || 'Части'} (${f.parts.length}, ${fmtDur(sum(f.parts))})`, ...f.parts.map(row)) : null)),
+    old.length ? fold('old', `Старые версии (${old.reduce((a, g) => a + g.items.length, 0)})`,
+      h('div', { class: 'ready-hint muted' }, 'прошлые черновики, прежний финал, превью, ранние пробы: на одобрение не идут'),
+      ...old.map((g) => h('div', { class: 'ready-old' },
+        h('div', { class: 'ready-gt' }, h('b', null, g.title), h('span', { class: 'muted' }, ` ${fmtDur(sum(g.items))}`)),
+        g.hint ? h('div', { class: 'ready-hint muted' }, g.hint) : null,
+        ...g.items.map(row)))) : null);
+  if (!films.length && !old.length) V.list.append(h('div', { class: 'empty' }, 'Готовых роликов пока нет'));
+  V.list.scrollTop = top;
+  // первым открывается то, что ждёт решения; без него последний смотренный ролик или первый из фильмов
+  if (!V.picked && (V.pipe || !V.cur)) {
+    let last = null; try { last = localStorage.getItem('studio-ready-cur'); } catch { /* */ }
+    const want = (waiting[0] && V.items.find((x) => x.id === waiting[0].id)) || V.items.find((x) => x.id === last && x.url) || V.items.find((x) => x.url);
+    if (want && want.id !== V.cur) play(want, false);
+    if (V.pipe) V.picked = true;
+  }
+  paint();
 }
 
 export function show(root, st, go) {
   V.go = go;
+  V.st = st;
   if (V.root !== root || !root.contains(V.video)) {
     V.root = root;
     V.video = h('video', { controls: true, playsinline: true, preload: 'metadata' });
-    V.video.addEventListener('ended', () => { if (V.auto) next(1); });
+    V.video.addEventListener('ended', () => { const cur = V.items.find((x) => x.id === V.cur); if (V.auto && cur && !cur.whole) next(1); });
     V.head = h('div', { class: 'ready-head' });
     V.list = h('div', { class: 'ready-list' });
     root.replaceChildren(h('div', { class: 'ready' }, V.list, h('div', { class: 'ready-main' }, V.head, h('div', { class: 'ready-video' }, V.video))));
+    V.picked = false;
   }
-  const groups = collect(st);
-  V.items = groups.flatMap((g) => g.items.map((x) => ({ ...x, group: g.title })));
-  const sumOf = (items) => { const parts = items.filter((x) => x.url && !x.whole); return (parts.length ? parts : items.filter((x) => x.url)).reduce((a, x) => a + (x.duration || 0), 0); };
-  const total = groups.reduce((a, g) => a + sumOf(g.items), 0);
-  const top = V.list.scrollTop;
-  V.list.replaceChildren(
-    h('div', { class: 'ready-sum' }, `Всего готово: ${fmtDur(total)}`),
-    ...groups.map((g) => h('div', { class: 'ready-group' },
-      h('div', { class: 'ready-gt' }, h('b', null, g.title), h('span', { class: 'muted' }, ` ${fmtDur(sumOf(g.items))}`)),
-      g.hint ? h('div', { class: 'ready-hint muted' }, g.hint) : null,
-      ...g.items.map((x) => h('button', { class: `ready-item ${x.url ? '' : 'off'}`, 'data-id': x.id, disabled: !x.url, onclick: () => play(V.items.find((y) => y.id === x.id)) },
-        h('span', { class: 'ready-t' }, x.title),
-        x.rendering ? h('span', { class: 'chip warn' }, `рисуется${x.progress != null ? ` ${Math.round(x.progress * 100)}%` : ''}`) : null,
-        checkChip(x.critic),
-        h('span', { class: 'muted' }, x.url ? fmtDur(x.duration) : 'файла ещё нет'))))));
-  if (!groups.length) V.list.append(h('div', { class: 'empty' }, 'Готовых роликов пока нет'));
-  V.list.scrollTop = top;
-  if (!V.cur) {
-    let last = null; try { last = localStorage.getItem('studio-ready-cur'); } catch { /* */ }
-    const first = V.items.find((x) => x.id === last && x.url) || V.items.find((x) => x.url);
-    if (first) play(first, false);
+  render();
+  // на каком шаге фильмы (что на одобрении): конвейер; не чаще раза в 15 секунд
+  if (Date.now() - V.pipeAt > 15000) {
+    V.pipeAt = Date.now();
+    fetch('/api/pipeline').then((r) => (r.ok ? r.json() : null)).then((p) => { if (p) { V.pipe = p; render(); } }).catch(() => {});
   }
-  paint();
 }
 
 export function hide() { if (V.video && !V.video.paused) V.video.pause(); }

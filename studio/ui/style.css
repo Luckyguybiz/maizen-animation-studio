@@ -768,3 +768,18 @@ pre.desc { white-space: pre-wrap; font-family: inherit; font-size: 13px; margin:
 .asset-card b, .asset-card span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .asset-card.unused { opacity: 0.45; }
 .asset-none { aspect-ratio: 3 / 4; display: flex; align-items: center; justify-content: center; border-radius: 6px; background: #1c1e24; color: #8a8f99; }
+
+/* «Готовое»: что ждёт решения (сверху), части под фильмом и старые версии свёрнуты */
+.ready-wait { background: linear-gradient(180deg, rgba(88, 196, 110, .13), rgba(88, 196, 110, .04)); border: 1px solid var(--green2); border-radius: 12px; padding: 12px; margin-bottom: 12px; }
+.ready-wait-t { font-size: 13px; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; color: var(--green2); margin-bottom: 8px; }
+.ready-wait-item { padding: 8px; border-radius: 9px; border: 1px solid transparent; margin-bottom: 6px; }
+.ready-wait-item.on { border-color: var(--green2); background: var(--panel2); }
+.ready-wait-name { font-size: 15.5px; margin-bottom: 2px; }
+.ready-wait-btns { display: flex; align-items: center; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+.btn.ready-watch { font-size: 16px; font-weight: 700; padding: 10px 26px; }
+.ready-soon { font-size: 12.5px; padding: 2px 8px; }
+.ready-fold { margin-top: 4px; }
+.ready-fold > summary { cursor: pointer; padding: 6px 8px; border-radius: 7px; color: var(--muted); font-size: 13px; user-select: none; }
+.ready-fold > summary:hover { background: var(--panel2); color: var(--text); }
+.ready-list > .ready-fold { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 4px 8px 8px; margin-bottom: 10px; }
+.ready-old { border-top: 1px solid var(--line); padding-top: 6px; margin-top: 6px; }
