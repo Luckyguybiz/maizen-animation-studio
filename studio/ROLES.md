@@ -52,7 +52,7 @@
 | Файлы | Владелец |
 |---|---|
 | `series/*/scenes/**`, `series/*/fix/**`, постановки `series/*/tools/part*.py`, `ext_x*.py`, мир, скины, текстуры, реквизит, `series/tools/make-scene*.py`, `render-film.py`, `film-check.py`, `fix.mjs` | Аниматор (зона сессии: её ролик и её части) |
-| `series/*/edit/**`, `series/tools/cut.py`, `series/*/montage-list.md`, `studio/bin/tempo.mjs`, `studio/tempo/**`, `studio/MONTAGE.md` | Монтажёр |
+| `series/*/edit/**`, `series/tools/cut.py`, `series/tools/inserts.py` (перебивки монтажа), `series/*/montage-list.md`, `studio/bin/tempo.mjs`, `studio/tempo/**`, `studio/MONTAGE.md` | Монтажёр |
 | голоса: `series/tools/voice-*.py`, `make-voices*.py`, `series/*/voice/**`; музыка и звуки: `make-music.py`, `ext_music.py`, `series/*/music/**`, `series/sounds/**`; главы `series/*/publish/chapters.txt` | Монтажёр |
 | `series/*/script/**`, README роликов 3-5 | Сценарист |
 | `sancho-engine/**`, `studio/**` (кроме названного выше) | Инженер студии |
