@@ -64,6 +64,25 @@ def skin_front(skin):
     return out
 
 
+FRAME_W = 960
+
+
+def small_frame(film, rel):
+    """The frame of the film is kept only as the source of the card (the card is 480 wide): a still of the renderer is a
+    PNG of about a megabyte, fifty of them were 55 MB in the repository and every re-render added as much. It is kept as
+    a JPEG 960 wide (about 100 KB); the PNG is removed."""
+    if not rel.lower().endswith('.png'):
+        return rel
+    src = os.path.join(film, rel)
+    out = rel[:-4] + '.jpg'
+    im = Image.open(src).convert('RGB')
+    if im.size[0] > FRAME_W:
+        im = im.resize((FRAME_W, max(1, round(im.size[1] * FRAME_W / im.size[0]))), Image.LANCZOS)
+    im.save(os.path.join(film, out), quality=88)
+    os.remove(src)
+    return out
+
+
 def main():
     ep = sys.argv[1]
     cfg = FILMS.get(ep, {'lib': 'series/%s/lib' % ep, 'game': 'series/%s/textures' % ep})
@@ -97,6 +116,8 @@ def main():
             use = {'hand': 'в руке', 'scene': 'на сцене', 'worn': 'надет'}
             line3 = ', '.join(use.get(u, u) for u in it.get('use', [])) + (' | кадры: ' + ', '.join(it['frames']) if it.get('frames') else '')
             # a model or a mob: the frame of the film where it is first seen (assets.mjs cards --render)
+            if it.get('frame') and os.path.exists(os.path.join(film, it['frame'])):
+                it['frame'] = small_frame(film, it['frame'])
             if pic is None and it.get('frame') and os.path.exists(os.path.join(film, it['frame'])):
                 pic = Image.open(os.path.join(film, it['frame'])).convert('RGB')
                 from_frame = True
