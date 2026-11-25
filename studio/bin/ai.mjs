@@ -377,6 +377,8 @@ try {
         for (const v of pick(r)) {
           console.log(`== ${r.key}, ролик ${v.name}`);
           console.log(!v.critic ? (paused ? `критик кадров: на паузе, этот ролик не проверялся` : 'критик кадров: ещё не проверял этот ролик (заявка поставлена; повтори с --wait 20)') : `критик кадров${v.critic.fresh ? '' : paused ? ' (ролик с тех пор изменился, отчёт устарел; критик на паузе, новой проверки не будет)' : ' (ролик с тех пор изменился, отчёт устарел; новая проверка в очереди)'}:\n${v.critic.text.replace(/^== .*\n/, '')}`);
+          // движение против референсов (процессор, без видеокарты; посчитанное лежит рядом с отчётом критика)
+          console.log(W.motionText(W.motionReport(r.key, v, { compute: !a['no-motion'] })));
         }
         if (r.kind === 'scene') console.log(fmtLines(r.lines));
         else if (!a.all && r.videos.length > 1) console.log(`у ${r.key} ещё ${r.videos.length - 1} роликов (${r.videos.slice(1).map((v) => `${v.name}: ${criticLine(v.critic)}`).join('; ')}). Все сразу: --all`);

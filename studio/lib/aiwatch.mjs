@@ -6,6 +6,8 @@
 //   фильм: папка с film.json (общий план фильма), ролики в ней и в подпапках (pieces, preview). Ключ: "episode1/film".
 import fs from 'node:fs';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { DATA, SERIES, LOGS, readJson } from './common.mjs';
 
 export const AI_DIR = path.join(DATA, 'ai');
@@ -92,6 +94,38 @@ export function criticReportFor(key, v) {
   const r = readJson(criticReportFile(key, v.file), null);
   if (!r) return null;
   return { ...r, fresh: r.videoSize === v.size && Math.abs(Date.parse(r.videoMtime) - v.mtimeMs) < 2000 };
+}
+
+/** Движение ролика против референсов (studio/tools/motion-ref.py --check; эталон studio/motion-ref, решение владельца
+ *  25.11.2026 «делать как у референсов»): профиль считается процессором, без видеокарты, и лежит рядом с отчётом
+ *  критика (<ролик>.motion.json) для этой версии файла. Возвращает отчёт или null, если посчитать не удалось. */
+export function motionReportFile(key, video) { return path.join(CRITIC_DIR, safeKey(key), `${videoStem(video)}.motion.json`); }
+export function motionReport(key, v, { compute = true } = {}) {
+  const file = motionReportFile(key, v.file);
+  const r = readJson(file, null);
+  if (r && r.videoSize === v.size && Math.abs(Date.parse(r.videoMtime) - v.mtimeMs) < 2000) return r;
+  if (!compute) return null;
+  const tool = path.join(path.dirname(path.dirname(fileURLToPath(import.meta.url))), 'tools', 'motion-ref.py');
+  const tmp = `${file}.${process.pid}.tmp`;
+  try {
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    execFileSync('python', [tool, v.file, '--check', '--out', tmp], { stdio: 'ignore', windowsHide: true, timeout: 15 * 60000 });
+    const j = readJson(tmp, null);
+    fs.rmSync(tmp, { force: true });
+    if (!j?.check) return null;
+    const out = { video: v.file, videoSize: v.size, videoMtime: new Date(v.mtimeMs).toISOString(), at: new Date().toISOString(), check: j.check,
+      profile: Object.fromEntries(Object.entries(j).filter(([k]) => !['perShot', 'check'].includes(k))) };
+    fs.writeFileSync(tmp, JSON.stringify(out, null, 1)); fs.renameSync(tmp, file);
+    return out;
+  } catch { try { fs.rmSync(tmp, { force: true }); } catch { /* */ } return null; }
+}
+/** строки отчёта о движении: что вне полосы референсов */
+export function motionText(m) {
+  if (!m) return 'движение против референсов: не посчитано (python studio/tools/motion-ref.py РОЛИК --check)';
+  const off = m.check.off;
+  if (!off.length) return `движение против референсов (${m.check.refs.join(', ')}): в полосе по всем мерам`;
+  return `движение против референсов (${m.check.refs.join(', ')}; разбор studio/motion-ref/README.md):` +
+    off.map((r) => `\n- ${r.what}: ${r.value} ${r.unit}, у референсов ${r.refMin}-${r.refMax} (${r.verdict})`).join('');
 }
 
 /** сводка по цели: ролики с отчётами критика (новые первыми), отчёт вычитки реплик (только у сцен) */
