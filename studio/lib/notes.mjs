@@ -6,7 +6,7 @@ import {
   readJson, writeJsonAtomic, saveDataUrl, copyInto, fileUrl, statSafe, isInside,
 } from './common.mjs';
 import { applySoft, cleanSoftPatch } from './soft.mjs';
-import { nextNoteId } from './machines.mjs';
+import { nextNoteId, thisMachine } from './machines.mjs';
 
 export const STATUS_RU = { open: 'открыто', in_progress: 'в работе', fixed: 'исправлено', verified: 'проверено' };
 /** кто написал заметку или запись её истории: «агент», «владелец», «менеджер ИМЯ» (менеджер пишет с сайта проверки) */
@@ -31,8 +31,19 @@ export function saveNotes(notes) {
 }
 
 // the number of a new note: the next one in this machine's own block of numbers (machines.mjs). It was «the largest
-// number plus one»: two machines with one repository gave the same number to two notes
-const nextId = (notes) => nextNoteId(notes);
+// number plus one»: two machines with one repository gave the same number to two notes.
+// A number is never given twice (26.11.2026: a trial made and deleted notes #236 and #237, the owner's next two notes
+// got the same numbers, and it looked as if the trial had replaced them): the largest number ever given is kept in
+// data/notes-seq.json, and a deleted note leaves its number behind it.
+export const NOTES_SEQ = path.join(DATA, 'notes-seq.json');
+/** every note as it was made, one line each: a note can be brought back from here if notes.json is ever damaged */
+export const NOTES_LOG = path.join(DATA, 'notes-log.jsonl');
+function nextId(notes) {
+  const base = thisMachine().noteBase, seq = readJson(NOTES_SEQ, {}) || {};
+  const id = Math.max(nextNoteId(notes, base), (Number(seq[base]) || 0) + 1);
+  try { fs.mkdirSync(DATA, { recursive: true }); writeJsonAtomic(NOTES_SEQ, { ...seq, [base]: id }); } catch { /* the number is still unique among the notes there are */ }
+  return id;
+}
 const clean = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined && v !== null && v !== ''));
 
 /** строки "N. текст" из series/notes-review-*.md; заголовки "Раздел:" становятся group */
@@ -110,7 +121,27 @@ export function createNote(notes, input) {
     image: storeImage(input.image, id, scene, time),
   });
   notes.push(note);
+  try { fs.appendFileSync(NOTES_LOG, JSON.stringify(note) + '\n'); } catch { /* журнал не обязателен для записи заметки */ }
   return note;
+}
+
+/**
+ * Список в памяти и список на диске, если файл за это время записал кто-то ещё (команда без сервера, другая
+ * программа): заметки, которых в памяти нет, добавляются; у заметки, что есть в обоих, берётся та, что правлена
+ * позже. `gone`: номера, удалённые в памяти (их с диска не возвращаем). Меняет `mem` на месте, возвращает число взятых
+ * с диска.
+ */
+export function mergeNotes(mem, disk, gone = new Set()) {
+  const at = new Map(mem.map((n, i) => [String(n.id), i]));
+  let taken = 0;
+  for (const d of disk) {
+    const k = String(d.id);
+    if (gone.has(k)) continue;
+    if (!at.has(k)) { mem.push(d); at.set(k, mem.length - 1); taken++; continue; }
+    const m = mem[at.get(k)];
+    if (Date.parse(d.updated || d.created || 0) > Date.parse(m.updated || m.created || 0)) { mem[at.get(k)] = d; taken++; }
+  }
+  return taken;
 }
 
 /** меняет поля заметки; смена статуса и сообщение пишутся в history */

@@ -46,7 +46,19 @@ ensureDirs();
 // ------------------------------------------------------------------ заметки
 let notes = N.loadNotes();
 let notesStamp = '';
-function writeNotes() { N.saveNotes(notes); notesStamp = fs.readFileSync(NOTES_FILE, 'utf8'); }
+/** номера заметок, удалённых этим сервером: слияние с диском их не возвращает */
+const notesGone = new Set();
+function writeNotes() {
+  // Файл мог записать кто-то ещё с прошлой записи сервера (команда notes.mjs без сервера, другая программа): раньше
+  // сервер писал свой список поверх и чужая запись пропадала. Теперь перед записью он берёт с диска то, чего у него
+  // нет или что правлено позже (N.mergeNotes).
+  try {
+    const text = fs.readFileSync(NOTES_FILE, 'utf8');
+    if (notesStamp && text !== notesStamp) { const taken = N.mergeNotes(notes, N.loadNotes(), notesGone); if (taken) log(`заметки: перед записью взято с диска ${taken} (файл писал кто-то ещё)`); }
+  } catch { /* файла ещё нет */ }
+  N.saveNotes(notes);
+  notesStamp = fs.readFileSync(NOTES_FILE, 'utf8');
+}
 {
   const added = N.importReviewFiles(notes);
   if (added.length || !fs.existsSync(NOTES_FILE)) { writeNotes(); log(`заметки: добавлено из обзоров ${added.length}`); }
@@ -722,6 +734,7 @@ async function handleApi(req, res, url) {
     if (m === 'DELETE' && idInPath) {
       let n;
       try { n = N.deleteNote(notes, idInPath); } catch (e) { return fail(res, e.status || 400, e.message); }
+      notesGone.add(String(n.id));
       writeNotes();
       broadcast('notes', { op: 'delete', id: n.id });
       return json(res, 200, { ok: true, deleted: n.id });

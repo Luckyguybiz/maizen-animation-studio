@@ -120,6 +120,7 @@ function next(step = 1) {
 function paint() {
   const cur = V.items.find((x) => x.id === V.cur);
   V.head.replaceChildren(
+    cur?.old ? h('span', { class: 'chip bad', title: 'это прошлая версия: то, что ждёт решения, стоит слева сверху' }, 'СТАРАЯ ВЕРСИЯ, не для проверки') : null,
     h('b', null, cur ? `${cur.group}: ${cur.title}` : 'Выберите ролик слева'),
     cur ? h('span', { class: 'muted' }, ` ${fmtDur(cur.duration)}${cur.updated ? `, обновлено ${when(cur.updated)}` : ''}`) : null,
     h('span', { class: 'grow' }),
@@ -132,6 +133,7 @@ function paint() {
 
 const row = (x) => h('button', { class: `ready-item ${x.url ? '' : 'off'}`, 'data-id': x.id, disabled: !x.url, onclick: () => play(V.items.find((y) => y.id === x.id)) },
   h('span', { class: 'ready-t' }, x.title),
+  x.old ? h('span', { class: 'chip bad', title: 'старая версия: на одобрение не идёт' }, 'старая') : null,
   x.mark ? h('span', { class: `chip ${x.mark === 'новый' ? 'ok' : ''}` }, x.mark) : null,
   x.rendering ? h('span', { class: 'chip warn' }, `рисуется${x.progress != null ? ` ${Math.round(x.progress * 100)}%` : ''}`) : null,
   checkChip(x.critic),
@@ -154,7 +156,7 @@ function render() {
   const items = [];
   const reg = (list, group, one = false) => { if (!one) seq++; for (const x of list) { if (one) seq++; items.push({ ...x, group, seq }); } };
   for (const f of films) { reg(f.items, f.title, true); reg(f.parts, f.title); }
-  for (const g of old) reg(g.items, g.title);
+  for (const g of old) reg(g.items.map((x) => ({ ...x, old: true })), g.title);
   V.items = items;
   const sum = (list) => list.filter((x) => x.url).reduce((a, x) => a + (x.duration || 0), 0);
   const top = V.list.scrollTop;
@@ -179,13 +181,13 @@ function render() {
       ...old.map((g) => h('div', { class: 'ready-old' },
         h('div', { class: 'ready-gt' }, h('b', null, g.title), h('span', { class: 'muted' }, ` ${fmtDur(sum(g.items))}`)),
         g.hint ? h('div', { class: 'ready-hint muted' }, g.hint) : null,
-        ...g.items.map(row)))) : null);
+        ...g.items.map((x) => row({ ...x, old: true }))))) : null);
   if (!films.length && !old.length) V.list.append(h('div', { class: 'empty' }, 'Готовых роликов пока нет'));
   V.list.scrollTop = top;
   // первым открывается то, что ждёт решения; без него последний смотренный ролик или первый из фильмов
   if (!V.picked && (V.pipe || !V.cur)) {
     let last = null; try { last = localStorage.getItem('studio-ready-cur'); } catch { /* */ }
-    const want = (waiting[0] && V.items.find((x) => x.id === waiting[0].id)) || V.items.find((x) => x.id === last && x.url) || V.items.find((x) => x.url);
+    const want = (waiting[0] && V.items.find((x) => x.id === waiting[0].id)) || V.items.find((x) => x.id === last && x.url && !x.old) || V.items.find((x) => x.url && !x.old) || V.items.find((x) => x.url);
     if (want && want.id !== V.cur) play(want, false);
     if (V.pipe) V.picked = true;
   }

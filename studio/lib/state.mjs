@@ -202,7 +202,7 @@ async function otherFilms(scenes) {
     // не на одобрение (early). После принятого финала главный ролик это монтаж, по нему одобряют монтаж.
     let fin = { accepted: false }; try { fin = animationFinal(g); } catch { /* решений ещё нет */ }
     const onApproval = !!montage && fin.accepted && Date.parse(montage.video.mtime) >= Date.parse(fin.at);
-    if (montage) out.push({ id: onApproval ? g : `${g}-montage`, film: g, n: null, title: `${OTHER_TITLES[g]}: монтаж${onApproval ? '' : ' (собран до принятия анимации)'}`, videos: [montage.video], video: montage.video, duration: montage.video.duration || montage.seconds, parts: montage.parts, updated: montage.video.mtime, montage: true, ...(onApproval ? {} : { early: true }) });
+    if (montage) out.push({ id: onApproval ? g : `${g}-montage`, film: g, n: null, title: `${OTHER_TITLES[g]}: ${onApproval ? 'монтаж' : 'СТАРЫЙ монтаж, не смотреть'}${onApproval ? '' : ' (собран до принятия анимации)'}`, videos: [montage.video], video: montage.video, duration: montage.video.duration || montage.seconds, parts: montage.parts, updated: montage.video.mtime, montage: true, ...(onApproval ? {} : { early: true }) });
     let names; try { names = fs.readdirSync(path.join(SERIES, g, 'film')).filter((f) => EXT.video.has(path.extname(f).toLowerCase())); } catch { continue; }
     const videos = (await Promise.all(names.map((f) => videoInfo(path.join(SERIES, g, 'film', f))))).filter(Boolean).sort((a, b) => b.mtime.localeCompare(a.mtime));
     if (!videos.length) continue;
