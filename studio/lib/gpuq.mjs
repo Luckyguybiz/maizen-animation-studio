@@ -3,6 +3,7 @@
 // mutex/ (папка-замок на время раздачи мест). Билет живёт, пока жив процесс gpu.mjs, который его взял.
 import fs from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { GPU_DIR, readJson } from './common.mjs';
 
 export const TICKETS = path.join(GPU_DIR, 'tickets');
@@ -104,7 +105,7 @@ export async function tryAcquire(id, { busyForeign = 0, vramOk = true, vramWhy =
   return withMutex(() => {
     const q = queueState();
     const me = q.waiting.find((t) => t.id === id) || q.running.find((t) => t.id === id);
-    if (!me) return { gone: true };
+    if (!me) return { gone: true, why: goneWhy(id) };
     if (me.state === 'running') return { ok: true, q };
     const first = q.waiting[0];
     const need = Number(me.weight) || 1;
@@ -128,6 +129,144 @@ export async function tryAcquire(id, { busyForeign = 0, vramOk = true, vramWhy =
     return { ok: false, q, position: me.position, foreign, freeNow };
   });
 }
+
+// ------------------------------------------------------------------ двойники, снятые билеты, история, оценка
+// (решение владельца 25.11.2026: рендер целого фильма шёл часами, в очереди стояли две одинаковые задачи и рендеры планов,
+// изменённых, пока они ждали)
+
+/** почему билет снят: studio/data/gpu/gone/<id>.json; его gpu.mjs прочитает и скажет это своему запустившему */
+export const GONE = path.join(GPU_DIR, 'gone');
+/** прошлые задачи очереди: сколько шли, чтобы сказать «займёт ~N мин» */
+export const HISTORY = path.join(GPU_DIR, 'history.jsonl');
+
+export function markGone(id, why, extra = {}) {
+  try {
+    fs.mkdirSync(GONE, { recursive: true });
+    fs.writeFileSync(path.join(GONE, `${id}.json`), JSON.stringify({ id, why, at: new Date().toISOString(), ...extra }, null, 1));
+  } catch { /* причина не записалась: билет всё равно снят */ }
+}
+export function goneWhy(id) { return readJson(path.join(GONE, `${id}.json`), null)?.why || null; }
+
+/** одна и та же задача: та же команда в той же папке (пути без разницы в косых и регистре) */
+export function ticketSig(t) {
+  const norm = (s) => String(s || '').replace(/\\/g, '/').toLowerCase();
+  return `${norm(t.cwd)}|${norm(t.cmd)}`;
+}
+
+/**
+ * Новый билет встаёт в очередь. Ждущие билеты той же задачи снимаются (второй заменяет первый) и отдают ему своё место:
+ * новый билет берёт самое раннее время постановки и самый высокий приоритет из снятых. Возвращает снятые и идущие
+ * двойники (идущий не снимается: новый ждёт за ним).
+ */
+export async function enqueue(ticket) {
+  return withMutex(() => {
+    const q = queueState();
+    const sig = ticketSig(ticket);
+    const twins = q.waiting.filter((t) => t.id !== ticket.id && ticketSig(t) === sig);
+    const running = q.running.filter((t) => ticketSig(t) === sig);
+    let created = ticket.created, priority = Number(ticket.priority) || 0;
+    for (const t of twins) {
+      if (String(t.created) < String(created)) created = t.created;
+      priority = Math.max(priority, Number(t.priority) || 0);
+      removeTicket(t.id);
+      markGone(t.id, `заменён билетом ${ticket.id} («${ticket.session}»): та же задача поставлена снова, она встала на его место`, { by: ticket.id });
+    }
+    const t = { ...ticket, created, priority, ...(twins.length ? { replaced: twins.map((x) => x.id) } : {}) };
+    writeTicket(t);
+    return { ticket: t, replaced: twins, running };
+  });
+}
+
+/** дописать в свой билет (под замком: снятый другим процессом билет не воскресает); false, если билета уже нет */
+export async function updateTicket(id, patch) {
+  return withMutex(() => {
+    const t = readJson(ticketFile(id), null);
+    if (!t) return false;
+    writeTicket({ ...t, ...patch });
+    return true;
+  });
+}
+/** снять ждущий билет с причиной (под замком); false, если он уже идёт или его нет */
+export async function dropTicket(id, why, extra = {}) {
+  return withMutex(() => {
+    const t = readJson(ticketFile(id), null);
+    if (!t || t.state === 'running') return false;
+    removeTicket(id);
+    markGone(id, why, extra);
+    return true;
+  });
+}
+
+/** планы, которые рисует команда: её аргументы-файлы .json с полем shots (план сцены, план фильма) и --plan */
+export function planFilesOf(command, cwd, explicit = []) {
+  const out = [];
+  const seen = new Set();
+  for (const a of [...explicit, ...command]) {
+    if (typeof a !== 'string' || !/\.json$/i.test(a)) continue;
+    const f = path.resolve(cwd || process.cwd(), a);
+    if (seen.has(f.toLowerCase())) continue;
+    seen.add(f.toLowerCase());
+    try {
+      const text = fs.readFileSync(f);
+      const j = JSON.parse(text.toString('utf8'));
+      if (!explicit.includes(a) && !Array.isArray(j?.shots)) continue;
+      out.push({ file: f, sha: createHash('sha256').update(text).digest('hex').slice(0, 16) });
+    } catch { /* не файл плана */ }
+  }
+  return out;
+}
+/** первый план из списка, который изменился с постановки билета: { file, now } или null */
+export function changedPlan(plans) {
+  for (const p of plans || []) {
+    let now = null;
+    try { now = createHash('sha256').update(fs.readFileSync(p.file)).digest('hex').slice(0, 16); } catch { now = 'нет файла'; }
+    if (now !== p.sha) return { file: p.file, now };
+  }
+  return null;
+}
+
+/** семейство задачи для оценки: подпись без цифр (кусок 3 и кусок 7 одного фильма одно семейство) */
+export const labelFamily = (label) => String(label || '').replace(/\d+/g, '#').replace(/\s+/g, ' ').trim().toLowerCase();
+
+export function appendHistory(rec) {
+  try { ensureGpuDirs(); fs.appendFileSync(HISTORY, JSON.stringify(rec) + '\n'); } catch { /* */ }
+}
+export function readHistory(limit = 3000) {
+  let lines = [];
+  try { lines = fs.readFileSync(HISTORY, 'utf8').trim().split('\n'); } catch { return []; }
+  const out = [];
+  for (const l of lines.slice(-limit)) { try { out.push(JSON.parse(l)); } catch { /* */ } }
+  return out;
+}
+const median = (xs) => { const s = [...xs].sort((a, b) => a - b); return s.length ? s[Math.floor((s.length - 1) / 2)] : null; };
+/** секунд на нарисованный кадр по размеру кадра, пока своей истории нет (журналы рендеров 25.11: 1280x720 0.03-0.08,
+ *  3840x2160 0.30-0.36 с на кадр при шести страницах) */
+const RATE_GUESS = (pixels) => (pixels <= 920000 ? 0.05 : pixels <= 2100000 ? 0.12 : 0.34);
+
+/**
+ * Сколько займёт задача по прошлым: та же команда (последние три удачных), то же семейство подписи (последние пять),
+ * а для рендера с раскладкой кэша (render-blocky --cache-plan: сколько кадров рисовать) кадры к рисованию на прошлую
+ * скорость этого размера кадра плюс подготовка. { seconds, how } или null.
+ */
+export function estimate(t, history = readHistory()) {
+  const ok = history.filter((h) => h.code === 0 && h.seconds > 0);
+  if (t.plan?.todoFrames !== undefined) {
+    const [w, h] = String(t.plan.size || '').split('x').map(Number), px = (w || 1280) * (h || 720);
+    const same = ok.filter((x) => x.plan?.size === t.plan.size && x.plan.todoFrames > 200);
+    const rates = same.map((x) => (x.seconds - x.plan.frames * 0.012) / x.plan.todoFrames).filter((r) => r > 0).slice(-8);
+    const rate = median(rates) ?? RATE_GUESS(px);
+    const seconds = 8 + t.plan.frames * 0.012 + t.plan.todoFrames * rate;
+    return { seconds, how: `нарисовать ${t.plan.todoFrames} кадров из ${t.plan.frames} (${t.plan.todo} планов, остальное из кэша), ${rate.toFixed(3)} с на кадр ${t.plan.size}${rates.length ? ` по ${rates.length} прошлым` : ' (прикидка: своих замеров ещё нет)'}` };
+  }
+  const sig = ticketSig(t);
+  const exact = ok.filter((h) => h.sig === sig).slice(-3);
+  if (exact.length) return { seconds: median(exact.map((h) => h.seconds)), how: `по ${exact.length} прошлым таким же` };
+  const fam = labelFamily(t.label);
+  const kin = ok.filter((h) => labelFamily(h.label) === fam).slice(-5);
+  if (kin.length) return { seconds: median(kin.map((h) => h.seconds)), how: `по ${kin.length} прошлым похожим («${kin[kin.length - 1].label}»)` };
+  return null;
+}
+export const minutesText = (s) => (s == null ? '?' : s < 90 ? `~${Math.max(1, Math.round(s))} с` : `~${Math.round(s / 60)} мин`);
 
 /** короткий номер билета: время и случайный хвост */
 export function newTicketId() {

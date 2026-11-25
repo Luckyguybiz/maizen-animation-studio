@@ -10,6 +10,13 @@
 //   node studio/bin/gpu.mjs cancel ID            снять ждущий билет (его gpu.mjs выйдет с кодом 3)
 //   node studio/bin/gpu.mjs clean                убрать билеты умерших процессов
 //
+// Одна и та же задача (та же команда в той же папке), поставленная снова, пока прежняя ждёт, заменяет прежнюю и встаёт
+// на её место: прежний gpu.mjs выходит с кодом 3 и говорит, кем заменён. План, который рисует ждущая задача (аргумент
+// .json с полем shots или --plan ФАЙЛ[,ФАЙЛ]), изменился, пока она ждала: билет снимается сам, gpu.mjs выходит с кодом 8
+// и называет план (рисовать его прежнюю версию незачем, поставь заново). Перед постановкой gpu.mjs говорит, сколько
+// займёт задача по прошлым таким же (studio/data/gpu/history.jsonl) и сколько ждать впереди; рендер render-blocky,
+// пока ждёт, раскладывает план по кэшу (--cache-plan) и уточняет: сколько кадров рисовать, остальное из кэша.
+//
 // Ключи run: --session ИМЯ (по умолчанию MAIZEN_SESSION, иначе «без имени»), --label ТЕКСТ (что это, видно в очереди),
 // --stage (по умолчанию gpu), --scene, --weight N (сколько мест занимает, по умолчанию 1), --priority (вперёд очереди),
 // --need-vram ГБ (ждать ещё и свободной видеопамяти не меньше стольких ГБ по nvidia-smi), --max-wait МИН (не дождался:
@@ -19,7 +26,8 @@ import { spawn, execFile } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgv, sessionName, sendEvent, api, serverUp } from '../lib/common.mjs';
-import { queueState, readConfig, writeConfig, writeTicket, removeTicket, tryAcquire, newTicketId, ensureGpuDirs, readTickets, alive } from '../lib/gpuq.mjs';
+import { queueState, readConfig, writeConfig, writeTicket, removeTicket, tryAcquire, newTicketId, ensureGpuDirs, readTickets, alive,
+  enqueue, ticketSig, planFilesOf, changedPlan, markGone, appendHistory, estimate, minutesText, readHistory, updateTicket, dropTicket } from '../lib/gpuq.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const argv = process.argv.slice(2);
@@ -27,7 +35,8 @@ const sub = argv[0];
 const say = (s) => process.stderr.write(`[gpu] ${s}\n`);
 const mm = (ms) => { const s = Math.round(ms / 1000); return s >= 60 ? `${Math.floor(s / 60)} мин ${s % 60} с` : `${s} с`; };
 const USAGE = `node studio/bin/gpu.mjs run --session NAME --label TEXT [--stage S] [--scene ID] [--weight N] [--priority] [--need-vram GB] [--max-wait MIN] [--ignore-foreign] [ключи run.mjs] -- COMMAND [ARGS...]
-node studio/bin/gpu.mjs status [--json] | slots N | foreign on|off | cancel ID | clean`;
+node studio/bin/gpu.mjs status [--json] | slots N | foreign on|off | cancel ID | clean | history [--seed]`;
+const tasks = (n) => (n % 10 === 1 && n % 100 !== 11 ? 'задача' : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'задачи' : 'задач');
 
 function describe(t) { return `${t.label || t.cmd || t.id} («${t.session}»${t.scene ? ', ' + t.scene : ''})`; }
 
@@ -39,8 +48,9 @@ if (sub === 'status') {
   const q = queueState();
   if (argv.includes('--json')) { console.log(JSON.stringify(q, null, 1)); return 0; }
   console.log(`мест на видеокарте: ${q.slots}, занято очередью: ${q.used}${q.foreignCounts ? ', чужие тяжёлые задачи считаются' : ', чужие задачи не считаются'}`);
-  for (const t of q.running) console.log(`  идёт   ${t.id}  ${describe(t)}  с ${new Date(t.started).toLocaleTimeString('ru-RU')}${t.childPid ? `  pid ${t.childPid}` : ''}`);
-  for (const t of q.waiting) console.log(`  ждёт ${String(t.position).padStart(2)} ${t.id}  ${describe(t)}  с ${new Date(t.created).toLocaleTimeString('ru-RU')}`);
+  const est = (t) => (t.estimate?.seconds != null ? `, займёт ${minutesText(t.estimate.seconds)}` : '');
+  for (const t of q.running) console.log(`  идёт   ${t.id}  ${describe(t)}  с ${new Date(t.started).toLocaleTimeString('ru-RU')}${est(t)}${t.childPid ? `  pid ${t.childPid}` : ''}`);
+  for (const t of q.waiting) console.log(`  ждёт ${String(t.position).padStart(2)} ${t.id}  ${describe(t)}  с ${new Date(t.created).toLocaleTimeString('ru-RU')}${est(t)}`);
   if (!q.running.length && !q.waiting.length) console.log('  очередь пуста');
   if (await serverUp()) {
     try { const g = await api('GET', '/api/gpu'); for (const j of g.foreign || []) console.log(`  вне очереди: ${j.title} (pid ${j.pid}${j.session ? ', «' + j.session + '»' : ''})`); } catch { /* */ }
@@ -67,6 +77,7 @@ if (sub === 'cancel') {
   if (!t) { console.error(`нет билета ${id}`); return 1; }
   if (t.state === 'running') { console.error(`${id} уже идёт: его останавливает тот, кто запустил (Ctrl+C в его окне)`); return 1; }
   removeTicket(id);
+  markGone(id, `снят командой gpu.mjs cancel${process.env.MAIZEN_SESSION ? ` («${process.env.MAIZEN_SESSION}»)` : ''}`);
   console.log(`билет ${id} снят с очереди`);
   return 0;
 }
@@ -74,6 +85,51 @@ if (sub === 'clean') {
   let n = 0;
   for (const t of readTickets()) if (!alive(t.pid)) { removeTicket(t.id); n++; }
   console.log(`убрано билетов: ${n}`);
+  return 0;
+}
+if (sub === 'history') {
+  // --seed: прошлые рендеры render-blocky из журналов студии (studio/data/logs: папка, команда, секунды, отчёт рендера) в
+  // историю очереди, чтобы оценка «займёт ~N мин» была с первого дня; уже засеянные журналы не повторяются
+  const { HISTORY } = await import('../lib/gpuq.mjs');
+  const { DATA } = await import('../lib/common.mjs');
+  const fs = await import('node:fs');
+  if (argv.includes('--seed')) {
+    const have = new Set(readHistory(100000).map((h) => h.log).filter(Boolean));
+    const dir = path.join(DATA, 'logs');
+    let n = 0;
+    for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.log')).sort()) {
+      if (have.has(f)) continue;
+      let text = '';
+      try { text = fs.readFileSync(path.join(dir, f), 'utf8'); } catch { continue; }
+      const cmd = /^# cmd: (.*)$/m.exec(text)?.[1] || '', cwd = /^# cwd: (.*)$/m.exec(text)?.[1] || '';
+      const end = /^# exit: (\d+)\s+seconds: ([\d.]+)\s+end: (\S+)/m.exec(text);
+      if (!end || !/render-blocky\.ts/.test(cmd) || /--(check|stills|sizes|frame|cache-plan)\b/.test(cmd)) continue;
+      let rep = null;
+      for (let i = text.indexOf('{\n'); i >= 0; i = text.indexOf('{\n', i + 1)) {
+        const j = text.indexOf('\n}', i);
+        try { const x = JSON.parse(text.slice(i, j + 2)); if (x && x.cached !== undefined && x.frames) rep = x; } catch { /* */ }
+      }
+      if (!rep) continue;
+      const todoFrames = Math.round(rep.frames * (rep.drawn / Math.max(1, rep.shots)));
+      appendHistory({
+        at: end[3], id: f.replace(/\.log$/, ''), log: f, session: /^# session: (.*)$/m.exec(text)?.[1] || '', label: path.basename(f, '.log'), stage: /^# stage: (\S+)/m.exec(text)?.[1] || '',
+        sig: ticketSig({ cwd, cmd: cmd.replace(/"/g, '') }), seconds: Number(end[2]), code: Number(end[1]), seeded: true,
+        plan: { size: rep.size, frames: rep.frames, shots: rep.shots, todo: rep.drawn, todoFrames },
+      });
+      n++;
+    }
+    console.log(`в историю очереди добавлено прошлых рендеров: ${n} (${HISTORY})`);
+    return 0;
+  }
+  const h = readHistory();
+  const bySize = new Map();
+  for (const x of h.filter((x) => x.code === 0 && x.plan?.todoFrames > 200)) {
+    const r = (x.seconds - x.plan.frames * 0.012) / x.plan.todoFrames;
+    if (r > 0) bySize.set(x.plan.size, [...(bySize.get(x.plan.size) || []), r]);
+  }
+  console.log(`задач в истории очереди: ${h.length}`);
+  for (const [size, rs] of bySize) { rs.sort((a, b) => a - b); console.log(`  ${size}: ${rs[Math.floor((rs.length - 1) / 2)].toFixed(3)} с на нарисованный кадр (медиана ${rs.length} рендеров)`); }
+  for (const x of h.slice(-8)) console.log(`  ${x.at?.slice(0, 16)} ${x.label} («${x.session}»): ${minutesText(x.seconds)}, код ${x.code}${x.estimate ? `, оценка была ${minutesText(x.estimate)}` : ''}`);
   return 0;
 }
 if (sub !== 'run') { console.error(USAGE); return 2; }
@@ -99,12 +155,52 @@ const maxWait = Number(o['max-wait']) > 0 ? Number(o['max-wait']) * 60000 : 0;
 
 ensureGpuDirs();
 const id = newTicketId();
-const ticket = {
+const cwd = typeof o.cwd === 'string' ? path.resolve(o.cwd) : process.cwd();
+const explicitPlans = typeof o.plan === 'string' ? o.plan.split(',').filter(Boolean) : [];
+let ticket = {
   id, session, label, stage, scene, weight, priority: o.priority ? 1 : 0, needVram: needVram || undefined,
-  cmd: command.join(' ').slice(0, 600), cwd: typeof o.cwd === 'string' ? path.resolve(o.cwd) : process.cwd(),
+  cmd: command.join(' ').slice(0, 600), cwd,
   pid: process.pid, created: new Date().toISOString(), state: 'waiting',
+  plans: planFilesOf(command, cwd, explicitPlans),
 };
-writeTicket(ticket);
+const history = readHistory();
+{
+  const e = estimate(ticket, history);
+  if (e) ticket.estimate = { seconds: Math.round(e.seconds), how: e.how };
+}
+const put = await enqueue(ticket);
+ticket = put.ticket;
+for (const t of put.replaced) say(`заменил ждавший билет ${t.id} той же задачи («${t.session}», с ${new Date(t.created).toLocaleTimeString('ru-RU')}): встал на его место`);
+for (const t of put.running) say(`такая же задача уже идёт: билет ${t.id} («${t.session}») с ${new Date(t.started).toLocaleTimeString('ru-RU')}; эта встанет после неё`);
+{
+  // сколько займёт эта и сколько ждать: идущие (их оценка минус прошедшее) и ждущие впереди
+  const q = queueState();
+  const left = (t) => Math.max(0, (t.estimate?.seconds ?? 0) - (t.started ? (Date.now() - Date.parse(t.started)) / 1000 : 0));
+  const before = [...q.running, ...q.waiting.filter((t) => t.position < (q.waiting.find((x) => x.id === id)?.position ?? Infinity))];
+  const unknown = before.filter((t) => t.estimate?.seconds == null).length;
+  const wait = before.reduce((s, t) => s + left(t), 0);
+  say(`${ticket.estimate ? `займёт ${minutesText(ticket.estimate.seconds)} (${ticket.estimate.how})` : 'сколько займёт, неизвестно: такой задачи в истории очереди ещё не было'}` +
+    `${before.length ? `; впереди ${before.length} ${tasks(before.length)}${wait ? `, ~${minutesText(wait).replace('~', '')}` : ''}${unknown ? ` (у ${unknown} без оценки)` : ''}` : '; очередь свободна'}`);
+}
+if (ticket.plans.length) say(`план${ticket.plans.length > 1 ? 'ы' : ''} под присмотром: ${ticket.plans.map((p) => path.basename(path.dirname(p.file)) + '/' + path.basename(p.file)).join(', ')} (изменится, пока ждёт: билет снимется сам)`);
+// рендер render-blocky, пока ждёт: раскладка плана по кэшу (что рисовать, что взять готовым) уточняет оценку
+const blocky = command.findIndex((x) => /render-blocky\.ts$/i.test(x));
+if (blocky >= 0 && !command.some((x) => ['--check', '--stills', '--sizes', '--frame', '--cache-plan'].includes(x))) {
+  const cp = spawn(process.execPath, [...command.slice(blocky), '--cache-plan'], { cwd, windowsHide: true, stdio: ['ignore', 'pipe', 'ignore'] });
+  let text = '';
+  cp.stdout.on('data', (d) => { text += d; });
+  cp.on('close', async (code) => {
+    if (code !== 0) return;
+    try {
+      const j = JSON.parse(text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1));
+      const plan = { size: j.size, frames: j.frames, shots: j.shots, todo: j.todo, todoFrames: j.todoFrames };
+      const e = estimate({ ...ticket, plan }, history);
+      ticket = { ...ticket, plan, estimate: { seconds: Math.round(e.seconds), how: e.how } };
+      if (await updateTicket(id, { plan, estimate: ticket.estimate })) say(`уточнено по кэшу: займёт ${minutesText(e.seconds)} (${e.how})`);
+    } catch { /* старый движок без --cache-plan: оценка остаётся по истории */ }
+  });
+  process.on('exit', () => { try { cp.kill(); } catch { /* */ } });
+}
 const waitRun = `${id}-wait`;
 // ожидание идёт этапом gpu, а kind говорит, какой этап ждёт (страница эпизода относит ожидание к своему шагу)
 const ev = (status, message, extra = {}) => sendEvent({ stage: 'gpu', kind: stage, session, scene, status, message, run: waitRun, label, ticket: id, source: 'agent', ...extra }).catch(() => {});
@@ -137,7 +233,7 @@ function freeVramGb() {
 }
 
 const t0 = Date.now();
-let lastNote = 0, lastPos = null, announced = false;
+let lastNote = 0, lastPos = null, announced = false, lastPlanCheck = Date.now();
 for (;;) {
   if (cancelled) return 130;
   const busy = await foreignBusy();
@@ -146,8 +242,22 @@ for (;;) {
   const vramOk = free == null || free >= needVram;
   let r;
   try { r = await tryAcquire(id, { busyForeign: busy, vramOk, vramWhy: vramOk ? '' : `свободно ${free.toFixed(1)} ГБ видеопамяти, нужно ${needVram}` }); } catch (e) { say(e.message); r = { ok: false }; }
-  if (r.gone) { say(`билет ${id} снят с очереди`); process.off('exit', cleanup); await ev('error', `снято с очереди: ${label}`); return 3; }
+  if (r.gone) { say(`билет ${id} снят с очереди${r.why ? `: ${r.why}` : ''}`); process.off('exit', cleanup); await ev('error', `снято с очереди: ${label}${r.why ? ` (${r.why})` : ''}`); return 3; }
   if (r.ok) break;
+  // план, который эта задача нарисует, изменился, пока она ждала: её прежняя версия никому не нужна
+  if (ticket.plans.length && Date.now() - lastPlanCheck > 5000) {
+    lastPlanCheck = Date.now();
+    const ch = changedPlan(ticket.plans);
+    if (ch) {
+      const why = `план ${path.basename(path.dirname(ch.file))}/${path.basename(ch.file)} изменён после постановки в очередь (${new Date(ticket.created).toLocaleTimeString('ru-RU')}): эта задача нарисовала бы его прежнюю версию, поставь её заново`;
+      if (await dropTicket(id, why, { plan: ch.file })) {
+        process.off('exit', cleanup);
+        say(`билет ${id} снят: ${why}`);
+        await ev('error', `${label}: снято с очереди, ${why}`);
+        return 8;
+      }
+    }
+  }
   const ahead = (r.q?.running || []).map(describe);
   const why = r.why || (r.foreign ? `заняты задачами вне очереди: ${r.foreign}` : ahead.length ? `идёт: ${ahead.join('; ')}` : 'впереди другие задачи');
   // в консоль и в ленту: при смене места в очереди и раз в минуту, а не на каждый круг
@@ -171,7 +281,7 @@ if (announced || waited > 1500) await ev('done', `${label}: место на ви
 say(`место получено${waited > 1500 ? ` (ждал ${mm(waited)})` : ''}: ${label}`);
 
 // ключи для run.mjs: всё, кроме своих
-const OWN = new Set(['session', 'label', 'stage', 'scene', 'weight', 'priority', 'need-vram', 'max-wait', 'ignore-foreign', '_']);
+const OWN = new Set(['session', 'label', 'stage', 'scene', 'weight', 'priority', 'need-vram', 'max-wait', 'ignore-foreign', 'plan', '_']);
 const runArgs = [path.join(HERE, 'run.mjs'), '--session', session, '--stage', stage];
 if (scene) runArgs.push('--scene', scene);
 if (typeof o.msg !== 'string') runArgs.push('--msg', `${label} (видеокарта, билет ${id})`);
@@ -180,12 +290,18 @@ for (const [k, v] of Object.entries(o)) {
   if (v === true) runArgs.push(`--${k}`); else runArgs.push(`--${k}`, String(v));
 }
 runArgs.push('--', ...command);
+const tRun = Date.now();
 child = spawn(process.execPath, runArgs, { stdio: 'inherit', env: { ...process.env, MAIZEN_GPU_TICKET: id, MAIZEN_SESSION: session } });
-writeTicket({ ...ticket, state: 'running', started: new Date().toISOString(), runPid: child.pid });
+await updateTicket(id, { state: 'running', started: new Date().toISOString(), runPid: child.pid });
 return new Promise((resolve) => {
   child.on('error', (e) => { say(`не запустился run.mjs: ${e.message}`); cleanup(); resolve(127); });
   child.on('close', (code, signal) => {
     cleanup();
+    appendHistory({
+      at: new Date().toISOString(), id, session, label, stage, scene, sig: ticketSig(ticket),
+      seconds: Math.round((Date.now() - tRun) / 100) / 10, waited: Math.round(waited / 1000), code: code ?? -1,
+      ...(ticket.plan ? { plan: ticket.plan } : {}), ...(ticket.estimate ? { estimate: ticket.estimate.seconds } : {}),
+    });
     say(`готово: ${label}, код ${code ?? signal}`);
     resolve(code ?? 1);
   });
