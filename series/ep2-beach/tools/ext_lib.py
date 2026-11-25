@@ -147,6 +147,10 @@ def lens(who, look, d=7.6, side=56, h=EYE, lh=HEAD, fov=40, at=None, dy=0.0, lx=
     other's body is not between), `d` studs off; it looks at his head. dy lifts all (the pier, the stage)."""
     p = where(at) if at is not None else POS[who]
     t = where(look)
+    # (#250, the owner 26.11: «мы смотрим в бока персонажей»: a talk's lens 50-60 degrees off the line to the listener
+    # showed the speaker half in profile; 34 degrees keeps his face to us, clear_lenses turns it off a blocker)
+    if 40 <= abs(side) <= 60:
+        side = math.copysign(34, side)
     base = math.atan2(t[1] - p[1], t[0] - p[0])
     eyes = []
     for sd in ((side, -side) if PREFER else (side,)):

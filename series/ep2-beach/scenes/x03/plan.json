@@ -990,9 +990,9 @@
    "cam": {
     "on": "BOSS",
     "eye": [
-     96.532,
+     99.432,
      4.7,
-     15.476
+     15.444
     ],
     "look": [
      97.9,
@@ -2193,9 +2193,9 @@
    "cam": {
     "on": "P1",
     "eye": [
-     103.443,
+     104.093,
      4.7,
-     27.029
+     27.368
     ],
     "look": [
      107,
@@ -2442,9 +2442,9 @@
    "cam": {
     "on": "BOSS",
     "eye": [
-     96.532,
+     99.432,
      4.7,
-     15.476
+     15.444
     ],
     "look": [
      97.9,
@@ -2587,7 +2587,7 @@
    }
   },
   {
-   "dur": 2.8,
+   "dur": 4.8,
    "at": [
     0,
     0,
@@ -2599,55 +2599,94 @@
      "place": [
       107,
       21,
-      -11.3
+      -170.5
      ],
-     "pose": "run_happy",
+     "pose": "stand_neutral",
      "face": "worry",
      "act": [
       {
-       "t": 0,
+       "t": 0.05,
+       "dig": [
+        107.2,
+        0.6,
+        22.4
+       ],
+       "dur": 0.75,
+       "every": 0.7
+      },
+      {
+       "t": 0.85,
+       "pose": "carry_front"
+      },
+      {
+       "t": 0.9,
        "walk": [
         [
          109.5,
          8.5
         ]
        ],
-       "dur": 0.7,
+       "dur": 1,
        "run": true
       },
       {
-       "t": 0.75,
-       "pose": "reach_table"
+       "t": 1.95,
+       "pose": "hold_high"
       },
       {
-       "t": 1,
+       "t": 2.25,
+       "pose": "throw_up_r",
+       "face": "joy"
+      },
+      {
+       "t": 2.6,
+       "pose": "carry_front",
+       "face": "worry"
+      },
+      {
+       "t": 2.65,
        "walk": [
         [
          107,
          21
         ]
        ],
-       "dur": 0.6,
+       "dur": 1,
        "run": true
       },
       {
-       "t": 1.65,
-       "pose": "reach_table"
-      },
-      {
-       "t": 1.85,
-       "walk": [
-        [
-         109.5,
-         8.5
-        ]
+       "t": 3.7,
+       "dig": [
+        107.2,
+        0.6,
+        22.4
        ],
-       "dur": 0.5,
-       "run": true
+       "dur": 0.75,
+       "every": 0.7
       },
       {
-       "t": 2.4,
-       "pose": "reach_table"
+       "t": 3.7,
+       "turn": 3,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 4.6,
+       "turn": -6,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 5.5,
+       "turn": 6,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 6.4,
+       "turn": -3,
+       "dur": 0.72,
+       "sway": true
       }
      ],
      "props": [
@@ -2660,47 +2699,94 @@
     },
     "P2": {
      "place": [
-      105,
-      21,
-      -19.8
+      107.5,
+      8.5,
+      -31
      ],
-     "pose": "stand_worried",
+     "pose": "hold_high",
      "face": "worry",
      "act": [
       {
-       "t": 0.3,
-       "walk": [
-        [
-         107.5,
-         8.5
-        ]
-       ],
-       "dur": 0.9,
-       "run": true
+       "t": 0.15,
+       "pose": "throw_up_r"
       },
       {
-       "t": 1.25,
-       "pose": "reach_table"
+       "t": 0.5,
+       "pose": "carry_front"
       },
       {
-       "t": 1.5,
+       "t": 0.55,
        "walk": [
         [
          105,
          21
         ]
        ],
-       "dur": 0.9,
+       "dur": 1,
        "run": true
       },
       {
-       "t": 0.3,
-       "pose": "run_happy"
+       "t": 1.6,
+       "dig": [
+        105.2,
+        0.6,
+        22.4
+       ],
+       "dur": 0.75,
+       "every": 0.7
       },
       {
        "t": 2.4,
-       "pose": "stand_worried",
-       "dur": 0.25
+       "pose": "carry_front"
+      },
+      {
+       "t": 2.45,
+       "walk": [
+        [
+         107.5,
+         8.5
+        ]
+       ],
+       "dur": 1,
+       "run": true
+      },
+      {
+       "t": 3.5,
+       "pose": "hold_high"
+      },
+      {
+       "t": 3.8,
+       "pose": "throw_up_r",
+       "face": "joy"
+      },
+      {
+       "t": 4.2,
+       "pose": "carry_front",
+       "face": "worry"
+      },
+      {
+       "t": 3.5,
+       "turn": 3,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 4.4,
+       "turn": -6,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 5.3,
+       "turn": 6,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 6.2,
+       "turn": -3,
+       "dur": 0.72,
+       "sway": true
       }
      ],
      "props": [
@@ -2729,26 +2815,166 @@
    "fx": [
     {
      "type": "crumbs",
+     "on": "P2",
+     "t": 0.25,
+     "tex": "sand"
+    },
+    {
+     "type": "crumbs",
      "on": "P1",
-     "t": 0.8,
+     "t": 2.35,
      "tex": "sand"
     },
     {
      "type": "crumbs",
      "on": "P2",
-     "t": 1.3,
-     "tex": "sand"
-    },
-    {
-     "type": "crumbs",
-     "on": "P1",
-     "t": 2.45,
+     "t": 3.9,
      "tex": "sand"
     },
     {
      "type": "sweat",
      "on": "P2",
-     "t": 1.6
+     "t": 1.7
+    },
+    {
+     "tex": "sand",
+     "type": "crumbs",
+     "on": "P1",
+     "t": 0.26,
+     "at": [
+      107.2,
+      0.6,
+      22.4
+     ],
+     "count": 5,
+     "speed": 1.6,
+     "up": 3,
+     "key": "dig",
+     "auto": true,
+     "seed": 1360
+    },
+    {
+     "tex": "sand",
+     "type": "crumbs",
+     "on": "P1",
+     "t": 0.55,
+     "at": [
+      106.12,
+      2.1,
+      22.58
+     ],
+     "dir": [
+      -2.56,
+      0,
+      0.43
+     ],
+     "fall": 1.5,
+     "count": 6,
+     "speed": 0.8,
+     "up": 1.4,
+     "key": "dig toss",
+     "auto": true,
+     "seed": 1361
+    },
+    {
+     "tex": "sand",
+     "type": "crumbs",
+     "on": "P2",
+     "t": 1.81,
+     "at": [
+      105.2,
+      0.6,
+      22.4
+     ],
+     "count": 5,
+     "speed": 1.6,
+     "up": 3,
+     "key": "dig",
+     "auto": true,
+     "seed": 1362
+    },
+    {
+     "tex": "sand",
+     "type": "crumbs",
+     "on": "P2",
+     "t": 2.1,
+     "at": [
+      106.14,
+      2.1,
+      22.97
+     ],
+     "dir": [
+      2.23,
+      0,
+      1.34
+     ],
+     "fall": 1.5,
+     "count": 6,
+     "speed": 0.8,
+     "up": 1.4,
+     "key": "dig toss",
+     "auto": true,
+     "seed": 1363
+    },
+    {
+     "tex": "sand",
+     "type": "sparkles",
+     "on": "P1",
+     "t": 2.25,
+     "count": 4,
+     "key": "face joy",
+     "auto": true,
+     "seed": 1364
+    },
+    {
+     "tex": "sand",
+     "type": "sparkles",
+     "on": "P2",
+     "t": 3.8,
+     "count": 4,
+     "key": "face joy",
+     "auto": true,
+     "seed": 1365
+    },
+    {
+     "tex": "sand",
+     "type": "crumbs",
+     "on": "P1",
+     "t": 3.91,
+     "at": [
+      107.2,
+      0.6,
+      22.4
+     ],
+     "count": 5,
+     "speed": 1.6,
+     "up": 3,
+     "key": "dig",
+     "auto": true,
+     "seed": 1366
+    },
+    {
+     "tex": "sand",
+     "type": "crumbs",
+     "on": "P1",
+     "t": 4.2,
+     "at": [
+      106.12,
+      2.1,
+      22.58
+     ],
+     "dir": [
+      -2.56,
+      0,
+      0.43
+     ],
+     "fall": 1.5,
+     "count": 6,
+     "speed": 0.8,
+     "up": 1.4,
+     "key": "dig toss",
+     "auto": true,
+     "seed": 1367
     }
    ],
    "props": [
@@ -2778,8 +3004,8 @@
       3.5
      ],
      "scale": 0.4,
-     "t0": 0.8,
-     "t1": 1.3
+     "t0": 0.25,
+     "t1": 2.35
     },
     {
      "kind": "sandpile2",
@@ -2789,8 +3015,8 @@
       3.5
      ],
      "scale": 0.4,
-     "t0": 1.3,
-     "t1": 2.45
+     "t0": 2.35,
+     "t1": 3.9
     },
     {
      "kind": "sandpile3",
@@ -2800,7 +3026,7 @@
       3.5
      ],
      "scale": 0.4,
-     "t0": 2.45
+     "t0": 3.9
     },
     {
      "kind": "seabuoy",
@@ -3681,9 +3907,9 @@
    "cam": {
     "on": "BOSS",
     "eye": [
-     96.283,
+     96.025,
      3.5,
-     15.426
+     15.365
     ],
     "look": [
      97.9,
@@ -4181,9 +4407,9 @@
    "cam": {
     "on": "P2",
     "eye": [
-     104.812,
+     104.921,
      4.7,
-     11.681
+     11.612
     ],
     "look": [
      100.9,
@@ -4485,9 +4711,9 @@
    "cam": {
     "on": "BOSS",
     "eye": [
-     101.34,
+     101.102,
      3.5,
-     14.777
+     14.893
     ],
     "look": [
      97.9,
@@ -6191,7 +6417,7 @@
        "dur": 0.35
       },
       {
-       "t": 2.73,
+       "t": 2.72,
        "pose": "evil_rub_hands",
        "dur": 0.35
       }
@@ -6248,7 +6474,7 @@
        "dur": 0.35
       },
       {
-       "t": 2.73,
+       "t": 2.72,
        "pose": "evil_rub_hands",
        "dur": 0.35
       }
@@ -6305,7 +6531,7 @@
        "dur": 0.35
       },
       {
-       "t": 2.73,
+       "t": 2.72,
        "pose": "evil_rub_hands",
        "dur": 0.35
       }
@@ -6315,9 +6541,9 @@
    "cam": {
     "on": "BOSS",
     "eye": [
-     99.22,
+     98.958,
      4.7,
-     15.485
+     15.526
     ],
     "look": [
      97.9,
@@ -6512,7 +6738,7 @@
    "voice": "E:/ai-voice/work/ep2-11labs/x03_09.wav"
   },
   {
-   "t": 28.37,
+   "t": 30.37,
    "who": "BOSS",
    "text": "Hey, careful wi- ...",
    "dur": 1.72,
@@ -6520,7 +6746,7 @@
    "voice": "E:/ai-voice/work/ep2-11labs/x03_12.wav"
   },
   {
-   "t": 30.67,
+   "t": 32.67,
    "who": "BOSS",
    "text": "Ugh! Sand... in my... helmet...",
    "dur": 3.53,
@@ -6528,7 +6754,7 @@
    "voice": "E:/ai-voice/work/ep2-11labs/x03_13.wav"
   },
   {
-   "t": 34.67,
+   "t": 36.67,
    "who": "P1",
    "text": "Sorry, boss!",
    "dur": 1.16,
@@ -6536,7 +6762,7 @@
    "voice": "E:/ai-voice/work/ep2-11labs/x03_14.wav"
   },
   {
-   "t": 37.93,
+   "t": 39.93,
    "who": "BOSS",
    "text": "Just... BUILD!",
    "dur": 1.58,
@@ -6544,7 +6770,7 @@
    "voice": "E:/ai-voice/work/ep2-11labs/x03_16.wav"
   },
   {
-   "t": 48.98,
+   "t": 50.98,
    "who": "BOSS",
    "text": "Now THAT is a castle.",
    "dur": 1.72,
@@ -6680,114 +6906,99 @@
     "gain": -8
    },
    {
-    "t": 23.87,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand1.ogg",
-    "gain": -12
-   },
-   {
-    "t": 24.18,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand8.ogg",
-    "gain": -12
-   },
-   {
-    "t": 24.49,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand15.ogg",
-    "gain": -12
-   },
-   {
-    "t": 24.67,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand18.ogg",
+    "t": 24.12,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand14.ogg",
     "gain": -4
    },
    {
-    "t": 24.8,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand1.ogg",
-    "gain": -12
-   },
-   {
-    "t": 25.11,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand8.ogg",
-    "gain": -12
-   },
-   {
-    "t": 25.17,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand5.ogg",
-    "gain": -4
-   },
-   {
-    "t": 25.43,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand15.ogg",
-    "gain": -12
-   },
-   {
-    "t": 25.74,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand1.ogg",
-    "gain": -12
-   },
-   {
-    "t": 26.05,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand8.ogg",
-    "gain": -12
-   },
-   {
-    "t": 26.32,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand13.ogg",
-    "gain": -4
-   },
-   {
-    "t": 26.36,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand15.ogg",
-    "gain": -12
-   },
-   {
-    "t": 27.32,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/damage/hit1.ogg",
-    "gain": -2
-   },
-   {
-    "t": 27.37,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/random/anvil_land.ogg",
-    "gain": -18
-   },
-   {
-    "t": 29.12,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand15.ogg",
-    "gain": 0
-   },
-   {
-    "t": 29.17,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand16.ogg",
-    "gain": -2
-   },
-   {
-    "t": 36.56,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand10.ogg",
-    "gain": -6
-   },
-   {
-    "t": 36.86,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand12.ogg",
-    "gain": -6
-   },
-   {
-    "t": 40.17,
+    "t": 24.13,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/sand1.ogg",
     "gain": -10
    },
    {
-    "t": 40.26,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand18.ogg",
-    "gain": -4
+    "t": 24.77,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand1.ogg",
+    "gain": -12
    },
    {
-    "t": 40.66,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand3.ogg",
-    "gain": -4
+    "t": 25.1,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand8.ogg",
+    "gain": -12
    },
    {
-    "t": 41.02,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/sand2.ogg",
+    "t": 25.44,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand15.ogg",
+    "gain": -12
+   },
+   {
+    "t": 25.68,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/sand1.ogg",
     "gain": -10
+   },
+   {
+    "t": 26.22,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand12.ogg",
+    "gain": -4
+   },
+   {
+    "t": 26.32,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand1.ogg",
+    "gain": -12
+   },
+   {
+    "t": 26.62,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand8.ogg",
+    "gain": -12
+   },
+   {
+    "t": 26.92,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand15.ogg",
+    "gain": -12
+   },
+   {
+    "t": 27.22,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand1.ogg",
+    "gain": -12
+   },
+   {
+    "t": 27.77,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand6.ogg",
+    "gain": -4
+   },
+   {
+    "t": 27.78,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/sand1.ogg",
+    "gain": -10
+   },
+   {
+    "t": 29.32,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/damage/hit1.ogg",
+    "gain": -2
+   },
+   {
+    "t": 29.37,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/random/anvil_land.ogg",
+    "gain": -18
+   },
+   {
+    "t": 31.12,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand15.ogg",
+    "gain": 0
+   },
+   {
+    "t": 31.17,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand16.ogg",
+    "gain": -2
+   },
+   {
+    "t": 38.56,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand7.ogg",
+    "gain": -6
+   },
+   {
+    "t": 38.86,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand9.ogg",
+    "gain": -6
    },
    {
     "t": 42.17,
@@ -6795,47 +7006,67 @@
     "gain": -10
    },
    {
-    "t": 42.31,
+    "t": 42.26,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand15.ogg",
+    "gain": -4
+   },
+   {
+    "t": 42.66,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand17.ogg",
+    "gain": -4
+   },
+   {
+    "t": 43.02,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/sand2.ogg",
+    "gain": -10
+   },
+   {
+    "t": 44.17,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/sand1.ogg",
+    "gain": -10
+   },
+   {
+    "t": 44.31,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand12.ogg",
     "gain": -5
    },
    {
-    "t": 43.16,
+    "t": 45.16,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand18.ogg",
+    "gain": -5
+   },
+   {
+    "t": 45.61,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand4.ogg",
     "gain": -5
    },
    {
-    "t": 43.61,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand7.ogg",
+    "t": 46.46,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand10.ogg",
     "gain": -5
    },
    {
-    "t": 44.46,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand13.ogg",
+    "t": 47.06,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand14.ogg",
     "gain": -5
    },
    {
-    "t": 45.06,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand17.ogg",
+    "t": 48.16,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand5.ogg",
     "gain": -5
    },
    {
-    "t": 46.16,
+    "t": 48.66,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand8.ogg",
     "gain": -5
    },
    {
-    "t": 46.66,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand11.ogg",
-    "gain": -5
-   },
-   {
-    "t": 47.86,
+    "t": 49.86,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/mob/pillager/celebrate2.ogg",
     "gain": -14
    },
    {
-    "t": 49.16,
+    "t": 51.16,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/mob/pillager/celebrate3.ogg",
     "gain": -12
    }
@@ -7146,6 +7377,14 @@
   },
   {
    "gap": "slide P2@9",
+   "why": "переносит вес с ноги на ногу"
+  },
+  {
+   "gap": "slide P1@10",
+   "why": "переносит вес с ноги на ногу"
+  },
+  {
+   "gap": "slide P2@10",
    "why": "переносит вес с ноги на ногу"
   },
   {

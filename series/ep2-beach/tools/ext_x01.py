@@ -64,8 +64,11 @@ talk('JJ', 'And you hit me in the head with it, sis.', 'SIS', 'hold_item_forward
 S['shots'][-1]['actors']['JJ']['props'] = [hold('cake', scale=0.4)]
 
 # 9. the host: and for the young lady... a slice of melon
-t = talk('HOST', 'And for the young lady... a slice of melon!', 'SIS', 'hold_out_r', 'joy', alt='open_palms_explain', side=56)
-S['shots'][-1]['actors']['HOST']['props'] = [hold('slice', scale=0.35, t0=0.8)]
+# (#249, the owner: «предмет в руке, а не в кисти»: shown with open palms the slice sat on his forearm; he talks with
+# open palms, then holds it out in his fist to her)
+t = talk('HOST', 'And for the young lady... a slice of melon!', 'SIS', 'open_palms_explain', 'joy', side=56)
+S['shots'][-1]['actors']['HOST']['act'] = [{'t': 0.0, 'pose': 'open_palms_explain'}, {'t': 0.8, 'pose': 'hold_out_r'}]
+S['shots'][-1]['actors']['HOST']['props'] = [hold('slice', t0=0.8)]
 cue(t + 0.8, 'random/pop', -8)
 
 # 10. the sister: a slice?! he gets a whole cake!
@@ -84,7 +87,7 @@ talk('MIK', 'Can I have a tiny piece? A tiny, tiny one?', 'JJ', 'hands_up_small'
      others={'JJ': A('JJ', 'hold_item_forward', 'joy', look='MIK', props=[hold('cake', scale=0.4)])}, fx_=[fx('hearts', 'MIK', 0.3)])
 
 # 13. (the cut map: «Sure, buddy! Here you go.» goes) JJ holds the cake out; Mikey's nose twitches: three short sniffs
-t = beat({'JJ': A('JJ', 'hold_item_forward', 'joy', look='MIK', props=[hold('cake', scale=0.4)]),
+t = beat({'JJ': A('JJ', 'hold_out_r', 'joy', look='MIK', props=[hold('cake', scale=0.4)]),
           'MIK': A('MIK', 'hold_out_r', 'love', look='JJ', act=[{'t': 0.2, 'face': 'closed', 'lift': 0.08, 'dur': 0.2}, {'t': 0.55, 'face': 'surprise', 'lift': 0.1, 'dur': 0.2},
                                                                 {'t': 0.9, 'face': 'closed', 'pose': 'look_up', 'lift': 0.12, 'dur': 0.2}])},
          lens('MIK', 'JJ', d=7.0, side=50), [], gaze=False, dur=1.5)
@@ -94,11 +97,18 @@ for k in (0.2, 0.55, 0.9):
 # 14. Mikey leans in... ah... ACHOO! the cake flies out of JJ's hands and into the sand
 J, M = POS['JJ'], POS['MIK']
 LAND = [M[0] - 1.2, 0.35, M[1] - 3.2]
-t = beat({'JJ': A('JJ', 'hold_item_forward', 'joy', look='MIK', props=[hold('cake', scale=0.4, t1=1.55)],
-                  act=[{'t': 1.55, 'pose': 'flinch', 'face': 'surprise'}, {'t': 2.1, 'pose': 'shocked_freeze'}]),
-          'MIK': A('MIK', 'hold_out_r', 'joy', look='JJ', act=[{'t': 0.3, 'pose': 'look_up', 'face': 'closed'}, {'t': 1.5, 'pose': 'jolt_startle', 'face': 'shout', 'lift': 0.3}, {'t': 2.1, 'pose': 'shocked_freeze', 'face': 'surprise'}])},
+# (#253, the owner: «он не передал и даже не пытался поймать торт»: the hand-off and the catch are actions: JJ holds
+# the cake out, Mikey's hand goes to it; the sneeze knocks it out of JJ's hand; both lunge for it in the air and miss)
+CAKE0 = [J[0] + 1.6, 3.3, J[1] + 0.6]
+MIDC = [round((CAKE0[0] + LAND[0]) / 2, 2), 3.4, round((CAKE0[2] + LAND[2]) / 2, 2)]
+t = beat({'JJ': A('JJ', 'hold_out_r', 'joy', look='MIK', props=[hold('cake', scale=0.4, t1=1.55)],
+                  act=[{'t': 1.55, 'pose': 'flinch', 'face': 'surprise'}, {'t': 1.7, 'reach': MIDC, 'dur': 0.4},
+                       {'t': 2.15, 'reach': [LAND[0], 1.2, LAND[2]], 'dur': 0.35}, {'t': 2.55, 'pose': 'shocked_freeze'}]),
+          'MIK': A('MIK', 'hold_out_r', 'joy', look='JJ', act=[{'t': 0.1, 'reach': CAKE0, 'dur': 0.55}, {'t': 0.8, 'pose': 'look_up', 'face': 'closed'},
+                                                              {'t': 1.5, 'pose': 'jolt_startle', 'face': 'shout', 'lift': 0.3},
+                                                              {'t': 1.8, 'reach': MIDC, 'dur': 0.35, 'face': 'surprise'}, {'t': 2.3, 'pose': 'shocked_freeze', 'face': 'surprise'}])},
          two('MIK', 'JJ', lean=0.25), [('MIK', "Oh no... I'm gonna sneeze!", 0.2)], dur=2.8,
-         props=[prop('cake', [J[0] + 1.6, 3.3, J[1] + 0.6], to=LAND, tm=1.55, dur=0.9, arc=2.6, spin=180, scale=0.4, t0=1.55)],
+         props=[prop('cake', CAKE0, to=LAND, tm=1.55, dur=0.9, arc=2.6, spin=180, scale=0.4, t0=1.55)],
          fx=[fx('poof', 'MIK', 1.5), fx('crumbs', 'MIK', 2.1, tex='sand')])
 cue(t + 1.5, 'entity/player/attack/sweep2', -6)
 cue(t + 2.1, 'block/sand/sand6', 0)

@@ -129,19 +129,32 @@ def pile(k, **kw):
     return prop(f'sandpile{k}', [PL[0], 0, PL[1]], scale=0.4, **kw)
 
 
-t = beat({'P1': A('P1', 'run_happy', 'worry', at=A2, look=A1, props=bucket(),
-                  act=[{'t': 0.0, 'walk': [list(A1)], 'dur': 0.7, 'run': True}, {'t': 0.75, 'pose': 'reach_table'},
-                       {'t': 1.0, 'walk': [list(A2)], 'dur': 0.6, 'run': True}, {'t': 1.65, 'pose': 'reach_table'},
-                       {'t': 1.85, 'walk': [list(A1)], 'dur': 0.5, 'run': True}, {'t': 2.4, 'pose': 'reach_table'}]),
-          'P2': A('P2', 'run_happy', 'worry', at=(A2[0] - 2.0, A2[1]), look=A1, props=bucket(),
-                  act=[{'t': 0.3, 'walk': [[A1[0] - 2.0, A1[1]]], 'dur': 0.9, 'run': True}, {'t': 1.25, 'pose': 'reach_table'},
-                       {'t': 1.5, 'walk': [[A2[0] - 2.0, A2[1]]], 'dur': 0.9, 'run': True}])},
-         wide('P1', [(A1[0] + A2[0]) / 2 - 15.0, 9.0, (A1[1] + A2[1]) / 2 + 4.0], [(A1[0] + A2[0]) / 2, 1.0, (A1[1] + A2[1]) / 2 - 1.0], 60), dur=2.8, gaze=False,
-         props=[HEAP, MND, pile(1, t0=0.8, t1=1.3), pile(2, t0=1.3, t1=2.45), pile(3, t0=2.45)],
-         fx=[fx('crumbs', 'P1', 0.8, tex='sand'), fx('crumbs', 'P2', 1.3, tex='sand'), fx('crumbs', 'P1', 2.45, tex='sand'), fx('sweat', 'P2', 1.6)])
-for k in (0.8, 1.3, 2.45):
+# (the manager #200, 26.11: «двигаются слишком просто ... более качественную анимацию перекладывания песка»): a whole
+# cycle each, half a cycle apart: at the heap he squats and scoops with the bucket (the engine's dig: the bucket goes
+# into the sand), runs with it held before him, at the pile he lifts it and tips it out (the pile grows a step), runs
+# back; while one scoops the other tips. Runs of a second over the 12 studs between (the engineer: no run under 0.6 s).
+A2b = (A2[0] - 2.0, A2[1])
+SC1 = [A2[0] + 0.2, 0.6, A2[1] + 1.4]        # where the bucket goes into the heap
+SC2 = [A2b[0] + 0.2, 0.6, A2b[1] + 1.4]
+t = beat({'P1': A('P1', 'stand_neutral', 'worry', at=A2, look=POS['HEAP'], props=bucket(),
+                  act=[{'t': 0.05, 'dig': SC1, 'dur': 0.75, 'every': 0.7},
+                       {'t': 0.85, 'pose': 'carry_front'}, {'t': 0.9, 'walk': [list(A1)], 'dur': 1.0, 'run': True},
+                       {'t': 1.95, 'pose': 'hold_high'}, {'t': 2.25, 'pose': 'throw_up_r', 'face': 'joy'},
+                       {'t': 2.6, 'pose': 'carry_front', 'face': 'worry'}, {'t': 2.65, 'walk': [list(A2)], 'dur': 1.0, 'run': True},
+                       {'t': 3.7, 'dig': SC1, 'dur': 0.75, 'every': 0.7}]),
+          'P2': A('P2', 'hold_high', 'worry', at=(A1[0] - 2.0, A1[1]), look=PL, props=bucket(),
+                  act=[{'t': 0.15, 'pose': 'throw_up_r'}, {'t': 0.5, 'pose': 'carry_front'},
+                       {'t': 0.55, 'walk': [list(A2b)], 'dur': 1.0, 'run': True},
+                       {'t': 1.6, 'dig': SC2, 'dur': 0.75, 'every': 0.7},
+                       {'t': 2.4, 'pose': 'carry_front'}, {'t': 2.45, 'walk': [[A1[0] - 2.0, A1[1]]], 'dur': 1.0, 'run': True},
+                       {'t': 3.5, 'pose': 'hold_high'}, {'t': 3.8, 'pose': 'throw_up_r', 'face': 'joy'}, {'t': 4.2, 'pose': 'carry_front', 'face': 'worry'}])},
+         wide('P1', [(A1[0] + A2[0]) / 2 - 15.0, 9.0, (A1[1] + A2[1]) / 2 + 4.0], [(A1[0] + A2[0]) / 2, 1.0, (A1[1] + A2[1]) / 2 - 1.0], 60), dur=4.8, gaze=False,
+         props=[HEAP, MND, pile(1, t0=0.25, t1=2.35), pile(2, t0=2.35, t1=3.9), pile(3, t0=3.9)],
+         fx=[fx('crumbs', 'P2', 0.25, tex='sand'), fx('crumbs', 'P1', 2.35, tex='sand'), fx('crumbs', 'P2', 3.9, tex='sand'), fx('sweat', 'P2', 1.7)])
+for k in (0.25, 2.35, 3.9):
     sand(t + k, -4)
-steps(t, 2.8, gain=-12)
+steps(t + 0.9, 1.0, gain=-12)
+steps(t + 2.45, 1.2, gain=-12)
 for w in ('P1', 'P2'):
     accept(f'slide {w}@10', 'разбойники бегом носят вёдра с песком')
     accept(f'wall {w}@10', 'разбойники высыпают вёдра в свою кучу')

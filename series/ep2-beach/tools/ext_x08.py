@@ -232,13 +232,15 @@ cue(t + 1.7, 'random/pop', -6)
 # 15. the smoke clears: the bandits, the boss's eye patch and all; the first still has the spade
 POS.update(BOSS=POS['V1'], P1=POS['V2'])
 t = beat({'BOSS': top('BOSS', 'shocked_freeze', 'fear', 'SIS', act=[{'t': 0.6, 'pose': 'shrug', 'face': 'worry'}]),
-          'P1': top('P1', 'hold_item_forward', 'fear', 'BOSS', props=[hold(**SPADE)]),
+          'P1': top('P1', 'stand_worried', 'fear', 'BOSS', props=[hold(**SPADE)]),
           'SIS': top('SIS', 'angry_fists', 'anger', 'BOSS')},
          duo('BOSS', 'SIS', d=10.0), [('BOSS', 'Uh... surprise?', 0.5)], gaze={'on': 'BOSS', 'who': ['P1']}, props=[HILL],
          fx=[fx('poof', 'BOSS', 0.0), fx('poof', 'P1', 0.05), fx('sweat', 'BOSS', 0.8)])
 
 # 15b. the two look at each other: your disguise is gone! so is yours!
-t = beat({'P1': top('P1', 'hold_item_forward', 'fear', 'BOSS', props=[hold(**SPADE)], act=[{'t': 0.05, 'pose': 'hold_item_forward'}, {'t': 1.6, 'pose': 'stand_worried'}]),
+# (#139, the manager: «лопата в теле, а не в руке»: held before him the spade crossed his own body and face in the lens
+# of the two; it hangs down in his worried hand, he flinches at the boss's shout)
+t = beat({'P1': top('P1', 'stand_worried', 'fear', 'BOSS', props=[hold(**SPADE)], act=[{'t': 0.05, 'pose': 'stand_worried'}, {'t': 0.7, 'pose': 'flinch', 'face': 'surprise'}, {'t': 1.6, 'pose': 'stand_worried', 'face': 'fear'}]),
           'BOSS': top('BOSS', 'angry_fists', 'anger', 'P1', act=[{'t': 0.05, 'pose': 'angry_fists'}, {'t': 1.6, 'pose': 'shrug'}])},
          duo('P1', 'BOSS'), [('P1', 'Boss! Your disguise... it is gone!'), ('BOSS', 'So is yours, genius!')], gaze=False, props=[HILL])
 

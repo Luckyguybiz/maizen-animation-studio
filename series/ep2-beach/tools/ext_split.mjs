@@ -15,7 +15,7 @@ const { splitShot, cutBreaks } = await import(url.pathToFileURL(path.join(here, 
 const file = process.argv[2];
 const min = Number(process.argv[process.argv.indexOf('--min') + 1] || 4.0) || 4.0;
 const plan = JSON.parse(fs.readFileSync(file, 'utf8'));
-const FPS = plan.fps || 30, EDGE = 1.0, D = 7.6, SIDE = 50, H = 4.7, LH = 4.15;
+const FPS = plan.fps || 30, EDGE = 1.0, D = 7.6, SIDE = 34, H = 4.7, LH = 4.15;   // SIDE 34 (#250: faces, not profiles)
 // the scene's own side for a lens (ext_lib.prefer): zlow, zhigh, or none (the side away from the other speaker)
 const PREF = process.argv.includes('--prefer') ? process.argv[process.argv.indexOf('--prefer') + 1] : 'none';
 
