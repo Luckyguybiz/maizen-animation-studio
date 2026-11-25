@@ -14,15 +14,17 @@ cast SIS
 put SIS 50,-23,0 hold_item_forward smug
 beat point SIS dur=1.8 eye=58,7,-38 look=50,3.2,-28 fov=48 | SIS hold spellbook scale=0.3 | SIS@0.2: Hehehe! | snd block/wooden_door/close1 @0.0 -8 | SIS walk 50,-33 @0.2 | snd step/wood1 @0.5 -12 | snd step/wood2 @1.0 -12 | SIS turn 180 @1.5 dur=0.4 | fx sparkles SIS @1.0 color=150,60,200 | snd note/bass @1.0 -8
 beat medium SIS | SIS: That turtle RUINED my love spell! | SIS face anger @0.1 | SIS pose angry_fists @0.3 | fx angry SIS @0.4
-beat close SIS | SIS: I need better aim. Practice time! | SIS face smug @0.2 | SIS pose hold_item_forward @0.3 | fx sparkles SIS @0.5 color=150,60,200
+beat close SIS | SIS: Practice time! | SIS face smug @0.2 | SIS pose hold_item_forward @0.3 | fx sparkles SIS @0.5 color=150,60,200
 beat behind SIS dur=1.5 | set SIS at=50,-33,0 | SIS pose cast_hearts @0.1 | fx runes SIS @0.1 dur=0.8 hand=Right color=150,60,200 | snd mob/evocation_illager/cast1 @0.2 -6 | fx heart_shot SIS @0.3 to=51.25,3.8,-41.25 count=5 gap=0.1 flight=0.6 | fx hearts SIS @0.9 at=51.25,3.6,-41.25 dur=1.6 rate=2 | snd note/harp @0.9 -8 | SIS lift 0.3 @1.2
-beat medium SIS az=60 | SIS: Bullseye! The flower loves me! | SIS face joy @0.1 | SIS pose cheer_arms_up @0.3 | SIS lift 0.4 @0.5 | SIS pose hand_on_chest @1.4 | fx hearts SIS @0.0 at=51.25,3.6,-41.25 dur=2 rate=2
-beat point SIS eye=39,6.5,-23 look=45.5,3.6,-31 fov=50 | SIS: Now, cute face! The window is my mirror! | SIS face smug @0.2 | SIS walk 47,-30 45,-30 @0.3 | SIS pose stand_smile @1.3 | SIS pose point_forward @1.8 | SIS lift 0.3 @2.4
+beat medium SIS az=60 | SIS: Bullseye! | SIS face joy @0.1 | SIS pose cheer_arms_up @0.3 | SIS lift 0.4 @0.5 | SIS pose hand_on_chest @1.4 | fx hearts SIS @0.0 at=51.25,3.6,-41.25 dur=2 rate=2
+beat point SIS dur=1.8 cast=- eye=51.25,4.8,-35.5 look=51.25,3.8,-41.25 fov=34 | fx hearts SIS @0.1 at=51.25,3.6,-41.25 dur=1.6 rate=3 | fx sparkles SIS @0.5 at=51.25,4.4,-41.25 color=255,140,200 | snd random/levelup @0.6 -12 | snd note/harp2 @0.2 -10
+beat point SIS dur=1.8 eye=39,6.5,-23 look=45.5,3.6,-31 fov=50 | SIS face smug @0.2 | SIS walk 47,-30 45,-30 @0.3 | SIS pose stand_smile @1.3 | SIS pose point_forward @1.8 | SIS lift 0.3 @2.4
 beat medium SIS az=30 | SIS: Hello, my handsome husband! | SIS face love @0.1 | SIS pose hand_on_chest @0.3 | SIS lift 0.3 @0.9 | fx sparkles SIS @0.4 color=255,140,200
 beat full SIS az=120 dur=2.0 | SIS: Love spell! ...Uh-oh! | SIS face smug @0.1 | SIS pose cast_hearts @0.15 | snd mob/evocation_illager/cast2 @0.15 -6 | fx heart_shot SIS @0.3 to=36.6,4.6,-30 count=4 gap=0.1 flight=0.45 | snd random/pop @0.8 -6 | fx heart_shot SIS @0.8 at=36.6,4.6,-30 to=SIS count=4 gap=0.1 flight=0.45 | SIS face surprise @1.2 | SIS pose jolt_startle @1.3 | snd note/harp @1.3 -8
 beat face SIS | SIS face love @0.1 | fx hearts SIS @0.0 dur=2.4 rate=2 | SIS: Ooh... who's that pretty girl? | SIS lift 0.3 @0.6 | snd note/harp2 @0.3 -8
-beat medium SIS az=40 | SIS: Oh! It's ME! Hehe... I AM pretty! | SIS face laugh @0.2 | SIS pose laugh_bend @0.3 | SIS pose hands_hips @1.4
-beat face SIS | SIS: Ready or not, JJ... I'm coming TONIGHT! | SIS face smug @0.1 | SIS lift 0.3 @1.4 | SIS face laugh @1.2 | fx flash SIS @1.4 color=200,140,255 | cam shake=0.4 shake_t=1.4 | snd note/bassattack @1.4 -4
+beat wide SIS dur=2.0 | SIS pose dizzy_sway @0.1 | SIS face love @0.2 | SIS turn 360 @0.3 dur=1.2 | fx hearts SIS @0.1 dur=1.8 rate=2 | snd note/harp2 @0.3 -8
+beat medium SIS az=40 | SIS: It's ME! I AM pretty! | SIS face laugh @0.2 | SIS pose laugh_bend @0.3 | SIS pose hands_hips @1.4
+beat face SIS move=push | SIS: Ready or not, JJ... I'm coming TONIGHT! And who will stop me? | SIS face smug @0.1 | SIS lift 0.3 @1.4 | SIS face laugh @1.2 | fx flash SIS @1.4 color=200,140,255 | cam shake=0.4 shake_t=1.4 | snd note/bassattack @1.4 -4
 
 # Episode 1: s16b, right after s16 (JJ put the cake in the yard and hid east of it at -31,-14) and before s17 (Mikey
 # comes on the smell). He starts as s16 leaves him (facing east after the walk, face joy) and turns to the cake.
@@ -35,30 +37,33 @@ cast JJ VIL3
 put JJ -31,-14,-80.5 hide_peek joy
 put VIL3 off
 prop cake -43,0,-9.5 0 1
-beat point JJ eye=-26,6,6 look=-38,2.5,-12 fov=50 | JJ: Trap's set! Practice time! | JJ turn 170.5 @0.05 dur=0.5 | JJ face smug @0.2 | JJ pose point_forward @0.6 | JJ lift 0.2 @1.2 | JJ pose fist_pump @1.8
+beat point JJ eye=-26,6,6 look=-38,2.5,-12 fov=50 | JJ: Trap's set! | JJ turn 170.5 @0.05 dur=0.5 | JJ face smug @0.2 | JJ pose point_forward @0.6 | JJ lift 0.2 @1.2 | JJ pose fist_pump @1.8
 beat full JJ dur=2.6 | JJ: GOTCHA, Mikey! | JJ walk -36,-12.6 run @0.0 dur=0.5 | JJ pose hug @0.3 | JJ lift 0.4 @0.1 | fx dust JJ @0.5 tex=dirt | snd note/didgeridoo @1.5 -2 | JJ face surprise @1.6 | JJ pose jolt_startle @1.6 | fx emote JJ @1.7 icon=question dur=0.9
-beat medium JJ | JJ: Was that my tummy? I skipped breakfast! | JJ face worry @0.2 | JJ pose look_down @0.3 | JJ face sad @1.2
+beat medium JJ | JJ: My tummy! I skipped breakfast! | JJ face worry @0.2 | JJ pose look_down @0.3 | JJ face sad @1.2
 beat full JJ | JJ: Just one tiny bite... | JJ face love @0.2 | fx sparkles JJ @0.3 color=255,220,120 | JJ walk -38.3,-9.5 -40.3,-9.5 @0.3 | JJ pose bow_low @1.8 | JJ lift 0.2 @2.2
 beat face JJ | JJ: NO! Bad tummy! That's MIKEY's cake! | JJ pose jolt_startle @0.1 | JJ face anger @0.2 | fx angry JJ @0.4 | JJ pose angry_fists @0.8
+beat medium JJ dur=1.8 | JJ pose pull_back @0.1 | JJ walk -37,-10.5 @0.2 dur=0.8 | JJ face worry @0.1 | JJ turn 180 @1.1 dur=0.3 | JJ turn 180 @1.5 dur=0.3 | fx sweat JJ @0.4
 beat full VIL3 | VIL3: Hmm? | set VIL3 at=-49,2,-90 pose=stand_neutral face=calm | VIL3 walk -46,1.5 @0.0 dur=0.7 | VIL3 turn 66 @0.8 | VIL3 face surprise @0.3 | VIL3 pose head_tilt_curious @1.0 | fx emote VIL3 @0.4 icon=question dur=1.0 | JJ face surprise @0.5 | JJ lift 0.2 @0.6
 beat close JJ | JJ: I'm not eating it! I'm GUARDING it! | JJ face worry @0.1 | fx sweat JJ @0.3 | JJ pose shrug @0.3 | JJ pose hands_hips @1.1 | JJ face smug @1.2
-beat medium VIL3 | VIL3: Hmm-hmm... | VIL3 pose shrug @0.2 | VIL3 face calm @0.1 | VIL3 walk -22,2 @1.0 | JJ face worry @0.6
-beat point JJ eye=-25,6,4 look=-37,2.5,-12 fov=50 | JJ: Hurry up, Mikey... before I eat it myself! | set VIL3 off | JJ walk -31,-14 @0.3 | JJ turn 156 @1.7 | JJ pose hide_peek @2.1 | snd note/didgeridoo @2.3 -4
+beat medium VIL3 dur=1.8 | VIL3 pose shrug @0.2 | VIL3 face calm @0.1 | VIL3 walk -22,2 @1.0 | JJ face worry @0.6
+beat point JJ eye=-25,6,4 look=-37,2.5,-12 fov=50 | JJ: Hurry up, Mikey! | set VIL3 off | JJ walk -31,-14 @0.3 | JJ turn 156 @1.7 | JJ pose hide_peek @2.1 | snd note/didgeridoo @2.3 -4
 
 === s21c | Прятки за углом | light=blocky-plain
 cast JJ SIS VIL2
 put JJ 69,-23.5,-160 stand_worried fear
 put SIS 54,-11,-90 vamp_creep smug
 put VIL2 off
-beat wide SIS az=-28 | SIS: Mikey, go bake the cake! I'll catch JJ MYSELF! Hehehe! | SIS walk 62,-12 @0.2 | SIS face smug @0.2 | JJ hold spellbook scale=0.3 | fx sparkles SIS @0.5 color=150,60,200 | SIS pose evil_rub_hands @1.5 | SIS lift 0.3 @2.1 | SIS turn 40 @2.9 | SIS turn -40 @3.5 | SIS lift 0.3 @3.8
-beat close JJ az=20 | JJ: Be the wall, JJ... BE the wall! | JJ face fear @0.1 | fx sweat JJ @0.3 | JJ pose stand_neutral @0.9
+beat wide SIS az=-28 | SIS: I'll catch JJ MYSELF! | SIS walk 62,-12 @0.2 | SIS face smug @0.2 | JJ hold spellbook scale=0.3 | fx sparkles SIS @0.5 color=150,60,200 | SIS pose evil_rub_hands @1.5 | SIS lift 0.3 @2.1 | SIS turn 40 @2.9 | SIS turn -40 @3.5 | SIS lift 0.3 @3.8
+beat close JJ az=20 | JJ: Be the wall, JJ. BE the wall! | JJ face fear @0.1 | fx sweat JJ @0.3 | JJ pose stand_neutral @0.9
 beat medium SIS az=-24 | SIS: Sniff sniff... I smell a stinky little brother! | SIS pose vamp_creep @0.1 | SIS walk 66,-12 @0.2 | SIS pose head_tilt_curious @1.2 | fx emote SIS @1.0 icon=question dur=1.2 | SIS turn 35 @2.0 | SIS turn -35 @2.7 | SIS face laugh @2.8 | SIS pose point_forward @3.1
 beat face JJ az=16 | JJ: Stinky?! I showered on Tuesday! | JJ face anger @0.1 | fx angry JJ @0.3 | JJ face fear @1.4
-beat full SIS az=-45 | SIS: I heard that! Here, brother, brother... | SIS pose vamp_creep @0.1 | SIS walk 70.5,-12 @0.2 | SIS turn 90 @1.5 | SIS pose evil_rub_hands @2.0 | SIS lift 0.2 @2.5 | snd note/bass @0.3 -8 | snd note/bass @1.4 -6
+beat full SIS az=-45 | SIS: I heard that! | SIS pose vamp_creep @0.1 | SIS walk 70.5,-12 @0.2 | SIS turn 90 @1.5 | SIS pose evil_rub_hands @2.0 | SIS lift 0.2 @2.5 | snd note/bass @0.3 -8 | snd note/bass @1.4 -6
+beat low SIS dur=1.8 | SIS pose vamp_creep @0.1 | SIS walk 70.5,-17 @0.1 dur=1.2 | fx sparkles SIS @0.4 color=150,60,200 | JJ face fear @0.3 | fx sweat JJ @0.5 | snd note/bass @0.4 -8
 beat wide VIL2 dur=2.4 az=-28 | set VIL2 at=76,4,0 pose=hold_item_forward face=love | VIL2 hold bouquet scale=0.4 | VIL2: Hmmm! Hmm-hmm! | VIL2 walk 74.5,-8 @0.1 | VIL2 lift 0.3 @2.0 | fx hearts VIL2 @0.2 dur=2 rate=2 | snd mob/villager/idle2 @0.2 -6 | SIS pose head_tilt_curious @0.1 | SIS turn -65 @0.8 | SIS turn -65 @1.2 | SIS face surprise @0.9 | SIS lift 0.4 @1.0 | SIS pose angry_fists @1.7
 beat close SIS | SIS: Ew! YOU again?! Shoo! | SIS face anger @0.1 | SIS pose cop_stop @0.2 | fx angry SIS @0.4 | SIS turn 20 @1.2 | SIS turn -20 @1.7 | VIL2 lift 0.3 @0.6 | VIL2 lift 0.3 @1.4 | fx hearts VIL2 @0.3 dur=1.6 rate=2
+beat medium VIL2 dur=2.0 | VIL2 walk 71.5,-13 @0.1 dur=0.6 | VIL2 pose hug @0.6 | touch push VIL2 SIS @0.7 | SIS pose scared_hands_up @0.8 | SIS face fear @0.8 | fx hearts VIL2 @0.2 dur=1.6 rate=3 | snd mob/villager/idle2 @0.3 -8
 beat wide SIS dur=2.1 az=28 | SIS: Mikeeey! HELP! | SIS walk 60,-11.5 46,-12.5 run @0.1 dur=1.6 | SIS pose run_scared @0.1 | VIL2 walk 64,-10.5 53,-11.5 run @0.4 dur=1.6 | fx hearts VIL2 @0.3 dur=1.5 rate=2 | fx dust SIS @0.3 tex=dirt | snd mob/villager/idle3 @1.2 -8
-beat medium JJ | set SIS off | set VIL2 off | JJ walk 71.5,-21 @0.0 dur=0.6 | JJ: Phew... now SHE knows how it feels! Hehe! | JJ face joy @0.2 | JJ pose sad_slump @0.4 | JJ face smug @1.2 | JJ pose fist_pump @1.5 | fx sparkles JJ @0.6
+beat medium JJ | set SIS off | set VIL2 off | JJ walk 71.5,-21 @0.0 dur=0.6 | JJ: Now SHE knows how it feels! | JJ face joy @0.2 | JJ pose sad_slump @0.4 | JJ face smug @1.2 | JJ pose fist_pump @1.5 | fx sparkles JJ @0.6
 beat wide JJ dur=1.5 | JJ walk 72.5,-14 68,-8 run @0.1 dur=1.1 | fx dust JJ @0.3 tex=dirt | snd step/grass1 @0.25 -8 | snd step/grass2 @0.6 -8 | snd note/pling @0.95 -8
 
 # Episode 1: s25b, right after s25 (the cure is brewed). JJ runs to the square to test one drop of the cure on the
@@ -71,15 +76,18 @@ beat wide JJ dur=1.5 | JJ walk 72.5,-14 68,-8 run @0.1 dur=1.1 | fx dust JJ @0.3
 cast JJ VIL2
 put JJ -72,-2,90 stand_neutral joy
 put VIL2 -100,-16,-90 stand_smile love
-beat wide JJ dur=2.4 az=-60 | JJ: The cure is ready! But... what if it doesn't work? | JJ hold potion scale=0.25 | JJ walk -84,-8 run @0.1 dur=1.2 | fx dust JJ @0.3 tex=stone_bricks | JJ face worry @1.2
+beat wide JJ dur=2.4 az=-60 | JJ: But what if it doesn't work? | JJ hold potion scale=0.25 | JJ walk -84,-8 run @0.1 dur=1.2 | fx dust JJ @0.3 tex=stone_bricks | JJ face worry @1.2
 beat wide VIL2 dur=2.4 | VIL2: Hmmm... hmmm... | VIL2 walk -93,-11 @0.1 | VIL2 face love @0.1 | fx hearts VIL2 @0.2 dur=2 rate=1.5 | snd note/harp @0.4 -10
-beat close JJ | JJ: The charmed villager! Perfect for a test! | JJ face joy @0.2 | fx emote JJ @0.3 icon=idea dur=1.2 | snd note/pling @0.3 -6 | JJ pose point_forward @0.6 | VIL2 lift 0.3 @0.6
-beat medium JJ az=60 nocut | JJ: Just one drop... Please don't turn into a chicken! | JJ walk -90.5,-11 @0.1 dur=0.8 | JJ pose hold_item_forward @0.9 | JJ face worry @0.3 | VIL2 face love @0.1 | fx hearts VIL2 @0.2 dur=2 rate=1.5 | VIL2 lift 0.3 @1.2 | VIL2 lift 0.3 @2.1
-beat side JJ az=-80 | VIL2: Hmmmm! | VIL2 walk -92.4,-11 @0.1 dur=0.3 | VIL2 pose hug @0.3 | fx hearts VIL2 @0.2 dur=1.2 rate=2 | JJ face surprise @0.4 | JJ pose jolt_startle @0.45 | snd random/fizz @0.5 -6 | fx flash JJ @0.6 color=255,160,220 | fx poof JJ @0.65 | fx sparkles JJ @0.65 color=255,140,220 | snd random/pop @0.65 -4
-beat close JJ az=-60 | JJ: AAH! It splashed on ME! Am I a chicken?! | VIL2 pose stand_smile @0.0 | JJ face fear @0.1 | JJ pose look_down @0.4 | fx emote JJ @0.3 icon=question dur=1.0 | fx sweat JJ @0.5 | VIL2 lift 0.3 @0.6 | VIL2 lift 0.3 @1.5
-beat medium VIL2 az=60 | VIL2: Hmm-hmm? | VIL2 pose head_tilt_curious @0.2 | VIL2 face love @0.1 | fx hearts VIL2 @0.2 dur=1.2 rate=1.5 | JJ lift 0.3 @0.3 | JJ turn 40 @0.5
-beat close JJ az=60 | JJ: Phew, no feathers! But I'm not charmed... so that test doesn't count! | JJ face joy @0.1 | JJ pose open_palms_explain @0.3 | JJ face worry @1.6 | fx sweat JJ @1.8 | VIL2 face love @0.1 | fx hearts VIL2 @0.3 dur=2.6 rate=1.2 | VIL2 lift 0.3 @0.7 | VIL2 pose head_tilt_curious @1.4 | VIL2 lift 0.3 @2.2 | VIL2 pose stand_smile @2.8 | VIL2 lift 0.3 @3.4
-beat full JJ az=60 nocut | JJ: Nope! No more tests! Every drop is for Mikey! | VIL2 pose hug @0.2 | VIL2 face love @0.1 | fx hearts VIL2 @0.2 dur=2 rate=2 | snd mob/villager/idle2 @0.3 -8 | JJ face fear @0.2 | JJ pose run_scared @0.4 | JJ walk -80,-6 run @1.2 dur=1.0 | fx dust JJ @1.3 tex=stone_bricks
+beat close JJ | JJ: Perfect for a test! | JJ face joy @0.2 | fx emote JJ @0.3 icon=idea dur=1.2 | snd note/pling @0.3 -6 | JJ pose point_forward @0.6 | VIL2 lift 0.3 @0.6
+beat medium JJ az=60 nocut | JJ: Please don't turn into a chicken! | JJ walk -90.5,-11 @0.1 dur=0.8 | JJ pose hold_item_forward @0.9 | JJ face worry @0.3 | VIL2 face love @0.1 | fx hearts VIL2 @0.2 dur=2 rate=1.5 | VIL2 lift 0.3 @1.2 | VIL2 lift 0.3 @2.1
+beat side JJ dur=1.8 az=-80 | VIL2 walk -92.4,-11 @0.1 dur=0.3 | VIL2 pose hug @0.3 | fx hearts VIL2 @0.2 dur=1.2 rate=2 | JJ face surprise @0.4 | JJ pose jolt_startle @0.45 | snd random/fizz @0.5 -6 | fx flash JJ @0.6 color=255,160,220 | fx poof JJ @0.65 | fx sparkles JJ @0.65 color=255,140,220 | snd random/pop @0.65 -4
+beat close JJ az=-60 | JJ: AAH! Am I a chicken?! | VIL2 pose stand_smile @0.0 | JJ face fear @0.1 | JJ pose look_down @0.4 | fx emote JJ @0.3 icon=question dur=1.0 | fx sweat JJ @0.5 | VIL2 lift 0.3 @0.6 | VIL2 lift 0.3 @1.5
+beat full JJ dur=2.2 | JJ pose look_down @0.1 | JJ turn 180 @0.3 dur=0.4 | JJ pose look_over_shoulder @0.8 | JJ turn 180 @1.2 dur=0.4 | JJ pose hands_up_small @1.6 | JJ face worry @0.1 | fx emote JJ @0.4 icon=question dur=1.2
+beat medium VIL2 dur=1.8 az=60 | VIL2 pose head_tilt_curious @0.2 | VIL2 face love @0.1 | fx hearts VIL2 @0.2 dur=1.2 rate=1.5 | JJ lift 0.3 @0.3 | JJ turn 40 @0.5
+beat close JJ az=60 | JJ: No feathers! But that test doesn't count! | JJ face joy @0.1 | JJ pose open_palms_explain @0.3 | JJ face worry @1.6 | fx sweat JJ @1.8 | VIL2 face love @0.1 | fx hearts VIL2 @0.3 dur=2.6 rate=1.2 | VIL2 lift 0.3 @0.7 | VIL2 pose head_tilt_curious @1.4 | VIL2 lift 0.3 @2.2 | VIL2 pose stand_smile @2.8 | VIL2 lift 0.3 @3.4
+beat full JJ az=60 nocut | JJ: Every drop is for Mikey! | VIL2 pose hug @0.2 | VIL2 face love @0.1 | fx hearts VIL2 @0.2 dur=2 rate=2 | snd mob/villager/idle2 @0.3 -8 | JJ face fear @0.2 | JJ pose run_scared @0.4 | JJ walk -80,-6 run @1.2 dur=1.0 | fx dust JJ @1.3 tex=stone_bricks
+beat wide JJ dur=2.2 | snd note/bell @0.2 -3 | snd note/bell @1.2 -3 | JJ pose jolt_startle @0.3 | JJ face surprise @0.3 | JJ turn 90 @0.7 dur=0.3 | fx emote JJ @0.4 icon=exclaim dur=1.0
+beat face JJ move=push | JJ: Wait, bells?! The wedding is starting NOW?! | JJ face fear @0.2 | cam punch=0.25 punch_t=1.2 | snd note/bassattack @1.6 -4
 
 # Episode 1, act 4: between s28 (JJ lifts the potion: "I... throw THIS!") and s29 (the throw). The priest is not done:
 # he scolds JJ for interrupting and starts an endless speech; the guests yawn and doze, the charmed Mikey sobs with joy,
@@ -99,12 +107,13 @@ prop altar -111.25,0,-27 0 1
 prop arch -111.25,0,-31.5 0 1
 prop aisle -111.25,0,-24 0 0.5
 beat medium PRI | PRI: Hmm-hmm! HMM! | PRI hold spellbook scale=0.25 | PRI face anger @0.1 | PRI pose point_up @0.2 | fx emote PRI @0.2 icon=exclaim dur=1.0 | snd mob/villager/idle2 @0.1 -6 | gaze JJ
-beat medium JJ | JJ hold potion scale=0.25 | JJ: Oops! Sorry... go on. | JJ face worry @0.1 | JJ pose hand_behind @0.2 | fx sweat JJ @0.3 | SIS face joy @0.4 | SIS pose stand_smile @0.4 | MIKC lift 0.3 @0.6
+beat medium JJ | JJ hold potion scale=0.25 | JJ: Oops! Sorry. Go on. | JJ face worry @0.1 | JJ pose hand_behind @0.2 | fx sweat JJ @0.3 | SIS face joy @0.4 | SIS pose stand_smile @0.4 | MIKC lift 0.3 @0.6
 beat wide PRI | PRI hold spellbook scale=0.25 | PRI: Hmm-hmm-hmm... Hmmmm... Hmm-hmm-hmm-hmm... | PRI pose open_palms_explain @0.2 | VIL2 face closed @0.8 | VIL3 face closed @0.6 | VIL3 pose sad_slump @1.2 | MIKC face love @0.4 | MIKC pose hand_on_chest @0.5 | MIKC lift 0.2 @1.5 | SIS face joy @0.3 | SIS pose evil_rub_hands @1.5 | JJ face worry @0.3 | snd note/harp @0.3 -10
+beat medium VIL3 dur=1.8 | VIL3 face closed @0.1 | VIL3 pose sad_slump @0.3 | VIL3 pose jolt_startle @1.2 | VIL3 eyes open @1.2 | VIL3 face closed @1.6 | snd note/didgeridoo @0.3 -12
 beat full VIL2 | VIL2: Hmmmmmm... | VIL2 face closed @0.1 | VIL2 pose scream_arms_up @0.2 | VIL2 pose sad_slump @1.2 | VIL3 face closed @0.1 | VIL3 snore @0.4 | snd mob/villager/idle3 @0.2 -8
-beat behind JJ | set JJ at=-113.5,-23.5,0 | JJ hold potion scale=0.25 | JJ pose hand_behind | JJ: Almost your turn, little potion... hehe! | JJ turn -35 @0.2 | JJ turn 35 @1.3 | JJ face smug @0.4 | fx sparkles JJ @0.5 color=255,140,220 | SIS pose hands_hips @0.2 | SIS lift 0.2 @0.9
-beat close MIKC | set MIKC pose=cry_standing at=-105,-20,0 | MIKC: Waaah! So beautiful! I ALWAYS cry at weddings! | MIKC face cry @0.1 | fx tears MIKC @0.2 dur=2 | MIKC lift 0.3 @0.8 | MIKC lift 0.3 @1.5
-beat face SIS | SIS: Ugh! Just let him say I DO already! | SIS face anger @0.1 | SIS pose angry_fists @0.2 | fx angry SIS @0.3 | cam punch=0.2 punch_t=0.4 | snd note/bassattack @0.4 -6
+beat behind JJ dur=1.8 | set JJ at=-113.5,-23.5,0 | JJ hold potion scale=0.25 | JJ pose hand_behind | JJ turn -35 @0.2 | JJ turn 35 @1.3 | JJ face smug @0.4 | fx sparkles JJ @0.5 color=255,140,220 | SIS pose hands_hips @0.2 | SIS lift 0.2 @0.9
+beat close MIKC | set MIKC pose=cry_standing at=-105,-20,0 | MIKC: I ALWAYS cry at weddings! | MIKC face cry @0.1 | fx tears MIKC @0.2 dur=2 | MIKC lift 0.3 @0.8 | MIKC lift 0.3 @1.5
+beat face SIS | SIS: Just say I DO already! | SIS face anger @0.1 | SIS pose angry_fists @0.2 | fx angry SIS @0.3 | cam punch=0.2 punch_t=0.4 | snd note/bassattack @0.4 -6
 beat medium PRI | PRI: Hmm... Hmm-hmm? | PRI face surprise @0.1 | PRI pose point_forward @0.3 | gaze JJ | VIL3 eyes open @0.3 | VIL3 face surprise @0.3 | VIL3 lift 0.5 @0.3 | fx emote PRI @0.2 icon=question dur=1.0 | MIKC face love @0.3 | MIKC pose stand_smile @0.4 | SIS face joy @0.3 | SIS pose evil_rub_hands @0.4 | VIL2 face love @0.5 | VIL2 pose stand_smile @0.5
 beat face JJ | JJ hold potion scale=0.25 | JJ: Finally! I DO... throw THIS! | JJ face anger @0.1 | JJ pose hold_up_trophy @0.3 | cam shake=0.4 shake_t=0.5 | snd note/bass @0.3 -6
 
@@ -123,11 +132,12 @@ put VIL2 -99,-15,90 stand_smile joy
 put VIL3 -96.5,-19,90 stand_smile joy
 beat wide SISL az=-60 nocut | SISL: This book caused ALL the trouble. | SISL hold spellbook scale=0.3 | SISL walk -110,-22 @0.1 dur=1.5 | JJ walk -114.5,-22.5 @0.2 dur=1.5 | MIKS walk -105.5,-22.5 @0.3 dur=1.5 | SISL pose hold_item_forward @1.7 | SISL face sad @1.6 | fx sparkles SISL @1.8 color=150,60,200 | JJ face worry @1.8 | MIKS face worry @1.9 | VIL lift 0.3 @0.9 | VIL2 lift 0.3 @0.5 | VIL3 lift 0.3 @1.7 | VIL2 lift 0.3 @2.2 | VIL face surprise @1.9 | snd note/harp @0.2 -10 | snd note/harp2 @1.6 -10
 beat face JJ | JJ face fear @0.1 | JJ pose jolt_startle @0.1 | JJ: Careful! Don't open it! | fx sweat JJ @0.2
-beat full SISL nocut az=55 | SISL hold spellbook scale=0.3 | SISL face smug @0.1 | SISL pose hold_up_trophy @0.2 | SISL: Don't worry. I'm not opening it... I'm SINKING it! | cam punch=0.2 punch_t=2.7 | JJ face surprise @0.6 | MIKS face surprise @0.7 | MIKS lift 0.3 @0.4 | JJ lift 0.2 @0.9
+beat full SISL nocut az=55 | SISL hold spellbook scale=0.3 | SISL face smug @0.1 | SISL pose hold_up_trophy @0.2 | SISL: I'm not opening it... I'm SINKING it! | cam punch=0.2 punch_t=2.7 | JJ face surprise @0.6 | MIKS face surprise @0.7 | MIKS lift 0.3 @0.4 | JJ lift 0.2 @0.9
 beat point SISL dur=1.7 nocut eye=-99,8,-2 look=-110,1.5,-11.5 fov=50 | SISL drop | SISL pose throw_up_r @0.1 | prop spellbook -109.6,5.4,-22.6 0 0.34 to=-110.5,0.4,-4 tm=0.15 dur=0.8 arc=5.5 spin=540 t1=0.97 | snd random/bow @0.15 -4 | fx poof SISL @0.95 at=-110.5,0.8,-4 color=120,190,255 | fx sparkles SISL @0.95 at=-110.5,1.2,-4 color=120,190,255 | snd random/fizz @0.95 -4 | fx smoke SISL @1.05 at=-110.5,0.6,-4 | fx spell SISL @1.05 at=-110.5,0.6,-4 dur=0.8 color=60,20,80 | JJ face surprise @0.5 | MIKS face joy @0.9 | JJ lift 0.3 @0.9 | MIKS lift 0.4 @0.95 | VIL face surprise @0.6 | VIL lift 0.4 @1.0 | VIL2 face surprise @0.7 | VIL2 lift 0.4 @1.1
-beat medium MIKS az=60 | MIKS: Ker-SPLASH! Bye-bye, book! | MIKS face laugh @0.1 | MIKS pose wave_hi @0.2 | MIKS wave @0.3 dur=1.2 | JJ face joy @0.4 | SISL face joy @0.5 | SISL pose stand_smile @0.2
-beat full JJ az=-55 | JJ: It's gone! Gone for good! | JJ face joy @0.1 | JJ pose cheer_arms_up @0.2 | fx sparkles JJ @0.3 | SISL pose stand_smile @0.4 | MIKS face joy @0.5
-beat close MIKS az=50 nocut | MIKS face sad @0.1 | MIKS: Aww... I wanted a spell for ENDLESS cake! | MIKS pose shrug @0.3
+beat wide SISL dur=2.0 | fx flash SISL @0.1 at=-110.5,1,-10 color=150,60,200 | fx smoke SISL @0.3 at=-110.5,1.5,-10 | fx sparkles SISL @0.5 at=-110.5,2,-10 color=150,60,200 | JJ pose flinch @0.2 | MIKS pose flinch @0.25 | cam shake=0.3 shake_t=0.15 | snd random/fizz @0.2 -5
+beat medium MIKS az=60 | MIKS: Bye-bye, book! | MIKS face laugh @0.1 | MIKS pose wave_hi @0.2 | MIKS wave @0.3 dur=1.2 | JJ face joy @0.4 | SISL face joy @0.5 | SISL pose stand_smile @0.2
+beat full JJ dur=1.8 az=-55 | JJ face joy @0.1 | JJ pose cheer_arms_up @0.2 | fx sparkles JJ @0.3 | SISL pose stand_smile @0.4 | MIKS face joy @0.5
+beat close MIKS az=50 nocut | MIKS face sad @0.1 | MIKS: Aww! I wanted a spell for ENDLESS cake! | MIKS pose shrug @0.3
 beat medium JJ az=-60 | JJ face anger @0.1 | JJ: MIKEY! | fx angry JJ @0.2 | JJ pose angry_fists @0.1 | cam punch=0.2 punch_t=0.2
 beat full MIKS az=55 nocut | MIKS face smug @0.1 | MIKS: Kidding! Kidding! ...Mostly. | MIKS pose open_palms_explain @0.2 | MIKS lift 0.3 @0.8 | JJ face smug @0.6 | SISL face joy @0.7
 beat wide SISL dur=2.6 az=70 | SISL: Hahaha! You're hopeless, Mikey! | JJ face laugh @0.2 | SISL face laugh @0.1 | SISL pose laugh_bend @0.3 | MIKS face laugh @0.3 | MIKS pose point_laugh @0.4 | JJ pose point_laugh @0.5 | fx sparkles JJ @0.4 | VIL face laugh @0.3 | VIL2 face laugh @0.4 | VIL3 face laugh @0.5 | VIL2 lift 0.4 @0.6 | VIL3 lift 0.4 @1.0 | snd note/harp @0.4 -8 | snd mob/villager/idle2 @1.2 -10 | snd note/bell @1.8 -8
