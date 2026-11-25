@@ -79,7 +79,7 @@ for k in (0.3, 0.6, 0.9, 1.2):
 # 118. Mikey drops his spade
 t = shot(1.0, {'MIK': actor(*MIK_P, 230, 'hold_item_forward', 'surprise', act=[{'t': 0.2, 'pose': 'shocked_freeze'}])},
          cam('MIK', [MIK_P[0] - 4, 4.5, MIK_P[1] + 4], [MIK_P[0], 4.3, MIK_P[1]], 40), light=SUN,
-         props=[PILE, prop('shovel', [MIK_P[0] - 1.8, 2.0, MIK_P[1] - 1.4], to=[MIK_P[0] - 2.2, 0, MIK_P[1] - 1.6], tm=0.2, dur=0.4, scale=0.07, spin=90)],
+         props=[PILE, prop('shovel', [MIK_P[0] - 1.8, 2.0, MIK_P[1] - 1.4], to=[MIK_P[0] - 2.2, 0.7, MIK_P[1] - 1.6], tm=0.2, dur=0.4, scale=0.035, spin=90)],
          fx=[fx('emote', 'MIK', 0.2, icon='exclaim', dur=0.7)])
 cue(t + 0.55, 'random/anvil_land', -14)
 
@@ -441,7 +441,7 @@ cue(t + 0.6, 'random/levelup', -8)
 # 165. Mikey holds the spade up, crying with joy
 t = shot(1.8, {'MIK': actor(*MIK_ST, 0, 'hold_up_trophy', 'cry', act=busy('hold_up_trophy', 'jump_joy', 0.0, 1.8, 0.6), dy=STAGE_Y)},
          cam('MIK', [ST[0] - 1.5, 6.4, ST[1] - 7], [ST[0], 7.0, ST[1]], 40),
-         props=[prop('shovel_gold', [ST[0] + 0.9, 9.0, ST[1] - 0.6], scale=0.08)],
+         props=[prop('shovel_gold', [ST[0] + 0.9, 9.0, ST[1] - 0.6], scale=0.045)],
          fx=[fx('tears', 'MIK', 0.1, dur=1.6), fx('hearts', 'MIK', 0.6), fx('sparkles', 'MIK', 0.2)])
 say(t + 0.2, 'MIK', "I won! I really won!", 1.3)
 cue(t + 0.1, 'mob/pillager/celebrate1', -40)
@@ -497,7 +497,7 @@ t = shot(2.4, {'JJ': actor(SAND[0] - 2, SAND[1], 0, 'sit_ground', 'joy', act=bus
                'SIS': actor(SAND[0] + 1, SAND[1], 0, 'sit_ground', 'joy', act=busy('sit_ground', 'sit_relaxed', 0.2, 2.4, 0.8)),
                'MIKF': actor(SAND[0] + 5, SAND[1] - 4, 0, 'idle_relaxed', 'joy', act=busy('idle_relaxed', 'hold_up_trophy', 0.0, 2.4, 0.8), dy=-1.9)},
          cam('JJ', [SAND[0], 3.4, SAND[1] - 12], [SAND[0] + 1, 2.2, SAND[1]], 46), light=SUN,
-         props=[prop('shovel_gold', [SAND[0] + 5.6, 3.6, SAND[1] - 4.6], scale=0.07)])
+         props=[prop('shovel_gold', [SAND[0] + 5.6, 3.6, SAND[1] - 4.6], scale=0.04)])
 accept('wall MIKF@2', 'Майки по пояс в воде на кольце')
 accept('ground MIKF@2', 'Майки по пояс в воде на кольце')
 

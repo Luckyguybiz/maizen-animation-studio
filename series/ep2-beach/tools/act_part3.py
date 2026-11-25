@@ -10,7 +10,7 @@ with after(2):
                    'JJ': actor(*P(0, 15), yaw_to(P(0, 15), JJ_BED), 'run_happy', 'joy', act=[{'t': 0.0, 'walk': [list(JJ_BED)], 'dur': 1.4, 'run': True}, {'t': 1.45, 'pose': 'lying_back', 'face': 'joy'}]),
                    'MIK': actor(*P(-4, 16), yaw_to(P(-4, 16), P(-4.5, 4)), 'run_happy', 'joy', act=[{'t': 0.0, 'walk': [list(P(-4.5, 4))], 'dur': 1.6, 'run': True}])},
              cam('JJ', E(9, 4.6, -4), E(0, 2.4, 6), 54),
-             props=[prop('spade', E(5.2, 0, 2.6), scale=0.07, t0=1.4)],
+             props=[prop('spade', E(5.2, 0, 2.6), scale=0.035, t0=1.4)],
              fx=[fx('dust', w, k, tex='sand') for w in ('SIS', 'JJ', 'MIK') for k in (0.2, 0.6, 1.0)])
     for k in (0.2, 0.6, 1.0, 1.4):
         cue(t + k, f'block/sand/sand{2 + int(k * 4)}', -10)
