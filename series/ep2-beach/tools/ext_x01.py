@@ -9,7 +9,7 @@ from ext_lib import *
 part('x01')
 SX, SZ = -165.0, 14.0                       # the seller behind the counter (the stand: blocks x -70..-62, z 4..9)
 CZ = SZ - 3.6                               # the counter's top, where things are put down (part8s)
-POS.update(HOST=(SX, SZ), JJ=(SX - 3.4, 3.0), SIS=(SX + 0.6, 2.4), MIK=(SX + 3.8, 3.2),
+POS.update(HOST=(SX + 7.5, 0.5), JJ=(SX - 3.4, 3.0), SIS=(SX + 0.6, 2.4), MIK=(SX + 3.8, 3.2),
            BOSS=(SX + 19.0, 14.0), P1=(SX + 22.5, 13.0))
 CAKE_ON = [SX - 1.0, 3.1, CZ]
 prefer(lambda e: e[2])                      # the lens stays on the sea side of the stand, out from under its awning
@@ -18,7 +18,7 @@ prefer(lambda e: e[2])                      # the lens stays on the sea side of 
 t = beat({'JJ': A('JJ', 'stand_smile', 'joy', at=(SX - 6, -8), look='HOST', act=[{'t': 0.0, 'walk': [list(POS['JJ'])], 'dur': 2.4}]),
           'SIS': A('SIS', 'stand_smile', 'joy', at=(SX - 1, -9), look='HOST', act=[{'t': 0.15, 'walk': [list(POS['SIS'])], 'dur': 2.4}]),
           'MIK': A('MIK', 'run_happy', 'joy', at=(SX + 5, -10), look='HOST', act=[{'t': 0.0, 'walk': [list(POS['MIK'])], 'dur': 1.5, 'run': True}, {'t': 1.6, 'pose': 'hands_up_small'}]),
-          'HOST': A('HOST', 'stand_smile', 'joy', look='JJ', act=busy('wave_hi', 'stand_smile', 0.3, 3.0, 0.7))},
+          'HOST': A('HOST', 'wave_hi', 'joy', at=(SX + 15.0, 7.0), look='JJ', act=[{'t': 0.3, 'walk': [list(POS['HOST'])], 'dur': 2.0}])},
          wide('MIK', [SX - 16, 9.0, SZ - 32], [SX, 3.0, SZ - 7], 50, move='push', amt=0.12),
          [('MIK', "I'm so hungry! Food, please!", 0.2), ('JJ', 'Slow down, Mikey!', 1.7)], gaze=False, establish=True)
 steps(t + 0.1, 2.3)
@@ -26,7 +26,7 @@ accept('slide MIK@1', 'Майки бежит к ларьку по песку')
 
 # 2. the host knows JJ
 talk('HOST', 'Hey! I know you! You saved Mikey from the shark!', 'JJ', 'point_side_happy', 'surprise', alt='open_palms_explain',
-     others={'SIS': ('stand_smile', 'calm'), 'MIK': ('stand_smile', 'joy')}, side=56, d=15.0, fov=24, h=6.2)
+     others={'SIS': ('stand_smile', 'calm'), 'MIK': ('stand_smile', 'joy')}, side=56)
 cue(S['T'] - 2.0, 'mob/villager/yes1', -10)
 
 # 3. JJ, shy
@@ -37,16 +37,15 @@ talk('MIK', 'He was SO brave! He jumped right in and saved me!', 'JJ', 'hands_up
      fx_=[fx('sparkles', 'MIK', 0.6)])
 
 # 5. a hero eats for free: a cake slides onto the counter
-t = talk('HOST', 'A hero eats for free! One chocolate cake for the hero!', 'JJ', 'open_palms_explain', 'joy', alt='reach_table', side=56, d=15.0, fov=24, h=6.2,
-         props=[prop('cake', [SX - 3.5, 3.1, CZ], to=CAKE_ON, tm=1.4, dur=0.5, scale=0.4, t0=1.2)])
+t = talk('HOST', 'A hero eats for free! One chocolate cake for the hero!', 'JJ', 'open_palms_explain', 'joy', alt='hold_item_forward', side=56)
+S['shots'][-1]['actors']['HOST']['props'] = [hold('cake', scale=0.4, t0=1.2)]   # he has brought a cake out from the stand
 cue(t + 1.3, 'random/pop', -6)
 cue(t + 1.9, 'mob/villager/yes2', -10)
-accept('wall HOST@5', 'ведущий ставит торт на прилавок')
 
 # 6. JJ takes it: whoa, thanks! (the cake in his hand from here on)
 t = talk('JJ', 'Whoa! A whole cake? Thanks!', 'HOST', 'hold_item_forward', 'joy', alt='stand_smile', side=-56,
          act=[{'t': 0.0, 'pose': 'reach_table'}, {'t': 0.5, 'pose': 'hold_item_forward'}, {'t': 1.4, 'pose': 'stand_smile'}],
-         props=[prop('cake', CAKE_ON, t1=0.5, scale=0.4)])
+         others={'HOST': A('HOST', 'hold_out_r', 'joy', look='JJ', props=[hold('cake', scale=0.4, t1=0.5)])})
 S['shots'][-1]['actors']['JJ']['props'] = [hold('cake', scale=0.4, t0=0.5)]
 
 # 7. the sister, arms crossed: hero? I threw the ring!
@@ -60,11 +59,9 @@ talk('JJ', 'And you hit me in the head with it, sis.', 'SIS', 'hold_item_forward
 S['shots'][-1]['actors']['JJ']['props'] = [hold('cake', scale=0.4)]
 
 # 9. the host: and for the young lady... a slice of melon
-t = talk('HOST', 'And for the young lady... a slice of melon!', 'JJ', 'hold_out_r', 'joy', alt='open_palms_explain', side=56, d=15.0, fov=24, h=6.2,
-         props=[prop('slice', [SX + 1.6, 2.6, CZ], scale=0.25, t0=0.8)])
-S['shots'][-1]['actors']['HOST']['place'][2] = yaw_to('HOST', 'SIS')   # he turns to her; the lens stays where the counter does not hide him
+t = talk('HOST', 'And for the young lady... a slice of melon!', 'SIS', 'hold_out_r', 'joy', alt='open_palms_explain', side=56)
+S['shots'][-1]['actors']['HOST']['props'] = [hold('slice', scale=0.35, t0=0.8)]
 cue(t + 0.8, 'random/pop', -8)
-accept('wall HOST@9', 'ведущий кладёт дольку на прилавок')
 
 # 10. the sister: a slice?! he gets a whole cake!
 talk('SIS', 'A slice?! He gets a whole cake!', 'HOST', 'angry_fists', 'shout', alt='angry_shout_point', side=-56,
@@ -111,7 +108,7 @@ S['shots'][-1]['actors']['MIK']['props'] = [hold('cake', scale=0.4, t0=0.45)]
 cue(t + 0.4, 'block/sand/sand9', -6)
 
 # 17. he bites: crunch, sand flies
-t = talk('MIK', 'Yum... a little crunchy!', 'JJ', 'eat_bite', 'joy', alt='hold_item_forward', side=-75,
+t = talk('MIK', 'Yum... a little crunchy!', 'JJ', 'eat_bite', 'joy', alt='hold_item_forward', side=-95,
          act=[{'t': 0.0, 'pose': 'hold_item_forward'}, {'t': 0.5, 'pose': 'eat_bite'}, {'t': 0.62, 'pose': 'hold_item_forward'}, {'t': 1.2, 'pose': 'eat_bite'}, {'t': 1.32, 'pose': 'hold_item_forward'}], fx_=[fx('eat', 'MIK', 0.1), fx('crumbs', 'MIK', 0.5, tex='sand'), fx('eat', 'MIK', 0.9)],
          dur=2.0)
 S['shots'][-1]['actors']['MIK']['props'] = [hold('cake', scale=0.4)]
@@ -128,7 +125,7 @@ talk('JJ', 'Enjoy your sandy cake, Mikey!', 'SIS', 'laugh_bend', 'laugh', alt='p
      others={'SIS': ('laugh_bend', 'laugh')})
 
 # 20. the host, arms crossed: that was the last free cake
-talk('HOST', 'Hero or not... that was the LAST free cake!', 'JJ', 'arms_crossed_smug', 'smug', alt='hands_on_hips', side=56, d=15.0, fov=24, h=6.2)
+talk('HOST', 'Hero or not... that was the LAST free cake!', 'JJ', 'arms_crossed_smug', 'smug', alt='hands_on_hips', side=56)
 cue(S['T'] - 1.5, 'mob/villager/haggle1', -10)
 
 # 21. round the corner of the stand: the bandits watch
