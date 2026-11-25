@@ -19,9 +19,10 @@ const a = parseArgv(process.argv.slice(2), ['all', 'help', 'quiet']);
 if (a.help) { console.log(fs.readFileSync(new URL(import.meta.url), 'utf8').split('\n').filter((l) => l.startsWith('//')).map((l) => l.slice(3)).join('\n')); process.exit(0); }
 
 // ------------------------------------------------------------------ разбор вывода --check
-/** вывод render-blocky --check -> { gaps: [{shot, text}], misses: [{rule, who, shot, text}], counts: {rule: n}, head } */
+/** вывод render-blocky --check -> { gaps: [{shot, text}], misses: [{rule, who, shot, text}], counts: {rule: n}, head,
+ *  warns: [{rule, who, shot, text}], warnCounts: {rule: n} }; warns это правила на пробе (standard.ts, advisory): они ничего не останавливают */
 export function parseCheck(out) {
-  const res = { head: '', gaps: [], misses: [], counts: {}, feet: '' };
+  const res = { head: '', gaps: [], misses: [], counts: {}, warns: [], warnCounts: {}, feet: '' };
   let mode = null, rules = [];
   for (const raw of String(out).split(/\r?\n/)) {
     const line = raw.replace(/\s+$/, '');
@@ -33,10 +34,19 @@ export function parseCheck(out) {
       rules.sort((x, y) => y.length - x.length);
       continue;
     }
+    if (/^стандарт: предупреждения \(/.test(line)) { mode = 'warn'; continue; }
     if (line.startsWith('ступни:')) { res.feet = line; continue; }
     if (!line.startsWith('  ')) { if (line.trim()) mode = null; continue; }
     const body = line.trim();
     if (mode === 'gap') { const g = /план\s+(\d+)/.exec(body); res.gaps.push({ shot: g ? Number(g[1]) : null, text: body }); }
+    else if (mode === 'warn') {
+      const rule = body.startsWith('minecraft hold') ? 'minecraft hold' : body.split(/[\s:]/)[0];
+      const rest = body.slice(rule.length);
+      const who = /^\s+([^\s:]+):/.exec(rest)?.[1] || null;
+      const sh = /план\s+(\d+)/.exec(rest);
+      res.warns.push({ rule, who, shot: sh ? Number(sh[1]) : null, text: body });
+      res.warnCounts[rule] = (res.warnCounts[rule] || 0) + 1;
+    }
     else if (mode === 'norm') {
       const rule = rules.find((r) => body === r || body.startsWith(r + ' ') || body.startsWith(r + ':')) || body.split(/[\s:]/)[0];
       const rest = body.slice(rule.length);
@@ -53,7 +63,7 @@ function diff(before, after) {
   const key = (x) => `${x.rule}|${x.who || ''}|${x.shot ?? ''}`;
   const plans = new Set([...Object.keys(before.plans || {}), ...Object.keys(after.plans || {})]);
   const report = [];
-  let added = 0, gone = 0, broke = 0;
+  let added = 0, gone = 0, broke = 0, warned = 0, stops = 0;
   for (const id of [...plans].sort()) {
     const b = before.plans?.[id], f = after.plans?.[id];
     if (!b || !f) { report.push(`${id}: ${!b ? 'нет в первом прогоне' : 'нет во втором прогоне'}`); continue; }
@@ -62,14 +72,17 @@ function diff(before, after) {
     const newRules = [...new Set(plus.map((x) => x.rule))].filter((r) => !b.counts[r]);
     const gapPlus = f.gaps.length - b.gaps.length;
     const codeChanged = b.code !== f.code;
-    if (!plus.length && !minus.length && !gapPlus && !codeChanged && !a.all) continue;
+    const bw = b.warns || [], fw = f.warns || [];
+    const warnPlus = fw.length - bw.length;
+    if (!plus.length && !minus.length && !gapPlus && !codeChanged && !warnPlus && !a.all) continue;
     added += plus.length; gone += minus.length; if (newRules.length) broke++;
-    report.push(`${id}: промахов ${b.misses.length} -> ${f.misses.length}${gapPlus ? `, пропусков ${b.gaps.length} -> ${f.gaps.length}` : ''}${codeChanged ? `, код ${b.code} -> ${f.code}` : ''}${newRules.length ? `   НОВЫЕ НОРМЫ: ${newRules.join(', ')}` : ''}`);
+    report.push(`${id}: промахов ${b.misses.length} -> ${f.misses.length}${gapPlus ? `, пропусков ${b.gaps.length} -> ${f.gaps.length}` : ''}${codeChanged ? `, код ${b.code} -> ${f.code}` : ''}${newRules.length ? `   НОВЫЕ НОРМЫ: ${newRules.join(', ')}` : ''}${fw.length || bw.length ? `   предупреждений ${bw.length} -> ${fw.length}${fw.length ? ` (${Object.entries(f.warnCounts || {}).map(([k, v]) => `${k} ${v}`).join(', ')})` : ''}` : ''}`);
+    warned += fw.length; stops += (f.code !== 0 && b.code === 0) ? 1 : 0;
     const byRule = (list) => { const m = {}; for (const x of list) (m[x.rule] ||= []).push(x); return m; };
     for (const [r, list] of Object.entries(byRule(plus))) { report.push(`  + ${r} ${list.length}`); for (const x of list.slice(0, 6)) report.push(`      ${x.text}`); if (list.length > 6) report.push(`      ... ещё ${list.length - 6}`); }
     for (const [r, list] of Object.entries(byRule(minus))) report.push(`  - ${r} ${list.length}${list.length <= 3 ? ': ' + list.map((x) => `${x.who || ''} план ${x.shot ?? '?'}`).join(', ') : ''}`);
   }
-  report.unshift(`сравнение: ${before.engine?.head || '?'} -> ${after.engine?.head || '?'}; промахов прибавилось ${added}, ушло ${gone}; планов с новыми нормами ${broke}`);
+  report.unshift(`сравнение: ${before.engine?.head || '?'} -> ${after.engine?.head || '?'}; промахов прибавилось ${added}, ушло ${gone}; планов с новыми нормами ${broke}; предупреждений правил на пробе ${warned}; планов, которые проходили и перестали: ${stops}`);
   return report.join('\n');
 }
 
@@ -132,7 +145,7 @@ async function worker() {
     const r = await runCheck(p);
     const parsed = parseCheck(r.out);
     results[p.id] = { plan: path.relative(PROJECT, p.plan).split(path.sep).join('/'), lib: path.relative(PROJECT, p.lib).split(path.sep).join('/'), code: r.code, sec: r.sec, ...parsed, ...(r.code && !parsed.head ? { error: r.out.split(/\r?\n/).filter(Boolean).slice(-6).join('\n') } : {}) };
-    if (!a.quiet) console.log(`  ${p.id.padEnd(18)} ${String(r.sec).padStart(5)} с  код ${r.code}  пропусков ${parsed.gaps.length}, промахов ${parsed.misses.length}${Object.keys(parsed.counts).length ? ` (${Object.entries(parsed.counts).map(([k, v]) => `${k} ${v}`).join(', ')})` : ''}${results[p.id].error ? `\n      ошибка: ${results[p.id].error.split('\n').at(-1)}` : ''}`);
+    if (!a.quiet) console.log(`  ${p.id.padEnd(18)} ${String(r.sec).padStart(5)} с  код ${r.code}  пропусков ${parsed.gaps.length}, промахов ${parsed.misses.length}${parsed.warns.length ? `, предупреждений ${parsed.warns.length}` : ''}${Object.keys(parsed.counts).length ? ` (${Object.entries(parsed.counts).map(([k, v]) => `${k} ${v}`).join(', ')})` : ''}${results[p.id].error ? `\n      ошибка: ${results[p.id].error.split('\n').at(-1)}` : ''}`);
   }
 }
 await Promise.all(Array.from({ length: jobs }, worker));
