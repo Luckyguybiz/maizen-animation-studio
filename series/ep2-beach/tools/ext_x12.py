@@ -77,6 +77,8 @@ sand(t, 7, -8)
 # 4. her face: angry, sweating: why won't you MOVE
 POS['SIS'] = CS
 talk('SIS', "Why... won't... you... MOVE?!", 'JJ', 'angry_fists', 'shout', alt='stand_worried', d=7.0, side=50,
+     act=[{'t': 0.0, 'pose': 'pull_back'}, {'t': 0.8, 'pose': 'angry_fists', 'lift': 0.4, 'dur': 0.3}, {'t': 1.5, 'pose': 'push_hands'},
+          {'t': 2.3, 'pose': 'angry_shout_point', 'lift': 0.4, 'dur': 0.3}, {'t': 3.1, 'pose': 'angry_fists'}],
      fx_=[fx('sweat', 'SIS', 0.2), fx('angry', 'SIS', 0.8)], props=[chest(C0)])
 
 # 5. JJ moves her aside with his palm, chest out
@@ -447,4 +449,5 @@ accept('wall JJ@31', 'мяч падает JJ на голову, JJ сидит у
 for k in (15, 23, 31, 35):
     for w in ('MIK', 'JJ', 'BOSS'):
         accept(f'slide {w}@{k}', 'герой барахтается в песке')
+accept('wall spade_gold@13', 'лопатка-рычаг отскакивает, касаясь песка')
 finish()
