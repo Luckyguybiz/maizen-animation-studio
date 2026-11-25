@@ -580,9 +580,10 @@ function openComposer() {
 }
 function closeComposer() { if (SV) { SV.composer.hidden = true; SV.composer.replaceChildren(); SV.compose = null; } }
 async function saveComposer(ta) {
-  const sv = SV; if (!sv?.compose) return;
+  const sv = SV; if (!sv?.compose || sv.compose.saving) return;   // второй щелчок, пока первая запись ещё идёт, ничего не делает
   const text = ta.value.trim();
   if (!text) { ta.focus(); toast('Напишите, что не так', 'bad'); return; }
+  sv.compose.saving = true;
   const w = sv.compose.where;
   const body = { text, author: 'owner', scene: w.scene, time: Math.round(w.time * 1000) / 1000, image: sv.compose.image || undefined };
   if (w.shot != null) body.shot = w.shot;
@@ -592,7 +593,7 @@ async function saveComposer(ta) {
     upsertNote(r.note);
     closeComposer();
     toast(`Заметка #${r.note.id} сохранена: ${w.label}`, 'ok');
-  } catch (e) { toast(`Заметка не сохранена: ${e.message}`, 'bad'); }
+  } catch (e) { if (sv.compose) sv.compose.saving = false; toast(`Заметка не сохранена: ${e.message}`, 'bad'); }
 }
 
 // ------------------------------------------------------------------ карточка заметки

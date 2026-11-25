@@ -502,6 +502,13 @@ function statusEvent(note, entry) {
 
 /** новая заметка: файл, живая лента, событие. Один путь для страницы студии и для сайта проверки. */
 async function addNote(input) {
+  // Та же заметка второй раз подряд (двойной щелчок или Ctrl+Enter, пока сохраняется кадр: 25.11.2026 одна правка
+  // владельца записалась шесть раз за секунду): тот же автор, текст, сцена и место за последние 30 с. Новая не создаётся,
+  // отдаётся уже записанная.
+  const text0 = String(input.text ?? '').trim(), now0 = Date.now();
+  const same = text0 && notes.findLast((n) => n.text === text0 && (n.scene || '') === (input.scene || '') && (n.author || 'owner') === (input.author || 'owner') && (n.by || '') === (input.by || '')
+    && now0 - Date.parse(n.created) < 30000 && Math.abs((Number(n.episodeTime ?? n.time) || 0) - (Number(input.episodeTime ?? input.time) || 0)) < 0.5);
+  if (same) return N.decorate(same);
   const note = N.createNote(notes, await prepareNoteInput(input));
   writeNotes();
   const d = N.decorate(note);
