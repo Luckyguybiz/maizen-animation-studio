@@ -562,17 +562,57 @@ NO_TALK = ('sit', 'lie', 'lying', 'sleep', 'swim', 'dig', 'carry', 'crouch', 'ru
            'pull', 'push', 'salute', 'wave', 'dizzy', 'look_at_phone', 'trophy', 'cheer', 'jump', 'dance', 'cry', 'climb', 'sneak')
 
 
-def talk_gestures(step=0.9, most=3):
+def line_beats(text, t0, t1):
+    """the moments of a line to gesture on (the coordinator, 26.11 07:55: a gesture every 0.9 s read as a metronome and
+    brought back #258, #264): the start of a phrase and its stressed words (capitals, «!» and «?», long words), 2-3 a
+    line by its length, at least 0.7 s apart, no hold over 1.3 s (the standard's frozen). The words are laid over the
+    line by their letters, as the engine's wordsOfTake does without an alignment. The same rule as the x scenes'
+    ext_lib.line_beats."""
+    import math
+    import re
+    text = text or ''
+    total = max(0.6, t1 - t0)
+    words, pos, cands = re.findall(r"\S+", text), 0, []
+    L = max(1, len(text))
+    for i, w in enumerate(words):
+        j = text.find(w, pos)
+        pos = j + len(w)
+        tw = t0 + 0.05 + total * j / L
+        c = re.sub(r"[^\w']", '', w)
+        score = (3 if i == 0 or re.search(r"[.!?,…]$", words[i - 1]) else 0) + (3 if c.isupper() and len(c) > 1 else 0) + \
+                (2 if w.endswith(('!', '?')) else 0) + (1 if len(c) >= 6 else 0)
+        if tw < t1 - 0.3:
+            cands.append((tw, score))
+    n = max(2, math.ceil((total - 0.3) / 1.3)) if total > 1.4 else 1
+    picked = []
+    for tw, sc in sorted(cands, key=lambda c: (-c[1], c[0])):
+        if len(picked) >= n:
+            break
+        if all(abs(tw - q) >= 0.7 for q in picked):
+            picked.append(tw)
+    if not picked:
+        picked = [t0 + 0.1]
+    while True:
+        marks = sorted([t0] + picked + [t1])
+        g, x = max((y - x, x) for x, y in zip(marks, marks[1:]))
+        if g <= 1.3:
+            break
+        picked.append(x + g / 2)
+    return sorted(round(x, 2) for x in picked)
+
+
+def talk_gestures():
     """(the coordinator, 26.11, by the owner's notes #284, #286: «ничего не происходит, просто стоят»; the standard's still
     and frozen counted the hero of a shot standing through its own line): a body that says a line standing, its hands
-    free and still through it, talks with its hands by its face: a gesture at the start of the line and one every
-    `step` seconds (at most `most`), its own pose back after the line. No hop, no sway: a pose to the next pose."""
+    free and still through it, talks with its hands by its face: a gesture on the start of a phrase and on its stressed
+    words (line_beats: 2-3 a line), the pose held between them, its own pose back after the line. No hop, no sway."""
     starts, t = [], 0.0
     for sh in S['shots']:
         starts.append(t); t += sh['dur']
     n = 0
     for l in S.get('lines', []):
         l0, l1 = l['t'], l['t'] + l.get('dur', 0)
+        beats = line_beats(l.get('text', ''), l0, l1)
         for si, sh in enumerate(S['shots']):
             a0, a1 = starts[si], starts[si] + sh['dur']
             if min(l1, a1) - max(l0, a0) < 0.6:
@@ -598,13 +638,16 @@ def talk_gestures(step=0.9, most=3):
                 if x.get('t', 0) <= s0 + 0.05:
                     face = str(x.get('face', face)); base = str(x.get('pose', base))
             talk = next((v for k, v in TALK.items() if face.startswith(k)), TALK_CALM)
-            talk = [p for p in talk if p != base] or talk
+            talk = [q for q in talk if q != base] or talk
             added, k = [], 0
-            g = max(0.05, s0 - 0.05)
-            while g < s1 - 0.35 and len(added) < most:
-                if not any('pose' in x and abs(x.get('t', 0) - g) < 0.35 for x in acts):
-                    added.append({'t': round(g, 2), 'pose': talk[k % len(talk)], 'dur': 0.3}); k += 1
-                g += step
+            for b in beats:
+                g = b - a0
+                if g < max(0.0, s0 - 0.1) or g > s1 - 0.3:
+                    continue
+                if any('pose' in x and abs(x.get('t', 0) - g) < 0.35 for x in acts):
+                    continue
+                added.append({'t': round(max(0.02, g), 2), 'pose': talk[k % len(talk)], 'dur': 0.3})
+                k += 1
             if not added:
                 continue
             back = s1 + 0.15
