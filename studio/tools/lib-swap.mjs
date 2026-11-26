@@ -190,7 +190,7 @@ if (a.check) {
   if (a['no-stale'] || !fs.existsSync(LIB) || !plans.length) process.exit(0);
   if (viaQueue({ label: `подмена библиотеки ${rel(LIB)}: сколько кусков кэша устареет`, stage: 'check' })) await new Promise(() => {});
   const ENGINE = path.join(PROJECT, 'sancho-engine');
-  let stale = 0, total = 0;
+  let stale = 0, total = 0, frames = 0;
   const rows = [];
   let next = 0;
   const worker = async () => {
@@ -200,12 +200,14 @@ if (a.check) {
         const [was, now] = await Promise.all([keysOf(ENGINE, p), keysOf(ENGINE, { ...p, lib: NEW })]);
         const ch = changedShots(was, now);
         stale += ch.length; total += was.size;
+        for (const n of ch) frames += (now.get(n) ?? now.get(String(n)) ?? was.get(n) ?? was.get(String(n)))?.count ?? 0;
         if (ch.length) rows.push(`  ${p.id}: ${ch.length} из ${was.size}${ch.length < was.size ? `: ${ch.slice(0, 30).join(', ')}${ch.length > 30 ? ', ...' : ''}` : ' (все)'}`);
       } catch (e) { rows.push(`  ${p.id}: ключи не сняты: ${String(e.message).slice(0, 120)}`); }
     }
   };
   await worker();
-  console.log(`после подмены устареет ${stale} планов из ${total} (их куски кэша рисуются заново, остальные берутся готовыми)${stale ? ':' : ''}`);
+  // (цена: кадры устаревших планов на скорость рендера двух мест, 600 кадров в минуту по замеру 26.11.2026)
+  console.log(`после подмены устареет ${stale} планов из ${total} (их куски кэша рисуются заново, остальные берутся готовыми)${stale ? `, ${frames} кадров, около ${Math.max(1, Math.round(frames / 600))} мин рендера:` : ''}`);
   for (const r of rows.sort()) console.log(r);
   process.exit(0);
 }
