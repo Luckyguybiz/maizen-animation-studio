@@ -5,7 +5,9 @@
 # a flag; it drops: everyone rushes to his plot, the sand flying
 START = {k: (v[0], v[1] + 6.0) for k, v in (('JJ', JJ_P), ('SIS', SIS_P), ('MIK', MIK_P), ('BOSS', BOSS_P), ('P1', P1_P))}
 with after(11):
-    t = shot(1.5, {w: actor(*START[w], 180, 'crouch_hide', 'anger') for w in ('JJ', 'SIS', 'MIK')},
+    # (the sheet after the re-render of 26.11 14:16: `crouch_hide` hung 0.9 over the sand, its legs out level before it,
+    # and a plan's lower place did not bring it down (the engine's floor lifted it back): ready on their feet, fists clenched)
+    t = shot(1.5, {w: actor(*START[w], 180, 'angry_fists', 'anger') for w in ('JJ', 'SIS', 'MIK')},
              cam('MIK', [C2[0] - 9, 2.8, C2[1] - 2], [C2[0], 3.0, C2[1] + 14], 52), back=True)   # (the sheet: Mikey's back filled the frame) further behind: the three at the line
     cue(t + 0.5, 'note/bass', -8)
     goal = {'JJ': JJ_P, 'SIS': SIS_P, 'MIK': MIK_P, 'BOSS': BOSS_P, 'P1': P1_P}
