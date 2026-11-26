@@ -42,7 +42,7 @@ cue(t + 1.4, 'note/harp', -12)
 # 2. close: Mikey asleep, hugging his spade, snoring
 t = shot(2.0, {'MIK': actor(*MIK_B, 0, 'lying_back', 'closed', act=snore(0.0, 2.0))},
          cam('MIK', [X0 + 0.6, 4.6, Z0 - 2.2], [X0, 0.6, Z0 + 1.8], 42), light=MOON, props=[SPADE])
-say(t + 0.3, 'MIK', 'Zzz... my golden spade...', 1.4)
+say(t + 0.3, 'MIK', 'My golden spade...', 1.4)   # (eleven_v4, 27.11: the snore is the game's sound, not said)
 
 # 3. three shadows creep in from the dunes, tiptoeing
 t = shot(2.6, {'BOSS': actor(*P(-5, -13), 180, 'sneak', 'smug', act=[{'t': 0.0, 'walk': [list(P(-3.0, -4.0))], 'dur': 2.5}]),
@@ -95,7 +95,7 @@ for k in (6, 7):
 t = shot(2.2, {'MIK': actor(*MIK_B, 0, 'lying_back', 'joy', act=snore(0.2, 2.0))},
          cam('MIK', [X0 + 0.4, 4.2, Z0 - 1.6], [X0, 0.6, Z0 + 1.8], 40, move='push', amt=0.2), light=MOON, props=[SPADE],
          fx=[fx('hearts', 'MIK', 0.6)])
-say(t + 0.4, 'MIK', 'Zzz... hehe... mine...', 1.4)
+say(t + 0.4, 'MIK', 'Hehe... mine...', 1.4)   # (the snore is the game's sound)
 
 # 9. pull up into the night sky over the beach: the end
 t = shot(3.2, {'MIK': actor(*MIK_B, 0, 'lying_back', 'closed', act=snore(0.0, 3.2))},

@@ -1144,8 +1144,18 @@ def done(music=None):
     # the lines for the voice script: every part adds its own, the others kept
     os.makedirs(os.path.dirname(LINES_OUT), exist_ok=True)
     allines = json.load(open(LINES_OUT, encoding='utf-8')) if os.path.exists(LINES_OUT) else []
+    was_of = {l['id']: l for l in allines if l['part'] == pid}
     allines = [l for l in allines if l['part'] != pid]
     for l in S['lines']:
-        allines.append({'id': l['id'], 'part': pid, 'who': l['who'], 'voice': VOICE_OF[l['who']], 'text': l['text'], 'room': l['room'] + 0.4})
+        e = {'id': l['id'], 'part': pid, 'who': l['who'], 'voice': VOICE_OF[l['who']], 'text': l['text'], 'room': l['room'] + 0.4}
+        was = was_of.get(l['id'])
+        # (27.11: a rebuild wrote the editor's text edits back to the staging's: «Zzz...» returned to the spoken text he
+        # had taken it out of, his text_was and body_sound gone) the editor's edit of a line stays while the staging's
+        # text is still the one he edited or his own: his text and every field of his
+        if was and l['text'] in (was.get('text_was'), was['text']):
+            e['text'] = was['text']
+            for k, v in was.items():
+                e.setdefault(k, v)
+        allines.append(e)
     json.dump(sorted(allines, key=lambda l: l['id']), open(LINES_OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print(f"{pid}: {len(S['shots'])} shots, {S['T']:.1f} s, {len(S['lines'])} lines, {len(S['cues'])} sounds")

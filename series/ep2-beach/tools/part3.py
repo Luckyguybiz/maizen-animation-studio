@@ -214,7 +214,7 @@ t = shot(1.3, {
     + critter(FLAP, FACE, to=[FACE[0], FACE[1] + 1.2, FACE[2]], t0=0.65, every=0.08, tm=0.65, dur=0.3, scale=CHICK, yaw=180, arc=0.5))
 cue(t + 0.1, 'mob/chicken/say2', -6)
 cue(t + 0.65, 'mob/chicken/hurt1', -6)
-say(t + 0.55, 'JJ', 'Ah... ah... ACHOO!', 0.75)
+say(t + 0.55, 'JJ', 'Ah... ah...', 0.75)   # (eleven_v4, 27.11: the sneeze is the game's sound, not said)
 
 # 40. the chicken flaps off, clucking
 t = shot(1.2, {
