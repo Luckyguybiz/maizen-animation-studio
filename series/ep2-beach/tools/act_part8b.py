@@ -19,15 +19,37 @@ with after(8):
     cue(t + 0.4, 'liquid/splash', -8)
     cue(t + 2.3, 'liquid/splash2', -8)
 
-# 3, after shot 13: on the shore JJ waves both arms, the sister shakes her head laughing, the lens slowly pulls back
+# (the owner, 26.11, #304: they were to dive in and swim) after shot 10, their dive: the two swim crawl out after the ring,
+# the spray flying, low over the water before them (in the water to the chest, as JJ swims in part 12)
+with after(10):
+    _S1, _S2 = (SAND[0], SAND[1] - 9.0), (SAND[0] + 3.0, SAND[1] - 8.5)
+    _W = (1.0, -5.0)                               # their way out, towards the ring far off
+    t = shot(1.6, {'JJ': actor(*_S1, yaw_to(_S1, (_S1[0] + _W[0], _S1[1] + _W[1])), 'swim_a', 'shout',
+                               act=[{'t': 0.0, 'move': list(_W), 'dur': 1.6}] + busy('swim_a', 'swim_b', 0.0, 1.6, 0.27), dy=-2.0),
+                   'SIS': actor(*_S2, yaw_to(_S2, (_S2[0] + _W[0], _S2[1] + _W[1])), 'swim_b', 'shout',
+                                act=[{'t': 0.0, 'move': list(_W), 'dur': 1.6}] + busy('swim_b', 'swim_a', 0.1, 1.6, 0.27), dy=-2.0)},
+             cam('JJ', [SAND[0] + 3.5, 2.6, SAND[1] - 23], [SAND[0] + 1.5, 0.6, SAND[1] - 11], 46), light=SUN,
+             fx=[fx('splash', w, round(k0 + 0.4 * i, 2), count=8) for w, k0 in (('JJ', 0.15), ('SIS', 0.3)) for i in range(4)])
+    for k, n in ((0.15, 1), (0.55, 3), (0.95, 5), (1.35, 7)):
+        cue(t + k, f'liquid/swim{n}', -8)
+
+# 3, after shot 13: (the owner, 26.11, #305: «скучная сцена»: JJ waved his arms, the sister laughed, nothing else) a splash
+# fight knee-deep: JJ throws a sheet of water at his sister, she squeals and throws one back into his face, both double up
 with after(13):
-    t = shot(1.5, {'JJ': actor(SAND[0] - 2, SAND[1] - 10, 180, 'arms_up', 'joy', act=[{'t': 0.1, 'pose': 'hands_up_small'}, {'t': 0.5, 'pose': 'arms_up'}, {'t': 0.9, 'pose': 'hands_up_small'}], dy=-1.0),
-                   'SIS': actor(SAND[0] + 1.5, SAND[1] - 9.5, 200, 'laugh_bend', 'laugh', act=[{'t': 0.5, 'pose': 'stand_smile'}], dy=-1.0)},
-             cam('JJ', [SAND[0], 4.0, SAND[1] - 20], [SAND[0], 2.4, SAND[1] - 10], 46, move='pull', amt=0.35), light=SUN)
-    for k, n in ((0.2, 4), (0.9, 9)):   # (the standard, 26.11: a shot of action without a sound) his arms wave, the water splashes round them
-        cue(t + k, f'liquid/swim{n}', -12)
+    _J, _S = (SAND[0] - 2, SAND[1] - 10), (SAND[0] + 1.5, SAND[1] - 9.5)
+    t = shot(1.8, {'JJ': actor(*_J, yaw_to(_J, _S), 'stand_smile', 'laugh', act=[{'t': 0.15, 'pose': 'push_hands', 'dur': 0.15}, {'t': 0.55, 'pose': 'laugh_bend', 'dur': 0.2},
+                                                                              {'t': 1.0, 'pose': 'jolt_startle', 'face': 'surprise', 'dur': 0.1}, {'t': 1.45, 'pose': 'laugh_bend', 'face': 'laugh', 'dur': 0.2}], dy=-1.0),
+                   'SIS': actor(*_S, yaw_to(_S, _J), 'stand_smile', 'joy', act=[{'t': 0.35, 'pose': 'jolt_startle', 'face': 'surprise', 'dur': 0.1},
+                                                                             {'t': 0.8, 'pose': 'push_hands', 'face': 'laugh', 'dur': 0.15}, {'t': 1.3, 'pose': 'laugh_bend', 'dur': 0.2}], dy=-1.0)},
+             cam('JJ', [_S[0] + 3.0, 3.6, _S[1] - 6.5], [_J[0] + 1.2, 2.0, _J[1]], 46), light=SUN,   # over her shoulder to his face
+             fx=[{'type': 'splash', 't': 0.15, 'at': [_J[0] + 1.0, SEA_Y + 0.3, _J[1] + 0.1], 'count': 14}, fx('splash', 'SIS', 0.35, count=16),
+                 fx('sweat', 'SIS', 0.4, color=[90, 160, 255], count=6),
+                 {'type': 'splash', 't': 0.8, 'at': [_S[0] - 1.0, SEA_Y + 0.3, _S[1] - 0.1], 'count': 14}, fx('splash', 'JJ', 1.0, count=16),
+                 fx('sweat', 'JJ', 1.05, color=[90, 160, 255], count=6)])
+    for k, s in ((0.15, 'liquid/splash'), (0.35, 'liquid/swim3'), (0.8, 'liquid/splash2'), (1.0, 'liquid/swim5')):
+        cue(t + k, s, -8)
 for g in ('slide', 'wall', 'ground'):
-    for k in (9, 10, 16):
+    for k in (9, 10, 13, 17):                      # (13: the swim put in after the dive; the splash fight is 17 since)
         for w in ('MIKF', 'JJ', 'SIS'):
             accept_final(f'{g} {w}@{k}', 'в воде у берега и на уточке')
 for _d in ('dolphin', 'dolphin_up', 'dolphin_down'):

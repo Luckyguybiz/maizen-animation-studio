@@ -63,16 +63,25 @@ with after(25):
                    'MIK': actor(HOP[0] + 5, HOP[1] + 4, yaw_to((HOP[0] + 5, HOP[1] + 4), HOP), 'hands_cover_eyes', 'fear', act=[{'t': 1.2, 'pose': 'laugh_bend', 'face': 'laugh'}])},
              cam('JJ', [HOP[0], 4.8, HOP[1] + 13], [HOP[0], 3.0, HOP[1] + 2], 54), keep_hands=True)
 
-# 9, after shot 29: two pillagers heave the barrel onto their shoulders like a ram and start their run
+# 9, after shot 29: the two who carry the barrel swing it back and thrust it forward like a ram, before their run
+# (the owner, 26.11, #298: «не понятно что они вообще держат в руках»: two others lifted it up to their heads, in another
+# place, and ran with it on top of a head like a hat. Now the boss and P1 where shot 36 brought it and shot 39 runs it
+# off, B2, holding it between them at their hands as there; the lens before them, both faces and the barrel in the middle)
 with after(29):
-    B0 = (C3[0] - 6, C3[1] + 6)
-    t = shot(2.0, {'P1': actor(B0[0] - 1.0, B0[1], yaw_to(B0, C1), 'hold_high', 'anger', act=[{'t': 1.0, 'walk': [[B0[0] - 7, B0[1] - 1]], 'dur': 1.0, 'run': True}]),
-                   'P2': actor(B0[0] + 1.0, B0[1] + 0.3, yaw_to(B0, C1), 'hold_high', 'anger', act=[{'t': 1.0, 'walk': [[B0[0] - 5, B0[1] - 0.7]], 'dur': 1.0, 'run': True}])},
-             cam('P1', *lens(B0, C1, 9.0, 4.4, 3.0), 50),
-             props=[prop('barrel', [B0[0], 1.0, B0[1]], to=[B0[0], 4.6, B0[1]], tm=0.2, dur=0.6, scale=0.8, t1=1.0),
-                    prop('barrel', [B0[0], 4.6, B0[1]], to=[B0[0] - 6, 4.6, B0[1] - 0.8], tm=1.0, dur=1.0, scale=0.8, t0=1.0)])
-    for k in (1.1, 1.4, 1.7):
-        cue(t + k, f'block/sand/sand{3 + int(k * 3)}', -8)
+    _B2 = (C3[0] - 21, C3[1] - 6)                # = part45's B2: where the boss stands in shot 37 and starts the run of 39
+    _BL = [_B2[0] + 1, 1.4, _B2[1] + 0.8]         # the barrel between the two, as at the end of 36 and the start of 39
+    _GO = yaw_to(_B2, (C1[0] + 9, C1[1] - 4))     # the way of their run (shot 39)
+    _SW = [{'t': 0.1, 'move': [0.8, 0.0], 'dur': 0.35}, {'t': 0.55, 'move': [-1.6, 0.0], 'dur': 0.3}]   # back, then the thrust
+    t = shot(1.6, {'BOSS': actor(*_B2, _GO, 'carry_box', 'anger', act=_SW + [{'t': 0.55, 'face': 'shout'}]),
+                   'P1': actor(_B2[0] + 2, _B2[1] + 1.6, _GO, 'carry_box', 'anger', act=list(_SW))},
+             # (square to the line between the two, before them at three quarters: from before the boss he hid P1 and
+             # the barrel)
+             cam('BOSS', [_BL[0] - 0.625 * 9.5, 3.6, _BL[2] + 0.78 * 9.5], [_BL[0], 2.0, _BL[2]], 48),
+             props=[prop('barrel', _BL, to=[_BL[0] + 0.8, _BL[1], _BL[2]], tm=0.1, dur=0.35, scale=0.6, t1=0.45),
+                    prop('barrel', [_BL[0] + 0.8, _BL[1], _BL[2]], to=[_BL[0] - 0.8, _BL[1], _BL[2]], tm=0.55, dur=0.3, scale=0.6, t0=0.45)],
+             fx=[{'type': 'splash', 't': 0.85, 'at': [_BL[0] - 0.8, 3.0, _BL[2]], 'count': 10}])   # (the sea water slops out of it at the thrust)
+    cue(t + 0.55, 'mob/pillager/idle2', -6)
+    cue(t + 0.85, 'liquid/splash', -10)
 
 # 10, after shot 35: the barrel goes straight through the castle: blocks fly, a cloud of dust
 with after(35):
@@ -94,7 +103,7 @@ with after(37):
              fx=[fx('tears', 'JJ', 0.2, dur=1.2)])
 
 for g in ('slide', 'wall', 'ground'):
-    for k, ws in ((6, ('JJ', 'SIS')), (10, ('P1',)), (23, ('JJ',)), (33, ('JJ', 'SIS', 'MIK')), (38, ('P1', 'P2')), (48, ('JJ', 'MIK'))):
+    for k, ws in ((6, ('JJ', 'SIS')), (10, ('P1',)), (23, ('JJ',)), (33, ('JJ', 'SIS', 'MIK')), (38, ('BOSS', 'P1')), (48, ('JJ', 'MIK'))):
         for w in ws:
             accept_final(f'{g} {w}@{k}', 'строят, пинают мяч, скачут с крабом, несут бочку, стоят на коленях у развалин')
 for k in (11, 12, 45):

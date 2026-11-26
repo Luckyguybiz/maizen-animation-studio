@@ -14,17 +14,20 @@ with after(4):
 # 2, after shot 8: Mikey runs over the sand with his duck on his shoulder, belly-flops onto the water and paddles after the
 # chicken with both hands
 with after(7):   # (the sheet, 26.11: it came after he was already swimming) the run and the flop before he paddles
+    # (the owner, 26.11, #303: «висит над водой»: he ran on over the sea, flopped onto its top and paddled lying on it, the
+    # engine's sea being solid blocks at its top; a body cannot go down inside a shot. Now he runs over the sand to the
+    # edge of the water (the sea begins at z -20.5 on his lane) and leaps belly first into it: the shot ends as he comes
+    # down in a burst of spray, and the next shot has him in the water to the waist, paddling)
     R0 = (WX, -14.0)
-    t = shot(2.5, {'MIKF': actor(*R0, 180, 'run_happy', 'anger', act=[{'t': 0.0, 'walk': [[WX, -30.0]], 'dur': 1.2, 'run': True}, {'t': 1.25, 'pose': 'swim_a', 'lift': 0.5, 'dur': 0.4},
-                                                                     {'t': 1.65, 'move': [0.0, -5.0], 'dur': 0.85}] + [{'t': round(1.7 + k * 0.25, 2), 'pose': 'swim_b' if k % 2 else 'swim_a'} for k in range(3)],
+    t = shot(1.4, {'MIKF': actor(*R0, 180, 'run_happy', 'anger', act=[{'t': 0.0, 'walk': [[WX, -19.5]], 'dur': 0.75, 'run': True},
+                                                                     {'t': 0.8, 'pose': 'swim_a', 'lift': 1.0, 'dur': 0.55}, {'t': 0.8, 'move': [0.0, -4.0], 'dur': 0.55}],
                                  wear=[{'kind': 'duckring', 'part': 'Torso', 'at': [0, -0.45, 0], 'scale': 0.09, 'turn': [0, 0, 0]}])},
-             cam('MIKF', [WX + 9, 4.5, -21.0], [WX, 1.2, -24.0], 56),   # (the check, 26.11: from high behind he came in big at the lens, ran over the rock and hid behind it) from his east side (the rock beyond him): the run, the flop into the water   # (the sheet: the rocks hid him once he was in the water) high, down his way
-             fx=[{'type': 'splash', 't': 1.6, 'at': [WX, SEA_Y + 0.2, -31.0], 'count': 24}] + [fx('splash', 'MIKF', round(1.9 + k * 0.25, 2)) for k in range(3)])
-    for k in (0.2, 0.5, 0.8, 1.1):
+             cam('MIKF', [WX + 9, 4.5, -21.0], [WX, 1.2, -22.0], 56),   # from his east side: the run and the leap into the water
+             fx=[{'type': 'splash', 't': 1.3, 'at': [WX, SEA_Y + 0.2, -23.5], 'count': 30}, {'type': 'splash', 't': 1.35, 'at': [WX, SEA_Y + 0.2, -23.5], 'count': 16}])
+    for k in (0.15, 0.4, 0.65):
         cue(t + k, f'block/sand/sand{1 + int(k * 4)}', -10)
-    cue(t + 1.6, 'liquid/splash', -4)
-for g in ('slide', 'wall', 'ground'):
-    accept_final(f'{g} MIKF@9', 'Майки бежит в море и плюхается на воду в уточке')
+    cue(t + 1.3, 'liquid/splash', -4)
+accept_final('slide MIKF@9', 'Майки бежит по песку к воде')
 accept_final('wall HOST@5', 'ведущий тянется через прилавок с дольками')
 accept_final('sight MIKF@9', 'Майки пробегает мимо столбика')
-accept_final('hand MIKF@9', 'Майки гребёт руками')
+accept_final('hand MIKF@9', 'Майки прыгает в воду руками вперёд: рука на миг перед лицом')

@@ -371,13 +371,20 @@ cue(t + 0.2, 'note/bassattack', -6)
 
 # 155-156. the three pillagers run off crying, straight into the sea (a lane clear of the rocks: #147), splash
 PL = (C3[0] + 20, -12.0)
-t = shot(2.3, {'BOSS': actor(PL[0] - 6, PL[1] + 8, 0, 'run_scared', 'cry', act=[{'t': 0.0, 'walk': [[PL[0] - 6, PL[1] - 20]], 'dur': 2.1, 'run': True}]),
-               'P1': actor(PL[0], PL[1] + 10, 0, 'run_scared', 'cry', act=[{'t': 0.1, 'walk': [[PL[0], PL[1] - 18]], 'dur': 2.1, 'run': True}]),
-               'P2': actor(PL[0] + 6, PL[1] + 9, 0, 'run_scared', 'cry', act=[{'t': 0.2, 'walk': [[PL[0] + 6, PL[1] - 19]], 'dur': 2.1, 'run': True}])},
+# (the owner's #304 in part 8b, the same here by the check of who walks on the sea: the boss ran on over the sea for its
+# last 0.4 s, the engine's sea being solid blocks at its top): they run to the stones at the edge (the sea begins at z
+# -30.5 on the boss's lane, -33 on the others') and leap in head first, the shot ending as they come down in the spray
+def _flee(x, z0, t0):
+    return [{'t': t0, 'walk': [[x, -29.0]], 'dur': 1.75, 'run': True},
+            {'t': t0 + 1.8, 'pose': 'swim_a', 'lift': 1.0, 'dur': 2.28 - t0 - 1.8}, {'t': t0 + 1.8, 'move': [0.0, -4.5], 'dur': 2.28 - t0 - 1.8}]
+t = shot(2.3, {'BOSS': actor(PL[0] - 6, PL[1] + 8, 0, 'run_scared', 'cry', act=_flee(PL[0] - 6, PL[1] + 8, 0.0)),
+               'P1': actor(PL[0], PL[1] + 10, 0, 'run_scared', 'cry', act=_flee(PL[0], PL[1] + 10, 0.05)),
+               'P2': actor(PL[0] + 6, PL[1] + 9, 0, 'run_scared', 'cry', act=_flee(PL[0] + 6, PL[1] + 9, 0.1))},
          cam('BOSS', [PL[0] - 20, 6.0, PL[1] - 2], [PL[0], 2.0, PL[1] - 12], 52),
-         fx=[fx('splash', 'BOSS', 1.7), fx('splash', 'P1', 1.8), fx('splash', 'P2', 1.9), fx('tears', 'BOSS', 0.0, dur=1.6)], yaw_ok=True)
+         fx=[{'type': 'splash', 't': k, 'at': [x, SEA_Y + 0.2, -33.5], 'count': 22} for k, x in ((2.22, PL[0] - 6), (2.25, PL[0]), (2.27, PL[0] + 6))]
+         + [fx('tears', 'BOSS', 0.0, dur=1.6)], yaw_ok=True)
 say(t + 0.2, 'BOSS', 'Waaah! Run!', 1.0)
-for k in (1.7, 1.8, 1.9):
+for k in (2.22, 2.25, 2.27):
     cue(t + k, 'liquid/splash2', -4)
 for w in ('BOSS', 'P1', 'P2'):
     for g in ('slide', 'wall', 'ground'):
@@ -566,12 +573,20 @@ t = shot(1.2, {'JJ': actor(SAND[0] - 2, SAND[1], 40, 'sit_point', 'surprise', ac
          fx=[fx('sweat', 'JJ', 0.1), fx('sweat', 'SIS', 0.2)])
 
 # 178. both run into the water after him
-t = shot(1.8, {'JJ': actor(SAND[0] - 2, SAND[1], 0, 'run_happy', 'shout', act=[{'t': 0.0, 'walk': [[SAND[0] + 2, SAND[1] - 14]], 'dur': 1.7, 'run': True}]),
-               'SIS': actor(SAND[0] + 1, SAND[1], 0, 'run_happy', 'shout', act=[{'t': 0.1, 'walk': [[SAND[0] + 5, SAND[1] - 13]], 'dur': 1.7, 'run': True}])},
-         cam('JJ', [SAND[0] + 3, 4.2, SAND[1] - 27], [SAND[0] + 2, 2.6, SAND[1] - 8], 48), light=SUN,   # (the sheet: they ran out of the frame) from the water: they run at us into the sea
-         fx=[fx('splash', 'JJ', 1.2), fx('splash', 'SIS', 1.3)])
+# (the owner, 26.11, #304: «идут по воде, когда должны были запрыгнуть в воду и плыть»: they ran on over the sea, the
+# engine's sea being solid blocks at its top; a body cannot go down inside a shot. Now they run over the sand to the
+# stones at the edge (the sea begins at z -23 here) and dive in head first, JJ shouting; the shot ends as they come down
+# in the spray, and the next one (act_part8b) has them swimming crawl)
+_DIVE = [(SAND[0] - 2, SAND[0] - 0.5, 0.0), (SAND[0] + 1, SAND[0] + 2.5, 0.1)]
+# (2.1 s: his line's take runs to 2.08 with its breath; a shot grown for a line stretches a move to its new end but not
+# a leap, and they would come down at 1.75 and slide on over the sea)
+t = shot(2.1, {w: actor(x0, SAND[1], 0, 'run_happy', 'shout', act=[{'t': t0, 'walk': [[x1, SAND[1] - 4.5]], 'dur': 1.3, 'run': True},
+                                                                  {'t': t0 + 1.4, 'pose': 'swim_a', 'lift': 1.0, 'dur': 0.65 - t0}, {'t': t0 + 1.4, 'move': [0.5, -3.5], 'dur': 0.65 - t0}])
+               for w, (x0, x1, t0) in zip(('JJ', 'SIS'), _DIVE)},
+         cam('JJ', [SAND[0] + 3, 4.2, SAND[1] - 27], [SAND[0] + 2, 2.6, SAND[1] - 8], 48), light=SUN,   # (the sheet: they ran out of the frame) from the water: they run at us and dive in
+         fx=[{'type': 'splash', 't': k, 'at': [x1 + 0.5, SEA_Y + 0.2, SAND[1] - 8.0], 'count': 24} for k, (x0, x1, t0) in zip((2.0, 2.02), _DIVE)])
 say(t + 0.1, 'JJ', 'MIKEY! Come back!', 1.2)
-cue(t + 1.2, 'liquid/splash', -6)
+cue(t + 2.0, 'liquid/splash', -6)
 
 # 179. from above: a real dolphin leaps beside the ring and nudges it back
 t = shot(2.4, {'MIKF': actor(*FAR, 180, 'idle_relaxed', 'closed', act=[{'t': 0.8, 'move': [-6.0, 18.0], 'dur': 1.6}] + snore(0.0, 2.4), dy=-1.9)},

@@ -85,4 +85,10 @@ THROWS = {
         7: {'ball': [{'from': 'P1'}]},                                                   # the pillager holds the beach ball
         9: {'ball': [{'t0': 0.24}]},                                                     # and punches it away: there from the punch on
     },
+    'part8s': {
+        # (the owner, #302: «арбуз висит в воздухе»: the slice stood in the air where his hand had been once he raised his
+        # hands, then hung 1.5 s at the end of its flight) in Mikey's hand till the gull snatches it, gone where its flight
+        # ends, past the lens
+        6: {'slice': [{'from': 'MIK', 't1': 1.4}]},
+    },
 }
