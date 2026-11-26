@@ -1,0 +1,55 @@
+# Actions by the beat for the hero of a shot who stood through it with nothing to do in silence (the coordinator, 26.11,
+# by the owner's notes #284, #286: «ничего не происходит, просто стоят»; the engine's rules still and frozen count only
+# such a hero since 26.11 08:05). Keyed by the final number of the shot in its part (as the check names it, the
+# scenarist's inserts counted) and the role: what is added to its act. ep2lib.done() lays them in after the gestures of
+# the lines. A shot put in or taken out before one of these moves its number: the check names the shot again.
+POINT = 'point_side_happy'
+
+BEATS = {
+    'part12': {
+        # JJ has shaken the water off onto his sister: he points at her, soaked, and doubles up again
+        39: {'JJ': [{'t': 1.5, 'pose': 'point_laugh', 'dur': 0.3}, {'t': 2.1, 'pose': 'laugh_bend', 'dur': 0.3}]},
+        # JJ looks for Mikey over the water: left, right, then the start
+        21: {'JJ': [{'t': 0.3, 'turn': 30, 'dur': 0.35}, {'t': 0.85, 'turn': -30, 'dur': 0.35}]},
+    },
+    'part2v': {
+        # the boss before the game: arms crossed, then he bumps his fists
+        9: {'BOSS': [{'t': 0.9, 'pose': 'angry_fists', 'dur': 0.3}]},
+        # ready for the serve, he follows the ball with his body
+        18: {'BOSS': [{'t': 0.5, 'turn': 20, 'dur': 0.3}, {'t': 1.2, 'turn': -20, 'dur': 0.3}]},
+        # Mikey sits up dazed after his fall off the chair: he shakes his head
+        25: {'MIK': [{'t': 0.3, 'cycle': 'shake', 'cdur': 0.8}]},
+    },
+    'part3': {
+        # JJ points at Mikey face down in the sand and doubles up
+        28: {'JJ': [{'t': 0.8, 'pose': 'laugh_bend', 'dur': 0.3}, {'t': 1.4, 'pose': 'point_laugh', 'dur': 0.3}]},
+        # Mikey rubs his hands over his plan, then points at the sleeper
+        7: {'MIK': [{'t': 0.9, 'pose': POINT, 'dur': 0.3}]},
+        # Mikey shows off the body of sand he has made over JJ
+        15: {'MIK': [{'t': 0.7, 'pose': POINT, 'dur': 0.3}, {'t': 1.3, 'pose': 'proud_hands_hips', 'dur': 0.3}]},
+        # the host announces with a finger up
+        30: {'HOST': [{'t': 0.9, 'pose': 'point_up', 'dur': 0.3}]},
+    },
+    'part4': {
+        # JJ at a loss: a shrug
+        6: {'JJ': [{'t': 0.6, 'pose': 'shrug', 'dur': 0.3}]},
+        # crouched at the start, Mikey glances at the rivals and back
+        12: {'MIK': [{'t': 0.4, 'turn': 15, 'dur': 0.3}, {'t': 1.0, 'turn': -15, 'dur': 0.3}]},
+    },
+    'part6': {
+        # the two pillagers under the falling tower: they look up and throw up their hands
+        26: {'BOSS': [{'t': 0.2, 'pose': 'look_up_at_giant', 'dur': 0.25}, {'t': 0.9, 'pose': 'scared_hands_up', 'dur': 0.2}],
+             'P1': [{'t': 0.3, 'pose': 'look_up_at_giant', 'dur': 0.25}, {'t': 1.0, 'pose': 'scared_hands_up', 'dur': 0.2}]},
+        # JJ hugs his sister, then laughs
+        25: {'JJ': [{'t': 1.1, 'pose': 'laugh_bend', 'dur': 0.3}]},
+        # JJ worried at the sight: his hands go up
+        30: {'JJ': [{'t': 0.6, 'pose': 'hands_up_small', 'dur': 0.3}]},
+        # JJ on the sand points at the castle rising
+        5: {'JJ': [{'t': 0.2, 'pose': 'sit_point', 'dur': 0.25}]},
+    },
+    'part7': {
+        # the host points the way out and shouts it
+        14: {'HOST': [{'t': 0.6, 'pose': 'angry_shout_point', 'dur': 0.25}]},
+        15: {'HOST': [{'t': 0.5, 'pose': 'angry_shout_point', 'dur': 0.25}]},
+    },
+}

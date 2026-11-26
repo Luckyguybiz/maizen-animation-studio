@@ -638,6 +638,51 @@ def waves():
     return n
 
 
+def foley():
+    """the sound of what a body does in a shot without a word and without a sound (the standard's rule empty: «в плане
+    реплика, голосовая реакция или действие тела со звуком»; the owner: «тихие места»): a step or a run in the sand,
+    a splash where it stands in the water, the rustle of clothes on a gesture. Quiet (-14 dB), at the first moves of the
+    shot; a shot where nothing moves gets nothing (it is a still to be staged or named, not covered by a sound)"""
+    starts, t = [], 0.0
+    for sh in S['shots']:
+        starts.append(t); t += sh['dur']
+    cues = S["cues"]
+    n = 0
+    for si, sh in enumerate(S['shots']):
+        a0, a1 = starts[si], starts[si] + sh['dur']
+        if any(min(l['t'] + l.get('dur', 0), a1) - max(l['t'], a0) > 0.15 for l in S.get('lines', [])):
+            continue
+        if any(a0 - 1e-6 <= c.get('t', 0) < a1 for c in cues):
+            continue
+        marks = []
+        for who, a in sh['actors'].items():
+            wet = len(a.get('place', [])) > 3 and a['place'][3] < -0.5
+            for x in a.get('act', []):
+                if x.get('t', 0) >= sh['dur'] - 0.1 or x.get('do') == 'snore':
+                    continue
+                if 'walk' in x or 'move' in x:
+                    marks.append((x.get('t', 0) + 0.15, 'liquid/swim{}' if wet else 'block/sand/sand{}', 4 if x.get('run') else 2))
+                elif 'pose' in x and x.get('t', 0) > 0.02 and not x.get('sway'):
+                    marks.append((x.get('t', 0), 'liquid/swim{}' if wet else 'item/armor/equip_leather{}', 1))
+                elif 'dig' in x:
+                    marks.append((x.get('t', 0) + 0.2, 'block/sand/sand{}', 2))
+        if not marks:
+            continue
+        marks.sort()
+        k = 0
+        for tm, name, count in marks[:2]:
+            for j in range(count if name.startswith('block/sand') else 1):
+                at = tm + j * 0.32
+                if at >= sh['dur'] - 0.05:
+                    break
+                num = 1 + (si * 3 + k) % (4 if 'leather' in name else 8 if 'sand' in name else 10)
+                cues.append({'t': round(a0 + at, 3), 'file': snd(name.format(num)), 'gain': -14})
+                k += 1
+        n += 1
+    cues.sort(key=lambda c: c.get('t', 0))
+    return n
+
+
 def air(need=1.52):
     """the music gets the end of a part to itself (the standard's air: 1.5 s without speech after the last line)"""
     if not S['lines']:
@@ -929,7 +974,21 @@ def done(music=None):
     moved = unlate()
     air()
     talked = talk_gestures()
+    # the hero of a shot who stood through it with nothing to do in silence: its action by the beat (tools/beats.py)
+    try:
+        from beats import BEATS
+        for n, roles in BEATS.get(pid, {}).items():
+            if n <= len(S['shots']):
+                for who, acts in roles.items():
+                    a = S['shots'][n - 1]['actors'].get(who)
+                    if a is not None:
+                        a['act'] = a.get('act', []) + [dict(x) for x in acts]
+    except ImportError:
+        pass
     waved = waves()
+    heard = foley()
+    if heard:
+        print(f'{pid}: {heard} shots of action without a word hear what is done')
     if waved:
         print(f'{pid}: {waved} bodies wave their hands')
     if talked:
