@@ -289,6 +289,9 @@ const RATE_GUESS = (pixels) => (pixels <= 920000 ? 0.05 : pixels <= 2100000 ? 0.
  * скорость этого размера кадра плюс подготовка. { seconds, how } или null.
  */
 export function estimate(t, history = readHistory()) {
+  // раскадровка (lib/board.mjs): несколько кадров без ролика, короткая задача; без оценки она ждала 14 минут за рендерами,
+  // а смысл её — лист через минуту-две после правки плана
+  if (t.stage === 'board') return { seconds: 30, how: 'раскадровка: несколько кадров без ролика' };
   const ok = history.filter((h) => h.code === 0 && h.seconds > 0);
   if (t.plan?.todoFrames !== undefined) {
     const [w, h] = String(t.plan.size || '').split('x').map(Number), px = (w || 1280) * (h || 720);
