@@ -1059,11 +1059,31 @@ function startSceneVoices(ep, id) {
   } catch (e) { log(`голоса сцены ${key}: заказ не запустился: ${e.message}`); }
 }
 
+/**
+ * Одобрение закрывает правки (список инженера 26.11.2026, п. 22, Р18: исправленные правки висели «исправлено, проверьте»
+ * после того, как сцену одобрили, — 281 штука): исправленные правки одобренной сцены становятся «проверено» от имени
+ * решившего, кроме тех, где автор хоть раз написал «не исправлено» (вернул правку из «исправлено»): их проверяет сам автор.
+ */
+function closeFixedOnApproval(ep, sceneId, title, by) {
+  const key = `${ep}/${sceneId}`, who = String(by || 'owner');
+  const author = who.startsWith('manager:') ? 'manager' : 'owner', name = author === 'manager' ? who.slice('manager:'.length) : undefined;
+  const disputed = (n) => (n.history || []).some((e) => (e.author === 'owner' || e.author === 'manager') && ((e.from === 'fixed' && (e.status === 'open' || e.status === 'in_progress')) || /не\s+исправлен/i.test(e.msg || '')));
+  let closed = 0, kept = 0;
+  for (const n of [...notes]) {
+    if (n.scene !== key || n.status !== 'fixed') continue;
+    if (disputed(n)) { kept++; continue; }
+    try { changeNote(n.id, { status: 'verified', author, by: name, msg: `проверено одобрением сцены «${title}»` }); closed++; } catch { /* правка не закрылась */ }
+  }
+  if (closed || kept) log(`${key}: одобрение закрыло исправленных правок ${closed}${kept ? `, оставило автору ${kept} (он писал «не исправлено»)` : ''}`);
+  return { closed, kept };
+}
+
 function sceneDecision(ep, scene, action, { by, note }) {
   let was = null;
   try { was = sceneReviews(ep).scenes.find((x) => x.id === String(scene))?.state || null; } catch { /* решится ниже */ }
   const r = decideScene(ep, scene, action, { by, note });
   if (action !== 'changes' && was !== 'approved') startSceneVoices(ep, r.scene.id);
+  if (action !== 'changes') { try { closeFixedOnApproval(ep, r.scene.id, r.scene.title, by); } catch (e) { log(`закрытие правок одобрением: ${e.message}`); } }
   siteCache = null;
   const who = byRu(by);
   const what = `${ep}: сцена ${r.scene.title} ${action === 'approve' ? 'одобрена' : action === 'approve_notes' ? 'одобрена с правками (голоса сразу, правки картинки без нового одобрения)' : '— нужны правки'} (${who}); одобрено сцен ${r.approved} из ${r.total}`;
