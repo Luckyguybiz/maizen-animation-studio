@@ -3,6 +3,10 @@
 // голоса (только одобренные реплики) -> подгонка по дублям и финальный рендер анимации -> монтаж и звук -> одобрение
 // монтажа. Монтаж делается только после принятого финала анимации.
 //   node studio/bin/review.mjs gate --ep episode1 --for voices    код 0: анимация одобрена, голоса заказывать можно; код 6: нельзя
+//   node studio/bin/review.mjs gate --ep ep2-beach --for voices --scene part5   то же для одной сцены (решение владельца 26.11.2026:
+//                                                                 сцена доводится целиком; голоса её реплик по одобрению этой сцены)
+//   node studio/bin/review.mjs scenes --ep episode1 [--json]      сцены фильма и решение по каждой (одобрена, ждёт решения, ...)
+//   node studio/bin/review.mjs owner-said --ep ep2-beach --scene part5 --quote "..."   одобрение одной сцены словами владельца
 //   node studio/bin/review.mjs fit --ep episode1                  планы пересобраны под длины дублей: перенести одобрение на них
 //                                                                 (проверяется: постановка та же, у всех реплик дубли) и начать финал
 //   node studio/bin/review.mjs gate --ep ep2-beach --for montage   код 0: финал анимации принят, монтировать можно;
@@ -18,7 +22,7 @@
 // финальный рендер 4K». После одобрения сервер студии сам запускает чистовой (lib/finalrun.mjs): второй раз руками его
 // запускать не надо. Подробно: studio/README.md, раздел «Черновик, одобрение и финальный рендер».
 import { parseArgv, api } from '../lib/common.mjs';
-import { filmReview, decide, byRu, animationFinal, montageReview, assetsReview, voicesState, fit, sameStaging } from '../lib/review.mjs';
+import { filmReview, decide, byRu, animationFinal, montageReview, assetsReview, voicesState, fit, sameStaging, sceneReviews, decideScene } from '../lib/review.mjs';
 import { sheetMisses } from '../lib/assets.mjs';
 import { sessionName } from '../lib/common.mjs';
 import { finalState, finalWords } from '../lib/finalrun.mjs';
@@ -65,6 +69,24 @@ if (!cmd || a.help) {
       'Порядок (правило владельца 26.11.2026): сценарий -> подготовка: лист героев, костюмов и предметов с карточками (node studio/tools/assets.mjs) -> владелец одобряет лист -> анимация.');
     process.exitCode = 6;
   }
+} else if (cmd === 'scenes') {
+  // сцены фильма и решение по каждой (одобрение по сценам, решение владельца 26.11.2026)
+  const r = sceneReviews(ep);
+  if (a.json) console.log(JSON.stringify(r, null, 1));
+  else {
+    for (const x of r.scenes) console.log(`  ${x.approved ? 'ок ' : x.state === 'waiting' ? '?  ' : '   '} ${x.id.padEnd(8)} ${x.stateRu}${x.by ? ` (${x.by}${x.time ? `, ${new Date(x.time).toLocaleString('ru-RU')}` : ''})` : ''}  ${x.title}`);
+    console.log(`${ep}: одобрено сцен ${r.approved} из ${r.total}, ждут решения ${r.scenes.filter((x) => x.state === 'waiting' || x.state === 'changes').length}`);
+  }
+} else if (cmd === 'gate' && a.for === 'voices' && typeof a.scene === 'string') {
+  // ворота голосов одной сцены: её реплики заказываются, когда одобрена эта сцена (а не весь фильм)
+  const id = a.scene.includes('/') ? a.scene.split('/').pop() : a.scene;
+  const sc = sceneReviews(ep).scenes.find((x) => x.id === id);
+  if (sc?.approved) { console.log(`голоса сцены ${ep}/${id} заказывать можно: сцена одобрена (${sc.by}${sc.time ? `, ${new Date(sc.time).toLocaleString('ru-RU')}` : ''})`); process.exitCode = 0; }
+  else {
+    console.error(`голоса сцены ${ep}/${id} не заказываются: ${sc ? `сцена ${sc.stateRu}` : 'такой сцены у фильма нет (review.mjs scenes --ep ' + ep + ')'}.\n` +
+      'Порядок (решение владельца 26.11.2026): сцена нарисована -> лист кадров и самопроверка -> владелец или менеджер одобряет сцену -> голоса её реплик.');
+    process.exitCode = 6;
+  }
 } else if (cmd === 'gate' && a.for === 'voices') {
   // ворота заказа голосов: дубли заказываются только для фильма с одобренной анимацией (одобренные реплики)
   const r = filmReview(ep);
@@ -104,6 +126,17 @@ if (!cmd || a.help) {
     console.error(`чистовой 4K не начат: черновик текущего плана ещё не одобрен ни владельцем, ни менеджером.\n${tell(r)}\n` +
       'Порядок: черновик (python series/tools/render-film.py --quality draft) -> владелец или менеджер смотрит его и жмёт «Всё готово: запустить финальный рендер 4K» -> чистовой запускается сам.');
     process.exitCode = 6;
+  }
+} else if (cmd === 'owner-said' && typeof a.scene === 'string') {
+  // одобрение одной сцены словами владельца из чата: цитата обязательна, решение идёт через сервер (лента, сайт)
+  const quote = typeof a.quote === 'string' ? a.quote.trim() : '';
+  const id = a.scene.includes('/') ? a.scene.split('/').pop() : a.scene;
+  if (quote.length < 3) { console.error('нужна цитата владельца: --quote "..."'); process.exitCode = 2; }
+  else {
+    let r;
+    try { r = (await api('POST', '/api/review', { ep, scene: id, action: 'approve', by: 'owner-chat', quote })).scenes; }
+    catch (e) { if (e.http) { console.error(e.message); process.exitCode = 1; } else { try { r = decideScene(ep, id, 'approve', { by: 'owner-chat', note: `«${quote.slice(0, 300)}»` }); } catch (e2) { console.error(e2.message); process.exitCode = 1; } } }
+    if (r?.scene) console.log(`${ep}/${id}: ${r.scene.stateRu}; одобрено сцен ${r.approved} из ${r.total}`);
   }
 } else if (cmd === 'owner-said') {
   const quote = typeof a.quote === 'string' ? a.quote.trim() : '';
