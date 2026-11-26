@@ -1677,7 +1677,8 @@ every(() => {
     for (const g of MontageGate.checkGates(Sheets.sheetFilms())) {
       const msg = `ворота монтажа открыты: ${g.ep} — ${g.why}. Монтажёру сказано в его командах (deadline.mjs check, gpu.mjs); сессия сама не запускается. Главы по карте монтажа: node studio/bin/chapters.mjs --film ${g.ep}`;
       log(msg);
-      appendEventLine(normalizeEvent({ stage: 'montage', scene: g.ep, status: 'done', message: msg, source: 'agent', session: 'Студия: ворота монтажа' }));
+      // (этап review, не montage: событие montage done конвейер (lib/pipeline.mjs) считает сдачей фильма аниматором в монтаж)
+      appendEventLine(normalizeEvent({ stage: 'review', scene: g.ep, status: 'done', message: msg, source: 'agent', session: 'Студия: ворота монтажа' }));
       pumpEvents();
     }
   } catch (e) { log(`ворота монтажа: ${e.message}`); }
