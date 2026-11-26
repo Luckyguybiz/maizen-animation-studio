@@ -102,6 +102,11 @@ function scenesWithNotes() {
   peopleScenes.at = Date.now();
   return peopleScenes.set;
 }
+/** Лёгкая полоса (список инженера 26.11.2026, п. 2: 197 коротких задач за сутки ждали за рендерами): задача без
+ *  видеокарты с оценкой до 60 с (сборка плана, листы кадров) идёт своей полосой, по одной, и не
+ *  занимает места рендеров; ограничение нагрузки (половина ядер, пониженный приоритет) на неё действует как на все. */
+export const isLight = (t) => ['plan', 'sheet'].includes(t.stage) && Number(t.estimate?.seconds) > 0 && Number(t.estimate.seconds) <= 60;
+
 export function tierOf(t) {
   const label = String(t.label || ''), session = String(t.session || '');
   if ((/^Инженер/.test(session) && ['check', 'gpu'].includes(t.stage)) || /^(опыт|проба)/i.test(label) || /^сверка (планов|ключей)/i.test(label)) {
@@ -128,7 +133,8 @@ export function queueState({ clean = true } = {}) {
   const now = Date.now();
   const waiting = live.filter((t) => t.state !== 'running').sort((x, y) => byOrder(x, y, now));
   waiting.forEach((t, i) => { t.position = i + 1; });
-  const used = running.reduce((a, t) => a + (Number(t.weight) || 1), 0);
+  // лёгкая полоса мест рендеров не занимает
+  const used = running.filter((t) => !isLight(t)).reduce((a, t) => a + (Number(t.weight) || 1), 0);
   return { slots: cfg.slots, foreignCounts: cfg.foreign, used, free: Math.max(0, cfg.slots - used), running, waiting };
 }
 
@@ -168,6 +174,14 @@ export async function tryAcquire(id, { busyForeign = 0, vramOk = true, vramWhy =
     // одна задача весом больше всех мест всё равно идёт, когда видеокарта пуста
     // (модель не встаёт рядом с идущей задачей, сколько бы мест ни было: только на пустую машину)
     const fits = (freeNow >= need || (q.used === 0 && foreign === 0 && need > q.slots)) && !(yields(me) && q.running.length > 0);
+    // лёгкая задача: своя полоса, по одной; первая лёгкая в порядке ожидания идёт, если в полосе никого
+    if (isLight(me) && !q.running.some(isLight) && q.waiting.find(isLight)?.id === id) {
+      me.state = 'running'; me.light = true;
+      delete me.why; delete me.headWait; delete me.position;
+      me.started = new Date().toISOString();
+      writeTicket(me);
+      return { ok: true, q };
+    }
     if (first?.id === id && fits && !vramOk) {
       // место есть, но мало свободной видеопамяти (например, загружена языковая модель): ждём первым, место не берём
       if (me.why !== vramWhy) { me.why = vramWhy; writeTicket(me); }

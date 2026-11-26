@@ -100,8 +100,9 @@ async function main() {
       say(`фаза 1: копирую в фоне ${gb(u.bytes)} (${u.files} файлов) из ${real} в ${tmp}, низкий приоритет, без очереди`);
       await robo(real, tmp, { low: true, mt: 4 });
       say(`фаза 1 готова за ${Math.round((Date.now() - t) / 60000)} мин; фаза 2 — короткое переключение через очередь`);
-      // фаза 2 ставится в очередь отдельной задачей: этап cache, сессия студии (ступень производства), оценка в секунды
-      const r = spawnSync(process.execPath, [path.join(STUDIO_BIN, 'gpu.mjs'), 'run', '--session', 'Студия: кэш', '--label', 'кэш кадров: переключение на SSD проекта (секунды)', '--stage', 'cache', '--no-progress', '--', process.execPath, fileURLToPath(import.meta.url), 'home', '--swap'], { encoding: 'utf8', windowsHide: true, stdio: 'inherit' });
+      // фаза 2 ставится в очередь отдельной задачей: этап cache, сессия студии (ступень производства), оценка в секунды;
+      // вес 2 — оба места: переключать папку, пока рендер пишет сегменты, нельзя (запись попала бы между папками)
+      const r = spawnSync(process.execPath, [path.join(STUDIO_BIN, 'gpu.mjs'), 'run', '--session', 'Студия: кэш', '--label', 'кэш кадров: переключение на SSD проекта (секунды)', '--stage', 'cache', '--weight', '2', '--no-progress', '--', process.execPath, fileURLToPath(import.meta.url), 'home', '--swap'], { encoding: 'utf8', windowsHide: true, stdio: 'inherit' });
       return r.status ?? 1;
     }
     // фаза 2 (внутри задачи очереди): новое с D:, ссылка -> настоящая папка, ещё раз новое, сверка, удаление копии на D:
