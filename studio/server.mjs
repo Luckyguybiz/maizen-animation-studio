@@ -32,7 +32,7 @@ import { queueState, readTickets, writeConfig, removeTicket, ensureGpuDirs, TICK
 import { machineConfig, heavyOutsideAsync, limitTreeAsync } from './lib/machine.mjs';
 import { productionState, publishState, episodeDirs } from './lib/production.mjs';
 import { modelsState } from './lib/models.mjs';
-import { filmReview, decide, byRu, animationFinal, montageReview, assetsReview, FILM_ID, voicesState, fit as fitReview, sceneReviews, decideScene } from './lib/review.mjs';
+import { filmReview, decide, byRu, animationFinal, montageReview, assetsReview, FILM_ID, voicesState, fit as fitReview } from './lib/review.mjs';
 import { sheetState, loadSheet, filmPaths } from './lib/assets.mjs';
 import { startFinal, finalState } from './lib/finalrun.mjs';
 import * as G from './lib/gate.mjs';
@@ -831,11 +831,6 @@ async function handleApi(req, res, url) {
     if (!sheetsCache || Date.now() - sheetsCache.at > 8000) sheetsCache = { at: Date.now(), body: { films: Sheets.sheetFilms().map((f) => Sheets.filmSheets(f)), checks: Sheets.CHECKS } };
     return json(res, 200, sheetsCache.body);
   }
-  if (p === '/api/review/scenes' && m === 'GET') {
-    const ep = url.searchParams.get('ep') || '';
-    if (!FILM_ID.test(ep)) return fail(res, 400, 'ep: папка фильма');
-    return json(res, 200, sceneReviews(ep));
-  }
   if (p === '/api/review' && m === 'GET') {
     const asked = url.searchParams.get('ep');
     const ep = asked ? (FILM_ID.test(asked) ? asked : null) : epParam();
@@ -859,11 +854,6 @@ async function handleApi(req, res, url) {
       return json(res, 200, { ok: true, review, final: finalFor(ep, review), finalStart: started });
     }
     const by = body.by === 'owner-chat' ? 'owner-chat' : 'owner';   // на этом порту решает владелец; менеджер решает на воротах
-    if (typeof body.scene === 'string' && body.scene) {
-      let r;
-      try { r = sceneDecision(ep, body.scene, body.action, { by, note: body.note }); } catch (e) { return fail(res, e.status || 400, e.message); }
-      return json(res, 200, { ok: true, scenes: r.scenes, review: r.film?.review || null, final: r.film?.final || null });
-    }
     if (by === 'owner-chat' && !(typeof body.quote === 'string' && body.quote.trim().length >= 3)) return fail(res, 400, 'одобрение из чата: нужна цитата владельца (quote)');
     let r;
     try { r = reviewDecision(ep, body.action, { by, quote: body.quote, note: body.note, what: body.what === 'montage' ? 'montage' : body.what === 'assets' ? 'assets' : 'animation' }); } catch (e) { return fail(res, e.status || 400, e.message); }
@@ -935,24 +925,6 @@ function finalFor(ep, rv = filmReview(ep)) {
 
 /** решение по черновику фильма (оба порта): запись, событие в ленту, а после одобрения сам запуск финального рендера 4K.
  *  by: 'owner', 'owner-chat' или 'manager:<имя>'. Ошибки decide (нет плана, нет черновика) летят наружу со status. */
-/** решение по одной сцене; одобрены все сцены и черновик (сборка) свежий: фильм одобряется сам тем же путём, что кнопкой */
-function sceneDecision(ep, scene, action, { by, note }) {
-  const r = decideScene(ep, scene, action, { by, note });
-  siteCache = null;
-  const who = byRu(by);
-  const what = `${ep}: сцена ${r.scene.title} ${action === 'approve' ? 'одобрена' : '— нужны правки'} (${who}); одобрено сцен ${r.approved} из ${r.total}`;
-  log(what);
-  appendEventLine(normalizeEvent({ stage: 'review', scene: `${ep}/${r.scene.id}`, status: action === 'approve' ? 'done' : 'progress', message: what, source: String(by).startsWith('manager') ? 'manager' : 'owner' }));
-  pumpEvents();
-  let film = null;
-  if (r.allApproved) {
-    const fr = filmReview(ep);
-    if (fr && !fr.approved && fr.draftFresh) film = reviewDecision(ep, 'approve', { by, note: 'все сцены одобрены по одной' });
-    else if (fr && !fr.approved) log(`${ep}: все сцены одобрены, фильм одобрится, когда сборка (черновик) будет свежей: ${fr.stateRu}`);
-  }
-  return { scenes: r, film };
-}
-
 function reviewDecision(ep, action, { by, quote, note, what: kind = 'animation' }) {
   const review = decide(ep, action, { by, quote, note, what: kind });
   siteCache = null;   // страница проверки сразу видит новое решение, а не память трёхсекундной давности
@@ -1066,12 +1038,7 @@ function siteHeavy() {
       if (e.join) { pieces.push({ ...v, kind: 'piece', group: 'Сборка анимации (уже принята)', old: true, parts: undefined, shots: [] }); continue; }
       // два решения по фильму: одобрение анимации (по сборке аниматора) и одобрение монтажа (после финала анимации)
       if (e.film && e.montage) { const mr = montageReview(e.film); v.review = siteReview(mr); v.review.ep = e.film; }
-      else if (e.film) {
-        const ar = filmReview(e.film);
-        if (ar) { v.review = siteReview(ar); v.review.ep = e.film; }
-        // одобрение по сценам (решение владельца 26.11.2026): каждая сцена со своим решением
-        try { const sr = sceneReviews(e.film); v.scenes = sr.scenes.map(({ print: _p, ...x }) => x); } catch { /* сцен нет */ }
-      }
+      else if (e.film) { const ar = filmReview(e.film); if (ar) { v.review = siteReview(ar); v.review.ep = e.film; } }
       // Части перерисованы после склейки фильма: их нынешние длины уже не те, из которых он склеен, и место в ролике попало
       // бы не в ту сцену. Признаки: сумма длин частей расходится с длиной ролика больше чем на 0,5 с или ролик какой-нибудь
       // части новее файла фильма. Тогда части не отдаём: правка ляжет на сам фильм и время в нём.
@@ -1443,12 +1410,6 @@ const gateServer = http.createServer(async (req, res) => {
       if (!ep) return fail(res, 400, 'ep: папка фильма (episode1, ep2-beach)');
       const what = body.what === 'montage' ? 'montage' : 'animation';
       if (body.action !== 'approve' && body.action !== 'changes') return fail(res, 400, 'action: approve (всё готово) или changes (нужны правки)');
-      if (typeof body.scene === 'string' && body.scene) {
-        let r;
-        try { r = sceneDecision(ep, body.scene.slice(0, 80), body.action, { by: me.role === 'owner' ? 'owner' : `manager:${me.name}` }); } catch (e) { return fail(res, e.status || 400, e.message); }
-        log(`ворота: ${me.name}: ${ep}, сцена ${body.scene}: ${body.action === 'approve' ? 'одобрена' : 'нужны правки'}`);
-        return json(res, 200, { ok: true, scenes: { ...r.scenes, scenes: r.scenes.scenes.map(({ print: _p, ...x }) => x), scene: (({ print: _p, ...x }) => x)(r.scenes.scene) }, review: r.film ? siteReview(r.film.review) : null });
-      }
       const r = reviewDecision(ep, body.action, { by: me.role === 'owner' ? 'owner' : `manager:${me.name}`, what });
       log(`ворота: ${me.name}: ${ep}, ${what === 'montage' ? 'монтаж' : 'анимация'}: ${body.action === 'approve' ? 'всё готово' : 'нужны правки'}`);
       return json(res, 200, { ok: true, review: siteReview(r.review), final: r.final });
