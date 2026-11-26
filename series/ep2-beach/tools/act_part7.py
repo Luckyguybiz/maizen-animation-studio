@@ -4,21 +4,21 @@
 # 1, after shot 2: Mikey's eyes, close: over the water the fin rises right before him; his fingers tighten on the spade
 with after(2):
     # (the owner, 26.11, #254: he threw nothing at the shark, the fin stood like a freeze-frame): the fin rises before him
-    # and wags; he hurls his bucket at it: BONK, it bounces off the fin into the sea, the fin shakes
-    t = shot(2.0, {'MIK': actor(*EDGE, yaw_to(EDGE, FIN_AT), 'stand_worried', 'fear', act=[{'t': 0.5, 'pose': 'wind_up_r', 'face': 'anger'}, {'t': 0.8, 'pose': 'throw_up_r'}, {'t': 1.5, 'pose': 'stand_worried', 'face': 'surprise'}],
-                                props=[{'kind': 'bucket', 'hand': 'Right', 'scale': 0.35, 't1': 0.8}])},
-             cam('MIK', [EDGE[0] - 6.5, 4.0, EDGE[1] - 2.5], [EDGE[0] + 0.8, 2.8, EDGE[1] - 4.0], 48),   # from his side: he, the bucket's arc, the fin
+    # in a splash and wags; he starts back, then shakes his finger at it and raises his spade for the blow of the next shot
+    # (the manager, 26.11, #307: he had his bucket here and hurled it at the fin, but it went at the fin at the end of part
+    # 6 already, the owner's #161: no bucket in this part)
+    t = shot(2.0, {'MIK': actor(*EDGE, yaw_to(EDGE, FIN_AT), 'stand_worried', 'fear', act=[{'t': 0.15, 'pose': 'jolt_startle', 'dur': 0.15},
+                                                                                         {'t': 0.6, 'pose': 'angry_shout_point', 'face': 'anger', 'dur': 0.2},
+                                                                                         {'t': 1.3, 'pose': 'wind_up_r', 'dur': 0.25}],
+                                props=[SPADE7])},
+             cam('MIK', [EDGE[0] - 6.5, 4.0, EDGE[1] - 2.5], [EDGE[0] + 0.8, 2.8, EDGE[1] - 4.0], 48),   # from his side: he, his spade, the fin
              props=[prop('fin_helmet', [FIN_AT[0], SEA_Y - 1.4, FIN_AT[1]], to=[FIN_AT[0], SEA_Y - 0.4, FIN_AT[1]], tm=0.1, dur=0.5, scale=0.14, yaw=90, t1=0.6)]
-             + fin_bob('fin_helmet', FIN_AT, 1.4, t0=0.6, scale=0.14, yaw=90, wag=10.0)
-             + [prop('bucket', [EDGE[0] + 1.3, 4.8, EDGE[1] - 1.3], to=[FIN_AT[0], 2.0, FIN_AT[1]], tm=0.8, dur=0.4, arc=1.5, spin=540, scale=0.035, t0=0.8, t1=1.2),
-                prop('bucket', [FIN_AT[0], 2.0, FIN_AT[1]], to=[FIN_AT[0] + 2.5, SEA_Y, FIN_AT[1] - 2.0], tm=1.2, dur=0.5, arc=1.2, spin=-400, scale=0.035, t0=1.2, t1=1.7)],
-             fx=[fx('sweat', 'MIK', 0.2), {'type': 'crit', 't': 1.2, 'at': [FIN_AT[0], 2.4, FIN_AT[1]], 'count': 10},
-                 {'type': 'splash', 't': 1.7, 'at': [FIN_AT[0] + 2.5, SEA_Y + 0.2, FIN_AT[1] - 2.0], 'count': 14}])
+             + fin_bob('fin_helmet', FIN_AT, 1.4, t0=0.6, scale=0.14, yaw=90, wag=10.0),
+             fx=[fx('sweat', 'MIK', 0.2), {'type': 'splash', 't': 0.15, 'at': [FIN_AT[0], SEA_Y + 0.2, FIN_AT[1]], 'count': 16}])
+    cue(t + 0.15, 'liquid/splash', -6)
     cue(t + 0.2, 'note/bass', -4)
-    cue(t + 0.8, 'entity/player/attack/sweep1', -6)
+    cue(t + 1.3, 'entity/player/attack/sweep1', -10)
     accept_final('wall fin_helmet@3', 'плавник покачивается в воде, его низ под водой')
-    cue(t + 1.2, 'random/anvil_land', -14)
-    cue(t + 1.7, 'liquid/splash', -8)
 
 # 2-3, after shot 9: low, the spade hooks the fin: it is on a helmet, the helmet slides back, the boss's eyes under it; the
 # cardboard fin keels over on the sand, dripping

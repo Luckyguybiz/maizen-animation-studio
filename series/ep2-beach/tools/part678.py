@@ -275,11 +275,13 @@ def front(who_at, look_at, dist=7.0, h=4.4, side=2.0, aim=None):
     return eye, [who_at[0], aim if aim is not None else h - 0.2, who_at[1]]
 
 
-# 143. wide: Mikey walks down to the water with his bucket; far out, the fin turns towards him
+# 143. wide: Mikey walks down to the water with his spade; far out, the fin turns towards him
+# (the manager, 26.11, #307: «у него не должно быть ведра, когда он подходит, он уже выкинул его в прошлой сцене»: his
+# bucket went at the fin at the end of part 6, the owner's #161; he comes down to the water with his spade, to fight it)
 M0 = (EDGE[0] - 1, EDGE[1] + 12)
-t = shot(2.2, {'MIK': actor(*M0, yaw_to(M0, EDGE), 'carry_front', 'joy',
+t = shot(2.2, {'MIK': actor(*M0, yaw_to(M0, EDGE), 'stand_worried', 'anger',
                             act=[{'t': 0.0, 'walk': [list(EDGE)], 'dur': 1.8}, {'t': 1.9, 'pose': 'look_down'}],
-                            props=[{'kind': 'bucket', 'hand': 'Right', 'scale': 0.35}])},
+                            props=[SPADE7])},
          cam('MIK', [EDGE[0] + 13, 6.5, EDGE[1] + 10], [EDGE[0] + 1, 1.8, EDGE[1] - 6], 50),
          props=swim('fin', (EDGE[0] + 30, -62), FIN_AT, 2.2, scale=0.14)[0], fx=swim('fin', (EDGE[0] + 30, -62), FIN_AT, 2.2, scale=0.14)[1],
          establish=True, yaw_ok=True)
@@ -288,7 +290,7 @@ for k in (0.3, 0.8, 1.3):
 cue(t + 0.6, 'note/bass', -4)
 cue(t + 1.5, 'note/bass', -3)
 
-# 144. he looks up from his bucket: the fin is right before him (over the fin, on his face)
+# 144. he looks up from the water at his feet: the fin is right before him (over the fin, on his face)
 t = shot(1.2, {'MIK': actor(*EDGE, yaw_to(EDGE, FIN_AT), 'look_down', 'fear', act=[{'t': 0.15, 'pose': 'jolt_startle', 'lift': 0.3}])},
          cam('MIK', [FIN_AT[0] + 1.5, 3.4, FIN_AT[1] - 2.0], [EDGE[0], 4.0, EDGE[1]], 42, punch=0.25, punch_t=0.15),
          props=fin_bob('fin_helmet', FIN_AT, 1.4, scale=0.14, yaw=90),   # the fin bobs and wags (#254)
@@ -314,7 +316,7 @@ cue(t, 'liquid/splash', -4)
 cue(t + 0.4, 'mob/pillager/hurt2', -6)
 for g in ('wall', 'ground'):
     accept(f'{g} BOSS@4', 'главарь стоит в воде по пояс')
-accept('hand MIK@1', 'Майки несёт ведро перед собой')
+accept('hand MIK@1', 'Майки идёт к воде с лопатой в руке')
 accept('hand MIK@5', 'Майки опускает лопату после удара')
 accept('hand HOST@10', 'ведущий поднимает отобранный плавник')
 
