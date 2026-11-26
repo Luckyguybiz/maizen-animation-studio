@@ -206,6 +206,7 @@ function sceneRow(film, ep, sc) {
     h('span', { class: `chip ${cls}` }, sc.stateRu),
     canWatch(film, sc) && sc.state !== 'none' ? h('button', { class: 'btn small ghost', onclick: () => watchScene(film, sc), title: 'посмотреть эту сцену' }, 'смотреть') : null,
     sc.state === 'waiting' || sc.state === 'changes' ? h('button', { class: 'btn small', onclick: () => decideScene(ep, sc, 'approve'), title: 'сцена хороша: одобрить; когда одобрены все сцены, фильм одобряется сам' }, 'одобрить') : null,
+    sc.state === 'waiting' || sc.state === 'changes' ? h('button', { class: 'btn small ghost', onclick: () => decideScene(ep, sc, 'approve_notes'), title: 'реплики утверждены: голоса заказываются сразу; мелкие правки картинки вносятся без нового одобрения' }, 'с правками') : null,
     sc.state === 'waiting' ? h('button', { class: 'btn small ghost', onclick: () => decideScene(ep, sc, 'changes'), title: 'нужны правки: напишите их на сайте проверки, у этой сцены' }, 'правки') : null,
     sc.state === 'approved' ? h('button', { class: 'btn small ghost', onclick: () => decideScene(ep, sc, 'changes'), title: 'снять одобрение: нужны правки' }, 'передумали') : null);
 }

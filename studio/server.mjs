@@ -1041,12 +1041,12 @@ function sceneDecision(ep, scene, action, { by, note }) {
   let was = null;
   try { was = sceneReviews(ep).scenes.find((x) => x.id === String(scene))?.state || null; } catch { /* решится ниже */ }
   const r = decideScene(ep, scene, action, { by, note });
-  if (action === 'approve' && was !== 'approved') startSceneVoices(ep, r.scene.id);
+  if (action !== 'changes' && was !== 'approved') startSceneVoices(ep, r.scene.id);
   siteCache = null;
   const who = byRu(by);
-  const what = `${ep}: сцена ${r.scene.title} ${action === 'approve' ? 'одобрена' : '— нужны правки'} (${who}); одобрено сцен ${r.approved} из ${r.total}`;
+  const what = `${ep}: сцена ${r.scene.title} ${action === 'approve' ? 'одобрена' : action === 'approve_notes' ? 'одобрена с правками (голоса сразу, правки картинки без нового одобрения)' : '— нужны правки'} (${who}); одобрено сцен ${r.approved} из ${r.total}`;
   log(what);
-  appendEventLine(normalizeEvent({ stage: 'review', scene: `${ep}/${r.scene.id}`, status: action === 'approve' ? 'done' : 'progress', message: what, source: String(by).startsWith('manager') ? 'manager' : 'owner' }));
+  appendEventLine(normalizeEvent({ stage: 'review', scene: `${ep}/${r.scene.id}`, status: action !== 'changes' ? 'done' : 'progress', message: what, source: String(by).startsWith('manager') ? 'manager' : 'owner' }));
   pumpEvents();
   let film = null;
   if (r.allApproved) {
@@ -1774,7 +1774,7 @@ const gateServer = http.createServer(async (req, res) => {
       const ep = typeof body.ep === 'string' && FILM_ID.test(body.ep) ? body.ep : null;
       if (!ep) return fail(res, 400, 'ep: папка фильма (episode1, ep2-beach)');
       const what = body.what === 'montage' ? 'montage' : 'animation';
-      if (body.action !== 'approve' && body.action !== 'changes') return fail(res, 400, 'action: approve (всё готово) или changes (нужны правки)');
+      if (!(body.action === 'approve' || body.action === 'changes' || (body.action === 'approve_notes' && typeof body.scene === 'string'))) return fail(res, 400, 'action: approve (всё готово) или changes (нужны правки)');
       if (typeof body.scene === 'string' && body.scene) {
         let r;
         try { r = sceneDecision(ep, body.scene.slice(0, 80), body.action, { by: me.role === 'owner' ? 'owner' : `manager:${me.name}` }); } catch (e) { return fail(res, e.status || 400, e.message); }

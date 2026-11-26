@@ -727,10 +727,13 @@ const SCENE_CHIP = { approved: 'green', waiting: 'blue', changes: 'yellow', unch
 function renderScenes(v) {
   const box = $('scenesBox');
   // фильм: все его сцены; отдельная сцена (часть пляжа, свежая, не «старая версия»): её одна строка из сцен фильма
+  // кусок черновика эпизода (сцены куска, около 2 минут): решать группой (список инженера, п. 10)
+  const pieceKeys = v && v.kind === 'piece' && Array.isArray(v.parts) && v.parts.length ? new Set(v.parts.map((p) => p.scene)) : null;
   const film = v && v.kind === 'film' && !v.montage && Array.isArray(v.scenes) ? v
-    : v && v.kind === 'scene' && !v.old ? (S.site?.videos || []).find((f) => f.kind === 'film' && !f.montage && f.scenes?.some((x) => x.key === v.id)) : null;
-  const single = !!film && film !== v;
-  const list = film ? (single ? film.scenes.filter((x) => x.key === v.id) : film.scenes) : null;
+    : v && v.kind === 'scene' && !v.old ? (S.site?.videos || []).find((f) => f.kind === 'film' && !f.montage && f.scenes?.some((x) => x.key === v.id))
+      : pieceKeys ? (S.site?.videos || []).find((f) => f.kind === 'film' && !f.montage && f.scenes?.some((x) => pieceKeys.has(x.key))) : null;
+  const single = !!film && film !== v && !pieceKeys;
+  const list = film ? (pieceKeys ? film.scenes.filter((x) => pieceKeys.has(x.key)) : single ? film.scenes.filter((x) => x.key === v.id) : film.scenes) : null;
   const ep = list?.[0] ? String(list[0].key).split('/')[0] : null;
   const openBy = new Map();
   if (list) for (const n of S.site?.notes || []) if (n.status === 'open' || n.status === 'in_progress') openBy.set(n.scene, (openBy.get(n.scene) || 0) + 1);
@@ -746,7 +749,7 @@ function renderScenes(v) {
         // новое состояние сцен из ответа; названия остаются те, что пришли с сайтом (из реестра студии)
         if (res?.scenes?.scenes) { const by = new Map(res.scenes.scenes.map((x) => [x.id, x])); film.scenes = film.scenes.map((x) => (by.has(x.id) ? { ...by.get(x.id), title: x.title } : x)); }
         if (res?.review) film.review = { ...film.review, ...res.review, ep };
-        toast(action === 'approve' ? `Сцена «${sc.title}» одобрена` : `Сцена «${sc.title}»: нужны правки`);
+        toast(action === 'approve' ? `Сцена «${sc.title}» одобрена` : action === 'approve_notes' ? `Сцена «${sc.title}» одобрена с правками: голоса заказываются, правки картинки внесут без нового одобрения` : `Сцена «${sc.title}»: нужны правки`);
       } catch (err) {
         if (err.status === 401) { toLogin(); return; }
         toast(err.status === 429 ? err.message : `Не получилось: ${err.message}`, true);
@@ -781,6 +784,7 @@ function renderScenes(v) {
       const btns = [];
       if (sc.state === 'waiting' || sc.state === 'changes') {
         btns.push(h('button', { class: 'btn small good', type: 'button', onclick: send(sc, 'approve') }, 'Одобрить сцену'));
+        btns.push(h('button', { class: 'btn small', type: 'button', title: 'реплики утверждены: голоса заказываются сразу; мелкие правки картинки вносятся без нового одобрения', onclick: send(sc, 'approve_notes') }, 'С правками'));
         if (sc.state !== 'changes') btns.push(h('button', { class: 'btn small', type: 'button', onclick: send(sc, 'changes') }, 'Нужны правки'));
       } else if (sc.state === 'approved') {
         btns.push(h('button', { class: 'btn small', type: 'button', onclick: send(sc, 'changes') }, 'Передумали'));
@@ -804,8 +808,17 @@ function renderScenes(v) {
       box.hidden = false;
       return;
     }
+    // решение группой: все готовые сцены куска разом, каждой её отпечатком
+    const groupApprove = async (ev) => {
+      ev.currentTarget.disabled = true;
+      let done = 0;
+      for (const sc of ready.filter((x) => x.state === 'waiting')) { try { await api('POST', '/api/review', { ep, scene: sc.id, action: 'approve' }); done++; } catch (err) { if (err.status === 401) { toLogin(); return; } } }
+      toast(`Одобрено сцен куска: ${done}`);
+      S.epoch++; S.sigs.scenes = null; S.sigs.review = null; render(); refresh();
+    };
     const head = h('div', { class: 'scenes-head' },
-      h('h3', null, `Сцены: одобрено ${ok} из ${list.length}`),
+      h('h3', null, `${pieceKeys ? 'Сцены куска' : 'Сцены'}: одобрено ${ok} из ${list.length}`),
+      pieceKeys && ready.filter((x) => x.state === 'waiting').length > 1 ? h('button', { class: 'btn small good', type: 'button', onclick: groupApprove }, `Одобрить все готовые сцены куска (${ready.filter((x) => x.state === 'waiting').length})`) : null,
       !(v.parts || []).length ? h('p', null, 'Фильм собран раньше, чем перерисованы части, поэтому места сцен в нём не показаны: нажмите на сцену, чтобы открыть её отдельно, свежую.') : null,
       h('p', null, ready.length
         ? `Ждут вашего решения: ${ready.length}. Сцену можно одобрить, как только она нарисована, не дожидаясь всего фильма. Когда одобрены все сцены, фильм одобряется сам.`
@@ -1160,6 +1173,11 @@ function renderNotes() {
 // ---------- события страницы
 function initReview() {
   video = $('video');
+  // досмотрели ролик: решение по его сценам сразу под глазами (список инженера, п. 10: кнопки решения в конце просмотра)
+  video.addEventListener('ended', () => {
+    const b = $('scenesBox');
+    if (b && !b.hidden && b.querySelector('button.good')) { b.scrollIntoView({ behavior: 'smooth', block: 'center' }); b.classList.add('flash'); setTimeout(() => b.classList.remove('flash'), 2500); }
+  });
 
   // как пользоваться: закрыли один раз, и подсказка больше не показывается сама
   const help = $('help');
