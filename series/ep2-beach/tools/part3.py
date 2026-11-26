@@ -72,44 +72,57 @@ def piles(at, t0, t1):
 
 # 26. the three walk to their towel from the dunes, the sea and the umbrellas ahead of them: the sister leads, Mikey a
 # step ahead of JJ, so whoever speaks is ahead of who listens (the standard's gaze: a listener looks at who speaks)
+# (the owner, 26.11, #308: JJ vanished in the next shot, and the race to the towel after it began far up the beach
+# again) they stop at the top of the beach, where the race starts; the shot as it was, 11.5 further up the beach
+RACE = {'JJ': P(0, 15), 'SIS': P(4, 13), 'MIK': P(-4, 14.3)}
 t = shot(3.0, {
-    'JJ': actor(*P(0, 10), 0, 'stand_smile', 'joy', act=[{'t': 0.0, 'walk': [list(P(0, 3.5))], 'dur': 2.8}]),
-    'SIS': actor(*P(1.5, 4.5), 0, 'stand_smile', 'joy', act=[{'t': 0.1, 'walk': [list(P(3.5, -1.5))], 'dur': 2.8}]),
-    'MIK': actor(*P(-2.5, 8), 0, 'stand_smile', 'joy', act=[{'t': 0.0, 'walk': [list(P(-3.5, 1.8))], 'dur': 2.8}]),
-}, cam('JJ', E(-3.0, 5.6, -16.5), E(0, 3.0, 5.0), 40, move='pull', amt=0.1), establish=True)
+    'JJ': actor(*P(0, 21.5), 0, 'stand_smile', 'joy', act=[{'t': 0.0, 'walk': [list(RACE['JJ'])], 'dur': 2.8}]),
+    'SIS': actor(*P(3.0, 19.5), 0, 'stand_smile', 'joy', act=[{'t': 0.1, 'walk': [list(RACE['SIS'])], 'dur': 2.8}]),
+    'MIK': actor(*P(-3.5, 20.5), 0, 'stand_smile', 'joy', act=[{'t': 0.0, 'walk': [list(RACE['MIK'])], 'dur': 2.8}]),
+}, cam('JJ', E(-3.0, 5.6, -5.0), E(0, 3.0, 16.5), 40, move='pull', amt=0.1), establish=True)
 cue(t, 'ambient/underwater/additions/bubbles2', -20)
 for k in (0.2, 0.7, 1.2, 1.7, 2.2):
     cue(t + k, f'block/sand/sand{1 + int(k * 4) % 6}', -12)
 say(t + 0.5, 'MIK', 'Beach day, baby!', 1.4)
 
-# 27. the sister plants the umbrella, hands on hips
+# 27. the sister shows the spot down the beach and claims it, hands on hips; the boys beside her look at her (#308: JJ
+# was gone from this shot: the three stand where the walk left them, the lens on the towel's side)
 t = shot(2.2, {
-    'SIS': actor(*SIS_AT, 160, 'stand_smile', 'joy', act=[{'t': 0.0, 'pose': 'umbrella_up'}, {'t': 1.0, 'pose': 'hands_hips'}, {'t': 1.6, 'pose': 'stand_smile'}]),
-}, cam('SIS', E(9.0, 4.6, 8.5), E(5.5, 3.8, 1.5), 44, move='push', amt=0.12),
-    fx=[fx('emote', 'SIS', 1.0, icon='like', dur=0.9)])
+    'SIS': actor(*RACE['SIS'], yaw_to(RACE['SIS'], JJ_BED), 'stand_smile', 'joy', act=[{'t': 0.0, 'pose': 'umbrella_up'}, {'t': 1.0, 'pose': 'hands_hips'}, {'t': 1.6, 'pose': 'stand_smile'}]),
+    'JJ': actor(*RACE['JJ'], yaw_to(RACE['JJ'], JJ_BED), 'stand_smile', 'joy', act=busy('stand_smile', 'head_tilt_curious', 0.3, 2.2, 0.7)),
+    'MIK': actor(*RACE['MIK'], yaw_to(RACE['MIK'], JJ_BED), 'stand_smile', 'joy', act=busy('fist_pump', 'stand_smile', 0.4, 2.2, 0.5)),
+}, cam('SIS', E(8.0, 4.4, 4.5), E(1.0, 3.2, 14.0), 44, move='push', amt=0.12),
+    fx=[fx('emote', 'SIS', 1.0, icon='like', dur=0.9)], gaze={'on': 'SIS', 'who': ['JJ', 'MIK']})
 cue(t + 0.2, 'random/pop', -6)
 say(t + 0.05, 'SIS', 'Perfect spot!', 1.0)
 
-# 28. JJ falls back onto the middle of the towel with a sigh
+# 28. JJ falls back onto the middle of the towel with a sigh; (#308: the other two had vanished) the sister, her shovel
+# pulled out of the sand, smiles at him, Mikey goes to his watermelon; the lens at JJ's feet: his face the right way up
+# and both of them in the shot
+SIS_RUN, MIK_RUN = P(4.5, 3), P(-4.5, 4)       # where the race left them
+SIS_REST = P(9.0, 5.5)                          # her own towel, off the lenses of the shots till she comes to dig
 t = shot(2.0, {
     'JJ': actor(*JJ_BED, 0, 'lying_back', 'joy', act=[{'t': 0.4, 'face': 'closed'}] + snore(0.8, 1.2)),   # (the sheet: he stood up again; he lay down at the end of the shot before) lying from the start, he shuts his eyes
-}, cam('JJ', E(6.5, 4.6, 6.5), E(0, 1.2, 0), 46))
+    'SIS': actor(*SIS_RUN, yaw_to(SIS_RUN, JJ_MID), 'stand_smile', 'joy', act=busy('stand_smile', 'head_tilt_curious', 0.3, 2.0, 0.7), props=[DIG('spade_wood')]),
+    'MIK': actor(*MIK_RUN, yaw_to(MIK_RUN, MIK_AT), 'stand_smile', 'joy', act=[{'t': 0.2, 'walk': [list(MIK_AT)], 'dur': 1.0}]),
+}, cam('JJ', E(1.5, 4.4, -8.0), E(0.5, 1.4, 1.5), 48), gaze={'on': 'JJ', 'who': ['SIS']})
 say(t + 0.05, 'JJ', 'Aaah... so relaxing...', 1.4)
 cue(t + 0.2, 'block/sand/sand3', -6)
 
 # 29-31. Mikey eats watermelon by the sleeper and offers him some (he looks at JJ)
 t = shot(2.2, {
-    'MIK': actor(*MIK_AT, yaw_to(MIK_AT, JJ_MID), 'stand_smile', 'joy', act=busy('eat_bite', 'stand_smile', 0.1, 2.2, 0.4)),
+    'MIK': actor(*MIK_AT, yaw_to(MIK_AT, JJ_MID), 'stand_smile', 'joy', act=busy('eat_bite', 'stand_smile', 0.1, 2.2, 0.4), props=[{'kind': 'slice', 'hand': 'Right'}]),
     'JJ': actor(*JJ_BED, 0, 'lying_back', 'closed', act=snore(0.0, 2.2)),
 }, cam('MIK', E(-1.5, 4.6, -5.5), E(-3.8, 2.6, 0.5), 46),
-    props=[MELON], fx=[fx('eat', 'MIK', 0.1), fx('eat', 'MIK', 0.9), fx('hearts', 'MIK', 1.5)])
+    fx=[fx('eat', 'MIK', 0.1), fx('eat', 'MIK', 0.9), fx('hearts', 'MIK', 1.5)])
 for k in (0.15, 0.55, 0.95):
     cue(t + k, f'random/eat{1 + int(k * 3) % 3}', -6)
 
-# 32. JJ asleep, snoring
+# 32. JJ asleep, snoring; Mikey munches his watermelon beside him (#308: the lens sees his place)
 t = shot(1.6, {
     'JJ': actor(*JJ_BED, 0, 'lying_back', 'closed', act=snore(0.0, 1.6)),
-}, cam('JJ', E(3.0, 3.6, 5.5), E(0, 0.8, 1.0), 42))
+    'MIK': actor(*MIK_AT, yaw_to(MIK_AT, JJ_MID), 'stand_smile', 'joy', act=busy('eat_bite', 'stand_smile', 0.1, 1.6, 0.4), props=[{'kind': 'slice', 'hand': 'Right'}]),
+}, cam('JJ', E(4.0, 4.6, 6.5), E(-1.8, 1.6, 0.8), 46))
 
 # 33. Mikey's idea: he looks at the sleeper and rubs his hands
 t = shot(1.6, {
@@ -119,15 +132,18 @@ t = shot(1.6, {
 cue(t + 0.1, 'note/pling', -5)
 say(t + 0.3, 'MIK', 'Hehehe...', 1.0)
 
-# 34. top-down: Mikey digs with his shovel beside the sleeper, facing him; the sand he throws heaps up beside him and the
-# first of it covers JJ's feet (the owner, #98-#100: no digging was seen, no sand, Mikey had no shovel)
+# 34. Mikey digs with his shovel beside the sleeper, facing him; the sand he throws heaps up beside him and the first of
+# it lands on JJ's legs (the owner, #98-#100: no digging was seen, no sand, Mikey had no shovel; #310, 26.11: from above
+# Mikey was a green blot and nothing could be told: the lens beyond JJ, low, on Mikey's sly face, his shovel, the heap
+# behind him and the sand landing on JJ)
 MIK_DIG = P(-3.2, 0)
 t = shot(2.4, {
     'JJ': actor(*JJ_BED, 0, 'lying_back', 'closed', act=snore(0.0, 2.4)),
-    'MIK': actor(*MIK_DIG, yaw_to(MIK_DIG, JJ_MID), 'dig', 'joy', act=busy('dig', 'push_hands', 0.0, 2.4, 0.4), props=[DIG('spade')]),
-}, cam('MIK', E(-1.4, 10.0, 0.6), E(-1.4, 0, 0), 46),
+    'MIK': actor(*MIK_DIG, yaw_to(MIK_DIG, JJ_MID), 'dig', 'smug', act=busy('dig', 'push_hands', 0.0, 2.4, 0.4), props=[DIG('spade')]),
+}, cam('MIK', E(4.8, 3.4, -3.0), E(-2.0, 1.6, -0.4), 46),
     props=piles(E(-7.0, 0, -2.6), 0.2, 1.6) + mound_grows(1.2, 2.4, 0.06, 0.14, 2),
-    fx=[fx('crumbs', 'MIK', k, tex='sand') for k in (0.0, 0.4, 0.8, 1.2, 1.6, 2.0)] + [fx('dust', 'MIK', k, tex='sand') for k in (0.5, 1.5)],
+    fx=[fx('crumbs', 'MIK', k, tex='sand') for k in (0.0, 0.4, 0.8, 1.2, 1.6, 2.0)] + [fx('dust', 'MIK', k, tex='sand') for k in (0.5, 1.5)]
+    + [fx('crumbs', 'JJ', k, tex='sand') for k in (0.55, 1.35, 2.15)],
     gaze={'on': 'JJ', 'who': ['MIK']})
 for k in (0.0, 0.4, 0.8, 1.2, 1.6, 2.0):
     cue(t + k, f'block/sand/sand{4 + int(k * 2) % 6}', -5)
@@ -147,15 +163,17 @@ for k in (0.3, 0.8, 1.4, 1.9):
     cue(t + k, f'block/sand/sand{2 + int(k * 2)}', -6)
 say(t + 1.2, 'SIS', 'Shhh! Hihihi...', 1.2)
 
-# 36. from above, Mikey pats a strong sand body onto the mound
+# 36. Mikey pats a strong sand body onto the mound (#310, #311: from above the two were blots, her head the biggest of
+# them) seen from high at JJ's feet, the two at it from either side
 MIK_PAT = P(-3.0, -1)
 t = shot(2.4, {
     'JJ': actor(*JJ_BED, 0, 'lying_back', 'closed', act=snore(0.0, 2.4)),
     'MIK': actor(*MIK_PAT, yaw_to(MIK_PAT, P(0, -1)), 'dig', 'smug', act=busy('push_hands', 'dig', 0.0, 2.4, 0.35)),
-}, cam('MIK', E(1.5, 9.0, 3.5), E(0, 0, -1.0), 46),
+    'SIS': actor(*SIS_DIG, yaw_to(SIS_DIG, P(0, -1)), 'dig', 'laugh', act=busy('dig', 'push_hands', 0.15, 2.4, 0.4)),   # (#311: she had vanished) she shapes it with him
+}, cam('MIK', E(4.5, 6.5, -7.0), E(-0.3, 1.0, -0.3), 46),
     props=[dict(MOUND, t1=1.0), dict(BODY, t0=1.0)],
-    fx=[fx('crumbs', 'MIK', 0.2, tex='sand'), fx('poof', 'MIK', 1.0)],
-    gaze={'on': 'JJ', 'who': ['MIK']})
+    fx=[fx('crumbs', 'MIK', 0.2, tex='sand'), fx('crumbs', 'SIS', 0.6, tex='sand'), fx('poof', 'MIK', 1.0)],
+    gaze={'on': 'JJ', 'who': ['MIK', 'SIS']})
 cue(t + 0.2, 'block/sand/sand7', -5)
 cue(t + 1.0, 'random/pop', -4)
 
@@ -169,10 +187,20 @@ t = shot(1.8, {
     gaze={'on': 'JJ', 'who': ['SIS', 'MIK']})
 say(t + 0.1, 'MIK', 'Look at those muscles!', 1.4)
 
+# (#311, 26.11: the two pranksters were gone from every shot from here on) they have crept off towards the sea and crouch
+# there to watch him wake: the shots that look past him to the sea see them peeking and giggling
+MIK_W, SIS_W = P(-3.5, -7.5), P(3.5, -8.0)
+
+
+def watchers(dur):
+    return {'MIK': actor(*MIK_W, yaw_to(MIK_W, JJ_MID), 'sneak', 'smug', act=busy('sneak', 'hand_to_mouth', 0.0, dur, 0.6)),
+            'SIS': actor(*SIS_W, yaw_to(SIS_W, JJ_MID), 'hand_to_mouth', 'laugh', act=busy('hand_to_mouth', 'laugh_bend', 0.2, dur, 0.6))}
+
+
 # 38. a chicken of the game flutters down out of the sky onto JJ's face (#102: the bird is the game's chicken)
 t = shot(1.8, {
-    'JJ': actor(*JJ_BED, 0, 'lying_back', 'closed', act=snore(0.0, 1.8)),
-}, cam('JJ', E(3.5, 3.4, 6.5), E(0, 1.0, 1.4), 44),
+    'JJ': actor(*JJ_BED, 0, 'lying_back', 'closed', act=snore(0.0, 1.8)), **watchers(1.8),
+}, cam('JJ', E(3.5, 3.4, 6.5), E(0, 1.6, 0.4), 44),
     props=[BODY] + critter(FLAP, E(9, 7.5, -3), to=FACE, t0=0.0, t1=1.3, every=0.1, tm=0.0, dur=1.3, scale=CHICK, arc=1.5)
     + critter(PECK, FACE, t0=1.3, every=0.25, scale=CHICK, yaw=180))
 cue(t + 0.2, 'mob/chicken/say1', -6)
@@ -180,7 +208,7 @@ cue(t + 1.3, 'mob/chicken/step1', -8)
 
 # 39. it pecks his nose; he wrinkles it and sneezes, the chicken jumps
 t = shot(1.3, {
-    'JJ': actor(*JJ_BED, 0, 'lying_back', 'closed', act=snore(0.0, 0.6) + [{'t': 0.6, 'face': 'surprise', 'lift': 0.2, 'dur': 0.2}]),
+    'JJ': actor(*JJ_BED, 0, 'lying_back', 'closed', act=snore(0.0, 0.6) + [{'t': 0.6, 'face': 'surprise', 'lift': 0.2, 'dur': 0.2}]), **watchers(1.3),
 }, cam('JJ', E(-5.5, 5.0, 2.2), E(0, 1.0, 1.2), 44, shake=0.3, shake_t=0.65),   # (the manager, #185: nobody could tell what happened) wider: the chicken at his nose and his face both clear; the sneeze a jolt of the body, not the head's jerk
     props=[BODY] + critter(PECK, FACE, t0=0.0, t1=0.65, every=0.16, scale=CHICK, yaw=180)
     + critter(FLAP, FACE, to=[FACE[0], FACE[1] + 1.2, FACE[2]], t0=0.65, every=0.08, tm=0.65, dur=0.3, scale=CHICK, yaw=180, arc=0.5))
@@ -190,37 +218,42 @@ say(t + 0.55, 'JJ', 'Ah... ah... ACHOO!', 0.75)
 
 # 40. the chicken flaps off, clucking
 t = shot(1.2, {
-    'JJ': actor(*JJ_BED, 0, 'lying_back', 'surprise', act=shake(0.0, 1.2, 1.2)),
-}, cam('JJ', E(5.5, 5.0, 6.0), E(0, 1.5, 0), 46),
+    'JJ': actor(*JJ_BED, 0, 'lying_back', 'surprise', act=shake(0.0, 1.2, 1.2)), **watchers(1.2),
+}, cam('JJ', E(5.5, 5.0, 6.0), E(0.7, 1.5, -0.7), 46),   # (#311) a little to the right: the sister by the sea whole in the frame
     props=[BODY] + critter(FLAP, [FACE[0], FACE[1] + 1.2, FACE[2]], to=E(-12, 11, -8), t0=0.0, every=0.08, tm=0.0, dur=1.1, scale=CHICK, arc=2))
 cue(t, 'mob/chicken/say3', -6)
 
 # 41. his eyes open: what?
 t = shot(1.6, {
-    'JJ': actor(*JJ_BED, 0, 'lying_back', 'surprise', act=shake(0.2, 1.3, 0.8)),
+    'JJ': actor(*JJ_BED, 0, 'lying_back', 'surprise', act=shake(0.2, 1.3, 0.8)), **watchers(1.6),
 }, cam('JJ', E(0.8, 6.8, 3.6), E(0, 0.5, 1.4), 42), props=[BODY],
     fx=[fx('emote', 'JJ', 0.2, icon='question', dur=1.2)])
 say(t + 0.2, 'JJ', 'Huh?', 0.6)
 
 # 42. he sees his new body: he likes it
 t = shot(1.8, {
-    'JJ': actor(*JJ_BED, 0, 'lying_back', 'joy', act=shake(0.2, 1.5, 0.7)),
+    'JJ': actor(*JJ_BED, 0, 'lying_back', 'joy', act=shake(0.2, 1.5, 0.7)), **watchers(1.8),
 }, cam('JJ', E(1.8, 4.6, -5.5), E(0, 0.8, 0.8), 46), props=[BODY],  # from his feet: his face and the new body (the owner could not see his face)
     fx=[fx('sparkles', 'JJ', 0.3)])
 say(t + 0.2, 'JJ', 'Whoa! Look at me!', 1.2)
 
 # 43. he flexes: the sand cracks and falls apart
 t = shot(1.8, {
-    'JJ': actor(*JJ_BED, 0, 'lying_back', 'joy', act=[{'t': 0.0, 'cycle': 'shake', 'cdur': 0.8, 'hz': 3.0}, {'t': 0.9, 'face': 'fear'}]),
-}, cam('JJ', E(-4.0, 4.2, 5.0), E(0, 0.8, -1.0), 44, shake=0.3, shake_t=0.85),
+    'JJ': actor(*JJ_BED, 0, 'lying_back', 'joy', act=[{'t': 0.0, 'cycle': 'shake', 'cdur': 0.8, 'hz': 3.0}, {'t': 0.9, 'face': 'fear'}]), **watchers(1.8),
+}, cam('JJ', E(-4.0, 4.2, 5.0), E(0, 1.6, -1.0), 44, shake=0.3, shake_t=0.85),
     props=[dict(BODY, t1=0.85), dict(MOUND, t0=0.85)],
     fx=[fx('poof', 'JJ', 0.85), fx('crumbs', 'JJ', 0.9, tex='sand'), fx('sweat', 'JJ', 1.0)])
 cue(t + 0.85, 'block/sand/sand9', -2)
 say(t + 0.1, 'JJ', 'Hnnngh!', 0.7)
 
-# 44. he springs up, angry, sand bursting off him
+# 44. he springs up, angry, sand bursting off him; behind him by the sea the sister doubles up laughing and Mikey, caught,
+# jumps up and makes off along the water (#311)
+MIK_FLEE = P(-6, -10)
 t = shot(1.6, {
     'JJ': actor(*JJ_BED, 180, 'lying_back', 'anger', act=[{'t': 0.1, 'pose': 'jump_joy', 'lift': 0.9}, {'t': 0.8, 'pose': 'angry_fists'}]),
+    'MIK': actor(*MIK_W, yaw_to(MIK_W, JJ_MID), 'sneak', 'laugh', act=[{'t': 0.2, 'pose': 'stand_smile', 'face': 'surprise'},
+                                                                      {'t': 0.55, 'pose': 'run_scared', 'face': 'laugh'}, {'t': 0.55, 'walk': [list(MIK_FLEE)], 'dur': 1.0, 'run': True}]),
+    'SIS': actor(*SIS_W, yaw_to(SIS_W, JJ_MID), 'hand_to_mouth', 'laugh', act=busy('laugh_bend', 'hand_to_mouth', 0.25, 1.6, 0.45)),
 }, cam('JJ', E(0, 4.4, 9.5), E(0, 3.6, 0), 46, shake=0.3, shake_t=0.2),
     fx=[fx('dust', 'JJ', 0.15, tex='sand'), fx('angry', 'JJ', 0.8)])
 cue(t + 0.15, 'block/sand/sand10', -2)
@@ -231,10 +264,11 @@ HILL = P(-27.2, -10)
 MIKX = P(-31.8, -10)                    # where Mikey lies after he trips over it
 HILLP = prop('sandhill', [HILL[0], 0, HILL[1]], scale=0.17, yaw=90)
 t = shot(2.4, {
-    'MIK': actor(*P(-6, -10), 90, 'run_scared', 'laugh', act=[{'t': 0.0, 'walk': [list(P(-24.5, -10))], 'dur': 2.3, 'run': True}]),
-    'JJ': actor(*P(1, -7), 90, 'angry_fists', 'anger', act=[{'t': 0.1, 'walk': [list(P(-17, -7))], 'dur': 2.3, 'run': True}]),
+    'MIK': actor(*MIK_FLEE, 90, 'run_scared', 'laugh', act=[{'t': 0.0, 'walk': [list(P(-24.5, -10))], 'dur': 2.3, 'run': True}]),
+    'JJ': actor(*P(0.5, -2.5), 90, 'angry_fists', 'anger', act=[{'t': 0.1, 'walk': [list(P(-17, -7))], 'dur': 2.3, 'run': True}]),   # (#311) from his towel
+    'SIS': actor(*SIS_W, yaw_to(SIS_W, P(-10, -8)), 'run_happy', 'laugh', act=[{'t': 0.3, 'walk': [list(P(-10, -8))], 'dur': 2.0, 'run': True}]),   # (#311) she runs after them
 }, cam('JJ', E(-36, 4.4, -8.5), E(-14, 3.0, -10), 30, move='pull', amt=0.2), props=[HILLP],
-    fx=[fx('dust', w, k, tex='sand') for w in ('MIK', 'JJ') for k in (0.3, 0.9, 1.5, 2.1)])   # (#186) sand from their heels
+    fx=[fx('dust', w, k, tex='sand') for w in ('MIK', 'JJ', 'SIS') for k in (0.3, 0.9, 1.5, 2.1)])   # (#186) sand from their heels
 for k in range(0, 23, 3):
     cue(t + k / 10, f'block/sand/sand{1 + k % 12}', -12)
 say(t + 0.3, 'MIK', 'Hahaha! Catch me!', 1.4)
