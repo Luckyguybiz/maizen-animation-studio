@@ -331,7 +331,11 @@ runArgs.push('--', ...command);
 // выключился под пиковой нагрузкой)
 say(limitSelf());
 const tRun = Date.now();
-child = spawn(process.execPath, runArgs, { stdio: 'inherit', windowsHide: true, env: { ...process.env, MAIZEN_GPU_TICKET: id, MAIZEN_SESSION: session } });
+// (SANCHO_HEAVY_SLOTS: замок тяжёлой задачи в самом движке пускает столько рендеров, сколько мест у очереди сейчас.
+// Без этого второй рендер, которому очередь дала место, ждал замка движка и только держал место: 26.11.2026, два
+// места, а рисовался один ролик)
+const heavySlots = (() => { try { return Math.max(1, Number(readConfig().slots) || 1); } catch { return 1; } })();
+child = spawn(process.execPath, runArgs, { stdio: 'inherit', windowsHide: true, env: { ...process.env, MAIZEN_GPU_TICKET: id, MAIZEN_SESSION: session, SANCHO_HEAVY_SLOTS: String(heavySlots) } });
 await updateTicket(id, { state: 'running', started: new Date().toISOString(), runPid: child.pid });
 return new Promise((resolve) => {
   child.on('error', (e) => { say(`не запустился run.mjs: ${e.message}`); cleanup(); resolve(127); });
