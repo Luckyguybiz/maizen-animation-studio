@@ -37,7 +37,7 @@ with after(14):
     TW = (MIK_P[0] + 1.6, MIK_P[1] - 1.0)
     t = shot(1.0, {'MIK': actor(*MIK_P, yaw_to(MIK_P, TW), 'dig', 'joy', act=[{'t': 0.5, 'pose': 'hands_up_small', 'face': 'surprise'}])},
              cam('MIK', *lens(MIK_P, TW, 5.5, 3.6, 2.0), 44),
-             props=[prop('bucket', [TW[0], 1.2, TW[1]], to=[TW[0], 3.2, TW[1]], tm=0.3, dur=0.3, scale=0.035, t1=0.7),
+             props=[prop('bucket', [TW[0], 0.6, TW[1]], to=[TW[0], 3.2, TW[1]], tm=0.3, dur=0.3, scale=0.035, t1=0.7),   # (the sheet: at 1.2 it hung over the sand) upside down on the sand till lifted
                     prop('tower_fall', [TW[0], 0, TW[1]], scale=0.18, t0=0.35, t1=0.75), prop('sandpile2', [TW[0], 0, TW[1]], scale=0.22, t0=0.75)],
              fx=[fx('poof', 'MIK', 0.75, color=[230, 215, 160])])
     cue(t + 0.35, 'random/pop', -6)
