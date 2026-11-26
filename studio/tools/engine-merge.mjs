@@ -57,7 +57,9 @@ function renders() {
   // (26.11.2026: смотрим и python, и bash. Фильм рисуется кусками: render-film.py и render-parts.sh ставят в очередь
   // по одному куску, и между кусками нет ни билета, ни render-blocky; слияние в такую щель дало бы один ролик на двух
   // версиях движка. Сам постановщик кусков жив всё это время: он и есть признак «рисуют»)
-  const mine = rows.filter((p) => p && typeof p.CommandLine === 'string' && /render-blocky|cli-blocky|render-film|render-parts/.test(p.CommandLine) && !/sancho-engine-[a-z]/i.test(p.CommandLine) && !/--check(\s|$|")/.test(p.CommandLine));
+  // (26.11.2026: строка, которая сама запускает это слияние, не рендер. Оболочка с «git commit -- …/render-blocky.ts &&
+  // node engine-merge.mjs» несла имя рендера как путь файла, и слияние отказало само себе: «процесс render-blocky»)
+  const mine = rows.filter((p) => p && typeof p.CommandLine === 'string' && /render-blocky|cli-blocky|render-film|render-parts/.test(p.CommandLine) && !/sancho-engine-[a-z]/i.test(p.CommandLine) && !/--check(\s|$|")/.test(p.CommandLine) && !/engine-merge\.mjs/.test(p.CommandLine));
   // (draws: сам рендер. Не рисуют: постановщик кусков, который между кусками только ждёт очередь; билет в ожидании
   // (gpu.mjs и run.mjs держат команду рендера в своей строке, пока ждут место); раскладка по кэшу --cache-plan, которой
   // ждущий билет уточняет свою оценку)
