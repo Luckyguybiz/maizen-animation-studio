@@ -989,8 +989,28 @@ function siteScenes(ep, sceneById) {
 }
 
 /** решение по одной сцене; одобрены все сцены и черновик (сборка) свежий: фильм одобряется сам тем же путём, что кнопкой */
+const voiceRuns = new Map();   // фильм/сцена -> pid заказа голосов
+/** голоса сцены сами после её одобрения (решение владельца 26.11.2026, CLAUDE.md ea59a23): заказ монтажёра для реплик
+ *  этой сцены (studio/bin/scene-voices.mjs: ворота, бюджет, v4), потом событие аниматору «голоса готовы, подгони» */
+function startSceneVoices(ep, id) {
+  const key = `${ep}/${id}`;
+  if (!fs.existsSync(path.join(SERIES, ep, 'voice', 'order-v4-isolated.py'))) return;
+  const was = voiceRuns.get(key);
+  if (was && pidAlive(was)) return;
+  try {
+    const child = spawn(process.execPath, [path.join(STUDIO, 'bin', 'scene-voices.mjs'), '--ep', ep, '--scene', id], { cwd: PROJECT, detached: true, windowsHide: true, stdio: 'ignore' });
+    child.on('error', () => voiceRuns.delete(key));
+    child.unref();
+    voiceRuns.set(key, child.pid);
+    log(`голоса сцены ${key}: сцена одобрена, заказ пошёл сам (pid ${child.pid})`);
+  } catch (e) { log(`голоса сцены ${key}: заказ не запустился: ${e.message}`); }
+}
+
 function sceneDecision(ep, scene, action, { by, note }) {
+  let was = null;
+  try { was = sceneReviews(ep).scenes.find((x) => x.id === String(scene))?.state || null; } catch { /* решится ниже */ }
   const r = decideScene(ep, scene, action, { by, note });
+  if (action === 'approve' && was !== 'approved') startSceneVoices(ep, r.scene.id);
   siteCache = null;
   const who = byRu(by);
   const what = `${ep}: сцена ${r.scene.title} ${action === 'approve' ? 'одобрена' : '— нужны правки'} (${who}); одобрено сцен ${r.approved} из ${r.total}`;
