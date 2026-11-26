@@ -38,7 +38,13 @@ import os
 import shutil
 import sys
 
-KIND = {'fonts': 'font', 'poses': 'data', 'images': 'image'}
+KIND = {'fonts': 'font', 'poses': 'data', 'images': 'image', 'props': 'prop'}
+# Records of props the engine's build does not write. cake_set: the cake as it stands on the ground. The build's own
+# `cake` is turned 55 degrees in its record to lie level on the forearms of the pose carry_front, and a plan has no
+# word to turn a prop of the place back: set on the ground it stood on its edge, half in the ground (episode 1, s16,
+# s16b, s17, the sheets of 26.11.2026). The same mesh, upright, its bottom on the ground. stagekit.mjs puts it where a
+# script sets a cake that does not fly.
+SET_PROPS = ('cake_set.json',)
 
 
 def extras(old, only=None):
@@ -50,6 +56,9 @@ def extras(old, only=None):
     for f in sorted(os.listdir(os.path.join(old, 'images'))):
         if f.startswith('blocky_extra-'):
             out.append(f'images/{f}')
+    for f in SET_PROPS:
+        if os.path.exists(os.path.join(old, 'props', f)):
+            out.append(f'props/{f}')
     return [rel for rel in out if not only or rel.split('/')[0] in only]
 
 

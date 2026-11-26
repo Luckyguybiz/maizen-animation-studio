@@ -163,6 +163,8 @@ export function parseScript(text, file) {
   return scenes;
 }
 
+/** the record of a thing set on the ground, where the library keeps one beside the record for the hands (town-lib-extras.py) */
+const SET_KIND = { cake: 'cake_set' };
 function propOf(tok0) {
   // kind x,y,z [yaw] [scale] [to=x,y,z tm= dur= spin= arc= ease= t0= t1=]
   const { o, rest } = kv(tok0);
@@ -170,6 +172,9 @@ function propOf(tok0) {
   const p = vec(at);
   const pr = { kind, at: [p[0], p[1], p[2]], ...(yaw !== undefined ? { yaw: num(yaw) } : {}), ...(scale !== undefined ? { scale: num(scale) } : {}) };
   for (const k of ['to', 'tm', 'dur', 'spin', 'arc', 'ease', 't0', 't1']) if (o[k] !== undefined) pr[k] = o[k];
+  // (a thing whose record is turned for the hands that carry it has another record to stand on the ground: the cake of
+  // the library is level on the forearms and on its edge when set down; one that flies keeps the carried record)
+  if (SET_KIND[pr.kind] && pr.to === undefined) pr.kind = SET_KIND[pr.kind];
   if (pr.spin !== undefined && !pr.to) pr.to = [...pr.at];
   return pr;
 }
