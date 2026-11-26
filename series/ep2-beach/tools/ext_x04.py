@@ -204,12 +204,22 @@ cue(t + 0.3, 'random/orb', -12)
 POS.update(BOSS=(HUT[0] - 1.8, HUT[1]), P1=(HUT[0] + 1.8, HUT[1]))
 prefer(lambda e: e[2])                       # the lens on the sea side, the huts behind the two
 
-# 9. wide: the huts; the two kicked-out bandits sulk before a door
-t = beat({'BOSS': A('BOSS', 'arms_crossed_annoyed', 'anger', look='P1', act=busy('arms_crossed_annoyed', 'angry_fists', 0.0, 5.0, 0.8)),
-          'P1': A('P1', 'sad_slump', 'sad', look='BOSS', act=busy('sad_slump', 'stand_worried', 0.0, 5.0, 0.8))},
+# 9. (#289, the owner 26.11: «слишком мало действий, больше раскадровок»): the huts; the boss kicks the sand in a rage,
+# a cloud of it; then the other, close, scoops a handful and lets it run out of his fist: no more prizes
+t = beat({'BOSS': A('BOSS', 'arms_crossed_annoyed', 'anger', look='P1', act=[{'t': 0.2, 'pose': 'kick_front'}, {'t': 0.6, 'pose': 'angry_fists'},
+                                                                              {'t': 1.4, 'pose': 'kick_front'}, {'t': 1.8, 'pose': 'arms_crossed_annoyed'}]),
+          'P1': A('P1', 'sad_slump', 'sad', look='BOSS', act=[{'t': 0.3, 'pose': 'flinch'}, {'t': 0.8, 'pose': 'sad_slump'}])},
          wide('BOSS', [HUT[0] + 9.0, 9.0, HUT[1] - 22.0], [HUT[0], 2.5, HUT[1] + 3.0], 50, move='push', amt=0.1),
-         [('BOSS', 'They kicked us out of the contest...', 0.3), ('P1', 'No more prizes for us, boss.')], gaze=False)
+         [('BOSS', 'They kicked us out of the contest...', 0.3)], gaze=False,
+         fx=[fx('crumbs', 'BOSS', 0.25, tex='sand'), fx('dust', 'BOSS', 0.3), fx('crumbs', 'BOSS', 1.45, tex='sand'), fx('angry', 'BOSS', 0.5)])
 cue(t + 0.3, 'mob/pillager/idle3', -12)
+cue(t + 0.25, 'block/sand/sand5', -6)
+cue(t + 1.45, 'block/sand/sand8', -6)
+t = beat({'P1': A('P1', 'stand_neutral', 'sad', look='BOSS', act=[{'t': 0.1, 'dig': dig_spot('P1', 'BOSS', 1.2), 'dur': 0.6, 'every': 0.55},
+                                                                  {'t': 0.8, 'pose': 'hold_out_r'}, {'t': 1.5, 'pose': 'sad_slump', 'face': 'sad'}]),
+          'BOSS': A('BOSS', 'arms_crossed_annoyed', 'anger', look='P1')},
+         lens('P1', 'BOSS', d=7.0, side=34), [('P1', 'No more prizes for us, boss.', 0.6)], gaze=False,
+         fx=[fx('crumbs', 'P1', 1.0, tex='sand'), fx('crumbs', 'P1', 1.3, tex='sand')])
 
 # 10. the boss gets an idea: villagers can still play
 talk('BOSS', 'Villagers can still play the games. So... we will be villagers!', 'P1', 'point_side_happy', 'smug', alt='evil_rub_hands',

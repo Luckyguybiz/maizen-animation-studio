@@ -100,7 +100,7 @@ t = beat({'P1': A('P1', 'power_spread', 'calm', look='HOST', props=bucket(), lif
 # along the plots, hands behind his back
 t = beat({'HOST': A('HOST', 'salute', 'joy', look='P1', act=[{'t': 0.6, 'pose': 'stand_smile'}, {'t': 0.8, 'walk': [[84.0, 28.0]], 'dur': 1.2}]),
           'P1': A('P1', 'power_spread', 'worry', look='HOST', props=bucket(), life=False)},
-         wide('HOST', [P1W[0] - 14.0, 6.0, P1W[1] + 8.0], [P1W[0] - 6.0, 2.8, P1W[1] + 1.0], 50), dur=2.0, gaze=False, props=[HEAP])
+         two('P1', 'HOST', lean=0.2), dur=2.0, gaze=False, props=[HEAP])   # (#265, #280: from afar the gag did not read: the two close, the statue and the host who salutes it)
 steps(t + 0.8, 1.2, gain=-14)
 cue(t + 0.1, 'mob/villager/yes2', -12)
 accept('slide HOST@7', 'ведущий уходит по песку дальше вдоль поля')

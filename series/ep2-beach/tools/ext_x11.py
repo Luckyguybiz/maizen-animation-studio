@@ -59,12 +59,23 @@ for w in ('JJ', 'SIS'):
 
 # 6. nose to nose: JJ! sister! JJ! SISTER!
 POS.update(JJ=(H[0] - 1.1, H[1] - 6.0), SIS=(H[0] + 1.1, H[1] - 6.0))
+# (#281, the owner 26.11: «не видно лица сестры»: one lens from the side showed JJ's face and the back of her head):
+# two shots, each on the face of the one who shouts first in it, the other's shoulder at the edge
 t = beat({'JJ': A('JJ', 'angry_shout_point', 'shout', look='SIS', act=[{'t': 0.05, 'move': [0.25, 0.0], 'dur': 0.2, 'lift': 0.3}, {'t': 0.75, 'pose': 'angry_fists', 'face': 'anger', 'move': [-0.25, 0.0], 'dur': 0.2}]),
           'SIS': A('SIS', 'angry_fists', 'anger', look='JJ', act=[{'t': 0.75, 'pose': 'angry_shout_point', 'face': 'shout', 'move': [-0.25, 0.0], 'dur': 0.2, 'lift': 0.3}])},
-         two('JJ', 'SIS', d=7.0, lean=0.0), [('JJ', 'JJ!', 0.1), ('SIS', 'Sister!', 0.8), ('JJ', 'JJ!!', 1.5), ('SIS', 'SISTER!!', 2.2)],
-         gaze=False, props=[SIGN], fx=[fx('angry', 'JJ', 0.2), fx('angry', 'SIS', 0.9), fx('spark', 'JJ', 1.6)])
-for k in (0.1, 0.8, 1.5, 2.2):
+         lens('JJ', 'SIS', d=6.6, side=34), [('JJ', 'JJ!', 0.1), ('SIS', 'Sister!', 0.8)],
+         gaze=False, props=[SIGN], fx=[fx('angry', 'JJ', 0.2), fx('angry', 'SIS', 0.9)])
+for k in (0.1, 0.8):
     cue(t + k, 'note/bass', -10)
+t = beat({'SIS': A('SIS', 'angry_fists', 'anger', look='JJ', act=[{'t': 0.75, 'pose': 'angry_shout_point', 'face': 'shout', 'move': [-0.25, 0.0], 'dur': 0.2, 'lift': 0.3}]),
+          'JJ': A('JJ', 'angry_shout_point', 'shout', look='SIS', act=[{'t': 0.05, 'move': [0.25, 0.0], 'dur': 0.2, 'lift': 0.3}, {'t': 0.75, 'pose': 'angry_fists', 'face': 'anger', 'move': [-0.25, 0.0], 'dur': 0.2}])},
+         lens('SIS', 'JJ', d=6.6, side=-34), [('JJ', 'JJ!!', 0.1), ('SIS', 'SISTER!!', 0.8)],
+         gaze=False, props=[SIGN], fx=[fx('spark', 'JJ', 0.1), fx('angry', 'SIS', 0.9)])
+for k in (0.1, 0.8):
+    cue(t + k, 'note/bass', -10)
+for k_ in (1, 0):
+    for w in ('JJ', 'SIS'):
+        accept(f'slide {w}@{len(S["shots"]) - k_}', 'кричат нос к носу, подаются вперёд на полшага')
 
 # 7. the host, tired: how about... team JJ and Sister?
 t = talk('HOST', 'How about... Team JJ and Sister?', 'JJ', 'shrug', 'calm', alt='open_palms_explain', props=[SIGN], d=9.0,
@@ -89,8 +100,8 @@ t = beat({'MIK': A('MIK', 'run_happy', 'joy', at=MW, look='HOST', act=[{'t': 0.0
           'HOST': A('HOST', 'stand_smile', 'calm', look='MIK', props=MEGA)},
          lens('MIK', 'HOST', d=7.6, side=50), [('MIK', 'Team Mikey! Just me! Party of one!', 0.7)], gaze=False, props=[SIGN],
          fx=[fx('sparkles', 'MIK', 0.8)])
-accept('slide MIK@9', 'Майки вприпрыжку подскакивает к доске')
-accept('ground MIK@9', 'Майки подпрыгивает')
+accept(f'slide MIK@{len(S["shots"])}', 'Майки вприпрыжку подскакивает к доске')
+accept(f'ground MIK@{len(S["shots"])}', 'Майки подпрыгивает')
 
 # 10. the host writes: party of one. got it.
 talk('HOST', 'Party of one. Got it.', 'MIK', 'reach_table', 'joy', alt='stand_smile', props=[SIGN], d=9.0)

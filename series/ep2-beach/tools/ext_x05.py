@@ -309,9 +309,19 @@ accept('wall HOST@{}'.format(len(S['shots'])), 'ведущий перевора�
 
 # 13. the sister, proud, shows JJ two thumbs; JJ: the best digger
 POS.update(JJ=(CHEST[0] - 3.6, CHEST[1] + 3.6))
-talk('SIS', 'Did you see that, JJ?', 'JJ', 'hands_up_small', 'smug', alt='proud_hands_hips',
-     more=[('JJ', "You're the best digger, sis!")], others={'JJ': ('hands_up_small', 'joy')}, props=[CH],
-     fx_=[fx('sparkles', 'SIS', 0.2), fx('hearts', 'SIS', 1.6)])
+# (#283, the owner 26.11: «скучный кадр»): she lifts the little chest over her head and jumps twice for joy; then JJ,
+# on his own lens, jumps and claps for her (each face to us, no back in the foreground)
+t = beat({'SIS': A('SIS', 'hold_up_trophy', 'joy', look='JJ', props=[hold('prize', scale=0.25)],
+                   act=[{'t': 0.15, 'lift': 0.9, 'dur': 0.4}, {'t': 0.7, 'lift': 0.9, 'dur': 0.4}, {'t': 1.3, 'pose': 'proud_hands_hips', 'face': 'smug'}]),
+          'JJ': A('JJ', 'hands_up_small', 'joy', look='SIS')},
+         lens('SIS', 'JJ', d=7.4, side=34), [('SIS', 'Did you see that, JJ?', 0.3)], gaze=False, props=[CH],
+         fx=[fx('sparkles', 'SIS', 0.2), fx('sparkles', 'SIS', 0.8), fx('hearts', 'SIS', 1.4)])
+cue(t + 0.15, 'random/levelup', -14)
+t = beat({'JJ': A('JJ', 'hands_up_small', 'joy', look='SIS', act=[{'t': 0.1, 'pose': 'jump_joy', 'lift': 0.8, 'dur': 0.4}, {'t': 0.6, 'pose': 'cheer_arms_up'},
+                                                                  {'t': 1.4, 'pose': 'point_side_happy'}]),
+          'SIS': A('SIS', 'proud_hands_hips', 'smug', look='JJ', props=[hold('prize', scale=0.25)])},
+         lens('JJ', 'SIS', d=7.4, side=-34), [('JJ', "You're the best digger, sis!", 0.4)], gaze=False, props=[CH],
+         fx=[fx('hearts', 'JJ', 0.7)])
 
 # 14. the fake villager growls... in the boss's voice
 POS.update(V1=(CHEST[0] + 7.0, CHEST[1] + 4.0), V2=(CHEST[0] + 9.5, CHEST[1] + 1.8))

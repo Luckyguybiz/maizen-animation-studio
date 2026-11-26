@@ -51,7 +51,14 @@ def sway(t0, t1):
     «у всех во всём видео дрожат колени»: the lift of 0.07 every 0.9 s read as trembling knees)"""
     # (decided 25.11.2026 by the coordinator on the owner's notes: ep2lib.sway has no lift any more, and the engine's
     # rules idle, still and frozen do not ask a body that listens or looks on to move)
-    return ep2lib.sway(t0, t1)
+    # (#258, the owner 26.11: «все дёргаются в такт, зачем»: every body swayed from the same moment with the same beat;
+    # now each sway has its own beat, start and side)
+    k = _SWAY_K[0]
+    _SWAY_K[0] += 1
+    return ep2lib.sway(round(t0 + 0.13 * (k % 5), 2), t1, deg=(3.0 if k % 2 == 0 else -3.0) * (0.8 + 0.1 * (k % 3)), every=round(0.8 + 0.12 * (k % 4), 2))
+
+
+_SWAY_K = [0]
 
 
 POS = {}
@@ -243,9 +250,16 @@ def talk(who, text, to, pose="open_palms_explain", face="joy", others=None, act=
     return beat(acts, lens(who, to, d=d, side=side, fov=fov, dy=dy), lines, dur=dur, **extra)
 
 
+GAME_ITEMS = ('spade', 'spade_gold', 'spade_wood', 'shovel', 'shovel_gold', 'slice')
+
+
 def hold(kind, side='Right', **kw):
-    """a thing in the hand of a body (the owner, #96: «в руку персонажу, чтобы он не закрывал голову»)"""
+    """a thing in the hand of a body (the owner, #96: «в руку персонажу, чтобы он не закрывал голову»). A thing of the
+    game is held as in the game, by the engine's grip: our own scale of it goes (the owner and the manager, 26.11, #255,
+    #261, #262, #263, #267, #288: «лопата в руке, а не в кисти»; the engine ignores it and warns)"""
     p = {'kind': kind, 'hand': side}
+    if kind in GAME_ITEMS:
+        kw.pop('scale', None)
     p.update(kw)
     return p
 
@@ -582,7 +596,8 @@ def finish(music=None):
             pref = ['--prefer', 'zlow' if lo < hi else 'zhigh' if hi < lo else 'none']
         except Exception:
             pass
-    subprocess.run(['node', os.path.join(HERE_TOOLS, 'ext_split.mjs'), os.path.join(EP, 'scenes', pid, 'plan.json')] + pref, check=True)
+    # (#286, #289, the owner 26.11: «больше раскадровок»: a shot of two lines over 3.2 s gets its second angle)
+    subprocess.run(['node', os.path.join(HERE_TOOLS, 'ext_split.mjs'), os.path.join(EP, 'scenes', pid, 'plan.json'), '--min', '3.2'] + pref, check=True)
     clear_lenses(os.path.join(EP, 'scenes', pid, 'plan.json'))
     # the engine's check of the plan (gaps and the standard) into the scene's check.log, as tools/check-all.sh does
     eng = os.path.abspath(os.path.join(EP, '..', '..', 'sancho-engine'))

@@ -73,8 +73,13 @@ t = beat({'V1': A('V1', 'evil_rub_hands', 'smug', look='V2', act=[{'t': 0.05, 'p
          duo('V1', 'V2', dy=0.0), [('V1', 'The top is ours, neighbor.'), ('V2', 'Yes, neighbor.')], gaze=False, props=[HILL])
 
 # 4. the sister to JJ, low: watch those two
-talk('SIS', 'Watch those two, JJ. Something smells fishy.', 'JJ', 'arms_crossed_annoyed', 'anger', alt='point_side_happy',
-     others={'JJ': ('stand_worried', 'worry')}, more=[('JJ', "I'm watching them, sis!")], props=[HILL])
+# (#286, the owner 26.11: «персонажи просто стоят, лиц не видно, больше раскадровок»): she leans in to JJ and
+# whispers, then points with her chin and finger at the two «villagers»; JJ looks over his shoulder at them, narrows
+# his eyes and nods (ext_split gives JJ's line its own lens on his face)
+talk('SIS', 'Watch those two, JJ. Something smells fishy.', 'JJ', 'lean_in', 'anger',
+     act=[{'t': 0.0, 'pose': 'lean_in'}, {'t': 1.0, 'pose': 'point_right', 'face': 'smug'}, {'t': 2.0, 'pose': 'arms_crossed_annoyed', 'face': 'anger'}],
+     others={'JJ': A('JJ', 'stand_worried', 'worry', look='SIS', act=[{'t': 1.1, 'pose': 'look_over_shoulder'}, {'t': 2.0, 'pose': 'thinking_chin', 'face': 'anger'}])},
+     more=[('JJ', "I'm watching them, sis!")], props=[HILL])
 
 # 5. the host: ready... set... CLIMB!
 t = talk('HOST', 'Ready... set... CLIMB!', 'JJ', 'point_side_happy', 'joy', alt='open_palms_explain', props=[HILL])

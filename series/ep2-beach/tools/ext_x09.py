@@ -155,9 +155,11 @@ for g in ('slide', 'wall', 'ground', 'sight'):
 accept(f'wall barrel@{len(S["shots"])}', 'бочка отлетает от удара панцирем')
 
 # 9. up the steps of the pier onto its planks
-t = beat({'BOSS': A('BOSS', 'run_scared', 'fear', at=(3.5, -26.0), look=(3.5, -60.0), dy=DECK, act=[{'t': 0.0, 'walk': [[3.5, -52.0]], 'dur': 1.9, 'run': True}]),
-          'P1': A('P1', 'run_scared', 'fear', at=(6.5, -24.0), look=(6.5, -60.0), dy=DECK, props=[hold(side='Left', **SPADE)],
-                  act=[{'t': 0.1, 'walk': [[6.5, -49.0]], 'dur': 1.9, 'run': True}])},
+# (#260, the owner 26.11: «зависли в воздухе»: 26 studs in 1.9 s, strides too long for the legs, they glided over the
+# planks; now about 10 studs a second, from the planks' own start)
+t = beat({'BOSS': A('BOSS', 'run_scared', 'fear', at=(3.5, -28.0), look=(3.5, -60.0), dy=DECK, act=[{'t': 0.0, 'walk': [[3.5, -48.0]], 'dur': 2.0, 'run': True}]),
+          'P1': A('P1', 'run_scared', 'fear', at=(6.5, -27.0), look=(6.5, -60.0), dy=DECK, props=[hold(side='Left', **SPADE)],
+                  act=[{'t': 0.1, 'walk': [[6.5, -46.0]], 'dur': 2.0, 'run': True}])},
          wide('BOSS', [-14.0, 7.0, -30.0], [4.0, 4.0, -42.0], 52),
          [('BOSS', 'Up the pier! Run, run, run!', 0.3)], gaze=False, back=True)
 for k in range(6):
@@ -166,9 +168,9 @@ for w in ('BOSS', 'P1'):
     accept(f'slide {w}@9', 'разбойники бегут по доскам пирса')
 
 # 10. down the pier to its end, towards the lens (it waits at the end, low)
-t = beat({'BOSS': A('BOSS', 'run_scared', 'fear', at=(3.5, -64.0), look=(3.5, -100.0), dy=DECK, act=[{'t': 0.0, 'walk': [[3.5, -94.0]], 'dur': 2.0, 'run': True}]),
-          'P1': A('P1', 'run_scared', 'fear', at=(6.5, -61.0), look=(6.5, -100.0), dy=DECK, props=[hold(side='Left', **SPADE)],
-                  act=[{'t': 0.1, 'walk': [[6.5, -92.0]], 'dur': 2.0, 'run': True}])},
+t = beat({'BOSS': A('BOSS', 'run_scared', 'fear', at=(3.5, -72.0), look=(3.5, -100.0), dy=DECK, act=[{'t': 0.0, 'walk': [[3.5, -94.0]], 'dur': 2.2, 'run': True}]),
+          'P1': A('P1', 'run_scared', 'fear', at=(6.5, -70.0), look=(6.5, -100.0), dy=DECK, props=[hold(side='Left', **SPADE)],
+                  act=[{'t': 0.1, 'walk': [[6.5, -92.0]], 'dur': 2.2, 'run': True}])},
          wide('BOSS', [5.0, 6.5, -101.5], [5.0, 4.5, -78.0], 50),
          [('BOSS', 'They will never catch us!', 0.2)], gaze=False)
 for k in range(6):
@@ -219,21 +221,20 @@ t = beat({'SIS': A('SIS', 'stand_smile', 'smug', look=(POST[0], POST[2]), dy=DEC
 cue(t + 0.7, 'random/pop', -10)
 accept(f'hand SIS@{len(S["shots"])}', 'сестра снимает круг со столбика: круг на миг перед лицом')
 
-# 13. the sister sees the life ring lying on the planks and picks it up
-RING_AT = [8.0, DECK + 0.3, -80.5]
-t = beat({'SIS': A('SIS', 'stand_smile', 'smug', look='JJ', dy=DECK, act=[{'t': 0.3, 'face': 'calm'}, {'t': 0.8, 'face': 'smug'}],
+# 13. the sister, the ring from the post in her left hand, pats it and smiles at JJ
+# (#287, the owner 26.11: «резкая дёрганая смена кадра, и круг вдруг меняет позу»: a second ring lay on the planks here
+# and she picked it up, then it went to her other hand; it is one ring, in her left hand, from the post to the throw)
+t = beat({'SIS': A('SIS', 'stand_smile', 'smug', look='JJ', dy=DECK, act=[{'t': 0.3, 'face': 'calm'}, {'t': 0.6, 'pose': 'hand_on_chest'}, {'t': 1.2, 'pose': 'stand_smile', 'face': 'smug'}],
                    props=[hold('duckring', scale=RING_HAND, side='Left')]),
           'JJ': A('JJ', 'angry_fists', 'anger', look='SIS', dy=DECK)},
-         duo('SIS', 'JJ'), [('SIS', 'Hey, JJ... remember this morning?', 0.9)],
-         props=[prop('duckring', RING_AT, t1=0.8, scale=RING)])
-accept(f'wall duckring@{len(S["shots"])}', 'сестра поднимает круг с досок')
+         duo('SIS', 'JJ'), [('SIS', 'Hey, JJ... remember this morning?', 0.9)])
 accept(f'hand SIS@{len(S["shots"])}', 'сестра держит круг-уточку у себя: в начале плана он у лица')
 
 # 14. JJ, hands up: please don't hit me again!
 # (he backs off a step away from her (the engine's move is in the world: -x is away from SIS) and shields himself: an action, not a still pose; the engine's frozen without the knee tremor)
 t = beat({'JJ': A('JJ', 'scared_hands_up', 'fear', look='SIS', dy=DECK, act=[{'t': 0.0, 'pose': 'scared_hands_up'}, {'t': 0.7, 'move': [-1.3, 0.45], 'dur': 0.6},
                                                                        {'t': 1.4, 'pose': 'cower', 'face': 'worry'}, {'t': 2.2, 'pose': 'hands_up_small', 'face': 'fear'}]),
-          'SIS': A('SIS', 'stand_smile', 'smug', look='JJ', dy=DECK, props=[hold('duckring', scale=RING_HAND)])},
+          'SIS': A('SIS', 'stand_smile', 'smug', look='JJ', dy=DECK, props=[hold('duckring', scale=RING_HAND, side='Left')])},
          duo('JJ', 'SIS'), [('JJ', "Sis... please don't hit ME again!")], fx=[fx('sweat', 'JJ', 0.3)])
 
 # 15. she winds up: this time I don't miss

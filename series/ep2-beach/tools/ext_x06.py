@@ -38,16 +38,24 @@ def old(n):
     return n
 
 
-def talk(*a, side=72, **k):
-    """the talks of this scene: the lens further round to the speaker's side (the others stand close, their backs
-    would fill the frame)"""
+def talk(*a, side=48, **k):
+    """the talks of this scene: the lens a little further round to the speaker's side (the others stand close, their
+    backs would fill the frame). Not 72 degrees any more: that was the speaker's profile (#257, the owner 26.11: «все
+    смотрят не туда»; #250: faces to us); ext_lib.lens brings 48 to its 34 and clear_lenses steps off a back"""
     return _talk(*a, side=side, **k)
 
 
 # 1. wide: the start line by the pier; the three runners, the host with his megaphone, the sister to the side
-t = beat({'JJ': A('JJ', 'hands_on_hips', 'joy', yaw=90, act=[{'t': 1.4, 'pose': 'arms_up', 'lift': 0.2, 'dur': 0.4}, {'t': 2.4, 'pose': 'proud_hands_hips'}]),
-          'MIK': A('MIK', 'stand_smile', 'joy', yaw=90, props=SPADE, act=[{'t': 1.0, 'pose': 'hands_up_small'}]),
-          'V1': A('V1', 'arms_crossed_smug', 'smug', yaw=90, act=[{'t': 2.0, 'pose': 'evil_rub_hands'}]),
+# (#256, the owner 26.11: «ничего не происходит»): the runners listen to the host and warm up, a stretch, a hop, a
+# kick of the legs, and on «race» they turn to the track all together
+def _warm(who, acts):
+    y = yaw_to(who, 'HOST')
+    return A(who, acts[0][1], acts[0][2], yaw=y, act=[{'t': t_, 'pose': p_, 'face': f_} for t_, p_, f_ in acts[1:]] + [{'t': 2.3, 'turn': round(90 - y, 1), 'dur': 0.4}])
+
+
+t = beat({'JJ': _warm('JJ', [(0, 'hands_on_hips', 'joy'), (0.3, 'arms_up', 'joy'), (1.0, 'kick_front', 'joy'), (1.6, 'proud_hands_hips', 'smug')]),
+          'MIK': dict(_warm('MIK', [(0, 'stand_smile', 'joy'), (0.4, 'jump_joy', 'joy'), (1.1, 'hands_up_small', 'joy'), (1.8, 'stand_smile', 'joy')]), props=SPADE),
+          'V1': _warm('V1', [(0, 'arms_crossed_smug', 'smug'), (0.6, 'evil_rub_hands', 'smug'), (1.4, 'kick_wind', 'smug'), (2.0, 'arms_crossed_smug', 'smug')]),
           'HOST': A('HOST', 'open_palms_explain', 'joy', look='MIK', act=[{'t': 1.6, 'pose': 'point_side_happy'}]),
           'SIS': A('SIS', 'wave_hi', 'joy', look='JJ', act=[{'t': 0.3, 'pose': 'wave_hi', 'lift': 0.3, 'dur': 0.3}, {'t': 2.2, 'pose': 'hands_up_small', 'lift': 0.3, 'dur': 0.3}])},
          wide('HOST', [X0 - 16.0, 7.0, -38.0], [X0 - 6.0, 2.5, -12.0], 52, move='push', amt=0.1),

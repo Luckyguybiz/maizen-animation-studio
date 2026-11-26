@@ -121,8 +121,8 @@ for k in (0.2, 0.6, 1.0, 1.4):
     cue(t + k, f'random/eat{1 + int(k * 5) % 3}', -14)
 
 # 11. behind Mikey's back: the first «villager» sneaks up with a bucket and a lump of sand
-t = beat({'V1': A('V1', 'sneak', 'smug', at=(SX + 13.0, 6.5), look='MIK',
-                  act=[{'t': 0.0, 'walk': [list(POS['V1'])], 'dur': 1.6}, {'t': 1.7, 'pose': 'evil_rub_hands'}]),
+t = beat({'V1': A('V1', 'sneak', 'smug', at=(SX + 13.0, 6.5), look='MIK', props=[hold('heap', scale=0.1)],
+                  act=[{'t': 0.0, 'walk': [list(POS['V1'])], 'dur': 1.6}, {'t': 1.7, 'pose': 'hold_item_forward'}]),
           'MIK': A('MIK', 'hold_item_forward', 'joy', look='V2', props=[hold('cake', scale=CK)], act=EAT(0.2, 4, 0.5))},
          wide('V1', [SX + 12.0, 4.8, -5.0], [SX + 7.0, 3.0, 5.0], 46),
          [('MIK', 'So good... more cake... more!', 0.3)],
@@ -131,12 +131,20 @@ steps(t, 1.6, gain=-16)
 accept('slide V1@11', 'житель крадётся за спиной у Майки')
 
 # 12. close on the counter: the hand sets the lump of sand where Mikey's next cake would be
+# (#284, #285, the owner 26.11: «ничего не происходит, просто стоят», «нет анимации, как ставят торт с песком»): he
+# looks over his shoulder, his hand with the lump of sand goes over the counter and sets it down where Mikey's next
+# cake would be; he pats it into shape, wipes his hands and rubs them
 POS['V1'] = (SX + 5.0, 7.2)
-t = beat({'V1': A('V1', 'reach_table', 'smug', look=(SX + 2.2, CZ), act=[{'t': 0.2, 'pose': 'reach_table'}, {'t': 1.0, 'pose': 'evil_rub_hands'}])},
-         wide('V1', [SX + 1.0, 5.0, -1.5], [SX + 3.6, 3.4, 8.0], 44),
-         [('V1', 'A special cake for you, turtle. Enjoy!', 0.3)], gaze=False,
-         props=cakes([-2.4, -1.2]) + [dict(SAND, t0=0.6)])
-cue(t + 0.6, 'block/sand/sand5', -8)
+SPOT = [SX + 1.8, 3.0, CZ - 1.0]
+t = beat({'V1': A('V1', 'hold_item_forward', 'smug', look=(SPOT[0], SPOT[2]), props=[hold('heap', scale=0.1, t1=0.75)],
+                  act=[{'t': 0.0, 'pose': 'look_over_shoulder'}, {'t': 0.3, 'reach': SPOT, 'dur': 0.45},
+                       {'t': 0.85, 'reach': [SPOT[0], 3.3, SPOT[2]], 'dur': 0.25}, {'t': 1.15, 'reach': [SPOT[0], 3.2, SPOT[2]], 'dur': 0.25},
+                       {'t': 1.5, 'pose': 'evil_rub_hands'}])},
+         lens('V1', (SPOT[0], SPOT[2]), d=6.4, side=34),
+         [('V1', 'A special cake for you, turtle. Enjoy!', 0.4)], gaze=False,
+         props=cakes([-2.4, -1.2]) + [dict(SAND, t0=0.75)], fx=[fx('crumbs', 'V1', 0.8, tex='sand'), fx('crumbs', 'V1', 1.2, tex='sand')])
+cue(t + 0.75, 'block/sand/sand5', -8)
+cue(t + 1.15, 'block/sand/sand9', -10)
 cue(t + 0.3, 'mob/pillager/idle3', -14)
 accept('wall V1@12', 'житель тянется через прилавок')
 
