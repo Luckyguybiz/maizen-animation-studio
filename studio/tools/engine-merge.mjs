@@ -123,7 +123,7 @@ if (a.barrier) {
   const dir = path.join(DATA, 'engine-check');
   fs.mkdirSync(dir, { recursive: true });
   const before = path.join(dir, `merge-${tip}-before.json`), after = path.join(dir, `merge-${tip}-after.json`);
-  const check = spawnSync(process.execPath, [path.join(PROJECT, 'studio', 'tools', 'engine-check.mjs'), '--engine', ENGINE, '--out', before, '--pair', copy, '--out-b', after, '--quiet'], { stdio: 'inherit', windowsHide: true });
+  const check = spawnSync(process.execPath, [path.join(PROJECT, 'studio', 'tools', 'engine-check.mjs'), '--engine', ENGINE, '--out', before, '--pair', copy, '--out-b', after, '--quiet', '--jobs', '2'], { stdio: 'inherit', windowsHide: true });   // (по два плана сразу: барьер держит единственное место очереди, каждая его минута это ожидание всех рендеров; с полуночи 26.11 прогоны движка заняли 52 минуты места из 215)
   if (check.status !== 0) fail(4, `прогон парой не прошёл (код ${check.status}): слияние не сделано`);
   const B = readJson(before, null), F = readJson(after, null);
   if (!B || !F || F.engine?.head !== tip || B.engine?.head !== head) fail(4, 'прогон парой снят не с тех коммитов (движок сдвинулся во время прогона?): слияние не сделано');

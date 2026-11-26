@@ -161,12 +161,21 @@ console.log(`движок ${engineInfo.branch} ${engineInfo.head}${engineInfo.di
 const results = {}, resultsB = {}, pictures = {};
 const record = (p, r) => { const parsed = parseCheck(r.out); return { plan: path.relative(PROJECT, p.plan).split(path.sep).join('/'), lib: path.relative(PROJECT, p.lib).split(path.sep).join('/'), code: r.code, sec: r.sec, ...parsed, ...(r.code && !parsed.head ? { error: r.out.split(/\r?\n/).filter(Boolean).slice(-6).join('\n') } : {}) }; };
 let next = 0;
+// не больше jobs процессов движка сразу, чьи бы они ни были: проверка первым движком, вторым, ключи. При --jobs 2 оба
+// движка идут по плану одновременно (фильм эпизода 1 это половина всего прогона: его два движка больше не ждут друг
+// друга); при --jobs 1 всё по очереди, как раньше
+let free = jobs;
+const waiters = [];
+const slot = async (fn) => {
+  if (free > 0) free--; else await new Promise((r) => waiters.push(r));
+  try { return await fn(); } finally { const w = waiters.shift(); if (w) w(); else free++; }
+};
 async function worker() {
   while (next < plans.length) {
     const p = plans[next++];
-    const r = await runCheck(p);
-    if (ENGINE_B) resultsB[p.id] = record(p, await runCheck(p, ENGINE_B));
-    if (ENGINE_B && !a['no-keys']) pictures[p.id] = await pictureOf(ENGINE, ENGINE_B, p);
+    const [r, rb] = await Promise.all([slot(() => runCheck(p)), ENGINE_B ? slot(() => runCheck(p, ENGINE_B)) : null]);
+    if (ENGINE_B) resultsB[p.id] = record(p, rb);
+    if (ENGINE_B && !a['no-keys']) pictures[p.id] = await pictureOf(ENGINE, ENGINE_B, p, slot);
     const parsed = parseCheck(r.out);
     results[p.id] = { plan: path.relative(PROJECT, p.plan).split(path.sep).join('/'), lib: path.relative(PROJECT, p.lib).split(path.sep).join('/'), code: r.code, sec: r.sec, ...parsed, ...(r.code && !parsed.head ? { error: r.out.split(/\r?\n/).filter(Boolean).slice(-6).join('\n') } : {}) };
     if (!a.quiet) console.log(`  ${p.id.padEnd(18)} ${String(r.sec).padStart(5)} с  код ${r.code}  пропусков ${parsed.gaps.length}, промахов ${parsed.misses.length}${parsed.warns.length ? `, предупреждений ${parsed.warns.length}` : ''}${Object.keys(parsed.counts).length ? ` (${Object.entries(parsed.counts).map(([k, v]) => `${k} ${v}`).join(', ')})` : ''}${results[p.id].error ? `\n      ошибка: ${results[p.id].error.split('\n').at(-1)}` : ''}`);

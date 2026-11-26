@@ -43,10 +43,11 @@ export function changedShots(ka, kb) {
   return [...new Set([...ka.keys(), ...kb.keys()])].filter((s) => !sameSegment(ka.get(s), kb.get(s))).map(Number).sort((x, y) => x - y);
 }
 
-/** ключи плана на двух движках -> { shots, changed: [номера] } или { error } */
-export async function pictureOf(engineA, engineB, p) {
+/** ключи плана на двух движках -> { shots, changed: [номера] } или { error }. run: через что запускать процесс движка
+ *  (ограничитель числа процессов у вызывающего); без него движки идут один за другим */
+export async function pictureOf(engineA, engineB, p, run = null) {
   try {
-    const ka = await keysOf(engineA, p), kb = await keysOf(engineB, p);
+    const [ka, kb] = run ? await Promise.all([run(() => keysOf(engineA, p)), run(() => keysOf(engineB, p))]) : [await keysOf(engineA, p), await keysOf(engineB, p)];
     return { shots: ka.size, changed: changedShots(ka, kb) };
   } catch (e) { return { error: String(e.message || e) }; }
 }
