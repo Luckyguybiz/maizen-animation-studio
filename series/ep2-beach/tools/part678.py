@@ -499,6 +499,7 @@ t = shot(1.6, {'MIK': actor(*MIK_ST, 0, 'jump_joy', 'laugh', act=[{'t': k, 'lift
                'JJ': actor(*JJ_ST, 0, 'jump_joy', 'laugh', act=[{'t': k, 'lift': 0.6} for k in (0.1, 0.6, 1.1)] + busy('fist_pump', 'jump_joy', 0.0, 1.6, 0.5), dy=STAGE_Y),
                'SIS': actor(*SIS_ST, 0, 'jump_joy', 'laugh', act=[{'t': k, 'lift': 0.6} for k in (0.2, 0.7, 1.2)] + busy('jump_joy', 'stand_smile', 0.0, 1.6, 0.5), dy=STAGE_Y)},
          cam('JJ', [ST[0] - 3, 5.0, ST[1] - 16], [ST[0] - 3, 6.0, ST[1]], 46),
+         gaze={'at': [ST[0] - 3, 5.0, ST[1] - 16], 'who': ['MIK', 'JJ', 'SIS']},   # (the coordinator 27.11: her line ran into the jump and turned her head and Mikey's from the lens) to the lens
          fx=[fx('sparkles', 'MIK', 0.2), fx('hearts', 'SIS', 0.6)])
 say(t + 0.1, 'JJ', 'Woo-hoo!', 0.8)
 cue(t, 'ui/toast/challenge_complete', -6)
