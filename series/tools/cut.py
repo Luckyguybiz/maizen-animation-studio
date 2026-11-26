@@ -156,10 +156,103 @@ def clip_range(src, c, fps):
     return f0, f1
 
 
+_AS = None
+
+
+def action_module():
+    """series/tools/action-sounds.py (звуки игры по действию, задача владельца №72)"""
+    global _AS
+    if _AS is None:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location('action_sounds', os.path.join(HERE, 'action-sounds.py'))
+        _AS = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(_AS)
+    return _AS
+
+
+def attach_actions(edl, src, edit):
+    """слой звуков по действию каждого источника: "action_sounds" у источника (файл) или edit/action-sounds/<id>.json;
+    "action_sounds": false у листа выключает все. Слой по другому плану (plan_sha) не берётся: перестрой его"""
+    if edl.get('action_sounds') is False:
+        return
+    for sid, s in src.items():
+        spec = edl['sources'][sid]
+        f = spec.get('action_sounds') if isinstance(spec, dict) else None
+        f = rel(f) if f else os.path.join(edit, 'action-sounds', f'{sid}.json')
+        if not os.path.exists(f) or not s.get('plan'):
+            continue
+        layer = json.load(open(f, encoding='utf-8'))
+        if layer.get('plan_sha') != action_module().plan_sha(s['plan']):
+            print(f'  внимание: звуки по действию {os.path.relpath(f, ROOT)} сделаны по другому плану {sid}: не взяты '
+                  f'(python series/tools/action-sounds.py {s["plan_file"] and os.path.relpath(s["plan_file"], ROOT)} --id {sid})')
+            continue
+        s['actions'] = layer
+        print(f'  {sid}: звуки по действию: замен {len(layer.get("replace", []))}, добавок {len(layer.get("add", []))}')
+
+
+def cue_items(cues):
+    """звуки (cues) как входы ffmpeg: (файл, фильтр со временем, отрезком и громкостью)"""
+    items = []
+    for c in cues:
+        if not os.path.exists(c['file']):
+            raise SystemExit(f'звук: нет файла {c["file"]}')
+        ms = round(c['t'] * 1000)
+        cut = ''
+        if c.get('from') is not None or c.get('dur') is not None:
+            fr = c.get('from', 0)
+            cut = f'atrim={fr:.3f}' + (f':{fr + c["dur"]:.3f}' if c.get('dur') is not None else '') + ',asetpts=PTS-STARTPTS,'
+            if c.get('dur') is not None:
+                cut += f'afade=t=out:st={max(0, c["dur"] - 0.08):.3f}:d=0.08,'
+        items.append((c['file'], f'{STEREO},{cut}volume={c.get("gain", 0)}dB,adelay={ms}|{ms}'))
+    return items
+
+
+def mix_items(items, L, f):
+    """входы в одну дорожку длиной L (тишина, если входов нет), пачками по 40"""
+    if not items:
+        run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo', '-t', f'{L:.3f}', '-c:a', 'pcm_f32le', f])
+        return
+    parts = []
+    for b in range(0, len(items), 40):
+        batch = items[b:b + 40]
+        fo = f + f'.{len(parts)}.wav'
+        fc = ';'.join(f'[{i}:a]{flt}[s{i}]' for i, (_, flt) in enumerate(batch)) + ';' + ''.join(f'[s{i}]' for i in range(len(batch))) + \
+            f'amix=inputs={len(batch)}:normalize=0:duration=longest,atrim=0:{L:.3f},apad=whole_dur={L:.3f}[a]'
+        run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', *sum((['-i', x] for x, _ in batch), []), '-filter_complex', fc, '-map', '[a]', '-ar', '48000', '-ac', '2', '-c:a', 'pcm_f32le', fo])
+        parts.append(fo)
+    if len(parts) == 1:
+        os.replace(parts[0], f)
+        return
+    run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', *sum((['-i', x] for x in parts), []), '-filter_complex',
+         ''.join(f'[{i}:a]' for i in range(len(parts))) + f'amix=inputs={len(parts)}:normalize=0:duration=longest[a]', '-map', '[a]', '-c:a', 'pcm_f32le', f])
+    for x in parts:
+        os.remove(x)
+
+
 def stems(src, cache):
     """голоса и звуки источника отдельно, длиной в источник, как их сводит движок, без музыки. Если у источника
     в EDL есть "stems": {"voices": файл или список, "cues": ...} (дорожки движка, render-blocky --stems), берутся они:
-    так в монтаж попадают и шаги, которые движок считает сам (audio.steps); список склеивается по порядку"""
+    так в монтаж попадают и шаги, которые движок считает сам (audio.steps); список склеивается по порядку.
+    Слой звуков по действию (src["actions"], action-sounds.py): в звуках из плана замены и добавки, к дорожке движка
+    подмешиваются добавки"""
+    out = engine_stems(src, cache) if src.get('stems') else None
+    layer = src.get('actions')
+    if out is not None:
+        if layer and layer.get('add'):
+            key = hashlib.sha1(json.dumps([out['cues'], os.path.getmtime(out['cues']), layer['add']], sort_keys=True).encode()).hexdigest()[:12]
+            f = os.path.join(cache, f'{src["id"]}.cues.actions.{key}.wav')
+            if not os.path.exists(f):
+                extra = f + '.add.wav'
+                mix_items(cue_items(layer['add']), src['dur'], extra)
+                run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-i', out['cues'], '-i', extra, '-filter_complex',
+                     f'[0:a]{STEREO}[x];[1:a]{STEREO}[y];[x][y]amix=inputs=2:normalize=0:duration=first[a]', '-map', '[a]', '-c:a', 'pcm_f32le', f])
+                os.remove(extra)
+            out['cues'] = f
+        return out
+    return plan_stems(src, cache, action_module().apply((((src['plan'] or {}).get('audio') or {}).get('cues', [])), layer) if layer else None)
+
+
+def engine_stems(src, cache):
     if src.get('stems'):
         out = {}
         for name in ('voices', 'cues'):
@@ -175,11 +268,17 @@ def stems(src, cache):
                      ''.join(f'[{i}:a]' for i in range(len(files))) + f'concat=n={len(files)}:v=0:a=1[a]', '-map', '[a]', '-c:a', 'pcm_f32le', f])
             out[name] = f
         return out
+    return None
+
+
+def plan_stems(src, cache, cues=None):
+    """дорожки голосов и звуков, собранные из плана источника (cues: звуки вместо звуков плана, со слоем по действию)"""
     p = src['plan'] or {}
     if (p.get('audio') or {}).get('steps'):
         print(f'  внимание: у источника {src["id"]} есть шаги (audio.steps), из плана их не собрать: нужны дорожки движка ("stems" в EDL)')
     audio = p.get('audio') or {}
-    key = hashlib.sha1(json.dumps([p.get('lines', []), audio.get('cues', []), src['dur']], sort_keys=True).encode()).hexdigest()[:12]
+    cues = audio.get('cues', []) if cues is None else cues
+    key = hashlib.sha1(json.dumps([p.get('lines', []), cues, src['dur']], sort_keys=True).encode()).hexdigest()[:12]
     out = {}
     for name in ('voices', 'cues'):
         f = os.path.join(cache, f'{src["id"]}.{name}.{key}.wav')
@@ -196,36 +295,8 @@ def stems(src, cache):
                 broken = f'atrim=0:{ln["stop"]:.3f},afade=t=out:st={max(0, ln["stop"] - 0.05):.3f}:d=0.05,' if ln.get('stop') is not None else ''
                 items.append((v, f'{broken}{STEREO},volume={ln.get("gain", 0)}dB,adelay={ms}|{ms}'))
         else:
-            for c in audio.get('cues', []):
-                if not os.path.exists(c['file']):
-                    raise SystemExit(f'звук: нет файла {c["file"]}')
-                ms = round(c['t'] * 1000)
-                cut = ''
-                if c.get('from') is not None or c.get('dur') is not None:
-                    fr = c.get('from', 0)
-                    cut = f'atrim={fr:.3f}' + (f':{fr + c["dur"]:.3f}' if c.get('dur') is not None else '') + ',asetpts=PTS-STARTPTS,'
-                    if c.get('dur') is not None:
-                        cut += f'afade=t=out:st={max(0, c["dur"] - 0.08):.3f}:d=0.08,'
-                items.append((c['file'], f'{STEREO},{cut}volume={c.get("gain", 0)}dB,adelay={ms}|{ms}'))
-        L = src['dur']
-        if not items:
-            run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-f', 'lavfi', '-i', f'anullsrc=r=48000:cl=stereo', '-t', f'{L:.3f}', '-c:a', 'pcm_f32le', f])
-            continue
-        parts = []
-        for b in range(0, len(items), 40):
-            batch = items[b:b + 40]
-            fo = f + f'.{len(parts)}.wav'
-            fc = ';'.join(f'[{i}:a]{flt}[s{i}]' for i, (_, flt) in enumerate(batch)) + ';' + ''.join(f'[s{i}]' for i in range(len(batch))) + \
-                f'amix=inputs={len(batch)}:normalize=0:duration=longest,atrim=0:{L:.3f},apad=whole_dur={L:.3f}[a]'
-            run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', *sum((['-i', x] for x, _ in batch), []), '-filter_complex', fc, '-map', '[a]', '-ar', '48000', '-ac', '2', '-c:a', 'pcm_f32le', fo])
-            parts.append(fo)
-        if len(parts) == 1:
-            os.replace(parts[0], f)
-        else:
-            run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', *sum((['-i', x] for x in parts), []), '-filter_complex',
-                 ''.join(f'[{i}:a]' for i in range(len(parts))) + f'amix=inputs={len(parts)}:normalize=0:duration=longest[a]', '-map', '[a]', '-c:a', 'pcm_f32le', f])
-            for x in parts:
-                os.remove(x)
+            items = cue_items(cues)
+        mix_items(items, src['dur'], f)
     return out
 
 
@@ -333,6 +404,7 @@ def main():
     cache = os.path.join(edit, 'cache')
     os.makedirs(cache, exist_ok=True)
     src = load_sources(edl)
+    attach_actions(edl, src, edit)
 
     # 1. клипы по кадрам и сверка резов с репликами; клип с "tighten" раскладывается на сжатые куски
     wanted = []
