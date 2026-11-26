@@ -47,10 +47,11 @@ accept wall MIK 16 Майки выбегает в дверь вслед за JJ:
 accept wall JJ 16 JJ выходит в открытую дверь: плечо проходит по краю створки 0,27 с
 accept hand MIK 5 Майки хохочет, сгибаясь: своя рука на миг у лица
 accept gaze JJ 14 JJ в отчаянии смотрит в пол, а не на Майки
+accept gaze JJ 16 финальный выход, JJ на миг отворачивается 0.7 с
 beat point JJ eye=-36.8,5.4,-34.6 look=-45,3.4,-29 fov=36 | JJ: This is a disaster! | JJ pose scared_hands_up @0.3 | fx tears JJ @0 dur=2 | JJ hold letter scale=0.28
-beat point JJ dur=2.2 eye=-36.8,5.8,-34.6 look=-45.5,3,-30 fov=56 | JJ hold letter scale=0.28 | JJ walk -48,-31 -43,-31 -45,-29 run @0.1 dur=1.8 | JJ pose scared_hands_up @0.1 | fx tears JJ @0.1 dur=2.0 | snd note/bass @0.3 -10
+beat point JJ dur=2.2 eye=-36.8,5.8,-34.6 look=-45.5,3,-30 fov=56 | JJ hold letter scale=0.28 | JJ walk -48,-31 -43,-31 -45,-29 run @0.1 dur=1.8 | JJ pose run_scared @0.1 | fx tears JJ @0.1 dur=2.0 | snd note/bass @0.3 -10
 beat point MIK dur=2.6 eye=-36.8,5.4,-34.6 look=-43.2,3.6,-23.5 fov=50 | MIK walk -42.5,-24 -41,-28.5 @0.1 | MIK: Hey JJ! I'm here! Got any snacks? | snd block/wooden_door/open1 @0.1 -6
-beat medium MIK | gaze JJ | MIK face surprise @0.2 | MIK: Whoa, why are you crying, buddy? | MIK pose head_tilt_curious @0.3
+beat medium MIK | gaze JJ | JJ pose cry_standing @0.0 | MIK face surprise @0.2 | MIK: Whoa, why are you crying, buddy? | MIK pose head_tilt_curious @0.3
 beat close JJ dur=1.2 | JJ hold letter scale=0.28 | JJ pose hold_item_forward @0.2 | JJ face worry @0.1
 beat close MIK dur=1.2 | MIK face calm @0.1
 beat face MIK | MIK: Hahaha! A wedding?! With your SISTER? | MIK face laugh @0.3 | MIK pose laugh_bend @0.4 | MIK pose point_laugh @1.5 | snd note/banjo @0.4 -10
@@ -134,7 +135,7 @@ beat low SIS dur=1.8 az=-30 | SIS pose cast_hearts @0.3 | fx runes SIS @0.2 dur=
 beat side MIK | MIK face surprise @0.1 | MIK: JJ! Watch out! | MIK pose push_hands @0.3 | MIK lift 0.4 @0.35
 beat wide JJ dur=2.2 | JJ walk -102,-12.5 run @0.0 dur=0.7 | JJ pose flinch @0.0 | JJ face surprise @0.0 | MIK walk -108.5,-15.5 run @0.0 dur=0.7 | fx heart_shot SIS @0.1 to=-106,2.5,-9.6 count=6 gap=0.1 flight=0.6 size=1.4 | snd random/pop @0.7 -8 | snd random/pop @0.85 -8 | snd random/pop @1.0 -8
 beat close SIS | SIS face anger @0.1 | SIS: You missed?! I mean... I missed?! | fx angry SIS @0.3 | SIS pose angry_fists @0.2
-beat medium SIS dur=1.0 | fx hearts SIS @0.05 at=-106,3,-9.6 dur=0.9 rate=3 | SIS face anger @0.1 | SIS pose angry_fists @0.15 | SIS lift 0.3 @0.35 | fx angry SIS @0.3 | snd random/pop @0.1 -8 | snd note/bass @0.35 -8
+beat medium SIS dur=1.0 | fx hearts SIS @0.05 at=-106,3,-9.6 dur=0.9 rate=3 | SIS face anger @0.1 | SIS pose angry_shout_point @0.05 | SIS pose angry_fists @0.45 | SIS lift 0.5 @0.3 | fx angry SIS @0.3 | fx dust SIS @0.55 tex=stone_bricks | snd random/pop @0.1 -8 | snd step/stone1 @0.55 -4 | snd note/bass @0.35 -8
 beat medium MIK | MIK: Now, JJ! RUN! | MIK pose point_side_happy @0.2 | MIK face anger @0.1
 beat wide JJ dur=2.6 | JJ walk -92,-12.5 -84,-6 run @0.1 dur=3.6 | MIK walk -100,-15.5 -92,-14 -84,-9 run @0.2 dur=2.9 | fx crumbs JJ @0.15 tex=stone_bricks | fx dust JJ @1.2 tex=stone_bricks
 beat face SIS | SIS: Come back here, my love! | SIS face joy @0.3 | SIS pose wave_hi @0.4 | fx hearts SIS @0.3 dur=1.2 rate=2
@@ -164,7 +165,7 @@ beat wide JJ dur=1.8 | MIK@0.15: Go, go, go! | JJ walk -70,-12 -74,-17 run @0.1 
 === s09 | Прятки за прилавком | light=blocky-plain
 cast JJ MIK SIS VIL
 put JJ -90,-26,180 sit_scared fear
-put MIK -86.8,-26,180 sit_scared worry
+put MIK -85.8,-26,180 sit_scared worry
 put SIS -94,-14,-90 vamp_creep joy
 put VIL -81.5,-25,180 stand_neutral calm
 accept empty - 5 короткий взгляд на прячущегося Майки за прилавком, бит пряток
