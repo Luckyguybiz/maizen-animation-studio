@@ -720,6 +720,17 @@ LOW_HANDS = {'joy': ('open_palms_explain', 'hands_up_small', 'shrug', 'stand_smi
              'surprise': ('head_tilt_curious', 'hands_up_small', 'shrug', 'open_palms_explain'), 'sad': ('sad_slump', 'shrug', 'stand_worried'),
              'cry': ('sad_slump', 'shrug', 'stand_worried'), 'calm': ('open_palms_explain', 'shrug', 'hands_up_small', 'stand_smile')}
 
+# a thing held that is big (a ring, a bucket, a ball, a cake, a barrel): any lift of the arm takes it before the body or
+# the face (x09 plan 17: the duck ring over the sister's face on a shrug), its hand hangs
+BIG_THINGS = ('ring', 'bucket', 'ball', 'barrel', 'cake', 'chest', 'crate', 'sign', 'board')
+HANG = {'anger': ('angry_fists', 'stand_worried', 'head_tilt_curious'), 'shout': ('angry_fists', 'stand_worried', 'head_tilt_curious'),
+        'sad': ('sad_slump', 'stand_worried', 'head_tilt_curious'), 'cry': ('sad_slump', 'stand_worried', 'head_tilt_curious'),
+        'worry': ('stand_worried', 'head_tilt_curious', 'sad_slump'), 'fear': ('stand_worried', 'head_tilt_curious', 'sad_slump'),
+        'calm': ('stand_smile', 'head_tilt_curious', 'stand_worried')}
+HANG_ALL = {g for v in HANG.values() for g in v}
+# gestures that put a hand on the hip or the chest: a thing in it goes into the body (x09 plan 17, the grip «в теле»)
+INTO_BODY = ('hands_on_hips', 'proud_hands_hips', 'arms_crossed_smug', 'arms_crossed_annoyed', 'arms_crossed', 'hand_on_chest', 'evil_rub_hands')
+
 
 def _arm_up(g, hand):
     """how high a pose lifts an arm forward, in degrees (the pose's shoulder: 0 hangs, 90 straight ahead)"""
@@ -740,26 +751,32 @@ def items_off_face(plan_file, top=50):
     91% over his face). The body's own pose of the shot (held forward, held up: the scene's choice) is left as it is."""
     import json as _j
     plan = _j.load(open(plan_file, encoding='utf-8'))
-    vocab = {g for v in list(TALK_HANDS.values()) + list(SETTLE.values()) for g in v} | {'cower', 'point_up', 'thinking_chin', 'fist_pump'}
+    vocab = {g for v in list(TALK_HANDS.values()) + list(SETTLE.values()) for g in v} | {'cower', 'point_up', 'thinking_chin', 'fist_pump'} | set(INTO_BODY)
     n = 0
     for k, sh in enumerate(plan['shots'], 1):
         for who, a in sh['actors'].items():
-            hands = set()
+            hands, big = set(), False
             for p_ in a.get('props') or []:
                 h = p_.get('hand', 'Right')
                 hands |= {'Left', 'Right'} if h == 'Both' else {'Left' if h == 'Left' else 'Right'}
+                big = big or any(w in str(p_.get('kind', '')) for w in BIG_THINGS)
             if not hands:
                 continue
+
+            def fits(c):
+                # (a big thing: only a hand that hangs; any thing: not into the body at the hip or the chest)
+                return c not in INTO_BODY and (c in HANG_ALL if big else all(_arm_up(c, h) <= top for h in hands))
             acts = sorted(a.get('act') or [], key=lambda x: x.get('t', 0.0))
             seq = [x for x in acts if 'pose' in x]
             for i, x in enumerate(seq):
                 face = next((y['face'] for y in reversed(acts) if 'face' in y and y.get('t', 0.0) <= x.get('t', 0.0)), a.get('face', 'calm'))
                 g = x['pose']
-                if g == a.get('pose') or g not in vocab or all(_arm_up(g, h) <= top for h in hands):
+                if g == a.get('pose') or g not in vocab or fits(g):
                     continue
                 near = {seq[i - 1]['pose'] if i else a.get('pose'), seq[i + 1]['pose'] if i + 1 < len(seq) else None}
+                table = HANG if big else LOW_HANDS
                 for f in [face, 'calm']:
-                    pick = next((c for c in LOW_HANDS.get(f, ()) if c not in near and all(_arm_up(c, h) <= top for h in hands)), None)
+                    pick = next((c for c in table.get(f, table['calm']) if c not in near and fits(c)), None)
                     if pick:
                         break
                 if pick:

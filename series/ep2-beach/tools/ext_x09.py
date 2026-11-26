@@ -56,8 +56,8 @@ t = beat({'BOSS': A('BOSS', 'run_scared', 'fear', at=(31.0, -3.0), look=(6.0, -6
           'P1': A('P1', 'run_scared', 'fear', at=(33.0, -5.5), look=(9.0, -8.0), props=[hold(side='Left', **SPADE)],
                   act=[{'t': 0.1, 'walk': [[9.0, -8.5]], 'dur': 2.4, 'run': True}])},
          wide('BOSS', [10.0, 7.0, -26.0], [22.0, 2.5, 0.0], 54, move='pull', amt=0.1),
-         [('BOSS', 'Faster! Faster! To the umbrellas! Move it!', 0.3)], gaze=False, establish=True,
-         fx=[fx('dust', 'BOSS', 0.6), fx('dust', 'P1', 1.2)])
+         [('BOSS', 'Faster! Faster! To the umbrellas! Move it!', 0.3)], gaze=False, establish=True, dur=2.0,
+         fx=[fx('dust', 'BOSS', 0.6), fx('dust', 'P1', 1.2)])   # (the standard's establishing: the line cut, the wide had shrunk to 1 s)
 steps(t, 2.4, gain=-8)
 for w in ('BOSS', 'P1'):
     accept(f'slide {w}@1', 'разбойники бегут по песку')
@@ -118,9 +118,9 @@ accept('wall MIK@5', 'Майки спотыкается о кучку песка
 # (the manager #232: a slide on the belly moved oddly: he sprints instead, a green streak)
 t = beat({'MIK': A('MIK', 'run_happy', 'joy', at=(PILE[0] - 2.0, PILE[1]), look=(PILE[0] - 30.0, PILE[1]),
                    act=[{'t': 0.0, 'walk': [[PILE[0] - 26.0, PILE[1]]], 'dur': 2.0, 'run': True}]),
-          'JJ': A('JJ', 'run_happy', 'anger', at=(PILE[0] - 13.0, PILE[1] + 2.2), look=(PILE[0] - 30.0, PILE[1]),
+          'JJ': A('JJ', 'run_happy', 'anger', at=(PILE[0] - 13.0, PILE[1] + 2.2), look=(PILE[0] - 6.0, PILE[1]),   # (the standard's gaze: they look back at him as he speeds up)
                   act=[{'t': 0.9, 'pose': 'jolt_startle', 'face': 'surprise', 'move': [0.0, 2.5], 'dur': 0.4, 'lift': 1.0}, {'t': 1.5, 'pose': 'point_side_happy', 'face': 'laugh'}]),
-          'SIS': A('SIS', 'run_happy', 'anger', at=(PILE[0] - 13.5, PILE[1] - 2.2), look=(PILE[0] - 30.0, PILE[1]),
+          'SIS': A('SIS', 'run_happy', 'anger', at=(PILE[0] - 13.5, PILE[1] - 2.2), look=(PILE[0] - 6.0, PILE[1]),
                    act=[{'t': 0.95, 'pose': 'jolt_startle', 'face': 'surprise', 'move': [0.0, -2.5], 'dur': 0.4, 'lift': 1.0}, {'t': 1.5, 'pose': 'hands_up_small', 'face': 'laugh'}])},
          wide('MIK', [PILE[0] - 34.0, 3.5, PILE[1] - 5.0], [PILE[0] - 14.0, 1.0, PILE[1]], 50),
          [('MIK', 'Look at me go! Turtle express!', 0.2)], gaze=False,
