@@ -11,11 +11,19 @@
 //   - the body would be over `--max` of the frame's height (1.2 by default): it stands at the lens, a back before the frame;
 //   - only a strip of the body would be seen at the frame's edge, or the hero would stand before another hero of the shot
 //     or half behind one (by the lens and the places of the plan): it would look like a fault of the frame;
+//   - the story took the hero away: it ran to its point and is seen next somewhere else, a hero of the shot goes to
+//     that very point (a chase would run into it), or the shot has a blow (the lens shakes) and who stands calm through
+//     it would be false;
+//   - it lies and would be a blot under `--min` of the frame (measured as it lies, not by its height);
+//   - it holds a thing and another hero would stand before it within the thing's reach (4.5 studs): a spade would
+//     point into that hero;
 //   - with the hero in, the engine's check says anything new of that shot (bodies in each other, a body through a thing
 //     or a block, the face of the shot's hero covered, another body at the lens, a hero over nothing): the plan with
 //     the heroes in is checked, and who brought a new line is taken out again.
 // Whom the story took away (a way the plan goes on with past the cut, an entrance, a hero under water) the rule itself
-// does not name. --dry counts and writes nothing. MAIZEN_ENGINE: another copy of the engine.
+// does not name. A hero put back near who speaks is marked `"aside": true`: the engine does not make it whom the line
+// is said to while somebody else is near (an engine that does not know the mark: the hero is left to the animator
+// where it would take the talk). --dry counts and writes nothing. MAIZEN_ENGINE: another copy of the engine.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -74,6 +82,96 @@ export function looksWrong(plan, f, o = {}) {
   return null;
 }
 
+/** the points a hero's record goes through within its shot: its place, then the steps of its walks and moves in time */
+function wayOf(rec) {
+  const pts = [{ t: 0, p: [rec.place[0], rec.place[1]] }];
+  for (const a of [...(rec.act ?? [])].filter((x) => x.walk || x.move).sort((p, q) => (p.t ?? 0) - (q.t ?? 0))) {
+    const from = pts.at(-1).p, steps = a.walk ? (Array.isArray(a.walk[0]) ? a.walk : [a.walk]) : [[from[0] + a.move[0], from[1] + a.move[1]]];
+    pts.push({ t: a.t ?? 0, p: from });
+    steps.forEach((p, i) => pts.push({ t: (a.t ?? 0) + ((a.dur ?? 0) * (i + 1)) / steps.length, p: [p[0], p[1]], run: !!a.run }));
+  }
+  return pts;
+}
+/** where a record stands at a moment of its shot */
+function whereAt(rec, u) {
+  const pts = wayOf(rec);
+  for (let i = pts.length - 1; i >= 0; i--) {
+    if (u < pts[i].t) continue;
+    const n = pts[i + 1];
+    if (!n || n.t <= pts[i].t) return pts[i].p;
+    const k = Math.min(1, (u - pts[i].t) / (n.t - pts[i].t));
+    return [pts[i].p[0] + (n.p[0] - pts[i].p[0]) * k, pts[i].p[1] + (n.p[1] - pts[i].p[1]) * k];
+  }
+  return pts[0].p;
+}
+const segDist = (p, a, b) => { const dx = b[0] - a[0], dz = b[1] - a[1], l = dx * dx + dz * dz, k = l ? Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dz) / l)) : 0; return Math.hypot(p[0] - a[0] - dx * k, p[1] - a[1] - dz * k); };
+/** are two shots (indices) of one scene of a film of scenes and of one place */
+const together = (plan, i, k) => { const sc = (n) => (plan._scenes ?? []).findIndex((x) => n + 1 >= x.shot0 && n + 1 <= x.shot1); return sc(i) === sc(k) && JSON.stringify(plan.shots[i]?.at ?? null) === JSON.stringify(plan.shots[k]?.at ?? null); };
+const real = (plan, k, id) => { const a = plan.shots[k]?.actors?.[id]; return a && a.auto !== MARK && Array.isArray(a.place) ? a : null; };
+
+/** Why the story took a hero away from the point the check names (null: it did not), the coordinator's look of
+ *  27.11.2026 at 65 shots the tool had put heroes back into:
+ *   - it RAN to that point in the shot it stood in, and where the plan shows it next it is somewhere else (`far` studs
+ *     and more): it ran on (x09 shot 7: «Was that... Mikey?» with Mikey put back between the two who ask);
+ *   - a hero of the shot goes to that very point (nearer than `into` studs): a chase would run into who stands there
+ *     (x08 shot 28: the robbers flee, JJ and the sister run after them);
+ *   - the shot has a blow (its lens shakes) and the hero would stand calm through it (part6 shot 22: the tower falls
+ *     on the two who stand under it). */
+export function leftByStory(plan, f, o = {}) {
+  const shot = plan.shots[f.shot - 1], src = f.branch === 'stood' ? real(plan, f.from - 1, f.id) : null, far = o.far ?? 3, into = o.into ?? 2.5, at = [f.at[0], f.at[2]];
+  if (src && wayOf(src).at(-1).run) {
+    for (let k = f.shot; k < plan.shots.length && together(plan, f.shot - 1, k); k++) {
+      const nx = real(plan, k, f.id);
+      if (!nx) continue;
+      const d = Math.hypot(nx.place[0] - at[0], nx.place[1] - at[1]);
+      if (d >= far) return `прибежал сюда в плане ${f.from}, а в плане ${k + 1} он уже в ${d.toFixed(1)} стада отсюда: по сюжету бежит дальше`;
+      break;
+    }
+  }
+  for (const [id, a] of Object.entries(shot?.actors ?? {})) {
+    if (id === f.id || a.auto === MARK || !Array.isArray(a.place)) continue;
+    const way = wayOf(a);
+    for (let i = 1; i < way.length; i++) if (segDist(at, way[i - 1].p, way[i].p) < into && Math.hypot(way[i].p[0] - way[i - 1].p[0], way[i].p[1] - way[i - 1].p[1]) > 1) return `в это место в плане идёт ${id}: вбежит в героя (по сюжету он ушёл дальше)`;
+  }
+  if (f.posture === 'stand' && shot?.cam?.shake) return 'в плане удар (объектив трясётся): спокойно стоящий герой был бы фальшив, поставь его с реакцией';
+  return null;
+}
+
+/** How much of the frame's height a hero who lies takes as it lies (the check's `tall` is its height as if it stood):
+ *  the longer of its length across the frame and its width. Null: a lens the plan does not set by an eye and a look.
+ *  (part2v shot 36: the boss lying 28 studs away with his feet to the lens was a dark blot between two faces.) */
+export function lyingSize(plan, f) {
+  const shot = plan.shots[f.shot - 1], aspect = (plan.width ?? 16) / (plan.height ?? 9), g = inLens(shot?.cam, f.at, aspect);
+  if (!g) return null;
+  const perStud = g.stud * aspect, long = f.tall / perStud, th = (f.yaw * Math.PI) / 180, dir = [-Math.sin(th), -Math.cos(th)];
+  const a = inLens(shot.cam, [f.at[0] + dir[0] * long / 2, f.at[1], f.at[2] + dir[1] * long / 2], aspect), b = inLens(shot.cam, [f.at[0] - dir[0] * long / 2, f.at[1], f.at[2] - dir[1] * long / 2], aspect);
+  const along = a && b ? Math.hypot(((a.x - b.x) * aspect) / 2, (a.y - b.y) / 2) : 0;
+  return Math.max(along, 0.4 * long * perStud);
+}
+
+/** The lines that start in a hero's shot whose speaker it would stand near (`reach` studs: the engine's reach of a talk
+ *  with a margin), and whom each line is said to now: the nearest other hero who stands. `takes`: the hero put back
+ *  would be nearer than that one, so the engine would turn the speaker to it (x05 shot 34: V1 congratulated V2 put
+ *  back 3.4 studs away instead of the sister 7.1 studs away). */
+export function talkNear(plan, f, o = {}) {
+  const reach = o.reach ?? 14, near = o.near ?? 12, shot = plan.shots[f.shot - 1], t0 = plan.shots.slice(0, f.shot - 1).reduce((n, s) => n + s.dur, 0), out = [];
+  if (f.posture === 'lie') return out;
+  for (const l of plan.lines ?? []) {
+    const u = l.t + 0.05 - t0, sp = l.who !== f.id ? shot?.actors?.[l.who] : null;
+    if (u < 0 || u >= shot.dur || !sp || !Array.isArray(sp.place)) continue;
+    const me = whereAt(sp, u), mine = Math.hypot(f.at[0] - me[0], f.at[2] - me[1]);
+    if (mine > reach) continue;
+    let to = null, best = near;
+    for (const [id, a] of Object.entries(shot.actors)) {
+      if (id === l.who || id === f.id || !Array.isArray(a.place) || /sleep|lying|^lie|fall|flung|faint/.test(lastOf(a, 'pose', u) ?? '')) continue;
+      const p = whereAt(a, u), d = Math.hypot(p[0] - me[0], p[1] - me[1]);
+      if (d <= best) { best = d; to = id; }
+    }
+    out.push({ who: l.who, to, takes: !!to && mine < best, text: l.text });
+  }
+  return out;
+}
+
 /** The record of a hero put back into a shot: where the engine saw it, as it was when last seen (`from`: the shot it
  *  stood in, or stands in next). Who stands turns to the hero of the shot in the pose `calm`; who lies or sits stays as
  *  it was. */
@@ -126,6 +224,21 @@ function check(planFile, lib) {
   });
 }
 
+/** Whom the thing in a hand of a hero put back would point into: another hero of the shot before it (within 60
+ *  degrees of where its record faces) nearer than `reach` studs, the length of an arm and a spade. Null: nobody, or
+ *  the record holds nothing. `more`: the heroes the same run already puts back into the shot. (x08 shot 5: Mikey put
+ *  back 4.1 studs from the sister and turned to her, the blade of his spade at her arm; a hero 4.7 studs away was fine.) */
+export function thingPokes(plan, f, rec, o = {}) {
+  if (!(rec.props ?? []).length) return null;
+  const reach = o.reach ?? 4.5, th = (rec.place[2] * Math.PI) / 180, fwd = [-Math.sin(th), -Math.cos(th)];
+  for (const [id, a] of [...Object.entries(plan.shots[f.shot - 1]?.actors ?? {}), ...(o.more ?? []).map((x) => [x.id, x])]) {
+    if (id === f.id || !Array.isArray(a.place)) continue;
+    const dx = a.place[0] - rec.place[0], dz = a.place[1] - rec.place[1], d = Math.hypot(dx, dz);
+    if (d < reach && d > 1e-6 && (dx * fwd[0] + dz * fwd[1]) / d > 0.5) return { id, d, kind: rec.props[0].kind };
+  }
+  return null;
+}
+
 /** One plan: the heroes to put back, those the check takes out again, what is left. Writes the plan unless `dry`. */
 export async function fixPlan(file, lib, o = {}) {
   const min = o.min ?? 1 / 6, max = o.max ?? 1.2, plan = JSON.parse(fs.readFileSync(file, 'utf8')), had = stripAuto(plan);
@@ -151,8 +264,19 @@ export async function fixPlan(file, lib, o = {}) {
       if (f.tall > max) { left.push({ ...f, why: `у самого объектива: тело ${Math.round(f.tall * 100)}% высоты кадра, встанет спиной перед кадром` }); continue; }
       const wrong = looksWrong(plan, f);
       if (wrong) { left.push({ ...f, why: wrong }); continue; }
+      const gone = leftByStory(plan, f);
+      if (gone) { left.push({ ...f, why: gone }); continue; }
+      const lies = f.posture === 'lie' ? lyingSize(plan, f) : null;
+      if (lies !== null && lies < min) { left.push({ ...f, why: `лежит и мелко: ${Math.round(lies * 100)}% высоты кадра, было бы пятно` }); continue; }
+      // (who would stand near a speaker is marked `aside`, so the line is still said to whom the plan staged it with;
+      // an engine that does not know the mark would turn the speaker to the hero put back)
+      const talk = talkNear(plan, f), takes = talk.find((x) => x.takes);
+      if (takes && !(f.v >= 2)) { left.push({ ...f, why: `перехватит взгляд разговора: ${takes.who} говорит с ${takes.to}, а вписанный ближе (движок без метки aside)` }); continue; }
       const rec = backRecord(plan, f, o.calm ?? null);
       if (!rec) { left.push({ ...f, why: 'нет записи героя в плане-источнике' }); continue; }
+      const poke = thingPokes(plan, f, rec, { more: adds.filter((x) => x.shot === f.shot).map((x) => ({ id: x.id, place: x.rec.place })) });
+      if (poke) { left.push({ ...f, why: `держит предмет ${poke.kind}, а перед ним в ${poke.d.toFixed(1)} стада стоит ${poke.id}: предмет упрётся в него, поставь сам (отодвинь или поверни)` }); continue; }
+      if (talk.length && f.v >= 2) rec.aside = true;
       adds.push({ ...f, rec });
     }
     let now = ground, rounds = 0;
