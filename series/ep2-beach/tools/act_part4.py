@@ -10,7 +10,9 @@ with after(11):
     t = shot(1.5, {w: actor(*START[w], 180, 'angry_fists', 'anger') for w in ('JJ', 'SIS', 'MIK')},
              cam('MIK', [C2[0] - 9, 2.8, C2[1] - 2], [C2[0], 3.0, C2[1] + 14], 52), back=True)   # (the sheet: Mikey's back filled the frame) further behind: the three at the line
     cue(t + 0.5, 'note/bass', -8)
-    goal = {'JJ': JJ_P, 'SIS': SIS_P, 'MIK': MIK_P, 'BOSS': BOSS_P, 'P1': P1_P}
+    for k, n in ((0.55, 1), (1.05, 4)):   # Mikey lands from his two bounces at the start (beats.py): the sand under him
+        cue(t + k, f'block/sand/sand{n}', -12)
+    goal ={'JJ': JJ_P, 'SIS': SIS_P, 'MIK': MIK_P, 'BOSS': BOSS_P, 'P1': P1_P}
     t = shot(1.5, {w: actor(*START[w], 0, 'run_happy', 'joy' if w in ('JJ', 'SIS', 'MIK') else 'smug',
                             act=[{'t': 0.1 + 0.05 * i, 'walk': [list(goal[w])], 'dur': 1.1, 'run': True}, {'t': 1.3, 'pose': 'dig'}])
                    for i, w in enumerate(('JJ', 'SIS', 'MIK', 'BOSS', 'P1'))},

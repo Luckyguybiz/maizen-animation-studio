@@ -39,8 +39,9 @@ BEATS = {
     'part4': {
         # JJ at a loss: a shrug
         6: {'JJ': [{'t': 0.6, 'pose': 'shrug', 'dur': 0.3}]},
-        # crouched at the start, Mikey glances at the rivals and back
-        12: {'MIK': [{'t': 0.4, 'turn': 15, 'dur': 0.3}, {'t': 1.0, 'turn': -15, 'dur': 0.3}]},
+        # ready at the start (on his feet since 26.11 15:00), Mikey bounces twice on the spot, fists down, and glances at
+        # the rivals (a fist pump raised his arm across his face in this lens)
+        12: {'MIK': [{'t': 0.15, 'lift': 0.3, 'dur': 0.4}, {'t': 0.65, 'lift': 0.3, 'dur': 0.4}, {'t': 1.1, 'turn': 15, 'dur': 0.3}]},
     },
     'part6': {
         # the two pillagers under the falling tower: they look up and throw up their hands
