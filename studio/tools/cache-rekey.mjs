@@ -2,6 +2,7 @@
 // Перенос готовых кусков кэша под новый ключ, когда правка движка меняет формулу ключа, а не картинку.
 //
 //   node studio/tools/cache-rekey.mjs --new sancho-engine-<тема> [--engine sancho-engine] [--dry] [--only part3,episode1]
+//        [--since tests/town/lib=2026-11-25T22:11:45]
 //
 // Зачем (26.11.2026): ключ куска не видел зону (мир) библиотеки: состояние плана называет место координатами, и файлы
 // мира в ключ не попадали. Правка мира не сбрасывала куски: на пляже три плана держали убранные столбы. Исправленный
@@ -13,6 +14,9 @@
 // у которой мир другой (её сменили на нынешний мир); если у всех прежних мир тот же, время самой ранней из них (до неё
 // мир неизвестен); прежних нет: кусков не переносим. Кусок старше этого момента не переносится и рисуется заново.
 // Перенос это жёсткая ссылка `<новый ключ>.mp4` на `<старый ключ>.mp4` (место на диске не тратится).
+// --since <часть пути библиотеки>=<время>: момент назван руками, когда он известен из замера, а папки прежней
+// библиотеки уже нет (подмена хранит две последние). 26.11.2026: мир города сверен у трёх библиотек, одинаков с
+// подмены 25.11 22:11:45; к прогону папка той подмены уже была убрана следующей подменой.
 // Запускать до слияния правки, пока рабочий движок считает старые ключи. Кадров не рисует; идёт через очередь.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -39,7 +43,9 @@ function worldSince(lib) {
   const olds = fs.readdirSync(dir).map((n) => ({ n, m: new RegExp(`^${base}-old-(\\d{4})(\\d{2})(\\d{2})-(\\d{2})(\\d{2})(\\d{2})$`).exec(n) })).filter((x) => x.m)
     .map((x) => ({ dir: path.join(dir, x.n), at: new Date(+x.m[1], +x.m[2] - 1, +x.m[3], +x.m[4], +x.m[5], +x.m[6]).getTime() })).sort((p, q) => q.at - p.at);
   let since = null, why = 'прежних библиотек нет: мир до нынешней неизвестен';
-  if (now && olds.length) {
+  const said = [a.since].flat().filter(Boolean).map((x) => String(x).split('=')).find(([part]) => lib.split(path.sep).join('/').includes(part));
+  if (said && Number.isFinite(Date.parse(said[1]))) { since = Date.parse(said[1]); why = 'момент назван в --since'; }
+  else if (now && olds.length) {
     const other = olds.find((o) => worldOf(o.dir) !== now);
     since = (other ?? olds[olds.length - 1]).at;
     why = other ? `мир сменился при подмене ${path.basename(other.dir)}` : `мир тот же у всех ${olds.length} прежних библиотек, раньше ${path.basename(olds[olds.length - 1].dir)} неизвестен`;
@@ -51,6 +57,8 @@ function worldSince(lib) {
 
 // планы: фильмы и сцены эпизода 1 (их куски те же или свои: оба случая берутся по ключам)
 const plans = filmPlans(SERIES);
+// (черновик фильма эпизода 1 рисуется по своему плану в своём размере: его куски под своими ключами)
+for (const p of [...plans]) { const draft = path.join(path.dirname(p.plan), 'film-draft.json'); if (path.basename(p.plan) === 'film.json' && fs.existsSync(draft)) plans.push({ ...p, id: `${p.id}/draft`, plan: draft }); }
 const ep1 = path.join(SERIES, 'episode1', 'scenes');
 if (fs.existsSync(ep1)) for (const d of fs.readdirSync(ep1)) { const plan = path.join(ep1, d, 'plan.json'); if (fs.existsSync(plan)) plans.push({ id: `episode1/${d}`, plan, lib: path.join(SERIES, 'tests', 'town', 'lib') }); }
 const list = plans.filter((p) => !only || only.has(p.id) || only.has(p.id.split('/').pop()));

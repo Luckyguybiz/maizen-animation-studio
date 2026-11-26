@@ -14,7 +14,12 @@ export const toolOf = (engine) => path.join(engine, 'packages', 'backends', 'own
 export function filmPlans(series) {
   const out = [];
   const film = path.join(series, 'episode1', 'render', 'film.json');
-  if (fs.existsSync(film)) out.push({ id: 'episode1', plan: film, lib: path.join(series, 'tests', 'town', 'lib') });
+  // (фильм эпизода 1 рисуется с настройками вида render/tune.json, и они входят в ключ куска: без них ключи другие, и
+  // всё, что ищет готовые куски по ключу, их не находит; 26.11.2026 перенос кэша не нашёл ни одного из 733)
+  const tune = path.join(series, 'episode1', 'render', 'tune.json');
+  let args = [];
+  try { if (fs.existsSync(tune)) args = ['--tune', JSON.stringify(JSON.parse(fs.readFileSync(tune, 'utf8')))]; } catch { /* нет настроек: ключи без них */ }
+  if (fs.existsSync(film)) out.push({ id: 'episode1', plan: film, lib: path.join(series, 'tests', 'town', 'lib'), args });
   const list = path.join(series, 'ep2-beach', 'scenes', 'film-list.txt');
   if (fs.existsSync(list)) for (const l of fs.readFileSync(list, 'utf8').split(/\r?\n/)) {
     const m = /scenes[\\/]([^\\/]+)[\\/][^\\/']+\.mp4/.exec(l);
@@ -31,7 +36,7 @@ export function keysOf(engine, p) {
   return new Promise((resolve, reject) => {
     // (движок кладёт временную папку слов рядом с выходным файлом: выходной путь в своей временной папке)
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'maizen-keys-'));
-    execFile(process.execPath, ['--no-warnings', toolOf(engine), p.plan, path.join(dir, 'x.mp4'), '--lib', p.lib, '--cache-plan', '--keys'],
+    execFile(process.execPath, ['--no-warnings', toolOf(engine), p.plan, path.join(dir, 'x.mp4'), '--lib', p.lib, '--cache-plan', '--keys', ...(p.args ?? [])],
       { cwd: engine, encoding: 'utf8', windowsHide: true, maxBuffer: 1 << 28, timeout: 30 * 60000 }, (err, stdout, stderr) => {
         try { fs.rmSync(dir, { recursive: true, force: true }); } catch { /* */ }
         if (err) return reject(new Error(String(stderr || err.message).trim().split(/\r?\n/).filter((l) => !/ExperimentalWarning|trace-warnings/.test(l)).pop()?.slice(0, 200) || 'движок упал'));
