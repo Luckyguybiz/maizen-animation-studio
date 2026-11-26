@@ -436,7 +436,7 @@
    ]
   },
   {
-   "dur": 2.2,
+   "dur": 1,
    "at": [
     0,
     0,
@@ -464,18 +464,6 @@
        "pose": "scared_hands_up",
        "dur": 0.33,
        "ease": "smooth"
-      },
-      {
-       "t": 1.18,
-       "pose": "idle_relaxed",
-       "dur": 0.33,
-       "ease": "smooth"
-      },
-      {
-       "t": 1.73,
-       "pose": "scared_hands_up",
-       "dur": 0.33,
-       "ease": "smooth"
       }
      ]
     },
@@ -491,18 +479,6 @@
       {
        "t": 0.23,
        "pose": "arms_crossed",
-       "dur": 0.39,
-       "ease": "smooth"
-      },
-      {
-       "t": 0.88,
-       "pose": "power_spread",
-       "dur": 0.39,
-       "ease": "smooth"
-      },
-      {
-       "t": 1.53,
-       "pose": "head_tilt_curious",
        "dur": 0.39,
        "ease": "smooth"
       }
@@ -526,12 +502,6 @@
       {
        "t": 0.73,
        "pose": "cop_stop",
-       "dur": 0.39,
-       "ease": "smooth"
-      },
-      {
-       "t": 1.38,
-       "pose": "stand_neutral",
        "dur": 0.39,
        "ease": "smooth"
       }
@@ -559,18 +529,6 @@
        "pose": "arms_crossed",
        "dur": 0.39,
        "ease": "smooth"
-      },
-      {
-       "t": 0.88,
-       "pose": "power_spread",
-       "dur": 0.39,
-       "ease": "smooth"
-      },
-      {
-       "t": 1.53,
-       "pose": "head_tilt_curious",
-       "dur": 0.39,
-       "ease": "smooth"
       }
      ]
     },
@@ -596,29 +554,18 @@
       {
        "t": 0.3,
        "grow": 1
-      },
-      {
-       "t": 0.83,
-       "pose": "power_spread",
-       "dur": 0.39,
-       "ease": "smooth"
-      },
-      {
-       "t": 1.48,
-       "pose": "hands_on_hips",
-       "dur": 0.39,
-       "ease": "smooth"
       }
      ]
     }
    },
    "cam": {
     "on": "SISB",
-    "rig": "medium",
+    "rig": "face",
     "auto": false,
-    "az": 15,
-    "dist": 1,
-    "push": 0.16,
+    "az": -8,
+    "dist": 1.2,
+    "aim": -0.45,
+    "push": 0.08,
     "orbit": -6,
     "ease": "smooth"
    },
@@ -663,7 +610,7 @@
      "rate": 7,
      "on": "SISB",
      "t": 0,
-     "dur": 2.2,
+     "dur": 1,
      "key": "air",
      "seed": 266
     }
@@ -3946,13 +3893,13 @@
       },
       {
        "t": 0.35,
-       "lift": 0.1,
+       "lift": 0.35,
        "dur": 0.3,
        "ease": "linear"
       },
       {
        "t": 0.75,
-       "lift": 0.1,
+       "lift": 0.14,
        "dur": 0.25,
        "ease": "linear"
       },
@@ -3963,7 +3910,7 @@
       },
       {
        "t": 1.54,
-       "lift": 0.1,
+       "lift": 0.14,
        "dur": 0.25,
        "ease": "linear"
       },
@@ -3974,7 +3921,7 @@
       },
       {
        "t": 2,
-       "lift": 0.1,
+       "lift": 0.35,
        "dur": 0.3,
        "ease": "linear"
       },
@@ -3985,7 +3932,7 @@
       },
       {
        "t": 2.38,
-       "lift": 0.1,
+       "lift": 0.14,
        "dur": 0.39,
        "ease": "linear"
       }
@@ -4035,14 +3982,12 @@
    },
    "cam": {
     "on": "SISB",
-    "rig": "face",
+    "rig": "close",
     "auto": false,
-    "az": -8,
-    "dist": 1.2,
-    "aim": -0.45,
-    "push": 0.08,
-    "orbit": -6,
-    "ease": "smooth",
+    "az": 40,
+    "dist": 0.9,
+    "orbit": -16,
+    "push": 0.05,
     "whip_deg": 10,
     "whip_dur": 0.22,
     "whip_dir": "right"
@@ -4350,13 +4295,13 @@
       },
       {
        "t": -1.15,
-       "lift": 0.1,
+       "lift": 0.35,
        "dur": 0.3,
        "ease": "linear"
       },
       {
        "t": -0.75,
-       "lift": 0.1,
+       "lift": 0.14,
        "dur": 0.25,
        "ease": "linear"
       },
@@ -4367,7 +4312,7 @@
       },
       {
        "t": 0.04,
-       "lift": 0.1,
+       "lift": 0.14,
        "dur": 0.25,
        "ease": "linear"
       },
@@ -4378,7 +4323,7 @@
       },
       {
        "t": 0.5,
-       "lift": 0.1,
+       "lift": 0.35,
        "dur": 0.3,
        "ease": "linear"
       },
@@ -4389,7 +4334,7 @@
       },
       {
        "t": 0.88,
-       "lift": 0.1,
+       "lift": 0.14,
        "dur": 0.39,
        "ease": "linear"
       }
@@ -4439,12 +4384,13 @@
    },
    "cam": {
     "on": "SISB",
-    "rig": "close",
+    "rig": "medium",
     "auto": false,
-    "az": 20,
-    "dist": 0.9,
-    "orbit": 16,
-    "push": 0.05
+    "az": 24,
+    "dist": 1,
+    "push": 0.16,
+    "orbit": 6,
+    "ease": "smooth"
    },
    "light": "blocky-plain",
    "gaze": {
@@ -5014,46 +4960,46 @@
    "sub": false
   },
   {
-   "t": 6.647,
+   "t": 5.447,
    "who": "MIKS",
    "text": "THREE of them?!",
    "voice": "E:/ai-voice/work/ep1/takes/19ff109e8e3fbdf824a2.wav",
    "sub": false
   },
   {
-   "t": 8.38,
+   "t": 7.18,
    "who": "SIS2",
    "text": "Which one is real? Hehehe!",
    "sub": false
   },
   {
-   "t": 10.947,
+   "t": 9.747,
    "who": "MIKS",
    "text": "Got you!",
    "voice": "E:/ai-voice/work/ep1/takes/89daeb99bef1e2f2c6bd.wav",
    "sub": false
   },
   {
-   "t": 12.847,
+   "t": 11.647,
    "who": "SIS3",
    "text": "Wrong one, turtle!",
    "voice": "E:/ai-voice/work/ep1/takes/e730374bccd6a6cb3871.wav",
    "sub": false
   },
   {
-   "t": 14.747,
+   "t": 13.547,
    "who": "JJ",
    "text": "The REAL one has purple magic!",
    "sub": false
   },
   {
-   "t": 17.547,
+   "t": 16.347,
    "who": "MIKS",
    "text": "Then that one!",
    "sub": false
   },
   {
-   "t": 19.447,
+   "t": 18.247,
    "who": "SISB",
    "text": "Grrr! Smarter than you look!",
    "sub": false
@@ -5077,32 +5023,32 @@
     "gain": -4
    },
    {
-    "t": 4.667,
+    "t": 3.467,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/pling.ogg",
     "gain": -8
    },
    {
-    "t": 5.067,
+    "t": 3.867,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/pling.ogg",
     "gain": -8
    },
    {
-    "t": 5.467,
+    "t": 4.267,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/pling.ogg",
     "gain": -8
    },
    {
-    "t": 11.467,
+    "t": 10.267,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/damage/hit1.ogg",
     "gain": -4
    },
    {
-    "t": 18.367,
+    "t": 17.167,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/damage/hit2.ogg",
     "gain": -4
    },
    {
-    "t": 22.167,
+    "t": 20.967,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/pling.ogg",
     "gain": -8
    }
@@ -5133,9 +5079,10 @@
   }
  ],
  "_notes": [
-  "план 7: объектив close заменён на medium: лиц уже 2 из 6, больше доли стандарта",
-  "план 8: объектив close заменён на medium: лиц уже 2 из 7, больше доли стандарта",
-  "план 10: длинный план с репликой разрезан на 1.50 с вторым ракурсом medium"
+  "план 7: объектив close заменён на medium: лиц уже 3 из 6, больше доли стандарта",
+  "план 8: объектив close заменён на medium: лиц уже 3 из 7, больше доли стандарта",
+  "план 10: объектив face заменён на medium: лиц уже 3 из 9, больше доли стандарта",
+  "план 10: длинный план с репликой разрезан на 1.50 с вторым ракурсом full"
  ],
  "_beatOf": [
   0,
