@@ -12,7 +12,7 @@ import { execFile, execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const FILE = path.join(path.dirname(path.dirname(fileURLToPath(import.meta.url))), 'machine.json');
-const DEFAULTS = { cpu: { share: 0.5, prefer: 'efficient', cores: null, priority: 'BelowNormal' }, outside: { percent: 8, everyMinutes: 10 }, models: { onlyWhenQueueEmpty: true } };
+const DEFAULTS = { cpu: { share: 0.5, prefer: 'efficient', cores: null, priority: 'BelowNormal' }, outside: { percent: 8, everyMinutes: 10 }, models: { onlyWhenQueueEmpty: true, openai: false } };
 export function machineConfig() {
   let j = {};
   try { j = JSON.parse(fs.readFileSync(FILE, 'utf8')); } catch { /* файла нет или он испорчен: значения по умолчанию */ }

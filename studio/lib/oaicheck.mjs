@@ -9,11 +9,23 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { DATA, readJson, writeJsonAtomic } from './common.mjs';
+import { machineConfig } from './machine.mjs';
+
+/**
+ * Проверка кадров моделью OpenAI включена? Решение владельца 26.11.2026: OpenAI больше не используем (кредиты кончились,
+ * пополнять не будет). Флаг: studio/machine.json, models.openai (по умолчанию false). Пока он выключен:
+ * - студия в OpenAI не ходит совсем: ни листы, ни раскадровка, ни повтор раз в 30 минут;
+ * - в «Ждёт тебя» нет «Пополнить счёт OpenAI»;
+ * - листы не пишут «модель не смотрела», и сдачу это не держит: проверяют глаза аниматора и правила движка.
+ * Код, отчёты *.ai.json и замеры точности оставлены; включить снова — "openai": true.
+ */
+export function openaiEnabled() { try { return machineConfig().models.openai === true; } catch { return false; } }
+export const OFF_WHY = 'проверка кадров моделью OpenAI выключена (решение владельца 26.11.2026; флаг studio/machine.json, models.openai)';
 
 // OpenAI отказал совсем (кончились кредиты на счёте владельца, 26.11.2026 ~09:20): отметка на 30 минут, пока она стоит,
 // студия модель не зовёт, а листы показывают «модель не смотрела» с причиной (пополнить счёт может только владелец)
 const DOWN = path.join(DATA, 'ai', 'openai-down.json');
-export function openaiDown() { const d = readJson(DOWN, null); return d && Date.now() - Date.parse(d.at) < 30 * 60000 ? d : null; }
+export function openaiDown() { if (!openaiEnabled()) return null; const d = readJson(DOWN, null); return d && Date.now() - Date.parse(d.at) < 30 * 60000 ? d : null; }
 function markDown(why) { try { fs.mkdirSync(path.dirname(DOWN), { recursive: true }); writeJsonAtomic(DOWN, { at: new Date().toISOString(), why }); } catch { /* отметка не обязательна */ } }
 
 // модель по замеру на 80 кадрах правок владельца и менеджера (studio/tools/oai-measure.mjs, 26.11.2026): gpt-6.2-astra
@@ -80,6 +92,7 @@ export async function lookFrame(file, { model = MODEL, key = apiKey(), timeoutMs
 
 /** много кадров параллельно (по parallel за раз): [{ ...item, ...ответ }] в том же порядке */
 export async function lookMany(items, { parallel = 8, model = MODEL } = {}) {
+  if (!openaiEnabled()) return items.map((x) => ({ ...x, error: OFF_WHY, fatal: true, off: true }));   // выключено: ни одного запроса
   const out = new Array(items.length);
   let next = 0, fatal = openaiDown();
   // отказ совсем (кредиты): остальные кадры не отправляются, у них та же причина

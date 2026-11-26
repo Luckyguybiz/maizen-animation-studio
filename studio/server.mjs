@@ -1511,7 +1511,8 @@ function autoSheets() {
         if (!sc.video || due.some((x) => x.key === sc.key)) continue;
         let st; try { st = Sheets.sceneState(sc); } catch { continue; }
         // OpenAI отказал совсем (кредиты): модель не зовём, пока не пройдёт отметка
-        if (st.state !== 'unchecked' || st.ai || OAI.openaiDown()) continue;
+        // проверка моделью выключена флагом (решение владельца 26.11.2026, oaicheck.mjs openaiEnabled): модель не зовём совсем
+        if (st.state !== 'unchecked' || st.ai || !OAI.openaiEnabled() || OAI.openaiDown()) continue;
         const src = Sheets.sourceOf(sc);
         if ((sheetFails.get(`${sc.key}|${src}|ai`) || 0) >= 2) continue;
         due.push({ key: sc.key, src, ai: true });
@@ -1620,7 +1621,8 @@ let boardRun = null;
 const boardFails = new Map();
 function autoBoard() {
   if (boardRun && pidAlive(boardRun.pid)) return;
-  if (boardRun) { try { const bs = Board.boardState(boardRun.key); if (bs.state !== 'fresh' || !bs.ai) boardFails.set(`${boardRun.key}|${boardRun.sig}`, (boardFails.get(`${boardRun.key}|${boardRun.sig}`) || 0) + 1); } catch { /* */ } boardRun = null; }
+  // (проверка моделью выключена: раскадровка без отчёта модели — удача, а не провал)
+  if (boardRun) { try { const bs = Board.boardState(boardRun.key); if (bs.state !== 'fresh' || (OAI.openaiEnabled() && !bs.ai)) boardFails.set(`${boardRun.key}|${boardRun.sig}`, (boardFails.get(`${boardRun.key}|${boardRun.sig}`) || 0) + 1); } catch { /* */ } boardRun = null; }
   const now = Date.now(), cand = [];
   try {
     for (const x of Rerender.staleParts(now)) {
@@ -1640,7 +1642,7 @@ function autoBoard() {
     let st; try { st = Board.boardState(c.key); } catch { continue; }
     // свежая раскадровка без отчёта модели (шаг модели оборвался): только модель
     const onlyAi = st.state === 'fresh' && !st.ai;
-    if (onlyAi && OAI.openaiDown()) continue;
+    if (onlyAi && (!OAI.openaiEnabled() || OAI.openaiDown())) continue;
     if (st.state === 'fresh' && !onlyAi) continue;
     let sig = null; try { sig = Board.boardTarget(c.key)?.sig; } catch { /* */ }
     if (!sig || (boardFails.get(`${c.key}|${sig}`) || 0) >= 2) continue;

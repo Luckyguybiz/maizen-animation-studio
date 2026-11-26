@@ -16,6 +16,7 @@ import { createHash } from 'node:crypto';
 import { execFile } from 'node:child_process';
 import { DATA, SERIES, STUDIO, readJson, writeJsonAtomic, statSafe, fileUrl } from './common.mjs';
 import { libTime, libStale, failOf } from './rerender.mjs';
+import { openaiEnabled, OFF_WHY } from './oaicheck.mjs';
 export { libTime, libStale };
 
 export const SHEETS = path.join(DATA, 'sheets');
@@ -299,6 +300,7 @@ export function stdByRule(std) {
  * отмечает это --issue (исправлю) или --known (так задумано, с причиной).
  */
 export async function aiCheck(sc, { model } = {}) {
+  if (!openaiEnabled()) throw new Error(OFF_WHY);
   const f = files(sc.key), meta = readJson(f.meta, null);
   if (!meta?.frames?.length) throw new Error(`${sc.key}: у листа нет кадров для модели (лист снят до 26.11.2026 06:40): sheet.mjs make --scene ${sc.key} --force`);
   const { lookMany, MODEL } = await import('./oaicheck.mjs');
@@ -497,7 +499,8 @@ export function sceneState(sc) {
   const sheet = meta && st ? { url: fileUrl(f.image, st.mtimeMs), made: meta.made, fresh: !!src && meta.source === src, image: f.image } : null;
   const rec = readJson(f.check, null);
   const check = rec ? { ...rec, fresh: !!src && rec.source === src, open: Object.entries(rec.items || {}).filter(([, v]) => v.state === 'issue').map(([k, v]) => ({ id: k, text: v.text })) } : null;
-  const aiRec = readJson(f.ai, null), stdRec = readJson(f.std, null);
+  // проверка моделью выключена (oaicheck.mjs openaiEnabled): прежние отчёты модели листа не касаются — ни находок, ни «не смотрела»
+  const aiRec = openaiEnabled() ? readJson(f.ai, null) : null, stdRec = readJson(f.std, null);
   let std = stdRec && meta && stdRec.source === meta.source && sheet?.fresh ? { at: stdRec.at, misses: stdRec.misses.length, byRule: stdByRule(stdRec), warnings: stdRec.warnings.length } : null;
   if (std) { let un = 0; try { un = unvoicedLines(sc); } catch { /* */ } std = { ...std, unvoiced: un, deferred: un ? Object.keys(std.byRule).filter((r) => SPEECH_RULES.has(r)) : [] }; }
   // модель смотрела лист, только если ответила хотя бы на 80% кадров; иначе лист для модели не просмотрен (aiFailed с

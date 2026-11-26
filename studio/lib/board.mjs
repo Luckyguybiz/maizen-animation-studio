@@ -8,6 +8,7 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { DATA, SERIES, STUDIO, readJson, writeJsonAtomic, statSafe, fileUrl } from './common.mjs';
+import { openaiEnabled } from './oaicheck.mjs';
 
 export const BOARDS = path.join(DATA, 'boards');
 const W = 480, H = 270, PAD = 4, LABEL = 20, COLS = 4;
@@ -73,6 +74,6 @@ export function boardState(key) {
   let tg = null; try { tg = boardTarget(key, { three: !!meta?.three }); } catch { /* */ }
   if (!meta || !st) return { key, state: 'none', stateRu: 'раскадровки нет', target: !!tg };
   const fresh = !!tg && meta.sig === tg.sig;
-  const ai = readJson(f.ai, null);
+  const ai = openaiEnabled() ? readJson(f.ai, null) : null;   // проверка моделью выключена: прежние отчёты не показываются
   return { key, state: fresh ? 'fresh' : 'stale', stateRu: fresh ? 'раскадровка по нынешнему плану' : 'план изменён после раскадровки', meta, url: fileUrl(f.image, st.mtimeMs), ai: ai && ai.sig === meta.sig && (ai.errors?.length || 0) <= 0.2 * Math.max(1, ai.frames || 0) ? ai : null };
 }

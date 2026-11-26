@@ -11,6 +11,7 @@ import { spawnSync, execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { parseArgv, sendEvent, sessionName, writeJsonAtomic } from '../lib/common.mjs';
 import * as B from '../lib/board.mjs';
+import { openaiEnabled, OFF_WHY } from '../lib/oaicheck.mjs';
 
 const STUDIO = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const ENGINE = path.join(path.dirname(STUDIO), 'sancho-engine');
@@ -69,7 +70,7 @@ async function make() {
     const meta = { key, title: tg.title, sig: tg.sig, three: !!a.three, made: new Date().toISOString(), shots: new Set(tg.shots.map((s) => s.n)).size, frames, sec: Math.round((Date.now() - t0) / 1000) };
     writeJsonAtomic(f.meta, meta);
     say(`${key}: раскадровка ${f.image} (${frames.length} кадров, ${meta.sec} с)`);
-    if (!a['no-ai']) await aiStep(meta);
+    if (!a['no-ai'] && openaiEnabled()) await aiStep(meta);
     await sendEvent({ stage: 'board', status: 'done', scene: key, session: sessionName(a.session) || 'Студия: раскадровка', message: `${key}: раскадровка по нынешнему плану (${frames.length} кадров, ${Math.round((Date.now() - t0) / 1000)} с): node studio/bin/board.mjs show --scene ${key}`, image: f.image, source: 'agent' }).catch(() => {});
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
   return 0;
@@ -83,6 +84,7 @@ if (cmd === 'make' || cmd === 'ai') {
     else {
       const st = B.boardState(key);
       if (!st.meta) { console.error(`${key}: раскадровки нет: board.mjs make --scene ${key}`); code = 2; }
+      else if (!openaiEnabled()) { console.log(OFF_WHY); code = 0; }   // выключено: прежний отчёт модели не перезаписывается
       else { await aiStep(st.meta); code = 0; }
     }
   } catch (e) {

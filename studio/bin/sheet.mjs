@@ -19,6 +19,7 @@
 // empty (нет пустых и скучных кадров), heads (нет чужих голов у объектива).
 import { parseArgv, sessionName, sendEvent } from '../lib/common.mjs';
 import * as S from '../lib/sheets.mjs';
+import { openaiEnabled, OFF_WHY } from '../lib/oaicheck.mjs';
 import { viaQueue } from '../lib/heavy.mjs';
 
 const a = parseArgv(process.argv.slice(2), ['json', 'help', 'force', 'no-ai']);
@@ -70,7 +71,7 @@ async function main() {
       // темп сцены против эталона (п. 20): совет, сдачу не держит
       for (const l of S.tempoLines(S.sceneTempo(sc))) say(`  ${l}`);
       // проверка кадров листа моделью OpenAI (lib/oaicheck.mjs): находки ложатся в лист, check потребует их отметить
-      if (!a['no-ai']) await aiOf(sc);
+      if (!a['no-ai'] && openaiEnabled()) await aiOf(sc);
     }
     if (scenes.length > 1) say(`снято ${made}, свежих уже было ${kept}`);
     if (scenes.length === 1 && made) say(`Открой картинку, пройди каждый план по классам (sheet.mjs show), запиши: sheet.mjs check --scene ${scenes[0].key} ...`);
@@ -79,6 +80,7 @@ async function main() {
   if (cmd === 'ai') {
     const sc = typeof a.scene === 'string' ? S.sceneOf(a.scene) : null;
     if (!sc) { console.error(`нет сцены ${a.scene}`); return 2; }
+    if (!openaiEnabled()) { say(OFF_WHY); return 0; }
     await aiOf(sc);
     return 0;
   }
@@ -94,7 +96,7 @@ async function main() {
     const prec = S.aiPrecision().byClass;
     if (st.ai) for (const [k, list] of Object.entries(st.ai.byClass)) say(`  модель (${st.ai.model}) нашла, ${k}${prec[k]?.muted ? ` (приглушено: точность ${Math.round(prec[k].precision * 100)}% на ${prec[k].n} отметках, сдачу не держит)` : ''}: ${list.join('; ')}`);
     else if (st.aiFailed) say(`  модель лист НЕ смотрела: без ответа ${st.aiFailed.errors} кадров из ${st.aiFailed.frames} (${st.aiFailed.why}); проверь лист глазами, модель потом: sheet.mjs ai --scene ${sc.key}`);
-    else if (st.sheet) say('  модель лист ещё не смотрела (sheet.mjs ai --scene ...)');
+    else if (st.sheet && openaiEnabled()) say('  модель лист ещё не смотрела (sheet.mjs ai --scene ...)');
     for (const l of S.tempoLines(st.tempo)) say(l);
     if (st.check) say(`прошлая проверка ${st.check.time} («${st.check.session || '?'}»)${st.check.fresh ? '' : ', по прежнему листу'}: ${st.check.open.length ? `открыто: ${st.check.open.map((x) => `${x.id}: ${x.text}`).join('; ')}` : 'без открытых ошибок'}`);
     return 0;
