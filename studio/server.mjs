@@ -18,6 +18,7 @@ import {
 } from './lib/common.mjs';
 import { buildState, episodeToScene, shotAt } from './lib/state.mjs';
 import * as N from './lib/notes.mjs';
+import * as Sheets from './lib/sheets.mjs';
 import * as Flow from './lib/noteflow.mjs';
 import * as Soft from './lib/soft.mjs';
 import { lastEval as lastLearnEval } from './lib/learn.mjs';
@@ -671,6 +672,11 @@ async function handleApi(req, res, url) {
     const body = await readBody(req);
     let ev;
     try { ev = normalizeEvent(body); } catch (e) { return fail(res, 400, e.message); }
+    // сдача анимации только с проверенными листами кадров всех сцен (lib/sheets.mjs; задача владельца 26.11.2026)
+    if (ev.stage === 'animation' && ev.status === 'done' && ev.scene) {
+      const g = sheetGate(ev.scene);
+      if (!g.ok) return fail(res, 409, `сдача анимации не принята: ${g.why}. Листы: node studio/bin/sheet.mjs status --film ${String(ev.scene).split('/')[0]}`);
+    }
     appendEventLine(ev);
     pumpEvents();
     const stored = recent.findLast((x) => x.time === ev.time && x.stage === ev.stage && x.message === ev.message) || ev;
@@ -818,6 +824,11 @@ async function handleApi(req, res, url) {
     const sheet = loadSheet(ep), dir = filmPaths(ep).dir;
     const withUrl = (list) => (list || []).map((x) => ({ ...x, cardUrl: x.card && statSafe(path.join(dir, x.card)) ? `${fileUrl(path.join(dir, x.card))}?v=${Math.round(statSafe(path.join(dir, x.card)).mtimeMs)}` : null }));
     return json(res, 200, { ep, state: sheetState(ep), review: assetsReview(ep), sheet: sheet ? { ...sheet, heroes: withUrl(sheet.heroes), items: withUrl(sheet.items), mobs: withUrl(sheet.mobs), places: withUrl(sheet.places) } : null });
+  }
+  // листы кадров и самопроверка аниматоров (lib/sheets.mjs): по фильмам, сцена -> лист, проверка, открытые ошибки
+  if (p === '/api/sheets' && m === 'GET') {
+    if (!sheetsCache || Date.now() - sheetsCache.at > 8000) sheetsCache = { at: Date.now(), body: { films: Sheets.sheetFilms().map((f) => Sheets.filmSheets(f)), checks: Sheets.CHECKS } };
+    return json(res, 200, sheetsCache.body);
   }
   if (p === '/api/review' && m === 'GET') {
     const asked = url.searchParams.get('ep');
@@ -1134,6 +1145,17 @@ async function siteBody(me) {
 // Любой Host, любой адрес клиента: это интернет. Без входа открыты только страница входа и её файлы. Со входом: страница,
 // /api/site, видео и картинки серии, кадры заметок, новая заметка, ответ на заметку и решение по черновику фильма
 // («всё готово: финальный рендер» или «нужны правки»). Всё остальное: 404.
+/** ворота сдачи анимации: фильм целиком (у каждой сцены проверенный лист) или одна сцена FILM/SCENE */
+let sheetsCache = null;
+function sheetGate(scene) {
+  const key = String(scene);
+  if (!key.includes('/')) return Sheets.gate(key);
+  const sc = Sheets.sceneOf(key);
+  if (!sc) return { ok: false, why: `нет сцены ${key}` };
+  const st = Sheets.sceneState(sc);
+  return { ok: st.state === 'checked', why: st.state === 'checked' ? 'лист проверен' : `${key}: ${st.stateRu}` };
+}
+
 const gate = G.createGate({ log });
 const loginLimiter = G.createLimiter();
 const loginTurns = G.createTurns({ delayMs: 2000, max: 60 });        // при подборе кода: одна проверка раз в две секунды

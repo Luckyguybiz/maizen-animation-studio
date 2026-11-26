@@ -5,7 +5,7 @@
 // Данные: /api/state (episodes и scenes) и /api/pipeline (на каком шаге фильм: что сейчас на одобрении).
 import { h, fmtDur, when } from './util.js';
 
-const V = { root: null, video: null, list: null, head: null, items: [], cur: null, auto: true, go: null, pipe: null, pipeAt: 0, st: null, open: new Set(), picked: false };
+const V = { root: null, video: null, list: null, head: null, items: [], cur: null, auto: true, go: null, pipe: null, pipeAt: 0, st: null, open: new Set(), picked: false, sheets: null, sheetsAt: 0 };
 
 const newer = (a, b) => Date.parse(a || 0) > Date.parse(b || 0);
 /** шаг фильма из конвейера: { state, note } */
@@ -119,7 +119,8 @@ function next(step = 1) {
 
 function paint() {
   const cur = V.items.find((x) => x.id === V.cur);
-  V.head.replaceChildren(
+  // (replaceChildren печатает null строкой: пустые места убираются)
+  V.head.replaceChildren(...[
     cur?.old ? h('span', { class: 'chip bad', title: 'это прошлая версия: то, что ждёт решения, стоит слева сверху' }, 'СТАРАЯ ВЕРСИЯ, не для проверки') : null,
     h('b', null, cur ? `${cur.group}: ${cur.title}` : 'Выберите ролик слева'),
     cur ? h('span', { class: 'muted' }, ` ${fmtDur(cur.duration)}${cur.updated ? `, обновлено ${when(cur.updated)}` : ''}`) : null,
@@ -127,7 +128,7 @@ function paint() {
     h('button', { class: 'btn small ghost', onclick: () => next(-1), title: 'предыдущий ролик этого списка' }, 'назад'),
     h('button', { class: 'btn small ghost', onclick: () => next(1), title: 'следующий ролик этого списка' }, 'дальше'),
     h('label', { class: 'ready-auto', title: 'после конца части сама включается следующая часть' }, h('input', { type: 'checkbox', checked: V.auto, onchange: (e) => { V.auto = e.target.checked; } }), ' подряд'),
-    cur ? h('button', { class: 'btn small', onclick: () => V.go(`scenes/${cur.id}`), title: 'открыть этот ролик во вкладке «Сцены»: там можно оставить правку на нужной секунде' }, 'Оставить правку') : null);
+    cur ? h('button', { class: 'btn small', onclick: () => V.go(`scenes/${cur.id}`), title: 'открыть этот ролик во вкладке «Сцены»: там можно оставить правку на нужной секунде' }, 'Оставить правку') : null].filter(Boolean));
   for (const el of V.list.querySelectorAll('[data-id]')) el.classList.toggle('on', el.dataset.id === V.cur);
 }
 
@@ -145,6 +146,25 @@ function fold(key, summary, ...kids) {
   d.open = V.open.has(key);
   d.addEventListener('toggle', () => { if (d.open) V.open.add(key); else V.open.delete(key); });
   return d;
+}
+
+/** листы кадров фильма (studio/bin/sheet.mjs): аниматор проверил каждую сцену до сдачи; лист открывается картинкой */
+const SHEET_CHIP = { checked: ['ok', 'проверен'], issues: ['bad', 'ошибки'], unchecked: ['warn', 'не проверен'], nosheet: ['warn', 'листа нет'], novideo: ['', 'ролика нет'] };
+function sheetsFold(film) {
+  const f = (V.sheets?.films || []).find((x) => x.film === film);
+  if (!f || !f.total) return null;
+  const bad = f.scenes.filter((r) => r.state === 'issues').length;
+  const head = `Листы кадров: проверено ${f.checked} из ${f.total}${bad ? `, с ошибками ${bad}` : ''}`;
+  return fold(`sheets:${film}`, head,
+    h('div', { class: 'ready-hint muted' }, 'три кадра на каждый план сцены; аниматор сам проходит лист по классам ошибок до сдачи, без проверки сдача не принимается'),
+    ...f.scenes.map((r) => {
+      const [cls, word] = SHEET_CHIP[r.state] || ['', r.state];
+      const known = r.check?.items ? Object.entries(r.check.items).filter(([, v]) => v.state !== 'ok').map(([k, v]) => `${(V.sheets.checks || []).find((c) => c.id === k)?.ru || k}: ${v.text}`) : [];
+      return h('div', { class: 'ready-item', title: [r.stateRu, ...known].join('\n') },
+        h('span', { class: 'ready-t' }, `${r.id} ${r.title && r.title !== r.id ? r.title : ''}`),
+        h('span', { class: `chip ${cls}` }, word),
+        r.sheet?.url ? h('button', { class: 'btn small ghost', onclick: () => window.open(r.sheet.url, '_blank'), title: 'открыть лист кадров сцены картинкой' }, 'лист') : null);
+    }));
 }
 
 function render() {
@@ -175,9 +195,10 @@ function render() {
       h('div', { class: 'ready-gt' }, h('b', null, f.title)),
       f.hint ? h('div', { class: 'ready-hint muted' }, f.hint) : null,
       ...f.items.map(row),
-      f.parts.length ? fold(`parts:${f.key}`, `${f.partsTitle || 'Части'} (${f.parts.length}, ${fmtDur(sum(f.parts))})`, ...f.parts.map(row)) : null)),
-    old.length ? fold('old', `Старые версии (${old.reduce((a, g) => a + g.items.length, 0)})`,
-      h('div', { class: 'ready-hint muted' }, 'прошлые черновики, прежний финал, превью, ранние пробы: на одобрение не идут'),
+      f.parts.length ? fold(`parts:${f.key}`, `${f.partsTitle || 'Части'} (${f.parts.length}, ${fmtDur(sum(f.parts))})`, ...f.parts.map(row)) : null,
+      sheetsFold(f.key))),
+    old.length ? fold('old', `Старые версии (${old.reduce((a, g) => a + g.items.length, 0)}): не смотреть`,
+      h('div', { class: 'ready-hint muted' }, 'не смотреть: прошлые черновики, прежний финал, превью, ранние пробы; на одобрение не идут, правки к ним не нужны'),
       ...old.map((g) => h('div', { class: 'ready-old' },
         h('div', { class: 'ready-gt' }, h('b', null, g.title), h('span', { class: 'muted' }, ` ${fmtDur(sum(g.items))}`)),
         g.hint ? h('div', { class: 'ready-hint muted' }, g.hint) : null,
@@ -208,6 +229,10 @@ export function show(root, st, go) {
   }
   render();
   // на каком шаге фильмы (что на одобрении): конвейер; не чаще раза в 15 секунд
+  if (Date.now() - V.sheetsAt > 20000) {
+    V.sheetsAt = Date.now();
+    fetch('/api/sheets').then((r) => (r.ok ? r.json() : null)).then((x) => { if (x) { V.sheets = x; render(); } }).catch(() => {});
+  }
   if (Date.now() - V.pipeAt > 15000) {
     V.pipeAt = Date.now();
     fetch('/api/pipeline').then((r) => (r.ok ? r.json() : null)).then((p) => { if (p) { V.pipe = p; render(); } }).catch(() => {});

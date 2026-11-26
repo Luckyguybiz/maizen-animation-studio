@@ -1,0 +1,93 @@
+#!/usr/bin/env node
+// Лист кадров сцены и самопроверка аниматора перед сдачей (studio/lib/sheets.mjs; задача владельца 26.11.2026: «глаза до
+// владельца»: аниматор сам смотрит каждый план до того, как ролик увидит владелец).
+//
+//   node studio/bin/sheet.mjs make --scene ep2-beach/part5         снять лист сцены (три кадра на план, одна картинка)
+//   node studio/bin/sheet.mjs make --film episode1                 листы всех сцен фильма (снимаются только устаревшие)
+//   node studio/bin/sheet.mjs show --scene ep2-beach/part5         где картинка и что на ней проверять
+//   node studio/bin/sheet.mjs check --scene ep2-beach/part5 --session "ИМЯ" --ok faces,action,grip,float,empty,heads
+//        [--issue "grip=план 5: лопата в спине"] [--known "empty=план 2: пауза перед криком, так задумано"]
+//   node studio/bin/sheet.mjs status --film episode1 [--json]      по каждой сцене: лист, проверка, открытые ошибки
+//   node studio/bin/sheet.mjs gate --film episode1                 можно ли сдавать анимацию (код 0 да, 6 нет)
+//
+// Порядок аниматора: нарисовал сцену -> make -> открой картинку (Read) и пройди КАЖДЫЙ план по классам ниже -> check.
+// Нашёл ошибку: --issue, исправь план, перерисуй, снова make и check. Сдача анимации (event.mjs --stage animation
+// --status done --scene <фильм>) не принимается, пока у каждой сцены нет свежей проверки без --issue.
+// Классы: faces (лица видны), action (действие понятно), grip (предмет в кисти), float (никто не висит и не пропал),
+// empty (нет пустых и скучных кадров), heads (нет чужих голов у объектива).
+import { parseArgv, sessionName, sendEvent } from '../lib/common.mjs';
+import * as S from '../lib/sheets.mjs';
+import { viaQueue } from '../lib/heavy.mjs';
+
+const a = parseArgv(process.argv.slice(2), ['json', 'help', 'force']);
+const cmd = a._[0];
+const list = (v) => (v === undefined || v === true ? [] : Array.isArray(v) ? v : [v]);
+const say = (s) => process.stdout.write(`${s}\n`);
+
+function usage(code = 2) {
+  say(`node studio/bin/sheet.mjs make --scene FILM/SCENE | --film FILM [--force]
+node studio/bin/sheet.mjs show --scene FILM/SCENE
+node studio/bin/sheet.mjs check --scene FILM/SCENE --session NAME --ok ${S.CHECKS.map((c) => c.id).join(',')} [--issue "класс=план N: что не так"] [--known "класс=план N: почему так оставлено"]
+node studio/bin/sheet.mjs status --film FILM [--json]
+node studio/bin/sheet.mjs gate --film FILM
+Классы: ${S.CHECKS.map((c) => `${c.id} (${c.ru})`).join(', ')}`);
+  return code;
+}
+
+async function main() {
+  if (!cmd || a.help) return usage(a.help ? 0 : 2);
+  if (cmd === 'make') {
+    const scenes = typeof a.scene === 'string' ? [S.sceneOf(a.scene)] : typeof a.film === 'string' ? S.filmScenes(a.film) : [];
+    if (!scenes.length || scenes.some((x) => !x)) { console.error(`нет сцены: ${a.scene || a.film} (status --film покажет сцены фильма)`); return 2; }
+    // листы многих сцен это минуты ffmpeg: через очередь (одна тяжёлая задача на машину); одна сцена ~15 с, сразу
+    const stale = scenes.filter((sc) => { const st = S.sceneState(sc); return st.state !== 'novideo' && (a.force || !st.sheet?.fresh); });
+    if (stale.length > 2 && viaQueue({ label: `листы кадров ${a.film || a.scene}: ${stale.length} сцен`, stage: 'sheet', scene: a.film || a.scene, session: typeof a.session === 'string' ? a.session : undefined })) return new Promise(() => {});
+    let made = 0, kept = 0;
+    for (const sc of scenes) {
+      const st = S.sceneState(sc);
+      if (st.state === 'novideo') { say(`${sc.key}: ролика нет, пропущено`); continue; }
+      if (!a.force && st.sheet?.fresh) { kept++; continue; }
+      const t = Date.now();
+      try { const m = S.makeSheet(sc); made++; say(`${sc.key}: лист ${m.image} (${m.shots} планов, ${((Date.now() - t) / 1000).toFixed(1)} с)`); }
+      catch (e) { console.error(`${sc.key}: лист не снят: ${e.message.split('\n')[0]}`); process.exitCode = 1; }
+    }
+    if (scenes.length > 1) say(`снято ${made}, свежих уже было ${kept}`);
+    if (scenes.length === 1 && made) say(`Открой картинку, пройди каждый план по классам (sheet.mjs show), запиши: sheet.mjs check --scene ${scenes[0].key} ...`);
+    return process.exitCode || 0;
+  }
+  if (cmd === 'show') {
+    const sc = typeof a.scene === 'string' ? S.sceneOf(a.scene) : null;
+    if (!sc) { console.error(`нет сцены ${a.scene}`); return 2; }
+    const st = S.sceneState(sc);
+    say(`${sc.key} «${sc.title}»: ${st.stateRu}`);
+    say(st.sheet ? `лист: ${st.sheet.image}${st.sheet.fresh ? '' : ' (УСТАРЕЛ: ролик перерисован, сними заново: make)'}` : `листа нет: node studio/bin/sheet.mjs make --scene ${sc.key}`);
+    say('Строка листа = план (подпись: номер плана, секунды в сцене, длина), три кадра: начало, середина, конец. Проверь каждый план:');
+    for (const c of S.CHECKS) say(`  ${c.id.padEnd(7)} ${c.ru}: ${c.hint}`);
+    if (st.check) say(`прошлая проверка ${st.check.time} («${st.check.session || '?'}»)${st.check.fresh ? '' : ', по прежнему листу'}: ${st.check.open.length ? `открыто: ${st.check.open.map((x) => `${x.id}: ${x.text}`).join('; ')}` : 'без открытых ошибок'}`);
+    return 0;
+  }
+  if (cmd === 'check') {
+    if (typeof a.scene !== 'string') return usage();
+    const items = {};
+    for (const id of String(a.ok === true ? '' : a.ok || '').split(',').map((x) => x.trim()).filter(Boolean)) items[id] = { state: 'ok' };
+    const take = (v, state) => { for (const x of list(v)) { const m = /^\s*([a-z]+)\s*=\s*([\s\S]+)$/.exec(String(x)); if (!m) throw new Error(`«${x}»: нужно класс=текст`); items[m[1]] = { state, text: m[2].trim() }; } };
+    try {
+      take(a.issue, 'issue'); take(a.known, 'known');
+      const st = S.recordCheck(a.scene, { session: sessionName(a.session), items });
+      say(`${a.scene}: проверка записана: ${st.stateRu}`);
+      await sendEvent({ stage: 'sheet', status: st.state === 'checked' ? 'done' : 'error', scene: a.scene, session: sessionName(a.session), message: `лист кадров ${a.scene}: ${st.stateRu}`, image: st.sheet?.image, source: 'agent' }).catch(() => {});
+      return st.state === 'checked' ? 0 : 6;
+    } catch (e) { console.error(e.message); return 2; }
+  }
+  if (cmd === 'status' || cmd === 'gate') {
+    if (typeof a.film !== 'string') return usage();
+    const g = S.gate(a.film);
+    if (a.json) { say(JSON.stringify(g, null, 1)); return g.ok ? 0 : 6; }
+    if (cmd === 'status') for (const r of g.scenes) say(`  ${r.state === 'checked' ? 'ок ' : '!! '} ${r.key.padEnd(22)} ${String(r.shots).padStart(3)} планов  ${r.stateRu}${r.check?.items ? Object.entries(r.check.items).filter(([, v]) => v.state === 'known').map(([k, v]) => `; оставлено ${k}: ${v.text}`).join('') : ''}`);
+    say(`${a.film}: ${g.ok ? 'можно сдавать анимацию' : 'сдавать нельзя'}: ${g.why}`);
+    return g.ok ? 0 : 6;
+  }
+  return usage();
+}
+
+process.exitCode = await main();

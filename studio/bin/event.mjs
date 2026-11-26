@@ -19,6 +19,18 @@ const input = {
 };
 for (const k of Object.keys(input)) if (input[k] === undefined || input[k] === true) delete input[k];
 input.stage = String(a.stage);
+// сдача анимации только с проверенными листами кадров (lib/sheets.mjs): проверяет и сервер, здесь то же для записи в
+// файл, когда сервер не отвечает
+if (input.stage === 'animation' && input.status === 'done' && input.scene) {
+  const S = await import('../lib/sheets.mjs');
+  const key = String(input.scene);
+  const g = key.includes('/') ? (() => { const sc = S.sceneOf(key); const st = sc && S.sceneState(sc); return { ok: st?.state === 'checked', why: st ? `${key}: ${st.stateRu}` : `нет сцены ${key}` }; })() : S.gate(key);
+  if (!g.ok) {
+    console.error(`сдача анимации не принята: ${g.why}
+Листы кадров: node studio/bin/sheet.mjs status --film ${key.split('/')[0]}; снять: sheet.mjs make, посмотреть, записать: sheet.mjs check`);
+    process.exit(6);
+  }
+}
 try {
   const r = await sendEvent(input, { preferFile: !!a.file });
   if (a.json) console.log(JSON.stringify(r.event));
