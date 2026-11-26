@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
-import { GPU_DIR, readJson } from './common.mjs';
+import { GPU_DIR, DATA, readJson } from './common.mjs';
 import { machineConfig } from './machine.mjs';
 
 export const TICKETS = path.join(GPU_DIR, 'tickets');
@@ -78,7 +78,41 @@ const agedOf = (t, now) => (now - Date.parse(t.created) > AGE_MS ? 0 : 1);
 /** порядок ожидания: модели позади всех; ждущие дольше 15 минут вперёд всех по старшинству, даже срочных (сессия,
  *  ставившая каждую задачу с --priority, держала кусок черновика 37 минут); дальше срочные, короткие раньше длинных,
  *  при равенстве кто раньше встал */
-export const byOrder = (a, b, now = Date.now()) => yields(a) - yields(b) || agedOf(a, now) - agedOf(b, now)
+/**
+ * Ступень конвейера (список инженера 26.11.2026, п. 1: производство ждало в очереди 1152 минуты за сутки):
+ * 0 — сцена, к которой есть открытые правки владельца или менеджера, и кусок черновика фильма на одобрение;
+ * 1 — остальное производство (рендеры, листы, раскадровки, сборки планов, голоса);
+ * 2 — опыты и сверки инженеров: только когда нет задач производства (кроме сверки перед слиянием, по слову координатора).
+ */
+let peopleScenes = { at: 0, mtime: -1, set: new Set() };
+function scenesWithNotes() {
+  if (Date.now() - peopleScenes.at < 5000) return peopleScenes.set;
+  const f = path.join(DATA, 'notes.json');
+  let mt = 0; try { mt = fs.statSync(f).mtimeMs; } catch { /* заметок нет */ }
+  if (mt !== peopleScenes.mtime) {
+    const set = new Set();
+    try {
+      const raw = JSON.parse(fs.readFileSync(f, 'utf8'));
+      for (const n of Array.isArray(raw) ? raw : raw.notes || []) {
+        if ((n.author === 'owner' || n.author === 'manager') && (n.status === 'open' || n.status === 'in_progress') && n.scene) { set.add(n.scene); set.add(String(n.scene).split('/')[0]); }
+      }
+    } catch { /* заметки не прочитались: ступени по этапу */ }
+    peopleScenes = { at: Date.now(), mtime: mt, set };
+  }
+  peopleScenes.at = Date.now();
+  return peopleScenes.set;
+}
+export function tierOf(t) {
+  const label = String(t.label || ''), session = String(t.session || '');
+  if ((/^Инженер/.test(session) && ['check', 'gpu'].includes(t.stage)) || /^(опыт|проба)/i.test(label) || /^сверка (планов|ключей)/i.test(label)) {
+    if (!/слиян/i.test(label)) return 2;
+  }
+  if (t.stage === 'draft' || (t.scene && scenesWithNotes().has(t.scene))) return 0;
+  return 1;
+}
+/** порядок ожидания: модели позади всех; ступень конвейера; ждущие дольше 15 минут вперёд по старшинству (даже срочных);
+ *  дальше срочные, короткие раньше длинных, при равенстве кто раньше встал */
+export const byOrder = (a, b, now = Date.now()) => yields(a) - yields(b) || tierOf(a) - tierOf(b) || agedOf(a, now) - agedOf(b, now)
   || (agedOf(a, now) ? (Number(b.priority) || 0) - (Number(a.priority) || 0) || lenOf(a) - lenOf(b) : 0) || String(a.created).localeCompare(String(b.created));
 
 /** очередь как её видит страница и gpu.mjs status: мёртвые билеты убираются */
