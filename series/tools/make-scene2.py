@@ -60,6 +60,8 @@ shots, lines, cues = [], [], []
 OUTSIDE = []                            # the night shots outside where JJ sleeps in the window
 T = [0.0]
 
+
+ACCEPT = []   # gaps accepted at a shot (the sheets of 26.11)
 
 def shot(dur, actors, c, fx=None, light=MOON, **kw):
     s = {'dur': dur, 'at': [0, 0, 0, 0], 'actors': actors, 'cam': c, 'light': light}
@@ -102,7 +104,7 @@ def sleeper(face='calm', act=None):
 # 1. night: the house in the moonlight, Mikey on guard
 t = shot(2.4, {
     'MIKS': actor(*GUARD, 180, 'arms_crossed', 'calm', act=[{'t': 0.8, 'turn': 35, 'dur': 0.35}, {'t': 1.6, 'turn': -35, 'dur': 0.35}]),
-}, cam('MIKS', [-26.0, 8.5, 6.0], [-42.0, 4.0, -15.0], 46, move='push', amt=0.12), establish=True)
+}, cam('MIKS', [-34.8, 6.0, -5.6], [-42.0, 4.0, -15.0], 46, move='push', amt=0.12), establish=True)
 say(t + 0.15, 'MIKS', 'All quiet.', 1.0)
 
 # 2. he yawns
@@ -169,6 +171,7 @@ t = shot(1.5, {
 cue(t + 0.4, 'random/pop', -8)
 
 # 6. she tiptoes past the sleeping guard to the bedroom window, the same bouncing sneak, snickering
+ACCEPT.append({'gap': f'empty@{len(shots)}', 'why': 'немая реакция лица 1.5 с со сменой выражения: ночная пауза сцены'})
 t = shot(2.2, {
     'SIS': actor(*NEAR, 78, 'evil_rub_hands', 'wink', act=[
         {'t': 0.1, 'walk': [list(S2)], 'dur': 1.6, 'gait': 'run'},
@@ -325,6 +328,7 @@ cue(t + 0.5, 'random/orb', -8)
 
 # 17. his turn, from his side: out of the lean he lunges in and his hands land on her; she still laughs, then the blow
 #     wipes the grin off her face
+ACCEPT.append({'gap': f'empty@{len(shots)}', 'why': 'немая реакция лица 1.5 с со сменой выражения: ночная пауза сцены'})
 t = shot(1.6, {
     'MIKS': actor(*FIGHT, 90, 'recoil_back', 'fear', act=[{'t': 0.1, 'face': 'anger'},
                                                           {'t': 0.18, 'pose': 'push_hands', 'face': 'shout', 'dur': 0.2},
@@ -412,7 +416,7 @@ plan = {
                   'woodIn': [[-52.5, -37.5, -32.5, -20.0]], 'gain': -12},
         'sources': {'game': SND},
     },
-    'accept': [{'gap': f'{k} JJP@{i}', 'why': 'JJ спит в кровати, его видно в окно с улицы: фон, не действие'} for i in OUTSIDE for k in ('idle', 'frozen')]
+    'accept': ACCEPT + [{'gap': f'{k} JJP@{i}', 'why': 'JJ спит в кровати, его видно в окно с улицы: фон, не действие'} for i in OUTSIDE for k in ('idle', 'frozen')]
     + [{'gap': f'veil SIS@{WINDOW_IN}', 'why': 'сестра заглядывает в окно снаружи, кадр из комнаты: стекло между объективом и ней по замыслу'}]
     + [{'gap': 'slide SIS@6', 'why': 'сестра на цыпочках подкрадывается к Майки: ступни сдвигаются на 0,36 стада за 6 стад пути'}],
 }

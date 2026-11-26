@@ -98,7 +98,7 @@ t = shot(2.2, {
         {'t': 0.05, 'walk': [[-41.5, -4.5]], 'dur': 2.1},
         {'t': 1.1, 'pose': 'look_over_shoulder'},
     ]),
-}, cam('JJ', [-24, 9.5, 9], [-41, 4.5, -8], 46, move='push', amt=0.15), establish=True)
+}, cam('JJ', [-33.4, 6.8, -0.4], [-41, 4.5, -8], 46, move='push', amt=0.15), establish=True)
 say(t + 0.1, 'JJ', "Oh no, she's coming tonight!", 2.0)
 # 1c. the hook at the second second (the owner, 24.11: «хук: на 2 секунде вампир хитро посмотрел бы»): meanwhile on
 # the street the dark sister from below, rubbing her hands
@@ -163,6 +163,7 @@ t = shot(2.5, {
 cue(t + 1.1, 'note/bass', -4)
 
 # 5. JJ in a panic: a punch in and a shake on the scream
+ACCEPT.append({'gap': f'empty@{len(shots)}', 'why': 'страх JJ без слов: жесты, прыжок испуга и звук баса, лицо читается весь план'})
 t = shot(2.5, {
     'JJ': actor(-45.0, -28.5, 180, 'scared_hands_up', 'fear', act=[
         {'t': 0.6, 'pose': 'scream_arms_up', 'face': 'cry', 'lift': 0.6},

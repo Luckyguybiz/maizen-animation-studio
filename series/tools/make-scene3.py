@@ -76,6 +76,8 @@ T = [0.0]
 
 
 OUTSIDE = []                            # the night shots outside where JJ sleeps in the window
+
+ACCEPT = []   # gaps accepted at a shot (the sheets of 26.11)
 
 def shot(dur, actors, c, fx=None, light=MOON, **kw):
     s = {'dur': dur, 'at': [0, 0, 0, 0], 'actors': actors, 'cam': c, 'light': light}
@@ -117,7 +119,7 @@ R_AT_Q = yaw_to(R, Q)        # he turned round to her
 # 1. the town at night from above, the house and its guard
 t = shot(2.6, {
     'MIKS': actor(*GUARD, 180, 'proud_hands_hips', 'smug', act=[{'t': 0.9, 'turn': 30, 'dur': 0.35}, {'t': 1.8, 'turn': -30, 'dur': 0.35}]),
-}, cam('MIKS', [-20.0, 14.0, 14.0], [-42.0, 3.5, -12.0], 46, move='push', amt=0.15), establish=True)
+}, cam('MIKS', [-33.2, 7.7, -1.6], [-42.0, 3.5, -12.0], 46, move='push', amt=0.15), establish=True)
 say(t + 0.15, 'MIKS', 'Finally, some peace and quiet.', 1.8)
 
 # 2. a purple swirl on the street: she is back, in a puff
@@ -276,6 +278,7 @@ cue(t + 0.8, 'note/harp2', -6)
 cue(t + 1.5, 'random/pop', -4)
 
 # 13. charmed: heart eyes, a pink bow, hearts round his head
+ACCEPT.append({'gap': f'empty@{len(shots)}', 'why': 'лицо без слов 2.5 с: герой просыпается, смена выражения и звук'})
 t = shot(2.2, {
     'MIKC': actor(*R, R_AT_Q, 'dizzy_sway', 'love', act=[{'t': 0.7, 'pose': 'proud_chest_out'}, {'t': 1.5, 'turn': 15, 'dur': 0.3}]),
 }, cam('MIKC', ahead(R, Q, 5.2, 4.5), [R[0], 4.5, R[1]], 44, move='push', amt=0.1),
@@ -381,7 +384,7 @@ plan = {
                   'woodIn': [[-52.5, -37.5, -32.5, -20.0]], 'gain': -12},
         'sources': {'game': SND},
     },
-    'accept': [{'gap': 'slide MIKS@8', 'why': 'Майки ставит блоки руками и шагает вперёд: ступни сдвигаются на 0,23 стада'},
+    'accept': ACCEPT + [{'gap': 'slide MIKS@8', 'why': 'Майки ставит блоки руками и шагает вперёд: ступни сдвигаются на 0,23 стада'},
                {'gap': f'slide SIS@{N_RUN}', 'why': 'она сжимается в облачко дыма: ступни сходятся к середине, это трюк'},
                {'gap': f'slide SIS@{N_BOO}', 'why': 'она вырастает из облачка дыма за его спиной: ступни расходятся, это трюк'},
                # (moved here from film.py's OLD_PATCH['scene3'], the shots renumbered after the scenarist's inserts of 25.11)
