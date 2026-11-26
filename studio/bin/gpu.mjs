@@ -164,7 +164,9 @@ const RUN_FLAGS = ['no-progress', 'shell', 'quiet'];
 const o = parseArgv(rest.slice(0, sep), ['priority', 'ignore-foreign', ...RUN_FLAGS]);
 const command = rest.slice(sep + 1);
 const session = sessionName(o.session);
-const stage = typeof o.stage === 'string' ? o.stage : 'gpu';
+// MAIZEN_GPU_STAGE: этап для всех задач процесса и его детей (студия запускает так перерисовку черновика эпизода сама:
+// render-film.py ставит куски этапом auto, и они идут после всех задач сессий; lib/rerender.mjs)
+const stage = process.env.MAIZEN_GPU_STAGE || (typeof o.stage === 'string' ? o.stage : 'gpu');
 const scene = typeof o.scene === 'string' ? o.scene : undefined;
 const label = typeof o.label === 'string' ? o.label : command.map((x) => path.basename(x)).join(' ').slice(0, 120);
 const weight = Math.max(1, Math.min(8, Number(o.weight) || 1));

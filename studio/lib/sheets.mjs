@@ -30,8 +30,8 @@ export const CHECKS = [
   { id: 'look', ru: 'облик героя цел', hint: 'скин без чёрных полос и дыр, руки и ноги на месте, ноги не слиплись одним блоком' },
 ];
 const CHECK_IDS = new Set(CHECKS.map((c) => c.id));
-// кадры листа для проверки моделью (lib/oaicheck.mjs): крупнее клеток листа
-const BW = 960, BH = 540;
+// кадры листа для проверки моделью (lib/oaicheck.mjs) берутся в разрешении ролика: на 80 кадрах прошлых правок 1920x1080
+// поймали 64%, уменьшенные до 960x540 — 60% (studio/tools/oai-measure.mjs, 26.11.2026)
 const W = 320, H = 180, PAD = 4, LABEL = 22;
 const FONT_DIR = path.join(STUDIO, 'fonts'), FONT = 'DejaVuSans-Bold.ttf';
 
@@ -227,7 +227,7 @@ export function makeSheet(sc) {
       const uniq = [...new Set(want.map((w) => w.n))].sort((a, b) => a - b);
       const sel = uniq.map((n) => `eq(n\\,${n})`).join('+');
       execFileSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', '-ss', from.toFixed(3), '-i', video, '-t', (to - from + 0.2).toFixed(3), '-an',
-        '-vf', `fps=${fps},select='${sel}',scale=${BW}:${BH}`, '-fps_mode', 'passthrough', '-q:v', '3', path.join(tmp, `g${g}-f%04d.jpg`)], { windowsHide: true, stdio: 'ignore', timeout: 300000 });
+        '-vf', `fps=${fps},select='${sel}'`, '-fps_mode', 'passthrough', '-q:v', '3', path.join(tmp, `g${g}-f%04d.jpg`)], { windowsHide: true, stdio: 'ignore', timeout: 300000 });
       const got = fs.readdirSync(tmp).filter((x) => x.startsWith(`g${g}-f`)).sort();
       const byN = new Map(uniq.map((n, i) => [n, got[i] ? path.join(tmp, got[i]) : got.length ? path.join(tmp, got[got.length - 1]) : null]));
       for (const w of want) pick.set(w.key, byN.get(w.n));

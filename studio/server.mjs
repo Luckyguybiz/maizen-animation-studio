@@ -22,6 +22,7 @@ import * as Sheets from './lib/sheets.mjs';
 import * as Seg from './lib/segcache.mjs';
 import * as Join from './lib/join.mjs';
 import * as Rerender from './lib/rerender.mjs';
+import * as Board from './lib/board.mjs';
 import { speedReport } from './lib/speed.mjs';
 import * as Flow from './lib/noteflow.mjs';
 import * as Soft from './lib/soft.mjs';
@@ -1396,7 +1397,30 @@ function autoRerender() {
   if (q.running.length || q.waiting.some((t) => t.stage !== 'ai')) return;
   let pick = null;
   try { pick = Rerender.staleParts(Date.now(), new Set([...q.running, ...q.waiting].map((t) => t.scene))).find((x) => !x.why); } catch { return; }
-  if (!pick) return;
+  if (!pick) {
+    // эпизод с планом: перерисовка черновика (render-film.py сам пропускает неизменные куски), его задачи этапом auto
+    for (const film of Sheets.sheetFilms()) {
+      if (!fs.existsSync(path.join(SERIES, film, 'render', 'film.json'))) continue;
+      let stale = 0;
+      try { stale = Sheets.filmScenes(film).filter((x) => /изменена после черновика|ещё нет в нарисованном черновике/.test(x.waiting || '')).length; } catch { continue; }
+      const due = Rerender.planFilmDue(film, { tickets: [...q.running, ...q.waiting], staleScenes: stale });
+      if (!due || due.why) continue;
+      const tool = path.join(SERIES, 'tools', 'render-film.py');
+      if (!fs.existsSync(tool)) continue;
+      try {
+        const child = spawn('python', [tool], { cwd: PROJECT, detached: true, windowsHide: true, stdio: 'ignore', env: { ...process.env, MAIZEN_GPU_STAGE: 'auto', PYTHONIOENCODING: 'utf-8' } });
+        child.on('error', () => { rerenderRun = null; });
+        child.unref();
+        rerenderRun = child.pid;
+        Rerender.logRun({ at: new Date().toISOString(), key: film, film: true, stale });
+        log(`перерисовка сама: черновик ${film} (сцен изменено после черновика: ${stale}, план тих 10 мин, очередь пуста)`);
+        appendEventLine(normalizeEvent({ stage: 'draft', scene: film, status: 'start', message: `${film}: студия сама перерисовывает черновик (сцен изменено после черновика: ${stale}); неизменные куски пропускаются, задачи идут после задач сессий`, source: 'agent', session: 'Студия: перерисовка' }));
+        pumpEvents();
+      } catch (e) { log(`перерисовка сама: черновик ${film} не запустился: ${e.message}`); }
+      return;
+    }
+    return;
+  }
   try {
     const child = spawn(process.execPath, [path.join(STUDIO, 'bin', 'rerender.mjs'), 'run', '--scene', pick.key], { cwd: PROJECT, detached: true, windowsHide: true, stdio: 'ignore' });
     child.on('error', () => { rerenderRun = null; });
@@ -1406,6 +1430,47 @@ function autoRerender() {
   } catch (e) { log(`перерисовка сама: не запустилась: ${e.message}`); }
 }
 setInterval(autoRerender, 60000).unref();
+
+// Раскадровка сама после правки плана (координатор 26.11.2026: лист раскадровки не позже 2 минут после правки плана,
+// аниматор правит план до полного рендера; lib/board.mjs): часть фильма из частей с планом новее ролика или сцена
+// фильма с планом, изменённая после черновика, план 60 с не менялся, раскадровки по нынешнему плану нет. Сначала
+// самая свежая правка; одна за раз; не вышла дважды по одному и тому же плану — сама больше не пробует.
+let boardRun = null;
+const boardFails = new Map();
+function autoBoard() {
+  if (boardRun && pidAlive(boardRun.pid)) return;
+  if (boardRun) { try { if (Board.boardState(boardRun.key).state !== 'fresh') boardFails.set(`${boardRun.key}|${boardRun.sig}`, (boardFails.get(`${boardRun.key}|${boardRun.sig}`) || 0) + 1); } catch { /* */ } boardRun = null; }
+  const now = Date.now(), cand = [];
+  try {
+    for (const x of Rerender.staleParts(now)) {
+      if (x.reason !== 'план новее ролика') continue;
+      const ms = statSafe(x.plan)?.mtimeMs || 0;
+      if (now - ms < 60000 || now - ms > 6 * 3600000) continue;
+      cand.push({ key: x.key, at: ms });
+    }
+    for (const film of Sheets.sheetFilms()) {
+      const fp = path.join(SERIES, film, 'render', 'film.json'), st = statSafe(fp);
+      if (!st || now - st.mtimeMs < 60000) continue;
+      for (const sc of Sheets.filmScenes(film)) if (/изменена после черновика/.test(sc.waiting || '')) cand.push({ key: sc.key, at: st.mtimeMs });
+    }
+  } catch (e) { log(`раскадровка: ${e.message}`); return; }
+  cand.sort((a, b) => b.at - a.at);
+  for (const c of cand) {
+    let st; try { st = Board.boardState(c.key); } catch { continue; }
+    if (st.state === 'fresh') continue;
+    let sig = null; try { sig = Board.boardTarget(c.key)?.sig; } catch { /* */ }
+    if (!sig || (boardFails.get(`${c.key}|${sig}`) || 0) >= 2) continue;
+    try {
+      const child = spawn(process.execPath, [path.join(STUDIO, 'bin', 'board.mjs'), 'make', '--scene', c.key, '--session', 'Студия: раскадровка'], { cwd: PROJECT, detached: true, windowsHide: true, stdio: 'ignore' });
+      child.on('error', () => { boardRun = null; });
+      child.unref();
+      boardRun = { pid: child.pid, key: c.key, sig };
+      log(`раскадровка сама: ${c.key} (план правили ${Math.round((now - c.at) / 60000)} мин назад)`);
+    } catch (e) { log(`раскадровка: не запустилась: ${e.message}`); }
+    return;
+  }
+}
+setInterval(autoBoard, 30000).unref();
 
 function sheetGate(scene) {
   const key = String(scene);

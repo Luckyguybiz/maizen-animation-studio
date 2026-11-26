@@ -74,6 +74,25 @@ export function staleParts(now = Date.now(), queued = new Set()) {
   return out.sort((a, b) => b.quietMin - a.quietMin);
 }
 
+/**
+ * Фильм с планом (эпизод 1) рисуется черновиком кусками (series/tools/render-film.py): неизменные куски он пропускает
+ * сам, изменённые берут из кэша всё, что не менялось. Студия запускает его сама, если: есть сцена, изменённая после
+ * черновика; film.json не менялся 10 минут; сессия не удерживает ни одной сцены фильма; черновик сейчас не рисуется
+ * (нет его задач в очереди, ни один кусок и его журнал не менялись 5 минут). null — запускать не надо.
+ */
+export function planFilmDue(film, { tickets = [], staleScenes = 0, now = Date.now() } = {}) {
+  const render = path.join(SERIES, film, 'render'), plan = statSafe(path.join(render, 'film.json'));
+  if (!plan || !staleScenes) return null;
+  const why = (w) => ({ film, why: w });
+  if (now - plan.mtimeMs < QUIET_MS) return why(`план правят: тишина ${Math.floor((now - plan.mtimeMs) / 60000)} мин из 10`);
+  if (Object.keys(holds(now)).some((k) => k.startsWith(`${film}/`))) return why('сцену фильма удерживает сессия');
+  if (tickets.some((t) => t.scene === film || String(t.scene || '').startsWith(`${film}/`))) return why('черновик уже в очереди');
+  let busy = false;
+  try { for (const n of fs.readdirSync(path.join(render, 'pieces-draft'))) { const st = statSafe(path.join(render, 'pieces-draft', n)); if (st && now - st.mtimeMs < 5 * 60000) { busy = true; break; } } } catch { /* кусков нет */ }
+  if (busy || now - (statSafe(path.join(render, 'film-draft.json'))?.mtimeMs || 0) < 5 * 60000) return why('черновик сейчас рисуется');
+  return { film, why: null, staleScenes };
+}
+
 export function logRun(rec) {
   try { fs.mkdirSync(DATA, { recursive: true }); fs.appendFileSync(LOG, JSON.stringify(rec) + '\n'); } catch { /* журнал не обязателен */ }
 }
