@@ -128,7 +128,26 @@ function showStage(on) {
   });
 }
 
+// Несданная подмена библиотеки (рядом лежит папка lib-new): пока она лежит, студия сама не перерисовывает сцены этой
+// библиотеки. В шапке: какая, с какого времени и чья (26.11.2026: пробная копия пролежала 39 минут, пляж стоял).
+function renderLibSwaps() {
+  const el = $('#libswap');
+  if (!el) return;
+  const list = S.st?.libSwaps ?? [];
+  el.hidden = !list.length;
+  fill(el, list.map((x) => {
+    const min = Math.max(x.minutes ?? 0, Math.round((Date.now() - Date.parse(x.since)) / 60000));
+    const name = String(x.lib).replace(/\/lib$/, '').split('/').pop();
+    return h('span', {
+      class: `dl-pill ${min >= 15 ? 'dl-over' : min >= 5 ? 'dl-soon' : ''}`,
+      title: `библиотека series/${x.lib}: новая лежит рядом (lib-new) с ${clock(x.since)}; ${x.who ? `чья: ${x.who}` : 'чья, неизвестно (lib-swap --check не запускали)'}.${x.held ? ` Из-за неё ждут перерисовки частей: ${x.held}.` : x.film ? ' Сцены этой библиотеки студия сама не перерисовывает, пока она лежит.' : ''} Сдать: node studio/tools/lib-swap.mjs --lib series/${x.lib}`,
+    }, `подмена ${name}: ждёт ${min} мин${x.who ? `, ${x.who.split(' ')[0]}` : ''}`);
+  }));
+}
+setInterval(renderLibSwaps, 30000);
+
 function renderBadges() {
+  renderLibSwaps();
   // «Ждёт тебя»: число пунктов на ярлыке (данные раз в 15 секунд, на любой вкладке)
   Wait.load(() => { const wb = $('#waitBadge'); if (wb) wb.textContent = Wait.count() || ''; });
   { const wb = $('#waitBadge'); if (wb) wb.textContent = Wait.count() || ''; }

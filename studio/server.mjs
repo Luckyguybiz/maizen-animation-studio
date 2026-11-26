@@ -681,6 +681,8 @@ async function stateBody() {
     notes: decorated, noteCounts: N.countNotes(notes),
     sceneNotes: Object.fromEntries(st.scenes.map((s) => [s.id, N.countNotes(notes.filter((n) => n.scene === s.id))])),
     running: runningList(),
+    // (несданные подмены библиотек: шапка показывает, с какого времени лежит lib-new и чья; lib/rerender.mjs)
+    libSwaps: (() => { try { return Rerender.pendingSwaps(); } catch { return []; } })(),
     events: recent.slice(-300),
     files: recentFiles.slice(-60),
   };

@@ -112,6 +112,29 @@ export function partFilms() {
   try { return fs.readdirSync(SERIES).filter((f) => fs.existsSync(path.join(SERIES, f, 'scenes', 'film-list.txt')) && !fs.existsSync(path.join(SERIES, f, 'render', 'film.json'))); } catch { return []; }
 }
 
+/** Библиотеки, рядом с которыми лежит несданная подмена (папка lib-new): пока она лежит, сцены фильма из частей на
+ *  этой библиотеке студия сама не перерисовывает (staleParts ниже). Шапка студии показывает, с какого времени она
+ *  лежит и чья (метка lib-new.owner.json от lib-swap.mjs; без метки: неизвестно). `series`: корень серий (пробы).
+ *  [{ lib, film, since, minutes, who, held }]: held это число частей, которые ждут из-за неё. */
+export function pendingSwaps(now = Date.now(), series = SERIES) {
+  const out = [];
+  let films = [];
+  try { films = fs.readdirSync(series).filter((f) => fs.existsSync(path.join(series, f, 'scenes', 'film-list.txt')) && !fs.existsSync(path.join(series, f, 'render', 'film.json'))); } catch { /* серий нет */ }
+  const libs = [...films.map((film) => ({ film, lib: path.join(series, film, 'lib') })), { film: null, lib: path.join(series, 'tests', 'town', 'lib') }];
+  let stale = null;
+  for (const { film, lib } of libs) {
+    const dir = `${lib}-new`;
+    let st;
+    try { st = fs.statSync(dir); } catch { continue; }
+    if (!st.isDirectory()) continue;
+    const since = Math.min(st.birthtimeMs || st.mtimeMs, st.mtimeMs), owner = readJson(`${dir}.owner.json`, null);
+    let held = 0;
+    if (film && series === SERIES) { try { stale ??= staleParts(now); held = stale.filter((x) => x.film === film && x.libPending).length; } catch { /* */ } }
+    out.push({ lib: path.relative(series, lib).split(path.sep).join('/'), film, since: new Date(since).toISOString(), minutes: Math.max(0, Math.round((now - since) / 60000)), who: typeof owner?.session === 'string' && owner.session !== 'без имени' && Date.parse(owner.at) >= since - 60000 ? owner.session : null, held });
+  }
+  return out;
+}
+
 export function holds(now = Date.now()) {
   const all = readJson(HOLDS, {}) || {};
   return Object.fromEntries(Object.entries(all).filter(([, h]) => Date.parse(h.until) > now));

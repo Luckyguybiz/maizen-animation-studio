@@ -184,6 +184,12 @@ const v = verify(NEW);
 if (!v.ok) { console.error(`новая библиотека неполная (${v.errors.length}):\n  ${v.errors.slice(0, 20).join('\n  ')}`); process.exit(2); }
 console.log(`файлов ${v.entries}, все на месте`);
 for (const l of sayCompare(fs.existsSync(LIB) ? compare(LIB, NEW) : null)) console.log(l);
+// чья ожидающая подмена: метка рядом с новой библиотекой (не внутри неё), её читает шапка студии (lib/rerender.mjs,
+// pendingSwaps). Пока папка lib-new лежит, студия сама не перерисовывает сцены этой библиотеки (26.11.2026: пробная
+// копия пролежала 39 минут, и пляж стоял): в шапке видно, с какого времени она лежит и чья.
+const OWNER = `${NEW}.owner.json`;
+// (метка старше самой папки осталась от прежней подмены: пишется заново)
+try { const born = fs.statSync(NEW).birthtimeMs || fs.statSync(NEW).mtimeMs; if (!fs.existsSync(OWNER) || fs.statSync(OWNER).mtimeMs < born - 60000) fs.writeFileSync(OWNER, JSON.stringify({ session: SESSION, at: new Date().toISOString() })); } catch { /* метка не обязательна */ }
 if (a.check) {
   // сколько кусков кэша устареет: ключи кусков каждого нынешнего плана на этой библиотеке и на новой (кадров не рисует)
   const plans = filmPlans(SERIES).filter((p) => norm(p.lib) === norm(LIB));
@@ -239,5 +245,6 @@ catch (e) {
   process.exit(4);
 }
 console.log(`подменено: ${rel(LIB)} новая, прежняя в ${rel(old)} (откат: --rollback)`);
+try { fs.rmSync(OWNER, { force: true }); } catch { /* */ }
 prune();
 await event('done', `библиотека ${rel(LIB)} подменена новой (${v.entries} файлов), прежняя: ${path.basename(old)}`);
