@@ -13,12 +13,16 @@ BEATS = {
         21: {'JJ': [{'t': 0.3, 'turn': 30, 'dur': 0.35}, {'t': 0.85, 'turn': -30, 'dur': 0.35}]},
     },
     'part2v': {
+        # (26.11: the posts of the umpire's chair are gone from the world, #244, but a change of the zone is not in the key of a
+        # shot, and the shots that see the chair came from the cache with the posts: the lens a hundredth of a degree wider
+        # makes their keys new, and they are drawn with the world as it is; the engineer is told)
+        **{n: {'_lens': {'fov': 0.01}} for n in (1, 8, 21, 24, 25, 27, 36)},
         # the boss before the game: arms crossed, then he bumps his fists
         9: {'BOSS': [{'t': 0.9, 'pose': 'angry_fists', 'dur': 0.3}]},
         # ready for the serve, he follows the ball with his body
         18: {'BOSS': [{'t': 0.5, 'turn': 20, 'dur': 0.3}, {'t': 1.2, 'turn': -20, 'dur': 0.3}]},
         # Mikey sits up dazed after his fall off the chair: he shakes his head
-        25: {'MIK': [{'t': 0.3, 'cycle': 'shake', 'cdur': 0.8}]},
+        25: {'MIK': [{'t': 0.3, 'cycle': 'shake', 'cdur': 0.8}], '_lens': {'fov': 0.01}},
     },
     'part3': {
         # JJ points at Mikey face down in the sand and doubles up

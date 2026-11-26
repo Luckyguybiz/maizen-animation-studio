@@ -1024,6 +1024,11 @@ def done(music=None):
         for n, roles in BEATS.get(pid, {}).items():
             if n <= len(S['shots']):
                 for who, acts in roles.items():
+                    if who == '_lens':   # a nudge of the lens: {'fov': 0.01} (the key of the shot made new, beats.py)
+                        cam = S['shots'][n - 1]['cam']
+                        for k, v in acts.items():
+                            cam[k] = round(cam.get(k, 45) + v, 3)
+                        continue
                     a = S['shots'][n - 1]['actors'].get(who)
                     if a is not None:
                         a['act'] = a.get('act', []) + [dict(x) for x in acts]
