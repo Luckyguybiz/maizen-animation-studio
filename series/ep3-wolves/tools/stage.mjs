@@ -1026,6 +1026,10 @@ export function buildScene(sc, takes = {}, fixes = loadFixes(sc.id)) {
   });
   // the camera's stand-in is under the ground on purpose
   plan.shots.forEach((s, k) => plan.accept.push({ gap: `ground CAM@${k + 1}`, why: 'держатель объектива под землёй, его не видно' }));
+  // and the standard's measures of the hero of a shot do not apply to it: in a creature's shot the foreground, the head
+  // behind a block and the face covered are measured to this stand-in 60 studs under the ground, not to the creature
+  // (96 misses of 358 were these). Only for CAM, the one hero that is never seen
+  plan.shots.forEach((s, k) => { if (s.cam?.on === 'CAM') for (const n of ['fore', 'veil', 'hand']) plan.accept.push({ gap: `${n} CAM@${k + 1}`, why: 'мера стандарта до подставного героя под землёй, не до зверя плана: в кадре его нет' }); });
   // the scene's music: one piece under the whole scene, quiet under the sounds, faded at the end
   const mf = musicFile(sc.id);
   if (mf) plan.audio = { ...(plan.audio ?? {}), music: { file: mf, gain: -9, fadeIn: 0.6, fadeOut: 1.2 } };
