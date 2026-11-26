@@ -213,6 +213,21 @@ if (!fs.existsSync(LIB)) { fs.renameSync(NEW, LIB); console.log(`старой н
 // барьер: билет весом во всю очередь; в свой черёд никто не рисует (--wait-idle: прежнее ожидание пустой очереди серии)
 const barrier = !a['wait-idle'];
 if (barrier && viaQueue({ label: `подмена библиотеки ${rel(LIB)} (барьер)`, stage: 'studio', weight: 8 })) await new Promise(() => {});
+// Перед подменой: раскладка каждого нынешнего плана этой библиотеки по кэшу рабочим движком. Движок с ключом по
+// используемым записям при этом подхватывает готовые куски под новым ключом (жёсткая ссылка); без этого прохода куски,
+// нарисованные на прежней библиотеке и ещё не подхваченные, после подмены не нашлись бы и рисовались заново
+if (barrier && fs.existsSync(LIB)) {
+  const plans = filmPlans(SERIES).filter((p) => norm(p.lib) === norm(LIB)), ENGINE = path.join(PROJECT, 'sancho-engine');
+  let taken = 0, t0 = Date.now(), next = 0, on = true;
+  const worker = async () => {
+    while (on && next < plans.length) {
+      const p = plans[next++];
+      try { const keys = await keysOf(ENGINE, p); if (![...keys.values()].some((k) => k.legacy)) { on = false; break; } taken++; } catch { /* план не раскладывается: его куски рисуются как раньше */ }
+    }
+  };
+  await Promise.all([worker(), worker()]);
+  console.log(taken ? `кэш подхвачен под ключом по записям библиотеки: планов ${taken} из ${plans.length}, ${Math.round((Date.now() - t0) / 1000)} с` : 'движок держит ключ по всему манифесту: после подмены куски кэша этой библиотеки устареют (lib-swap --check скажет сколько)');
+}
 if (!(await waitFree(barrier))) { console.error(barrier ? `на ${rel(LIB)} рисуют мимо очереди: подмена не сделана, ${rel(NEW)} ждёт` : `библиотека занята рендером дольше ${Number(a['max-wait']) || 60} мин: подмена не сделана, ${rel(NEW)} ждёт`); process.exit(4); }
 const old = path.join(PARENT, `${BASE}-old-${stamp()}`);
 try { rename2(LIB, old, NEW, LIB); }
