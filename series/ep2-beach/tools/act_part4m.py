@@ -16,7 +16,7 @@ with after(4):
     W0 = (SEA_EDGE[0] - 1, SEA_EDGE[1] + 2)
     t = shot(2.0, {'MIK': actor(*W0, yaw_to(W0, M), 'carry_front', 'joy', act=[{'t': 0.0, 'walk': [[W0[0] + 1.5, W0[1] + 4], [W0[0] - 1.0, W0[1] + 8], [M[0] + 1, M[1] - 6]], 'dur': 1.8},
                                                                              {'t': 1.4, 'pose': 'fall_forward', 'face': 'surprise', 'lift': 0.3}],
-                                props=[{'kind': 'bucket', 'hand': 'Right', 'scale': 0.35}])},
+                                props=[{'kind': 'water_bucket', 'hand': 'Right'}])},   # the bucket full of sea water
              cam('MIK', [(W0[0] + M[0] + 1) / 2 + 16, 6.0, (W0[1] + M[1] - 6) / 2], [(W0[0] + M[0] + 1) / 2, 2.4, (W0[1] + M[1] - 6) / 2], 60),   # (the sheet: he walked out of the frame) from the side of his whole way
              fx=[fx('splash', 'MIK', k) for k in (0.4, 0.9, 1.4)])
     for k in (0.4, 0.9, 1.4):

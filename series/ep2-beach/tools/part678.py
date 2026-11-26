@@ -206,7 +206,7 @@ t = shot(2.2, {'MIK': actor(*MIK_P, yaw_to(MIK_P, FIN6_TO), 'sad_slump', 'surpri
                             act=[{'t': 0.3, 'pose': 'wind_up_r', 'face': 'anger'}, {'t': 0.8, 'pose': 'throw_up_r'}],
                             props=[{'kind': 'bucket', 'hand': 'Right', 'scale': 0.35, 't1': 0.85}])},
          cam('MIK', [MIK_P[0] - 7, 4.4, MIK_P[1] + 5], [MIK_P[0] + 1, 3.0, MIK_P[1] - 6], 58),   # over his shoulder: he, the arc of the bucket, the fin
-         props=[PILE, prop('bucket', [MIK_P[0] + 0.6, 4.2, MIK_P[1] - 0.8], to=[FIN6_TO[0], 1.0, FIN6_TO[1] + 1], tm=0.85, dur=0.9, arc=6, spin=540, scale=0.35, t0=0.85, t1=1.8)]
+         props=[PILE, prop('bucket', [MIK_P[0] + 0.6, 4.2, MIK_P[1] - 0.8], to=[FIN6_TO[0], 1.0, FIN6_TO[1] + 1], tm=0.85, dur=0.9, arc=6, spin=540, scale=0.035, t0=0.85, t1=1.8)]
          + swim('fin', (MIK_P[0] + 30, -62), FIN6_TO, 2.2, scale=0.14)[0],
          fx=swim('fin', (MIK_P[0] + 30, -62), FIN6_TO, 2.2, scale=0.14)[1] + [{'type': 'splash', 't': 1.75, 'at': [FIN6_TO[0], SEA_Y + 0.2, FIN6_TO[1] + 1], 'count': 24},
                                                                              fx('emote', 'MIK', 0.1, icon='exclaim', dur=0.6)], yaw_ok=True, back=True)

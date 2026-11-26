@@ -167,7 +167,7 @@ def fx(kind, on, at, **kw):
 # the things that are items of the game in the library (beach-props.py, `item`): held, they are the game's own size
 # whatever `scale` says; lying or flying by themselves they are one block at scale 1, where the cells of before were
 # 16 to a block, so their `scale` is taken 16 times
-ITEMS = {'spade', 'spade_gold', 'spade_wood', 'slice', 'shovel', 'shovel_gold'}
+ITEMS = {'spade', 'spade_gold', 'spade_wood', 'slice', 'shovel', 'shovel_gold', 'bucket', 'water_bucket', 'clock'}
 
 
 def prop(kind, at, **kw):

@@ -2,7 +2,7 @@
  "schema": "maizen-assets/1",
  "film": "ep2-beach",
  "_doc": "Лист фильма: герои, костюмы, предметы, мобы и места, подготовленные до анимации (studio/README.md, «Лист героев и реквизита»). Правит аниматор; собрать заново из планов: node studio/tools/assets.mjs collect --film ep2-beach. В плане сцены можно использовать только то, что есть в листе.",
- "updated": "2026-11-26T00:20:22.573Z",
+ "updated": "2026-11-26T01:58:50.998Z",
  "by": "Ночь: пляж, правки",
  "heroes": [
   {
@@ -171,7 +171,7 @@
     "t": 0.5
    },
    "card": "assets/item-bucket.png",
-   "note": "ведро для песка",
+   "note": "ведро (предмет игры)",
    "cardFrom": "frame",
    "frame": "assets/frame-bucket.jpg"
   },
@@ -261,7 +261,8 @@
   {
    "kind": "clock",
    "what": "своя модель",
-   "source": "model",
+   "source": "game",
+   "item": "clock",
    "use": [
     "hand"
    ],
@@ -568,10 +569,10 @@
    "use": [
     "scene"
    ],
-   "plans": 2,
+   "plans": 1,
    "first": {
-    "plan": "part8",
-    "shot": 3,
+    "plan": "part8b",
+    "shot": 2,
     "t": 0.5
    },
    "card": "assets/item-shovel_gold.png",
@@ -729,6 +730,23 @@
    "note": "волейбольная сетка",
    "cardFrom": "frame",
    "frame": "assets/frame-vnet.jpg"
+  },
+  {
+   "kind": "water_bucket",
+   "what": "своя модель",
+   "source": "model",
+   "use": [
+    "hand",
+    "scene"
+   ],
+   "plans": 1,
+   "first": {
+    "plan": "part4m",
+    "shot": 5,
+    "t": 0.5
+   },
+   "card": null,
+   "note": "ведро с морской водой (предмет игры)"
   },
   {
    "kind": "wave",

@@ -209,6 +209,10 @@ PROPS['shovel'] = {'item': 'iron_shovel'}
 PROPS['shovel_gold'] = {'item': 'golden_shovel'}
 # the host's stopwatch: the game's clock in his hand (the owner, 26.11, #275)
 PROPS['clock'] = {'item': 'clock'}
+# the bucket of the game, empty and full of water (the engineer, 26.11, #259, #265: it was a light blue cube with no
+# handle, «в руке непонятно что»)
+PROPS['bucket'] = {'item': 'bucket'}
+PROPS['water_bucket'] = {'item': 'water_bucket'}
 # the game's dolphin, beating its tail (the owner, 26.11, #269: the dolphin of concrete blocks was ugly and still)
 for _k, _v in _gc.dolphin_frames().items():
     PROPS[_k] = {'cells': _v}

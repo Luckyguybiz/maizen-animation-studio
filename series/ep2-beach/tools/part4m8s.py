@@ -42,7 +42,7 @@ cue(t + 0.6, 'note/pling', -6)
 # 4. back from the sea with a full bucket, he trips and drenches himself
 t = shot(2.2, {'MIK': actor(SEA_EDGE[0], SEA_EDGE[1], 180, 'carry_front', 'joy', act=[{'t': 0.0, 'walk': [[M[0] + 1, M[1] - 6]], 'dur': 1.3}, {'t': 1.35, 'pose': 'fall_forward', 'face': 'surprise'}])},
          cam('MIK', [M[0] + 13, 6.0, M[1] + 2], [M[0] + 1, 1.6, M[1] - 13], 50),
-         props=[prop('bucket', [SEA_EDGE[0], 2.4, SEA_EDGE[1] + 1], to=[M[0] + 1, 2.4, M[1] - 5], tm=0.0, dur=1.3, scale=0.35, t1=1.35)],
+         props=[prop('water_bucket', [SEA_EDGE[0], 2.4, SEA_EDGE[1] + 1], to=[M[0] + 1, 2.4, M[1] - 5], tm=0.0, dur=1.3, scale=0.035, t1=1.35)],
          fx=[fx('splash', 'MIK', 1.4), fx('sweat', 'MIK', 1.6)])
 cue(t + 1.4, 'item/bucket/empty1', -2)
 cue(t + 1.45, 'damage/fallsmall', -6)
