@@ -179,7 +179,7 @@ def prop(kind, at, **kw):
     return p
 
 
-def swim(kind, a, b, dur, t0=0.0, scale=1.0, seg=0.45, arc=0.1, splash=0.4, yaw=None, spin=0.0):
+def swim(kind, a, b, dur, t0=0.0, scale=1.0, seg=0.45, arc=0.1, splash=0.4, yaw=None, spin=0.0, wag=12.0):
     """a thing that swims from a to b (studs, [x, z]) in a shot: in pieces of `seg` seconds, each rising and dipping a
     little (the bob of a swim), turned along its way (its front is -x), with splashes of the game at its place every
     `splash` seconds. Returns (props, fx)."""
@@ -195,8 +195,9 @@ def swim(kind, a, b, dur, t0=0.0, scale=1.0, seg=0.45, arc=0.1, splash=0.4, yaw=
         extra = {'t0': round(t0 + dur * u0, 3)} if k else {}
         if k < n - 1:
             extra['t1'] = round(t0 + dur * u1, 3)
+        w0, w1 = (wag, -wag) if k % 2 == 0 else (-wag, wag)          # a fin wags from side to side as it swims (#266)
         props.append(prop(kind, p0, to=p1, tm=round(t0 + dur * u0, 3), dur=round(dur / n, 3), arc=arc * (1 if k % 2 == 0 else -0.6),
-                          scale=scale, yaw=round(y0 + spin * u0, 1), spin=round(spin / n, 1), **extra))
+                          scale=scale, yaw=round(y0 + spin * u0 + w0, 1), spin=round(spin / n + (w1 - w0), 1), **extra))
     if splash:
         k = 0
         while k * splash < dur - 0.1:
@@ -204,6 +205,23 @@ def swim(kind, a, b, dur, t0=0.0, scale=1.0, seg=0.45, arc=0.1, splash=0.4, yaw=
             fxs.append({'type': 'splash', 't': round(t0 + k * splash, 2), 'at': [round(a[0] + dx * u, 2), SEA_Y + 0.2, round(a[1] + dz * u, 2)], 'count': 6})
             k += 1
     return props, fxs
+
+
+def fin_bob(kind, at, dur, t0=0.0, scale=0.14, yaw=0.0, y=None, seg=0.4, bob=0.18, wag=10.0):
+    """a fin standing in the water: it rises and dips a little and wags from side to side (the owner, 26.11, #254: a fin
+    standing still read as a freeze-frame). Returns props."""
+    y = SEA_Y - 0.4 if y is None else y
+    n = max(1, round(dur / seg))
+    out = []
+    for k in range(n):
+        a0, a1 = (bob, -bob) if k % 2 == 0 else (-bob, bob)
+        w0, w1 = (wag, -wag) if k % 2 == 0 else (-wag, wag)
+        e = {'t0': round(t0 + k * dur / n, 3)} if k else ({'t0': t0} if t0 else {})
+        if k < n - 1:
+            e['t1'] = round(t0 + (k + 1) * dur / n, 3)
+        out.append(prop(kind, [at[0], round(y + a0, 3), at[1]], to=[at[0], round(y + a1, 3), at[1]], tm=round(t0 + k * dur / n, 3), dur=round(dur / n, 3),
+                        scale=scale, yaw=round(yaw + w0, 1), spin=round(w1 - w0, 1), **e))
+    return out
 
 
 def yaw_to(frm, to):
@@ -702,12 +720,16 @@ def game_creatures():
             t0, t1 = p.get('t0', 0.0), p.get('t1', 8.0)
             if kind == 'gull':
                 frames, every, scale = ['chicken_flap1', 'chicken_flap2'], 0.09, 1 / 16
+            elif 'to' in p and (max(p['at'][1], p['to'][1]) > 0.6 or p.get('arc', 0) > 0.6):
+                # thrown: it tumbles through the air, its claws snapping (the owner, 26.11, #277, #278: it walked on the air)
+                frames, every, scale = ['crab_snap', 'crab'], 0.07, p.get('scale', 0.3) * 0.17
             elif 'to' in p:
                 frames, every, scale = ['crab_step1', 'crab', 'crab_step2', 'crab'], 0.11, p.get('scale', 0.3) * 0.17
             else:
                 frames, every, scale = ['crab_snap', 'crab'], 0.16, p.get('scale', 0.3) * 0.17
             yaw = p.get('yaw', 0)
-            if 'to' in p:
+            flying = frames[0] == 'crab_snap' and 'to' in p
+            if 'to' in p and not flying:
                 dx, dz = p['to'][0] - p['at'][0], p['to'][2] - p['at'][2]
                 if math.hypot(dx, dz) > 0.5:
                     yaw = round(math.degrees(math.atan2(dz, -dx)), 1) + (90 if kind == 'crab' else 0)   # a crab walks sideways
@@ -715,6 +737,8 @@ def game_creatures():
             while t < t1 - 1e-3:
                 q = {kk: v for kk, v in p.items() if kk not in ('t0', 't1', 'kind', 'scale', 'yaw', 'spin')}
                 q.update(kind=frames[k % len(frames)], scale=round(scale, 4), yaw=yaw)
+                if flying:
+                    q['spin'] = p.get('spin', 720)
                 if k or 't0' in p:
                     q['t0'] = round(t, 3)
                 if t + every < t1 - 1e-3 or 't1' in p:

@@ -194,6 +194,16 @@ def crab_boxes():
     return b
 
 
+def dolphin_frames():
+    """the game's dolphin (Mine-imator's model of the installed game, its own texture): swimming, its tail and its flukes
+    beating up and down in three frames"""
+    return {
+        'dolphin': mimodel_cells('dolphin'),
+        'dolphin_up': mimodel_cells('dolphin', {'tail': (-22, 0, 0), 'back_fin': (-14, 0, 0), 'head': (4, 0, 0)}),
+        'dolphin_down': mimodel_cells('dolphin', {'tail': (22, 0, 0), 'back_fin': (14, 0, 0), 'head': (-4, 0, 0)}),
+    }
+
+
 def crab_frames():
     """the crab: standing, its claws open and shut (it snaps), two steps of its sideways walk (the legs lift in turn)"""
     bx = crab_boxes()

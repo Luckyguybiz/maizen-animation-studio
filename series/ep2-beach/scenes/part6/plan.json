@@ -5210,7 +5210,7 @@
    ]
   },
   {
-   "dur": 2.12,
+   "dur": 2.2,
    "at": [
     0,
     0,
@@ -5229,28 +5229,28 @@
      "face": "dizzy",
      "act": [
       {
-       "t": 0,
-       "turn": 6,
-       "dur": 0.64,
-       "sway": true
+       "t": 1,
+       "face": "anger"
       },
       {
-       "t": 0.05,
-       "lift": 0.05,
-       "dur": 0.56,
-       "sway": true
+       "t": 1,
+       "turn": -25,
+       "dur": 0.12
       },
       {
-       "t": 0.8,
-       "turn": -6,
-       "dur": 0.64,
-       "sway": true
+       "t": 1.15,
+       "turn": 25,
+       "dur": 0.12
       },
       {
-       "t": 0.85,
-       "lift": 0.05,
-       "dur": 0.56,
-       "sway": true
+       "t": 1.4,
+       "turn": -20,
+       "dur": 0.12
+      },
+      {
+       "t": 1.55,
+       "turn": 20,
+       "dur": 0.12
       }
      ]
     },
@@ -5265,40 +5265,13 @@
      "face": "dizzy",
      "act": [
       {
-       "t": 0.1,
-       "turn": 6,
-       "dur": 0.53,
-       "sway": true
+       "t": 1.1,
+       "face": "laugh"
       },
       {
-       "t": 0.15,
-       "lift": 0.05,
-       "dur": 0.47,
-       "sway": true
-      },
-      {
-       "t": 0.77,
-       "turn": -12,
-       "dur": 0.53,
-       "sway": true
-      },
-      {
-       "t": 0.82,
-       "lift": 0.05,
-       "dur": 0.47,
-       "sway": true
-      },
-      {
-       "t": 1.43,
-       "turn": 6,
-       "dur": 0.29,
-       "sway": true
-      },
-      {
-       "t": 1.48,
-       "lift": 0.05,
-       "dur": 0.26,
-       "sway": true
+       "t": 1.2,
+       "turn": -15,
+       "dur": 0.3
       }
      ]
     },
@@ -5313,27 +5286,29 @@
      "face": "dizzy",
      "act": [
       {
-       "t": 0.2,
-       "turn": 6,
-       "dur": 0.71,
+       "t": 0.5,
+       "face": "shout"
+      },
+      {
+       "t": 1.25,
+       "face": "laugh"
+      },
+      {
+       "t": 0.05,
+       "turn": 3,
+       "dur": 0.72,
        "sway": true
       },
       {
-       "t": 0.25,
-       "lift": 0.05,
-       "dur": 0.62,
-       "sway": true
-      },
-      {
-       "t": 1.09,
+       "t": 0.95,
        "turn": -6,
-       "dur": 0.57,
+       "dur": 0.72,
        "sway": true
       },
       {
-       "t": 1.14,
-       "lift": 0.05,
-       "dur": 0.5,
+       "t": 1.85,
+       "turn": 3,
+       "dur": 0.28,
        "sway": true
       }
      ]
@@ -5342,16 +5317,18 @@
    "cam": {
     "on": "BOSS",
     "eye": [
-     102.8,
-     6.4,
-     15.5
+     104.1,
+     5,
+     12.7
     ],
     "look": [
-     102.5,
-     4.8,
-     7.5
+     102.1,
+     4.6,
+     7.2
     ],
-    "fov": 48
+    "fov": 44,
+    "move": "push",
+    "amt": 0.15
    },
    "fx": [
     {
@@ -5409,6 +5386,15 @@
      "on": "BOSS",
      "t": 1.4,
      "count": 6
+    },
+    {
+     "tex": "sand",
+     "type": "angry",
+     "on": "BOSS",
+     "t": 1,
+     "key": "face anger",
+     "auto": true,
+     "seed": 3063
     }
    ],
    "props": [
@@ -6069,6 +6055,15 @@
       6
      ],
      "scale": 0.85
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -27.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
     },
     {
      "kind": "seabuoy",
@@ -7661,8 +7656,8 @@
      "dur": 0.44,
      "arc": 0.1,
      "scale": 0.14,
-     "yaw": 42.7,
-     "spin": 0,
+     "yaw": 54.7,
+     "spin": -24,
      "t1": 0.44
     },
     {
@@ -7681,8 +7676,8 @@
      "dur": 0.44,
      "arc": -0.06,
      "scale": 0.14,
-     "yaw": 42.7,
-     "spin": 0,
+     "yaw": 30.7,
+     "spin": 24,
      "t0": 0.44,
      "t1": 0.88
     },
@@ -7702,8 +7697,8 @@
      "dur": 0.44,
      "arc": 0.1,
      "scale": 0.14,
-     "yaw": 42.7,
-     "spin": 0,
+     "yaw": 54.7,
+     "spin": -24,
      "t0": 0.88,
      "t1": 1.32
     },
@@ -7723,8 +7718,8 @@
      "dur": 0.44,
      "arc": -0.06,
      "scale": 0.14,
-     "yaw": 42.7,
-     "spin": 0,
+     "yaw": 30.7,
+     "spin": 24,
      "t0": 1.32,
      "t1": 1.76
     },
@@ -7744,8 +7739,8 @@
      "dur": 0.44,
      "arc": 0.1,
      "scale": 0.14,
-     "yaw": 42.7,
-     "spin": 0,
+     "yaw": 54.7,
+     "spin": -24,
      "t0": 1.76
     },
     {
@@ -8078,7 +8073,7 @@
    "voice": "E:/ai-voice/work/ep2-11labs/part6_05.wav"
   },
   {
-   "t": 42.82,
+   "t": 42.9,
    "who": "HOST",
    "text": "Magnificent!",
    "dur": 1.25,
@@ -8086,7 +8081,7 @@
    "voice": "E:/ai-voice/work/ep2-11labs/part6_08.wav"
   },
   {
-   "t": 48.92,
+   "t": 49,
    "who": "MIK",
    "text": "Mine is... kinda small.",
    "dur": 1.95,
@@ -8094,7 +8089,7 @@
    "voice": "E:/ai-voice/work/ep2-11labs/part6_09.wav"
   },
   {
-   "t": 55.17,
+   "t": 55.25,
    "who": "SIS",
    "text": "That fin again!",
    "dur": 1.11,
@@ -8134,7 +8129,7 @@
    "voice": "E:/ai-voice/work/ep2-11labs/part6_x07.wav"
   },
   {
-   "t": 45.77,
+   "t": 45.85,
    "who": "MIK",
    "text": "Uh... Mr. Judge? Over here!",
    "dur": 2.65,
@@ -8344,32 +8339,32 @@
     "gain": -6
    },
    {
-    "t": 41.79,
+    "t": 41.87,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand18.ogg",
     "gain": -2
    },
    {
-    "t": 45.87,
+    "t": 45.95,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/note/harp.ogg",
     "gain": -8
    },
    {
-    "t": 53.07,
+    "t": 53.15,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/note/bass.ogg",
     "gain": -4
    },
    {
-    "t": 53.62,
+    "t": 53.7,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/entity/player/attack/sweep1.ogg",
     "gain": -6
    },
    {
-    "t": 53.87,
+    "t": 53.95,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/note/bass.ogg",
     "gain": -4
    },
    {
-    "t": 54.52,
+    "t": 54.6,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/liquid/splash.ogg",
     "gain": -4
    }

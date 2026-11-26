@@ -35,7 +35,7 @@ def P(dx, dz):
 
 # 1. the beach at night, the moon over the sea; the towel and the sleeping Mikey far off, lanterns on the boardwalk
 t = shot(3.0, {'MIK': actor(*MIK_B, 0, 'lying_back', 'closed', act=snore(0.0, 3.0))},
-         cam('MIK', [X0 + 6, 13.0, Z0 + 13], [X0, 0.5, Z0], 50, move='push', amt=0.15), light=MOON, props=[SPADE], establish=True)   # (the manager, #235: Mikey was gone, hidden by an umbrella): high and near, Mikey asleep on his towel in the middle
+         cam('MIK', [X0 + 2.5, 7.0, Z0 - 13.0], [X0, 0.6, Z0 + 0.5], 50, move='push', amt=0.15), light=MOON, props=[SPADE], establish=True)   # (the manager, #235; the owner, #270: an umbrella hid him): from the sea, between the umbrellas, Mikey asleep on his towel in the middle
 cue(t + 0.3, 'note/harp', -12)
 cue(t + 1.4, 'note/harp', -12)
 
@@ -63,7 +63,7 @@ say(t + 0.1, 'BOSS', "Shh... the spade is ours.", 1.6)
 t = shot(2.0, {'BOSS': actor(*P(-1.2, -2.8), 180, 'sneak', 'smug', act=[{'t': 0.3, 'pose': 'reach_table'}]),
                'MIK': actor(*MIK_B, 0, 'lying_back', 'closed', act=snore(0.0, 2.0))},
          cam('BOSS', [X0 + 4.0, 4.0, Z0 + 4.5], [X0, 1.8, Z0 + 1.0], 44, move='push', amt=0.15), light=MOON,
-         props=[SPADE] + critter(WALK, [CRAB_AT[0], CRAB_AT[2]], to=[X0 - 0.4, Z0 - 3.6], t0=0.0, every=0.12, tm=0.4, dur=1.4, scale=CRAB, yaw=-20))
+         props=[SPADE] + critter(WALK, [CRAB_AT[0], CRAB_AT[2]], to=[X0 - 0.8, Z0 - 1.6], t0=0.0, every=0.12, tm=0.4, dur=1.4, scale=CRAB, yaw=-20))
 cue(t + 0.6, 'mob/armadillo/step1', -8)
 cue(t + 1.2, 'mob/armadillo/step2', -8)
 accept('wall BOSS@5', 'главарь тянется к лопатке над спящим Майки')
@@ -103,6 +103,10 @@ t = shot(3.2, {'MIK': actor(*MIK_B, 0, 'lying_back', 'closed', act=snore(0.0, 3.
 cue(t + 0.3, 'note/harp', -10)
 cue(t + 1.3, 'note/harp', -11)
 cue(t + 2.3, 'note/bell', -12)
+# (the owner, 26.11, #272: Mikey was gone from his towel): he sleeps there through every shot of the part
+for sh in S['shots']:
+    if 'MIK' not in sh['actors']:
+        sh['actors']['MIK'] = actor(*MIK_B, 0, 'lying_back', 'closed', act=snore(0.0, sh['dur']))
 exec(action('part9'))
 # the golden spade of the game in sleeping Mikey's hand, along his body (it stood upright beside him as blocks)
 for sh in S['shots']:

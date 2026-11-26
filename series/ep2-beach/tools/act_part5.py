@@ -45,10 +45,13 @@ with after(16):
              props=[prop('sandpile1', [CR[0] - 0.5, 0, CR[1] - 0.6], scale=0.2)]
              + critter(['crab_step1', 'crab', 'crab_step2', 'crab'], [CR[0] - 0.8, CR[1] - 0.8], to=[CR[0] + 0.6, CR[1]], t0=0.0, every=0.11, tm=0.3, dur=1.0, scale=1 / 26, yaw=60))
     cue(t + 0.5, 'block/sand/sand1', -12)
-    t = shot(1.3, {'JJ': actor(*JJ_P, yaw_to(JJ_P, TOWER), 'reach_table', 'joy', act=[{'t': 0.4, 'face': 'shout', 'pose': 'jolt_startle'}],
-                               wear=worn_crab('Right Arm', (0, -1.25, -0.35), (0, 0, 0)))},
-             cam('JJ', *lens(JJ_P, TOWER, 4.5, 4.2, 1.5), 40), fx=[fx('crit', 'JJ', 0.4, count=6), fx('sweat', 'JJ', 0.5)])
-    cue(t + 0.4, 'random/pop', -4)
+    # (the owner, 26.11, #276: the crab came and went): low at his heel, the crab snapping right behind him; he pats
+    # his tower, unaware
+    HEEL = (JJ_P[0] + 0.7, JJ_P[1] + 0.9)
+    t = shot(1.3, {'JJ': actor(*JJ_P, yaw_to(JJ_P, TOWER), 'dig', 'joy')},
+             cam('JJ', [HEEL[0] + 2.6, 1.1, HEEL[1] + 2.8], [HEEL[0] - 0.4, 1.0, HEEL[1] - 0.6], 42),
+             props=critter(['crab_snap', 'crab'], HEEL, t0=0.0, every=0.14, scale=1 / 18, yaw=200))
+    cue(t + 0.3, 'mob/armadillo/step1', -10)
 
 # 8, after shot 25: JJ hops round shaking his hand with the crab on it; Mikey covers his eyes; the sister knocks the crab off
 # with her shovel and it flies off towards the boss

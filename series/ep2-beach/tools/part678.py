@@ -130,10 +130,13 @@ cue(t + 0.8, 'random/explode3', -4)
 cue(t + 0.85, 'block/sand/sand21', 0)
 
 # 128. three heads sticking out of the heap, dizzy
-t = shot(1.8, {'BOSS': actor(C3[0] - 1.5, C3[1] + 0.2, 180, 'stand_neutral', 'dizzy', act=shake(0.0, 1.8, 1.0), dy=0.7),
-               'P1': actor(C3[0] + 1.5, C3[1] - 0.2, 160, 'stand_neutral', 'dizzy', act=shake(0.1, 1.7, 1.2), dy=0.7),
-               'P2': actor(C3[0] + 0.1, C3[1] - 1.6, 200, 'stand_neutral', 'dizzy', act=shake(0.2, 1.6, 0.9), dy=0.7)},
-         cam('BOSS', [C3[0] + 0.3, 6.4, C3[1] + 8.0], [C3[0], 4.8, C3[1]], 48), props=[HEAP]
+# (the owner, 26.11, #282: a dull shot): low and close at their faces, the lens pushing in; the chicken's pecks make the
+# boss fume and jerk his head, the other two giggle at him
+t = shot(2.2, {'BOSS': actor(C3[0] - 1.5, C3[1] + 0.2, 180, 'stand_neutral', 'dizzy', act=[{'t': 1.0, 'face': 'anger'}, {'t': 1.0, 'turn': -25, 'dur': 0.12}, {'t': 1.15, 'turn': 25, 'dur': 0.12},
+                                                                                     {'t': 1.4, 'turn': -20, 'dur': 0.12}, {'t': 1.55, 'turn': 20, 'dur': 0.12}], dy=0.7),
+               'P1': actor(C3[0] + 1.5, C3[1] - 0.2, 160, 'stand_neutral', 'dizzy', act=[{'t': 1.1, 'face': 'laugh'}, {'t': 1.2, 'turn': -15, 'dur': 0.3}], dy=0.7),
+               'P2': actor(C3[0] + 0.1, C3[1] - 1.6, 200, 'stand_neutral', 'dizzy', act=[{'t': 0.5, 'face': 'shout'}, {'t': 1.25, 'face': 'laugh'}], dy=0.7)},
+         cam('BOSS', [C3[0] + 1.6, 5.0, C3[1] + 5.2], [C3[0] - 0.4, 4.6, C3[1] - 0.3], 44, move='push', amt=0.15), props=[HEAP]
          # (the owner, #159: the lens was wrong; more effects, funnier that they are stuck): low before the three heads,
          # stars and sweat on all of them, sand spat out, and a chicken strolls over the heap and pecks the boss's helmet
          + critter(['chicken_step1', 'chicken', 'chicken_step2', 'chicken'], [C3[0] + 4.5, C3[1] - 0.5], to=[C3[0] - 0.6, C3[1] - 0.4],
@@ -288,7 +291,7 @@ cue(t + 1.5, 'note/bass', -3)
 # 144. he looks up from his bucket: the fin is right before him (over the fin, on his face)
 t = shot(1.2, {'MIK': actor(*EDGE, yaw_to(EDGE, FIN_AT), 'look_down', 'fear', act=[{'t': 0.15, 'pose': 'jolt_startle', 'lift': 0.3}])},
          cam('MIK', [FIN_AT[0] + 1.5, 3.4, FIN_AT[1] - 2.0], [EDGE[0], 4.0, EDGE[1]], 42, punch=0.25, punch_t=0.15),
-         props=[prop('fin_helmet', [FIN_AT[0], SEA_Y - 0.4, FIN_AT[1]], scale=0.14, yaw=90)],
+         props=fin_bob('fin_helmet', FIN_AT, 1.4, scale=0.14, yaw=90),   # the fin bobs and wags (#254)
          fx=[fx('sweat', 'MIK', 0.15), fx('emote', 'MIK', 0.15, icon='exclaim', dur=0.8)], yaw_ok=True)
 say(t + 0.1, 'MIK', 'Eep!', 0.6)                      # (cut by the editor's map; said here to keep the takes' names)
 cue(t + 0.15, 'note/bassattack', -4)
@@ -296,7 +299,7 @@ cue(t + 0.15, 'note/bassattack', -4)
 # 145. eyes shut, he swings his spade at it: BONG, a ring of crits
 t = shot(1.3, {'MIK': actor(*EDGE, yaw_to(EDGE, FIN_AT), 'wind_up_r', 'closed', act=[{'t': 0.35, 'pose': 'punch_r', 'face': 'shout'}], props=[SPADE7])},
          cam('MIK', [EDGE[0] - 7.0, 4.0, EDGE[1] - 3.0], [EDGE[0] + 0.8, 2.6, EDGE[1] - 4.5], 48, shake=0.5, shake_t=0.4),   # from his side: the spade and the fin
-         props=[prop('fin_helmet', [FIN_AT[0], SEA_Y - 0.4, FIN_AT[1]], scale=0.14, yaw=90)],
+         props=fin_bob('fin_helmet', FIN_AT, 1.4, scale=0.14, yaw=90),   # the fin bobs and wags (#254)
          fx=[fx('crit', 'MIK', 0.4, count=14), fx('flash', 'MIK', 0.4, color=[255, 255, 255])], yaw_ok=True)
 say(t + 0.35, 'MIK', 'Take THAT!', 0.8)
 cue(t + 0.4, 'block/bell/bell_use01', 0)
@@ -497,7 +500,9 @@ done()
 # ================================================================ part 8b: the sunset (after the snack stand, part8s)
 part('part8b')
 
-accept('wall dolphin@11', 'дельфин ныряет в воду')
+for _d in ('dolphin', 'dolphin_up', 'dolphin_down'):
+    accept(f'wall {_d}@11', 'дельфин ныряет в воду и плывёт у поверхности')
+    accept(f'ground {_d}@11', 'дельфин ныряет в воду и плывёт у поверхности')
 
 # 169. the sunset over the sea, a slow drift
 t = shot(3.0, {'JJ': actor(SAND[0] - 2, SAND[1], 0, 'sit_ground', 'joy', act=busy('sit_ground', 'sit_relaxed', 0.0, 3.0, 1.0)),
@@ -508,9 +513,9 @@ cue(t + 0.2, 'note/harp', -10)
 # 170. the three on the sand watching the sea, from the water
 t = shot(2.4, {'JJ': actor(SAND[0] - 2, SAND[1], 0, 'sit_ground', 'joy', act=busy('sit_relaxed', 'sit_ground', 0.0, 2.4, 0.8)),
                'SIS': actor(SAND[0] + 1, SAND[1], 0, 'sit_ground', 'joy', act=busy('sit_ground', 'sit_relaxed', 0.2, 2.4, 0.8)),
-               'MIKF': actor(SAND[0] + 5, SAND[1] - 4, 0, 'idle_relaxed', 'joy', act=busy('idle_relaxed', 'hold_up_trophy', 0.0, 2.4, 0.8), dy=-1.9)},
-         cam('JJ', [SAND[0], 3.4, SAND[1] - 12], [SAND[0] + 1, 2.2, SAND[1]], 46), light=SUN,
-         props=[prop('shovel_gold', [SAND[0] + 5.6, 3.6, SAND[1] - 4.6], scale=0.04)])
+               'MIKF': actor(SAND[0] + 5, SAND[1] - 10, 0, 'idle_relaxed', 'joy', act=[{'t': 0.8, 'pose': 'hold_up_trophy'}], dy=-1.9)},   # (the owner, #268: he sat legless on the sand): out in the water
+         cam('JJ', [SAND[0] + 2, 4.6, SAND[1] - 24], [SAND[0] + 1.5, 2.2, SAND[1] - 3], 46), light=SUN,
+         props=[prop('shovel_gold', [SAND[0] + 5.6, 3.6, SAND[1] - 10.6], scale=0.04)])
 accept('wall MIKF@2', 'Майки по пояс в воде на кольце')
 accept('ground MIKF@2', 'Майки по пояс в воде на кольце')
 
@@ -525,13 +530,13 @@ t = shot(1.6, {'SIS': actor(SAND[0] + 1, SAND[1], -30, 'sit_ground', 'joy', act=
 say(t + 0.2, 'SIS', 'Anytime, JJ.', 1.0)
 
 # 173. Mikey on his ring by the shore, hugging his golden spade, dozes off
-t = shot(2.0, {'MIKF': actor(SAND[0] + 5, SAND[1] - 4, 180, 'idle_relaxed', 'closed', act=snore(0.2, 1.8), dy=-1.9)},
+t = shot(2.0, {'MIKF': actor(SAND[0] + 5, SAND[1] - 10, 180, 'idle_relaxed', 'closed', act=snore(0.2, 1.8), dy=-1.9)},
          cam('MIKF', [SAND[0] + 6, 3.2, SAND[1] + 2], [SAND[0] + 5, 2.0, SAND[1] - 4], 40), light=SUN)
 accept('wall MIKF@5', 'Майки по пояс в воде на кольце')
 accept('ground MIKF@5', 'Майки по пояс в воде на кольце')
 
 # 174. the ring drifts quietly out to sea
-t = shot(2.4, {'MIKF': actor(SAND[0] + 5, SAND[1] - 4, 180, 'idle_relaxed', 'closed', act=[{'t': 0.0, 'move': [6.0, -24.0], 'dur': 2.4}] + snore(0.0, 2.4), dy=-1.9)},
+t = shot(2.4, {'MIKF': actor(SAND[0] + 5, SAND[1] - 10, 180, 'idle_relaxed', 'closed', act=[{'t': 0.0, 'move': [6.0, -18.0], 'dur': 2.4}] + snore(0.0, 2.4), dy=-1.9)},
          cam('MIKF', [SAND[0] - 4, 6.0, SAND[1] + 6], [SAND[0] + 8, 1.0, SAND[1] - 20], 50), light=SUN)
 accept('slide MIKF@6', 'кольцо уносит в море')
 accept('wall MIKF@6', 'Майки по пояс в воде на кольце')
@@ -567,7 +572,10 @@ cue(t + 1.2, 'liquid/splash', -6)
 # 179. from above: a real dolphin leaps beside the ring and nudges it back
 t = shot(2.4, {'MIKF': actor(*FAR, 180, 'idle_relaxed', 'closed', act=[{'t': 0.8, 'move': [-6.0, 18.0], 'dur': 1.6}] + snore(0.0, 2.4), dy=-1.9)},
          cam('MIKF', [FAR[0] - 12, 14.0, FAR[1] + 14], [FAR[0] - 2, 0, FAR[1] + 4], 50), light=SUN,
-         props=[prop('dolphin', [FAR[0] + 10, -2, FAR[1] - 6], to=[FAR[0] + 1, -1, FAR[1] - 1.5], tm=0.0, dur=0.8, arc=6, scale=0.5)],
+         # (the owner, 26.11, #269): the game's dolphin, its tail beating: it leaps in an arc beside the ring, dives, and
+         # swims the ring back to the shore, its back over the water
+         props=critter(['dolphin_up', 'dolphin', 'dolphin_down', 'dolphin'], [FAR[0] + 10, -1.2, FAR[1] - 6], to=[FAR[0] + 1.5, -0.6, FAR[1] - 1.2], t0=0.0, t1=0.85, every=0.08, tm=0.0, dur=0.85, scale=1 / 16, arc=5)
+         + critter(['dolphin_up', 'dolphin', 'dolphin_down', 'dolphin'], [FAR[0] + 1.5, -0.5, FAR[1] - 1.2], to=[FAR[0] - 4.5, -0.5, FAR[1] + 16.8], t0=0.85, every=0.12, tm=0.85, dur=1.55, scale=1 / 16),
          fx=[fx('splash', 'MIKF', 0.8)])
 cue(t + 0.1, 'mob/dolphin/play1', -4)
 cue(t + 0.8, 'liquid/splash2', -6)

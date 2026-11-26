@@ -203,8 +203,8 @@
      "dur": 0.44,
      "arc": 0.1,
      "scale": 0.14,
-     "yaw": 49.2,
-     "spin": 0,
+     "yaw": 61.2,
+     "spin": -24,
      "t1": 0.44
     },
     {
@@ -223,8 +223,8 @@
      "dur": 0.44,
      "arc": -0.06,
      "scale": 0.14,
-     "yaw": 49.2,
-     "spin": 0,
+     "yaw": 37.2,
+     "spin": 24,
      "t0": 0.44,
      "t1": 0.88
     },
@@ -244,8 +244,8 @@
      "dur": 0.44,
      "arc": 0.1,
      "scale": 0.14,
-     "yaw": 49.2,
-     "spin": 0,
+     "yaw": 61.2,
+     "spin": -24,
      "t0": 0.88,
      "t1": 1.32
     },
@@ -265,8 +265,8 @@
      "dur": 0.44,
      "arc": -0.06,
      "scale": 0.14,
-     "yaw": 49.2,
-     "spin": 0,
+     "yaw": 37.2,
+     "spin": 24,
      "t0": 1.32,
      "t1": 1.76
     },
@@ -286,8 +286,8 @@
      "dur": 1.02,
      "arc": 0.1,
      "scale": 0.14,
-     "yaw": 49.2,
-     "spin": 0,
+     "yaw": 61.2,
+     "spin": -24,
      "t0": 1.76
     },
     {
@@ -471,11 +471,59 @@
      "kind": "fin_helmet",
      "at": [
       76.8,
-      -0.3,
+      -0.12,
       -29
      ],
+     "to": [
+      76.8,
+      -0.48,
+      -29
+     ],
+     "tm": 0,
+     "dur": 0.467,
      "scale": 0.14,
-     "yaw": 90
+     "yaw": 100,
+     "spin": -20,
+     "t1": 0.467
+    },
+    {
+     "kind": "fin_helmet",
+     "at": [
+      76.8,
+      -0.48,
+      -29
+     ],
+     "to": [
+      76.8,
+      -0.12,
+      -29
+     ],
+     "tm": 0.467,
+     "dur": 0.467,
+     "scale": 0.14,
+     "yaw": 80,
+     "spin": 20,
+     "t0": 0.467,
+     "t1": 0.933
+    },
+    {
+     "kind": "fin_helmet",
+     "at": [
+      76.8,
+      -0.12,
+      -29
+     ],
+     "to": [
+      76.8,
+      -0.48,
+      -29
+     ],
+     "tm": 0.933,
+     "dur": 0.467,
+     "scale": 0.14,
+     "yaw": 100,
+     "spin": -20,
+     "t0": 0.933
     },
     {
      "kind": "seabuoy",
@@ -606,7 +654,7 @@
    ]
   },
   {
-   "dur": 1.5,
+   "dur": 2,
    "at": [
     0,
     0,
@@ -624,9 +672,18 @@
      "face": "fear",
      "act": [
       {
-       "t": 0.7,
+       "t": 0.5,
        "pose": "wind_up_r",
        "face": "anger"
+      },
+      {
+       "t": 0.8,
+       "pose": "throw_up_r"
+      },
+      {
+       "t": 1.5,
+       "pose": "stand_worried",
+       "face": "surprise"
       },
       {
        "t": 0.05,
@@ -637,15 +694,16 @@
       {
        "t": 0.95,
        "turn": -3,
-       "dur": 0.44,
+       "dur": 0.72,
        "sway": true
       }
      ],
      "props": [
       {
-       "kind": "spade",
+       "kind": "bucket",
        "hand": "Right",
-       "scale": 0.07
+       "scale": 0.35,
+       "t1": 0.8
       }
      ]
     }
@@ -653,16 +711,16 @@
    "cam": {
     "on": "MIK",
     "eye": [
-     77.8,
-     3.6,
-     -30.5
+     68.8,
+     4,
+     -23.5
     ],
     "look": [
-     75.3,
-     4.2,
-     -21
+     76.1,
+     2.8,
+     -25
     ],
-    "fov": 36
+    "fov": 48
    },
    "fx": [
     {
@@ -671,10 +729,30 @@
      "t": 0.2
     },
     {
+     "type": "crit",
+     "t": 1.2,
+     "at": [
+      76.8,
+      2.4,
+      -29
+     ],
+     "count": 10
+    },
+    {
+     "type": "splash",
+     "t": 1.7,
+     "at": [
+      79.3,
+      0.30000000000000004,
+      -31
+     ],
+     "count": 14
+    },
+    {
      "tex": "sand",
      "type": "angry",
      "on": "MIK",
-     "t": 0.7,
+     "t": 0.5,
      "key": "face anger",
      "auto": true,
      "seed": 443
@@ -694,9 +772,109 @@
       -29
      ],
      "tm": 0.1,
-     "dur": 0.6,
+     "dur": 0.5,
      "scale": 0.14,
-     "yaw": 90
+     "yaw": 90,
+     "t1": 0.6
+    },
+    {
+     "kind": "fin_helmet",
+     "at": [
+      76.8,
+      -0.12,
+      -29
+     ],
+     "to": [
+      76.8,
+      -0.48,
+      -29
+     ],
+     "tm": 0.6,
+     "dur": 0.467,
+     "scale": 0.14,
+     "yaw": 100,
+     "spin": -20,
+     "t0": 0.6,
+     "t1": 1.067
+    },
+    {
+     "kind": "fin_helmet",
+     "at": [
+      76.8,
+      -0.48,
+      -29
+     ],
+     "to": [
+      76.8,
+      -0.12,
+      -29
+     ],
+     "tm": 1.067,
+     "dur": 0.467,
+     "scale": 0.14,
+     "yaw": 80,
+     "spin": 20,
+     "t0": 1.067,
+     "t1": 1.533
+    },
+    {
+     "kind": "fin_helmet",
+     "at": [
+      76.8,
+      -0.12,
+      -29
+     ],
+     "to": [
+      76.8,
+      -0.48,
+      -29
+     ],
+     "tm": 1.533,
+     "dur": 0.467,
+     "scale": 0.14,
+     "yaw": 100,
+     "spin": -20,
+     "t0": 1.533
+    },
+    {
+     "kind": "bucket",
+     "at": [
+      75.9,
+      4.4,
+      -21.6
+     ],
+     "to": [
+      76.8,
+      2,
+      -29
+     ],
+     "tm": 0.8,
+     "dur": 0.4,
+     "arc": 1.5,
+     "spin": 540,
+     "scale": 0.35,
+     "t0": 0.8,
+     "t1": 1.2
+    },
+    {
+     "kind": "bucket",
+     "at": [
+      76.8,
+      2,
+      -29
+     ],
+     "to": [
+      79.3,
+      0.1,
+      -31
+     ],
+     "tm": 1.2,
+     "dur": 0.5,
+     "arc": 1.2,
+     "spin": -400,
+     "scale": 0.35,
+     "t0": 1.2,
+     "t1": 1.7
     },
     {
      "kind": "seabuoy",
@@ -910,11 +1088,59 @@
      "kind": "fin_helmet",
      "at": [
       76.8,
-      -0.3,
+      -0.12,
       -29
      ],
+     "to": [
+      76.8,
+      -0.48,
+      -29
+     ],
+     "tm": 0,
+     "dur": 0.467,
      "scale": 0.14,
-     "yaw": 90
+     "yaw": 100,
+     "spin": -20,
+     "t1": 0.467
+    },
+    {
+     "kind": "fin_helmet",
+     "at": [
+      76.8,
+      -0.48,
+      -29
+     ],
+     "to": [
+      76.8,
+      -0.12,
+      -29
+     ],
+     "tm": 0.467,
+     "dur": 0.467,
+     "scale": 0.14,
+     "yaw": 80,
+     "spin": 20,
+     "t0": 0.467,
+     "t1": 0.933
+    },
+    {
+     "kind": "fin_helmet",
+     "at": [
+      76.8,
+      -0.12,
+      -29
+     ],
+     "to": [
+      76.8,
+      -0.48,
+      -29
+     ],
+     "tm": 0.933,
+     "dur": 1.017,
+     "scale": 0.14,
+     "yaw": 100,
+     "spin": -20,
+     "t0": 0.933
     },
     {
      "kind": "seabuoy",
@@ -2040,8 +2266,8 @@
      "dur": 0.4,
      "arc": 0.1,
      "scale": 0.14,
-     "yaw": 6.3,
-     "spin": 0,
+     "yaw": 18.3,
+     "spin": -24,
      "t1": 0.4
     },
     {
@@ -2060,8 +2286,8 @@
      "dur": 0.4,
      "arc": -0.06,
      "scale": 0.14,
-     "yaw": 6.3,
-     "spin": 0,
+     "yaw": -5.7,
+     "spin": 24,
      "t0": 0.4,
      "t1": 0.8
     },
@@ -2081,8 +2307,8 @@
      "dur": 0.4,
      "arc": 0.1,
      "scale": 0.14,
-     "yaw": 6.3,
-     "spin": 0,
+     "yaw": 18.3,
+     "spin": -24,
      "t0": 0.8,
      "t1": 1.2
     },
@@ -2102,8 +2328,8 @@
      "dur": 0.4,
      "arc": -0.06,
      "scale": 0.14,
-     "yaw": 6.3,
-     "spin": 0,
+     "yaw": -5.7,
+     "spin": 24,
      "t0": 1.2
     },
     {
@@ -5069,7 +5295,7 @@
  ],
  "lines": [
   {
-   "t": 5.68,
+   "t": 6.18,
    "who": "MIK",
    "text": "Take THAT!",
    "dur": 1.3,
@@ -5077,7 +5303,7 @@
    "voice": "E:/ai-voice/work/ep2-11labs/part7_02.wav"
   },
   {
-   "t": 12.94,
+   "t": 13.44,
    "who": "SIS",
    "text": "You're the shark!",
    "dur": 1.21,
@@ -5085,7 +5311,7 @@
    "voice": "E:/ai-voice/work/ep2-11labs/part7_04.wav"
   },
   {
-   "t": 20.5,
+   "t": 21,
    "who": "HOST",
    "text": "Cheaters! You are out!",
    "dur": 1.44,
@@ -5093,7 +5319,7 @@
    "voice": "E:/ai-voice/work/ep2-11labs/part7_06.wav"
   },
   {
-   "t": 24.99,
+   "t": 25.49,
    "who": "BOSS",
    "text": "Waaah! Run!",
    "dur": 1.3,
@@ -5101,7 +5327,7 @@
    "voice": "E:/ai-voice/work/ep2-11labs/part7_07.wav"
   },
   {
-   "t": 34.1,
+   "t": 34.6,
    "who": "HOST",
    "text": "Young man... you built it yourself. Honestly.",
    "dur": 2.79,
@@ -5109,7 +5335,7 @@
    "voice": "E:/ai-voice/work/ep2-11labs/part7_09.wav"
   },
   {
-   "t": 37.45,
+   "t": 37.95,
    "who": "MIK",
    "text": "Me?!",
    "dur": 0.6,
@@ -5117,7 +5343,7 @@
    "voice": "E:/ai-voice/work/ep2-11labs/part7_10.wav"
   },
   {
-   "t": 38.55,
+   "t": 39.05,
    "who": "HOST",
    "text": "To the stage!",
    "dur": 1.25,
@@ -5125,7 +5351,7 @@
    "voice": "E:/ai-voice/work/ep2-11labs/part7_11.wav"
   },
   {
-   "t": 29.79,
+   "t": 30.29,
    "who": "HOST",
    "text": "Now then... who's left?",
    "dur": 1.53,
@@ -5133,7 +5359,7 @@
    "voice": "E:/ai-voice/work/ep2-11labs/part7_x01.wav"
   },
   {
-   "t": 31.79,
+   "t": 32.29,
    "who": "MIK",
    "text": "Gulp... is he coming here?",
    "dur": 1.81,
@@ -5149,7 +5375,7 @@
    "voice": "E:/ai-voice/work/ep2-11labs/part7_x03.wav"
   },
   {
-   "t": 7.73,
+   "t": 8.23,
    "who": "BOSS",
    "text": "Ow... my helmet...",
    "dur": 1.76,
@@ -5157,7 +5383,7 @@
    "voice": "E:/ai-voice/work/ep2-11labs/part7_x04.wav"
   },
   {
-   "t": 11.04,
+   "t": 11.54,
    "who": "JJ",
    "text": "Wait... that's the boss!",
    "dur": 1.35,
@@ -5203,97 +5429,112 @@
     "gain": -4
    },
    {
-    "t": 5.93,
+    "t": 4.83,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/entity/player/attack/sweep1.ogg",
+    "gain": -6
+   },
+   {
+    "t": 5.23,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/random/anvil_land.ogg",
+    "gain": -14
+   },
+   {
+    "t": 5.73,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/liquid/splash.ogg",
+    "gain": -8
+   },
+   {
+    "t": 6.43,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/bell/bell_use01.ogg",
     "gain": 0
    },
    {
-    "t": 7.53,
+    "t": 8.03,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/liquid/splash.ogg",
     "gain": -4
    },
    {
-    "t": 7.93,
+    "t": 8.43,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/mob/pillager/hurt2.ogg",
     "gain": -6
    },
    {
-    "t": 10.94,
+    "t": 11.44,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand1.ogg",
     "gain": -12
    },
    {
-    "t": 11.24,
+    "t": 11.74,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand4.ogg",
     "gain": -12
    },
    {
-    "t": 11.54,
+    "t": 12.04,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand7.ogg",
     "gain": -12
    },
    {
-    "t": 11.84,
+    "t": 12.34,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand10.ogg",
     "gain": -12
    },
    {
-    "t": 12.14,
+    "t": 12.64,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand1.ogg",
     "gain": -12
    },
    {
-    "t": 12.44,
+    "t": 12.94,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand4.ogg",
     "gain": -12
    },
    {
-    "t": 14.5,
+    "t": 15,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/entity/player/attack/sweep3.ogg",
     "gain": -4
    },
    {
-    "t": 17.8,
+    "t": 18.3,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/damage/hit1.ogg",
     "gain": -4
    },
    {
-    "t": 21,
+    "t": 21.5,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/random/pop.ogg",
     "gain": -6
    },
    {
-    "t": 22.49,
+    "t": 22.99,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/note/bassattack.ogg",
     "gain": -6
    },
    {
-    "t": 23.69,
+    "t": 24.19,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/note/flute.ogg",
     "gain": -4
    },
    {
-    "t": 26.49,
+    "t": 26.99,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/liquid/splash2.ogg",
     "gain": -4
    },
    {
-    "t": 26.59,
+    "t": 27.09,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/liquid/splash2.ogg",
     "gain": -4
    },
    {
-    "t": 26.69,
+    "t": 27.19,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/liquid/splash2.ogg",
     "gain": -4
    },
    {
-    "t": 30.69,
+    "t": 31.19,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/note/pling.ogg",
     "gain": -8
    },
    {
-    "t": 38.75,
+    "t": 39.25,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/note/trumpet.ogg",
     "gain": -6
    }

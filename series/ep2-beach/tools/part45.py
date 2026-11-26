@@ -185,8 +185,10 @@ t = shot(1.8, {
 accept(f'wall castle_bad@{len(S["shots"])}', 'замок разбойников вырастает из песка')
 
 # 72. JJ's castle grows: towers
-t = shot(1.8, team(), cam('SIS', [C1[0] + 5, 4.4, C1[1] + 10], [C1[0], 2.8, C1[1]], 44), props=[castle('castle_jj2')],
-         fx=[fx('sparkles', 'JJ', 0.6)])
+# (the owner, 26.11, #264: nothing happened, they only waved their arms): under their shovels the towers rise
+t = shot(1.8, team(), cam('SIS', [C1[0] + 5, 4.4, C1[1] + 10], [C1[0], 2.8, C1[1]], 44), props=[castle('castle_jj1', t1=0.9), castle('castle_jj2', t0=0.9)],
+         fx=[{'type': 'poof', 't': 0.9, 'at': [C1[0], 2.0, C1[1]], 'count': 16, 'color': [230, 215, 160]}, fx('sparkles', 'JJ', 1.0)])
+cue(t + 0.9, 'random/pop', -6)
 say(t + 0.3, 'SIS', 'Looking good, JJ!', 1.2)
 
 # 73. one pillager picks up a beach ball and looks round
@@ -262,7 +264,8 @@ for k in (0.1, 0.4, 0.7, 1.0):
 
 # 84. JJ on his knees, happily building
 t = shot(1.2, {'JJ': actor(*JJ_P, 90, 'dig', 'joy', act=busy('dig', 'look_down', 0.0, 1.2, 0.4))},
-         cam('JJ', [JJ_P[0] - 1, 4.0, JJ_P[1] + 6], [JJ_P[0], 3.0, JJ_P[1]], 42), props=[castle('castle_jj2')])
+         cam('JJ', [JJ_P[0] - 1, 4.0, JJ_P[1] + 6], [JJ_P[0], 3.0, JJ_P[1]], 42),
+         props=[castle('castle_jj2')] + critter(['crab_snap', 'crab'], (JJ_P[0] + 0.7, JJ_P[1] + 0.9), every=0.14, scale=1 / 18, yaw=200))   # the crab at his heel, he does not see it (#276)
 
 # 85. snap: the crab on his foot
 t = shot(0.8, {'JJ': actor(*JJ_P, 90, 'dig', 'joy')},
@@ -273,13 +276,13 @@ cue(t + 0.3, 'entity/player/attack/strong2', -6)
 # 86. his eyes go huge
 # (the manager, #208: the crab was gone and he did not jump): it hangs on his foot, he leaps up in fright
 t = shot(0.9, {'JJ': actor(*JJ_P, 120, 'dig', 'shout', act=[{'t': 0.0, 'pose': 'scared_hands_up', 'lift': 0.9, 'dur': 0.4}],
-                           wear=worn_crab('Right Leg', (0, -1.7, -0.45), (0, 0, 0)))},
+                           wear=worn_crab('Right Leg', (0, -1.55, -0.6), (0, 0, 0), scale=1 / 18))},
          cam('JJ', [JJ_P[0] + 4.5, 3.6, JJ_P[1] + 6.5], [JJ_P[0], 2.8, JJ_P[1]], 44, punch=0.3, punch_t=0.0),
          fx=[fx('emote', 'JJ', 0.0, icon='exclaim', dur=0.8)])
 say(t + 0.05, 'JJ', 'OWWW!', 0.7)
 
 # 87. he hops round the sand on one foot, the crab hanging on
-t = shot(2.2, {'JJ': actor(*JJ_P, 120, 'jump_joy', 'cry', act=[{'t': 0.0, 'move': [-6.0, 4.0], 'dur': 2.0}] + [{'t': k / 10, 'lift': 0.6} for k in range(0, 22, 4)] + [{'t': 0.0, 'pose': 'scream_arms_up'}], wear=worn_crab('Right Leg', (0, -1.7, -0.45), (0, 0, 0)))},   # the crab on his foot the whole hop (#208)
+t = shot(2.2, {'JJ': actor(*JJ_P, 120, 'jump_joy', 'cry', act=[{'t': 0.0, 'move': [-6.0, 4.0], 'dur': 2.0}] + [{'t': k / 10, 'lift': 0.6} for k in range(0, 22, 4)] + [{'t': 0.0, 'pose': 'scream_arms_up'}], wear=worn_crab('Right Leg', (0, -1.55, -0.6), (0, 0, 0), scale=1 / 18))},   # the crab on his foot the whole hop (#208, #276: big enough to see)
          cam('JJ', [JJ_P[0] - 3, 4.6, JJ_P[1] + 13], [JJ_P[0] - 3, 3.0, JJ_P[1] + 2], 46),
          fx=[fx('tears', 'JJ', 0.0, dur=2.0)])
 for k in range(0, 22, 4):
@@ -294,7 +297,7 @@ t = shot(1.2, {'MIK': actor(*MIK_P, 250, 'dig', 'surprise', act=busy('stand_worr
 JJ_HOP = (JJ_P[0] - 6, JJ_P[1] + 4)
 t = shot(1.4, {
     'JJ': actor(*JJ_HOP, 90, 'cry_standing', 'cry'),
-    'SIS': actor(JJ_HOP[0] + 2.6, JJ_HOP[1], -90, 'pull_back', 'anger', act=[{'t': 0.3, 'pose': 'point_forward'}, {'t': 0.9, 'pose': 'hands_hips'}]),
+    'SIS': actor(JJ_HOP[0] + 2.6, JJ_HOP[1], -90, 'reach_table', 'anger', act=[{'t': 0.3, 'pose': 'throw_up_r'}, {'t': 0.9, 'pose': 'hands_hips'}]),   # (#277) she bends to his foot, yanks the crab off and flings it
 }, cam('SIS', [JJ_HOP[0] + 1, 4.4, JJ_HOP[1] + 8], [JJ_HOP[0] + 1.3, 3.6, JJ_HOP[1]], 44),
     # (the manager, #209: it flew off from somewhere above): from her hand at his foot, up and away to the pillagers
     props=[prop('crab', [JJ_HOP[0] + 2.3, 0.6, JJ_HOP[1] + 0.2], to=[JJ_HOP[0] + 2.4, 3.4, JJ_HOP[1] - 0.2], tm=0.0, dur=0.35, scale=0.3, t1=0.35),
@@ -317,16 +320,19 @@ say(t + 0.1, 'BOSS', 'YEOWCH!', 0.9)
 accept(f'hand BOSS@{len(S["shots"])}', 'краб вцепился главарю в нос: это и есть шутка')
 
 # 92. JJ and the sister give each other five
+# (the owner, 26.11, #279: no faces at all): they turn to each other a quarter towards the lens, which is before them
+_S92 = (JJ_HOP[0] + 2.6, JJ_HOP[1])
+_F92 = (JJ_HOP[0] + 1.3, JJ_HOP[1] + 4)
 t = shot(1.4, {
-    'JJ': actor(*JJ_HOP, 90, 'stand_smile', 'laugh', act=[{'t': 0.2, 'pose': 'hold_out_r'}, {'t': 0.7, 'pose': 'laugh_bend'}]),
-    'SIS': actor(JJ_HOP[0] + 2.6, JJ_HOP[1], -90, 'stand_smile', 'laugh', act=[{'t': 0.2, 'pose': 'hold_out_r'}, {'t': 0.7, 'pose': 'laugh_bend'}]),
-}, cam('JJ', [JJ_HOP[0] + 1.3, 4.4, JJ_HOP[1] + 7], [JJ_HOP[0] + 1.3, 4.0, JJ_HOP[1]], 42))
+    'JJ': actor(*JJ_HOP, yaw_to(JJ_HOP, ((JJ_HOP[0] + _S92[0]) / 2 + 0.6, JJ_HOP[1] + 1.4)), 'stand_smile', 'laugh', act=[{'t': 0.2, 'pose': 'hold_out_r'}, {'t': 0.7, 'pose': 'laugh_bend'}]),
+    'SIS': actor(*_S92, yaw_to(_S92, ((JJ_HOP[0] + _S92[0]) / 2 - 0.6, JJ_HOP[1] + 1.4)), 'stand_smile', 'laugh', act=[{'t': 0.2, 'pose': 'hold_out_r'}, {'t': 0.7, 'pose': 'laugh_bend'}]),
+}, cam('JJ', [JJ_HOP[0] + 1.3, 4.2, JJ_HOP[1] + 7.5], [JJ_HOP[0] + 1.3, 3.8, JJ_HOP[1]], 42), yaw_ok=True)
 cue(t + 0.45, 'entity/player/attack/knockback1', -6)
 say(t + 0.7, 'SIS', 'Hahaha!', 0.7)
 
 # 93. the castle almost done: three towers, a keep, a flag
-t = shot(1.8, team(), cam('JJ', [C1[0] + 2, 3.6, C1[1] + 9], [C1[0], 2.8, C1[1]], 44), props=[castle('castle_jj3')],
-         fx=[fx('sparkles', 'JJ', 0.4), fx('sparkles', 'SIS', 0.9)])
+t = shot(1.8, team(), cam('JJ', [C1[0] + 2, 3.6, C1[1] + 9], [C1[0], 2.8, C1[1]], 44), props=[castle('castle_jj2', t1=0.6), castle('castle_jj3', t0=0.6)],
+         fx=[{'type': 'poof', 't': 0.6, 'at': [C1[0], 2.4, C1[1]], 'count': 16, 'color': [230, 215, 160]}, fx('sparkles', 'JJ', 0.7), fx('sparkles', 'SIS', 1.0)])
 cue(t + 0.4, 'random/levelup', -14)
 say(t + 0.3, 'JJ', "It's beautiful!", 1.0)
 
@@ -397,7 +403,8 @@ say(t + 0.3, 'JJ', 'Our castle...', 1.0)
 accept(f"slide JJ@{len(S['shots'])}", 'JJ садится на песок и плачет')
 
 # 104-105. the host looks at his watch: one minute left
-t = shot(1.6, {'HOST': actor(*HOST_P, 0, 'look_at_phone', 'joy', act=[{'t': 0.6, 'pose': 'point_up'}] + shake(0.0, 0.6, 1.0), dy=STAGE_Y)},
+t = shot(1.6, {'HOST': actor(*HOST_P, 0, 'look_at_phone', 'joy', act=[{'t': 0.6, 'pose': 'point_up'}], dy=STAGE_Y,
+                             props=[{'kind': 'clock', 'hand': 'Right'}])},   # (the owner, 26.11, #275): his stopwatch, the game's clock, in his hand
          cam('HOST', [HOST_P[0] - 3, 6.8, HOST_P[1] - 8], [HOST_P[0], 6.6, HOST_P[1]], 40), props=[PRIZE])
 say(t + 0.5, 'HOST', 'One minute left!', 1.0)
 cue(t + 0.5, 'block/bell/bell_use02', -6)

@@ -2,8 +2,8 @@
  "schema": "maizen-assets/1",
  "film": "ep2-beach",
  "_doc": "Лист фильма: герои, костюмы, предметы, мобы и места, подготовленные до анимации (studio/README.md, «Лист героев и реквизита»). Правит аниматор; собрать заново из планов: node studio/tools/assets.mjs collect --film ep2-beach. В плане сцены можно использовать только то, что есть в листе.",
- "updated": "2026-11-25T22:22:56.925Z",
- "by": "Инженер студии",
+ "updated": "2026-11-26T00:20:22.573Z",
+ "by": "Ночь: пляж, правки",
  "heroes": [
   {
    "role": "host",
@@ -259,6 +259,23 @@
    "frame": "assets/frame-castle_jj.jpg"
   },
   {
+   "kind": "clock",
+   "what": "своя модель",
+   "source": "model",
+   "use": [
+    "hand"
+   ],
+   "plans": 1,
+   "first": {
+    "plan": "part5",
+    "shot": 46,
+    "who": "HOST",
+    "t": 0.5
+   },
+   "card": null,
+   "note": "секундомер ведущего (часы игры)"
+  },
+  {
    "kind": "contest_sign",
    "what": "своя модель",
    "source": "model",
@@ -288,7 +305,7 @@
    "plans": 4,
    "first": {
     "plan": "part12",
-    "shot": 17,
+    "shot": 18,
     "who": "SIS",
     "t": 0.5
    },
@@ -327,7 +344,7 @@
    "plans": 3,
    "first": {
     "plan": "part12",
-    "shot": 30,
+    "shot": 31,
     "who": "BOSSW",
     "t": 0.5
    },
@@ -496,7 +513,7 @@
     "sandpile2",
     "sandpile3"
    ],
-   "plans": 5,
+   "plans": 4,
    "first": {
     "plan": "part3",
     "shot": 8,
@@ -680,14 +697,15 @@
    "what": "своя модель",
    "source": "model",
    "use": [
-    "hand",
-    "scene"
+    "scene",
+    "worn"
    ],
    "plans": 3,
    "first": {
     "plan": "part2v",
     "shot": 1,
-    "t": 0.45
+    "who": "BOSS",
+    "t": 0.1
    },
    "card": "assets/item-vball.png",
    "note": "волейбольный мяч",
@@ -787,6 +805,10 @@
    "use": [
     "scene"
    ],
+   "frames": [
+    "dolphin_down",
+    "dolphin_up"
+   ],
    "plans": 1,
    "first": {
     "plan": "part8b",
@@ -794,6 +816,7 @@
     "t": 0.5
    },
    "card": "assets/mob-dolphin.png",
+   "note": "дельфин из игры, плывёт и выпрыгивает",
    "cardFrom": "frame",
    "frame": "assets/frame-dolphin.jpg"
   }

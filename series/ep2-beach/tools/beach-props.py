@@ -207,3 +207,8 @@ PROPS['spade_wood'] = {'item': 'wooden_shovel'}
 PROPS['slice'] = {'item': 'melon_slice'}
 PROPS['shovel'] = {'item': 'iron_shovel'}
 PROPS['shovel_gold'] = {'item': 'golden_shovel'}
+# the host's stopwatch: the game's clock in his hand (the owner, 26.11, #275)
+PROPS['clock'] = {'item': 'clock'}
+# the game's dolphin, beating its tail (the owner, 26.11, #269: the dolphin of concrete blocks was ugly and still)
+for _k, _v in _gc.dolphin_frames().items():
+    PROPS[_k] = {'cells': _v}
