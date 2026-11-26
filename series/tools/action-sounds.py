@@ -23,7 +23,8 @@ series/<фильм>/sounds/<имя>.ogg.
 - бросок и ловля: предмет летит (`to`, дуга или подъём, не звено цепочки): у героя на старте random/bow, на конце у
   героя на высоте руки random/pop (как подбор предмета в игре), в море liquid/splash, на земле шаг поверхности.
 - храп: действие `do: snore` (спящий) звуком игры mob/fox/sleep раз в вдох, не поверх его же речи во сне; чих:
-  после реплики, у которой «ACHOO» убран из текста (voice/lines.json, поле body_sound), mob/panda/sneeze.
+  после реплики, у которой «ACHOO» убран из текста (voice/lines.json, поле body_sound), mob/panda/sneeze; еда: укус
+  (eat1) сразу после реплики, жевание (eat2) дважды перед ней, random/eat (voice/body-sounds.json).
 Замена: `block/sand/sand*` это не шаги, а фоновый шорох песка игры (8-9 с ветра); стоящие шагами, они заменяются на
 step/sand того же времени и громкости (урок 26.11, общая причина передана инженеру).
 """
@@ -46,7 +47,7 @@ NEAR = 0.3         # звук того же рода ближе этого к с
 STEP = {'walk': 0.45, 'run': 0.3}
 COUNT = {'step/sand': 5, 'step/wood': 6, 'step/grass': 6, 'step/stone': 6, 'step/cloth': 4, 'step/gravel': 4, 'step/snow': 4,
          'liquid/swim': 18, 'liquid/splash': 2, 'entity/player/attack/strong': 6, 'entity/player/attack/knockback': 4,
-         'damage/hit': 3, 'mob/fox/sleep': 5, 'mob/panda/sneeze': 3}
+         'damage/hit': 3, 'mob/fox/sleep': 5, 'mob/panda/sneeze': 3, 'random/eat': 3}
 FALLS = ('fall_forward', 'fall_back', 'lying_face_down')
 HITS = ('punch_r', 'kick_front')
 REACT = ('flinch', 'fall_back', 'fall_forward', 'jolt_startle', 'lying_face_down', 'sit_dizzy', 'cower', 'scared_hands_up')
@@ -108,6 +109,8 @@ def family(file):
         return 'snore'
     if n.startswith('mob/panda/sneeze') or n == 'mob/panda/pre_sneeze':
         return 'sneeze'
+    if n in ('random/eat', 'random/burp'):
+        return 'eat'
     return None
 
 
@@ -269,8 +272,17 @@ def events(p, world, film_dir=None):
     # чих: после реплики «Ah... ah...», у которой чих убран из текста (lines.json body_sound)
     body = body_lines(film_dir)
     for ln, (w, a, b) in zip(p.get('lines', []), spans):
-        if body.get((ln.get('who'), ln.get('text'))) == 'sneeze':
+        kind = body.get((ln.get('who'), ln.get('text')))
+        if kind == 'sneeze':
             out.append((round(b + 0.05, 3), 'sneeze', 'mob/panda/sneeze', -6.0, f'{w}: чих (звук игры вместо «ACHOO»)'))
+        elif kind == 'eat1':
+            # укус сразу после реплики («Aaand...» и хрум): звук игры вместо слова «CHOMP»
+            out.append((round(b + 0.08, 3), 'eat', 'random/eat', -6.0, f'{w}: укус (звук игры вместо слова)'))
+        elif kind == 'eat2':
+            # жевание дважды перед репликой («Mmm... So much cake!»), если там не говорит другой; иначе сразу после неё
+            free = not any(o is not ln and a - 0.9 < y and x < a for o, (_, x, y) in zip(p.get('lines', []), spans))
+            for k, u in enumerate((a - 0.75, a - 0.4) if free and a >= 0.8 else (b + 0.1, b + 0.45)):
+                out.append((round(u, 3), 'eat', 'random/eat', -7.0, f'{w}: жуёт (звук игры вместо слова «chew»)'))
     for si, sh in enumerate(p['shots']):
         dur, cam, off = sh['dur'], sh.get('cam') or {}, (sh.get('at') or [0, 0, 0])
         actors = sh.get('actors') or {}
