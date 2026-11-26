@@ -3,7 +3,7 @@
 // Владелец, 25.11.2026: «чтобы я мог смотреть что уже готово, вот прям всё». 26.11.2026: не мог найти, что смотреть:
 // вкладка начиналась со старого черновика, старого финала и превью, а ролик на одобрение шёл после них.
 // Данные: /api/state (episodes и scenes) и /api/pipeline (на каком шаге фильм: что сейчас на одобрении).
-import { h, fmtDur, when } from './util.js';
+import { h, fmtDur, when, lbImage } from './util.js';
 
 const V = { root: null, video: null, list: null, head: null, items: [], cur: null, auto: true, go: null, pipe: null, pipeAt: 0, st: null, open: new Set(), picked: false, sheets: null, sheetsAt: 0, scenes: {}, scenesAt: 0, filmKeys: [], cache: null, cacheAt: 0 };
 
@@ -163,7 +163,7 @@ function sheetsFold(film) {
       return h('div', { class: 'ready-item', title: [r.stateRu, ...known].join('\n') },
         h('span', { class: 'ready-t' }, `${r.id} ${r.title && r.title !== r.id ? r.title : ''}`),
         h('span', { class: `chip ${cls}` }, word),
-        r.sheet?.url ? h('button', { class: 'btn small ghost', onclick: () => window.open(r.sheet.url, '_blank'), title: 'открыть лист кадров сцены картинкой' }, 'лист') : null);
+        r.sheet?.url ? h('button', { class: 'btn small ghost', onclick: () => lbImage(r.sheet.url, `лист кадров ${r.id}`), title: 'открыть лист кадров сцены картинкой (здесь же, Esc — закрыть)' }, 'лист') : null);
     }));
 }
 
@@ -261,7 +261,9 @@ function cacheWhere() {
 }
 
 /** Выпуски первым блоком (просьба владельца 26.11.2026: «готовятся 2 выпуска — какие, как называются, что я сейчас
- *  проверяю»): данные /api/releases (studio/lib/releases.mjs); смотреть по порядку — на сайте проверки */
+ *  проверяю»): данные /api/releases (studio/lib/releases.mjs). Черновик целиком и монтаж смотрятся внутри студии,
+ *  во вкладке «Ждёт тебя» (wait.js; владелец: «всё должно быть в одном приложении»), все сцены — во вкладке «Сцены». */
+const filmEpisode = (id) => (V.st?.episodes || []).find((e) => !e.piece && !e.montage && (e.id === `${id}-film` || (e.id === id && e.film === id)))?.id || null;
 function releasesBlock() {
   const rels = V.releases || [];
   if (!rels.length) return '';   // (replaceChildren пишет null буквами)
@@ -275,8 +277,9 @@ function releasesBlock() {
       h('div', { class: 'muted' }, r.left || `длина ${r.lengthText}`),
       h('div', { class: 'ready-rel-steps' }, ...r.steps.map((x) => h('span', { class: `st ${x.state}`, title: x.stateRu }, x.name))),
       h('div', { class: 'ready-wait-btns' },
-        r.draft ? h('a', { class: 'btn', href: `/review/#r=${encodeURIComponent(r.id)}&draft=1`, target: '_blank', rel: 'noopener' }, 'Смотреть черновик целиком') : h('span', { class: 'muted' }, 'Черновик ещё собирается'),
-        h('a', { class: 'btn small ghost', href: `/review/#r=${encodeURIComponent(r.id)}`, target: '_blank', rel: 'noopener' }, 'Все сцены')))));
+        r.montage ? h('a', { class: 'btn', href: `#wait/montage/${encodeURIComponent(r.id)}` }, 'Смотреть монтаж') : null,
+        r.draft ? h('a', { class: 'btn', href: `#wait/draft/${encodeURIComponent(r.id)}` }, 'Смотреть черновик целиком') : h('span', { class: 'muted' }, 'Черновик ещё собирается'),
+        filmEpisode(r.id) ? h('a', { class: 'btn small ghost', href: `#scenes/${encodeURIComponent(filmEpisode(r.id))}` }, 'Все сцены') : null))));
 }
 
 function render() {

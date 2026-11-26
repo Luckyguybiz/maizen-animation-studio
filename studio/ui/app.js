@@ -51,6 +51,8 @@ function route() {
   S.tab = TABS.includes(m[1]) ? m[1] : 'scenes';
   try { localStorage.setItem('studio-tab', S.tab); } catch { /* */ }
   if (S.tab === 'stage') { S.stagePlan = m[2] || S.stagePlan || null; S.stageSeek = m[3] != null ? Number(m[3]) : null; }
+  // «Ждёт тебя»: #wait — список, #wait/draft/<выпуск>, #wait/montage/<выпуск> — просмотр внутри студии (wait.js)
+  else if (S.tab === 'wait') { S.waitView = m[2] || null; S.waitAt = m[3] != null ? Number(m[3]) : null; }
   else {
     if (m[2]) S.target = m[2];
     if (m[3]) S.seekTo = Number(m[3]);
@@ -88,10 +90,13 @@ function renderAll() {
   showStage(S.tab === 'stage');
   if (S.tab === 'ready') Ready.show($('#tab-ready'), S.st, go); else Ready.hide();
   if (S.tab === 'speed') Speed.show($('#tab-speed'));
-  if (S.tab === 'wait') Wait.show($('#tab-wait'), renderBadges);
+  if (S.tab === 'wait') Wait.show($('#tab-wait'), renderBadges, waitCtx()); else Wait.hide();
   Panels.show(S.tab);
   renderLive();
 }
+
+/** «Ждёт тебя»: черновик целиком и монтаж смотрятся внутри студии; ролики и части — из состояния студии, правки — общие */
+const waitCtx = () => ({ view: S.waitView, at: S.waitAt, go: (hash) => go(hash), episodes: () => S.st?.episodes || [], notes: () => S.notes, sceneById, upsertNote: (n) => upsertNote(n), guest: !!S.st?.guest });
 
 // ------------------------------------------------------------------ живая сцена (модуль грузится, когда вкладку открыли впервые)
 let stageMod = null, stageView = null, stageLoading = null;
@@ -1043,10 +1048,11 @@ function connect() {
   es.addEventListener('reload', () => {
     // страницу студии поправили. Окно на виду не перезагружается само (владелец смотрит «Вживую», его не выкидываем):
     // внизу плашка «перезагрузить». Окно не на виду (свёрнуто, другая вкладка) перезагружается тихо, но не посреди записи заметки.
-    const busy = () => SV?.compose || stageView?.busy() || S.editing != null || (document.activeElement?.tagName === 'TEXTAREA' && document.activeElement.value) || (document.activeElement?.tagName === 'INPUT' && document.activeElement.value);
+    const busy = () => SV?.compose || stageView?.busy() || Wait.busy() || S.editing != null || (document.activeElement?.tagName === 'TEXTAREA' && document.activeElement.value) || (document.activeElement?.tagName === 'INPUT' && document.activeElement.value);
     const doReload = () => {
       try { if (SV) sessionStorage.setItem('studio-seek', JSON.stringify({ id: SV.id, t: SV.video.currentTime })); } catch { /* */ }
       try { stageView?.remember(); } catch { /* */ }
+      try { Wait.remember(); } catch { /* */ }
       location.reload();
     };
     const whenHidden = () => { if (!document.hidden) return; if (busy()) { setTimeout(whenHidden, 3000); return; } doReload(); };
