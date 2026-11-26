@@ -215,6 +215,9 @@ PROPS['clock'] = {'item': 'clock'}
 # handle, «в руке непонятно что»)
 PROPS['bucket'] = {'item': 'bucket'}
 PROPS['water_bucket'] = {'item': 'water_bucket'}
+# the cake of the game held in one hand as the game holds it, eaten from the hand (x01, x07: the engine's own block
+# cake is carried on both forearms, held in one hand it lay along the arm; the block cake stays on the counter)
+PROPS['cake_item'] = {'item': 'cake'}
 # the game's dolphin, beating its tail (the owner, 26.11, #269: the dolphin of concrete blocks was ugly and still)
 for _k, _v in _gc.dolphin_frames().items():
     PROPS[_k] = {'cells': _v}
