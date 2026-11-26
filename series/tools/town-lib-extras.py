@@ -20,6 +20,14 @@ series/tools/town-lib-extras/ (a copy of 26.11.2026, 34 files, 250 KB), and that
     python series/tools/town-lib-extras.py series/tools/town-lib-extras series/tests/town/lib-new
     (no library yet, so no swap: rename series/tests/town/lib-new to series/tests/town/lib)
 
+Another library of the series takes the words font alone (its poses and costumes are its own):
+
+    python series/tools/town-lib-extras.py series/tools/town-lib-extras series/ep2-beach/lib-new --only fonts
+
+(the beach, 26.11.2026: its library had no fonts/words.json, so its three titles were in the game's pixel font and the
+norm `words` named it. The page of the words font is not in the key of a shot without words: the swap makes old only
+the shots with titles.)
+
 The game's textures of the build (.cache/blocky/textures-26.3 of the engine) are not in git either: they are unpacked
 from the user's own copy of the game (studio/README.md, «Продолжить на другом устройстве»).
 A pose added to the library in use by hand must be copied here too, or the other machine will not have it.
@@ -33,7 +41,7 @@ import sys
 KIND = {'fonts': 'font', 'poses': 'data', 'images': 'image'}
 
 
-def extras(old):
+def extras(old, only=None):
     out = []
     for rel in ('poses/poses.json',):
         out.append(rel)
@@ -42,16 +50,17 @@ def extras(old):
     for f in sorted(os.listdir(os.path.join(old, 'images'))):
         if f.startswith('blocky_extra-'):
             out.append(f'images/{f}')
-    return out
+    return [rel for rel in out if not only or rel.split('/')[0] in only]
 
 
 def main():
     old, new = sys.argv[1], sys.argv[2]
+    only = set(sys.argv[sys.argv.index('--only') + 1].split(',')) if '--only' in sys.argv else None
     man_file = os.path.join(new, 'manifest.json')
     man = json.load(open(man_file, encoding='utf-8'))
     have = {e['path']: e for e in man['entries']}
     added = []
-    for rel in extras(old):
+    for rel in extras(old, only):
         dst = os.path.join(new, rel)
         if os.path.exists(dst) and rel != 'poses/poses.json':
             continue
