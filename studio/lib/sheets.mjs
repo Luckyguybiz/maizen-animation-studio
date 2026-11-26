@@ -191,6 +191,45 @@ export async function aiCheck(sc, { model } = {}) {
   writeJsonAtomic(f.ai, rec);
   return rec;
 }
+/**
+ * Точность модели по классам из отметок аниматоров (координатор 26.11.2026: «проверка не должна замедлять»): находка
+ * класса на плане, отмеченная --false, ложная; находки класса, отмеченного --issue, верные (кроме ложных); --known не
+ * считается. Класс с точностью ниже 30% на 20 и больше отметках приглушается сам: его находки видны, но сдачу не держат,
+ * пока подсказку модели не поправят. { byClass: { <класс>: { tp, fp, n, precision, muted } }, marks }
+ */
+export const MUTE = { minMarks: 20, below: 0.3 };
+let precisionCache = { at: 0, value: null };
+export function aiPrecision() {
+  if (precisionCache.value && Date.now() - precisionCache.at < 30000) return precisionCache.value;
+  const byClass = {};
+  let marks = 0;
+  let films = [];
+  try { films = fs.readdirSync(SHEETS); } catch { /* листов нет */ }
+  for (const film of films) {
+    let names = [];
+    try { names = fs.readdirSync(path.join(SHEETS, film)).filter((n) => n.endsWith('.check.json')); } catch { continue; }
+    for (const n of names) {
+      const id = n.slice(0, -'.check.json'.length);
+      const rec = readJson(path.join(SHEETS, film, n), null), ai = readJson(path.join(SHEETS, film, `${id}.ai.json`), null);
+      if (!rec || !ai || ai.source !== rec.source) continue;
+      const plans = {};
+      for (const x of ai.findings || []) (plans[x.check] ||= new Set()).add(Number(x.shot));
+      for (const [k, set] of Object.entries(plans)) {
+        const it = rec.items?.[k];
+        if (!it) continue;
+        const falses = new Set((it.false || []).map(Number));
+        const c = (byClass[k] ||= { tp: 0, fp: 0 });
+        for (const shot of set) {
+          if (falses.has(shot)) { c.fp++; marks++; } else if (it.state === 'issue') { c.tp++; marks++; }
+        }
+      }
+    }
+  }
+  for (const c of Object.values(byClass)) { c.n = c.tp + c.fp; c.precision = c.n ? Math.round((100 * c.tp) / c.n) / 100 : null; c.muted = c.n >= MUTE.minMarks && c.precision < MUTE.below; }
+  precisionCache = { at: Date.now(), value: { byClass, marks } };
+  return precisionCache.value;
+}
+
 /** находки модели по классам листа: { <класс>: [ 'план N: что', ... ] } (по свежему листу) */
 export function aiByClass(ai) {
   // одна строка на план и класс (одну ошибку модель видит на всех трёх кадрах плана): первый текст и число кадров
@@ -321,9 +360,15 @@ export function recordCheck(key, { session, items }) {
     if (v.state !== 'ok' && !String(v.text || '').trim()) throw new Error(`${k}: у ошибки нужен текст (план и что не так)`);
   }
   // модель нашла ошибки по классу: «ок» по нему не принимается, пока аниматор не отметит их --issue или --known
-  const by = s.ai?.byClass || {};
-  const unseen = Object.entries(by).filter(([k]) => items[k]?.state === 'ok');
-  if (unseen.length) throw new Error(`модель нашла на листе (отметь каждое --issue "класс=..." или --known "класс=... почему так оставлено"):\n${unseen.map(([k, list]) => `  ${k} (${CHECKS.find((c) => c.id === k)?.ru || k}): ${list.join('; ')}`).join('\n')}`);
+  const by = s.ai?.byClass || {}, prec = aiPrecision().byClass;
+  const raw = readJson(files(key).ai, null);
+  const plansOf = (k) => new Set((raw?.findings || []).filter((x) => x.check === k).map((x) => Number(x.shot)));
+  const unseen = Object.entries(by).filter(([k]) => {
+    if (items[k]?.state !== 'ok' || prec[k]?.muted) return false;
+    const falses = new Set((items[k].false || []).map(Number));
+    return [...plansOf(k)].some((shot) => !falses.has(shot));
+  });
+  if (unseen.length) throw new Error(`модель нашла на листе (отметь каждое --issue "класс=..." (исправлю), --known "класс=... почему так оставлено" или --false "класс=план N, план M" (модель ошиблась)):\n${unseen.map(([k, list]) => `  ${k} (${CHECKS.find((c) => c.id === k)?.ru || k}): ${list.join('; ')}`).join('\n')}`);
   const rec = { key, session: session || null, time: new Date().toISOString(), source: sourceOf(sc), sheetMade: s.sheet.made, items };
   writeJsonAtomic(files(key).check, rec);
   return sceneState(sc);

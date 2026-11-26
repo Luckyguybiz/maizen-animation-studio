@@ -11,6 +11,7 @@ import path from 'node:path';
 import { DATA, readJson } from './common.mjs';
 import { loadNotes } from './notes.mjs';
 import { readHistory } from './gpuq.mjs';
+import { aiPrecision, SHEETS } from './sheets.mjs';
 
 const MIN = 60000;
 const median = (xs) => { const s = xs.filter((x) => Number.isFinite(x)).sort((a, b) => a - b); return s.length ? s[Math.floor((s.length - 1) / 2)] : null; };
@@ -112,7 +113,22 @@ export function speedReport({ hours = 24, now = Date.now() } = {}) {
   // замер проверки кадров моделью (studio/tools/oai-measure.mjs): доля правок владельца, которые модель поймала бы
   let ai = [];
   try { const dir = path.join(DATA, 'ai-measure'); ai = fs.readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => readJson(path.join(dir, f), null)).filter(Boolean).sort((a, b) => (b.recall ?? 0) - (a.recall ?? 0)); } catch { /* замера нет */ }
-  return { hours, since: new Date(since).toISOString(), now: new Date(now).toISOString(), notes, queue, renders, decisions, ai };
+  // точность модели по отметкам аниматоров (--issue верно, --false ложно) и минуты от отчёта модели до записанной проверки
+  // листа (сколько аниматор размечает лист, с ожиданием вместе)
+  let marks = null;
+  try {
+    const p = aiPrecision(), mins = [];
+    for (const film of fs.readdirSync(SHEETS)) {
+      for (const n of fs.readdirSync(path.join(SHEETS, film)).filter((x) => x.endsWith('.check.json'))) {
+        const id = n.slice(0, -'.check.json'.length), rec = readJson(path.join(SHEETS, film, n), null), a = readJson(path.join(SHEETS, film, `${id}.ai.json`), null);
+        if (!rec || !a || a.source !== rec.source || Date.parse(rec.time) < since) continue;
+        const m = (Date.parse(rec.time) - Date.parse(a.at)) / 60000;
+        if (m >= 0 && m < 600) mins.push(m);
+      }
+    }
+    marks = { byClass: p.byClass, marks: p.marks, markMin: r1(median(mins)), checks: mins.length };
+  } catch { /* листов нет */ }
+  return { hours, since: new Date(since).toISOString(), now: new Date(now).toISOString(), notes, queue, renders, decisions, ai, marks };
 }
 
 /** итоги рендеров по журналам очереди (studio/data/logs): где уходит время рендера */
@@ -159,6 +175,7 @@ export function speedText(r) {
     n.longWork.length ? `  дольше всего в работе: ${n.longWork.slice(0, 3).map((x) => `#${x.id} ${x.scene || ''} ${m(x.min)}`).join('; ')}` : null,
     r.renders ? `  рендер (по журналам с итогом): прогонов ${r.renders.runs}, всего ${m(r.renders.totalMin)}; планы из кэша ${r.renders.cacheShare ?? '—'}%; нарисовано кадров ${r.renders.drawnFrames} (медиана ${r.renders.msPerFrame ?? '—'} мс на кадр); звук сведён заново ${r.renders.soundMixed}, из кэша ${r.renders.soundCached}; фазы: ${r.renders.phases.slice(0, 5).map((x) => `${x.phase} ${m(x.min)}`).join(', ')}` : null,
     r.ai?.length ? `  проверка кадров моделью: ${r.ai.map((x) => `${x.model} ловит ${x.recall}% правок (${x.caught} из ${x.answered}), находок на кадр ${x.issuesPerFrame}`).join('; ')}` : null,
+    r.marks?.marks ? `  точность модели по отметкам аниматоров: ${Object.entries(r.marks.byClass).filter(([, v]) => v.n).map(([k, v]) => `${k} ${Math.round(v.precision * 100)}% из ${v.n}${v.muted ? ' (приглушён)' : ''}`).join(', ')}; разметка листа ${m(r.marks.markMin)} (листов ${r.marks.checks})` : null,
     `  решения по сценам: одобрено ${r.decisions.approved}, «нужны правки» ${r.decisions.changes}${r.decisions.scenes.length ? ` (${r.decisions.scenes.slice(0, 4).map((x) => `${x.scene} ×${x.changes}`).join(', ')})` : ''}`,
     n.scenes.length ? `  больше всего правок: ${n.scenes.slice(0, 5).map((x) => `${x.scene} ${x.n}`).join(', ')}` : null];
   return out.filter(Boolean).join('\n');

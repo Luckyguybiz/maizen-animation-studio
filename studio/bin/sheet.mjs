@@ -83,7 +83,8 @@ async function main() {
     say(st.sheet ? `лист: ${st.sheet.image}${st.sheet.fresh ? '' : ' (УСТАРЕЛ: ролик перерисован, сними заново: make)'}` : `листа нет: node studio/bin/sheet.mjs make --scene ${sc.key}`);
     say('Строка листа = план (подпись: номер плана, секунды в сцене, длина), три кадра: начало, середина, конец. Проверь каждый план:');
     for (const c of S.CHECKS) say(`  ${c.id.padEnd(7)} ${c.ru}: ${c.hint}`);
-    if (st.ai) for (const [k, list] of Object.entries(st.ai.byClass)) say(`  модель (${st.ai.model}) нашла, ${k}: ${list.join('; ')}`);
+    const prec = S.aiPrecision().byClass;
+    if (st.ai) for (const [k, list] of Object.entries(st.ai.byClass)) say(`  модель (${st.ai.model}) нашла, ${k}${prec[k]?.muted ? ` (приглушено: точность ${Math.round(prec[k].precision * 100)}% на ${prec[k].n} отметках, сдачу не держит)` : ''}: ${list.join('; ')}`);
     else if (st.sheet) say('  модель лист ещё не смотрела (sheet.mjs ai --scene ...)');
     if (st.check) say(`прошлая проверка ${st.check.time} («${st.check.session || '?'}»)${st.check.fresh ? '' : ', по прежнему листу'}: ${st.check.open.length ? `открыто: ${st.check.open.map((x) => `${x.id}: ${x.text}`).join('; ')}` : 'без открытых ошибок'}`);
     return 0;
@@ -108,6 +109,15 @@ async function main() {
     };
     try {
       take(every('known'), 'known'); take(every('issue'), 'issue');
+      // --false «класс=план N, план M»: находка модели на этих планах ложная (по ним студия считает точность модели)
+      for (const x of every('false')) {
+        const m = /^\s*([a-z]+)\s*=\s*([\s\S]+)$/.exec(String(x));
+        if (!m) throw new Error(`«${x}»: нужно класс=план N, план M`);
+        const nums = [...m[2].matchAll(/\d+/g)].map((y) => Number(y[0]));
+        if (!nums.length) throw new Error(`«${x}»: нужны номера планов`);
+        const it = (items[m[1]] ||= { state: 'ok' });
+        it.false = [...new Set([...(it.false || []), ...nums])];
+      }
       const st = S.recordCheck(a.scene, { session: sessionName(a.session), items });
       say(`${a.scene}: проверка записана: ${st.stateRu}`);
       await sendEvent({ stage: 'sheet', status: st.state === 'checked' ? 'done' : 'error', scene: a.scene, session: sessionName(a.session), message: `лист кадров ${a.scene}: ${st.stateRu}`, image: st.sheet?.image, source: 'agent' }).catch(() => {});
