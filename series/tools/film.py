@@ -54,9 +54,8 @@ from assemble import MOOD  # noqa: E402
 # A mark whose place is gone (no such scene or beat, no change of music there any more) accepts nothing and is told at
 # the build; a mark that names a shot number of the film is refused.
 FILM_ACCEPT = [
-    {'gap': 'air@254', 'why': 'смена музыки совпадает со склейкой сцен (scene3) и сменой места, переход слышен'},
     {'gap': 'air', 'scene': 'scene1', 'why': 'смена музыки рядом с речью: паузу у смены выставит монтажёр при подгонке под дубли (длины реплик сейчас расчётные)'},
-    {'gap': 'air', 'scene': 'scene3', 'why': 'смена музыки рядом с речью: паузу у смены выставит монтажёр при подгонке под дубли'},
+    {'gap': 'air', 'scene': 'scene3', 'why': 'смена музыки совпадает со склейкой сцен (scene3) и сменой места, переход слышен'},
     {'gap': 'air', 'scene': 's35', 'why': 'смена музыки рядом с речью: паузу у смены выставит монтажёр при подгонке под дубли'},
     {'gap': 'establishing', 'scene': 's00', 'beat': 0, 'why': 'решение владельца (#130): фильм открывается крупным планом невесты «I DO!» как хуком, общий вид площади идёт вторым планом'},
     {'gap': 'silence', 'scene': 's01', 'beat': 10, 'why': 'сестра колдует сердцами без слов: звук заклинания и сердца, действие всё время в кадре'},
