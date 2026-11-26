@@ -13,7 +13,7 @@ with after(4):
 
 # 2, after shot 8: Mikey runs over the sand with his duck on his shoulder, belly-flops onto the water and paddles after the
 # chicken with both hands
-with after(8):
+with after(7):   # (the sheet, 26.11: it came after he was already swimming) the run and the flop before he paddles
     R0 = (WX, -14.0)
     t = shot(2.5, {'MIKF': actor(*R0, 180, 'run_happy', 'anger', act=[{'t': 0.0, 'walk': [[WX, -30.0]], 'dur': 1.2, 'run': True}, {'t': 1.25, 'pose': 'swim_a', 'lift': 0.5, 'dur': 0.4},
                                                                      {'t': 1.65, 'move': [0.0, -5.0], 'dur': 0.85}] + [{'t': round(1.7 + k * 0.25, 2), 'pose': 'swim_b' if k % 2 else 'swim_a'} for k in range(3)],
@@ -24,7 +24,7 @@ with after(8):
         cue(t + k, f'block/sand/sand{1 + int(k * 4)}', -10)
     cue(t + 1.6, 'liquid/splash', -4)
 for g in ('slide', 'wall', 'ground'):
-    accept_final(f'{g} MIKF@10', 'Майки бежит в море и плюхается на воду в уточке')
+    accept_final(f'{g} MIKF@9', 'Майки бежит в море и плюхается на воду в уточке')
 accept_final('wall HOST@5', 'ведущий тянется через прилавок с дольками')
-accept_final('sight MIKF@10', 'Майки пробегает мимо столбика')
-accept_final('hand MIKF@10', 'Майки гребёт руками')
+accept_final('sight MIKF@9', 'Майки пробегает мимо столбика')
+accept_final('hand MIKF@9', 'Майки гребёт руками')

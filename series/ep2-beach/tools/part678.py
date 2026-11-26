@@ -567,18 +567,18 @@ t = shot(1.2, {'JJ': actor(SAND[0] - 2, SAND[1], 40, 'sit_point', 'surprise', ac
 # 178. both run into the water after him
 t = shot(1.8, {'JJ': actor(SAND[0] - 2, SAND[1], 0, 'run_happy', 'shout', act=[{'t': 0.0, 'walk': [[SAND[0] + 2, SAND[1] - 14]], 'dur': 1.7, 'run': True}]),
                'SIS': actor(SAND[0] + 1, SAND[1], 0, 'run_happy', 'shout', act=[{'t': 0.1, 'walk': [[SAND[0] + 5, SAND[1] - 13]], 'dur': 1.7, 'run': True}])},
-         cam('JJ', [SAND[0] - 6, 4.4, SAND[1] + 6], [SAND[0] + 2, 2.6, SAND[1] - 10], 48), light=SUN,
+         cam('JJ', [SAND[0] + 3, 4.2, SAND[1] - 27], [SAND[0] + 2, 2.6, SAND[1] - 8], 48), light=SUN,   # (the sheet: they ran out of the frame) from the water: they run at us into the sea
          fx=[fx('splash', 'JJ', 1.2), fx('splash', 'SIS', 1.3)])
 say(t + 0.1, 'JJ', 'MIKEY! Come back!', 1.2)
 cue(t + 1.2, 'liquid/splash', -6)
 
 # 179. from above: a real dolphin leaps beside the ring and nudges it back
 t = shot(2.4, {'MIKF': actor(*FAR, 180, 'idle_relaxed', 'closed', act=[{'t': 0.8, 'move': [-6.0, 18.0], 'dur': 1.6}] + snore(0.0, 2.4), dy=-1.9)},
-         cam('MIKF', [FAR[0] - 12, 14.0, FAR[1] + 14], [FAR[0] - 2, 0, FAR[1] + 4], 50), light=SUN,
+         cam('MIKF', [FAR[0] + 10, 6.0, FAR[1] + 10], [FAR[0], 0.6, FAR[1] + 5], 50), light=SUN,   # (the sheet: from high above the dolphin was a speck) low over the water, the leap beside the ring
          # (the owner, 26.11, #269): the game's dolphin, its tail beating: it leaps in an arc beside the ring, dives, and
          # swims the ring back to the shore, its back over the water
-         props=critter(['dolphin_up', 'dolphin', 'dolphin_down', 'dolphin'], [FAR[0] + 10, -1.2, FAR[1] - 6], to=[FAR[0] + 1.5, -0.6, FAR[1] - 1.2], t0=0.0, t1=0.85, every=0.08, tm=0.0, dur=0.85, scale=1 / 16, arc=5)
-         + critter(['dolphin_up', 'dolphin', 'dolphin_down', 'dolphin'], [FAR[0] + 1.5, -0.5, FAR[1] - 1.2], to=[FAR[0] - 4.5, -0.5, FAR[1] + 16.8], t0=0.85, every=0.12, tm=0.85, dur=1.55, scale=1 / 16),
+         props=critter(['dolphin_up', 'dolphin', 'dolphin_down', 'dolphin'], [FAR[0] + 10, -1.2, FAR[1] - 6], to=[FAR[0] + 1.5, -0.6, FAR[1] - 1.2], t0=0.0, t1=0.85, every=0.08, tm=0.0, dur=0.85, scale=1 / 11, arc=5)
+         + critter(['dolphin_up', 'dolphin', 'dolphin_down', 'dolphin'], [FAR[0] + 1.5, -0.5, FAR[1] - 1.2], to=[FAR[0] - 4.5, -0.5, FAR[1] + 16.8], t0=0.85, every=0.12, tm=0.85, dur=1.55, scale=1 / 11),
          fx=[fx('splash', 'MIKF', 0.8)])
 cue(t + 0.1, 'mob/dolphin/play1', -4)
 cue(t + 0.8, 'liquid/splash2', -6)

@@ -157,8 +157,9 @@ accept('wall SIS@2', 'сестра протягивает изумруд чер�
 
 # 8. at the water he flops onto his rubber ring and paddles after it
 WX = MIK_A[0] + 4
-t = shot(2.0, {'MIKF': actor(WX, -32.0, 0, 'idle_relaxed', 'anger', act=[{'t': 0.0, 'lift': 0.8}, {'t': 0.2, 'move': [0.0, -6.0], 'dur': 1.7}] + busy('push_hands', 'point_forward', 0.2, 2.0, 0.35), dy=-1.9)},
-         cam('MIKF', [WX - 6, 11.0, -25.0], [WX, 2.0, -35.0], 46),
+# (the sheet, 26.11: he flopped twice and swam out of the frame) in the water already: he paddles after it, seen from his side
+t = shot(2.0, {'MIKF': actor(WX, -32.0, 0, 'idle_relaxed', 'anger', act=[{'t': 0.2, 'move': [0.0, -6.0], 'dur': 1.7}, {'t': 0.2, 'pose': 'push_hands'}, {'t': 1.0, 'pose': 'point_forward'}], dy=-1.9)},
+         cam('MIKF', [WX + 9, 6.0, -35.0], [WX, 1.0, -35.0], 50),
          fx=[fx('splash', 'MIKF', 0.1)])
 say(t + 0.4, 'MIKF', 'Come back with my slice!', 1.3)
 cue(t + 0.1, 'liquid/splash', -4)

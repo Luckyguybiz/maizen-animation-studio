@@ -17,7 +17,7 @@ with after(5):
 K0 = (P1_P[0] - 1.0, P1_P[1] + 1.0)
 with after(8):
     t = shot(1.5, {'P1': actor(*K0, yaw_to(K0, TOWER), 'stand_neutral', 'smug', act=[{'t': 0.5, 'pose': 'kick_front'}, {'t': 0.9, 'pose': 'stand_neutral'}])},
-             cam('P1', [K0[0] - 5.5, 2.4, K0[1] + 4.5], [K0[0] - 1.5, 1.0, K0[1] - 1.0], 46),
+             cam('P1', [K0[0] - 6.5, 3.8, K0[1] + 6.0], [K0[0] - 1.2, 2.4, K0[1] - 0.6], 48),   # (the sheet: only his legs) his smug face and his foot at the ball
              props=[prop('vball', [K0[0] - 0.6, 0, K0[1] - 0.8], to=[K0[0] - 6, 0, K0[1] - 3], tm=0.6, dur=0.9, scale=0.035, spin=500)])
     cue(t + 0.6, 'random/pop', -6)
     t = shot(2.0, {'JJ': actor(*JJ_P, yaw_to(JJ_P, C1), 'dig', 'joy', act=[{'t': 0.2, 'pose': 'push_hands'}, {'t': 0.8, 'pose': 'dig'}, {'t': 1.4, 'pose': 'push_hands'}])}, cam('JJ', [TOWER[0] + 14, 0.8, TOWER[1] + 2], [TOWER[0] + 4, 0.6, TOWER[1]], 50, move='push', amt=0.4),
@@ -41,7 +41,7 @@ with after(16):
              props=[prop('bucket', [TOWER[0], 1.0, TOWER[1]], to=[TOWER[0], 3.0, TOWER[1]], tm=1.2, dur=0.3, scale=0.35, t0=0.9, t1=1.6),
                     prop('tower_fall', [TOWER[0], 0, TOWER[1]], scale=0.2, t0=1.25)])
     cue(t + 1.25, 'random/pop', -6)
-    t = shot(1.5, {'JJ': actor(*JJ_P, yaw_to(JJ_P, C1), 'dig', 'joy', act=[{'t': 0.2, 'pose': 'push_hands'}, {'t': 0.8, 'pose': 'dig'}, {'t': 1.4, 'pose': 'push_hands'}])}, cam('JJ', [CR[0] + 2.5, 1.2, CR[1] + 2.0], [CR[0], 0.4, CR[1]], 40),
+    t = shot(1.5, {'JJ': actor(*JJ_P, yaw_to(JJ_P, C1), 'dig', 'joy', act=[{'t': 0.2, 'pose': 'push_hands'}, {'t': 0.8, 'pose': 'dig'}, {'t': 1.4, 'pose': 'push_hands'}])}, cam('JJ', [CR[0] + 3.5, 3.6, CR[1] + 4.5], [CR[0] - 0.4, 1.4, CR[1] - 0.6], 46),   # (the sheet: JJ's head was cut off) the crab and JJ above it
              props=[prop('sandpile1', [CR[0] - 0.5, 0, CR[1] - 0.6], scale=0.2)]
              + critter(['crab_step1', 'crab', 'crab_step2', 'crab'], [CR[0] - 0.8, CR[1] - 0.8], to=[CR[0] + 0.6, CR[1]], t0=0.0, every=0.11, tm=0.3, dur=1.0, scale=1 / 26, yaw=60))
     cue(t + 0.5, 'block/sand/sand1', -12)

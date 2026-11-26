@@ -208,7 +208,7 @@ say(t + 0.1, 'P1', 'Heh.', 0.6)
 # 75. a kick
 t = shot(0.9, {
     'P1': actor(*P1_P, -90, 'wind_up_r', 'smug', act=[{'t': 0.25, 'pose': 'punch_r'}]),
-}, cam('P1', [P1_P[0] - 1, 3.0, P1_P[1] + 6], [P1_P[0] - 2, 2.6, P1_P[1]], 44),
+}, cam('P1', [P1_P[0] - 2, 4.2, P1_P[1] + 8.5], [P1_P[0] - 2, 3.2, P1_P[1]], 48),   # (the sheet: his head was cut off)
     props=[prop('ball', [P1_P[0] - 1.8, 0.4, P1_P[1]], to=[P1_P[0] - 14, 8, P1_P[1] - 2], tm=0.25, dur=0.6, scale=0.3, spin=400)])
 cue(t + 0.25, 'entity/player/attack/strong1', -4)
 

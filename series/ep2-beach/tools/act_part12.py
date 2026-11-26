@@ -42,7 +42,7 @@ with after(2):
         props += p_
         fxs += f_
     t = shot(2.0, {'MIKF': actor(MX, MZ, 160, 'idle_relaxed', 'closed', act=snore(0.0, 2.0) + [{'t': 0.3, 'turn': 70, 'dur': 1.2}, {'t': 0.9, 'tip': 18, 'dur': 0.6}], dy=-1.9)},
-             cam('MIKF', *top((MX, MZ), 13.0), 52), props=props, fx=fxs + [{'type': 'splash', 't': 0.35, 'on': 'MIKF', 'count': 12}])
+             cam('MIKF', [MX + 7.0, 9.5, MZ + 7.0], [MX, 0.6, MZ], 50), props=props, fx=fxs + [{'type': 'splash', 't': 0.35, 'on': 'MIKF', 'count': 12}])   # (the sheet: straight from above his mask read as a black stripe over his eyes) high and slant
     cue(t + 0.35, 'liquid/splash2', -8)
 for g in ('wall', 'ground', 'slide'):
     for k in (3, 4, 5, 6):

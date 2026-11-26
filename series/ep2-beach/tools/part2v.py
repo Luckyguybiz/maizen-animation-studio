@@ -247,12 +247,13 @@ TRIP = (NX + 1, NZ + 3)
 # his hand shoots out to JJ's foot; JJ falls forward, flat on the sand, clear of him
 FOOT = (TRIP[0] + 0.6, TRIP[1] + 0.4)
 _d = (-0.687, -0.727)                       # JJ's way (from TRIP + (4, 4) to FOOT)
-P2_T = (round(FOOT[0] + 2.6 * 0.727, 2), round(FOOT[1] - 2.6 * 0.687, 2))
-t = shot(1.8, {'P2': actor(*P2_T, yaw_to(P2_T, FOOT), 'swim_a', 'smug', act=[{'t': 0.35, 'pose': 'swim_b'}, {'t': 0.9, 'pose': 'lying_face_down', 'face': 'laugh'}]),
+HEELS = (round(FOOT[0] - 1.8 * _d[0], 2), round(FOOT[1] - 1.8 * _d[1], 2))   # where JJ's feet lie once he is down (his body lies back from his step)
+P2_T = (round(HEELS[0] + 3.8 * 0.727, 2), round(HEELS[1] - 3.8 * 0.687, 2))   # (the sheet: JJ ran over his head and fell on him) beside JJ's way, his reach at JJ's heels
+t = shot(1.8, {'P2': actor(*P2_T, yaw_to(P2_T, HEELS), 'swim_a', 'smug', act=[{'t': 0.35, 'pose': 'swim_b'}, {'t': 0.9, 'pose': 'lying_face_down', 'face': 'laugh'}]),
                'JJ': actor(TRIP[0] + 4, TRIP[1] + 4, 315, 'run_happy', 'joy', act=[{'t': 0.0, 'walk': [list(FOOT)], 'dur': 0.5, 'run': True},
-                                                                                    {'t': 0.5, 'pose': 'fall_forward', 'face': 'surprise', 'lift': 0.8, 'move': [round(2.4 * _d[0], 2), round(2.4 * _d[1], 2)], 'dur': 0.45},
+                                                                                    {'t': 0.5, 'pose': 'fall_forward', 'face': 'surprise', 'lift': 0.8, 'move': [round(3.0 * _d[0], 2), round(3.0 * _d[1], 2)], 'dur': 0.45},
                                                                                     {'t': 0.95, 'pose': 'lying_face_down', 'face': 'dizzy'}])},
-         cam('JJ', [TRIP[0] - 7.0, 3.4, TRIP[1] + 3.0], [TRIP[0] + 0.5, 1.2, TRIP[1] - 0.5], 46, shake=0.4, shake_t=0.95),   # JJ falls towards us, the pillager's hand at his foot behind him
+         cam('JJ', [round(FOOT[0] + 1.2 * _d[0] - 6.5 * 0.727, 2), 8.5, round(FOOT[1] + 1.2 * _d[1] + 6.5 * 0.687, 2)], [round(FOOT[0] + 1.2 * _d[0] + 1.0 * 0.727, 2), 0.8, round(FOOT[1] + 1.2 * _d[1] - 1.0 * 0.687, 2)], 50, shake=0.4, shake_t=0.95),   # (the sheet: from the side the two lay in one heap) high from JJ's side: he falls flat, the pillager beside him holding his foot
          gaze={'at': [FOOT[0], 1.0, FOOT[1]], 'who': ['P2']},
          fx=[fx('dust', 'JJ', 0.95, tex='sand'), fx('crumbs', 'JJ', 0.95, tex='sand'), fx('dizzy', 'JJ', 1.1, dur=0.6)])
 cue(t + 0.45, 'entity/player/attack/knockback1', -6)
