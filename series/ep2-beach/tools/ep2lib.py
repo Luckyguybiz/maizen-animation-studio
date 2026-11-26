@@ -354,7 +354,8 @@ def shake(t0, dur, hz=1.0):
     """a shudder (fear, cold, a sneeze): the body turns a little to one side and the other, quickly, and comes back. Not
     the engine's cycle «shake» (it swings the head ±30 degrees: #114, #119, #121-#123) and not hops (they read as
     trembling knees: the owner, #136)"""
-    return sway(t0, t0 + dur, deg=6.0, every=max(0.4, 0.8 / max(hz, 0.5)), lift=0.05)
+    # no lift (the engineer, 26.11: 85 little hops of 0.05 read as legs twitching: «все дёргаются в такт»)
+    return sway(t0, t0 + dur, deg=6.0, every=max(0.4, 0.8 / max(hz, 0.5)), lift=0.0)
 
 def accept(gap, why):
     S['accept'].append({'gap': gap, 'why': why})
@@ -680,6 +681,15 @@ def digs():
     return n
 
 
+def slow_hops():
+    """a hop of fright lasts at least 0.35 s (the engineer, 26.11: 96 hops shorter than 0.4 s read as the legs twitching)"""
+    for sh in S['shots']:
+        for a in sh['actors'].values():
+            for x in a.get('act', []):
+                if isinstance(x.get('lift'), (int, float)) and 'walk' not in x and 'move' not in x and x.get('dur', 0.22) < 0.35:
+                    x['dur'] = 0.35
+
+
 def lying_snores():
     """a sleeper on his back snores with his chest and chin rising (the engine's `lying`), not with his head going back
     into a pillow that is not there (the owner, 24.11: JJ asleep on the towel lay crooked)"""
@@ -810,6 +820,7 @@ def done(music=None):
     air()
     fidget()
     dug = digs()
+    slow_hops()
     if dug:
         print(f'{pid}: {dug} bodies dig as the game digs')
     if moved:

@@ -274,10 +274,10 @@ MASK, GLASS, TUBE, TUBE_TIP = (24, 24, 28), (150, 220, 255), (240, 200, 40), (23
 def mikey_boxes():
     # the diving mask, pushed up on his forehead so his eyes and faces show (the mask over the eyes hid them): a black frame round two eyes, the glass a pale blue line under the frame's top (the eyes show
     # through the hole), drawn at half size like the suit's glasses
+    # (the owner, 26.11, #252: a black stripe over his right eye): no bottom rim, the mask higher on his forehead
     frame = ['KKKKKKKKKKKKKKKKK',
              'KWggggKKKKKWggggK',
-             'KggggggK.KggggggK',
-             'KKKKKKKKKKKKKKKKK']
+             'KggggggK.KggggggK']
 
     def mask(n, i, j):
         if n != 'front':
@@ -285,7 +285,7 @@ def mikey_boxes():
         ch = frame[j][i]
         # the glass a see-through pale blue (the eyes show through it), a white glint in its corner
         return None if ch == '.' else {'g': GLASS + (110,), 'W': (255, 255, 255), 'K': MASK}[ch]
-    save(box_picture(17, 4, 1, mask), 'mikey_beach-mask.png')
+    save(box_picture(17, 3, 1, mask), 'mikey_beach-mask.png')
     # the snorkel: a yellow tube up the side of the head with a red tip
     save(box_picture(1, 9, 1, lambda n, i, j: TUBE_TIP if j < 2 else TUBE), 'mikey_beach-snorkel.png')
     # the rubber ring: a yellow band round the waist with white stripes, and the duck's head in front, its beak orange
@@ -300,7 +300,7 @@ def mikey_boxes():
         return (250, 215, 40)
     save(box_picture(4, 4, 3, duck), 'mikey_float-duck.png')
     return (
-        [{'name': 'mask', 'attach': 'Head', 'size': [17, 4, 1], 'offset': [0, 2.9, -4.4], 'image': 'mikey_beach-mask.png', 'scale': 0.5},
+        [{'name': 'mask', 'attach': 'Head', 'size': [17, 3, 1], 'offset': [0, 3.5, -4.4], 'image': 'mikey_beach-mask.png', 'scale': 0.5},
          {'name': 'snorkel', 'attach': 'Head', 'size': [1, 9, 1], 'offset': [4.4, 3.5, -1.0], 'image': 'mikey_beach-snorkel.png'}],
         [{'name': 'ring', 'attach': 'Torso', 'size': [12, 3, 8], 'offset': [0, -4.5, 0], 'image': 'mikey_float-ring.png'},
          {'name': 'duck', 'attach': 'Torso', 'size': [4, 4, 3], 'offset': [0, -2.5, -5.5], 'image': 'mikey_float-duck.png'}],
