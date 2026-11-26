@@ -83,7 +83,9 @@ async function main() {
     if (!isLink(SEGMENTS)) { say(`кэш и так на месте: ${SEGMENTS}`); return 0; }
     const real = realOf(SEGMENTS), u = usage(real), d = diskFree(path.parse(SEGMENTS).root);
     const tmp = `${SEGMENTS}.home`;
-    const robo = async (from, dest, { low = false, mt = 8 } = {}) => {
+    // robocopy: код до 8 — всё скопировано; 8-15 — часть файлов не скопировалась (в фоновой фазе это файлы, которые
+    // рендеры как раз пишут: их докопирует фаза 2 при остановленных рендерах); 16 — копия не шла вовсе
+    const robo = async (from, dest, { low = false, mt = 8, tolerate = false } = {}) => {
       const r = await new Promise((res) => {
         const cp = spawn('robocopy', [from, dest, '/E', '/R:2', '/W:2', '/NFL', '/NDL', '/NP', '/NJH', `/MT:${mt}`], { windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] });
         let out = '';
@@ -92,13 +94,13 @@ async function main() {
         cp.on('close', (code) => res({ code, out }));
         cp.on('error', (e) => res({ code: null, out: e.message }));
       });
-      if (r.code === null || r.code >= 8) throw new Error(`robocopy ${from} -> ${dest}: код ${r.code}: ${String(r.out).trim().split('\n').slice(-6).join(' ')}`);
+      if (r.code === null || r.code >= (tolerate ? 16 : 8)) throw new Error(`robocopy ${from} -> ${dest}: код ${r.code}: ${String(r.out).trim().split('\n').slice(-6).join(' ')}`);
     };
     if (!a.swap) {
       if (d && d.free < u.bytes + 10 * 1024 ** 3) { console.error(`на ${path.parse(SEGMENTS).root} свободно ${gb(d.free)}, кэшу нужно ${gb(u.bytes)} и запас`); return 2; }
       const t = Date.now();
       say(`фаза 1: копирую в фоне ${gb(u.bytes)} (${u.files} файлов) из ${real} в ${tmp}, низкий приоритет, без очереди`);
-      await robo(real, tmp, { low: true, mt: 4 });
+      await robo(real, tmp, { low: true, mt: 4, tolerate: true });
       say(`фаза 1 готова за ${Math.round((Date.now() - t) / 60000)} мин; фаза 2 — короткое переключение через очередь`);
       // фаза 2 ставится в очередь отдельной задачей: этап cache, сессия студии (ступень производства), оценка в секунды;
       // вес 2 — оба места: переключать папку, пока рендер пишет сегменты, нельзя (запись попала бы между папками)
