@@ -10,7 +10,7 @@
 // подбирает объектив по одной мерке (чужое тело); здесь мерка вся камера плана.
 //
 // Что считается ошибкой плана (вес): back, blocked, sight, lens, lost «герой плана вне кадра» (3); crowd, screen, fore, veil, hand, small (2);
-// headroom (1). crowd: чужое тело закрывает от 20% кадра (render-blocky --check --crowd); small: лицо героя плана ниже
+// headroom (1). crowd: чужое тело закрывает от 20% кадра дольше 0,4 с (правило crowd движка); small: лицо героя плана ниже
 // 5% высоты кадра не на первом плане сцены (hero-face той же проверки).
 //
 // Что пробуется у бита с ошибкой: тот же объектив с азимутом рядом с исходным (±15, ±30, ±45 градусов), и на шаг
@@ -47,7 +47,7 @@ const SCENES_DIR = DRY ? path.join(WORK, 'scenes') : process.env.MAIZEN_SCENES_D
 
 /** вес ошибки камеры по виду строки проверки */
 const WEIGHT = { back: 3, blocked: 3, sight: 3, lens: 3, lost: 3, crowd: 2, screen: 2, fore: 2, veil: 2, hand: 2, small: 2, headroom: 1 };
-const CROWD_FROM = 20, SMALL = 50;
+const SMALL = 50;
 /** азимут рецепта объектива, когда бит его не называет (sancho-engine, stager.ts) */
 const RECIPE_AZ = { face: 8, close: 14, medium: 20, full: 24, wide: 28, low: 16, worm: 10, high: 20, top: 0, side: 80, behind: 158 };
 const CLOSER = { wide: 'full', full: 'medium' };
@@ -74,8 +74,12 @@ function camErrors(said, firstShot = 1) {
   const add = (shot, kind, note) => { const m = by.get(shot) ?? new Map(); if (!m.has(kind)) m.set(kind, note); by.set(shot, m); };
   for (const raw of said.split(/\r?\n/)) {
     const line = raw.trim();
-    let m = /^crowd-share (\d+) \S+ (\d+) (\S+)/.exec(line);
-    if (m) { if (Number(m[2]) >= CROWD_FROM) add(Number(m[1]), 'crowd', `${m[2]}% ${m[3]}`); continue; }
+    // (crowd: по строке правила движка, оно знает срок 0,4 с и принятое в плане (accept). Доля кадра в любой миг
+    // (crowd-share) ошибкой не считается: 26.11 по кадрам s36 план 6, s31c план 9, s08b план 8 чужое тело мелькает
+    // у края кадра меньше 0,4 с, лицо героя открыто, переставлять там нечего)
+    if (/^crowd-share /.test(line)) continue;
+    let m = /^crowd \S+: план (\d+), тело (\S+) у объектива [\d.]+ с закрывает до (\d+)% кадра/.exec(line);
+    if (m) { add(Number(m[1]), 'crowd', `${m[3]}% ${m[2]}`); continue; }
     m = /^hero-face (\d+) \S+ (\d+)/.exec(line);
     if (m) { const tall = Number(m[2]); if (tall > 0 && tall < SMALL && Number(m[1]) !== firstShot) add(Number(m[1]), 'small', `лицо ${(tall / 10).toFixed(1)}% кадра`); continue; }
     // (faces: доля крупных планов сцены выше нормы; строка о сцене, не о плане: в счёт ошибок камеры не идёт)
