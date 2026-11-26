@@ -13,7 +13,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
-import { execFileSync } from 'node:child_process';
+import { execFile } from 'node:child_process';
 import { DATA, SERIES, STUDIO, readJson, writeJsonAtomic, statSafe, fileUrl } from './common.mjs';
 import { libTime } from './rerender.mjs';
 export { libTime };
@@ -205,62 +205,80 @@ export function aiByClass(ai) {
   return by;
 }
 
-/** лист сцены: снять три кадра на план одним проходом ffmpeg и сложить сеткой с подписями */
-export function makeSheet(sc) {
+/** ffmpeg без окна, обещанием (код и хвост ошибки) */
+function ffmpegAsync(args, opts = {}) {
+  return new Promise((resolve) => {
+    execFile('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', ...args], { windowsHide: true, timeout: 300000, maxBuffer: 1 << 24, ...opts }, (err, _out, errOut) => resolve({ ok: !err, why: String(errOut || err?.message || '').trim().split('\n').slice(-1)[0] }));
+  });
+}
+/** задачи по n штук одновременно */
+async function pool(items, n, fn) {
+  let i = 0;
+  await Promise.all(Array.from({ length: Math.min(n, items.length) }, async () => { for (;;) { const k = i++; if (k >= items.length) return; await fn(items[k], k); } }));
+}
+
+/**
+ * Лист сцены: три кадра на план (15, 50 и 85% его длины, не на склейке) и сетка с подписями. Каждый кадр снимается
+ * отдельным быстрым поиском (-ss перед -i), по 6 одновременно: большой кадр для модели (размер ролика) и клетка листа
+ * 320x180 одним вызовом. Лист складывается построчно, строки склеиваются в конце. (26.11.2026: один проход с длинным
+ * select по всем кадрам сцены и одна сетка из сотни входов падали у сцен от ~35 планов: «Cannot allocate memory».)
+ */
+export async function makeSheet(sc) {
   if (!sc.video || !sc.shots.length) throw new Error(`${sc.key}: нет ролика сцены, лист снимать не с чего`);
   const f = files(sc.key);
   fs.mkdirSync(f.dir, { recursive: true });
-  const fps = 30;
   const tmp = fs.mkdtempSync(path.join(f.dir, '.sheet-'));
   try {
-    // три кадра плана: 15%, 50% и 85% его длины (не на склейке). Один проход ffmpeg на ролик: у сцены из кусков
-    // черновика на стыке их два (секунды плана в ролике: vt0, vt1; у остальных совпадают с t0, t1)
+    // секунды плана в ролике: vt0, vt1 (у сцены из кусков черновика у каждого плана свой кусок); у остальных t0, t1
     const shots = sc.shots.map((s, r) => ({ ...s, r, video: s.video || sc.video, vt0: s.vt0 ?? s.t0, vt1: s.vt1 ?? s.t1 }));
-    const byVideo = new Map();
-    for (const s of shots) { if (!byVideo.has(s.video)) byVideo.set(s.video, []); byVideo.get(s.video).push(s); }
-    const pick = new Map();   // "строка:кадр" -> файл кадра
-    let g = 0;
-    for (const [video, list] of byVideo) {
-      const from = Math.min(...list.map((s) => s.vt0)), to = Math.max(...list.map((s) => s.vt1));
-      const want = [];
-      for (const s of list) [0.15, 0.5, 0.85].forEach((q, c) => want.push({ key: `${s.r}:${c}`, n: Math.max(0, Math.round((s.vt0 + (s.vt1 - s.vt0) * q - from) * fps)) }));
-      const uniq = [...new Set(want.map((w) => w.n))].sort((a, b) => a - b);
-      const sel = uniq.map((n) => `eq(n\\,${n})`).join('+');
-      execFileSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', '-ss', from.toFixed(3), '-i', video, '-t', (to - from + 0.2).toFixed(3), '-an',
-        '-vf', `fps=${fps},select='${sel}'`, '-fps_mode', 'passthrough', '-q:v', '3', path.join(tmp, `g${g}-f%04d.jpg`)], { windowsHide: true, stdio: 'ignore', timeout: 300000 });
-      const got = fs.readdirSync(tmp).filter((x) => x.startsWith(`g${g}-f`)).sort();
-      const byN = new Map(uniq.map((n, i) => [n, got[i] ? path.join(tmp, got[i]) : got.length ? path.join(tmp, got[got.length - 1]) : null]));
-      for (const w of want) pick.set(w.key, byN.get(w.n));
-      g++;
-    }
-    // сетка: строка на план, слева подпись (план, секунда в сцене, длина), три кадра
-    const rows = sc.shots.length, cw = W * 3 + PAD * 4, rh = H + LABEL + PAD;
-    const inputs = [], parts = [];
-    let idx = 0;
-    const label = (s) => `план ${s.n}${s.film ? ` (${s.film} в фильме)` : ''}   ${r2(s.t0 - sc.t0).toFixed(1)}-${r2(s.t1 - sc.t0).toFixed(1)} с   ${r2(s.t1 - s.t0).toFixed(1)} с`;
-    let chain = `color=c=0x202020:s=${cw}x${rows * rh + PAD}:d=1[bg]`, last = 'bg';
-    sc.shots.forEach((s, r) => {
-      for (let c = 0; c < 3; c++) {
-        const file = pick.get(`${r}:${c}`);
-        if (!file) continue;
-        inputs.push('-i', file);
-        const x = PAD + c * (W + PAD), y = PAD + r * rh + LABEL;
-        chain += `;[${idx}:v]scale=${W}:${H}[s${idx}];[${last}][s${idx}]overlay=${x}:${y}[o${idx}]`; last = `o${idx}`; idx++;
+    const jobs = [];
+    for (const s of shots) [0.15, 0.5, 0.85].forEach((q, c) => jobs.push({ r: s.r, c, video: s.video, t: Math.max(0, s.vt0 + (s.vt1 - s.vt0) * q) }));
+    const big = path.join(tmp, 'big'), small = path.join(tmp, 'small');
+    fs.mkdirSync(big); fs.mkdirSync(small);
+    const pick = new Map();   // "строка:кадр" -> { big, small }
+    await pool(jobs, 6, async (j) => {
+      const name = `r${j.r + 1}c${j.c + 1}.jpg`, b = path.join(big, name), sm = path.join(small, name);
+      // последний кадр ролика: секунда чуть раньше конца (поиск за конец кадра не даёт)
+      for (const t of [j.t, Math.max(0, j.t - 0.1), Math.max(0, j.t - 0.5)]) {
+        const r = await ffmpegAsync(['-ss', t.toFixed(3), '-i', j.video, '-an', '-filter_complex', `[0:v]split=2[a][b];[b]scale=${W}:${H}[s]`, '-map', '[a]', '-frames:v', '1', '-q:v', '3', b, '-map', '[s]', '-frames:v', '1', '-q:v', '4', sm]);
+        if (r.ok && fs.existsSync(b) && fs.existsSync(sm)) { pick.set(`${j.r}:${j.c}`, { big: b, small: sm }); return; }
       }
-      // подпись строки (шрифт студии; файл берётся из её папки: путь с двоеточием диска ffmpeg в фильтре не понимает)
+    });
+    if (!pick.size) throw new Error(`${sc.key}: ни один кадр не снялся с ${path.basename(sc.video)}`);
+    // строки листа: подпись (план, секунда в сцене, длина) и три клетки; потом строки одна под другой
+    const cw = W * 3 + PAD * 4, rh = H + LABEL + PAD;
+    const label = (s) => `план ${s.n}${s.film ? ` (${s.film} в фильме)` : ''}   ${r2(s.t0 - sc.t0).toFixed(1)}-${r2(s.t1 - sc.t0).toFixed(1)} с   ${r2(s.t1 - s.t0).toFixed(1)} с`;
+    const rowsDir = path.join(tmp, 'rows');
+    fs.mkdirSync(rowsDir);
+    const rowFiles = shots.map((s) => path.join(rowsDir, `row${String(s.r + 1).padStart(4, '0')}.png`));
+    await pool(shots, 6, async (s) => {
+      const inputs = [];
+      let chain = `color=c=0x202020:s=${cw}x${rh}:d=1[bg]`, last = 'bg', idx = 0;
+      for (let c = 0; c < 3; c++) {
+        const p = pick.get(`${s.r}:${c}`);
+        if (!p) continue;
+        inputs.push('-i', p.small);
+        chain += `;[${last}][${idx}:v]overlay=${PAD + c * (W + PAD)}:${LABEL}[o${idx}]`; last = `o${idx}`; idx++;
+      }
+      // шрифт студии берётся из её папки (cwd): путь с двоеточием диска ffmpeg в фильтре не понимает
       const text = label(s).replace(/[\\:']/g, (m) => `\\${m}`);
-      chain += `;[${last}]drawtext=fontfile=${FONT}:text='${text}':x=${PAD + 2}:y=${PAD + r * rh + 3}:fontsize=15:fontcolor=white[t${r}]`; last = `t${r}`;
+      chain += `;[${last}]drawtext=fontfile=${FONT}:text='${text}':x=${PAD + 2}:y=3:fontsize=15:fontcolor=white[t]`;
+      const r = await ffmpegAsync([...inputs, '-filter_complex', chain, '-map', '[t]', '-frames:v', '1', rowFiles[s.r]], { cwd: FONT_DIR });
+      if (!r.ok) throw new Error(`${sc.key}: строка плана ${s.n} не сложилась: ${r.why}`);
     });
     const out = path.join(f.dir, `.${path.basename(f.image)}.${process.pid}.jpg`);
-    execFileSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', ...inputs, '-filter_complex', chain, '-map', `[${last}]`, '-frames:v', '1', '-q:v', '4', out],
-      { windowsHide: true, stdio: 'ignore', timeout: 300000, cwd: FONT_DIR, maxBuffer: 1 << 26 });
+    // строки склеиваются списком картинок (concat), не сотней входов одного фильтра
+    const list = path.join(tmp, 'rows.txt');
+    fs.writeFileSync(list, rowFiles.map((x) => `file '${x.replace(/\\/g, '/')}'`).join('\n') + '\n');
+    const tile = await ffmpegAsync(['-f', 'concat', '-safe', '0', '-i', list, '-vf', `tile=1x${rowFiles.length},pad=iw:ih+${PAD}:0:0:color=0x202020`, '-frames:v', '1', '-q:v', '4', out]);
+    if (!tile.ok) throw new Error(`${sc.key}: лист не сложился: ${tile.why}`);
     fs.renameSync(out, f.image);
     // кадры листа для модели: <сцена>.frames/r<строка>c<кадр>.jpg (прежние убираются: они от прошлого ролика)
     fs.rmSync(f.frames, { recursive: true, force: true });
     fs.mkdirSync(f.frames, { recursive: true });
     const frames = [];
-    sc.shots.forEach((s, r) => { for (let c = 0; c < 3; c++) { const src0 = pick.get(`${r}:${c}`); if (!src0) continue; const name = `r${r + 1}c${c + 1}.jpg`; fs.copyFileSync(src0, path.join(f.frames, name)); frames.push({ row: r + 1, col: c + 1, shot: s.n, film: s.film || null, file: name }); } });
-    const meta = { key: sc.key, title: sc.title, video: sc.video, t0: sc.t0, t1: sc.t1, shots: sc.shots.length, source: sourceOf(sc), made: new Date().toISOString(), image: f.image, frames };
+    shots.forEach((s) => { for (let c = 0; c < 3; c++) { const p = pick.get(`${s.r}:${c}`); if (!p) continue; const name = `r${s.r + 1}c${c + 1}.jpg`; fs.copyFileSync(p.big, path.join(f.frames, name)); frames.push({ row: s.r + 1, col: c + 1, shot: s.n, film: s.film || null, file: name }); } });
+    const meta = { key: sc.key, title: sc.title, video: sc.video, t0: sc.t0, t1: sc.t1, shots: sc.shots.length, source: sourceOf(sc), made: new Date().toISOString(), image: f.image, frames, missing: jobs.length - pick.size };
     writeJsonAtomic(f.meta, meta);
     return meta;
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }

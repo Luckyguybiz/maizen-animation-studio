@@ -60,7 +60,7 @@ async function main() {
       if (st.state === 'novideo') { say(`${sc.key}: ролика нет, пропущено`); continue; }
       if (!a.force && st.sheet?.fresh) { kept++; continue; }
       const t = Date.now();
-      try { const m = S.makeSheet(sc); made++; say(`${sc.key}: лист ${m.image} (${m.shots} планов, ${((Date.now() - t) / 1000).toFixed(1)} с)`); }
+      try { const m = await S.makeSheet(sc); made++; say(`${sc.key}: лист ${m.image} (${m.shots} планов, ${((Date.now() - t) / 1000).toFixed(1)} с)`); }
       catch (e) { console.error(`${sc.key}: лист не снят: ${e.message.split('\n')[0]}`); process.exitCode = 1; continue; }
       // проверка кадров листа моделью OpenAI (lib/oaicheck.mjs): находки ложатся в лист, check потребует их отметить
       if (!a['no-ai']) await aiOf(sc);
