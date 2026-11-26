@@ -5,6 +5,7 @@ import {
 } from './util.js';
 import * as Panels from './panels.js';
 import * as Ready from './ready.js';
+import * as Speed from './speed.js';
 import * as Soft from './soft.js';
 const CHANGE = { add: 'новый', change: 'изменён', remove: 'удалён' };
 const QUALITY = { draft: ['черновик', 'warn'], final: ['чистовой', 'ok'], master: ['мастер', 'ok'] };
@@ -40,7 +41,7 @@ let refreshTimer = null;
 function scheduleRefresh(ms = 500) { clearTimeout(refreshTimer); refreshTimer = setTimeout(loadState, ms); }
 
 // ------------------------------------------------------------------ адрес страницы: #scenes/scene1@12.5, #stage/episode1/scenes/s03@4.2, #voices ...
-const TABS = ['stage', 'ready', 'scenes', 'episode', 'publish', 'sessions', 'machine', 'voices', 'notes'];
+const TABS = ['stage', 'ready', 'scenes', 'episode', 'publish', 'sessions', 'machine', 'voices', 'notes', 'speed'];
 function route() {
   let raw = location.hash.slice(1);
   try { raw = decodeURIComponent(raw); } catch { /* */ }
@@ -85,6 +86,7 @@ function renderAll() {
   if (S.tab === 'notes') renderBoard();
   showStage(S.tab === 'stage');
   if (S.tab === 'ready') Ready.show($('#tab-ready'), S.st, go); else Ready.hide();
+  if (S.tab === 'speed') Speed.show($('#tab-speed'));
   Panels.show(S.tab);
   renderLive();
 }

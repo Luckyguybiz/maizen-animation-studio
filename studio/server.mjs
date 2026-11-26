@@ -20,6 +20,7 @@ import { buildState, episodeToScene, shotAt } from './lib/state.mjs';
 import * as N from './lib/notes.mjs';
 import * as Sheets from './lib/sheets.mjs';
 import * as Seg from './lib/segcache.mjs';
+import { speedReport } from './lib/speed.mjs';
 import * as Flow from './lib/noteflow.mjs';
 import * as Soft from './lib/soft.mjs';
 import { lastEval as lastLearnEval } from './lib/learn.mjs';
@@ -834,6 +835,11 @@ async function handleApi(req, res, url) {
   }
   // кэш кадров движка (lib/segcache.mjs, studio/bin/cache.mjs): где он, сколько занято и сколько каждого фильма уже
   // нарисовано (последний подсчёт); подсчёт заново: POST /api/cache/film {ep}, он сам встаёт в очередь
+  // «Скорость» (lib/speed.mjs): правки, очередь, решения за последние часы
+  if (p === '/api/speed' && m === 'GET') {
+    const hours = Math.min(24 * 14, Math.max(1, Number(url.searchParams.get('hours')) || 24));
+    return json(res, 200, speedReport({ hours }));
+  }
   if (p === '/api/cache' && m === 'GET') {
     if (!segCache || Date.now() - segCache.at > 5 * 60 * 1000) segCache = { at: Date.now(), where: Seg.where() };
     return json(res, 200, { where: segCache.where, films: Seg.films(), counting: [...cacheRuns.entries()].filter(([, pid]) => pidAlive(pid)).map(([ep]) => ep) });

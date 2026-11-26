@@ -1,0 +1,61 @@
+// Вкладка «Скорость» (цель ночи 26.11.2026: каждая доработка ускоряет работу; видно, что ускоряет и что тормозит).
+// Данные: /api/speed?hours=N (studio/lib/speed.mjs): правки от «написана» до «передана», «исправлена» и до перерисованного
+// ролика; очередь видеокарты (работа и ожидание по видам задач); решения по сценам; где ждём дольше всего.
+import { h } from './util.js';
+
+const V = { root: null, hours: 24, data: null, at: 0, loading: false, error: null };
+const m = (x) => (x == null ? '—' : x < 90 ? `${Math.round(x)} мин` : `${(x / 60).toFixed(1)} ч`);
+// цели владельца (план ночи 26.11.2026): правка до исправленной сцены на сайте не дольше 30 минут
+const GOAL_FIX = 30;
+
+function kpi(title, value, sub, bad) {
+  return h('div', { class: `speed-kpi${bad ? ' bad' : ''}` }, h('div', { class: 'speed-kpi-v' }, value), h('div', { class: 'speed-kpi-t' }, title), sub ? h('div', { class: 'speed-kpi-s' }, sub) : null);
+}
+
+function render() {
+  if (!V.root) return;
+  const r = V.data;
+  const head = h('div', { class: 'speed-head' },
+    h('b', null, 'Скорость'),
+    h('span', { class: 'muted' }, ' что ускоряет и что тормозит: правки, очередь, решения'),
+    h('span', { class: 'grow' }),
+    ...[6, 24, 72].map((x) => h('button', { class: `btn small${V.hours === x ? '' : ' ghost'}`, onclick: () => { V.hours = x; V.at = 0; load(); } }, x === 72 ? '3 дня' : `${x} ч`)));
+  if (!r) { V.root.replaceChildren(head, h('div', { class: 'muted speed-pad' }, V.error ? `Не загрузилось: ${V.error}` : 'Считаю...')); return; }
+  const n = r.notes, q = r.queue, d = r.decisions;
+  const kpis = h('div', { class: 'speed-kpis' },
+    kpi('правка до «исправлено»', m(n.total), `у 90% не дольше ${m(n.totalP90)}; цель ${GOAL_FIX} мин`, n.total != null && n.total > GOAL_FIX),
+    kpi('правка до перерисованного ролика', m(n.toVideo), 'первый успешный рендер сцены после исправления', n.toVideo != null && n.toVideo > GOAL_FIX),
+    kpi('до передачи исполнителю', m(n.toHanded), 'пачка правок закрывается сама или кнопкой', n.toHanded != null && n.toHanded > 10),
+    kpi('правок', String(n.count), `владелец ${n.owner}, менеджер ${n.manager}; исправлено ${n.fixed}; вернулись ${n.reopened}`),
+    kpi('очередь: работа / ожидание', `${m(q.runMin)} / ${m(q.waitMin)}`, `задач ${q.count}, сбоев ${q.fails}`, q.waitMin > q.runMin),
+    kpi('решения по сценам', `${d.approved} / ${d.changes}`, 'одобрено / нужны правки'));
+  const stages = h('table', { class: 'speed-table' },
+    h('thead', null, h('tr', null, ...['вид задачи', 'задач', 'работа', 'ожидание', 'медиана ожидания', 'сбои'].map((x) => h('th', null, x)))),
+    h('tbody', null, ...q.stages.map((s) => h('tr', null, h('td', null, s.stage), h('td', null, String(s.count)), h('td', null, m(s.runMin)), h('td', { class: s.waitMin > s.runMin ? 'warn' : '' }, m(s.waitMin)), h('td', null, m(s.medianWait)), h('td', { class: s.fails ? 'warn' : '' }, String(s.fails))))));
+  const list = (title, items, fmt) => h('div', { class: 'speed-list' }, h('div', { class: 'speed-list-t' }, title), items.length ? h('ol', null, ...items.map((x) => h('li', null, fmt(x)))) : h('div', { class: 'muted' }, 'нет'));
+  V.root.replaceChildren(head,
+    h('div', { class: 'muted speed-pad' }, `за ${r.hours} ч, с ${new Date(r.since).toLocaleString('ru-RU')}; посчитано ${new Date(r.now).toLocaleTimeString('ru-RU')}`),
+    kpis,
+    h('div', { class: 'speed-cols' },
+      h('div', null, h('div', { class: 'speed-list-t' }, 'Очередь видеокарты по видам задач'), stages,
+        list('Дольше всего ждали в очереди', q.longestWaits, (x) => `${x.label}: ${m(x.min)}${x.session ? ` («${x.session}»)` : ''}`)),
+      h('div', null,
+        list('Правки без исполнителя (ждут передачи)', n.waitingHand, (x) => `#${x.id} ${x.scene || ''}: ${m(x.min)}`),
+        list('Дольше всего в работе', n.longWork, (x) => `#${x.id} ${x.scene || ''}: ${m(x.min)}${x.who ? ` (${x.who})` : ''}`),
+        list('Больше всего правок (сцена ставится хуже всего)', n.scenes, (x) => `${x.scene}: ${x.n}`),
+        list('Сцены, вернувшиеся с «нужны правки»', d.scenes, (x) => `${x.scene}: ${x.changes}`))));
+}
+
+function load() {
+  if (V.loading) return;
+  V.loading = true;
+  fetch(`/api/speed?hours=${V.hours}`).then((r) => (r.ok ? r.json() : Promise.reject(new Error(`код ${r.status}`))))
+    .then((x) => { V.data = x; V.error = null; V.at = Date.now(); }).catch((e) => { V.error = e.message; })
+    .finally(() => { V.loading = false; render(); });
+}
+
+export function show(root) {
+  V.root = root;
+  render();
+  if (Date.now() - V.at > 60000) load();
+}

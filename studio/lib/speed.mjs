@@ -1,0 +1,127 @@
+// «Скорость» (цель ночи 26.11.2026: каждая доработка ускоряет работу; по журналу видно, что ускоряет и что тормозит).
+// Считается из того, что студия уже пишет, отдельный журнал не нужен:
+//   заметки (data/notes.json): у каждой время создания, кому и когда передана (assigned.at), история статусов со
+//     временем (в работе, исправлена, проверена), возвраты в работу;
+//   очередь видеокарты (data/gpu/history.jsonl): у каждой задачи ожидание в очереди и время работы, код выхода;
+//   решения по сценам (data/review.json: scenes.*.history): одобрения и «нужны правки» по сценам.
+// Итог: сколько минут правка идёт от «написана» до «исправлена» и до ролика, где ждём дольше всего (очередь, решения,
+// правки без исполнителя), сколько переделок и в каких сценах.
+import fs from 'node:fs';
+import path from 'node:path';
+import { DATA, readJson } from './common.mjs';
+import { loadNotes } from './notes.mjs';
+import { readHistory } from './gpuq.mjs';
+
+const MIN = 60000;
+const median = (xs) => { const s = xs.filter((x) => Number.isFinite(x)).sort((a, b) => a - b); return s.length ? s[Math.floor((s.length - 1) / 2)] : null; };
+const p90 = (xs) => { const s = xs.filter((x) => Number.isFinite(x)).sort((a, b) => a - b); return s.length ? s[Math.min(s.length - 1, Math.floor(s.length * 0.9))] : null; };
+const r1 = (x) => (x == null ? null : Math.round(x * 10) / 10);
+const fromPeople = (n) => n.author === 'owner' || n.author === 'manager';
+const firstAfter = (n, status, after) => (n.history || []).map((e) => ({ s: e.status, t: Date.parse(e.time) })).find((e) => e.s === status && e.t >= after)?.t || null;
+
+/** первый рендер сцены после времени t (из истории очереди: рендер этой сцены или черновик её фильма, успешный):
+ *  «правка в ролике» */
+function renderIndex(hist) {
+  const by = new Map();
+  for (const x of hist) {
+    if (x.code !== 0 || !x.scene || !['render', 'draft', 'gpu', 'final'].includes(x.stage)) continue;
+    const t = Date.parse(x.at);
+    if (!by.has(x.scene)) by.set(x.scene, []);
+    by.get(x.scene).push(t);
+  }
+  for (const l of by.values()) l.sort((a, b) => a - b);
+  return (scene, t) => {
+    if (!scene || !t) return null;
+    const film = String(scene).split('/')[0];
+    const cand = [...(by.get(scene) || []), ...(scene !== film ? by.get(film) || [] : [])].filter((x) => x >= t).sort((a, b) => a - b);
+    return cand[0] || null;
+  };
+}
+
+export function speedReport({ hours = 24, now = Date.now() } = {}) {
+  const since = now - hours * 3600 * 1000;
+  // ---- правки людей
+  const all = loadNotes().filter(fromPeople);
+  const histAll = readHistory(20000);
+  const renderedAfter = renderIndex(histAll);
+  const fresh = all.filter((n) => Date.parse(n.created) >= since);
+  const rows = fresh.map((n) => {
+    const t0 = Date.parse(n.created);
+    const handed = n.assigned?.at ? Date.parse(n.assigned.at) : firstAfter(n, 'in_progress', t0);
+    const fixed = firstAfter(n, 'fixed', t0);
+    const inVideo = fixed ? renderedAfter(n.scene, fixed) : null;
+    const verified = firstAfter(n, 'verified', t0);
+    const back = (n.history || []).filter((e, i, h) => i > 0 && (e.status === 'open' || e.status === 'in_progress') && (h[i - 1].status === 'fixed' || h[i - 1].status === 'verified')).length;
+    return { id: n.id, scene: n.scene, by: n.author, status: n.status, t0, handed, fixed, inVideo, verified, back };
+  });
+  const mins = (a, b) => (a && b && b >= a ? (b - a) / MIN : null);
+  const notes = {
+    count: rows.length,
+    owner: rows.filter((r) => r.by === 'owner').length, manager: rows.filter((r) => r.by === 'manager').length,
+    fixed: rows.filter((r) => r.fixed).length,
+    toHanded: r1(median(rows.map((r) => mins(r.t0, r.handed)))),
+    toFixed: r1(median(rows.map((r) => mins(r.handed || r.t0, r.fixed)))),
+    total: r1(median(rows.map((r) => mins(r.t0, r.fixed)))),
+    totalP90: r1(p90(rows.map((r) => mins(r.t0, r.fixed)))),
+    toVideo: r1(median(rows.map((r) => mins(r.t0, r.inVideo)))),
+    reopened: rows.filter((r) => r.back > 0).length,
+    // сейчас ждут: правки без исполнителя и правки в работе дольше всего
+    waitingHand: all.filter((n) => n.status === 'open' && !n.assigned).map((n) => ({ id: n.id, scene: n.scene, min: Math.round((now - Date.parse(n.created)) / MIN) })).sort((a, b) => b.min - a.min).slice(0, 5),
+    longWork: all.filter((n) => n.status === 'in_progress').map((n) => { const t = (n.history || []).filter((e) => e.status === 'in_progress').map((e) => Date.parse(e.time)).pop() || Date.parse(n.updated || n.created); return { id: n.id, scene: n.scene, min: Math.round((now - t) / MIN), who: n.assigned?.what || n.assigned?.session || '' }; }).sort((a, b) => b.min - a.min).slice(0, 5),
+  };
+  // правки по сценам: где больше всего (сцена, к которой пишут много правок, ставится хуже всего)
+  const byScene = new Map();
+  for (const r of rows) byScene.set(r.scene || '—', (byScene.get(r.scene || '—') || 0) + 1);
+  notes.scenes = [...byScene.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([scene, n]) => ({ scene, n }));
+
+  // ---- очередь видеокарты
+  const hist = histAll.filter((x) => Date.parse(x.at) >= since);
+  const stages = new Map();
+  for (const x of hist) {
+    const k = x.stage || 'другое';
+    const s = stages.get(k) || { stage: k, count: 0, runMin: 0, waitMin: 0, waits: [], fails: 0 };
+    s.count++; s.runMin += (Number(x.seconds) || 0) / 60; s.waitMin += (Number(x.waited) || 0) / 60; s.waits.push((Number(x.waited) || 0) / 60);
+    if (x.code !== 0 && x.code != null) s.fails++;
+    stages.set(k, s);
+  }
+  const queue = {
+    count: hist.length,
+    runMin: Math.round(hist.reduce((a, x) => a + (Number(x.seconds) || 0), 0) / 60),
+    waitMin: Math.round(hist.reduce((a, x) => a + (Number(x.waited) || 0), 0) / 60),
+    medianWait: r1(median(hist.map((x) => (Number(x.waited) || 0) / 60))),
+    fails: hist.filter((x) => x.code !== 0 && x.code != null).length,
+    stages: [...stages.values()].map((s) => ({ stage: s.stage, count: s.count, runMin: Math.round(s.runMin), waitMin: Math.round(s.waitMin), medianWait: r1(median(s.waits)), fails: s.fails })).sort((a, b) => b.runMin - a.runMin),
+    longestWaits: hist.map((x) => ({ label: x.label, session: x.session, min: Math.round((Number(x.waited) || 0) / 60), at: x.at })).sort((a, b) => b.min - a.min).slice(0, 5),
+  };
+
+  // ---- решения по сценам: одобрения, «нужны правки» (переделка: сцена вернулась от владельца или менеджера)
+  const review = readJson(path.join(DATA, 'review.json'), {}) || {};
+  const decisions = { approved: 0, changes: 0, scenes: [] };
+  for (const [ep, r] of Object.entries(review)) {
+    for (const [id, rec] of Object.entries(r?.scenes || {})) {
+      const h = (rec.history || []).filter((e) => Date.parse(e.time) >= since);
+      const ch = h.filter((e) => e.status === 'changes').length, ap = h.filter((e) => e.status === 'approved').length;
+      decisions.approved += ap; decisions.changes += ch;
+      if (ch) decisions.scenes.push({ scene: `${ep}/${id}`, changes: ch });
+    }
+  }
+  decisions.scenes.sort((a, b) => b.changes - a.changes);
+  return { hours, since: new Date(since).toISOString(), now: new Date(now).toISOString(), notes, queue, decisions };
+}
+
+/** то же словами (bin/speed.mjs и итог координатору) */
+export function speedText(r) {
+  const m = (x) => (x == null ? '—' : x < 90 ? `${Math.round(x)} мин` : `${(x / 60).toFixed(1)} ч`);
+  const n = r.notes, q = r.queue;
+  const out = [`Скорость за ${r.hours} ч (с ${new Date(r.since).toLocaleString('ru-RU')}):`,
+    `  правки: ${n.count} (владелец ${n.owner}, менеджер ${n.manager}), исправлено ${n.fixed}, вернулись в работу ${n.reopened}`,
+    `  от правки: до передачи ${m(n.toHanded)}, от передачи до «исправлено» ${m(n.toFixed)}, всего до «исправлено» ${m(n.total)} (у 90% не дольше ${m(n.totalP90)}), до перерисованного ролика ${m(n.toVideo)}`,
+    `  очередь: задач ${q.count}, работы ${m(q.runMin)}, ожидания ${m(q.waitMin)} (медиана ${m(q.medianWait)}), сбоев ${q.fails}`,
+    ...q.stages.slice(0, 6).map((s) => `    ${s.stage.padEnd(8)} ${String(s.count).padStart(3)} задач, работа ${m(s.runMin)}, ожидание ${m(s.waitMin)}${s.fails ? `, сбоев ${s.fails}` : ''}`),
+    q.longestWaits.length ? `  дольше всего ждали в очереди: ${q.longestWaits.slice(0, 3).map((x) => `${x.label} (${m(x.min)})`).join('; ')}` : null,
+    n.waitingHand.length ? `  правки без исполнителя: ${n.waitingHand.map((x) => `#${x.id} ${m(x.min)}`).join(', ')}` : '  правок без исполнителя нет',
+    n.longWork.length ? `  дольше всего в работе: ${n.longWork.slice(0, 3).map((x) => `#${x.id} ${x.scene || ''} ${m(x.min)}`).join('; ')}` : null,
+    `  решения по сценам: одобрено ${r.decisions.approved}, «нужны правки» ${r.decisions.changes}${r.decisions.scenes.length ? ` (${r.decisions.scenes.slice(0, 4).map((x) => `${x.scene} ×${x.changes}`).join(', ')})` : ''}`,
+    n.scenes.length ? `  больше всего правок: ${n.scenes.slice(0, 5).map((x) => `${x.scene} ${x.n}`).join(', ')}` : null];
+  return out.filter(Boolean).join('\n');
+}
