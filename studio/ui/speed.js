@@ -57,7 +57,7 @@ function render() {
         list('Дольше всего в работе', n.longWork, (x) => `#${x.id} ${x.scene || ''}: ${m(x.min)}${x.who ? ` (${x.who})` : ''}`),
         list('Больше всего правок (сцена ставится хуже всего)', n.scenes, (x) => `${x.scene}: ${x.n}`),
         list('Сцены, вернувшиеся с «нужны правки»', d.scenes, (x) => `${x.scene}: ${x.changes}`),
-        list('Правки софта: до → после', r.softMarks?.marks || [], (x) => `${x.what}: ${x.before} → ${x.after}${x.commit ? ` (${x.commit})` : ''}`),
+        list('Правки софта: до → после', r.softMarks?.marks || [], (x) => `${x.what}: ${x.before ? `${x.before} → ` : ''}${x.after}${x.commit ? ` (${x.commit})` : ''}`),
         list('Правки софта без строки до/после', r.softMarks?.unmarked || [], (x) => `${x.commit} ${x.subject}`))));
 }
 
