@@ -15,11 +15,11 @@
 //        отдельный билет и отдельный запуск движка, внутри куска версии не смешаются; куски после слияния выйдут на
 //        новом движке, а изменённые планы прежних кусков перерисует следующий прогон (их число команда печатает).
 //   node studio/tools/engine-merge.mjs work/<тема> --live
-//        то же одним обычным билетом, рядом с идущими рендерами: только для правки, которую идущий рендер не подхватит
-//        и которая не меняет картинку (ключ кэша, проверка, сборщик библиотеки, инструмент). Команда сама отказывает,
-//        если правка трогает страницу рендера, ядро или схему (packages/render, core, schema) или сверка ключей нашла
-//        план с другой картинкой. Барьер ждёт пустую очередь (26.11.2026: за 12 билетами автоперерисовки), а узел
-//        рендера грузит свой код при старте: такая правка ему не мешает.
+//        то же одним обычным билетом, рядом с идущими рендерами: для правки, которую идущий рендер не подхватит.
+//        Узел рендера грузит весь свой код при старте (ядро, инструменты, ключи), а страница рендера берёт свои файлы
+//        по ходу работы. Поэтому команда отказывает, только если правка трогает файл страницы (список даёт сам движок:
+//        rendererSources): тогда нужен барьер. Картинка меняется: нужно то же слово --picture. Барьер ждёт пустую
+//        очередь (26.11.2026: за 12 билетами автоперерисовки); идущий рендер дорисует свой ролик прежним движком.
 //
 // Отказ (код 4), если: на sancho-engine идёт render-blocky без --check (рендер, кадры, сборка); в очереди видеокарты идёт
 // или ждёт билет, чья команда или метка называет sancho-engine (без суффикса); рабочая копия движка не чистая; ветка не
@@ -114,9 +114,16 @@ const word = typeof a.picture === 'string' ? a.picture.trim() : '';
 if (a.barrier || a.live) {
   const { tip, head } = gitChecks();
   if (a.live) {
-    // рядом с рендерами: только то, что идущий рендер не подхватит (страница рендера читает свои файлы по ходу работы)
-    const page = git('diff', '--name-only', `${head}..${tip}`).split(/\r?\n/).filter((f) => /^packages\/(render|core|schema)\//.test(f));
-    if (page.length) fail(4, `--live нельзя: правка меняет страницу рендера, ядро или схему (${page.slice(0, 6).join(', ')}). Сливай барьером: --barrier.`);
+    // рядом с рендерами: только то, что идущий рендер не подхватит. Страница рендера читает свои файлы по ходу работы:
+    // их список даёт движок ветки (те же файлы входят в ключ каждого куска кэша)
+    let pageFiles;
+    try {
+      const wtLive = git('worktree', 'list', '--porcelain').split(/\r?\n\r?\n/).map((b) => ({ dir: /^worktree (.+)$/m.exec(b)?.[1], ref: /^branch (.+)$/m.exec(b)?.[1] })).find((w) => w.ref === `refs/heads/${branch}`)?.dir || ENGINE;
+      const out = execFileSync(process.execPath, ['--no-warnings', '--input-type=module', '-e', "import('./packages/backends/own/src/video.ts').then((v) => console.log(JSON.stringify(v.rendererSources())))"], { cwd: wtLive, encoding: 'utf8', windowsHide: true });
+      pageFiles = new Set(JSON.parse(out.slice(out.indexOf('['))).map((f) => path.relative(wtLive, f).split(path.sep).join('/').toLowerCase()));
+    } catch (e) { fail(4, `--live: список файлов страницы рендера не получен (${String(e.message).split('\n')[0]}): сливай барьером`); }
+    const page = git('diff', '--name-only', `${head}..${tip}`).split(/\r?\n/).filter((f) => f && pageFiles.has(f.toLowerCase()));
+    if (page.length) fail(4, `--live нельзя: правка меняет файлы страницы рендера (${page.slice(0, 6).join(', ')}): идущий рендер подхватил бы их на ходу. Сливай барьером: --barrier.`);
   }
   // копия, где выложена ветка: её движком идёт вторая половина прогона
   const wt = git('worktree', 'list', '--porcelain').split(/\r?\n\r?\n/).map((b) => ({ dir: /^worktree (.+)$/m.exec(b)?.[1], ref: /^branch (.+)$/m.exec(b)?.[1] })).find((w) => w.ref === `refs/heads/${branch}`);
@@ -144,7 +151,6 @@ if (a.barrier || a.live) {
   const { broke, missPlus } = pairBroke(B, F);
   console.log(`прогон парой: планов ${Object.keys(F.plans || {}).length}, сломалось ${broke.length}, промахов норм прибавилось ${missPlus} (подробно: node studio/tools/engine-check.mjs --diff "${before}" "${after}")`);
   if (broke.length) fail(4, `сверка нашла поломку, слияние не сделано:\n  ${broke.join('\n  ')}`);
-  if (a.live && (!F.picture || F.picture.changed > 0)) fail(4, `--live нельзя: картинка меняется в ${F.picture?.changed ?? '?'} планах. Сливай барьером: --barrier --picture "...".`);
   const verdict = pictureVerdict(F.picture, { sameBase: F.picture?.base === head, word });
   for (const l of verdict.lines) console.log(l);
   if (!verdict.ok) fail(4, verdict.why);
