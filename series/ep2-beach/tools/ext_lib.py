@@ -560,6 +560,40 @@ def dig_with_spades(plan_file):
         print(f"{os.path.basename(os.path.dirname(plan_file))}: {n} diggers dig with their spades in the sand")
 
 
+def carry_through(plan_file, gap=3):
+    """a thing a hero holds at the end of a shot and again in a shot one to three later stays in his hand in the shots
+    between (the engine's continuity, 0e9b92c5: a gesture shot built on its own lost the hand's thing: x06 Mikey's
+    golden spade in his close shot, x05 the host's spade, the villager's bucket)"""
+    import json as _j
+    plan = _j.load(open(plan_file, encoding='utf-8'))
+    shots, n = plan['shots'], 0
+
+    def held(a):
+        return {p_['kind']: p_ for p_ in (a.get('props') or []) if p_.get('hand') and p_.get('t1') is None}
+
+    def has(a, kind):
+        return any(p_.get('kind') == kind and p_.get('hand') for p_ in (a.get('props') or []))
+
+    for i, sh in enumerate(shots):
+        for who, a in sh['actors'].items():
+            for kind, thing in held(a).items():
+                for j in range(i + 2, min(len(shots), i + gap + 2)):
+                    b_ = shots[j]['actors'].get(who)
+                    if not b_ or not has(b_, kind):
+                        continue
+                    between = [shots[k]['actors'].get(who) for k in range(i + 1, j)]
+                    placed = any(q.get('kind') == kind for k in range(i + 1, j) for q in (shots[k].get('props') or []))
+                    if not placed and all(x is not None and not has(x, kind) for x in between):   # (not where the thing is in the place: «двоится»)
+                        for x in between:
+                            keep = {k: v for k, v in thing.items() if k not in ('t0', 't1')}
+                            x.setdefault('props', []).append(keep)
+                            n += 1
+                    break
+    if n:
+        write_plan(plan_file, plan)
+        print(f"{os.path.basename(os.path.dirname(plan_file))}: {n} shots keep the thing in the hero's hand between two shots with it")
+
+
 def hugs_keep_items(plan_file):
     """a thing of the game in the hands of a body that hugs it (or hugs someone with it) stays where the pose holds it:
     the engine (a266799) moves a thing in a pressed arm onto the game's straight arm, and in a hug that arm would stick
@@ -801,6 +835,7 @@ def finish(music=None):
     done(music)
     pid = S['id']
     dig_with_spades(os.path.join(EP, 'scenes', pid, 'plan.json'))
+    carry_through(os.path.join(EP, 'scenes', pid, 'plan.json'))
     hugs_keep_items(os.path.join(EP, 'scenes', pid, 'plan.json'))
     hands_in_lines(os.path.join(EP, 'scenes', pid, 'plan.json'))
     settle_tails(os.path.join(EP, 'scenes', pid, 'plan.json'))

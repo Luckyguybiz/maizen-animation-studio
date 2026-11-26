@@ -720,6 +720,10 @@
        "kind": "megaphone",
        "hand": "Right",
        "scale": 0.3
+      },
+      {
+       "kind": "spade",
+       "hand": "Right"
       }
      ]
     }
@@ -3306,13 +3310,9 @@
       8,
       -99.5
      ],
-     "pose": "dig",
+     "pose": "stand_neutral",
      "face": "joy",
      "act": [
-      {
-       "t": 0.3,
-       "pose": "hold_item_forward"
-      },
       {
        "t": 0.65,
        "pose": "shrug",
@@ -3345,6 +3345,27 @@
        "turn": -2.7,
        "dur": 0.38,
        "sway": true
+      },
+      {
+       "t": 0.05,
+       "dig": [
+        -4.152,
+        0,
+        8.732
+       ],
+       "dur": 1.2,
+       "every": 0.85,
+       "heap": [
+        -9,
+        1,
+        6
+       ]
+      }
+     ],
+     "props": [
+      {
+       "kind": "spade",
+       "hand": "Right"
       }
      ]
     }
@@ -3363,14 +3384,7 @@
     ],
     "fov": 40
    },
-   "fx": [
-    {
-     "type": "crumbs",
-     "on": "JJ",
-     "t": 0.2,
-     "tex": "sand"
-    }
-   ],
+   "fx": [],
    "props": [
     {
      "kind": "heap",
@@ -3837,6 +3851,10 @@
      "props": [
       {
        "kind": "spade",
+       "hand": "Right"
+      },
+      {
+       "kind": "bucket",
        "hand": "Right"
       }
      ]
@@ -5625,20 +5643,12 @@
       12.5,
       0
      ],
-     "pose": "look_down",
+     "pose": "stand_neutral",
      "face": "calm",
      "act": [
       {
-       "t": 0.2,
-       "pose": "dig"
-      },
-      {
        "t": 0.7,
        "pose": "reach_table"
-      },
-      {
-       "t": 1.2,
-       "pose": "push_hands"
       },
       {
        "t": 1.45,
@@ -5674,9 +5684,29 @@
        "turn": 2.4,
        "dur": 0.39,
        "sway": true
+      },
+      {
+       "t": 0.05,
+       "dig": [
+        1,
+        0,
+        11.05
+       ],
+       "dur": 2,
+       "every": 0.85,
+       "heap": [
+        -3.2,
+        1,
+        15
+       ]
       }
      ],
-     "props": []
+     "props": [
+      {
+       "kind": "spade",
+       "hand": "Right"
+      }
+     ]
     },
     "V2": {
      "place": [
@@ -5737,26 +5767,7 @@
     ],
     "fov": 46
    },
-   "fx": [
-    {
-     "type": "crumbs",
-     "on": "SIS",
-     "t": 0.25,
-     "tex": "sand"
-    },
-    {
-     "type": "crumbs",
-     "on": "SIS",
-     "t": 0.75,
-     "tex": "sand"
-    },
-    {
-     "type": "crumbs",
-     "on": "SIS",
-     "t": 1.25,
-     "tex": "sand"
-    }
-   ],
+   "fx": [],
    "props": [
     {
      "kind": "heap",
@@ -5952,6 +5963,12 @@
        "turn": 3,
        "dur": 0.35,
        "sway": true
+      }
+     ],
+     "props": [
+      {
+       "kind": "spade",
+       "hand": "Right"
       }
      ]
     },
@@ -6293,6 +6310,12 @@
        "dur": 0.35,
        "sway": true
       }
+     ],
+     "props": [
+      {
+       "kind": "spade",
+       "hand": "Right"
+      }
      ]
     }
    },
@@ -6520,6 +6543,12 @@
        "t": 1.35,
        "pose": "point_side_happy",
        "dur": 0.35
+      }
+     ],
+     "props": [
+      {
+       "kind": "spade",
+       "hand": "Right"
       }
      ]
     },
