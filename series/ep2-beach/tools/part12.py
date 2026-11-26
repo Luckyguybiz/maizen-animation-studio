@@ -359,13 +359,18 @@ t = shot(1.3, {
     fx=[fx('sweat', 'SIS', 0.1)])
 say(t + 0.1, 'SIS', 'Hehe... sorry, JJ!', 1.1)
 
-# 28. JJ glares, then laughs; she laughs too, the two facing each other
-t = shot(3.1, {
-    'JJ': actor(SH[0], SH[1], 160, 'angry_fists', 'anger', act=[{'t': 0.7, 'pose': 'laugh_bend', 'face': 'laugh'}, {'t': 1.2, 'pose': 'stand_smile'}, {'t': 1.5, 'pose': 'laugh_bend'}, {'t': 2.0, 'pose': 'stand_smile'}]),
-    'SIS': actor(SH[0] + 3.4, SH[1] + 0.5, 230, 'stand_smile', 'joy', act=[{'t': 0.8, 'pose': 'laugh_bend', 'face': 'laugh'}, {'t': 1.3, 'pose': 'stand_smile'}, {'t': 1.8, 'pose': 'laugh_bend'}, {'t': 2.3, 'pose': 'stand_smile'}]),
+# 28. (the owner, 26.11, #238: a strange little scene, not interesting): JJ, dripping, shakes the water off like a dog,
+# the spray flies all over the sister; she squeals and shields herself, then the two of them burst out laughing
+t = shot(2.6, {
+    'JJ': actor(SH[0], SH[1], 160, 'angry_fists', 'anger', act=[{'t': 0.2, 'turn': 30, 'dur': 0.12}, {'t': 0.32, 'turn': -60, 'dur': 0.16}, {'t': 0.48, 'turn': 60, 'dur': 0.16}, {'t': 0.64, 'turn': -30, 'dur': 0.12},
+                                                              {'t': 1.0, 'pose': 'laugh_bend', 'face': 'laugh'}]),
+    'SIS': actor(SH[0] + 3.4, SH[1] + 0.5, 230, 'stand_smile', 'joy', act=[{'t': 0.3, 'pose': 'flinch_cover', 'face': 'surprise'}, {'t': 1.1, 'pose': 'laugh_bend', 'face': 'laugh'}]),
 }, cam('JJ', [SH[0] - 3.0, 4.6, SH[1] + 9.0], [SH[0] + 1.6, 3.8, SH[1]], 42),
-    fx=[fx('angry', 'JJ', 0.0)], gaze={'on': 'JJ', 'who': ['SIS']})
-say(t + 0.75, 'JJ', 'Hahaha!', 0.9)
+    fx=[{'type': 'splash', 't': round(0.2 + k * 0.15, 2), 'on': 'JJ', 'count': 14} for k in range(4)] + [fx('sweat', 'SIS', 0.45, color=[90, 160, 255], count=10)],
+    gaze={'on': 'JJ', 'who': ['SIS']})
+cue(t + 0.2, 'liquid/splash', -10)
+cue(t + 0.4, 'block/beehive/drip1', -6)
+say(t + 1.0, 'JJ', 'Hahaha!', 0.9)
 cue(t + 0.8, 'random/levelup', -16)
 
 for k in (5, 7):

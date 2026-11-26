@@ -155,24 +155,28 @@ cue(t + 0.2, 'entity/player/attack/weak3', -6)
 # 12. JJ leaps and spikes it: a low angle, a shake
 t = shot(1.2, {'JJ': actor(*JJ_P, 0, 'stand_neutral', 'shout', act=[{'t': 0.0, 'pose': 'wind_up_r', 'lift': 1.4}, {'t': 0.35, 'pose': 'punch_r'}])},
          cam('JJ', [JJ_P[0] + 6, 2.4, JJ_P[1] + 0.5], [JJ_P[0], 6.0, JJ_P[1] - 1], 46, shake=0.4, shake_t=0.38),
-         props=[ball([JJ_P[0] + 0.5, 8.5, JJ_P[1] - 1.5], [P2_P[0] - 2, 0.4, P2_P[1] + 3], tm=0.35, dur=0.4, arc=0)],
+         props=[ball([JJ_P[0] + 0.5, 8.5, JJ_P[1] - 1.5], [P2_P[0], 4.6, P2_P[1] + 0.3], tm=0.35, dur=0.4, arc=0)],
          fx=[fx('crit', 'JJ', 0.36)])
 say(t + 0.3, 'JJ', 'HYAAA!', 0.6)
 cue(t + 0.36, 'entity/player/attack/crit1', -2)
 
-# 13. the ball rockets into the sand right by a pillager (the owner: show it hit, hard and funny): a burst of sand, the
-# ball bounces up, the pillager leaps back with a yelp and lands on his bottom
-HIT = [P2_P[0] - 2, 0.4, P2_P[1] + 3]
-t = shot(1.4, {'P2': actor(*P2_P, 190, 'stand_neutral', 'surprise', act=[{'t': 0.18, 'pose': 'scared_hands_up', 'face': 'fear', 'lift': 0.5, 'move': [1.5, -1.5], 'dur': 0.4},
-                                                                         {'t': 0.65, 'pose': 'sit_scared'}])},
+# 13. (the owner, 26.11, #242: it must fly into him, funny, and then into the ground): BONK, the ball smacks the
+# pillager on the head, bounces up off it and drops into the sand with a burst; he reels, stars round his head, and sits
+HEAD = [P2_P[0], 4.6, P2_P[1] + 0.3]
+HIT = [P2_P[0] + 1.5, 0.4, P2_P[1] - 2.5]
+UP = [P2_P[0] + 0.8, 6.8, P2_P[1] - 1.0]
+t = shot(1.4, {'P2': actor(*P2_P, 190, 'stand_neutral', 'surprise', act=[{'t': 0.15, 'pose': 'jolt_startle', 'face': 'dizzy'}, {'t': 0.6, 'pose': 'sit_scared', 'face': 'dizzy'}])},
          cam('P2', [P2_P[0] + 4, 2.6, P2_P[1] + 9], [P2_P[0] - 1, 1.8, P2_P[1] + 2], 44, shake=0.6, shake_t=0.15),
-         props=[ball([HIT[0] - 6, 7.0, HIT[2] + 8], HIT, tm=0.0, dur=0.15, arc=0, t1=0.15),
-                ball(HIT, [HIT[0] - 2, 0.4, HIT[2] - 2], tm=0.15, dur=0.8, arc=5, t0=0.15)],
-         fx=[{'type': 'crumbs', 't': 0.15, 'at': HIT, 'tex': 'sand', 'count': 22, 'speed': 4, 'up': 7},
-             {'type': 'dust', 't': 0.15, 'at': HIT, 'tex': 'sand', 'count': 8}, fx('sweat', 'P2', 0.4), fx('emote', 'P2', 0.2, icon='exclaim', dur=0.8)])
-cue(t + 0.15, 'block/sand/sand15', 0)
-cue(t + 0.17, 'random/explode1', -14)
-cue(t + 0.25, 'mob/pillager/hurt2', -8)
+         props=[ball([HEAD[0] - 6, 7.0, HEAD[2] + 8], HEAD, tm=0.0, dur=0.15, arc=0, t1=0.15),
+                ball(HEAD, UP, tm=0.15, dur=0.35, arc=0, t0=0.15, t1=0.5),
+                ball(UP, HIT, tm=0.5, dur=0.4, arc=0, t0=0.5)],
+         fx=[fx('crit', 'P2', 0.15, count=10), fx('dizzy', 'P2', 0.3, dur=1.0), fx('emote', 'P2', 0.2, icon='exclaim', dur=0.6),
+             {'type': 'crumbs', 't': 0.9, 'at': HIT, 'tex': 'sand', 'count': 22, 'speed': 4, 'up': 7},
+             {'type': 'dust', 't': 0.9, 'at': HIT, 'tex': 'sand', 'count': 8}])
+cue(t + 0.15, 'entity/player/attack/knockback1', -2)
+cue(t + 0.2, 'mob/pillager/hurt2', -6)
+cue(t + 0.9, 'block/sand/sand15', 0)
+accept(f'wall P2@{k_now()}', 'мяч отскакивает от головы разбойника')
 for g in ('slide', 'ground'):
     accept(f'{g} P2@{k_now()}', 'разбойник отпрыгивает от мяча и садится в песок')
 
@@ -229,7 +233,7 @@ say(t + 0.2, 'MIK', 'Point... for... nobody...', 1.3)
 # belly, grinning
 # (the owner, 26.11, #245, #246: he must crawl, a real crawl, and then catch JJ's foot): on his belly under the net,
 # arm over arm (the strokes of a swim on the sand), grinning
-t = shot(1.2, {'P2': actor(NX + 1, NZ - 2, 0, 'swim_a', 'smug', act=[{'t': 0.0, 'move': [0.0, 4.0], 'dur': 1.1}] + [{'t': round(0.15 + k * 0.25, 2), 'pose': 'swim_b' if k % 2 == 0 else 'swim_a'} for k in range(4)])},
+t = shot(1.2, {'P2': actor(NX + 1, NZ - 2, 180, 'swim_a', 'smug', act=[{'t': 0.0, 'move': [0.0, 4.0], 'dur': 1.1}] + [{'t': round(0.15 + k * 0.25, 2), 'pose': 'swim_b' if k % 2 == 0 else 'swim_a'} for k in range(4)])},
          cam('P2', [NX + 6, 3.2, NZ + 12], [NX + 1, 2.2, NZ + 1], 48), back=True, fx=[fx('emote', 'P2', 0.6, icon='like', dur=0.6)])   # he comes out from under the net at us
 for k in (0.1, 0.5, 0.9):
     cue(t + k, f'block/sand/sand{6 + int(k * 5)}', -10)
@@ -239,12 +243,17 @@ accept(f'hand P2@{k_now()}', 'разбойник пролезает под се�
 
 # 22. JJ runs for the ball; the pillager's leg shoots out; JJ trips and slams face down into the sand
 TRIP = (NX + 1, NZ + 3)
-t = shot(1.8, {'P2': actor(TRIP[0] - 1.2, TRIP[1], -90, 'swim_a', 'smug', act=[{'t': 0.35, 'pose': 'swim_b'}, {'t': 0.9, 'pose': 'lying_face_down', 'face': 'laugh'}]),   # (#246) his hand shoots out and grabs JJ's foot
-               'JJ': actor(TRIP[0] + 4, TRIP[1] + 4, 315, 'run_happy', 'joy', act=[{'t': 0.0, 'walk': [[TRIP[0] + 0.6, TRIP[1] + 0.4]], 'dur': 0.5, 'run': True},
-                                                                                    {'t': 0.5, 'pose': 'fall_forward', 'face': 'surprise', 'lift': 0.8, 'move': [-1.0, -2.9], 'dur': 0.45},
+# (the owner, 26.11, #246, #247: he must catch JJ's foot; JJ fell strangely, onto him): the pillager lies beside JJ's way,
+# his hand shoots out to JJ's foot; JJ falls forward, flat on the sand, clear of him
+FOOT = (TRIP[0] + 0.6, TRIP[1] + 0.4)
+_d = (-0.687, -0.727)                       # JJ's way (from TRIP + (4, 4) to FOOT)
+P2_T = (round(FOOT[0] + 2.6 * 0.727, 2), round(FOOT[1] - 2.6 * 0.687, 2))
+t = shot(1.8, {'P2': actor(*P2_T, yaw_to(P2_T, FOOT), 'swim_a', 'smug', act=[{'t': 0.35, 'pose': 'swim_b'}, {'t': 0.9, 'pose': 'lying_face_down', 'face': 'laugh'}]),
+               'JJ': actor(TRIP[0] + 4, TRIP[1] + 4, 315, 'run_happy', 'joy', act=[{'t': 0.0, 'walk': [list(FOOT)], 'dur': 0.5, 'run': True},
+                                                                                    {'t': 0.5, 'pose': 'fall_forward', 'face': 'surprise', 'lift': 0.8, 'move': [round(2.4 * _d[0], 2), round(2.4 * _d[1], 2)], 'dur': 0.45},
                                                                                     {'t': 0.95, 'pose': 'lying_face_down', 'face': 'dizzy'}])},
-         cam('JJ', [TRIP[0] + 8.0, 3.0, TRIP[1] + 0.8], [TRIP[0], 1.4, TRIP[1] - 0.8], 46, shake=0.4, shake_t=0.95), back=True,
-         gaze={'at': [TRIP[0] + 1.0, 2.0, TRIP[1] + 1.0], 'who': ['P2']},
+         cam('JJ', [TRIP[0] - 7.0, 3.4, TRIP[1] + 3.0], [TRIP[0] + 0.5, 1.2, TRIP[1] - 0.5], 46, shake=0.4, shake_t=0.95),   # JJ falls towards us, the pillager's hand at his foot behind him
+         gaze={'at': [FOOT[0], 1.0, FOOT[1]], 'who': ['P2']},
          fx=[fx('dust', 'JJ', 0.95, tex='sand'), fx('crumbs', 'JJ', 0.95, tex='sand'), fx('dizzy', 'JJ', 1.1, dur=0.6)])
 cue(t + 0.45, 'entity/player/attack/knockback1', -6)
 cue(t + 0.95, 'damage/fallsmall', -4)
