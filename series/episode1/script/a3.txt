@@ -61,17 +61,16 @@ accept hand JJ 10 JJ падает вперёд: его же рука у лица
 accept wall JJ 13 JJ садится на землю у торта: край торта у ноги до 0,26 стада на 0,2 с
 put JJ -31,-14,90 hide_peek worry
 put MIKC -42.5,4,0 stand_neutral love
-prop cake -43,0,-9.5 0 1
 accept slide JJ 12 JJ опускает плечи и садится: смена позы
 accept slide JJ 13 JJ садится на землю: ступни уходят вперёд с телом
 accept slide JJ 10 бег с места: шаги бега движка проскальзывают на разгоне (нужно в движке)
-beat medium MIKC dur=2.6 | MIKC: What's that smell? Is that CAKE?! | MIKC walk -42.5,-4.5 @0.3 | MIKC face joy @1.0 | fx emote MIKC @1.0 icon=exclaim dur=1.0
-beat close JJ dur=1.2 | JJ face joy @0.1 | fx sweat JJ @0.3
-beat full MIKC | MIKC walk -43,-7.2 @0.1 | MIKC pose eat_bite @0.9 | MIKC: Mmm, yummy! So good! | fx eat MIKC @1.1
-beat medium JJ | JJ walk -38,-10 @0.1 | JJ: Mikey! It's me, JJ! Remember? | JJ pose open_palms_explain @0.6
-beat face MIKC | MIKC face surprise @0.1 | MIKC: JJ, cake, friends... | fx emote MIKC @0.3 icon=question dur=1.2
-beat close JJ | JJ: You remember! | JJ face joy @0.2 | JJ pose cheer_arms_up @0.3 | fx sparkles JJ @0.3
-beat face MIKC | MIKC face love @0.3 | fx hearts MIKC @0.3 dur=1.6 rate=2 | MIKC: My queen would LOVE this cake! | snd note/harp @0.3 -8
+beat medium MIKC dur=2.6 | MIKC: What's that smell? Is that CAKE?! | MIKC walk -42.5,-4.5 @0.3 | MIKC face joy @1.0 | fx emote MIKC @1.0 icon=exclaim dur=1.0 | prop cake -43,0,-9.5 0 1
+beat close JJ dur=1.2 | JJ face joy @0.1 | fx sweat JJ @0.3 | prop cake -43,0,-9.5 0 1
+beat full MIKC | MIKC walk -43,-7.2 @0.1 | MIKC pose eat_bite @0.9 | MIKC: Mmm, yummy! So good! | fx eat MIKC @1.1 | prop cake -43,0,-9.5 0 1
+beat medium JJ | JJ walk -38,-10 @0.1 | JJ: Mikey! It's me, JJ! Remember? | JJ pose open_palms_explain @0.6 | prop cake -43,0,-9.5 0 1
+beat face MIKC | MIKC face surprise @0.1 | MIKC: JJ, cake, friends... | fx emote MIKC @0.3 icon=question dur=1.2 | prop cake -43,0,-9.5 0 1
+beat close JJ | JJ: You remember! | JJ face joy @0.2 | JJ pose cheer_arms_up @0.3 | fx sparkles JJ @0.3 | prop cake -43,0,-9.5 0 1
+beat face MIKC | MIKC face love @0.3 | fx hearts MIKC @0.3 dur=1.6 rate=2 | MIKC: My queen would LOVE this cake! | snd note/harp @0.3 -8 | prop cake -43,0,-9.5 0 1
 beat full MIKC dur=2.2 | MIKC hold cake scale=0.38 | MIKC pose hold_up_trophy @0.2 | MIKC lift 0.4 @0.5 | fx hearts MIKC @0.3 dur=1.6 rate=2 | fx sparkles MIKC @0.5 | snd random/levelup @0.4 -10
 beat face JJ | JJ face anger @0.1 | JJ: Noooo! | JJ pose scream_arms_up @0.2 | cam shake=0.4 shake_t=0.2 | fx angry JJ @0.3
 beat full JJ dur=2.4 | JJ walk -41,-8 run @0.1 | JJ pose fall_forward @0.8 | fx land JJ @1.1 | snd damage/fallsmall @1.1 -6 | fx dust JJ @1.1 tex=dirt | MIKC hold cake scale=0.38 | MIKC walk -44,-3.5 @0.2 dur=1.6
