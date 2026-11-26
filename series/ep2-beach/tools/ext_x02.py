@@ -310,7 +310,7 @@ t = beat({'MIK': A('MIK', 'eat_bite', 'joy', look=(BX - 12, BZ + 1), props=[hold
           'BOSS': A('BOSS', 'stand_worried', 'fear', look='MIK', act=[{'t': 1.8, 'pose': 'fall_forward', 'face': 'dizzy'}]),
           'P1': A('P1', 'stand_worried', 'fear', look='MIK', act=[{'t': 2.05, 'pose': 'fall_forward', 'face': 'dizzy'}]),
           'P2': A('P2', 'stand_worried', 'fear', look='MIK', act=[{'t': 2.3, 'pose': 'fall_forward', 'face': 'dizzy'}])},
-         lens('MIK', (BX - 12, BZ + 1), d=10.0, side=30), [('MIK', 'Still a little crunchy.', 0.5)], props=[BAR], gaze=False,
+         wide('MIK', [BX + 3.0, 5.5, BZ - 14.0], [BX + 4.0, 2.6, BZ + 1.0], 52), [('MIK', 'Still a little crunchy.', 0.5)], props=[BAR], gaze=False,   # (the sheet: in his own lens he walked into it; from the side the dominoes are seen too)
          fx=[fx('eat', 'MIK', 0.3), fx('crumbs', 'MIK', 0.4, tex='sand')], dur=3.0)
 cue(t + 0.3, 'random/eat2', -6)
 steps(t + 1.4, 1.4, gain=-14)
