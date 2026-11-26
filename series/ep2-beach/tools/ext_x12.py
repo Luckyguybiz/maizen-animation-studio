@@ -165,7 +165,7 @@ accept('ground MIK@12', 'Майки прыгает на рычаг')
 # 13. wide: the chest does not move, the spade snaps back, and Mikey flies off over the arch of the stage
 FLY = (C0[0] - 6.0, ST[1] + 6.0)
 t = beat({'MIK': A('MIK', 'arms_up', 'surprise', at=LE, look=FLY,
-                   act=[{'t': 0.3, 'pose': 'scared_hands_up', 'face': 'shout', 'move': [FLY[0] - LE[0], FLY[1] - LE[1]], 'dur': 1.6, 'lift': 14.0}])},
+                   act=[{'t': 0.3, 'pose': 'scared_hands_up', 'face': 'shout', 'move': [FLY[0] - LE[0], FLY[1] - LE[1]], 'dur': 2.0, 'lift': 14.0, 'ease': 'linear'}])},   # (the sheet 26.11: eased out the flight topped at 0.4 s and was down by the middle: an even arc, the top at the middle)
          wide('MIK', [C0[0] + 30.0, 9.0, C0[1] + 6.0], [C0[0] - 2.0, 9.0, C0[1] + 10.0], 58), [('MIK', 'Wrong waaay!', 0.4)], gaze=False, dur=2.5,
          props=[chest(C0), PIV, prop('spade_gold', [C0[0] + 2.6, 0.6, C0[1]], to=[C0[0] + 2.6, 2.2, C0[1]], tm=0.25, dur=0.15, scale=0.06, yaw=90, spin=40)],
          fx=[fx('poof', 'MIK', 0.3)], back=True)
