@@ -73,7 +73,9 @@ export function finalDrawn(ep) {
   const film = readJson(path.join(SERIES, ep, 'render', 'film.json'), null);
   if (!film?.shots) return null;
   const st = load()[ep] || {}, list = filmPieces(film);
-  return { total: list.length, drawn: list.filter((p) => st[p.k]?.ok && st[p.k].print === piecePrint(ep, film, p)).length };
+  const done = list.filter((p) => st[p.k]?.ok && st[p.k].print === piecePrint(ep, film, p));
+  // кадры, которые финалу ещё рисовать, и размер финала: по ним оценка финала из замеров очереди (releases.mjs finalEstimate)
+  return { total: list.length, drawn: done.length, leftFrames: list.filter((p) => !done.includes(p)).reduce((a, p) => a + p.frames, 0), size: film.width && film.height ? `${film.width}x${film.height}` : null, pieceFrames: list.map((p) => p.frames) };
 }
 
 /** что поставить следующим: кусок готов, по нынешнему отпечатку финала нет, не падал последние 30 минут */

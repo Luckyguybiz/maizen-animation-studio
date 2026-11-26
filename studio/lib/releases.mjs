@@ -12,6 +12,7 @@ import { STUDIO, PROJECT, SERIES, DATA, readJson } from './common.mjs';
 import { pipelineState } from './pipeline.mjs';
 import { filmReview, voicesState, animationFinal, montageReview } from './review.mjs';
 import { finalDrawn } from './finalpieces.mjs';
+import { readHistory } from './gpuq.mjs';
 import { openaiDown } from './oaicheck.mjs';
 import { loadRoles } from './roles.mjs';
 
@@ -38,12 +39,45 @@ function heavyOf(film) {
   let v = { lines: 0, voiced: 0 }; try { v = voicesState(film); } catch { /* */ }
   let fin = { accepted: false }; try { fin = animationFinal(film); } catch { /* */ }
   let pieces = null; try { pieces = finalDrawn(film); } catch { pieces = null; }
+  let finEst = null; try { finEst = finalEstimate(film, pieces, v); } catch { finEst = null; }
   let mr = { state: 'none' }; try { mr = montageReview(film); } catch { /* */ }
   let fr = null; try { fr = filmReview(film); } catch { /* */ }
-  const out = { v, fin, pieces, mr, fr };
+  const out = { v, fin, pieces, mr, fr, finEst };
   heavyCache.set(film, { at: Date.now(), v: out });
   return out;
 }
+/**
+ * Сколько ещё займёт финал, по замерам очереди. Координатор 26.11.2026: «финал ~36 мин» стоял постоянной (3 мин на
+ * кусок), а проба инженера студии на куске 2 дала 6,4 мин на 121 с фильма 1920x1080; весь эп.1 — около 70 мин.
+ * Фильм из кусков (план фильма): кадры ненарисованных кусков × секунд на кадр финала этого размера. Секунды на кадр —
+ * медиана последних шести замеров первого найденного вида:
+ *   1) куски финала (этап final, «кусок K из N»): время куска / его кадры;
+ *   2) пробы финала куска («проба финала куска K … WxH»): кадры куска берутся из плана фильма;
+ *   3) рендеры того же размера с раскладкой кэша, от 1000 кадров к рисованию: время / кадры к рисованию.
+ * Замеров нет — прикидка 0,12 с на кадр.
+ * Фильм из частей (пляж): части уже в размере финала, финал — подгонка частей по дублям и сборка. Все реплики с
+ * дублями — подгонять нечего, только сборка (~1 мин). Иначе прежняя прикидка ~10 мин: сколько частей перерисует
+ * подгонка, заранее не известно.
+ * { sec, how }
+ */
+function finalEstimate(film, pieces, v) {
+  const hist = readHistory().filter((h) => h.code === 0 && h.seconds > 0);
+  const med = (xs) => { const s = [...xs].sort((a, b) => a - b); return s.length ? s[Math.floor((s.length - 1) / 2)] : null; };
+  if (pieces?.total) {
+    const size = pieces.size || '1920x1080';
+    const kind = [
+      ['куски финала', hist.filter((h) => h.stage === 'final' && h.plan?.size === size && /кусок \d+ из \d+/.test(h.label || '') && h.plan.frames > 0).map((h) => h.seconds / h.plan.frames)],
+      ['пробы финала куска', hist.filter((h) => new RegExp(`проба финала куска \\d+.*${size}`).test(h.label || '')).map((h) => { const k = Number(/куска (\d+)/.exec(h.label)[1]); const fr = pieces.pieceFrames?.[k - 1]; return fr ? h.seconds / fr : null; }).filter(Boolean)],
+      [`рендеры ${size}`, hist.filter((h) => h.plan?.size === size && h.plan.todoFrames >= 1000).map((h) => h.seconds / h.plan.todoFrames)],
+    ].find(([, xs]) => xs.length);
+    const rate = kind ? med(kind[1].slice(-6)) : 0.12;
+    return { sec: pieces.leftFrames * rate, how: kind ? `${rate.toFixed(3)} с на кадр ${size} по ${Math.min(6, kind[1].length)} ${kind[0]}` : 'прикидка 0,12 с на кадр: замеров нет' };
+  }
+  if (v?.lines && v.voiced >= v.lines) return { sec: 60, how: 'все реплики с дублями: только сборка частей' };
+  return null;   // сколько частей перерисует подгонка, заранее не известно: прежняя прикидка
+}
+/** длительность для человека: ~7 мин, ~1 ч 13 мин */
+const longText = (sec) => { const m = Math.max(1, Math.round(sec / 60)); return m < 90 ? `~${m} мин` : `~${Math.floor(m / 60)} ч${m % 60 ? ` ${m % 60} мин` : ''}`; };
 /** сбросить запомненное (после решения: процент и «ждёт вас» сразу новые) */
 export function releasesTouched() { heavyCache.clear(); }
 /**
@@ -168,7 +202,7 @@ export function releasesBody({ films = {}, videoUrl = () => null, now = Date.now
     const drawnShare = states.filter((x) => DRAWN.has(x)).length / n, checkedShare = states.filter((x) => CHECKED.has(x)).length / n;
     const approvedShare = states.filter((x) => x === 'approved').length / n;
     // (голоса, финал, куски, монтаж и сборка читают планы и ролики с диска: раз в 20 секунд на фильм, сайт спрашивает чаще)
-    const { v, fin, pieces, mr, fr } = heavyOf(r.id);
+    const { v, fin, pieces, mr, fr, finEst } = heavyOf(r.id);
     const finalShare = fin.accepted ? 1 : pieces?.total ? pieces.drawn / pieces.total : 0;
     const pipeOf = (id) => pipe?.films?.find((f) => f.id === r.id)?.steps?.find((x) => x.id === id)?.state || 'wait';
     const montageDone = mr.state !== 'none' && !mr.early, montageOk = mr.state === 'approved', released = pipeOf('release') === 'done' && pipeOf('montage_ok') === 'done';
@@ -181,7 +215,7 @@ export function releasesBody({ films = {}, videoUrl = () => null, now = Date.now
     if (inWork) left.push(`${inWork} ${plural(inWork, 'сцена правится', 'сцены правятся', 'сцен правятся')}`);
     if (approvedShare < 1) left.push('ваша проверка черновика');
     if (v.lines > v.voiced) left.push(`голоса (${v.lines - v.voiced} ${plural(v.lines - v.voiced, 'реплика', 'реплики', 'реплик')})`);
-    if (!fin.accepted) left.push(pieces?.total ? `финал ~${Math.max(3, (pieces.total - pieces.drawn) * 3)} мин` : 'финал ~10 мин');
+    if (!fin.accepted) left.push(finEst ? `финал ${longText(finEst.sec)}` : 'финал ~10 мин');
     if (!montageDone) left.push('монтаж ~2 ч');
     if (!montageOk) left.push('проверка монтажа');
     if (!released) left.push('выпуск');
