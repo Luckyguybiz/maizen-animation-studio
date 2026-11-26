@@ -189,6 +189,9 @@ for k in (0.75, 1.05, 1.35):
     cue(t + k, 'random/pop', -12)
 cue(t + 1.6, 'entity/player/attack/knockback1', -6)
 cue(t + 2.1, 'damage/fallsmall', -4)
+# (vanish-fix 27.11 put the «villager» back where he rolled the ball, between the lens and JJ's run: he covered JJ in the
+# middle of his fall): he stays out of this lens
+accept('vanish V2@13', 'житель, пустивший мяч, остаётся за этим объективом: на своём месте он закрывал бегущего JJ')
 cue(t + 2.15, 'block/sand/sand12', 0)
 accept('ground JJ@13', 'JJ спотыкается о мяч и падает лицом в песок')
 accept('wall JJ@13', 'JJ падает в песок')
