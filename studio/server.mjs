@@ -879,7 +879,9 @@ async function handleApi(req, res, url) {
   if (p === '/api/review/scenes' && m === 'GET') {
     const ep = url.searchParams.get('ep') || '';
     if (!FILM_ID.test(ep)) return fail(res, 400, 'ep: папка фильма');
-    return json(res, 200, sceneReviews(ep));
+    // сцены с решениями и где их смотреть (watch: кусок черновика и секунда в нём), без отпечатков
+    const r = sceneReviews(ep);
+    return json(res, 200, { ...r, scenes: siteScenes(ep) || r.scenes });
   }
   if (p === '/api/review' && m === 'GET') {
     const asked = url.searchParams.get('ep');

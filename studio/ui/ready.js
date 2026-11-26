@@ -183,13 +183,21 @@ async function decideScene(ep, sc, action) {
 function watchScene(film, sc) {
   const own = V.items.find((x) => x.id === sc.key && x.url && !x.old);
   if (own) { play(own); return; }
+  // сцена эпизода нарисована в куске черновика (сборки всего черновика ещё нет): кусок с её секунды
+  const piece = sc.watch && V.items.find((x) => x.id === sc.watch.id && x.url);
+  if (piece) {
+    play(piece);
+    const go = () => { try { V.video.currentTime = sc.watch.t || 0; } catch { /* */ } };
+    if (V.video.readyState >= 1 && V.cur === piece.id && String(V.video.getAttribute('src') || '').split('?')[0] === String(piece.url).split('?')[0]) go(); else V.video.addEventListener('loadedmetadata', go, { once: true });
+    return;
+  }
   const whole = film?.items.find((x) => x.whole && x.url);
   if (!whole) return;
   play(whole);
   const go = () => { try { V.video.currentTime = sc.t0 || 0; } catch { /* */ } };
   if (V.video.readyState >= 1) go(); else V.video.addEventListener('loadedmetadata', go, { once: true });
 }
-const canWatch = (film, sc) => !!(V.items.find((x) => x.id === sc.key && x.url && !x.old) || film?.items.find((x) => x.whole && x.url));
+const canWatch = (film, sc) => !!(V.items.find((x) => x.id === sc.key && x.url && !x.old) || (sc.watch && V.items.find((x) => x.id === sc.watch.id && x.url)) || film?.items.find((x) => x.whole && x.url));
 function sceneRow(film, ep, sc) {
   const cls = SCENE_CHIP[sc.state] ?? '';
   const who = sc.by ? `${sc.by}${sc.time ? `, ${when(sc.time)}` : ''}` : '';
