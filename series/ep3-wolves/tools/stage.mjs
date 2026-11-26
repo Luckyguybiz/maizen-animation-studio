@@ -384,7 +384,7 @@ function frameClear(eye, look, fovDeg) {
   return true;
 }
 const LENS_OF = { face: [3.4, 0.85, 34], close: [4.6, 0.85, 40], medium: [7.5, 1.4, 44], full: [10, 2.2, 46], wide: [16, 4.5, 50], low: [6, 0.35, 52], side: [8.5, 1.6, 44], high: [10, 9, 48], behind: [8, 2.2, 46] };
-function mobCam(lens, st, m, az = 20, blockers = [], also = null) {
+function mobCam(lens, st, m, az = 20, blockers = [], also = null, strict = false) {
   const [dist0, hk, fov] = LENS_OF[lens] ?? LENS_OF.medium;
   const head = headOf(m), face = fwd(st.yaw);
   // a big creature's snout stands far ahead of its middle: the face and close lenses keep their distance by its height
@@ -411,7 +411,12 @@ function mobCam(lens, st, m, az = 20, blockers = [], also = null) {
   // (a face or close lens only from the front half: from the side a wolf's body filled the frame, s19; else a medium one)
   const near = lens === 'face' || lens === 'close';
   for (const side of tries) { if (near && Math.abs(side) > 60) continue; const eye = at(side); if (clearOf(eye) && foreClear(eye, look, fov, blockers) && lensClear(eye, look) && frameClear(eye, look, fov) && (!also || also(eye))) { pick = eye; break; } }
-  if (!pick && near) return mobCam('medium', st, m, az, blockers, also);
+  if (!pick && near) return mobCam('medium', st, m, az, blockers, also, strict);
+  if (!pick && strict) return null;               // (a second angle only as clean as a first: no hero's back before the pup, s11)
+  // nothing clean at this size: a wider size, clean, before a lens with a hero's back before it (the pup walked up to
+  // the baby and the lens looked at it past the baby's back, s11)
+  const WIDER = { close: 'medium', medium: 'full', full: 'wide', low: 'medium', side: 'full', behind: 'full' };
+  if (!pick && WIDER[lens]) { const w = mobCam(WIDER[lens], st, m, az, blockers, also, true); if (w) return w; }
   if (!pick) for (const side of tries) { const eye = at(side); if (clearOf(eye) && lensClear(eye, look)) { pick = eye; break; } }
   if (!pick) for (const side of tries) { const eye = at(side); if (lensClear(eye, look)) { pick = eye; break; } }
   if (!pick) for (const k of [0.75, 0.55]) { for (const side of tries) { const eye = at(side, dist * k); if (lensClear(eye, look)) { pick = eye; break; } } if (pick) break; }
@@ -474,7 +479,8 @@ export function buildScene(sc, takes = {}, fixes = loadFixes(sc.id)) {
     voice: VOICE_MODEL, take: (k) => takes[k] ?? null, sound,
     // (a hero asleep in bed has no gestures of its own: it rose to point and explain in its sleep, s48)
     life: true, steps: { look: 'reference' }, gestures: Object.fromEntries(castIds.filter((id) => sc.put[id]?.pose !== 'sleep_back').map((id) => [id, STYLE[id] ?? 'plain'])),
-    rules: true, motion: 1, swing: 6, breath: 0.42, lineAt: 0.18, split: 2.0,
+    // (more camera motion: the standard's change of the frame was under 10 in 39 scenes of 48)
+    rules: true, motion: 1.5, swing: 9, breath: 0.42, lineAt: 0.18, split: 1.7,
   });
   const standing = {};
   for (const id of humans) {
@@ -506,7 +512,7 @@ export function buildScene(sc, takes = {}, fixes = loadFixes(sc.id)) {
   st.step('1');
   const humanAt = Object.fromEntries(Object.entries(standing).map(([k, v]) => [k, v.place]));
   const poseOf = Object.fromEntries(Object.entries(standing).map(([k, v]) => [k, v.pose]));
-  const beatOf = [], segsOf = [], mobLinesOf = [], notes = [], scenePropsOf = [];
+  const beatOf = [], segsOf = [], mobLinesOf = [], notes = [], scenePropsOf = [], panEndOf = [];
   for (const [i, b0] of sc.beats.entries()) {
     const fix = fixes[i] ?? {};
     const { where, missing, _try, ...beat0 } = { ...b0, ...fix };
@@ -594,6 +600,7 @@ export function buildScene(sc, takes = {}, fixes = loadFixes(sc.id)) {
     if (beat.gaze?.on && isMob(beat.gaze.on)) { const s = mob[beat.gaze.on]; beat.gaze = { at: [s.x, s.y + headOf(MOBS[beat.gaze.on]), s.z] }; }
     // the lens of a creature's beat (before it moves)
     let host = null;
+    const lensIn = beat.lens, azIn = beat.az;
     if (isMob(beat.on)) {
       const s = mob[beat.on], m = MOBS[beat.on];
       // what stands round it: the heroes (a radius of 1) and the things of the place (their size)
@@ -620,17 +627,38 @@ export function buildScene(sc, takes = {}, fixes = loadFixes(sc.id)) {
         const bx = c.eye[0] - c.look[0], by = c.eye[1] - c.look[1], bz = c.eye[2] - c.look[2], dist = Math.hypot(bx, by, bz), h = Math.hypot(bx, bz) || 1;
         const pan = ((E[0] - S[0]) * (-bz / h) + (E[1] - S[1]) * (bx / h)) / dist;
         beat.cam = { ...(beat.cam ?? {}), pan: r3(pan), push: 0, orbit: 0, ease: 'linear' };
+        const ws = (beat.acts?.[beat.on] ?? []).filter((x) => x.walk);
+        panEndOf[i] = Math.max(...ws.map((x) => (x.t ?? 0) + (x.dur ?? L / m.speed[x.gait === 'run' ? 1 : 0])));
       }
       const others = (beat.cast ?? humans).filter((x) => !isMob(x) && x !== 'CAM' && standing[x] !== undefined);
       host = beat.cast ? (others[0] ?? 'CAM') : 'CAM';
       beat.lens = 'point'; beat.eye = c.eye; beat.look = c.look; beat.fov = c.fov; beat.on = host; beat.cut = false; delete beat.az; delete beat.move; delete beat.amount;
+      // its second and third angles: another size from another side, clear as the first (not for a pan: it follows the
+      // way in one shot). With no words of a hero the cuts stand at even shares of the beat
+      if (!beat.cam?.pan && fix.cut !== false) {
+        const NEXTL = { wide: 'full', full: 'medium', medium: 'close', close: 'medium', face: 'close', low: 'medium', side: 'medium', behind: 'medium', high: 'full' };
+        const l0 = Object.keys(LENS_OF).includes(lensIn) ? lensIn : 'medium', alts = [];
+        for (const [ln, dz] of [[NEXTL[l0] ?? 'medium', 70], [l0, -70]]) {
+          const a = mobCam(ln, s, m, (azIn ?? 20) + dz, blockers, keep, true);
+          if (a && [c, ...alts].every((o) => Math.hypot(a.eye[0] - o.eye[0], a.eye[2] - o.eye[2]) > 2.5)) alts.push(a);
+        }
+        const spoken = humanSay.length > 0, D = beat.dur;
+        if (alts.length && (spoken || D >= 1.8)) {
+          const n = spoken ? alts.length : Math.min(alts.length, Math.floor(D / 0.9) - 1);
+          beat.cut = alts.slice(0, Math.max(0, n)).map((a, k) => ({ lens: 'point', eye: a.eye, look: a.look, fov: a.fov, ...(spoken ? {} : { at: r3((D * (k + 1)) / (n + 1)) }) }));
+          if (!beat.cut.length) beat.cut = false;
+        }
+      }
       if (beat.cast) beat.cast = beat.cast.filter((x) => !isMob(x) && x !== host);
     } else if (beat.cast) beat.cast = beat.cast.filter((x) => !isMob(x));
     if (beat.cast && beat.on === 'CAM') beat.cast = beat.cast.filter((x) => x !== 'CAM');
     // a hero with a creature close by (the baby among the wolves in the den, s11): the stager's lens knows nothing of the
     // creatures and stood with a wolf's flank over half the frame. Its lens is found here: clear of the creatures, the
     // other heroes, the things of the place and the blocks, from the beat's side first (the fixer's, the script's)
-    const hp = !isMob(beat.on) && beat.on !== 'CAM' && beat.lens !== 'point' ? humanAt[beat.on] : null;
+    // (not for a hero who goes away in the beat: the engine's lens follows him, this one stayed on the spot he left and
+    // its second angle showed an empty path, s23)
+    const goes = (beat.acts?.[beat.on] ?? []).some((x) => x.walk && x.walk.some((q) => humanAt[beat.on] && Math.hypot(q[0] - humanAt[beat.on][0], q[1] - humanAt[beat.on][1]) > 2));
+    const hp = !isMob(beat.on) && beat.on !== 'CAM' && beat.lens !== 'point' && !goes ? humanAt[beat.on] : null;
     const nearMobs = hp ? present.filter((k) => Math.hypot(mob[k].x - hp[0], mob[k].z - hp[1]) < 5.5) : [];
     // (and Mikey's bush: the engine's checks do not count its leaves as a body, and it stood before the hunter, s29)
     const bush = beat.on !== 'BMKB' && humanAt.BMKB && (!beat.cast || beat.cast.includes('BMKB')) && hp && Math.hypot(humanAt.BMKB[0] - hp[0], humanAt.BMKB[1] - hp[1]) < 6;
@@ -655,18 +683,27 @@ export function buildScene(sc, takes = {}, fixes = loadFixes(sc.id)) {
         return t > 0.92 || Math.hypot(eye[0] + vx * t - o[0], eye[2] + vz * t - o[1]) > o[2];
       });
       const base = beat.az ?? (lens === 'side' ? 80 : lens === 'behind' ? 160 : 25);
-      let pick = null;
+      // every clear place, the first the lens of the beat, two others its second and third angles (a single angle on each
+      // of these beats left the film at 23 cuts a minute)
+      const cands = [];
       for (const kd of [1, 0.8, 1.25, 0.65, 1.6, 2.1]) {   // (farther when nothing near is free: Luna and the baby in one hug, s44)
         for (const side of [base, -base, base + 25, -(base + 25), base + 50, -(base + 50), 90, -90, base - 25, 0]) {
           const ang = Math.atan2(face[0], face[1]) + side * R, d = dist * kd;
           const eye = [look[0] + Math.sin(ang) * d, eyeY, look[2] + Math.cos(ang) * d];
-          if (clear(eye) && foreClear(eye, look, fov, blk) && lensClear(eye, look) && frameClear(eye, look, fov)) { pick = { eye, d }; break; }
+          if (clear(eye) && foreClear(eye, look, fov, blk) && lensClear(eye, look) && frameClear(eye, look, fov)) cands.push({ eye, d, side, kd });
         }
-        if (pick) break;
+        if (cands.length >= 6) break;
       }
+      const pick = cands[0];
       if (pick) {
-        const fovK = Math.min(70, 2 * Math.atan(Math.tan((fov * R) / 2) * dist / pick.d) / R);
-        beat.lens = 'point'; beat.eye = pick.eye.map(r3); beat.look = look.map(r3); beat.fov = r3(fovK); beat.cut = false; delete beat.az; beat._near = true;
+        const fovOf = (d) => r3(Math.min(70, 2 * Math.atan(Math.tan((fov * R) / 2) * dist / d) / R));
+        beat.lens = 'point'; beat.eye = pick.eye.map(r3); beat.look = look.map(r3); beat.fov = fovOf(pick.d); delete beat.az; beat._near = true;
+        // (another angle reads as a cut only when it is another side or another side and size: a near one was a jump,
+        // and the engine's count of cuts by the picture passed it by)
+        const away = (c, o) => Math.abs(c.side - o.side) >= 55 || (Math.abs(c.side - o.side) >= 30 && Math.abs(c.kd - o.kd) >= 0.4);
+        const alt1 = cands.find((c) => away(c, pick)), alt2 = alt1 && cands.find((c) => away(c, pick) && away(c, alt1));
+        const cuts = [alt1, alt2].filter(Boolean).map((c) => ({ lens: 'point', eye: c.eye.map(r3), look: look.map(r3), fov: fovOf(c.d) }));
+        beat.cut = fix.cut !== false && cuts.length ? cuts : false;
       }
     }
     // effects on a creature: at its head
@@ -745,6 +782,7 @@ export function buildScene(sc, takes = {}, fixes = loadFixes(sc.id)) {
           const pan = ((E[0] - S[0]) * (-bz / h) + (E[1] - S[1]) * (bx / h)) / dist;
           beat.lens = 'point'; beat.eye = pick.eye.map(r3); beat.look = pick.look.map(r3); beat.fov = 50; beat.cut = false; delete beat.az;
           beat.cam = { ...(beat.cam ?? {}), pan: r3(pan), push: 0, orbit: 0, ease: 'linear' };
+          panEndOf[i] = Math.max(...beat.acts[who].filter((x) => x.move).map((x) => (x.t ?? 0) + (x.dur ?? 0.4)));
         }
       }
     }
@@ -852,6 +890,14 @@ export function buildScene(sc, takes = {}, fixes = loadFixes(sc.id)) {
       add.push(pr);
     }
     s.props = [...kept, ...(scenePropsOf[i] ?? sc.props), ...add];
+  });
+  // a pan ends with the way it follows and the lens then holds (the hunter rode 1.6 s of a 4.2 s shot to the broken
+  // bridge, and the even pan of the whole shot left him out of the frame for most of it, s39)
+  plan.shots.forEach((s, k) => {
+    const i = beatOf[k], end = panEndOf[i];
+    if (!s.cam?.pan || !Number.isFinite(end)) return;
+    const o = shotT[k] - beatStart[i];
+    s.cam.hold = r3(Math.max(0, Math.min(0.8, 1 - Math.max(0.3, end - o) / s.dur)));
   });
   // a shot whose hero is in Dad's room: its lens computed here, inside the walls (the stager's lens stood outside the
   // wall and saw the wall: s02, plan 13)

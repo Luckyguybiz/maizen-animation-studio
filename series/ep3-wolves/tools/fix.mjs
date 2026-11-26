@@ -85,11 +85,16 @@ async function fixScene(sc) {
     last = faults;
     if (!faults.length && !accepted) break;
     if (!faults.length) { fs.writeFileSync(fixFile, JSON.stringify(fixes, null, 1)); continue; }
-    const beats = new Set(faults.flatMap((f) => f.shots.map((s) => plan._beatOf[s - 1])).filter((b) => b !== undefined));
+    // a fault in a beat's second angle takes that angle away; a fault in its first changes its lens (taking every faulty
+    // beat's second angle first left the film at 23 cuts a minute, the standard asks 30)
+    const firstOf = {};
+    plan._beatOf.forEach((b, k) => { if (firstOf[b] === undefined) firstOf[b] = k + 1; });
+    const second = new Set(), first = new Set();
+    for (const f of faults) for (const s of f.shots) { const b = plan._beatOf[s - 1]; if (b === undefined) continue; (s === firstOf[b] ? first : second).add(b); }
     let changed = false;
-    for (const b of beats) {
+    for (const b of second) { const f = (fixes[b] ??= { _try: -1 }); if (f.cut !== false) { f.cut = false; changed = true; } }
+    for (const b of first) {
       const f = (fixes[b] ??= { _try: -1 });
-      if (f.cut === undefined) { f.cut = false; changed = true; continue; }        // first: no second angle of its own
       f._try = (f._try ?? -1) + 1;
       if (f._try >= TRIES.length) continue;
       const t = TRIES[f._try];
