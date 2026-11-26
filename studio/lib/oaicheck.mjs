@@ -6,7 +6,15 @@
 // Проба координатора на 10 кадрах правок владельца (gpt-6.2-sol): нашла 8 из 10, одна ложная тревога; ~3 с и ~2,8 тыс.
 // токенов на кадр.
 import fs from 'node:fs';
+import path from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { DATA, readJson, writeJsonAtomic } from './common.mjs';
+
+// OpenAI отказал совсем (кончились кредиты на счёте владельца, 26.11.2026 ~09:20): отметка на 30 минут, пока она стоит,
+// студия модель не зовёт, а листы показывают «модель не смотрела» с причиной (пополнить счёт может только владелец)
+const DOWN = path.join(DATA, 'ai', 'openai-down.json');
+export function openaiDown() { const d = readJson(DOWN, null); return d && Date.now() - Date.parse(d.at) < 30 * 60000 ? d : null; }
+function markDown(why) { try { fs.mkdirSync(path.dirname(DOWN), { recursive: true }); writeJsonAtomic(DOWN, { at: new Date().toISOString(), why }); } catch { /* отметка не обязательна */ } }
 
 // модель по замеру на 80 кадрах правок владельца и менеджера (studio/tools/oai-measure.mjs, 26.11.2026): gpt-6.2-astra
 // поймала 64% при 1,4 находки на кадр, gpt-6.2-sol 63% при 1,5, gpt-5.5 51%
@@ -48,6 +56,11 @@ export async function lookFrame(file, { model = MODEL, key = apiKey(), timeoutMs
     try {
       const r = await fetch('https://api.openai.com/v1/chat/completions', { method: 'POST', headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(timeoutMs) });
       const j = await r.json().catch(() => ({}));
+      if (r.status === 429 && (j.error?.code === 'credit_balance_exhausted' || j.error?.type === 'insufficient_quota')) {
+        const why = 'у OpenAI кончились кредиты (пополнить счёт может владелец)';
+        markDown(why);
+        return { error: why, fatal: true };
+      }
       if (r.status === 429 || r.status >= 500) { await new Promise((res) => setTimeout(res, 2000 * (attempt + 1))); continue; }
       if (!r.ok) return { error: `OpenAI ${r.status}: ${String(j.error?.message || '').slice(0, 160)}` };
       const txt = String(j.choices?.[0]?.message?.content || '');
@@ -68,8 +81,9 @@ export async function lookFrame(file, { model = MODEL, key = apiKey(), timeoutMs
 /** много кадров параллельно (по parallel за раз): [{ ...item, ...ответ }] в том же порядке */
 export async function lookMany(items, { parallel = 8, model = MODEL } = {}) {
   const out = new Array(items.length);
-  let next = 0;
-  const worker = async () => { for (;;) { const i = next++; if (i >= items.length) return; out[i] = { ...items[i], ...(await lookFrame(items[i].file, { model })) }; } };
+  let next = 0, fatal = openaiDown();
+  // отказ совсем (кредиты): остальные кадры не отправляются, у них та же причина
+  const worker = async () => { for (;;) { const i = next++; if (i >= items.length) return; if (fatal) { out[i] = { ...items[i], error: fatal.why, fatal: true }; continue; } const r = await lookFrame(items[i].file, { model }); if (r.fatal) fatal = { why: r.error }; out[i] = { ...items[i], ...r }; } };
   await Promise.all(Array.from({ length: Math.min(parallel, items.length) }, worker));
   return out;
 }

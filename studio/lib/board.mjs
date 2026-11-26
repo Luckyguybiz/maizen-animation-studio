@@ -74,5 +74,5 @@ export function boardState(key) {
   if (!meta || !st) return { key, state: 'none', stateRu: 'раскадровки нет', target: !!tg };
   const fresh = !!tg && meta.sig === tg.sig;
   const ai = readJson(f.ai, null);
-  return { key, state: fresh ? 'fresh' : 'stale', stateRu: fresh ? 'раскадровка по нынешнему плану' : 'план изменён после раскадровки', meta, url: fileUrl(f.image, st.mtimeMs), ai: ai && ai.sig === meta.sig ? ai : null };
+  return { key, state: fresh ? 'fresh' : 'stale', stateRu: fresh ? 'раскадровка по нынешнему плану' : 'план изменён после раскадровки', meta, url: fileUrl(f.image, st.mtimeMs), ai: ai && ai.sig === meta.sig && (ai.errors?.length || 0) <= 0.2 * Math.max(1, ai.frames || 0) ? ai : null };
 }

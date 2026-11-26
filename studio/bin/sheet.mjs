@@ -89,6 +89,7 @@ async function main() {
     if (st.std) for (const [rule, list] of Object.entries(st.std.byRule)) say(`  стандарт, ${rule}${st.std.deferred.includes(rule) ? ` (проверится при подгонке: у ${st.std.unvoiced} реплик сцены ещё нет дублей, сдачу не держит)` : ''}: ${list.join('; ')}`);
     const prec = S.aiPrecision().byClass;
     if (st.ai) for (const [k, list] of Object.entries(st.ai.byClass)) say(`  модель (${st.ai.model}) нашла, ${k}${prec[k]?.muted ? ` (приглушено: точность ${Math.round(prec[k].precision * 100)}% на ${prec[k].n} отметках, сдачу не держит)` : ''}: ${list.join('; ')}`);
+    else if (st.aiFailed) say(`  модель лист НЕ смотрела: без ответа ${st.aiFailed.errors} кадров из ${st.aiFailed.frames} (${st.aiFailed.why}); проверь лист глазами, модель потом: sheet.mjs ai --scene ${sc.key}`);
     else if (st.sheet) say('  модель лист ещё не смотрела (sheet.mjs ai --scene ...)');
     if (st.check) say(`прошлая проверка ${st.check.time} («${st.check.session || '?'}»)${st.check.fresh ? '' : ', по прежнему листу'}: ${st.check.open.length ? `открыто: ${st.check.open.map((x) => `${x.id}: ${x.text}`).join('; ')}` : 'без открытых ошибок'}`);
     return 0;

@@ -23,6 +23,7 @@ import * as Seg from './lib/segcache.mjs';
 import * as Join from './lib/join.mjs';
 import * as Rerender from './lib/rerender.mjs';
 import * as Board from './lib/board.mjs';
+import * as OAI from './lib/oaicheck.mjs';
 import { speedReport } from './lib/speed.mjs';
 import * as Flow from './lib/noteflow.mjs';
 import * as Soft from './lib/soft.mjs';
@@ -1339,7 +1340,8 @@ function autoSheets() {
       for (const sc of list) {
         if (!sc.video || due.some((x) => x.key === sc.key)) continue;
         let st; try { st = Sheets.sceneState(sc); } catch { continue; }
-        if (st.state !== 'unchecked' || st.ai) continue;
+        // OpenAI отказал совсем (кредиты): модель не зовём, пока не пройдёт отметка
+        if (st.state !== 'unchecked' || st.ai || OAI.openaiDown()) continue;
         const src = Sheets.sourceOf(sc);
         if ((sheetFails.get(`${sc.key}|${src}|ai`) || 0) >= 2) continue;
         due.push({ key: sc.key, src, ai: true });
@@ -1460,6 +1462,7 @@ function autoBoard() {
     let st; try { st = Board.boardState(c.key); } catch { continue; }
     // свежая раскадровка без отчёта модели (шаг модели оборвался): только модель
     const onlyAi = st.state === 'fresh' && !st.ai;
+    if (onlyAi && OAI.openaiDown()) continue;
     if (st.state === 'fresh' && !onlyAi) continue;
     let sig = null; try { sig = Board.boardTarget(c.key)?.sig; } catch { /* */ }
     if (!sig || (boardFails.get(`${c.key}|${sig}`) || 0) >= 2) continue;

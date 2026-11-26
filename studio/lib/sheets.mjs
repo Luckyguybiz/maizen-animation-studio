@@ -417,7 +417,12 @@ export function sceneState(sc) {
   const aiRec = readJson(f.ai, null), stdRec = readJson(f.std, null);
   let std = stdRec && meta && stdRec.source === meta.source && sheet?.fresh ? { at: stdRec.at, misses: stdRec.misses.length, byRule: stdByRule(stdRec), warnings: stdRec.warnings.length } : null;
   if (std) { let un = 0; try { un = unvoicedLines(sc); } catch { /* */ } std = { ...std, unvoiced: un, deferred: un ? Object.keys(std.byRule).filter((r) => SPEECH_RULES.has(r)) : [] }; }
-  const ai = aiRec && meta && aiRec.source === meta.source && sheet?.fresh ? { model: aiRec.model, at: aiRec.at, findings: aiRec.findings.length, byClass: aiByClass(aiRec), errors: aiRec.errors?.length || 0 } : null;
+  // модель смотрела лист, только если ответила хотя бы на 80% кадров; иначе лист для модели не просмотрен (aiFailed с
+  // причиной), а не «модель ничего не нашла» («Ночь: пляж, правки», 26.11.2026: у OpenAI кончились кредиты)
+  const aiSeen = aiRec && meta && aiRec.source === meta.source && sheet?.fresh;
+  const aiOk = aiSeen && (aiRec.errors?.length || 0) <= 0.2 * Math.max(1, aiRec.frames || 0);
+  const ai = aiOk ? { model: aiRec.model, at: aiRec.at, findings: aiRec.findings.length, byClass: aiByClass(aiRec), errors: aiRec.errors?.length || 0 } : null;
+  const aiFailed = aiSeen && !aiOk ? { at: aiRec.at, errors: aiRec.errors.length, frames: aiRec.frames, why: String(aiRec.errors[0] || '').replace(/^r\d+c\d+: /, '') } : null;
   let state;
   if (!src) state = 'novideo';
   else if (!sheet || !sheet.fresh) state = 'nosheet';
@@ -425,7 +430,7 @@ export function sceneState(sc) {
   else if (check.open.length) state = 'issues';
   else state = 'checked';
   const stateRu = { novideo: sc.waiting || 'ролика сцены нет', nosheet: 'лист не снят (или ролик перерисован после него)', unchecked: 'лист не проверен', issues: `ошибки не исправлены: ${(check?.open || []).map((x) => CHECKS.find((c) => c.id === x.id)?.ru || x.id).join(', ')}`, checked: 'лист проверен' }[state];
-  return { key: sc.key, id: sc.id, title: sc.title, shots: sc.shots.length, state, stateRu, sheet, check, ai, std };
+  return { key: sc.key, id: sc.id, title: sc.title, shots: sc.shots.length, state, stateRu, sheet, check, ai, aiFailed, std };
 }
 
 /**
