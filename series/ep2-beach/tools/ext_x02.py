@@ -233,15 +233,28 @@ cue(t + 0.85, 'block/wooden_door/close1', -8)
 here('wall fin_helmet', 'wall P1', why='шлем с плавником летит в бочку мимо разбойника')
 
 # C2. all three rush the hut's door at once and stick in it, shoulder to shoulder, feet churning
-t = beat({'BOSS': A('BOSS', 'push_hands', 'fear', at=(DOOR[0], DOOR[1] - 0.6), yaw=180, act=[{'t': 1.2, 'pose': 'pull_back'}, {'t': 1.8, 'pose': 'push_hands', 'face': 'anger'}]),
-          'P1': A('P1', 'push_hands', 'fear', at=(DOOR[0] + 1.6, DOOR[1] - 0.9), yaw=180, act=[{'t': 0.8, 'pose': 'flinch'}]),
-          'P2': A('P2', 'push_hands', 'fear', at=(DOOR[0] - 1.6, DOOR[1] - 0.9), yaw=180, act=[{'t': 1.5, 'pose': 'cower'}])},
-         wide('BOSS', [DOOR[0] + 6.0, 5.0, DOOR[1] - 7.0], [DOOR[0], 3.6, DOOR[1]], 46), dur=2.5, gaze=False, back=True,
-         fx=[fx('dust', 'P1', 0.2), fx('dust', 'P2', 0.7), fx('dust', 'BOSS', 1.2), fx('sweat', 'BOSS', 0.5)])
-cue(t + 0.1, 'block/wooden_door/open1', -6)
-steps(t, 2.4, gain=-10)
+# (#295, the manager: «персонажи застыли, а должны начать прятаться»): they run from where they froze to the door, then
+# shove in, get pushed back, shove again, the boss elbowing between the two
+def _jam(w, spot, d0, poses):
+    acts = [{'t': d0, 'walk': [list(spot)], 'dur': 0.7, 'run': True}]
+    k = 0
+    for tt in (0.85, 1.2, 1.55, 1.9, 2.2):
+        acts.append({'t': round(tt + d0, 2), 'pose': poses[k % len(poses)], 'move': [0.0, 0.25 if k % 2 == 0 else -0.25], 'dur': 0.2})
+        k += 1
+    return acts
+
+
+SPOTS = {'BOSS': (DOOR[0], DOOR[1] - 0.6), 'P1': (DOOR[0] + 1.6, DOOR[1] - 0.9), 'P2': (DOOR[0] - 1.6, DOOR[1] - 0.9)}
+t = beat({'BOSS': A('BOSS', 'run_scared', 'fear', at=POS['BOSS'], look=SPOTS['BOSS'], act=_jam('BOSS', SPOTS['BOSS'], 0.0, ['push_hands', 'pull_back', 'angry_fists'])),
+          'P1': A('P1', 'run_scared', 'fear', at=POS['P1'], look=SPOTS['P1'], act=_jam('P1', SPOTS['P1'], 0.1, ['push_hands', 'flinch', 'pull_back'])),
+          'P2': A('P2', 'run_scared', 'fear', at=POS['P2'], look=SPOTS['P2'], act=_jam('P2', SPOTS['P2'], 0.05, ['push_hands', 'cower', 'pull_back']))},
+         wide('BOSS', [DOOR[0] + 7.0, 6.5, DOOR[1] - 14.0], [DOOR[0] - 0.5, 3.0, DOOR[1] - 3.0], 50), dur=2.7, gaze=False, back=True,
+         fx=[fx('dust', 'P1', 0.9), fx('dust', 'P2', 1.3), fx('dust', 'BOSS', 1.7), fx('sweat', 'BOSS', 0.5), fx('angry', 'BOSS', 1.9)])
+cue(t + 0.8, 'block/wooden_door/open1', -6)
+steps(t, 0.8, gain=-10)
+KEEP_LENS.add(len(S['shots']))   # (the lens from behind them, the door ahead: clear_lenses had turned it into the hut's wall)
 for w in ('BOSS', 'P1', 'P2'):
-    here(f'wall {w}', f'slide {w}', why='трое застряли в двери домика плечом к плечу')
+    here(f'wall {w}', f'slide {w}', f'sight {w}', why='трое бегут к двери домика и застревают в ней плечом к плечу')
 quiet()
 
 # C3. the boss, squeezed in the middle, heaves, and all three pop inside
