@@ -7,7 +7,7 @@
 // /api/notes): здесь только то, что показать.
 import fs from 'node:fs';
 import path from 'node:path';
-import { spawnSync } from 'node:child_process';
+import { execFile } from 'node:child_process';
 import { STUDIO, PROJECT, SERIES, DATA, readJson } from './common.mjs';
 import { pipelineState } from './pipeline.mjs';
 import { filmReview, voicesState, animationFinal, montageReview } from './review.mjs';
@@ -46,14 +46,25 @@ function heavyOf(film) {
 }
 /** сбросить запомненное (после решения: процент и «ждёт вас» сразу новые) */
 export function releasesTouched() { heavyCache.clear(); }
-/** автозапуск студии установлен (studio/tools/autostart.ps1: задача планировщика «Maizen Studio»); раз в 10 минут */
-let autoCache = { at: 0, v: null };
+/**
+ * Автозапуск студии установлен: есть ли сама задача планировщика «Maizen Studio» (studio/tools/autostart.ps1 -Install).
+ * Проверка идёт в фоне и сервер не держит; до первого ответа — null (пункт не показывается).
+ * - Задачи нет: перепроверка раз в 30 секунд. Пункт «Разрешить автозапуск» уходит из «Ждёт тебя» в первую минуту после
+ *   установки (координатор 26.11.2026: раньше «нет» помнилось 10 минут, и пункт висел после установки).
+ * - Задача есть: перепроверка раз в 10 минут.
+ */
+let autoCache = { at: 0, v: null, busy: false };
 export function autostartInstalled() {
-  if (Date.now() - autoCache.at < 600000) return autoCache.v;
-  let v = null;
-  if (process.platform === 'win32') { try { const r = spawnSync('schtasks', ['/Query', '/TN', 'Maizen Studio'], { windowsHide: true, timeout: 10000, encoding: 'utf8' }); v = r.status === 0; } catch { v = null; } }
-  autoCache = { at: Date.now(), v };
-  return v;
+  if (process.platform !== 'win32') return null;
+  if (!autoCache.busy && Date.now() - autoCache.at > (autoCache.v === true ? 600000 : 30000)) {
+    autoCache.busy = true;
+    execFile('schtasks', ['/Query', '/TN', 'Maizen Studio'], { windowsHide: true, timeout: 10000 }, (err) => {
+      // вышел с кодом не 0 — задачи нет; не запустился или не уложился в 10 с — неизвестно (пункт не показывается)
+      const v = !err ? true : typeof err.code === 'number' && !err.killed ? false : null;
+      autoCache = { at: Date.now(), v, busy: false };
+    });
+  }
+  return autoCache.v;
 }
 
 const CONFIG = path.join(STUDIO, 'releases.json');
