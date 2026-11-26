@@ -102,7 +102,7 @@ EXTRA = {
     ],
     'part7': [
         (14, 0.1, 'HOST', "Now then... who's left?"),
-        (15, 0.1, 'MIK', 'Gulp... is he coming here?'),
+        (15, 0.1, 'MIK', 'Is he coming here?'),   # (the editor, eleven_v4 27.11: «Gulp» was cut from the take, a pause in its place)
         (1, 0.2, 'MIK', 'Just some water... for my castle.'),
         (4, 0.2, 'BOSS', 'Ow... my helmet...'),
         (6, 0.1, 'JJ', "Wait... that's the boss!"),
