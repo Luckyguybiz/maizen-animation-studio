@@ -56,7 +56,9 @@ export function usedByPlans(ep) {
         for (const q of a.props || []) thing(q.kind, 'hand', { ...where, who: id, t: seenAt(q, s) });
         for (const w of a.wear || []) thing(w.kind, 'worn', { ...where, who: id, t: seenAt(w, s) });
       }
-      for (const q of s.props || []) thing(q.kind, 'scene', { ...where, t: seenAt(q, s) });
+      // (существо одной записью: kind это первый кадр, остальные в frames: в лист идёт каждый; 26.11.2026 после сбора
+      // у мобов пляжа пропали кадры flap2, step2, down, и правило asset не пропустило бы их)
+      for (const q of s.props || []) for (const k of new Set([q.kind, ...(q.frames || [])])) thing(k, 'scene', { ...where, t: seenAt(q, s) });
     });
     for (const id of seen) {
       const c = plan.cast?.[id];
@@ -102,7 +104,7 @@ export function collectSheet(ep, { by = '' } = {}) {
     const lp = libProps[g.kind], mob = !!mobOf(g.kind) || oldM.has(g.kind);
     const o = (mob ? oldM : oldI).get(g.kind) || {};
     const source = lp?.item ? (fs.existsSync(path.join(P.game, 'items', `${lp.item}.custom`)) ? 'custom' : 'game') : 'model';
-    const rec = { kind: g.kind, what: o.what || (lp?.item ? (source === 'custom' ? `свой предмет ${lp.item}` : `предмет игры ${lp.item}`) : mob ? 'моб' : 'своя модель'), source, ...(lp?.item ? { item: lp.item } : {}), use: [...g.use].sort(), ...(g.frames.size ? { frames: [...g.frames].sort() } : {}), plans: g.plans.size, first: g.first, card: o.card || null, ...(o.hand ? { hand: o.hand } : {}), ...(o.note ? { note: o.note } : {}) };
+    const rec = { kind: g.kind, what: (o.what && !(lp?.item && o.what === 'своя модель') ? o.what : null) || (lp?.item ? (source === 'custom' ? `свой предмет ${lp.item}` : `предмет игры ${lp.item}`) : mob ? 'моб' : 'своя модель'), source, ...(lp?.item ? { item: lp.item } : {}), use: [...g.use].sort(), ...(g.frames.size ? { frames: [...g.frames].sort() } : {}), plans: g.plans.size, first: g.first, card: o.card || null, ...(o.hand ? { hand: o.hand } : {}), ...(o.note ? { note: o.note } : {}) };
     (mob ? mobs : items).push(rec);
     (mob ? oldM : oldI).delete(g.kind);
   }
@@ -139,7 +141,7 @@ export function sheetMisses(ep, { sheet = loadSheet(ep), plans = null } = {}) {
         if (c?.role && !costumes.has(`${c.role}|${c.outfit ?? 1}`)) miss(p.id, si + 1, 'hero', `${c.role}|${c.outfit ?? 1}`, `asset ${id}: ${p.id === 'film' ? '' : `${p.id}, `}план ${si + 1}, костюма ${c.role} (наряд ${c.outfit ?? 1}) нет в листе фильма`);
         for (const q of [...(a.props || []), ...(a.wear || [])]) if (q.kind && !kinds.has(q.kind)) miss(p.id, si + 1, 'item', q.kind, `asset ${q.kind}: ${p.id === 'film' ? '' : `${p.id}, `}план ${si + 1}, предмета ${q.kind} у ${id} нет в листе фильма`);
       }
-      for (const q of s.props || []) if (q.kind && !kinds.has(q.kind)) miss(p.id, si + 1, 'item', q.kind, `asset ${q.kind}: ${p.id === 'film' ? '' : `${p.id}, `}план ${si + 1}, предмета сцены ${q.kind} нет в листе фильма`);
+      for (const q of (s.props || []).flatMap((x) => [...new Set([x.kind, ...(x.frames || [])])].map((kind) => ({ kind })))) if (q.kind && !kinds.has(q.kind)) miss(p.id, si + 1, 'item', q.kind, `asset ${q.kind}: ${p.id === 'film' ? '' : `${p.id}, `}план ${si + 1}, предмета сцены ${q.kind} нет в листе фильма`);
     });
   }
   return out;
