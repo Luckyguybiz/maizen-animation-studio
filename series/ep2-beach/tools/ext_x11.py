@@ -38,13 +38,39 @@ t = talk('SIS', 'Excuse me? Team SISTER!', 'JJ', 'hands_on_hips', 'shout', props
          fx_=[fx('angry', 'SIS', 0.4), fx('angry', 'SIS', 1.3), fx('dust', 'SIS', 0.35)])
 cue(t + 0.35, 'damage/fallsmall', -10)
 # 4. (the scriptwriter x11 №1) both grab the board and pull it each to his side: noses almost touching
-BD = (SIGN['at'][0], SIGN['at'][2] - 1.8)
-POS.update(JJ=(BD[0] - 1.4, BD[1] - 0.6), SIS=(BD[0] + 1.4, BD[1] - 0.6))
-t = beat({'JJ': A('JJ', 'pull_back', 'anger', look='SIS', act=[{'t': 0.2, 'move': [-0.6, 0.0], 'dur': 0.4}, {'t': 0.8, 'pose': 'pull_back', 'face': 'shout', 'move': [0.9, 0.0], 'dur': 0.4},
-                                                              {'t': 1.4, 'pose': 'pull_back', 'face': 'anger', 'move': [-0.7, 0.0], 'dur': 0.4}]),
-          'SIS': A('SIS', 'pull_back', 'anger', look='JJ', act=[{'t': 0.2, 'move': [-0.6, 0.0], 'dur': 0.4}, {'t': 0.8, 'pose': 'pull_back', 'face': 'anger', 'move': [0.9, 0.0], 'dur': 0.4},
-                                                               {'t': 1.4, 'pose': 'pull_back', 'face': 'shout', 'move': [-0.7, 0.0], 'dur': 0.4}])},
-         two('JJ', 'SIS', d=7.5, lean=0.0, flip=True), [], gaze=False, dur=2.5, props=[SIGN],
+# (#312, the owner 26.11: «тянут не понятно что»: they pulled at the air 1.8 studs before the board): each grips an edge
+# of the board itself (5 studs wide at its scale, from the height of 2 to 5) and the board slides with their tug, the
+# same way and with the same ease, out of its place toward the field (room for the whirl: the stage begins 2.5 studs
+# behind the board); both turned a little to the lens, the lens between them a little above (lower, JJ's arm went
+# before his face: pull_back lifts the hands to the head)
+import math
+SX, SZ = SIGN['at'][0], SIGN['at'][2]
+REACH = 1.3                                  # from a body's middle to its hands in pull_back
+POS.update(JJ=(SX - 2.5 - REACH, SZ - 0.1), SIS=(SX + 2.5 + REACH, SZ - 0.1))
+TUG = [(0.2, -0.6, -0.8), (0.8, 0.9, -0.7), (1.4, -0.3, -0.8)]  # (second, x and z shift) of each tug: x back where it began
+OUT = SZ + sum(z for _, _, z in TUG)          # where the board is after the tug, 2.3 studs before its place
+
+
+def tug_board(dur=0.4):
+    out, x, z = [], SX, SZ
+    for k, (tt, dx, dz) in enumerate(TUG):
+        seg = prop('sign', [x, 0, z], to=[x + dx, 0, z + dz], tm=tt, dur=dur, ease='out', scale=0.4)
+        if k:
+            seg['t0'] = tt
+        if k < len(TUG) - 1:
+            seg['t1'] = TUG[k + 1][0]
+        out.append(seg)
+        x, z = x + dx, z + dz
+    return out
+
+
+def tug(faces):
+    return [{'t': tt, 'pose': 'pull_back', 'move': [dx, dz], 'dur': 0.4, **({'face': faces[k]} if faces[k] else {})} for k, (tt, dx, dz) in enumerate(TUG)]
+
+
+t = beat({'JJ': A('JJ', 'pull_back', 'anger', yaw=-72, act=tug([None, 'shout', 'anger'])),
+          'SIS': A('SIS', 'pull_back', 'anger', yaw=72, act=tug([None, 'anger', 'shout']))},
+         wide('JJ', [SX, 6.4, SZ - 10.0], [SX, 2.9, OUT + 0.5], 44), [], gaze=False, dur=2.5, props=tug_board(),
          fx=[fx('angry', 'JJ', 0.3), fx('angry', 'SIS', 0.9), fx('sweat', 'JJ', 1.5), fx('crumbs', 'JJ', 0.8, tex='sand'), fx('crumbs', 'SIS', 1.4, tex='sand')])
 for k in (0.2, 0.8, 1.4):
     cue(t + k, 'block/wooden_door/close1', -10)
@@ -52,12 +78,38 @@ for w in ('JJ', 'SIS'):
     accept(f'slide {w}@{len(S["shots"])}', 'тянут доску каждый к себе')
 
 # 5. (№2) from above: the pull drags them round and round the board
-ring = lambda a, r_=2.2: [[round(BD[0] + r_ * __import__('math').cos(a + q), 2), round(BD[1] + r_ * __import__('math').sin(a + q), 2)] for q in (0.8, 1.6, 2.4)]
-t = beat({'JJ': A('JJ', 'pull_back', 'anger', look=BD, act=[{'t': 0.0, 'walk': ring(3.14), 'dur': 1.7}, {'t': 1.75, 'pose': 'angry_fists'}]),
-          'SIS': A('SIS', 'pull_back', 'anger', look=BD, act=[{'t': 0.0, 'walk': ring(0.0), 'dur': 1.7}, {'t': 1.75, 'pose': 'angry_fists'}])},
-         wide('JJ', [BD[0] + 0.5, 12.0, BD[1] - 4.0], [BD[0], 0.0, BD[1]], 50), [], gaze=False, dur=2.0, props=[SIGN],
-         fx=[fx('dust', 'JJ', 0.6), fx('dust', 'SIS', 1.1)])
-steps(t, 1.7, gain=-10)
+# (#313, the owner 26.11: «девушка проходит через предмет»: they walked a ring round a point before the board, and
+# through it): they keep their grip and whirl round once with the board turning on its legs between them, braced, feet
+# ploughing the sand; twelve steps of 30 degrees, each a move along the chord and a turn, at an even speed. A yaw turns
+# the other way from the angle of a place round the board (yaw 0 looks to -z), so the board spins -360. They whirl where
+# the tug left the board (the stage 2.5 studs behind its place), and over the last quarter turn, with JJ already past the
+# stage's side, it goes back to its place for the shots that follow. The lens nearly over the middle: both face it the
+# whole turn (from the side, the hero passing with his back to it threw his head and arms round in one frame, jerk)
+N_SP, T_SP, R_SP = 12, 1.8, 2.5 + REACH
+BACK = 0.05 + T_SP * 0.75                    # from here the board goes back to its place
+
+
+def mid(t_):
+    return OUT if t_ <= BACK else OUT + (SZ - OUT) * min(1.0, (t_ - BACK) / (0.05 + T_SP - BACK))
+
+
+def whirl(a0):
+    tk = [0.05 + T_SP / N_SP * k for k in range(N_SP + 1)]
+    pts = [(SX + R_SP * math.cos(a0 + 2 * math.pi * k / N_SP), mid(tk[k]) + R_SP * math.sin(a0 + 2 * math.pi * k / N_SP)) for k in range(N_SP + 1)]
+    dt = T_SP / N_SP
+    acts = [{'t': round(0.05 + dt * k, 3), 'move': [round(pts[k + 1][0] - pts[k][0], 3), round(pts[k + 1][1] - pts[k][1], 3)],
+             'turn': -360 / N_SP, 'dur': round(dt, 3), 'ease': 'linear'} for k in range(N_SP)]
+    return pts[0], acts
+
+
+(j0, ja), (s0, sa) = whirl(math.pi), whirl(0.0)
+t = beat({'JJ': A('JJ', 'pull_back', 'anger', at=j0, look=(SX, OUT), act=ja + [{'t': 1.9, 'pose': 'angry_fists'}]),
+          'SIS': A('SIS', 'pull_back', 'anger', at=s0, look=(SX, OUT), act=sa + [{'t': 1.9, 'pose': 'angry_fists'}])},
+         wide('JJ', [SX + 0.3, 16.0, OUT - 1.8], [SX, 0.0, OUT + 0.6], 54), [], gaze=False, dur=2.0,
+         props=[prop('sign', [SX, 0, OUT], to=[SX, 0, OUT], tm=0.05, dur=BACK - 0.05, spin=-270, scale=0.4, t1=BACK),
+                prop('sign', [SX, 0, OUT], to=[SX, 0, SZ], tm=BACK, dur=0.05 + T_SP - BACK, yaw=-270, spin=-90, scale=0.4, t0=BACK)],
+         fx=[fx('dust', 'JJ', 0.4), fx('dust', 'SIS', 0.7), fx('dust', 'JJ', 1.2), fx('dust', 'SIS', 1.5)])
+steps(t + 0.05, T_SP, gain=-10)
 for w in ('JJ', 'SIS'):
     for g in ('slide', 'wall'):
         accept(f'{g} {w}@{len(S["shots"])}', 'ходят по кругу у доски, перетягивая её')
@@ -122,12 +174,24 @@ talk('HOST', 'Party of one. Got it.', 'MIK', 'reach_table', 'joy', props=[SIGN],
      act=[{'t': 0.1, 'reach': [SG[0] - 0.5, SG[1] + 0.3, SG[2]], 'dur': 0.35}, {'t': 0.5, 'reach': [SG[0] + 0.5, SG[1], SG[2]], 'dur': 0.3},
           {'t': 0.85, 'reach': [SG[0], SG[1] - 0.3, SG[2]], 'dur': 0.3}, {'t': 1.3, 'pose': 'stand_smile'}])
 S['shots'][-1]['actors']['HOST']['props'] = FREE
+# (the rebuild of ccf2214, a near listener seen from the side: the lens went round to the host's back and hid the board
+# he writes on, he leaned over nothing): the lens the owner saw on 26.11 (3ee44b5), before him with the board at his
+# side, the two turned to each other as then
+S['shots'][-1]['cam'] = wide('HOST', [H[0] - 0.894, EYE, H[1] - 8.956], [H[0], HEAD, H[1]], 40)
+for w_, o_ in (('HOST', 'MIK'), ('MIK', 'HOST')):
+    S['shots'][-1]['actors'][w_]['place'][2] = round(yaw_to(POS[w_], POS[o_]), 1)
+KEEP_LENS.add(len(S['shots']))
 cue(S['T'] - 1.2, 'random/click', -8)
 
 # 11. the bandits step up, all smiles: team totally not bandits
 POS.update(BOSS=(H[0] + 0.5, H[1] - 6.0), P1=(H[0] + 3.4, H[1] - 7.6), P2=(H[0] - 2.6, H[1] - 7.8))
 t = talk('BOSS', 'Write us down as... Team Totally Not Bandits.', 'HOST', 'evil_rub_hands', 'smug', alt='stand_smile', props=[SIGN],
          others={'P1': ('stand_smile', 'smug'), 'P2': ('stand_smile', 'smug')})
+# (the rebuild of ccf2214 put this lens into the sign board: the side lens of a near listener had P2 at its edge and the
+# pass that clears lenses walked it round the boss into the board): the lens the owner saw on 26.11 (3ee44b5), on the
+# host's side of the boss, kept where it is
+S['shots'][-1]['cam'] = wide('BOSS', [H[0] - 4.26, EYE, H[1] - 0.07], [POS['BOSS'][0], HEAD, POS['BOSS'][1]], 40)
+KEEP_LENS.add(len(S['shots']))
 cue(t + 0.3, 'mob/pillager/idle3', -12)
 
 # 12. the host, beaming: lovely name! welcome!

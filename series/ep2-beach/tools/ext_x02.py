@@ -314,15 +314,17 @@ t = beat({'MIK': A('MIK', 'head_tilt_curious', 'surprise', look=(BX, BZ), props=
 cue(t + 0.25, 'entity/player/attack/sweep1', -12)
 quiet()
 
-# C7. low: behind the barrel the three stand in a column, pressed together, not breathing
+# C7. low: behind the barrel the three stand pressed together, not breathing
+# (#309, the owner 26.11: «стоят все в друг друге»: they stood 1.3 studs apart, less than a body is wide with its arms,
+# and the lens walked round to see them along their line): shoulder to shoulder in a row behind the barrel, a body's
+# width and a little between them (2.3), the two at the sides half a step back (so the lens keeps its place); low, in
+# front, the barrel before the boss, the three scared faces over it. C8 topples the same row.
 HZ = BZ + 2.2
-POS.update(BOSS=(BX - 0.2, HZ), P1=(BX + 1.1, HZ + 0.9), P2=(BX - 1.4, HZ + 0.9))
+POS.update(BOSS=(BX - 0.2, HZ), P1=(BX + 2.1, HZ + 0.8), P2=(BX - 2.5, HZ + 0.8))
 t = beat({'BOSS': A('BOSS', 'stand_worried', 'fear', look='MIK', act=shake(0.0, 2.0)),
           'P1': A('P1', 'stand_worried', 'fear', look='MIK', act=shake(0.1, 2.0)),
           'P2': A('P2', 'stand_worried', 'fear', look='MIK', act=shake(0.2, 2.0))},
-         # (the sheet 26.11: from behind them their faces were not seen: from the side, low, their scared profiles and the
-         # barrel between them and Mikey)
-         wide('BOSS', [BX - 8.5, 2.4, HZ - 0.3], [BX, 3.0, HZ + 0.3], 48), dur=2.0, gaze=False, props=[BAR],
+         wide('BOSS', [BX + 1.5, 2.4, BZ - 6.0], [BX - 0.2, 3.0, HZ + 0.3], 42), dur=2.0, gaze=False, props=[BAR],
          fx=[fx('sweat', 'BOSS', 0.2), fx('sweat', 'P1', 0.8), fx('sweat', 'P2', 1.3)])
 KEEP_LENS.add(len(S['shots']))
 cue(t + 0.3, 'note/bass', -10)
