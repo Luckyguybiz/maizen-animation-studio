@@ -117,11 +117,11 @@ EXTRA = {
     'part8b': [
         (1, 0.1, 'SIS', 'What a crazy day, huh?'),
         (2, 0.1, 'JJ', 'The craziest. Look at that sunset!'),
-        (5, 0.1, 'MIKF', 'Zzz... golden spade... zzz...'),
+        (5, 0.1, 'MIKF', 'Golden spade...'),   # (the editor, eleven_v4 27.11: the snore is the game's sound, voice/body-sounds.json)
         (6, 0.1, 'MIKF', 'Mmm... floaty... zzz...'),
         (8, 0.1, 'MIKF', 'Zzz... hehe...'),
         (9, 0.1, 'SIS', 'Oh no. Not again.'),
-        (11, 0.1, 'MIKF', 'Zzz... nice fishy...'),
+        (11, 0.1, 'MIKF', 'Nice fishy...'),   # (the editor, eleven_v4 27.11: the snore is the game's sound)
         (12, 0.1, 'JJ', 'A dolphin?! No way!'),
         (14, 0.1, 'JJ', 'Best. Beach day. Ever!'),
     ],

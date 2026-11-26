@@ -100,7 +100,7 @@ cue(t + 0.35, 'random/pop', -6)
 
 # 8. the «villager» chews and chews, slowly
 t = beat({'V2': A('V2', 'hold_item_forward', 'worry', look='MIK', props=[hold('cake_item', scale=CK)], act=EAT(0.3, 2, 1.1))},
-         lens('V2', 'MIK', d=7.6, side=-70), [('V2', 'Mmm... chew... chew... so... much... cake...', 0.2)],
+         lens('V2', 'MIK', d=7.6, side=-70), [('V2', 'Mmm... So much cake!', 0.2)],
          fx=[fx('eat', 'V2', 0.3), fx('sweat', 'V2', 1.2)], props=cakes([-2.4, -1.2, 2.4]))
 cue(t + 0.3, 'random/eat2', -8)
 cue(t + 1.4, 'random/eat3', -8)
