@@ -387,7 +387,10 @@ function drawTrack() {
   sv.speech.replaceChildren(...lines.map((l) => h('i', { style: { left: at(l.off + l.t), width: wid(l.dur || 1), background: colors[l.who] || '#8a93a4' }, title: `${l.who}: ${l.text}` })));
   const marks = notesOf(t).map((n) => ({ n, time: noteTimeIn(t, n) })).filter((x) => x.time != null);
   sv.marks.replaceChildren(...marks.map(({ n, time }) => h('div', {
-    class: 'mark', dataset: { id: String(n.id) }, style: { left: at(time), background: STATUS_COLOR[n.status] },
+    // (цвет по тому, где правка сейчас: пишется, передана, в работе у кого, перерисовывается, готова; lib/noteflow.mjs)
+    class: `mark${n.human ? ` k-${n.human.kind}` : ''}`, dataset: { id: String(n.id) }, style: { left: at(time), background: HUMAN_COLOR[n.human?.kind] || STATUS_COLOR[n.status] },
+    title: `#${n.id} ${fmtT(time)}: ${n.human ? humanLine(n.human) : ''}
+${String(n.text || '').slice(0, 140)}`,
     onclick: (e) => { e.stopPropagation(); focusNote(n, time); },
   })));
 }
@@ -625,6 +628,7 @@ function whereLink(n) {
   }
   return h('span', { class: 'where', title: 'открыть это место', onclick: (e) => { e.stopPropagation(); go(`scenes/${target}${t != null ? '@' + t.toFixed(2) : ''}`); } }, label);
 }
+const HUMAN_COLOR = { writing: '#78c8ff', accepted: '#e0b24a', sent: '#e0b24a', working: '#f2d14b', rendering: '#8fd18f', fixed: '#8fd18f', ready: '#5fca6b', verified: '#7d8796' };
 /** статус правки словами для человека (считает студия: human { kind, text с %T, time, link }); lib/noteflow.mjs */
 function humanLine(hs) {
   if (!hs || !hs.text) return '';
@@ -632,7 +636,8 @@ function humanLine(hs) {
   const d = new Date(hs.time), n = new Date(), hm = d.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
   const day = (x) => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime(), diff = Math.round((day(n) - day(d)) / 86400000);
   const phrase = diff === 0 ? `в ${hm}` : diff === 1 ? `вчера в ${hm}` : `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')} в ${hm}`;
-  return hs.text.replace('%t', hm).replace('%T', phrase);
+  const left = hs.until ? (hs.until > Date.now() ? `, ≈ ${Math.max(1, Math.round((hs.until - Date.now()) / 60000))} мин` : hs.over && Date.now() > hs.over ? ', идёт дольше обычного' : ', вот-вот') : '';
+  return hs.text.replace('%t', hm).replace('%T', phrase) + (hs.kind === 'working' ? left : '');
 }
 /** полоска внизу окна, пока владелец пишет правки: сколько принято, когда уйдут в работу, кнопка «Я закончил правки» */
 let batchBarEl = null, batchBusy = false;

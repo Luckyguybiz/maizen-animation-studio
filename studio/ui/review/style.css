@@ -322,3 +322,13 @@ textarea:focus, input:focus { outline: 1px solid var(--accent); outline-offset: 
 .n-human .n-more { margin-left: 8px; }
 .batch-info { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .batch-info .batch-done { margin-left: auto; white-space: nowrap; }
+
+/* метка правки на шкале: цвет по тому, где правка сейчас (lib/noteflow.mjs), идущая работа мерцает */
+.tl-mark.k-writing::after { background: #78c8ff; }
+.tl-mark.k-accepted::after, .tl-mark.k-sent::after { background: #e0b24a; }
+.tl-mark.k-working::after { background: var(--yellow); animation: tl-work 1.2s ease-in-out infinite; }
+.tl-mark.k-rendering::after { background: #8fd18f; animation: tl-work 1.6s ease-in-out infinite; }
+.tl-mark.k-fixed::after { background: #8fd18f; }
+.tl-mark.k-ready::after, .tl-mark.k-verified::after { background: var(--green); }
+@keyframes tl-work { 50% { transform: rotate(45deg) scale(1.35); } }
+@media (prefers-reduced-motion: reduce) { .tl-mark.k-working::after, .tl-mark.k-rendering::after { animation: none; } }

@@ -84,7 +84,32 @@ export function dispatch(notes, ctx = {}, now = Date.now()) {
     n.assigned = { session: to.session, role: to.role, what: to.what, at: new Date(now).toISOString(), ...(n.assigned ? { again: true } : {}) };
     out.push({ note: n, to });
   }
+  // правки одной сцены, переданные одной сессии разом, это одна задача: их правят одним заходом и сцену
+  // перерисовывают один раз (владелец, 26.11.2026: «некоторые правки почти в одной сцене — чтобы агенты видели, что
+  // это можно сразу поправить»). Правка к фильму целиком попадает в группу своей части (по секунде)
+  const groups = new Map();
+  for (const x of out) {
+    const film = N.filmOfNote(x.note), part = String(x.note.scene || '').split('/')[1] || (ctx.partAt && x.note.time != null ? ctx.partAt(film, Number(x.note.time)) : null) || '';
+    const k = `${x.to.session}|${film}|${part}`;
+    (groups.get(k) || groups.set(k, { part, list: [] }).get(k)).list.push(x.note);
+  }
+  for (const g of groups.values()) {
+    if (g.list.length < 2) continue;
+    for (const n of g.list) { n.assigned.with = g.list.filter((m) => m !== n).map((m) => m.id); if (g.part) n.assigned.part = g.part; }
+  }
   return out;
+}
+
+/** сколько обычно идёт правка от «в работе» до «исправлено», мс: середина по последним правкам (от 5 до 120 минут) */
+export function typicalFix(notes) {
+  const d = [];
+  for (const n of notes) {
+    const h = n.history || [];
+    const a = h.find((e) => e.status === 'in_progress'), b = a && h.find((e) => e.status === 'fixed' && Date.parse(e.time) > Date.parse(a.time));
+    if (b) d.push(Date.parse(b.time) - Date.parse(a.time));
+  }
+  const last = d.slice(-40).sort((p, q) => p - q), mid = last.length ? last[Math.floor(last.length / 2)] : 15 * 60000;
+  return Math.min(120, Math.max(5, mid / 60000)) * 60000;
 }
 
 /** переданные сессии правки, о которых ей ещё не сказано (notes.mjs wait) */
@@ -123,13 +148,19 @@ export function humanStatus(n, ctx = {}, now = Date.now()) {
     const v = ctx.videoOf ? ctx.videoOf(n.scene) : null;
     if (v && v.mtime > fixedAt) return { kind: 'ready', text: 'Готово, ролик перерисован %T: смотрите', time: v.mtime, link: { scene: n.scene, time: n.time ?? null } };
     const eta = ctx.etaOf ? ctx.etaOf(n.scene) : null;
-    if (eta) return { kind: 'rendering', text: 'Исправлено, перерисовывается: будет в ролике около %t', time: eta };
+    if (eta) return { kind: 'rendering', text: 'Исправлено, перерисовывается: будет в ролике около %t', time: eta, until: eta };
     return { kind: 'fixed', text: 'Исправлено %T. В ролик попадёт со следующей перерисовкой', time: fixedAt || null };
   }
-  if (n.status === 'in_progress') return { kind: 'working', text: `В работе${who ? `: ${who}` : ''} (начата %T)`, time: lastOf(n, 'in_progress') || Date.parse(n.updated || 0) || null };
+  if (n.status === 'in_progress') {
+    const t = lastOf(n, 'in_progress') || Date.parse(n.updated || 0) || null;
+    return { kind: 'working', text: `В работе${who ? `: ${who}` : ''} (начата %T)`, time: t, until: t ? t + (ctx.fixMs ?? 15 * 60000) : null, over: t ? t + 2 * (ctx.fixMs ?? 15 * 60000) : null, who: n.assigned?.session || null };
+  }
   const batch = (ctx.batches || N.settling(ctx.notes || [n], now)).find((b) => b.ids.map(String).includes(String(n.id)));
   if (batch) return { kind: 'writing', text: 'Принята. Ещё пишете: ждём, пока закончите (до %t), потом передадим все сразу', time: batch.until };
-  if (n.assigned) return { kind: 'sent', text: `${n.assigned.again ? 'Возвращена в работу и передана' : 'Передана'} %T: ${who}`, time: Date.parse(n.assigned.at) || null };
+  if (n.assigned) {
+    const mates = (n.assigned.with || []).map((i) => `#${i}`).join(', ');
+    return { kind: 'sent', text: `${n.assigned.again ? 'Возвращена в работу и передана' : 'Передана'} %T: ${who}${mates ? `. Вместе с ${mates}${n.assigned.part ? ` (сцена ${n.assigned.part})` : ''}: поправят одним заходом` : ''}`, time: Date.parse(n.assigned.at) || null, who: n.assigned.session || null };
+  }
   return { kind: 'accepted', text: 'Принята, передаём исполнителю' };
 }
 
@@ -143,5 +174,6 @@ export function timePhrase(ms, now = Date.now()) {
 export function humanText(h, now = Date.now()) {
   if (!h) return '';
   const clock = h.time ? new Date(h.time).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }) : '';
-  return h.text.replace('%t', clock).replace('%T', h.time ? timePhrase(h.time, now) : '').replace(/ \(до \)| \(начата \)|(?<=Передана|перерисован|Исправлено) (?=[:.])/g, '');
+  const left = h.until ? (h.until > now ? `, ≈ ${Math.max(1, Math.round((h.until - now) / 60000))} мин` : h.over && now > h.over ? ', идёт дольше обычного' : ', вот-вот') : '';
+  return h.text.replace('%t', clock).replace('%T', h.time ? timePhrase(h.time, now) : '').replace(/ \(до \)| \(начата \)|(?<=Передана|перерисован|Исправлено) (?=[:.])/g, '') + (h.kind === 'working' ? left : '');
 }

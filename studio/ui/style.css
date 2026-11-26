@@ -794,3 +794,7 @@ pre.desc { white-space: pre-wrap; font-family: inherit; font-size: 13px; margin:
 .batch-bar { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 60; display: flex; align-items: center; gap: 14px; max-width: min(920px, 92vw); padding: 10px 14px; border-radius: 12px; background: #1b2633; border: 1px solid #78c8ff; box-shadow: 0 8px 30px rgba(0, 0, 0, .5); font-size: 13.5px; line-height: 1.35; }
 .batch-bar[hidden] { display: none; }
 .batch-bar .btn { white-space: nowrap; }
+/* метка правки на шкале плеера: идущая работа мерцает */
+.mark.k-working, .mark.k-rendering { animation: mark-work 1.3s ease-in-out infinite; }
+@keyframes mark-work { 50% { filter: brightness(1.5); transform: scaleY(1.25); } }
+@media (prefers-reduced-motion: reduce) { .mark.k-working, .mark.k-rendering { animation: none; } }

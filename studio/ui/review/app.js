@@ -731,14 +731,14 @@ function renderTimeline(v) {
   const d = dur();
   const segs = v.kind === 'film' ? (v.parts || []).map((p) => ({ start: p.start, dur: p.dur, label: partLabel(p), short: String(p.scene).split('/').pop() }))
     : (v.shots || []).map((s) => ({ start: s.start, dur: s.dur, label: `План ${s.n}`, short: String(s.n) }));
-  once('timeline', [v.id, d, segs, list.map((x) => [x.n.id, x.at, x.n.status]), S.hiNote], () => {
+  once('timeline', [v.id, d, segs, list.map((x) => [x.n.id, x.at, x.n.status, x.n.human?.kind, x.n.human?.until && Math.round((x.n.human.until - Date.now()) / 60000)]), S.hiNote], () => {
     $('tlParts').replaceChildren(...(d > 0 ? segs : []).map((s) => {
       const w = s.dur / d;
       return h('div', { class: 'tl-part', title: `${s.label}, начало ${fmtT(s.start)}`, style: { left: pct(frac(s.start)), width: pct(Math.min(w, 1 - frac(s.start))) } }, w > 0.035 ? s.short : '');
     }));
     $('tlMarks').replaceChildren(...(d > 0 ? list : []).filter((x) => x.at != null).map((x) => h('button', {
-      class: `tl-mark ${x.n.status}${S.hiNote === x.n.id ? ' hi' : ''}`, type: 'button', style: { left: pct(frac(x.at)) },
-      title: `${fmtT(x.at)}, ${STATUS[x.n.status] || ''}: ${String(x.n.text || '').slice(0, 140)}`,
+      class: `tl-mark ${x.n.status}${x.n.human ? ` k-${x.n.human.kind}` : ''}${S.hiNote === x.n.id ? ' hi' : ''}`, type: 'button', style: { left: pct(frac(x.at)) },
+      title: `${fmtT(x.at)}: ${x.n.human ? humanLine(x.n.human) : STATUS[x.n.status] || ''}\n${String(x.n.text || '').slice(0, 140)}`,
       'aria-label': `Правка на ${fmtT(x.at)}, ${STATUS[x.n.status] || ''}`,
       onpointerdown: (e) => e.stopPropagation(),
       onclick: (e) => { e.stopPropagation(); openMark(x); },
@@ -891,7 +891,8 @@ function humanLine(hs) {
   const d = new Date(hs.time), n = new Date(), hm = d.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
   const day = (x) => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime(), diff = Math.round((day(n) - day(d)) / 86400000);
   const phrase = diff === 0 ? `в ${hm}` : diff === 1 ? `вчера в ${hm}` : `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')} в ${hm}`;
-  return hs.text.replace('%t', hm).replace('%T', phrase);
+  const left = hs.until ? (hs.until > Date.now() ? `, ≈ ${Math.max(1, Math.round((hs.until - Date.now()) / 60000))} мин` : hs.over && Date.now() > hs.over ? ', идёт дольше обычного' : ', вот-вот') : '';
+  return hs.text.replace('%t', hm).replace('%T', phrase) + (hs.kind === 'working' ? left : '');
 }
 /** «Я закончил правки»: пачка закрывается сразу, правки уходят исполнителям */
 async function settleBatch() {

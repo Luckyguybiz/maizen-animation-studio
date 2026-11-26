@@ -100,8 +100,14 @@ async function waitMine() {
     if (list.length) {
       console.log(`ПРАВКИ ДЛЯ «${session}»: ${list.length}. Пачка закрыта, автор закончил писать: правь все одним заходом, потом одна перерисовка.`);
       warnManager(list);
-      for (const n of list) console.log(line(n));
-      console.log('Взял в работу: node studio/bin/notes.mjs set <id>,<id> in_progress. Исправил: set <id> fixed --msg "что сделано".');
+      // (по сценам: правки одной сцены правятся одним заходом и сцена перерисовывается один раз)
+      const byScene = new Map();
+      for (const n of list) { const k = n.assigned?.part ? `${String(n.scene || '').split('/')[0]}/${n.assigned.part}` : n.scene || 'без сцены'; (byScene.get(k) || byScene.set(k, []).get(k)).push(n); }
+      for (const [scene, group] of byScene) {
+        console.log(`СЦЕНА ${scene}: ${group.map((n) => '#' + n.id).join(', ')}${group.length > 1 ? ' (одним заходом, одна перерисовка)' : ''}`);
+        for (const n of group) console.log(line(n));
+      }
+      console.log('Взял в работу: СРАЗУ node studio/bin/notes.mjs set <id>,<id> in_progress (владелец видит это живьём на шкале ролика). Исправил: set <id> fixed --msg "что сделано".');
       return;
     }
     if (Date.now() >= end) { console.log(`правок для «${session}» за это время не передавали`); return; }

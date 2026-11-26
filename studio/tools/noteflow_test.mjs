@@ -26,7 +26,8 @@ assert.equal(sent.length, 3);
 assert.equal(notes[0].assigned.session, 'Ночь: пляж, правки', 'сцена part3 в зоне этой сессии, и она работала последней');
 assert.equal(notes[0].assigned.role, 'animator');
 h = F.humanStatus(notes[0], { notes }, now);
-assert.equal(h.kind, 'sent'); assert.match(F.humanText(h, now), /^Передана в \d\d:\d\d: Пляж, части 1-9 \(аниматор\)$/);
+assert.equal(h.kind, 'sent'); assert.match(F.humanText(h, now), /^Передана в \d\d:\d\d: Пляж, части 1-9 \(аниматор\)\. Вместе с #2, #3 \(сцена part3\): поправят одним заходом$/);
+assert.deepEqual(notes[1].assigned.with, [1, 3], 'правки одной сцены, переданные разом, знают друг о друге');
 assert.equal(F.dispatch(notes, ctx, now + min).length, 0, 'второй раз та же правка не раздаётся');
 // после закрытой пачки новая правка начинает новую пачку, старые в неё не входят
 notes.push(note(4, now + 30000));
@@ -41,9 +42,11 @@ assert.equal(F.untold(notes, 'Монтажёр', now).length, 0);
 // --- дальше по пути: в работе, исправлено и перерисовывается, готово
 notes[0].status = 'in_progress'; notes[0].history = [{ time: iso(now + 2 * min), author: 'agent', from: 'open', status: 'in_progress' }];
 h = F.humanStatus(notes[0], { notes }, now + 3 * min);
-assert.equal(h.kind, 'working'); assert.match(F.humanText(h, now), /^В работе: Пляж, части 1-9 \(аниматор\) \(начата в \d\d:\d\d\)$/);
-assert.match(F.humanText(h, now + 26 * 3600000), /\(начата вчера в \d\d:\d\d\)$/, 'вчерашнее время названо со словом «вчера»');
-assert.match(F.humanText(h, now + 80 * 3600000), /\(начата \d\d\.\d\d в \d\d:\d\d\)$/);
+assert.equal(h.kind, 'working'); assert.match(F.humanText(h, now + 3 * min), /^В работе: Пляж, части 1-9 \(аниматор\) \(начата в \d\d:\d\d\), ≈ 14 мин$/, 'сколько ещё: обычное время правки (15 мин без истории) от начала');
+assert.equal(F.typicalFix([{ history: [{ time: iso(T0), status: 'in_progress' }, { time: iso(T0 + 40 * min), status: 'fixed' }] }]), 40 * min);
+assert.match(F.humanText(h, now + 26 * 3600000), /\(начата вчера в \d\d:\d\d\), идёт дольше обычного$/, 'вчерашнее время названо со словом «вчера»');
+assert.match(F.humanText(h, now + 20 * min), /, вот-вот$/, 'чуть дольше обычного: вот-вот');
+assert.match(F.humanText(h, now + 80 * 3600000), /\(начата \d\d\.\d\d в \d\d:\d\d\), идёт дольше обычного$/);
 notes[0].status = 'fixed'; notes[0].history.push({ time: iso(now + 10 * min), author: 'agent', from: 'in_progress', status: 'fixed' });
 const old = { mtime: now - 60 * min, url: '/x.mp4' };
 h = F.humanStatus(notes[0], { notes, videoOf: () => old, etaOf: () => now + 25 * min }, now + 11 * min);
