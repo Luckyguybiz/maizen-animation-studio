@@ -754,6 +754,13 @@ function renderScenes(v) {
     // перемотка к сцене; фильм собран раньше, чем перерисованы части (места сцен в нём не те): открыть саму сцену
     const go = (sc) => () => {
       if (single) { seek(0, { play: true }); return; }
+      // сцена эпизода нарисована в куске черновика: открыть кусок с её секунды (весь черновик собирается позже)
+      if (sc.watch && (S.site?.videos || []).some((x) => x.id === sc.watch.id)) {
+        selectVideo(sc.watch.id);
+        const to = () => seek(sc.watch.t, { play: true });
+        if (S.loadedId === sc.watch.id && video?.readyState >= 1) to(); else video?.addEventListener('loadedmetadata', to, { once: true });
+        return;
+      }
       const part = (v.parts || []).find((p) => p.scene === sc.key);
       const own = (S.site?.videos || []).find((x) => x.id === sc.key && x.kind === 'scene' && !x.old);
       if (!part && own) { selectVideo(own.id); return; }
@@ -777,7 +784,7 @@ function renderScenes(v) {
       }
       return h('div', { class: `scene-row ${sc.state}` },
         h('button', { class: 'scene-go', type: 'button', title: 'Перемотать ролик к этой сцене', onclick: go(sc) },
-          h('span', { class: 'scene-t' }, part || single ? fmtT(part ? part.start : 0) : ''), h('span', { class: 'scene-name' }, part?.title && part.title !== sc.key ? part.title : sc.title)),
+          h('span', { class: 'scene-t' }, part || single ? fmtT(part ? part.start : 0) : sc.watch ? `к. ${String(sc.watch.id).match(/(\d+)$/)?.[1] || ''}` : ''), h('span', { class: 'scene-name' }, part?.title && part.title !== sc.key ? part.title : sc.title)),
         h('span', { class: `chip ${SCENE_CHIP[sc.state] || 'grey'}` }, sc.stateRu),
         open ? h('span', { class: 'chip yellow', title: 'Открытые правки в этой сцене' }, `правок: ${open}`) : null,
         who && sc.state !== 'waiting' ? h('span', { class: 'scene-who' }, who) : null,

@@ -357,6 +357,13 @@ export function sceneReviews(ep) {
     // фильм с планом: сцена видна в черновике, если её кусок плана тот же, что в нынешнем film.json
     const shown = readJson(path.join(p.render, 'film-draft.shown.json'), null), now = readJson(p.plan, null);
     const drawnBy = new Map((statSafe(p.draft) && shown?._scenes ? shown._scenes : []).map((s) => [s.id, sliceOf(shown, s)]));
+    // кусками (render/pieces-draft, lib/sheets.mjs): сцена нарисована, как только готовы её куски по нынешнему
+    // film-draft.json, не дожидаясь сборки всего черновика
+    try {
+      const dplan = readJson(path.join(p.render, 'film-draft.json'), null);
+      const ready = new Set(Sheets.filmScenes(ep).filter((x) => x.pieces && x.video).map((x) => x.id));
+      if (dplan?._scenes && ready.size) for (const s of dplan._scenes) if (ready.has(s.id)) drawnBy.set(s.id, sliceOf(dplan, s));
+    } catch { /* кусков нет */ }
     for (const s of now?._scenes || []) {
       const print = sliceOf(now, s), was = drawnBy.get(s.id);
       const it = item(s.id, s.title, print, was === undefined ? null : was === print, s.t0, s.t1);

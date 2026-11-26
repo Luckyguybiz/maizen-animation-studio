@@ -49,11 +49,52 @@ function partsOf(film) {
  * Сцены фильма с роликом, из которого снимается лист: [{ key, film, id, title, video, t0, t1, shots: [{ n, t0, t1 }] }]
  * (t0, t1 сцены: секунды в ролике; shots: номер плана в сцене и его секунды в ролике).
  */
+/**
+ * Эпизод с планом рисуется кусками по ~2 минуты (series/tools/render-film.py: render/pieces-draft/piece-NN.mp4, планы
+ * куска в piece-NN.sig.json). Листы снимаются с готовых кусков, не дожидаясь сборки всего черновика (ночь 26.11.2026:
+ * единица работы — сцена; лист и проверка, как только нарисован её кусок). Кусок годен, если нарисован по нынешнему
+ * render/film-draft.json: позже этого файла или с отметкой draft = его отпечаток. Сцена на стыке двух кусков снимается
+ * с обоих. null: кусков нет (тогда лист с собранного черновика).
+ */
+function pieceScenes(film) {
+  const render = path.join(SERIES, film, 'render'), dp = path.join(render, 'film-draft.json'), dir = path.join(render, 'pieces-draft');
+  const pst = statSafe(dp);
+  if (!pst) return null;
+  let raw, plan;
+  try { raw = fs.readFileSync(dp); plan = JSON.parse(raw.toString('utf8')); } catch { return null; }
+  if (!Array.isArray(plan._scenes)) return null;
+  let names = [];
+  try { names = fs.readdirSync(dir).filter((n) => /^piece-\d+\.sig\.json$/.test(n)); } catch { return null; }
+  if (!names.length) return null;
+  const stamp = sha(raw);
+  const d = dursOf(plan), start = []; let t = 0;
+  for (const x of d) { start.push(t); t += x; }
+  const owner = new Array(d.length).fill(null);   // план -> кусок, где он нарисован: { video, from: секунда начала куска в фильме }
+  for (const n of names) {
+    const sig = readJson(path.join(dir, n), null), m = /^(\d+)-(\d+)$/.exec(String(sig?.shots || ''));
+    const video = path.join(dir, n.replace('.sig.json', '.mp4')), vs = statSafe(video);
+    if (!m || !vs || !(sig.draft === stamp || vs.mtimeMs >= pst.mtimeMs)) continue;
+    const s0 = Number(m[1]) - 1, s1 = Number(m[2]) - 1;
+    for (let i = s0; i <= s1 && i < d.length; i++) owner[i] = { video, from: start[s0] };
+  }
+  return plan._scenes.map((s) => {
+    const shots = [];
+    for (let i = (s.shot0 || 1) - 1; i <= (s.shot1 || 0) - 1 && i < d.length; i++) {
+      const o = owner[i];
+      if (!o) return { key: `${film}/${s.id}`, film, id: s.id, title: s.title || s.id, video: null, t0: s.t0, t1: s.t1, shots: [], waiting: 'кусок черновика с этой сценой ещё не нарисован по нынешнему плану' };
+      shots.push({ n: i - (s.shot0 || 1) + 2, film: i + 1, t0: start[i], t1: start[i] + d[i], video: o.video, vt0: start[i] - o.from, vt1: start[i] - o.from + d[i] });
+    }
+    return { key: `${film}/${s.id}`, film, id: s.id, title: s.title || s.id, video: shots[0]?.video || null, t0: shots[0]?.t0 ?? s.t0, t1: shots.at(-1)?.t1 ?? s.t1, shots, pieces: true };
+  });
+}
+
 export function filmScenes(film) {
   const out = [];
   const shown = path.join(SERIES, film, 'render', 'film-draft.shown.json');
   const draft = path.join(SERIES, film, 'render', 'film-draft.mp4');
   if (fs.existsSync(path.join(SERIES, film, 'render', 'film.json'))) {
+    const byPieces = pieceScenes(film);
+    if (byPieces) return byPieces;
     // фильм с планом: сцены по плану, из которого нарисован черновик (не по нынешнему film.json: тот мог уйти вперёд)
     const plan = readJson(shown, null);
     if (!plan || !Array.isArray(plan._scenes) || !statSafe(draft)) return [];
@@ -83,6 +124,12 @@ export function sceneOf(key) {
 
 /** откуда лист: ролик (размер и время), его секунды, планы. Другой источник: лист и запись проверки устарели */
 export function sourceOf(sc) {
+  if (sc.pieces) {
+    // сцена из кусков черновика: все её куски (размер и время), её планы
+    const vids = [...new Set(sc.shots.map((s) => s.video))], stamps = [];
+    for (const v of vids) { const st = statSafe(v); if (!st) return null; stamps.push([path.basename(v), st.size, Math.floor(st.mtimeMs / 1000)]); }
+    return sha(JSON.stringify({ pieces: stamps, t0: r2(sc.t0), t1: r2(sc.t1), shots: sc.shots.map((s) => [r2(s.t0), r2(s.t1)]) }));
+  }
   const st = sc.video ? statSafe(sc.video) : null;
   if (!st) return null;
   return sha(JSON.stringify({ v: path.basename(sc.video), size: st.size, mtime: Math.floor(st.mtimeMs / 1000), t0: r2(sc.t0), t1: r2(sc.t1), shots: sc.shots.map((s) => [r2(s.t0), r2(s.t1)]) }));
@@ -96,17 +143,28 @@ export function makeSheet(sc) {
   const f = files(sc.key);
   fs.mkdirSync(f.dir, { recursive: true });
   const fps = 30;
-  // три кадра плана: 15%, 50% и 85% его длины (не на склейке), номера кадров от начала куска ролика
-  const want = [];
-  for (const s of sc.shots) for (const q of [0.15, 0.5, 0.85]) want.push(Math.max(0, Math.round((s.t0 + (s.t1 - s.t0) * q - sc.t0) * fps)));
-  const uniq = [...new Set(want)].sort((a, b) => a - b);
   const tmp = fs.mkdtempSync(path.join(f.dir, '.sheet-'));
   try {
-    const sel = uniq.map((n) => `eq(n\\,${n})`).join('+');
-    execFileSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', '-ss', sc.t0.toFixed(3), '-i', sc.video, '-t', (sc.t1 - sc.t0 + 0.2).toFixed(3), '-an',
-      '-vf', `fps=${fps},select='${sel}',scale=${W}:${H}`, '-fps_mode', 'passthrough', path.join(tmp, 'f%04d.png')], { windowsHide: true, stdio: 'ignore', timeout: 300000 });
-    const got = fs.readdirSync(tmp).filter((x) => /^f\d+\.png$/.test(x)).sort();
-    const byFrame = new Map(uniq.map((n, i) => [n, got[i] ? path.join(tmp, got[i]) : got[got.length - 1] ? path.join(tmp, got[got.length - 1]) : null]));
+    // три кадра плана: 15%, 50% и 85% его длины (не на склейке). Один проход ffmpeg на ролик: у сцены из кусков
+    // черновика на стыке их два (секунды плана в ролике: vt0, vt1; у остальных совпадают с t0, t1)
+    const shots = sc.shots.map((s, r) => ({ ...s, r, video: s.video || sc.video, vt0: s.vt0 ?? s.t0, vt1: s.vt1 ?? s.t1 }));
+    const byVideo = new Map();
+    for (const s of shots) { if (!byVideo.has(s.video)) byVideo.set(s.video, []); byVideo.get(s.video).push(s); }
+    const pick = new Map();   // "строка:кадр" -> файл кадра
+    let g = 0;
+    for (const [video, list] of byVideo) {
+      const from = Math.min(...list.map((s) => s.vt0)), to = Math.max(...list.map((s) => s.vt1));
+      const want = [];
+      for (const s of list) [0.15, 0.5, 0.85].forEach((q, c) => want.push({ key: `${s.r}:${c}`, n: Math.max(0, Math.round((s.vt0 + (s.vt1 - s.vt0) * q - from) * fps)) }));
+      const uniq = [...new Set(want.map((w) => w.n))].sort((a, b) => a - b);
+      const sel = uniq.map((n) => `eq(n\\,${n})`).join('+');
+      execFileSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', '-ss', from.toFixed(3), '-i', video, '-t', (to - from + 0.2).toFixed(3), '-an',
+        '-vf', `fps=${fps},select='${sel}',scale=${W}:${H}`, '-fps_mode', 'passthrough', path.join(tmp, `g${g}-f%04d.png`)], { windowsHide: true, stdio: 'ignore', timeout: 300000 });
+      const got = fs.readdirSync(tmp).filter((x) => x.startsWith(`g${g}-f`)).sort();
+      const byN = new Map(uniq.map((n, i) => [n, got[i] ? path.join(tmp, got[i]) : got.length ? path.join(tmp, got[got.length - 1]) : null]));
+      for (const w of want) pick.set(w.key, byN.get(w.n));
+      g++;
+    }
     // сетка: строка на план, слева подпись (план, секунда в сцене, длина), три кадра
     const rows = sc.shots.length, cw = W * 3 + PAD * 4, rh = H + LABEL + PAD;
     const inputs = [], parts = [];
@@ -115,7 +173,7 @@ export function makeSheet(sc) {
     let chain = `color=c=0x202020:s=${cw}x${rows * rh + PAD}:d=1[bg]`, last = 'bg';
     sc.shots.forEach((s, r) => {
       for (let c = 0; c < 3; c++) {
-        const file = byFrame.get(want[r * 3 + c]);
+        const file = pick.get(`${r}:${c}`);
         if (!file) continue;
         inputs.push('-i', file);
         const x = PAD + c * (W + PAD), y = PAD + r * rh + LABEL;
@@ -148,7 +206,7 @@ export function sceneState(sc) {
   else if (!check || !check.fresh) state = 'unchecked';
   else if (check.open.length) state = 'issues';
   else state = 'checked';
-  const stateRu = { novideo: 'ролика сцены нет', nosheet: 'лист не снят (или ролик перерисован после него)', unchecked: 'лист не проверен', issues: `ошибки не исправлены: ${(check?.open || []).map((x) => CHECKS.find((c) => c.id === x.id)?.ru || x.id).join(', ')}`, checked: 'лист проверен' }[state];
+  const stateRu = { novideo: sc.waiting || 'ролика сцены нет', nosheet: 'лист не снят (или ролик перерисован после него)', unchecked: 'лист не проверен', issues: `ошибки не исправлены: ${(check?.open || []).map((x) => CHECKS.find((c) => c.id === x.id)?.ru || x.id).join(', ')}`, checked: 'лист проверен' }[state];
   return { key: sc.key, id: sc.id, title: sc.title, shots: sc.shots.length, state, stateRu, sheet, check };
 }
 

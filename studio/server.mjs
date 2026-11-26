@@ -982,7 +982,10 @@ function finalFor(ep, rv = filmReview(ep)) {
  *  by: 'owner', 'owner-chat' или 'manager:<имя>'. Ошибки decide (нет плана, нет черновика) летят наружу со status. */
 /** сцены фильма с решениями для сайта (без отпечатков); название сцены из реестра студии, если там есть */
 function siteScenes(ep, sceneById) {
-  try { return sceneReviews(ep).scenes.map(({ print: _p, ...x }) => ({ ...x, title: sceneById?.get(x.key)?.title || x.title })); } catch { return undefined; }
+  // сцена фильма с планом, нарисованная кусками: где её смотреть (кусок черновика и секунда в нём)
+  const watch = new Map();
+  try { for (const x of Sheets.filmScenes(ep)) if (x.pieces && x.video) watch.set(x.key, { id: `${ep}-draft-${path.basename(x.video, '.mp4')}`, t: Math.round((x.shots[0]?.vt0 || 0) * 100) / 100 }); } catch { /* кусков нет */ }
+  try { return sceneReviews(ep).scenes.map(({ print: _p, ...x }) => ({ ...x, title: sceneById?.get(x.key)?.title || x.title, ...(watch.has(x.key) ? { watch: watch.get(x.key) } : {}) })); } catch { return undefined; }
 }
 
 /** решение по одной сцене; одобрены все сцены и черновик (сборка) свежий: фильм одобряется сам тем же путём, что кнопкой */
@@ -1253,14 +1256,17 @@ function autoSheets() {
   let pick = null;
   try {
     for (const film of Sheets.sheetFilms()) {
-      // черновик фильма с планом устарел (план ушёл вперёд, черновик перерисовывается): его листы пропали бы зря
-      if (fs.existsSync(path.join(SERIES, film, 'render', 'film.json')) && !filmReview(film)?.draftFresh) continue;
+      const planFilm = fs.existsSync(path.join(SERIES, film, 'render', 'film.json'));
+      const list = Sheets.filmScenes(film);
+      // черновик фильма с планом устарел (план ушёл вперёд, черновик перерисовывается): листы с собранного черновика
+      // пропали бы зря; с готовых кусков по нынешнему плану (sc.pieces) снимаются сразу
+      if (planFilm && !list.some((x) => x.pieces) && !filmReview(film)?.draftFresh) continue;
       const due = [];
-      for (const sc of Sheets.filmScenes(film)) {
+      for (const sc of list) {
         if (!sc.video) continue;
         // часть, чей план новее ролика, сейчас перерисуют: лист снимется с нового ролика
-        const pl = statSafe(path.join(SERIES, film, 'scenes', sc.id, 'plan.json')), vv = statSafe(sc.video);
-        if (pl && vv && sc.video !== path.join(SERIES, film, 'render', 'film-draft.mp4') && pl.mtimeMs > vv.mtimeMs + 2000) continue;
+        const pl = planFilm ? null : statSafe(path.join(SERIES, film, 'scenes', sc.id, 'plan.json')), vv = statSafe(sc.video);
+        if (pl && vv && pl.mtimeMs > vv.mtimeMs + 2000) continue;
         const st = Sheets.sceneState(sc);
         if (st.state !== 'nosheet') continue;
         const v = statSafe(sc.video);
