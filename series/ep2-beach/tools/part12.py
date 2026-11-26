@@ -5,6 +5,7 @@ cardboard fin (only we see it), the sister pulls them both ashore.
 The engine has no water: the sea is packed ice; a body in the water stands a block deep in it (dy -2.5, the ice hides
 the legs), Mikey sits on the surface on his rubber ring.
 """
+import math
 from ep2lib import *
 
 part('part12')
@@ -140,11 +141,13 @@ cue(t + 0.2, 'entity/player/attack/sweep1', -6)
 # on his duck far off and the fin circling him; JJ peers out for him, the ring coming down on him from over the lens.
 # (#114: no shake, no breathing nod of the head)
 _J12 = (PE[0], PE[1] + 3)
+_D12 = (SEA_MIK[0] - _J12[0], SEA_MIK[1] - _J12[1])
+_U12 = (_D12[0] / math.hypot(*_D12), _D12[1] / math.hypot(*_D12))
 FIN12 = swim('fin', (MX + 7, MZ + 1), (MX + 1, MZ + 7), 1.3, scale=FIN_SCALE)
 t = shot(1.3, {
     'JJ': actor(*_J12, yaw_to(_J12, SEA_MIK), 'stand_worried', 'worry', dy=2.5, life=False),
     'MIKF': actor(MX, MZ, 160, 'idle_relaxed', 'cry', act=[{'t': 0.0, 'pose': 'scared_hands_up'}], dy=-1.9),
-}, cam('JJ', [PE[0] + 1.5, 7.5, PE[1] + 11.0], [SEA_MIK[0], 1.5, SEA_MIK[1]], 44), back=True, yaw_ok=True,
+}, cam('JJ', [_J12[0] - 10 * _U12[0] - 3.5 * _U12[1], 6.5, _J12[1] - 10 * _U12[1] + 3.5 * _U12[0]], [_J12[0] + 0.35 * _D12[0], 3.0, _J12[1] + 0.35 * _D12[1]], 44), back=True, yaw_ok=True,   # (the sheet: aimed at Mikey, JJ was under the frame) behind him on the line to Mikey, aimed a third of the way out: JJ's back low in the frame, Mikey and the fin beyond
     gaze={'at': [SEA_MIK[0], 1.0, SEA_MIK[1]], 'who': ['JJ']},
     props=[prop('duckring', [PE[0] + 10, 22, PE[1] + 30], to=[PE[0], 14, PE[1] + 3], tm=0.0, dur=1.3, arc=3, spin=900, scale=RING)] + FIN12[0],
     fx=FIN12[1])

@@ -16,7 +16,9 @@ BEATS = {
         # (26.11: the posts of the umpire's chair are gone from the world, #244, but a change of the zone is not in the key of a
         # shot, and the shots that see the chair came from the cache with the posts: the lens a hundredth of a degree wider
         # makes their keys new, and they are drawn with the world as it is; the engineer is told)
-        **{n: {'_lens': {'fov': 0.01}} for n in (1, 8, 20, 23, 24, 26, 35)},
+        **{n: {'_lens': {'fov': 0.01}} for n in (8, 20, 23, 24, 26, 35)},
+        # (the warm-up) P2 holds his hands out for the catch; the lens of the shot as the others that see the chair
+        1: {'P2': [{'t': 1.5, 'pose': 'hold_item_forward', 'dur': 0.25}], '_lens': {'fov': 0.01}},
         # the boss before the game: arms crossed, then he bumps his fists
         9: {'BOSS': [{'t': 0.9, 'pose': 'angry_fists', 'dur': 0.3}], '_lens': {'fov': 0.01}},
         # ready for the serve, he follows the ball with his body
@@ -66,18 +68,20 @@ BEATS = {
 # that body (it is in the hand until the throw). `ground`: where it lands, it lies on the sand.
 THROWS = {
     'part2v': {
-        1: {'vball': [{'from': 'BOSS', 'into': 'P1'}, {'from': 'P1', 'into': 'P2'}]},   # the warm-up: boss to P1, P1 bumps it to P2, who catches it
+        # the warm-up: the boss throws to P1, P1 bumps it to P2, who catches it held out before him (a ball held at the side
+        # or swung back went into the body: the check's wall)
+        1: {'vball': [{'into': 'P1'}, {'from': 'P1', 'into': 'P2'}]},
         11: {'vball': [{'from': 'SIS'}]},                                                # the toss of her serve out of her hand
         12: {'vball': [None, {'from': 'SIS', 't1': 0.86}]},                              # the serve off her hand, away over the net
-        18: {'vball': [{'from': 'JJ', 't1': 0.76}]},                                     # JJ's spike off his hand
+        18: {'vball': [{'t1': 0.76}]},                                                   # JJ's spike: gone when it reaches the far side
         19: {'vball': [None, None, {'arc': 0.6, 'ground': True}]},                       # off the pillager's head onto the sand
         23: {'vball': [None, {'to': [-249.0, 0.5, 26.5], 'arc': 5, 'dur': 0.9, 'ground': True}]},   # off Mikey's head, down on the sand
-        31: {'vball': [{'from': 'SIS', 't1': 0.91}]},                                    # her spike off her hand
+        31: {'vball': [{'t1': 0.91}]},                                                   # her spike: gone when it reaches the far side
         32: {'vball': [None, {'ground': True}]},                                         # off the boss onto the sand
         34: {'vball': [{'t0': 0.4}, {'ground': True}]},                                  # out of the sky onto his belly, then the sand
     },
     'part5': {
         7: {'ball': [{'from': 'P1'}]},                                                   # the pillager holds the beach ball
-        9: {'ball': [{'from': 'P1'}]},                                                   # and punches it away out of his hand
+        9: {'ball': [{'t0': 0.24}]},                                                     # and punches it away: there from the punch on
     },
 }

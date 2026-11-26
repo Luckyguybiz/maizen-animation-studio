@@ -59,3 +59,4 @@ with after(28):
 for g in ('slide', 'wall', 'ground'):
     accept_final(f'{g} JJ@16', 'JJ в броске падает на песок')
     accept_final(f'{g} BOSS@34', 'главарь пятится и падает на спину')
+accept_final('wall P2@1', 'разбойник ловит мяч и держит его перед собой: руки в мяче, как в хвате игры')
