@@ -162,7 +162,7 @@ def lens(who, look, d=7.6, side=56, h=EYE, lh=HEAD, fov=40, at=None, dy=0.0, lx=
     t = where(look)
     # (#250, the owner 26.11: «мы смотрим в бока персонажей»: a talk's lens 50-60 degrees off the line to the listener
     # showed the speaker half in profile; 34 degrees keeps his face to us, clear_lenses turns it off a blocker)
-    near = isinstance(look, str) and look in POS and math.hypot(t[0] - p[0], t[1] - p[1]) < 6.0
+    near = isinstance(look, str) and look in POS and math.hypot(t[0] - p[0], t[1] - p[1]) < NEAR_LISTENER
     if 40 <= abs(side) <= 60 and not near:   # (a near listener at 34 degrees is a head before the lens: talk() cheats it)
         side = math.copysign(34, side)
     base = math.atan2(t[1] - p[1], t[0] - p[0])
@@ -185,6 +185,12 @@ def two(on, other, d=None, lean=0.3, h=5.0, lh=3.7, fov=44, flip=False, dy=0.0):
     mx, mz = (pa[0] + pb[0]) / 2, (pa[1] + pb[1]) / 2
     eye = [mx + nx * d + ux * d * lean, h + dy, mz + nz * d + uz * d * lean]
     return cam(on, eye, [mx, lh + dy, mz], fov)
+
+
+# a listener stands nearer the lens than the speaker whenever he is closer to him than 2·d·cos(34°) ≈ 12.6 studs (a lens
+# 7.6 studs off, 34 degrees off the line to him): then his back of the head is in the frame (the x10 sheet, 26.11: at
+# 7-10 studs on the stage the old limit of 6 left it)
+NEAR_LISTENER = 12.5
 
 
 def cheat(who, other, c, k=0.35):
@@ -349,7 +355,7 @@ def talk(who, text, to, pose="open_palms_explain", face="joy", others=None, act=
     # head at its corner, «чужая голова у объектива»; at any angle in front of the speaker the near listener is nearer
     # the lens than he is): the lens goes round to the side of the two (72 degrees) and both are turned a third of the
     # way to it, the film's cheat: two faces side by side, nobody's head before the lens
-    close = isinstance(to, str) and to in POS and who in POS and math.hypot(POS[to][0] - POS[who][0], POS[to][1] - POS[who][1]) < 6.0
+    close = isinstance(to, str) and to in POS and who in POS and math.hypot(POS[to][0] - POS[who][0], POS[to][1] - POS[who][1]) < NEAR_LISTENER
     c = lens(who, to, d=d, side=(math.copysign(72, side) if close and 40 <= abs(side) <= 60 else side), fov=fov, dy=dy)
     acts[who] = A(who, pose, face, look=(cheat(who, to, c) if close else to), act=a_act, **up)
     for o, spec in (others or {}).items():
@@ -374,7 +380,7 @@ def talk(who, text, to, pose="open_palms_explain", face="joy", others=None, act=
     return beat(acts, c, lines, dur=dur, **extra)
 
 
-GAME_ITEMS = ('spade', 'spade_gold', 'spade_wood', 'shovel', 'shovel_gold', 'slice', 'bucket', 'water_bucket', 'clock')   # bucket: the game's (#259, #265)
+GAME_ITEMS = ('spade', 'spade_gold', 'spade_wood', 'shovel', 'shovel_gold', 'slice', 'bucket', 'water_bucket', 'clock', 'cake_item')   # cake_item: the game's cake in one fist (dd52b84; the block cake lay along the forearm)   # bucket: the game's (#259, #265)
 
 
 def hold(kind, side='Right', **kw):

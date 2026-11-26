@@ -41,27 +41,27 @@ cue(t + 1.8, 'note/pling', -8)
 
 # 5. a hero eats for free: a cake slides onto the counter
 t = talk('HOST', 'A hero eats for free! One chocolate cake for the hero!', 'JJ', 'open_palms_explain', 'joy', alt='hold_item_forward', side=56)
-S['shots'][-1]['actors']['HOST']['props'] = [hold('cake', scale=0.4, t0=1.2)]   # he has brought a cake out from the stand
+S['shots'][-1]['actors']['HOST']['props'] = [hold('cake_item', scale=0.4, t0=1.2)]   # he has brought a cake out from the stand
 cue(t + 1.3, 'random/pop', -6)
 cue(t + 1.9, 'mob/villager/yes2', -10)
 
 # 6. (the cut map: «Whoa! A whole cake? Thanks!» goes) the host hands JJ the big cake, sparks on it; JJ's knees give
-t = beat({'JJ': A('JJ', 'reach_table', 'surprise', look='HOST', props=[hold('cake', scale=0.4, t0=0.6)],
+t = beat({'JJ': A('JJ', 'reach_table', 'surprise', look='HOST', props=[hold('cake_item', scale=0.4, t0=0.6)],
                   act=[{'t': 0.6, 'pose': 'hold_item_forward', 'face': 'surprise'}, {'t': 0.7, 'pose': 'sad_slump', 'face': 'surprise'}, {'t': 1.3, 'pose': 'hold_item_forward', 'face': 'joy', 'lift': 0.2, 'dur': 0.3}]),
-          'HOST': A('HOST', 'hold_out_r', 'joy', look='JJ', props=[hold('cake', scale=0.4, t1=0.6)], act=[{'t': 0.7, 'pose': 'stand_smile'}])},
+          'HOST': A('HOST', 'hold_out_r', 'joy', look='JJ', props=[hold('cake_item', scale=0.4, t1=0.6)], act=[{'t': 0.7, 'pose': 'stand_smile'}])},
          lens('JJ', 'HOST', d=7.6, side=75, h=3.8, lh=3.8), [], gaze=False, dur=2.0, fx=[fx('sparkles', 'JJ', 0.3), fx('sparkles', 'JJ', 1.1)])
 cue(t + 0.3, 'random/orb', -6)
 cue(t + 0.55, 'damage/fallsmall', -12)
 
 # 7. the sister, arms crossed: hero? I threw the ring!
 talk('SIS', 'Hero? Excuse me? I threw the ring!', 'JJ', 'arms_crossed_annoyed', 'anger', alt='angry_fists',
-     others={'JJ': A('JJ', 'hold_item_forward', 'surprise', look='SIS', props=[hold('cake', scale=0.4)])},
+     others={'JJ': A('JJ', 'hold_item_forward', 'surprise', look='SIS', props=[hold('cake_item', scale=0.4)])},
      fx_=[fx('angry', 'SIS', 0.3)], side=56)
 
 # 8. JJ: and hit me in the head with it
 talk('JJ', 'And you hit me in the head with it, sis.', 'SIS', 'hold_item_forward', 'laugh', alt='stand_smile', side=-56,
      others={'SIS': ('arms_crossed_annoyed', 'anger')})
-S['shots'][-1]['actors']['JJ']['props'] = [hold('cake', scale=0.4)]
+S['shots'][-1]['actors']['JJ']['props'] = [hold('cake_item', scale=0.4)]
 
 # 9. the host: and for the young lady... a slice of melon
 # (#249, the owner: «предмет в руке, а не в кисти»: shown with open palms the slice sat on his forearm; he talks with
@@ -77,17 +77,17 @@ talk('SIS', 'A slice?! He gets a whole cake!', 'HOST', 'angry_fists', 'shout', a
 cue(S['T'] - 1.6, 'mob/villager/no1', -10)
 
 # 11. JJ offers to share; she turns her nose up and away (her back to him on purpose: she sulks)
-t = beat({'JJ': A('JJ', 'hold_item_forward', 'joy', look='SIS', props=[hold('cake', scale=0.4)], act=[{'t': 0.0, 'pose': 'hold_item_forward'}, {'t': 1.50, 'pose': 'stand_smile'}]),
+t = beat({'JJ': A('JJ', 'hold_item_forward', 'joy', look='SIS', props=[hold('cake_item', scale=0.4)], act=[{'t': 0.0, 'pose': 'hold_item_forward'}, {'t': 1.50, 'pose': 'stand_smile'}]),
           'SIS': A('SIS', 'arms_crossed_annoyed', 'anger', yaw=yaw_to('SIS', 'JJ') + 150, act=[{'t': 0.0, 'turn': yaw_to('SIS', 'JJ') + 150, 'dur': 0.4}] + shake(0.5, 2.0, 1.2))},
          two('JJ', 'SIS', lean=0.15, flip=True), [('JJ', 'Want to share, sis?'), ('SIS', 'No, thank you. Keep your cake.')], gaze=False)
 cue(t + 1.4, 'step/cloth1', -8)
 
 # 12. Mikey, eyes on the cake: hearts
 talk('MIK', 'Can I have a tiny piece? A tiny, tiny one?', 'JJ', 'hands_up_small', 'love', alt='hold_out_r', side=56,
-     others={'JJ': A('JJ', 'hold_item_forward', 'joy', look='MIK', props=[hold('cake', scale=0.4)])}, fx_=[fx('hearts', 'MIK', 0.3)])
+     others={'JJ': A('JJ', 'hold_item_forward', 'joy', look='MIK', props=[hold('cake_item', scale=0.4)])}, fx_=[fx('hearts', 'MIK', 0.3)])
 
 # 13. (the cut map: «Sure, buddy! Here you go.» goes) JJ holds the cake out; Mikey's nose twitches: three short sniffs
-t = beat({'JJ': A('JJ', 'hold_out_r', 'joy', look='MIK', props=[hold('cake', scale=0.4)]),
+t = beat({'JJ': A('JJ', 'hold_out_r', 'joy', look='MIK', props=[hold('cake_item', scale=0.4)]),
           'MIK': A('MIK', 'hold_out_r', 'love', look='JJ', act=[{'t': 0.2, 'face': 'closed', 'lift': 0.08, 'dur': 0.2}, {'t': 0.55, 'face': 'surprise', 'lift': 0.1, 'dur': 0.2},
                                                                 {'t': 0.9, 'face': 'closed', 'pose': 'look_up', 'lift': 0.12, 'dur': 0.2}])},
          lens('MIK', 'JJ', d=7.0, side=50), [], gaze=False, dur=1.5)
@@ -101,7 +101,7 @@ LAND = [M[0] - 1.2, 0.35, M[1] - 3.2]
 # the cake out, Mikey's hand goes to it; the sneeze knocks it out of JJ's hand; both lunge for it in the air and miss)
 CAKE0 = [J[0] + 1.6, 3.3, J[1] + 0.6]
 MIDC = [round((CAKE0[0] + LAND[0]) / 2, 2), 3.4, round((CAKE0[2] + LAND[2]) / 2, 2)]
-t = beat({'JJ': A('JJ', 'hold_out_r', 'joy', look='MIK', props=[hold('cake', scale=0.4, t1=1.55)],
+t = beat({'JJ': A('JJ', 'hold_out_r', 'joy', look='MIK', props=[hold('cake_item', scale=0.4, t1=1.55)],
                   act=[{'t': 1.55, 'pose': 'flinch', 'face': 'surprise'}, {'t': 1.7, 'reach': MIDC, 'dur': 0.4},
                        {'t': 2.15, 'reach': [LAND[0], 1.2, LAND[2]], 'dur': 0.35}, {'t': 2.55, 'pose': 'shocked_freeze'}]),
           'MIK': A('MIK', 'hold_out_r', 'joy', look='JJ', act=[{'t': 0.1, 'reach': CAKE0, 'dur': 0.55}, {'t': 0.8, 'pose': 'look_up', 'face': 'closed'},
@@ -123,7 +123,7 @@ accept('ground cake@15', 'торт упал и лежит в песке')
 t = talk('MIK', 'Five-second rule!', 'JJ', 'dig', 'joy', side=56,
          act=[{'t': 0.0, 'pose': 'dig'}, {'t': 0.45, 'pose': 'hold_item_forward', 'lift': 0.2}],
          props=[prop('cake', LAND, t1=0.45, scale=0.4)])
-S['shots'][-1]['actors']['MIK']['props'] = [hold('cake', scale=0.4, t0=0.45)]
+S['shots'][-1]['actors']['MIK']['props'] = [hold('cake_item', scale=0.4, t0=0.45)]
 # (the sheet: bent down to the cake, his head went out of the bottom of the lens): the lens further back, looking lower
 _c = S['shots'][-1]['cam']
 _m = POS['MIK']
@@ -136,13 +136,13 @@ cue(t + 0.4, 'block/sand/sand9', -6)
 t = talk('MIK', 'Yum... a little crunchy!', 'JJ', 'eat_bite', 'joy', alt='hold_item_forward', side=-95,
          act=[{'t': 0.0, 'pose': 'hold_item_forward'}, {'t': 0.5, 'pose': 'eat_bite'}, {'t': 0.62, 'pose': 'hold_item_forward'}, {'t': 1.2, 'pose': 'eat_bite'}, {'t': 1.32, 'pose': 'hold_item_forward'}], fx_=[fx('eat', 'MIK', 0.1), fx('crumbs', 'MIK', 0.5, tex='sand'), fx('eat', 'MIK', 0.9)],
          dur=2.0)
-S['shots'][-1]['actors']['MIK']['props'] = [hold('cake', scale=0.4)]
+S['shots'][-1]['actors']['MIK']['props'] = [hold('cake_item', scale=0.4)]
 for k in (0.1, 0.5, 0.9):
     cue(t + k, f'random/eat{1 + int(k * 3) % 3}', -6)
 cue(t + 0.6, 'block/sand/sand13', -8)
 
 # 18-19. (the cut map: both lines go) the loud crunch: the sister and JJ wince together, then laugh without a sound
-t = beat({'MIK': A('MIK', 'hold_item_forward', 'joy', look='JJ', props=[hold('cake', scale=0.4)], act=[{'t': 0.3, 'pose': 'eat_bite'}, {'t': 0.45, 'pose': 'hold_item_forward', 'face': 'laugh'}]),
+t = beat({'MIK': A('MIK', 'hold_item_forward', 'joy', look='JJ', props=[hold('cake_item', scale=0.4)], act=[{'t': 0.3, 'pose': 'eat_bite'}, {'t': 0.45, 'pose': 'hold_item_forward', 'face': 'laugh'}]),
           'SIS': A('SIS', 'stand_smile', 'calm', look='MIK', act=[{'t': 0.4, 'pose': 'flinch', 'face': 'worry'}, {'t': 1.2, 'pose': 'laugh_bend', 'face': 'laugh'}]),
           'JJ': A('JJ', 'stand_smile', 'calm', look='MIK', act=[{'t': 0.45, 'pose': 'flinch', 'face': 'worry'}, {'t': 1.25, 'pose': 'laugh_bend', 'face': 'laugh'}])},
          wide('MIK', [POS['MIK'][0] - 3.0, 5.5, POS['MIK'][1] - 11.0], [POS['MIK'][0] - 3.0, 3.6, POS['MIK'][1]], 46), [], gaze=False, dur=2.5,

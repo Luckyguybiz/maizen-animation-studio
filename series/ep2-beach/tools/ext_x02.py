@@ -215,7 +215,7 @@ cue(t + 0.4, 'mob/pillager/idle3', -12)
 
 # 11. a voice round the corner: Mikey wanders up with his cake
 MW = (BX + 16, BZ + 1.0)
-t = beat({'MIK': A('MIK', 'hold_item_forward', 'calm', at=MW, look='BOSS', props=[hold('cake', scale=0.4)],
+t = beat({'MIK': A('MIK', 'hold_item_forward', 'calm', at=MW, look='BOSS', props=[hold('cake_item', scale=0.4)],
                    act=[{'t': 0.0, 'walk': [[BX + 11, BZ + 1.0]], 'dur': 1.4}, {'t': 1.5, 'pose': 'head_tilt_curious'}])},
          wide('MIK', [BX + 6.0, 4.8, BZ - 6.5], [BX + 12.5, 3.8, BZ + 1.0], 40), [('MIK', 'Hello? Is somebody there?', 0.3)], gaze=False)
 steps(t, 1.4, gain=-14)
@@ -257,7 +257,7 @@ quiet()
 
 # C4. Mikey comes round with his cake and tilts his head at the barrel
 POS['MIK'] = (BX + 4.0, BZ + 1.0)
-t = beat({'MIK': A('MIK', 'head_tilt_curious', 'calm', at=(BX + 8.0, BZ + 3.0), look=(BX, BZ), props=[hold('cake', scale=0.4)],   # (he walked to where he stood: 1.5 s still, the finals standard)
+t = beat({'MIK': A('MIK', 'head_tilt_curious', 'calm', at=(BX + 8.0, BZ + 3.0), look=(BX, BZ), props=[hold('cake_item', scale=0.4)],   # (he walked to where he stood: 1.5 s still, the finals standard)
                    act=[{'t': 0.0, 'walk': [list(POS['MIK'])], 'dur': 0.9}, {'t': 1.0, 'pose': 'head_tilt_curious'}, {'t': 1.8, 'pose': 'shrug'}])},
          lens('MIK', (BX, BZ), d=7.5, side=40), [('MIK', 'Huh. Nobody here. Just a barrel.', 0.6)], props=[BAR], gaze=False,
          fx=[fx('emote', 'MIK', 1.0, icon='question', dur=0.9)])
@@ -272,7 +272,7 @@ def round_path(start_deg, n=5):
 
 
 mp, bp = round_path(0), round_path(180)
-t = beat({'MIK': A('MIK', 'head_tilt_curious', 'calm', at=tuple(mp[0]), look=(BX, BZ), props=[hold('cake', scale=0.4)], act=[{'t': 0.1, 'walk': mp[1:], 'dur': 2.8}]),
+t = beat({'MIK': A('MIK', 'head_tilt_curious', 'calm', at=tuple(mp[0]), look=(BX, BZ), props=[hold('cake_item', scale=0.4)], act=[{'t': 0.1, 'walk': mp[1:], 'dur': 2.8}]),
           'BOSS': A('BOSS', 'sneak', 'fear', at=tuple(bp[0]), look=(BX, BZ), act=[{'t': 0.1, 'walk': bp[1:], 'dur': 2.8}]),
           'P1': A('P1', 'sneak', 'fear', at=(bp[0][0] - 1.4, bp[0][1] + 1.0), act=[{'t': 0.15, 'walk': [[x - 1.4, z + 1.0] for x, z in bp[1:]], 'dur': 2.8}]),
           'P2': A('P2', 'sneak', 'fear', at=(bp[0][0] - 1.4, bp[0][1] - 1.0), act=[{'t': 0.2, 'walk': [[x - 1.4, z - 1.0] for x, z in bp[1:]], 'dur': 2.8}])},
@@ -286,7 +286,7 @@ quiet()
 
 # C6. Mikey spins round: nobody. A shrug
 POS['MIK'] = tuple(mp[-1])
-t = beat({'MIK': A('MIK', 'head_tilt_curious', 'surprise', look=(BX, BZ), props=[hold('cake', scale=0.4)],
+t = beat({'MIK': A('MIK', 'head_tilt_curious', 'surprise', look=(BX, BZ), props=[hold('cake_item', scale=0.4)],
                    act=[{'t': 0.2, 'turn': 180, 'dur': 0.35}, {'t': 0.8, 'pose': 'shrug', 'face': 'calm'}])},
          lens('MIK', (BX, BZ), d=7.5, side=-40), dur=2.0, gaze=False, props=[BAR], fx=[fx('emote', 'MIK', 0.9, icon='question', dur=0.9)])
 cue(t + 0.25, 'entity/player/attack/sweep1', -12)
@@ -304,7 +304,7 @@ cue(t + 0.3, 'note/bass', -10)
 quiet()
 
 # 14 + C8. Mikey takes a bite and wanders on; behind him the three breathe out and topple like dominoes
-t = beat({'MIK': A('MIK', 'eat_bite', 'joy', look=(BX - 12, BZ + 1), props=[hold('cake', scale=0.4)],
+t = beat({'MIK': A('MIK', 'eat_bite', 'joy', look=(BX - 12, BZ + 1), props=[hold('cake_item', scale=0.4)],
                    act=[{'t': 0.0, 'pose': 'hold_item_forward'}, {'t': 0.3, 'pose': 'eat_bite'}, {'t': 0.45, 'pose': 'hold_item_forward'},
                         {'t': 1.4, 'walk': [[BX + 10, BZ + 3]], 'dur': 1.4}]),
           'BOSS': A('BOSS', 'stand_worried', 'fear', look='MIK', act=[{'t': 1.8, 'pose': 'fall_forward', 'face': 'dizzy'}]),

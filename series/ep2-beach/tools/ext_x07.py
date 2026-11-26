@@ -86,7 +86,7 @@ t = talk('HOST', 'Ready... set... EAT!', 'V2', 'hands_up_small', 'joy', alt='sta
 cue(S['T'] - 0.6, 'note/bell', -6)
 
 # 7. Mikey: a blur of bites, crumbs flying
-t = beat({'MIK': A('MIK', 'hold_item_forward', 'joy', look='V2', props=[hold('cake', scale=CK)], act=EAT(0.1, 5, 0.42))},
+t = beat({'MIK': A('MIK', 'hold_item_forward', 'joy', look='V2', props=[hold('cake_item', scale=CK)], act=EAT(0.1, 5, 0.42))},
          lens('MIK', 'V2', d=7.6, side=88), [], gaze=False, dur=1.6,
          fx=[fx('eat', 'MIK', 0.1), fx('crumbs', 'MIK', 0.6, tex='sand'), fx('eat', 'MIK', 1.0), fx('eat', 'MIK', 1.8)],
          props=cakes([-2.4, -1.2, 2.4]))
@@ -99,7 +99,7 @@ t = ins({'MIK': A('MIK', 'hold_item_forward', 'joy', look=(SX + 1.8, CZ), act=[{
 cue(t + 0.35, 'random/pop', -6)
 
 # 8. the «villager» chews and chews, slowly
-t = beat({'V2': A('V2', 'hold_item_forward', 'worry', look='MIK', props=[hold('cake', scale=CK)], act=EAT(0.3, 2, 1.1))},
+t = beat({'V2': A('V2', 'hold_item_forward', 'worry', look='MIK', props=[hold('cake_item', scale=CK)], act=EAT(0.3, 2, 1.1))},
          lens('V2', 'MIK', d=7.6, side=-70), [('V2', 'Mmm... chew... chew... so... much... cake...', 0.2)],
          fx=[fx('eat', 'V2', 0.3), fx('sweat', 'V2', 1.2)], props=cakes([-2.4, -1.2, 2.4]))
 cue(t + 0.3, 'random/eat2', -8)
@@ -109,7 +109,7 @@ cue(t + 1.4, 'random/eat3', -8)
 t = beat({'MIK': A('MIK', 'hands_up_small', 'joy', look='JJ', act=[{'t': 0.9, 'pose': 'reach_table'}, {'t': 1.4, 'pose': 'hold_item_forward'}])},
          lens('MIK', 'JJ', d=7.6, side=-56), [('MIK', 'ONE! Next!', 0.1)], dur=2.0,
          props=cakes([-2.4, -1.2, 1.2], t1=1.4) + cakes([-2.4, -1.2], t0=1.4) + [SAND] * 0)
-S['shots'][-1]['actors']['MIK']['props'] = [hold('cake', scale=CK, t0=1.4)]
+S['shots'][-1]['actors']['MIK']['props'] = [hold('cake_item', scale=CK, t0=1.4)]
 cue(t + 0.1, 'random/orb', -10)
 
 # 10. the sister: wow, look at him go!
@@ -123,7 +123,7 @@ for k in (0.2, 0.6, 1.0, 1.4):
 # 11. behind Mikey's back: the first «villager» sneaks up with a bucket and a lump of sand
 t = beat({'V1': A('V1', 'sneak', 'smug', at=(SX + 13.0, 6.5), look='MIK', props=[hold('heap', scale=0.1)],
                   act=[{'t': 0.0, 'walk': [list(POS['V1'])], 'dur': 1.6}, {'t': 1.7, 'pose': 'hold_item_forward'}]),
-          'MIK': A('MIK', 'hold_item_forward', 'joy', look='V2', props=[hold('cake', scale=CK)], act=EAT(0.2, 4, 0.5))},
+          'MIK': A('MIK', 'hold_item_forward', 'joy', look='V2', props=[hold('cake_item', scale=CK)], act=EAT(0.2, 4, 0.5))},
          wide('V1', [SX + 12.0, 4.8, -5.0], [SX + 7.0, 3.0, 5.0], 46),
          [('MIK', 'So good... more cake... more!', 0.3)],
          props=cakes([-2.4, -1.2]), fx=[fx('eat', 'MIK', 0.2), fx('eat', 'MIK', 1.2)])
