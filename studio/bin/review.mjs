@@ -28,6 +28,32 @@ import { sessionName } from '../lib/common.mjs';
 import { finalState, finalWords } from '../lib/finalrun.mjs';
 
 const a = parseArgv(process.argv.slice(2), ['json', 'help']);
+
+/**
+ * Промахи по времени речи (wpm, speech, silence) при сдаче сцены без дублей откладываются до подгонки (lib/sheets.mjs);
+ * держит их подгонка (координатор 26.11.2026): после пересборки планов по дублям фильм проверяется стандартом, и
+ * одобрение не переносится, пока такие промахи есть и не отмечены --std «правило=почему так оставлено». true — держат.
+ */
+async function speechHolds() {
+  const { filmStdFull, SPEECH_RULES } = await import('../lib/sheets.mjs');
+  let full;
+  try { full = await filmStdFull(ep); } catch (e) { console.error(`стандарт подгонки не проверен: ${e.message}`); return false; }
+  if (!full) return false;
+  const answers = {};
+  const argv = process.argv.slice(2);
+  for (let i = 0; i < argv.length; i++) {
+    const v = argv[i] === '--std' ? argv[++i] : argv[i].startsWith('--std=') ? argv[i].slice(6) : null;
+    const m = v ? /^\s*([a-z]+)\s*=\s*([\s\S]+)$/.exec(v) : null;
+    if (m) answers[m[1]] = m[2].trim();
+  }
+  const by = {};
+  for (const x of full.misses.filter((y) => SPEECH_RULES.has(y.rule))) (by[x.rule] ||= []).push(x.text);
+  const left = Object.entries(by).filter(([rule]) => !answers[rule]);
+  for (const [rule, why] of Object.entries(answers)) if (by[rule]) console.log(`стандарт подгонки, ${rule}: оставлено (${why}), промахов ${by[rule].length}`);
+  if (!left.length) return false;
+  console.error(`подгонка: одобрение не перенесено, промахи по времени речи в подогнанном плане (исправь план, или отметь --std "правило=почему так оставлено"):\n${left.map(([rule, list]) => `  ${rule} (${list.length}): ${list.slice(0, 5).join('; ')}${list.length > 5 ? ` и ещё ${list.length - 5}` : ''}`).join('\n')}`);
+  return true;
+}
 const [cmd] = a._;
 const ep = typeof a.ep === 'string' ? a.ep : 'episode1';
 
@@ -96,6 +122,8 @@ if (!cmd || a.help) {
       'Порядок (решение владельца 25.11.2026): черновик анимации по расчётной длине реплик -> одобрение анимации -> голоса только для одобренных реплик -> подгонка и финал.');
     process.exitCode = 6;
   }
+} else if (cmd === 'fit' && await speechHolds()) {
+  process.exitCode = 6;
 } else if (cmd === 'fit') {
   // планы пересобраны под длины дублей: перенос одобрения на них; сервер после этого сам начинает финальный рендер
   let r, viaServer = false;

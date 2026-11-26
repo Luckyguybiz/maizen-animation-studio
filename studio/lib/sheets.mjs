@@ -194,6 +194,21 @@ async function engineCheck(args) {
   return { misses, warnings, failed: !!out.err && !misses.length && !/пропусков нет|промах/.test(out.text) };
 }
 
+/** проверка стандартом всего фильма с планом по нынешнему film.json: один раз на версию плана (около полутора минут) */
+export async function filmStdFull(film) {
+  const filmPlan = path.join(SERIES, film, 'render', 'film.json');
+  if (!fs.existsSync(filmPlan)) return null;
+  const plan = sha(fs.readFileSync(filmPlan)), cacheF = path.join(SHEETS, film, '_film.std.json');
+  let full = readJson(cacheF, null);
+  if (!full || full.plan !== plan) {
+    fs.mkdirSync(path.dirname(cacheF), { recursive: true });
+    const r = await engineCheck([filmPlan, path.join(path.dirname(cacheF), `.${film}.check.mp4`), '--lib', path.join(SERIES, 'tests', 'town', 'lib'), '--check']);
+    full = { plan, at: new Date().toISOString(), ...r };
+    if (!r.failed) writeJsonAtomic(cacheF, full);
+  }
+  return full;
+}
+
 export async function stdCheck(sc) {
   const f = files(sc.key), meta = readJson(f.meta, null);
   const [film, id] = sc.key.split('/');
@@ -204,13 +219,7 @@ export async function stdCheck(sc) {
     // планов (промахи без номера плана, вроде доли неподвижности за весь фильм, к сцене не относятся)
     const nums = sc.shots.map((s) => s.film).filter(Boolean);
     if (!nums.length) return null;
-    const plan = sha(fs.readFileSync(filmPlan)), cacheF = path.join(SHEETS, film, '_film.std.json');
-    let full = readJson(cacheF, null);
-    if (!full || full.plan !== plan) {
-      const r = await engineCheck([filmPlan, path.join(f.dir, `.${film}.check.mp4`), '--lib', path.join(SERIES, 'tests', 'town', 'lib'), '--check']);
-      full = { plan, at: new Date().toISOString(), ...r };
-      if (!r.failed) { fs.mkdirSync(path.dirname(cacheF), { recursive: true }); writeJsonAtomic(cacheF, full); }
-    }
+    const full = await filmStdFull(film);
     const lo = Math.min(...nums), hi = Math.max(...nums), mine = (x) => x.shot != null && x.shot >= lo && x.shot <= hi;
     misses = full.misses.filter(mine); warnings = full.warnings.filter(mine); failed = full.failed;
   } else {
