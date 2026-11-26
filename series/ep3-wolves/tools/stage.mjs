@@ -587,6 +587,8 @@ export function buildScene(sc, takes = {}, fixes = loadFixes(sc.id)) {
     // its jaw drops while it sounds
     for (const l of lines) if (MOBS[l.who]?.kind === 'wolf') ((beat.acts ??= {})[l.who] ??= []).push({ t: l.t, talk: Math.min(1.4, 0.45 + 0.05 * l.text.length) });
     if (humanSay.length) { beat.say = humanSay[0]; if (humanSay.length > 1) beat.more = humanSay.slice(1); }
+    // a bite has the game's eating effect with it (the standard: an act «eat» without its effect, s17)
+    for (const [k, acts] of Object.entries(beat.acts ?? {})) for (const x of acts) if (x.pose === 'eat_bite' && !(beat.fx ?? []).some((f) => f.type === 'eat' && f.on === k)) (beat.fx ??= []).push({ type: 'eat', on: k, t: (x.t ?? 0) + 0.2 });
     // the first line of a beat starts with its shot (the standard: no later than 0.2 s after the cut; the script's
     // @0.3 put 55 lines late). A longer wait the script names is its own (a line after a deed) and stays
     if (beat.say && beat.say.t !== undefined && beat.say.t > 0.18 && beat.say.t <= 0.6) beat.say.t = 0.18;
@@ -898,7 +900,7 @@ export function buildScene(sc, takes = {}, fixes = loadFixes(sc.id)) {
   const lastEnd = Math.max(0, ...[...(st.lastLine?.values() ?? [])].map((v) => v.end ?? 0));
   const plan = st.plan({ cues: [], sources: { game: SND, voice: path.join(process.env.STUDIO_VOICE_DIR || path.join(process.env.HOME || '', 'ai-voice', 'work'), 'ep3-wolves'), ...(fs.existsSync(gameCatalog) ? { catalogs: [gameCatalog] } : {}) } }, []);
   {
-    const total = plan.shots.reduce((a, s) => a + s.dur, 0), need = 1.6 - (total - lastEnd);
+    const total = plan.shots.reduce((a, s) => a + s.dur, 0), need = 1.6 - (total - lastEnd);   // (longer, the heroes who sit, ride or walk stood idle past the engine's 1.5 s and the scene was not drawn)
     if (lastEnd > 0 && need > 0) {
       const last = plan.shots[plan.shots.length - 1], was = last.dur;
       last.dur = Math.ceil((last.dur + need) * 30 - 1e-6) / 30;
