@@ -548,6 +548,27 @@ def dig_with_spades(plan_file):
         print(f"{os.path.basename(os.path.dirname(plan_file))}: {n} diggers dig with their spades in the sand")
 
 
+def hugs_keep_items(plan_file):
+    """a thing of the game in the hands of a body that hugs it (or hugs someone with it) stays where the pose holds it:
+    the engine (a266799) moves a thing in a pressed arm onto the game's straight arm, and in a hug that arm would stick
+    out; `"pose": false` keeps the plan's hand (the engineer, 26.11)"""
+    import json as _j
+    plan = _j.load(open(plan_file, encoding='utf-8'))
+    n = 0
+    for sh in plan['shots']:
+        for a in sh['actors'].values():
+            poses = [str(a.get('pose', ''))] + [str(x.get('pose', '')) for x in (a.get('act') or []) if 'pose' in x]
+            if not any('hug' in q for q in poses):
+                continue
+            for p_ in a.get('props') or []:
+                if p_.get('kind') in GAME_ITEMS and p_.get('hand') and p_.get('pose') is not False:
+                    p_['pose'] = False
+                    n += 1
+    if n:
+        write_plan(plan_file, plan)
+        print(f"{os.path.basename(os.path.dirname(plan_file))}: {n} things of the game stay in a hug as the pose holds them")
+
+
 def hands_in_lines(plan_file, gap=1.0):
     """a speaker who stands without a motion for more than `gap` seconds inside his own line gets gestures of the
     hands in that pause, about once a second, in his body's family (the finals standard's «frozen» of the hero of his
@@ -761,6 +782,7 @@ def finish(music=None):
     done(music)
     pid = S['id']
     dig_with_spades(os.path.join(EP, 'scenes', pid, 'plan.json'))
+    hugs_keep_items(os.path.join(EP, 'scenes', pid, 'plan.json'))
     hands_in_lines(os.path.join(EP, 'scenes', pid, 'plan.json'))
     settle_tails(os.path.join(EP, 'scenes', pid, 'plan.json'))
     # a second angle for every long shot of two lines (the editor, 25.11), cut by the engine's own splitShot
