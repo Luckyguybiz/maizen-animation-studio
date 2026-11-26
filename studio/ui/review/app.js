@@ -87,10 +87,13 @@ export function partLabel(part) {
   return `Сцена ${short} ${title}`;
 }
 
+/** ролик с картой сцен: фильм (части или клипы монтажа) и кусок черновика эпизода (сцены куска) */
+const byParts = (v) => v.kind === 'film' || (v.kind === 'piece' && Array.isArray(v.parts) && v.parts.length > 0);
+
 /** куда ляжет правка, написанная в момент t ролика v (по договору с сервером) */
 export function placeAt(v, t) {
   t = Math.max(0, Number(t) || 0);
-  if (v.kind === 'film') {
+  if (byParts(v)) {
     const part = (v.parts || []).find((p) => t >= p.start - 1e-6 && t < p.start + p.dur + 1e-6);
     if (part) return { scene: part.scene, time: r3(Math.max(0, t - part.start) + (part.at || 0)), episodeTime: r3(t), part };   // at: клип монтажа начинается не с начала части
     return { scene: v.id, time: r3(t), episodeTime: r3(t), part: null };
@@ -103,7 +106,7 @@ export function placeAt(v, t) {
 /** то же место словами: что показать человеку */
 export function placeWords(v, t) {
   const p = placeAt(v, t);
-  if (v.kind === 'film') return p.part ? `${partLabel(p.part)}, ${fmtT(p.time)}` : fmtT(t);
+  if (byParts(v)) return p.part ? `${partLabel(p.part)}, ${fmtT(p.time)}` : fmtT(t);
   return p.shot != null ? `План ${p.shot}, ${fmtT(t)}` : fmtT(t);
 }
 
@@ -112,7 +115,7 @@ export function placeWords(v, t) {
  *  без места на шкале (lost), а правки к самому фильму стоят по времени в ролике. */
 export function notesFor(v, notes) {
   const out = [];
-  if (v.kind === 'film') {
+  if (byParts(v)) {
     const parts = new Map(), lost = new Map();
     for (const p of v.parts || []) { if (!parts.has(p.scene)) parts.set(p.scene, []); parts.get(p.scene).push(p); }
     for (const p of v.partScenes || []) if (!lost.has(p.scene)) lost.set(p.scene, p);
@@ -828,7 +831,7 @@ const stepFrames = (n) => { video.pause(); seek(Math.round(video.currentTime * F
 function renderTimeline(v) {
   const list = notesFor(v, S.site.notes);
   const d = dur();
-  const segs = v.kind === 'film' ? (v.parts || []).map((p) => ({ start: p.start, dur: p.dur, label: partLabel(p), short: String(p.scene).split('/').pop() }))
+  const segs = byParts(v) ? (v.parts || []).map((p) => ({ start: p.start, dur: p.dur, label: partLabel(p), short: String(p.scene).split('/').pop() }))
     : (v.shots || []).map((s) => ({ start: s.start, dur: s.dur, label: `План ${s.n}`, short: String(s.n) }));
   once('timeline', [v.id, d, segs, list.map((x) => [x.n.id, x.at, x.n.status, x.n.human?.kind, x.n.human?.until && Math.round((x.n.human.until - Date.now()) / 60000)]), S.hiNote], () => {
     $('tlParts').replaceChildren(...(d > 0 ? segs : []).map((s) => {
@@ -884,14 +887,14 @@ function tick() {
   const t = video.currentTime || 0, d = dur();
   $('tlHead').style.left = pct(frac(t));
   const words = placeWords(v, t);
-  const inPart = v.kind === 'film' && words !== fmtT(t);
+  const inPart = byParts(v) && words !== fmtT(t);
   const total = d > 0 ? (inPart ? `в ролике ${fmtT(t)} из ${fmtT(d)}` : `из ${fmtT(d)}`) : '';
   const text = `${words}|${total}`;
   if (S.sigs.place !== text) {
     S.sigs.place = text;
     $('place').replaceChildren('Сейчас: ', words, h('small', null, total));
   }
-  const segs = v.kind === 'film' ? v.parts || [] : v.shots || [];
+  const segs = byParts(v) ? v.parts || [] : v.shots || [];
   const idx = segs.findIndex((s) => t >= s.start - 1e-6 && t < s.start + s.dur);
   if (S.sigs.curSeg !== idx) {
     S.sigs.curSeg = idx;

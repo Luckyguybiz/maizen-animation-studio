@@ -980,6 +980,32 @@ function finalFor(ep, rv = filmReview(ep)) {
 
 /** решение по черновику фильма (оба порта): запись, событие в ленту, а после одобрения сам запуск финального рендера 4K.
  *  by: 'owner', 'owner-chat' или 'manager:<имя>'. Ошибки decide (нет плана, нет черновика) летят наружу со status. */
+/** сцены куска черновика (lib/sheets.mjs, куски по нынешнему film-draft.json): [{ scene, start, dur, at, title }] в
+ *  секундах куска; at: секунда сцены в начале куска (сцена на стыке начинается в прошлом куске). Кэш на 10 с */
+let piecePartsCache = { at: 0, by: new Map() };
+function pieceParts(ep, name) {
+  if (Date.now() - piecePartsCache.at > 10000) piecePartsCache = { at: Date.now(), by: new Map() };
+  if (!piecePartsCache.by.has(ep)) {
+    const m = new Map();
+    try {
+      for (const sc of Sheets.filmScenes(ep)) {
+        if (!sc.pieces) continue;
+        for (const s of sc.shots) {
+          const piece = path.basename(s.video, '.mp4');
+          if (!m.has(piece)) m.set(piece, new Map());
+          const cur = m.get(piece).get(sc.key);
+          if (!cur) m.get(piece).set(sc.key, { scene: sc.key, start: s.vt0, end: s.vt1, at: s.t0 - sc.t0, title: sc.title });
+          else { cur.start = Math.min(cur.start, s.vt0); cur.end = Math.max(cur.end, s.vt1); }
+        }
+      }
+    } catch { /* кусков нет */ }
+    piecePartsCache.by.set(ep, m);
+  }
+  const r2 = (x) => Math.round(x * 100) / 100;
+  return [...(piecePartsCache.by.get(ep).get(name)?.values() || [])].sort((a, b) => a.start - b.start)
+    .map((x) => ({ scene: x.scene, start: r2(x.start), dur: r2(x.end - x.start), ...(x.at > 0.01 ? { at: r2(x.at) } : {}), title: x.title }));
+}
+
 /** сцены фильма с решениями для сайта (без отпечатков); название сцены из реестра студии, если там есть */
 function siteScenes(ep, sceneById) {
   // сцена фильма с планом, нарисованная кусками: где её смотреть (кусок черновика и секунда в нём)
@@ -1115,6 +1141,12 @@ function siteHeavy() {
           id: e.id, title: String(e.title || e.id).replace(/\s*\(рисуется\)$/, ''), kind: 'piece', group: `${en ? `Эпизод ${en[1]}` : e.piece.episode}: ${PIECE_GROUP[e.piece.kind] || e.piece.kind}`,
           url, name: e.video?.name || null, duration: e.video?.duration ?? null, updated: e.video?.mtime || e.updated || null, shots: [], mine: new Set([e.id]),
         };
+        // кусок черновика по нынешнему плану: какие сцены в нём (как части у фильма; сцена на стыке: at = её секунда
+        // в начале куска). Правка к куску ложится на сцену и время внутри неё, аниматор не ищет план по кадру
+        if (e.piece.kind === 'draft' && e.video) {
+          const pp = pieceParts(e.piece.episode, e.piece.name);
+          if (pp.length) { pv.parts = pp; for (const x of pp) pv.mine.add(x.scene); }
+        }
         if (e.rendering) { pv.rendering = true; pv.pending = true; }
         else if (isPending(e.video)) pv.pending = true;
         // 4K рисуется только после одобрения черновика: кусок 4K без одобрения остался от прежней версии фильма
