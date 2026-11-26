@@ -578,7 +578,8 @@ def talk_gestures(step=0.9, most=3):
             if min(l1, a1) - max(l0, a0) < 0.6:
                 continue
             a = sh['actors'].get(l['who'])
-            if not a or a.get('life') is False or a.get('props') or (len(a.get('place', [])) > 3 and a['place'][3] < -0.3):
+            # (a body afloat or waist-deep has its hands in the water; knee-deep, as JJ and the sister at the shore, it talks)
+            if not a or a.get('life') is False or a.get('props') or (len(a.get('place', [])) > 3 and a['place'][3] <= -1.5):
                 continue
             acts = a.get('act', [])
             poses = [str(a.get('pose', ''))] + [str(x.get('pose', '')) for x in acts if 'pose' in x]
