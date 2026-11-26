@@ -19,13 +19,15 @@
 // остаются и находятся снова, если план или движок вернут как было.
 import fs from 'node:fs';
 import path from 'node:path';
-import { spawnSync } from 'node:child_process';
+import { spawnSync, spawn } from 'node:child_process';
+import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { parseArgv, sendEvent, sessionName } from '../lib/common.mjs';
 import { viaQueue } from '../lib/heavy.mjs';
 import { SEGMENTS, SERIES, OUT, NEED_GB, gb, usage, diskFree, realOf, isLink, where, runsOf, laidOut, films, words } from '../lib/segcache.mjs';
 
-const a = parseArgv(process.argv.slice(2), ['json', 'help']);
+const a = parseArgv(process.argv.slice(2), ['json', 'help', 'swap']);
+const STUDIO_BIN = path.dirname(fileURLToPath(import.meta.url));
 const cmd = a._[0] || 'where';
 const say = (s) => process.stdout.write(`${s}\n`);
 
@@ -75,22 +77,40 @@ async function main() {
   if (cmd === 'home') {
     // кэш обратно на диск проекта (настоящая папка sancho-engine/.cache/segments вместо ссылки). 26.11.2026: D: оказался
     // жёстким диском (TOSHIBA): 150 случайных сегментов за 7 с, маленький файл .frames ~23 мс, а --cache-plan читает его
-    // на каждый план (эпизод 1 — ~700 планов); E: — SSD. Через очередь: пока кэш едет, рендеры очереди в него не пишут.
+    // на каждый план (эпизод 1 — ~700 планов); E: — SSD. Две фазы (координатор: барьер на всю копию ждал бы до утра):
+    // 1) копия D: -> E: в фоне, вне очереди, с низким приоритетом (рендеры не держит); 2) короткая задача в очереди
+    // (секунды, ступень производства): докопировать новое, переключить ссылку на настоящую папку, удалить копию на D:.
     if (!isLink(SEGMENTS)) { say(`кэш и так на месте: ${SEGMENTS}`); return 0; }
     const real = realOf(SEGMENTS), u = usage(real), d = diskFree(path.parse(SEGMENTS).root);
-    if (d && d.free < u.bytes + 10 * 1024 ** 3) { console.error(`на ${path.parse(SEGMENTS).root} свободно ${gb(d.free)}, кэшу нужно ${gb(u.bytes)} и запас`); return 2; }
-    if (viaQueue({ label: `кэш кадров обратно на диск проекта (${gb(u.bytes)})`, stage: 'check', session: typeof a.session === 'string' ? a.session : undefined })) return new Promise(() => {});
-    const robo = (from, dest) => {
-      const r = spawnSync('robocopy', [from, dest, '/E', '/R:2', '/W:2', '/NFL', '/NDL', '/NP', '/NJH', '/MT:8'], { encoding: 'utf8', windowsHide: true, timeout: 3 * 3600 * 1000 });
-      if (r.status === null || r.status >= 8) throw new Error(`robocopy ${from} -> ${dest}: код ${r.status}: ${(r.stdout || '').trim().split('\n').slice(-6).join(' ')}`);
+    const tmp = `${SEGMENTS}.home`;
+    const robo = async (from, dest, { low = false, mt = 8 } = {}) => {
+      const r = await new Promise((res) => {
+        const cp = spawn('robocopy', [from, dest, '/E', '/R:2', '/W:2', '/NFL', '/NDL', '/NP', '/NJH', `/MT:${mt}`], { windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] });
+        let out = '';
+        cp.stdout.on('data', (x) => { out += x; });
+        if (low) try { os.setPriority(cp.pid, os.constants.priority.PRIORITY_LOW); } catch { /* приоритет не поставился: копия всё равно идёт */ }
+        cp.on('close', (code) => res({ code, out }));
+        cp.on('error', (e) => res({ code: null, out: e.message }));
+      });
+      if (r.code === null || r.code >= 8) throw new Error(`robocopy ${from} -> ${dest}: код ${r.code}: ${String(r.out).trim().split('\n').slice(-6).join(' ')}`);
     };
-    const t = Date.now(), tmp = `${SEGMENTS}.home-${process.pid}`;
-    say(`копирую ${gb(u.bytes)} (${u.files} файлов) из ${real} в ${tmp}`);
-    robo(real, tmp);
-    // ссылка убирается (папка на D: не трогается), копия встаёт на её место одним переименованием
-    try { fs.rmdirSync(SEGMENTS); } catch { try { fs.unlinkSync(SEGMENTS); } catch (e) { console.error(`ссылку не убрать (${e.code}): кэш остался на ${real}, копия в ${tmp}`); return 1; } }
+    if (!a.swap) {
+      if (d && d.free < u.bytes + 10 * 1024 ** 3) { console.error(`на ${path.parse(SEGMENTS).root} свободно ${gb(d.free)}, кэшу нужно ${gb(u.bytes)} и запас`); return 2; }
+      const t = Date.now();
+      say(`фаза 1: копирую в фоне ${gb(u.bytes)} (${u.files} файлов) из ${real} в ${tmp}, низкий приоритет, без очереди`);
+      await robo(real, tmp, { low: true, mt: 4 });
+      say(`фаза 1 готова за ${Math.round((Date.now() - t) / 60000)} мин; фаза 2 — короткое переключение через очередь`);
+      // фаза 2 ставится в очередь отдельной задачей: этап cache, сессия студии (ступень производства), оценка в секунды
+      const r = spawnSync(process.execPath, [path.join(STUDIO_BIN, 'gpu.mjs'), 'run', '--session', 'Студия: кэш', '--label', 'кэш кадров: переключение на SSD проекта (секунды)', '--stage', 'cache', '--no-progress', '--', process.execPath, fileURLToPath(import.meta.url), 'home', '--swap'], { encoding: 'utf8', windowsHide: true, stdio: 'inherit' });
+      return r.status ?? 1;
+    }
+    // фаза 2 (внутри задачи очереди): новое с D:, ссылка -> настоящая папка, ещё раз новое, сверка, удаление копии на D:
+    if (!fs.existsSync(tmp)) { console.error(`нет фоновой копии ${tmp}: сначала cache.mjs home без --swap`); return 2; }
+    const t = Date.now();
+    await robo(real, tmp);
+    try { fs.rmdirSync(SEGMENTS); } catch { try { fs.unlinkSync(SEGMENTS); } catch (e) { console.error(`ссылку не убрать (${e.code}): кэш остался на ${real}`); return 1; } }
     try { fs.renameSync(tmp, SEGMENTS); } catch (e) { fs.symlinkSync(real, SEGMENTS, 'junction'); console.error(`копия не встала на место (${e.code}): ссылка на ${real} возвращена`); return 1; }
-    robo(real, SEGMENTS);   // дописанное за время копии
+    await robo(real, SEGMENTS);
     const missing = [];
     for (const e of fs.readdirSync(real, { withFileTypes: true })) {
       if (!e.isFile()) continue;
@@ -98,10 +118,10 @@ async function main() {
       if (a1 !== b1) missing.push(e.name);
     }
     if (missing.length) say(`копия на D: оставлена (${real}): ${missing.length} файлов не совпали`);
-    else { fs.rmSync(real, { recursive: true, force: true }); say(`копия на D: удалена: все ${u.files} файлов на месте`); }
+    else { fs.rmSync(real, { recursive: true, force: true }); say(`копия на D: удалена: все файлы на месте`); }
     const w = where();
-    say(`кэш снова ${w.path} (${gb(w.bytes)}), свободно на диске ${w.disk ? gb(w.disk.free) : '?'}; за ${Math.round((Date.now() - t) / 60000)} мин`);
-    await sendEvent({ stage: 'check', status: 'done', session: sessionName(a.session), message: `кэш кадров обратно на SSD проекта: ${w.path} (${gb(w.bytes)}); D: — жёсткий диск, чтение кэша там медленнее`, source: 'agent' }).catch(() => {});
+    say(`кэш снова ${w.path} (${gb(w.bytes)}), свободно на диске ${w.disk ? gb(w.disk.free) : '?'}; переключение за ${Math.round((Date.now() - t) / 1000)} с`);
+    await sendEvent({ stage: 'check', status: 'done', session: 'Студия: кэш', message: `кэш кадров снова на SSD проекта: ${w.path} (${gb(w.bytes)}); переключение заняло ${Math.round((Date.now() - t) / 1000)} с`, source: 'agent' }).catch(() => {});
     return 0;
   }
   if (cmd === 'move') {

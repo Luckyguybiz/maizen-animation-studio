@@ -327,6 +327,7 @@ export function estimate(t, history = readHistory()) {
   // раскадровка (lib/board.mjs): несколько кадров без ролика, короткая задача; без оценки она ждала 14 минут за рендерами,
   // а смысл её — лист через минуту-две после правки плана
   if (t.stage === 'board') return { seconds: 30, how: 'раскадровка: несколько кадров без ролика' };
+  if (t.stage === 'cache') return { seconds: 20, how: 'кэш: докопировать и переключить (секунды)' };
   const ok = history.filter((h) => h.code === 0 && h.seconds > 0);
   if (t.plan?.todoFrames !== undefined) {
     const [w, h] = String(t.plan.size || '').split('x').map(Number), px = (w || 1280) * (h || 720);
