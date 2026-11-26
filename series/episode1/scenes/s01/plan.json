@@ -244,11 +244,11 @@
    },
    "cam": {
     "on": "SIS",
-    "rig": "low",
+    "rig": "close",
     "auto": false,
-    "az": 30,
+    "az": -20,
     "dist": 0.9,
-    "orbit": -18,
+    "orbit": -16,
     "push": 0.05
    },
    "light": "blocky-moon",
@@ -378,12 +378,13 @@
    },
    "cam": {
     "on": "SIS",
-    "rig": "close",
+    "rig": "medium",
     "auto": false,
-    "az": 20,
-    "dist": 0.9,
-    "orbit": 16,
-    "push": 0.05
+    "az": 24,
+    "dist": 1,
+    "push": 0.16,
+    "orbit": 6,
+    "ease": "smooth"
    },
    "light": "blocky-moon",
    "gaze": {
@@ -779,13 +780,12 @@
    },
    "cam": {
     "on": "VIL2",
-    "rig": "medium",
+    "rig": "close",
     "auto": false,
-    "az": -60,
-    "dist": 1,
-    "push": 0.16,
-    "orbit": -6,
-    "ease": "smooth",
+    "az": -40,
+    "dist": 0.9,
+    "orbit": -16,
+    "push": 0.05,
     "whip_deg": 10,
     "whip_dur": 0.22,
     "whip_dir": "left"
@@ -890,12 +890,14 @@
    },
    "cam": {
     "on": "VIL2",
-    "rig": "close",
+    "rig": "face",
     "auto": false,
-    "az": 20,
-    "dist": 0.9,
-    "orbit": 16,
-    "push": 0.05
+    "az": 14,
+    "dist": 1.3,
+    "aim": -0.45,
+    "push": 0.12,
+    "orbit": 6,
+    "ease": "smooth"
    },
    "light": "blocky-moon",
    "gaze": {
@@ -1037,7 +1039,7 @@
     "on": "SIS",
     "rig": "close",
     "auto": false,
-    "az": 90,
+    "az": 45,
     "dist": 0.9,
     "orbit": -16,
     "push": 0.05
@@ -1951,7 +1953,7 @@
      "act": [
       {
        "t": 0.18,
-       "lift": 0.1,
+       "lift": 0.14,
        "dur": 0.25,
        "ease": "linear"
       },
@@ -1961,19 +1963,19 @@
       },
       {
        "t": 0.58,
-       "lift": 0.1,
+       "lift": 0.14,
        "dur": 0.25,
        "ease": "linear"
       },
       {
        "t": 0.82,
-       "lift": 0.1,
+       "lift": 0.5,
        "dur": 0.3,
        "ease": "linear"
       },
       {
        "t": 1.69,
-       "lift": 0.1,
+       "lift": 0.14,
        "dur": 0.39,
        "ease": "linear"
       }
@@ -2017,14 +2019,12 @@
    },
    "cam": {
     "on": "SIS",
-    "rig": "face",
+    "rig": "close",
     "auto": false,
     "az": 30,
-    "dist": 1.2,
-    "aim": -0.45,
-    "push": 0.08,
-    "orbit": 6,
-    "ease": "smooth",
+    "dist": 0.9,
+    "orbit": 16,
+    "push": 0.05,
     "shake": 0.4,
     "shake_t": 0.85
    },
@@ -2039,6 +2039,16 @@
       255
      ],
      "seed": 1965
+    },
+    {
+     "type": "land",
+     "on": "SIS",
+     "t": 1.12,
+     "power": 0.42,
+     "tex": "dirt",
+     "key": "land",
+     "auto": true,
+     "seed": 1966
     }
    ],
    "light": "blocky-moon",
@@ -2312,10 +2322,12 @@
   }
  ],
  "_notes": [
-  "план 2: длинный план с репликой разрезан на 1.27 с вторым ракурсом medium",
+  "план 2: длинный план с репликой разрезан на 1.27 с вторым ракурсом full",
   "план 4: длинный план с репликой разрезан на 1.10 с вторым ракурсом medium",
-  "план 6: длинный план с репликой разрезан на 1.37 с вторым ракурсом medium",
-  "план 10: длинный план с репликой разрезан на 0.87 с вторым ракурсом medium"
+  "план 6: объектив close заменён на medium: в плане действие тела",
+  "план 6: длинный план с репликой разрезан на 1.37 с вторым ракурсом close",
+  "план 10: длинный план с репликой разрезан на 0.87 с вторым ракурсом medium",
+  "план 15: объектив face заменён на medium: лиц уже 4 из 14, больше доли стандарта"
  ],
  "_beatOf": [
   0,
