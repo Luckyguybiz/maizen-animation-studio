@@ -257,7 +257,7 @@ quiet()
 
 # C4. Mikey comes round with his cake and tilts his head at the barrel
 POS['MIK'] = (BX + 4.0, BZ + 1.0)
-t = beat({'MIK': A('MIK', 'head_tilt_curious', 'calm', look=(BX, BZ), props=[hold('cake', scale=0.4)],
+t = beat({'MIK': A('MIK', 'head_tilt_curious', 'calm', at=(BX + 8.0, BZ + 3.0), look=(BX, BZ), props=[hold('cake', scale=0.4)],   # (he walked to where he stood: 1.5 s still, the finals standard)
                    act=[{'t': 0.0, 'walk': [list(POS['MIK'])], 'dur': 0.9}, {'t': 1.0, 'pose': 'head_tilt_curious'}, {'t': 1.8, 'pose': 'shrug'}])},
          lens('MIK', (BX, BZ), d=7.5, side=40), [('MIK', 'Huh. Nobody here. Just a barrel.', 0.6)], props=[BAR], gaze=False,
          fx=[fx('emote', 'MIK', 1.0, icon='question', dur=0.9)])

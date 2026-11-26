@@ -482,6 +482,58 @@ def dig_with_spades(plan_file):
         print(f"{os.path.basename(os.path.dirname(plan_file))}: {n} diggers dig with their spades in the sand")
 
 
+def hands_in_lines(plan_file, gap=1.0):
+    """a speaker who stands without a motion for more than `gap` seconds inside his own line gets gestures of the
+    hands in that pause, about once a second, in his body's family (the finals standard's «frozen» of the hero of his
+    own beat, 26.11). Not for a body without life (a «statue»), a sleeper, one lying, falling or hiding: their stillness
+    is the gag."""
+    import json as _j
+    plan = _j.load(open(plan_file, encoding='utf-8'))
+    t0, n = 0.0, 0
+    low = ('cower', 'lying', 'kneel', 'fall', 'run', 'hole', 'duck', 'crouch', 'pit', 'sleep', 'freeze', 'hide', 'float', 'swim', 'tread', 'hang')
+    for sh in plan['shots']:
+        for l in plan['lines']:
+            if not (t0 <= l['t'] < t0 + sh['dur']) or l['who'] not in sh['actors']:
+                continue
+            a = sh['actors'][l['who']]
+            if a.get('life') is False:
+                continue
+            acts = a.get('act') or []
+            a0, a1 = l['t'] - t0, min(sh['dur'], l['t'] - t0 + l.get('dur', 1.0))
+            def _goes(x):
+                if 'walk' in x:   # a walk to where he already stands is no motion (x02: Mikey «walked» 0 studs)
+                    w = x['walk'][-1] if x['walk'] and isinstance(x['walk'][0], list) else x['walk']
+                    return math.hypot(w[0] - a['place'][0], w[1] - a['place'][1]) > 0.3
+                return True
+            moves = sorted({round(x.get('t', 0.0), 2) for x in acts if not x.get('sway') and _goes(x) and any(k in x for k in ('pose', 'walk', 'move', 'lift', 'dig', 'reach', 'turn'))})
+            pose = a.get('pose', '')
+            for x in acts:
+                if 'pose' in x and x.get('t', 0) <= a0:
+                    pose = x['pose']
+            if any(w in str(pose) for w in low):
+                continue
+            face = a.get('face', 'calm')
+            sit = 'sit' in str(pose)
+            gest = (['sit_point', 'sit_wave'] if sit else
+                    [g for g in SETTLE.get(face, SETTLE['calm']) if g != pose and not any(w in g for w in low)] + ['hands_up_small'])
+            marks = [a0] + [m for m in moves if a0 < m < a1] + [a1]
+            k = 0
+            for p_, q_ in zip(marks, marks[1:]):
+                t = p_ + 0.35
+                while q_ - p_ > gap and t < q_ - 0.3:
+                    acts.append({'t': round(t, 2), 'pose': gest[k % len(gest)], 'dur': 0.35})
+                    k += 1
+                    t += 1.0
+            if k:
+                acts.append({'t': round(min(a1 + 0.1, sh['dur'] - 0.3), 2), 'pose': pose, 'dur': 0.35})
+                a['act'] = sorted(acts, key=lambda x: x.get('t', 0.0))
+                n += 1
+        t0 += sh['dur']
+    if n:
+        write_plan(plan_file, plan)
+        print(f"{os.path.basename(os.path.dirname(plan_file))}: {n} speakers talk with their hands in a still pause of their line")
+
+
 def settle_tails(plan_file, least=1.0):
     """a silent tail of a shot (the scene's last music after its last line, a shot held after its line) gets a reaction:
     every standing body takes two different gestures of its mood, one after the other (the engine's idle and pause: no
@@ -641,6 +693,7 @@ def finish(music=None):
     done(music)
     pid = S['id']
     dig_with_spades(os.path.join(EP, 'scenes', pid, 'plan.json'))
+    hands_in_lines(os.path.join(EP, 'scenes', pid, 'plan.json'))
     settle_tails(os.path.join(EP, 'scenes', pid, 'plan.json'))
     # a second angle for every long shot of two lines (the editor, 25.11), cut by the engine's own splitShot
     pref = []
