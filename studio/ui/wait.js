@@ -72,8 +72,11 @@ function render() {
 function episodeOf(q, r) {
   const eps = V.ctx.episodes?.() || [];
   if (q.kind === 'montage') return eps.find((e) => e.montage && (e.film === q.ep || e.id === `${q.ep}-montage`)) || null;
-  return eps.find((e) => r?.draft?.id && e.id === r.draft.id)
-    || eps.find((e) => !e.piece && !e.montage && (e.id === `${q.ep}-film` || (e.id === q.ep && e.film === q.ep))) || null;
+  // сначала черновик фильма одним планом (<эп>-film): у эпизода 1 под id «episode1» лежит старый ролик трёх сцен
+  // (episode1-scenes1-3-r3.mp4), и по r.draft.id панель играла его вместо черновика 22:42 (26.11.2026)
+  return eps.find((e) => !e.piece && !e.montage && e.id === `${q.ep}-film`)
+    || eps.find((e) => r?.draft?.id && e.id === r.draft.id)
+    || eps.find((e) => !e.piece && !e.montage && e.id === q.ep && e.film === q.ep) || null;
 }
 /** сцены на шкале: у монтажа подряд идущие клипы одной части — один отрезок */
 function segsOf(epi, r, kind) {

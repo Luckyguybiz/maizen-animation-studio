@@ -239,7 +239,8 @@ export function releasesBody({ films = {}, videoUrl = () => null, now = Date.now
     else if (scenes.length && approved === scenes.length) need = 'Черновик одобрен: дальше голоса и финал, на проверку монтажа позовём';
     else need = `Сейчас от вас ничего: аниматоры правят и проверяют ${inWork || scenes.length - approved} ${plural(inWork || scenes.length - approved, 'сцену', 'сцены', 'сцен')}; позовём, когда черновик соберётся целиком${eta ? `, около ${hhmm(eta)}` : ''}`;
     // ролик черновика целиком и монтажа (для просмотра): фильм из частей — сборка, эпизод — film-draft.mp4
-    const draftId = videoUrl(r.id) ? r.id : videoUrl(`${r.id}-film`) ? `${r.id}-film` : null;
+    // (черновик фильма одним планом первым: под id эпизода может лежать старый ролик нескольких сцен, у эп.1 — трёх)
+    const draftId = videoUrl(`${r.id}-film`) ? `${r.id}-film` : videoUrl(r.id) ? r.id : null;
     const draft = draftReady && draftId ? { id: draftId, url: videoUrl(draftId) } : null;
     const montage = montageWaiting && mr.draft ? { id: r.id, montage: true } : null;
     // шаги выпуска по конвейеру (lib/pipeline.mjs): сделано, сейчас, дальше
