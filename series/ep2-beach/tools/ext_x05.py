@@ -223,6 +223,9 @@ for k, dy in enumerate((-0.6, -1.3, -2.0)):
     sand_cues(t, s_, -5)
     for g in ('ground', 'wall', 'slide', 'hand'):
         accept(f'{g} MIK@{len(S["shots"])}', 'Майки закапывается в свою яму рывками')
+    if k == 1:
+        for w in ('V1', 'V2'):
+            accept(f'vanish {w}@{len(S["shots"])}', 'Майки в яме, «жители» ушли из этого места (ложная, координатор 27.11)')
 
 # 6b. (№10) from above: over the rim of the hole only the tip of the golden spade, flinging sand, round and round
 t = beat({'MIK': A('MIK', 'dig', 'joy', at=HOLE0, look=(M[0], M[1] - 3), dy=-4.6, act=[{'t': 0.05, 'turn': 300, 'dur': 1.4}])},

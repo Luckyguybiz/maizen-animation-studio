@@ -317,6 +317,7 @@ t = beat({'MIK': A('MIK', 'head_tilt_curious', 'surprise', look=(BX, BZ), props=
                    act=[{'t': 0.2, 'turn': 180, 'dur': 0.35}, {'t': 0.8, 'pose': 'shrug', 'face': 'calm'}])},
          lens('MIK', (BX, BZ), d=7.5, side=-40), dur=2.0, gaze=False, props=[BAR], fx=[fx('emote', 'MIK', 0.9, icon='question', dur=0.9)])
 cue(t + 0.25, 'entity/player/attack/sweep1', -12)
+here('vanish P1', why='прятки: трое крадутся по ту сторону бочки, Майки их не видит (ложная, координатор 27.11)')
 quiet()
 
 # C7. low: behind the barrel the three stand pressed together, not breathing

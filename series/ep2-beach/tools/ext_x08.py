@@ -217,6 +217,7 @@ t = beat({'V1': top('V1', 'stand_worried', 'love', 'MIK', act=[{'t': 0.4, 'pose'
          duo('V1', 'V2'), [('V1', 'Ooh... shiny! The golden spade! GRAB IT!', 0.3)],
          gaze={'on': 'V1', 'who': ['V2']}, props=[HILL], fx=[fx('emote', 'V1', 0.2, icon='exclaim', dur=0.8)])
 cue(t + 0.3, 'random/orb', -10)
+accept(f'vanish MIK@{len(S["shots"])}', 'Майки ещё лезет на гору, наверх он выходит в следующем плане (ложная, координатор 27.11)')
 
 # 13. the other «villager» snatches the spade out of Mikey's hand
 # (the owner, #138: what happens must read without words: the yank, Mikey falls on his bottom, then he shouts)
