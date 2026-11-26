@@ -311,8 +311,11 @@ POS.update(BOSS=(BX - 0.2, HZ), P1=(BX + 1.1, HZ + 0.9), P2=(BX - 1.4, HZ + 0.9)
 t = beat({'BOSS': A('BOSS', 'stand_worried', 'fear', look='MIK', act=shake(0.0, 2.0)),
           'P1': A('P1', 'stand_worried', 'fear', look='MIK', act=shake(0.1, 2.0)),
           'P2': A('P2', 'stand_worried', 'fear', look='MIK', act=shake(0.2, 2.0))},
-         wide('BOSS', [BX - 1.0, 1.8, HZ + 8.5], [BX, 3.2, HZ], 48), dur=2.0, gaze=False, props=[BAR],
-         fx=[fx('sweat', 'BOSS', 0.2), fx('sweat', 'P1', 0.8), fx('sweat', 'P2', 1.3)], back=True)
+         # (the sheet 26.11: from behind them their faces were not seen: from the side, low, their scared profiles and the
+         # barrel between them and Mikey)
+         wide('BOSS', [BX - 8.5, 2.4, HZ - 0.3], [BX, 3.0, HZ + 0.3], 48), dur=2.0, gaze=False, props=[BAR],
+         fx=[fx('sweat', 'BOSS', 0.2), fx('sweat', 'P1', 0.8), fx('sweat', 'P2', 1.3)])
+KEEP_LENS.add(len(S['shots']))
 cue(t + 0.3, 'note/bass', -10)
 quiet()
 

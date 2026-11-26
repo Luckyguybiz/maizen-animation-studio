@@ -69,7 +69,9 @@ t = talk('BOSS', "Then don't dig. We'll BORROW some!", 'P2', 'point_side_happy',
 cue(t + 0.4, 'mob/pillager/idle2', -12)
 
 # (the sheet, 26.11: the host stood 15 studs off the heap, the statue gag was two specks: he works near it now)
-POS['HOST'] = (POS['HEAP'][0] - 8.0, POS['HEAP'][1] - 3.0)
+# (the sheet 26.11 again: 7.6 studs from the bandit the pair's lenses stood 16 studs off: he stands 4 from where the
+# bandit freezes)
+POS['HOST'] = (POS['HEAP'][0] - 4.6, POS['HEAP'][1] - 4.5)
 # 4. (action №2, in place of «quietly... borrowing»): side, the lens going with him: the first bandit tiptoes to the
 # festival's heap with an empty bucket, scoops it full (sand, a sound) and sneaks back a step
 P1W = (POS['HEAP'][0] - 1.0, POS['HEAP'][1] - 6.0)
