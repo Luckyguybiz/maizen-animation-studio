@@ -114,7 +114,7 @@
     "on": "JJ",
     "rig": "close",
     "auto": false,
-    "az": -120,
+    "az": -30,
     "dist": 0.9,
     "orbit": 16,
     "push": 0.05
@@ -426,13 +426,12 @@
    },
    "cam": {
     "on": "VIL2",
-    "rig": "wide",
+    "rig": "close",
     "auto": false,
-    "az": 120,
-    "dist": 0.78,
-    "push": 0.2,
-    "orbit": 6,
-    "ease": "smooth",
+    "az": 60,
+    "dist": 0.9,
+    "orbit": 16,
+    "push": 0.05,
     "whip_deg": 10,
     "whip_dur": 0.22,
     "whip_dir": "left"
@@ -551,11 +550,12 @@
    },
    "cam": {
     "on": "VIL2",
-    "rig": "medium",
+    "rig": "face",
     "auto": false,
-    "az": -24,
-    "dist": 1,
-    "push": 0.16,
+    "az": -14,
+    "dist": 1.3,
+    "aim": -0.45,
+    "push": 0.12,
     "orbit": -6,
     "ease": "smooth"
    },
@@ -1293,7 +1293,7 @@
       },
       {
        "t": 0.18,
-       "lift": 0.18,
+       "lift": 0.6,
        "dur": 0.3,
        "ease": "linear"
       },
@@ -1363,14 +1363,12 @@
    },
    "cam": {
     "on": "JJ",
-    "rig": "face",
+    "rig": "close",
     "auto": false,
     "az": -60,
-    "dist": 1.3,
-    "aim": -0.45,
-    "push": 0.12,
-    "orbit": 6,
-    "ease": "smooth"
+    "dist": 0.9,
+    "orbit": 16,
+    "push": 0.05
    },
    "fx": [
     {
@@ -1394,6 +1392,16 @@
      "key": "face fear",
      "auto": true,
      "seed": 1181
+    },
+    {
+     "type": "land",
+     "on": "JJ",
+     "t": 0.48,
+     "power": 0.5,
+     "tex": "stone_bricks",
+     "key": "land",
+     "auto": true,
+     "seed": 1182
     }
    ],
    "light": "blocky-plain",
@@ -1539,7 +1547,7 @@
     "on": "JJ",
     "rig": "medium",
     "auto": false,
-    "az": 60,
+    "az": 90,
     "dist": 1,
     "push": 0.16,
     "orbit": -6,
@@ -2711,8 +2719,9 @@
  ],
  "_notes": [
   "план 1: длинный план с репликой разрезан на 1.20 с вторым ракурсом full",
-  "план 3: длинный план с репликой разрезан на 0.87 с вторым ракурсом full",
+  "план 3: длинный план с репликой разрезан на 0.87 с вторым ракурсом close",
   "план 5: длинный план с репликой разрезан на 1.07 с вторым ракурсом medium",
+  "план 9: объектив close заменён на medium: лиц уже 2 из 8, больше доли стандарта",
   "план 15: длинный план с репликой разрезан на 1.90 с вторым ракурсом medium"
  ],
  "_beatOf": [
