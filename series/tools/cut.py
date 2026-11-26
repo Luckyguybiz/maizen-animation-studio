@@ -2,6 +2,7 @@
 материал и монтирует; перерисовки нет). Лист монтажных решений (EDL) -> смонтированный ролик.
 
     python series/tools/cut.py series/ep2-beach/edit/edl.json [--out NAME] [--check] [--plan-out FILE]
+    python series/tools/cut.py series/ep2-beach/edit/edl.json --freeze      заморозить планы сданных роликов
 
 EDL (series/<фильм>/edit/edl.json):
   {"film": "ep2-beach", "fps": 30, "size": [1920, 1080],
@@ -354,7 +355,10 @@ def tighten(src, c, fps):
     MIN, BEF, AFT, SHORT = tg.get('min', 0.8), tg.get('before', 0.25), tg.get('after', 0.45), tg.get('shortest', 1.0)
     p = src['plan']
     busy = [(a, b) for a, b, _ in speech(src)]
-    for q in (p.get('audio') or {}).get('cues', []):
+    cues = (p.get('audio') or {}).get('cues', [])
+    if src.get('actions'):   # звуки по действию (шаги, удары) тоже звук: тишина режется только вокруг них
+        cues = action_module().apply(cues, src['actions'])
+    for q in cues:
         d = q.get('dur')
         if d is None or d <= 2:
             busy.append((q['t'], q['t'] + min(d or 0.4, 0.6)))
@@ -383,6 +387,48 @@ def tighten(src, c, fps):
     return [{'src': c['src'], 'in': x, 'out': y, 'note': (note + ' ' if note else '') + 'сжато', '_edl_n': c['_edl_n']} for x, y in pieces]
 
 
+def freeze(edl_file, edl):
+    """--freeze: план каждого источника из папки сцены (источник строкой или {"scene": ...}) замораживается в
+    edit/plans/<id>.json, если ролик нарисован по нему (длины сходятся до 2.5 кадра); источник в листе становится
+    {"scene", "video", "plan"} (прочие ключи источника остаются). Разошлись (перерисовка идёт): прежний замороженный план
+    остаётся, это сказано, код 1. Повторный --freeze после правки аниматора берёт новый план той же папки сам."""
+    fps = edl.get('fps', 30)
+    edit = os.path.dirname(edl_file)
+    os.makedirs(os.path.join(edit, 'plans'), exist_ok=True)
+    bad, new, same = [], [], 0
+    for sid, spec in edl['sources'].items():
+        d = spec if isinstance(spec, str) else spec.get('scene')
+        if not d:
+            continue
+        video, plan = os.path.join(rel(d), f'{sid}.mp4'), os.path.join(rel(d), 'plan.json')
+        if not os.path.exists(video) or not os.path.exists(plan):
+            bad.append(f'{sid}: нет {video if not os.path.exists(video) else plan}')
+            continue
+        raw = open(plan, 'rb').read()
+        p = json.loads(raw.decode('utf-8'))
+        t, vlen = sum(s['dur'] for s in p.get('shots', [])), probe_dur(video)
+        if abs(t - vlen) > 2.5 / fps:
+            bad.append(f'{sid}: план {t:.2f} с, ролик {vlen:.2f} с: ролик нарисован не по нынешнему плану (перерисовка идёт?), '
+                       f'замороженный план не тронут')
+            continue
+        fz = os.path.join(edit, 'plans', f'{sid}.json')
+        if os.path.exists(fz) and open(fz, 'rb').read() == raw:
+            same += 1
+        else:
+            open(fz, 'wb').write(raw)
+            new.append(sid)
+        spec = {} if isinstance(spec, str) else dict(spec)
+        spec.update({'scene': d, 'video': os.path.relpath(video, ROOT).replace('\\', '/'), 'plan': os.path.relpath(fz, ROOT).replace('\\', '/')})
+        edl['sources'][sid] = spec
+    b = open(edl_file, 'rb').read()
+    s = json.dumps(edl, indent=1, ensure_ascii=False) + '\n'
+    open(edl_file, 'wb').write((s.replace('\n', '\r\n') if b'\r\n' in b else s).encode('utf-8'))
+    print(f'заморожено заново {len(new)} ({", ".join(new) or "-"}), без изменений {same}, не заморожено {len(bad)}')
+    for x in bad:
+        print('  ', x)
+    return 1 if bad else 0
+
+
 def gate(film):
     """Ворота монтажа (правило владельца 25.11.2026: монтаж только после принятого финального рендера анимации):
     review.mjs gate --for montage, код 0 можно, иначе причина и выход с тем же кодом (6), ничего не собрано."""
@@ -400,6 +446,8 @@ def main():
         raise SystemExit(__doc__)
     edl_file = rel(a[0])
     edl = json.load(open(edl_file, encoding='utf-8'))
+    if '--freeze' in a:
+        raise SystemExit(freeze(edl_file, edl))
     if '--check' not in a:
         if not edl.get('film'):
             raise SystemExit(f'{edl_file}: нет "film" (по нему ворота монтажа ищут решение об анимации)')
@@ -438,10 +486,16 @@ def main():
         clips.append({'n': i + 1, 'edl': c['_edl_n'], 'src': c['src'], 'f0': f0, 'f1': f1, 'in': f0 / fps, 'out': f1 / fps, 't0': t, 't1': t + n / fps, 'note': c.get('note', '')})
         t += n / fps
     total = t
-    # музыка может стоять на начале клипа («clip»: номер клипа с 1): после срезов её время пересчитывается само
+    # музыка может стоять на начале клипа («clip»: номер клипа с 1): после срезов её время пересчитывается само;
+    # «clip» и «src_t» (секунда источника клипа): смена внутри клипа, в срезанной паузе на начале следующего куска
     for m in edl.get('music', []):
         if 'clip' in m:
             m['at'] = round(clips[first_of[m['clip']]]['t0'], 3)
+            if m.get('src_t') is not None:
+                k = next((c for c in clips if c['edl'] == m['clip'] and c['out'] > m['src_t']), None)
+                if k is None:
+                    raise SystemExit(f'музыка {m}: секунда {m["src_t"]} за концом клипа {m["clip"]}')
+                m['at'] = round(k['t0'] + max(0.0, m['src_t'] - k['in']), 3)
     print(f'клипов {len(clips)}, длина {int(total // 60)}:{total % 60:04.1f} ({total:.1f} с), источников {len(src)}')
     for p in problems:
         print('  РЕЗ ПО СЛОВУ:', p)

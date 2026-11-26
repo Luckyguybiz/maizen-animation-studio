@@ -7,6 +7,7 @@
   "look": "reference"
  },
  "life": true,
+ "flat_items": "lens",
  "cast": {
   "HOST": {
    "role": "host",
@@ -41,7 +42,7 @@
  },
  "shots": [
   {
-   "dur": 3.11,
+   "dur": 3,
    "at": [
     0,
     0,
@@ -52,7 +53,7 @@
     "JJ": {
      "place": [
       -92.5,
-      3.25,
+      14.75,
       0
      ],
      "pose": "stand_smile",
@@ -63,7 +64,7 @@
        "walk": [
         [
          -92.5,
-         -3.25
+         8.25
         ]
        ],
        "dur": 2.8
@@ -72,8 +73,8 @@
     },
     "SIS": {
      "place": [
-      -91,
-      -2.25,
+      -89.5,
+      12.75,
       0
      ],
      "pose": "stand_smile",
@@ -83,18 +84,18 @@
        "t": 0.1,
        "walk": [
         [
-         -89,
-         -8.25
+         -88.5,
+         6.25
         ]
        ],
-       "dur": 2.96
+       "dur": 2.8
       }
      ]
     },
     "MIK": {
      "place": [
-      -95,
-      1.25,
+      -96,
+      13.75,
       0
      ],
      "pose": "stand_smile",
@@ -104,8 +105,8 @@
        "t": 0,
        "walk": [
         [
-         -96,
-         -4.95
+         -96.5,
+         7.550000000000001
         ]
        ],
        "dur": 2.8
@@ -118,12 +119,12 @@
     "eye": [
      -95.5,
      5.6,
-     -23.25
+     -11.75
     ],
     "look": [
      -92.5,
      3,
-     -1.75
+     9.75
     ],
     "fov": 40,
     "move": "pull",
@@ -131,15 +132,6 @@
    },
    "establish": true,
    "props": [
-    {
-     "kind": "seabuoy",
-     "at": [
-      -252.5,
-      -0.5,
-      -110
-     ],
-     "scale": 0.22
-    },
     {
      "kind": "seabuoy",
      "at": [
@@ -270,9 +262,9 @@
    "actors": {
     "SIS": {
      "place": [
-      -87,
-      -5.25,
-      160
+      -88.5,
+      6.25,
+      17.1
      ],
      "pose": "stand_smile",
      "face": "joy",
@@ -296,9 +288,36 @@
        "sway": true
       },
       {
-       "t": 0.1,
-       "lift": 0.07,
-       "dur": 0.63,
+       "t": 0.95,
+       "turn": -6,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 1.85,
+       "turn": 3,
+       "dur": 0.28,
+       "sway": true
+      }
+     ]
+    },
+    "JJ": {
+     "place": [
+      -92.5,
+      8.25,
+      -33.4
+     ],
+     "pose": "stand_smile",
+     "face": "joy",
+     "act": [
+      {
+       "t": 0.3,
+       "pose": "stand_smile"
+      },
+      {
+       "t": 0.05,
+       "turn": 3,
+       "dur": 0.72,
        "sway": true
       },
       {
@@ -308,21 +327,42 @@
        "sway": true
       },
       {
-       "t": 1,
-       "lift": 0.07,
-       "dur": 0.63,
+       "t": 1.85,
+       "turn": 3,
+       "dur": 0.28,
+       "sway": true
+      }
+     ]
+    },
+    "MIK": {
+     "place": [
+      -96.5,
+      7.55,
+      -50.8
+     ],
+     "pose": "stand_smile",
+     "face": "joy",
+     "act": [
+      {
+       "t": 0.4,
+       "pose": "fist_pump"
+      },
+      {
+       "t": 0.05,
+       "turn": 3,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 0.95,
+       "turn": -6,
+       "dur": 0.72,
        "sway": true
       },
       {
        "t": 1.85,
        "turn": 3,
        "dur": 0.28,
-       "sway": true
-      },
-      {
-       "t": 1.9,
-       "lift": 0.07,
-       "dur": 0.25,
        "sway": true
       }
      ]
@@ -331,14 +371,14 @@
    "cam": {
     "on": "SIS",
     "eye": [
-     -83.5,
-     4.6,
-     1.75
+     -84.5,
+     4.4,
+     -2.25
     ],
     "look": [
-     -87,
-     3.8,
-     -5.25
+     -91.5,
+     3.2,
+     7.25
     ],
     "fov": 44,
     "move": "push",
@@ -353,6 +393,13 @@
      "dur": 0.9
     }
    ],
+   "gaze": {
+    "on": "SIS",
+    "who": [
+     "JJ",
+     "MIK"
+    ]
+   },
    "props": [
     {
      "kind": "seabuoy",
@@ -465,7 +512,301 @@
    ]
   },
   {
-   "dur": 2.3,
+   "dur": 2,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "SIS": {
+     "place": [
+      -88.5,
+      6.25,
+      -2.9
+     ],
+     "pose": "run_happy",
+     "face": "joy",
+     "act": [
+      {
+       "t": 0,
+       "walk": [
+        [
+         -88,
+         -3.75
+        ]
+       ],
+       "dur": 1.3,
+       "run": true
+      },
+      {
+       "t": 1.35,
+       "pose": "hold_high"
+      }
+     ]
+    },
+    "JJ": {
+     "place": [
+      -92.5,
+      8.25,
+      0
+     ],
+     "pose": "run_happy",
+     "face": "joy",
+     "act": [
+      {
+       "t": 0,
+       "walk": [
+        [
+         -92.5,
+         -6.75
+        ]
+       ],
+       "dur": 1.4,
+       "run": true
+      },
+      {
+       "t": 1.45,
+       "pose": "sleep_back",
+       "face": "joy"
+      }
+     ]
+    },
+    "MIK": {
+     "place": [
+      -96.5,
+      7.55,
+      2.8
+     ],
+     "pose": "run_happy",
+     "face": "joy",
+     "act": [
+      {
+       "t": 0,
+       "walk": [
+        [
+         -97,
+         -2.75
+        ]
+       ],
+       "dur": 1.6,
+       "run": true
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "eye": [
+     -83.5,
+     4.6,
+     -10.75
+    ],
+    "look": [
+     -92.5,
+     2.4,
+     -0.75
+    ],
+    "fov": 54
+   },
+   "fx": [
+    {
+     "type": "dust",
+     "on": "SIS",
+     "t": 0.2,
+     "tex": "sand"
+    },
+    {
+     "type": "dust",
+     "on": "SIS",
+     "t": 0.6,
+     "tex": "sand"
+    },
+    {
+     "type": "dust",
+     "on": "SIS",
+     "t": 1,
+     "tex": "sand"
+    },
+    {
+     "type": "dust",
+     "on": "JJ",
+     "t": 0.2,
+     "tex": "sand"
+    },
+    {
+     "type": "dust",
+     "on": "JJ",
+     "t": 0.6,
+     "tex": "sand"
+    },
+    {
+     "type": "dust",
+     "on": "JJ",
+     "t": 1,
+     "tex": "sand"
+    },
+    {
+     "type": "dust",
+     "on": "MIK",
+     "t": 0.2,
+     "tex": "sand"
+    },
+    {
+     "type": "dust",
+     "on": "MIK",
+     "t": 0.6,
+     "tex": "sand"
+    },
+    {
+     "type": "dust",
+     "on": "MIK",
+     "t": 1,
+     "tex": "sand"
+    }
+   ],
+   "props": [
+    {
+     "kind": "spade_wood",
+     "at": [
+      -87.3,
+      0,
+      -4.15
+     ],
+     "scale": 0.56,
+     "t0": 1.4
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -230,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -207.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -185,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -162.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -140,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -117.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -95,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -72.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -50,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -27.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      17.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      40,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      62.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    }
+   ]
+  },
+  {
+   "dur": 3.2,
    "at": [
     0,
     0,
@@ -479,12 +820,11 @@
       -6.75,
       0
      ],
-     "pose": "stand_smile",
+     "pose": "sleep_back",
      "face": "joy",
      "act": [
       {
-       "t": 0.1,
-       "pose": "sleep_back",
+       "t": 0.4,
        "face": "closed"
       },
       {
@@ -494,23 +834,104 @@
        "lying": true
       }
      ]
+    },
+    "SIS": {
+     "place": [
+      -88,
+      -3.75,
+      52.1
+     ],
+     "pose": "stand_smile",
+     "face": "joy",
+     "act": [
+      {
+       "t": 0.3,
+       "pose": "stand_smile"
+      },
+      {
+       "t": 0.05,
+       "turn": 3,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 0.95,
+       "turn": -6,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 1.85,
+       "turn": 6,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 2.75,
+       "turn": -3,
+       "dur": 0.36,
+       "sway": true
+      }
+     ],
+     "props": [
+      {
+       "kind": "spade_wood",
+       "hand": "Right"
+      }
+     ]
+    },
+    "MIK": {
+     "place": [
+      -97,
+      -2.75,
+      21.8
+     ],
+     "pose": "stand_smile",
+     "face": "joy",
+     "act": [
+      {
+       "t": 0.2,
+       "walk": [
+        [
+         -98,
+         -5.25
+        ]
+       ],
+       "dur": 1
+      }
+     ]
     }
    },
    "cam": {
     "on": "JJ",
     "eye": [
-     -86,
-     4.6,
-     -0.25
+     -91,
+     4.4,
+     -14.75
     ],
     "look": [
-     -92.5,
-     1.2,
-     -6.75
+     -92,
+     1.4,
+     -5.25
     ],
-    "fov": 46
+    "fov": 48
+   },
+   "gaze": {
+    "on": "JJ",
+    "who": [
+     "SIS"
+    ]
    },
    "props": [
+    {
+     "kind": "seabuoy",
+     "at": [
+      -230,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
     {
      "kind": "seabuoy",
      "at": [
@@ -622,7 +1043,7 @@
    ]
   },
   {
-   "dur": 3.1,
+   "dur": 3.8,
    "at": [
     0,
     0,
@@ -644,35 +1065,9 @@
        "pose": "eat_bite"
       },
       {
-       "t": 0.5,
-       "pose": "stand_smile"
-      },
-      {
-       "t": 0.9,
-       "pose": "eat_bite"
-      },
-      {
-       "t": 1.3,
-       "pose": "stand_smile"
-      },
-      {
-       "t": 1.7,
-       "pose": "eat_bite"
-      },
-      {
-       "t": 2.1,
-       "pose": "stand_smile"
-      },
-      {
        "t": 0.05,
        "turn": 3,
        "dur": 0.72,
-       "sway": true
-      },
-      {
-       "t": 0.1,
-       "lift": 0.07,
-       "dur": 0.63,
        "sway": true
       },
       {
@@ -682,34 +1077,22 @@
        "sway": true
       },
       {
-       "t": 1,
-       "lift": 0.07,
-       "dur": 0.63,
-       "sway": true
-      },
-      {
        "t": 1.85,
        "turn": 6,
        "dur": 0.72,
        "sway": true
       },
       {
-       "t": 1.9,
-       "lift": 0.07,
-       "dur": 0.63,
-       "sway": true
-      },
-      {
        "t": 2.75,
        "turn": -3,
-       "dur": 0.28,
+       "dur": 0.72,
        "sway": true
-      },
+      }
+     ],
+     "props": [
       {
-       "t": 2.8,
-       "lift": 0.07,
-       "dur": 0.25,
-       "sway": true
+       "kind": "slice",
+       "hand": "Right"
       }
      ]
     },
@@ -760,27 +1143,9 @@
      "type": "hearts",
      "on": "MIK",
      "t": 1.5
-    },
-    {
-     "tex": "cake_side",
-     "type": "eat",
-     "on": "MIK",
-     "t": 1.8,
-     "key": "eat",
-     "auto": true,
-     "seed": 574
     }
    ],
    "props": [
-    {
-     "kind": "slice",
-     "at": [
-      -96.7,
-      0,
-      -2.95
-     ],
-     "scale": 0.35
-    },
     {
      "kind": "seabuoy",
      "at": [
@@ -901,7 +1266,7 @@
    ]
   },
   {
-   "dur": 3.2,
+   "dur": 1.65,
    "at": [
     0,
     0,
@@ -925,21 +1290,54 @@
        "lying": true
       }
      ]
+    },
+    "MIK": {
+     "place": [
+      -98,
+      -5.25,
+      -70
+     ],
+     "pose": "stand_smile",
+     "face": "joy",
+     "act": [
+      {
+       "t": 0.1,
+       "pose": "eat_bite"
+      },
+      {
+       "t": 0.05,
+       "turn": 3,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 0.95,
+       "turn": -3,
+       "dur": 0.56,
+       "sway": true
+      }
+     ],
+     "props": [
+      {
+       "kind": "slice",
+       "hand": "Right"
+      }
+     ]
     }
    },
    "cam": {
     "on": "JJ",
     "eye": [
-     -89.5,
-     3.6,
-     -1.25
+     -88.5,
+     4.6,
+     -0.25
     ],
     "look": [
-     -92.5,
-     0.8,
-     -5.75
+     -94.3,
+     1.6,
+     -5.95
     ],
-    "fov": 42
+    "fov": 46
    },
    "props": [
     {
@@ -1058,6 +1456,17 @@
       -110
      ],
      "scale": 0.22
+    }
+   ],
+   "fx": [
+    {
+     "tex": "cake_side",
+     "type": "eat",
+     "on": "MIK",
+     "t": 0.2,
+     "key": "eat",
+     "auto": true,
+     "seed": 836
     }
    ]
   },
@@ -1085,12 +1494,9 @@
        "face": "smug"
       },
       {
-       "t": 0.6,
-       "pose": "head_tilt_curious"
-      },
-      {
-       "t": 1.1,
-       "pose": "evil_rub_hands"
+       "t": 0.9,
+       "pose": "point_side_happy",
+       "dur": 0.3
       },
       {
        "t": 0.05,
@@ -1099,21 +1505,9 @@
        "sway": true
       },
       {
-       "t": 0.1,
-       "lift": 0.07,
-       "dur": 0.63,
-       "sway": true
-      },
-      {
        "t": 0.95,
        "turn": -3,
        "dur": 0.52,
-       "sway": true
-      },
-      {
-       "t": 1,
-       "lift": 0.07,
-       "dur": 0.45,
        "sway": true
       }
      ]
@@ -1265,7 +1659,7 @@
    ]
   },
   {
-   "dur": 3.6,
+   "dur": 2.93,
    "at": [
     0,
     0,
@@ -1296,97 +1690,24 @@
       -6.75,
       -81.1
      ],
-     "pose": "dig",
-     "face": "joy",
+     "pose": "stand_neutral",
+     "face": "smug",
      "act": [
       {
-       "t": 0,
-       "pose": "dig"
-      },
-      {
-       "t": 0.4,
-       "pose": "push_hands"
-      },
-      {
-       "t": 0.8,
-       "pose": "dig"
-      },
-      {
-       "t": 1.2,
-       "pose": "push_hands"
-      },
-      {
-       "t": 1.6,
-       "pose": "dig"
-      },
-      {
-       "t": 2,
-       "pose": "push_hands"
-      },
-      {
        "t": 0.05,
-       "turn": 3,
-       "dur": 0.72,
-       "sway": true
-      },
-      {
-       "t": 0.1,
-       "lift": 0.07,
-       "dur": 0.63,
-       "sway": true
-      },
-      {
-       "t": 0.95,
-       "turn": -6,
-       "dur": 0.72,
-       "sway": true
-      },
-      {
-       "t": 1,
-       "lift": 0.07,
-       "dur": 0.63,
-       "sway": true
-      },
-      {
-       "t": 1.85,
-       "turn": 6,
-       "dur": 0.72,
-       "sway": true
-      },
-      {
-       "t": 1.9,
-       "lift": 0.07,
-       "dur": 0.63,
-       "sway": true
-      },
-      {
-       "t": 2.75,
-       "turn": -3,
-       "dur": 0.68,
-       "sway": true
-      },
-      {
-       "t": 2.8,
-       "lift": 0.07,
-       "dur": 0.59,
-       "sway": true
+       "dig": [
+        -94.19,
+        0,
+        -6.48
+       ],
+       "dur": 2.78,
+       "every": 0.85
       }
      ],
-     "wear": [
+     "props": [
       {
        "kind": "spade",
-       "part": "Right Arm",
-       "at": [
-        0,
-        -0.9,
-        -0.1
-       ],
-       "scale": 0.07,
-       "turn": [
-        180,
-        0,
-        0
-       ]
+       "hand": "Right"
       }
      ]
     }
@@ -1394,54 +1715,18 @@
    "cam": {
     "on": "MIK",
     "eye": [
-     -93.9,
-     10,
-     -6.15
+     -87.7,
+     3.4,
+     -9.75
     ],
     "look": [
-     -93.9,
-     0,
-     -6.75
+     -94.5,
+     1.6,
+     -7.15
     ],
     "fov": 46
    },
    "fx": [
-    {
-     "type": "crumbs",
-     "on": "MIK",
-     "t": 0,
-     "tex": "sand"
-    },
-    {
-     "type": "crumbs",
-     "on": "MIK",
-     "t": 0.4,
-     "tex": "sand"
-    },
-    {
-     "type": "crumbs",
-     "on": "MIK",
-     "t": 0.8,
-     "tex": "sand"
-    },
-    {
-     "type": "crumbs",
-     "on": "MIK",
-     "t": 1.2,
-     "tex": "sand"
-    },
-    {
-     "type": "crumbs",
-     "on": "MIK",
-     "t": 1.6,
-     "tex": "sand"
-    },
-    {
-     "type": "crumbs",
-     "on": "MIK",
-     "t": 2,
-     "tex": "sand"
-    },
     {
      "type": "dust",
      "on": "MIK",
@@ -1453,6 +1738,144 @@
      "on": "MIK",
      "t": 1.5,
      "tex": "sand"
+    },
+    {
+     "type": "crumbs",
+     "on": "JJ",
+     "t": 0.55,
+     "tex": "sand"
+    },
+    {
+     "type": "crumbs",
+     "on": "JJ",
+     "t": 1.35,
+     "tex": "sand"
+    },
+    {
+     "type": "crumbs",
+     "on": "JJ",
+     "t": 2.15,
+     "tex": "sand"
+    },
+    {
+     "tex": "sand",
+     "type": "crumbs",
+     "on": "MIK",
+     "t": 0.31,
+     "at": [
+      -94.19,
+      0,
+      -6.48
+     ],
+     "count": 5,
+     "speed": 1.6,
+     "up": 3,
+     "key": "dig",
+     "auto": true,
+     "seed": 1098
+    },
+    {
+     "tex": "sand",
+     "type": "crumbs",
+     "on": "MIK",
+     "t": 0.66,
+     "at": [
+      -94.02,
+      1.5,
+      -5.39
+     ],
+     "dir": [
+      0.4,
+      0,
+      2.57
+     ],
+     "fall": 1.5,
+     "count": 6,
+     "speed": 0.8,
+     "up": 1.4,
+     "key": "dig toss",
+     "auto": true,
+     "seed": 1099
+    },
+    {
+     "tex": "sand",
+     "type": "crumbs",
+     "on": "MIK",
+     "t": 1.16,
+     "at": [
+      -94.19,
+      0,
+      -6.48
+     ],
+     "count": 5,
+     "speed": 1.6,
+     "up": 3,
+     "key": "dig",
+     "auto": true,
+     "seed": 1100
+    },
+    {
+     "tex": "sand",
+     "type": "crumbs",
+     "on": "MIK",
+     "t": 1.51,
+     "at": [
+      -94.02,
+      1.5,
+      -5.39
+     ],
+     "dir": [
+      0.4,
+      0,
+      2.57
+     ],
+     "fall": 1.5,
+     "count": 6,
+     "speed": 0.8,
+     "up": 1.4,
+     "key": "dig toss",
+     "auto": true,
+     "seed": 1101
+    },
+    {
+     "tex": "sand",
+     "type": "crumbs",
+     "on": "MIK",
+     "t": 2.01,
+     "at": [
+      -94.19,
+      0,
+      -6.48
+     ],
+     "count": 5,
+     "speed": 1.6,
+     "up": 3,
+     "key": "dig",
+     "auto": true,
+     "seed": 1102
+    },
+    {
+     "tex": "sand",
+     "type": "crumbs",
+     "on": "MIK",
+     "t": 2.36,
+     "at": [
+      -94.02,
+      1.5,
+      -5.39
+     ],
+     "dir": [
+      0.4,
+      0,
+      2.57
+     ],
+     "fall": 1.5,
+     "count": 6,
+     "speed": 0.8,
+     "up": 1.4,
+     "key": "dig toss",
+     "auto": true,
+     "seed": 1103
     }
    ],
    "props": [
@@ -1633,7 +2056,1344 @@
    }
   },
   {
-   "dur": 2.76,
+   "dur": 1.5,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "MIK": {
+     "place": [
+      -95.7,
+      -6.75,
+      -90
+     ],
+     "pose": "hand_to_mouth",
+     "face": "smug",
+     "act": [
+      {
+       "t": 0.6,
+       "pose": "wave_hi"
+      },
+      {
+       "t": 0.7,
+       "cycle": "wave",
+       "cdur": 0.75
+      },
+      {
+       "t": 0.05,
+       "turn": 3,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 0.95,
+       "turn": -3,
+       "dur": 0.44,
+       "sway": true
+      }
+     ],
+     "props": [
+      {
+       "kind": "spade",
+       "hand": "Left"
+      }
+     ]
+    },
+    "SIS": {
+     "place": [
+      -83.5,
+      -1.25,
+      46.5
+     ],
+     "pose": "sneak",
+     "face": "joy",
+     "act": [
+      {
+       "t": 0.2,
+       "walk": [
+        [
+         -89.3,
+         -6.75
+        ]
+       ],
+       "dur": 1.2
+      }
+     ]
+    },
+    "JJ": {
+     "place": [
+      -92.5,
+      -6.75,
+      0
+     ],
+     "pose": "sleep_back",
+     "face": "closed",
+     "act": [
+      {
+       "t": 0,
+       "do": "snore",
+       "ddur": 1.5,
+       "lying": true
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "MIK",
+    "eye": [
+     -93.5,
+     4.2,
+     2.25
+    ],
+    "look": [
+     -92,
+     2.6,
+     -5.75
+    ],
+    "fov": 52
+   },
+   "props": [
+    {
+     "kind": "mound",
+     "at": [
+      -92.5,
+      0.35,
+      -7.65
+     ],
+     "scale": 0.14
+    },
+    {
+     "kind": "sandpile3",
+     "at": [
+      -99.5,
+      0,
+      -9.35
+     ],
+     "scale": 0.25
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -230,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -207.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -185,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -162.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -140,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -117.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -95,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -72.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -50,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -27.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      17.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      40,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    }
+   ],
+   "keep_hands": true
+  },
+  {
+   "dur": 2,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      -92.5,
+      -6.75,
+      0
+     ],
+     "pose": "sleep_back",
+     "face": "closed",
+     "act": [
+      {
+       "t": 0,
+       "do": "snore",
+       "ddur": 2,
+       "lying": true
+      }
+     ]
+    },
+    "MIK": {
+     "place": [
+      -95.7,
+      -6.75,
+      -81.1
+     ],
+     "pose": "stand_neutral",
+     "face": "smug",
+     "act": [
+      {
+       "t": 0.05,
+       "dig": [
+        -94.19,
+        0,
+        -6.48
+       ],
+       "dur": 1.85,
+       "every": 0.85
+      }
+     ],
+     "props": [
+      {
+       "kind": "spade",
+       "hand": "Right"
+      }
+     ]
+    },
+    "SIS": {
+     "place": [
+      -89.3,
+      -6.75,
+      81.1
+     ],
+     "pose": "hand_to_mouth",
+     "face": "laugh",
+     "act": [
+      {
+       "t": 0.15,
+       "pose": "hand_to_mouth"
+      },
+      {
+       "t": 0.05,
+       "turn": 3,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 0.95,
+       "turn": -3,
+       "dur": 0.72,
+       "sway": true
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "MIK",
+    "eye": [
+     -95.5,
+     4,
+     -14.25
+    ],
+    "look": [
+     -94,
+     1.6,
+     -7.25
+    ],
+    "fov": 48
+   },
+   "fx": [
+    {
+     "tex": "sand",
+     "type": "crumbs",
+     "on": "MIK",
+     "t": 0.31,
+     "at": [
+      -94.19,
+      0,
+      -6.48
+     ],
+     "count": 5,
+     "speed": 1.6,
+     "up": 3,
+     "key": "dig",
+     "auto": true,
+     "seed": 1360
+    },
+    {
+     "tex": "sand",
+     "type": "crumbs",
+     "on": "MIK",
+     "t": 0.66,
+     "at": [
+      -94.02,
+      1.5,
+      -5.39
+     ],
+     "dir": [
+      0.4,
+      0,
+      2.57
+     ],
+     "fall": 1.5,
+     "count": 6,
+     "speed": 0.8,
+     "up": 1.4,
+     "key": "dig toss",
+     "auto": true,
+     "seed": 1361
+    },
+    {
+     "tex": "sand",
+     "type": "crumbs",
+     "on": "MIK",
+     "t": 1.16,
+     "at": [
+      -94.19,
+      0,
+      -6.48
+     ],
+     "count": 5,
+     "speed": 1.6,
+     "up": 3,
+     "key": "dig",
+     "auto": true,
+     "seed": 1362
+    },
+    {
+     "tex": "sand",
+     "type": "crumbs",
+     "on": "MIK",
+     "t": 1.51,
+     "at": [
+      -94.02,
+      1.5,
+      -5.39
+     ],
+     "dir": [
+      0.4,
+      0,
+      2.57
+     ],
+     "fall": 1.5,
+     "count": 6,
+     "speed": 0.8,
+     "up": 1.4,
+     "key": "dig toss",
+     "auto": true,
+     "seed": 1363
+    }
+   ],
+   "props": [
+    {
+     "kind": "mound",
+     "at": [
+      -92.5,
+      0.35,
+      -7.65
+     ],
+     "scale": 0.145,
+     "t1": 0.73
+    },
+    {
+     "kind": "mound",
+     "at": [
+      -92.5,
+      0.35,
+      -7.65
+     ],
+     "scale": 0.15,
+     "t0": 0.73,
+     "t1": 1.27
+    },
+    {
+     "kind": "mound",
+     "at": [
+      -92.5,
+      0.35,
+      -7.65
+     ],
+     "scale": 0.155,
+     "t0": 1.27
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -230,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -207.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -185,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -162.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -140,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -117.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -95,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -72.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -50,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -27.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      17.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      40,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    }
+   ]
+  },
+  {
+   "dur": 1.5,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "SIS": {
+     "place": [
+      -89.3,
+      -6.75,
+      81.1
+     ],
+     "pose": "stand_neutral",
+     "face": "joy",
+     "act": [
+      {
+       "t": 0.05,
+       "dig": [
+        -90.66,
+        0,
+        -7.47
+       ],
+       "dur": 1.35,
+       "every": 0.85
+      }
+     ],
+     "props": [
+      {
+       "kind": "spade",
+       "hand": "Right"
+      }
+     ]
+    },
+    "JJ": {
+     "place": [
+      -92.5,
+      -6.75,
+      0
+     ],
+     "pose": "sleep_back",
+     "face": "closed",
+     "act": [
+      {
+       "t": 0,
+       "do": "snore",
+       "ddur": 1.5,
+       "lying": true
+      }
+     ]
+    },
+    "MIK": {
+     "place": [
+      -95.7,
+      -6.75,
+      -81.1
+     ],
+     "pose": "stand_neutral",
+     "face": "smug",
+     "act": [
+      {
+       "t": 0.17,
+       "dig": [
+        -94.19,
+        0,
+        -6.48
+       ],
+       "dur": 1.23,
+       "every": 0.91
+      }
+     ],
+     "props": [
+      {
+       "kind": "spade",
+       "hand": "Right"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "SIS",
+    "eye": [
+     -85,
+     5.4,
+     -12.25
+    ],
+    "look": [
+     -91.5,
+     2.2,
+     -7.35
+    ],
+    "fov": 46
+   },
+   "fx": [
+    {
+     "tex": "sand",
+     "type": "crumbs",
+     "on": "SIS",
+     "t": 0.31,
+     "at": [
+      -90.66,
+      0,
+      -7.47
+     ],
+     "count": 5,
+     "speed": 1.6,
+     "up": 3,
+     "key": "dig",
+     "auto": true,
+     "seed": 1491
+    },
+    {
+     "tex": "sand",
+     "type": "crumbs",
+     "on": "MIK",
+     "t": 0.44,
+     "at": [
+      -94.19,
+      0,
+      -6.48
+     ],
+     "count": 5,
+     "speed": 1.6,
+     "up": 3,
+     "key": "dig",
+     "auto": true,
+     "seed": 1492
+    },
+    {
+     "tex": "sand",
+     "type": "crumbs",
+     "on": "SIS",
+     "t": 0.66,
+     "at": [
+      -90.49,
+      1.5,
+      -8.56
+     ],
+     "dir": [
+      0.4,
+      0,
+      -2.57
+     ],
+     "fall": 1.5,
+     "count": 6,
+     "speed": 0.8,
+     "up": 1.4,
+     "key": "dig toss",
+     "auto": true,
+     "seed": 1493
+    },
+    {
+     "tex": "sand",
+     "type": "crumbs",
+     "on": "MIK",
+     "t": 0.83,
+     "at": [
+      -94.02,
+      1.5,
+      -5.39
+     ],
+     "dir": [
+      0.4,
+      0,
+      2.57
+     ],
+     "fall": 1.5,
+     "count": 6,
+     "speed": 0.8,
+     "up": 1.4,
+     "key": "dig toss",
+     "auto": true,
+     "seed": 1494
+    },
+    {
+     "tex": "sand",
+     "type": "crumbs",
+     "on": "SIS",
+     "t": 1.16,
+     "at": [
+      -90.66,
+      0,
+      -7.47
+     ],
+     "count": 5,
+     "speed": 1.6,
+     "up": 3,
+     "key": "dig",
+     "auto": true,
+     "seed": 1495
+    }
+   ],
+   "props": [
+    {
+     "kind": "mound",
+     "at": [
+      -92.5,
+      0.35,
+      -7.65
+     ],
+     "scale": 0.16
+    },
+    {
+     "kind": "sandpile3",
+     "at": [
+      -99.5,
+      0,
+      -9.35
+     ],
+     "scale": 0.25
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -230,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -207.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -185,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -162.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -140,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -117.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -95,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -72.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -50,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -27.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      17.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      40,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      62.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    }
+   ],
+   "back": true
+  },
+  {
+   "dur": 2,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      -92.5,
+      -6.75,
+      0
+     ],
+     "pose": "sleep_back",
+     "face": "closed",
+     "act": [
+      {
+       "t": 0,
+       "do": "snore",
+       "ddur": 2,
+       "lying": true
+      }
+     ]
+    },
+    "MIK": {
+     "place": [
+      -95.7,
+      -6.75,
+      -81.1
+     ],
+     "pose": "stand_neutral",
+     "face": "laugh",
+     "act": [
+      {
+       "t": 0.05,
+       "dig": [
+        -94.19,
+        0,
+        -6.48
+       ],
+       "dur": 1.85,
+       "every": 0.85
+      }
+     ],
+     "props": [
+      {
+       "kind": "spade",
+       "hand": "Right"
+      }
+     ]
+    },
+    "SIS": {
+     "place": [
+      -89.3,
+      -6.75,
+      81.1
+     ],
+     "pose": "stand_neutral",
+     "face": "laugh",
+     "act": [
+      {
+       "t": 0.17,
+       "dig": [
+        -90.66,
+        0,
+        -7.47
+       ],
+       "dur": 1.73,
+       "every": 0.91
+      }
+     ],
+     "props": [
+      {
+       "kind": "spade",
+       "hand": "Right"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "eye": [
+     -91.9,
+     9,
+     -13.75
+    ],
+    "look": [
+     -92.5,
+     0.6,
+     -6.55
+    ],
+    "fov": 46
+   },
+   "fx": [
+    {
+     "type": "poof",
+     "on": "JJ",
+     "t": 0.6,
+     "color": [
+      230,
+      215,
+      160
+     ]
+    },
+    {
+     "type": "poof",
+     "on": "JJ",
+     "t": 1.3,
+     "color": [
+      230,
+      215,
+      160
+     ]
+    },
+    {
+     "tex": "sand",
+     "type": "crumbs",
+     "on": "MIK",
+     "t": 0.31,
+     "at": [
+      -94.19,
+      0,
+      -6.48
+     ],
+     "count": 5,
+     "speed": 1.6,
+     "up": 3,
+     "key": "dig",
+     "auto": true,
+     "seed": 1622
+    },
+    {
+     "tex": "sand",
+     "type": "crumbs",
+     "on": "SIS",
+     "t": 0.44,
+     "at": [
+      -90.66,
+      0,
+      -7.47
+     ],
+     "count": 5,
+     "speed": 1.6,
+     "up": 3,
+     "key": "dig",
+     "auto": true,
+     "seed": 1623
+    },
+    {
+     "tex": "sand",
+     "type": "crumbs",
+     "on": "MIK",
+     "t": 0.66,
+     "at": [
+      -94.02,
+      1.5,
+      -5.39
+     ],
+     "dir": [
+      0.4,
+      0,
+      2.57
+     ],
+     "fall": 1.5,
+     "count": 6,
+     "speed": 0.8,
+     "up": 1.4,
+     "key": "dig toss",
+     "auto": true,
+     "seed": 1624
+    },
+    {
+     "tex": "sand",
+     "type": "crumbs",
+     "on": "SIS",
+     "t": 0.83,
+     "at": [
+      -90.49,
+      1.5,
+      -8.56
+     ],
+     "dir": [
+      0.4,
+      0,
+      -2.57
+     ],
+     "fall": 1.5,
+     "count": 6,
+     "speed": 0.8,
+     "up": 1.4,
+     "key": "dig toss",
+     "auto": true,
+     "seed": 1625
+    },
+    {
+     "tex": "sand",
+     "type": "crumbs",
+     "on": "MIK",
+     "t": 1.16,
+     "at": [
+      -94.19,
+      0,
+      -6.48
+     ],
+     "count": 5,
+     "speed": 1.6,
+     "up": 3,
+     "key": "dig",
+     "auto": true,
+     "seed": 1626
+    },
+    {
+     "tex": "sand",
+     "type": "crumbs",
+     "on": "SIS",
+     "t": 1.35,
+     "at": [
+      -90.66,
+      0,
+      -7.47
+     ],
+     "count": 5,
+     "speed": 1.6,
+     "up": 3,
+     "key": "dig",
+     "auto": true,
+     "seed": 1627
+    },
+    {
+     "tex": "sand",
+     "type": "crumbs",
+     "on": "MIK",
+     "t": 1.51,
+     "at": [
+      -94.02,
+      1.5,
+      -5.39
+     ],
+     "dir": [
+      0.4,
+      0,
+      2.57
+     ],
+     "fall": 1.5,
+     "count": 6,
+     "speed": 0.8,
+     "up": 1.4,
+     "key": "dig toss",
+     "auto": true,
+     "seed": 1628
+    },
+    {
+     "tex": "sand",
+     "type": "crumbs",
+     "on": "SIS",
+     "t": 1.74,
+     "at": [
+      -90.49,
+      1.5,
+      -8.56
+     ],
+     "dir": [
+      0.4,
+      0,
+      -2.57
+     ],
+     "fall": 1.5,
+     "count": 6,
+     "speed": 0.8,
+     "up": 1.4,
+     "key": "dig toss",
+     "auto": true,
+     "seed": 1629
+    }
+   ],
+   "props": [
+    {
+     "kind": "mound",
+     "at": [
+      -92.5,
+      0.35,
+      -7.65
+     ],
+     "scale": 0.16,
+     "t1": 0.6
+    },
+    {
+     "kind": "mound",
+     "at": [
+      -92.5,
+      0.35,
+      -7.65
+     ],
+     "scale": 0.17,
+     "t0": 0.6,
+     "t1": 1.3
+    },
+    {
+     "kind": "mound",
+     "at": [
+      -92.5,
+      0.35,
+      -7.65
+     ],
+     "scale": 0.18,
+     "t0": 1.3
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -230,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -207.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -185,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -162.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -140,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -117.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -95,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -72.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -50,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -27.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      17.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      40,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    }
+   ]
+  },
+  {
+   "dur": 3.63,
    "at": [
     0,
     0,
@@ -1664,89 +3424,24 @@
       -6.75,
       -81.1
      ],
-     "pose": "dig",
+     "pose": "stand_neutral",
      "face": "laugh",
      "act": [
       {
-       "t": 0,
-       "pose": "dig"
-      },
-      {
-       "t": 0.4,
-       "pose": "push_hands"
-      },
-      {
-       "t": 0.8,
-       "pose": "dig"
-      },
-      {
-       "t": 1.2,
-       "pose": "push_hands"
-      },
-      {
-       "t": 1.6,
-       "pose": "dig"
-      },
-      {
-       "t": 2,
-       "pose": "push_hands"
-      },
-      {
-       "t": 2.4,
-       "pose": "dig"
-      },
-      {
        "t": 0.05,
-       "turn": 3,
-       "dur": 0.72,
-       "sway": true
-      },
-      {
-       "t": 0.1,
-       "lift": 0.07,
-       "dur": 0.63,
-       "sway": true
-      },
-      {
-       "t": 0.95,
-       "turn": -6,
-       "dur": 0.72,
-       "sway": true
-      },
-      {
-       "t": 1,
-       "lift": 0.07,
-       "dur": 0.63,
-       "sway": true
-      },
-      {
-       "t": 1.85,
-       "turn": 3,
-       "dur": 0.72,
-       "sway": true
-      },
-      {
-       "t": 1.9,
-       "lift": 0.07,
-       "dur": 0.63,
-       "sway": true
+       "dig": [
+        -94.19,
+        0,
+        -6.48
+       ],
+       "dur": 3.48,
+       "every": 0.85
       }
      ],
-     "wear": [
+     "props": [
       {
        "kind": "spade",
-       "part": "Right Arm",
-       "at": [
-        0,
-        -0.9,
-        -0.1
-       ],
-       "scale": 0.07,
-       "turn": [
-        180,
-        0,
-        0
-       ]
+       "hand": "Right"
       }
      ]
     },
@@ -1756,85 +3451,24 @@
       -6.75,
       81.1
      ],
-     "pose": "dig",
+     "pose": "stand_neutral",
      "face": "laugh",
      "act": [
       {
-       "t": 0.1,
-       "pose": "push_hands"
-      },
-      {
-       "t": 0.55,
-       "pose": "dig"
-      },
-      {
-       "t": 1,
-       "pose": "push_hands"
-      },
-      {
-       "t": 1.45,
-       "pose": "dig"
-      },
-      {
-       "t": 1.9,
-       "pose": "push_hands"
-      },
-      {
-       "t": 2.35,
-       "pose": "dig"
-      },
-      {
-       "t": 0.05,
-       "turn": 3,
-       "dur": 0.72,
-       "sway": true
-      },
-      {
-       "t": 0.1,
-       "lift": 0.07,
-       "dur": 0.63,
-       "sway": true
-      },
-      {
-       "t": 0.95,
-       "turn": -6,
-       "dur": 0.72,
-       "sway": true
-      },
-      {
-       "t": 1,
-       "lift": 0.07,
-       "dur": 0.63,
-       "sway": true
-      },
-      {
-       "t": 1.85,
-       "turn": 3,
-       "dur": 0.72,
-       "sway": true
-      },
-      {
-       "t": 1.9,
-       "lift": 0.07,
-       "dur": 0.63,
-       "sway": true
+       "t": 0.17,
+       "dig": [
+        -90.66,
+        0,
+        -7.47
+       ],
+       "dur": 3.36,
+       "every": 0.91
       }
      ],
-     "wear": [
+     "props": [
       {
        "kind": "spade_wood",
-       "part": "Right Arm",
-       "at": [
-        0,
-        -0.9,
-        -0.1
-       ],
-       "scale": 0.07,
-       "turn": [
-        180,
-        0,
-        0
-       ]
+       "hand": "Right"
       }
      ]
     }
@@ -1857,30 +3491,6 @@
    },
    "fx": [
     {
-     "type": "crumbs",
-     "on": "MIK",
-     "t": 0.3,
-     "tex": "sand"
-    },
-    {
-     "type": "crumbs",
-     "on": "SIS",
-     "t": 0.8,
-     "tex": "sand"
-    },
-    {
-     "type": "crumbs",
-     "on": "MIK",
-     "t": 1.4,
-     "tex": "sand"
-    },
-    {
-     "type": "crumbs",
-     "on": "SIS",
-     "t": 1.9,
-     "tex": "sand"
-    },
-    {
      "type": "dust",
      "on": "JJ",
      "t": 1.2,
@@ -1890,49 +3500,321 @@
      "tex": "sand",
      "type": "crumbs",
      "on": "MIK",
-     "t": 0.85,
-     "count": 4,
-     "speed": 2.4,
-     "up": 5,
+     "t": 0.31,
+     "at": [
+      -94.19,
+      0,
+      -6.48
+     ],
+     "count": 5,
+     "speed": 1.6,
+     "up": 3,
      "key": "dig",
      "auto": true,
-     "seed": 1098
+     "seed": 1753
     },
     {
      "tex": "sand",
      "type": "crumbs",
      "on": "SIS",
-     "t": 1.5,
-     "count": 4,
-     "speed": 2.4,
-     "up": 5,
+     "t": 0.44,
+     "at": [
+      -90.66,
+      0,
+      -7.47
+     ],
+     "count": 5,
+     "speed": 1.6,
+     "up": 3,
      "key": "dig",
      "auto": true,
-     "seed": 1099
-    },
-    {
-     "tex": "sand",
-     "type": "crumbs",
-     "on": "SIS",
-     "t": 2.4,
-     "count": 4,
-     "speed": 2.4,
-     "up": 5,
-     "key": "dig",
-     "auto": true,
-     "seed": 1100
+     "seed": 1754
     },
     {
      "tex": "sand",
      "type": "crumbs",
      "on": "MIK",
-     "t": 2.45,
-     "count": 4,
-     "speed": 2.4,
-     "up": 5,
+     "t": 0.66,
+     "at": [
+      -94.02,
+      1.5,
+      -5.39
+     ],
+     "dir": [
+      0.4,
+      0,
+      2.57
+     ],
+     "fall": 1.5,
+     "count": 6,
+     "speed": 0.8,
+     "up": 1.4,
+     "key": "dig toss",
+     "auto": true,
+     "seed": 1755
+    },
+    {
+     "tex": "sand",
+     "type": "crumbs",
+     "on": "SIS",
+     "t": 0.83,
+     "at": [
+      -90.49,
+      1.5,
+      -8.56
+     ],
+     "dir": [
+      0.4,
+      0,
+      -2.57
+     ],
+     "fall": 1.5,
+     "count": 6,
+     "speed": 0.8,
+     "up": 1.4,
+     "key": "dig toss",
+     "auto": true,
+     "seed": 1756
+    },
+    {
+     "tex": "sand",
+     "type": "crumbs",
+     "on": "MIK",
+     "t": 1.16,
+     "at": [
+      -94.19,
+      0,
+      -6.48
+     ],
+     "count": 5,
+     "speed": 1.6,
+     "up": 3,
      "key": "dig",
      "auto": true,
-     "seed": 1101
+     "seed": 1757
+    },
+    {
+     "tex": "sand",
+     "type": "crumbs",
+     "on": "SIS",
+     "t": 1.35,
+     "at": [
+      -90.66,
+      0,
+      -7.47
+     ],
+     "count": 5,
+     "speed": 1.6,
+     "up": 3,
+     "key": "dig",
+     "auto": true,
+     "seed": 1758
+    },
+    {
+     "tex": "sand",
+     "type": "crumbs",
+     "on": "MIK",
+     "t": 1.51,
+     "at": [
+      -94.02,
+      1.5,
+      -5.39
+     ],
+     "dir": [
+      0.4,
+      0,
+      2.57
+     ],
+     "fall": 1.5,
+     "count": 6,
+     "speed": 0.8,
+     "up": 1.4,
+     "key": "dig toss",
+     "auto": true,
+     "seed": 1759
+    },
+    {
+     "tex": "sand",
+     "type": "crumbs",
+     "on": "SIS",
+     "t": 1.74,
+     "at": [
+      -90.49,
+      1.5,
+      -8.56
+     ],
+     "dir": [
+      0.4,
+      0,
+      -2.57
+     ],
+     "fall": 1.5,
+     "count": 6,
+     "speed": 0.8,
+     "up": 1.4,
+     "key": "dig toss",
+     "auto": true,
+     "seed": 1760
+    },
+    {
+     "tex": "sand",
+     "type": "crumbs",
+     "on": "MIK",
+     "t": 2.01,
+     "at": [
+      -94.19,
+      0,
+      -6.48
+     ],
+     "count": 5,
+     "speed": 1.6,
+     "up": 3,
+     "key": "dig",
+     "auto": true,
+     "seed": 1761
+    },
+    {
+     "tex": "sand",
+     "type": "crumbs",
+     "on": "SIS",
+     "t": 2.26,
+     "at": [
+      -90.66,
+      0,
+      -7.47
+     ],
+     "count": 5,
+     "speed": 1.6,
+     "up": 3,
+     "key": "dig",
+     "auto": true,
+     "seed": 1762
+    },
+    {
+     "tex": "sand",
+     "type": "crumbs",
+     "on": "MIK",
+     "t": 2.36,
+     "at": [
+      -94.02,
+      1.5,
+      -5.39
+     ],
+     "dir": [
+      0.4,
+      0,
+      2.57
+     ],
+     "fall": 1.5,
+     "count": 6,
+     "speed": 0.8,
+     "up": 1.4,
+     "key": "dig toss",
+     "auto": true,
+     "seed": 1763
+    },
+    {
+     "tex": "sand",
+     "type": "crumbs",
+     "on": "SIS",
+     "t": 2.65,
+     "at": [
+      -90.49,
+      1.5,
+      -8.56
+     ],
+     "dir": [
+      0.4,
+      0,
+      -2.57
+     ],
+     "fall": 1.5,
+     "count": 6,
+     "speed": 0.8,
+     "up": 1.4,
+     "key": "dig toss",
+     "auto": true,
+     "seed": 1764
+    },
+    {
+     "tex": "sand",
+     "type": "crumbs",
+     "on": "MIK",
+     "t": 2.85,
+     "at": [
+      -94.19,
+      0,
+      -6.48
+     ],
+     "count": 5,
+     "speed": 1.6,
+     "up": 3,
+     "key": "dig",
+     "auto": true,
+     "seed": 1765
+    },
+    {
+     "tex": "sand",
+     "type": "crumbs",
+     "on": "SIS",
+     "t": 3.17,
+     "at": [
+      -90.66,
+      0,
+      -7.47
+     ],
+     "count": 5,
+     "speed": 1.6,
+     "up": 3,
+     "key": "dig",
+     "auto": true,
+     "seed": 1766
+    },
+    {
+     "tex": "sand",
+     "type": "crumbs",
+     "on": "MIK",
+     "t": 3.21,
+     "at": [
+      -94.02,
+      1.5,
+      -5.39
+     ],
+     "dir": [
+      0.4,
+      0,
+      2.57
+     ],
+     "fall": 1.5,
+     "count": 6,
+     "speed": 0.8,
+     "up": 1.4,
+     "key": "dig toss",
+     "auto": true,
+     "seed": 1767
+    },
+    {
+     "tex": "sand",
+     "type": "crumbs",
+     "on": "SIS",
+     "t": 3.56,
+     "at": [
+      -90.49,
+      1.5,
+      -8.56
+     ],
+     "dir": [
+      0.4,
+      0,
+      -2.57
+     ],
+     "fall": 1.5,
+     "count": 6,
+     "speed": 0.8,
+     "up": 1.4,
+     "key": "dig toss",
+     "auto": true,
+     "seed": 1768
     }
    ],
    "props": [
@@ -2114,7 +3996,7 @@
    }
   },
   {
-   "dur": 2.82,
+   "dur": 3.09,
    "at": [
     0,
     0,
@@ -2145,72 +4027,51 @@
       -7.75,
       -90
      ],
-     "pose": "dig",
+     "pose": "stand_neutral",
      "face": "smug",
      "act": [
       {
-       "t": 0,
-       "pose": "push_hands"
-      },
-      {
-       "t": 0.35,
-       "pose": "dig"
-      },
-      {
-       "t": 0.7,
-       "pose": "push_hands"
-      },
-      {
-       "t": 1.05,
-       "pose": "dig"
-      },
-      {
-       "t": 1.4,
-       "pose": "push_hands"
-      },
-      {
-       "t": 1.75,
-       "pose": "dig"
-      },
-      {
-       "t": 2.1,
-       "pose": "push_hands"
-      },
-      {
        "t": 0.05,
-       "turn": 3,
-       "dur": 0.72,
-       "sway": true
-      },
+       "dig": [
+        -94.05,
+        0,
+        -7.25
+       ],
+       "dur": 2.94,
+       "every": 0.85
+      }
+     ],
+     "props": [
       {
-       "t": 0.1,
-       "lift": 0.07,
-       "dur": 0.63,
-       "sway": true
-      },
+       "kind": "spade",
+       "hand": "Right"
+      }
+     ]
+    },
+    "SIS": {
+     "place": [
+      -89.3,
+      -6.75,
+      72.6
+     ],
+     "pose": "stand_neutral",
+     "face": "laugh",
+     "act": [
       {
-       "t": 0.95,
-       "turn": -6,
-       "dur": 0.72,
-       "sway": true
-      },
+       "t": 0.17,
+       "dig": [
+        -90.53,
+        0,
+        -7.66
+       ],
+       "dur": 2.82,
+       "every": 0.91
+      }
+     ],
+     "props": [
       {
-       "t": 1,
-       "lift": 0.07,
-       "dur": 0.63,
-       "sway": true
-      },
-      {
-       "t": 1.85,
-       "turn": 3,
-       "dur": 0.72,
-       "sway": true
-      },
-      {
-       "t": 1.9,
-       "lift": 0.07,
-       "dur": 0.63,
-       "sway": true
+       "kind": "spade",
+       "hand": "Right"
       }
      ]
     }
@@ -2218,24 +4079,18 @@
    "cam": {
     "on": "MIK",
     "eye": [
-     -91,
-     9,
-     -3.25
+     -88,
+     6.5,
+     -13.75
     ],
     "look": [
-     -92.5,
-     0,
-     -7.75
+     -92.8,
+     1,
+     -7.05
     ],
     "fov": 46
    },
    "fx": [
-    {
-     "type": "crumbs",
-     "on": "MIK",
-     "t": 0.2,
-     "tex": "sand"
-    },
     {
      "type": "poof",
      "on": "MIK",
@@ -2245,25 +4100,241 @@
      "tex": "sand",
      "type": "crumbs",
      "on": "MIK",
-     "t": 1.1,
-     "count": 4,
-     "speed": 2.4,
-     "up": 5,
+     "t": 0.31,
+     "at": [
+      -94.05,
+      0,
+      -7.25
+     ],
+     "count": 5,
+     "speed": 1.6,
+     "up": 3,
      "key": "dig",
      "auto": true,
-     "seed": 1229
+     "seed": 1884
+    },
+    {
+     "tex": "sand",
+     "type": "crumbs",
+     "on": "SIS",
+     "t": 0.44,
+     "at": [
+      -90.53,
+      0,
+      -7.66
+     ],
+     "count": 5,
+     "speed": 1.6,
+     "up": 3,
+     "key": "dig",
+     "auto": true,
+     "seed": 1885
     },
     {
      "tex": "sand",
      "type": "crumbs",
      "on": "MIK",
-     "t": 1.8,
-     "count": 4,
-     "speed": 2.4,
-     "up": 5,
+     "t": 0.66,
+     "at": [
+      -94.05,
+      1.5,
+      -6.15
+     ],
+     "dir": [
+      0,
+      0,
+      2.6
+     ],
+     "fall": 1.5,
+     "count": 6,
+     "speed": 0.8,
+     "up": 1.4,
+     "key": "dig toss",
+     "auto": true,
+     "seed": 1886
+    },
+    {
+     "tex": "sand",
+     "type": "crumbs",
+     "on": "SIS",
+     "t": 0.83,
+     "at": [
+      -90.2,
+      1.5,
+      -8.71
+     ],
+     "dir": [
+      0.78,
+      0,
+      -2.48
+     ],
+     "fall": 1.5,
+     "count": 6,
+     "speed": 0.8,
+     "up": 1.4,
+     "key": "dig toss",
+     "auto": true,
+     "seed": 1887
+    },
+    {
+     "tex": "sand",
+     "type": "crumbs",
+     "on": "MIK",
+     "t": 1.16,
+     "at": [
+      -94.05,
+      0,
+      -7.25
+     ],
+     "count": 5,
+     "speed": 1.6,
+     "up": 3,
      "key": "dig",
      "auto": true,
-     "seed": 1230
+     "seed": 1888
+    },
+    {
+     "tex": "sand",
+     "type": "crumbs",
+     "on": "SIS",
+     "t": 1.35,
+     "at": [
+      -90.53,
+      0,
+      -7.66
+     ],
+     "count": 5,
+     "speed": 1.6,
+     "up": 3,
+     "key": "dig",
+     "auto": true,
+     "seed": 1889
+    },
+    {
+     "tex": "sand",
+     "type": "crumbs",
+     "on": "MIK",
+     "t": 1.51,
+     "at": [
+      -94.05,
+      1.5,
+      -6.15
+     ],
+     "dir": [
+      0,
+      0,
+      2.6
+     ],
+     "fall": 1.5,
+     "count": 6,
+     "speed": 0.8,
+     "up": 1.4,
+     "key": "dig toss",
+     "auto": true,
+     "seed": 1890
+    },
+    {
+     "tex": "sand",
+     "type": "crumbs",
+     "on": "SIS",
+     "t": 1.74,
+     "at": [
+      -90.2,
+      1.5,
+      -8.71
+     ],
+     "dir": [
+      0.78,
+      0,
+      -2.48
+     ],
+     "fall": 1.5,
+     "count": 6,
+     "speed": 0.8,
+     "up": 1.4,
+     "key": "dig toss",
+     "auto": true,
+     "seed": 1891
+    },
+    {
+     "tex": "sand",
+     "type": "crumbs",
+     "on": "MIK",
+     "t": 2.01,
+     "at": [
+      -94.05,
+      0,
+      -7.25
+     ],
+     "count": 5,
+     "speed": 1.6,
+     "up": 3,
+     "key": "dig",
+     "auto": true,
+     "seed": 1892
+    },
+    {
+     "tex": "sand",
+     "type": "crumbs",
+     "on": "SIS",
+     "t": 2.26,
+     "at": [
+      -90.53,
+      0,
+      -7.66
+     ],
+     "count": 5,
+     "speed": 1.6,
+     "up": 3,
+     "key": "dig",
+     "auto": true,
+     "seed": 1893
+    },
+    {
+     "tex": "sand",
+     "type": "crumbs",
+     "on": "MIK",
+     "t": 2.36,
+     "at": [
+      -94.05,
+      1.5,
+      -6.15
+     ],
+     "dir": [
+      0,
+      0,
+      2.6
+     ],
+     "fall": 1.5,
+     "count": 6,
+     "speed": 0.8,
+     "up": 1.4,
+     "key": "dig toss",
+     "auto": true,
+     "seed": 1894
+    },
+    {
+     "tex": "sand",
+     "type": "crumbs",
+     "on": "SIS",
+     "t": 2.65,
+     "at": [
+      -90.2,
+      1.5,
+      -8.71
+     ],
+     "dir": [
+      0.78,
+      0,
+      -2.48
+     ],
+     "fall": 1.5,
+     "count": 6,
+     "speed": 0.8,
+     "up": 1.4,
+     "key": "dig toss",
+     "auto": true,
+     "seed": 1895
     }
    ],
    "props": [
@@ -2403,17 +4474,27 @@
       -110
      ],
      "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      62.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
     }
    ],
    "gaze": {
     "on": "JJ",
     "who": [
-     "MIK"
+     "MIK",
+     "SIS"
     ]
    }
   },
   {
-   "dur": 2.08,
+   "dur": 1.8,
    "at": [
     0,
     0,
@@ -2452,43 +4533,15 @@
        "pose": "laugh_bend"
       },
       {
-       "t": 0.4,
-       "pose": "stand_smile"
-      },
-      {
-       "t": 0.8,
-       "pose": "laugh_bend"
-      },
-      {
-       "t": 1.2,
-       "pose": "stand_smile"
-      },
-      {
-       "t": 1.6,
-       "pose": "laugh_bend"
-      },
-      {
        "t": 0.05,
        "turn": 3,
        "dur": 0.72,
        "sway": true
       },
       {
-       "t": 0.1,
-       "lift": 0.07,
-       "dur": 0.63,
-       "sway": true
-      },
-      {
        "t": 0.95,
        "turn": -3,
-       "dur": 0.72,
-       "sway": true
-      },
-      {
-       "t": 1,
-       "lift": 0.07,
-       "dur": 0.63,
+       "dur": 0.68,
        "sway": true
       }
      ]
@@ -2507,16 +4560,14 @@
        "pose": "proud_hands_hips"
       },
       {
-       "t": 0.45,
-       "pose": "arms_up"
+       "t": 0.7,
+       "pose": "point_side_happy",
+       "dur": 0.3
       },
       {
-       "t": 0.9,
-       "pose": "proud_hands_hips"
-      },
-      {
-       "t": 1.35,
-       "pose": "arms_up"
+       "t": 1.3,
+       "pose": "proud_hands_hips",
+       "dur": 0.3
       },
       {
        "t": 0.05,
@@ -2525,21 +4576,9 @@
        "sway": true
       },
       {
-       "t": 0.1,
-       "lift": 0.07,
-       "dur": 0.63,
-       "sway": true
-      },
-      {
        "t": 0.95,
        "turn": -3,
-       "dur": 0.72,
-       "sway": true
-      },
-      {
-       "t": 1,
-       "lift": 0.07,
-       "dur": 0.63,
+       "dur": 0.68,
        "sway": true
       }
      ]
@@ -2697,6 +4736,249 @@
    }
   },
   {
+   "dur": 1.5,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "MIK": {
+     "place": [
+      -95.1,
+      -7.75,
+      -90
+     ],
+     "pose": "reach_table",
+     "face": "smug",
+     "act": [
+      {
+       "t": 0.9,
+       "pose": "proud_chest_out"
+      },
+      {
+       "t": 0.05,
+       "turn": 3,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 0.95,
+       "turn": -3,
+       "dur": 0.44,
+       "sway": true
+      }
+     ]
+    },
+    "JJ": {
+     "place": [
+      -92.5,
+      -6.75,
+      0
+     ],
+     "pose": "sleep_back",
+     "face": "closed",
+     "act": [
+      {
+       "t": 0,
+       "do": "snore",
+       "ddur": 1.5,
+       "lying": true
+      }
+     ]
+    },
+    "SIS": {
+     "place": [
+      -90.5,
+      -5.25,
+      61.5
+     ],
+     "pose": "laugh_bend",
+     "face": "laugh",
+     "act": [
+      {
+       "t": 0,
+       "pose": "hand_to_mouth"
+      },
+      {
+       "t": 0.05,
+       "turn": 3,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 0.95,
+       "turn": -3,
+       "dur": 0.44,
+       "sway": true
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "MIK",
+    "eye": [
+     -90,
+     5.6,
+     -13.95
+    ],
+    "look": [
+     -93.5,
+     2.2,
+     -7.75
+    ],
+    "fov": 48
+   },
+   "fx": [
+    {
+     "type": "crumbs",
+     "on": "MIK",
+     "t": 0.2,
+     "tex": "sand"
+    },
+    {
+     "type": "crumbs",
+     "on": "MIK",
+     "t": 0.5,
+     "tex": "sand"
+    },
+    {
+     "type": "sparkles",
+     "on": "MIK",
+     "t": 0.95
+    }
+   ],
+   "props": [
+    {
+     "kind": "sandbody",
+     "at": [
+      -92.5,
+      0.35,
+      -7.65
+     ],
+     "scale": 0.26
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -230,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -207.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -185,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -162.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -140,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -117.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -95,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -72.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -50,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -27.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      17.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      40,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    }
+   ]
+  },
+  {
    "dur": 1.8,
    "at": [
     0,
@@ -2721,6 +5003,60 @@
        "lying": true
       }
      ]
+    },
+    "MIK": {
+     "place": [
+      -96,
+      -14.25,
+      -153.4
+     ],
+     "pose": "sneak",
+     "face": "smug",
+     "act": [
+      {
+       "t": 0,
+       "pose": "sneak"
+      },
+      {
+       "t": 0.05,
+       "turn": 3,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 0.95,
+       "turn": -3,
+       "dur": 0.68,
+       "sway": true
+      }
+     ]
+    },
+    "SIS": {
+     "place": [
+      -89.5,
+      -15.25,
+      159.4
+     ],
+     "pose": "hand_to_mouth",
+     "face": "laugh",
+     "act": [
+      {
+       "t": 0.2,
+       "pose": "hand_to_mouth"
+      },
+      {
+       "t": 0.05,
+       "turn": 3,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 0.95,
+       "turn": -3,
+       "dur": 0.68,
+       "sway": true
+      }
+     ]
     }
    },
    "cam": {
@@ -2732,8 +5068,8 @@
     ],
     "look": [
      -92.5,
-     1,
-     -5.35
+     1.6,
+     -6.35
     ],
     "fov": 44
    },
@@ -2756,247 +5092,12 @@
      ],
      "scale": 0.029411764705882353,
      "yaw": 30.3,
+     "frames": [
+      "chicken_flap1",
+      "chicken_flap2"
+     ],
+     "every": 0.1,
      "t0": 0,
-     "t1": 0.1,
-     "to": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "tm": 0,
-     "dur": 1.3,
-     "arc": 1.5
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -83.5,
-      7.5,
-      -9.75
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 30.3,
-     "t0": 0.1,
-     "t1": 0.2,
-     "to": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "tm": 0,
-     "dur": 1.3,
-     "arc": 1.5
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -83.5,
-      7.5,
-      -9.75
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 30.3,
-     "t0": 0.2,
-     "t1": 0.3,
-     "to": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "tm": 0,
-     "dur": 1.3,
-     "arc": 1.5
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -83.5,
-      7.5,
-      -9.75
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 30.3,
-     "t0": 0.3,
-     "t1": 0.4,
-     "to": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "tm": 0,
-     "dur": 1.3,
-     "arc": 1.5
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -83.5,
-      7.5,
-      -9.75
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 30.3,
-     "t0": 0.4,
-     "t1": 0.5,
-     "to": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "tm": 0,
-     "dur": 1.3,
-     "arc": 1.5
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -83.5,
-      7.5,
-      -9.75
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 30.3,
-     "t0": 0.5,
-     "t1": 0.6,
-     "to": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "tm": 0,
-     "dur": 1.3,
-     "arc": 1.5
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -83.5,
-      7.5,
-      -9.75
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 30.3,
-     "t0": 0.6,
-     "t1": 0.7,
-     "to": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "tm": 0,
-     "dur": 1.3,
-     "arc": 1.5
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -83.5,
-      7.5,
-      -9.75
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 30.3,
-     "t0": 0.7,
-     "t1": 0.8,
-     "to": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "tm": 0,
-     "dur": 1.3,
-     "arc": 1.5
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -83.5,
-      7.5,
-      -9.75
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 30.3,
-     "t0": 0.8,
-     "t1": 0.9,
-     "to": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "tm": 0,
-     "dur": 1.3,
-     "arc": 1.5
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -83.5,
-      7.5,
-      -9.75
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 30.3,
-     "t0": 0.9,
-     "t1": 1,
-     "to": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "tm": 0,
-     "dur": 1.3,
-     "arc": 1.5
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -83.5,
-      7.5,
-      -9.75
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 30.3,
-     "t0": 1,
-     "t1": 1.1,
-     "to": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "tm": 0,
-     "dur": 1.3,
-     "arc": 1.5
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -83.5,
-      7.5,
-      -9.75
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 30.3,
-     "t0": 1.1,
-     "t1": 1.2,
-     "to": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "tm": 0,
-     "dur": 1.3,
-     "arc": 1.5
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -83.5,
-      7.5,
-      -9.75
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 30.3,
-     "t0": 1.2,
      "t1": 1.3,
      "to": [
       -92.5,
@@ -3016,320 +5117,12 @@
      ],
      "scale": 0.029411764705882353,
      "yaw": 180,
-     "t0": 1.3,
-     "t1": 1.55
-    },
-    {
-     "kind": "chicken_peck",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
+     "frames": [
+      "chicken",
+      "chicken_peck"
      ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 1.55,
-     "t1": 1.8
-    },
-    {
-     "kind": "chicken",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 1.8,
-     "t1": 2.05
-    },
-    {
-     "kind": "chicken_peck",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 2.05,
-     "t1": 2.3
-    },
-    {
-     "kind": "chicken",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 2.3,
-     "t1": 2.55
-    },
-    {
-     "kind": "chicken_peck",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 2.55,
-     "t1": 2.8
-    },
-    {
-     "kind": "chicken",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 2.8,
-     "t1": 3.05
-    },
-    {
-     "kind": "chicken_peck",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 3.05,
-     "t1": 3.3
-    },
-    {
-     "kind": "chicken",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 3.3,
-     "t1": 3.55
-    },
-    {
-     "kind": "chicken_peck",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 3.55,
-     "t1": 3.8
-    },
-    {
-     "kind": "chicken",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 3.8,
-     "t1": 4.05
-    },
-    {
-     "kind": "chicken_peck",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 4.05,
-     "t1": 4.3
-    },
-    {
-     "kind": "chicken",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 4.3,
-     "t1": 4.55
-    },
-    {
-     "kind": "chicken_peck",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 4.55,
-     "t1": 4.8
-    },
-    {
-     "kind": "chicken",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 4.8,
-     "t1": 5.05
-    },
-    {
-     "kind": "chicken_peck",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 5.05,
-     "t1": 5.3
-    },
-    {
-     "kind": "chicken",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 5.3,
-     "t1": 5.55
-    },
-    {
-     "kind": "chicken_peck",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 5.55,
-     "t1": 5.8
-    },
-    {
-     "kind": "chicken",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 5.8,
-     "t1": 6.05
-    },
-    {
-     "kind": "chicken_peck",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 6.05,
-     "t1": 6.3
-    },
-    {
-     "kind": "chicken",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 6.3,
-     "t1": 6.55
-    },
-    {
-     "kind": "chicken_peck",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 6.55,
-     "t1": 6.8
-    },
-    {
-     "kind": "chicken",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 6.8,
-     "t1": 7.05
-    },
-    {
-     "kind": "chicken_peck",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 7.05,
-     "t1": 7.3
-    },
-    {
-     "kind": "chicken",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 7.3,
-     "t1": 7.55
-    },
-    {
-     "kind": "chicken_peck",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 7.55,
-     "t1": 7.8
-    },
-    {
-     "kind": "chicken",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 7.8,
-     "t1": 8
+     "every": 0.25,
+     "t0": 1.3
     },
     {
      "kind": "seabuoy",
@@ -3477,9 +5270,8 @@
       {
        "t": 0.6,
        "face": "surprise",
-       "cycle": "shake",
-       "cdur": 0.5,
-       "hz": 3
+       "lift": 0.2,
+       "dur": 0.35
       }
      ]
     }
@@ -3487,16 +5279,16 @@
    "cam": {
     "on": "JJ",
     "eye": [
-     -95,
-     3.4,
-     -0.75
+     -98,
+     5,
+     -4.55
     ],
     "look": [
      -92.5,
      1,
-     -5.35
+     -5.55
     ],
-    "fov": 40,
+    "fov": 44,
     "shake": 0.3,
     "shake_t": 0.65
    },
@@ -3519,55 +5311,12 @@
      ],
      "scale": 0.029411764705882353,
      "yaw": 180,
+     "frames": [
+      "chicken",
+      "chicken_peck"
+     ],
+     "every": 0.16,
      "t0": 0,
-     "t1": 0.16
-    },
-    {
-     "kind": "chicken_peck",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 0.16,
-     "t1": 0.32
-    },
-    {
-     "kind": "chicken",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 0.32,
-     "t1": 0.48
-    },
-    {
-     "kind": "chicken_peck",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 0.48,
-     "t1": 0.64
-    },
-    {
-     "kind": "chicken",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 0.64,
      "t1": 0.65
     },
     {
@@ -3579,1828 +5328,12 @@
      ],
      "scale": 0.029411764705882353,
      "yaw": 180,
+     "frames": [
+      "chicken_flap1",
+      "chicken_flap2"
+     ],
+     "every": 0.08,
      "t0": 0.65,
-     "t1": 0.73,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 0.73,
-     "t1": 0.81,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 0.81,
-     "t1": 0.89,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 0.89,
-     "t1": 0.97,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 0.97,
-     "t1": 1.05,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 1.05,
-     "t1": 1.13,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 1.13,
-     "t1": 1.21,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 1.21,
-     "t1": 1.29,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 1.29,
-     "t1": 1.37,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 1.37,
-     "t1": 1.45,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 1.45,
-     "t1": 1.53,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 1.53,
-     "t1": 1.61,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 1.61,
-     "t1": 1.69,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 1.69,
-     "t1": 1.77,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 1.77,
-     "t1": 1.85,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 1.85,
-     "t1": 1.93,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 1.93,
-     "t1": 2.01,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 2.01,
-     "t1": 2.09,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 2.09,
-     "t1": 2.17,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 2.17,
-     "t1": 2.25,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 2.25,
-     "t1": 2.33,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 2.33,
-     "t1": 2.41,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 2.41,
-     "t1": 2.49,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 2.49,
-     "t1": 2.57,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 2.57,
-     "t1": 2.65,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 2.65,
-     "t1": 2.73,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 2.73,
-     "t1": 2.81,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 2.81,
-     "t1": 2.89,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 2.89,
-     "t1": 2.97,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 2.97,
-     "t1": 3.05,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 3.05,
-     "t1": 3.13,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 3.13,
-     "t1": 3.21,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 3.21,
-     "t1": 3.29,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 3.29,
-     "t1": 3.37,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 3.37,
-     "t1": 3.45,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 3.45,
-     "t1": 3.53,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 3.53,
-     "t1": 3.61,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 3.61,
-     "t1": 3.69,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 3.69,
-     "t1": 3.77,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 3.77,
-     "t1": 3.85,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 3.85,
-     "t1": 3.93,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 3.93,
-     "t1": 4.01,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 4.01,
-     "t1": 4.09,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 4.09,
-     "t1": 4.17,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 4.17,
-     "t1": 4.25,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 4.25,
-     "t1": 4.33,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 4.33,
-     "t1": 4.41,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 4.41,
-     "t1": 4.49,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 4.49,
-     "t1": 4.57,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 4.57,
-     "t1": 4.65,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 4.65,
-     "t1": 4.73,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 4.73,
-     "t1": 4.81,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 4.81,
-     "t1": 4.89,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 4.89,
-     "t1": 4.97,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 4.97,
-     "t1": 5.05,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 5.05,
-     "t1": 5.13,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 5.13,
-     "t1": 5.21,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 5.21,
-     "t1": 5.29,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 5.29,
-     "t1": 5.37,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 5.37,
-     "t1": 5.45,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 5.45,
-     "t1": 5.53,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 5.53,
-     "t1": 5.61,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 5.61,
-     "t1": 5.69,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 5.69,
-     "t1": 5.77,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 5.77,
-     "t1": 5.85,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 5.85,
-     "t1": 5.93,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 5.93,
-     "t1": 6.01,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 6.01,
-     "t1": 6.09,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 6.09,
-     "t1": 6.17,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 6.17,
-     "t1": 6.25,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 6.25,
-     "t1": 6.33,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 6.33,
-     "t1": 6.41,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 6.41,
-     "t1": 6.49,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 6.49,
-     "t1": 6.57,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 6.57,
-     "t1": 6.65,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 6.65,
-     "t1": 6.73,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 6.73,
-     "t1": 6.81,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 6.81,
-     "t1": 6.89,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 6.89,
-     "t1": 6.97,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 6.97,
-     "t1": 7.05,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 7.05,
-     "t1": 7.13,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 7.13,
-     "t1": 7.21,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 7.21,
-     "t1": 7.29,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 7.29,
-     "t1": 7.37,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 7.37,
-     "t1": 7.45,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 7.45,
-     "t1": 7.53,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 7.53,
-     "t1": 7.61,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 7.61,
-     "t1": 7.69,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 7.69,
-     "t1": 7.77,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 7.77,
-     "t1": 7.85,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 7.85,
-     "t1": 7.93,
-     "to": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "tm": 0.65,
-     "dur": 0.3,
-     "arc": 0.5
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      1.55,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": 180,
-     "t0": 7.93,
-     "t1": 8,
      "to": [
       -92.5,
       2.75,
@@ -5554,22 +5487,40 @@
        "sway": true
       },
       {
-       "t": 0.05,
-       "lift": 0.05,
-       "dur": 0.47,
-       "sway": true
-      },
-      {
        "t": 0.67,
        "turn": -6,
        "dur": 0.43,
        "sway": true
-      },
+      }
+     ]
+    },
+    "MIK": {
+     "place": [
+      -96,
+      -14.25,
+      -153.4
+     ],
+     "pose": "sneak",
+     "face": "smug",
+     "act": [
       {
-       "t": 0.72,
-       "lift": 0.05,
-       "dur": 0.37,
-       "sway": true
+       "t": 0,
+       "pose": "sneak"
+      }
+     ]
+    },
+    "SIS": {
+     "place": [
+      -89.5,
+      -15.25,
+      159.4
+     ],
+     "pose": "hand_to_mouth",
+     "face": "laugh",
+     "act": [
+      {
+       "t": 0.2,
+       "pose": "hand_to_mouth"
       }
      ]
     }
@@ -5582,9 +5533,9 @@
      -0.75
     ],
     "look": [
-     -92.5,
+     -91.8,
      1.5,
-     -6.75
+     -7.45
     ],
     "fov": 46
    },
@@ -5607,1988 +5558,12 @@
      ],
      "scale": 0.029411764705882353,
      "yaw": -40.5,
+     "frames": [
+      "chicken_flap1",
+      "chicken_flap2"
+     ],
+     "every": 0.08,
      "t0": 0,
-     "t1": 0.08,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 0.08,
-     "t1": 0.16,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 0.16,
-     "t1": 0.24,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 0.24,
-     "t1": 0.32,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 0.32,
-     "t1": 0.4,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 0.4,
-     "t1": 0.48,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 0.48,
-     "t1": 0.56,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 0.56,
-     "t1": 0.64,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 0.64,
-     "t1": 0.72,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 0.72,
-     "t1": 0.8,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 0.8,
-     "t1": 0.88,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 0.88,
-     "t1": 0.96,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 0.96,
-     "t1": 1.04,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 1.04,
-     "t1": 1.12,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 1.12,
-     "t1": 1.2,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 1.2,
-     "t1": 1.28,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 1.28,
-     "t1": 1.36,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 1.36,
-     "t1": 1.44,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 1.44,
-     "t1": 1.52,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 1.52,
-     "t1": 1.6,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 1.6,
-     "t1": 1.68,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 1.68,
-     "t1": 1.76,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 1.76,
-     "t1": 1.84,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 1.84,
-     "t1": 1.92,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 1.92,
-     "t1": 2,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 2,
-     "t1": 2.08,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 2.08,
-     "t1": 2.16,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 2.16,
-     "t1": 2.24,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 2.24,
-     "t1": 2.32,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 2.32,
-     "t1": 2.4,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 2.4,
-     "t1": 2.48,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 2.48,
-     "t1": 2.56,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 2.56,
-     "t1": 2.64,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 2.64,
-     "t1": 2.72,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 2.72,
-     "t1": 2.8,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 2.8,
-     "t1": 2.88,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 2.88,
-     "t1": 2.96,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 2.96,
-     "t1": 3.04,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 3.04,
-     "t1": 3.12,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 3.12,
-     "t1": 3.2,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 3.2,
-     "t1": 3.28,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 3.28,
-     "t1": 3.36,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 3.36,
-     "t1": 3.44,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 3.44,
-     "t1": 3.52,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 3.52,
-     "t1": 3.6,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 3.6,
-     "t1": 3.68,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 3.68,
-     "t1": 3.76,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 3.76,
-     "t1": 3.84,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 3.84,
-     "t1": 3.92,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 3.92,
-     "t1": 4,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 4,
-     "t1": 4.08,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 4.08,
-     "t1": 4.16,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 4.16,
-     "t1": 4.24,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 4.24,
-     "t1": 4.32,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 4.32,
-     "t1": 4.4,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 4.4,
-     "t1": 4.48,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 4.48,
-     "t1": 4.56,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 4.56,
-     "t1": 4.64,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 4.64,
-     "t1": 4.72,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 4.72,
-     "t1": 4.8,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 4.8,
-     "t1": 4.88,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 4.88,
-     "t1": 4.96,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 4.96,
-     "t1": 5.04,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 5.04,
-     "t1": 5.12,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 5.12,
-     "t1": 5.2,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 5.2,
-     "t1": 5.28,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 5.28,
-     "t1": 5.36,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 5.36,
-     "t1": 5.44,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 5.44,
-     "t1": 5.52,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 5.52,
-     "t1": 5.6,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 5.6,
-     "t1": 5.68,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 5.68,
-     "t1": 5.76,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 5.76,
-     "t1": 5.84,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 5.84,
-     "t1": 5.92,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 5.92,
-     "t1": 6,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 6,
-     "t1": 6.08,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 6.08,
-     "t1": 6.16,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 6.16,
-     "t1": 6.24,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 6.24,
-     "t1": 6.32,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 6.32,
-     "t1": 6.4,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 6.4,
-     "t1": 6.48,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 6.48,
-     "t1": 6.56,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 6.56,
-     "t1": 6.64,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 6.64,
-     "t1": 6.72,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 6.72,
-     "t1": 6.8,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 6.8,
-     "t1": 6.88,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 6.88,
-     "t1": 6.96,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 6.96,
-     "t1": 7.04,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 7.04,
-     "t1": 7.12,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 7.12,
-     "t1": 7.2,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 7.2,
-     "t1": 7.28,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 7.28,
-     "t1": 7.36,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 7.36,
-     "t1": 7.44,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 7.44,
-     "t1": 7.52,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 7.52,
-     "t1": 7.6,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 7.6,
-     "t1": 7.68,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 7.68,
-     "t1": 7.76,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 7.76,
-     "t1": 7.84,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap1",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 7.84,
-     "t1": 7.92,
-     "to": [
-      -104.5,
-      11,
-      -14.75
-     ],
-     "tm": 0,
-     "dur": 1.1,
-     "arc": 2
-    },
-    {
-     "kind": "chicken_flap2",
-     "at": [
-      -92.5,
-      2.75,
-      -4.5
-     ],
-     "scale": 0.029411764705882353,
-     "yaw": -40.5,
-     "t0": 7.92,
-     "t1": 8,
      "to": [
       -104.5,
       11,
@@ -7733,12 +5708,58 @@
       0
      ],
      "pose": "sleep_back",
-     "face": "surprise",
+     "face": "surprise"
+    },
+    "MIK": {
+     "place": [
+      -96,
+      -14.25,
+      -153.4
+     ],
+     "pose": "sneak",
+     "face": "smug",
      "act": [
       {
-       "t": 0.25,
-       "lift": 0.05,
-       "dur": 0.7,
+       "t": 0,
+       "pose": "sneak"
+      },
+      {
+       "t": 0.05,
+       "turn": 3,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 0.95,
+       "turn": -3,
+       "dur": 0.52,
+       "sway": true
+      }
+     ]
+    },
+    "SIS": {
+     "place": [
+      -89.5,
+      -15.25,
+      159.4
+     ],
+     "pose": "hand_to_mouth",
+     "face": "laugh",
+     "act": [
+      {
+       "t": 0.2,
+       "pose": "hand_to_mouth"
+      },
+      {
+       "t": 0.05,
+       "turn": 3,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 0.95,
+       "turn": -3,
+       "dur": 0.52,
        "sway": true
       }
      ]
@@ -7897,7 +5918,7 @@
    ]
   },
   {
-   "dur": 2.08,
+   "dur": 2.79,
    "at": [
     0,
     0,
@@ -7921,21 +5942,75 @@
        "sway": true
       },
       {
-       "t": 0.25,
-       "lift": 0.05,
-       "dur": 0.8,
-       "sway": true
-      },
-      {
        "t": 1.34,
        "turn": -6,
        "dur": 0.29,
        "sway": true
+      }
+     ]
+    },
+    "MIK": {
+     "place": [
+      -96,
+      -14.25,
+      -153.4
+     ],
+     "pose": "sneak",
+     "face": "smug",
+     "act": [
+      {
+       "t": 0,
+       "pose": "sneak"
       },
       {
-       "t": 1.39,
-       "lift": 0.05,
-       "dur": 0.25,
+       "t": 0.05,
+       "turn": 3,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 0.95,
+       "turn": -6,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 1.85,
+       "turn": 3,
+       "dur": 0.72,
+       "sway": true
+      }
+     ]
+    },
+    "SIS": {
+     "place": [
+      -89.5,
+      -15.25,
+      159.4
+     ],
+     "pose": "hand_to_mouth",
+     "face": "laugh",
+     "act": [
+      {
+       "t": 0.2,
+       "pose": "hand_to_mouth"
+      },
+      {
+       "t": 0.05,
+       "turn": 3,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 0.95,
+       "turn": -6,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 1.85,
+       "turn": 3,
+       "dur": 0.72,
        "sway": true
       }
      ]
@@ -8120,6 +6195,60 @@
        "face": "fear"
       }
      ]
+    },
+    "MIK": {
+     "place": [
+      -96,
+      -14.25,
+      -153.4
+     ],
+     "pose": "sneak",
+     "face": "smug",
+     "act": [
+      {
+       "t": 0,
+       "pose": "sneak"
+      },
+      {
+       "t": 0.05,
+       "turn": 3,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 0.95,
+       "turn": -3,
+       "dur": 0.68,
+       "sway": true
+      }
+     ]
+    },
+    "SIS": {
+     "place": [
+      -89.5,
+      -15.25,
+      159.4
+     ],
+     "pose": "hand_to_mouth",
+     "face": "laugh",
+     "act": [
+      {
+       "t": 0.2,
+       "pose": "hand_to_mouth"
+      },
+      {
+       "t": 0.05,
+       "turn": 3,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 0.95,
+       "turn": -3,
+       "dur": 0.68,
+       "sway": true
+      }
+     ]
     }
    },
    "cam": {
@@ -8131,7 +6260,7 @@
     ],
     "look": [
      -92.5,
-     0.8,
+     1.6,
      -7.75
     ],
     "fov": 44,
@@ -8297,7 +6426,273 @@
    ]
   },
   {
-   "dur": 2.13,
+   "dur": 1.5,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      -92.5,
+      -6.75,
+      0
+     ],
+     "pose": "sleep_back",
+     "face": "surprise",
+     "act": [
+      {
+       "t": 0.2,
+       "face": "joy"
+      },
+      {
+       "t": 0.8,
+       "lift": 0.25,
+       "dur": 0.35
+      }
+     ]
+    },
+    "MIK": {
+     "place": [
+      -96,
+      -14.25,
+      -153.4
+     ],
+     "pose": "sneak",
+     "face": "smug",
+     "act": [
+      {
+       "t": 0,
+       "pose": "sneak"
+      },
+      {
+       "t": 0.05,
+       "turn": 3,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 0.95,
+       "turn": -3,
+       "dur": 0.44,
+       "sway": true
+      }
+     ]
+    },
+    "SIS": {
+     "place": [
+      -89.5,
+      -15.25,
+      159.4
+     ],
+     "pose": "hand_to_mouth",
+     "face": "laugh",
+     "act": [
+      {
+       "t": 0.2,
+       "pose": "hand_to_mouth"
+      },
+      {
+       "t": 0.05,
+       "turn": 3,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 0.95,
+       "turn": -3,
+       "dur": 0.44,
+       "sway": true
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "eye": [
+     -90.5,
+     5.2,
+     -12.75
+    ],
+    "look": [
+     -92.5,
+     1.2,
+     -5.95
+    ],
+    "fov": 44
+   },
+   "fx": [
+    {
+     "type": "crumbs",
+     "on": "JJ",
+     "t": 0.9,
+     "tex": "sand"
+    },
+    {
+     "type": "poof",
+     "on": "JJ",
+     "t": 0.9,
+     "color": [
+      230,
+      215,
+      160
+     ]
+    },
+    {
+     "tex": "sand",
+     "type": "sparkles",
+     "on": "JJ",
+     "t": 0.2,
+     "count": 4,
+     "key": "face joy",
+     "auto": true,
+     "seed": 3063
+    }
+   ],
+   "props": [
+    {
+     "kind": "sandbody",
+     "at": [
+      -92.5,
+      0.35,
+      -7.65
+     ],
+     "scale": 0.26,
+     "t1": 0.9
+    },
+    {
+     "kind": "mound",
+     "at": [
+      -92.5,
+      0.35,
+      -7.65
+     ],
+     "scale": 0.32,
+     "t0": 0.9
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -230,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -207.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -185,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -162.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -140,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -117.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -95,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -72.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -50,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -27.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      17.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      40,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    }
+   ]
+  },
+  {
+   "dur": 2.11,
    "at": [
     0,
     0,
@@ -8317,11 +6712,71 @@
       {
        "t": 0.1,
        "pose": "hands_up_small",
-       "lift": 0.9
+       "lift": 0.9,
+       "dur": 0.35
       },
       {
        "t": 0.8,
        "pose": "angry_fists"
+      }
+     ]
+    },
+    "MIK": {
+     "place": [
+      -96,
+      -14.25,
+      -153.4
+     ],
+     "pose": "sneak",
+     "face": "laugh",
+     "act": [
+      {
+       "t": 0.2,
+       "pose": "stand_smile",
+       "face": "surprise"
+      },
+      {
+       "t": 0.55,
+       "pose": "run_scared",
+       "face": "laugh"
+      },
+      {
+       "t": 0.55,
+       "walk": [
+        [
+         -98.5,
+         -16.75
+        ]
+       ],
+       "dur": 1.51,
+       "run": true
+      }
+     ]
+    },
+    "SIS": {
+     "place": [
+      -89.5,
+      -15.25,
+      159.4
+     ],
+     "pose": "hand_to_mouth",
+     "face": "laugh",
+     "act": [
+      {
+       "t": 0.25,
+       "pose": "laugh_bend"
+      },
+      {
+       "t": 0.05,
+       "turn": 3,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 0.95,
+       "turn": -3,
+       "dur": 0.72,
+       "sway": true
       }
      ]
     }
@@ -8358,11 +6813,11 @@
      "tex": "sand",
      "type": "land",
      "on": "JJ",
-     "t": 0.32,
+     "t": 0.45,
      "power": 0.75,
      "key": "land",
      "auto": true,
-     "seed": 2277
+     "seed": 3194
     }
    ],
    "props": [
@@ -8486,7 +6941,7 @@
    ]
   },
   {
-   "dur": 2.51,
+   "dur": 2.73,
    "at": [
     0,
     0,
@@ -8511,15 +6966,15 @@
          -16.75
         ]
        ],
-       "dur": 2.46,
+       "dur": 2.68,
        "run": true
       }
      ]
     },
     "JJ": {
      "place": [
-      -91.5,
-      -13.75,
+      -92,
+      -9.25,
       90
      ],
      "pose": "angry_fists",
@@ -8533,7 +6988,29 @@
          -13.75
         ]
        ],
-       "dur": 2.36,
+       "dur": 2.58,
+       "run": true
+      }
+     ]
+    },
+    "SIS": {
+     "place": [
+      -89.5,
+      -15.25,
+      92.2
+     ],
+     "pose": "run_happy",
+     "face": "laugh",
+     "act": [
+      {
+       "t": 0.3,
+       "walk": [
+        [
+         -102.5,
+         -14.75
+        ]
+       ],
+       "dur": 2.38,
        "run": true
       }
      ]
@@ -8555,6 +7032,80 @@
     "move": "pull",
     "amt": 0.2
    },
+   "fx": [
+    {
+     "type": "dust",
+     "on": "MIK",
+     "t": 0.3,
+     "tex": "sand"
+    },
+    {
+     "type": "dust",
+     "on": "MIK",
+     "t": 0.9,
+     "tex": "sand"
+    },
+    {
+     "type": "dust",
+     "on": "MIK",
+     "t": 1.5,
+     "tex": "sand"
+    },
+    {
+     "type": "dust",
+     "on": "MIK",
+     "t": 2.1,
+     "tex": "sand"
+    },
+    {
+     "type": "dust",
+     "on": "JJ",
+     "t": 0.3,
+     "tex": "sand"
+    },
+    {
+     "type": "dust",
+     "on": "JJ",
+     "t": 0.9,
+     "tex": "sand"
+    },
+    {
+     "type": "dust",
+     "on": "JJ",
+     "t": 1.5,
+     "tex": "sand"
+    },
+    {
+     "type": "dust",
+     "on": "JJ",
+     "t": 2.1,
+     "tex": "sand"
+    },
+    {
+     "type": "dust",
+     "on": "SIS",
+     "t": 0.3,
+     "tex": "sand"
+    },
+    {
+     "type": "dust",
+     "on": "SIS",
+     "t": 0.9,
+     "tex": "sand"
+    },
+    {
+     "type": "dust",
+     "on": "SIS",
+     "t": 1.5,
+     "tex": "sand"
+    },
+    {
+     "type": "dust",
+     "on": "SIS",
+     "t": 2.1,
+     "tex": "sand"
+    }
+   ],
    "props": [
     {
      "kind": "sandhill",
@@ -8928,21 +7479,9 @@
        "sway": true
       },
       {
-       "t": 0.15,
-       "lift": 0.05,
-       "dur": 0.56,
-       "sway": true
-      },
-      {
        "t": 0.9,
        "turn": -6,
        "dur": 0.32,
-       "sway": true
-      },
-      {
-       "t": 0.95,
-       "lift": 0.05,
-       "dur": 0.28,
        "sway": true
       }
      ]
@@ -9106,7 +7645,7 @@
    ]
   },
   {
-   "dur": 2.4,
+   "dur": 1.8,
    "at": [
     0,
     0,
@@ -9130,21 +7669,9 @@
        "sway": true
       },
       {
-       "t": 0.05,
-       "lift": 0.05,
-       "dur": 0.62,
-       "sway": true
-      },
-      {
        "t": 0.89,
        "turn": -6,
        "dur": 0.71,
-       "sway": true
-      },
-      {
-       "t": 0.94,
-       "lift": 0.05,
-       "dur": 0.62,
        "sway": true
       }
      ]
@@ -9163,16 +7690,14 @@
        "pose": "point_laugh"
       },
       {
-       "t": 0.45,
-       "pose": "laugh_bend"
+       "t": 0.8,
+       "pose": "laugh_bend",
+       "dur": 0.3
       },
       {
-       "t": 0.9,
-       "pose": "point_laugh"
-      },
-      {
-       "t": 1.35,
-       "pose": "laugh_bend"
+       "t": 1.4,
+       "pose": "point_laugh",
+       "dur": 0.3
       },
       {
        "t": 0.05,
@@ -9181,33 +7706,9 @@
        "sway": true
       },
       {
-       "t": 0.1,
-       "lift": 0.07,
-       "dur": 0.63,
-       "sway": true
-      },
-      {
        "t": 0.95,
-       "turn": -6,
-       "dur": 0.72,
-       "sway": true
-      },
-      {
-       "t": 1,
-       "lift": 0.07,
-       "dur": 0.63,
-       "sway": true
-      },
-      {
-       "t": 1.85,
-       "turn": 3,
-       "dur": 0.44,
-       "sway": true
-      },
-      {
-       "t": 1.9,
-       "lift": 0.07,
-       "dur": 0.38,
+       "turn": -3,
+       "dur": 0.68,
        "sway": true
       }
      ]
@@ -9226,51 +7727,15 @@
        "pose": "laugh_bend"
       },
       {
-       "t": 0.6,
-       "pose": "stand_smile"
-      },
-      {
-       "t": 1.05,
-       "pose": "laugh_bend"
-      },
-      {
-       "t": 1.5,
-       "pose": "stand_smile"
-      },
-      {
        "t": 0.05,
        "turn": 3,
        "dur": 0.72,
        "sway": true
       },
       {
-       "t": 0.1,
-       "lift": 0.07,
-       "dur": 0.63,
-       "sway": true
-      },
-      {
        "t": 0.95,
-       "turn": -6,
-       "dur": 0.72,
-       "sway": true
-      },
-      {
-       "t": 1,
-       "lift": 0.07,
-       "dur": 0.63,
-       "sway": true
-      },
-      {
-       "t": 1.85,
-       "turn": 3,
-       "dur": 0.44,
-       "sway": true
-      },
-      {
-       "t": 1.9,
-       "lift": 0.07,
-       "dur": 0.38,
+       "turn": -3,
+       "dur": 0.68,
        "sway": true
       }
      ]
@@ -9487,35 +7952,15 @@
        "pose": "stand_smile"
       },
       {
-       "t": 0.9,
-       "pose": "head_tilt_curious"
-      },
-      {
-       "t": 1.5,
-       "pose": "stand_smile"
-      },
-      {
        "t": 0.05,
        "turn": 3,
        "dur": 0.72,
        "sway": true
       },
       {
-       "t": 0.1,
-       "lift": 0.07,
-       "dur": 0.63,
-       "sway": true
-      },
-      {
        "t": 0.95,
        "turn": -3,
        "dur": 0.72,
-       "sway": true
-      },
-      {
-       "t": 1,
-       "lift": 0.07,
-       "dur": 0.63,
        "sway": true
       }
      ]
@@ -9534,35 +7979,15 @@
        "pose": "stand_smile"
       },
       {
-       "t": 0.9,
-       "pose": "hands_hips"
-      },
-      {
-       "t": 1.6,
-       "pose": "stand_smile"
-      },
-      {
        "t": 0.05,
        "turn": 3,
        "dur": 0.72,
        "sway": true
       },
       {
-       "t": 0.1,
-       "lift": 0.07,
-       "dur": 0.63,
-       "sway": true
-      },
-      {
        "t": 0.95,
        "turn": -3,
        "dur": 0.72,
-       "sway": true
-      },
-      {
-       "t": 1,
-       "lift": 0.07,
-       "dur": 0.63,
        "sway": true
       }
      ]
@@ -9583,21 +8008,9 @@
        "sway": true
       },
       {
-       "t": 0.05,
-       "lift": 0.05,
-       "dur": 0.7,
-       "sway": true
-      },
-      {
        "t": 1,
        "turn": -6,
        "dur": 0.8,
-       "sway": true
-      },
-      {
-       "t": 1.05,
-       "lift": 0.05,
-       "dur": 0.7,
        "sway": true
       }
      ]
@@ -9755,7 +8168,7 @@
    }
   },
   {
-   "dur": 2.03,
+   "dur": 1.8,
    "at": [
     0,
     0,
@@ -9777,12 +8190,9 @@
        "pose": "open_palms_explain"
       },
       {
-       "t": 0.6,
-       "pose": "point_up"
-      },
-      {
-       "t": 1.2,
-       "pose": "open_palms_explain"
+       "t": 0.9,
+       "pose": "point_up",
+       "dur": 0.3
       },
       {
        "t": 0.05,
@@ -9791,21 +8201,9 @@
        "sway": true
       },
       {
-       "t": 0.1,
-       "lift": 0.07,
-       "dur": 0.63,
-       "sway": true
-      },
-      {
        "t": 0.95,
        "turn": -3,
-       "dur": 0.72,
-       "sway": true
-      },
-      {
-       "t": 1,
-       "lift": 0.07,
-       "dur": 0.63,
+       "dur": 0.68,
        "sway": true
       }
      ],
@@ -10186,7 +8584,7 @@
    "back": true
   },
   {
-   "dur": 3.05,
+   "dur": 3.73,
    "at": [
     0,
     0,
@@ -10208,27 +8606,24 @@
        "pose": "point_right"
       },
       {
-       "t": 0.8,
-       "pose": "open_palms_explain"
+       "t": 0.97,
+       "pose": "hands_up_small",
+       "dur": 0.3
       },
       {
-       "t": 1.4,
-       "pose": "point_right"
+       "t": 1.87,
+       "pose": "point_side_happy",
+       "dur": 0.3
       },
       {
-       "t": 2,
-       "pose": "open_palms_explain"
+       "t": 2.63,
+       "pose": "hands_up_small",
+       "dur": 0.3
       },
       {
        "t": 0.05,
        "turn": 3,
        "dur": 0.72,
-       "sway": true
-      },
-      {
-       "t": 0.1,
-       "lift": 0.07,
-       "dur": 0.63,
        "sway": true
       },
       {
@@ -10238,21 +8633,15 @@
        "sway": true
       },
       {
-       "t": 1,
-       "lift": 0.07,
-       "dur": 0.63,
-       "sway": true
-      },
-      {
        "t": 1.85,
-       "turn": 3,
+       "turn": 6,
        "dur": 0.72,
        "sway": true
       },
       {
-       "t": 1.9,
-       "lift": 0.07,
-       "dur": 0.63,
+       "t": 2.75,
+       "turn": -3,
+       "dur": 0.72,
        "sway": true
       }
      ]
@@ -10412,7 +8801,7 @@
    ]
   },
   {
-   "dur": 2.91,
+   "dur": 3.17,
    "at": [
     0,
     0,
@@ -10434,23 +8823,9 @@
        "pose": "hold_up_trophy"
       },
       {
-       "t": 0.6,
-       "pose": "hold_high"
-      },
-      {
-       "t": 1.2,
-       "pose": "hold_up_trophy"
-      },
-      {
        "t": 0.05,
        "turn": 3,
        "dur": 0.72,
-       "sway": true
-      },
-      {
-       "t": 0.1,
-       "lift": 0.07,
-       "dur": 0.63,
        "sway": true
       },
       {
@@ -10460,21 +8835,15 @@
        "sway": true
       },
       {
-       "t": 1,
-       "lift": 0.07,
-       "dur": 0.63,
-       "sway": true
-      },
-      {
        "t": 1.85,
-       "turn": 3,
+       "turn": 6,
        "dur": 0.72,
        "sway": true
       },
       {
-       "t": 1.9,
-       "lift": 0.07,
-       "dur": 0.63,
+       "t": 2.75,
+       "turn": -3,
+       "dur": 0.34,
        "sway": true
       }
      ],
@@ -10662,23 +9031,19 @@
        "pose": "proud_hands_hips"
       },
       {
-       "t": 0.5,
-       "pose": "stand_smile"
+       "t": 0.97,
+       "pose": "open_palms_explain",
+       "dur": 0.3
       },
       {
-       "t": 0.9,
-       "pose": "proud_hands_hips"
+       "t": 1.78,
+       "pose": "shrug",
+       "dur": 0.3
       },
       {
        "t": 0.05,
        "turn": 3,
        "dur": 0.72,
-       "sway": true
-      },
-      {
-       "t": 0.1,
-       "lift": 0.07,
-       "dur": 0.63,
        "sway": true
       },
       {
@@ -10688,21 +9053,9 @@
        "sway": true
       },
       {
-       "t": 1,
-       "lift": 0.07,
-       "dur": 0.63,
-       "sway": true
-      },
-      {
        "t": 1.85,
        "turn": 3,
        "dur": 0.72,
-       "sway": true
-      },
-      {
-       "t": 1.9,
-       "lift": 0.07,
-       "dur": 0.63,
        "sway": true
       }
      ]
@@ -10941,6 +9294,62 @@
     ],
     "fov": 46
    },
+   "fx": [
+    {
+     "type": "dust",
+     "on": "MIK",
+     "t": 0.3,
+     "tex": "sand"
+    },
+    {
+     "type": "dust",
+     "on": "MIK",
+     "t": 0.8,
+     "tex": "sand"
+    },
+    {
+     "type": "dust",
+     "on": "MIK",
+     "t": 1.3,
+     "tex": "sand"
+    },
+    {
+     "type": "dust",
+     "on": "JJ",
+     "t": 0.3,
+     "tex": "sand"
+    },
+    {
+     "type": "dust",
+     "on": "JJ",
+     "t": 0.8,
+     "tex": "sand"
+    },
+    {
+     "type": "dust",
+     "on": "JJ",
+     "t": 1.3,
+     "tex": "sand"
+    },
+    {
+     "type": "dust",
+     "on": "SIS",
+     "t": 0.3,
+     "tex": "sand"
+    },
+    {
+     "type": "dust",
+     "on": "SIS",
+     "t": 0.8,
+     "tex": "sand"
+    },
+    {
+     "type": "dust",
+     "on": "SIS",
+     "t": 1.3,
+     "tex": "sand"
+    }
+   ],
    "props": [
     {
      "kind": "sandhill",
@@ -11077,193 +9486,121 @@
    "t": 0.15,
    "who": "MIK",
    "text": "Beach day, baby!",
-   "dur": 1.21,
+   "dur": 1.6,
    "sub": false,
    "voice": "E:/ai-voice/work/ep2-11labs/part3_01.wav"
   },
   {
-   "t": 3.16,
-   "who": "SIS",
-   "text": "Perfect spot!",
-   "dur": 1.07,
-   "sub": false,
-   "voice": "E:/ai-voice/work/ep2-11labs/part3_02.wav"
-  },
-  {
-   "t": 5.36,
+   "t": 7.25,
    "who": "JJ",
    "text": "Aaah... so relaxing...",
-   "dur": 1.9,
+   "dur": 2.8,
    "sub": false,
    "voice": "E:/ai-voice/work/ep2-11labs/part3_03.wav"
   },
   {
-   "t": 14.06,
-   "who": "MIK",
-   "text": "Hehehe...",
-   "dur": 0.6,
-   "sub": false,
-   "voice": "E:/ai-voice/work/ep2-11labs/part3_04.wav"
-  },
-  {
-   "t": 19.26,
+   "t": 27.53,
    "who": "SIS",
    "text": "Shhh! Hihihi...",
-   "dur": 1.21,
+   "dur": 2.08,
    "sub": false,
    "voice": "E:/ai-voice/work/ep2-11labs/part3_05.wav"
   },
   {
-   "t": 24.79,
-   "who": "MIK",
-   "text": "Look at those muscles!",
-   "dur": 1.63,
-   "sub": false,
-   "voice": "E:/ai-voice/work/ep2-11labs/part3_06.wav"
-  },
-  {
-   "t": 28.72,
+   "t": 39.35,
    "who": "JJ",
-   "text": "Ah... ah... ACHOO!",
-   "dur": 2.04,
+   "text": "Ah... ah...",
+   "dur": 2.16,
    "sub": false,
    "voice": "E:/ai-voice/work/ep2-11labs/part3_07.wav"
   },
   {
-   "t": 32.87,
-   "who": "JJ",
-   "text": "Huh?",
-   "dur": 0.56,
-   "sub": false,
-   "voice": "E:/ai-voice/work/ep2-11labs/part3_08.wav"
-  },
-  {
-   "t": 34.47,
+   "t": 45.1,
    "who": "JJ",
    "text": "Whoa! Look at me!",
-   "dur": 1.53,
+   "dur": 2.24,
    "sub": false,
    "voice": "E:/ai-voice/work/ep2-11labs/part3_09.wav"
   },
   {
-   "t": 36.45,
-   "who": "JJ",
-   "text": "Hnnngh!",
-   "dur": 0.93,
-   "sub": false,
-   "voice": "E:/ai-voice/work/ep2-11labs/part3_10.wav"
-  },
-  {
-   "t": 38.3,
+   "t": 51.14,
    "who": "JJ",
    "text": "MIKEY!",
-   "dur": 0.98,
+   "dur": 0.96,
    "sub": false,
    "voice": "E:/ai-voice/work/ep2-11labs/part3_11.wav"
   },
   {
-   "t": 40.43,
+   "t": 53.25,
    "who": "MIK",
    "text": "Hahaha! Catch me!",
-   "dur": 1.86,
+   "dur": 2.08,
    "sub": false,
    "voice": "E:/ai-voice/work/ep2-11labs/part3_12.wav"
   },
   {
-   "t": 44.24,
+   "t": 57.28,
    "who": "MIK",
    "text": "Ugh... sand everywhere!",
-   "dur": 2.37,
+   "dur": 2.64,
    "sub": false,
    "voice": "E:/ai-voice/work/ep2-11labs/part3_13.wav"
   },
   {
-   "t": 47.19,
-   "who": "JJ",
-   "text": "Hahaha! Gotcha!",
-   "dur": 1.95,
-   "sub": false,
-   "voice": "E:/ai-voice/work/ep2-11labs/part3_14.wav"
-  },
-  {
-   "t": 51.54,
-   "who": "HOST",
-   "text": "Attention, everyone!",
-   "dur": 1.63,
-   "sub": false,
-   "voice": "E:/ai-voice/work/ep2-11labs/part3_15.wav"
-  },
-  {
-   "t": 54.82,
+   "t": 67.03,
    "who": "HOST",
    "text": "The great sandcastle contest starts now!",
-   "dur": 2.6,
+   "dur": 3.28,
    "sub": false,
    "voice": "E:/ai-voice/work/ep2-11labs/part3_16.wav"
   },
   {
-   "t": 57.87,
+   "t": 70.76,
    "who": "HOST",
    "text": "The winner gets the golden spade!",
-   "dur": 2.46,
+   "dur": 2.72,
    "sub": false,
    "voice": "E:/ai-voice/work/ep2-11labs/part3_17.wav"
   },
   {
-   "t": 60.78,
+   "t": 73.93,
    "who": "MIK",
    "text": "Golden spade?! I want it!",
-   "dur": 2.51,
+   "dur": 2.72,
    "sub": false,
    "voice": "E:/ai-voice/work/ep2-11labs/part3_18.wav"
   },
   {
-   "t": 7.81,
+   "t": 10.6,
    "who": "MIK",
    "text": "Mmm, watermelon! Want some, JJ?",
-   "dur": 2.55,
+   "dur": 3.44,
    "sub": false,
    "voice": "E:/ai-voice/work/ep2-11labs/part3_x01.wav"
   },
   {
-   "t": 10.81,
+   "t": 14.3,
    "who": "JJ",
-   "text": "Zzz... no thanks... zzz...",
-   "dur": 3.07,
+   "text": "No thanks...",
+   "dur": 1.2,
    "sub": false,
    "voice": "E:/ai-voice/work/ep2-11labs/part3_x02.wav"
   },
   {
-   "t": 15.61,
+   "t": 17.55,
    "who": "MIK",
    "text": "More sand! More sand!",
-   "dur": 1.86,
+   "dur": 2.48,
    "sub": false,
    "voice": "E:/ai-voice/work/ep2-11labs/part3_x03.wav"
   },
   {
-   "t": 16.81,
-   "who": "MIK",
-   "text": "Sis, help me bury him!",
-   "dur": 1.95,
-   "sub": false,
-   "voice": "E:/ai-voice/work/ep2-11labs/part3_x04.wav"
-  },
-  {
-   "t": 21.97,
+   "t": 31.11,
    "who": "MIK",
    "text": "Pat, pat... a six-pack!",
-   "dur": 2.37,
+   "dur": 2.64,
    "sub": false,
    "voice": "E:/ai-voice/work/ep2-11labs/part3_x05.wav"
-  },
-  {
-   "t": 1.6,
-   "who": "SIS",
-   "text": "Race you, boys!",
-   "dur": 1.16,
-   "sub": false,
-   "voice": "E:/ai-voice/work/ep2-11labs/part3_x06.wav"
   }
  ],
  "audio": {
@@ -11299,242 +9636,482 @@
     "gain": -12
    },
    {
-    "t": 3.31,
+    "t": 3.2,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/random/pop.ogg",
     "gain": -6
    },
    {
-    "t": 5.51,
+    "t": 5.4,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand2.ogg",
+    "gain": -10
+   },
+   {
+    "t": 5.8,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand4.ogg",
+    "gain": -10
+   },
+   {
+    "t": 6.2,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand6.ogg",
+    "gain": -10
+   },
+   {
+    "t": 6.6,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand7.ogg",
+    "gain": -10
+   },
+   {
+    "t": 6.65,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand3.ogg",
     "gain": -6
    },
    {
-    "t": 7.76,
+    "t": 7.4,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand3.ogg",
+    "gain": -6
+   },
+   {
+    "t": 10.55,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/random/eat1.ogg",
     "gain": -6
    },
    {
-    "t": 7.81,
+    "t": 10.95,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/random/eat2.ogg",
+    "gain": -6
+   },
+   {
+    "t": 11.35,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/random/eat3.ogg",
+    "gain": -6
+   },
+   {
+    "t": 14.4,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/random/eat1.ogg",
     "gain": -9
    },
    {
-    "t": 8.16,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/random/eat2.ogg",
-    "gain": -6
-   },
-   {
-    "t": 8.56,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/random/eat3.ogg",
-    "gain": -6
-   },
-   {
-    "t": 8.61,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/random/eat2.ogg",
-    "gain": -9
-   },
-   {
-    "t": 9.41,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/random/eat3.ogg",
-    "gain": -9
-   },
-   {
-    "t": 10.01,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/random/burp.ogg",
-    "gain": -11
-   },
-   {
-    "t": 14.01,
+    "t": 15.95,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/note/pling.ogg",
     "gain": -5
    },
    {
-    "t": 15.51,
+    "t": 17.45,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand4.ogg",
     "gain": -5
    },
    {
-    "t": 15.91,
+    "t": 17.76,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/sand1.ogg",
+    "gain": -10
+   },
+   {
+    "t": 17.85,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand4.ogg",
     "gain": -5
    },
    {
-    "t": 16.31,
+    "t": 18.25,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand5.ogg",
     "gain": -5
    },
    {
-    "t": 16.71,
+    "t": 18.61,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/sand2.ogg",
+    "gain": -10
+   },
+   {
+    "t": 18.65,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand6.ogg",
     "gain": -5
    },
    {
-    "t": 17.11,
+    "t": 19.05,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand7.ogg",
     "gain": -5
    },
    {
-    "t": 17.51,
+    "t": 19.45,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand8.ogg",
     "gain": -5
    },
    {
-    "t": 19.41,
+    "t": 19.46,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/sand3.ogg",
+    "gain": -10
+   },
+   {
+    "t": 20.73,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand1.ogg",
+    "gain": -14
+   },
+   {
+    "t": 20.98,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/item/armor/equip_leather3.ogg",
+    "gain": -14
+   },
+   {
+    "t": 21.05,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand2.ogg",
-    "gain": -6
+    "gain": -14
    },
    {
-    "t": 19.91,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand3.ogg",
-    "gain": -6
+    "t": 22.19,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/sand1.ogg",
+    "gain": -10
    },
    {
-    "t": 20.51,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand4.ogg",
-    "gain": -6
-   },
-   {
-    "t": 21.01,
+    "t": 22.33,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand5.ogg",
-    "gain": -6
+    "gain": -5
    },
    {
-    "t": 22.07,
+    "t": 22.98,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand7.ogg",
     "gain": -5
    },
    {
-    "t": 22.87,
+    "t": 23.04,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/sand2.ogg",
+    "gain": -10
+   },
+   {
+    "t": 23.63,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand8.ogg",
+    "gain": -5
+   },
+   {
+    "t": 24.19,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/sand1.ogg",
+    "gain": -10
+   },
+   {
+    "t": 24.32,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/sand1.ogg",
+    "gain": -10
+   },
+   {
+    "t": 24.48,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand6.ogg",
+    "gain": -5
+   },
+   {
+    "t": 24.88,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand7.ogg",
+    "gain": -5
+   },
+   {
+    "t": 25.04,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/sand2.ogg",
+    "gain": -10
+   },
+   {
+    "t": 25.38,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/random/pop.ogg",
+    "gain": -7
+   },
+   {
+    "t": 25.69,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/sand1.ogg",
+    "gain": -10
+   },
+   {
+    "t": 25.82,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/sand1.ogg",
+    "gain": -10
+   },
+   {
+    "t": 25.98,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/random/pop.ogg",
+    "gain": -7
+   },
+   {
+    "t": 26.54,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/sand2.ogg",
+    "gain": -10
+   },
+   {
+    "t": 26.68,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/random/pop.ogg",
+    "gain": -7
+   },
+   {
+    "t": 26.73,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/sand2.ogg",
+    "gain": -10
+   },
+   {
+    "t": 27.68,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand2.ogg",
+    "gain": -6
+   },
+   {
+    "t": 27.69,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/sand1.ogg",
+    "gain": -10
+   },
+   {
+    "t": 27.82,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/sand1.ogg",
+    "gain": -10
+   },
+   {
+    "t": 28.18,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand3.ogg",
+    "gain": -6
+   },
+   {
+    "t": 28.54,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/sand2.ogg",
+    "gain": -10
+   },
+   {
+    "t": 28.73,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/sand2.ogg",
+    "gain": -10
+   },
+   {
+    "t": 28.78,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand4.ogg",
+    "gain": -6
+   },
+   {
+    "t": 29.28,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand5.ogg",
+    "gain": -6
+   },
+   {
+    "t": 29.39,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/sand3.ogg",
+    "gain": -10
+   },
+   {
+    "t": 29.64,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/sand3.ogg",
+    "gain": -10
+   },
+   {
+    "t": 30.23,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/sand4.ogg",
+    "gain": -10
+   },
+   {
+    "t": 30.55,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/sand4.ogg",
+    "gain": -10
+   },
+   {
+    "t": 31.21,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand7.ogg",
+    "gain": -5
+   },
+   {
+    "t": 31.32,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/sand1.ogg",
+    "gain": -10
+   },
+   {
+    "t": 31.45,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/sand1.ogg",
+    "gain": -10
+   },
+   {
+    "t": 32.01,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/random/pop.ogg",
     "gain": -4
    },
    {
-    "t": 26.97,
+    "t": 32.17,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/sand2.ogg",
+    "gain": -10
+   },
+   {
+    "t": 32.36,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/sand2.ogg",
+    "gain": -10
+   },
+   {
+    "t": 33.02,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/sand3.ogg",
+    "gain": -10
+   },
+   {
+    "t": 33.27,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/sand3.ogg",
+    "gain": -10
+   },
+   {
+    "t": 34.8,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/item/armor/equip_leather3.ogg",
+    "gain": -14
+   },
+   {
+    "t": 35.4,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/item/armor/equip_leather4.ogg",
+    "gain": -14
+   },
+   {
+    "t": 36.1,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand2.ogg",
+    "gain": -10
+   },
+   {
+    "t": 36.85,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/note/pling.ogg",
+    "gain": -8
+   },
+   {
+    "t": 37.6,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/mob/chicken/say1.ogg",
     "gain": -6
    },
    {
-    "t": 28.07,
+    "t": 38.7,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/mob/chicken/step1.ogg",
     "gain": -8
    },
    {
-    "t": 28.67,
+    "t": 39.3,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/mob/chicken/say2.ogg",
     "gain": -6
    },
    {
-    "t": 29.22,
+    "t": 39.85,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/mob/chicken/hurt1.ogg",
     "gain": -6
    },
    {
-    "t": 31.47,
+    "t": 42.1,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/mob/chicken/say3.ogg",
     "gain": -6
    },
    {
-    "t": 37.2,
+    "t": 43.5,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/item/armor/equip_leather2.ogg",
+    "gain": -14
+   },
+   {
+    "t": 48.54,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand9.ogg",
     "gain": -2
    },
    {
-    "t": 38.3,
+    "t": 50.39,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand8.ogg",
+    "gain": -4
+   },
+   {
+    "t": 51.14,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand10.ogg",
     "gain": -2
    },
    {
-    "t": 40.28,
+    "t": 53.1,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand1.ogg",
     "gain": -12
    },
    {
-    "t": 40.58,
+    "t": 53.4,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand4.ogg",
     "gain": -12
    },
    {
-    "t": 40.88,
+    "t": 53.7,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand7.ogg",
     "gain": -12
    },
    {
-    "t": 41.18,
+    "t": 54,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand10.ogg",
     "gain": -12
    },
    {
-    "t": 41.48,
+    "t": 54.3,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand1.ogg",
     "gain": -12
    },
    {
-    "t": 41.78,
+    "t": 54.6,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand4.ogg",
     "gain": -12
    },
    {
-    "t": 42.08,
+    "t": 54.9,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand7.ogg",
     "gain": -12
    },
    {
-    "t": 42.38,
+    "t": 55.2,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand10.ogg",
     "gain": -12
    },
    {
-    "t": 43.14,
+    "t": 56.18,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand3.ogg",
     "gain": -4
    },
    {
-    "t": 43.39,
+    "t": 56.43,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/damage/fallsmall.ogg",
     "gain": -4
    },
    {
-    "t": 49.69,
+    "t": 60.28,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/item/armor/equip_leather2.ogg",
+    "gain": -14
+   },
+   {
+    "t": 60.93,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/item/armor/equip_leather3.ogg",
+    "gain": -14
+   },
+   {
+    "t": 62.13,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/bell/bell_use01.ogg",
     "gain": -8
    },
    {
-    "t": 53.62,
+    "t": 64.83,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/item/armor/equip_leather4.ogg",
+    "gain": -14
+   },
+   {
+    "t": 65.83,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/note/pling.ogg",
     "gain": -6
    },
    {
-    "t": 58.17,
+    "t": 71.06,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/random/levelup.ogg",
     "gain": -10
    },
    {
-    "t": 63.58,
+    "t": 76.73,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand1.ogg",
     "gain": -12
    },
    {
-    "t": 63.88,
+    "t": 77.03,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand4.ogg",
     "gain": -12
    },
    {
-    "t": 64.18,
+    "t": 77.33,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand7.ogg",
     "gain": -12
    },
    {
-    "t": 64.48,
+    "t": 77.63,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand10.ogg",
     "gain": -12
    },
    {
-    "t": 64.78,
+    "t": 77.93,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand1.ogg",
     "gain": -12
    },
    {
-    "t": 65.08,
+    "t": 78.23,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand4.ogg",
     "gain": -12
    }
@@ -11552,27 +10129,7 @@
  },
  "accept": [
   {
-   "gap": "wall JJ@7",
-   "why": "JJ закопан в песок: песчаная горка и песчаное тело лежат на нём"
-  },
-  {
    "gap": "wall JJ@8",
-   "why": "JJ закопан в песок: песчаная горка и песчаное тело лежат на нём"
-  },
-  {
-   "gap": "wall JJ@9",
-   "why": "JJ закопан в песок: песчаная горка и песчаное тело лежат на нём"
-  },
-  {
-   "gap": "wall JJ@10",
-   "why": "JJ закопан в песок: песчаная горка и песчаное тело лежат на нём"
-  },
-  {
-   "gap": "wall JJ@11",
-   "why": "JJ закопан в песок: песчаная горка и песчаное тело лежат на нём"
-  },
-  {
-   "gap": "wall JJ@12",
    "why": "JJ закопан в песок: песчаная горка и песчаное тело лежат на нём"
   },
   {
@@ -11588,47 +10145,51 @@
    "why": "JJ закопан в песок: песчаная горка и песчаное тело лежат на нём"
   },
   {
-   "gap": "wall JJ@16",
+   "gap": "wall JJ@17",
    "why": "JJ закопан в песок: песчаная горка и песчаное тело лежат на нём"
   },
   {
-   "gap": "slide MIK@20",
-   "why": "Майки бежит по песку"
+   "gap": "wall JJ@18",
+   "why": "JJ закопан в песок: песчаная горка и песчаное тело лежат на нём"
   },
   {
-   "gap": "slide JJ@17",
-   "why": "JJ вскакивает из песка"
+   "gap": "wall JJ@19",
+   "why": "JJ закопан в песок: песчаная горка и песчаное тело лежат на нём"
+  },
+  {
+   "gap": "wall JJ@20",
+   "why": "JJ закопан в песок: песчаная горка и песчаное тело лежат на нём"
+  },
+  {
+   "gap": "wall JJ@21",
+   "why": "JJ закопан в песок: песчаная горка и песчаное тело лежат на нём"
+  },
+  {
+   "gap": "wall JJ@22",
+   "why": "JJ закопан в песок: песчаная горка и песчаное тело лежат на нём"
   },
   {
    "gap": "slide MIK@27",
+   "why": "Майки бежит по песку"
+  },
+  {
+   "gap": "slide JJ@24",
+   "why": "JJ вскакивает из песка"
+  },
+  {
+   "gap": "slide MIK@34",
    "why": "Майки прыгает от радости"
   },
   {
-   "gap": "slide JJ@3",
+   "gap": "slide JJ@4",
    "why": "переходы «лёг», «вскочил», «упал», «встал с песка»: ноги идут вместе с телом"
   },
   {
-   "gap": "slide JJ@12",
+   "gap": "slide JJ@18",
    "why": "переходы «лёг», «вскочил», «упал», «встал с песка»: ноги идут вместе с телом"
   },
   {
-   "gap": "slide MIK@14",
-   "why": "переходы «лёг», «вскочил», «упал», «встал с песка»: ноги идут вместе с телом"
-  },
-  {
-   "gap": "slide MIK@15",
-   "why": "переходы «лёг», «вскочил», «упал», «встал с песка»: ноги идут вместе с телом"
-  },
-  {
-   "gap": "slide MIK@16",
-   "why": "переходы «лёг», «вскочил», «упал», «встал с песка»: ноги идут вместе с телом"
-  },
-  {
-   "gap": "slide MIK@22",
-   "why": "переходы «лёг», «вскочил», «упал», «встал с песка»: ноги идут вместе с телом"
-  },
-  {
-   "gap": "slide MIK@24",
+   "gap": "slide MIK@20",
    "why": "переходы «лёг», «вскочил», «упал», «встал с песка»: ноги идут вместе с телом"
   },
   {
@@ -11636,32 +10197,280 @@
    "why": "переходы «лёг», «вскочил», «упал», «встал с песка»: ноги идут вместе с телом"
   },
   {
-   "gap": "slide JJ@21",
+   "gap": "slide MIK@22",
    "why": "переходы «лёг», «вскочил», «упал», «встал с песка»: ноги идут вместе с телом"
   },
   {
-   "gap": "slide MIK@19",
+   "gap": "slide MIK@29",
+   "why": "переходы «лёг», «вскочил», «упал», «встал с песка»: ноги идут вместе с телом"
+  },
+  {
+   "gap": "slide MIK@31",
+   "why": "переходы «лёг», «вскочил», «упал», «встал с песка»: ноги идут вместе с телом"
+  },
+  {
+   "gap": "slide MIK@28",
+   "why": "переходы «лёг», «вскочил», «упал», «встал с песка»: ноги идут вместе с телом"
+  },
+  {
+   "gap": "slide JJ@28",
+   "why": "переходы «лёг», «вскочил», «упал», «встал с песка»: ноги идут вместе с телом"
+  },
+  {
+   "gap": "slide MIK@26",
    "why": "Майки спотыкается о горку песка и падает лицом в песок"
   },
   {
-   "gap": "wall MIK@19",
+   "gap": "wall MIK@26",
    "why": "нога Майки цепляет горку песка: он о неё спотыкается"
   },
   {
-   "gap": "ground MIK@19",
+   "gap": "ground MIK@26",
    "why": "Майки перелетает через горку песка"
   },
   {
-   "gap": "wall MIK@28",
+   "gap": "wall MIK@35",
    "why": "Майки перепрыгивает горку песка на бегу"
   },
   {
-   "gap": "slide JJ@24",
+   "gap": "slide JJ@31",
    "why": "разворот на месте к ведущему"
   },
   {
-   "gap": "slide SIS@24",
+   "gap": "slide SIS@31",
    "why": "разворот на месте к ведущему"
+  },
+  {
+   "gap": "wall JJ@3",
+   "why": "JJ закопан в песок, Майки и сестра у самой кучи, бегут и падают на полотенце"
+  },
+  {
+   "gap": "wall MIK@3",
+   "why": "JJ закопан в песок, Майки и сестра у самой кучи, бегут и падают на полотенце"
+  },
+  {
+   "gap": "wall SIS@3",
+   "why": "JJ закопан в песок, Майки и сестра у самой кучи, бегут и падают на полотенце"
+  },
+  {
+   "gap": "wall JJ@10",
+   "why": "JJ закопан в песок, Майки и сестра у самой кучи, бегут и падают на полотенце"
+  },
+  {
+   "gap": "wall MIK@10",
+   "why": "JJ закопан в песок, Майки и сестра у самой кучи, бегут и падают на полотенце"
+  },
+  {
+   "gap": "wall SIS@10",
+   "why": "JJ закопан в песок, Майки и сестра у самой кучи, бегут и падают на полотенце"
+  },
+  {
+   "gap": "wall JJ@11",
+   "why": "JJ закопан в песок, Майки и сестра у самой кучи, бегут и падают на полотенце"
+  },
+  {
+   "gap": "wall MIK@11",
+   "why": "JJ закопан в песок, Майки и сестра у самой кучи, бегут и падают на полотенце"
+  },
+  {
+   "gap": "wall SIS@11",
+   "why": "JJ закопан в песок, Майки и сестра у самой кучи, бегут и падают на полотенце"
+  },
+  {
+   "gap": "wall JJ@12",
+   "why": "JJ закопан в песок, Майки и сестра у самой кучи, бегут и падают на полотенце"
+  },
+  {
+   "gap": "wall MIK@12",
+   "why": "JJ закопан в песок, Майки и сестра у самой кучи, бегут и падают на полотенце"
+  },
+  {
+   "gap": "wall SIS@12",
+   "why": "JJ закопан в песок, Майки и сестра у самой кучи, бегут и падают на полотенце"
+  },
+  {
+   "gap": "wall JJ@16",
+   "why": "JJ закопан в песок, Майки и сестра у самой кучи, бегут и падают на полотенце"
+  },
+  {
+   "gap": "wall MIK@16",
+   "why": "JJ закопан в песок, Майки и сестра у самой кучи, бегут и падают на полотенце"
+  },
+  {
+   "gap": "wall SIS@16",
+   "why": "JJ закопан в песок, Майки и сестра у самой кучи, бегут и падают на полотенце"
+  },
+  {
+   "gap": "wall JJ@23",
+   "why": "JJ закопан в песок, Майки и сестра у самой кучи, бегут и падают на полотенце"
+  },
+  {
+   "gap": "wall MIK@23",
+   "why": "JJ закопан в песок, Майки и сестра у самой кучи, бегут и падают на полотенце"
+  },
+  {
+   "gap": "wall SIS@23",
+   "why": "JJ закопан в песок, Майки и сестра у самой кучи, бегут и падают на полотенце"
+  },
+  {
+   "gap": "ground JJ@3",
+   "why": "JJ закопан в песок, Майки и сестра у самой кучи, бегут и падают на полотенце"
+  },
+  {
+   "gap": "ground MIK@3",
+   "why": "JJ закопан в песок, Майки и сестра у самой кучи, бегут и падают на полотенце"
+  },
+  {
+   "gap": "ground SIS@3",
+   "why": "JJ закопан в песок, Майки и сестра у самой кучи, бегут и падают на полотенце"
+  },
+  {
+   "gap": "ground JJ@10",
+   "why": "JJ закопан в песок, Майки и сестра у самой кучи, бегут и падают на полотенце"
+  },
+  {
+   "gap": "ground MIK@10",
+   "why": "JJ закопан в песок, Майки и сестра у самой кучи, бегут и падают на полотенце"
+  },
+  {
+   "gap": "ground SIS@10",
+   "why": "JJ закопан в песок, Майки и сестра у самой кучи, бегут и падают на полотенце"
+  },
+  {
+   "gap": "ground JJ@11",
+   "why": "JJ закопан в песок, Майки и сестра у самой кучи, бегут и падают на полотенце"
+  },
+  {
+   "gap": "ground MIK@11",
+   "why": "JJ закопан в песок, Майки и сестра у самой кучи, бегут и падают на полотенце"
+  },
+  {
+   "gap": "ground SIS@11",
+   "why": "JJ закопан в песок, Майки и сестра у самой кучи, бегут и падают на полотенце"
+  },
+  {
+   "gap": "ground JJ@12",
+   "why": "JJ закопан в песок, Майки и сестра у самой кучи, бегут и падают на полотенце"
+  },
+  {
+   "gap": "ground MIK@12",
+   "why": "JJ закопан в песок, Майки и сестра у самой кучи, бегут и падают на полотенце"
+  },
+  {
+   "gap": "ground SIS@12",
+   "why": "JJ закопан в песок, Майки и сестра у самой кучи, бегут и падают на полотенце"
+  },
+  {
+   "gap": "ground JJ@16",
+   "why": "JJ закопан в песок, Майки и сестра у самой кучи, бегут и падают на полотенце"
+  },
+  {
+   "gap": "ground MIK@16",
+   "why": "JJ закопан в песок, Майки и сестра у самой кучи, бегут и падают на полотенце"
+  },
+  {
+   "gap": "ground SIS@16",
+   "why": "JJ закопан в песок, Майки и сестра у самой кучи, бегут и падают на полотенце"
+  },
+  {
+   "gap": "ground JJ@23",
+   "why": "JJ закопан в песок, Майки и сестра у самой кучи, бегут и падают на полотенце"
+  },
+  {
+   "gap": "ground MIK@23",
+   "why": "JJ закопан в песок, Майки и сестра у самой кучи, бегут и падают на полотенце"
+  },
+  {
+   "gap": "ground SIS@23",
+   "why": "JJ закопан в песок, Майки и сестра у самой кучи, бегут и падают на полотенце"
+  },
+  {
+   "gap": "slide JJ@3",
+   "why": "JJ закопан в песок, Майки и сестра у самой кучи, бегут и падают на полотенце"
+  },
+  {
+   "gap": "slide MIK@3",
+   "why": "JJ закопан в песок, Майки и сестра у самой кучи, бегут и падают на полотенце"
+  },
+  {
+   "gap": "slide SIS@3",
+   "why": "JJ закопан в песок, Майки и сестра у самой кучи, бегут и падают на полотенце"
+  },
+  {
+   "gap": "slide JJ@10",
+   "why": "JJ закопан в песок, Майки и сестра у самой кучи, бегут и падают на полотенце"
+  },
+  {
+   "gap": "slide MIK@10",
+   "why": "JJ закопан в песок, Майки и сестра у самой кучи, бегут и падают на полотенце"
+  },
+  {
+   "gap": "slide SIS@10",
+   "why": "JJ закопан в песок, Майки и сестра у самой кучи, бегут и падают на полотенце"
+  },
+  {
+   "gap": "slide JJ@11",
+   "why": "JJ закопан в песок, Майки и сестра у самой кучи, бегут и падают на полотенце"
+  },
+  {
+   "gap": "slide MIK@11",
+   "why": "JJ закопан в песок, Майки и сестра у самой кучи, бегут и падают на полотенце"
+  },
+  {
+   "gap": "slide SIS@11",
+   "why": "JJ закопан в песок, Майки и сестра у самой кучи, бегут и падают на полотенце"
+  },
+  {
+   "gap": "slide JJ@12",
+   "why": "JJ закопан в песок, Майки и сестра у самой кучи, бегут и падают на полотенце"
+  },
+  {
+   "gap": "slide MIK@12",
+   "why": "JJ закопан в песок, Майки и сестра у самой кучи, бегут и падают на полотенце"
+  },
+  {
+   "gap": "slide SIS@12",
+   "why": "JJ закопан в песок, Майки и сестра у самой кучи, бегут и падают на полотенце"
+  },
+  {
+   "gap": "slide JJ@16",
+   "why": "JJ закопан в песок, Майки и сестра у самой кучи, бегут и падают на полотенце"
+  },
+  {
+   "gap": "slide MIK@16",
+   "why": "JJ закопан в песок, Майки и сестра у самой кучи, бегут и падают на полотенце"
+  },
+  {
+   "gap": "slide SIS@16",
+   "why": "JJ закопан в песок, Майки и сестра у самой кучи, бегут и падают на полотенце"
+  },
+  {
+   "gap": "slide JJ@23",
+   "why": "JJ закопан в песок, Майки и сестра у самой кучи, бегут и падают на полотенце"
+  },
+  {
+   "gap": "slide MIK@23",
+   "why": "JJ закопан в песок, Майки и сестра у самой кучи, бегут и падают на полотенце"
+  },
+  {
+   "gap": "slide SIS@23",
+   "why": "JJ закопан в песок, Майки и сестра у самой кучи, бегут и падают на полотенце"
+  },
+  {
+   "gap": "hand MIK@9",
+   "why": "Майки прикладывает палец к губам: тише"
+  },
+  {
+   "gap": "hand JJ@23",
+   "why": "JJ под песчаным телом, оно у подбородка"
+  },
+  {
+   "gap": "wall JJ@9",
+   "why": "JJ закопан: первая горка песка лежит на нём"
+  },
+  {
+   "gap": "slide MIK@24",
+   "why": "Майки срывается с места и удирает вдоль воды"
   },
   {
    "gap": "frozen JJ@3",
@@ -11688,11 +10497,11 @@
    "why": "лежит, сидит или закопан в песок: покой задуман"
   },
   {
-   "gap": "frozen JJ@7",
+   "gap": "frozen JJ@6",
    "why": "лежит, сидит или закопан в песок: покой задуман"
   },
   {
-   "gap": "idle JJ@7",
+   "gap": "idle JJ@6",
    "why": "лежит, сидит или закопан в песок: покой задуман"
   },
   {
@@ -11776,43 +10585,99 @@
    "why": "лежит, сидит или закопан в песок: покой задуман"
   },
   {
-   "gap": "frozen MIK@19",
+   "gap": "frozen JJ@18",
    "why": "лежит, сидит или закопан в песок: покой задуман"
   },
   {
-   "gap": "idle MIK@19",
+   "gap": "idle JJ@18",
    "why": "лежит, сидит или закопан в песок: покой задуман"
   },
   {
-   "gap": "frozen MIK@20",
+   "gap": "frozen JJ@19",
    "why": "лежит, сидит или закопан в песок: покой задуман"
   },
   {
-   "gap": "idle MIK@20",
+   "gap": "idle JJ@19",
    "why": "лежит, сидит или закопан в песок: покой задуман"
   },
   {
-   "gap": "frozen MIK@21",
+   "gap": "frozen JJ@20",
    "why": "лежит, сидит или закопан в песок: покой задуман"
   },
   {
-   "gap": "idle MIK@21",
+   "gap": "idle JJ@20",
    "why": "лежит, сидит или закопан в песок: покой задуман"
   },
   {
-   "gap": "frozen MIK@22",
+   "gap": "frozen JJ@21",
    "why": "лежит, сидит или закопан в песок: покой задуман"
   },
   {
-   "gap": "idle MIK@22",
+   "gap": "idle JJ@21",
    "why": "лежит, сидит или закопан в песок: покой задуман"
   },
   {
-   "gap": "frozen MIK@24",
+   "gap": "frozen JJ@22",
    "why": "лежит, сидит или закопан в песок: покой задуман"
   },
   {
-   "gap": "idle MIK@24",
+   "gap": "idle JJ@22",
+   "why": "лежит, сидит или закопан в песок: покой задуман"
+  },
+  {
+   "gap": "frozen JJ@23",
+   "why": "лежит, сидит или закопан в песок: покой задуман"
+  },
+  {
+   "gap": "idle JJ@23",
+   "why": "лежит, сидит или закопан в песок: покой задуман"
+  },
+  {
+   "gap": "frozen JJ@24",
+   "why": "лежит, сидит или закопан в песок: покой задуман"
+  },
+  {
+   "gap": "idle JJ@24",
+   "why": "лежит, сидит или закопан в песок: покой задуман"
+  },
+  {
+   "gap": "frozen MIK@26",
+   "why": "лежит, сидит или закопан в песок: покой задуман"
+  },
+  {
+   "gap": "idle MIK@26",
+   "why": "лежит, сидит или закопан в песок: покой задуман"
+  },
+  {
+   "gap": "frozen MIK@27",
+   "why": "лежит, сидит или закопан в песок: покой задуман"
+  },
+  {
+   "gap": "idle MIK@27",
+   "why": "лежит, сидит или закопан в песок: покой задуман"
+  },
+  {
+   "gap": "frozen MIK@28",
+   "why": "лежит, сидит или закопан в песок: покой задуман"
+  },
+  {
+   "gap": "idle MIK@28",
+   "why": "лежит, сидит или закопан в песок: покой задуман"
+  },
+  {
+   "gap": "frozen MIK@29",
+   "why": "лежит, сидит или закопан в песок: покой задуман"
+  },
+  {
+   "gap": "idle MIK@29",
+   "why": "лежит, сидит или закопан в песок: покой задуман"
+  },
+  {
+   "gap": "frozen MIK@31",
+   "why": "лежит, сидит или закопан в песок: покой задуман"
+  },
+  {
+   "gap": "idle MIK@31",
    "why": "лежит, сидит или закопан в песок: покой задуман"
   },
   {
@@ -11826,8 +10691,8 @@
  ],
  "captions": [
   {
-   "t0": 55.02,
-   "t1": 56.92,
+   "t0": 67.23,
+   "t1": 69.13,
    "text": "SANDCASTLE CONTEST!",
    "color": "#ffd75f"
   }

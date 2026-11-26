@@ -7,6 +7,7 @@
   "look": "reference"
  },
  "life": true,
+ "flat_items": "lens",
  "cast": {
   "BOSS": {
    "role": "pillager_boss",
@@ -55,7 +56,7 @@
  },
  "shots": [
   {
-   "dur": 2.71,
+   "dur": 3.27,
    "at": [
     0,
     0,
@@ -79,7 +80,7 @@
       {
        "t": 0.15,
        "lift": 0.5,
-       "dur": 0.3
+       "dur": 0.35
       },
       {
        "t": 0.5,
@@ -90,23 +91,9 @@
        "pose": "stand_neutral"
       },
       {
-       "t": 1.35,
-       "pose": "hands_up_small"
-      },
-      {
-       "t": 1.8,
-       "pose": "stand_neutral"
-      },
-      {
        "t": 0.05,
        "turn": 3,
        "dur": 0.72,
-       "sway": true
-      },
-      {
-       "t": 0.1,
-       "lift": 0.07,
-       "dur": 0.63,
        "sway": true
       },
       {
@@ -116,22 +103,36 @@
        "sway": true
       },
       {
-       "t": 1,
-       "lift": 0.07,
-       "dur": 0.63,
-       "sway": true
-      },
-      {
        "t": 1.85,
-       "turn": 3,
-       "dur": 0.69,
+       "turn": 6,
+       "dur": 0.72,
        "sway": true
       },
       {
-       "t": 1.9,
-       "lift": 0.07,
-       "dur": 0.6,
+       "t": 2.75,
+       "turn": -3,
+       "dur": 0.42,
        "sway": true
+      }
+     ],
+     "props": [],
+     "wear": [
+      {
+       "kind": "vball",
+       "part": "Torso",
+       "at": [
+        0,
+        0.1,
+        -1.05
+       ],
+       "scale": 0.035,
+       "turn": [
+        0,
+        0,
+        0
+       ],
+       "t0": 0,
+       "t1": 0.2
       }
      ]
     },
@@ -149,10 +150,6 @@
        "pose": "stand_neutral"
       },
       {
-       "t": 0.4,
-       "pose": "hands_up_small"
-      },
-      {
        "t": 0.85,
        "pose": "push_hands"
       },
@@ -167,36 +164,26 @@
        "sway": true
       },
       {
-       "t": 0.1,
-       "lift": 0.07,
-       "dur": 0.63,
-       "sway": true
-      },
-      {
        "t": 0.95,
        "turn": -6,
        "dur": 0.72,
        "sway": true
       },
       {
-       "t": 1,
-       "lift": 0.07,
-       "dur": 0.63,
-       "sway": true
-      },
-      {
        "t": 1.85,
-       "turn": 3,
-       "dur": 0.69,
+       "turn": 6,
+       "dur": 0.72,
        "sway": true
       },
       {
-       "t": 1.9,
-       "lift": 0.07,
-       "dur": 0.6,
+       "t": 2.75,
+       "turn": -3,
+       "dur": 0.42,
        "sway": true
       }
-     ]
+     ],
+     "props": [],
+     "wear": []
     },
     "P2": {
      "place": [
@@ -212,33 +199,20 @@
        "pose": "stand_neutral"
       },
       {
-       "t": 0.45,
-       "pose": "hands_up_small"
-      },
-      {
-       "t": 0.9,
-       "pose": "stand_neutral"
-      },
-      {
-       "t": 1.35,
-       "pose": "hands_up_small"
-      },
-      {
        "t": 1.75,
        "pose": "hands_up_small",
        "lift": 0.4,
-       "dur": 0.3
+       "dur": 0.35
+      },
+      {
+       "t": 1.5,
+       "pose": "hold_item_forward",
+       "dur": 0.25
       },
       {
        "t": 0.05,
        "turn": 3,
        "dur": 0.72,
-       "sway": true
-      },
-      {
-       "t": 0.1,
-       "lift": 0.07,
-       "dur": 0.63,
        "sway": true
       },
       {
@@ -248,24 +222,19 @@
        "sway": true
       },
       {
-       "t": 1,
-       "lift": 0.07,
-       "dur": 0.63,
-       "sway": true
-      },
-      {
        "t": 1.85,
-       "turn": 3,
-       "dur": 0.69,
+       "turn": 6,
+       "dur": 0.72,
        "sway": true
       },
       {
-       "t": 1.9,
-       "lift": 0.07,
-       "dur": 0.6,
+       "t": 2.75,
+       "turn": -3,
+       "dur": 0.42,
        "sway": true
       }
-     ]
+     ],
+     "props": []
     }
    },
    "cam": {
@@ -280,7 +249,7 @@
      3,
      12
     ],
-    "fov": 50,
+    "fov": 50.01,
     "move": "push",
     "amt": 0.1
    },
@@ -294,22 +263,24 @@
      ],
      "to": [
       -268.3,
-      4.6,
-      10.5
+      3.3,
+      11.3
      ],
      "tm": 0.2,
      "dur": 0.7,
      "arc": 4,
      "scale": 0.035,
      "spin": 500,
-     "t1": 0.9
+     "t1": 0.9,
+     "t0": 0.2,
+     "into": "P1"
     },
     {
      "kind": "vball",
      "at": [
       -268.3,
-      4.6,
-      10.5
+      3.3,
+      11.3
      ],
      "to": [
       -256.5,
@@ -321,7 +292,9 @@
      "arc": 4.5,
      "scale": 0.035,
      "spin": 500,
-     "t0": 0.9
+     "t0": 0.9,
+     "from": "P1",
+     "into": "P2"
     },
     {
      "kind": "vnet",
@@ -384,7 +357,7 @@
      "tex": "sand",
      "type": "land",
      "on": "BOSS",
-     "t": 0.45,
+     "t": 0.5,
      "power": 0.42,
      "key": "land",
      "auto": true,
@@ -393,7 +366,7 @@
    ]
   },
   {
-   "dur": 1.99,
+   "dur": 1.8,
    "at": [
     0,
     0,
@@ -417,7 +390,7 @@
       {
        "t": 0.1,
        "lift": 0.6,
-       "dur": 0.3
+       "dur": 0.35
       },
       {
        "t": 0.45,
@@ -430,24 +403,13 @@
        "sway": true
       },
       {
-       "t": 0.1,
-       "lift": 0.07,
-       "dur": 0.63,
-       "sway": true
-      },
-      {
        "t": 0.95,
        "turn": -3,
-       "dur": 0.72,
-       "sway": true
-      },
-      {
-       "t": 1,
-       "lift": 0.07,
-       "dur": 0.63,
+       "dur": 0.68,
        "sway": true
       }
-     ]
+     ],
+     "props": []
     },
     "P1": {
      "place": [
@@ -481,24 +443,13 @@
        "sway": true
       },
       {
-       "t": 0.1,
-       "lift": 0.07,
-       "dur": 0.63,
-       "sway": true
-      },
-      {
        "t": 0.95,
        "turn": -3,
-       "dur": 0.72,
-       "sway": true
-      },
-      {
-       "t": 1,
-       "lift": 0.07,
-       "dur": 0.63,
+       "dur": 0.68,
        "sway": true
       }
-     ]
+     ],
+     "props": []
     },
     "P2": {
      "place": [
@@ -514,46 +465,19 @@
        "pose": "stand_neutral"
       },
       {
-       "t": 0.4,
-       "pose": "hands_up_small"
-      },
-      {
-       "t": 0.8,
-       "pose": "stand_neutral"
-      },
-      {
-       "t": 1.2,
-       "pose": "hands_up_small"
-      },
-      {
-       "t": 1.6,
-       "pose": "stand_neutral"
-      },
-      {
        "t": 0.05,
        "turn": 3,
        "dur": 0.72,
        "sway": true
       },
       {
-       "t": 0.1,
-       "lift": 0.07,
-       "dur": 0.63,
-       "sway": true
-      },
-      {
        "t": 0.95,
        "turn": -3,
-       "dur": 0.72,
-       "sway": true
-      },
-      {
-       "t": 1,
-       "lift": 0.07,
-       "dur": 0.63,
+       "dur": 0.68,
        "sway": true
       }
-     ]
+     ],
+     "props": []
     }
    },
    "cam": {
@@ -580,8 +504,8 @@
      ],
      "to": [
       -268.2,
-      4.4,
-      10.6
+      3.3,
+      11.3
      ],
      "tm": 0.1,
      "dur": 0.5,
@@ -594,8 +518,8 @@
      "kind": "vball",
      "at": [
       -268.2,
-      4.4,
-      10.6
+      3.3,
+      11.3
      ],
      "to": [
       -268.3,
@@ -623,7 +547,7 @@
       10.5
      ],
      "tm": 1.05,
-     "dur": 0.89,
+     "dur": 0.75,
      "arc": 2,
      "scale": 0.035,
      "spin": 500,
@@ -707,7 +631,7 @@
      "tex": "sand",
      "type": "land",
      "on": "BOSS",
-     "t": 0.4,
+     "t": 0.45,
      "power": 0.5,
      "key": "land",
      "auto": true,
@@ -716,7 +640,7 @@
    ]
   },
   {
-   "dur": 2.35,
+   "dur": 2.45,
    "at": [
     0,
     0,
@@ -741,9 +665,10 @@
          33
         ]
        ],
-       "dur": 2.3
+       "dur": 2.4
       }
-     ]
+     ],
+     "props": []
     },
     "SIS": {
      "place": [
@@ -762,9 +687,10 @@
          33.5
         ]
        ],
-       "dur": 2.25
+       "dur": 2.35
       }
-     ]
+     ],
+     "props": []
     },
     "MIK": {
      "place": [
@@ -783,9 +709,10 @@
          36
         ]
        ],
-       "dur": 2.3
+       "dur": 2.4
       }
-     ]
+     ],
+     "props": []
     }
    },
    "cam": {
@@ -869,7 +796,7 @@
    ]
   },
   {
-   "dur": 3.03,
+   "dur": 3.4,
    "at": [
     0,
     0,
@@ -894,14 +821,30 @@
       {
        "t": 0.8,
        "pose": "stand_neutral"
+      },
+      {
+       "t": 0.35,
+       "pose": "hold_item_forward"
       }
      ],
-     "props": [
+     "props": [],
+     "wear": [
       {
        "kind": "vball",
-       "hand": "Right",
+       "part": "Torso",
+       "at": [
+        0,
+        0.1,
+        -1.05
+       ],
        "scale": 0.035,
-       "t0": 0.35
+       "turn": [
+        0,
+        0,
+        0
+       ],
+       "t0": 0.35,
+       "t1": 99
       }
      ]
     }
@@ -1015,7 +958,7 @@
    ]
   },
   {
-   "dur": 2.73,
+   "dur": 2.53,
    "at": [
     0,
     0,
@@ -1037,27 +980,19 @@
        "pose": "angry_fists"
       },
       {
-       "t": 0.5,
-       "pose": "stand_neutral"
+       "t": 0.89,
+       "pose": "hands_on_hips",
+       "dur": 0.3
       },
       {
-       "t": 1,
-       "pose": "angry_fists"
-      },
-      {
-       "t": 1.5,
-       "pose": "stand_neutral"
+       "t": 1.64,
+       "pose": "hands_on_hips",
+       "dur": 0.3
       },
       {
        "t": 0.05,
        "turn": 3,
        "dur": 0.72,
-       "sway": true
-      },
-      {
-       "t": 0.1,
-       "lift": 0.07,
-       "dur": 0.63,
        "sway": true
       },
       {
@@ -1067,24 +1002,47 @@
        "sway": true
       },
       {
-       "t": 1,
-       "lift": 0.07,
-       "dur": 0.63,
+       "t": 1.85,
+       "turn": 3,
+       "dur": 0.54,
+       "sway": true
+      }
+     ],
+     "props": []
+    },
+    "MIK": {
+     "place": [
+      -262.5,
+      36,
+      35.5
+     ],
+     "pose": "stand_neutral",
+     "face": "anger",
+     "act": [
+      {
+       "t": 0.2,
+       "pose": "stand_neutral"
+      },
+      {
+       "t": 0.05,
+       "turn": 3,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 0.95,
+       "turn": -6,
+       "dur": 0.72,
        "sway": true
       },
       {
        "t": 1.85,
        "turn": 3,
-       "dur": 0.7,
-       "sway": true
-      },
-      {
-       "t": 1.9,
-       "lift": 0.07,
-       "dur": 0.62,
+       "dur": 0.54,
        "sway": true
       }
-     ]
+     ],
+     "props": []
     }
    },
    "cam": {
@@ -1108,6 +1066,12 @@
      "t": 0.3
     }
    ],
+   "gaze": {
+    "on": "JJ",
+    "who": [
+     "MIK"
+    ]
+   },
    "props": [
     {
      "kind": "vnet",
@@ -1175,7 +1139,7 @@
    ]
   },
   {
-   "dur": 3.1,
+   "dur": 3.49,
    "at": [
     0,
     0,
@@ -1197,23 +1161,24 @@
        "pose": "angry_shout_point"
       },
       {
-       "t": 0.7,
-       "pose": "evil_rub_hands"
+       "t": 1.01,
+       "pose": "arms_crossed_smug",
+       "dur": 0.3
       },
       {
-       "t": 1.4,
-       "pose": "angry_shout_point"
+       "t": 1.81,
+       "pose": "evil_rub_hands",
+       "dur": 0.3
+      },
+      {
+       "t": 2.62,
+       "pose": "hands_on_hips",
+       "dur": 0.3
       },
       {
        "t": 0.05,
        "turn": 3,
        "dur": 0.72,
-       "sway": true
-      },
-      {
-       "t": 0.1,
-       "lift": 0.07,
-       "dur": 0.63,
        "sway": true
       },
       {
@@ -1223,36 +1188,19 @@
        "sway": true
       },
       {
-       "t": 1,
-       "lift": 0.07,
-       "dur": 0.63,
-       "sway": true
-      },
-      {
        "t": 1.85,
        "turn": 6,
        "dur": 0.72,
        "sway": true
       },
       {
-       "t": 1.9,
-       "lift": 0.07,
-       "dur": 0.63,
-       "sway": true
-      },
-      {
        "t": 2.75,
        "turn": -3,
-       "dur": 0.28,
-       "sway": true
-      },
-      {
-       "t": 2.8,
-       "lift": 0.07,
-       "dur": 0.25,
+       "dur": 0.59,
        "sway": true
       }
-     ]
+     ],
+     "props": []
     }
    },
    "cam": {
@@ -1347,7 +1295,7 @@
    ]
   },
   {
-   "dur": 1.4,
+   "dur": 1.49,
    "at": [
     0,
     0,
@@ -1369,38 +1317,19 @@
        "pose": "hands_hips"
       },
       {
-       "t": 0.5,
-       "pose": "proud_chest_out"
-      },
-      {
-       "t": 1,
-       "pose": "hands_hips"
-      },
-      {
        "t": 0.05,
        "turn": 3,
        "dur": 0.72,
        "sway": true
       },
       {
-       "t": 0.1,
-       "lift": 0.07,
-       "dur": 0.63,
-       "sway": true
-      },
-      {
        "t": 0.95,
        "turn": -3,
-       "dur": 0.36,
-       "sway": true
-      },
-      {
-       "t": 1,
-       "lift": 0.07,
-       "dur": 0.31,
+       "dur": 0.43,
        "sway": true
       }
-     ]
+     ],
+     "props": []
     }
    },
    "cam": {
@@ -1493,7 +1422,7 @@
    ]
   },
   {
-   "dur": 2.75,
+   "dur": 2.21,
    "at": [
     0,
     0,
@@ -1527,23 +1456,29 @@
       {
        "t": 0.8,
        "pose": "sit_wave"
+      },
+      {
+       "t": 0.9,
+       "cycle": "wave",
+       "cdur": 1.26
       }
-     ]
+     ],
+     "props": []
     }
    },
    "cam": {
     "on": "MIK",
     "eye": [
      -248,
-     6.4,
+     7.2,
      27.5
     ],
     "look": [
      -240,
-     6.8,
+     7.6,
      22.5
     ],
-    "fov": 42
+    "fov": 46.01
    },
    "props": [
     {
@@ -1633,7 +1568,7 @@
    ]
   },
   {
-   "dur": 2.03,
+   "dur": 1.8,
    "at": [
     0,
     0,
@@ -1655,24 +1590,9 @@
        "pose": "arms_crossed_smug"
       },
       {
-       "t": 0.5,
-       "pose": "stand_neutral"
-      },
-      {
-       "t": 1,
-       "pose": "arms_crossed_smug"
-      },
-      {
-       "t": 1.5,
-       "pose": "stand_neutral"
-      },
-      {
-       "t": 2,
-       "pose": "arms_crossed_smug"
-      },
-      {
-       "t": 2.5,
-       "pose": "stand_neutral"
+       "t": 0.9,
+       "pose": "angry_fists",
+       "dur": 0.3
       },
       {
        "t": 0.05,
@@ -1681,24 +1601,13 @@
        "sway": true
       },
       {
-       "t": 0.1,
-       "lift": 0.07,
-       "dur": 0.63,
-       "sway": true
-      },
-      {
        "t": 0.95,
        "turn": -3,
-       "dur": 0.72,
-       "sway": true
-      },
-      {
-       "t": 1,
-       "lift": 0.07,
-       "dur": 0.63,
+       "dur": 0.68,
        "sway": true
       }
-     ]
+     ],
+     "props": []
     },
     "P1": {
      "place": [
@@ -1714,54 +1623,19 @@
        "pose": "stand_neutral"
       },
       {
-       "t": 0.55,
-       "pose": "hands_up_small"
-      },
-      {
-       "t": 1,
-       "pose": "stand_neutral"
-      },
-      {
-       "t": 1.45,
-       "pose": "hands_up_small"
-      },
-      {
-       "t": 1.9,
-       "pose": "stand_neutral"
-      },
-      {
-       "t": 2.35,
-       "pose": "hands_up_small"
-      },
-      {
-       "t": 2.8,
-       "pose": "stand_neutral"
-      },
-      {
        "t": 0.05,
        "turn": 3,
        "dur": 0.72,
        "sway": true
       },
       {
-       "t": 0.1,
-       "lift": 0.07,
-       "dur": 0.63,
-       "sway": true
-      },
-      {
        "t": 0.95,
        "turn": -3,
-       "dur": 0.72,
-       "sway": true
-      },
-      {
-       "t": 1,
-       "lift": 0.07,
-       "dur": 0.63,
+       "dur": 0.68,
        "sway": true
       }
-     ]
+     ],
+     "props": []
     },
     "P2": {
      "place": [
@@ -1777,54 +1651,19 @@
        "pose": "hands_up_small"
       },
       {
-       "t": 0.65,
-       "pose": "stand_neutral"
-      },
-      {
-       "t": 1.1,
-       "pose": "hands_up_small"
-      },
-      {
-       "t": 1.55,
-       "pose": "stand_neutral"
-      },
-      {
-       "t": 2,
-       "pose": "hands_up_small"
-      },
-      {
-       "t": 2.45,
-       "pose": "stand_neutral"
-      },
-      {
-       "t": 2.9,
-       "pose": "hands_up_small"
-      },
-      {
        "t": 0.05,
        "turn": 3,
        "dur": 0.72,
        "sway": true
       },
       {
-       "t": 0.1,
-       "lift": 0.07,
-       "dur": 0.63,
-       "sway": true
-      },
-      {
        "t": 0.95,
        "turn": -3,
-       "dur": 0.72,
-       "sway": true
-      },
-      {
-       "t": 1,
-       "lift": 0.07,
-       "dur": 0.63,
+       "dur": 0.68,
        "sway": true
       }
-     ]
+     ],
+     "props": []
     },
     "JJ": {
      "place": [
@@ -1840,54 +1679,19 @@
        "pose": "stand_neutral"
       },
       {
-       "t": 0.45,
-       "pose": "hands_up_small"
-      },
-      {
-       "t": 0.9,
-       "pose": "stand_neutral"
-      },
-      {
-       "t": 1.35,
-       "pose": "hands_up_small"
-      },
-      {
-       "t": 1.8,
-       "pose": "stand_neutral"
-      },
-      {
-       "t": 2.25,
-       "pose": "hands_up_small"
-      },
-      {
-       "t": 2.7,
-       "pose": "stand_neutral"
-      },
-      {
        "t": 0.05,
        "turn": 3,
        "dur": 0.72,
        "sway": true
       },
       {
-       "t": 0.1,
-       "lift": 0.07,
-       "dur": 0.63,
-       "sway": true
-      },
-      {
        "t": 0.95,
        "turn": -3,
-       "dur": 0.72,
-       "sway": true
-      },
-      {
-       "t": 1,
-       "lift": 0.07,
-       "dur": 0.63,
+       "dur": 0.68,
        "sway": true
       }
-     ]
+     ],
+     "props": []
     },
     "SIS": {
      "place": [
@@ -1903,54 +1707,19 @@
        "pose": "hands_up_small"
       },
       {
-       "t": 0.55,
-       "pose": "stand_neutral"
-      },
-      {
-       "t": 1,
-       "pose": "hands_up_small"
-      },
-      {
-       "t": 1.45,
-       "pose": "stand_neutral"
-      },
-      {
-       "t": 1.9,
-       "pose": "hands_up_small"
-      },
-      {
-       "t": 2.35,
-       "pose": "stand_neutral"
-      },
-      {
-       "t": 2.8,
-       "pose": "hands_up_small"
-      },
-      {
        "t": 0.05,
        "turn": 3,
        "dur": 0.72,
        "sway": true
       },
       {
-       "t": 0.1,
-       "lift": 0.07,
-       "dur": 0.63,
-       "sway": true
-      },
-      {
        "t": 0.95,
        "turn": -3,
-       "dur": 0.72,
-       "sway": true
-      },
-      {
-       "t": 1,
-       "lift": 0.07,
-       "dur": 0.63,
+       "dur": 0.68,
        "sway": true
       }
-     ]
+     ],
+     "props": []
     },
     "MIK": {
      "place": [
@@ -1969,24 +1738,13 @@
        "sway": true
       },
       {
-       "t": 0.45,
-       "lift": 0.05,
-       "dur": 0.37,
-       "sway": true
-      },
-      {
        "t": 0.93,
        "turn": -6,
        "dur": 0.37,
        "sway": true
-      },
-      {
-       "t": 0.98,
-       "lift": 0.05,
-       "dur": 0.33,
-       "sway": true
       }
-     ]
+     ],
+     "props": []
     }
    },
    "cam": {
@@ -2001,7 +1759,7 @@
      3.4,
      20
     ],
-    "fov": 48,
+    "fov": 48.01,
     "move": "push",
     "amt": 0.1
    },
@@ -2063,7 +1821,7 @@
    ]
   },
   {
-   "dur": 1.38,
+   "dur": 1,
    "at": [
     0,
     0,
@@ -2081,33 +1839,34 @@
      "face": "smug",
      "act": [
       {
+       "t": 0,
+       "pose": "hold_item_forward"
+      },
+      {
        "t": 0.45,
        "pose": "point_side_happy",
-       "lift": 0.3
-      },
+       "lift": 0.3,
+       "dur": 0.35
+      }
+     ],
+     "props": [],
+     "wear": [
       {
-       "t": 0.05,
-       "turn": 3,
-       "dur": 0.72,
-       "sway": true
-      },
-      {
-       "t": 0.1,
-       "lift": 0.07,
-       "dur": 0.63,
-       "sway": true
-      },
-      {
-       "t": 0.95,
-       "turn": -3,
-       "dur": 0.34,
-       "sway": true
-      },
-      {
-       "t": 1,
-       "lift": 0.07,
-       "dur": 0.3,
-       "sway": true
+       "kind": "vball",
+       "part": "Torso",
+       "at": [
+        0,
+        0.1,
+        -1.05
+       ],
+       "scale": 0.035,
+       "turn": [
+        0,
+        0,
+        0
+       ],
+       "t0": 0,
+       "t1": 0.45
       }
      ]
     }
@@ -2149,11 +1908,11 @@
       23.5
      ],
      "tm": 0.45,
-     "dur": 0.88,
+     "dur": 0.5,
      "arc": 1,
      "scale": 0.035,
      "spin": 500,
-     "t0": 0
+     "t0": 0.45
     },
     {
      "kind": "vnet",
@@ -2230,6 +1989,341 @@
    ]
   },
   {
+   "dur": 1.5,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "SIS": {
+     "place": [
+      -257.5,
+      29.5,
+      0
+     ],
+     "pose": "hold_high",
+     "face": "smug",
+     "act": [
+      {
+       "t": 0.3,
+       "pose": "hands_up_small"
+      },
+      {
+       "t": 0.05,
+       "turn": 3,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 0.95,
+       "turn": -3,
+       "dur": 0.44,
+       "sway": true
+      }
+     ],
+     "wear": [],
+     "props": []
+    }
+   },
+   "cam": {
+    "on": "SIS",
+    "eye": [
+     -254.5,
+     1.6,
+     25
+    ],
+    "look": [
+     -257.5,
+     6,
+     29.5
+    ],
+    "fov": 50
+   },
+   "props": [
+    {
+     "kind": "vball",
+     "at": [
+      -257.2,
+      5.4,
+      29.2
+     ],
+     "to": [
+      -257.2,
+      14,
+      28.9
+     ],
+     "tm": 0.3,
+     "dur": 1.1,
+     "arc": 0,
+     "scale": 0.035,
+     "spin": 500,
+     "from": "SIS"
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -275,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -252.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -230,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -207.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -185,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -162.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -140,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    }
+   ]
+  },
+  {
+   "dur": 1.5,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "SIS": {
+     "place": [
+      -257.5,
+      29.5,
+      0
+     ],
+     "pose": "hands_up_small",
+     "face": "anger",
+     "act": [
+      {
+       "t": 0,
+       "lift": 1.2,
+       "dur": 0.6
+      },
+      {
+       "t": 0.35,
+       "pose": "punch_r"
+      },
+      {
+       "t": 0.9,
+       "pose": "stand_smile"
+      },
+      {
+       "t": 0.05,
+       "turn": 3,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 0.95,
+       "turn": -3,
+       "dur": 0.44,
+       "sway": true
+      }
+     ],
+     "wear": [],
+     "props": []
+    },
+    "BOSS": {
+     "place": [
+      -262.5,
+      11.6,
+      -164.4
+     ],
+     "pose": "stand_neutral",
+     "face": "anger",
+     "auto": "vanish"
+    },
+    "P1": {
+     "place": [
+      -268.47,
+      9.98,
+      -150.7
+     ],
+     "pose": "stand_neutral",
+     "face": "anger",
+     "auto": "vanish"
+    }
+   },
+   "cam": {
+    "on": "SIS",
+    "eye": [
+     -252,
+     4.4,
+     31.5
+    ],
+    "look": [
+     -258.5,
+     5,
+     27.5
+    ],
+    "fov": 48
+   },
+   "fx": [
+    {
+     "type": "crit",
+     "on": "SIS",
+     "t": 0.35,
+     "count": 8
+    },
+    {
+     "tex": "sand",
+     "type": "land",
+     "on": "SIS",
+     "t": 0.6,
+     "power": 1,
+     "key": "land",
+     "auto": true,
+     "seed": 1622
+    }
+   ],
+   "props": [
+    {
+     "kind": "vball",
+     "at": [
+      -257.2,
+      9,
+      28.9
+     ],
+     "to": [
+      -257.2,
+      7.2,
+      28.9
+     ],
+     "tm": 0,
+     "dur": 0.35,
+     "arc": 0,
+     "scale": 0.035,
+     "spin": 500,
+     "t1": 0.35
+    },
+    {
+     "kind": "vball",
+     "at": [
+      -257.2,
+      7.2,
+      28.9
+     ],
+     "to": [
+      -268.5,
+      6.5,
+      10
+     ],
+     "tm": 0.35,
+     "dur": 0.5,
+     "arc": 1,
+     "scale": 0.035,
+     "spin": 500,
+     "t0": 0.35,
+     "from": "SIS",
+     "t1": 0.86
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -275,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -252.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -230,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -207.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -185,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -162.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    }
+   ]
+  },
+  {
    "dur": 1.2,
    "at": [
     0,
@@ -2250,34 +2344,9 @@
       {
        "t": 0,
        "pose": "arms_crossed_smug"
-      },
-      {
-       "t": 0.5,
-       "pose": "stand_neutral"
-      },
-      {
-       "t": 1,
-       "pose": "arms_crossed_smug"
-      },
-      {
-       "t": 1.5,
-       "pose": "stand_neutral"
-      },
-      {
-       "t": 2,
-       "pose": "arms_crossed_smug"
-      },
-      {
-       "t": 2.5,
-       "pose": "stand_neutral"
-      },
-      {
-       "t": 0.1,
-       "lift": 0.07,
-       "dur": 0.63,
-       "sway": true
       }
-     ]
+     ],
+     "props": []
     },
     "P1": {
      "place": [
@@ -2299,7 +2368,8 @@
        "dur": 1,
        "run": true
       }
-     ]
+     ],
+     "props": []
     },
     "P2": {
      "place": [
@@ -2313,38 +2383,9 @@
       {
        "t": 0.2,
        "pose": "hands_up_small"
-      },
-      {
-       "t": 0.65,
-       "pose": "stand_neutral"
-      },
-      {
-       "t": 1.1,
-       "pose": "hands_up_small"
-      },
-      {
-       "t": 1.55,
-       "pose": "stand_neutral"
-      },
-      {
-       "t": 2,
-       "pose": "hands_up_small"
-      },
-      {
-       "t": 2.45,
-       "pose": "stand_neutral"
-      },
-      {
-       "t": 2.9,
-       "pose": "hands_up_small"
-      },
-      {
-       "t": 0.1,
-       "lift": 0.07,
-       "dur": 0.63,
-       "sway": true
       }
-     ]
+     ],
+     "props": []
     },
     "JJ": {
      "place": [
@@ -2358,38 +2399,9 @@
       {
        "t": 0,
        "pose": "stand_neutral"
-      },
-      {
-       "t": 0.45,
-       "pose": "hands_up_small"
-      },
-      {
-       "t": 0.9,
-       "pose": "stand_neutral"
-      },
-      {
-       "t": 1.35,
-       "pose": "hands_up_small"
-      },
-      {
-       "t": 1.8,
-       "pose": "stand_neutral"
-      },
-      {
-       "t": 2.25,
-       "pose": "hands_up_small"
-      },
-      {
-       "t": 2.7,
-       "pose": "stand_neutral"
-      },
-      {
-       "t": 0.1,
-       "lift": 0.07,
-       "dur": 0.63,
-       "sway": true
       }
-     ]
+     ],
+     "props": []
     },
     "SIS": {
      "place": [
@@ -2403,38 +2415,9 @@
       {
        "t": 0.1,
        "pose": "hands_up_small"
-      },
-      {
-       "t": 0.55,
-       "pose": "stand_neutral"
-      },
-      {
-       "t": 1,
-       "pose": "hands_up_small"
-      },
-      {
-       "t": 1.45,
-       "pose": "stand_neutral"
-      },
-      {
-       "t": 1.9,
-       "pose": "hands_up_small"
-      },
-      {
-       "t": 2.35,
-       "pose": "stand_neutral"
-      },
-      {
-       "t": 2.8,
-       "pose": "hands_up_small"
-      },
-      {
-       "t": 0.1,
-       "lift": 0.07,
-       "dur": 0.63,
-       "sway": true
       }
-     ]
+     ],
+     "props": []
     }
    },
    "cam": {
@@ -2545,7 +2528,7 @@
    ]
   },
   {
-   "dur": 1.75,
+   "dur": 1.4,
    "at": [
     0,
     0,
@@ -2567,50 +2550,19 @@
        "pose": "arms_crossed_smug"
       },
       {
-       "t": 0.5,
-       "pose": "stand_neutral"
-      },
-      {
-       "t": 1,
-       "pose": "arms_crossed_smug"
-      },
-      {
-       "t": 1.5,
-       "pose": "stand_neutral"
-      },
-      {
-       "t": 2,
-       "pose": "arms_crossed_smug"
-      },
-      {
-       "t": 2.5,
-       "pose": "stand_neutral"
-      },
-      {
        "t": 0.05,
        "turn": 3,
        "dur": 0.72,
        "sway": true
       },
       {
-       "t": 0.1,
-       "lift": 0.07,
-       "dur": 0.63,
-       "sway": true
-      },
-      {
        "t": 0.95,
        "turn": -3,
-       "dur": 0.64,
-       "sway": true
-      },
-      {
-       "t": 1,
-       "lift": 0.07,
-       "dur": 0.56,
+       "dur": 0.36,
        "sway": true
       }
-     ]
+     ],
+     "props": []
     },
     "P1": {
      "place": [
@@ -2628,7 +2580,8 @@
       {
        "t": 0.2,
        "pose": "push_hands",
-       "lift": 0.3
+       "lift": 0.3,
+       "dur": 0.35
       },
       {
        "t": 0.05,
@@ -2637,22 +2590,30 @@
        "sway": true
       },
       {
-       "t": 0.1,
-       "lift": 0.07,
-       "dur": 0.63,
-       "sway": true
-      },
-      {
        "t": 0.95,
        "turn": -3,
-       "dur": 0.64,
+       "dur": 0.36,
        "sway": true
-      },
+      }
+     ],
+     "props": [],
+     "wear": [
       {
-       "t": 1,
-       "lift": 0.07,
-       "dur": 0.56,
-       "sway": true
+       "kind": "vball",
+       "part": "Torso",
+       "at": [
+        0,
+        0.1,
+        -1.05
+       ],
+       "scale": 0.035,
+       "turn": [
+        0,
+        0,
+        0
+       ],
+       "t0": 0,
+       "t1": 0.2
       }
      ]
     },
@@ -2670,54 +2631,19 @@
        "pose": "hands_up_small"
       },
       {
-       "t": 0.65,
-       "pose": "stand_neutral"
-      },
-      {
-       "t": 1.1,
-       "pose": "hands_up_small"
-      },
-      {
-       "t": 1.55,
-       "pose": "stand_neutral"
-      },
-      {
-       "t": 2,
-       "pose": "hands_up_small"
-      },
-      {
-       "t": 2.45,
-       "pose": "stand_neutral"
-      },
-      {
-       "t": 2.9,
-       "pose": "hands_up_small"
-      },
-      {
        "t": 0.05,
        "turn": 3,
        "dur": 0.72,
        "sway": true
       },
       {
-       "t": 0.1,
-       "lift": 0.07,
-       "dur": 0.63,
-       "sway": true
-      },
-      {
        "t": 0.95,
        "turn": -3,
-       "dur": 0.64,
-       "sway": true
-      },
-      {
-       "t": 1,
-       "lift": 0.07,
-       "dur": 0.56,
+       "dur": 0.36,
        "sway": true
       }
-     ]
+     ],
+     "props": []
     },
     "JJ": {
      "place": [
@@ -2733,54 +2659,19 @@
        "pose": "stand_neutral"
       },
       {
-       "t": 0.45,
-       "pose": "hands_up_small"
-      },
-      {
-       "t": 0.9,
-       "pose": "stand_neutral"
-      },
-      {
-       "t": 1.35,
-       "pose": "hands_up_small"
-      },
-      {
-       "t": 1.8,
-       "pose": "stand_neutral"
-      },
-      {
-       "t": 2.25,
-       "pose": "hands_up_small"
-      },
-      {
-       "t": 2.7,
-       "pose": "stand_neutral"
-      },
-      {
        "t": 0.05,
        "turn": 3,
        "dur": 0.72,
        "sway": true
       },
       {
-       "t": 0.1,
-       "lift": 0.07,
-       "dur": 0.63,
-       "sway": true
-      },
-      {
        "t": 0.95,
        "turn": -3,
-       "dur": 0.64,
-       "sway": true
-      },
-      {
-       "t": 1,
-       "lift": 0.07,
-       "dur": 0.56,
+       "dur": 0.36,
        "sway": true
       }
-     ]
+     ],
+     "props": []
     },
     "SIS": {
      "place": [
@@ -2796,54 +2687,19 @@
        "pose": "hands_up_small"
       },
       {
-       "t": 0.55,
-       "pose": "stand_neutral"
-      },
-      {
-       "t": 1,
-       "pose": "hands_up_small"
-      },
-      {
-       "t": 1.45,
-       "pose": "stand_neutral"
-      },
-      {
-       "t": 1.9,
-       "pose": "hands_up_small"
-      },
-      {
-       "t": 2.35,
-       "pose": "stand_neutral"
-      },
-      {
-       "t": 2.8,
-       "pose": "hands_up_small"
-      },
-      {
        "t": 0.05,
        "turn": 3,
        "dur": 0.72,
        "sway": true
       },
       {
-       "t": 0.1,
-       "lift": 0.07,
-       "dur": 0.63,
-       "sway": true
-      },
-      {
        "t": 0.95,
        "turn": -3,
-       "dur": 0.64,
-       "sway": true
-      },
-      {
-       "t": 1,
-       "lift": 0.07,
-       "dur": 0.56,
+       "dur": 0.36,
        "sway": true
       }
-     ]
+     ],
+     "props": []
     }
    },
    "cam": {
@@ -2869,15 +2725,16 @@
       10
      ],
      "to": [
-      -266.5,
-      8,
-      27
+      -262.5,
+      10,
+      11.5
      ],
      "tm": 0.2,
-     "dur": 1.5,
-     "arc": 7,
+     "dur": 1.1,
+     "arc": 3,
      "scale": 0.035,
-     "spin": 500
+     "spin": 500,
+     "t0": 0.2
     },
     {
      "kind": "vnet",
@@ -2954,7 +2811,715 @@
    ]
   },
   {
-   "dur": 1.25,
+   "dur": 1.5,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BOSS": {
+     "place": [
+      -262.5,
+      11.5,
+      180
+     ],
+     "pose": "hands_up_small",
+     "face": "smug",
+     "act": [
+      {
+       "t": 0.05,
+       "turn": 3,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 0.95,
+       "turn": -3,
+       "dur": 0.44,
+       "sway": true
+      }
+     ]
+    },
+    "P2": {
+     "place": [
+      -256.5,
+      10.5,
+      180
+     ],
+     "pose": "hands_up_small",
+     "face": "anger",
+     "act": [
+      {
+       "t": 0.55,
+       "lift": 1,
+       "dur": 0.5
+      },
+      {
+       "t": 0.75,
+       "pose": "punch_r"
+      },
+      {
+       "t": 0.05,
+       "turn": 3,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 0.95,
+       "turn": -3,
+       "dur": 0.44,
+       "sway": true
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "P2",
+    "eye": [
+     -248.5,
+     6,
+     18
+    ],
+    "look": [
+     -260.5,
+     4,
+     11
+    ],
+    "fov": 50
+   },
+   "props": [
+    {
+     "kind": "vball",
+     "at": [
+      -262.5,
+      10,
+      11.5
+     ],
+     "to": [
+      -262.5,
+      6,
+      11.9
+     ],
+     "tm": 0,
+     "dur": 0.2,
+     "arc": 0,
+     "scale": 0.035,
+     "spin": 500,
+     "t1": 0.2
+    },
+    {
+     "kind": "vball",
+     "at": [
+      -262.5,
+      6,
+      11.9
+     ],
+     "to": [
+      -256.5,
+      8,
+      10.9
+     ],
+     "tm": 0.2,
+     "dur": 0.55,
+     "arc": 2.5,
+     "scale": 0.035,
+     "spin": 500,
+     "t0": 0.2,
+     "t1": 0.75
+    },
+    {
+     "kind": "vball",
+     "at": [
+      -256.5,
+      8,
+      10.9
+     ],
+     "to": [
+      -267.5,
+      1,
+      28
+     ],
+     "tm": 0.75,
+     "dur": 0.6,
+     "arc": 0.5,
+     "scale": 0.035,
+     "spin": 500,
+     "t0": 0.75
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -275,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -252.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -230,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -207.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -185,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -162.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -140,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    }
+   ],
+   "fx": [
+    {
+     "tex": "sand",
+     "type": "land",
+     "on": "P2",
+     "t": 1.05,
+     "power": 0.83,
+     "key": "land",
+     "auto": true,
+     "seed": 2015
+    }
+   ]
+  },
+  {
+   "dur": 1.3,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      -265.5,
+      29,
+      90
+     ],
+     "pose": "run_happy",
+     "face": "anger",
+     "act": [
+      {
+       "t": 0,
+       "pose": "fall_forward",
+       "lift": 0.6,
+       "move": [
+        -2.4,
+        -0.6
+       ],
+       "dur": 0.45
+      },
+      {
+       "t": 0.5,
+       "pose": "lying_face_down"
+      }
+     ]
+    },
+    "BOSS": {
+     "place": [
+      -262.48,
+      11.44,
+      170.2
+     ],
+     "pose": "stand_neutral",
+     "face": "smug",
+     "auto": "vanish"
+    },
+    "P1": {
+     "place": [
+      -268.53,
+      10.18,
+      -170.9
+     ],
+     "pose": "stand_neutral",
+     "face": "smug",
+     "auto": "vanish"
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "eye": [
+     -268.5,
+     1.4,
+     34
+    ],
+    "look": [
+     -268,
+     1,
+     28.4
+    ],
+    "fov": 50
+   },
+   "fx": [
+    {
+     "type": "dust",
+     "on": "JJ",
+     "t": 0.45,
+     "tex": "sand"
+    },
+    {
+     "type": "crumbs",
+     "on": "JJ",
+     "t": 0.45,
+     "tex": "sand"
+    },
+    {
+     "tex": "sand",
+     "type": "drag",
+     "on": "JJ",
+     "t": 0,
+     "dur": 0.45,
+     "key": "drag",
+     "auto": true,
+     "seed": 2146
+    },
+    {
+     "tex": "sand",
+     "type": "land",
+     "on": "JJ",
+     "t": 0.45,
+     "power": 0.5,
+     "key": "land",
+     "auto": true,
+     "seed": 2147
+    }
+   ],
+   "props": [
+    {
+     "kind": "vball",
+     "at": [
+      -268.5,
+      3,
+      26
+     ],
+     "to": [
+      -267.9,
+      0.6,
+      28.4
+     ],
+     "tm": 0,
+     "dur": 0.45,
+     "arc": 0,
+     "scale": 0.035,
+     "spin": 500,
+     "t1": 0.45
+    },
+    {
+     "kind": "vball",
+     "at": [
+      -267.9,
+      0.6,
+      28.4
+     ],
+     "to": [
+      -265.5,
+      9,
+      21
+     ],
+     "tm": 0.45,
+     "dur": 0.85,
+     "arc": 1,
+     "scale": 0.035,
+     "spin": 500,
+     "t0": 0.45
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -275,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -252.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -230,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -207.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -185,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -162.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    }
+   ]
+  },
+  {
+   "dur": 2,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      -267.5,
+      29,
+      0
+     ],
+     "pose": "stand_neutral",
+     "face": "joy",
+     "act": [
+      {
+       "t": 0,
+       "pose": "hands_up_small"
+      },
+      {
+       "t": 0.05,
+       "turn": 3,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 0.95,
+       "turn": -3,
+       "dur": 0.72,
+       "sway": true
+      }
+     ]
+    },
+    "SIS": {
+     "place": [
+      -257.5,
+      29.5,
+      0
+     ],
+     "pose": "stand_neutral",
+     "face": "joy",
+     "act": [
+      {
+       "t": 0,
+       "pose": "hands_up_small"
+      },
+      {
+       "t": 0.05,
+       "turn": 3,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 0.95,
+       "turn": -3,
+       "dur": 0.72,
+       "sway": true
+      }
+     ]
+    },
+    "BOSS": {
+     "place": [
+      -262.5,
+      11.5,
+      180
+     ],
+     "pose": "stand_neutral",
+     "face": "smug",
+     "act": [
+      {
+       "t": 0,
+       "pose": "hands_up_small"
+      },
+      {
+       "t": 0.5,
+       "turn": 20,
+       "dur": 0.3
+      },
+      {
+       "t": 1.2,
+       "turn": -20,
+       "dur": 0.3
+      }
+     ]
+    },
+    "P1": {
+     "place": [
+      -268.5,
+      10,
+      170
+     ],
+     "pose": "stand_neutral",
+     "face": "smug",
+     "act": [
+      {
+       "t": 0,
+       "pose": "hands_up_small"
+      },
+      {
+       "t": 0.05,
+       "turn": 3,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 0.95,
+       "turn": -3,
+       "dur": 0.72,
+       "sway": true
+      }
+     ]
+    },
+    "P2": {
+     "place": [
+      -256.5,
+      10.5,
+      190
+     ],
+     "pose": "stand_neutral",
+     "face": "smug",
+     "act": [
+      {
+       "t": 0,
+       "pose": "hands_up_small"
+      },
+      {
+       "t": 0.05,
+       "turn": 3,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 0.95,
+       "turn": -3,
+       "dur": 0.72,
+       "sway": true
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BOSS",
+    "eye": [
+     -261.5,
+     26,
+     22
+    ],
+    "look": [
+     -262.5,
+     0,
+     20
+    ],
+    "fov": 56
+   },
+   "props": [
+    {
+     "kind": "vball",
+     "at": [
+      -265.5,
+      5.5,
+      28
+     ],
+     "to": [
+      -259.5,
+      5.5,
+      12
+     ],
+     "tm": 0,
+     "dur": 0.66,
+     "arc": 5,
+     "scale": 0.035,
+     "spin": 500,
+     "t1": 0.66
+    },
+    {
+     "kind": "vball",
+     "at": [
+      -259.5,
+      5.5,
+      12
+     ],
+     "to": [
+      -264.5,
+      5.5,
+      27
+     ],
+     "tm": 0.66,
+     "dur": 0.66,
+     "arc": 5,
+     "scale": 0.035,
+     "spin": 500,
+     "t0": 0.66,
+     "t1": 1.32
+    },
+    {
+     "kind": "vball",
+     "at": [
+      -264.5,
+      5.5,
+      27
+     ],
+     "to": [
+      -260.5,
+      5.5,
+      11
+     ],
+     "tm": 1.32,
+     "dur": 0.66,
+     "arc": 5,
+     "scale": 0.035,
+     "spin": 500,
+     "t0": 1.32
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -275,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -252.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -230,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -207.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -185,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -162.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -140,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    }
+   ],
+   "gaze": {
+    "at": [
+     -262.5,
+     5.5,
+     20
+    ],
+    "who": [
+     "JJ",
+     "SIS",
+     "BOSS",
+     "P1",
+     "P2"
+    ]
+   }
+  },
+  {
+   "dur": 1.69,
    "at": [
     0,
     0,
@@ -2974,17 +3539,44 @@
       {
        "t": 0,
        "pose": "wind_up_r",
-       "lift": 1.4
+       "lift": 1.4,
+       "dur": 0.35
       },
       {
        "t": 0.35,
        "pose": "punch_r"
       },
       {
-       "t": 0.1,
-       "lift": 0.07,
-       "dur": 0.63,
+       "t": 0.05,
+       "turn": 3,
+       "dur": 0.72,
        "sway": true
+      },
+      {
+       "t": 0.95,
+       "turn": -3,
+       "dur": 0.59,
+       "sway": true
+      }
+     ],
+     "props": [],
+     "wear": [
+      {
+       "kind": "vball",
+       "part": "Torso",
+       "at": [
+        0,
+        0.1,
+        -1.05
+       ],
+       "scale": 0.035,
+       "turn": [
+        0,
+        0,
+        0
+       ],
+       "t0": 0,
+       "t1": 0.35
       }
      ]
     }
@@ -3015,11 +3607,11 @@
      "tex": "sand",
      "type": "land",
      "on": "JJ",
-     "t": 0.22,
+     "t": 0.35,
      "power": 1.17,
      "key": "land",
      "auto": true,
-     "seed": 1753
+     "seed": 2408
     }
    ],
    "props": [
@@ -3031,15 +3623,17 @@
       27.5
      ],
      "to": [
-      -258.5,
-      0.4,
-      13.5
+      -256.5,
+      4.6,
+      10.8
      ],
      "tm": 0.35,
      "dur": 0.4,
      "arc": 0,
      "scale": 0.035,
-     "spin": 500
+     "spin": 500,
+     "t0": 0.35,
+     "t1": 0.76
     },
     {
      "kind": "vnet",
@@ -3125,21 +3719,39 @@
      "face": "surprise",
      "act": [
       {
-       "t": 0.18,
-       "pose": "scared_hands_up",
-       "face": "fear",
-       "lift": 0.5,
-       "move": [
-        1.5,
-        -1.5
-       ],
-       "dur": 0.4
+       "t": 0.15,
+       "pose": "jolt_startle",
+       "face": "dizzy"
       },
       {
-       "t": 0.65,
-       "pose": "sit_scared"
+       "t": 0.6,
+       "pose": "sit_scared",
+       "face": "dizzy"
+      },
+      {
+       "t": 0.05,
+       "turn": 3,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 0.95,
+       "turn": -3,
+       "dur": 0.36,
+       "sway": true
       }
-     ]
+     ],
+     "props": []
+    },
+    "P1": {
+     "place": [
+      -268.45,
+      9.91,
+      -92.8
+     ],
+     "pose": "stand_neutral",
+     "face": "smug",
+     "auto": "vanish"
     }
    },
    "cam": {
@@ -3160,12 +3772,31 @@
    },
    "fx": [
     {
-     "type": "crumbs",
+     "type": "crit",
+     "on": "P2",
      "t": 0.15,
+     "count": 10
+    },
+    {
+     "type": "dizzy",
+     "on": "P2",
+     "t": 0.3,
+     "dur": 1
+    },
+    {
+     "type": "emote",
+     "on": "P2",
+     "t": 0.2,
+     "icon": "exclaim",
+     "dur": 0.6
+    },
+    {
+     "type": "crumbs",
+     "t": 0.9,
      "at": [
-      -258.5,
+      -255,
       0.4,
-      13.5
+      8
      ],
      "tex": "sand",
      "count": 22,
@@ -3174,60 +3805,28 @@
     },
     {
      "type": "dust",
-     "t": 0.15,
+     "t": 0.9,
      "at": [
-      -258.5,
+      -255,
       0.4,
-      13.5
+      8
      ],
      "tex": "sand",
      "count": 8
-    },
-    {
-     "type": "sweat",
-     "on": "P2",
-     "t": 0.4
-    },
-    {
-     "type": "emote",
-     "on": "P2",
-     "t": 0.2,
-     "icon": "exclaim",
-     "dur": 0.8
-    },
-    {
-     "tex": "sand",
-     "type": "drag",
-     "on": "P2",
-     "t": 0.18,
-     "dur": 0.4,
-     "key": "drag",
-     "auto": true,
-     "seed": 1884
-    },
-    {
-     "tex": "sand",
-     "type": "land",
-     "on": "P2",
-     "t": 0.58,
-     "power": 0.42,
-     "key": "land",
-     "auto": true,
-     "seed": 1885
     }
    ],
    "props": [
     {
      "kind": "vball",
      "at": [
-      -264.5,
+      -262.5,
       7,
-      21.5
+      18.8
      ],
      "to": [
-      -258.5,
-      0.4,
-      13.5
+      -256.5,
+      4.6,
+      10.8
      ],
      "tm": 0,
      "dur": 0.15,
@@ -3239,21 +3838,42 @@
     {
      "kind": "vball",
      "at": [
-      -258.5,
-      0.4,
-      13.5
+      -256.5,
+      4.6,
+      10.8
      ],
      "to": [
-      -260.5,
-      0.4,
-      11.5
+      -255.7,
+      6.8,
+      9.5
      ],
      "tm": 0.15,
-     "dur": 0.8,
-     "arc": 5,
+     "dur": 0.35,
+     "arc": 0,
      "scale": 0.035,
      "spin": 500,
-     "t0": 0.15
+     "t0": 0.15,
+     "t1": 0.5
+    },
+    {
+     "kind": "vball",
+     "at": [
+      -255.7,
+      6.8,
+      9.5
+     ],
+     "to": [
+      -255,
+      0.4,
+      8
+     ],
+     "tm": 0.5,
+     "dur": 0.4,
+     "arc": 0.6,
+     "scale": 0.035,
+     "spin": 500,
+     "t0": 0.5,
+     "ground": true
     },
     {
      "kind": "vnet",
@@ -3330,7 +3950,7 @@
    ]
   },
   {
-   "dur": 1.52,
+   "dur": 2.13,
    "at": [
     0,
     0,
@@ -3353,38 +3973,19 @@
        "pose": "sit_point"
       },
       {
-       "t": 0.45,
-       "pose": "sit_wave"
-      },
-      {
-       "t": 0.9,
-       "pose": "sit_point"
-      },
-      {
        "t": 0.05,
        "turn": 3,
        "dur": 0.72,
        "sway": true
       },
       {
-       "t": 0.1,
-       "lift": 0.07,
-       "dur": 0.63,
-       "sway": true
-      },
-      {
        "t": 0.95,
        "turn": -3,
-       "dur": 0.46,
-       "sway": true
-      },
-      {
-       "t": 1,
-       "lift": 0.07,
-       "dur": 0.4,
+       "dur": 0.72,
        "sway": true
       }
-     ]
+     ],
+     "props": []
     }
    },
    "cam": {
@@ -3399,7 +4000,7 @@
      8.2,
      22.5
     ],
-    "fov": 40
+    "fov": 40.01
    },
    "fx": [
     {
@@ -3491,7 +4092,7 @@
    ]
   },
   {
-   "dur": 1.34,
+   "dur": 1.2,
    "at": [
     0,
     0,
@@ -3515,24 +4116,13 @@
        "sway": true
       },
       {
-       "t": 0.15,
-       "lift": 0.05,
-       "dur": 0.28,
-       "sway": true
-      },
-      {
        "t": 0.5,
        "turn": -6,
        "dur": 0.32,
        "sway": true
-      },
-      {
-       "t": 0.55,
-       "lift": 0.05,
-       "dur": 0.28,
-       "sway": true
       }
-     ]
+     ],
+     "props": []
     }
    },
    "cam": {
@@ -3634,7 +4224,7 @@
    ]
   },
   {
-   "dur": 1.98,
+   "dur": 2.21,
    "at": [
     0,
     0,
@@ -3654,7 +4244,8 @@
       {
        "t": 0,
        "pose": "wind_up_r",
-       "lift": 1.2
+       "lift": 1.2,
+       "dur": 0.35
       },
       {
        "t": 0.35,
@@ -3667,22 +4258,36 @@
        "sway": true
       },
       {
-       "t": 0.1,
-       "lift": 0.07,
-       "dur": 0.63,
-       "sway": true
-      },
-      {
        "t": 0.95,
-       "turn": -3,
+       "turn": -6,
        "dur": 0.72,
        "sway": true
       },
       {
-       "t": 1,
-       "lift": 0.07,
-       "dur": 0.63,
+       "t": 1.85,
+       "turn": 3,
+       "dur": 0.29,
        "sway": true
+      }
+     ],
+     "props": [],
+     "wear": [
+      {
+       "kind": "vball",
+       "part": "Torso",
+       "at": [
+        0,
+        0.1,
+        -1.05
+       ],
+       "scale": 0.035,
+       "turn": [
+        0,
+        0,
+        0
+       ],
+       "t0": 0,
+       "t1": 0.35
       }
      ]
     },
@@ -3700,54 +4305,25 @@
        "pose": "stand_neutral"
       },
       {
-       "t": 0.55,
-       "pose": "hands_up_small"
-      },
-      {
-       "t": 1,
-       "pose": "stand_neutral"
-      },
-      {
-       "t": 1.45,
-       "pose": "hands_up_small"
-      },
-      {
-       "t": 1.9,
-       "pose": "stand_neutral"
-      },
-      {
-       "t": 2.35,
-       "pose": "hands_up_small"
-      },
-      {
-       "t": 2.8,
-       "pose": "stand_neutral"
-      },
-      {
        "t": 0.05,
        "turn": 3,
        "dur": 0.72,
        "sway": true
       },
       {
-       "t": 0.1,
-       "lift": 0.07,
-       "dur": 0.63,
-       "sway": true
-      },
-      {
        "t": 0.95,
-       "turn": -3,
+       "turn": -6,
        "dur": 0.72,
        "sway": true
       },
       {
-       "t": 1,
-       "lift": 0.07,
-       "dur": 0.63,
+       "t": 1.85,
+       "turn": 3,
+       "dur": 0.29,
        "sway": true
       }
-     ]
+     ],
+     "props": []
     },
     "P2": {
      "place": [
@@ -3763,54 +4339,25 @@
        "pose": "hands_up_small"
       },
       {
-       "t": 0.65,
-       "pose": "stand_neutral"
-      },
-      {
-       "t": 1.1,
-       "pose": "hands_up_small"
-      },
-      {
-       "t": 1.55,
-       "pose": "stand_neutral"
-      },
-      {
-       "t": 2,
-       "pose": "hands_up_small"
-      },
-      {
-       "t": 2.45,
-       "pose": "stand_neutral"
-      },
-      {
-       "t": 2.9,
-       "pose": "hands_up_small"
-      },
-      {
        "t": 0.05,
        "turn": 3,
        "dur": 0.72,
        "sway": true
       },
       {
-       "t": 0.1,
-       "lift": 0.07,
-       "dur": 0.63,
-       "sway": true
-      },
-      {
        "t": 0.95,
-       "turn": -3,
+       "turn": -6,
        "dur": 0.72,
        "sway": true
       },
       {
-       "t": 1,
-       "lift": 0.07,
-       "dur": 0.63,
+       "t": 1.85,
+       "turn": 3,
+       "dur": 0.29,
        "sway": true
       }
-     ]
+     ],
+     "props": []
     },
     "JJ": {
      "place": [
@@ -3826,54 +4373,25 @@
        "pose": "stand_neutral"
       },
       {
-       "t": 0.45,
-       "pose": "hands_up_small"
-      },
-      {
-       "t": 0.9,
-       "pose": "stand_neutral"
-      },
-      {
-       "t": 1.35,
-       "pose": "hands_up_small"
-      },
-      {
-       "t": 1.8,
-       "pose": "stand_neutral"
-      },
-      {
-       "t": 2.25,
-       "pose": "hands_up_small"
-      },
-      {
-       "t": 2.7,
-       "pose": "stand_neutral"
-      },
-      {
        "t": 0.05,
        "turn": 3,
        "dur": 0.72,
        "sway": true
       },
       {
-       "t": 0.1,
-       "lift": 0.07,
-       "dur": 0.63,
-       "sway": true
-      },
-      {
        "t": 0.95,
-       "turn": -3,
+       "turn": -6,
        "dur": 0.72,
        "sway": true
       },
       {
-       "t": 1,
-       "lift": 0.07,
-       "dur": 0.63,
+       "t": 1.85,
+       "turn": 3,
+       "dur": 0.29,
        "sway": true
       }
-     ]
+     ],
+     "props": []
     },
     "SIS": {
      "place": [
@@ -3889,67 +4407,38 @@
        "pose": "hands_up_small"
       },
       {
-       "t": 0.55,
-       "pose": "stand_neutral"
-      },
-      {
-       "t": 1,
-       "pose": "hands_up_small"
-      },
-      {
-       "t": 1.45,
-       "pose": "stand_neutral"
-      },
-      {
-       "t": 1.9,
-       "pose": "hands_up_small"
-      },
-      {
-       "t": 2.35,
-       "pose": "stand_neutral"
-      },
-      {
-       "t": 2.8,
-       "pose": "hands_up_small"
-      },
-      {
        "t": 0.05,
        "turn": 3,
        "dur": 0.72,
        "sway": true
       },
       {
-       "t": 0.1,
-       "lift": 0.07,
-       "dur": 0.63,
-       "sway": true
-      },
-      {
        "t": 0.95,
-       "turn": -3,
+       "turn": -6,
        "dur": 0.72,
        "sway": true
       },
       {
-       "t": 1,
-       "lift": 0.07,
-       "dur": 0.63,
+       "t": 1.85,
+       "turn": 3,
+       "dur": 0.29,
        "sway": true
       }
-     ]
+     ],
+     "props": []
     }
    },
    "cam": {
     "on": "BOSS",
     "eye": [
-     -270.5,
-     5,
-     17.5
+     -258.5,
+     9,
+     23.5
     ],
     "look": [
-     -258.5,
-     5,
-     7.5
+     -260.5,
+     5.5,
+     13.5
     ],
     "fov": 50
    },
@@ -3963,11 +4452,11 @@
      "tex": "sand",
      "type": "land",
      "on": "BOSS",
-     "t": 0.22,
+     "t": 0.35,
      "power": 1,
      "key": "land",
      "auto": true,
-     "seed": 2277
+     "seed": 2932
     }
    ],
    "props": [
@@ -3984,10 +4473,11 @@
       21.5
      ],
      "tm": 0.35,
-     "dur": 1.58,
+     "dur": 1.81,
      "arc": 1,
      "scale": 0.035,
-     "spin": 500
+     "spin": 500,
+     "t0": 0.35
     },
     {
      "kind": "vnet",
@@ -4051,11 +4541,20 @@
       -110
      ],
      "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -140,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
     }
    ]
   },
   {
-   "dur": 2.04,
+   "dur": 2.73,
    "at": [
     0,
     0,
@@ -4075,16 +4574,21 @@
      "act": [
       {
        "t": 0.25,
-       "pose": "fall_back",
+       "pose": "sit_scared",
        "face": "dizzy",
+       "dur": 0.15
+      },
+      {
+       "t": 1.25,
+       "tip": 70,
        "move": [
-        5,
+        1,
         0
        ],
-       "dur": 0.55,
-       "lift": 0.8
+       "dur": 1.43
       }
-     ]
+     ],
+     "props": []
     }
    },
    "cam": {
@@ -4099,7 +4603,7 @@
      6,
      22.5
     ],
-    "fov": 44,
+    "fov": 44.01,
     "shake": 0.5,
     "shake_t": 0.25
    },
@@ -4115,26 +4619,6 @@
      "on": "MIK",
      "t": 0.35,
      "dur": 1
-    },
-    {
-     "tex": "sand",
-     "type": "drag",
-     "on": "MIK",
-     "t": 0.25,
-     "dur": 0.55,
-     "key": "drag",
-     "auto": true,
-     "seed": 2408
-    },
-    {
-     "tex": "sand",
-     "type": "land",
-     "on": "MIK",
-     "t": 0.8,
-     "power": 0.67,
-     "key": "land",
-     "auto": true,
-     "seed": 2409
     }
    ],
    "props": [
@@ -4165,16 +4649,17 @@
       22.5
      ],
      "to": [
-      -247,
-      11,
-      25.5
+      -249,
+      0.5,
+      26.5
      ],
      "tm": 0.25,
-     "dur": 0.7,
-     "arc": 3,
+     "dur": 0.9,
+     "arc": 5,
      "scale": 0.035,
      "spin": 500,
-     "t0": 0.25
+     "t0": 0.25,
+     "ground": true
     },
     {
      "kind": "vnet",
@@ -4273,12 +4758,32 @@
        "pose": "sit_dizzy"
       },
       {
-       "t": 0.85,
-       "lift": 0.05,
-       "dur": 0.37,
-       "sway": true
+       "t": 0.3,
+       "cycle": "shake",
+       "cdur": 0.8
       }
-     ]
+     ],
+     "props": []
+    },
+    "BOSS": {
+     "place": [
+      -262.55,
+      11.61,
+      -111.6
+     ],
+     "pose": "stand_neutral",
+     "face": "smug",
+     "auto": "vanish"
+    },
+    "P2": {
+     "place": [
+      -256.55,
+      10.47,
+      -119.2
+     ],
+     "pose": "stand_neutral",
+     "face": "smug",
+     "auto": "vanish"
     }
    },
    "cam": {
@@ -4293,7 +4798,7 @@
      1.2,
      22.5
     ],
-    "fov": 42,
+    "fov": 42.01,
     "shake": 0.4,
     "shake_t": 0
    },
@@ -4402,7 +4907,7 @@
    ]
   },
   {
-   "dur": 1.98,
+   "dur": 1.2,
    "at": [
     0,
     0,
@@ -4426,24 +4931,13 @@
        "sway": true
       },
       {
-       "t": 0.35,
-       "lift": 0.05,
-       "dur": 0.28,
-       "sway": true
-      },
-      {
        "t": 0.7,
        "turn": -6,
        "dur": 0.32,
        "sway": true
-      },
-      {
-       "t": 0.75,
-       "lift": 0.05,
-       "dur": 0.28,
-       "sway": true
       }
-     ]
+     ],
+     "props": []
     },
     "JJ": {
      "place": [
@@ -4461,24 +4955,13 @@
        "sway": true
       },
       {
-       "t": 0.4,
-       "lift": 0.05,
-       "dur": 0.28,
-       "sway": true
-      },
-      {
        "t": 0.75,
        "turn": -6,
        "dur": 0.32,
        "sway": true
-      },
-      {
-       "t": 0.8,
-       "lift": 0.05,
-       "dur": 0.28,
-       "sway": true
       }
-     ]
+     ],
+     "props": []
     }
    },
    "cam": {
@@ -4583,7 +5066,7 @@
    ]
   },
   {
-   "dur": 2.45,
+   "dur": 3.2,
    "at": [
     0,
     0,
@@ -4607,24 +5090,13 @@
        "sway": true
       },
       {
-       "t": 0.05,
-       "lift": 0.05,
-       "dur": 0.47,
-       "sway": true
-      },
-      {
        "t": 0.67,
        "turn": -6,
        "dur": 0.53,
        "sway": true
-      },
-      {
-       "t": 0.72,
-       "lift": 0.05,
-       "dur": 0.47,
-       "sway": true
       }
-     ]
+     ],
+     "props": []
     }
    },
    "cam": {
@@ -4639,7 +5111,7 @@
      2,
      22.5
     ],
-    "fov": 40
+    "fov": 40.01
    },
    "fx": [
     {
@@ -4737,9 +5209,9 @@
      "place": [
       -261.5,
       18,
-      0
+      180
      ],
-     "pose": "lying_face_down",
+     "pose": "swim_a",
      "face": "smug",
      "act": [
       {
@@ -4749,31 +5221,48 @@
         4
        ],
        "dur": 1.1
+      },
+      {
+       "t": 0.15,
+       "pose": "swim_b"
+      },
+      {
+       "t": 0.4,
+       "pose": "swim_a"
+      },
+      {
+       "t": 0.65,
+       "pose": "swim_b"
+      },
+      {
+       "t": 0.9,
+       "pose": "swim_a"
       }
-     ]
+     ],
+     "props": []
     }
    },
    "cam": {
     "on": "P2",
     "eye": [
      -256.5,
-     1.6,
-     25
+     3.2,
+     32
     ],
     "look": [
      -261.5,
-     0.8,
-     20
+     2.2,
+     21
     ],
-    "fov": 44
+    "fov": 48
    },
    "fx": [
     {
      "type": "emote",
      "on": "P2",
-     "t": 0.3,
+     "t": 0.6,
      "icon": "like",
-     "dur": 0.8
+     "dur": 0.6
     },
     {
      "tex": "sand",
@@ -4783,206 +5272,7 @@
      "dur": 1.1,
      "key": "drag",
      "auto": true,
-     "seed": 2932
-    }
-   ],
-   "props": [
-    {
-     "kind": "vnet",
-     "at": [
-      -262.5,
-      0,
-      20
-     ],
-     "scale": 0.125
-    },
-    {
-     "kind": "seabuoy",
-     "at": [
-      -275,
-      -0.5,
-      -110
-     ],
-     "scale": 0.22
-    },
-    {
-     "kind": "seabuoy",
-     "at": [
-      -252.5,
-      -0.5,
-      -110
-     ],
-     "scale": 0.22
-    },
-    {
-     "kind": "seabuoy",
-     "at": [
-      -230,
-      -0.5,
-      -110
-     ],
-     "scale": 0.22
-    },
-    {
-     "kind": "seabuoy",
-     "at": [
-      -207.5,
-      -0.5,
-      -110
-     ],
-     "scale": 0.22
-    },
-    {
-     "kind": "seabuoy",
-     "at": [
-      -185,
-      -0.5,
-      -110
-     ],
-     "scale": 0.22
-    },
-    {
-     "kind": "seabuoy",
-     "at": [
-      -162.5,
-      -0.5,
-      -110
-     ],
-     "scale": 0.22
-    },
-    {
-     "kind": "seabuoy",
-     "at": [
-      -140,
-      -0.5,
-      -110
-     ],
-     "scale": 0.22
-    }
-   ]
-  },
-  {
-   "dur": 2.54,
-   "at": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "actors": {
-    "P2": {
-     "place": [
-      -262.7,
-      23,
-      -90
-     ],
-     "pose": "lying_face_down",
-     "face": "smug",
-     "act": [
-      {
-       "t": 0.45,
-       "pose": "kick_front"
-      },
-      {
-       "t": 0.9,
-       "pose": "lying_face_down",
-       "face": "laugh"
-      }
-     ]
-    },
-    "JJ": {
-     "place": [
-      -257.5,
-      27,
-      315
-     ],
-     "pose": "run_happy",
-     "face": "joy",
-     "act": [
-      {
-       "t": 0,
-       "walk": [
-        [
-         -260.9,
-         23.4
-        ]
-       ],
-       "dur": 0.5,
-       "run": true
-      },
-      {
-       "t": 0.5,
-       "pose": "fall_forward",
-       "face": "surprise",
-       "lift": 0.8,
-       "move": [
-        -1,
-        -2.9
-       ],
-       "dur": 0.45
-      },
-      {
-       "t": 0.95,
-       "pose": "lying_face_down",
-       "face": "dizzy"
-      }
-     ]
-    }
-   },
-   "cam": {
-    "on": "JJ",
-    "eye": [
-     -253.5,
-     3,
-     23.8
-    ],
-    "look": [
-     -261.5,
-     1.4,
-     22.2
-    ],
-    "fov": 46,
-    "shake": 0.4,
-    "shake_t": 0.95
-   },
-   "fx": [
-    {
-     "type": "dust",
-     "on": "JJ",
-     "t": 0.95,
-     "tex": "sand"
-    },
-    {
-     "type": "crumbs",
-     "on": "JJ",
-     "t": 0.95,
-     "tex": "sand"
-    },
-    {
-     "type": "dizzy",
-     "on": "JJ",
-     "t": 1.1,
-     "dur": 0.6
-    },
-    {
-     "tex": "sand",
-     "type": "drag",
-     "on": "JJ",
-     "t": 0.5,
-     "dur": 0.45,
-     "key": "drag",
-     "auto": true,
-     "seed": 3063
-    },
-    {
-     "tex": "sand",
-     "type": "land",
-     "on": "JJ",
-     "t": 0.95,
-     "power": 0.67,
-     "key": "land",
-     "auto": true,
-     "seed": 3064
+     "seed": 3587
     }
    ],
    "back": true,
@@ -5049,11 +5339,222 @@
       -110
      ],
      "scale": 0.22
+    }
+   ]
+  },
+  {
+   "dur": 3.01,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "P2": {
+     "place": [
+      -256.9,
+      22.1,
+      133.4
+     ],
+     "pose": "swim_a",
+     "face": "smug",
+     "act": [
+      {
+       "t": 0.35,
+       "pose": "swim_b"
+      },
+      {
+       "t": 0.9,
+       "pose": "lying_face_down",
+       "face": "laugh"
+      },
+      {
+       "t": 0.05,
+       "turn": 3,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 0.95,
+       "turn": -6,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 1.85,
+       "turn": 3,
+       "dur": 0.72,
+       "sway": true
+      }
+     ],
+     "props": []
+    },
+    "JJ": {
+     "place": [
+      -257.5,
+      27,
+      315
+     ],
+     "pose": "run_happy",
+     "face": "joy",
+     "act": [
+      {
+       "t": 0,
+       "walk": [
+        [
+         -260.9,
+         23.4
+        ]
+       ],
+       "dur": 0.5,
+       "run": true
+      },
+      {
+       "t": 0.5,
+       "pose": "fall_forward",
+       "face": "surprise",
+       "lift": 0.8,
+       "move": [
+        -2.06,
+        -2.18
+       ],
+       "dur": 0.45
+      },
+      {
+       "t": 0.95,
+       "pose": "lying_face_down",
+       "face": "dizzy"
+      }
+     ],
+     "props": []
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "eye": [
+     -266.45,
+     8.5,
+     26.99
+    ],
+    "look": [
+     -261,
+     0.8,
+     21.84
+    ],
+    "fov": 50,
+    "shake": 0.4,
+    "shake_t": 0.95
+   },
+   "fx": [
+    {
+     "type": "dust",
+     "on": "JJ",
+     "t": 0.95,
+     "tex": "sand"
+    },
+    {
+     "type": "crumbs",
+     "on": "JJ",
+     "t": 0.95,
+     "tex": "sand"
+    },
+    {
+     "type": "dizzy",
+     "on": "JJ",
+     "t": 1.1,
+     "dur": 0.6
+    },
+    {
+     "tex": "sand",
+     "type": "drag",
+     "on": "JJ",
+     "t": 0.5,
+     "dur": 0.45,
+     "key": "drag",
+     "auto": true,
+     "seed": 3718
+    },
+    {
+     "tex": "sand",
+     "type": "land",
+     "on": "JJ",
+     "t": 0.95,
+     "power": 0.67,
+     "key": "land",
+     "auto": true,
+     "seed": 3719
+    }
+   ],
+   "gaze": {
+    "at": [
+     -260.9,
+     1,
+     23.4
+    ],
+    "who": [
+     "P2"
+    ]
+   },
+   "props": [
+    {
+     "kind": "vnet",
+     "at": [
+      -262.5,
+      0,
+      20
+     ],
+     "scale": 0.125
     },
     {
      "kind": "seabuoy",
      "at": [
-      -140,
+      -275,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -252.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -230,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -207.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -185,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -162.5,
       -0.5,
       -110
      ],
@@ -5062,7 +5563,7 @@
    ]
   },
   {
-   "dur": 2.03,
+   "dur": 2.85,
    "at": [
     0,
     0,
@@ -5084,16 +5585,9 @@
        "pose": "point_laugh"
       },
       {
-       "t": 0.4,
-       "pose": "laugh_bend"
-      },
-      {
-       "t": 0.8,
-       "pose": "point_laugh"
-      },
-      {
-       "t": 1.2,
-       "pose": "laugh_bend"
+       "t": 1.22,
+       "pose": "open_palms_explain",
+       "dur": 0.3
       },
       {
        "t": 0.05,
@@ -5102,24 +5596,19 @@
        "sway": true
       },
       {
-       "t": 0.1,
-       "lift": 0.07,
-       "dur": 0.63,
-       "sway": true
-      },
-      {
        "t": 0.95,
-       "turn": -3,
+       "turn": -6,
        "dur": 0.72,
        "sway": true
       },
       {
-       "t": 1,
-       "lift": 0.07,
-       "dur": 0.63,
+       "t": 1.85,
+       "turn": 3,
+       "dur": 0.72,
        "sway": true
       }
-     ]
+     ],
+     "props": []
     },
     "P1": {
      "place": [
@@ -5135,42 +5624,25 @@
        "pose": "laugh_bend"
       },
       {
-       "t": 0.4,
-       "pose": "point_laugh"
-      },
-      {
-       "t": 0.8,
-       "pose": "laugh_bend"
-      },
-      {
-       "t": 1.2,
-       "pose": "point_laugh"
-      },
-      {
        "t": 0.05,
        "turn": 3,
        "dur": 0.72,
        "sway": true
       },
       {
-       "t": 0.1,
-       "lift": 0.07,
-       "dur": 0.63,
-       "sway": true
-      },
-      {
        "t": 0.95,
-       "turn": -3,
+       "turn": -6,
        "dur": 0.72,
        "sway": true
       },
       {
-       "t": 1,
-       "lift": 0.07,
-       "dur": 0.63,
+       "t": 1.85,
+       "turn": 3,
+       "dur": 0.72,
        "sway": true
       }
-     ]
+     ],
+     "props": []
     },
     "P2": {
      "place": [
@@ -5186,42 +5658,25 @@
        "pose": "laugh_bend"
       },
       {
-       "t": 0.4,
-       "pose": "stand_neutral"
-      },
-      {
-       "t": 0.8,
-       "pose": "laugh_bend"
-      },
-      {
-       "t": 1.2,
-       "pose": "stand_neutral"
-      },
-      {
        "t": 0.05,
        "turn": 3,
        "dur": 0.72,
        "sway": true
       },
       {
-       "t": 0.1,
-       "lift": 0.07,
-       "dur": 0.63,
-       "sway": true
-      },
-      {
        "t": 0.95,
-       "turn": -3,
+       "turn": -6,
        "dur": 0.72,
        "sway": true
       },
       {
-       "t": 1,
-       "lift": 0.07,
-       "dur": 0.63,
+       "t": 1.85,
+       "turn": 3,
+       "dur": 0.72,
        "sway": true
       }
-     ]
+     ],
+     "props": []
     }
    },
    "cam": {
@@ -5314,7 +5769,7 @@
    ]
   },
   {
-   "dur": 1.9,
+   "dur": 2.57,
    "at": [
     0,
     0,
@@ -5338,21 +5793,9 @@
        "sway": true
       },
       {
-       "t": 0.05,
-       "lift": 0.05,
-       "dur": 0.28,
-       "sway": true
-      },
-      {
        "t": 0.4,
        "turn": -12,
        "dur": 0.32,
-       "sway": true
-      },
-      {
-       "t": 0.45,
-       "lift": 0.05,
-       "dur": 0.28,
        "sway": true
       },
       {
@@ -5362,12 +5805,22 @@
        "sway": true
       },
       {
-       "t": 0.85,
-       "lift": 0.05,
-       "dur": 0.28,
-       "sway": true
+       "t": 0.2,
+       "pose": "hands_on_hips",
+       "dur": 0.3
+      },
+      {
+       "t": 1.16,
+       "pose": "hands_on_hips",
+       "dur": 0.3
+      },
+      {
+       "t": 2.22,
+       "pose": "angry_fists",
+       "dur": 0.3
       }
-     ]
+     ],
+     "props": []
     }
    },
    "cam": {
@@ -5479,7 +5932,7 @@
    ]
   },
   {
-   "dur": 1.89,
+   "dur": 2.53,
    "at": [
     0,
     0,
@@ -5497,9 +5950,14 @@
      "face": "anger",
      "act": [
       {
+       "t": 0,
+       "pose": "hold_item_forward"
+      },
+      {
        "t": 0.6,
        "pose": "point_side_happy",
-       "lift": 0.6
+       "lift": 0.6,
+       "dur": 0.35
       },
       {
        "t": 0.05,
@@ -5508,22 +5966,36 @@
        "sway": true
       },
       {
-       "t": 0.1,
-       "lift": 0.07,
-       "dur": 0.63,
-       "sway": true
-      },
-      {
        "t": 0.95,
-       "turn": -3,
+       "turn": -6,
        "dur": 0.72,
        "sway": true
       },
       {
-       "t": 1,
-       "lift": 0.07,
-       "dur": 0.63,
+       "t": 1.85,
+       "turn": 3,
+       "dur": 0.54,
        "sway": true
+      }
+     ],
+     "props": [],
+     "wear": [
+      {
+       "kind": "vball",
+       "part": "Torso",
+       "at": [
+        0,
+        0.1,
+        -1.05
+       ],
+       "scale": 0.035,
+       "turn": [
+        0,
+        0,
+        0
+       ],
+       "t0": 0,
+       "t1": 0.6
       }
      ]
     }
@@ -5569,11 +6041,11 @@
      "tex": "sand",
      "type": "land",
      "on": "SIS",
-     "t": 0.82,
+     "t": 0.95,
      "power": 0.5,
      "key": "land",
      "auto": true,
-     "seed": 3456
+     "seed": 4111
     }
    ],
    "props": [
@@ -5593,7 +6065,9 @@
      "dur": 0.3,
      "arc": 0,
      "scale": 0.035,
-     "spin": 500
+     "spin": 500,
+     "t0": 0.6,
+     "t1": 0.91
     },
     {
      "kind": "vnet",
@@ -5670,7 +6144,7 @@
    ]
   },
   {
-   "dur": 1.56,
+   "dur": 1.4,
    "at": [
     0,
     0,
@@ -5702,7 +6176,8 @@
        "t": 0.62,
        "pose": "sleep_back"
       }
-     ]
+     ],
+     "props": []
     },
     "P1": {
      "place": [
@@ -5724,24 +6199,13 @@
        "sway": true
       },
       {
-       "t": 0.1,
-       "lift": 0.07,
-       "dur": 0.63,
-       "sway": true
-      },
-      {
        "t": 0.95,
        "turn": -3,
-       "dur": 0.49,
-       "sway": true
-      },
-      {
-       "t": 1,
-       "lift": 0.07,
-       "dur": 0.43,
+       "dur": 0.36,
        "sway": true
       }
-     ]
+     ],
+     "props": []
     }
    },
    "cam": {
@@ -5785,17 +6249,17 @@
      "dur": 0.4,
      "key": "drag",
      "auto": true,
-     "seed": 3587
+     "seed": 4242
     },
     {
      "tex": "sand",
      "type": "dizzy",
      "on": "BOSS",
      "t": 0.2,
-     "dur": 1.36,
+     "dur": 1.2,
      "key": "face dizzy",
      "auto": true,
-     "seed": 3588
+     "seed": 4243
     },
     {
      "tex": "sand",
@@ -5805,7 +6269,7 @@
      "power": 0.75,
      "key": "land",
      "auto": true,
-     "seed": 3589
+     "seed": 4244
     }
    ],
    "props": [
@@ -5845,7 +6309,8 @@
      "arc": 3,
      "scale": 0.035,
      "spin": 500,
-     "t0": 0.2
+     "t0": 0.2,
+     "ground": true
     },
     {
      "kind": "vnet",
@@ -5928,7 +6393,7 @@
    }
   },
   {
-   "dur": 2.17,
+   "dur": 1.6,
    "at": [
     0,
     0,
@@ -5952,24 +6417,13 @@
        "sway": true
       },
       {
-       "t": 0.05,
-       "lift": 0.05,
-       "dur": 0.56,
-       "sway": true
-      },
-      {
        "t": 0.8,
        "turn": -6,
        "dur": 0.64,
        "sway": true
-      },
-      {
-       "t": 0.85,
-       "lift": 0.05,
-       "dur": 0.56,
-       "sway": true
       }
-     ]
+     ],
+     "props": []
     },
     "P1": {
      "place": [
@@ -5985,54 +6439,19 @@
        "pose": "shocked_freeze"
       },
       {
-       "t": 0.4,
-       "pose": "scared_hands_up"
-      },
-      {
-       "t": 0.8,
-       "pose": "shocked_freeze"
-      },
-      {
-       "t": 1.2,
-       "pose": "scared_hands_up"
-      },
-      {
        "t": 0.05,
        "turn": 3,
        "dur": 0.72,
        "sway": true
       },
       {
-       "t": 0.1,
-       "lift": 0.07,
-       "dur": 0.63,
-       "sway": true
-      },
-      {
        "t": 0.95,
-       "turn": -6,
-       "dur": 0.72,
-       "sway": true
-      },
-      {
-       "t": 1,
-       "lift": 0.07,
-       "dur": 0.63,
-       "sway": true
-      },
-      {
-       "t": 1.85,
-       "turn": 3,
-       "dur": 0.26,
-       "sway": true
-      },
-      {
-       "t": 1.9,
-       "lift": 0.07,
-       "dur": 0.22,
+       "turn": -3,
+       "dur": 0.52,
        "sway": true
       }
-     ]
+     ],
+     "props": []
     },
     "P2": {
      "place": [
@@ -6048,54 +6467,19 @@
        "pose": "scared_hands_up"
       },
       {
-       "t": 0.5,
-       "pose": "shocked_freeze"
-      },
-      {
-       "t": 0.9,
-       "pose": "scared_hands_up"
-      },
-      {
-       "t": 1.3,
-       "pose": "shocked_freeze"
-      },
-      {
        "t": 0.05,
        "turn": 3,
        "dur": 0.72,
        "sway": true
       },
       {
-       "t": 0.1,
-       "lift": 0.07,
-       "dur": 0.63,
-       "sway": true
-      },
-      {
        "t": 0.95,
-       "turn": -6,
-       "dur": 0.72,
-       "sway": true
-      },
-      {
-       "t": 1,
-       "lift": 0.07,
-       "dur": 0.63,
-       "sway": true
-      },
-      {
-       "t": 1.85,
-       "turn": 3,
-       "dur": 0.26,
-       "sway": true
-      },
-      {
-       "t": 1.9,
-       "lift": 0.07,
-       "dur": 0.22,
+       "turn": -3,
+       "dur": 0.52,
        "sway": true
       }
-     ]
+     ],
+     "props": []
     }
    },
    "cam": {
@@ -6203,7 +6587,212 @@
    ]
   },
   {
-   "dur": 2.63,
+   "dur": 2,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BOSS": {
+     "place": [
+      -262.5,
+      10.5,
+      180
+     ],
+     "pose": "hands_up_small",
+     "face": "surprise",
+     "act": [
+      {
+       "t": 0,
+       "move": [
+        0,
+        -2.2
+       ],
+       "dur": 0.8
+      },
+      {
+       "t": 0.8,
+       "pose": "fall_back",
+       "face": "dizzy"
+      },
+      {
+       "t": 1.15,
+       "pose": "sleep_back"
+      }
+     ]
+    },
+    "P1": {
+     "place": [
+      -264.9,
+      7.3,
+      -112.6
+     ],
+     "pose": "look_down",
+     "face": "surprise",
+     "act": [
+      {
+       "t": 0.05,
+       "turn": 3,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 0.95,
+       "turn": -3,
+       "dur": 0.72,
+       "sway": true
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BOSS",
+    "eye": [
+     -255.5,
+     3.6,
+     9.5
+    ],
+    "look": [
+     -262.5,
+     2,
+     8.5
+    ],
+    "fov": 50
+   },
+   "fx": [
+    {
+     "type": "dust",
+     "on": "BOSS",
+     "t": 1.15,
+     "tex": "sand"
+    },
+    {
+     "type": "dizzy",
+     "on": "BOSS",
+     "t": 1.3,
+     "dur": 0.7
+    },
+    {
+     "tex": "sand",
+     "type": "drag",
+     "on": "BOSS",
+     "t": 0,
+     "dur": 0.8,
+     "key": "drag",
+     "auto": true,
+     "seed": 4504
+    }
+   ],
+   "props": [
+    {
+     "kind": "vball",
+     "at": [
+      -262.5,
+      14,
+      8.1
+     ],
+     "to": [
+      -262.5,
+      1.2,
+      8.1
+     ],
+     "tm": 0.4,
+     "dur": 0.9,
+     "arc": 0,
+     "scale": 0.035,
+     "spin": 500,
+     "t1": 1.3,
+     "t0": 0.4
+    },
+    {
+     "kind": "vball",
+     "at": [
+      -262.5,
+      1.2,
+      8.1
+     ],
+     "to": [
+      -260.5,
+      0.5,
+      5.5
+     ],
+     "tm": 1.3,
+     "dur": 0.6,
+     "arc": 1.6,
+     "scale": 0.035,
+     "spin": 500,
+     "t0": 1.3,
+     "ground": true
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -275,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -252.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -230,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -207.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -185,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -162.5,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -140,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    }
+   ]
+  },
+  {
+   "dur": 3.01,
    "at": [
     0,
     0,
@@ -6226,27 +6815,14 @@
        "pose": "sit_wave"
       },
       {
-       "t": 0.4,
-       "pose": "sit_point"
-      },
-      {
-       "t": 0.8,
-       "pose": "sit_wave"
-      },
-      {
-       "t": 1.2,
-       "pose": "sit_point"
+       "t": 0.1,
+       "cycle": "wave",
+       "cdur": 2.5
       },
       {
        "t": 0.05,
        "turn": 3,
        "dur": 0.72,
-       "sway": true
-      },
-      {
-       "t": 0.1,
-       "lift": 0.07,
-       "dur": 0.63,
        "sway": true
       },
       {
@@ -6256,24 +6832,13 @@
        "sway": true
       },
       {
-       "t": 1,
-       "lift": 0.07,
-       "dur": 0.63,
-       "sway": true
-      },
-      {
        "t": 1.85,
        "turn": 3,
-       "dur": 0.62,
-       "sway": true
-      },
-      {
-       "t": 1.9,
-       "lift": 0.07,
-       "dur": 0.55,
+       "dur": 0.72,
        "sway": true
       }
-     ]
+     ],
+     "props": []
     }
    },
    "cam": {
@@ -6288,7 +6853,7 @@
      8.2,
      22.5
     ],
-    "fov": 40
+    "fov": 40.01
    },
    "fx": [
     {
@@ -6378,7 +6943,7 @@
    ]
   },
   {
-   "dur": 1.84,
+   "dur": 2.01,
    "at": [
     0,
     0,
@@ -6414,24 +6979,13 @@
        "sway": true
       },
       {
-       "t": 0.1,
-       "lift": 0.07,
-       "dur": 0.63,
-       "sway": true
-      },
-      {
        "t": 0.95,
        "turn": -3,
-       "dur": 0.71,
-       "sway": true
-      },
-      {
-       "t": 1,
-       "lift": 0.07,
-       "dur": 0.62,
+       "dur": 0.72,
        "sway": true
       }
-     ]
+     ],
+     "props": []
     },
     "SIS": {
      "place": [
@@ -6461,24 +7015,23 @@
        "sway": true
       },
       {
-       "t": 0.1,
-       "lift": 0.07,
-       "dur": 0.63,
-       "sway": true
-      },
-      {
        "t": 0.95,
        "turn": -3,
-       "dur": 0.71,
-       "sway": true
-      },
-      {
-       "t": 1,
-       "lift": 0.07,
-       "dur": 0.62,
+       "dur": 0.72,
        "sway": true
       }
-     ]
+     ],
+     "props": []
+    },
+    "BOSS": {
+     "place": [
+      -262.5,
+      7.36,
+      180
+     ],
+     "pose": "sleep_back",
+     "face": "dizzy",
+     "auto": "vanish"
     }
    },
    "cam": {
@@ -6568,7 +7121,7 @@
    }
   },
   {
-   "dur": 3.28,
+   "dur": 3.73,
    "at": [
     0,
     0,
@@ -6590,27 +7143,29 @@
        "pose": "angry_shout_point"
       },
       {
-       "t": 0.7,
-       "pose": "angry_fists"
+       "t": 0.85,
+       "pose": "angry_fists",
+       "dur": 0.3
       },
       {
-       "t": 1.4,
-       "pose": "angry_shout_point"
+       "t": 1.54,
+       "pose": "hands_on_hips",
+       "dur": 0.3
       },
       {
-       "t": 2.1,
-       "pose": "angry_fists"
+       "t": 2.77,
+       "pose": "angry_fists",
+       "dur": 0.3
+      },
+      {
+       "t": 3.53,
+       "pose": "angry_shout_point",
+       "dur": 0.3
       },
       {
        "t": 0.05,
        "turn": 3,
        "dur": 0.72,
-       "sway": true
-      },
-      {
-       "t": 0.1,
-       "lift": 0.07,
-       "dur": 0.63,
        "sway": true
       },
       {
@@ -6620,36 +7175,19 @@
        "sway": true
       },
       {
-       "t": 1,
-       "lift": 0.07,
-       "dur": 0.63,
-       "sway": true
-      },
-      {
        "t": 1.85,
        "turn": 6,
        "dur": 0.72,
        "sway": true
       },
       {
-       "t": 1.9,
-       "lift": 0.07,
-       "dur": 0.63,
-       "sway": true
-      },
-      {
        "t": 2.75,
        "turn": -3,
-       "dur": 0.42,
-       "sway": true
-      },
-      {
-       "t": 2.8,
-       "lift": 0.07,
-       "dur": 0.37,
+       "dur": 0.72,
        "sway": true
       }
-     ]
+     ],
+     "props": []
     }
    },
    "cam": {
@@ -6749,7 +7287,7 @@
    ]
   },
   {
-   "dur": 3.02,
+   "dur": 3.24,
    "at": [
     0,
     0,
@@ -6774,9 +7312,10 @@
          5.5
         ]
        ],
-       "dur": 2.97
+       "dur": 3.19
       }
-     ]
+     ],
+     "props": []
     },
     "P1": {
      "place": [
@@ -6795,9 +7334,10 @@
          6
         ]
        ],
-       "dur": 2.87
+       "dur": 3.09
       }
-     ]
+     ],
+     "props": []
     },
     "MIK": {
      "place": [
@@ -6820,24 +7360,23 @@
        "sway": true
       },
       {
-       "t": 1.25,
-       "lift": 0.05,
-       "dur": 0.28,
-       "sway": true
-      },
-      {
        "t": 1.6,
        "turn": -6,
        "dur": 0.32,
        "sway": true
       },
       {
-       "t": 1.65,
-       "lift": 0.05,
-       "dur": 0.28,
-       "sway": true
+       "t": 0.2,
+       "pose": "open_palms_explain",
+       "dur": 0.3
+      },
+      {
+       "t": 1.82,
+       "pose": "stand_smile",
+       "dur": 0.3
       }
-     ]
+     ],
+     "props": []
     },
     "JJ": {
      "place": [
@@ -6849,35 +7388,13 @@
      "face": "joy",
      "act": [
       {
-       "t": 0,
-       "pose": "stand_smile"
-      },
-      {
-       "t": 0.5,
+       "t": 1.9,
        "pose": "shrug"
-      },
-      {
-       "t": 1,
-       "pose": "stand_smile"
-      },
-      {
-       "t": 1.5,
-       "pose": "shrug"
-      },
-      {
-       "t": 2,
-       "pose": "stand_smile"
       },
       {
        "t": 0.05,
        "turn": 3,
        "dur": 0.72,
-       "sway": true
-      },
-      {
-       "t": 0.1,
-       "lift": 0.07,
-       "dur": 0.63,
        "sway": true
       },
       {
@@ -6887,24 +7404,19 @@
        "sway": true
       },
       {
-       "t": 1,
-       "lift": 0.07,
-       "dur": 0.63,
-       "sway": true
-      },
-      {
        "t": 1.85,
-       "turn": 3,
+       "turn": 6,
        "dur": 0.72,
        "sway": true
       },
       {
-       "t": 1.9,
-       "lift": 0.07,
-       "dur": 0.63,
+       "t": 2.75,
+       "turn": -3,
+       "dur": 0.39,
        "sway": true
       }
-     ]
+     ],
+     "props": []
     }
    },
    "cam": {
@@ -7005,210 +7517,154 @@
  ],
  "lines": [
   {
-   "t": 7.2,
+   "t": 7.67,
    "who": "BOSS",
    "text": "Well, well... beach babies.",
-   "dur": 2.28,
+   "dur": 3.04,
    "sub": false,
    "voice": "E:/ai-voice/work/ep2-11labs/part2v_01.wav"
   },
   {
-   "t": 10.18,
+   "t": 11.02,
    "who": "JJ",
    "text": "Who are you calling babies?!",
-   "dur": 2.28,
+   "dur": 2.08,
    "sub": false,
    "voice": "E:/ai-voice/work/ep2-11labs/part2v_02.wav"
   },
   {
-   "t": 12.91,
+   "t": 13.55,
    "who": "BOSS",
    "text": "Play us! Losers leave the beach!",
-   "dur": 2.65,
+   "dur": 3.04,
    "sub": false,
    "voice": "E:/ai-voice/work/ep2-11labs/part2v_03.wav"
   },
   {
-   "t": 16.01,
+   "t": 17.04,
    "who": "SIS",
    "text": "You're on!",
-   "dur": 0.93,
+   "dur": 1.04,
    "sub": false,
    "voice": "E:/ai-voice/work/ep2-11labs/part2v_04.wav"
   },
   {
-   "t": 17.46,
+   "t": 18.58,
    "who": "MIK",
    "text": "I'll be the referee!",
-   "dur": 1.9,
+   "dur": 1.36,
    "sub": false,
    "voice": "E:/ai-voice/work/ep2-11labs/part2v_05.wav"
   },
   {
-   "t": 26.57,
+   "t": 33.99,
    "who": "JJ",
    "text": "HYAAA!",
-   "dur": 0.6,
+   "dur": 1.04,
    "sub": false,
    "voice": "E:/ai-voice/work/ep2-11labs/part2v_06.wav"
   },
   {
-   "t": 29.17,
+   "t": 37.03,
    "who": "MIK",
    "text": "Point, JJ!",
-   "dur": 1.07,
+   "dur": 1.68,
    "sub": false,
    "voice": "E:/ai-voice/work/ep2-11labs/part2v_07.wav"
   },
   {
-   "t": 30.79,
-   "who": "BOSS",
-   "text": "Grrr...",
-   "dur": 0.79,
-   "sub": false,
-   "voice": "E:/ai-voice/work/ep2-11labs/part2v_08.wav"
-  },
-  {
-   "t": 39.53,
+   "t": 48,
    "who": "MIK",
    "text": "Point... for... nobody...",
-   "dur": 1.9,
+   "dur": 2.88,
    "sub": false,
    "voice": "E:/ai-voice/work/ep2-11labs/part2v_09.wav"
   },
   {
-   "t": 45.62,
+   "t": 55.31,
    "who": "BOSS",
    "text": "Hahaha! Our point!",
-   "dur": 1.58,
+   "dur": 2.4,
    "sub": false,
    "voice": "E:/ai-voice/work/ep2-11labs/part2v_10.wav"
   },
   {
-   "t": 47.7,
+   "t": 58.21,
    "who": "SIS",
    "text": "Oh, now I'm mad.",
-   "dur": 1.25,
+   "dur": 1.92,
    "sub": false,
    "voice": "E:/ai-voice/work/ep2-11labs/part2v_11.wav"
   },
   {
-   "t": 55.17,
+   "t": 68.26,
    "who": "MIK",
    "text": "Game! JJ's team wins!",
-   "dur": 2.18,
+   "dur": 2.56,
    "sub": false,
    "voice": "E:/ai-voice/work/ep2-11labs/part2v_12.wav"
   },
   {
-   "t": 57.85,
+   "t": 71.32,
    "who": "SIS",
    "text": "Easy!",
-   "dur": 0.79,
+   "dur": 0.96,
    "sub": false,
    "voice": "E:/ai-voice/work/ep2-11labs/part2v_13.wav"
   },
   {
-   "t": 59.64,
+   "t": 73.28,
    "who": "BOSS",
    "text": "This isn't over! See you at the contest!",
-   "dur": 2.83,
+   "dur": 3.28,
    "sub": false,
    "voice": "E:/ai-voice/work/ep2-11labs/part2v_14.wav"
   },
   {
-   "t": 62.97,
+   "t": 77.06,
    "who": "MIK",
    "text": "I'm hungry...",
-   "dur": 1.3,
+   "dur": 1.52,
    "sub": false,
    "voice": "E:/ai-voice/work/ep2-11labs/part2v_15.wav"
   },
   {
-   "t": 4.8,
+   "t": 5.17,
    "who": "JJ",
    "text": "Hey, a volleyball court!",
-   "dur": 1.9,
+   "dur": 2,
    "sub": false,
    "voice": "E:/ai-voice/work/ep2-11labs/part2v_x01.wav"
   },
   {
-   "t": 20.16,
-   "who": "MIK",
-   "text": "Ready... serve!",
-   "dur": 1.58,
-   "sub": false,
-   "voice": "E:/ai-voice/work/ep2-11labs/part2v_x02.wav"
-  },
-  {
-   "t": 22.19,
-   "who": "SIS",
-   "text": "Take this!",
-   "dur": 0.93,
-   "sub": false,
-   "voice": "E:/ai-voice/work/ep2-11labs/part2v_x03.wav"
-  },
-  {
-   "t": 24.77,
-   "who": "P1",
-   "text": "Got it! Hrrah!",
-   "dur": 1.3,
-   "sub": false,
-   "voice": "E:/ai-voice/work/ep2-11labs/part2v_x04.wav"
-  },
-  {
-   "t": 32.03,
+   "t": 40.36,
    "who": "BOSS",
    "text": "Eat sand, kids!",
-   "dur": 1.53,
+   "dur": 1.76,
    "sub": false,
    "voice": "E:/ai-voice/work/ep2-11labs/part2v_x05.wav"
   },
   {
-   "t": 34.06,
+   "t": 42.62,
    "who": "MIK",
    "text": "Ow! My head!",
-   "dur": 1.39,
+   "dur": 2.08,
    "sub": false,
    "voice": "E:/ai-voice/work/ep2-11labs/part2v_x06.wav"
   },
   {
-   "t": 37.45,
-   "who": "JJ",
-   "text": "Ooh... that hurt.",
-   "dur": 1.53,
-   "sub": false,
-   "voice": "E:/ai-voice/work/ep2-11labs/part2v_x07.wav"
-  },
-  {
-   "t": 49.55,
+   "t": 60.73,
    "who": "SIS",
    "text": "Special... SERVE!",
-   "dur": 1.44,
+   "dur": 2.08,
    "sub": false,
    "voice": "E:/ai-voice/work/ep2-11labs/part2v_x08.wav"
   },
   {
-   "t": 51.44,
-   "who": "BOSS",
-   "text": "Whoaaa!",
-   "dur": 1.11,
-   "sub": false,
-   "voice": "E:/ai-voice/work/ep2-11labs/part2v_x09.wav"
-  },
-  {
-   "t": 53,
-   "who": "P1",
-   "text": "Boss? Are you okay?",
-   "dur": 1.72,
-   "sub": false,
-   "voice": "E:/ai-voice/work/ep2-11labs/part2v_x10.wav"
-  },
-  {
-   "t": 43.08,
+   "t": 52.3,
    "who": "JJ",
    "text": "I got it! I got... WHOA!",
-   "dur": 2.09,
+   "dur": 2.56,
    "sub": false,
    "voice": "E:/ai-voice/work/ep2-11labs/part2v_x11.wav"
   },
@@ -7216,25 +7672,9 @@
    "t": 0.15,
    "who": "BOSS",
    "text": "Hah! Nobody beats us!",
-   "dur": 1.76,
+   "dur": 2.32,
    "sub": false,
    "voice": "E:/ai-voice/work/ep2-11labs/part2v_x12.wav"
-  },
-  {
-   "t": 2.91,
-   "who": "P1",
-   "text": "Mine! I've got it!",
-   "dur": 1.44,
-   "sub": false,
-   "voice": "E:/ai-voice/work/ep2-11labs/part2v_x13.wav"
-  },
-  {
-   "t": 35.97,
-   "who": "MIK",
-   "text": "Oooof!",
-   "dur": 0.46,
-   "sub": false,
-   "voice": "E:/ai-voice/work/ep2-11labs/part2v_x14.wav"
   }
  ],
  "audio": {
@@ -7255,262 +7695,317 @@
     "gain": -8
    },
    {
-    "t": 2.81,
+    "t": 3.37,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/entity/player/attack/weak2.ogg",
     "gain": -8
    },
    {
-    "t": 3.31,
+    "t": 3.87,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/entity/player/attack/weak1.ogg",
     "gain": -8
    },
    {
-    "t": 3.76,
+    "t": 4.32,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/entity/player/attack/weak3.ogg",
     "gain": -8
    },
    {
-    "t": 4.9,
+    "t": 5.27,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand4.ogg",
     "gain": -12
    },
    {
-    "t": 5.3,
+    "t": 5.67,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand6.ogg",
     "gain": -12
    },
    {
-    "t": 5.7,
+    "t": 6.07,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand8.ogg",
     "gain": -12
    },
    {
-    "t": 6.1,
+    "t": 6.47,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand10.ogg",
     "gain": -12
    },
    {
-    "t": 7.4,
+    "t": 7.87,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/entity/player/attack/weak1.ogg",
     "gain": -8
    },
    {
-    "t": 13.11,
+    "t": 13.75,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/note/bass.ogg",
     "gain": -6
    },
    {
-    "t": 17.71,
+    "t": 18.83,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/step/wood1.ogg",
     "gain": -6
    },
    {
-    "t": 17.76,
+    "t": 18.88,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/damage/fallsmall.ogg",
     "gain": -8
    },
    {
-    "t": 20.46,
+    "t": 21.04,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/note/flute.ogg",
     "gain": -2
    },
    {
-    "t": 20.61,
+    "t": 21.19,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/note/flute.ogg",
     "gain": -2
    },
    {
-    "t": 22.54,
+    "t": 22.89,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/entity/player/attack/strong3.ogg",
     "gain": -6
    },
    {
-    "t": 23.57,
+    "t": 23.74,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/random/pop.ogg",
+    "gain": -6
+   },
+   {
+    "t": 25.29,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/random/bow.ogg",
+    "gain": -6
+   },
+   {
+    "t": 26.54,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/entity/player/attack/sweep1.ogg",
     "gain": -12
    },
    {
-    "t": 24.87,
+    "t": 27.84,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/entity/player/attack/weak3.ogg",
     "gain": -6
    },
    {
-    "t": 26.78,
+    "t": 29.24,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/random/pop.ogg",
+    "gain": -8
+   },
+   {
+    "t": 29.79,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/random/bow.ogg",
+    "gain": -6
+   },
+   {
+    "t": 30.54,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/gravel1.ogg",
+    "gain": -13
+   },
+   {
+    "t": 30.86,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/gravel2.ogg",
+    "gain": -13
+   },
+   {
+    "t": 30.99,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand5.ogg",
+    "gain": -4
+   },
+   {
+    "t": 31.84,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/random/pop.ogg",
+    "gain": -7
+   },
+   {
+    "t": 32.5,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/random/pop.ogg",
+    "gain": -7
+   },
+   {
+    "t": 33.16,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/random/pop.ogg",
+    "gain": -7
+   },
+   {
+    "t": 34.2,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/entity/player/attack/crit1.ogg",
     "gain": -2
    },
    {
-    "t": 27.82,
+    "t": 35.68,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/entity/player/attack/knockback1.ogg",
+    "gain": -2
+   },
+   {
+    "t": 35.73,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/mob/pillager/hurt2.ogg",
+    "gain": -6
+   },
+   {
+    "t": 36.43,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand15.ogg",
     "gain": 0
    },
    {
-    "t": 27.84,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/random/explode1.ogg",
-    "gain": -14
-   },
-   {
-    "t": 27.85,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/gravel1.ogg",
-    "gain": -13
-   },
-   {
-    "t": 27.92,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/mob/pillager/hurt2.ogg",
-    "gain": -8
-   },
-   {
-    "t": 28.17,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/gravel2.ogg",
-    "gain": -13
-   },
-   {
-    "t": 32.28,
+    "t": 40.61,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/entity/player/attack/strong4.ogg",
     "gain": -2
    },
    {
-    "t": 34.16,
+    "t": 42.72,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/random/anvil_land.ogg",
     "gain": -10
    },
    {
-    "t": 34.16,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/gravel1.ogg",
-    "gain": -13
-   },
-   {
-    "t": 34.48,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/gravel2.ogg",
-    "gain": -13
-   },
-   {
-    "t": 34.71,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/damage/fallsmall.ogg",
-    "gain": -4
-   },
-   {
-    "t": 35.95,
+    "t": 45.2,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand17.ogg",
     "gain": 0
    },
    {
-    "t": 35.95,
+    "t": 45.2,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/damage/fallsmall.ogg",
     "gain": -4
    },
    {
-    "t": 41.78,
+    "t": 45.55,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/damage/fallsmall.ogg",
+    "gain": -4
+   },
+   {
+    "t": 51,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/gravel1.ogg",
     "gain": -13
    },
    {
-    "t": 41.88,
+    "t": 51.1,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand6.ogg",
     "gain": -10
    },
    {
-    "t": 42.1,
+    "t": 51.32,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/gravel2.ogg",
     "gain": -13
    },
    {
-    "t": 42.28,
+    "t": 51.5,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand8.ogg",
     "gain": -10
    },
    {
-    "t": 42.42,
+    "t": 51.64,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/gravel3.ogg",
     "gain": -13
    },
    {
-    "t": 42.68,
+    "t": 51.9,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand10.ogg",
     "gain": -10
    },
    {
-    "t": 42.74,
+    "t": 51.96,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/gravel4.ogg",
     "gain": -13
    },
    {
-    "t": 43.43,
+    "t": 52.65,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/entity/player/attack/knockback1.ogg",
     "gain": -6
    },
    {
-    "t": 43.48,
+    "t": 52.7,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/gravel1.ogg",
     "gain": -13
    },
    {
-    "t": 43.8,
+    "t": 53.02,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/gravel2.ogg",
     "gain": -13
    },
    {
-    "t": 43.93,
+    "t": 53.15,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/damage/fallsmall.ogg",
     "gain": -4
    },
    {
-    "t": 47.65,
+    "t": 58.16,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/note/bassattack.ogg",
     "gain": -4
    },
    {
-    "t": 50.05,
+    "t": 61.23,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/random/explode1.ogg",
     "gain": -10
    },
    {
-    "t": 50.07,
+    "t": 61.25,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/entity/player/attack/strong5.ogg",
     "gain": 0
    },
    {
-    "t": 51.54,
+    "t": 63.36,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/random/explode2.ogg",
     "gain": -6
    },
    {
-    "t": 51.54,
+    "t": 63.36,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/gravel1.ogg",
     "gain": -13
    },
    {
-    "t": 51.86,
+    "t": 63.68,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/gravel2.ogg",
     "gain": -13
    },
    {
-    "t": 51.96,
+    "t": 63.78,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand18.ogg",
     "gain": -2
    },
    {
-    "t": 53.1,
+    "t": 64.76,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/mob/pillager/hurt1.ogg",
     "gain": -6
    },
    {
-    "t": 55.17,
+    "t": 66.16,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/gravel1.ogg",
+    "gain": -13
+   },
+   {
+    "t": 66.48,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/gravel2.ogg",
+    "gain": -13
+   },
+   {
+    "t": 66.8,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/dig/gravel3.ogg",
+    "gain": -13
+   },
+   {
+    "t": 67.31,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/damage/fallsmall.ogg",
+    "gain": -4
+   },
+   {
+    "t": 67.46,
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/random/pop.ogg",
+    "gain": -6
+   },
+   {
+    "t": 68.26,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/note/flute.ogg",
     "gain": -2
    },
    {
-    "t": 58.15,
+    "t": 71.62,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/entity/player/attack/knockback2.ogg",
     "gain": -6
    },
    {
-    "t": 59.64,
+    "t": 73.28,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/mob/pillager/idle3.ogg",
     "gain": -6
    },
    {
-    "t": 63.82,
+    "t": 77.91,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/random/burp.ogg",
     "gain": -14
    }
@@ -7528,7 +8023,7 @@
  },
  "accept": [
   {
-   "gap": "hand SIS@26",
+   "gap": "hand SIS@31",
    "why": "сестра замахивается для подачи, рука на миг у лица"
   },
   {
@@ -7568,99 +8063,111 @@
    "why": "Майки сидит на вышке судьи"
   },
   {
-   "gap": "slide P2@14",
+   "gap": "wall P2@19",
+   "why": "мяч отскакивает от головы разбойника"
+  },
+  {
+   "gap": "slide P2@19",
    "why": "разбойник отпрыгивает от мяча и садится в песок"
   },
   {
-   "gap": "ground P2@14",
+   "gap": "ground P2@19",
    "why": "разбойник отпрыгивает от мяча и садится в песок"
   },
   {
-   "gap": "ground MIK@15",
+   "gap": "ground MIK@20",
    "why": "Майки сидит на вышке судьи"
   },
   {
-   "gap": "wall MIK@15",
+   "gap": "wall MIK@20",
    "why": "Майки сидит на вышке судьи"
   },
   {
-   "gap": "slide MIK@15",
+   "gap": "slide MIK@20",
    "why": "Майки сидит на вышке судьи"
   },
   {
-   "gap": "ground MIK@18",
+   "gap": "ground MIK@23",
    "why": "мяч сбивает Майки с вышки судьи"
   },
   {
-   "gap": "wall MIK@18",
+   "gap": "wall MIK@23",
    "why": "мяч сбивает Майки с вышки судьи"
   },
   {
-   "gap": "slide MIK@18",
+   "gap": "slide MIK@23",
    "why": "мяч сбивает Майки с вышки судьи"
   },
   {
-   "gap": "wall MIK@19",
+   "gap": "wall MIK@24",
    "why": "Майки падает спиной на песок"
   },
   {
-   "gap": "slide P2@22",
+   "gap": "slide P2@27",
    "why": "разбойник ползёт на животе под сеткой"
   },
   {
-   "gap": "wall P2@22",
+   "gap": "wall P2@27",
    "why": "разбойник ползёт на животе под сеткой"
   },
   {
-   "gap": "ground P2@22",
+   "gap": "ground P2@27",
    "why": "разбойник ползёт на животе под сеткой"
   },
   {
-   "gap": "slide JJ@23",
+   "gap": "hand P2@27",
+   "why": "разбойник пролезает под сеткой: она идёт по его лицу"
+  },
+  {
+   "gap": "slide JJ@28",
    "why": "JJ спотыкается о ногу разбойника и падает лицом в песок"
   },
   {
-   "gap": "slide P2@23",
-   "why": "разбойник лежит на песке и выставляет ногу"
+   "gap": "slide P2@28",
+   "why": "разбойник лежит на песке и хватает JJ за ногу"
   },
   {
-   "gap": "wall JJ@23",
+   "gap": "wall JJ@28",
    "why": "JJ спотыкается о ногу разбойника и падает лицом в песок"
   },
   {
-   "gap": "wall P2@23",
-   "why": "разбойник лежит на песке и выставляет ногу"
+   "gap": "wall P2@28",
+   "why": "разбойник лежит на песке и хватает JJ за ногу"
   },
   {
-   "gap": "ground JJ@23",
+   "gap": "ground JJ@28",
    "why": "JJ спотыкается о ногу разбойника и падает лицом в песок"
   },
   {
-   "gap": "ground P2@23",
-   "why": "разбойник лежит на песке и выставляет ногу"
+   "gap": "ground P2@28",
+   "why": "разбойник лежит на песке и хватает JJ за ногу"
   },
   {
-   "gap": "slide BOSS@27",
+   "gap": "blocked JJ@28",
+   "why": "JJ падает за разбойником, который держит его за ногу"
+  },
+  {
+   "gap": "slide BOSS@32",
    "why": "мяч сбивает главаря в песок"
   },
   {
-   "gap": "ground BOSS@27",
+   "gap": "ground BOSS@32",
    "why": "мяч сбивает главаря в песок"
   },
   {
-   "gap": "wall BOSS@27",
+   "gap": "wall BOSS@32",
    "why": "мяч сбивает главаря в песок"
   },
   {
-   "gap": "ground MIK@29",
+   "gap": "ground MIK@35",
    "why": "Майки сидит на вышке судьи"
   },
   {
-   "gap": "wall MIK@29",
+   "gap": "wall MIK@35",
    "why": "Майки сидит на вышке судьи"
   },
   {
-   "gap": "slide MIK@29",
+   "gap": "slide MIK@35",
    "why": "Майки сидит на вышке судьи"
   },
   {
@@ -7704,31 +8211,11 @@
    "why": "мяч пролетает над сеткой и сквозь её прутья"
   },
   {
-   "gap": "wall vball@11",
-   "why": "мяч пролетает над сеткой и сквозь её прутья"
-  },
-  {
-   "gap": "wall vball@12",
-   "why": "мяч пролетает над сеткой и сквозь её прутья"
-  },
-  {
    "gap": "wall vball@13",
    "why": "мяч пролетает над сеткой и сквозь её прутья"
   },
   {
    "gap": "wall vball@14",
-   "why": "мяч пролетает над сеткой и сквозь её прутья"
-  },
-  {
-   "gap": "wall vball@15",
-   "why": "мяч пролетает над сеткой и сквозь её прутья"
-  },
-  {
-   "gap": "wall vball@16",
-   "why": "мяч пролетает над сеткой и сквозь её прутья"
-  },
-  {
-   "gap": "wall vball@17",
    "why": "мяч пролетает над сеткой и сквозь её прутья"
   },
   {
@@ -7792,8 +8279,80 @@
    "why": "мяч пролетает над сеткой и сквозь её прутья"
   },
   {
+   "gap": "wall vball@33",
+   "why": "мяч пролетает над сеткой и сквозь её прутья"
+  },
+  {
+   "gap": "wall vball@35",
+   "why": "мяч пролетает над сеткой и сквозь её прутья"
+  },
+  {
+   "gap": "wall vball@36",
+   "why": "мяч пролетает над сеткой и сквозь её прутья"
+  },
+  {
+   "gap": "wall vball@37",
+   "why": "мяч пролетает над сеткой и сквозь её прутья"
+  },
+  {
+   "gap": "wall vball@38",
+   "why": "мяч пролетает над сеткой и сквозь её прутья"
+  },
+  {
    "gap": "hand BOSS@4",
    "why": "главарь ловит мяч у лица"
+  },
+  {
+   "gap": "slide JJ@16",
+   "why": "JJ в броске падает на песок"
+  },
+  {
+   "gap": "slide BOSS@34",
+   "why": "главарь пятится и падает на спину"
+  },
+  {
+   "gap": "wall JJ@16",
+   "why": "JJ в броске падает на песок"
+  },
+  {
+   "gap": "wall BOSS@34",
+   "why": "главарь пятится и падает на спину"
+  },
+  {
+   "gap": "ground JJ@16",
+   "why": "JJ в броске падает на песок"
+  },
+  {
+   "gap": "ground BOSS@34",
+   "why": "главарь пятится и падает на спину"
+  },
+  {
+   "gap": "wall P2@1",
+   "why": "разбойник ловит мяч и держит его перед собой: руки в мяче, как в хвате игры"
+  },
+  {
+   "gap": "sight MIK@23",
+   "why": "судья опрокидывается за спинку вышки и последние полсекунды скрыт сиденьем; падение показывает склейка на песок"
+  },
+  {
+   "gap": "vanish P1@24",
+   "why": "разбойник далеко за сеткой, 15% высоты кадра"
+  },
+  {
+   "gap": "vanish MIK@7",
+   "why": "у края кадра: была бы видна полоска тела"
+  },
+  {
+   "gap": "vanish SIS@38",
+   "why": "встала бы перед JJ и закрыла его"
+  },
+  {
+   "gap": "vanish JJ@12",
+   "why": "наполовину за сестрой: торсы накладываются в кадре"
+  },
+  {
+   "gap": "vanish P2@16",
+   "why": "наполовину за JJ: торсы накладываются в кадре"
   },
   {
    "gap": "frozen MIK@8",
@@ -7812,91 +8371,99 @@
    "why": "лежит, сидит или закопан в песок: покой задуман"
   },
   {
-   "gap": "frozen P2@14",
+   "gap": "frozen JJ@16",
    "why": "лежит, сидит или закопан в песок: покой задуман"
   },
   {
-   "gap": "idle P2@14",
+   "gap": "idle JJ@16",
    "why": "лежит, сидит или закопан в песок: покой задуман"
   },
   {
-   "gap": "frozen MIK@15",
+   "gap": "frozen P2@19",
    "why": "лежит, сидит или закопан в песок: покой задуман"
   },
   {
-   "gap": "idle MIK@15",
+   "gap": "idle P2@19",
    "why": "лежит, сидит или закопан в песок: покой задуман"
   },
   {
-   "gap": "frozen MIK@18",
+   "gap": "frozen MIK@20",
    "why": "лежит, сидит или закопан в песок: покой задуман"
   },
   {
-   "gap": "idle MIK@18",
+   "gap": "idle MIK@20",
    "why": "лежит, сидит или закопан в песок: покой задуман"
   },
   {
-   "gap": "frozen MIK@19",
+   "gap": "frozen MIK@23",
    "why": "лежит, сидит или закопан в песок: покой задуман"
   },
   {
-   "gap": "idle MIK@19",
+   "gap": "idle MIK@23",
    "why": "лежит, сидит или закопан в песок: покой задуман"
   },
   {
-   "gap": "frozen MIK@21",
+   "gap": "frozen MIK@24",
    "why": "лежит, сидит или закопан в песок: покой задуман"
   },
   {
-   "gap": "idle MIK@21",
+   "gap": "idle MIK@24",
    "why": "лежит, сидит или закопан в песок: покой задуман"
   },
   {
-   "gap": "frozen P2@22",
+   "gap": "frozen MIK@26",
    "why": "лежит, сидит или закопан в песок: покой задуман"
   },
   {
-   "gap": "idle P2@22",
+   "gap": "idle MIK@26",
    "why": "лежит, сидит или закопан в песок: покой задуман"
   },
   {
-   "gap": "frozen P2@23",
+   "gap": "frozen P2@28",
    "why": "лежит, сидит или закопан в песок: покой задуман"
   },
   {
-   "gap": "idle P2@23",
+   "gap": "idle P2@28",
    "why": "лежит, сидит или закопан в песок: покой задуман"
   },
   {
-   "gap": "frozen JJ@23",
+   "gap": "frozen JJ@28",
    "why": "лежит, сидит или закопан в песок: покой задуман"
   },
   {
-   "gap": "idle JJ@23",
+   "gap": "idle JJ@28",
    "why": "лежит, сидит или закопан в песок: покой задуман"
   },
   {
-   "gap": "frozen BOSS@27",
+   "gap": "frozen BOSS@32",
    "why": "лежит, сидит или закопан в песок: покой задуман"
   },
   {
-   "gap": "idle BOSS@27",
+   "gap": "idle BOSS@32",
    "why": "лежит, сидит или закопан в песок: покой задуман"
   },
   {
-   "gap": "frozen BOSS@28",
+   "gap": "frozen BOSS@33",
    "why": "лежит, сидит или закопан в песок: покой задуман"
   },
   {
-   "gap": "idle BOSS@28",
+   "gap": "idle BOSS@33",
    "why": "лежит, сидит или закопан в песок: покой задуман"
   },
   {
-   "gap": "frozen MIK@29",
+   "gap": "frozen BOSS@34",
    "why": "лежит, сидит или закопан в песок: покой задуман"
   },
   {
-   "gap": "idle MIK@29",
+   "gap": "idle BOSS@34",
+   "why": "лежит, сидит или закопан в песок: покой задуман"
+  },
+  {
+   "gap": "frozen MIK@35",
+   "why": "лежит, сидит или закопан в песок: покой задуман"
+  },
+  {
+   "gap": "idle MIK@35",
    "why": "лежит, сидит или закопан в песок: покой задуман"
   },
   {
