@@ -41,9 +41,10 @@ async function main() {
   if (cmd === 'make') {
     const scenes = typeof a.scene === 'string' ? [S.sceneOf(a.scene)] : typeof a.film === 'string' ? S.filmScenes(a.film) : [];
     if (!scenes.length || scenes.some((x) => !x)) { console.error(`нет сцены: ${a.scene || a.film} (status --film покажет сцены фильма)`); return 2; }
-    // листы многих сцен это минуты ffmpeg: через очередь (одна тяжёлая задача на машину); одна сцена ~15 с, сразу
+    // лист сцены это ~2 с ffmpeg (кадры из куска ролика): до 12 сцен снимаются сразу, не ожидая видеокарты за рендерами
+    // (26.11.2026: 11 листов эпизода 1 стояли в очереди за рендерами больше 6 минут); больше — через очередь
     const stale = scenes.filter((sc) => { const st = S.sceneState(sc); return st.state !== 'novideo' && (a.force || !st.sheet?.fresh); });
-    if (stale.length > 2 && viaQueue({ label: `листы кадров ${a.film || a.scene}: ${stale.length} сцен`, stage: 'sheet', scene: a.film || a.scene, session: typeof a.session === 'string' ? a.session : undefined })) return new Promise(() => {});
+    if (stale.length > 12 && viaQueue({ label: `листы кадров ${a.film || a.scene}: ${stale.length} сцен`, stage: 'sheet', scene: a.film || a.scene, session: typeof a.session === 'string' ? a.session : undefined })) return new Promise(() => {});
     let made = 0, kept = 0;
     for (const sc of scenes) {
       const st = S.sceneState(sc);
