@@ -185,7 +185,9 @@ async function engineCheck(args) {
   for (const line of out.text.split(/\r?\n/)) {
     if (/^стандарт: промахи/.test(line)) { into = misses; continue; }
     if (/^стандарт: предупреждения/.test(line)) { into = warnings; continue; }
-    const m = /^\s{2}([a-z]+)\s+(.+)$/.exec(line);
+    // правило и текст: «  still JJ: ...» и «  empty: план 25 ...» (двоеточие сразу после правила: пляж, 26.11.2026, такие
+    // промахи выпадали тихо — у part5 разбиралось 11 из 25)
+    const m = /^\s{2}([a-z]+)(?::\s*|\s+)(.+)$/.exec(line);
     if (into && m) { const shot = /планы? (\d+)/.exec(m[2]); into.push({ rule: m[1], text: m[2].slice(0, 300), shot: shot ? Number(shot[1]) : null }); }
     else if (into && !/^\s/.test(line)) into = null;
   }
