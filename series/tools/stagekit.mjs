@@ -25,7 +25,8 @@ import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SERIES = path.resolve(HERE, '..');
-const ENGINE = path.resolve(SERIES, '..', 'sancho-engine');
+// (MAIZEN_ENGINE: a trial of an engine branch stages the scenes with that copy's stager; nothing else reads it here)
+const ENGINE = process.env.MAIZEN_ENGINE ? path.resolve(process.env.MAIZEN_ENGINE) : path.resolve(SERIES, '..', 'sancho-engine');
 const EP = path.join(SERIES, 'episode1');
 const { Stage, takeKey } = await import(pathToUrl(path.join(ENGINE, 'packages/backends/own/src/stager.ts')));
 
