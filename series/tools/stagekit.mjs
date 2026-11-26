@@ -4,6 +4,15 @@
 // series/episode1/scenes/<id>/plan.json; the lines without a take go to series/episode1/voice/wanted.json.
 //
 //   node series/tools/stagekit.mjs [s04,s05]        (from the project folder, or anywhere)
+//   node series/tools/stagekit.mjs --freeze-lens [s04,s05] [--once]     right after the animation is approved, BEFORE
+//       the voices: writes into fix/<scene>.json, for every beat of a face or close lens, what the engine's rules of
+//       faces decided in the approved plan (`"lensRule": "keep"` or `"medium: <reason>"`). The rules count by shots and
+//       by what is heard, the takes change both: without the decision a fit by takes turned a face into a medium shot
+//       or back in 7-11 scenes of 53 and `review.mjs fit` asked for a new approval. The plans do not change by a byte
+//       (the command checks it scene by scene and writes nothing for a scene that would). --once: a scene that already
+//       carries decisions is left as it is (the voice tools call it so before they change a take). A decision holds
+//       for the lens it was taken for (`lensFor`): a beat whose lens is changed afterwards is ruled anew.
+//   node series/tools/stagekit.mjs --unfreeze-lens [s04,s05]            takes the decisions out again
 //
 // Script format (one scene):
 //   === s04 | The letter | light=blocky-plain [doors=open|closed] [ground=stone_bricks]   (ground: the block of the run and
@@ -261,7 +270,8 @@ function clause(b, c, where) {
 }
 
 // ---------------------------------------------------------------- building
-export function buildScene(sc, takes) {
+/** `opts.fixes`: the fixes of the scene instead of those of its file (the freeze of the lenses builds with and without) */
+export function buildScene(sc, takes, opts = {}) {
   const cast = Object.fromEntries(sc.cast.map((id) => { if (!CAST[id]) throw new Error(`${sc.where}: героя ${id} нет в CAST`); return [id, CAST[id]]; }));
   const speakers = Object.fromEntries(sc.cast.map((id) => [id, SPEAKERS[id]]));
   const st = new Stage({
@@ -287,10 +297,12 @@ export function buildScene(sc, takes) {
   // (ambient=petals: the game's petals in the air of every shot of the scene)
   st.scene([0, 0, 0, 0], standing, sc.light, { ...(ground ? { ground } : {}), ...(sc.ambient ? { ambient: { fx: { type: sc.ambient, rate: 7 } } } : {}) });
   st.step('1');
-  const fixes = loadFixes(sc.id), beatOf = [], doorsOf = [];
+  const fixes = opts.fixes ?? loadFixes(sc.id), beatOf = [], doorsOf = [];
   let doorState = sc.doors;
   for (const [i, b0] of sc.beats.entries()) {
-    const { where, doors, wake, _try, ...beat } = { ...b0, ...(fixes[i] ?? {}) };
+    const { where, doors, wake, _try, lensFor, ...beat } = { ...b0, ...(fixes[i] ?? {}) };
+    // (a decision of the rules of faces taken for another lens than the beat has now is stale: the lens was changed since)
+    if (lensFor !== undefined && lensFor !== beat.lens) delete beat.lensRule;
     // a hero that would stand idle in the shot (the check `idle`) bobs once, then shifts its weight (fix.mjs)
     // (the checks idle and frozen): a bob of the body at every moment named
     if (wake) {
@@ -382,12 +394,62 @@ export function buildScene(sc, takes) {
   return { plan, wanted: st.wanted.map((w) => ({ ...w, scene: sc.id, key: takeKey(w.voice, VOICE_MODEL.model, VOICE_MODEL.stability, VOICE_MODEL.similarity, w.text), ...(w.voice === 'sister' ? { qwen: takeKey(w.voice, 'qwen3-tts-1.7b', VOICE_MODEL.stability, VOICE_MODEL.similarity, w.text) } : {}) })) };
 }
 
+/** What the engine's rules of faces decide for every beat of a face or close lens of a scene as it is built now (its
+ *  script, its fixes without earlier decisions, these takes): { rules: { <beat>: 'keep' | 'medium: <reason>' }, bare:
+ *  the fixes without decisions }. The stager's own notes say which lens it opened and why. */
+export function lensDecisions(sc, takes, fixes0 = loadFixes(sc.id)) {
+  const bare = {};
+  for (const [k, v] of Object.entries(fixes0)) {
+    if (!v || typeof v !== 'object' || Array.isArray(v)) { bare[k] = v; continue; }
+    const { lensRule: _was, lensFor: _for, ...rest } = v;
+    if (Object.keys(rest).length || v.lensRule === undefined) bare[k] = rest;
+  }
+  const { plan } = buildScene(sc, takes, { fixes: bare }), opened = new Map(), rules = {}, lenses = {};
+  for (const n of plan._notes ?? []) { const m = /^план (\d+): объектив (?:face|close) заменён на medium: (.*)$/.exec(n); if (m) opened.set(Number(m[1]), m[2]); }
+  sc.beats.forEach((b0, i) => {
+    const lens = { ...b0, ...(bare[i] ?? {}) }.lens, first = plan._beatOf.indexOf(i) + 1;
+    if ((lens === 'face' || lens === 'close') && first) { rules[i] = opened.has(first) ? `medium: ${opened.get(first)}` : 'keep'; lenses[i] = lens; }
+  });
+  return { rules, bare, lenses };
+}
+/** the fixes of a scene with the decisions of its lenses in (`off`: with none) and whether the plan stays the same to the byte */
+export function frozenFixes(sc, takes, off = false, fixes0 = loadFixes(sc.id)) {
+  const { rules, bare, lenses } = lensDecisions(sc, takes, fixes0), next = JSON.parse(JSON.stringify(bare));
+  if (!off) for (const [i, r] of Object.entries(rules)) next[i] = { ...(next[i] ?? {}), lensRule: r, lensFor: lenses[i] };
+  const same = JSON.stringify(buildScene(sc, takes, { fixes: bare }).plan) === JSON.stringify(buildScene(sc, takes, { fixes: next }).plan);
+  return { fixes: next, rules: off ? {} : rules, same };
+}
+
 // ---------------------------------------------------------------- main
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
-  const only = process.argv[2] ? new Set(process.argv[2].split(',')) : null;
+  const flags = process.argv.slice(2).filter((x) => x.startsWith('--')), ids = process.argv.slice(2).find((x) => !x.startsWith('--'));
+  const only = ids ? new Set(ids.split(',')) : null;
   const dir = path.join(EP, 'script');
   const files = fs.readdirSync(dir).filter((f) => f.endsWith('.txt')).sort();
   const takes = loadTakes();
+  if (flags.includes('--freeze-lens') || flags.includes('--unfreeze-lens')) {
+    const FIX = process.env.MAIZEN_FIX_DIR || path.join(EP, 'fix'), off = flags.includes('--unfreeze-lens'), once = !off && flags.includes('--once');
+    let keep = 0, medium = 0, scenes = 0, wrote = 0, held = 0;
+    const bad = [];
+    for (const f of files) {
+      for (const sc of parseScript(fs.readFileSync(path.join(dir, f), 'utf8'), path.join(dir, f))) {
+        if (only && !only.has(sc.id)) continue;
+        // (--once: a scene that carries decisions was frozen at its approval; the takes since must not rule it anew)
+        if (once && Object.values(loadFixes(sc.id)).some((v) => v && typeof v === 'object' && v.lensRule !== undefined)) { held++; continue; }
+        const r = frozenFixes(sc, takes, off);
+        // (a scene whose plan would change with the decisions in is left alone and told: the freeze draws nothing anew)
+        if (!r.same) { bad.push(sc.id); continue; }
+        scenes++;
+        for (const v of Object.values(r.rules)) { if (v === 'keep') keep++; else medium++; }
+        const file = path.join(FIX, `${sc.id}.json`), text = JSON.stringify(r.fixes, null, 1), was = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : null;
+        if (was === null && !Object.keys(r.fixes).length) continue;
+        if (was !== text) { fs.mkdirSync(FIX, { recursive: true }); fs.writeFileSync(file, text); wrote++; }
+      }
+    }
+    console.log(off ? `решения объективов сняты: сцен ${scenes}, файлов правок изменено ${wrote}` : `объективы заморожены: сцен ${scenes}${held ? ` (ещё ${held} уже были заморожены и не тронуты)` : ''}, битов с лицом ${keep + medium} (лицо осталось ${keep}, открыто до среднего ${medium}), файлов правок изменено ${wrote}; планы сцен те же байт в байт`);
+    if (bad.length) { console.error(`НЕ заморожены (план с решениями вышел бы другим, правки не тронуты): ${bad.join(', ')}`); process.exit(1); }
+    process.exit(0);
+  }
   const wanted = [];
   let total = 0, n = 0;
   for (const f of files) {

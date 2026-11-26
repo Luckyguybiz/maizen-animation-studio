@@ -58,6 +58,40 @@ if EP != 'episode1':
     sys.exit(f'--ep {EP}: этот заказ знает сценарий и ключи дублей только эпизода 1 (stagekit.mjs); у пляжа свой: series/ep2-beach/tools/make-voices-11labs.py')
 SCENES = set(argv[argv.index('--scene') + 1].split(',')) if '--scene' in argv else None
 LINES = os.path.join(HERE, 'script-lines.json')
+# the voices ordered by ElevenLabs v4 (the sister since 27.11.2026: voice-eleven.VOICES, Jessica as on the beach)
+V4 = ('jj', 'mikey', 'sister')
+V4_RU = {'jj': 'JJ', 'mikey': 'Майки', 'sister': 'сестра'}
+
+
+# whose voice a hero of a hand-made scene speaks with (as series/tools/film.py OLD_VOICE)
+OLD_VOICE = {'JJ': 'jj', 'JJP': 'jj', 'MIK': 'mikey', 'MIKS': 'mikey', 'MIKC': 'mikey', 'SIS': 'sister'}
+
+
+def refresh_lines():
+    """script-lines.json as the script says now (27.11.2026: the file was a line behind the script, and a line without
+    a take stops the fit)"""
+    import subprocess
+    r = subprocess.run(['node', os.path.join(HERE, 'script-lines.mjs')], cwd=ROOT, capture_output=True, text=True, encoding='utf-8', errors='replace')
+    if r.returncode:
+        sys.exit(f'список реплик не собран (script-lines.mjs): {(r.stderr or r.stdout)[-400:]}')
+
+
+def all_lines():
+    """the lines the v4 takes are ordered and installed for: the frozen script (its stagekit keys) and the three
+    hand-made scenes of the film (episode.json «old:»): the lines of their plans as they are now, keyed as film.py
+    voice_old keys their takes («el-» + the hash of voice and text). The coordinator's word of 27.11.2026: the lines of
+    scene1-3 left on v2 go to v4 too. Not extra.json: it lists lines the scenes no longer have."""
+    import hashlib
+    out = json.load(open(LINES, encoding='utf-8'))
+    for item in json.load(open(os.path.join(os.path.dirname(HERE), 'episode.json'), encoding='utf-8'))['order']:
+        if not item.startswith('old:'):
+            continue
+        plan = json.load(open(os.path.join(ROOT, 'series', 'scenes', item[4:], 'plan.json'), encoding='utf-8'))
+        for ln in plan.get('lines', []):
+            v, text = OLD_VOICE.get(ln.get('who')), ln.get('text') or ''
+            if v and text.strip():
+                out.append({'scene': item[4:], 'who': ln['who'], 'voice': v, 'text': text, 'key': 'el-' + hashlib.sha1((v + '|' + text).encode()).hexdigest()[:16], 'has': False, 'hand': True})
+    return out
 
 
 def opt(name):
@@ -65,7 +99,7 @@ def opt(name):
 
 
 def scene_order():
-    """голоса сцены целиком: список реплик, JJ и Майки v4, установка, сестра локально, итог в ленту студии"""
+    """голоса сцены целиком: список реплик, JJ, Майки и сестра v4, установка, итог в ленту студии"""
     import statistics
     import subprocess
     tag = ','.join(sorted(SCENES))
@@ -83,8 +117,8 @@ def scene_order():
     VE.log(f'голоса сцены {tag}: реплик {len(mine)} (JJ {sum(ln["voice"] == "jj" for ln in mine)}, Майки {sum(ln["voice"] == "mikey" for ln in mine)}, '
            f'сестра {sum(ln["voice"] == "sister" for ln in mine)}, жители {sum(ln["voice"] == "villager" for ln in mine)}: звуки игры)')
     passthrough = (['--dry'] if dry else []) + opt('--approved') + opt('--budget') + opt('--jobs')
-    for v in ('jj', 'mikey'):
-        if not any(ln['voice'] == v for ln in mine):
+    for v in V4:
+        if not any(ln['voice'] == v for ln in mine) or (v == 'sister' and '--no-sister' in argv):
             continue
         code = subprocess.run([sys.executable, os.path.abspath(__file__), '--voice', v, '--script', '--scene', tag, '--batch', batch, *passthrough]).returncode
         if code == 4:
@@ -92,21 +126,14 @@ def scene_order():
             sys.exit(4)
         if code:
             VE.log(f'голоса сцены {tag}: заказ {v} кончился с ошибками (код {code}), готовое сохранено; повторный запуск закажет оставшееся')
-    sis = [ln for ln in mine if ln['voice'] == 'sister' and not ln['has']]
     if dry:
-        VE.log(f'проба: сестре нужно локально {len(sis)} реплик; ничего не заказано и не записано')
+        VE.log('проба: ничего не заказано и не записано')
         return 0
+    # (the sister is ordered with the others since 27.11.2026; her local Qwen pass through the GPU queue is gone)
     subprocess.run([sys.executable, os.path.abspath(__file__), '--voice', 'jj', '--install', '--scene', tag], check=True)
-    if sis and '--no-sister' not in argv:
-        wf = os.path.join(HERE, 'scene-wanted.json')
-        json.dump([{'key': ln['key'], 'text': ln['text'], 'voice': 'sister', 'scene': ln['scene'], 'label': ln['who']} for ln in sis], open(wf, 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
-        code = subprocess.run(['node', os.path.join(ROOT, 'studio', 'bin', 'gpu.mjs'), 'run', '--session', session, '--label', f'голоса сцены {tag}: сестра (локально)',
-                               '--stage', 'voice', '--scene', f'episode1/{tag}', '--need-vram', '5', '--', sys.executable,
-                               os.path.join(TOOLS, 'voice-ep1.py'), '--wanted', wf], cwd=ROOT).returncode
-        VE.log(f'сестра: {len(sis)} реплик локально, код {code}')
     # итог: символы этого заказа, длины и чистота дублей сцены
     recs, miss = [], []
-    for v in ('jj', 'mikey'):
+    for v in V4:
         f = os.path.join(HERE, f'v4-{v}.json')
         by_text = {r['text']: r for r in (json.load(open(f, encoding='utf-8')) if os.path.exists(f) else {}).values()}
         for ln in mine:
@@ -118,8 +145,8 @@ def scene_order():
     spent = sum(r.get('chars', 0) for r in recs if r.get('batch') == batch)
     hnr = [r['hnr'] for r in recs if r.get('hnr') is not None]
     if recs:
-        msg = (f'голоса сцены {tag}: JJ и Майки {len(recs)} реплик v4 (без дубля {len(miss)}), символов {spent}, длина {sum(r["seconds"] for r in recs):.1f} с, '
-               f'чистота медиана {statistics.median(hnr) if hnr else 0:.1f} дБ, ниже 7 дБ {sum(h < 7 for h in hnr)}; сестра локально {len(sis)}')
+        msg = (f'голоса сцены {tag}: JJ, Майки и сестра {len(recs)} реплик v4 (без дубля {len(miss)}), символов {spent}, длина {sum(r["seconds"] for r in recs):.1f} с, '
+               f'чистота медиана {statistics.median(hnr) if hnr else 0:.1f} дБ, ниже 7 дБ {sum(h < 7 for h in hnr)}')
     else:
         msg = f'голоса сцены {tag}: дублей v4 нет (без дубля {len(miss)})'
     VE.log(msg)
@@ -151,20 +178,26 @@ BUDGET = int(argv[argv.index('--budget') + 1]) if '--budget' in argv else (3000 
 
 def manifests():
     out = {}
-    for v in ('jj', 'mikey'):
+    for v in V4:
         f = os.path.join(HERE, f'v4-{v}.json')
         out[v] = man if v == voice else (json.load(open(f, encoding='utf-8')) if os.path.exists(f) else {})
     return out
 
 
 if '--install' in argv:
-    # the v4 takes go into takes.json under the stagekit keys of the frozen script (script-lines.json), matched by text:
-    # the animator stages to their lengths. The take there before (v2) is kept in takes.before-v4.json once.
-    lines = json.load(open(LINES, encoding='utf-8'))
-    back = os.path.join(HERE, 'takes.before-v4.json')
-    if not os.path.exists(back):
-        json.dump(takes, open(back, 'w', encoding='utf-8'), ensure_ascii=False)
-    put, miss = 0, []
+    # the v4 takes go into takes.json under the stagekit keys of the frozen script (script-lines.json) and the «el-» keys
+    # of the hand-made scenes (extra.json), matched by text: the animator stages to their lengths. The take there
+    # before (v2, Qwen) is kept in takes.before-v4.json once. --dry: the counts only, nothing written.
+    if not dry:
+        refresh_lines()
+    lines = all_lines()
+    if not dry:
+        # (the lengths of the lines change with this step: the lenses of the approved plan are frozen first)
+        VE.freeze_lenses(SCENES)
+        back = os.path.join(HERE, 'takes.before-v4.json')
+        if not os.path.exists(back):
+            json.dump(takes, open(back, 'w', encoding='utf-8'), ensure_ascii=False)
+    put, hand, miss = 0, 0, []
     for v, m in manifests().items():
         by_text = {r['text']: r for r in m.values()}
         for ln in lines:
@@ -179,17 +212,25 @@ if '--install' in argv:
                 continue
             takes[ln['key']] = {'file': r['file'], 'seconds': r['seconds'], 'alignment': r['alignment'], 'model': r['model'], 'voice_id': r['voice_id']}
             put += 1
+            hand += 1 if ln.get('hand') else 0
+    said = (f'дублей v4: {put}, из них под ключи ручных сцен {hand}' + (f' (сцены {",".join(sorted(SCENES))})' if SCENES else '')
+            + f', реплик ещё без v4: {len(miss)} (' + ', '.join(f'{V4_RU[v]} {sum(x.startswith(v + ": ") for x in miss)}' for v in V4) + ')')
+    if dry:
+        VE.log('проба, ничего не записано: в takes.json встало бы ' + said)
+        sys.exit(0)
     tmp = os.path.join(HERE, 'takes.json.tmp')
     json.dump(takes, open(tmp, 'w', encoding='utf-8'), ensure_ascii=False)
     os.replace(tmp, os.path.join(HERE, 'takes.json'))
-    VE.log(f'в takes.json поставлено дублей v4: {put}' + (f' (сцены {",".join(sorted(SCENES))})' if SCENES else '') + f', реплик JJ и Майки ещё без v4: {len(miss)}')
+    VE.log('в takes.json поставлено ' + said)
     sys.exit(0)
 if '--script' in argv:
     # the frozen script (script-lines.json from script-lines.mjs, the stager's own parse and keys) instead of the film
     # plan: every line of the voice whose text has no v4 take yet, keyed by its stagekit key
     have = {r['text'] for r in man.values()}
     todo, seen_t = [], set()
-    for ln in json.load(open(LINES, encoding='utf-8')):
+    if not dry:
+        refresh_lines()
+    for ln in all_lines():   # (the script and the hand-made scenes: scene1-3 by their «el-» keys)
         if ln['voice'] == voice and ln['text'] not in have and ln['text'] not in seen_t and (not SCENES or ln['scene'] in SCENES):
             todo.append((ln['key'], ln['text']))
             seen_t.add(ln['text'])

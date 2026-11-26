@@ -46,7 +46,10 @@ RATE = 44100
 VOICES = {
     'jj': '3awdZuMlVRRgxD1QCGlw',
     'mikey': '2n1i1pBLjatExNxV7eeU',
-    'sister': None,   # her Qwen takes stay (the owner's pick of 24.11.2026: «sister_current_qwen»)
+    # the sister: Jessica, the voice she has on the beach (series/ep2-beach/tools/make-voices-11labs.py). The owner's word
+    # by the coordinator, 27.11.2026: every voice by ElevenLabs v4, one heroine has one voice in every film (before:
+    # None, her local Qwen takes, the owner's pick of 24.11.2026)
+    'sister': 'cgSgspJ2msm6clMCkdW9',
 }
 
 
@@ -61,6 +64,19 @@ import eleven_gate  # noqa: E402
 
 Refused = eleven_gate.Refused
 GATE = None
+
+
+def freeze_lenses(scenes=None):
+    """Before a take changes the length of a line: the lens of every face beat of the approved plan goes into the fixes
+    of the scenes (stagekit.mjs --freeze-lens --once; a scene that already carries its decisions is left alone). The
+    engine's rules of faces count by shots, the takes change the shots: without it the fit by takes turned a face into a
+    medium shot in a fifth of the scenes and the owner's approval did not hold (the rehearsal of 27.11.2026)."""
+    cmd = ['node', '--no-warnings', os.path.join(HERE, 'stagekit.mjs'), '--freeze-lens', *([','.join(sorted(scenes))] if scenes else []), '--once']
+    r = subprocess.run(cmd, cwd=os.path.dirname(SERIES), capture_output=True, text=True, encoding='utf-8', errors='replace')
+    said = [x for x in (r.stdout or '').strip().splitlines() if x.strip()]
+    log(said[-1] if said else 'заморозка объективов: вывода нет')
+    if r.returncode:
+        sys.exit(f'объективы одобренного плана не заморожены (stagekit.mjs --freeze-lens, код {r.returncode}): {(r.stderr or r.stdout or "")[-300:]}; дубли не тронуты')
 
 
 def open_gate(film, tool, approved=None, reroll=None, scenes=None):
@@ -282,10 +298,8 @@ def main():
     for w in wanted:
         if w['key'] in takes or w['key'] in seen or (only and w['voice'] not in only):
             continue
-        # the sister keeps her Qwen voice: a hand-made scene's line takes its Qwen take under the new key
-        if w['voice'] == 'sister' and w.get('qwen') in takes:
-            takes[w['key']] = takes[w['qwen']]
-            continue
+        # (the sister has her ElevenLabs voice since 27.11.2026: her lines are ordered as the others are, a Qwen take is
+        # no longer put under the new key)
         if w['voice'] != 'villager' and not VOICES.get(w['voice']):
             continue
         seen.add(w['key'])
@@ -293,6 +307,8 @@ def main():
     if limit:
         todo = todo[:limit]
     skipped = sorted({w['voice'] for w in wanted if w['voice'] != 'villager' and not VOICES.get(w['voice'])})
+    if todo:
+        freeze_lenses()
     log(f'реплик к озвучке: {len(todo)} (уже есть {len(takes)}){f"; без голоса пока: {skipped}" if skipped else ""}')
     sets = {v: settings_of(i) for v, i in VOICES.items() if i and any(w['voice'] == v for w in todo)}
     lock = threading.Lock()
