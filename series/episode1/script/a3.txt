@@ -57,6 +57,8 @@ beat wide JJ dur=2.4 | prop cake -43,0,-9.5 0 1 | JJ walk -31,-14 @0.2 | JJ pose
 
 === s17 | Майки идёт на запах | light=blocky-plain doors=open
 cast JJ MIKC
+accept hand JJ 10 JJ падает вперёд: его же рука у лица в падении
+accept wall JJ 13 JJ садится на землю у торта: край торта у ноги до 0,26 стада на 0,2 с
 put JJ -31,-14,90 hide_peek worry
 put MIKC -42.5,4,0 stand_neutral love
 prop cake -43,0,-9.5 0 1
@@ -72,7 +74,7 @@ beat close JJ | JJ: You remember! | JJ face joy @0.2 | JJ pose cheer_arms_up @0.
 beat face MIKC | MIKC face love @0.3 | fx hearts MIKC @0.3 dur=1.6 rate=2 | MIKC: My queen would LOVE this cake! | snd note/harp @0.3 -8
 beat full MIKC dur=2.2 | MIKC hold cake scale=0.38 | MIKC pose hold_up_trophy @0.2 | MIKC lift 0.4 @0.5 | fx hearts MIKC @0.3 dur=1.6 rate=2 | fx sparkles MIKC @0.5 | snd random/levelup @0.4 -10
 beat face JJ | JJ face anger @0.1 | JJ: Noooo! | JJ pose scream_arms_up @0.2 | cam shake=0.4 shake_t=0.2 | fx angry JJ @0.3
-beat full JJ dur=2.4 | JJ walk -41,-8 run @0.1 | JJ pose fall_forward @0.8 | fx land JJ @1.1 | snd damage/fallsmall @1.1 -6 | fx dust JJ @1.1 tex=dirt | MIKC hold cake scale=0.38 | MIKC walk -42.5,-1 @0.2 dur=1.6
+beat full JJ dur=2.4 | JJ walk -41,-8 run @0.1 | JJ pose fall_forward @0.8 | fx land JJ @1.1 | snd damage/fallsmall @1.1 -6 | fx dust JJ @1.1 tex=dirt | MIKC hold cake scale=0.38 | MIKC walk -44,-3.5 @0.2 dur=1.6
 beat wide MIKC dur=2.4 | MIKC hold cake scale=0.38 | MIKC pose carry_front @0.1 | MIKC walk -42.5,4 @0.3 | MIKC: Byeee! | JJ wave @0.5 dur=1.2 | JJ face worry @0.3
 beat close JJ | JJ pose sad_slump @0.2 | JJ face sad @0.2 | JJ: Even CAKE doesn't work! | fx tears JJ @0.5 dur=1.6
 beat wide JJ dur=1.8 | JJ pose sit_ground_sad @0.2 | JJ face sad @0.1 | fx dust JJ @0.4 tex=dirt | snd note/bass @0.4 -10
