@@ -111,6 +111,11 @@ def part(pid):
         for l in _j.load(open(ep2lib.LINES_OUT, encoding='utf-8')):
             if l['part'] == pid:
                 KNOWN.setdefault((l['who'], l['text']), []).append(l['id'])
+                # (27.11: the editor edits a line's text in voice/lines.json and keeps the old one in text_was. A scene that
+                # still says the old text must find the same id, or the line gets a new one: his take is orphaned, a new
+                # one is ordered, and done() cannot carry his edit over)
+                if l.get('text_was') and l['text_was'] != l['text']:
+                    KNOWN.setdefault((l['who'], l['text_was']), []).append(l['id'])
     except (OSError, ValueError):
         pass
 

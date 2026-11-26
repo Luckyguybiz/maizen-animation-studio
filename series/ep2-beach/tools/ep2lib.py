@@ -1157,8 +1157,16 @@ def done(music=None):
         elif was and l['text'] == was['text']:
             for k, v in was.items():
                 e.setdefault(k, v)
+        elif was and ('text_was' in was or 'body_sound' in was):
+            # (the staging says a third text: the editor's edit cannot be kept, and nobody would know it is gone)
+            print(f"{pid}: ВНИМАНИЕ: реплика {l['id']}: правка монтажёра НЕ перенесена, постановка говорит «{l['text']}», а он правил «{was.get('text_was')}» на «{was['text']}»: скажи монтажёру")
         allines.append(e)
-    with open(LINES_OUT, 'w', encoding='utf-8') as f:     # (as the editor's tools write it: the last line ends too)
+    for i, was in was_of.items():
+        if i not in {l['id'] for l in S['lines']} and ('text_was' in was or 'body_sound' in was):
+            print(f"{pid}: ВНИМАНИЕ: реплики {i} с правкой монтажёра («{was['text']}») больше нет в постановке: скажи монтажёру")
+    # (written beside and put in place whole: the editor's tools and the studio read this file while parts are built)
+    with open(LINES_OUT + '.tmp', 'w', encoding='utf-8') as f:     # (as the editor's tools write it: the last line ends too)
         json.dump(sorted(allines, key=lambda l: l['id']), f, ensure_ascii=False, indent=1)
         f.write('\n')
+    os.replace(LINES_OUT + '.tmp', LINES_OUT)
     print(f"{pid}: {len(S['shots'])} shots, {S['T']:.1f} s, {len(S['lines'])} lines, {len(S['cues'])} sounds")
