@@ -1439,7 +1439,7 @@ let boardRun = null;
 const boardFails = new Map();
 function autoBoard() {
   if (boardRun && pidAlive(boardRun.pid)) return;
-  if (boardRun) { try { if (Board.boardState(boardRun.key).state !== 'fresh') boardFails.set(`${boardRun.key}|${boardRun.sig}`, (boardFails.get(`${boardRun.key}|${boardRun.sig}`) || 0) + 1); } catch { /* */ } boardRun = null; }
+  if (boardRun) { try { const bs = Board.boardState(boardRun.key); if (bs.state !== 'fresh' || !bs.ai) boardFails.set(`${boardRun.key}|${boardRun.sig}`, (boardFails.get(`${boardRun.key}|${boardRun.sig}`) || 0) + 1); } catch { /* */ } boardRun = null; }
   const now = Date.now(), cand = [];
   try {
     for (const x of Rerender.staleParts(now)) {
@@ -1457,11 +1457,13 @@ function autoBoard() {
   cand.sort((a, b) => b.at - a.at);
   for (const c of cand) {
     let st; try { st = Board.boardState(c.key); } catch { continue; }
-    if (st.state === 'fresh') continue;
+    // свежая раскадровка без отчёта модели (шаг модели оборвался): только модель
+    const onlyAi = st.state === 'fresh' && !st.ai;
+    if (st.state === 'fresh' && !onlyAi) continue;
     let sig = null; try { sig = Board.boardTarget(c.key)?.sig; } catch { /* */ }
     if (!sig || (boardFails.get(`${c.key}|${sig}`) || 0) >= 2) continue;
     try {
-      const child = spawn(process.execPath, [path.join(STUDIO, 'bin', 'board.mjs'), 'make', '--scene', c.key, '--session', 'Студия: раскадровка'], { cwd: PROJECT, detached: true, windowsHide: true, stdio: 'ignore' });
+      const child = spawn(process.execPath, [path.join(STUDIO, 'bin', 'board.mjs'), onlyAi ? 'ai' : 'make', '--scene', c.key, '--session', 'Студия: раскадровка'], { cwd: PROJECT, detached: true, windowsHide: true, stdio: 'ignore' });
       child.on('error', () => { boardRun = null; });
       child.unref();
       boardRun = { pid: child.pid, key: c.key, sig };

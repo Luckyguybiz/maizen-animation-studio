@@ -28,9 +28,22 @@ function findingsText(ai) {
   return by;
 }
 
-if (cmd === 'make') {
+/** кадры раскадровки в модель (lib/oaicheck.mjs), отчёт <сцена>.ai.json по отпечатку плана раскадровки */
+async function aiStep(meta) {
+  const f = B.boardFiles(key);
+  const { lookMany, MODEL } = await import('../lib/oaicheck.mjs');
+  const t1 = Date.now();
+  const res = await lookMany(meta.frames.filter((x) => fs.existsSync(path.join(f.frames, x.file))).map((x) => ({ ...x, file: path.join(f.frames, x.file) })));
+  const findings = [], errors = [];
+  for (const x of res) { if (x.error) errors.push(`план ${x.shot}: ${x.error}`); else for (const i of x.issues) findings.push({ shot: x.shot, film: x.film, check: i.check, class: i.class, what: i.what }); }
+  writeJsonAtomic(f.ai, { key, sig: meta.sig, model: MODEL, at: new Date().toISOString(), frames: res.length, sec: Math.round((Date.now() - t1) / 100) / 10, findings, errors });
+  const by = findingsText({ findings });
+  say(`  модель ${MODEL}: находок ${findings.length}${errors.length ? `, без ответа ${errors.length}` : ''}${Object.keys(by).length ? `: ${Object.entries(by).map(([k, l]) => `${k} ${l.length}`).join(', ')}` : ''}`);
+}
+
+async function make() {
   const tg = B.boardTarget(key, { three: !!a.three });
-  if (!tg) { console.error(`нет сцены ${key} (план не найден)`); process.exit(2); }
+  if (!tg) { console.error(`нет сцены ${key} (план не найден)`); return 2; }
   const f = B.boardFiles(key), tmp = path.join(f.dir, `.${tg.id}-${process.pid}`);
   fs.mkdirSync(tmp, { recursive: true });
   const t0 = Date.now();
@@ -41,7 +54,7 @@ if (cmd === 'make') {
     { cwd: ENGINE, encoding: 'utf8', windowsHide: true, timeout: 30 * 60000, maxBuffer: 32 * 1024 * 1024, env: { ...process.env, NODE_NO_WARNINGS: '1' } });
     const pngs = tg.at.map((m) => path.join(tmp, `t${m.toFixed(2).replace('.', '_')}.png`));
     const got = pngs.filter((p) => fs.existsSync(p));
-    if (r.status !== 0 || !got.length) { console.error(`${key}: кадры не нарисованы (код ${r.status}): ${`${r.stdout || ''}${r.stderr || ''}`.trim().split('\n').slice(-2).join(' / ').slice(0, 300)}`); process.exit(1); }
+    if (r.status !== 0 || !got.length) { console.error(`${key}: кадры не нарисованы (код ${r.status}): ${`${r.stdout || ''}${r.stderr || ''}`.trim().split('\n').slice(-2).join(' / ').slice(0, 300)}`); return r.status === 8 ? 8 : 1; }
     // кадры для модели и листа: jpg рядом с листом (прежние убираются)
     fs.rmSync(f.frames, { recursive: true, force: true });
     fs.mkdirSync(f.frames, { recursive: true });
@@ -56,19 +69,28 @@ if (cmd === 'make') {
     const meta = { key, title: tg.title, sig: tg.sig, three: !!a.three, made: new Date().toISOString(), shots: new Set(tg.shots.map((s) => s.n)).size, frames, sec: Math.round((Date.now() - t0) / 1000) };
     writeJsonAtomic(f.meta, meta);
     say(`${key}: раскадровка ${f.image} (${frames.length} кадров, ${meta.sec} с)`);
-    if (!a['no-ai']) {
-      const { lookMany, MODEL } = await import('../lib/oaicheck.mjs');
-      const t1 = Date.now();
-      const res = await lookMany(frames.map((x) => ({ ...x, file: path.join(f.frames, x.file) })));
-      const findings = [], errors = [];
-      for (const x of res) { if (x.error) errors.push(`план ${x.shot}: ${x.error}`); else for (const i of x.issues) findings.push({ shot: x.shot, film: x.film, check: i.check, class: i.class, what: i.what }); }
-      writeJsonAtomic(f.ai, { key, sig: tg.sig, model: MODEL, at: new Date().toISOString(), frames: res.length, sec: Math.round((Date.now() - t1) / 100) / 10, findings, errors });
-      const by = findingsText({ findings });
-      say(`  модель ${MODEL}: находок ${findings.length}${errors.length ? `, без ответа ${errors.length}` : ''}${Object.keys(by).length ? `: ${Object.entries(by).map(([k, l]) => `${k} ${l.length}`).join(', ')}` : ''}`);
-    }
+    if (!a['no-ai']) await aiStep(meta);
     await sendEvent({ stage: 'board', status: 'done', scene: key, session: sessionName(a.session) || 'Студия: раскадровка', message: `${key}: раскадровка по нынешнему плану (${frames.length} кадров, ${Math.round((Date.now() - t0) / 1000)} с): node studio/bin/board.mjs show --scene ${key}`, image: f.image, source: 'agent' }).catch(() => {});
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
-  process.exit(0);
+  return 0;
+}
+
+if (cmd === 'make' || cmd === 'ai') {
+  // ошибка пишется в ленту: процесс студии без окна, иначе её никто не увидит
+  let code;
+  try {
+    if (cmd === 'make') code = await make();
+    else {
+      const st = B.boardState(key);
+      if (!st.meta) { console.error(`${key}: раскадровки нет: board.mjs make --scene ${key}`); code = 2; }
+      else { await aiStep(st.meta); code = 0; }
+    }
+  } catch (e) {
+    console.error(`${key}: ${e.message}`);
+    await sendEvent({ stage: 'board', status: 'error', scene: key, session: sessionName(a.session) || 'Студия: раскадровка', message: `${key}: раскадровка не вышла: ${String(e.message).slice(0, 240)}`, source: 'agent' }).catch(() => {});
+    code = 1;
+  }
+  process.exit(code);
 }
 if (cmd === 'show') {
   const st = B.boardState(key);
@@ -89,5 +111,5 @@ if (cmd === 'status') {
   for (const id of ids) { const st = B.boardState(`${film}/${id}`); say(`  ${id.padEnd(8)} ${st.stateRu}${st.ai ? `, находок модели ${st.ai.findings.length}` : ''}`); }
   process.exit(0);
 }
-say('node studio/bin/board.mjs make --scene F/S [--three] [--no-ai] | show --scene F/S | status --film F');
+say('node studio/bin/board.mjs make --scene F/S [--three] [--no-ai] | ai --scene F/S | show --scene F/S | status --film F');
 process.exit(2);
