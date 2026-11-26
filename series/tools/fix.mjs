@@ -5,6 +5,15 @@
 // that slide, an idle hero) are printed for the author: they need the script changed.
 //
 //   node series/tools/fix.mjs [s01,s02] [--rounds 5] [--jobs 3]
+//   node series/tools/fix.mjs [s01,s02] --crowd     после обычных кругов: проход «чужое тело у объектива»
+//
+// --crowd (аниматор эпизода 1, 26.11.2026: около 25 планов двоих-троих, где спина или рука другого героя закрывает от
+// четверти до половины кадра; поворот камеры руками в 13 планах не помог). Единого рецепта нет: на улице помогает
+// подъём камеры (31% кадра → 8%), в комнате она упирается в потолок (100%), где-то помогает другая сторона. Поэтому
+// проход меряет: движок печатает долю кадра под чужим телом по каждому плану (render-blocky --check --crowd), проход
+// собирает сцену с каждым объективом из CROWD_TRIES и каждому биту берёт тот, где доля меньше всего и нет пропусков
+// камеры. Меняет только биты, где доля от 20% кадра и стала заметно меньше.
+// MAIZEN_FIX_DIR, MAIZEN_SCENES_DIR, MAIZEN_ENGINE: другие папки правок, планов и движка (пробы не пишут в фильм).
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
@@ -13,13 +22,20 @@ import { parseScript, buildScene } from './stagekit.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SERIES = path.resolve(HERE, '..');
-const ENGINE = path.resolve(SERIES, '..', 'sancho-engine');
+const ENGINE = process.env.MAIZEN_ENGINE ? path.resolve(process.env.MAIZEN_ENGINE) : path.resolve(SERIES, '..', 'sancho-engine');
 const EP = path.join(SERIES, 'episode1');
 const LIB = path.join(SERIES, 'tests', 'town', 'lib');
+const FIX_DIR = process.env.MAIZEN_FIX_DIR ? path.resolve(process.env.MAIZEN_FIX_DIR) : path.join(EP, 'fix');
+const SCENES_DIR = process.env.MAIZEN_SCENES_DIR ? path.resolve(process.env.MAIZEN_SCENES_DIR) : path.join(EP, 'scenes');
+/** объективы прохода --crowd: выше камера, сверху, другая сторона, крупнее, шире; выбирает замер, а не порядок */
+const CROWD_TRIES = [{ lens: 'high', az: 20 }, { lens: 'high', az: -30 }, { lens: 'top' }, { az: 60 }, { az: -60 }, { az: 120 }, { az: -120 }, { lens: 'face' }, { lens: 'close', az: 15 }, { lens: 'medium', az: 40 }, { lens: 'full', az: -40 }];
+/** от какой доли кадра под чужим телом бит перебирается и на сколько она должна упасть, чтобы объектив сменился, % */
+const CROWD_FROM = 20, CROWD_GAIN = 8;
 const args = process.argv.slice(2);
 const opt = (n, d) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : d; };
 const only = args[0] && !args[0].startsWith('--') ? new Set(args[0].split(',')) : null;
 const ROUNDS = Number(opt('--rounds', 5)), JOBS = Number(opt('--jobs', 3));
+const CROWD = args.includes('--crowd');
 const LENS_KINDS = new Set(['lens', 'sight', 'blocked', 'hand']);
 const TRIES = [{ az: 60 }, { az: -60 }, { az: 120 }, { az: -120 }, { az: 30 }, { az: -30 }, { az: 160 }, { az: 90 }, { az: -90 }, { az: -160 }, { lens: 'medium', az: 40 }, { lens: 'full', az: -40 }, { lens: 'full', az: 100 }, { lens: 'medium', az: -100 }, { lens: 'close', az: 0 }, { lens: 'high', az: 30 }];
 
@@ -28,13 +44,19 @@ const scenes = fs.readdirSync(path.join(EP, 'script')).filter((f) => f.endsWith(
   .flatMap((f) => parseScript(fs.readFileSync(path.join(EP, 'script', f), 'utf8'), path.join(EP, 'script', f)))
   .filter((sc) => !only || only.has(sc.id));
 
-function check(planFile) {
+function check(planFile, crowd = false) {
   return new Promise((resolve) => {
-    const p = spawn(process.execPath, ['packages/backends/own/tools/render-blocky.ts', planFile, 'x.mp4', '--lib', LIB, '--check'], { cwd: ENGINE, windowsHide: true });
+    const p = spawn(process.execPath, ['packages/backends/own/tools/render-blocky.ts', planFile, 'x.mp4', '--lib', LIB, '--check', ...(crowd ? ['--crowd'] : [])], { cwd: ENGINE, windowsHide: true });
     let out = '';
     p.stdout.on('data', (d) => (out += d)); p.stderr.on('data', (d) => (out += d));
     p.on('close', () => resolve(out));
   });
+}
+/** доля кадра под чужим телом по планам (строки crowd-share проверки с --crowd): Map(план -> { share, by }) */
+function sharesOf(out) {
+  const m = new Map();
+  for (const line of out.split(/\r?\n/)) { const x = /^crowd-share (\d+) \S+ (\d+) (\S+)/.exec(line); if (x) m.set(Number(x[1]), { share: Number(x[2]), by: x[3] }); }
+  return m;
 }
 /** the gaps of a check: kind, who, the shots (1-based) */
 function gapsOf(out) {
@@ -75,9 +97,9 @@ function normsOf(out) {
 const NORM_LENS = new Set(['hand', 'headroom', 'fore', 'veil']);
 
 async function fixScene(sc) {
-  const fixFile = path.join(EP, 'fix', `${sc.id}.json`);
+  const fixFile = path.join(FIX_DIR, `${sc.id}.json`);
   const fixes = fs.existsSync(fixFile) ? JSON.parse(fs.readFileSync(fixFile, 'utf8')) : {};
-  const out = path.join(EP, 'scenes', sc.id, 'plan.json');
+  const out = path.join(SCENES_DIR, sc.id, 'plan.json');
   let last = [];
   for (let round = 1; round <= ROUNDS; round++) {
     const { plan } = buildScene(sc, takes);
@@ -154,13 +176,76 @@ async function fixScene(sc) {
   console.log(`${sc.id}: ${last.length ? `пропуски: камера ${lens.length}, тела ${body.length}` : 'чисто'}`);
   for (const g of body) console.log(`   ${g.text.slice(0, 200)}`);
   for (const g of lens) console.log(`   (камера) ${g.text.slice(0, 160)}`);
+  if (CROWD) await crowdPass(sc, fixFile, out);
   return { id: sc.id, gaps: last };
+}
+
+/** Проход «чужое тело у объектива»: каждому биту, где чужое тело закрывает от CROWD_FROM % кадра, объектив, с которым
+ *  доля меньше всего и у плана нет пропусков камеры. Сцена собирается по разу на объектив: биты друг другу не мешают
+ *  (объектив героев не двигает). */
+async function crowdPass(sc, fixFile, out) {
+  const read = () => (fs.existsSync(fixFile) ? JSON.parse(fs.readFileSync(fixFile, 'utf8')) : {});
+  const write = (fixes) => { fs.mkdirSync(path.dirname(fixFile), { recursive: true }); fs.writeFileSync(fixFile, JSON.stringify(fixes, null, 1)); };
+  const tmp = path.join(path.dirname(out), 'plan.crowd.json');
+  const measure = async (file) => {
+    const { plan } = buildScene(sc, takes);
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, JSON.stringify(plan, null, 1));
+    const said = await check(file, true);
+    const bad = new Set([...gapsOf(said).filter((g) => LENS_KINDS.has(g.kind)), ...normsOf(said).filter((n) => NORM_LENS.has(n.kind) || n.kind === 'back')].flatMap((g) => g.shots));
+    return { plan, shares: sharesOf(said), bad };
+  };
+  const base = read();
+  const now = await measure(out);
+  if (!now.shares.size) { console.log(`${sc.id}: --crowd: движок не печатает доли (нужен движок с render-blocky --check --crowd)`); return; }
+  // биты, у которых хоть один план закрыт чужим телом (объектив бита меняет все его планы: мера по худшему из них)
+  const first = (plan, b) => plan._beatOf.indexOf(b) + 1;
+  const shotsOf = (plan, b) => plan._beatOf.flatMap((x, i) => (x === b ? [i + 1] : []));
+  const worst = (m, b) => shotsOf(m.plan, b).map((n) => ({ n, ...(m.shares.get(n) ?? { share: 0, by: '-' }) })).sort((p, q) => q.share - p.share)[0] ?? { n: 0, share: 0, by: '-' };
+  const beats = [...new Set(now.plan._beatOf)].filter((b) => b !== undefined && worst(now, b).share >= CROWD_FROM);
+  const over = (m) => [...m.shares.values()].filter((v) => v.share >= CROWD_FROM).length;
+  const before = over(now);
+  if (!beats.length) { console.log(`${sc.id}: --crowd: планов с чужим телом от ${CROWD_FROM}% кадра ${before} (не первые планы своих битов: объектив бита их не меняет)`); return; }
+  const best = new Map(beats.map((b) => [b, { share: worst(now, b).share, cand: null }]));
+  const was = new Map(beats.map((b) => [b, { ...best.get(b), shot: worst(now, b).n, by: worst(now, b).by }]));
+  for (const cand of CROWD_TRIES) {
+    const fixes = structuredClone(base);
+    for (const b of beats) fixes[b] = { ...cand, _try: fixes[b]?._try ?? -1, ...(fixes[b]?.cut === false ? { cut: false } : {}), ...(fixes[b]?.wake ? { wake: fixes[b].wake } : {}) };
+    write(fixes);
+    let m;
+    try { m = await measure(tmp); } catch { continue; }   // (объектив, которым этот бит снимать нельзя: постановщик отказал)
+    for (const b of beats) {
+      const ns = shotsOf(m.plan, b), sh = worst(m, b);
+      if (!ns.length || ns.some((n) => m.bad.has(n) || !m.shares.has(n))) continue;
+      if (sh.share < best.get(b).share) best.set(b, { share: sh.share, cand });
+    }
+  }
+  try { fs.rmSync(tmp, { force: true }); } catch { /* */ }
+  // взять объектив, только если доля упала заметно
+  const fixes = structuredClone(base);
+  let changed = 0;
+  for (const b of beats) {
+    const x = best.get(b), w = was.get(b);
+    if (!x.cand || w.share - x.share < CROWD_GAIN) { console.log(`${sc.id}: план ${w.shot}: тело ${w.by} закрывает ${w.share}% кадра, объектива лучше не нашлось (лучший ${x.share}%)`); continue; }
+    fixes[b] = { ...x.cand, _try: fixes[b]?._try ?? -1, crowd: `${w.share}% -> ${x.share}%`, ...(fixes[b]?.cut === false ? { cut: false } : {}), ...(fixes[b]?.wake ? { wake: fixes[b].wake } : {}) };
+    console.log(`${sc.id}: план ${w.shot}: тело ${w.by} закрывало ${w.share}% кадра, объектив ${x.cand.lens ?? 'тот же'}${x.cand.az !== undefined ? ` az ${x.cand.az}` : ''}: ${x.share}%`);
+    changed++;
+  }
+  write(fixes);
+  let end = await measure(out);
+  if (changed && over(end) >= before) {
+    // (объектив одного бита двигает соседние: сцене не стало лучше, значит правки прохода не берутся)
+    console.log(`${sc.id}: --crowd: после смены объективов планов с чужим телом ${over(end)} (было ${before}): сцене не лучше, правки прохода сняты`);
+    write(base); changed = 0; end = await measure(out);
+  }
+  const left = over(end);
+  console.log(`${sc.id}: --crowd: планов с чужим телом от ${CROWD_FROM}% кадра было ${before}, объектив сменён у ${changed}, осталось ${left}`);
 }
 
 const queue = [...scenes], results = [];
 await Promise.all(Array.from({ length: Math.min(JOBS, queue.length) }, async () => { while (queue.length) results.push(await fixScene(queue.shift())); }));
 // the report keeps the scenes of earlier runs (a run over a few scenes replaces only theirs)
-const repFile = path.join(EP, 'fix', 'report.json');
+const repFile = path.join(FIX_DIR, 'report.json');
 let prev = [];
 try { prev = JSON.parse(fs.readFileSync(repFile, 'utf8')); } catch { /* */ }
 const ran = new Set(results.map((r) => r.id));

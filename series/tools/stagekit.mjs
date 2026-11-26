@@ -85,7 +85,8 @@ const SETS = {
 
 // the lens of a beat changed by the fixer (fix.mjs): series/episode1/fix/<scene>.json, { beat index: { az, lens } }
 function loadFixes(id) {
-  const f = path.join(EP, 'fix', `${id}.json`);
+  // (MAIZEN_FIX_DIR: правки объективов из другой папки: пробы подбора ракурса не пишут в папку фильма)
+  const f = path.join(process.env.MAIZEN_FIX_DIR || path.join(EP, 'fix'), `${id}.json`);
   return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : {};
 }
 
