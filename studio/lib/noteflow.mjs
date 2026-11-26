@@ -123,7 +123,10 @@ export async function tellHanded(session, { out = (s) => process.stderr.write(`$
   let list = null;
   try { const { api } = await import('./common.mjs'); const r = await api('POST', '/api/notes/told', { session }, 3000); list = r?.notes || null; } catch { /* сервер молчит */ }
   if (!list) { try { list = untold(N.loadNotes(), session); } catch { list = []; } }
-  if (!list.length) return 0;
+  // переданное сессии кроме правок (lib/handed.mjs): упавшая перерисовка её сцены и другое, что студия не смогла сама
+  let handed = [];
+  try { const H = await import('./handed.mjs'); handed = H.untoldHanded(session, { mark: true }); if (handed.length) out(H.handedLine(handed)); } catch { /* */ }
+  if (!list.length) return handed.length;
   out(`ТЕБЕ ПЕРЕДАНЫ ПРАВКИ (${list.length}): ${list.slice(0, 12).map((n) => `#${n.id}${n.scene ? ` ${n.scene}` : ''}`).join(', ')}${list.length > 12 ? ' и ещё' : ''}. Текст: node studio/bin/notes.mjs show <id>; взял в работу: node studio/bin/notes.mjs set <id>,<id> in_progress`);
   return list.length;
 }

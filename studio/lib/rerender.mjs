@@ -7,7 +7,41 @@
 // проверка моделью и сборка фильма идут сами (сервер студии).
 import fs from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { DATA, SERIES, readJson, writeJsonAtomic, statSafe } from './common.mjs';
+
+/**
+ * Падение перерисовки (координатор 26.11.2026: part2v с 16:20 падала на проверке плана каждую минуту, а хозяин сцены
+ * думал, что она ждёт очереди): запись { plan: отпечаток плана, why, code, at }. Пока отпечаток плана тот же, студия
+ * часть снова не ставит (staleParts: why «перерисовка падает»), сцена показывает причину; план изменился — запись
+ * больше не действует. Удачная перерисовка запись снимает.
+ */
+export const FAILS = path.join(DATA, 'rerender-fails.json');
+const planSha = (file) => { try { return createHash('sha256').update(fs.readFileSync(file)).digest('hex').slice(0, 16); } catch { return null; } };
+export function failOf(key, planFile) {
+  const r = (readJson(FAILS, {}) || {})[key];
+  return r && r.plan && r.plan === planSha(planFile) ? r : null;
+}
+export function markFailed(key, planFile, { why, code }) {
+  const all = readJson(FAILS, {}) || {};
+  all[key] = { plan: planSha(planFile), why: String(why || '').slice(0, 400), code, at: new Date().toISOString() };
+  fs.mkdirSync(DATA, { recursive: true });
+  writeJsonAtomic(FAILS, all);
+  return all[key];
+}
+export function clearFailed(key) {
+  const all = readJson(FAILS, {}) || {};
+  if (!all[key]) return;
+  delete all[key];
+  writeJsonAtomic(FAILS, all);
+}
+/** причина падения из вывода рендера: строка «не начат …» и пропуски под ней, иначе последние строки */
+export function failWhy(out) {
+  // (без времени в начале строк журнала, без «Node.js vNN» и строк трассы)
+  const L = String(out || '').split(/\r?\n/).map((x) => x.trim().replace(/^\d\d:\d\d:\d\d\s+/, '').replace(/^\[[^\]]+\]\s*/, '')).filter((x) => x && !/^Node\.js v\d|^at\s|^(готово|журнал|место|ждёт)\b/.test(x));
+  const i = L.findIndex((x) => /не начат|стандарт не выполнен|Error:|ошибк/i.test(x));
+  return (i >= 0 ? L.slice(i, i + 4) : L.slice(-2)).join(' / ').slice(0, 400);
+}
 
 export const HOLDS = path.join(DATA, 'rerender-holds.json');
 export const LOG = path.join(DATA, 'rerender-log.jsonl');
@@ -110,7 +144,8 @@ export function staleParts(now = Date.now(), queued = new Set()) {
       if (!ps || (vs && ps.mtimeMs <= vs.mtimeMs + 2000 && !oldLib)) continue;
       const quietMin = Math.floor((now - ps.mtimeMs) / 60000);
       const held = hs[key] || null;
-      const why = held ? `удержана сессией «${held.session || '?'}» до ${new Date(held.until).toLocaleTimeString('ru-RU')}`
+      const failed = failOf(key, plan);
+      const why = failed ? `перерисовка падает: ${failed.why}` : held ? `удержана сессией «${held.session || '?'}» до ${new Date(held.until).toLocaleTimeString('ru-RU')}`
         : libPending ? 'ждёт подмены библиотеки (lib-new)' : queued.has(key) ? 'её задача уже в очереди'
           : now - ps.mtimeMs < QUIET_MS ? `план правят: тишина ${quietMin} мин из 10` : null;
       out.push({ key, film, id, plan, video, lib: path.join(SERIES, film, 'lib'), quietMin, held, libPending, why, reason: vs && ps.mtimeMs <= vs.mtimeMs + 2000 ? 'библиотека новее ролика' : 'план новее ролика' });

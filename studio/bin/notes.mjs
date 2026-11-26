@@ -98,6 +98,12 @@ async function waitMine() {
       if (sent.length || list.length) N.saveNotes(notes);
       list = list.map(N.decorate);
     }
+    // переданное кроме правок (lib/handed.mjs: упавшая перерисовка сцены и другое): будильник выходит и на это
+    try {
+      const H = await import('../lib/handed.mjs');
+      const h = H.untoldHanded(session, { mark: true });
+      if (h.length) { console.log(H.handedLine(h)); if (!list.length) return; }
+    } catch { /* */ }
     if (list.length) {
       console.log(`ПРАВКИ ДЛЯ «${session}»: ${list.length}. Пачка закрыта, автор закончил писать: правь все одним заходом, потом одна перерисовка.`);
       warnManager(list);

@@ -53,10 +53,21 @@ if (cmd === 'run') {
   // ролик ставится на место одним переименованием: смотрящий прежнюю версию не ломается
   if (ok) fs.renameSync(out, x.video); else fs.rmSync(out, { force: true });
   const wasted = ok && (statSafe(x.plan)?.mtimeMs || 0) > planMs0 + 1000;
-  R.logRun({ at: new Date().toISOString(), key, code: r.status, sec, wasted });
   const tail = `${r.stdout || ''}${r.stderr || ''}`.trim().split('\n').slice(-2).join(' / ').slice(0, 240);
+  // падение (не снятие билета правкой плана, код 8): причина, отпечаток плана; хозяину сцены тем же путём, что правки
+  const why = ok || r.status === 8 ? null : R.failWhy(`${r.stdout || ''}${r.stderr || ''}`);
+  R.logRun({ at: new Date().toISOString(), key, code: r.status, sec, wasted, ...(why ? { why } : {}) });
+  if (ok) R.clearFailed(key);
+  else if (why) {
+    R.markFailed(key, x.plan, { why, code: r.status });
+    try {
+      const { handOver } = await import('../lib/handed.mjs');
+      const h = handOver({ key: `rerender-fail:${key}:${Math.floor(planMs0)}`, kind: 'rerender-fail', scene: key, text: `перерисовка ${key} упала: ${why}. Студия её не повторит, пока план не изменится` });
+      if (h.fresh) await sendEvent({ stage: 'render', status: 'error', scene: key, session: SESSION, message: `${key}: перерисовка падает: ${why}; передано «${h.session || 'координатору'}», снова не ставится, пока план не изменится`, source: 'agent' }).catch(() => {});
+    } catch { /* передача не записалась */ }
+  }
   if (ok) await sendEvent({ stage: 'render', status: 'done', scene: key, session: SESSION, message: `${key}: перерисована сама (${x.reason}), ${sec} с${wasted ? '; план правили во время рендера: перерисуется ещё раз' : ''}. Лист кадров, проверка моделью и сборка фильма идут сами`, source: 'agent' }).catch(() => {});
-  else if (r.status !== 8) await sendEvent({ stage: 'render', status: 'error', scene: key, session: SESSION, message: `${key}: сама не перерисовалась (код ${r.status}): ${tail}`, source: 'agent' }).catch(() => {});
+  else if (r.status !== 8 && !why) await sendEvent({ stage: 'render', status: 'error', scene: key, session: SESSION, message: `${key}: сама не перерисовалась (код ${r.status}): ${tail}`, source: 'agent' }).catch(() => {});
   say(ok ? `${key}: перерисована за ${sec} с${wasted ? ' (зря: план правили во время рендера)' : ''}` : `${key}: не вышло, код ${r.status}: ${tail}`);
   process.exit(ok ? 0 : r.status || 1);
 }

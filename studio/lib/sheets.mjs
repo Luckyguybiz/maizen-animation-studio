@@ -15,7 +15,7 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { execFile } from 'node:child_process';
 import { DATA, SERIES, STUDIO, readJson, writeJsonAtomic, statSafe, fileUrl } from './common.mjs';
-import { libTime, libStale } from './rerender.mjs';
+import { libTime, libStale, failOf } from './rerender.mjs';
 export { libTime, libStale };
 
 export const SHEETS = path.join(DATA, 'sheets');
@@ -140,7 +140,7 @@ export function filmScenes(film) {
     const plan = readJson(p.plan, null);
     if (!plan || !statSafe(p.video)) { out.push({ key: `${film}/${p.id}`, film, id: p.id, title: plan?.title || p.id, video: null, t0: 0, t1: 0, shots: [] }); continue; }
     // план части новее её ролика: ролик показывает прежнюю постановку, лист с него не снимается
-    if (statSafe(p.plan).mtimeMs > statSafe(p.video).mtimeMs + 2000) { out.push({ key: `${film}/${p.id}`, film, id: p.id, title: plan.title || p.id, video: null, t0: 0, t1: 0, shots: [], waiting: 'план новее ролика: ждёт перерисовки' }); continue; }
+    if (statSafe(p.plan).mtimeMs > statSafe(p.video).mtimeMs + 2000) { out.push({ key: `${film}/${p.id}`, film, id: p.id, title: plan.title || p.id, video: null, t0: 0, t1: 0, shots: [], waiting: (() => { try { const f = failOf(`${film}/${p.id}`, p.plan); return f ? `перерисовка падает: ${f.why}` : null; } catch { return null; } })() || 'план новее ролика: ждёт перерисовки' }); continue; }
     // ролик нарисован на прежней библиотеке (до её пересборки или подмены): на нём прежний облик предметов и героев
     if ((lt ??= libTime(film)) > statSafe(p.video).mtimeMs + 2000 && libStale(film, p.id, { lt, vm: statSafe(p.video).mtimeMs, pm: statSafe(p.plan).mtimeMs }) === true) { out.push({ key: `${film}/${p.id}`, film, id: p.id, title: plan.title || p.id, video: null, t0: 0, t1: 0, shots: [], waiting: 'библиотека новее ролика: ждёт перерисовки' }); continue; }
     const d = dursOf(plan), shots = []; let t = 0;

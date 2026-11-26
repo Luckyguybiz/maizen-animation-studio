@@ -34,6 +34,7 @@ import { queueState } from './gpuq.mjs';
 
 import { loadSheet, sheetPrint, filmPaths } from './assets.mjs';
 import * as Sheets from './sheets.mjs';
+import * as Rer from './rerender.mjs';
 export const REVIEW_FILE = path.join(DATA, 'review.json');
 /** папка фильма в series: episode1, ep2-beach */
 export const FILM_ID = /^(episode\d+|ep\d+-[\w-]+)$/i;
@@ -437,7 +438,10 @@ export function sceneReviews(ep) {
     const pv = statSafe(x.video), pp = statSafe(x.plan);
     const drawn = !pv ? null : (!pp || pv.mtimeMs >= pp.mtimeMs - 2000) && (pv.mtimeMs >= lt - 2000 || Sheets.libStale(ep, x.name, { lt, vm: pv.mtimeMs, pm: pp?.mtimeMs || 0 }) !== true);
     const dur = Number(readJson(x.plan, null)?.shots?.reduce((a, s) => a + (Number(s.dur) || 0), 0)) || 0;
-    scenes.push(item(x.name, title, print, drawn, t, t + dur, linesPrint(readJson(x.plan, null)?.lines)));
+    const it = item(x.name, title, print, drawn, t, t + dur, linesPrint(readJson(x.plan, null)?.lines));
+    // перерисовка этой части падает (lib/rerender.mjs FAILS): не «ждёт перерисовки», а причина
+    if (it.state === 'drawing') { try { const f = Rer.failOf(`${ep}/${x.name}`, x.plan); if (f) { it.stateRu = `перерисовка падает: ${f.why}`; it.renderFail = { why: f.why, at: f.at }; } } catch { /* */ } }
+    scenes.push(it);
     t += dur;
   }
   return { ep, kind: 'parts', scenes, approved: scenes.filter((x) => x.approved).length, total: scenes.length };
