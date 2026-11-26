@@ -183,7 +183,9 @@ POS.update(BOSS=(3.5, -94.0), P1=(6.5, -92.0))
 accept('wall SIS@15', 'сестра берёт круг с досок')
 accept('wall SIS@17', 'круг срывается с руки сестры')
 t = beat({'BOSS': A('BOSS', 'look_down', 'surprise', yaw=0, dy=DECK, act=[{'t': 0.4, 'pose': 'shocked_freeze'}, {'t': 1.2, 'turn': 180, 'dur': 0.5}, {'t': 1.8, 'pose': 'stand_worried', 'face': 'fear'}]),
-          'P1': A('P1', 'look_down', 'fear', yaw=0, dy=DECK, props=[hold(**SPADE)], act=[{'t': 1.4, 'turn': 180, 'dur': 0.5}] + shake(0.0, 4.0, 2.0))},
+          # (the standard's gaze, on the v4 take 27.11: he turned back to the land with his back to the boss as he spoke):
+          # he turns to his boss, as 11b has them face to face
+          'P1': A('P1', 'look_down', 'fear', yaw=0, dy=DECK, props=[hold(**SPADE)], act=[{'t': 1.4, 'turn': round(yaw_to(POS['P1'], POS['BOSS']), 1), 'dur': 0.5}] + shake(0.0, 4.0, 2.0))},
          wide('BOSS', [-8.0, 7.0, -88.0], [5.0, 3.6, -95.0], 46),
          [('BOSS', 'Oh no. Dead end.', 0.3)], gaze=False,
          fx=[fx('sweat', 'BOSS', 0.4), fx('sweat', 'P1', 1.3)])

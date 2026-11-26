@@ -210,7 +210,9 @@ accept('ground BOSS@13', 'главарь по грудь в куче песка'
 accept('wall BOSS@13', 'главарь по грудь в куче песка')
 
 # 14. the first: sorry, boss!
-t = beat({'P1': A('P1', 'sit_scared', 'worry', look='BOSS', act=[{'t': 0.4, 'pose': 'sit_point'}]),
+# (the standard's hand, on the v4 take 27.11: a gesture the pass put in his longer line, a hand raised over his face):
+# he points, then shrinks back into his scared sit, his own motion through the line
+t = beat({'P1': A('P1', 'sit_scared', 'worry', look='BOSS', act=[{'t': 0.4, 'pose': 'sit_point'}, {'t': 1.05, 'pose': 'sit_scared'}]),
           'BOSS': A('BOSS', 'angry_fists', 'anger', look='P1', dy=-1.2)},
          two('P1', 'BOSS', d=11.0, lean=0.2, h=4.6, lh=2.4, fov=46), [('P1', 'Sorry, boss!')], gaze=False, props=[SANDY, PILE3])   # (the sheet: from 8 studs the two low heads were cut at the edges)
 accept('ground BOSS@14', 'главарь по грудь в куче песка')
