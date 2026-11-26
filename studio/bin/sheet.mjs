@@ -74,9 +74,21 @@ async function main() {
     const items = {};
     const okList = String(a.ok === true ? '' : a.ok || '').split(',').map((x) => x.trim()).filter(Boolean);
     for (const id of okList.includes('all') ? S.CHECKS.map((c) => c.id) : okList) items[id] = { state: 'ok' };
-    const take = (v, state) => { for (const x of list(v)) { const m = /^\s*([a-z]+)\s*=\s*([\s\S]+)$/.exec(String(x)); if (!m) throw new Error(`«${x}»: нужно класс=текст`); items[m[1]] = { state, text: m[2].trim() }; } };
+    // повторы ключа (--issue A --issue B, --issue и --known подряд): parseArgv держит одно значение на ключ, и из
+    // нескольких засчитывался последний (26.11.2026: в s01 потерялось --issue heads, сцена с ошибкой ушла владельцу).
+    // Все значения берутся из argv; на один класс issue главнее known, тексты одного вида складываются
+    const every = (flag) => { const v = [], argv = process.argv.slice(2); for (let i = 0; i < argv.length; i++) { if (argv[i] === `--${flag}` && i + 1 < argv.length) v.push(argv[++i]); else if (argv[i].startsWith(`--${flag}=`)) v.push(argv[i].slice(flag.length + 3)); } return v; };
+    const take = (vals, state) => {
+      for (const x of vals) {
+        const m = /^\s*([a-z]+)\s*=\s*([\s\S]+)$/.exec(String(x));
+        if (!m) throw new Error(`«${x}»: нужно класс=текст`);
+        const prev = items[m[1]], text = m[2].trim();
+        if (state === 'known' && prev?.state === 'issue') continue;
+        items[m[1]] = prev && prev.state === state && prev.text ? { state, text: `${prev.text}; ${text}` } : { state, text };
+      }
+    };
     try {
-      take(a.issue, 'issue'); take(a.known, 'known');
+      take(every('known'), 'known'); take(every('issue'), 'issue');
       const st = S.recordCheck(a.scene, { session: sessionName(a.session), items });
       say(`${a.scene}: проверка записана: ${st.stateRu}`);
       await sendEvent({ stage: 'sheet', status: st.state === 'checked' ? 'done' : 'error', scene: a.scene, session: sessionName(a.session), message: `лист кадров ${a.scene}: ${st.stateRu}`, image: st.sheet?.image, source: 'agent' }).catch(() => {});

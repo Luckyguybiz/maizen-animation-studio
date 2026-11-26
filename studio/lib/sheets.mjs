@@ -56,7 +56,7 @@ function partsOf(film) {
  * render/film-draft.json: позже этого файла или с отметкой draft = его отпечаток. Сцена на стыке двух кусков снимается
  * с обоих. null: кусков нет (тогда лист с собранного черновика).
  */
-function pieceScenes(film) {
+function pieceVideos(film) {
   const render = path.join(SERIES, film, 'render'), dp = path.join(render, 'film-draft.json'), dir = path.join(render, 'pieces-draft');
   const pst = statSafe(dp);
   if (!pst) return null;
@@ -77,15 +77,18 @@ function pieceScenes(film) {
     const s0 = Number(m[1]) - 1, s1 = Number(m[2]) - 1;
     for (let i = s0; i <= s1 && i < d.length; i++) owner[i] = { video, from: start[s0] };
   }
-  return plan._scenes.map((s) => {
-    const shots = [];
-    for (let i = (s.shot0 || 1) - 1; i <= (s.shot1 || 0) - 1 && i < d.length; i++) {
-      const o = owner[i];
-      if (!o) return { key: `${film}/${s.id}`, film, id: s.id, title: s.title || s.id, video: null, t0: s.t0, t1: s.t1, shots: [], waiting: 'кусок черновика с этой сценой ещё не нарисован по нынешнему плану' };
-      shots.push({ n: i - (s.shot0 || 1) + 2, film: i + 1, t0: start[i], t1: start[i] + d[i], video: o.video, vt0: start[i] - o.from, vt1: start[i] - o.from + d[i] });
-    }
-    return { key: `${film}/${s.id}`, film, id: s.id, title: s.title || s.id, video: shots[0]?.video || null, t0: shots[0]?.t0 ?? s.t0, t1: shots.at(-1)?.t1 ?? s.t1, shots, pieces: true };
-  });
+  return { plan, d, start, owner };
+}
+
+/** отпечаток сцены в плане: её планы, реплики и подписи со временем от начала сцены (как у решения по сцене в
+ *  review.mjs): лист берётся только с ролика, где сцена та же, что в нынешнем плане */
+const r3 = (x) => Math.round(x * 1000) / 1000;
+function sliceSig(plan, s) {
+  const inside = (t) => t >= s.t0 - 1e-6 && t < s.t1 - 1e-6;
+  const shots = (plan.shots || []).slice((s.shot0 || 1) - 1, s.shot1 || 0);
+  const lines = (plan.lines || []).filter((l) => inside(l.t)).map((l) => ({ ...l, t: r3(l.t - s.t0) }));
+  const caps = (plan.captions || []).filter((c) => inside(c.t0)).map((c) => ({ ...c, t0: r3(c.t0 - s.t0), t1: r3(c.t1 - s.t0) }));
+  return sha(JSON.stringify({ shots, lines, caps }));
 }
 
 export function filmScenes(film) {
@@ -93,23 +96,45 @@ export function filmScenes(film) {
   const shown = path.join(SERIES, film, 'render', 'film-draft.shown.json');
   const draft = path.join(SERIES, film, 'render', 'film-draft.mp4');
   if (fs.existsSync(path.join(SERIES, film, 'render', 'film.json'))) {
-    const byPieces = pieceScenes(film);
-    if (byPieces) return byPieces;
-    // фильм с планом: сцены по плану, из которого нарисован черновик (не по нынешнему film.json: тот мог уйти вперёд)
-    const plan = readJson(shown, null);
-    if (!plan || !Array.isArray(plan._scenes) || !statSafe(draft)) return [];
-    const d = dursOf(plan), start = []; let t = 0;
-    for (const x of d) { start.push(t); t += x; }
-    for (const s of plan._scenes) {
+    // Фильм с планом. Сцены по нынешнему film.json; лист берётся с ролика (куски черновика по film-draft.json или
+    // собранный черновик по film-draft.shown.json), только если сцена в плане ролика та же, что в нынешнем плане:
+    // число и отпечаток планов, реплики, подписи (26.11.2026: лист s00 со старой сборки показывал 6 планов вместо 7,
+    // и аниматор не мог его проверить). Иначе сцена ждёт перерисовки, листа нет.
+    const now = readJson(path.join(SERIES, film, 'render', 'film.json'), null);
+    if (!now || !Array.isArray(now._scenes)) return [];
+    const pv = pieceVideos(film);
+    const src = pv || (statSafe(draft) ? (() => { const plan = readJson(shown, null); if (!plan?._scenes) return null; const d = dursOf(plan), start = []; let t = 0; for (const x of d) { start.push(t); t += x; } return { plan, d, start, owner: null }; })() : null);
+    const byId = new Map((src?.plan?._scenes || []).map((s) => [s.id, s]));
+    for (const ns of now._scenes) {
+      const base = { key: `${film}/${ns.id}`, film, id: ns.id, title: ns.title || ns.id, t0: ns.t0, t1: ns.t1 };
+      const ds = byId.get(ns.id);
+      if (!src || !ds) { out.push({ ...base, video: null, shots: [], waiting: 'сцены ещё нет в нарисованном черновике: ждёт перерисовки' }); continue; }
+      if (sliceSig(src.plan, ds) !== sliceSig(now, ns)) { out.push({ ...base, video: null, shots: [], waiting: 'сцена изменена после черновика: ждёт перерисовки' }); continue; }
       const shots = [];
-      for (let i = (s.shot0 || 1) - 1; i <= (s.shot1 || 0) - 1 && i < d.length; i++) shots.push({ n: i - (s.shot0 || 1) + 2, film: i + 1, t0: start[i], t1: start[i] + d[i] });
-      out.push({ key: `${film}/${s.id}`, film, id: s.id, title: s.title || s.id, video: draft, t0: s.t0, t1: s.t1, shots });
+      let missing = false;
+      for (let i = (ds.shot0 || 1) - 1, k = 0; i <= (ds.shot1 || 0) - 1 && i < src.d.length; i++, k++) {
+        const { start, d } = src;
+        // номер плана в фильме: по нынешнему film.json (аниматор ищет его там)
+        const shot = { n: k + 1, film: (ns.shot0 || 1) + k, t0: start[i], t1: start[i] + d[i] };
+        if (src.owner) {
+          const o = src.owner[i];
+          if (!o) { missing = true; break; }
+          Object.assign(shot, { video: o.video, vt0: start[i] - o.from, vt1: start[i] - o.from + d[i] });
+        }
+        shots.push(shot);
+      }
+      if (missing) { out.push({ ...base, video: null, shots: [], waiting: 'кусок черновика с этой сценой ещё не нарисован по нынешнему плану' }); continue; }
+      out.push(src.owner
+        ? { ...base, video: shots[0]?.video || null, t0: shots[0]?.t0 ?? ds.t0, t1: shots.at(-1)?.t1 ?? ds.t1, shots, pieces: true }
+        : { ...base, video: draft, t0: ds.t0, t1: ds.t1, shots });
     }
     return out;
   }
   for (const p of partsOf(film)) {
     const plan = readJson(p.plan, null);
     if (!plan || !statSafe(p.video)) { out.push({ key: `${film}/${p.id}`, film, id: p.id, title: plan?.title || p.id, video: null, t0: 0, t1: 0, shots: [] }); continue; }
+    // план части новее её ролика: ролик показывает прежнюю постановку, лист с него не снимается
+    if (statSafe(p.plan).mtimeMs > statSafe(p.video).mtimeMs + 2000) { out.push({ key: `${film}/${p.id}`, film, id: p.id, title: plan.title || p.id, video: null, t0: 0, t1: 0, shots: [], waiting: 'план новее ролика: ждёт перерисовки' }); continue; }
     const d = dursOf(plan), shots = []; let t = 0;
     d.forEach((x, i) => { shots.push({ n: i + 1, t0: t, t1: t + x }); t += x; });
     out.push({ key: `${film}/${p.id}`, film, id: p.id, title: plan.title || p.id, video: p.video, t0: 0, t1: t, shots });
