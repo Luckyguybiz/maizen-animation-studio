@@ -13,6 +13,9 @@ TOP = 7.5
 HILL = prop('heap', [H[0], 0, H[1]], scale=HS)            # a prop stands centred on its point
 PRIZE = prop('prize', [H[0] - 19.0, 0, H[1] + 2.0], scale=0.45)
 MEGA = {'kind': 'megaphone', 'hand': 'Right', 'scale': 0.3}
+# (the standard's hand: pointing with the right hand, the megaphone in it stood 47% over his face: he points with
+# the free hand, the megaphone in his left)
+MEGA_L = {'kind': 'megaphone', 'hand': 'Left', 'scale': 0.3}
 SPADE = dict(kind='spade_gold', scale=0.03)
 prefer(lambda e: -e[2])                      # the lens on the stage's side of the field, the sea behind the heroes
 
@@ -85,7 +88,7 @@ talk('SIS', 'Watch those two, JJ. Something smells fishy.', 'JJ', 'lean_in', 'an
 
 # 5. the host: ready... set... CLIMB!
 t = talk('HOST', 'Ready... set... CLIMB!', 'JJ', 'point_side_happy', 'joy', alt='open_palms_explain', props=[HILL])
-S['shots'][-1]['actors']['HOST']['props'] = [MEGA]
+S['shots'][-1]['actors']['HOST']['props'] = [MEGA_L]
 cue(S['T'] - 0.6, 'note/didgeridoo', -4)
 
 # 6. (the owner #151: «нет действия в процессе»; the scriptwriter x08 №2) up the slope on all fours, the four of them:
@@ -265,7 +268,7 @@ cue(S['T'] - 1.2, 'mob/villager/no2', -8)
 # 16b. the host, to everybody: stop them! they have the golden spade!
 talk('HOST', 'Somebody stop them! They have the golden spade!', 'BOSS', 'point_side_happy', 'shout', alt='angry_shout_point', props=[HILL, PRIZE],
      others={'BOSS': top('BOSS', 'shrug', 'worry', 'HOST')}, d=9.0, side=-56)
-S['shots'][-1]['actors']['HOST']['props'] = [MEGA]
+S['shots'][-1]['actors']['HOST']['props'] = [MEGA_L]
 
 # 17. the boss: RUN! the two leap off the back of the hill and run for the beach, the spade with them
 RUNTO = (H[0] - 2.0, H[1] - 24.0)

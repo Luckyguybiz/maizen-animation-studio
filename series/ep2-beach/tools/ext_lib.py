@@ -501,6 +501,17 @@ def write_plan(plan_file, plan, tries=8):
             _t.sleep(0.5 + 0.5 * k)
 
 
+def flat_items_to_lens(plan_file):
+    """a flat item of the game in a hand (a bucket, a cake, a clock, a slice) faces the lens, not its edge: the plan asks
+    the engine for it by its word at the top (the coordinator, 26.11: «flat_items: lens»; the owner's #259, #265 «в руке
+    непонятно что», a thing held by its edge reads as a stick from the wrist)"""
+    import json as _j
+    plan = _j.load(open(plan_file, encoding='utf-8'))
+    if plan.get('flat_items') != 'lens':
+        plan['flat_items'] = 'lens'
+        write_plan(plan_file, plan)
+
+
 DIG_POSES = ('dig', 'look_down', 'push_hands', 'hold_item_forward', 'pull_back')
 SPADES = ('spade', 'spade_gold', 'spade_wood')
 
@@ -700,6 +711,65 @@ def settle_tails(plan_file, least=1.0):
         write_plan(plan_file, plan)
 
 
+_ARMS = {}
+# gestures that keep a hand with a thing in it low, by mood (open palms out to the side, a shrug, hands down)
+LOW_HANDS = {'joy': ('open_palms_explain', 'hands_up_small', 'shrug', 'stand_smile'), 'laugh': ('hands_up_small', 'open_palms_explain', 'shrug', 'stand_smile'),
+             'love': ('open_palms_explain', 'hands_up_small', 'stand_smile', 'shrug'), 'anger': ('angry_fists', 'open_palms_explain', 'shrug'),
+             'shout': ('angry_fists', 'open_palms_explain', 'shrug'), 'smug': ('open_palms_explain', 'shrug', 'stand_smile', 'hands_up_small'),
+             'worry': ('stand_worried', 'hands_up_small', 'shrug', 'open_palms_explain'), 'fear': ('stand_worried', 'hands_up_small', 'shrug', 'open_palms_explain'),
+             'surprise': ('head_tilt_curious', 'hands_up_small', 'shrug', 'open_palms_explain'), 'sad': ('sad_slump', 'shrug', 'stand_worried'),
+             'cry': ('sad_slump', 'shrug', 'stand_worried'), 'calm': ('open_palms_explain', 'shrug', 'hands_up_small', 'stand_smile')}
+
+
+def _arm_up(g, hand):
+    """how high a pose lifts an arm forward, in degrees (the pose's shoulder: 0 hangs, 90 straight ahead)"""
+    if not _ARMS:
+        import json as _j
+        try:
+            _ARMS.update(_j.load(open(os.path.join(EP, 'lib', 'poses', 'poses.json'), encoding='utf-8')))
+        except (OSError, ValueError):
+            _ARMS['_'] = {}
+    s = (_ARMS.get(g) or {}).get('lshoulder' if hand == 'Left' else 'rshoulder') or [0, 0, 0]
+    return s[0]
+
+
+def items_off_face(plan_file, top=50):
+    """a hand with a thing in it (a spade, a megaphone, a bucket) is not lifted by a gesture of the passes before the
+    face: a gesture of talk or of a pause that raises that arm over `top` degrees (a hand on the chest, a point, a
+    cower: 64-120; a small lift of the hands, 45, keeps the face clear) is changed for a low one of the same mood (the standard's «hand», x04 plans 14 and 16: Mikey pointed and cowered with his golden spade, the blade 72% and
+    91% over his face). The body's own pose of the shot (held forward, held up: the scene's choice) is left as it is."""
+    import json as _j
+    plan = _j.load(open(plan_file, encoding='utf-8'))
+    vocab = {g for v in list(TALK_HANDS.values()) + list(SETTLE.values()) for g in v} | {'cower', 'point_up', 'thinking_chin', 'fist_pump'}
+    n = 0
+    for k, sh in enumerate(plan['shots'], 1):
+        for who, a in sh['actors'].items():
+            hands = set()
+            for p_ in a.get('props') or []:
+                h = p_.get('hand', 'Right')
+                hands |= {'Left', 'Right'} if h == 'Both' else {'Left' if h == 'Left' else 'Right'}
+            if not hands:
+                continue
+            acts = sorted(a.get('act') or [], key=lambda x: x.get('t', 0.0))
+            seq = [x for x in acts if 'pose' in x]
+            for i, x in enumerate(seq):
+                face = next((y['face'] for y in reversed(acts) if 'face' in y and y.get('t', 0.0) <= x.get('t', 0.0)), a.get('face', 'calm'))
+                g = x['pose']
+                if g == a.get('pose') or g not in vocab or all(_arm_up(g, h) <= top for h in hands):
+                    continue
+                near = {seq[i - 1]['pose'] if i else a.get('pose'), seq[i + 1]['pose'] if i + 1 < len(seq) else None}
+                for f in [face, 'calm']:
+                    pick = next((c for c in LOW_HANDS.get(f, ()) if c not in near and all(_arm_up(c, h) <= top for h in hands)), None)
+                    if pick:
+                        break
+                if pick:
+                    x['pose'] = pick
+                    n += 1
+    if n:
+        write_plan(plan_file, plan)
+        print(f"{os.path.basename(os.path.dirname(plan_file))}: {n} gestures keep a hand with a thing low, off the face")
+
+
 _WORLD = []
 KEEP_LENS = set()      # shot numbers (of the final plan) whose lens a scene keeps as it is
 
@@ -839,6 +909,7 @@ def finish(music=None):
     hugs_keep_items(os.path.join(EP, 'scenes', pid, 'plan.json'))
     hands_in_lines(os.path.join(EP, 'scenes', pid, 'plan.json'))
     settle_tails(os.path.join(EP, 'scenes', pid, 'plan.json'))
+    items_off_face(plan_file)
     # a second angle for every long shot of two lines (the editor, 25.11), cut by the engine's own splitShot
     pref = []
     if PREFER:
@@ -850,6 +921,7 @@ def finish(music=None):
     # (#286, #289, the owner 26.11: «больше раскадровок»: a shot of two lines over 3.2 s gets its second angle)
     subprocess.run(['node', os.path.join(HERE_TOOLS, 'ext_split.mjs'), os.path.join(EP, 'scenes', pid, 'plan.json'), '--min', '3.2'] + pref, check=True)
     clear_lenses(os.path.join(EP, 'scenes', pid, 'plan.json'))
+    flat_items_to_lens(plan_file)
     # the effects of the game once more, after the passes above: ep2lib.done lays them before dig_with_spades and
     # carry_through give the hands their spades and their digging, and every dig so added was left without its crumbs
     # and its sound (the finals standard, 26.11: x05, 33 lines «dig без эффекта игры»). Only what is missing is added.

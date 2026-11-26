@@ -116,8 +116,6 @@ t = beat({'JJ': A('JJ', 'hold_out_r', 'joy', look='MIK',
          props=[HAND, FALL],
          fx=[fx('poof', 'MIK', 1.5), fx('crumbs', 'MIK', 2.1, tex='sand')])
 accept(f'wall cake_item@{len(S["shots"])}', 'торт падает в песок')
-for w_ in ('JJ', 'MIK'):
-    accept(f'wall {w_}@{len(S["shots"])}', 'торт в руке (бросок движка: рука держит его у себя)')
 cue(t + 1.5, 'entity/player/attack/sweep2', -6)
 cue(t + 2.1, 'block/sand/sand6', 0)
 
@@ -131,7 +129,6 @@ accept('ground cake_item@15', 'торт упал и лежит в песке')
 t = talk('MIK', 'Five-second rule!', 'JJ', 'dig', 'joy', side=56,
          act=[{'t': 0.0, 'pose': 'dig'}, {'t': 0.45, 'pose': 'hold_item_forward', 'lift': 0.2}],
          props=[{'kind': 'cake_item', 'at': LAND, 'into': 'MIK', 'tm': 0.3, 'dur': 0.25, 'arc': 0.3, 'scale': 0.36}])   # (ADR 0018: from the sand into his hand)
-accept(f'wall MIK@{len(S["shots"])}', 'торт в руке (бросок движка: рука держит его у себя)')
 # (the sheet: bent down to the cake, his head went out of the bottom of the lens): the lens further back, looking lower
 _c = S['shots'][-1]['cam']
 _m = POS['MIK']

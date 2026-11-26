@@ -15,6 +15,7 @@ TRIP = (-78.0, LANE['JJ'])                               # where the ball meets 
 TOWER = (-201.0, -13.5)                                  # before the lifeguard tower's legs (blocks x -82..-79, z -4..-1)
 MEGA = [hold('megaphone')]
 SPADE = [hold('spade_gold', scale=0.03)]
+LEFT = [hold('spade_gold', scale=0.03, side='Left')]   # the spade in the hand that does not reach to JJ
 prefer(lambda e: abs(e[2] + 2.0))                        # the lens on the land side of the runners, the sea behind them
 _talk = talk
 NEWACC = []          # the accepted gaps of the added shots, by their numbers now
@@ -218,7 +219,7 @@ accept('ground JJ@15', 'JJ сидит на песке')
 
 # 16. JJ, sitting: go, Mikey, go! win it!
 talk('JJ', 'Go, Mikey, go! Win it for us!', 'MIK', 'sit_relaxed', 'joy', alt='sit_ground', side=72,
-     others={'MIK': A('MIK', 'stand_worried', 'worry', look='JJ', props=SPADE)})
+     others={'MIK': A('MIK', 'stand_worried', 'worry', look='JJ', props=LEFT)})
 c = S['shots'][-1]['cam']; c['look'][1] = 2.4; c['eye'][1] = 3.6
 accept('ground JJ@16', 'JJ сидит на песке')
 
@@ -226,6 +227,9 @@ accept('ground JJ@16', 'JJ сидит на песке')
 t = talk('MIK', "No way! You're my buddy! Up you get!", 'JJ', 'hold_out_r', 'joy', alt='stand_worried', side=-72,
          others={'JJ': A('JJ', 'sit_dizzy', 'love', look='MIK', act=[{'t': 1.6, 'pose': 'stand_smile', 'lift': 0.3}])},
          fx_=[fx('hearts', 'JJ', 1.6)])
+# (the standard's hand: the right hand held out to JJ had the spade in it, its blade 75% over Mikey's face; he holds it
+# in his left from the run back to JJ on)
+S['shots'][-1]['actors']['MIK']['props'] = LEFT
 accept('ground JJ@17', 'JJ сидит на песке, Майки помогает ему встать')
 accept('wall JJ@17', 'JJ поднимается с песка, ноги на миг в песке')
 
@@ -234,7 +238,7 @@ POS['JJ'] = (JJD[0] + 0.5, JJD[1] + 1.5)
 t = beat({'V1': A('V1', 'run_happy', 'laugh', at=(JJD[0] + 12, LANE['V1']), yaw=90,
                   act=[{'t': 0.0, 'walk': [[JJD[0] - 14, LANE['V1']]], 'dur': 2.0, 'run': True}]),
           'JJ': A('JJ', 'stand_worried', 'surprise', look=(JJD[0], LANE['V1'])),
-          'MIK': A('MIK', 'stand_worried', 'surprise', look=(JJD[0], LANE['V1']), props=SPADE)},
+          'MIK': A('MIK', 'stand_worried', 'surprise', look=(JJD[0], LANE['V1']), props=LEFT)},
          wide('V1', [JJD[0] - 2.0, 4.6, -31.0], [JJD[0], 2.6, -16.0], 54),
          [('V1', 'Sorry! Bye-bye, slowpokes!', 0.3)], gaze=False, dur=2.3, fx=[fx('dust', 'V1', 0.6)])
 steps(t, 2.0, gain=-10)
