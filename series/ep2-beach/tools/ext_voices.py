@@ -10,11 +10,12 @@ shortest of them. The manager, 25.11: «голос странный и робо�
 
     python ext_voices.py [--only id,id] [--parts x01,x02] [--takes 3] [--redo]
     python ext_voices.py --measure [--below 7] [--all]  # the purity of every x take (--all: every line), the rough ones listed
-    python ext_voices.py --redo-rough id,id|@ids.json --reroll "why" [--approved "..."] [--jobs 8]   # one more take, the better stays
+    python ext_voices.py --redo-rough id,id|@ids.json --reroll "why" [--approved "..."] [--jobs 8] [--prefer-new]   # one more take, the better stays
 """
 import importlib.util
 import json
 import os
+import random
 import shutil
 import sys
 import time
@@ -173,7 +174,7 @@ def redo_rough(a, lines):
         with wave.open(f) as w:
             cur = w.readframes(w.getnframes())
         try:
-            new = mv.tts(l['text'], mv.VOICES[l['voice']][0], l['id'])
+            new = mv.tts(l['text'], mv.VOICES[l['voice']][0], l['id'], seed=random.randint(1, 4_000_000))   # another take, not the same
         except mv.eleven_gate.Refused as e:
             stop.append(str(e))
             return
@@ -183,7 +184,9 @@ def redo_rough(a, lines):
         sc, sn = len(cur) / 88200, len(new) / 88200
         hc, hn = pcm_hnr(cur) or 0.0, pcm_hnr(new) or 0.0
         bc, bn = babble(l, sc), babble(l, sn)
-        take_new = (bc and not bn) or (bc == bn and hn > hc and sn <= 1.3 * sc)
+        # --prefer-new: the old take failed the check of its words (check-voices-11labs.py): the new one stays unless it
+        # babbles and the old does not
+        take_new = (not bn or bc) if '--prefer-new' in a else ((bc and not bn) or (bc == bn and hn > hc and sn <= 1.3 * sc))
         keep, drop = (new, cur) if take_new else (cur, new)
         if take_new:
             shutil.copy2(f, f"{mv.OUT}/_before-redo/{l['id']}.wav")

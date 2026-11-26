@@ -1,13 +1,78 @@
 {
- "_about": "Монтажёр, 27.11.2026 (владелец через координатора; заметки менеджера #180, #184, #296): звуки тела не говорятся голосом. Реплика говорится без них (text), прежний текст (text_was) остаётся для сверки; звук игры ставит монтаж (series/tools/action-sounds.py: храп по действию do: snore, чих сразу после реплики). Тексты в сценариях аниматоров (act_part*.py, ext_x*.py) стоит поправить так же, иначе их сборка вернёт прежний текст в lines.json.",
+ "_about": "Монтажёр, 27.11.2026 (владелец через координатора; заметки менеджера #180, #184, #296): звуки тела не говорятся голосом. Реплика говорится без них (text), прежний текст (text_was) остаётся для сверки; звук игры ставит монтаж (series/tools/action-sounds.py: храп по действию do: snore, чих сразу после реплики). Тексты в сценариях аниматоров (act_part*.py, ext_x*.py) стоит поправить так же, иначе их сборка вернёт прежний текст в lines.json. В «retext» реплики, чей текст переписан по другой причине (лепет): их тоже стоит поправить в сценариях аниматоров.",
  "lines": [
-  {"id": "part12_x01", "who": "MIKF", "text": "Mmm... pizza...", "text_was": "Zzz... mmm... pizza...", "sound": "snore"},
-  {"id": "part3_07", "who": "JJ", "text": "Ah... ah...", "text_was": "Ah... ah... ACHOO!", "sound": "sneeze"},
-  {"id": "part3_x02", "who": "JJ", "text": "No thanks...", "text_was": "Zzz... no thanks... zzz...", "sound": "snore"},
-  {"id": "part8b_x03", "who": "MIKF", "text": "Golden spade...", "text_was": "Zzz... golden spade... zzz...", "sound": "snore"},
-  {"id": "part8b_x07", "who": "MIKF", "text": "Nice fishy...", "text_was": "Zzz... nice fishy...", "sound": "snore"},
-  {"id": "part9_01", "who": "MIK", "text": "My golden spade...", "text_was": "Zzz... my golden spade...", "sound": "snore"},
-  {"id": "part9_05", "who": "MIK", "text": "Hehe... mine...", "text_was": "Zzz... hehe... mine...", "sound": "snore"},
-  {"id": "part9_x03", "who": "MIK", "text": "Crabby... good boy...", "text_was": "Zzz... crabby... good boy...", "sound": "snore"}
+  {
+   "id": "part12_x01",
+   "who": "MIKF",
+   "text": "Mmm... pizza...",
+   "text_was": "Zzz... mmm... pizza...",
+   "sound": "snore"
+  },
+  {
+   "id": "part3_07",
+   "who": "JJ",
+   "text": "Ah... ah...",
+   "text_was": "Ah... ah... ACHOO!",
+   "sound": "sneeze"
+  },
+  {
+   "id": "part3_x02",
+   "who": "JJ",
+   "text": "No thanks...",
+   "text_was": "Zzz... no thanks... zzz...",
+   "sound": "snore"
+  },
+  {
+   "id": "part8b_x03",
+   "who": "MIKF",
+   "text": "Golden spade...",
+   "text_was": "Zzz... golden spade... zzz...",
+   "sound": "snore"
+  },
+  {
+   "id": "part8b_x07",
+   "who": "MIKF",
+   "text": "Nice fishy...",
+   "text_was": "Zzz... nice fishy...",
+   "sound": "snore"
+  },
+  {
+   "id": "part9_01",
+   "who": "MIK",
+   "text": "My golden spade...",
+   "text_was": "Zzz... my golden spade...",
+   "sound": "snore"
+  },
+  {
+   "id": "part9_05",
+   "who": "MIK",
+   "text": "Hehe... mine...",
+   "text_was": "Zzz... hehe... mine...",
+   "sound": "snore"
+  },
+  {
+   "id": "part9_x03",
+   "who": "MIK",
+   "text": "Crabby... good boy...",
+   "text_was": "Zzz... crabby... good boy...",
+   "sound": "snore"
+  }
+ ],
+ "retext": [
+  {
+   "id": "part9_x02",
+   "who": "P1",
+   "text": "Tiptoe, tiptoe.",
+   "text_was": "Tiptoe... tiptoe...",
+   "why": "лепет в трёх дублях: без многоточий подряд (координатор 27.11)"
+  },
+  {
+   "id": "x07_23",
+   "was_id": "x07_08",
+   "who": "V2",
+   "text": "Mmm, chew, chew. So much cake!",
+   "text_was": "Mmm... chew... chew... so... much... cake...",
+   "why": "лепет в трёх дублях: без многоточий подряд (координатор 27.11)"
+  }
  ]
 }

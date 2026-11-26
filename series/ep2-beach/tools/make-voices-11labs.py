@@ -37,10 +37,11 @@ SETTINGS = {'stability': 0.35, 'similarity_boost': 0.8, 'style': 0.45, 'use_spea
 GATE = None
 
 
-def tts(text, voice, key):
-    """a take of the line `key` through the studio's gate"""
-    return GATE.call(send, f'/v1/text-to-speech/{voice}?output_format=pcm_44100',
-                     {'text': text, 'model_id': MODEL, 'voice_settings': SETTINGS}, key=key)
+def tts(text, voice, key, seed=None):
+    """a take of the line `key` through the studio's gate; `seed`: another take of the same line (without it the service
+    gives nearly the same take again, 27.11)"""
+    body = {'text': text, 'model_id': MODEL, 'voice_settings': SETTINGS, **({'seed': seed} if seed is not None else {})}
+    return GATE.call(send, f'/v1/text-to-speech/{voice}?output_format=pcm_44100', body, key=key)
 
 
 def send(path, body):

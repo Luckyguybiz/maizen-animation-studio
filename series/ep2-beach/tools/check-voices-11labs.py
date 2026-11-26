@@ -18,7 +18,8 @@ os.environ.setdefault('HF_HOME', r'E:\ai-voice\cache\hf')
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LINES = json.load(open(os.path.join(os.path.dirname(HERE), 'voice', 'lines.json'), encoding='utf-8'))
-TAKES = 'E:/ai-voice/work/ep2-11labs'
+TAKES = (os.environ.get('STUDIO_VOICE_DIR') or 'E:/ai-voice/work').replace('\\', '/').rstrip('/') + '/ep2-11labs'
+STRICT = 0.75   # слова совпали: сходство текста и услышанного не ниже (координатор 27.11: мерило дубля это слова)
 
 
 def words(s):
@@ -38,13 +39,40 @@ def hear(paths):
     return out
 
 
+def flaws(path):
+    """брак звука дубля: тишина внутри реплики дольше 0,8 с, обрыв в начале или в конце (громко у самого края),
+    щелчок (скачок соседних отсчётов больше 0,6 шкалы)"""
+    import numpy as np
+    with wave.open(path) as w:
+        sr, x = w.getframerate(), np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float64) / 32768
+    out = []
+    if len(x) < sr * 0.1:
+        return ['дубль короче 0,1 с']
+    n = int(sr * 0.02)
+    rms = np.sqrt(np.convolve(x * x, np.ones(n) / n, mode='valid')[::n])
+    top = rms.max() or 1e-9
+    on = np.where(rms > 0.06 * top)[0]
+    if len(on) >= 2:
+        gaps = np.diff(on) * 0.02
+        if gaps.max() > 0.8:
+            out.append(f'тишина внутри {gaps.max():.1f} с')
+    if rms[0] > 0.3 * top:
+        out.append('обрыв в начале')
+    if rms[-1] > 0.3 * top:
+        out.append('обрыв в конце')
+    jumps = int((np.abs(np.diff(x)) > 0.6).sum())
+    if jumps:
+        out.append(f'щелчок ({jumps})')
+    return out
+
+
 def main():
     a = sys.argv[1:]
     only = set(a[a.index('--only') + 1].split(',')) if '--only' in a else None
     lines = [l for l in LINES if not only or l['id'] in only]
     paths = [f"{TAKES}/{l['id']}.wav" for l in lines]
     heard = hear([p for p in paths if os.path.exists(p)])
-    bad = 0
+    bad, report = 0, []
     for l, p in zip(lines, paths):
         if not os.path.exists(p):
             bad += 1
@@ -56,10 +84,16 @@ def main():
         # sounds (zzz, hehe, grrr) are not words: only lines with real words are compared
         real = [x for x in a_ if not re.fullmatch(r'(z+|h[ae]+(h[ae]+)*|g?r+|a+h*|o+w*|w+h?o+a+|blub|sniff|hmm+|pfft|eep|hup|ta|da|hrrah|yeow?ch|ye+o+w+c+h)', x)]
         score = SequenceMatcher(None, ' '.join(a_), ' '.join(h)).ratio() if real else 1.0
-        if dur < 0.3 or (real and score < 0.6):
+        fl = flaws(p)
+        words_bad = dur < 0.3 or (real and score < STRICT)
+        report.append({'id': l['id'], 'voice': l['voice'], 'text': l['text'], 'heard': heard.get(p, ''), 'score': round(score, 2),
+                       'seconds': round(dur, 2), 'flaws': fl, 'bad': bool(words_bad or fl)})
+        if words_bad or fl:
             bad += 1
-            print(f"CHECK {l['id']} ({l['voice']}, {dur:.2f}s, {score:.2f}): «{l['text']}» -> «{heard.get(p, '')}»", flush=True)
+            print(f"CHECK {l['id']} ({l['voice']}, {dur:.2f}s, слова {score:.2f}{'; ' + ', '.join(fl) if fl else ''}): «{l['text']}» -> «{heard.get(p, '')}»", flush=True)
     print(f'{len(lines)} takes, {bad} to look at')
+    if '--json' in a:
+        json.dump(report, open(a[a.index('--json') + 1], 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
 
 
 if __name__ == '__main__':
