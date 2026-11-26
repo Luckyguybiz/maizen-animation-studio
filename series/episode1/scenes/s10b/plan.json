@@ -20,7 +20,7 @@
  },
  "shots": [
   {
-   "dur": 1.8,
+   "dur": 2,
    "at": [
     0,
     0,
@@ -31,8 +31,8 @@
     "SIS": {
      "place": [
       50,
-      -23,
-      0
+      -35.5,
+      180
      ],
      "pose": "hold_item_forward",
      "face": "smug",
@@ -45,7 +45,11 @@
      ],
      "act": [
       {
-       "t": 0.2,
+       "t": 0.1,
+       "face": "smug"
+      },
+      {
+       "t": 0.1,
        "walk": [
         [
          50,
@@ -54,35 +58,32 @@
        ]
       },
       {
-       "t": 1.5,
-       "turn": 180,
-       "dur": 0.4
+       "t": 1,
+       "pose": "evil_rub_hands",
+       "dur": 0.35,
+       "ease": "smooth"
+      },
+      {
+       "t": 1.4,
+       "lift": 0.3
       }
      ]
     }
    },
    "cam": {
     "on": "SIS",
-    "eye": [
-     58,
-     7,
-     -38
-    ],
-    "look": [
-     50,
-     3.2,
-     -28
-    ],
-    "fov": 48,
-    "push": 0.12,
-    "orbit": 6,
-    "ease": "smooth"
+    "rig": "close",
+    "auto": false,
+    "az": 35,
+    "dist": 0.9,
+    "orbit": 16,
+    "push": 0.05
    },
    "fx": [
     {
      "type": "sparkles",
      "on": "SIS",
-     "t": 1,
+     "t": 0.4,
      "color": [
       150,
       60,
@@ -124,9 +125,9 @@
      "place": [
       50,
       -33,
-      180
+      -180
      ],
-     "pose": "hold_item_forward",
+     "pose": "evil_rub_hands",
      "face": "smug",
      "props": [
       {
@@ -257,9 +258,9 @@
      "place": [
       50,
       -33,
-      180
+      -180
      ],
-     "pose": "hold_item_forward",
+     "pose": "evil_rub_hands",
      "face": "smug",
      "props": [
       {
@@ -392,7 +393,7 @@
      "place": [
       50,
       -33,
-      180
+      -180
      ],
      "pose": "angry_fists",
      "face": "anger",
@@ -2190,53 +2191,53 @@
    "sub": false
   },
   {
-   "t": 1.98,
+   "t": 2.18,
    "who": "SIS",
    "text": "That turtle RUINED my love spell!",
    "voice": "E:/ai-voice/work/ep1/takes/c8340e158164726b0dbd.wav",
    "sub": false
   },
   {
-   "t": 4.68,
+   "t": 4.88,
    "who": "SIS",
    "text": "Practice time!",
    "sub": false
   },
   {
-   "t": 8.047,
+   "t": 8.247,
    "who": "SIS",
    "text": "Bullseye!",
    "sub": false
   },
   {
-   "t": 13.547,
+   "t": 13.747,
    "who": "SIS",
    "text": "Hello, my handsome husband!",
    "voice": "E:/ai-voice/work/ep1/takes/82f3960fefde1ab74b2a.wav",
    "sub": false
   },
   {
-   "t": 15.813,
+   "t": 16.013,
    "who": "SIS",
    "text": "Love spell! ...Uh-oh!",
    "voice": "E:/ai-voice/work/ep1/takes/48f70e5261269a80a654.wav",
    "sub": false
   },
   {
-   "t": 17.981,
+   "t": 18.181,
    "who": "SIS",
    "text": "Ooh... who's that pretty girl?",
    "voice": "E:/ai-voice/work/ep1/takes/96e6f6bdd0a487892c96.wav",
    "sub": false
   },
   {
-   "t": 22.847,
+   "t": 23.047,
    "who": "SIS",
    "text": "It's ME! I AM pretty!",
    "sub": false
   },
   {
-   "t": 25.113,
+   "t": 25.313,
    "who": "SIS",
    "text": "Ready or not, JJ... I'm coming TONIGHT! And who will stop me?",
    "sub": false
@@ -2250,77 +2251,77 @@
   },
   "cues": [
    {
-    "t": 0,
-    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/block/wooden_door/close1.ogg",
-    "gain": -8
-   },
-   {
-    "t": 0.5,
+    "t": 0.3,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/step/wood1.ogg",
     "gain": -12
    },
    {
-    "t": 1,
+    "t": 0.4,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/icechime.ogg",
+    "gain": -8
+   },
+   {
+    "t": 0.7,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/step/wood2.ogg",
     "gain": -12
    },
    {
-    "t": 1,
+    "t": 1.1,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/bass.ogg",
     "gain": -8
    },
    {
-    "t": 6.567,
+    "t": 6.767,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/mob/evocation_illager/cast1.ogg",
     "gain": -6
    },
    {
-    "t": 7.267,
+    "t": 7.467,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/harp.ogg",
     "gain": -8
    },
    {
-    "t": 9.967,
+    "t": 10.167,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/harp2.ogg",
     "gain": -10
    },
    {
-    "t": 10.367,
+    "t": 10.567,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/random/levelup.ogg",
     "gain": -12
    },
    {
-    "t": 11.767,
+    "t": 11.967,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/pling.ogg",
     "gain": -10
    },
    {
-    "t": 15.783,
+    "t": 15.983,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/mob/evocation_illager/cast2.ogg",
     "gain": -6
    },
    {
-    "t": 16.433,
+    "t": 16.633,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/random/pop.ogg",
     "gain": -6
    },
    {
-    "t": 16.933,
+    "t": 17.133,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/harp.ogg",
     "gain": -8
    },
    {
-    "t": 17.933,
+    "t": 18.133,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/harp2.ogg",
     "gain": -8
    },
    {
-    "t": 20.967,
+    "t": 21.167,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/harp2.ogg",
     "gain": -8
    },
    {
-    "t": 26.333,
+    "t": 26.533,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/bassattack.ogg",
     "gain": -4
    }
