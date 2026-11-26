@@ -569,8 +569,10 @@ accept('wall MIKF@8', 'Майки по пояс в воде на кольце')
 accept('ground MIKF@8', 'Майки по пояс в воде на кольце')
 
 # 177. JJ and the sister look at each other: sweat drops
-t = shot(1.2, {'JJ': actor(SAND[0] - 2, SAND[1], 40, 'sit_point', 'surprise', act=shake(0.1, 1.0, 1.5)),
-               'SIS': actor(SAND[0] + 1, SAND[1], -40, 'sit_ground', 'surprise', act=shake(0.1, 1.0, 1.5))},
+# (the engine's bodies, 27.11: turned 40 to each other 3 apart, their legs crossed at the frame's foot) a little wider
+# apart and turned less, their faces still to each other
+t = shot(1.2, {'JJ': actor(SAND[0] - 2, SAND[1], 28, 'sit_point', 'surprise', act=shake(0.1, 1.0, 1.5)),
+               'SIS': actor(SAND[0] + 1.6, SAND[1], -28, 'sit_ground', 'surprise', act=shake(0.1, 1.0, 1.5))},
          cam('JJ', [SAND[0] - 0.5, 3.0, SAND[1] - 6], [SAND[0] - 0.5, 2.4, SAND[1]], 40), light=SUN,
          fx=[fx('sweat', 'JJ', 0.1), fx('sweat', 'SIS', 0.2)])
 

@@ -295,13 +295,14 @@ t = shot(1.2, {'MIK': actor(*MIK_P, 250, 'dig', 'surprise', act=busy('stand_worr
 
 # 89. the sister pulls the crab off and throws it over the rope
 JJ_HOP = (JJ_P[0] - 6, JJ_P[1] + 4)
+# (the engine's bodies, 27.11: 2.6 off, her head went into his as she bent) 3.4 off, the crab from her hand there
 t = shot(1.4, {
     'JJ': actor(*JJ_HOP, 90, 'cry_standing', 'cry'),
-    'SIS': actor(JJ_HOP[0] + 2.6, JJ_HOP[1], -90, 'reach_table', 'anger', act=[{'t': 0.3, 'pose': 'throw_up_r'}, {'t': 0.9, 'pose': 'hands_hips'}]),   # (#277) she bends to his foot, yanks the crab off and flings it
-}, cam('SIS', [JJ_HOP[0] + 1, 4.4, JJ_HOP[1] + 8], [JJ_HOP[0] + 1.3, 3.6, JJ_HOP[1]], 44),
+    'SIS': actor(JJ_HOP[0] + 3.4, JJ_HOP[1], -90, 'reach_table', 'anger', act=[{'t': 0.3, 'pose': 'throw_up_r'}, {'t': 0.9, 'pose': 'hands_hips'}]),   # (#277) she bends to his foot, yanks the crab off and flings it
+}, cam('SIS', [JJ_HOP[0] + 1.4, 4.4, JJ_HOP[1] + 8], [JJ_HOP[0] + 1.7, 3.6, JJ_HOP[1]], 44, back=True),   # (and turned to the lens her head came round in front of his)
     # (the manager, #209: it flew off from somewhere above): from her hand at his foot, up and away to the pillagers
-    props=[prop('crab', [JJ_HOP[0] + 2.3, 0.6, JJ_HOP[1] + 0.2], to=[JJ_HOP[0] + 2.4, 3.4, JJ_HOP[1] - 0.2], tm=0.0, dur=0.35, scale=0.3, t1=0.35),
-           prop('crab', [JJ_HOP[0] + 2.4, 3.4, JJ_HOP[1] - 0.2], to=[JJ_HOP[0] + 20, 12, JJ_HOP[1] - 6], tm=0.35, dur=0.9, arc=3, scale=0.3, spin=600, t0=0.35)])
+    props=[prop('crab', [JJ_HOP[0] + 3.1, 0.6, JJ_HOP[1] + 0.2], to=[JJ_HOP[0] + 3.2, 3.4, JJ_HOP[1] - 0.2], tm=0.0, dur=0.35, scale=0.3, t1=0.35),
+           prop('crab', [JJ_HOP[0] + 3.2, 3.4, JJ_HOP[1] - 0.2], to=[JJ_HOP[0] + 20, 12, JJ_HOP[1] - 6], tm=0.35, dur=0.9, arc=3, scale=0.3, spin=600, t0=0.35)])
 cue(t + 0.35, 'entity/player/attack/sweep2', -6)
 say(t + 0.1, 'SIS', 'Shoo!', 0.6)
 

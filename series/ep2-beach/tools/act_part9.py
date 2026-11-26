@@ -36,9 +36,11 @@ with after(5):
 
 # 4, after shot 7: the three dart off in three directions, bump into each other and run off the same way
 with after(7):
-    t = shot(1.5, {'BOSS': actor(*P(-1.2, -2.8), 0, 'run_scared', 'cry', act=[{'t': 0.0, 'walk': [list(P(-4, -6)), list(P(-6, -3))], 'dur': 0.8, 'run': True}, {'t': 0.8, 'pose': 'flinch'}, {'t': 1.0, 'walk': [list(P(-16, -10))], 'dur': 0.5, 'run': True}], wear=nose_crab()),
-                   'P1': actor(*P(-6.5, -6.0), 0, 'run_scared', 'cry', act=[{'t': 0.0, 'walk': [list(P(-6, -3))], 'dur': 0.8, 'run': True}, {'t': 0.8, 'pose': 'flinch'}, {'t': 1.0, 'walk': [list(P(-17, -8))], 'dur': 0.5, 'run': True}]),
-                   'P2': actor(*P(0.5, -7.0), 0, 'run_scared', 'cry', act=[{'t': 0.0, 'walk': [list(P(-5, -2))], 'dur': 0.8, 'run': True}, {'t': 0.8, 'pose': 'flinch'}, {'t': 1.0, 'walk': [list(P(-15, -12))], 'dur': 0.5, 'run': True}]),
+    # (the engine's bodies, 27.11: the boss and the first ran to the same point and stood one inside the other) they bump
+    # in a row across the lens, 1.6 apart round the stars (seen end-on two read as one), and run off in that row
+    t = shot(1.5, {'BOSS': actor(*P(-1.2, -2.8), 0, 'run_scared', 'cry', act=[{'t': 0.0, 'walk': [list(P(-4, -6)), list(P(-4.25, -4.05))], 'dur': 0.8, 'run': True}, {'t': 0.8, 'pose': 'flinch'}, {'t': 1.0, 'walk': [list(P(-14.25, -9.05))], 'dur': 0.5, 'run': True}], wear=nose_crab()),
+                   'P1': actor(*P(-6.5, -6.0), 0, 'run_scared', 'cry', act=[{'t': 0.0, 'walk': [list(P(-6.95, -2.35))], 'dur': 0.8, 'run': True}, {'t': 0.8, 'pose': 'flinch'}, {'t': 1.0, 'walk': [list(P(-16.95, -7.35))], 'dur': 0.5, 'run': True}]),
+                   'P2': actor(*P(0.5, -7.0), 0, 'run_scared', 'cry', act=[{'t': 0.0, 'walk': [list(P(-5.6, -3.2))], 'dur': 0.8, 'run': True}, {'t': 0.8, 'pose': 'flinch'}, {'t': 1.0, 'walk': [list(P(-15.6, -8.2))], 'dur': 0.5, 'run': True}]),
                    'MIK': actor(*MIK_B, 0, 'lying_back', 'closed', act=snore(0.0, 1.5), props=GOLD)},
              cam('BOSS', [X0 + 6, 6.0, Z0 + 6], [X0 - 6, 1.6, Z0 - 4], 54), light=MOON,
              fx=[{'type': 'crit', 't': 0.8, 'at': [P(-5.6, -3.2)[0], 4.0, P(-5.6, -3.2)[1]], 'count': 10}])
