@@ -443,7 +443,11 @@ def build(size):
             if '@' in gap:
                 g, at = gap.rsplit('@', 1)
                 if at.isdigit():
-                    film['accept'].append({'gap': f'{g}@{int(at) + shot0}', 'why': a['why'], 'scene': name})
+                    # (a shot past the scene's end would be a shot of the next scene: such a mark accepts nothing)
+                    if 1 <= int(at) <= len(plan['shots']):
+                        film['accept'].append({'gap': f'{g}@{int(at) + shot0}', 'why': a['why'], 'scene': name})
+                    else:
+                        print(f'ОТМЕТКА СЦЕНЫ БЕЗ МЕСТА (ничего не принимает): {name}: {gap}, планов в сцене {len(plan["shots"])}', file=sys.stderr)
                     continue
             if gap.split(' ')[0] in WHOLE:
                 continue
