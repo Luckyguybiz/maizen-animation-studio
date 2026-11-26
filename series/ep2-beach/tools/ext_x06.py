@@ -13,7 +13,7 @@ POS.update(JJ=(X0, LANE['JJ']), MIK=(X0, LANE['MIK']), V1=(X0, LANE['V1']), HOST
            V2=(-76.0, -9.5))
 TRIP = (-78.0, LANE['JJ'])                               # where the ball meets JJ's feet
 TOWER = (-201.0, -13.5)                                  # before the lifeguard tower's legs (blocks x -82..-79, z -4..-1)
-MEGA = [hold('megaphone')]
+MEGA = [hold('megaphone', scale=0.3)]   # (the sheet 26.11: at the scale of the library it stood before the lens as a yellow block, plan 22)
 SPADE = [hold('spade_gold', scale=0.03)]
 LEFT = [hold('spade_gold', scale=0.03, side='Left')]   # the spade in the hand that does not reach to JJ
 prefer(lambda e: abs(e[2] + 2.0))                        # the lens on the land side of the runners, the sea behind them
@@ -118,9 +118,9 @@ t = beat({w: A(w, 'run_happy', 'joy' if w != 'V1' else 'smug', yaw=90, props=SPA
                act=[{'t': 0.0, 'walk': [[X0 - D9 * (1.0 if w == 'JJ' else 0.85 if w == 'V1' else 0.7), LANE[w]]], 'dur': 2.0, 'run': True}])
           for w in ('JJ', 'MIK', 'V1')},
          wide('JJ', [X0 - 34.0, 6.0, -1.0], [X0 - 14.0, 2.0, -17.0], 54),
-         [], gaze=False, dur=1.4,
+         [], gaze=False, dur=1.2,   # (the standard's silence: the run without words held 6.0 s, the norm is under 6)
          fx=[fx('dust', 'JJ', 0.2), fx('dust', 'V1', 0.4), fx('dust', 'MIK', 0.6)])
-steps(t, 1.4, gain=-8)
+steps(t, 1.2, gain=-8)
 # (action-x #4-6: three angles of the run instead of JJ's shout)
 # 9b. side: JJ runs, his arms working
 XJ = X0 - 40.0
