@@ -21,6 +21,7 @@ import * as N from './lib/notes.mjs';
 import * as Sheets from './lib/sheets.mjs';
 import * as Seg from './lib/segcache.mjs';
 import * as Join from './lib/join.mjs';
+import * as Rerender from './lib/rerender.mjs';
 import { speedReport } from './lib/speed.mjs';
 import * as Flow from './lib/noteflow.mjs';
 import * as Soft from './lib/soft.mjs';
@@ -1383,6 +1384,28 @@ function autoJoin() {
   }
 }
 setInterval(autoJoin, 60000).unref();
+
+// Студия сама перерисовывает устаревшие части, когда очередь видеокарты пуста (координатор 26.11.2026; lib/rerender.mjs):
+// одна часть за раз, та, чей план дольше всех не менялся; после рендера лист, проверка моделью и сборка идут сами.
+let rerenderRun = null;
+function autoRerender() {
+  if (rerenderRun && pidAlive(rerenderRun)) return;
+  rerenderRun = null;
+  let q;
+  try { q = queueState({ clean: false }); } catch { return; }
+  if (q.running.length || q.waiting.some((t) => t.stage !== 'ai')) return;
+  let pick = null;
+  try { pick = Rerender.staleParts(Date.now(), new Set([...q.running, ...q.waiting].map((t) => t.scene))).find((x) => !x.why); } catch { return; }
+  if (!pick) return;
+  try {
+    const child = spawn(process.execPath, [path.join(STUDIO, 'bin', 'rerender.mjs'), 'run', '--scene', pick.key], { cwd: PROJECT, detached: true, windowsHide: true, stdio: 'ignore' });
+    child.on('error', () => { rerenderRun = null; });
+    child.unref();
+    rerenderRun = child.pid;
+    log(`перерисовка сама: ${pick.key} (план новее ролика, тишина ${pick.quietMin} мин, очередь пуста)`);
+  } catch (e) { log(`перерисовка сама: не запустилась: ${e.message}`); }
+}
+setInterval(autoRerender, 60000).unref();
 
 function sheetGate(scene) {
   const key = String(scene);

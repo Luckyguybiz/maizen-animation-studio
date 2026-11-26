@@ -1,0 +1,65 @@
+// Студия сама перерисовывает устаревшие части, когда очередь видеокарты пуста (координатор 26.11.2026, слово за обе
+// сессии пляжа и эпизода 1: «исправлено -> ролик» у пляжа 212-296 минут, видеокарта простаивает между задачами сессий).
+// Часть фильма из частей перерисовывается сама, если: её план новее ролика; план не менялся 10 минут (аниматор его
+// сейчас не правит); сессия её не удерживает (метка «не перерисовывать сам», снимается сама через 60 минут); у
+// библиотеки серии нет ожидающей подмены (папка lib-new рядом: lib-swap ещё не прошёл). Задача ставится в очередь
+// видеокарты этапом auto: она идёт только на пустую машину и после всех задач сессий. После рендера лист кадров, его
+// проверка моделью и сборка фильма идут сами (сервер студии).
+import fs from 'node:fs';
+import path from 'node:path';
+import { DATA, SERIES, readJson, writeJsonAtomic, statSafe } from './common.mjs';
+
+export const HOLDS = path.join(DATA, 'rerender-holds.json');
+export const LOG = path.join(DATA, 'rerender-log.jsonl');
+export const QUIET_MS = 10 * 60000;
+export const HOLD_MS = 60 * 60000;
+
+/** фильмы из частей: есть scenes/film-list.txt и нет общего плана render/film.json */
+export function partFilms() {
+  try { return fs.readdirSync(SERIES).filter((f) => fs.existsSync(path.join(SERIES, f, 'scenes', 'film-list.txt')) && !fs.existsSync(path.join(SERIES, f, 'render', 'film.json'))); } catch { return []; }
+}
+
+export function holds(now = Date.now()) {
+  const all = readJson(HOLDS, {}) || {};
+  return Object.fromEntries(Object.entries(all).filter(([, h]) => Date.parse(h.until) > now));
+}
+export function hold(key, { session, minutes = 60 } = {}) {
+  const all = holds();
+  all[key] = { session: session || null, at: new Date().toISOString(), until: new Date(Date.now() + Math.min(minutes, 240) * 60000).toISOString() };
+  fs.mkdirSync(DATA, { recursive: true });
+  writeJsonAtomic(HOLDS, all);
+  return all[key];
+}
+export function release(key) { const all = holds(); delete all[key]; writeJsonAtomic(HOLDS, all); }
+
+/** части, у которых план новее ролика: [{ key, film, id, plan, video, lib, quietMin, held, libPending, why }] */
+export function staleParts(now = Date.now(), queued = new Set()) {
+  const out = [], hs = holds(now);
+  for (const film of partFilms()) {
+    let text = '';
+    try { text = fs.readFileSync(path.join(SERIES, film, 'scenes', 'film-list.txt'), 'utf8'); } catch { continue; }
+    const libPending = fs.existsSync(path.join(SERIES, film, 'lib-new'));
+    for (const l of text.split(/\r?\n/)) {
+      const m = /scenes[\\/]([^\\/]+)[\\/]([^\\/']+\.mp4)/i.exec(l);
+      if (!m) continue;
+      const id = m[1], key = `${film}/${id}`;
+      const plan = path.join(SERIES, film, 'scenes', id, 'plan.json'), video = path.join(SERIES, film, 'scenes', id, m[2]);
+      const ps = statSafe(plan), vs = statSafe(video);
+      if (!ps || (vs && ps.mtimeMs <= vs.mtimeMs + 2000)) continue;
+      const quietMin = Math.floor((now - ps.mtimeMs) / 60000);
+      const held = hs[key] || null;
+      const why = held ? `удержана сессией «${held.session || '?'}» до ${new Date(held.until).toLocaleTimeString('ru-RU')}`
+        : libPending ? 'ждёт подмены библиотеки (lib-new)' : queued.has(key) ? 'её задача уже в очереди'
+          : now - ps.mtimeMs < QUIET_MS ? `план правят: тишина ${quietMin} мин из 10` : null;
+      out.push({ key, film, id, plan, video, lib: path.join(SERIES, film, 'lib'), quietMin, held, libPending, why });
+    }
+  }
+  return out.sort((a, b) => b.quietMin - a.quietMin);
+}
+
+export function logRun(rec) {
+  try { fs.mkdirSync(DATA, { recursive: true }); fs.appendFileSync(LOG, JSON.stringify(rec) + '\n'); } catch { /* журнал не обязателен */ }
+}
+export function runs(since = 0) {
+  try { return fs.readFileSync(LOG, 'utf8').trim().split('\n').map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter((x) => x && Date.parse(x.at) >= since); } catch { return []; }
+}
