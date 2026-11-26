@@ -240,7 +240,38 @@ def talk(who, text, to, pose="open_palms_explain", face="joy", others=None, act=
     lines = [(who, text)] + list(more)
     need = max(dur or 0, sum(est(l[1]) + 0.15 for l in lines) + 0.4)
     # one change of gesture in a line, not two poses in turn (the owner, 25.11: «просто дёргается»; the engine's rule fidget)
-    a_act = act if act is not None else [{'t': 0.0, 'pose': pose}, {'t': round(0.55 * need, 2), 'pose': alt or 'stand_smile'}]
+    # (the finals standard on the sheets, 26.11: one change at 55% of the line left the speaker still 1.1-2.6 s at the
+    # start of his own beat, «frozen» of the hero of the shot): he talks with his hands, a new gesture about once a second
+    # through his line, three different ones in turn (not two flipping: the owner's «просто дёргается»)
+    starts, t_ = [], 0.12            # when each line begins in the shot, as beat() lays them
+    for l in lines:
+        starts.append(t_)
+        t_ += est(l[1]) + 0.12
+
+    def hands(p0, a0, f0, t0, t1):
+        """a body that talks with its hands from t0 to t1: a new gesture about once a second, three in turn"""
+        # gestures of the hands only, in the body's own family: a sitter points and waves sitting (a standing gesture
+        # stood him up mid-line, his feet slid: x06, x07), a stander does not crouch (cower: x05)
+        if any(w in str(p0) for w in ('sit', 'lying', 'kneel', 'pit', 'hole')):
+            gest = [g for g in ('sit_point', 'sit_wave', 'sit_raise_hand') if g != p0][:2] + [p0]
+        else:
+            low = ('cower', 'sit', 'lying', 'kneel', 'fall', 'run', 'hole', 'duck', 'crouch', 'pit', 'laugh_bend')
+            third = next((g for g in SETTLE.get(f0, SETTLE['calm']) if g not in (p0, a0) and not any(w in g for w in low)), 'hand_on_chest')
+            a1 = a0 if a0 and not any(w in a0 for w in low) else 'hands_up_small'
+            gest = [a1, third, p0]
+        out, k = [], 0
+        while t0 + 0.35 + k * 1.0 < t1 - 0.25:
+            out.append({'t': round(t0 + 0.35 + k * 1.0, 2), 'pose': gest[k % 3]})
+            k += 1
+        return out
+
+    if act is None:
+        mine = [i for i, l in enumerate(lines) if l[0] == who]
+        a_act = [{'t': 0.0, 'pose': pose}]
+        for i in mine:
+            a_act += hands(pose, alt, face, starts[i], starts[i] + est(lines[i][1]) + (0.4 if i == len(lines) - 1 else 0.12))
+    else:
+        a_act = act
     up = {'dy': dy} if dy else {}
     # (the sheet checks, 26.11: a listener close to the speaker (under 6 studs) came into his lens as a big back of the
     # head at its corner, «чужая голова у объектива»; at any angle in front of the speaker the near listener is nearer
@@ -253,7 +284,13 @@ def talk(who, text, to, pose="open_palms_explain", face="joy", others=None, act=
         if isinstance(spec, dict):
             acts[o] = spec
         else:
-            acts[o] = A(o, spec[0], spec[1], look=who, **up)
+            # a second speaker of the talk (its `more` lines) talks with his hands in his own lines (the finals standard:
+            # given only a pose he stood still through them)
+            o_act = []
+            for i, l in enumerate(lines):
+                if l[0] == o:
+                    o_act += hands(spec[0], None, spec[1], starts[i], starts[i] + est(l[1]) + 0.4)
+            acts[o] = A(o, spec[0], spec[1], look=who, act=(o_act or None), **up)
     if to in POS and to not in acts:
         acts[to] = A(to, 'stand_smile', 'calm', look=(cheat(to, who, c, k=0.3) if close else who), **up)
     extra = {}

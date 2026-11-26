@@ -28,7 +28,9 @@ for w in ('JJ', 'SIS'):
 accept('wall SIS@1', 'сестра пробегает вплотную к столбику верёвки поля, рукой задевает его')
 
 # 2. JJ first: team JJ!
-talk('JJ', 'Team JJ! Write it down!', 'HOST', 'proud_hands_hips', 'joy', alt='point_side_happy', props=[SIGN],
+# (the finals standard: JJ stood 1.1 s still at the start of his own beat): he thumps his chest, then points at the board
+talk('JJ', 'Team JJ! Write it down!', 'HOST', 'proud_hands_hips', 'joy', props=[SIGN],
+     act=[{'t': 0.0, 'pose': 'proud_chest_out'}, {'t': 0.5, 'pose': 'hand_on_chest'}, {'t': 1.1, 'pose': 'point_side_happy'}],
      others={'SIS': A('SIS', 'stand_smile', 'calm', at=(H[0] + 4.0, H[1] - 6.6), look='JJ')})
 # 3. the sister pushes in: excuse me? team SISTER!
 t = talk('SIS', 'Excuse me? Team SISTER!', 'JJ', 'hands_on_hips', 'shout', props=[SIGN],
@@ -105,7 +107,8 @@ cue(t + 2.3, 'random/levelup', -14)
 # 9. Mikey hops in: team Mikey! party of one!
 MW = POS['MIK']
 POS['MIK'] = (H[0] + 3.5, H[1] - 6.5)
-t = beat({'MIK': A('MIK', 'run_happy', 'joy', at=MW, look='HOST', act=[{'t': 0.0, 'walk': [list(POS['MIK'])], 'dur': 0.6}, {'t': 0.7, 'pose': 'proud_chest_out', 'lift': 0.3}]),
+t = beat({'MIK': A('MIK', 'run_happy', 'joy', at=MW, look='HOST', act=[{'t': 0.0, 'walk': [list(POS['MIK'])], 'dur': 0.6}, {'t': 0.7, 'pose': 'proud_chest_out', 'lift': 0.3},
+                                                                                       {'t': 1.3, 'pose': 'point_up'}, {'t': 2.0, 'pose': 'hands_up_small', 'face': 'laugh'}]),   # (the standard: 1.3 s still in his own beat)
           'HOST': A('HOST', 'stand_smile', 'calm', look='MIK')},
          lens('MIK', 'HOST', d=7.6, side=50), [('MIK', 'Team Mikey! Just me! Party of one!', 0.7)], gaze=False, props=[SIGN],
          fx=[fx('sparkles', 'MIK', 0.8)])

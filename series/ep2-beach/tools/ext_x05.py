@@ -149,6 +149,7 @@ t = beat({'V1': A('V1', 'arms_crossed_smug', 'anger', look='V2', act=[{'t': 0.3,
 cue(t + 0.45, 'random/pop', -4)
 cue(t + 1.05, 'item/bucket/empty1', -10)
 accept('wall bucket@{}'.format(len(S['shots'])), 'ведро вылетает из рук жителя')
+accept('wall V2@{}'.format(len(S['shots'])), 'ведро вылетает из рук жителя: на миг у его тела')
 
 # 5b. a clunk under JJ's spade... a bucket. the sister laughs
 J0 = POS['JJ']
