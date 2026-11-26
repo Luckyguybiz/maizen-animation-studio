@@ -49,7 +49,7 @@ cue(t + 1.45, 'damage/fallsmall', -6)
 accept('slide MIK@4', 'Майки спотыкается и падает с ведром')
 
 # 5. soaked, dripping, he sits up: a sigh
-t = shot(1.6, {'MIK': actor(M[0] + 1, M[1] - 5, 180, 'sit_ground', 'sad', act=shake(0.0, 1.6, 1.0))},
+t = shot(1.6, {'MIK': actor(M[0] + 1, M[1] - 5, 180, 'sit_ground', 'sad', act=shake(0.0, 1.6, 1.0) + [{'t': 0.35, 'pose': 'sit_look_left'}, {'t': 1.1, 'pose': 'sit_wave'}, {'t': 2.0, 'pose': 'sit_ground_sad'}])},   # (the fit: his line runs 2.3 s) he looks himself over, waves it off, slumps
          cam('MIK', [M[0] + 1.5, 2.8, M[1] - 0.5], [M[0] + 1, 2.0, M[1] - 5], 40), fx=[fx('sweat', 'MIK', 0.1), fx('tears', 'MIK', 0.4, dur=1.0)])
 say(t + 0.3, 'MIK', 'Well... at least I\'m wet.', 1.3)
 cue(t + 0.2, 'block/beehive/drip1', -4)
@@ -171,7 +171,7 @@ for w in ('wall', 'ground', 'slide'):
     accept(f'{w} MIKF@8', 'Майки плюхается на кольцо в воде и гребёт')
 
 # 9. the sun is low: a slow drift over the sea, the three far off; the evening comes
-t = shot(2.6, {'MIKF': actor(WX, -40.0, 180, 'idle_relaxed', 'joy', act=busy('idle_relaxed', 'hold_item_forward', 0.0, 2.6, 0.8), dy=-1.9)},
+t = shot(2.6, {'MIKF': actor(WX, -40.0, 180, 'idle_relaxed', 'joy', act=busy('idle_relaxed', 'hold_item_forward', 0.0, 2.6, 0.8) + [{'t': 4.5, 'pose': 'wave_hi'}], dy=-1.9)},   # (the fit: the take made it 5.9 s) he waves to the shore at its end
          cam('MIKF', [WX + 10, 7.0, -22.0], [WX, 1.0, -40.0], 50, move='drift_l', amt=0.2), light='blocky-golden')
 cue(t + 0.4, 'note/harp', -10)
 for w in ('wall', 'ground'):

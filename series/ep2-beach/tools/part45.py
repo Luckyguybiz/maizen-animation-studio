@@ -415,7 +415,7 @@ t = shot(1.2, {'MIK': actor(*MIK_P, -110, 'stand_worried', 'sad', act=[{'t': 0.5
          cam('MIK', [MIK_P[0] - 5, 4.5, MIK_P[1] + 4], [MIK_P[0], 4.3, MIK_P[1]], 40))
 
 # 107. the sister lowers her head; the music drops away
-t = shot(1.5, {'SIS': actor(*SIS_P, 150, 'sad_slump', 'anger', act=shake(0.4, 1.0, 0.8))},
+t = shot(1.5, {'SIS': actor(*SIS_P, 150, 'sad_slump', 'anger', act=shake(0.4, 1.0, 0.8) + [{'t': 0.3, 'pose': 'angry_fists'}, {'t': 1.0, 'pose': 'sad_slump'}, {'t': 1.6, 'pose': 'angry_shout_point'}, {'t': 2.3, 'pose': 'angry_fists'}])},   # (the fit: her line runs 3 s: the standard's hang) her anger in her hands through it
          cam('SIS', [SIS_P[0] - 1, 4.2, SIS_P[1] + 5], [SIS_P[0], 4.2, SIS_P[1]], 38, move='push', amt=0.2))
 cue(t + 0.2, 'note/bass', -4)
 
@@ -446,7 +446,7 @@ say(t + 0.2, 'JJ', 'Sis...?', 0.6)
 # 112. low: she rises into the air
 # (the owner, #158: «в кадре почти ничего нет»): low and close before her, she fills the middle of the frame, the power
 # that lifts her seen (red magic round her, a column under her, sand whirling, sparks), the sky dark red
-t = shot(1.8, {'DSIS': actor(*SIS_P, 180, 'power_spread', 'anger', act=[{'t': 0.0, 'pose': 'float_hover'}, {'t': 0.3, 'pose': 'power_spread'}], dy=1.5)},
+t = shot(1.8, {'DSIS': actor(*SIS_P, 180, 'power_spread', 'anger', act=[{'t': 0.0, 'pose': 'float_hover'}, {'t': 0.3, 'pose': 'power_spread'}, {'t': 2.2, 'pose': 'angry_fists'}, {'t': 3.0, 'pose': 'power_spread'}], dy=1.5)},   # (the fit: the take made it 3.8 s) her fury on through the tail
          cam('DSIS', [SIS_P[0] + 1.5, 2.2, SIS_P[1] + 7.0], [SIS_P[0], 5.4, SIS_P[1]], 46, move='push', amt=0.2), light='blocky-sunset',
          fx=[fx('runes', 'DSIS', 0.0, dur=1.7, hand='Right', color=[230, 40, 40]), fx('runes', 'DSIS', 0.0, dur=1.7, hand='Left', color=[230, 40, 40]),
              fx('crumbs', 'DSIS', 0.4, tex='sand'), fx('spell', 'DSIS', 0.0, dur=4.0, rate=18, color=[230, 40, 40]),

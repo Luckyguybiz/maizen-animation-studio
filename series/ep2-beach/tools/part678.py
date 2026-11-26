@@ -177,7 +177,8 @@ accept('slide JJ@10', 'JJ обнимает сестру сбоку, перест
 # 131-132. the host comes with his notepad and feels the castle's wall: perfect
 # (the manager, #213: he did something odd): he runs up, stops dead and looks up at the great castle, amazed
 t = shot(2.2, {'HOST': actor(HOST_F[0] + 6, HOST_F[1], -90, 'run_happy', 'surprise', act=[{'t': 0.0, 'walk': [[GREAT[0] + 14.5, GREAT[1] + 4]], 'dur': 1.4, 'run': True},
-                                                                                    {'t': 1.45, 'pose': 'look_up_at_giant', 'face': 'surprise'}, {'t': 1.85, 'pose': 'hands_to_face_shock', 'face': 'joy'}])},
+                                                                                    {'t': 1.45, 'pose': 'look_up_at_giant', 'face': 'surprise'}, {'t': 1.85, 'pose': 'hands_to_face_shock', 'face': 'joy'},
+                                                                                    {'t': 2.45, 'pose': 'look_up_at_giant'}, {'t': 2.95, 'pose': 'hands_to_face_shock'}])},   # (the fit: 3.35 s) his awe on through the tail
          cam('HOST', [GREAT[0] + 24, 5.0, GREAT[1] + 12], [GREAT[0] + 12, 4.0, GREAT[1] + 4], 46), props=[great('castle_great3')],
          fx=[fx('emote', 'HOST', 1.2, icon='exclaim', dur=0.8)])
 accept(f'slide HOST@{len(S["shots"])}', 'ведущий бегом подбегает к замку по песку')
