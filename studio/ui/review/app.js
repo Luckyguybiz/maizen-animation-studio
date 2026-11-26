@@ -789,7 +789,7 @@ function renderScenes(v) {
         h('h3', null, `Решение по этой сцене: ${sc.stateRu}`),
         h('p', null, sc.state === 'waiting' || sc.state === 'changes'
           ? 'Эту сцену можно одобрить сразу, не дожидаясь всего фильма. Когда одобрены все сцены, фильм одобряется сам.'
-          : sc.state === 'approved' ? `Одобрено сцен фильма: ${film.scenes.filter((x) => x.approved).length} из ${film.scenes.length}.` : 'Сцена ещё рисуется: решение можно будет дать, когда она будет готова.')),
+          : sc.state === 'approved' ? `Одобрено сцен фильма: ${film.scenes.filter((x) => x.approved).length} из ${film.scenes.length}.` : 'Сцена ещё не готова (план новее ролика): решение можно будет дать, когда её перерисуют.')),
       h('div', { class: 'scene-list' }, row(sc)));
       box.hidden = false;
       return;

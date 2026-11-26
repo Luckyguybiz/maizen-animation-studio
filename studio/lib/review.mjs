@@ -329,7 +329,7 @@ function sliceOf(plan, sc) {
   const caps = (plan.captions || []).filter((c) => inside(c.t0)).map((c) => ({ ...c, t0: r3(c.t0 - sc.t0), t1: r3(c.t1 - sc.t0) }));
   return sha(Buffer.from(JSON.stringify({ shots, lines, caps }), 'utf8')).slice(0, 12);
 }
-const SCENE_RU = { approved: 'одобрена', waiting: 'ждёт решения', changes: 'нужны правки', drawing: 'перерисовывается', stale: 'изменена после черновика, ждёт перерисовки', none: 'ещё не нарисована' };
+const SCENE_RU = { approved: 'одобрена', waiting: 'ждёт решения', changes: 'нужны правки', drawing: 'план новее ролика, ждёт перерисовки', stale: 'изменена после черновика, ждёт перерисовки', none: 'ещё не нарисована' };
 
 /** сцены фильма на одобрение: { ep, kind, scenes: [{ id, key, title, t0, t1, print, state, stateRu, approved, by, time, note }], approved, total } */
 export function sceneReviews(ep) {
