@@ -10,6 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { markAccept } from './stagekit.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SERIES = path.resolve(HERE, '..');
@@ -64,8 +65,7 @@ for (let round = 1; round <= ROUNDS; round++) {
       const actor = plan.shots[local - 1]?.actors?.[it.who];
       const poseAt = actor ? [actor.pose, ...(actor.act ?? []).filter((x) => x.pose && (x.t ?? 0) <= from + 0.05).map((x) => x.pose)].filter(Boolean).pop() : null;
       if (actor && (actor.eyes === 'closed' || (poseAt && GROUND.test(poseAt)))) {
-        const acc = (fixes._accept ??= []), gap = `frozen ${it.who}@${local}`;
-        if (!acc.some((x) => x.gap === gap)) { acc.push({ gap, why: `тело на земле или спит (${poseAt}): живут голова, взгляд и лицо` }); changed++; }
+        if (markAccept(fixes, plan._beatOf, `frozen ${it.who}`, local, `тело на земле или спит (${poseAt}): живут голова, взгляд и лицо`)) changed++;
         continue;
       }
       const first = plan._beatOf.indexOf(b), offset = plan.shots.slice(first, local - 1).reduce((t, x) => t + x.dur, 0);
@@ -83,8 +83,7 @@ for (let round = 1; round <= ROUNDS; round++) {
     if (it.kind === 'slide') {
       const m = /ступни проехали по земле ([\d.]+)/.exec(it.text);
       if (m && Number(m[1]) <= 0.6) {
-        const acc = (fixes._accept ??= []), gap = `slide ${it.who}@${local}`;
-        if (!acc.some((x) => x.gap === gap)) { acc.push({ gap, why: 'резкая смена позы (испуг, рывок, удар): ступни сдвигаются на долю шага' }); changed++; }
+        if (markAccept(fixes, plan._beatOf, `slide ${it.who}`, local, 'резкая смена позы (испуг, рывок, удар): ступни сдвигаются на долю шага')) changed++;
       } else left.push(it.text);
     }
   }

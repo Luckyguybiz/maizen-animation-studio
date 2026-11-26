@@ -84,6 +84,28 @@ const SETS = {
 };
 
 // the lens of a beat changed by the fixer (fix.mjs): series/episode1/fix/<scene>.json, { beat index: { az, lens } }
+/** The shots of the scene (1-based) an accept of a fix tool holds; null for one that names no place (the whole scene).
+ *  A mark is named by the beat, never by the scene's shot number alone: a fit to the takes cuts a long line's beat in
+ *  two, and every shot after it moves (26.11.2026, the trial fit: 2 of the 35 numbered marks landed on the beat next
+ *  to theirs, 4 pointed past the end of their scene, that is at the first shot of the next scene of the film).
+ *    { gap, beat, cut, cuts }   shot `cut` (0-based) of beat `beat` while the beat is cut in `cuts` shots as it was when
+ *                               the mark was made; cut another way: every shot of the beat
+ *    { gap: 'kind who@N' }      the older form, shot N of the scene: held while the scene has that shot, dropped past its end */
+export function acceptShots(a, beatOf) {
+  if (a.beat === undefined) { const m = /@(\d+)$/.exec(a.gap); return m ? (Number(m[1]) >= 1 && Number(m[1]) <= beatOf.length ? [Number(m[1])] : []) : null; }
+  const shots = beatOf.flatMap((b, k) => (b === a.beat ? [k + 1] : []));
+  return shots.length === a.cuts && a.cut < shots.length ? [shots[a.cut]] : shots;
+}
+/** A fix tool accepts gap `kind who` in shot `shot` (1-based) of the scene: written into the fixes by its beat. True when
+ *  the mark is new (none of the fixes' marks of this gap holds the shot already). */
+export function markAccept(fixes, beatOf, gap, shot, why) {
+  const beat = beatOf[shot - 1];
+  if (beat === undefined) return false;
+  const list = (fixes._accept ??= []), shots = beatOf.flatMap((b, k) => (b === beat ? [k + 1] : []));
+  if (list.some((x) => x.gap.replace(/@\d+$/, '') === gap && (acceptShots(x, beatOf) ?? [shot]).includes(shot))) return false;
+  list.push({ gap, beat, cut: shots.indexOf(shot), cuts: shots.length, why });
+  return true;
+}
 function loadFixes(id) {
   // (MAIZEN_FIX_DIR: правки объективов из другой папки: пробы подбора ракурса не пишут в папку фильма)
   const f = path.join(process.env.MAIZEN_FIX_DIR || path.join(EP, 'fix'), `${id}.json`);
@@ -344,7 +366,7 @@ export function buildScene(sc, takes) {
   // over it: one caption ends where the next begins
   const caps = [...(plan.captions ?? [])].sort((p, q) => p.t0 - q.t0);
   for (let k = 0; k + 1 < caps.length; k++) if (caps[k].t1 > caps[k + 1].t0 - 0.04) caps[k].t1 = Math.round((caps[k + 1].t0 - 0.04) * 1000) / 1000;
-  for (const a of fixes._accept ?? []) plan.accept.push(a);
+  for (const a of fixes._accept ?? []) { const shots = acceptShots(a, beatOf), gap = a.gap.replace(/@\d+$/, ''); if (!shots) plan.accept.push({ gap: a.gap, why: a.why }); else for (const n of shots) plan.accept.push({ gap: `${gap}@${n}`, why: a.why }); }
   for (const a of sc.accept ?? []) beatOf.forEach((b, k) => { if (b === a.beat) plan.accept.push({ gap: a.who === '-' ? `${a.kind}@${k + 1}` : `${a.kind} ${a.who}@${k + 1}`, why: a.why }); });
   for (const l of plan.lines ?? []) l.sub = false;
   // a sleeper flat on its back: the head bent a little forward onto the pillow, the eyes shut, a snore that lifts the chin

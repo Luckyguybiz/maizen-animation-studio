@@ -18,7 +18,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { parseScript, buildScene } from './stagekit.mjs';
+import { parseScript, buildScene, markAccept } from './stagekit.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SERIES = path.resolve(HERE, '..');
@@ -117,15 +117,13 @@ async function fixScene(sc) {
       const shot = Number(m[1]), len = Number(m[2]), from = Number(m[3]), b = plan._beatOf[shot - 1];
       const actor = plan.shots[shot - 1]?.actors?.[g.who];
       if (actor && (actor.pose === 'sleep_back' || actor.eyes === 'closed')) {
-        const f = (fixes._accept ??= []), gap = `frozen ${g.who}@${shot}`;
-        if (!f.some((x) => x.gap === gap)) { f.push({ gap, why: 'спит: лежит в кровати с закрытыми глазами' }); changedBody = true; }
+        if (markAccept(fixes, plan._beatOf, `frozen ${g.who}`, shot, 'спит: лежит в кровати с закрытыми глазами')) changedBody = true;
         continue;
       }
       // a body on the ground (sitting, fallen) does not bob: the pose it has at the moment of the stillness tells
       const poseAt = actor ? [actor.pose, ...(actor.act ?? []).filter((x) => x.pose && (x.t ?? 0) <= from + 0.05).map((x) => x.pose)].filter(Boolean).pop() : null;
       if (poseAt && /^(sit|fall|lie|kneel)/.test(poseAt)) {
-        const f = (fixes._accept ??= []), gap = `frozen ${g.who}@${shot}`;
-        if (!f.some((x) => x.gap === gap)) { f.push({ gap, why: `тело на земле (${poseAt}): сидит или лежит, живут голова, взгляд и лицо` }); changedBody = true; }
+        if (markAccept(fixes, plan._beatOf, `frozen ${g.who}`, shot, `тело на земле (${poseAt}): сидит или лежит, живут голова, взгляд и лицо`)) changedBody = true;
         continue;
       }
       const first = plan._beatOf.indexOf(b), offset = plan.shots.slice(first, shot - 1).reduce((t, x) => t + x.dur, 0);
@@ -150,9 +148,7 @@ async function fixScene(sc) {
     for (const g of gaps.filter((g) => g.kind === 'slide')) {
       const m = /план (\d+), ступни проехали по земле ([\d.]+)/.exec(g.text);
       if (!m || Number(m[2]) > 0.6) continue;
-      const f = (fixes._accept ??= []);
-      const gap = `slide ${g.who}@${m[1]}`;
-      if (!f.some((x) => x.gap === gap)) { f.push({ gap, why: 'резкая смена позы (испуг, прыжок, рывок): ступни сдвигаются на долю шага' }); changedBody = true; }
+      if (markAccept(fixes, plan._beatOf, `slide ${g.who}`, Number(m[1]), 'резкая смена позы (испуг, прыжок, рывок): ступни сдвигаются на долю шага')) changedBody = true;
     }
     const lensGaps = [...gaps.filter((g) => LENS_KINDS.has(g.kind)), ...norms.filter((n) => NORM_LENS.has(n.kind))];
     if (!lensGaps.length && !changedBody) break;
