@@ -335,7 +335,7 @@ def build(size):
             wake_hold(plan['shots'][n], old, old + need)
 
     film = {'id': 'ep1-film', 'title': 'Dark JJ Sister Wants to MARRY JJ?!', 'fps': 30, 'width': w, 'height': h,
-            'cast': {}, 'speakers': {}, 'life': True, 'steps': {'look': 'reference'},
+            'cast': {}, 'speakers': {}, 'life': True, 'steps': {'look': 'reference'}, 'flat_items': 'lens',
             'shots': [], 'lines': [], 'captions': [], 'accept': [], '_steps': [], '_scenes': [],
             'audio': {'sources': {'game': SND, 'voice': VOICE_DIR}, 'cues': [], 'music': []}}
     t, shot0 = 0.0, 0

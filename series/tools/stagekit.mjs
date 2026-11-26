@@ -239,7 +239,10 @@ export function buildScene(sc, takes) {
   const st = new Stage({
     id: `ep1-${sc.id}`, fps: 30, width: 3840, height: 2160, cast, speakers,
     voice: VOICE_MODEL, take: (k) => takes[k] ?? null, sound,
-    life: true, steps: { look: 'reference' }, gestures: Object.fromEntries(sc.cast.map((id) => [id, STYLE[id] ?? 'plain'])),
+    // (flat_items: a book, a letter, a flower, a potion, an ingot in a hand face the lens, not their edge: the sheets of
+    // the draft, 26.11.2026, «в руке не понятно что»; the engine does it for a plan that asks. The coordinator's word:
+    // the whole of episode 1)
+    life: true, steps: { look: 'reference' }, flat_items: 'lens', gestures: Object.fromEntries(sc.cast.map((id) => [id, STYLE[id] ?? 'plain'])),
     // (a line longer than 2.0 s is cut by a second angle (2.0 s, not 2.6: the film's median shot was 2.0 s, the standard's 1.8)
     rules: true, motion: 1, swing: 6, breath: 0.42, lineAt: 0.18, split: 2.0,
   });
