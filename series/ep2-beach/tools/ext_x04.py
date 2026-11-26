@@ -85,10 +85,13 @@ quiet()
 t = beat({'JJ': A('JJ', 'scared_hands_up', 'surprise', look='HOST', act=busy('scared_hands_up', 'hands_up_small', 0.0, 2.0, 0.6)),
           'SIS': A('SIS', 'scared_hands_up', 'anger', look='HOST', act=busy('hands_up_small', 'scared_hands_up', 0.1, 2.0, 0.6)),
           'MIK': A('MIK', 'look_up', 'joy', look='HOST', props=GOLD, act=[{'t': 0.6, 'pose': 'eat_bite'}, {'t': 0.8, 'pose': 'stand_smile'}, {'t': 1.3, 'pose': 'eat_bite'}, {'t': 1.5, 'pose': 'stand_smile'}])},
-         wide('SIS', [80.5, 5.8, 34.0], [80.5, 3.4, 43.2], 48), dur=2.0, gaze=False,
+         # (the sheet 26.11: from behind the three Mikey stood his back to the lens and his gag, the sand caught in his
+         # mouth, was not seen: the reverse shot from the host's side, the three look up at him and at the lens)
+         wide('SIS', [81.0, 6.6, 52.5], [81.0, 3.2, 43.4], 52), dur=2.0, gaze=False,
          fx=[fx('crumbs', 'JJ', 0.1, tex='sand'), fx('crumbs', 'SIS', 0.2, tex='sand'), fx('crumbs', 'MIK', 0.3, tex='sand'), fx('eat', 'MIK', 0.6), fx('eat', 'MIK', 1.3)])
 cue(t + 0.1, 'block/sand/sand4', -6)
 cue(t + 0.6, 'random/eat2', -6)
+KEEP_LENS.add(len(S['shots']))   # (the reverse shot stands in front of the stage, nobody between it and the three)
 quiet()
 
 # A5. he turns the megaphone over and shakes it: a little heap of sand pours out, a ball plops on top. A shrug; he points to the prize
@@ -196,7 +199,8 @@ talk('SIS', 'Just watch me, little brother!', 'JJ', 'proud_hands_hips', 'smug', 
 here('ground JJ', 'slide JJ', 'wall JJ', why='JJ поднимается с песка')
 
 # 8. Mikey, his golden spade held up: shiny!
-t = talk('MIK', 'And I will play with my golden spade! Shiny!', 'JJ', 'hold_item_forward', 'joy', alt='stand_smile',
+# (the standard's hand: held forward, the spade's blade stood 73% over his face: he holds it up high, a trophy)
+t = talk('MIK', 'And I will play with my golden spade! Shiny!', 'JJ', 'hold_up_trophy', 'joy', alt='stand_smile',
          others={'JJ': ('stand_smile', 'laugh')}, fx_=[fx('sparkles', 'MIK', 0.3), fx('sparkles', 'MIK', 1.5)])
 S['shots'][-1]['actors']['MIK']['props'] = GOLD
 cue(t + 0.3, 'random/orb', -12)
