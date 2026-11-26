@@ -1643,11 +1643,18 @@ function autoFinalPieces() {
     try { p = FinalPieces.nextPiece(ep); } catch (e) { log(`финал по кускам ${ep}: ${e.message}`); }
     if (!p) { finalPieceMemo.set(ep, memo); continue; }
     try {
-      const child = spawn('python', [path.join(SERIES, 'tools', 'render-film.py'), '--quality', 'final', '--only', String(p.k)], { cwd: PROJECT, detached: true, windowsHide: true, stdio: 'ignore', env: { ...process.env, PYTHONIOENCODING: 'utf-8' } });
+      // вывод render-film.py в журнал куска: причина отказа ворот (стандарт, дубли) идёт в событие
+      const runLog = path.join(SERIES, ep, 'render', 'pieces', `piece-${String(p.k).padStart(2, '0')}.final-run.log`);
+      fs.mkdirSync(path.dirname(runLog), { recursive: true });
+      const fd = fs.openSync(runLog, 'w');
+      const child = spawn('python', [path.join(SERIES, 'tools', 'render-film.py'), '--quality', 'final', '--only', String(p.k)], { cwd: PROJECT, detached: true, windowsHide: true, stdio: ['ignore', fd, fd], env: { ...process.env, PYTHONIOENCODING: 'utf-8' } });
+      fs.closeSync(fd);
       child.on('error', (e) => { FinalPieces.finish(ep, p.k, false); log(`финал куска ${p.k} ${ep} не запустился: ${e.message}`); });
       child.on('exit', (code) => {
         FinalPieces.finish(ep, p.k, code === 0);
-        const msg = `${ep}: финал куска ${p.k} (сцены ${p.scenes.join(', ')}) ${code === 0 ? 'нарисован' : code === 6 ? 'не начат: ворота куска не пустили' : `не вышел (код ${code})`}`;
+        let tail = '';
+        try { const t = fs.readFileSync(runLog, 'utf8').split(/\r?\n/).filter(Boolean); tail = (t.find((l) => /финал куска не начат|ОШИБКА|не начат/.test(l)) || t.at(-1) || '').replace(/^\d\d:\d\d:\d\d\s+/, '').slice(0, 400); } catch { /* журнала нет */ }
+        const msg = `${ep}: финал куска ${p.k} (сцены ${p.scenes.join(', ')}) ${code === 0 ? 'нарисован' : code === 6 ? `не начат: ${tail || 'ворота куска не пустили'}` : `не вышел (код ${code})${tail ? `: ${tail}` : ''}`}`;
         log(msg);
         appendEventLine(normalizeEvent({ stage: 'final', scene: ep, status: code === 0 ? 'done' : 'error', message: msg, source: 'agent', session: 'Студия: финал по кускам' }));
         pumpEvents();

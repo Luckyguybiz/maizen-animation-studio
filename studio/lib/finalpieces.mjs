@@ -11,6 +11,7 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { DATA, SERIES, readJson, writeJsonAtomic, statSafe } from './common.mjs';
 import { sceneReviews } from './review.mjs';
+import { finalMisses } from './sheets.mjs';
 
 export const STATE = path.join(DATA, 'final-pieces.json');
 const PIECE = 3600;
@@ -59,7 +60,11 @@ export function piecesState(ep) {
     const scenes = film._scenes.filter((s) => s.shot0 <= p.s1 && s.shot1 >= p.s0).map((s) => s.id);
     const bad = scenes.map((id) => byId.get(id)).filter((s) => !s || !s.approved || (s.voiced && s.voiced.voiced < s.voiced.lines));
     const print = piecePrint(ep, film, p), rec = st[p.k] || null;
-    return { ...p, scenes, ready: !bad.length, why: bad.length ? `${bad.length} из ${scenes.length} сцен не готовы` : null, print, drawn: !!(rec?.ok && rec.print === print), rec };
+    // промахи стандарта в планах куска по кэшу проверки фильма: финал с --final их не пропустит — не ставить (null: кэш
+    // не по нынешнему плану, решат ворота render-film.py)
+    let std = null; try { std = finalMisses(ep, p.s0, p.s1); } catch { std = null; }
+    const why = bad.length ? `${bad.length} из ${scenes.length} сцен не готовы` : std?.length ? `стандарт: ${std.length} промахов без accept в плане` : null;
+    return { ...p, scenes, ready: !bad.length && !std?.length, why, std: std ? std.length : null, print, drawn: !!(rec?.ok && rec.print === print), rec };
   });
 }
 

@@ -142,8 +142,23 @@ if (!cmd || a.help) {
     else if (!sc.approved) bad.push(`${id}: ${sc.stateRu}`);
     else if (sc.voiced && sc.voiced.voiced < sc.voiced.lines) bad.push(`${id}: дубли у ${sc.voiced.voiced} реплик из ${sc.voiced.lines}`);
   }
+  // стандарт планов куска (холостой прогон 26.11.2026): render-blocky --final не начнёт план с промахом без accept в
+  // плане; ворота говорят это до очереди, со строкой, которую вписать
+  let std = [];
+  if (ids.length && !bad.length) {
+    try {
+      const Sh = await import('../lib/sheets.mjs');
+      const plan = JSON.parse((await import('node:fs')).readFileSync((await import('node:path')).join((await import('../lib/common.mjs')).SERIES, ep, 'render', 'film.json'), 'utf8'));
+      const mine = (plan._scenes || []).filter((s) => ids.includes(s.id));
+      if (mine.length) {
+        await Sh.filmStdFull(ep);   // кэш проверки всего фильма по нынешнему film.json (около полутора минут, если устарел)
+        std = Sh.finalMisses(ep, Math.min(...mine.map((s) => s.shot0)), Math.max(...mine.map((s) => s.shot1))) || [];
+        if (std.length) bad.push(`стандарт: ${std.length} промахов без accept в плане — render-blocky --final их не пропустит:\n  ${Sh.acceptHints(ep, std).join('\n  ')}`);
+      }
+    } catch (e) { console.error(`стандарт куска не проверен: ${e.message}`); }
+  }
   if (!ids.length) { console.error('--scenes: сцены куска через запятую'); process.exitCode = 2; }
-  else if (!bad.length) { console.log(`финал куска можно: сцены ${ids.join(', ')} одобрены, у реплик есть дубли`); process.exitCode = 0; }
+  else if (!bad.length) { console.log(`финал куска можно: сцены ${ids.join(', ')} одобрены, у реплик есть дубли, стандарт без промахов`); process.exitCode = 0; }
   else { console.error(`финал куска не начат: ${bad.join('; ')}`); process.exitCode = 6; }
 } else if (cmd === 'gate' && a.for === 'montage') {
   // ворота монтажа: монтировать можно только фильм, у которого принят финал анимации

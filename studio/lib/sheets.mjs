@@ -209,6 +209,35 @@ export async function filmStdFull(film) {
   return full;
 }
 
+/**
+ * Промахи стандарта, которые остановят финал (холостой прогон 26.11.2026: в 11 из 12 кусков эпизода 1 есть промахи, а
+ * render-blocky --final не начинает план с промахом; ответ аниматора --std в листе плану не передаётся — обход только
+ * accept в плане с причиной). Для фильма с планом: промахи в планах [s0, s1] по кэшу проверки всего фильма (_film.std.json,
+ * если он по нынешнему film.json; иначе null — неизвестно) и строка, которую вписать, чтобы финал прошёл.
+ */
+// меры всего фильма: принятие сцены их не снимает (series/tools/film.py, WHOLE), только FILM_ACCEPT фильма или правка плана
+export const FILM_WHOLE_RULES = new Set(['faces', 'wpm', 'speech', 'action', 'words', 'music', 'air', 'silence', 'establishing']);
+export function finalMisses(film, s0, s1) {
+  const filmPlan = path.join(SERIES, film, 'render', 'film.json');
+  let raw; try { raw = fs.readFileSync(filmPlan); } catch { return null; }
+  const full = readJson(path.join(SHEETS, film, '_film.std.json'), null);
+  if (!full || full.plan !== sha(raw) || full.failed) return null;
+  return full.misses.filter((m) => m.shot != null && m.shot >= s0 && m.shot <= s1);
+}
+/** что вписать, чтобы промах не держал финал: строка accept сценария (stagekit: accept KIND ID BEAT почему) или где ещё */
+export function acceptHints(film, misses) {
+  const plan = readJson(path.join(SERIES, film, 'render', 'film.json'), null);
+  return (misses || []).map((m) => {
+    const sc = plan?._scenes?.find((s) => m.shot >= s.shot0 && m.shot <= s.shot1);
+    const who = /^([A-Z][A-Z0-9]*):/.exec(String(m.text || ''))?.[1] || '-';
+    if (FILM_WHOLE_RULES.has(m.rule)) return `план ${m.shot} ${m.rule}: мера всего фильма — исправить план или принять в series/tools/film.py (FILM_ACCEPT) с причиной`;
+    if (!sc) return `план ${m.shot} ${m.rule}: сцена не найдена в плане фильма`;
+    if (!Array.isArray(sc.beatOf)) return `план ${m.shot} ${m.rule}: сцена ручной постановки ${sc.id} — accept в её плане (series/tools/make-${sc.id}.py) с причиной`;
+    const beat = (sc.beatOf[m.shot - sc.shot0] ?? 0) + 1;
+    return `план ${m.shot} ${m.rule}: в сценарии сцены ${sc.id} — accept ${m.rule.replace(/ /g, '_')} ${who} ${beat} <почему так>`;
+  });
+}
+
 export async function stdCheck(sc) {
   const f = files(sc.key), meta = readJson(f.meta, null);
   const [film, id] = sc.key.split('/');

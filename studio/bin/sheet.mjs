@@ -136,6 +136,14 @@ async function main() {
       }
       const st = S.recordCheck(a.scene, { session: sessionName(a.session), items });
       say(`${a.scene}: проверка записана: ${st.stateRu}`);
+      // ответ --std в листе финал не пропустит (render-blocky --final: обход только accept в плане): строка для плана
+      if (items.std && Object.keys(items.std).length) {
+        try {
+          const sc = S.sceneOf(a.scene), nums = (sc?.shots || []).map((x) => x.film).filter(Boolean);
+          const miss = nums.length ? (S.finalMisses(sc.film, Math.min(...nums), Math.max(...nums)) || []).filter((m) => items.std[m.rule] != null) : [];
+          if (miss.length) say(`внимание: ответ --std держит лист, но не финал — render-blocky --final не начнёт план с промахом без accept в плане. Впиши:\n  ${S.acceptHints(sc.film, miss).join('\n  ')}`);
+        } catch { /* план фильма не прочитан */ }
+      }
       await sendEvent({ stage: 'sheet', status: st.state === 'checked' ? 'done' : 'error', scene: a.scene, session: sessionName(a.session), message: `лист кадров ${a.scene}: ${st.stateRu}`, image: st.sheet?.image, source: 'agent' }).catch(() => {});
       // проверка чистая: сцена сдана сама (отдельной команды сдачи не нужно), она идёт к владельцу на решение
       if (st.state === 'checked') {
