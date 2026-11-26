@@ -5,7 +5,7 @@
 // Данные: /api/state (episodes и scenes) и /api/pipeline (на каком шаге фильм: что сейчас на одобрении).
 import { h, fmtDur, when } from './util.js';
 
-const V = { root: null, video: null, list: null, head: null, items: [], cur: null, auto: true, go: null, pipe: null, pipeAt: 0, st: null, open: new Set(), picked: false, sheets: null, sheetsAt: 0, scenes: {}, scenesAt: 0, filmKeys: [] };
+const V = { root: null, video: null, list: null, head: null, items: [], cur: null, auto: true, go: null, pipe: null, pipeAt: 0, st: null, open: new Set(), picked: false, sheets: null, sheetsAt: 0, scenes: {}, scenesAt: 0, filmKeys: [], cache: null, cacheAt: 0 };
 
 const newer = (a, b) => Date.parse(a || 0) > Date.parse(b || 0);
 /** шаг фильма из конвейера: { state, note } */
@@ -224,6 +224,33 @@ function scenesWaiting(films) {
   return out;
 }
 
+/** сколько фильма уже в кэше кадров движка (studio/bin/cache.mjs film): последний подсчёт и кнопка посчитать заново
+ *  (подсчёт идёт через очередь, минута-другая процессора) */
+const GB = (b) => `${(b / 1024 ** 3).toFixed(1)} ГБ`;
+function cacheLine(film) {
+  if (!V.cache) return null;
+  const r = (V.cache.films || []).find((x) => x.ep === film.key && x.quality === 'draft') || (V.cache.films || []).find((x) => x.ep === film.key);
+  const counting = (V.cache.counting || []).includes(film.key);
+  const pct = r && r.frames ? Math.round((100 * r.cachedFrames) / r.frames) : null;
+  const text = r ? `В кэше: ${pct}% ${r.kind === 'parts' ? 'частей' : r.quality === 'final' ? 'финала' : 'черновика'} (планов ${r.cachedShots} из ${r.shots}${r.frames > r.cachedFrames ? `, рисовать ${r.frames - r.cachedFrames} кадров` : ''}), посчитано ${when(r.at)}` : 'В кэше: ещё не считали';
+  return h('div', { class: 'ready-hint muted', title: 'уже нарисованные планы лежат в кэше кадров движка и второй раз не рисуются' },
+    counting ? `${text}; считаю заново (в очереди)` : text, ' ',
+    counting ? null : h('button', { class: 'btn small ghost', onclick: () => countCache(film.key), title: 'посчитать заново: через очередь, минута-другая процессора' }, 'посчитать'));
+}
+async function countCache(ep) {
+  try { await fetch('/api/cache/film', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ep }) }); } catch { /* */ }
+  V.cacheAt = 0;
+  if (V.cache) V.cache = { ...V.cache, counting: [...new Set([...(V.cache.counting || []), ep])] };
+  render();
+}
+function cacheWhere() {
+  const w = V.cache?.where;
+  if (!w) return null;
+  const low = w.disk && w.disk.free < (w.needGb || 300) * 1024 ** 3;
+  return h('div', { class: `ready-hint ${low ? '' : 'muted'}`, title: w.real },
+    `Кэш кадров: ${GB(w.bytes)}, планов ${w.segments}; на диске ${String(w.real).slice(0, 2)} свободно ${w.disk ? GB(w.disk.free) : '?'}${low ? ` (меньше нормы ${w.needGb || 300} ГБ)` : ''}; ничего не вытесняется`);
+}
+
 function render() {
   const st = V.st;
   if (!st) return;
@@ -257,7 +284,9 @@ function render() {
       ...f.items.map(row),
       f.parts.length ? fold(`parts:${f.key}`, `${f.partsTitle || 'Части'} (${f.parts.length}, ${fmtDur(sum(f.parts))})`, ...f.parts.map(row)) : null,
       scenesFold(f),
-      sheetsFold(f.key))),
+      sheetsFold(f.key),
+      cacheLine(f))),
+    cacheWhere(),
     old.length ? fold('old', `Старые версии (${old.reduce((a, g) => a + g.items.length, 0)}): не смотреть`,
       h('div', { class: 'ready-hint muted' }, 'не смотреть: прошлые черновики, прежний финал, превью, ранние пробы; на одобрение не идут, правки к ним не нужны'),
       ...old.map((g) => h('div', { class: 'ready-old' },
@@ -293,6 +322,10 @@ export function show(root, st, go) {
   if (Date.now() - V.sheetsAt > 20000) {
     V.sheetsAt = Date.now();
     fetch('/api/sheets').then((r) => (r.ok ? r.json() : null)).then((x) => { if (x) { V.sheets = x; render(); } }).catch(() => {});
+  }
+  if (Date.now() - V.cacheAt > 30000) {
+    V.cacheAt = Date.now();
+    fetch('/api/cache').then((r) => (r.ok ? r.json() : null)).then((x) => { if (x) { V.cache = x; render(); } }).catch(() => {});
   }
   if (Date.now() - V.scenesAt > 20000 && V.filmKeys.length) {
     V.scenesAt = Date.now();

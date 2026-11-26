@@ -9,7 +9,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 import fsp from 'node:fs/promises';
-import { execFile } from 'node:child_process';
+import { execFile, spawn } from 'node:child_process';
 import path from 'node:path';
 import os from 'node:os';
 import {
@@ -19,6 +19,7 @@ import {
 import { buildState, episodeToScene, shotAt } from './lib/state.mjs';
 import * as N from './lib/notes.mjs';
 import * as Sheets from './lib/sheets.mjs';
+import * as Seg from './lib/segcache.mjs';
 import * as Flow from './lib/noteflow.mjs';
 import * as Soft from './lib/soft.mjs';
 import { lastEval as lastLearnEval } from './lib/learn.mjs';
@@ -831,6 +832,27 @@ async function handleApi(req, res, url) {
     if (!sheetsCache || Date.now() - sheetsCache.at > 8000) sheetsCache = { at: Date.now(), body: { films: Sheets.sheetFilms().map((f) => Sheets.filmSheets(f)), checks: Sheets.CHECKS } };
     return json(res, 200, sheetsCache.body);
   }
+  // кэш кадров движка (lib/segcache.mjs, studio/bin/cache.mjs): где он, сколько занято и сколько каждого фильма уже
+  // нарисовано (последний подсчёт); подсчёт заново: POST /api/cache/film {ep}, он сам встаёт в очередь
+  if (p === '/api/cache' && m === 'GET') {
+    if (!segCache || Date.now() - segCache.at > 5 * 60 * 1000) segCache = { at: Date.now(), where: Seg.where() };
+    return json(res, 200, { where: segCache.where, films: Seg.films(), counting: [...cacheRuns.entries()].filter(([, pid]) => pidAlive(pid)).map(([ep]) => ep) });
+  }
+  if (p === '/api/cache/film' && m === 'POST') {
+    const body = await readBody(req);
+    const ep = typeof body.ep === 'string' && FILM_ID.test(body.ep) ? body.ep : null;
+    if (!ep) return fail(res, 400, 'ep: папка фильма (episode1, ep2-beach)');
+    const quality = body.quality === 'final' ? 'final' : 'draft';
+    const was = cacheRuns.get(ep);
+    if (was && pidAlive(was)) return json(res, 200, { ok: true, already: true, pid: was });
+    const child = spawn(process.execPath, [path.join(STUDIO, 'bin', 'cache.mjs'), 'film', '--ep', ep, '--quality', quality, '--session', 'Студия: кэш'], {
+      cwd: PROJECT, detached: true, windowsHide: true, stdio: 'ignore',
+    });
+    child.on('error', () => cacheRuns.delete(ep));
+    child.unref();
+    cacheRuns.set(ep, child.pid);
+    return json(res, 200, { ok: true, pid: child.pid });
+  }
   if (p === '/api/review/scenes' && m === 'GET') {
     const ep = url.searchParams.get('ep') || '';
     if (!FILM_ID.test(ep)) return fail(res, 400, 'ep: папка фильма');
@@ -1186,6 +1208,9 @@ async function siteBody(me) {
 // /api/site, видео и картинки серии, кадры заметок, новая заметка, ответ на заметку и решение по черновику фильма
 // («всё готово: финальный рендер» или «нужны правки»). Всё остальное: 404.
 /** ворота сдачи анимации: фильм целиком (у каждой сцены проверенный лист) или одна сцена FILM/SCENE */
+let segCache = null;
+const cacheRuns = new Map();   // фильм -> pid подсчёта «сколько в кэше» (он ждёт своей очереди)
+const pidAlive = (pid) => { try { process.kill(pid, 0); return true; } catch { return false; } };
 let sheetsCache = null;
 function sheetGate(scene) {
   const key = String(scene);
