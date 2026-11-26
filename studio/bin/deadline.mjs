@@ -53,6 +53,13 @@ if (cmd === 'set') {
 } else if (cmd === 'check') {
   // переданные сессии правки печатаются и здесь: срок сессия проверяет между шагами (Р16)
   try { await (await import('../lib/noteflow.mjs')).tellHanded(session); } catch { /* правки не прочитались */ }
+  // лимит подписки (lib/limit.mjs, п. 19): тесно — беречь расход; с 95% только производство
+  try {
+    const [{ limitWarning }, { sessionRole }] = await Promise.all([import('../lib/limit.mjs'), import('../lib/roles.mjs')]);
+    let agents = null; try { agents = (await import('../lib/agents.mjs')).loadAgents(); } catch { /* */ }
+    const w = limitWarning(sessionRole(session, agents)?.role || null);
+    if (w) console.log(w);
+  } catch { /* лимит не прочитан */ }
   const d = deadlineState(all[session]);
   if (!d) { console.log('срока нет: поставь его командой set перед работой'); process.exit(3); }
   if (a.json) console.log(JSON.stringify(d)); else console.log(say(d));

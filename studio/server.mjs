@@ -47,6 +47,15 @@ import * as G from './lib/gate.mjs';
 import { loadAgents } from './lib/agents.mjs';
 import * as Seen from './lib/seen.mjs';
 
+// Автоматика студии (перерисовка, листы, склейка, раскадровка, подгонка, подъём задач после выключения, ограничение
+// чужих тяжёлых задач, голоса сцены и финал по решению) работает только у настоящей студии. Проба с другой папкой данных
+// или серии (STUDIO_DATA_DIR, STUDIO_SERIES_DIR) её не запускает: 26.11.2026 пробный сервер «Инженера рендера» (своя папка
+// данных, настоящая серия) три часа сам ставил перерисовки настоящих частей пляжа и раскадровки через свою отдельную
+// очередь мимо живой: 26 рендеров и 37 раскадровок, 65 минут видеокарты. Включить у пробы: STUDIO_AUTO=1; выключить у
+// настоящей: STUDIO_AUTO=0.
+const AUTO = process.env.STUDIO_AUTO === '1' || (process.env.STUDIO_AUTO !== '0' && !process.env.STUDIO_DATA_DIR && !process.env.STUDIO_SERIES_DIR);
+const every = (fn, ms) => { if (AUTO) setInterval(fn, ms).unref(); };
+
 const VERSION = '2.0.0';
 const STARTED = new Date().toISOString();
 const log = (...a) => console.log(new Date().toLocaleTimeString('ru-RU'), ...a);
@@ -357,7 +366,7 @@ setInterval(() => pumpEvents(), 1000).unref();   // запасной путь: f
 // everyMinutes на задачу.
 const outsideSaid = new Map();
 let outsideBusy = false;
-setInterval(async () => {
+every(async () => {
   if (outsideBusy) return;
   outsideBusy = true;
   try {
@@ -373,7 +382,7 @@ setInterval(async () => {
     }
     for (const [pid, at] of outsideSaid) if (Date.now() - at > 3600000) outsideSaid.delete(pid);
   } catch (e) { log(`нагрузка мимо очереди: ${e.message}`); } finally { outsideBusy = false; }
-}, 60000).unref();
+}, 60000);
 // Сторож места на дисках (цель ночи 26.11.2026: работа не встаёт): раз в 5 минут свободное место C:, D:, E:; меньше
 // порога — ошибка в ленте студии (не чаще раза в час на диск), чтобы рендер не упал посреди ночи от полного диска.
 // Пороги: C: системный и почти полный (Windows и временные файлы растут сами), E: проект, D: кэш кадров и модели.
@@ -694,7 +703,7 @@ const localAuthor = (body) => ({ ...body, author: body.author === 'agent' ? 'age
 async function handleApi(req, res, url) {
   const p = url.pathname;
   const m = req.method;
-  if (p === '/api/ping') return json(res, 200, { ok: true, name: 'maizen-studio', version: VERSION, started: STARTED, pid: process.pid, port: PORT });
+  if (p === '/api/ping') return json(res, 200, { ok: true, name: 'maizen-studio', version: VERSION, started: STARTED, pid: process.pid, port: PORT, auto: AUTO });
   if (p === '/api/state' && m === 'GET') {
     const b = await stateBody();
     if (res.guest) b.guest = { name: res.guest.name, role: res.guest.role };   // страница открыта с сайта проверки: только просмотр и правки
@@ -914,7 +923,7 @@ async function handleApi(req, res, url) {
       let review;
       try { review = fitReview(ep, { by: typeof body.by === 'string' ? body.by : 'agent' }); } catch (e) { return fail(res, e.status || 400, e.message); }
       siteCache = null;
-      const started = review.kind === 'plan' ? (finalByHand(ep) ? { started: false, reason: 'running', why: 'финальный рендер уже рисует сессия' } : startFinal(ep, { print: review.print, by: review.record?.by })) : { started: false, reason: 'parts', why: 'фильм из частей: части перерисовывает аниматор по подогнанным планам' };
+      const started = review.kind === 'plan' ? (!AUTO ? { started: false, reason: 'trial', why: 'проба: автоматика выключена' } : finalByHand(ep) ? { started: false, reason: 'running', why: 'финальный рендер уже рисует сессия' } : startFinal(ep, { print: review.print, by: review.record?.by })) : { started: false, reason: 'parts', why: 'фильм из частей: части перерисовывает аниматор по подогнанным планам' };
       appendEventLine(normalizeEvent({ stage: 'review', scene: ep, status: 'done', message: `${ep}: планы подогнаны по дублям, одобрение анимации перенесено на них${started.started ? '; финальный рендер запущен' : ''}`, source: 'agent' }));
       pumpEvents();
       return json(res, 200, { ok: true, review, final: finalFor(ep, review), finalStart: started });
@@ -1036,6 +1045,7 @@ const voiceRuns = new Map();   // фильм/сцена -> pid заказа го
  *  этой сцены (studio/bin/scene-voices.mjs: ворота, бюджет, v4), потом событие аниматору «голоса готовы, подгони» */
 function startSceneVoices(ep, id) {
   const key = `${ep}/${id}`;
+  if (!AUTO) { log(`голоса сцены ${key}: проба (автоматика выключена), не заказываются`); return; }
   if (!fs.existsSync(path.join(SERIES, ep, 'voice', 'order-v4-isolated.py'))) return;
   const was = voiceRuns.get(key);
   if (was && pidAlive(was)) return;
@@ -1103,7 +1113,7 @@ function reviewDecision(ep, action, { by, quote, note, what: kind = 'animation',
   }
   if (action === 'approve') {
     // одобрение по сценам (start: false) финал не запускает: многочасовой рендер начинают кнопкой с подтверждением
-    started = !start ? { started: false, reason: 'scenes', why: 'одобрено по сценам' } : finalByHand(ep) ? { started: false, reason: 'running', why: 'чистовой уже рисует сессия' } : startFinal(ep, { print: review.print, by });
+    started = !start ? { started: false, reason: 'scenes', why: 'одобрено по сценам' } : !AUTO ? { started: false, reason: 'trial', why: 'проба: автоматика выключена' } : finalByHand(ep) ? { started: false, reason: 'running', why: 'чистовой уже рисует сессия' } : startFinal(ep, { print: review.print, by });
     const fin = started.started ? 'финальный рендер 4K запущен' : started.reason === 'scenes' ? 'финальный рендер запускается кнопкой «Запустить финальный рендер»' : started.reason === 'running' ? 'финальный рендер 4K уже идёт' : `финальный рендер 4K не запустился: ${started.why}`;
     what = `черновик одобрен (${who}${by === 'owner-chat' ? `: «${String(quote).slice(0, 120)}»` : ''}), ${fin}`;
     log(`${ep}: черновик одобрен (${who}); ${fin}${started.pid ? `, pid ${started.pid}` : ''}`);
@@ -1372,7 +1382,7 @@ function autoSheets() {
     log(`листы кадров: снимаю ${keys.map((x) => x.key).join(', ')}${keys.some((x) => x.ai) ? ' (и проверка моделью)' : ''}`);
   } catch (e) { log(`листы кадров: не запустилось: ${e.message}`); }
 }
-setInterval(autoSheets, 60000).unref();
+every(autoSheets, 60000);
 
 // Фильм из частей собирается сам (цель ночи 26.11.2026: сборка после перерисовки была ручным шагом аниматора и
 // отставала: после неё перерисовали x11, x07, x09): ролик какой-нибудь части новее фильма и все ролики частей не
@@ -1397,7 +1407,7 @@ function autoJoin() {
     return;
   }
 }
-setInterval(autoJoin, 60000).unref();
+every(autoJoin, 60000);
 
 // Студия сама перерисовывает устаревшие части (координатор 26.11.2026; lib/rerender.mjs): обычными задачами рендера сразу
 // после 10 минут тишины плана (сначала было «только при пустой очереди», и перерисовка голодала: очередь не пустела).
@@ -1443,15 +1453,15 @@ function autoRerender() {
     } catch (e) { log(`перерисовка сама: черновик ${film} не запустился: ${e.message}`); }
   }
 }
-setInterval(autoRerender, 60000).unref();
+every(autoRerender, 60000);
 // ключи частей, у которых ролик старше библиотеки (lib/rerender.mjs checkLibOne): по одной части за раз, в фоне
 let libChecking = false;
-setInterval(async () => {
+every(async () => {
   if (libChecking) return;
   libChecking = true;
   try { const r = await Rerender.checkLibOne(); if (r && !r.error) log(`библиотека новее ролика ${r.key}: ${r.todo ? `по ключам рисовать ${r.todo} планов — перерисуется` : 'по ключам всё в кэше — ролик годен'}`); }
   catch (e) { log(`ключи частей: ${e.message}`); } finally { libChecking = false; }
-}, 20000).unref();
+}, 20000);
 
 // Раскадровка сама после правки плана (координатор 26.11.2026: лист раскадровки не позже 2 минут после правки плана,
 // аниматор правит план до полного рендера; lib/board.mjs): часть фильма из частей с планом новее ролика или сцена
@@ -1495,7 +1505,7 @@ function autoBoard() {
     return;
   }
 }
-setInterval(autoBoard, 30000).unref();
+every(autoBoard, 30000);
 
 // Подгонка сцены по дублям (lib/scenefit.mjs, список инженера, п. 11): отложенная (сцена была удержана сессией)
 // повторяется сама, когда удержания нет, по одной. И одобрение фильма из одобренных сцен: все сцены одобрены, а сборка
@@ -1542,7 +1552,7 @@ function autoSceneFit() {
     } catch (e) { filmAutoNo.set(key, Date.now()); log(`одобрение фильма из сцен ${film}: ${e.message}`); }
   }
 }
-setInterval(autoSceneFit, 60000).unref();
+every(autoSceneFit, 60000);
 
 // Работа не встаёт (lib/resume.mjs, список инженера п. 17): включение машины записывается при старте студии; через
 // 5 минут после старта прерванные выключением задачи (рендер, куски черновика) поднимаются сами по одной через очередь.
@@ -1585,7 +1595,7 @@ function gameHoldsGpu() {
   appendEventLine(normalizeEvent({ stage: 'gpu', status: 'error', session: 'Студия: работа не встаёт', message: msg, source: 'agent' }));
   pumpEvents();
 }
-setInterval(() => { autoResume(); gameHoldsGpu(); }, 60000).unref();
+every(() => { autoResume(); gameHoldsGpu(); }, 60000);
 
 // Регулятор мест очереди видеокарты (координатор 26.11.2026: при одной задаче машина простаивала на ~70%: видеокарта
 // 0-8% и 55 Вт, процессор 25-31%). Два места, пока весь процессор занят не больше чем на 70% (задачи очереди и так идут на половине потоков,

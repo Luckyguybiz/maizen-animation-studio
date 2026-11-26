@@ -13,6 +13,7 @@ import { loadNotes } from './notes.mjs';
 import { readHistory } from './gpuq.mjs';
 import { aiPrecision, SHEETS } from './sheets.mjs';
 import { idleAfterBoots } from './resume.mjs';
+import { limitState } from './limit.mjs';
 import { execFileSync } from 'node:child_process';
 import { PROJECT } from './common.mjs';
 
@@ -216,7 +217,10 @@ export function speedReport({ hours = 24, now = Date.now() } = {}) {
   // простой после включения машины (lib/resume.mjs, п. 17): от включения до старта студии и до первой задачи; цель ≤5 мин
   let boots = [];
   try { boots = idleAfterBoots(since); } catch { /* журнала включений нет */ }
-  return { hours, since: new Date(since).toISOString(), now: new Date(now).toISOString(), notes, queue, renders, decisions, fits, seen, boots, perScene, manual, decisionWait, softMarks, ai, marks };
+  // лимит подписки (lib/limit.mjs, п. 19): доля недели против доли лимита
+  let limit = null;
+  try { limit = limitState(now); } catch { /* показания нет */ }
+  return { hours, since: new Date(since).toISOString(), now: new Date(now).toISOString(), notes, queue, renders, decisions, fits, seen, boots, perScene, manual, decisionWait, softMarks, limit, ai, marks };
 }
 
 /** итоги рендеров по журналам очереди (studio/data/logs): где уходит время рендера */
@@ -265,6 +269,7 @@ export function speedText(r) {
     r.ai?.length ? `  проверка кадров моделью: ${r.ai.map((x) => `${x.model} ловит ${x.recall}% правок (${x.caught} из ${x.answered}), находок на кадр ${x.issuesPerFrame}`).join('; ')}` : null,
     r.marks?.marks ? `  точность модели по отметкам аниматоров: ${Object.entries(r.marks.byClass).filter(([, v]) => v.n).map(([k, v]) => `${k} ${Math.round(v.precision * 100)}% из ${v.n}${v.muted ? ' (приглушён)' : ''}`).join(', ')}; разметка листа ${m(r.marks.markMin)} (листов ${r.marks.checks})` : null,
     `  решения по сценам: одобрено ${r.decisions.approved}, «нужны правки» ${r.decisions.changes}${r.decisions.scenes.length ? ` (${r.decisions.scenes.slice(0, 4).map((x) => `${x.scene} ×${x.changes}`).join(', ')})` : ''}`,
+    r.limit ? `  ${r.limit.line}${r.limit.mode === 'production' ? ' — ТОЛЬКО ПРОИЗВОДСТВО' : r.limit.mode === 'tight' ? ' — тесно' : ''}` : '  лимит подписки: показания нет (node studio/bin/limit.mjs set --used N --resets ISO)',
     r.perScene ? `  правок людей на нарисованную сцену: ${r.perScene.perDrawn ?? '—'} (нарисовано сцен ${r.perScene.drawn}, правок к ним ${Math.round((r.perScene.perDrawn || 0) * r.perScene.drawn)}; на сцену с правками ${r.perScene.perNoted ?? '—'}; цель ≤0,5)` : null,
     r.manual ? `  ручных задач аниматоров в очереди: ${r.manual.byHand} (рендеров ${r.manual.renderByHand}), сами студией: ${r.manual.auto}${r.manual.sessions.length ? `; больше всего: ${r.manual.sessions.map((x) => `${x.session} ${x.n}`).join(', ')}` : ''}` : null,
     r.decisionWait?.n ? `  ожидание решения по сцене (от проверенного листа): медиана ${m(r.decisionWait.median)}, у 90% не дольше ${m(r.decisionWait.p90)} (решений ${r.decisionWait.n})` : null,

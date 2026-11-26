@@ -29,6 +29,7 @@ function render() {
     kpi('правок', String(n.count), `владелец ${n.owner}, менеджер ${n.manager}; исправлено ${n.fixed}; вернулись ${n.reopened}`),
     kpi('очередь: работа / ожидание', `${m(q.runMin)} / ${m(q.waitMin)}`, `задач ${q.count}, сбоев ${q.fails}`, q.waitMin > q.runMin),
     kpi('решения по сценам', `${d.approved} / ${d.changes}`, 'одобрено / нужны правки'),
+    r.limit ? kpi('лимит подписки за неделю', `${r.limit.used}% / ${r.limit.week}%`, `лимита / прошедшей недели; к сбросу в этом темпе ${r.limit.projected ?? '—'}%${r.limit.mode === 'production' ? '; ТОЛЬКО ПРОИЗВОДСТВО' : ''}${r.limit.ageMin > 360 ? `; показание ${Math.round(r.limit.ageMin / 60)} ч назад` : ''}`, r.limit.mode !== 'ok') : null,
     r.perScene ? kpi('правок людей на нарисованную сцену', r.perScene.perDrawn == null ? '—' : String(r.perScene.perDrawn), `нарисовано сцен ${r.perScene.drawn}; на сцену с правками ${r.perScene.perNoted ?? '—'}; цель ≤0,5`, r.perScene.perDrawn != null && r.perScene.perDrawn > 0.5) : null,
     r.manual ? kpi('ручных задач аниматоров', String(r.manual.byHand), `рендеров руками ${r.manual.renderByHand}; сами студией ${r.manual.auto}`, r.manual.byHand > r.manual.auto) : null,
     r.decisionWait?.n ? kpi('ожидание решения по сцене', m(r.decisionWait.median), `от проверенного листа до решения; у 90% не дольше ${m(r.decisionWait.p90)}; решений ${r.decisionWait.n}`, r.decisionWait.median > 60) : null,
