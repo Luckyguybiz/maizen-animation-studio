@@ -1,13 +1,20 @@
 #!/usr/bin/env node
 // Тест сверки картинки перед слиянием движка (studio/lib/enginekeys.mjs): node studio/tools/enginekeys_test.mjs
 import assert from 'node:assert/strict';
-import { changedShots, pictureSum, pictureLines, pictureVerdict } from '../lib/enginekeys.mjs';
+import { changedShots, sameSegment, pictureSum, pictureLines, pictureVerdict, pairBroke } from '../lib/enginekeys.mjs';
 
 // другой ключ, другое число кадров, плана нет на одном из движков: картинка другая
-const ka = new Map([['1', '10:aa'], ['2', '20:bb'], ['3', '5:cc'], ['10', '7:dd']]);
-const kb = new Map([['1', '10:aa'], ['2', '20:zz'], ['3', '6:cc'], ['11', '7:dd']]);
+const K = (count, key, legacy) => ({ count, key, ...(legacy ? { legacy } : {}) });
+const ka = new Map([['1', K(10, 'aa')], ['2', K(20, 'bb')], ['3', K(5, 'cc')], ['10', K(7, 'dd')]]);
+const kb = new Map([['1', K(10, 'aa')], ['2', K(20, 'zz')], ['3', K(6, 'cc')], ['11', K(7, 'dd')]]);
 assert.deepEqual(changedShots(ka, kb), [2, 3, 10, 11]);
 assert.deepEqual(changedShots(ka, ka), []);
+// движок сменил формулу ключа и называет прежний ключ того же куска: картинка та же, план не перерисуется
+const kn = new Map([['1', K(10, 'n1', 'aa')], ['2', K(20, 'n2', 'bb')], ['3', K(5, 'n3', 'xx')], ['10', K(8, 'n4', 'dd')]]);
+assert.deepEqual(changedShots(ka, kn), [3, 10]);
+assert.deepEqual(changedShots(kn, ka), [3, 10]);
+assert.equal(sameSegment(K(4, 'p', 'old'), K(4, 'q', 'old')), true);
+assert.equal(sameSegment(K(4, 'p'), undefined), false);
 
 const pic = { base: 'abc1234', ...pictureSum({ 'ep2-beach/part12': { shots: 39, changed: [6, 20] }, episode1: { shots: 732, changed: [] } }) };
 assert.equal(pic.changed, 2);
@@ -29,4 +36,13 @@ assert.equal(pictureVerdict(null, { revert: true }).ok, true);
 // ключи сверены не с той вершиной рабочего движка, ключи сняты не у всех планов: отказ даже со словом
 assert.equal(pictureVerdict(pic, { sameBase: false, word: 'да' }).ok, false);
 assert.equal(pictureVerdict({ base: 'x', ...pictureSum({ a: { error: 'упал' } }) }, { word: 'да' }).ok, false);
+// прогон парой: поломка это упавший движок, план, который проходил и перестал, и новые пропуски; новые промахи норм нет
+const run = (plans) => ({ plans });
+const ok = { code: 0, gaps: [], misses: [{}, {}] };
+assert.deepEqual(pairBroke(run({ a: ok, b: ok }), run({ a: ok, b: { ...ok, misses: [{}, {}, {}, {}] } })), { broke: [], missPlus: 2 });
+assert.match(pairBroke(run({ a: ok }), run({ a: { code: 1, gaps: [{}], misses: [] } })).broke[0], /a: проходил и перестал/);
+assert.match(pairBroke(run({ a: { code: 1, gaps: [{}], misses: [] } }), run({ a: { code: 1, gaps: [{}, {}], misses: [] } })).broke[0], /пропусков 1 -> 2/);
+assert.match(pairBroke(run({ a: ok }), run({ a: { code: 1, gaps: [], misses: [], error: 'TypeError: x' } })).broke[0], /движок упал/);
+// план, который и раньше не проходил с теми же пропусками, слиянию не мешает
+assert.deepEqual(pairBroke(run({ a: { code: 1, gaps: [{}], misses: [] } }), run({ a: { code: 1, gaps: [{}], misses: [] } })).broke, []);
 console.log('enginekeys: ок');

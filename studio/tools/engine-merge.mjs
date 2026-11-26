@@ -7,6 +7,13 @@
 //   node studio/tools/engine-merge.mjs work/<тема> --dry        только проверить: можно ли сейчас
 //   node studio/tools/engine-merge.mjs work/<тема> --wait 20    ждать до 20 минут, пока движок освободится, и слить в ту же секунду
 //   node studio/tools/engine-merge.mjs --busy                   кто сейчас рисует на рабочем движке
+//   node studio/tools/engine-merge.mjs work/<тема> --barrier [--picture "кто сказал и что"] [--dry]
+//        сверка и слияние одним билетом очереди: команда встаёт в очередь, в свой черёд (место одно, значит никто не
+//        рисует) сама гонит прогон парой рабочим движком и копией ветки и сливает, если ни один план не перестал
+//        проходить, пропусков не прибавилось и на картинку есть слово. Окно искать не нужно, прогон не устаревает.
+//        Фильм, который рисуется кусками (жив render-film или render-parts), слиянию барьером не мешает: кусок это
+//        отдельный билет и отдельный запуск движка, внутри куска версии не смешаются; куски после слияния выйдут на
+//        новом движке, а изменённые планы прежних кусков перерисует следующий прогон (их число команда печатает).
 //
 // Отказ (код 4), если: на sancho-engine идёт render-blocky без --check (рендер, кадры, сборка); в очереди видеокарты идёт
 // или ждёт билет, чья команда или метка называет sancho-engine (без суффикса); рабочая копия движка не чистая; ветка не
@@ -20,12 +27,13 @@
 // фильма, который уже рисовался).
 import fs from 'node:fs';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
-import { PROJECT, parseArgv, sendEvent, sessionName } from '../lib/common.mjs';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { PROJECT, DATA, parseArgv, sendEvent, sessionName, readJson } from '../lib/common.mjs';
+import { viaQueue } from '../lib/heavy.mjs';
 import { queueState } from '../lib/gpuq.mjs';
-import { pictureVerdict } from '../lib/enginekeys.mjs';
+import { pictureVerdict, pairBroke } from '../lib/enginekeys.mjs';
 
-const a = parseArgv(process.argv.slice(2), ['dry', 'busy', 'help', 'no-push']);
+const a = parseArgv(process.argv.slice(2), ['dry', 'busy', 'help', 'no-push', 'barrier']);
 if (a.help) { console.log(fs.readFileSync(new URL(import.meta.url), 'utf8').split('\n').filter((l) => l.startsWith('//')).map((l) => l.slice(3)).join('\n')); process.exit(0); }
 const ENGINE = path.join(PROJECT, 'sancho-engine');
 const git = (...args) => execFileSync('git', ['-C', ENGINE, ...args], { encoding: 'utf8', windowsHide: true }).trim();
@@ -44,7 +52,11 @@ function renders() {
   // по одному куску, и между кусками нет ни билета, ни render-blocky; слияние в такую щель дало бы один ролик на двух
   // версиях движка. Сам постановщик кусков жив всё это время: он и есть признак «рисуют»)
   const mine = rows.filter((p) => p && typeof p.CommandLine === 'string' && /render-blocky|cli-blocky|render-film|render-parts/.test(p.CommandLine) && !/sancho-engine-[a-z]/i.test(p.CommandLine) && !/--check(\s|$|")/.test(p.CommandLine));
-  return { list: mine.map((p) => ({ pid: p.ProcessId, what: p.CommandLine.replace(/^.*?(render-blocky|cli-blocky|render-film)[^ ]*\s*/, '$1 ').slice(0, 140) })) };
+  // (draws: сам рендер. Не рисуют: постановщик кусков, который между кусками только ждёт очередь; билет в ожидании
+  // (gpu.mjs и run.mjs держат команду рендера в своей строке, пока ждут место); раскладка по кэшу --cache-plan, которой
+  // ждущий билет уточняет свою оценку)
+  const draws = (c) => /render-blocky|cli-blocky/.test(c) && !/[\\/]bin[\\/](gpu|run)\.mjs/.test(c) && !/--cache-plan(\s|$|")/.test(c);
+  return { list: mine.map((p) => ({ pid: p.ProcessId, draws: draws(p.CommandLine), what: p.CommandLine.replace(/^.*?(render-blocky|cli-blocky|render-film)[^ ]*\s*/, '$1 ').slice(0, 140) })) };
 }
 /** билеты очереди видеокарты, которые рисуют на рабочем движке */
 function tickets() {
@@ -63,9 +75,72 @@ let busy = busyOf();
 if (a.busy) { console.log(R.error || (busy.length ? busy.join('\n') : 'на рабочем движке сейчас никто не рисует')); process.exit(busy.length ? 4 : 0); }
 
 const branch = a._[0];
-if (!branch) { console.error('какую ветку сливать: node studio/tools/engine-merge.mjs work/<тема> [--dry] --checked <после.json>'); process.exit(2); }
+if (!branch) { console.error('какую ветку сливать: node studio/tools/engine-merge.mjs work/<тема> [--dry] --checked <после.json> | --barrier'); process.exit(2); }
 const fail = (code, msg) => { console.error(msg); process.exit(code); };
 if (R.error) fail(4, `${R.error}: без списка процессов не сливаю`);
+const treeOf = (x) => { try { return git('rev-parse', `${x}^{tree}`); } catch { return null; } };
+
+/** ветка есть, рабочий движок на work/win и чистый, ветка его продолжает -> { tip, head } (или выход) */
+function gitChecks() {
+  if (git('rev-parse', '--abbrev-ref', 'HEAD') !== 'work/win') fail(2, `рабочий движок не на ветке work/win, а на ${git('rev-parse', '--abbrev-ref', 'HEAD')}`);
+  const dirty = git('status', '--porcelain', '--untracked-files=no');
+  if (dirty) fail(4, `рабочая копия движка не чистая:\n${dirty}`);
+  let tip;
+  try { tip = git('rev-parse', '--short', branch); } catch { fail(2, `нет ветки ${branch}`); }
+  const head = git('rev-parse', '--short', 'HEAD');
+  if (tip === head) { console.log(`work/win уже на ${head}: сливать нечего`); process.exit(0); }
+  try { git('merge-base', '--is-ancestor', 'HEAD', branch); } catch { fail(4, `${branch} не продолжает work/win (${head}): сначала перенос (git rebase work/win в своей копии) и прогон заново`); }
+  return { tip, head };
+}
+/** слить, отправить, сказать студии */
+async function merge({ head, pic, word, note = '' }) {
+  // (между проверкой и слиянием прошли миллисекунды: ещё раз, вдруг рендер только что стартовал)
+  const again = renders();
+  if (again.error || (again.list || []).some((p) => p.draws || !a.barrier)) fail(4, 'за секунду до слияния на движке стартовал рендер: не сливаю');
+  console.log(git('merge', '--ff-only', branch).split('\n').slice(-1)[0]);
+  if (!a['no-push']) { try { console.log(execFileSync('git', ['-C', ENGINE, 'push', 'origin', 'work/win'], { encoding: 'utf8', windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] }).trim() || 'отправлено на origin'); } catch (e) { console.error(`слито, но не отправлено: ${String(e.stderr || e.message).split('\n').slice(-2).join(' ')}`); } }
+  try { await sendEvent({ session: sessionName(a), stage: 'engine', status: 'done', message: `движок: work/win ${head} -> ${git('rev-parse', '--short', 'HEAD')} (${branch})${pic ? `; картинка изменится в ${pic.changed} планах из ${pic.total}${word ? ` (${word})` : ''}` : ''}${note}` }); } catch { /* студия не запущена */ }
+  console.log(`слито: work/win = ${git('rev-parse', '--short', 'HEAD')}`);
+}
+const word = typeof a.picture === 'string' ? a.picture.trim() : '';
+
+// ------------------------------------------------------------------ барьер: сверка и слияние одним билетом очереди
+if (a.barrier) {
+  const { tip, head } = gitChecks();
+  // копия, где выложена ветка: её движком идёт вторая половина прогона
+  const wt = git('worktree', 'list', '--porcelain').split(/\r?\n\r?\n/).map((b) => ({ dir: /^worktree (.+)$/m.exec(b)?.[1], ref: /^branch (.+)$/m.exec(b)?.[1] })).find((w) => w.ref === `refs/heads/${branch}`);
+  if (!wt?.dir) fail(2, `ветка ${branch} не выложена ни в одну копию движка (git worktree): сверять нечем`);
+  const copy = path.resolve(wt.dir);
+  const gitCopy = (...args) => execFileSync('git', ['-C', copy, ...args], { encoding: 'utf8', windowsHide: true }).trim();
+  if (gitCopy('status', '--porcelain', '--untracked-files=no')) fail(4, `в копии ${path.basename(copy)} есть незакоммиченные правки: закоммить, потом сливай`);
+  if (viaQueue({ label: `слияние движка ${branch}: сверка парой и слияние (барьер)`, stage: 'engine' })) await new Promise(() => {});
+  // внутри билета: место в очереди одно, значит рисовать может только задача мимо очереди
+  const me = process.env.MAIZEN_GPU_TICKET;
+  const others = (() => { try { return queueState({ clean: false }).running.filter((t) => t.id !== me && t.stage !== 'ai'); } catch { return []; } })();
+  const drawing = (R.list || []).filter((p) => p.draws), drivers = (R.list || []).filter((p) => !p.draws);
+  if (others.length || drawing.length) fail(4, `на рабочем движке рисуют мимо барьера, слияние дало бы кадры двух версий:\n  ${[...others.map((t) => `билет ${t.id}: ${t.label}`), ...drawing.map((p) => `процесс ${p.pid}: ${p.what}`)].join('\n  ')}`);
+  if (drivers.length) console.log(`фильм рисуется кусками (${drivers.length} постановщиков живы): куски после слияния выйдут на новом движке, изменённые планы прежних кусков перерисует следующий прогон`);
+  const dir = path.join(DATA, 'engine-check');
+  fs.mkdirSync(dir, { recursive: true });
+  const before = path.join(dir, `merge-${tip}-before.json`), after = path.join(dir, `merge-${tip}-after.json`);
+  const check = spawnSync(process.execPath, [path.join(PROJECT, 'studio', 'tools', 'engine-check.mjs'), '--engine', ENGINE, '--out', before, '--pair', copy, '--out-b', after, '--quiet'], { stdio: 'inherit', windowsHide: true });
+  if (check.status !== 0) fail(4, `прогон парой не прошёл (код ${check.status}): слияние не сделано`);
+  const B = readJson(before, null), F = readJson(after, null);
+  if (!B || !F || F.engine?.head !== tip || B.engine?.head !== head) fail(4, 'прогон парой снят не с тех коммитов (движок сдвинулся во время прогона?): слияние не сделано');
+  // что считается поломкой: движок упал на плане, план проходил и перестал, пропусков стало больше
+  const { broke, missPlus } = pairBroke(B, F);
+  console.log(`прогон парой: планов ${Object.keys(F.plans || {}).length}, сломалось ${broke.length}, промахов норм прибавилось ${missPlus} (подробно: node studio/tools/engine-check.mjs --diff "${before}" "${after}")`);
+  if (broke.length) fail(4, `сверка нашла поломку, слияние не сделано:\n  ${broke.join('\n  ')}`);
+  const verdict = pictureVerdict(F.picture, { sameBase: F.picture?.base === head, word });
+  for (const l of verdict.lines) console.log(l);
+  if (!verdict.ok) fail(4, verdict.why);
+  if (a.dry) { console.log(`можно сливать: work/win ${head} -> ${tip} (${branch})`); process.exit(0); }
+  console.log(`сливаю барьером: work/win ${head} -> ${tip} (${branch})`);
+  await merge({ head, pic: F.picture, word, note: drivers.length ? '; слито между кусками фильма' : '' });
+  process.exit(0);
+}
+
+// ------------------------------------------------------------------ обычное слияние: по готовому прогону, на свободном движке
 // --wait МИНУТ: окно между рендерами короткое (очередь занята почти всегда), руками в него не попасть. Команда ждёт,
 // пока на рабочем движке никто не рисует и не ждёт, и сливает в ту же секунду; остальные проверки идут после ожидания
 const waitMin = Number(a.wait) || 0;
@@ -80,15 +155,8 @@ if (busy.length && waitMin > 0) {
     busy = busyOf();
   }
 }
-if (busy.length) fail(4, `на рабочем движке рисуют, слияние дало бы кадры двух версий:\n  ${busy.join('\n  ')}\nДождись конца или договорись с хозяином рендера.`);
-if (git('rev-parse', '--abbrev-ref', 'HEAD') !== 'work/win') fail(2, `рабочий движок не на ветке work/win, а на ${git('rev-parse', '--abbrev-ref', 'HEAD')}`);
-const dirty = git('status', '--porcelain', '--untracked-files=no');
-if (dirty) fail(4, `рабочая копия движка не чистая:\n${dirty}`);
-let tip;
-try { tip = git('rev-parse', '--short', branch); } catch { fail(2, `нет ветки ${branch}`); }
-const head = git('rev-parse', '--short', 'HEAD');
-if (tip === head) { console.log(`work/win уже на ${head}: сливать нечего`); process.exit(0); }
-try { git('merge-base', '--is-ancestor', 'HEAD', branch); } catch { fail(4, `${branch} не продолжает work/win (${head}): сначала перенос (git rebase work/win в своей копии) и прогон заново`); }
+if (busy.length) fail(4, `на рабочем движке рисуют, слияние дало бы кадры двух версий:\n  ${busy.join('\n  ')}\nДождись конца, договорись с хозяином рендера или сливай барьером (--barrier: сверка и слияние одним билетом очереди).`);
+const { tip, head } = gitChecks();
 // прогон всех планов этой вершиной
 const checked = typeof a.checked === 'string' ? path.resolve(a.checked) : null;
 if (!checked || !fs.existsSync(checked)) fail(4, 'нужен прогон всех планов этой веткой: node studio/tools/engine-check.mjs --engine <копия> --out после.json (одновременно с прогоном рабочего движка), затем --checked после.json');
@@ -96,7 +164,6 @@ const run = JSON.parse(fs.readFileSync(checked, 'utf8'));
 const ageMin = (Date.now() - fs.statSync(checked).mtimeMs) / 60000;
 // (прогон годится и тогда, когда снят с другого коммита с тем же содержимым файлов: откат правки возвращает дерево
 // уже проверенного коммита, а новый прогон это ещё восемь минут процессора; 26.11.2026, откат af47405)
-const treeOf = (x) => { try { return git('rev-parse', `${x}^{tree}`); } catch { return null; } };
 const sameFiles = !!run.engine?.head && treeOf(run.engine.head) !== null && treeOf(run.engine.head) === treeOf(tip);
 if (run.engine?.head !== tip && !sameFiles) fail(4, `прогон ${path.basename(checked)} снят с ${run.engine?.head || '?'}, а вершина ${branch} это ${tip}: прогони заново`);
 if (run.engine?.dirty) fail(4, `прогон ${path.basename(checked)} снят с незакоммиченными правками: закоммить и прогони заново`);
@@ -105,17 +172,11 @@ const errors = Object.entries(run.plans || {}).filter(([, p]) => p.error).map(([
 if (errors.length) fail(4, `в прогоне движок упал на планах: ${errors.join(', ')}`);
 // картинка: в каких планах сменятся ключи кусков. Откат к уже проверенному дереву идёт без этой сверки: он возвращает
 // картинку, которую то дерево рисовало (и ключи её кусков уже в кэше)
-const pic = run.picture, word = typeof a.picture === 'string' ? a.picture.trim() : '';
+const pic = run.picture;
 const verdict = pictureVerdict(pic, { sameBase: !pic || pic.base === head || (treeOf(pic.base) !== null && treeOf(pic.base) === treeOf(head)), revert: sameFiles && run.engine?.head !== tip, word });
 for (const l of verdict.lines) console.log(l);
 if (!verdict.ok) fail(4, verdict.why);
 
 console.log(`${a.dry ? 'можно сливать' : 'сливаю'}: work/win ${head} -> ${tip} (${branch}); на движке никто не рисует; прогон ${path.basename(checked)} ${Math.round(ageMin)} мин назад, планов ${Object.keys(run.plans || {}).length}`);
 if (a.dry) process.exit(0);
-// (между проверкой и слиянием прошли миллисекунды: ещё раз, вдруг рендер только что стартовал)
-const again = renders();
-if (again.error || (again.list || []).length) fail(4, 'за секунду до слияния на движке стартовал рендер: не сливаю');
-console.log(git('merge', '--ff-only', branch).split('\n').slice(-1)[0]);
-if (!a['no-push']) { try { console.log(execFileSync('git', ['-C', ENGINE, 'push', 'origin', 'work/win'], { encoding: 'utf8', windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] }).trim() || 'отправлено на origin'); } catch (e) { console.error(`слито, но не отправлено: ${String(e.stderr || e.message).split('\n').slice(-2).join(' ')}`); } }
-try { await sendEvent({ session: sessionName(a), stage: 'engine', status: 'done', message: `движок: work/win ${head} -> ${git('rev-parse', '--short', 'HEAD')} (${branch})${pic ? `; картинка изменится в ${pic.changed} планах из ${pic.total}${word ? ` (${word})` : ''}` : ''}` }); } catch { /* студия не запущена */ }
-console.log(`слито: work/win = ${git('rev-parse', '--short', 'HEAD')}`);
+await merge({ head, pic, word });

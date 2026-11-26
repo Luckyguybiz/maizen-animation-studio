@@ -10,7 +10,9 @@ import { execFile } from 'node:child_process';
 
 export const toolOf = (engine) => path.join(engine, 'packages', 'backends', 'own', 'tools', 'render-blocky.ts');
 
-/** ключи кусков плана p ({ plan, lib }) на движке: Map(номер плана (shot), как в «план N» -> "кадров:ключ") */
+/** ключи кусков плана p ({ plan, lib }) на движке: Map(номер плана (shot), как в «план N» -> { count, key, legacy }).
+ *  legacy: ключ того же куска по прежней формуле, если движок сменил формулу ключа и подхватывает старые куски
+ *  (картинка та же, ключ другой: такой план не перерисовывается) */
 export function keysOf(engine, p) {
   return new Promise((resolve, reject) => {
     // (движок кладёт временную папку слов рядом с выходным файлом: выходной путь в своей временной папке)
@@ -22,15 +24,23 @@ export function keysOf(engine, p) {
         try {
           const j = JSON.parse(stdout.slice(stdout.indexOf('{'), stdout.lastIndexOf('}') + 1));
           if (!Array.isArray(j.keys)) throw new Error('в ответе нет keys (движок старше --keys)');
-          resolve(new Map(j.keys.map((k) => { const s = String(k), i = s.indexOf(':'); return [s.slice(0, i), s.slice(i + 1)]; })));
+          const cut = (k) => { const [id, count, key] = String(k).split(':'); return [id, { count: Number(count), key }]; };
+          const out = new Map(j.keys.map(cut));
+          for (const [id, l] of (Array.isArray(j.legacy) ? j.legacy : []).map(cut)) { const x = out.get(id); if (x && l.key !== x.key) x.legacy = l.key; }
+          resolve(out);
         } catch (e) { reject(new Error(`ответ --cache-plan не разобран: ${e.message}`)); }
       });
   });
 }
 
+/** тот же кусок на двух движках: то же число кадров и тот же ключ, в том числе ключ по прежней формуле (legacy) */
+export function sameSegment(a, b) {
+  if (!a || !b || a.count !== b.count) return false;
+  return a.key === b.key || a.key === b.legacy || a.legacy === b.key || (!!a.legacy && a.legacy === b.legacy);
+}
 /** номера планов, чья картинка на двух движках разная (другой ключ, другое число кадров или плана нет) */
 export function changedShots(ka, kb) {
-  return [...new Set([...ka.keys(), ...kb.keys()])].filter((s) => ka.get(s) !== kb.get(s)).map(Number).sort((x, y) => x - y);
+  return [...new Set([...ka.keys(), ...kb.keys()])].filter((s) => !sameSegment(ka.get(s), kb.get(s))).map(Number).sort((x, y) => x - y);
 }
 
 /** ключи плана на двух движках -> { shots, changed: [номера] } или { error } */
@@ -81,4 +91,23 @@ export function pictureVerdict(pic, { sameBase = true, revert = false, word = ''
     return { ok: false, lines, why: 'слияние меняет картинку нынешних фильмов: нужно слово координатора или владельца, для каких роликов правка (--picture "кто сказал и что"). Хозяевам этих частей скажи, какие планы перерисуются.' };
   }
   return { ok: true, lines };
+}
+
+/**
+ * Что прогон парой считает поломкой (слияние барьером с ней не идёт): движок упал на плане, план проходил и перестал,
+ * пропусков стало больше. B и F: файлы прогона рабочим движком и веткой (engine-check.mjs).
+ * -> { broke: [строки], missPlus: на сколько прибавилось промахов норм (это не поломка: их смотрит инженер) }
+ */
+export function pairBroke(B, F) {
+  const broke = [];
+  let missPlus = 0;
+  for (const [id, f] of Object.entries(F?.plans || {})) {
+    const b = B?.plans?.[id];
+    if (!f) { broke.push(`${id}: нет во втором прогоне`); continue; }
+    if (f.error) broke.push(`${id}: движок упал: ${String(f.error).slice(0, 120)}`);
+    else if (b && b.code === 0 && f.code !== 0) broke.push(`${id}: проходил и перестал (код ${f.code})`);
+    else if (b && (f.gaps?.length || 0) > (b.gaps?.length || 0)) broke.push(`${id}: пропусков ${b.gaps?.length || 0} -> ${f.gaps.length}`);
+    if (b) missPlus += Math.max(0, (f.misses?.length || 0) - (b.misses?.length || 0));
+  }
+  return { broke, missPlus };
 }
