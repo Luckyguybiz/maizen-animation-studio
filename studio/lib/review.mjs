@@ -124,6 +124,14 @@ export function sameStaging(ep) {
   for (const pf of planFiles(ep)) {
     const was = readJson(path.join(SNAP, ep, `${pf.name}.json`), null), now = readJson(pf.file, null);
     if (!was) { diffs.push(`${pf.name}: нет копии одобренного плана`); continue; }
+    // фильм с планом (эпизод 1): по сценам и битам сценария, как сцена (beatStaging ниже): дубли делят длинную реплику
+    // вторым ракурсом, и число планов меняется, а постановка та же (список инженера, п. 11)
+    if (pf.name === 'film' && Array.isArray(was._scenes) && Array.isArray(now?._scenes)) {
+      const ids = (p) => p._scenes.map((s) => s.id).join(',');
+      if (ids(was) !== ids(now)) { diffs.push(`сцены фильма другие (было ${was._scenes.length}, стало ${now._scenes.length})`); continue; }
+      for (const s of now._scenes) diffs.push(...stagingDiff(beatStaging(was, was._scenes.find((x) => x.id === s.id)), beatStaging(now, s), `${s.id}: `));
+      continue;
+    }
     const a = stagingOf(was), b = stagingOf(now), tag = pf.name === 'film' ? '' : `${pf.name}: `;
     if (a.shots.length !== b.shots.length) { diffs.push(`${tag}планов было ${a.shots.length}, стало ${b.shots.length}`); continue; }
     const shot = a.shots.findIndex((s, i) => s.on !== b.shots[i].on || s.actors.join(',') !== b.shots[i].actors.join(','));
@@ -330,6 +338,47 @@ function sliceOf(plan, sc) {
   const caps = (plan.captions || []).filter((c) => inside(c.t0)).map((c) => ({ ...c, t0: r3(c.t0 - sc.t0), t1: r3(c.t1 - sc.t0) }));
   return sha(Buffer.from(JSON.stringify({ shots, lines, caps }), 'utf8')).slice(0, 12);
 }
+/**
+ * Постановка сцены фильма с планом по битам сценария (список инженера 26.11.2026, п. 11: подгонка одной сцены): по первому
+ * плану каждого бита камера (на ком, рецепт), свет и герои (поза, лицо, место, реквизит); реплики (кто и что) и подписи.
+ * Дубли меняют длины планов, время реплик, жесты, эффекты и орбиту камеры и делят длинную реплику вторым ракурсом (число
+ * планов бита), но не это: замер 26.11.2026, сцены s04, s10, s21, s30, s35 собраны stagekit с дублями и без (у s21 16
+ * планов без дублей и 14 с ними, у s30 8 и 9), у всех битов эти поля те же. Сцена ручной постановки (нет beatOf): по
+ * каждому плану. Одобрение сцены держится, пока её постановка та же, что при решении (sceneReviews: «подогнана сама»).
+ */
+export function beatStaging(plan, sc) {
+  const shots = (plan?.shots || []).slice((sc?.shot0 || 1) - 1, sc?.shot1 || 0);
+  const bo = Array.isArray(sc?.beatOf) && sc.beatOf.length === shots.length ? sc.beatOf : null;
+  const r2 = (v) => (typeof v === 'number' ? Math.round(v * 100) / 100 : v);
+  const beats = [];
+  shots.forEach((s, i) => {
+    if (bo && i > 0 && bo[i] === bo[i - 1]) return;
+    beats.push([s.cam?.on ?? null, s.cam?.rig ?? null, s.light ?? null,
+      ...Object.entries(s.actors || {}).map(([id, a]) => [id, a.pose ?? '', a.face ?? '', (a.place || []).map(r2).join(','), (a.props || []).map((p) => p?.kind || '').join('+')].join('|')).sort()]);
+  });
+  const inside = (t) => !!sc && t >= sc.t0 - 1e-6 && t < sc.t1 - 1e-6;
+  const lines = (plan?.lines || []).filter((l) => l && inside(l.t) && typeof l.text === 'string' && l.text.trim()).map((l) => `${l.who}|${l.text.trim()}`);
+  const caps = (plan?.captions || []).filter((c) => c && inside(c.t0)).map((c) => String(c.text ?? ''));
+  return { beats, lines, caps };
+}
+const stagingPrint = (plan, sc) => sha(Buffer.from(JSON.stringify(beatStaging(plan, sc)), 'utf8')).slice(0, 12);
+/** чем постановка b отличается от a: пустой список — та же */
+export function stagingDiff(a, b, tag = '') {
+  const out = [];
+  if (a.beats.length !== b.beats.length) out.push(`${tag}битов было ${a.beats.length}, стало ${b.beats.length}`);
+  else { const bi = a.beats.findIndex((x, i) => JSON.stringify(x) !== JSON.stringify(b.beats[i])); if (bi >= 0) out.push(`${tag}бит ${bi + 1}: другие камера, свет, герои, позы, лица, места или реквизит`); }
+  if (a.lines.length !== b.lines.length) out.push(`${tag}реплик было ${a.lines.length}, стало ${b.lines.length}`);
+  else { const li = a.lines.findIndex((l, i) => l !== b.lines[i]); if (li >= 0) out.push(`${tag}реплика ${li + 1} другая: «${b.lines[li].split('|').slice(1).join('|').slice(0, 40)}»`); }
+  if (JSON.stringify(a.caps) !== JSON.stringify(b.caps)) out.push(`${tag}подписи другие`);
+  return out;
+}
+/** сколько реплик сцены с дублем (поле voice и файл на месте) */
+function voicedOf(plan, sc) {
+  const inside = (t) => t >= sc.t0 - 1e-6 && t < sc.t1 - 1e-6;
+  let lines = 0, voiced = 0;
+  for (const l of plan?.lines || []) { if (!l || !inside(l.t) || typeof l.text !== 'string' || !l.text.trim()) continue; lines++; if (l.voice && statSafe(l.voice)) voiced++; }
+  return { lines, voiced };
+}
 /** отпечаток реплик сцены (кто и что говорит, по порядку): «одобрено с правками» держится за него, а не за картинку */
 const linesPrint = (lines) => sha(JSON.stringify((lines || []).map((l) => [l.who || l.speaker || '', String(l.text || '')]))).slice(0, 12);
 const SCENE_RU = { approved: 'одобрена', waiting: 'ждёт решения', unchecked: 'ждёт проверки листа кадров аниматором', changes: 'нужны правки', drawing: 'план новее ролика, ждёт перерисовки', stale: 'изменена после черновика, ждёт перерисовки', none: 'ещё не нарисована' };
@@ -342,19 +391,22 @@ export function sceneReviews(ep) {
   // (цель ночи 26.11.2026); листы фильма читаются один раз
   let sheetOf = () => null;
   try { const m = new Map(Sheets.filmScenes(ep).map((s) => [s.key, s])); sheetOf = (key) => { const sc = m.get(key); try { return sc ? Sheets.sceneState(sc) : null; } catch { return null; } }; } catch { /* листов нет */ }
-  const item = (id, title, print, drawn, t0, t1, lp = null) => {
+  const item = (id, title, print, drawn, t0, t1, lp = null, stg = null, voiced = null) => {
     const rec = recs[id] || null;
     let state, sheet = null;
+    // подгонка по дублям (п. 11): план сцены другой, а постановка по битам та же, что при решении: одобрение держится
+    const fitted = !!(rec && rec.status === 'approved' && rec.source !== print && rec.staging && stg && rec.staging === stg);
     // «одобрить с правками» (список инженера, п. 10): реплики утверждены, голоса заказаны; правки картинки вносятся без
     // нового одобрения, пока реплики сцены те же
-    if (rec && rec.status === 'approved' && (rec.source === print || (rec.withNotes && lp && rec.lines === lp))) state = 'approved';
+    if (rec && rec.status === 'approved' && (rec.source === print || fitted || (rec.withNotes && lp && rec.lines === lp))) state = 'approved';
     else if (!drawn) state = drawn === null ? 'none' : 'drawing';
     else {
       state = rec && rec.status === 'changes' && rec.source === print ? 'changes' : 'waiting';
       sheet = sheetOf(`${ep}/${id}`);
       if (sheet && sheet.state !== 'checked') state = 'unchecked';
     }
-    return { id, key: `${ep}/${id}`, title: title || id, t0, t1, print, lines: lp, withNotes: !!(state === 'approved' && rec?.withNotes), state, stateRu: state === 'approved' && rec?.withNotes ? 'одобрена с правками: правки картинки вносятся без нового одобрения' : state === 'unchecked' && sheet ? `${SCENE_RU.unchecked} (${sheet.stateRu})` : SCENE_RU[state], approved: state === 'approved', by: rec ? byRu(rec.by) : null, time: rec?.time || null, note: rec?.note || null };
+    const fitRu = state === 'approved' && fitted ? `одобрена; план подогнан по дублям, постановка та же${voiced && voiced.lines ? ` (дубли ${voiced.voiced} из ${voiced.lines})` : ''}` : null;
+    return { id, key: `${ep}/${id}`, title: title || id, t0, t1, print, lines: lp, staging: stg, voiced, fitted: state === 'approved' && fitted, withNotes: !!(state === 'approved' && rec?.withNotes), state, stateRu: fitRu || (state === 'approved' && rec?.withNotes ? 'одобрена с правками: правки картинки вносятся без нового одобрения' : state === 'unchecked' && sheet ? `${SCENE_RU.unchecked} (${sheet.stateRu})` : SCENE_RU[state]), approved: state === 'approved', by: rec ? byRu(rec.by) : null, time: rec?.time || null, note: rec?.note || null };
   };
   const p = paths(ep);
   if (statSafe(p.plan)) {
@@ -370,7 +422,7 @@ export function sceneReviews(ep) {
     } catch { /* кусков нет */ }
     for (const s of now?._scenes || []) {
       const print = sliceOf(now, s), was = drawnBy.get(s.id);
-      const it = item(s.id, s.title, print, was === undefined ? null : was === print, s.t0, s.t1, linesPrint((now.lines || []).filter((l) => l.t >= s.t0 - 1e-6 && l.t < s.t1 - 1e-6)));
+      const it = item(s.id, s.title, print, was === undefined ? null : was === print, s.t0, s.t1, linesPrint((now.lines || []).filter((l) => l.t >= s.t0 - 1e-6 && l.t < s.t1 - 1e-6)), stagingPrint(now, s), voicedOf(now, s));
       if (it.state === 'drawing') { it.state = 'stale'; it.stateRu = SCENE_RU.stale; }
       scenes.push(it);
     }
@@ -402,8 +454,10 @@ export function decideScene(ep, sceneId, action, { by = 'owner', note } = {}) {
   by = String(by || 'owner').slice(0, 100);
   const all = loadReview(), prev = all[ep]?.scenes?.[s.id] || {}, time = new Date().toISOString(), status = action === 'changes' ? 'changes' : 'approved';
   const withNotes = action === 'approve_notes';
-  const entry = { time, status, by, source: s.print, ...(withNotes ? { withNotes: true, lines: s.lines } : {}), ...(note ? { note: String(note).slice(0, 1000) } : {}) };
-  all[ep] = { ...(all[ep] || {}), scenes: { ...(all[ep]?.scenes || {}), [s.id]: { status, source: s.print, time, by, ...(withNotes ? { withNotes: true, lines: s.lines } : {}), ...(note ? { note: entry.note } : {}), history: [...(prev.history || []), entry].slice(-20) } } };
+  // постановка сцены по битам (п. 11): по ней одобрение держится после подгонки плана по дублям
+  const stg = s.staging ? { staging: s.staging } : {};
+  const entry = { time, status, by, source: s.print, ...stg, ...(withNotes ? { withNotes: true, lines: s.lines } : {}), ...(note ? { note: String(note).slice(0, 1000) } : {}) };
+  all[ep] = { ...(all[ep] || {}), scenes: { ...(all[ep]?.scenes || {}), [s.id]: { status, source: s.print, time, by, ...stg, ...(withNotes ? { withNotes: true, lines: s.lines } : {}), ...(note ? { note: entry.note } : {}), history: [...(prev.history || []), entry].slice(-20) } } };
   fs.mkdirSync(DATA, { recursive: true });
   writeJsonAtomic(REVIEW_FILE, all);
   const after = sceneReviews(ep);

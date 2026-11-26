@@ -110,6 +110,28 @@ export function speedReport({ hours = 24, now = Date.now() } = {}) {
     }
   }
   decisions.scenes.sort((a, b) => b.changes - a.changes);
+  // подгонка сцен по дублям (lib/scenefit.mjs, список инженера, п. 11): сколько раз студия сама пересобрала план сцены
+  // и сохранила одобрение; повторное одобрение после дублей — одобрение сцены, у которой уже было одобрение той же
+  // постановки (его не должно быть: цель 0)
+  const fits = { runs: 0, carried: 0, refused: 0, failed: 0, pending: 0, sec: null, reapproved: 0 };
+  try {
+    const secs = [];
+    for (const l of fs.readFileSync(path.join(DATA, 'scenefit.jsonl'), 'utf8').trim().split('\n')) {
+      let x; try { x = JSON.parse(l); } catch { continue; }
+      if (!x || Date.parse(x.at) < since || x.skip) continue;
+      if (x.pending) { fits.pending++; continue; }
+      if (!x.ok) { fits.failed++; continue; }
+      if (!x.changed) continue;
+      fits.runs++;
+      if (x.carried) fits.carried++; else if (x.approvedBefore) fits.refused++;
+      if (x.ms > 0) secs.push(x.ms / 1000);
+    }
+    fits.sec = secs.length ? Math.round(median(secs)) : null;
+  } catch { /* подгонок не было */ }
+  for (const r of Object.values(review)) for (const rec of Object.values(r?.scenes || {})) {
+    const h = (rec.history || []).filter((e) => e.status === 'approved');
+    for (let i = 1; i < h.length; i++) if (Date.parse(h[i].time) >= since && h[i].staging && h.slice(0, i).some((e) => e.staging === h[i].staging)) fits.reapproved++;
+  }
   // замер проверки кадров моделью (studio/tools/oai-measure.mjs): доля правок владельца, которые модель поймала бы
   let ai = [];
   try { const dir = path.join(DATA, 'ai-measure'); ai = fs.readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => readJson(path.join(dir, f), null)).filter(Boolean).sort((a, b) => (b.recall ?? 0) - (a.recall ?? 0)); } catch { /* замера нет */ }
@@ -128,7 +150,7 @@ export function speedReport({ hours = 24, now = Date.now() } = {}) {
     }
     marks = { byClass: p.byClass, marks: p.marks, markMin: r1(median(mins)), checks: mins.length };
   } catch { /* листов нет */ }
-  return { hours, since: new Date(since).toISOString(), now: new Date(now).toISOString(), notes, queue, renders, decisions, ai, marks };
+  return { hours, since: new Date(since).toISOString(), now: new Date(now).toISOString(), notes, queue, renders, decisions, fits, ai, marks };
 }
 
 /** итоги рендеров по журналам очереди (studio/data/logs): где уходит время рендера */
@@ -177,6 +199,7 @@ export function speedText(r) {
     r.ai?.length ? `  проверка кадров моделью: ${r.ai.map((x) => `${x.model} ловит ${x.recall}% правок (${x.caught} из ${x.answered}), находок на кадр ${x.issuesPerFrame}`).join('; ')}` : null,
     r.marks?.marks ? `  точность модели по отметкам аниматоров: ${Object.entries(r.marks.byClass).filter(([, v]) => v.n).map(([k, v]) => `${k} ${Math.round(v.precision * 100)}% из ${v.n}${v.muted ? ' (приглушён)' : ''}`).join(', ')}; разметка листа ${m(r.marks.markMin)} (листов ${r.marks.checks})` : null,
     `  решения по сценам: одобрено ${r.decisions.approved}, «нужны правки» ${r.decisions.changes}${r.decisions.scenes.length ? ` (${r.decisions.scenes.slice(0, 4).map((x) => `${x.scene} ×${x.changes}`).join(', ')})` : ''}`,
+    r.fits && (r.fits.runs || r.fits.failed || r.fits.pending || r.fits.reapproved) ? `  подгонка сцен по дублям (студия сама): ${r.fits.runs}, одобрение сохранено ${r.fits.carried}, постановка изменилась ${r.fits.refused}, не собралось ${r.fits.failed}, отложено ${r.fits.pending}; медиана ${r.fits.sec ?? '—'} с; повторных одобрений после дублей ${r.fits.reapproved} (цель 0)` : null,
     n.scenes.length ? `  больше всего правок: ${n.scenes.slice(0, 5).map((x) => `${x.scene} ${x.n}`).join(', ')}` : null];
   return out.filter(Boolean).join('\n');
 }

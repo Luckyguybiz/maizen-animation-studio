@@ -11,6 +11,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { parseArgv, sendEvent } from '../lib/common.mjs';
+import { refitScene, fitLine } from '../lib/scenefit.mjs';
 
 const STUDIO = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const PROJECT = path.dirname(STUDIO);
@@ -39,12 +40,23 @@ const tail = out.split('\n').filter(Boolean).slice(-3).join(' / ').slice(0, 300)
 const min = ((Date.now() - t) / 60000).toFixed(1);
 say(out.split('\n').slice(-12).join('\n'));
 if (a.dry) { say(`${key}: проба заказа, код ${r.status}`); process.exit(r.status ?? 1); }
+// подгонка плана сцены под дубли сама (список инженера, п. 11): stagekit и film.py, сверка постановки по битам
+const refit = async () => {
+  let f;
+  try { f = await refitScene(ep, scene); } catch (e) { f = { ep, scene, ok: false, why: e.message }; }
+  const line = fitLine(f);
+  say(line);
+  if (!f.skip) await sendEvent({ stage: 'plan', status: f.ok ? 'done' : f.pending ? 'progress' : 'error', scene: key, session: 'Студия: подгонка сцены', message: line, source: 'agent' }).catch(() => {});
+  return f;
+};
 if (r.status === 0) {
-  await event('done', `${key}: голоса сцены готовы (дубли v4 в takes.json, ${min} мин). Аниматору: подгони планы сцены под длины дублей (stagekit читает takes.json), затем node studio/bin/review.mjs fit --ep ${ep}`);
+  await event('done', `${key}: голоса сцены готовы (дубли v4 в takes.json, ${min} мин); план сцены под дубли студия подгоняет сама`);
+  await refit();
 } else if (r.status === 4) {
   await event('error', `${key}: голоса не заказаны, ворота не пустили: ${tail}`);
 } else if (r.status === 1) {
   await event('progress', `${key}: часть реплик без дубля (${tail}); повтор закажет остальное: node studio/bin/scene-voices.mjs --ep ${ep} --scene ${scene}`);
+  await refit();   // пришедшие дубли уже в плане: длины по ним
 } else {
   await event('error', `${key}: заказ голосов упал (код ${r.status}): ${tail}`);
 }

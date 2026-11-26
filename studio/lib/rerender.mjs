@@ -129,7 +129,10 @@ export function planFilmDue(film, { tickets = [], staleScenes = 0, now = Date.no
   const render = path.join(SERIES, film, 'render'), plan = statSafe(path.join(render, 'film.json'));
   if (!plan || !staleScenes) return null;
   const why = (w) => ({ film, why: w });
-  if (now - plan.mtimeMs < QUIET_MS) return why(`план правят: тишина ${Math.floor((now - plan.mtimeMs) / 60000)} мин из 10`);
+  // план фильма записала подгонка сцены по дублям (lib/scenefit.mjs, п. 11): его не правят руками, ждать тишины незачем
+  const fit = readJson(path.join(DATA, 'scenefit.json'), null)?.films?.[film];
+  const byFit = !!fit && Math.abs((Number(fit.filmMtime) || 0) - plan.mtimeMs) < 1500;
+  if (!byFit && now - plan.mtimeMs < QUIET_MS) return why(`план правят: тишина ${Math.floor((now - plan.mtimeMs) / 60000)} мин из 10`);
   if (Object.keys(holds(now)).some((k) => k.startsWith(`${film}/`))) return why('сцену фильма удерживает сессия');
   if (tickets.some((t) => t.scene === film || String(t.scene || '').startsWith(`${film}/`))) return why('черновик уже в очереди');
   let busy = false;

@@ -14,7 +14,7 @@ import path from 'node:path';
 import os from 'node:os';
 import {
   STUDIO, PROJECT, SERIES, SCENES, VOICE_WORK, DATA, FRAMES, MEDIA, UI, EVENTS_FILE, NOTES_FILE, HOST, PORT, ROOTS, GPU_DIR, KNOWN_SESSIONS, NO_SESSION, EXT,
-  ensureDirs, normalizeEvent, appendEventLine, resolveFileUrl, fileUrl, kindOf, statSafe, isInside, sendEvent,
+  ensureDirs, normalizeEvent, appendEventLine, resolveFileUrl, fileUrl, kindOf, statSafe, isInside, sendEvent, readJson,
 } from './lib/common.mjs';
 import { buildState, episodeToScene, shotAt } from './lib/state.mjs';
 import * as N from './lib/notes.mjs';
@@ -22,6 +22,7 @@ import * as Sheets from './lib/sheets.mjs';
 import * as Seg from './lib/segcache.mjs';
 import * as Join from './lib/join.mjs';
 import * as Rerender from './lib/rerender.mjs';
+import * as SceneFit from './lib/scenefit.mjs';
 import * as Board from './lib/board.mjs';
 import * as OAI from './lib/oaicheck.mjs';
 import { speedReport } from './lib/speed.mjs';
@@ -38,7 +39,7 @@ import { queueState, readTickets, writeConfig, removeTicket, ensureGpuDirs, TICK
 import { machineConfig, heavyOutsideAsync, limitTreeAsync } from './lib/machine.mjs';
 import { productionState, publishState, episodeDirs } from './lib/production.mjs';
 import { modelsState } from './lib/models.mjs';
-import { filmReview, decide, byRu, animationFinal, montageReview, assetsReview, FILM_ID, voicesState, fit as fitReview, sceneReviews, decideScene } from './lib/review.mjs';
+import { filmReview, decide, byRu, animationFinal, montageReview, assetsReview, FILM_ID, voicesState, fit as fitReview, sceneReviews, decideScene, loadReview } from './lib/review.mjs';
 import { sheetState, loadSheet, filmPaths } from './lib/assets.mjs';
 import { startFinal, finalState } from './lib/finalrun.mjs';
 import * as G from './lib/gate.mjs';
@@ -1485,6 +1486,53 @@ function autoBoard() {
   }
 }
 setInterval(autoBoard, 30000).unref();
+
+// Подгонка сцены по дублям (lib/scenefit.mjs, список инженера, п. 11): отложенная (сцена была удержана сессией)
+// повторяется сама, когда удержания нет, по одной. И одобрение фильма из одобренных сцен: все сцены одобрены, а сборка
+// тогда была несвежей (сцены подогнаны по дублям после черновика) — фильм одобряется сам, как только черновик свежий,
+// тем же путём, что при последнем решении по сцене (sceneDecision), без запуска финала.
+let fitRun = null;
+const filmAutoNo = new Map(), filmAutoMemo = new Map();
+function autoSceneFit() {
+  if (!(fitRun && pidAlive(fitRun))) {
+    fitRun = null;
+    let p = null; try { p = SceneFit.duePending(); } catch { /* */ }
+    if (p) {
+      try {
+        const child = spawn(process.execPath, [path.join(STUDIO, 'bin', 'scenefit.mjs'), '--ep', p.ep, '--scene', p.scene], { cwd: PROJECT, detached: true, windowsHide: true, stdio: 'ignore' });
+        child.on('error', () => { fitRun = null; });
+        child.unref();
+        fitRun = child.pid;
+        log(`подгонка сцены сама: ${p.key} (была отложена: ${p.why})`);
+      } catch (e) { log(`подгонка сцены ${p.key} не запустилась: ${e.message}`); }
+    }
+  }
+  for (const film of Sheets.sheetFilms()) {
+    let key = film;
+    try {
+      // дёшево сначала: решений по сценам нет или их меньше, чем сцен в плане фильма, — сверять нечего
+      const recs = Object.values(loadReview()[film]?.scenes || {}).filter((x) => x.status === 'approved').sort((x, y) => Date.parse(y.time) - Date.parse(x.time));
+      if (!recs.length) continue;
+      const fp = path.join(SERIES, film, 'render', 'film.json');
+      const total = fs.existsSync(fp) ? (readJson(fp, null)?._scenes?.length || 0) : 0;
+      if (total && recs.length < total) continue;
+      // сверка уже отказала по тем же решениям, плану и сборке: не повторять её каждую минуту (раз в 10 минут всё же)
+      const memo = [Math.floor(Date.now() / 600000), statSafe(path.join(DATA, 'review.json'))?.mtimeMs, statSafe(fp)?.mtimeMs, statSafe(path.join(SERIES, film, 'render', 'film-draft.src'))?.mtimeMs, statSafe(path.join(SERIES, film, 'film', `${film}.mp4`))?.mtimeMs].join('|');
+      if (filmAutoMemo.get(film) === memo) continue;
+      filmAutoMemo.set(film, memo);
+      const sr = sceneReviews(film);
+      if (!sr.total || sr.approved !== sr.total) continue;
+      const fr = filmReview(film);
+      if (!fr || fr.approved || !fr.draftFresh) continue;
+      key = `${film}|${fr.print}`;
+      if (filmAutoNo.has(key)) continue;
+      const by = recs[0]?.by || 'owner';
+      reviewDecision(film, 'approve', { by, note: 'все сцены одобрены по одной; фильм одобрен, когда сборка стала свежей', start: false });
+      log(`${film}: все сцены одобрены, сборка свежая: фильм одобрен сам (${byRu(by)})`);
+    } catch (e) { filmAutoNo.set(key, Date.now()); log(`одобрение фильма из сцен ${film}: ${e.message}`); }
+  }
+}
+setInterval(autoSceneFit, 60000).unref();
 
 // Регулятор мест очереди видеокарты (координатор 26.11.2026: при одной задаче машина простаивала на ~70%: видеокарта
 // 0-8% и 55 Вт, процессор 25-31%). Два места, пока весь процессор занят не больше чем на 70% (задачи очереди и так идут на половине потоков,
