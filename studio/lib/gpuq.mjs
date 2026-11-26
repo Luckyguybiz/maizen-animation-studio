@@ -133,6 +133,20 @@ export async function tryAcquire(id, { busyForeign = 0, vramOk = true, vramWhy =
       if (me.why !== vramWhy) { me.why = vramWhy; writeTicket(me); }
       return { ok: false, q, position: me.position, foreign, freeNow, why: vramWhy };
     }
+    // Голова очереди не берёт свободное место дольше 30 с при пустой машине: её процесс считает порядок иначе (старая
+    // версия этого файла после смены порядка: 26.11.2026 очередь стояла пустой, пока старые процессы ждали срочную
+    // задачу, а та — их). Тогда место берёт тот, кто это видит (не модель, видеопамяти хватает)
+    if (first && first.id !== id && fits && vramOk && !yields(me) && q.running.length === 0) {
+      const since = me.headWait?.id === first.id ? Date.parse(me.headWait.at) : NaN;
+      if (!Number.isFinite(since)) { me.headWait = { id: first.id, at: new Date().toISOString() }; writeTicket(me); }
+      else if (Date.now() - since > 30000) {
+        me.state = 'running'; me.bypassed = first.id;
+        delete me.why; delete me.headWait; delete me.position;
+        me.started = new Date().toISOString();
+        writeTicket(me);
+        return { ok: true, q };
+      }
+    } else if (me.headWait) { delete me.headWait; writeTicket(me); }
     if (first?.id === id && fits) {
       me.state = 'running';
       delete me.why;
