@@ -31,7 +31,9 @@ const OLD = path.resolve(PROJECT, String(a.engine ?? 'sancho-engine')), NEW = pa
 const only = a.only ? new Set(String(a.only).split(',')) : null;
 if (viaQueue({ label: `перенос кэша кусков под ключ ${path.basename(NEW)}`, stage: 'check' })) await new Promise(() => {});
 
-const segments = process.env.SANCHO_SEGMENTS ? path.resolve(process.env.SANCHO_SEGMENTS) : path.join(OLD, '.cache', 'segments');
+// (кэш кусков один, у рабочего движка: у копии движка своя папка .cache может быть пустой, а не ссылкой на общий кэш;
+// 26.11.2026 второй проход с копией в роли прежнего движка не нашёл ни одного куска из 2740)
+const segments = process.env.SANCHO_SEGMENTS ? path.resolve(process.env.SANCHO_SEGMENTS) : path.join(PROJECT, 'sancho-engine', '.cache', 'segments');
 const { libraryDeps } = await import(pathToFileURL(path.join(NEW, 'packages/backends/own/src/library-deps.ts')).href);
 /** текст зависимостей мира библиотеки (все куски мира) по новому движку */
 const worldOf = (lib) => { try { return libraryDeps(lib)?.of(['zone:at:0,0,0']) ?? null; } catch { return null; } };
