@@ -60,3 +60,6 @@ for g in ('slide', 'wall', 'ground'):
     accept_final(f'{g} JJ@16', 'JJ в броске падает на песок')
     accept_final(f'{g} BOSS@34', 'главарь пятится и падает на спину')
 accept_final('wall P2@1', 'разбойник ловит мяч и держит его перед собой: руки в мяче, как в хвате игры')
+# (the referee goes over the back of his chair at the end of the shot (ec834b59): for its last half second he is behind
+# the seat, on purpose; the cut to him on the sand is the fall)
+accept_final('sight MIK@23', 'судья опрокидывается за спинку вышки и последние полсекунды скрыт сиденьем; падение показывает склейка на песок')
