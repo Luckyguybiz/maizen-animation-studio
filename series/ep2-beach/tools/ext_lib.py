@@ -850,6 +850,10 @@ def finish(music=None):
     # (#286, #289, the owner 26.11: «больше раскадровок»: a shot of two lines over 3.2 s gets its second angle)
     subprocess.run(['node', os.path.join(HERE_TOOLS, 'ext_split.mjs'), os.path.join(EP, 'scenes', pid, 'plan.json'), '--min', '3.2'] + pref, check=True)
     clear_lenses(os.path.join(EP, 'scenes', pid, 'plan.json'))
+    # the effects of the game once more, after the passes above: ep2lib.done lays them before dig_with_spades and
+    # carry_through give the hands their spades and their digging, and every dig so added was left without its crumbs
+    # and its sound (the finals standard, 26.11: x05, 33 lines «dig без эффекта игры»). Only what is missing is added.
+    subprocess.run(['node', os.path.join(HERE_TOOLS, 'auto-effects.mjs'), plan_file], check=True)
     if before and open(plan_file, 'rb').read() == before[0]:
         os.utime(plan_file, ns=(before[1].st_atime_ns, before[1].st_mtime_ns))
         print(f'{pid}: план не изменился, время файла прежнее (перерисовки не будет)')
