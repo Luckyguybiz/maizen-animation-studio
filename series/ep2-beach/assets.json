@@ -2,7 +2,7 @@
  "schema": "maizen-assets/1",
  "film": "ep2-beach",
  "_doc": "Лист фильма: герои, костюмы, предметы, мобы и места, подготовленные до анимации (studio/README.md, «Лист героев и реквизита»). Правит аниматор; собрать заново из планов: node studio/tools/assets.mjs collect --film ep2-beach. В плане сцены можно использовать только то, что есть в листе.",
- "updated": "2026-11-26T01:58:50.998Z",
+ "updated": "2026-11-26T03:15:41.184Z",
  "by": "Ночь: пляж, правки",
  "heroes": [
   {
@@ -157,8 +157,9 @@
   },
   {
    "kind": "bucket",
-   "what": "своя модель",
-   "source": "model",
+   "what": "предмет игры bucket",
+   "source": "game",
+   "item": "bucket",
    "use": [
     "hand",
     "scene"
@@ -172,8 +173,7 @@
    },
    "card": "assets/item-bucket.png",
    "note": "ведро (предмет игры)",
-   "cardFrom": "frame",
-   "frame": "assets/frame-bucket.jpg"
+   "cardFrom": "texture"
   },
   {
    "kind": "cake",
@@ -260,7 +260,7 @@
   },
   {
    "kind": "clock",
-   "what": "своя модель",
+   "what": "предмет игры clock",
    "source": "game",
    "item": "clock",
    "use": [
@@ -273,8 +273,9 @@
     "who": "HOST",
     "t": 0.5
    },
-   "card": null,
-   "note": "секундомер ведущего (часы игры)"
+   "card": "assets/item-clock.png",
+   "note": "секундомер ведущего (часы игры)",
+   "cardFrom": "stub"
   },
   {
    "kind": "contest_sign",
@@ -733,8 +734,9 @@
   },
   {
    "kind": "water_bucket",
-   "what": "своя модель",
-   "source": "model",
+   "what": "предмет игры water_bucket",
+   "source": "game",
+   "item": "water_bucket",
    "use": [
     "hand",
     "scene"
@@ -745,8 +747,9 @@
     "shot": 5,
     "t": 0.5
    },
-   "card": null,
-   "note": "ведро с морской водой (предмет игры)"
+   "card": "assets/item-water_bucket.png",
+   "note": "ведро с морской водой (предмет игры)",
+   "cardFrom": "texture"
   },
   {
    "kind": "wave",
@@ -786,7 +789,7 @@
    "first": {
     "plan": "part3",
     "shot": 17,
-    "t": 0.05
+    "t": 0.5
    },
    "card": "assets/mob-chicken.png",
    "cardFrom": "frame",
