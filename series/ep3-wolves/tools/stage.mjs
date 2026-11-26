@@ -368,7 +368,7 @@ function foreClear(eye, look, fovDeg, circles) {
   });
 }
 // a hero's lens computed by this tool (distance from the head, the angle): near a creature (see buildScene)
-const HERO_LENS = { face: [2.8, 34], close: [3.8, 40], medium: [6, 44], full: [8.5, 46], wide: [13, 50], low: [5.5, 52], side: [6, 44], behind: [6, 46], high: [9, 50], worm: [3.5, 56], top: [8, 56] };
+const HERO_LENS = { est: [21, 50], face: [2.8, 34], close: [3.8, 40], medium: [6, 44], full: [8.5, 46], wide: [13, 50], low: [5.5, 52], side: [6, 44], behind: [6, 46], high: [9, 50], worm: [3.5, 56], top: [8, 56] };
 /** no block near the lens across the width of its frame: rays to the frame's sides and middle, 6 studs out, over the
  *  ground (the den's hill came into the frame's side at the end of a pan, the way to the shell free all along, s31) */
 function frameClear(eye, look, fovDeg) {
@@ -675,18 +675,29 @@ export function buildScene(sc, takes = {}, fixes = loadFixes(sc.id)) {
     // (not for a hero who goes away in the beat: the engine's lens follows him, this one stayed on the spot he left and
     // its second angle showed an empty path, s23)
     const goes = (beat.acts?.[beat.on] ?? []).some((x) => x.walk && x.walk.some((q) => humanAt[beat.on] && Math.hypot(q[0] - humanAt[beat.on][0], q[1] - humanAt[beat.on][1]) > 2));
-    const hp = !isMob(beat.on) && beat.on !== 'CAM' && beat.lens !== 'point' && !goes && !beat._est ? humanAt[beat.on] : null;
+    let hp = !isMob(beat.on) && beat.on !== 'CAM' && beat.lens !== 'point' && !goes ? humanAt[beat.on] : null;
+    // (the opening wide shot of a hero who walks: from the middle of his way, far enough to hold all of it)
+    let estFar = 0;
+    if (!hp && goes && beat._est && humanAt[beat.on]) {
+      const h0 = humanAt[beat.on], way = [[h0[0], h0[1]]];
+      for (const x of beat.acts[beat.on]) if (x.walk) for (const q of x.walk) way.push(q);
+      const E = way[way.length - 1]; estFar = Math.hypot(E[0] - h0[0], E[1] - h0[1]);
+      hp = [(h0[0] + E[0]) / 2, (h0[1] + E[1]) / 2, h0[2], h0[3]];
+    }
     const nearMobs = hp ? present.filter((k) => Math.hypot(mob[k].x - hp[0], mob[k].z - hp[1]) < 5.5) : [];
     // (and Mikey's bush: the engine's checks do not count its leaves as a body, and it stood before the hunter, s29)
     const bush = beat.on !== 'BMKB' && humanAt.BMKB && (!beat.cast || beat.cast.includes('BMKB')) && hp && Math.hypot(humanAt.BMKB[0] - hp[0], humanAt.BMKB[1] - hp[1]) < 6;
-    if (nearMobs.length || bush) {
+    // (and the scene's first, wide shot: from 21 studs, clear of the posts and bodies near the lens: a post of the stall
+    // stood in a quarter of s41's opening)
+    const inRoomNow = hp && inRoom([hp[0], hp[1]]);
+    if (hp && (nearMobs.length || bush || beat._est) && !inRoomNow) {
       const k2 = cast[beat.on]?.scale ?? 1, h0 = hp[3] ?? 0;
       const poses = [poseOf[beat.on], ...(beat.acts?.[beat.on] ?? []).filter((x) => x.pose).map((x) => x.pose)];
-      const lens = beat.lens ?? 'medium', [d0, fov] = HERO_LENS[lens] ?? HERO_LENS.medium;
+      const lens = beat._est ? 'est' : beat.lens ?? 'medium', [d0, fov] = HERO_LENS[lens] ?? HERO_LENS.medium;
       const headY = h0 + (poses.every((q) => /sit|sleep|lie/.test(q ?? '')) ? 2.6 : 4.6) * k2;
-      const look = [hp[0], headY - (lens === 'wide' || lens === 'full' ? 1.4 * k2 : lens === 'medium' ? 0.6 * k2 : 0.15), hp[1]];
-      const face = fwd(hp[2] ?? 0), dist = d0 * Math.max(0.7, k2);
-      const eyeY = lens === 'low' ? Math.max(0.9, look[1] - 1.2) : lens === 'high' ? look[1] + 6 : look[1] + 0.35;
+      const look = [hp[0], headY - (lens === 'wide' || lens === 'full' || lens === 'est' ? 1.4 * k2 : lens === 'medium' ? 0.6 * k2 : 0.15), hp[1]];
+      const face = fwd(hp[2] ?? 0), dist = lens === 'est' ? Math.max(d0, estFar * 1.2) : d0 * Math.max(0.7, k2);
+      const eyeY = lens === 'low' ? Math.max(0.9, look[1] - 1.2) : lens === 'high' ? look[1] + 6 : lens === 'est' ? look[1] + 4.5 : look[1] + 0.35;
       const blk = [];
       for (const k of present) blk.push(...bodyCircles(mob[k], MOBS[k]));
       for (const [k, p] of Object.entries(humanAt)) if (k !== beat.on && k !== 'CAM' && p && (!beat.cast || beat.cast.includes(k))) blk.push([p[0], p[1], k === 'BMKB' ? 1.6 : 1.2 * (cast[k]?.scale ?? 1)]);
@@ -720,7 +731,7 @@ export function buildScene(sc, takes = {}, fixes = loadFixes(sc.id)) {
         const away = (c, o) => Math.abs(c.side - o.side) >= 55 || (Math.abs(c.side - o.side) >= 30 && Math.abs(c.kd - o.kd) >= 0.4);
         const alt1 = cands.find((c) => away(c, pick)), alt2 = alt1 && cands.find((c) => away(c, pick) && away(c, alt1));
         const cuts = [alt1, alt2].filter(Boolean).map((c) => ({ lens: 'point', eye: c.eye.map(r3), look: look.map(r3), fov: fovOf(c.d) }));
-        beat.cut = fix.cut !== false && cuts.length ? cuts : false;
+        beat.cut = fix.cut !== false && cuts.length && !beat._est ? cuts : false;
       }
     }
     // effects on a creature: at its head
@@ -1015,6 +1026,10 @@ export function buildScene(sc, takes = {}, fixes = loadFixes(sc.id)) {
   });
   // the camera's stand-in is under the ground on purpose
   plan.shots.forEach((s, k) => plan.accept.push({ gap: `ground CAM@${k + 1}`, why: 'держатель объектива под землёй, его не видно' }));
+  // and the standard's measures of the hero of a shot do not apply to it: in a creature's shot the foreground, the head
+  // behind a block and the face covered are measured to this stand-in 60 studs under the ground, not to the creature
+  // (96 misses of 358 were these). Only for CAM, the one hero that is never seen
+  plan.shots.forEach((s, k) => { if (s.cam?.on === 'CAM') for (const n of ['fore', 'veil', 'hand']) plan.accept.push({ gap: `${n} CAM@${k + 1}`, why: 'мера стандарта до подставного героя под землёй, не до зверя плана: в кадре его нет' }); });
   // the scene's music: one piece under the whole scene, quiet under the sounds, faded at the end
   const mf = musicFile(sc.id);
   if (mf) plan.audio = { ...(plan.audio ?? {}), music: { file: mf, gain: -9, fadeIn: 0.6, fadeOut: 1.2 } };
