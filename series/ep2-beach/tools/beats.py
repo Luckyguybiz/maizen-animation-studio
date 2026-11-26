@@ -9,8 +9,8 @@ BEATS = {
     'part12': {
         # JJ has shaken the water off onto his sister: he points at her, soaked, and doubles up again
         35: {'JJ': [{'t': 1.5, 'pose': 'point_laugh', 'dur': 0.3}, {'t': 2.1, 'pose': 'laugh_bend', 'dur': 0.3}]},
-        # JJ at the pier's end looks for Mikey over the water, his back to us: left, right, then the ring (#66)
-        17: {'JJ': [{'t': 0.3, 'turn': 30, 'dur': 0.35}, {'t': 0.85, 'turn': -30, 'dur': 0.35}]},
+        # (JJ at the pier's end looking for Mikey, left, right, was put at 17, the sister's throw, where he is a speck far
+        # off: it was meant for 18, his back to us; since #297 that shot has his search in part12.py itself)
     },
     'part2v': {
         # (26.11: the posts of the umpire's chair are gone from the world, #244, but a change of the zone is not in the key of a

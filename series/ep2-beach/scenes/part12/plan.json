@@ -4667,19 +4667,7 @@
      ],
      "pose": "stand_worried",
      "face": "worry",
-     "life": false,
-     "act": [
-      {
-       "t": 0.3,
-       "turn": 30,
-       "dur": 0.35
-      },
-      {
-       "t": 0.85,
-       "turn": -30,
-       "dur": 0.35
-      }
-     ]
+     "life": false
     }
    },
    "cam": {
@@ -4872,6 +4860,24 @@
      ],
      "pose": "stand_worried",
      "face": "worry",
+     "act": [
+      {
+       "t": 0.1,
+       "pose": "look_left",
+       "dur": 0.4
+      },
+      {
+       "t": 0.7,
+       "pose": "look_right",
+       "dur": 0.45
+      },
+      {
+       "t": 1.3,
+       "pose": "point_forward",
+       "face": "surprise",
+       "dur": 0.2
+      }
+     ],
      "life": false
     },
     "MIKF": {
@@ -4918,16 +4924,17 @@
    "cam": {
     "on": "JJ",
     "eye": [
-     -4.941,
-     6.5,
-     -98.664
+     -9.888,
+     5,
+     -102.097
     ],
     "look": [
-     19,
-     3,
-     -83.45
+     17,
+     8.5,
+     -85.1
     ],
-    "fov": 44
+    "fov": 50,
+    "back": true
    },
    "fx": [
     {
@@ -4965,18 +4972,18 @@
     {
      "kind": "duckring",
      "at": [
-      15,
-      22,
-      -68
+      14,
+      28,
+      -76
      ],
      "to": [
       5,
-      14,
+      10.2,
       -95
      ],
      "tm": 0,
      "dur": 1.75,
-     "arc": 3,
+     "arc": 0.5,
      "spin": 900,
      "scale": 0.09
     },
@@ -5040,6 +5047,15 @@
      "yaw": 57,
      "spin": -24,
      "t0": 0.867
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -185,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
     },
     {
      "kind": "seabuoy",
@@ -5178,16 +5194,7 @@
     }
    ],
    "back": true,
-   "gaze": {
-    "at": [
-     45,
-     1,
-     -62
-    ],
-    "who": [
-     "JJ"
-    ]
-   }
+   "keep_hands": true
   },
   {
    "dur": 1.06,
@@ -10378,7 +10385,7 @@
     "gain": -6
    },
    {
-    "t": 30.27,
+    "t": 30.97,
     "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/entity/player/attack/sweep2.ogg",
     "gain": -8
    },

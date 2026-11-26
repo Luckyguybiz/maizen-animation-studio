@@ -144,14 +144,23 @@ _J12 = (PE[0], PE[1] + 3)
 _D12 = (SEA_MIK[0] - _J12[0], SEA_MIK[1] - _J12[1])
 _U12 = (_D12[0] / math.hypot(*_D12), _D12[1] / math.hypot(*_D12))
 FIN12 = swim('fin', (MX + 7, MZ + 1), (MX + 1, MZ + 7), 1.3, scale=FIN_SCALE)
+# (the owner, 26.11, #297: «не понятно зачем этот кадр, он смотрит в бок»: JJ stood still with his back to us for the
+# whole shot and the duck flew above the frame from start to end, 1.8 s with nothing seen to happen. Now the line he
+# says over it, «Mikey? Where are you?», is acted: he looks left, then right, then spots Mikey and points at him, and the
+# duck is seen: it comes in at the top of the frame from the beach side at 0.7 s and falls to just over his head at the
+# cut to the bonk. The lens further back and a little up, for the sky the duck falls through.)
 t = shot(1.3, {
-    'JJ': actor(*_J12, yaw_to(_J12, SEA_MIK), 'stand_worried', 'worry', dy=2.5, life=False),
+    'JJ': actor(*_J12, yaw_to(_J12, SEA_MIK), 'stand_worried', 'worry', dy=2.5, life=False,
+                act=[{'t': 0.1, 'pose': 'look_left', 'dur': 0.4}, {'t': 0.7, 'pose': 'look_right', 'dur': 0.45},   # (glances of 0.25 s: the check's jerk)
+                     {'t': 1.3, 'pose': 'point_forward', 'face': 'surprise', 'dur': 0.2}]),
     'MIKF': actor(MX, MZ, 160, 'idle_relaxed', 'cry', act=[{'t': 0.0, 'pose': 'scared_hands_up'}], dy=-1.9),
-}, cam('JJ', [_J12[0] - 10 * _U12[0] - 3.5 * _U12[1], 6.5, _J12[1] - 10 * _U12[1] + 3.5 * _U12[0]], [_J12[0] + 0.35 * _D12[0], 3.0, _J12[1] + 0.35 * _D12[1]], 44), back=True, yaw_ok=True,   # (the sheet: aimed at Mikey, JJ was under the frame) behind him on the line to Mikey, aimed a third of the way out: JJ's back low in the frame, Mikey and the fin beyond
-    gaze={'at': [SEA_MIK[0], 1.0, SEA_MIK[1]], 'who': ['JJ']},
-    props=[prop('duckring', [PE[0] + 10, 22, PE[1] + 30], to=[PE[0], 14, PE[1] + 3], tm=0.0, dur=1.3, arc=3, spin=900, scale=RING)] + FIN12[0],
+}, cam('JJ', [_J12[0] - 16 * _U12[0] - 4 * _U12[1], 5.0, _J12[1] - 16 * _U12[1] + 4 * _U12[0]], [_J12[0] + 0.3 * _D12[0], 8.5, _J12[1] + 0.3 * _D12[1]], 50, back=True), back=True, yaw_ok=True,   # behind him on the line to Mikey: JJ's back low left of the middle, Mikey and the fin beyond, the sky over him for the duck
+    # (the `back` of the lens too: the engine turns the hero of a shot to the lens unless its lens says `back`, and the
+    # shot's `back` is only ep2lib's; he stood half turned to us with his head over his shoulder to the sea, #297)
+    keep_hands=True,                  # (he points straight out at Mikey: from behind the hand is not before his face)
+    props=[prop('duckring', [PE[0] + 9, 28, PE[1] + 22], to=[PE[0], 10.2, PE[1] + 3], tm=0.0, dur=1.3, arc=0.5, spin=900, scale=RING)] + FIN12[0],
     fx=FIN12[1])
-cue(t, 'entity/player/attack/sweep2', -8)
+cue(t + 0.7, 'entity/player/attack/sweep2', -8)   # (as the duck comes into the frame)
 
 # 13. BONK (the owner, 24.11: the ring should hit him funnier, bounce off him): it smacks his head, he squashes, the ring
 # bounces up off him, spins and drops round his neck
