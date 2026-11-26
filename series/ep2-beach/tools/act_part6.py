@@ -78,3 +78,11 @@ for g in ('slide', 'wall', 'ground'):
         for w in ('DSIS', 'JJ', 'HOST', 'BOSS', 'P1', 'castle_great1', 'castle_great2', 'tower_fall'):
             accept_final(f'{g} {w}@{k}', 'сестра парит, замок растёт из песка, разбойников засыпает башней')
 accept_final('hand BOSS@26', 'верхушка башни падает на разбойников')
+
+# (the engine's vanish, the tool vanish-fix.mjs, 27.11: the lines it left to the animator, looked at shot by shot)
+accept_final('vanish MIK@15', 'Майки далеко, 14% высоты кадра')
+
+# (vanish-fix, 2nd run 27.11: what the tool would not put back, by its own reason)
+accept_final('vanish JJ@8', 'встал бы перед сестрой и закрыл её')
+accept_final('vanish JJ@9', 'у края кадра: была бы видна полоска тела')
+accept_final('vanish MIK@27', 'у края кадра: была бы видна полоска тела')

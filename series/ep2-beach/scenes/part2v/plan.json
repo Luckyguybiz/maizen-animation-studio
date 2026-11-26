@@ -1009,6 +1009,40 @@
       }
      ],
      "props": []
+    },
+    "MIK": {
+     "place": [
+      -262.5,
+      36,
+      35.5
+     ],
+     "pose": "stand_neutral",
+     "face": "anger",
+     "act": [
+      {
+       "t": 0.2,
+       "pose": "stand_neutral"
+      },
+      {
+       "t": 0.05,
+       "turn": 3,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 0.95,
+       "turn": -6,
+       "dur": 0.72,
+       "sway": true
+      },
+      {
+       "t": 1.85,
+       "turn": 3,
+       "dur": 0.54,
+       "sway": true
+      }
+     ],
+     "props": []
     }
    },
    "cam": {
@@ -1032,6 +1066,12 @@
      "t": 0.3
     }
    ],
+   "gaze": {
+    "on": "JJ",
+    "who": [
+     "MIK"
+    ]
+   },
    "props": [
     {
      "kind": "vnet",
@@ -2132,6 +2172,26 @@
      ],
      "wear": [],
      "props": []
+    },
+    "BOSS": {
+     "place": [
+      -262.5,
+      11.6,
+      -164.4
+     ],
+     "pose": "stand_neutral",
+     "face": "anger",
+     "auto": "vanish"
+    },
+    "P1": {
+     "place": [
+      -268.47,
+      9.98,
+      -150.7
+     ],
+     "pose": "stand_neutral",
+     "face": "anger",
+     "auto": "vanish"
     }
    },
    "cam": {
@@ -2998,6 +3058,26 @@
        "pose": "lying_face_down"
       }
      ]
+    },
+    "BOSS": {
+     "place": [
+      -262.48,
+      11.44,
+      170.2
+     ],
+     "pose": "stand_neutral",
+     "face": "smug",
+     "auto": "vanish"
+    },
+    "P1": {
+     "place": [
+      -268.53,
+      10.18,
+      -170.9
+     ],
+     "pose": "stand_neutral",
+     "face": "smug",
+     "auto": "vanish"
     }
    },
    "cam": {
@@ -3662,6 +3742,16 @@
       }
      ],
      "props": []
+    },
+    "P1": {
+     "place": [
+      -268.45,
+      9.91,
+      -92.8
+     ],
+     "pose": "stand_neutral",
+     "face": "smug",
+     "auto": "vanish"
     }
    },
    "cam": {
@@ -4674,6 +4764,26 @@
       }
      ],
      "props": []
+    },
+    "BOSS": {
+     "place": [
+      -262.55,
+      11.61,
+      -111.6
+     ],
+     "pose": "stand_neutral",
+     "face": "smug",
+     "auto": "vanish"
+    },
+    "P2": {
+     "place": [
+      -256.55,
+      10.47,
+      -119.2
+     ],
+     "pose": "stand_neutral",
+     "face": "smug",
+     "auto": "vanish"
     }
    },
    "cam": {
@@ -8213,6 +8323,30 @@
   {
    "gap": "sight MIK@23",
    "why": "судья опрокидывается за спинку вышки и последние полсекунды скрыт сиденьем; падение показывает склейка на песок"
+  },
+  {
+   "gap": "vanish P1@24",
+   "why": "разбойник далеко за сеткой, 15% высоты кадра"
+  },
+  {
+   "gap": "vanish MIK@7",
+   "why": "у края кадра: была бы видна полоска тела"
+  },
+  {
+   "gap": "vanish JJ@12",
+   "why": "наполовину за сестрой"
+  },
+  {
+   "gap": "vanish P2@16",
+   "why": "наполовину за JJ"
+  },
+  {
+   "gap": "vanish BOSS@36",
+   "why": "наполовину за JJ"
+  },
+  {
+   "gap": "vanish SIS@38",
+   "why": "встала бы перед JJ и закрыла его"
   },
   {
    "gap": "frozen MIK@8",

@@ -63,3 +63,13 @@ accept_final('wall P2@1', 'разбойник ловит мяч и держит 
 # (the referee goes over the back of his chair at the end of the shot (ec834b59): for its last half second he is behind
 # the seat, on purpose; the cut to him on the sand is the fall)
 accept_final('sight MIK@23', 'судья опрокидывается за спинку вышки и последние полсекунды скрыт сиденьем; падение показывает склейка на песок')
+
+# (the engine's vanish, the tool vanish-fix.mjs, 27.11: the lines it left to the animator, looked at shot by shot)
+accept_final('vanish P1@24', 'разбойник далеко за сеткой, 15% высоты кадра')
+
+# (vanish-fix, 2nd run 27.11: what the tool would not put back, by its own reason)
+accept_final('vanish MIK@7', 'у края кадра: была бы видна полоска тела')
+accept_final('vanish JJ@12', 'наполовину за сестрой')
+accept_final('vanish P2@16', 'наполовину за JJ')
+accept_final('vanish BOSS@36', 'наполовину за JJ')
+accept_final('vanish SIS@38', 'встала бы перед JJ и закрыла его')

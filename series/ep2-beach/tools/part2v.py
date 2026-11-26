@@ -104,8 +104,11 @@ say(t + 0.4, 'BOSS', 'Well, well... beach babies.', 1.3)
 accept(f'wall BOSS@{k_now()}', 'главарь держит мяч в руке')
 
 # 4. JJ: who are you calling babies?
-t = shot(1.6, {'JJ': actor(*JJ_P, 0, 'stand_neutral', 'anger', act=busy('angry_fists', 'stand_neutral', 0.0, 1.6, 0.5))},
-         cam('JJ', [JJ_P[0] + 2, 4.6, JJ_P[1] - 6.5], [JJ_P[0], 4.4, JJ_P[1]], 40), fx=[fx('angry', 'JJ', 0.3)])
+MIK_UP = (NX, JJ_P[1] + 7)            # where Mikey walked up to in the shot before (the engine's vanish, 27.11: he had gone)
+t = shot(1.6, {'JJ': actor(*JJ_P, 0, 'stand_neutral', 'anger', act=busy('angry_fists', 'stand_neutral', 0.0, 1.6, 0.5)),
+               'MIK': actor(*MIK_UP, yaw_to(MIK_UP, JJ_P), 'stand_neutral', 'anger', act=busy('stand_neutral', 'angry_fists', 0.2, 1.6, 0.55))},
+         cam('JJ', [JJ_P[0] + 2, 4.6, JJ_P[1] - 6.5], [JJ_P[0], 4.4, JJ_P[1]], 40), fx=[fx('angry', 'JJ', 0.3)],
+         gaze={'on': 'JJ', 'who': ['MIK']})
 say(t + 0.1, 'JJ', 'Who are you calling babies?!', 1.3)
 
 # 5. the boss points: play us; the losers leave the beach

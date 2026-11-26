@@ -110,3 +110,15 @@ for k in (11, 12, 45):
     accept_final(f'wall vball@{k}', 'мяч катится в башню')
     accept_final(f'wall barrel@{k}', 'бочка проходит сквозь замок')
 accept_final('wall tower_fall@12', 'верх башни съезжает в песок')
+
+# (the engine's vanish, the tool vanish-fix.mjs, 27.11: the lines it left to the animator, looked at shot by shot)
+accept_final('vanish SIS@20', 'сестра у самого объектива: в кадр попали бы одни её ноги без головы')
+accept_final('vanish BOSS@54', 'главарь внизу у края кадра под парящей сестрой: в кадр попала бы одна его макушка')
+accept_final('vanish BOSS@40', 'место главаря заняла стена замка: он за ней')
+accept_final('vanish BOSS@42', 'место главаря заняла стена замка: он за ней')
+accept_final('vanish P1@51', 'разбойник говорит за кадром, сестра смотрит на замок')
+
+# (vanish-fix, 2nd run 27.11: what the tool would not put back, by its own reason)
+accept_final('vanish JJ@17', 'у края кадра: была бы видна полоска тела')
+accept_final('vanish JJ@40', 'у края кадра: была бы видна полоска тела')
+accept_final('vanish BOSS@50', 'наполовину за сестрой')

@@ -63,3 +63,6 @@ for g in ('slide', 'wall', 'ground'):
             accept_final(f'{g} {w}@{k}', 'бросаются к участкам и роют')
 for k, w in ((12, 'MIK'), (18, 'SIS'), (19, 'MIK')):
     accept_final(f'hand {w}@{k}', 'рука с ведром или лопатой у лица в низком старте и за работой')
+
+# (vanish-fix, 2nd run 27.11: what the tool would not put back, by its own reason)
+accept_final('vanish MIK@18', 'у края кадра: была бы видна полоска тела')

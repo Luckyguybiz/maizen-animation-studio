@@ -477,14 +477,17 @@ cue(t + 0.1, 'mob/pillager/celebrate1', -40)
 # 166. the emeralds go to the sister, for the great castle
 # (the sheet, 26.11: the host spoke with the back of his head to us): both turned to the hall, the lens before them
 t = shot(1.6, {'HOST': actor(*HOST_ST, yaw_to(HOST_ST, (ST[0] - 3, ST[1] - 10)), 'point_right', 'joy', act=[{'t': 0.7, 'pose': 'open_palms_explain'}], dy=STAGE_Y),
-               'SIS': actor(*SIS_ST, yaw_to(SIS_ST, (ST[0] + 1, ST[1] - 10)), 'stand_smile', 'surprise', act=[{'t': 0.5, 'pose': 'jump_joy', 'face': 'joy', 'lift': 0.4}], dy=STAGE_Y)},
-         cam('SIS', [ST[0], 7.0, ST[1] - 10], [ST[0], 6.0, ST[1]], 44), yaw_ok=True,
+               'SIS': actor(*SIS_ST, yaw_to(SIS_ST, (ST[0] + 1, ST[1] - 10)), 'stand_smile', 'surprise', act=[{'t': 0.5, 'pose': 'jump_joy', 'face': 'joy', 'lift': 0.4}], dy=STAGE_Y),
+               # (the engine's vanish, 27.11: the winner had gone from the middle of the stage) he claps her on with his spade
+               'MIK': actor(*MIK_ST, yaw_to(MIK_ST, HOST_ST), 'stand_smile', 'joy', act=busy('stand_smile', 'fist_pump', 0.3, 1.6, 0.6), dy=STAGE_Y, props=[{'kind': 'spade_gold', 'hand': 'Right'}])},
+         cam('SIS', [ST[0], 7.0, ST[1] - 10], [ST[0], 6.0, ST[1]], 44), yaw_ok=True, gaze={'on': 'HOST', 'who': ['MIK']},
          props=[prop('prize', [ST[0] - 7.5, STAGE_Y, ST[1] - 2.6], scale=0.5)])
 say(t + 0.1, 'HOST', 'And the emeralds for the greatest castle!', 1.5)
 
 # 167. she shares them out among the three
 t = shot(1.6, {'SIS': actor(*SIS_ST, 0, 'hold_out_r', 'joy', act=busy('hold_out_r', 'stand_smile', 0.0, 1.6, 0.5), dy=STAGE_Y),
-               'JJ': actor(*JJ_ST, 20, 'stand_smile', 'joy', act=busy('fist_pump', 'stand_smile', 0.2, 1.6, 0.6), dy=STAGE_Y)},
+               'JJ': actor(*JJ_ST, 20, 'stand_smile', 'joy', act=busy('fist_pump', 'stand_smile', 0.2, 1.6, 0.6), dy=STAGE_Y),
+               'MIK': actor(*MIK_ST, yaw_to(MIK_ST, SIS_ST), 'stand_smile', 'joy', act=busy('stand_smile', 'fist_pump', 0.4, 1.6, 0.6), dy=STAGE_Y, props=[{'kind': 'spade_gold', 'hand': 'Right'}])},   # (vanish) he gets his share
          cam('SIS', [ST[0] - 4.6, 7.0, ST[1] - 7], [ST[0] - 4.6, 6.4, ST[1]], 42),
          props=[prop('prize', [ST[0] - 8.0, STAGE_Y, ST[1] - 2.6], scale=0.4)])
 say(t + 0.1, 'SIS', 'One for you, one for me, one for Mikey!', 1.5)
@@ -492,7 +495,7 @@ cue(t + 0.5, 'random/orb', -6)
 cue(t + 0.9, 'random/orb', -6)
 
 # 168. all three jump for joy
-t = shot(1.6, {'MIK': actor(*MIK_ST, 0, 'jump_joy', 'laugh', act=[{'t': k, 'lift': 0.6} for k in (0.0, 0.5, 1.0)] + busy('jump_joy', 'fist_pump', 0.0, 1.6, 0.5), dy=STAGE_Y),
+t = shot(1.6, {'MIK': actor(*MIK_ST, 0, 'jump_joy', 'laugh', act=[{'t': k, 'lift': 0.6} for k in (0.0, 0.5, 1.0)] + busy('jump_joy', 'fist_pump', 0.0, 1.6, 0.5), dy=STAGE_Y, props=[{'kind': 'spade_gold', 'hand': 'Right'}]),   # (the spade in his hand on: the standard's continuity)
                'JJ': actor(*JJ_ST, 0, 'jump_joy', 'laugh', act=[{'t': k, 'lift': 0.6} for k in (0.1, 0.6, 1.1)] + busy('fist_pump', 'jump_joy', 0.0, 1.6, 0.5), dy=STAGE_Y),
                'SIS': actor(*SIS_ST, 0, 'jump_joy', 'laugh', act=[{'t': k, 'lift': 0.6} for k in (0.2, 0.7, 1.2)] + busy('jump_joy', 'stand_smile', 0.0, 1.6, 0.5), dy=STAGE_Y)},
          cam('JJ', [ST[0] - 3, 5.0, ST[1] - 16], [ST[0] - 3, 6.0, ST[1]], 46),

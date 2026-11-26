@@ -55,3 +55,10 @@ for g in ('slide', 'wall', 'ground'):
 for _d in ('dolphin', 'dolphin_up', 'dolphin_down'):
     for g in ('wall', 'ground'):
         accept_final(f'{g} {_d}@10', 'дельфин выныривает из воды и плывёт у поверхности')
+
+# (the engine's vanish, the tool vanish-fix.mjs, 27.11: the lines it left to the animator, looked at shot by shot)
+accept_final('vanish SIS@3', 'объектив стоит на месте сестры: она за объективом')
+accept_final('vanish JJ@4', 'объектив стоит на месте JJ: он за объективом')
+
+# (vanish-fix, 2nd run 27.11: what the tool would not put back, by its own reason)
+accept_final('vanish SIS@7', 'у края кадра: была бы видна полоска тела')

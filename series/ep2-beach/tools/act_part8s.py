@@ -33,3 +33,11 @@ accept_final('slide MIKF@9', 'Майки бежит по песку к воде'
 accept_final('wall HOST@5', 'ведущий тянется через прилавок с дольками')
 accept_final('sight MIKF@9', 'Майки пробегает мимо столбика')
 accept_final('hand MIKF@9', 'Майки прыгает в воду руками вперёд: рука на миг перед лицом')
+
+# (the engine's vanish, the tool vanish-fix.mjs, 27.11: the lines it left to the animator, looked at shot by shot)
+accept_final('vanish HOST@4', 'место ведущего у стены навеса: он за ней')
+accept_final('vanish MIK@8', 'Майки уже убежал за кадр, сестра смеётся ему вслед')
+
+# (vanish-fix, 2nd run 27.11: what the tool would not put back, by its own reason)
+accept_final('vanish JJ@2', 'наполовину за сестрой')
+accept_final('vanish SIS@6', 'наполовину за Майки')

@@ -52,3 +52,11 @@ for g in ('slide', 'wall', 'ground'):
         accept_final(f'{g} BOSS@{k}', 'главарь в воде по пояс')
 accept_final('wall fin_helmet@3', 'плавник поднимается из воды')
 accept_final('hand BOSS@11', 'плавник слетает с головы главаря')
+
+# (the engine's vanish, the tool vanish-fix.mjs, 27.11: the lines it left to the animator, looked at shot by shot)
+accept_final('vanish HOST@8', 'объектив стоит на месте ведущего: он за объективом')
+accept_final('vanish SIS@10', 'объектив стоит на месте сестры: она за объективом')
+accept_final('vanish MIK@19', 'Майки далеко, 15% высоты кадра')
+
+# (vanish-fix, 2nd run 27.11: what the tool would not put back, by its own reason)
+accept_final('vanish JJ@13', 'наполовину за главарём')
