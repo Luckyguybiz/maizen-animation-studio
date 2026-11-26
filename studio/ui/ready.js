@@ -5,7 +5,7 @@
 // Данные: /api/state (episodes и scenes) и /api/pipeline (на каком шаге фильм: что сейчас на одобрении).
 import { h, fmtDur, when } from './util.js';
 
-const V = { root: null, video: null, list: null, head: null, items: [], cur: null, auto: true, go: null, pipe: null, pipeAt: 0, st: null, open: new Set(), picked: false, sheets: null, sheetsAt: 0 };
+const V = { root: null, video: null, list: null, head: null, items: [], cur: null, auto: true, go: null, pipe: null, pipeAt: 0, st: null, open: new Set(), picked: false, sheets: null, sheetsAt: 0, scenes: {}, scenesAt: 0, filmKeys: [] };
 
 const newer = (a, b) => Date.parse(a || 0) > Date.parse(b || 0);
 /** шаг фильма из конвейера: { state, note } */
@@ -167,10 +167,69 @@ function sheetsFold(film) {
     }));
 }
 
+/** одобрение по сценам (решение владельца 26.11.2026: сцена около 2 минут доводится как маленький фильм): сцену
+ *  одобряют, как только она нарисована. Сцены фильма: /api/review/scenes?ep=; решение: POST /api/review {ep, scene, action} */
+const SCENE_CHIP = { approved: 'ok', waiting: 'warn', changes: 'bad', drawing: '', stale: '', none: '' };
+async function decideScene(ep, sc, action) {
+  try {
+    const r = await fetch('/api/review', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ep, scene: sc.id, action }) });
+    const x = await r.json().catch(() => ({}));
+    if (!r.ok) { alert(`Не получилось: ${x.error || r.status}`); return; }
+    if (x.scenes?.scenes) V.scenes[ep] = x.scenes;
+  } catch (e) { alert(`Не получилось: ${e.message}`); }
+  render();
+}
+/** посмотреть сцену: её ролик (часть фильма из частей) или черновик целиком с её начала */
+function watchScene(film, sc) {
+  const own = V.items.find((x) => x.id === sc.key && x.url && !x.old);
+  if (own) { play(own); return; }
+  const whole = film?.items.find((x) => x.whole && x.url);
+  if (!whole) return;
+  play(whole);
+  const go = () => { try { V.video.currentTime = sc.t0 || 0; } catch { /* */ } };
+  if (V.video.readyState >= 1) go(); else V.video.addEventListener('loadedmetadata', go, { once: true });
+}
+const canWatch = (film, sc) => !!(V.items.find((x) => x.id === sc.key && x.url && !x.old) || film?.items.find((x) => x.whole && x.url));
+function sceneRow(film, ep, sc) {
+  const cls = SCENE_CHIP[sc.state] ?? '';
+  const who = sc.by ? `${sc.by}${sc.time ? `, ${when(sc.time)}` : ''}` : '';
+  return h('div', { class: 'ready-item', title: [sc.stateRu, who, sc.note].filter(Boolean).join('\n') },
+    h('span', { class: 'ready-t' }, (V.st?.scenes || []).find((x) => x.id === sc.key)?.title || sc.title || sc.id),
+    h('span', { class: `chip ${cls}` }, sc.stateRu),
+    canWatch(film, sc) && sc.state !== 'none' ? h('button', { class: 'btn small ghost', onclick: () => watchScene(film, sc), title: 'посмотреть эту сцену' }, 'смотреть') : null,
+    sc.state === 'waiting' || sc.state === 'changes' ? h('button', { class: 'btn small', onclick: () => decideScene(ep, sc, 'approve'), title: 'сцена хороша: одобрить; когда одобрены все сцены, фильм одобряется сам' }, 'одобрить') : null,
+    sc.state === 'waiting' ? h('button', { class: 'btn small ghost', onclick: () => decideScene(ep, sc, 'changes'), title: 'нужны правки: напишите их на сайте проверки, у этой сцены' }, 'правки') : null,
+    sc.state === 'approved' ? h('button', { class: 'btn small ghost', onclick: () => decideScene(ep, sc, 'changes'), title: 'снять одобрение: нужны правки' }, 'передумали') : null);
+}
+function scenesFold(film) {
+  const r = V.scenes[film.key];
+  if (!r?.total) return null;
+  const wait = r.scenes.filter((x) => x.state === 'waiting' || x.state === 'changes').length;
+  return fold(`scenes:${film.key}`, `Сцены: одобрено ${r.approved} из ${r.total}${wait ? `, ждут решения ${wait}` : ''}`,
+    h('div', { class: 'ready-hint muted' }, 'каждую сцену одобряют, как только она нарисована; одобрены все сцены и сборка свежая: фильм одобряется сам'),
+    ...r.scenes.map((sc) => sceneRow(film, film.key, sc)));
+}
+/** сцены на решение для блока «Ждёт вашего решения»: по фильму, не больше 6 строк, остальные в списке сцен под фильмом */
+function scenesWaiting(films) {
+  const out = [];
+  for (const f of films) {
+    const r = V.scenes[f.key];
+    const list = (r?.scenes || []).filter((x) => x.state === 'waiting' || x.state === 'changes');
+    if (!list.length) continue;
+    out.push(h('div', { class: 'ready-wait-item' },
+      h('div', { class: 'ready-wait-name' }, h('b', null, f.title), `: сцены на одобрение (${list.length}), одобрено ${r.approved} из ${r.total}`),
+      ...list.slice(0, 6).map((sc) => sceneRow(f, f.key, sc)),
+      list.length > 6 ? h('div', { class: 'muted' }, `ещё ${list.length - 6}: в списке «Сцены» под фильмом`) : null));
+  }
+  return out;
+}
+
 function render() {
   const st = V.st;
   if (!st) return;
   const { waiting, soon, films, old } = collect(st);
+  V.filmKeys = films.map((f) => f.key);
+  const sceneAsks = scenesWaiting(films);
   // порядок «подряд»: у каждого списка свой номер, чтобы после ролика плеер не уходил в чужой список
   let seq = 0;
   const items = [];
@@ -189,13 +248,15 @@ function render() {
         h('div', { class: 'ready-wait-btns' },
           h('button', { class: 'btn ready-watch', onclick: () => play(V.items.find((y) => y.id === w.id)) }, 'Смотреть'),
           h('button', { class: 'btn small ghost', onclick: () => V.go('episode'), title: 'решение (одобрить или нужны правки) во вкладке «Эпизод», блок «Конвейер»' }, 'Одобрить или вернуть')))),
-      waiting.length ? null : h('div', { class: 'muted' }, 'Сейчас на одобрении ничего нет.'),
+      ...sceneAsks,
+      waiting.length || sceneAsks.length ? null : h('div', { class: 'muted' }, 'Сейчас на одобрении ничего нет.'),
       ...soon.map((t) => h('div', { class: 'ready-soon muted' }, `Скоро: ${t}`))),
     ...films.map((f) => h('div', { class: 'ready-group' },
       h('div', { class: 'ready-gt' }, h('b', null, f.title)),
       f.hint ? h('div', { class: 'ready-hint muted' }, f.hint) : null,
       ...f.items.map(row),
       f.parts.length ? fold(`parts:${f.key}`, `${f.partsTitle || 'Части'} (${f.parts.length}, ${fmtDur(sum(f.parts))})`, ...f.parts.map(row)) : null,
+      scenesFold(f),
       sheetsFold(f.key))),
     old.length ? fold('old', `Старые версии (${old.reduce((a, g) => a + g.items.length, 0)}): не смотреть`,
       h('div', { class: 'ready-hint muted' }, 'не смотреть: прошлые черновики, прежний финал, превью, ранние пробы; на одобрение не идут, правки к ним не нужны'),
@@ -232,6 +293,11 @@ export function show(root, st, go) {
   if (Date.now() - V.sheetsAt > 20000) {
     V.sheetsAt = Date.now();
     fetch('/api/sheets').then((r) => (r.ok ? r.json() : null)).then((x) => { if (x) { V.sheets = x; render(); } }).catch(() => {});
+  }
+  if (Date.now() - V.scenesAt > 20000 && V.filmKeys.length) {
+    V.scenesAt = Date.now();
+    Promise.all(V.filmKeys.map((ep) => fetch(`/api/review/scenes?ep=${encodeURIComponent(ep)}`).then((r) => (r.ok ? r.json() : null)).catch(() => null)))
+      .then((list) => { let any = false; list.forEach((x, i) => { if (x) { V.scenes[V.filmKeys[i]] = x; any = true; } }); if (any) render(); });
   }
   if (Date.now() - V.pipeAt > 15000) {
     V.pipeAt = Date.now();

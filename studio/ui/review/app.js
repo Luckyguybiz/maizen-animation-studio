@@ -557,6 +557,7 @@ function renderStage() {
   // перерисовывается или записывается, правка ложится на открытую версию, а если её нет — на ролик целиком
   $('noteBtn').disabled = false;
   renderReview(v);
+  renderScenes(v);
   renderTimeline(v);
   renderMarkInfo(v);
   tick();
@@ -712,6 +713,97 @@ function renderReview(v) {
     }
     box.className = cls;
     box.replaceChildren(...kids.flat(2).filter(Boolean));
+    box.hidden = false;
+  });
+}
+
+// Одобрение по сценам (решение владельца 26.11.2026: сцена около 2 минут доводится как маленький фильм): каждая сцена
+// фильма со своим решением, как только она нарисована, а не весь фильм в конце. Одобрены все сцены и сборка свежая:
+// фильм одобряется сам. Строка: название, время (нажать: перемотать туда), состояние, открытые правки, кнопки.
+const SCENE_CHIP = { approved: 'green', waiting: 'blue', changes: 'yellow', drawing: 'grey', stale: 'grey', none: 'grey' };
+function renderScenes(v) {
+  const box = $('scenesBox');
+  // фильм: все его сцены; отдельная сцена (часть пляжа, свежая, не «старая версия»): её одна строка из сцен фильма
+  const film = v && v.kind === 'film' && !v.montage && Array.isArray(v.scenes) ? v
+    : v && v.kind === 'scene' && !v.old ? (S.site?.videos || []).find((f) => f.kind === 'film' && !f.montage && f.scenes?.some((x) => x.key === v.id)) : null;
+  const single = !!film && film !== v;
+  const list = film ? (single ? film.scenes.filter((x) => x.key === v.id) : film.scenes) : null;
+  const ep = list?.[0] ? String(list[0].key).split('/')[0] : null;
+  const openBy = new Map();
+  if (list) for (const n of S.site?.notes || []) if (n.status === 'open' || n.status === 'in_progress') openBy.set(n.scene, (openBy.get(n.scene) || 0) + 1);
+  once('scenes', [v?.id, list, [...openBy], S.groups.scenesAll, !!v?.partsStale, new Date().getDate()], () => {
+    if (!list || !list.length || !ep) { box.hidden = true; box.replaceChildren(); return; }
+    const ok = list.filter((x) => x.approved).length;
+    const ready = list.filter((x) => x.state === 'waiting' || x.state === 'changes');
+    const send = (sc, action) => async (ev) => {
+      for (const b of ev.currentTarget.parentElement.querySelectorAll('button')) b.disabled = true;
+      try {
+        const res = await api('POST', '/api/review', { ep, scene: sc.id, action });
+        S.epoch++;
+        // новое состояние сцен из ответа; названия остаются те, что пришли с сайтом (из реестра студии)
+        if (res?.scenes?.scenes) { const by = new Map(res.scenes.scenes.map((x) => [x.id, x])); film.scenes = film.scenes.map((x) => (by.has(x.id) ? { ...by.get(x.id), title: x.title } : x)); }
+        if (res?.review) film.review = { ...film.review, ...res.review, ep };
+        toast(action === 'approve' ? `Сцена «${sc.title}» одобрена` : `Сцена «${sc.title}»: нужны правки`);
+      } catch (err) {
+        if (err.status === 401) { toLogin(); return; }
+        toast(err.status === 429 ? err.message : `Не получилось: ${err.message}`, true);
+      }
+      S.sigs.scenes = null; S.sigs.review = null;
+      render(); refresh();
+    };
+    // перемотка к сцене; фильм собран раньше, чем перерисованы части (места сцен в нём не те): открыть саму сцену
+    const go = (sc) => () => {
+      if (single) { seek(0, { play: true }); return; }
+      const part = (v.parts || []).find((p) => p.scene === sc.key);
+      const own = (S.site?.videos || []).find((x) => x.id === sc.key && x.kind === 'scene' && !x.old);
+      if (!part && own) { selectVideo(own.id); return; }
+      seek(part ? part.start : sc.t0 || 0, { play: true });
+      video?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    };
+    // сначала те, что ждут решения, потом остальные по порядку; длинный список (56 сцен) свёрнут до ждущих
+    const all = !!S.groups.scenesAll;
+    const shown = all ? list : ready.length ? ready : list.slice(0, 8);
+    const partOf = (sc) => (v.parts || []).find((p) => p.scene === sc.key);
+    const row = (sc) => {
+      const open = openBy.get(sc.key) || 0;
+      const part = partOf(sc);
+      const who = sc.by ? `${sc.by}${sc.time ? `, ${when(sc.time)}` : ''}` : '';
+      const btns = [];
+      if (sc.state === 'waiting' || sc.state === 'changes') {
+        btns.push(h('button', { class: 'btn small good', type: 'button', onclick: send(sc, 'approve') }, 'Одобрить сцену'));
+        if (sc.state !== 'changes') btns.push(h('button', { class: 'btn small', type: 'button', onclick: send(sc, 'changes') }, 'Нужны правки'));
+      } else if (sc.state === 'approved') {
+        btns.push(h('button', { class: 'btn small', type: 'button', onclick: send(sc, 'changes') }, 'Передумали'));
+      }
+      return h('div', { class: `scene-row ${sc.state}` },
+        h('button', { class: 'scene-go', type: 'button', title: 'Перемотать ролик к этой сцене', onclick: go(sc) },
+          h('span', { class: 'scene-t' }, part || single ? fmtT(part ? part.start : 0) : ''), h('span', { class: 'scene-name' }, part?.title && part.title !== sc.key ? part.title : sc.title)),
+        h('span', { class: `chip ${SCENE_CHIP[sc.state] || 'grey'}` }, sc.stateRu),
+        open ? h('span', { class: 'chip yellow', title: 'Открытые правки в этой сцене' }, `правок: ${open}`) : null,
+        who && sc.state !== 'waiting' ? h('span', { class: 'scene-who' }, who) : null,
+        btns.length ? h('span', { class: 'scene-btns' }, ...btns) : null);
+    };
+    if (single) {
+      const sc = list[0];
+      box.replaceChildren(h('div', { class: 'scenes-head' },
+        h('h3', null, `Решение по этой сцене: ${sc.stateRu}`),
+        h('p', null, sc.state === 'waiting' || sc.state === 'changes'
+          ? 'Эту сцену можно одобрить сразу, не дожидаясь всего фильма. Когда одобрены все сцены, фильм одобряется сам.'
+          : sc.state === 'approved' ? `Одобрено сцен фильма: ${film.scenes.filter((x) => x.approved).length} из ${film.scenes.length}.` : 'Сцена ещё рисуется: решение можно будет дать, когда она будет готова.')),
+      h('div', { class: 'scene-list' }, row(sc)));
+      box.hidden = false;
+      return;
+    }
+    const head = h('div', { class: 'scenes-head' },
+      h('h3', null, `Сцены: одобрено ${ok} из ${list.length}`),
+      !(v.parts || []).length ? h('p', null, 'Фильм собран раньше, чем перерисованы части, поэтому места сцен в нём не показаны: нажмите на сцену, чтобы открыть её отдельно, свежую.') : null,
+      h('p', null, ready.length
+        ? `Ждут вашего решения: ${ready.length}. Сцену можно одобрить, как только она нарисована, не дожидаясь всего фильма. Когда одобрены все сцены, фильм одобряется сам.`
+        : ok === list.length ? 'Все сцены одобрены.' : 'Сейчас нет сцен на решение: они рисуются или ещё не нарисованы. Готовые появятся здесь сами.'));
+    const more = list.length > shown.length || all
+      ? h('button', { class: 'btn small', type: 'button', onclick: () => { S.groups.scenesAll = !all; S.sigs.scenes = null; renderScenes(v); } }, all ? 'Показать только ждущие решения' : `Показать все сцены (${list.length})`)
+      : null;
+    box.replaceChildren(head, h('div', { class: 'scene-list' }, ...shown.map(row)), more);
     box.hidden = false;
   });
 }

@@ -332,3 +332,19 @@ textarea:focus, input:focus { outline: 1px solid var(--accent); outline-offset: 
 .tl-mark.k-ready::after, .tl-mark.k-verified::after { background: var(--green); }
 @keyframes tl-work { 50% { transform: rotate(45deg) scale(1.35); } }
 @media (prefers-reduced-motion: reduce) { .tl-mark.k-working::after, .tl-mark.k-rendering::after { animation: none; } }
+
+/* одобрение по сценам (решение владельца 26.11.2026): список сцен фильма под плеером */
+.scenes-box { margin-top: 10px; padding: 8px 12px; background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: var(--radius); }
+.scenes-head h3 { margin: 0 0 2px; font-size: 14px; }
+.scenes-head p { margin: 0 0 8px; color: var(--muted); font-size: 13px; }
+.scene-list { display: flex; flex-direction: column; gap: 2px; margin-bottom: 6px; }
+.scene-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 3px 0; border-top: 1px solid var(--line); }
+.scene-row:first-child { border-top: 0; }
+.scene-go { display: flex; gap: 8px; align-items: baseline; flex: 1 1 220px; min-width: 0; padding: 2px 0; background: none; border: 0; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.scene-go:hover .scene-name { text-decoration: underline; }
+.scene-t { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 12px; min-width: 42px; }
+.scene-name { font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.scene-row.drawing .scene-name, .scene-row.stale .scene-name, .scene-row.none .scene-name { color: var(--muted); }
+.scene-who { color: var(--muted); font-size: 12px; }
+.scene-btns { display: flex; gap: 4px; margin-left: auto; }
+@media (max-width: 760px) { .scene-btns { flex-basis: 100%; } .scene-btns .btn { flex: 1; } }

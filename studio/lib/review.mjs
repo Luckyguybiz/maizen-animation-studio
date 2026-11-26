@@ -315,6 +315,80 @@ export function assetsReview(ep) {
   return { ep, what: 'assets', kind: 'assets', print, state, stateRu, approved, record: rec, by: rec ? byRu(rec.by) : null };
 }
 
+// ------------------------------------------------------------------ одобрение по сценам
+// Решение владельца 26.11.2026: владелец и менеджер одобряют каждую сцену (часть), как только она готова, а не весь фильм
+// в конце (24 минуты подряд). Отпечаток сцены: у части фильма из частей её plan.json; у сцены фильма с планом её кусок
+// плана (планы, реплики и подписи в её секундах), тот, по которому нарисован черновик (film-draft.shown.json). Сцена
+// в плане изменилась: её одобрение устарело, она ждёт перерисовки. Все сцены одобрены и сборка (черновик) свежая: фильм
+// одобряется сам тем же путём, что кнопкой (сервер, reviewDecision), с отметкой «все сцены одобрены».
+const r3 = (x) => Math.round(x * 1000) / 1000;
+function sliceOf(plan, sc) {
+  const inside = (t) => t >= sc.t0 - 1e-6 && t < sc.t1 - 1e-6;
+  const shots = (plan.shots || []).slice((sc.shot0 || 1) - 1, sc.shot1 || 0);
+  const lines = (plan.lines || []).filter((l) => inside(l.t)).map((l) => ({ ...l, t: r3(l.t - sc.t0) }));
+  const caps = (plan.captions || []).filter((c) => inside(c.t0)).map((c) => ({ ...c, t0: r3(c.t0 - sc.t0), t1: r3(c.t1 - sc.t0) }));
+  return sha(Buffer.from(JSON.stringify({ shots, lines, caps }), 'utf8')).slice(0, 12);
+}
+const SCENE_RU = { approved: 'одобрена', waiting: 'ждёт решения', changes: 'нужны правки', drawing: 'перерисовывается', stale: 'изменена после черновика, ждёт перерисовки', none: 'ещё не нарисована' };
+
+/** сцены фильма на одобрение: { ep, kind, scenes: [{ id, key, title, t0, t1, print, state, stateRu, approved, by, time, note }], approved, total } */
+export function sceneReviews(ep) {
+  const recs = loadReview()[ep]?.scenes || {};
+  const scenes = [];
+  const item = (id, title, print, drawn, t0, t1) => {
+    const rec = recs[id] || null;
+    let state;
+    if (rec && rec.status === 'approved' && rec.source === print) state = 'approved';
+    else if (!drawn) state = drawn === null ? 'none' : 'drawing';
+    else if (rec && rec.status === 'changes' && rec.source === print) state = 'changes';
+    else state = 'waiting';
+    return { id, key: `${ep}/${id}`, title: title || id, t0, t1, print, state, stateRu: SCENE_RU[state], approved: state === 'approved', by: rec ? byRu(rec.by) : null, time: rec?.time || null, note: rec?.note || null };
+  };
+  const p = paths(ep);
+  if (statSafe(p.plan)) {
+    // фильм с планом: сцена видна в черновике, если её кусок плана тот же, что в нынешнем film.json
+    const shown = readJson(path.join(p.render, 'film-draft.shown.json'), null), now = readJson(p.plan, null);
+    const drawnBy = new Map((statSafe(p.draft) && shown?._scenes ? shown._scenes : []).map((s) => [s.id, sliceOf(shown, s)]));
+    for (const s of now?._scenes || []) {
+      const print = sliceOf(now, s), was = drawnBy.get(s.id);
+      const it = item(s.id, s.title, print, was === undefined ? null : was === print, s.t0, s.t1);
+      if (it.state === 'drawing') { it.state = 'stale'; it.stateRu = SCENE_RU.stale; }
+      scenes.push(it);
+    }
+    return { ep, kind: 'plan', scenes, approved: scenes.filter((x) => x.approved).length, total: scenes.length };
+  }
+  // фильм из частей: часть видна, если её ролик нарисован не раньше её плана
+  let t = 0;
+  for (const x of partsOf(ep)) {
+    let print = null, title = x.name;
+    try { const raw = fs.readFileSync(x.plan); print = sha(raw).slice(0, 12); title = JSON.parse(raw.toString('utf8')).title || x.name; } catch { /* плана нет */ }
+    const pv = statSafe(x.video), pp = statSafe(x.plan);
+    const drawn = !pv ? null : !pp || pv.mtimeMs >= pp.mtimeMs - 2000;
+    const dur = Number(readJson(x.plan, null)?.shots?.reduce((a, s) => a + (Number(s.dur) || 0), 0)) || 0;
+    scenes.push(item(x.name, title, print, drawn, t, t + dur));
+    t += dur;
+  }
+  return { ep, kind: 'parts', scenes, approved: scenes.filter((x) => x.approved).length, total: scenes.length };
+}
+
+/** решение по одной сцене: approve или changes. allApproved: после него одобрены все сцены фильма (сервер тогда одобряет
+ *  фильм, если сборка свежая) */
+export function decideScene(ep, sceneId, action, { by = 'owner', note } = {}) {
+  if (!FILM_ID.test(String(ep))) throw Object.assign(new Error('ep: папка фильма (episode1, ep2-beach)'), { status: 400 });
+  if (!['approve', 'changes'].includes(action)) throw Object.assign(new Error('action: approve или changes'), { status: 400 });
+  const cur = sceneReviews(ep), s = cur.scenes.find((x) => x.id === String(sceneId));
+  if (!s) throw Object.assign(new Error(`у фильма ${ep} нет сцены ${sceneId}`), { status: 404 });
+  if (action === 'approve' && !['waiting', 'changes', 'approved'].includes(s.state)) throw Object.assign(new Error(`сцену ${sceneId} одобрять нельзя: ${s.stateRu}`), { status: 409 });
+  by = String(by || 'owner').slice(0, 100);
+  const all = loadReview(), prev = all[ep]?.scenes?.[s.id] || {}, time = new Date().toISOString(), status = action === 'approve' ? 'approved' : 'changes';
+  const entry = { time, status, by, source: s.print, ...(note ? { note: String(note).slice(0, 1000) } : {}) };
+  all[ep] = { ...(all[ep] || {}), scenes: { ...(all[ep]?.scenes || {}), [s.id]: { status, source: s.print, time, by, ...(note ? { note: entry.note } : {}), history: [...(prev.history || []), entry].slice(-20) } } };
+  fs.mkdirSync(DATA, { recursive: true });
+  writeJsonAtomic(REVIEW_FILE, all);
+  const after = sceneReviews(ep);
+  return { ...after, scene: after.scenes.find((x) => x.id === s.id), allApproved: after.total > 0 && after.approved === after.total };
+}
+
 /** решение владельца или менеджера (by: 'owner', 'owner-chat', 'manager:<имя>'): approve (одобрить) или changes (нужны
  *  правки). what: 'animation' (по умолчанию: черновик анимации текущего плана или сборка частей), 'montage' или 'assets'
  *  (лист героев и реквизита). */
