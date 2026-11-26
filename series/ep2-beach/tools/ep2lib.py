@@ -861,11 +861,20 @@ def done(music=None):
         old = json.load(open(os.path.join(out, 'plan.json'), encoding='utf-8'))['shots']
     except Exception:
         pass
-    with open(os.path.join(out, 'plan.json'), 'w', encoding='utf-8') as f:
+    # written to a new file first, its effects added there, and put in place of the plan only when it differs: a plan
+    # rewritten with the same content kept its time, so the studio does not take a drawn part for one that waits for its
+    # redraw («план новее ролика»: 26.11, a part script writes several parts)
+    new_file = os.path.join(out, 'plan.new.json')
+    with open(new_file, 'w', encoding='utf-8') as f:
         json.dump(plan, f, ensure_ascii=False, indent=1)
     # the effects of the game every action asks for (the engine's map), with their sounds
     import subprocess
-    subprocess.run(['node', os.path.join(HERE, 'auto-effects.mjs'), os.path.join(out, 'plan.json')], check=True)
+    subprocess.run(['node', os.path.join(HERE, 'auto-effects.mjs'), new_file], check=True)
+    plan_file = os.path.join(out, 'plan.json')
+    if os.path.exists(plan_file) and open(plan_file, 'rb').read() == open(new_file, 'rb').read():
+        os.remove(new_file)
+    else:
+        os.replace(new_file, plan_file)
     if old is not None:
         new = json.load(open(os.path.join(out, 'plan.json'), encoding='utf-8'))['shots']
         strip = lambda s: json.dumps({k: v for k, v in s.items() if k not in ('dur',)}, sort_keys=True)

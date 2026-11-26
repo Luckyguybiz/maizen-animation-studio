@@ -22,7 +22,7 @@ with after(2):
 # scuttled in under the boss's reaching hand rears up snapping, then leaps at his face; in the next shot it hangs on his nose
 with after(5):
     BH = P(-1.2, -2.8)
-    C0 = (X0 - 0.8, Z0 - 1.6)
+    C0 = (X0 - 2.2, Z0 - 2.0)          # beside Mikey's legs, under the boss's hand
     t = shot(1.6, {'BOSS': actor(*BH, 180, 'reach_table', 'smug', act=[{'t': 0.95, 'pose': 'jolt_startle', 'face': 'surprise'}]),
                    'MIK': actor(*MIK_B, 0, 'lying_back', 'closed', act=snore(0.0, 1.6), props=GOLD)},
              cam('BOSS', [X0 + 4.5, 3.2, Z0 - 1.0], [X0 - 1.0, 2.4, Z0 - 2.2], 46), light=MOON,
@@ -56,3 +56,4 @@ for g in ('slide', 'wall', 'ground'):
 accept_final('hand BOSS@11', 'краб вцепился главарю в нос')
 for c in ('crab', 'crab_snap'):
     accept_final(f'wall {c}@8', 'краб прыгает главарю в лицо')
+accept_final('wall BOSS@8', 'краб прыгает главарю в лицо и вцепляется в нос')

@@ -122,7 +122,7 @@ say(t + 0.1, 'SIS', "You're on!", 0.8)
 # 7. Mikey climbs onto the umpire's chair and sits down with a salute: the referee
 t = shot(1.8, {'MIK': actor(CH[0] - 3, CH[1] + 1, 90, 'stand_smile', 'joy', act=[{'t': 0.0, 'move': [3.0, -1.0], 'dur': 0.45, 'lift': 1.6},
                                                                                    {'t': 0.5, 'pose': 'sit_chair'}, {'t': 0.8, 'pose': 'sit_wave'}], dy=SEAT)},
-         cam('MIK', [CH[0] - 8, 6.4, CH[1] + 5], [CH[0], 6.8, CH[1]], 42))
+         cam('MIK', [CH[0] - 8, 7.2, CH[1] + 5], [CH[0], 7.6, CH[1]], 46))   # (the sheet: his head went out of the top as he jumped up)
 say(t + 0.5, 'MIK', "I'll be the referee!", 1.2)
 cue(t + 0.4, 'step/wood1', -6)
 seat_ok(k_now(), 'Майки забирается на вышку судьи')
@@ -193,7 +193,7 @@ say(t + 0.2, 'BOSS', 'Grrr...', 0.8)
 
 # 16. his spike: hard, wild, straight off the court towards the chair
 t = shot(1.2, {**pillagers(act_b=[{'t': 0.0, 'pose': 'wind_up_r', 'lift': 1.2}, {'t': 0.35, 'pose': 'punch_r'}]), **team('surprise')},
-         cam('BOSS', [BOSS_P[0] - 8, 5.0, BOSS_P[1] - 6], [BOSS_P[0] + 4, 5.0, BOSS_P[1] + 4], 50),
+         cam('BOSS', [BOSS_P[0] + 4, 9.0, BOSS_P[1] + 12], [BOSS_P[0] + 2, 5.5, BOSS_P[1] + 2], 50),   # (the sheet: a mate's head at the lens) from before him, high over the net: his face, the spike, the ball off to the chair
          props=[ball([BOSS_P[0], 8.0, BOSS_P[1] + 1], [BOSS_P[0] + 16, 9.0, BOSS_P[1] + 10], tm=0.35, dur=0.85, arc=1)],
          fx=[fx('crit', 'BOSS', 0.36)])
 cue(t + 0.35, 'entity/player/attack/strong4', -2)

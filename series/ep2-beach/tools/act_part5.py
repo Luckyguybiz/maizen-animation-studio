@@ -47,7 +47,7 @@ with after(16):
     cue(t + 0.5, 'block/sand/sand1', -12)
     # (the owner, 26.11, #276: the crab came and went): low at his heel, the crab snapping right behind him; he pats
     # his tower, unaware
-    HEEL = (JJ_P[0] + 0.7, JJ_P[1] + 0.9)
+    HEEL = (JJ_P[0] + 1.6, JJ_P[1] + 1.7)
     t = shot(1.3, {'JJ': actor(*JJ_P, yaw_to(JJ_P, TOWER), 'dig', 'joy')},
              cam('JJ', [HEEL[0] + 2.6, 1.1, HEEL[1] + 2.8], [HEEL[0] - 0.4, 1.0, HEEL[1] - 0.6], 42),
              props=critter(['crab_snap', 'crab'], HEEL, t0=0.0, every=0.14, scale=1 / 18, yaw=200))

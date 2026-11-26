@@ -10,12 +10,13 @@ with after(2):
              cam('MIK', [EDGE[0] - 6.5, 4.0, EDGE[1] - 2.5], [EDGE[0] + 0.8, 2.8, EDGE[1] - 4.0], 48),   # from his side: he, the bucket's arc, the fin
              props=[prop('fin_helmet', [FIN_AT[0], SEA_Y - 1.4, FIN_AT[1]], to=[FIN_AT[0], SEA_Y - 0.4, FIN_AT[1]], tm=0.1, dur=0.5, scale=0.14, yaw=90, t1=0.6)]
              + fin_bob('fin_helmet', FIN_AT, 1.4, t0=0.6, scale=0.14, yaw=90, wag=10.0)
-             + [prop('bucket', [EDGE[0] + 0.6, 4.4, EDGE[1] - 0.6], to=[FIN_AT[0], 2.0, FIN_AT[1]], tm=0.8, dur=0.4, arc=1.5, spin=540, scale=0.35, t0=0.8, t1=1.2),
+             + [prop('bucket', [EDGE[0] + 1.3, 4.8, EDGE[1] - 1.3], to=[FIN_AT[0], 2.0, FIN_AT[1]], tm=0.8, dur=0.4, arc=1.5, spin=540, scale=0.35, t0=0.8, t1=1.2),
                 prop('bucket', [FIN_AT[0], 2.0, FIN_AT[1]], to=[FIN_AT[0] + 2.5, SEA_Y, FIN_AT[1] - 2.0], tm=1.2, dur=0.5, arc=1.2, spin=-400, scale=0.35, t0=1.2, t1=1.7)],
              fx=[fx('sweat', 'MIK', 0.2), {'type': 'crit', 't': 1.2, 'at': [FIN_AT[0], 2.4, FIN_AT[1]], 'count': 10},
                  {'type': 'splash', 't': 1.7, 'at': [FIN_AT[0] + 2.5, SEA_Y + 0.2, FIN_AT[1] - 2.0], 'count': 14}])
     cue(t + 0.2, 'note/bass', -4)
     cue(t + 0.8, 'entity/player/attack/sweep1', -6)
+    accept_final('wall fin_helmet@3', 'плавник покачивается в воде, его низ под водой')
     cue(t + 1.2, 'random/anvil_land', -14)
     cue(t + 1.7, 'liquid/splash', -8)
 

@@ -265,7 +265,7 @@ for k in (0.1, 0.4, 0.7, 1.0):
 # 84. JJ on his knees, happily building
 t = shot(1.2, {'JJ': actor(*JJ_P, 90, 'dig', 'joy', act=busy('dig', 'look_down', 0.0, 1.2, 0.4))},
          cam('JJ', [JJ_P[0] - 1, 4.0, JJ_P[1] + 6], [JJ_P[0], 3.0, JJ_P[1]], 42),
-         props=[castle('castle_jj2')] + critter(['crab_snap', 'crab'], (JJ_P[0] + 0.7, JJ_P[1] + 0.9), every=0.14, scale=1 / 18, yaw=200))   # the crab at his heel, he does not see it (#276)
+         props=[castle('castle_jj2')] + critter(['crab_snap', 'crab'], (JJ_P[0] + 1.6, JJ_P[1] + 1.7), every=0.14, scale=1 / 18, yaw=200))   # the crab at his heel, he does not see it (#276)
 
 # 85. snap: the crab on his foot
 t = shot(0.8, {'JJ': actor(*JJ_P, 90, 'dig', 'joy')},
@@ -354,7 +354,7 @@ say(t + 0.2, 'BOSS', 'Hmph! Let\'s see them beat THIS!', 1.5)
 
 # 96. the boss points at JJ's castle
 B2 = (BR[0] - 9, BR[1] + 4)
-t = shot(1.2, {'BOSS': actor(*B2, -120, 'angry_shout_point', 'anger', act=shake(0.2, 0.8, 1.5))},
+t = shot(1.2, {'BOSS': actor(*B2, -120, 'angry_fists', 'anger', act=[{'t': 0.15, 'pose': 'angry_shout_point'}, {'t': 0.75, 'pose': 'evil_rub_hands', 'face': 'smug'}])},   # he points, then rubs his hands (a pause had nothing in it)
          cam('BOSS', [B2[0] - 3, 4.4, B2[1] + 5], [B2[0], 4.3, B2[1]], 40))
 
 # 97. they run at the castle with the barrel

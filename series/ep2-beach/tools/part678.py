@@ -422,6 +422,8 @@ t = shot(1.4, {'HOST': actor(*LUMP_H, yaw_to(LUMP_H, MIK7), 'point_forward', 'jo
          cam('HOST', *front(LUMP_H, MIK7, 6.0, 4.6, 2.0), 42), yaw_ok=True)
 say(t + 0.1, 'HOST', 'To the stage!', 0.9)
 cue(t + 0.3, 'note/trumpet', -6)
+for _k in (2, 3):
+    accept(f'wall fin_helmet@{_k}', 'плавник покачивается в воде, его низ под водой')
 exec(action('part7'))
 done()
 
@@ -455,17 +457,18 @@ t = shot(1.8, {'HOST': actor(*HOST_ST, -45, 'hold_out_r', 'joy', act=busy('hold_
 cue(t + 0.6, 'random/levelup', -8)
 
 # 165. Mikey holds the spade up, crying with joy
-t = shot(1.8, {'MIK': actor(*MIK_ST, 0, 'hold_up_trophy', 'cry', act=busy('hold_up_trophy', 'jump_joy', 0.0, 1.8, 0.6), dy=STAGE_Y)},
-         cam('MIK', [ST[0] - 1.5, 6.4, ST[1] - 7], [ST[0], 7.0, ST[1]], 40),
-         props=[prop('shovel_gold', [ST[0] + 0.9, 9.0, ST[1] - 0.6], scale=0.045)],
+# (the sheet, 26.11: the golden spade hung over his raised fist: it was a prop standing in the air): in his hand
+t = shot(1.8, {'MIK': actor(*MIK_ST, 0, 'hold_up_trophy', 'cry', act=[{'t': 0.9, 'pose': 'jump_joy', 'lift': 0.5, 'dur': 0.4}], dy=STAGE_Y, props=[{'kind': 'spade_gold', 'hand': 'Right'}])},
+         cam('MIK', [ST[0] - 2.0, 6.8, ST[1] - 8.5], [ST[0], 7.4, ST[1]], 42),
          fx=[fx('tears', 'MIK', 0.1, dur=1.6), fx('hearts', 'MIK', 0.6), fx('sparkles', 'MIK', 0.2)])
 say(t + 0.2, 'MIK', "I won! I really won!", 1.3)
 cue(t + 0.1, 'mob/pillager/celebrate1', -40)
 
 # 166. the emeralds go to the sister, for the great castle
-t = shot(1.6, {'HOST': actor(*HOST_ST, -110, 'point_right', 'joy', act=busy('point_right', 'open_palms_explain', 0.0, 1.6, 0.6), dy=STAGE_Y),
-               'SIS': actor(*SIS_ST, 60, 'stand_smile', 'surprise', act=[{'t': 0.5, 'pose': 'jump_joy', 'face': 'joy', 'lift': 0.4}], dy=STAGE_Y)},
-         cam('SIS', [ST[0], 7.0, ST[1] - 10], [ST[0], 6.0, ST[1]], 44),
+# (the sheet, 26.11: the host spoke with the back of his head to us): both turned to the hall, the lens before them
+t = shot(1.6, {'HOST': actor(*HOST_ST, yaw_to(HOST_ST, (ST[0] - 3, ST[1] - 10)), 'point_right', 'joy', act=[{'t': 0.7, 'pose': 'open_palms_explain'}], dy=STAGE_Y),
+               'SIS': actor(*SIS_ST, yaw_to(SIS_ST, (ST[0] + 1, ST[1] - 10)), 'stand_smile', 'surprise', act=[{'t': 0.5, 'pose': 'jump_joy', 'face': 'joy', 'lift': 0.4}], dy=STAGE_Y)},
+         cam('SIS', [ST[0], 7.0, ST[1] - 10], [ST[0], 6.0, ST[1]], 44), yaw_ok=True,
          props=[prop('prize', [ST[0] - 7.5, STAGE_Y, ST[1] - 2.6], scale=0.5)])
 say(t + 0.1, 'HOST', 'And the emeralds for the greatest castle!', 1.5)
 

@@ -62,15 +62,19 @@ POS.update(JJ=(H[0] - 1.1, H[1] - 6.0), SIS=(H[0] + 1.1, H[1] - 6.0))
 # (#281, the owner 26.11: «не видно лица сестры»: one lens from the side showed JJ's face and the back of her head):
 # two shots, each on the face of the one who shouts first in it, the other's shoulder at the edge (from 9 studs with a
 # narrow lens: at 6.6 the other's head filled a third of the frame, the sheet check)
-t = beat({'JJ': A('JJ', 'angry_shout_point', 'shout', look='SIS', act=[{'t': 0.05, 'move': [0.25, 0.0], 'dur': 0.2, 'lift': 0.3}, {'t': 0.75, 'pose': 'angry_fists', 'face': 'anger', 'move': [-0.25, 0.0], 'dur': 0.2}]),
-          'SIS': A('SIS', 'angry_fists', 'anger', look='JJ', act=[{'t': 0.75, 'pose': 'angry_shout_point', 'face': 'shout', 'move': [-0.25, 0.0], 'dur': 0.2, 'lift': 0.3}])},
-         lens('JJ', 'SIS', d=9.0, side=34, fov=34), [('JJ', 'JJ!', 0.1), ('SIS', 'Sister!', 0.8)],
+# (the second sheet check: a lens in front of one still had the other's head at its edge): from the side, both turned a
+# third of the way to the lens (the cheat), both faces seen; the second shot from the same side, drawn to the sister
+C6 = two('JJ', 'SIS', d=8.0, lean=0.15, h=4.6, lh=4.0, fov=40)
+C7 = two('SIS', 'JJ', d=8.0, lean=0.15, h=4.6, lh=4.0, fov=40, flip=True)
+t = beat({'JJ': A('JJ', 'angry_shout_point', 'shout', look=cheat('JJ', 'SIS', C6), act=[{'t': 0.05, 'move': [0.25, 0.0], 'dur': 0.2, 'lift': 0.3}, {'t': 0.75, 'pose': 'angry_fists', 'face': 'anger', 'move': [-0.25, 0.0], 'dur': 0.2}]),
+          'SIS': A('SIS', 'angry_fists', 'anger', look=cheat('SIS', 'JJ', C6), act=[{'t': 0.75, 'pose': 'angry_shout_point', 'face': 'shout', 'move': [-0.25, 0.0], 'dur': 0.2, 'lift': 0.3}])},
+         C6, [('JJ', 'JJ!', 0.1), ('SIS', 'Sister!', 0.8)],
          gaze=False, props=[SIGN], fx=[fx('angry', 'JJ', 0.2), fx('angry', 'SIS', 0.9)])
 for k in (0.1, 0.8):
     cue(t + k, 'note/bass', -10)
-t = beat({'SIS': A('SIS', 'angry_fists', 'anger', look='JJ', act=[{'t': 0.75, 'pose': 'angry_shout_point', 'face': 'shout', 'move': [-0.25, 0.0], 'dur': 0.2, 'lift': 0.3}]),
-          'JJ': A('JJ', 'angry_shout_point', 'shout', look='SIS', act=[{'t': 0.05, 'move': [0.25, 0.0], 'dur': 0.2, 'lift': 0.3}, {'t': 0.75, 'pose': 'angry_fists', 'face': 'anger', 'move': [-0.25, 0.0], 'dur': 0.2}])},
-         lens('SIS', 'JJ', d=9.0, side=-34, fov=34), [('JJ', 'JJ!!', 0.1), ('SIS', 'SISTER!!', 0.8)],
+t = beat({'SIS': A('SIS', 'angry_fists', 'anger', look=cheat('SIS', 'JJ', C7), act=[{'t': 0.75, 'pose': 'angry_shout_point', 'face': 'shout', 'move': [-0.25, 0.0], 'dur': 0.2, 'lift': 0.3}]),
+          'JJ': A('JJ', 'angry_shout_point', 'shout', look=cheat('JJ', 'SIS', C7), act=[{'t': 0.05, 'move': [0.25, 0.0], 'dur': 0.2, 'lift': 0.3}, {'t': 0.75, 'pose': 'angry_fists', 'face': 'anger', 'move': [-0.25, 0.0], 'dur': 0.2}])},
+         C7, [('JJ', 'JJ!!', 0.1), ('SIS', 'SISTER!!', 0.8)],
          gaze=False, props=[SIGN], fx=[fx('spark', 'JJ', 0.1), fx('angry', 'SIS', 0.9)])
 for k in (0.1, 0.8):
     cue(t + k, 'note/bass', -10)
@@ -86,9 +90,10 @@ S['shots'][-1]['actors']['HOST']['props'] = MEGA
 # 8. the two, arms crossed: fine. — fine. but sister first.
 # rock, paper, scissors: the fists shake three times on the beat (a lift of the arms, not a change of pose), then the throw
 RPS = [{'t': 0.1 + 0.6 * k, 'lift': 0.15, 'dur': 0.3} for k in range(3)] + [{'t': 1.9, 'pose': 'push_hands'}]
-t = beat({'JJ': A('JJ', 'push_hands', 'anger', look='SIS', act=[{'t': 0.0, 'pose': 'angry_fists'}] + RPS + [{'t': 2.3, 'pose': 'sad_slump', 'face': 'sad'}]),
-          'SIS': A('SIS', 'push_hands', 'smug', look='JJ', act=[{'t': 0.0, 'pose': 'angry_fists'}] + RPS + [{'t': 2.3, 'pose': 'jump_joy', 'face': 'laugh', 'lift': 0.7, 'dur': 0.5}, {'t': 2.9, 'pose': 'proud_hands_hips', 'face': 'smug'}])},
-         two('SIS', 'JJ', d=8.0, lean=0.1), [('JJ', '...Fine.', 3.0), ('SIS', 'Fine. But Sister goes first.', 3.5)], gaze=False, props=[SIGN],
+C9 = two('SIS', 'JJ', d=8.0, lean=0.1)   # (the sheet check: the back of her head: both turned a third to the lens)
+t = beat({'JJ': A('JJ', 'push_hands', 'anger', look=cheat('JJ', 'SIS', C9), act=[{'t': 0.0, 'pose': 'angry_fists'}] + RPS + [{'t': 2.3, 'pose': 'sad_slump', 'face': 'sad'}]),
+          'SIS': A('SIS', 'push_hands', 'smug', look=cheat('SIS', 'JJ', C9), act=[{'t': 0.0, 'pose': 'angry_fists'}] + RPS + [{'t': 2.3, 'pose': 'jump_joy', 'face': 'laugh', 'lift': 0.7, 'dur': 0.5}, {'t': 2.9, 'pose': 'proud_hands_hips', 'face': 'smug'}])},
+         C9, [('JJ', '...Fine.', 3.0), ('SIS', 'Fine. But Sister goes first.', 3.5)], gaze=False, props=[SIGN],
          fx=[fx('hearts', 'SIS', 2.4), fx('tears', 'JJ', 2.5, dur=0.8)])
 for k in range(3):
     cue(t + 0.1 + 0.6 * k, 'note/pling', -8)
@@ -105,7 +110,11 @@ accept(f'slide MIK@{len(S["shots"])}', 'Майки вприпрыжку подс
 accept(f'ground MIK@{len(S["shots"])}', 'Майки подпрыгивает')
 
 # 10. the host writes: party of one. got it.
-talk('HOST', 'Party of one. Got it.', 'MIK', 'reach_table', 'joy', alt='stand_smile', props=[SIGN], d=9.0)
+# (the model of the sheet check: «житель просто стоит»): he writes it on the board, three strokes of his hand
+SG = [SIGN['at'][0], SIGN['at'][1] + 3.2, SIGN['at'][2]]
+talk('HOST', 'Party of one. Got it.', 'MIK', 'reach_table', 'joy', props=[SIGN], d=9.0,
+     act=[{'t': 0.1, 'reach': [SG[0] - 0.5, SG[1] + 0.3, SG[2]], 'dur': 0.35}, {'t': 0.5, 'reach': [SG[0] + 0.5, SG[1], SG[2]], 'dur': 0.3},
+          {'t': 0.85, 'reach': [SG[0], SG[1] - 0.3, SG[2]], 'dur': 0.3}, {'t': 1.3, 'pose': 'stand_smile'}])
 S['shots'][-1]['actors']['HOST']['props'] = MEGA
 cue(S['T'] - 1.2, 'random/click', -8)
 
@@ -121,7 +130,14 @@ talk('HOST', 'What a lovely name! Welcome, boys!', 'BOSS', 'wave_hi', 'joy', pro
      act=[{'t': 0.3, 'pose': 'proud_hands_hips', 'face': 'joy'}],
      others={'BOSS': A('BOSS', 'stand_smile', 'smug', look='HOST', act=LR(0.1)), 'P1': A('P1', 'stand_smile', 'smug', look='HOST', act=LR(0.2)),
              'P2': A('P2', 'stand_smile', 'smug', look='HOST', act=LR(0.15))}, fx_=[fx('sparkles', 'HOST', 0.4)])
-S['shots'][-1]['cam'] = wide('BOSS', [H[0] - 1.0, 6.0, H[1] - 19.0], [H[0] + 1.5, 3.2, H[1] - 4.0], 52)   # the three and the host in one frame
+# the three and the host in one frame, from the side (behind the host his back filled it, the sheet check), all turned a
+# third of the way to the lens
+C12 = two('HOST', 'BOSS', d=12.0, lean=0.2, h=5.5, lh=3.6, fov=48)
+S['shots'][-1]['cam'] = C12
+for w_ in ('BOSS', 'P1', 'P2'):
+    a_ = S['shots'][-1]['actors'][w_]
+    a_['place'][2] = yaw_to(w_, cheat(w_, 'HOST', C12))
+S['shots'][-1]['actors']['HOST']['place'][2] = yaw_to('HOST', cheat('HOST', 'BOSS', C12))
 for k in (0.1, 0.55, 1.0):
     cue(S['T'] - 2.2 + k, 'mob/pillager/idle4', -14)
 cue(S['T'] - 1.9, 'random/levelup', -16)

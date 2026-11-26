@@ -180,6 +180,14 @@ def two(on, other, d=None, lean=0.3, h=5.0, lh=3.7, fov=44, flip=False, dy=0.0):
     return cam(on, eye, [mx, lh + dy, mz], fov)
 
 
+def cheat(who, other, c, k=0.35):
+    """the film's cheat of two who face each other close: `who` looks at a point between `other` and the lens `c`, his
+    face turned a third of the way to us (the sheet check, 26.11: in a lens in front of one of two nose to nose the other's
+    head fills the edge; from the side both were profiles)"""
+    p, e = where(other), c['eye']
+    return (round((1 - k) * p[0] + k * e[0], 2), round((1 - k) * p[1] + k * e[2], 2))
+
+
 def wide(on, eye, look, fov=50, **kw):
     return cam(on, list(eye), list(look), fov, **kw)
 

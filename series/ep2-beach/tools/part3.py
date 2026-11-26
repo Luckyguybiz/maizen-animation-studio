@@ -92,7 +92,7 @@ say(t + 0.05, 'SIS', 'Perfect spot!', 1.0)
 
 # 28. JJ falls back onto the middle of the towel with a sigh
 t = shot(2.0, {
-    'JJ': actor(*JJ_BED, 0, 'stand_smile', 'joy', act=[{'t': 0.1, 'pose': 'lying_back', 'face': 'closed'}] + snore(0.8, 1.2)),
+    'JJ': actor(*JJ_BED, 0, 'lying_back', 'joy', act=[{'t': 0.4, 'face': 'closed'}] + snore(0.8, 1.2)),   # (the sheet: he stood up again; he lay down at the end of the shot before) lying from the start, he shuts his eyes
 }, cam('JJ', E(6.5, 4.6, 6.5), E(0, 1.2, 0), 46))
 say(t + 0.05, 'JJ', 'Aaah... so relaxing...', 1.4)
 cue(t + 0.2, 'block/sand/sand3', -6)

@@ -58,7 +58,7 @@ cue(t + 0.8, 'block/beehive/drip2', -4)
 # 6. he tries again (the owner, 24.11: it was unclear what he does): close and low, his wet hands pat the sand up into a
 # lump, sand and drops flying...
 t = shot(1.1, {'MIK': actor(*M, 90, 'dig', 'joy', act=busy('dig', 'push_hands', 0.0, 1.1, 0.5))},
-         cam('MIK', [M[0] - 4.5, 2.6, M[1] - 2.5], [C2[0] - 1, 1.4, C2[1]], 42),
+         cam('MIK', [M[0] - 5.5, 4.4, M[1] - 4.0], [M[0] + 1.2, 2.2, M[1]], 46),   # (the sheet, 26.11: his head was cut off) higher and further: he squats over his lump
          props=[prop('pile', [C2[0], -1.6, C2[1]], to=[C2[0], -0.4, C2[1]], tm=0.0, dur=1.1, scale=0.4, ease='out')],
          fx=[fx('crumbs', 'MIK', 0.1, tex='sand'), fx('crumbs', 'MIK', 0.6, tex='sand'), fx('sweat', 'MIK', 0.3, color=[90, 160, 255])])
 cue(t + 0.1, 'block/sand/sand9', -6)

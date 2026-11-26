@@ -57,7 +57,7 @@ with after(11):
     for k in range(0, 25, 3):
         cue(t + k / 10, f'step/wood{1 + (k // 3) % 6}', -10)
     t = shot(1.5, {'JJ': actor(5.0, -90.0, 0, 'run_happy', 'anger', act=[{'t': 0.0, 'walk': [[5.0, -95.0]], 'dur': 0.9, 'run': True}, {'t': 0.2, 'lift': 1.4, 'dur': 0.7, 'pose': 'hands_up_small'}, {'t': 0.95, 'pose': 'stand_worried'}], dy=2.5)},
-             cam('JJ', [16.0, 4.0, -101.0], [5.0, 5.0, -92.0], 52))   # low over the water past the pier's end, up at his leap
+             cam('JJ', [17.0, 8.0, -101.0], [5.0, 5.4, -93.0], 52))   # (the sheet: the barrel at the pier's end hid him to the chest) higher, over the barrel   # low over the water past the pier's end, up at his leap
     cue(t + 0.2, 'random/bow', -8)
     cue(t + 0.9, 'step/wood3', -6)
 for g in ('slide', 'ground'):

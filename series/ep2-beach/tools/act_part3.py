@@ -36,7 +36,7 @@ with after(7):
         cue(t + k, f'block/sand/sand{5 + int(k * 2)}', -5)
     t = shot(1.5, {'SIS': actor(*SIS_D, yaw_to(SIS_D, JJ_MID), 'dig', 'joy', act=[{'t': 0.1, 'pose': 'push_hands'}, {'t': 0.6, 'pose': 'dig'}, {'t': 1.0, 'pose': 'push_hands'}]),
                    'JJ': actor(*JJ_BED, 0, 'lying_back', 'closed', act=snore(0.0, 1.5))},
-             cam('SIS', E(6.5, 4.2, -4.5), E(1.0, 1.0, -0.6), 44), back=True,
+             cam('SIS', E(7.5, 5.4, -5.5), E(1.0, 2.2, -0.6), 46), back=True,   # (the sheet: her head was cut off) higher
              props=[dict(MOUND, scale=0.16)], fx=[fx('crumbs', 'SIS', 0.6, tex='sand'), fx('crumbs', 'SIS', 1.0, tex='sand')])
     cue(t + 0.6, 'block/sand/sand6', -5)
     cue(t + 1.0, 'block/sand/sand7', -5)
@@ -51,7 +51,7 @@ with after(7):
 with after(10):
     t = shot(1.5, {'MIK': actor(*P(-2.6, -1), yaw_to(P(-2.6, -1), P(0, -1)), 'reach_table', 'smug', act=[{'t': 0.9, 'pose': 'proud_chest_out'}]),
                    'JJ': actor(*JJ_BED, 0, 'lying_back', 'closed', act=snore(0.0, 1.5))},
-             cam('MIK', E(1.5, 4.0, -6.0), E(-0.8, 1.2, -1.0), 44), props=[BODY],
+             cam('MIK', E(2.5, 5.6, -7.2), E(-1.0, 2.2, -1.0), 48), props=[BODY],   # (the sheet: his head was cut off) higher and further
              fx=[fx('crumbs', 'MIK', 0.2, tex='sand'), fx('crumbs', 'MIK', 0.5, tex='sand'), fx('sparkles', 'MIK', 0.95)])
     cue(t + 0.2, 'block/sand/sand2', -10)
     cue(t + 0.95, 'note/pling', -8)

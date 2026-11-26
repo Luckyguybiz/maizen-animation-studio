@@ -6,7 +6,7 @@
 START = {k: (v[0], v[1] + 6.0) for k, v in (('JJ', JJ_P), ('SIS', SIS_P), ('MIK', MIK_P), ('BOSS', BOSS_P), ('P1', P1_P))}
 with after(11):
     t = shot(1.5, {w: actor(*START[w], 180, 'crouch_hide', 'anger') for w in ('JJ', 'SIS', 'MIK')},
-             cam('MIK', [C2[0] - 6, 1.8, C2[1] + 2], [C2[0], 3.0, C2[1] + 14], 52), back=True)
+             cam('MIK', [C2[0] - 9, 2.8, C2[1] - 2], [C2[0], 3.0, C2[1] + 14], 52), back=True)   # (the sheet: Mikey's back filled the frame) further behind: the three at the line
     cue(t + 0.5, 'note/bass', -8)
     goal = {'JJ': JJ_P, 'SIS': SIS_P, 'MIK': MIK_P, 'BOSS': BOSS_P, 'P1': P1_P}
     t = shot(1.5, {w: actor(*START[w], 0, 'run_happy', 'joy' if w in ('JJ', 'SIS', 'MIK') else 'smug',
@@ -27,7 +27,7 @@ with after(14):
     cue(t + 0.3, 'block/sand/sand4', -4)
     t = shot(1.0, {'SIS': actor(*SIS_P, yaw_to(SIS_P, C1), 'dig', 'joy', act=[{'t': 0.45, 'pose': 'push_hands'}],
                                 props=[{'kind': 'bucket', 'hand': 'Right', 'scale': 0.35}])},
-             cam('SIS', *lens(SIS_P, C1, 5.0, 3.8, -1.5), 44), fx=[fx('crumbs', 'SIS', 0.2, tex='sand'), fx('poof', 'SIS', 0.5, color=[230, 215, 160])])
+             cam('SIS', *lens(SIS_P, C1, 3.0, 2.4, -4.5, aim=1.8), 46), fx=[fx('crumbs', 'SIS', 0.2, tex='sand'), fx('poof', 'SIS', 0.5, color=[230, 215, 160])])   # (the sheet: only the top of her head as she bent) from her side, low
     cue(t + 0.2, 'block/sand/sand6', -6)
     cue(t + 0.5, 'random/pop', -8)
     TW = (MIK_P[0] + 1.6, MIK_P[1] - 1.0)
