@@ -37,6 +37,9 @@ node studio/bin/sheet.mjs gate --film FILM
   return code;
 }
 
+/** 1 строка, 2 строки, 5 строк */
+const lines = (n) => (n % 10 === 1 && n % 100 !== 11 ? 'строка' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'строки' : 'строк');
+
 async function aiOf(sc) {
   try {
     const r = await S.aiCheck(sc);
@@ -68,6 +71,8 @@ async function main() {
       // стандарт финала по плану сцены (render-blocky --check, секунды процессора): промахи ложатся рядом с листом
       try { const r = await S.stdCheck(sc); if (r) say(`  стандарт: промахов ${r.misses.length}${r.misses.length ? ` (${Object.entries(S.stdByRule(r)).map(([k, l]) => `${k} ${l.length}`).join(', ')})` : ''}, предупреждений ${r.warnings.length}`); }
       catch (e) { say(`  стандарт не проверен: ${e.message.split('\n')[0]}`); }
+      // «висит в воздухе»: красная рамка у кадра и подпись с номером строки на листе
+      try { const k = await S.markAir(sc); if (k) say(`  висит в воздухе: ${k} ${lines(k)} — на листе у кадра; при сдаче слово по каждой (sheet.mjs show)`); } catch (e) { say(`  метки «висит в воздухе» не легли: ${e.message.split('\n')[0]}`); }
       // темп сцены против эталона (п. 20): совет, сдачу не держит
       for (const l of S.tempoLines(S.sceneTempo(sc))) say(`  ${l}`);
       // проверка кадров листа моделью OpenAI (lib/oaicheck.mjs): находки ложатся в лист, check потребует их отметить
@@ -76,6 +81,15 @@ async function main() {
     if (scenes.length > 1) say(`снято ${made}, свежих уже было ${kept}`);
     if (scenes.length === 1 && made) say(`Открой картинку, пройди каждый план по классам (sheet.mjs show), запиши: sheet.mjs check --scene ${scenes[0].key} ...`);
     return process.exitCode || 0;
+  }
+  // air: метки «висит в воздухе» на уже снятые листы (фильм или сцена), без пересъёмки
+  if (cmd === 'air') {
+    const scenes = typeof a.scene === 'string' ? [S.sceneOf(a.scene)] : typeof a.film === 'string' ? S.filmScenes(a.film) : [];
+    if (!scenes.length || scenes.some((x) => !x)) { console.error('нужно --scene FILM/SCENE или --film FILM'); return 2; }
+    let total = 0, sheets = 0;
+    for (const sc of scenes) { try { const k = await S.markAir(sc); if (k) { total += k; sheets++; say(`${sc.key}: ${k}`); } } catch (e) { say(`${sc.key}: ${e.message.split('\n')[0]}`); } }
+    say(`метки «висит в воздухе»: ${total} ${lines(total)}, листов ${sheets}`);
+    return 0;
   }
   if (cmd === 'ai') {
     const sc = typeof a.scene === 'string' ? S.sceneOf(a.scene) : null;
@@ -97,6 +111,14 @@ async function main() {
     if (st.ai) for (const [k, list] of Object.entries(st.ai.byClass)) say(`  модель (${st.ai.model}) нашла, ${k}${prec[k]?.muted ? ` (приглушено: точность ${Math.round(prec[k].precision * 100)}% на ${prec[k].n} отметках, сдачу не держит)` : ''}: ${list.join('; ')}`);
     else if (st.aiFailed) say(`  модель лист НЕ смотрела: без ответа ${st.aiFailed.errors} кадров из ${st.aiFailed.frames} (${st.aiFailed.why}); проверь лист глазами, модель потом: sheet.mjs ai --scene ${sc.key}`);
     else if (st.sheet && openaiEnabled()) say('  модель лист ещё не смотрела (sheet.mjs ai --scene ...)');
+    if (st.std?.air?.length) {
+      const prec = S.airPrecision(), words = st.check?.fresh ? st.check.items?.air || {} : {};
+      say(`висит в воздухе: ${st.std.air.length} ${lines(st.std.air.length)} (красная рамка на листе у кадра). По каждой при сдаче слово: --air "N=исправлю: что поправлю" (сдача закрыта до перерисовки) | --air "N=задумано: полёт / прыжок / брошенный предмет" | --air "N=ложная: почему"`);
+      for (const l of st.std.air) say(`  ${String(l.n).padStart(2)}. ${l.ru}, ${l.text}${words[l.n] ? `   [слово: ${words[l.n].text}]` : ''}`);
+      const pr = Object.entries(prec).map(([r, b]) => `${r}: ложных ${b.falses} из ${b.words} слов`).join('; ');
+      if (pr) say(`  точность правил по словам аниматоров: ${pr}`);
+      if (st.check?.fresh && st.std.air.some((l) => !words[l.n])) say('  (сцена сдана до этого списка: слово понадобится при следующей сдаче)');
+    }
     for (const l of S.tempoLines(st.tempo)) say(l);
     if (st.check) say(`прошлая проверка ${st.check.time} («${st.check.session || '?'}»)${st.check.fresh ? '' : ', по прежнему листу'}: ${st.check.open.length ? `открыто: ${st.check.open.map((x) => `${x.id}: ${x.text}`).join('; ')}` : 'без открытых ошибок'}`);
     return 0;
@@ -126,6 +148,13 @@ async function main() {
         const m = /^\s*([a-z]+)\s*=\s*([\s\S]+)$/.exec(String(x));
         if (!m) throw new Error(`«${x}»: нужно правило=почему так оставлено`);
         (items.std ||= {})[m[1]] = m[2].trim();
+      }
+      // --air «N=исправлю: …» | «N=задумано: …» | «N=ложная: …»: слово по строке «висит в воздухе» (N или N,M)
+      for (const x of every('air')) {
+        const m = /^\s*([\d,\s]+?)\s*=\s*([\s\S]+)$/.exec(String(x));
+        const w = m ? S.airWord(m[2]) : null;
+        if (!m || !w) throw new Error(`«${x}»: нужно N=исправлю: что поправлю | N=задумано: почему так | N=ложная: почему`);
+        for (const n of m[1].split(',').map((y) => y.trim()).filter(Boolean)) (items.air ||= {})[n] = { ...w };
       }
       // --false «класс=план N, план M»: находка модели на этих планах ложная (по ним студия считает точность модели)
       for (const x of every('false')) {

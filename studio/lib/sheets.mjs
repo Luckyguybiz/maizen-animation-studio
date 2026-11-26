@@ -169,7 +169,7 @@ export function sourceOf(sc) {
   return sha(JSON.stringify({ v: path.basename(sc.video), size: st.size, mtime: Math.floor(st.mtimeMs / 1000), t0: r2(sc.t0), t1: r2(sc.t1), shots: sc.shots.map((s) => [r2(s.t0), r2(s.t1)]) }));
 }
 
-const files = (key) => { const [film, id] = key.split('/'); const dir = path.join(SHEETS, film); return { dir, image: path.join(dir, `${id}.jpg`), meta: path.join(dir, `${id}.json`), check: path.join(dir, `${id}.check.json`), frames: path.join(dir, `${id}.frames`), ai: path.join(dir, `${id}.ai.json`), std: path.join(dir, `${id}.std.json`) }; };
+const files = (key) => { const [film, id] = key.split('/'); const dir = path.join(SHEETS, film); return { dir, image: path.join(dir, `${id}.jpg`), meta: path.join(dir, `${id}.json`), check: path.join(dir, `${id}.check.json`), frames: path.join(dir, `${id}.frames`), ai: path.join(dir, `${id}.ai.json`), std: path.join(dir, `${id}.std.json`), base: path.join(dir, `.${id}.base.jpg`) }; };
 
 /**
  * Стандарт финала при сдаче сцены (список инженера 26.11.2026, п. 6: у пляжа черновые части и есть финал, 354 промаха
@@ -287,6 +287,87 @@ export function unvoicedLines(sc) {
 }
 
 /** промахи стандарта по правилам: { <правило>: [текст, ...] } (по свежему листу) */
+/**
+ * «Висит в воздухе» (координатор 26.11.2026). По правкам владельца к пляжу (#302 «арбуз висит», #303 «висит над водой»):
+ * правило движка float на пробе, его строки лежали в предупреждениях, сдачу не держали, и аниматоры их пропускали.
+ * Теперь эти строки при сдаче листа идут отдельным списком:
+ * - float — висит, ничего не касается;
+ * - flight со словами «висит в воздухе» — полёт брошенного предмета;
+ * - water — идёт по воде (так должна называться проверка пляжа, когда её добавят в движок).
+ * По каждой строке нужно слово аниматора: --air "N=исправлю: что поправлю" (сдача закрыта до перерисовки, как
+ * --issue), "N=задумано: полёт / прыжок / брошенный предмет", "N=ложная: почему" (по ложным считается точность
+ * правила, как у модели). Без слова лист не сдаётся. На картинке листа строка видна у своего плана: красная рамка на
+ * ближайшем кадре и подпись с её номером (markAir).
+ */
+export const AIR_RULES = { float: 'висит в воздухе', water: 'идёт по воде' };
+const isAir = (x) => !!AIR_RULES[x.rule] || (x.rule === 'flight' && /висит/i.test(String(x.text)));
+/** строки «висит в воздухе» свежей проверки стандартом: [{ n, rule, ru, text, shot, from, to }] (n — номер для --air) */
+export function airLines(stdRec) {
+  return [...(stdRec?.misses || []), ...(stdRec?.warnings || [])].filter(isAir).map((x, i) => {
+    const m = /с (\d+(?:\.\d+)?) по (\d+(?:\.\d+)?) с/.exec(String(x.text));
+    return { n: i + 1, rule: x.rule, ru: AIR_RULES[x.rule] || 'висит в воздухе', text: String(x.text), shot: x.shot ?? null, from: m ? Number(m[1]) : null, to: m ? Number(m[2]) : null };
+  });
+}
+/** слово аниматора по строке: «исправлю: …» (fix), «задумано: …» (known), «ложная: …» (false) */
+export function airWord(text) {
+  const t = String(text || '').trim(), low = t.toLowerCase();
+  const state = /^исправ/.test(low) ? 'fix' : /^задума/.test(low) ? 'known' : /^ложн/.test(low) ? 'false' : null;
+  return state ? { state, text: t } : null;
+}
+/** строка листа (план) и кадр (0..2: начало, середина, конец) для строки «висит в воздухе» */
+function airPlace(sc, line) {
+  const film = fs.existsSync(path.join(SERIES, sc.key.split('/')[0], 'render', 'film.json'));
+  const r = sc.shots.findIndex((s) => (film ? s.film : s.n) === line.shot);
+  if (r < 0) return null;
+  const s = sc.shots[r], dur = Math.max(0.01, s.t1 - s.t0);
+  const mid = line.from != null ? ((line.from + (line.to ?? line.from)) / 2) / dur : 0.5;
+  const c = [0.15, 0.5, 0.85].reduce((best, q, i) => (Math.abs(q - mid) < Math.abs([0.15, 0.5, 0.85][best] - mid) ? i : best), 0);
+  return { r, c, n: s.n };
+}
+/** точность правил «висит в воздухе» по словам аниматоров: { <правило>: { words, falses } } */
+export function airPrecision() {
+  const by = {};
+  try {
+    for (const film of fs.readdirSync(SHEETS)) {
+      const dir = path.join(SHEETS, film);
+      let names = [];
+      try { names = fs.readdirSync(dir).filter((n) => n.endsWith('.check.json')); } catch { continue; }
+      for (const n of names) for (const v of Object.values(readJson(path.join(dir, n), null)?.items?.air || {})) {
+        const b = (by[v.rule || 'float'] ||= { words: 0, falses: 0 });
+        b.words++; if (v.state === 'false') b.falses++;
+      }
+    }
+  } catch { /* листов ещё нет */ }
+  return by;
+}
+/**
+ * Метки «висит в воздухе» на картинке листа: у плана строки — красная рамка на ближайшем кадре и красная подпись
+ * «N: висит …» в строке подписи. Рисуются поверх исходника листа (.<сцена>.base.jpg), поэтому повтор их не удваивает.
+ * Возвращает число строк.
+ */
+export async function markAir(sc) {
+  const f = files(sc.key), meta = readJson(f.meta, null), std = readJson(f.std, null);
+  if (!meta || !fs.existsSync(f.image)) return 0;
+  const lines = std && std.source === meta.source ? airLines(std) : [];
+  if (!fs.existsSync(f.base)) { if (!lines.length) return 0; fs.copyFileSync(f.image, f.base); }
+  const cw = W * 3 + PAD * 4, rh = H + LABEL + PAD;
+  const byRow = new Map();
+  for (const l of lines) { const p = airPlace(sc, l); if (p) (byRow.get(p.r) || byRow.set(p.r, []).get(p.r)).push({ ...l, c: p.c }); }
+  const esc = (t) => String(t).replace(/[\\:'%]/g, (m) => `\\${m}`);
+  const parts = [];
+  for (const [r, list] of byRow) {
+    for (const c of new Set(list.map((x) => x.c))) parts.push(`drawbox=x=${PAD + c * (W + PAD)}:y=${r * rh + LABEL}:w=${W}:h=${H}:color=0xff3030@0.95:t=4`);
+    const what = `${list.some((x) => x.rule === 'water') && list.every((x) => x.rule === 'water') ? 'по воде' : 'висит'}: ${list.map((x) => `${x.n}) ${String(x.text).split(':')[0].slice(0, 16)}${x.from != null ? ` ${x.from}-${x.to}` : ''}`).join('  ')}`;
+    parts.push(`drawtext=fontfile=${FONT}:text='${esc(what.slice(0, 60))}':x=${Math.round(cw * 0.42)}:y=${r * rh + 3}:fontsize=15:fontcolor=0xff5050`);
+  }
+  const out = path.join(f.dir, `.${path.basename(f.image)}.air.${process.pid}.jpg`);
+  if (!parts.length) { fs.copyFileSync(f.base, out); fs.renameSync(out, f.image); return 0; }
+  const r = await ffmpegAsync(['-i', f.base, '-vf', parts.join(','), '-frames:v', '1', '-q:v', '4', out], { cwd: FONT_DIR });
+  if (!r.ok) throw new Error(`${sc.key}: метки «висит в воздухе» не легли на лист: ${r.why}`);
+  fs.renameSync(out, f.image);
+  return lines.length;
+}
+
 export function stdByRule(std) {
   const by = {};
   for (const x of std?.misses || []) (by[x.rule] ||= []).push(x.text);
@@ -436,6 +517,7 @@ export async function makeSheet(sc) {
     const tile = await ffmpegAsync(['-f', 'concat', '-safe', '0', '-i', list, '-vf', `tile=1x${rowFiles.length},pad=iw:ih+${PAD}:0:0:color=0x202020`, '-frames:v', '1', '-q:v', '4', out]);
     if (!tile.ok) throw new Error(`${sc.key}: лист не сложился: ${tile.why}`);
     fs.renameSync(out, f.image);
+    fs.rmSync(f.base, { force: true });   // исходник прошлого листа (без меток «висит в воздухе») больше не нужен
     // кадры листа для модели: <сцена>.frames/r<строка>c<кадр>.jpg (прежние убираются: они от прошлого ролика)
     fs.rmSync(f.frames, { recursive: true, force: true });
     fs.mkdirSync(f.frames, { recursive: true });
@@ -498,10 +580,11 @@ export function sceneState(sc) {
   const meta = readJson(f.meta, null), st = statSafe(f.image);
   const sheet = meta && st ? { url: fileUrl(f.image, st.mtimeMs), made: meta.made, fresh: !!src && meta.source === src, image: f.image } : null;
   const rec = readJson(f.check, null);
-  const check = rec ? { ...rec, fresh: !!src && rec.source === src, open: Object.entries(rec.items || {}).filter(([, v]) => v.state === 'issue').map(([k, v]) => ({ id: k, text: v.text })) } : null;
+  // открытые ошибки: классы с --issue и строки «висит в воздухе» со словом «исправлю» (сдача закрыта до перерисовки)
+  const check = rec ? { ...rec, fresh: !!src && rec.source === src, open: [...Object.entries(rec.items || {}).filter(([, v]) => v.state === 'issue').map(([k, v]) => ({ id: k, text: v.text })), ...Object.entries(rec.items?.air || {}).filter(([, v]) => v.state === 'fix').map(([n, v]) => ({ id: 'float', text: `висит, строка ${n}: ${v.text}` }))] } : null;
   // проверка моделью выключена (oaicheck.mjs openaiEnabled): прежние отчёты модели листа не касаются — ни находок, ни «не смотрела»
   const aiRec = openaiEnabled() ? readJson(f.ai, null) : null, stdRec = readJson(f.std, null);
-  let std = stdRec && meta && stdRec.source === meta.source && sheet?.fresh ? { at: stdRec.at, misses: stdRec.misses.length, byRule: stdByRule(stdRec), warnings: stdRec.warnings.length } : null;
+  let std = stdRec && meta && stdRec.source === meta.source && sheet?.fresh ? { at: stdRec.at, misses: stdRec.misses.length, byRule: stdByRule(stdRec), warnings: stdRec.warnings.length, air: airLines(stdRec) } : null;
   if (std) { let un = 0; try { un = unvoicedLines(sc); } catch { /* */ } std = { ...std, unvoiced: un, deferred: un ? Object.keys(std.byRule).filter((r) => SPEECH_RULES.has(r)) : [] }; }
   // модель смотрела лист, только если ответила хотя бы на 80% кадров; иначе лист для модели не просмотрен (aiFailed с
   // причиной), а не «модель ничего не нашла» («Ночь: пляж, правки», 26.11.2026: у OpenAI кончились кредиты)
@@ -515,7 +598,7 @@ export function sceneState(sc) {
   else if (!check || !check.fresh) state = 'unchecked';
   else if (check.open.length) state = 'issues';
   else state = 'checked';
-  const stateRu = { novideo: sc.waiting || 'ролика сцены нет', nosheet: 'лист не снят (или ролик перерисован после него)', unchecked: 'лист не проверен', issues: `ошибки не исправлены: ${(check?.open || []).map((x) => CHECKS.find((c) => c.id === x.id)?.ru || x.id).join(', ')}`, checked: 'лист проверен' }[state];
+  const stateRu = { novideo: sc.waiting || 'ролика сцены нет', nosheet: 'лист не снят (или ролик перерисован после него)', unchecked: 'лист не проверен', issues: `ошибки не исправлены: ${[...new Set((check?.open || []).map((x) => CHECKS.find((c) => c.id === x.id)?.ru || x.id))].join(', ')}`, checked: 'лист проверен' }[state];
   let tempo = null;
   try { tempo = sceneTempo(sc); } catch { /* эталона нет */ }
   return { key: sc.key, id: sc.id, title: sc.title, shots: sc.shots.length, state, stateRu, sheet, check, ai, aiFailed, std, tempo };
@@ -535,7 +618,7 @@ export function recordCheck(key, { session, items }) {
   const missing = CHECKS.filter((c) => !items[c.id]).map((c) => `${c.id} (${c.ru})`);
   if (missing.length) throw new Error(`не по всем классам: нет ${missing.join(', ')}. Каждый класс: --ok или --issue/--known с текстом`);
   for (const [k, v] of Object.entries(items)) {
-    if (k === 'std') continue;
+    if (k === 'std' || k === 'air') continue;
     if (!CHECK_IDS.has(k)) throw new Error(`нет класса ${k}: ${[...CHECK_IDS].join(', ')}`);
     if (v.state !== 'ok' && !String(v.text || '').trim()) throw new Error(`${k}: у ошибки нужен текст (план и что не так)`);
   }
@@ -549,7 +632,17 @@ export function recordCheck(key, { session, items }) {
     return [...plansOf(k)].some((shot) => !falses.has(shot));
   });
   const deferred = new Set(s.std?.deferred || []);
-  const stdLeft = Object.entries(s.std?.byRule || {}).filter(([rule]) => !deferred.has(rule) && !String(items.std?.[rule] || '').trim());
+  // «висит в воздухе»: по каждой строке слово аниматора (исправлю / задумано / ложная); правила списка отвечаются здесь, не --std
+  const air = s.std?.air || [], words = items.air || {};
+  for (const [n, v] of Object.entries(words)) {
+    const l = air.find((x) => String(x.n) === String(n));
+    if (!l) throw new Error(`--air ${n}: такой строки нет (строк «висит в воздухе» ${air.length}: node studio/bin/sheet.mjs show --scene ${key})`);
+    if (!['fix', 'known', 'false'].includes(v.state) || !String(v.text || '').trim()) throw new Error(`--air ${n}: нужно «исправлю: …», «задумано: …» или «ложная: …»`);
+    v.rule = l.rule; v.line = l.text.slice(0, 200);
+  }
+  const silent = air.filter((l) => !words[l.n]);
+  if (silent.length) throw new Error(`висит в воздухе: нет слова по строкам ${silent.map((l) => l.n).join(', ')} из ${air.length}. По каждой: --air "N=исправлю: что поправлю" (сдача закрыта до перерисовки), --air "N=задумано: полёт / прыжок / брошенный предмет", --air "N=ложная: почему". Строки и кадры (красная рамка на листе): node studio/bin/sheet.mjs show --scene ${key}`);
+  const stdLeft = Object.entries(s.std?.byRule || {}).filter(([rule]) => !deferred.has(rule) && !AIR_RULES[rule] && !String(items.std?.[rule] || '').trim());
   if (stdLeft.length) throw new Error(`стандарт финала: промахи в плане сцены (исправь план и перерисуй, или отметь --std "правило=почему так оставлено"; ложный промах — так же, с пометкой «ложный»):\n${stdLeft.map(([rule, list]) => `  ${rule}: ${list.slice(0, 4).join('; ')}${list.length > 4 ? ` и ещё ${list.length - 4}` : ''}`).join('\n')}`);
   if (unseen.length) throw new Error(`модель нашла на листе (отметь каждое --issue "класс=..." (исправлю), --known "класс=... почему так оставлено" или --false "класс=план N, план M" (модель ошиблась)):\n${unseen.map(([k, list]) => `  ${k} (${CHECKS.find((c) => c.id === k)?.ru || k}): ${list.join('; ')}`).join('\n')}`);
   const rec = { key, session: session || null, time: new Date().toISOString(), source: sourceOf(sc), sheetMade: s.sheet.made, items };
