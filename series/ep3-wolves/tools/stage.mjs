@@ -383,7 +383,7 @@ function frameClear(eye, look, fovDeg) {
   }
   return true;
 }
-const LENS_OF = { face: [3.4, 0.85, 34], close: [4.6, 0.85, 40], medium: [7.5, 1.4, 44], full: [10, 2.2, 46], wide: [16, 4.5, 50], low: [6, 0.35, 52], side: [8.5, 1.6, 44], high: [10, 9, 48], behind: [8, 2.2, 46] };
+const LENS_OF = { est: [22, 5.5, 50], face: [3.4, 0.85, 34], close: [4.6, 0.85, 40], medium: [7.5, 1.4, 44], full: [10, 2.2, 46], wide: [16, 4.5, 50], low: [6, 0.35, 52], side: [8.5, 1.6, 44], high: [10, 9, 48], behind: [8, 2.2, 46] };
 function mobCam(lens, st, m, az = 20, blockers = [], also = null, strict = false) {
   const [dist0, hk, fov] = LENS_OF[lens] ?? LENS_OF.medium;
   const head = headOf(m), face = fwd(st.yaw);
@@ -512,6 +512,7 @@ export function buildScene(sc, takes = {}, fixes = loadFixes(sc.id)) {
   st.step('1');
   const humanAt = Object.fromEntries(Object.entries(standing).map(([k, v]) => [k, v.place]));
   const poseOf = Object.fromEntries(Object.entries(standing).map(([k, v]) => [k, v.pose]));
+  const onStage = new Set(Object.keys(standing).filter((k) => k !== 'CAM'));   // (who is there to look at or to look)
   const beatOf = [], segsOf = [], mobLinesOf = [], notes = [], scenePropsOf = [], panEndOf = [];
   for (const [i, b0] of sc.beats.entries()) {
     const fix = fixes[i] ?? {};
@@ -527,6 +528,9 @@ export function buildScene(sc, takes = {}, fixes = loadFixes(sc.id)) {
       s2.place = [r3(x1 + dx), r3(z1 + dz), y1, h1]; s2.pose = 'sit_ground';
       for (const x of beat.acts?.[a2] ?? []) if (x.walk) x.walk = x.walk.map((q) => [r3(q[0] + dx), r3(q[1] + dz)]);
     }
+    // the first beat of a scene shows the place: a wide shot, 2 s at least, one angle (the standard's establishing: 40
+    // scenes opened on a near lens)
+    if (i === 0) { beat.lens = isMob(beat.on) ? 'est' : 'wide'; beat.cut = false; delete beat.az; if (beat.dur !== undefined && beat.dur < 2) beat.dur = 2; beat._est = true; }
     // a hero the beat itself takes off (BMK hides in his shell): the shot is on the first of its cast still there
     if (beat.set && beat.set[beat.on] === null) {
       const next = (beat.cast ?? []).find((x) => x !== beat.on && beat.set[x] !== null);
@@ -546,6 +550,7 @@ export function buildScene(sc, takes = {}, fixes = loadFixes(sc.id)) {
     // the humans' stands as the beat sets them (for the creatures' touches and looks)
     for (const [k, v] of Object.entries(beat.set ?? {})) if (!isMob(k) && v?.place) humanAt[k] = v.place;
     for (const [k, v] of Object.entries(beat.set ?? {})) if (!isMob(k) && v?.pose) poseOf[k] = v.pose;
+    for (const [k, v] of Object.entries(beat.set ?? {})) { if (isMob(k)) continue; if (v === null) onStage.delete(k); else if (v?.place) onStage.add(k); }
     // the creatures: their sets, their acts, their lines
     const segs = [], lines = [];
     for (const [k, v] of Object.entries(beat.set ?? {})) {
@@ -582,6 +587,18 @@ export function buildScene(sc, takes = {}, fixes = loadFixes(sc.id)) {
     // its jaw drops while it sounds
     for (const l of lines) if (MOBS[l.who]?.kind === 'wolf') ((beat.acts ??= {})[l.who] ??= []).push({ t: l.t, talk: Math.min(1.4, 0.45 + 0.05 * l.text.length) });
     if (humanSay.length) { beat.say = humanSay[0]; if (humanSay.length > 1) beat.more = humanSay.slice(1); }
+    // the first line of a beat starts with its shot (the standard: no later than 0.2 s after the cut; the script's
+    // @0.3 put 55 lines late). A longer wait the script names is its own (a line after a deed) and stays
+    if (beat.say && beat.say.t !== undefined && beat.say.t > 0.18 && beat.say.t <= 0.6) beat.say.t = 0.18;
+    // the listeners turn to the one who speaks (the standard's gaze: a listener near the speaker within 60 degrees; 35
+    // shots had one looking away), not those who walk, ride, are carried or sleep in the beat, and not when the script
+    // names its own look
+    if (beat.say && !beat.gaze && !isMob(beat.say.who) && onStage.has(beat.say.who)) {
+      const busy = (k) => (beat.acts?.[k] ?? []).some((x) => x.walk || x.move) || carry[k] || ((beat.set?.[k]?.place ?? humanAt[k])?.[3] ?? 0) > 0.4 || /sleep/.test(beat.set?.[k]?.pose ?? poseOf[k] ?? '');
+      const sp = humanAt[beat.say.who];
+      const who = humans.filter((k) => k !== beat.say.who && onStage.has(k) && humanAt[k] && sp && (!beat.cast || beat.cast.includes(k) || beat.on === k) && Math.hypot(humanAt[k][0] - sp[0], humanAt[k][1] - sp[1]) < 12 && !busy(k));
+      if (who.length && !busy(beat.say.who)) beat.gaze = { on: beat.say.who, who };
+    }
     // the lines' words without the tags of the voices; a line of a creature makes the shot long enough to read
     for (const x of humanSay) { x.tts = x.text; x.text = STRIP(x.text); }
     if (!humanSay.length && lines.length && beat.dur === undefined) beat.dur = Math.max(1.4, Math.max(...lines.map((l) => l.t + 0.9 + 0.04 * l.text.length)));
@@ -635,7 +652,7 @@ export function buildScene(sc, takes = {}, fixes = loadFixes(sc.id)) {
       beat.lens = 'point'; beat.eye = c.eye; beat.look = c.look; beat.fov = c.fov; beat.on = host; beat.cut = false; delete beat.az; delete beat.move; delete beat.amount;
       // its second and third angles: another size from another side, clear as the first (not for a pan: it follows the
       // way in one shot). With no words of a hero the cuts stand at even shares of the beat
-      if (!beat.cam?.pan && fix.cut !== false) {
+      if (!beat.cam?.pan && fix.cut !== false && !beat._est) {
         const NEXTL = { wide: 'full', full: 'medium', medium: 'close', close: 'medium', face: 'close', low: 'medium', side: 'medium', behind: 'medium', high: 'full' };
         const l0 = Object.keys(LENS_OF).includes(lensIn) ? lensIn : 'medium', alts = [];
         for (const [ln, dz] of [[NEXTL[l0] ?? 'medium', 70], [l0, -70]]) {
@@ -658,7 +675,7 @@ export function buildScene(sc, takes = {}, fixes = loadFixes(sc.id)) {
     // (not for a hero who goes away in the beat: the engine's lens follows him, this one stayed on the spot he left and
     // its second angle showed an empty path, s23)
     const goes = (beat.acts?.[beat.on] ?? []).some((x) => x.walk && x.walk.some((q) => humanAt[beat.on] && Math.hypot(q[0] - humanAt[beat.on][0], q[1] - humanAt[beat.on][1]) > 2));
-    const hp = !isMob(beat.on) && beat.on !== 'CAM' && beat.lens !== 'point' && !goes ? humanAt[beat.on] : null;
+    const hp = !isMob(beat.on) && beat.on !== 'CAM' && beat.lens !== 'point' && !goes && !beat._est ? humanAt[beat.on] : null;
     const nearMobs = hp ? present.filter((k) => Math.hypot(mob[k].x - hp[0], mob[k].z - hp[1]) < 5.5) : [];
     // (and Mikey's bush: the engine's checks do not count its leaves as a body, and it stood before the hunter, s29)
     const bush = beat.on !== 'BMKB' && humanAt.BMKB && (!beat.cast || beat.cast.includes('BMKB')) && hp && Math.hypot(humanAt.BMKB[0] - hp[0], humanAt.BMKB[1] - hp[1]) < 6;
@@ -860,12 +877,29 @@ export function buildScene(sc, takes = {}, fixes = loadFixes(sc.id)) {
       for (const x of acts) if (x.walk?.length) { const q = x.walk[x.walk.length - 1]; humanAt[who] = [q[0], q[1], humanAt[who][2], humanAt[who][3]]; }
       const ps = acts.filter((x) => x.pose); if (ps.length) poseOf[who] = ps[ps.length - 1].pose;
     }
-    delete beat._near;
+    delete beat._near; delete beat._est;
     try { st.beat(beat); } catch (e) { throw new Error(`${where}: ${e.message}`); }
     for (let k = before; k < st.shots.length; k++) beatOf[k] = i;
   }
   const gameCatalog = path.join(GAME_SND, 'catalog.json');
+  // the end of the scene breathes: 1.6 s after the last line's end (the standard's air at the end of an act: 48 scenes
+  // ended on their last word), the last shot held longer; nothing comes after it
+  const lastEnd = Math.max(0, ...[...(st.lastLine?.values() ?? [])].map((v) => v.end ?? 0));
   const plan = st.plan({ cues: [], sources: { game: SND, voice: path.join(process.env.STUDIO_VOICE_DIR || path.join(process.env.HOME || '', 'ai-voice', 'work'), 'ep3-wolves'), ...(fs.existsSync(gameCatalog) ? { catalogs: [gameCatalog] } : {}) } }, []);
+  {
+    const total = plan.shots.reduce((a, s) => a + s.dur, 0), need = 1.6 - (total - lastEnd);
+    if (lastEnd > 0 && need > 0) {
+      const last = plan.shots[plan.shots.length - 1], was = last.dur;
+      last.dur = Math.ceil((last.dur + need) * 30 - 1e-6) / 30;
+      // the heroes who stand live through it: they ease and come back (the held end froze them, 25 shots froze)
+      if (last.dur - was >= 1) for (const [k, a] of Object.entries(last.actors ?? {})) {
+        if (k === 'CAM' || !Array.isArray(a.place) || (a.place[3] ?? 0) > 0.4 || (a.act ?? []).some((x) => x.walk || x.move)) continue;   // (not who walks: the feet slid, s13)
+        const poses = [a.pose, ...(a.act ?? []).filter((x) => x.pose).map((x) => x.pose)], end = poses[poses.length - 1] ?? 'stand_neutral';
+        if (/sit|sleep|lie|carry|hug|ride|fall|kneel|crouch/.test(end)) continue;
+        (a.act ??= []).push({ t: r3(was + 0.08), pose: end === 'idle_relaxed' ? 'stand_neutral' : 'idle_relaxed', dur: 0.45, ease: 'smooth' }, { t: r3(was + 0.8), pose: end, dur: 0.45, ease: 'smooth' });
+      }
+    }
+  }
   // the times of the shots, and where each beat starts
   let t = 0;
   const shotT = plan.shots.map((s) => { const a = t; t += s.dur; return a; });

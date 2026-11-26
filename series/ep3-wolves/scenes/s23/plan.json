@@ -173,7 +173,7 @@
        "ease": "smooth"
       },
       {
-       "t": 1.61,
+       "t": 1.59,
        "lift": 0.16799999999999998,
        "dur": 0.28,
        "ease": "linear"
@@ -191,7 +191,7 @@
     "on": "BJJW",
     "rig": "wide",
     "auto": false,
-    "az": 60,
+    "az": 28,
     "dist": 0.78,
     "push": 0.30000000000000004,
     "orbit": 9,
@@ -309,7 +309,7 @@
      "place": [
       96,
       -11,
-      126.87
+      -45
      ],
      "pose": "run_scared",
      "face": "fear",
@@ -413,7 +413,7 @@
      "place": [
       104,
       -13,
-      108.435
+      63.435
      ],
      "pose": "run_scared",
      "face": "anger",
@@ -552,6 +552,13 @@
     }
    ],
    "light": "blocky-plain",
+   "gaze": {
+    "on": "BMK",
+    "who": [
+     "BJJW",
+     "PIL"
+    ]
+   },
    "props": [
     {
      "kind": "hollow_log",
@@ -588,7 +595,7 @@
      "place": [
       96,
       -11,
-      126.87
+      -45
      ],
      "pose": "run_scared",
      "face": "fear",
@@ -692,7 +699,7 @@
      "place": [
       104,
       -13,
-      108.435
+      63.435
      ],
      "pose": "run_scared",
      "face": "anger",
@@ -824,6 +831,13 @@
     "ease": "smooth"
    },
    "light": "blocky-plain",
+   "gaze": {
+    "on": "BMK",
+    "who": [
+     "BJJW",
+     "PIL"
+    ]
+   },
    "continued": true,
    "fx": [
     {
@@ -869,7 +883,7 @@
      "place": [
       96,
       -11,
-      126.87
+      -45
      ],
      "pose": "run_scared",
      "face": "fear",
@@ -955,7 +969,7 @@
      "place": [
       104,
       -13,
-      108.435
+      63.435
      ],
      "pose": "run_scared",
      "face": "anger",
@@ -1080,6 +1094,13 @@
     }
    ],
    "light": "blocky-plain",
+   "gaze": {
+    "on": "BMK",
+    "who": [
+     "BJJW",
+     "PIL"
+    ]
+   },
    "props": [
     {
      "kind": "hollow_log",
@@ -1116,7 +1137,7 @@
      "place": [
       96,
       -11,
-      126.87
+      -45
      ],
      "pose": "run_scared",
      "face": "fear",
@@ -1202,7 +1223,7 @@
      "place": [
       104,
       -13,
-      108.435
+      63.435
      ],
      "pose": "run_scared",
      "face": "anger",
@@ -1315,6 +1336,13 @@
     "push": 0.05
    },
    "light": "blocky-plain",
+   "gaze": {
+    "on": "BMK",
+    "who": [
+     "BJJW",
+     "PIL"
+    ]
+   },
    "continued": true,
    "fx": [
     {
@@ -1350,7 +1378,7 @@
    ]
   },
   {
-   "dur": 1,
+   "dur": 1.8,
    "at": [
     0,
     0,
@@ -1362,7 +1390,7 @@
      "place": [
       104,
       -13,
-      108.435
+      63.435
      ],
      "pose": "run_scared",
      "face": "anger",
@@ -1385,13 +1413,13 @@
        "ease": "smooth"
       },
       {
-       "t": 1.2,
+       "t": 0.88,
        "lift": 0.315,
        "dur": 0.3,
        "ease": "linear"
       },
       {
-       "t": 1.68,
+       "t": 1.36,
        "lift": 0.14,
        "dur": 0.42,
        "ease": "linear"
@@ -1403,7 +1431,7 @@
     "on": "PIL",
     "rig": "low",
     "auto": false,
-    "az": 60,
+    "az": -16,
     "dist": 0.9,
     "orbit": -27,
     "push": 0.05
@@ -1487,153 +1515,10 @@
       -14.5
      ],
      "tm": 0.5,
-     "dur": 0.5,
-     "spin": 300,
-     "t0": 0.5
-    },
-    {
-     "kind": "bridge_broken",
-     "at": [
-      7.5,
-      0,
-      15
-     ],
-     "yaw": 0,
-     "scale": 1
-    }
-   ]
-  },
-  {
-   "dur": 1,
-   "at": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "actors": {
-    "PIL": {
-     "place": [
-      104,
-      -13,
-      108.435
-     ],
-     "pose": "run_scared",
-     "face": "anger",
-     "act": [
-      {
-       "t": -1,
-       "walk": [
-        [
-         99,
-         -14
-        ]
-       ],
-       "dur": 0.5,
-       "gait": "run"
-      },
-      {
-       "t": -0.5,
-       "pose": "fall_back",
-       "dur": 0.35,
-       "ease": "smooth"
-      },
-      {
-       "t": 0.2,
-       "lift": 0.315,
-       "dur": 0.3,
-       "ease": "linear"
-      },
-      {
-       "t": 0.68,
-       "lift": 0.14,
-       "dur": 0.42,
-       "ease": "linear"
-      }
-     ]
-    }
-   },
-   "cam": {
-    "on": "PIL",
-    "rig": "close",
-    "auto": false,
-    "az": 20,
-    "dist": 0.9,
-    "orbit": 24,
-    "push": 0.05
-   },
-   "light": "blocky-plain",
-   "continued": true,
-   "fx": [
-    {
-     "tex": "grass_block_top",
-     "type": "land",
-     "on": "PIL",
-     "t": -0.1,
-     "seed": 786
-    },
-    {
-     "type": "crumbs",
-     "on": "PIL",
-     "t": -0.95,
-     "tex": "grass_block_top",
-     "count": 5,
-     "speed": 2.6,
-     "up": 4.5,
-     "key": "run",
-     "auto": true,
-     "seed": 787
-    },
-    {
-     "type": "kick",
-     "on": "PIL",
-     "t": -0.85,
-     "dur": 0.35,
-     "tex": "grass_block_top",
-     "key": "run",
-     "auto": true,
-     "seed": 788
-    },
-    {
-     "type": "dust",
-     "on": "PIL",
-     "t": -0.5,
-     "tex": "grass_block_top",
-     "count": 3,
-     "key": "brake",
-     "auto": true,
-     "seed": 789
-    }
-   ],
-   "props": [
-    {
-     "kind": "hollow_log",
-     "at": [
-      90,
-      0,
-      -8
-     ],
-     "yaw": 90,
-     "scale": 0.4
-    },
-    {
-     "kind": "mikey_shell",
-     "at": [
-      100,
-      0,
-      -14.5
-     ],
-     "yaw": 300,
-     "scale": 0.17,
-     "to": [
-      100,
-      0,
-      -14.5
-     ],
-     "tm": 0,
-     "dur": 0.7,
-     "spin": 420,
-     "t1": 0.7
+     "dur": 1.2,
+     "spin": 720,
+     "t0": 0.5,
+     "t1": 1.7
     },
     {
      "kind": "mikey_shell",
@@ -1644,7 +1529,7 @@
      ],
      "yaw": 720,
      "scale": 0.17,
-     "t0": 0.7
+     "t0": 1.7
     },
     {
      "kind": "bridge_broken",
@@ -1671,7 +1556,7 @@
      "place": [
       96,
       -11,
-      126.87
+      -45
      ],
      "pose": "sneak",
      "face": "fear",
@@ -1688,13 +1573,13 @@
        "gait": "run"
       },
       {
-       "t": 1.51,
+       "t": 1.49,
        "lift": 0.16,
        "dur": 0.25,
        "ease": "linear"
       },
       {
-       "t": 1.91,
+       "t": 1.89,
        "lift": 0.42,
        "dur": 0.3,
        "ease": "linear"
@@ -1727,10 +1612,10 @@
     "on": "BJJW",
     "rig": "wide",
     "auto": false,
-    "az": 60,
+    "az": 28,
     "dist": 0.78,
     "push": 0.30000000000000004,
-    "orbit": -9,
+    "orbit": 9,
     "ease": "smooth"
    },
    "fx": [
@@ -1744,7 +1629,7 @@
      "up": 4.5,
      "key": "run",
      "auto": true,
-     "seed": 1048
+     "seed": 917
     },
     {
      "type": "kick",
@@ -1754,7 +1639,7 @@
      "tex": "grass_block_top",
      "key": "run",
      "auto": true,
-     "seed": 1049
+     "seed": 918
     },
     {
      "type": "crumbs",
@@ -1766,7 +1651,7 @@
      "up": 4.5,
      "key": "run",
      "auto": true,
-     "seed": 1050
+     "seed": 919
     },
     {
      "type": "kick",
@@ -1776,7 +1661,7 @@
      "tex": "grass_block_top",
      "key": "run",
      "auto": true,
-     "seed": 1051
+     "seed": 920
     },
     {
      "type": "dust",
@@ -1786,7 +1671,7 @@
      "count": 3,
      "key": "brake",
      "auto": true,
-     "seed": 1052
+     "seed": 921
     }
    ],
    "light": "blocky-plain",
@@ -1893,7 +1778,7 @@
     "auto": false,
     "az": 60,
     "dist": 0.9,
-    "orbit": 24,
+    "orbit": -24,
     "push": 0.05
    },
    "fx": [
@@ -1907,7 +1792,7 @@
      "up": 4.5,
      "key": "run",
      "auto": true,
-     "seed": 1179
+     "seed": 1048
     },
     {
      "type": "kick",
@@ -1917,7 +1802,7 @@
      "tex": "grass_block_top",
      "key": "run",
      "auto": true,
-     "seed": 1180
+     "seed": 1049
     },
     {
      "type": "dust",
@@ -1927,7 +1812,7 @@
      "count": 3,
      "key": "brake",
      "auto": true,
-     "seed": 1181
+     "seed": 1050
     }
    ],
    "light": "blocky-plain",
@@ -2035,7 +1920,7 @@
     "dist": 1.3,
     "aim": -0.45,
     "push": 0.18,
-    "orbit": -9,
+    "orbit": 9,
     "ease": "smooth",
     "shake": 0.2,
     "shake_t": 0.3
@@ -2045,7 +1930,7 @@
      "type": "sweat",
      "on": "PIL2",
      "t": 0.3,
-     "seed": 1310
+     "seed": 1179
     },
     {
      "type": "sweat",
@@ -2053,7 +1938,7 @@
      "t": 0.2,
      "key": "face fear",
      "auto": true,
-     "seed": 1311
+     "seed": 1180
     }
    ],
    "light": "blocky-plain",
@@ -2099,37 +1984,37 @@
      "face": "fear",
      "act": [
       {
+       "t": 0.18,
+       "lift": 0.16,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
        "t": 0.2,
        "pose": "wave_hi",
        "dur": 0.35,
        "ease": "smooth"
       },
       {
-       "t": 0.2,
+       "t": 0.58,
        "lift": 0.16,
        "dur": 0.25,
        "ease": "linear"
       },
       {
-       "t": 0.6,
+       "t": 0.98,
        "lift": 0.16,
        "dur": 0.25,
        "ease": "linear"
       },
       {
-       "t": 1,
-       "lift": 0.16,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": 1.54,
+       "t": 1.52,
        "lift": 0.42,
        "dur": 0.3,
        "ease": "linear"
       },
       {
-       "t": 1.92,
+       "t": 1.9,
        "lift": 0.16,
        "dur": 0.33,
        "ease": "linear"
@@ -2140,7 +2025,7 @@
      "place": [
       86,
       -12,
-      90
+      153.435
      ],
      "face": "calm",
      "act": [
@@ -2178,13 +2063,19 @@
     "on": "BJJW",
     "rig": "wide",
     "auto": false,
-    "az": 28,
+    "az": -28,
     "dist": 0.78,
     "push": 0.30000000000000004,
-    "orbit": 9,
+    "orbit": -9,
     "ease": "smooth"
    },
    "light": "blocky-plain",
+   "gaze": {
+    "on": "BJJW",
+    "who": [
+     "BMK"
+    ]
+   },
    "props": [
     {
      "kind": "hollow_log",
@@ -2209,7 +2100,7 @@
    ]
   },
   {
-   "dur": 1.0333333333333334,
+   "dur": 2.6333333333333333,
    "at": [
     0,
     0,
@@ -2227,40 +2118,52 @@
      "face": "fear",
      "act": [
       {
+       "t": -0.987,
+       "lift": 0.16,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
        "t": -0.967,
        "pose": "wave_hi",
        "dur": 0.35,
        "ease": "smooth"
       },
       {
-       "t": -0.967,
+       "t": -0.587,
        "lift": 0.16,
        "dur": 0.25,
        "ease": "linear"
       },
       {
-       "t": -0.567,
+       "t": -0.187,
        "lift": 0.16,
        "dur": 0.25,
        "ease": "linear"
       },
       {
-       "t": -0.167,
-       "lift": 0.16,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": 0.373,
+       "t": 0.353,
        "lift": 0.42,
        "dur": 0.3,
        "ease": "linear"
       },
       {
-       "t": 0.753,
+       "t": 0.733,
        "lift": 0.16,
        "dur": 0.33,
        "ease": "linear"
+      },
+      {
+       "t": 1.113,
+       "pose": "idle_relaxed",
+       "dur": 0.45,
+       "ease": "smooth"
+      },
+      {
+       "t": 1.833,
+       "pose": "wave_hi",
+       "dur": 0.45,
+       "ease": "smooth"
       }
      ]
     },
@@ -2268,7 +2171,7 @@
      "place": [
       86,
       -12,
-      90
+      153.435
      ],
      "face": "calm",
      "act": [
@@ -2298,6 +2201,18 @@
        "lift": 0.315,
        "dur": 0.3,
        "ease": "linear"
+      },
+      {
+       "t": 1.113,
+       "pose": "idle_relaxed",
+       "dur": 0.45,
+       "ease": "smooth"
+      },
+      {
+       "t": 1.833,
+       "pose": "wave_hi",
+       "dur": 0.45,
+       "ease": "smooth"
       }
      ]
     }
@@ -2306,13 +2221,19 @@
     "on": "BJJW",
     "rig": "medium",
     "auto": false,
-    "az": -24,
+    "az": 24,
     "dist": 1,
     "push": 0.24,
-    "orbit": -9,
+    "orbit": 9,
     "ease": "smooth"
    },
    "light": "blocky-plain",
+   "gaze": {
+    "on": "BJJW",
+    "who": [
+     "BMK"
+    ]
+   },
    "continued": true,
    "props": [
     {
@@ -2340,7 +2261,7 @@
  ],
  "lines": [
   {
-   "t": 0.2,
+   "t": 0.18,
    "who": "BJJW",
    "text": "Run, Mikey, run!",
    "sub": false
@@ -2358,37 +2279,37 @@
    "sub": false
   },
   {
-   "t": 8.433,
+   "t": 8.113,
    "who": "PIL",
    "text": "Whoa-oa-oa!",
    "sub": false
   },
   {
-   "t": 10.133,
+   "t": 9.913,
    "who": "BJJW",
    "text": "The log! I fit in the log!",
    "sub": false
   },
   {
-   "t": 12.313,
+   "t": 12.113,
    "who": "PIL2",
    "text": "I see your feet, wolf boy! I'm coming in!",
    "sub": false
   },
   {
-   "t": 15.78,
+   "t": 15.58,
    "who": "PIL2",
    "text": "...Boss? Boss! I'm stuck! My helmet is stuck!",
    "sub": false
   },
   {
-   "t": 19.5,
+   "t": 19.28,
    "who": "BJJW",
    "text": "Bye-bye, helmet man!",
    "sub": false
   },
   {
-   "t": 20.5,
+   "t": 20.3,
    "who": "BMK",
    "text": "Nice log!",
    "sub": false
@@ -2410,7 +2331,7 @@
     "gain": -4
    },
    {
-    "t": 13.033,
+    "t": 12.833,
     "file": "/Users/lucky/maizen-game/sounds/random/wood_click.ogg",
     "gain": -4
    }
@@ -2424,14 +2345,6 @@
  },
  "accept": [
   {
-   "gap": "slide PIL@7",
-   "why": "резкая смена позы или шаг на месте: ступни сдвигаются на долю шага"
-  },
-  {
-   "gap": "slide PIL2@11",
-   "why": "резкая смена позы или шаг на месте: ступни сдвигаются на долю шага"
-  },
-  {
    "gap": "slide PIL@6",
    "why": "резкая смена позы или шаг на месте: ступни сдвигаются на долю шага"
   },
@@ -2440,11 +2353,15 @@
    "why": "резкая смена позы или шаг на месте: ступни сдвигаются на долю шага"
   },
   {
-   "gap": "wall PIL@6",
-   "why": "часть тела задевает блок рядом: влезает на дерево, сидит у стены, в бочке"
+   "gap": "slide PIL2@8",
+   "why": "резкая смена позы или шаг на месте: ступни сдвигаются на долю шага"
   },
   {
-   "gap": "wall PIL@7",
+   "gap": "lens в предмете@1",
+   "why": "исправитель перебрал 15 ракурсов, чище не нашёл"
+  },
+  {
+   "gap": "wall PIL@6",
    "why": "часть тела задевает блок рядом: влезает на дерево, сидит у стены, в бочке"
   },
   {
@@ -2490,10 +2407,6 @@
   {
    "gap": "ground CAM@11",
    "why": "держатель объектива под землёй, его не видно"
-  },
-  {
-   "gap": "ground CAM@12",
-   "why": "держатель объектива под землёй, его не видно"
   }
  ],
  "_steps": [
@@ -2505,8 +2418,7 @@
  "_notes": [
   "план 2: длинный план с репликой разрезан на 1.43 с вторым ракурсом full",
   "план 4: длинный план с репликой разрезан на 1.37 с вторым ракурсом medium",
-  "план 6: длинный план с репликой разрезан на 1.00 с вторым ракурсом medium",
-  "план 11: длинный план с репликой разрезан на 1.17 с вторым ракурсом full"
+  "план 10: длинный план с репликой разрезан на 1.17 с вторым ракурсом full"
  ],
  "title": "Погоня: панцирь и бревно",
  "_beatOf": [
@@ -2515,7 +2427,6 @@
   1,
   2,
   2,
-  3,
   3,
   4,
   5,
