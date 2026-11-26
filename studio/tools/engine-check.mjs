@@ -5,7 +5,9 @@
 //   node studio/tools/engine-check.mjs [--engine sancho-engine] [--out FILE.json] [--only part3,x05,episode1] [--jobs 1]
 //   node studio/tools/engine-check.mjs --engine sancho-engine --out ДО.json --pair sancho-engine-<тема> --out-b ПОСЛЕ.json
 //        оба движка одной задачей: каждый план проверяется сначала первым движком, сразу за ним вторым (между ними
-//        секунды, план за это время не меняется); так сравнивают ветку с рабочим движком перед слиянием
+//        секунды, план за это время не меняется); так сравнивают ветку с рабочим движком перед слиянием.
+//        Заодно сверяются ключи кусков каждого плана на обоих движках (lib/enginekeys.mjs): в каких планах изменится
+//        картинка. Итог пишется в ПОСЛЕ.json (picture), его спрашивает engine-merge.mjs; --no-keys пропускает
 //   node studio/tools/engine-check.mjs --diff BEFORE.json AFTER.json [--all]
 //
 // Какие планы: фильм эпизода 1 (series/episode1/render/film.json, библиотека series/tests/town/lib) и части пляжа по порядку
@@ -20,8 +22,9 @@ import os from 'node:os';
 import { spawn, execFileSync } from 'node:child_process';
 import { PROJECT, SERIES, DATA, parseArgv, writeJsonAtomic, readJson } from '../lib/common.mjs';
 import { viaQueue } from '../lib/heavy.mjs';
+import { pictureOf, pictureSum, pictureLines } from '../lib/enginekeys.mjs';
 
-const a = parseArgv(process.argv.slice(2), ['all', 'help', 'quiet']);
+const a = parseArgv(process.argv.slice(2), ['all', 'help', 'quiet', 'no-keys']);
 if (a.help) { console.log(fs.readFileSync(new URL(import.meta.url), 'utf8').split('\n').filter((l) => l.startsWith('//')).map((l) => l.slice(3)).join('\n')); process.exit(0); }
 
 // ------------------------------------------------------------------ разбор вывода --check
@@ -89,6 +92,8 @@ function diff(before, after) {
     for (const [r, list] of Object.entries(byRule(minus))) report.push(`  - ${r} ${list.length}${list.length <= 3 ? ': ' + list.map((x) => `${x.who || ''} план ${x.shot ?? '?'}`).join(', ') : ''}`);
   }
   report.unshift(`сравнение: ${before.engine?.head || '?'} -> ${after.engine?.head || '?'}; промахов прибавилось ${added}, ушло ${gone}; планов с новыми нормами ${broke}; предупреждений правил на пробе ${warned}; планов, которые проходили и перестали: ${stops}`);
+  // картинка: в каких планах сменились ключи кусков (снято парой, --pair)
+  report.push(...(after.picture ? pictureLines(after.picture) : ['картинка не сверена: второй прогон снят без ключей кадров (их снимает --pair)']));
   return report.join('\n');
 }
 
@@ -153,7 +158,7 @@ const plans = currentPlans();
 const jobs = Math.max(1, Math.min(2, Number(a.jobs) || 1));
 const engineInfo = { dir: ENGINE, branch: gitOut(['rev-parse', '--abbrev-ref', 'HEAD']), head: gitOut(['rev-parse', '--short', 'HEAD']), dirty: !!gitOut(['status', '--porcelain', '--untracked-files=no']) };
 console.log(`движок ${engineInfo.branch} ${engineInfo.head}${engineInfo.dirty ? ' (есть незакоммиченные правки)' : ''}: ${plans.length} планов, по ${jobs} сразу`);
-const results = {}, resultsB = {};
+const results = {}, resultsB = {}, pictures = {};
 const record = (p, r) => { const parsed = parseCheck(r.out); return { plan: path.relative(PROJECT, p.plan).split(path.sep).join('/'), lib: path.relative(PROJECT, p.lib).split(path.sep).join('/'), code: r.code, sec: r.sec, ...parsed, ...(r.code && !parsed.head ? { error: r.out.split(/\r?\n/).filter(Boolean).slice(-6).join('\n') } : {}) }; };
 let next = 0;
 async function worker() {
@@ -161,6 +166,7 @@ async function worker() {
     const p = plans[next++];
     const r = await runCheck(p);
     if (ENGINE_B) resultsB[p.id] = record(p, await runCheck(p, ENGINE_B));
+    if (ENGINE_B && !a['no-keys']) pictures[p.id] = await pictureOf(ENGINE, ENGINE_B, p);
     const parsed = parseCheck(r.out);
     results[p.id] = { plan: path.relative(PROJECT, p.plan).split(path.sep).join('/'), lib: path.relative(PROJECT, p.lib).split(path.sep).join('/'), code: r.code, sec: r.sec, ...parsed, ...(r.code && !parsed.head ? { error: r.out.split(/\r?\n/).filter(Boolean).slice(-6).join('\n') } : {}) };
     if (!a.quiet) console.log(`  ${p.id.padEnd(18)} ${String(r.sec).padStart(5)} с  код ${r.code}  пропусков ${parsed.gaps.length}, промахов ${parsed.misses.length}${parsed.warns.length ? `, предупреждений ${parsed.warns.length}` : ''}${Object.keys(parsed.counts).length ? ` (${Object.entries(parsed.counts).map(([k, v]) => `${k} ${v}`).join(', ')})` : ''}${results[p.id].error ? `\n      ошибка: ${results[p.id].error.split('\n').at(-1)}` : ''}`);
@@ -176,7 +182,10 @@ console.log(`итог: промахов ${total}, планов с ошибкой
 if (ENGINE_B) {
   const infoB = infoOf(ENGINE_B), orderedB = Object.fromEntries(plans.map((p) => [p.id, resultsB[p.id]])), outB = path.resolve(a['out-b']);
   fs.mkdirSync(path.dirname(outB), { recursive: true });
-  writeJsonAtomic(outB, { time: new Date().toISOString(), engine: infoB, plans: orderedB });
+  // (picture.base: с каким коммитом рабочего движка сверены ключи; engine-merge сверяет его с вершиной work/win)
+  const picture = a['no-keys'] ? null : { base: engineInfo.head, ...pictureSum(Object.fromEntries(plans.map((p) => [p.id, pictures[p.id]]))) };
+  writeJsonAtomic(outB, { time: new Date().toISOString(), engine: infoB, plans: orderedB, ...(picture ? { picture } : {}) });
+  if (picture) console.log(pictureLines(picture).join('\n'));
   console.log(`второй движок ${infoB.branch} ${infoB.head}${infoB.dirty ? ' (есть незакоммиченные правки)' : ''}: промахов ${Object.values(orderedB).reduce((s, r) => s + r.misses.length, 0)}, планов с ошибкой движка ${Object.values(orderedB).filter((r) => r.error).length}; записано ${outB}`);
   console.log(`сравнить: node studio/tools/engine-check.mjs --diff "${outFile}" "${outB}"`);
 }

@@ -102,8 +102,12 @@ export async function withMutex(fn, timeoutMs = 20000) {
   const t0 = Date.now();
   for (;;) {
     try { fs.mkdirSync(MUTEX); break; } catch (e) {
-      if (e.code !== 'EEXIST') throw e;
-      try { const st = fs.statSync(MUTEX); if (Date.now() - st.mtimeMs > 15000) { fs.rmSync(MUTEX, { recursive: true, force: true }); continue; } } catch { continue; }
+      // (EPERM, EBUSY: в Windows папку в эту секунду удаляет прошлый хозяин замка; это «занято», а не ошибка:
+      // 26.11.2026 билет в ожидании печатал «EPERM: operation not permitted, mkdir ...mutex»)
+      if (!['EEXIST', 'EPERM', 'EBUSY', 'EACCES'].includes(e.code)) throw e;
+      let stale = false;
+      try { stale = Date.now() - fs.statSync(MUTEX).mtimeMs > 15000; } catch { /* папки уже нет: следующий круг её создаст */ }
+      if (stale) { try { fs.rmSync(MUTEX, { recursive: true, force: true }); } catch { /* её снимает другой */ } }
       if (Date.now() - t0 > timeoutMs) throw new Error('замок очереди GPU занят слишком долго');
       await new Promise((r) => setTimeout(r, 40 + Math.random() * 60));
     }
