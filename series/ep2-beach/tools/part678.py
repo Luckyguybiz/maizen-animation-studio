@@ -291,7 +291,7 @@ cue(t + 0.6, 'note/bass', -4)
 cue(t + 1.5, 'note/bass', -3)
 
 # 144. he looks up from the water at his feet: the fin is right before him (over the fin, on his face)
-t = shot(1.2, {'MIK': actor(*EDGE, yaw_to(EDGE, FIN_AT), 'look_down', 'fear', act=[{'t': 0.15, 'pose': 'jolt_startle', 'lift': 0.3}])},
+t = shot(1.2, {'MIK': actor(*EDGE, yaw_to(EDGE, FIN_AT), 'look_down', 'fear', act=[{'t': 0.15, 'pose': 'jolt_startle', 'lift': 0.3}], props=[SPADE7])},   # (#307: the spade he came down with, as in the shots either side)
          cam('MIK', [FIN_AT[0] + 1.5, 3.4, FIN_AT[1] - 2.0], [EDGE[0], 4.0, EDGE[1]], 42, punch=0.25, punch_t=0.15),
          props=fin_bob('fin_helmet', FIN_AT, 1.4, scale=0.14, yaw=90),   # the fin bobs and wags (#254)
          fx=[fx('sweat', 'MIK', 0.15), fx('emote', 'MIK', 0.15, icon='exclaim', dur=0.8)], yaw_ok=True)
