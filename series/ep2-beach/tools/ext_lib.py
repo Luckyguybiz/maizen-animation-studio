@@ -659,10 +659,15 @@ def hands_in_lines(plan_file, gap=1.0):
             face = a.get('face', 'calm')
             beats = line_beats(l.get('text', ''), a0, a1)
             gen = gestures(pose, face, who=l.get('text', '') + l['who'])
-            marks = [a0] + [m for m in moves if a0 < m < a1] + [a1]
+            # (a motion lasts its `dur`: a flight, a run, a dig is no still pause; x12 plan 13: gestures put in the middle
+            # of Mikey's flight over the stage and he stayed on the ground)
+            busy = [(x.get('t', 0.0), x.get('t', 0.0) + x['dur']) for x in acts
+                    if x.get('dur') and not x.get('sway') and _goes(x) and any(k_ in x for k_ in ('walk', 'move', 'lift', 'dig', 'reach'))]
+            ends = [round(e, 2) for b, e in busy if a0 < e < a1]
+            marks = sorted(set([a0] + [m for m in moves if a0 < m < a1] + ends + [a1]))
             k = 0
             for p_, q_ in zip(marks, marks[1:]):
-                if q_ - p_ <= gap:
+                if q_ - p_ <= gap or any(b <= (p_ + q_) / 2 <= e for b, e in busy):
                     continue
                 inside = [b_ for b_ in beats if p_ + 0.3 <= b_ < q_ - 0.3] or [round((p_ + q_) / 2, 2)]
                 for b_ in inside:

@@ -226,8 +226,11 @@ for w in ('JJ', 'SIS', 'MIK'):
 # 19. close: Mikey looks at his friends, not at the hill rising behind him
 POS['MIK'] = (A1[0], A1[1] - 3.6)
 POS.update(JJ=(A1[0] - 1.6, A1[1] + 3.0), SIS=(A1[0] + 1.6, A1[1] + 3.0))
-t = beat({'MIK': A('MIK', 'stand_smile', 'joy', look='JJ', act=[{'t': 0.4, 'pose': 'head_tilt_curious'}])},
+# (the standard's empty: no body action: he walks backwards pulling the beak, the steps heard)
+t = beat({'MIK': A('MIK', 'push_hands', 'joy', look='JJ', act=[{'t': 0.1, 'move': [0.0, -1.2], 'dur': 1.2}, {'t': 0.4, 'pose': 'head_tilt_curious'}, {'t': 0.9, 'pose': 'push_hands'}])},
          lens('MIK', 'JJ', d=7.0, side=35), [], gaze=False, dur=1.5, props=sled(A1) + [HILL])
+steps(t + 0.1, 1.2, gain=-12)
+accept(f'slide MIK@{len(S["shots"])}', 'Майки пятится по песку, тянет сани за клюв')
 cue(t + 0.4, 'block/sand/sand5', -8)
 
 # 20. wide: they push the sled up the hill; along its foot the host races past, his hat in his hand
@@ -333,7 +336,7 @@ accept('still MIK', 'Майки сидит в санях, гребёт лопа�
 # 29. low, as the sled sees it: ahead the volleyball net, growing fast
 t = beat({'SIS': A('SIS', 'sit_ground', 'surprise', at=(NET[0] + 14.0, NET[1] - 0.5), yaw=90, dy=0.8, act=[{'t': 0.0, 'move': [-6.0, 0.0], 'dur': 1.5}])},
          wide('SIS', [NET[0] + 18.0, 4.0, NET[1] - 9.0], [NET[0] + 4.0, 2.0, NET[1]], 52), [], gaze=False, dur=1.5,
-         props=[prop('vnet', [NET[0], 0, NET[1]], scale=0.06, yaw=90)])
+         props=[prop('vnet', [NET[0], 0, NET[1]], scale=0.06, yaw=90)], back=True)   # (the sheet 26.11: turned to her face, the lens looked away from the net)
 cue(t, 'note/bass', -4)
 cue(t + 0.6, 'note/bass', -4)
 for g in ('wall', 'ground', 'slide'):
@@ -355,6 +358,7 @@ for w in ('JJ', 'SIS', 'MIK'):
 
 # 32. JJ slides down the net onto the sand and sits; the volleyball drops on his head and bounces off
 JN = (NET[0] + 1.0, NET[1] + 1.2)
+POS['JJ'] = JN   # (the sheet 26.11: the lens stood by his old place, 58 studs off, an empty beach)
 t = beat({'JJ': A('JJ', 'sit_dizzy', 'dizzy', at=JN, look=(JN[0], JN[1] - 8), act=[{'t': 0.9, 'pose': 'flinch'}, {'t': 1.2, 'pose': 'sit_dizzy'}])},
          lens('JJ', (JN[0], JN[1] - 8), d=7.0, side=30, h=3.8, lh=2.6), [], gaze=False, dur=2.0,
          props=[NP, prop('vball', [JN[0], 9.0, JN[1]], to=[JN[0], 3.2, JN[1]], tm=0.3, dur=0.6, scale=0.035, t0=0.3, t1=0.9),
