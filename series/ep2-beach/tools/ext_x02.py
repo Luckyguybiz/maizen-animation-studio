@@ -323,8 +323,13 @@ HZ = BZ + 2.2
 POS.update(BOSS=(BX - 0.2, HZ), P1=(BX + 2.1, HZ + 0.8), P2=(BX - 2.5, HZ + 0.8))
 t = beat({'BOSS': A('BOSS', 'stand_worried', 'fear', look='MIK', act=shake(0.0, 2.0)),
           'P1': A('P1', 'stand_worried', 'fear', look='MIK', act=shake(0.1, 2.0)),
-          'P2': A('P2', 'stand_worried', 'fear', look='MIK', act=shake(0.2, 2.0))},
-         wide('BOSS', [BX + 1.5, 2.4, BZ - 6.0], [BX - 0.2, 3.0, HZ + 0.3], 42), dur=2.0, gaze=False, props=[BAR],
+          'P2': A('P2', 'stand_worried', 'fear', look='MIK', act=shake(0.2, 2.0)),
+          # (the engine's new rule vanish, 26.11: Mikey's place of C6 was in this lens and he was not there): he stands
+          # where he shrugged, the cake in his hand, his back half to the barrel, looking round the other way
+          'MIK': A('MIK', 'head_tilt_curious', 'calm', look=(BX + 12.0, BZ - 4.0), props=[hold('cake_item', scale=0.4)],
+                   act=[{'t': 0.3, 'pose': 'look_left'}, {'t': 1.1, 'pose': 'look_right'}, {'t': 1.7, 'pose': 'head_tilt_curious'}])},
+         # (with Mikey in it, a step back: at 6 studs he filled a quarter of the frame, crowd)
+         wide('BOSS', [BX + 0.5, 2.6, BZ - 8.0], [BX - 0.2, 3.0, HZ + 0.3], 44), dur=2.0, gaze=False, props=[BAR],
          fx=[fx('sweat', 'BOSS', 0.2), fx('sweat', 'P1', 0.8), fx('sweat', 'P2', 1.3)])
 KEEP_LENS.add(len(S['shots']))
 cue(t + 0.3, 'note/bass', -10)
@@ -345,6 +350,7 @@ for k in (1.85, 2.1, 2.35):
     cue(t + k, 'damage/fallsmall', -8)
 for w in ('BOSS', 'P1', 'P2'):
     here(f'ground {w}', f'wall {w}', f'slide {w}', why='трое падают друг на друга, как костяшки домино')
+here('bodies BOSS+P1', 'bodies P1+P2', 'bodies BOSS+P2', why='трое падают друг на друга, как костяшки домино: падающий валится на соседа')
 
 # the fin: in the boss's hand from the shot he takes it out of the barrel to B1, on his head from B2 until C1 throws it
 for k, sh in enumerate(S['shots'], 1):
