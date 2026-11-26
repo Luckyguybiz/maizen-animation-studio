@@ -187,6 +187,7 @@ cast JJ SISL MIKS
 put JJ -116,-22,-90 stand_smile joy
 put SISL -112.5,-22,90 stand_worried sad
 put MIKS -106,-21,90 stand_smile joy
+accept empty - 5 секундное объятие с искрами, движение тел читается
 beat medium SISL | SISL: You forgive me? | SISL face sad @0.1 | SISL pose hand_on_chest @0.4
 beat close JJ | JJ: Of course! Come here! | JJ face joy @0.2 | JJ pose open_palms_explain @0.2
 beat full JJ dur=1.8 | JJ walk -114.5,-22 @0.0 dur=0.5 | JJ pose hug @0.5 | SISL pose hug @0.5 | SISL face joy @0.6 | fx hearts JJ @0.6 dur=1.6 rate=1.5 | snd note/harp @0.6 -8
@@ -205,6 +206,7 @@ put VIL -120,-14,-110 stand_smile joy
 put VIL2 -100,-14,110 stand_smile love
 put VIL3 -96,-17,100 stand_smile joy
 accept wall JJ 9 JJ берёт зелье: на первые 0,1 с флакон у тела, 0,28 стада
+accept frozen JJ 11 JJ мелко в закрывающем общем, вокруг танцуют
 beat medium JJ dur=1.8 | MIKS hold cake scale=0.45 | JJ pose cheer_arms_up @0.3 | JJ face laugh @0.3 | VIL walk -117,-15 @0.2 | VIL3 walk -101,-17 @0.2 | snd note/harp @0.2 -8 | snd note/banjo @0.8 -10 | snd note/flute @1.4 -10
 beat medium VIL | VIL: Hmm! Hmm-hmm! | VIL pose cheer_arms_up @0.2 | JJ pose cheer_arms_up @0.5 | JJ pose jump_joy @1.3 | fx note VIL @0.2 dur=1.6 | VIL lift 0.5 @0.4
 beat close MIKS | MIKS hold cake scale=0.45 | MIKS: Party time! The cake is ALL MINE! | MIKS face joy @0.2 | MIKS pose eat_bite @0.8
@@ -229,7 +231,7 @@ beat medium MIK | MIK hold cake scale=0.38 | MIK pose sit_raise_hand @0.3 | MIK:
 beat close JJ | JJ: Thanks for saving me, Mikey. | JJ face joy @0.2
 beat close MIK | MIK: You saved ME first! | MIK face smug @0.2 | MIK pose sit_spread_r @0.3
 beat medium SISL | SISL: No more love spells. Promise! | SISL face joy @0.2 | SISL pose proud_hands_hips @0.4
-beat close JJ | JJ: Good! And next time someone sends me a letter... | JJ face smug @0.2
+beat close JJ | JJ: Good! And next time someone sends me a letter... | JJ face smug @0.2 | JJ pose point_forward @0.4 | JJ pose open_palms_explain @1.3
 beat face MIK | MIK: ...I'm reading it FIRST! | MIK face laugh @0.2 | MIK pose point_laugh @0.3
 beat wide SISL dur=2.4 | SISL walk -116.5,-14.5 @0.1 dur=1.0 | SISL pose laugh_bend @1.2 | JJ face laugh @0.3 | MIK face laugh @0.4 | MIK pose sit_raise_hand @0.8 | fx note MIK @0.5 dur=1.6 | snd note/harp2 @0.3 -10
 beat wide JJ dur=3.0 nocut move=pull | JJ face laugh @0.2 | MIK face laugh @0.2 | SISL face laugh @0.3 | SISL pose laugh_bend @0.4 | fx hearts JJ @0.5 dur=2 rate=1 | snd note/harp @0.5 -8 | snd note/bell @2.2 -8 | JJ@0.15: Hehe! | MIK: Haha!
