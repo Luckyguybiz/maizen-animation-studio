@@ -25,8 +25,11 @@ export const CHECKS = [
   { id: 'float', ru: 'никто не висит и не пропал', hint: 'ноги на земле или опоре; герой плана в кадре во всех трёх кадрах; никто не исчезает между ними' },
   { id: 'empty', ru: 'нет пустых и скучных кадров', hint: 'в кадре есть герой и действие; нет плана со стеной, небом или спиной без дела' },
   { id: 'heads', ru: 'нет чужих голов у объектива', hint: 'перед объективом нет чужой головы, руки или тела, закрывающих героя' },
+  { id: 'look', ru: 'облик героя цел', hint: 'скин без чёрных полос и дыр, руки и ноги на месте, ноги не слиплись одним блоком' },
 ];
 const CHECK_IDS = new Set(CHECKS.map((c) => c.id));
+// кадры листа для проверки моделью (lib/oaicheck.mjs): крупнее клеток листа
+const BW = 960, BH = 540;
 const W = 320, H = 180, PAD = 4, LABEL = 22;
 const FONT_DIR = path.join(STUDIO, 'fonts'), FONT = 'DejaVuSans-Bold.ttf';
 
@@ -160,7 +163,42 @@ export function sourceOf(sc) {
   return sha(JSON.stringify({ v: path.basename(sc.video), size: st.size, mtime: Math.floor(st.mtimeMs / 1000), t0: r2(sc.t0), t1: r2(sc.t1), shots: sc.shots.map((s) => [r2(s.t0), r2(s.t1)]) }));
 }
 
-const files = (key) => { const [film, id] = key.split('/'); const dir = path.join(SHEETS, film); return { dir, image: path.join(dir, `${id}.jpg`), meta: path.join(dir, `${id}.json`), check: path.join(dir, `${id}.check.json`) }; };
+const files = (key) => { const [film, id] = key.split('/'); const dir = path.join(SHEETS, film); return { dir, image: path.join(dir, `${id}.jpg`), meta: path.join(dir, `${id}.json`), check: path.join(dir, `${id}.check.json`), frames: path.join(dir, `${id}.frames`), ai: path.join(dir, `${id}.ai.json`) }; };
+
+/**
+ * Проверка кадров листа моделью OpenAI до аниматора и владельца (координатор 26.11.2026: правок владельца на сцену 1,5 ->
+ * не больше 0,5). Каждый кадр листа уходит в модель (параллельно 8); найденное ложится в <сцена>.ai.json как
+ * предложенные ошибки по классам листа. sheet.mjs check не примет «ок» по классу, где модель что-то нашла: аниматор
+ * отмечает это --issue (исправлю) или --known (так задумано, с причиной).
+ */
+export async function aiCheck(sc, { model } = {}) {
+  const f = files(sc.key), meta = readJson(f.meta, null);
+  if (!meta?.frames?.length) throw new Error(`${sc.key}: у листа нет кадров для модели (лист снят до 26.11.2026 06:40): sheet.mjs make --scene ${sc.key} --force`);
+  const { lookMany, MODEL } = await import('./oaicheck.mjs');
+  const t0 = Date.now();
+  const res = await lookMany(meta.frames.map((x) => ({ ...x, file: path.join(f.frames, x.file) })), { model: model || MODEL });
+  const findings = [], errors = [];
+  for (const r of res) {
+    if (r.error) { errors.push(`r${r.row}c${r.col}: ${r.error}`); continue; }
+    for (const i of r.issues) findings.push({ shot: r.shot, film: r.film, row: r.row, col: r.col, check: i.check, class: i.class, what: i.what });
+  }
+  const rec = { key: sc.key, source: meta.source, model: model || MODEL, at: new Date().toISOString(), frames: res.length, sec: Math.round((Date.now() - t0) / 100) / 10, tokens: res.reduce((a, r) => a + (r.tokens || 0), 0), findings, errors };
+  writeJsonAtomic(f.ai, rec);
+  return rec;
+}
+/** находки модели по классам листа: { <класс>: [ 'план N: что', ... ] } (по свежему листу) */
+export function aiByClass(ai) {
+  // одна строка на план и класс (одну ошибку модель видит на всех трёх кадрах плана): первый текст и число кадров
+  const seen = new Map();
+  for (const x of ai?.findings || []) {
+    const k = `${x.check}|${x.shot}`;
+    if (!seen.has(k)) seen.set(k, { check: x.check, shot: x.shot, what: x.what, frames: new Set() });
+    seen.get(k).frames.add(x.col);
+  }
+  const by = {};
+  for (const v of [...seen.values()].sort((a, b) => a.shot - b.shot)) (by[v.check] ||= []).push(`план ${v.shot}: ${v.what}${v.frames.size > 1 ? ` (кадров ${v.frames.size})` : ''}`);
+  return by;
+}
 
 /** лист сцены: снять три кадра на план одним проходом ffmpeg и сложить сеткой с подписями */
 export function makeSheet(sc) {
@@ -184,7 +222,7 @@ export function makeSheet(sc) {
       const uniq = [...new Set(want.map((w) => w.n))].sort((a, b) => a - b);
       const sel = uniq.map((n) => `eq(n\\,${n})`).join('+');
       execFileSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', '-ss', from.toFixed(3), '-i', video, '-t', (to - from + 0.2).toFixed(3), '-an',
-        '-vf', `fps=${fps},select='${sel}',scale=${W}:${H}`, '-fps_mode', 'passthrough', path.join(tmp, `g${g}-f%04d.png`)], { windowsHide: true, stdio: 'ignore', timeout: 300000 });
+        '-vf', `fps=${fps},select='${sel}',scale=${BW}:${BH}`, '-fps_mode', 'passthrough', '-q:v', '3', path.join(tmp, `g${g}-f%04d.jpg`)], { windowsHide: true, stdio: 'ignore', timeout: 300000 });
       const got = fs.readdirSync(tmp).filter((x) => x.startsWith(`g${g}-f`)).sort();
       const byN = new Map(uniq.map((n, i) => [n, got[i] ? path.join(tmp, got[i]) : got.length ? path.join(tmp, got[got.length - 1]) : null]));
       for (const w of want) pick.set(w.key, byN.get(w.n));
@@ -202,7 +240,7 @@ export function makeSheet(sc) {
         if (!file) continue;
         inputs.push('-i', file);
         const x = PAD + c * (W + PAD), y = PAD + r * rh + LABEL;
-        chain += `;[${last}][${idx}:v]overlay=${x}:${y}[o${idx}]`; last = `o${idx}`; idx++;
+        chain += `;[${idx}:v]scale=${W}:${H}[s${idx}];[${last}][s${idx}]overlay=${x}:${y}[o${idx}]`; last = `o${idx}`; idx++;
       }
       // подпись строки (шрифт студии; файл берётся из её папки: путь с двоеточием диска ffmpeg в фильтре не понимает)
       const text = label(s).replace(/[\\:']/g, (m) => `\\${m}`);
@@ -212,7 +250,12 @@ export function makeSheet(sc) {
     execFileSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', ...inputs, '-filter_complex', chain, '-map', `[${last}]`, '-frames:v', '1', '-q:v', '4', out],
       { windowsHide: true, stdio: 'ignore', timeout: 300000, cwd: FONT_DIR, maxBuffer: 1 << 26 });
     fs.renameSync(out, f.image);
-    const meta = { key: sc.key, title: sc.title, video: sc.video, t0: sc.t0, t1: sc.t1, shots: sc.shots.length, source: sourceOf(sc), made: new Date().toISOString(), image: f.image };
+    // кадры листа для модели: <сцена>.frames/r<строка>c<кадр>.jpg (прежние убираются: они от прошлого ролика)
+    fs.rmSync(f.frames, { recursive: true, force: true });
+    fs.mkdirSync(f.frames, { recursive: true });
+    const frames = [];
+    sc.shots.forEach((s, r) => { for (let c = 0; c < 3; c++) { const src0 = pick.get(`${r}:${c}`); if (!src0) continue; const name = `r${r + 1}c${c + 1}.jpg`; fs.copyFileSync(src0, path.join(f.frames, name)); frames.push({ row: r + 1, col: c + 1, shot: s.n, film: s.film || null, file: name }); } });
+    const meta = { key: sc.key, title: sc.title, video: sc.video, t0: sc.t0, t1: sc.t1, shots: sc.shots.length, source: sourceOf(sc), made: new Date().toISOString(), image: f.image, frames };
     writeJsonAtomic(f.meta, meta);
     return meta;
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
@@ -225,6 +268,8 @@ export function sceneState(sc) {
   const sheet = meta && st ? { url: fileUrl(f.image, st.mtimeMs), made: meta.made, fresh: !!src && meta.source === src, image: f.image } : null;
   const rec = readJson(f.check, null);
   const check = rec ? { ...rec, fresh: !!src && rec.source === src, open: Object.entries(rec.items || {}).filter(([, v]) => v.state === 'issue').map(([k, v]) => ({ id: k, text: v.text })) } : null;
+  const aiRec = readJson(f.ai, null);
+  const ai = aiRec && meta && aiRec.source === meta.source && sheet?.fresh ? { model: aiRec.model, at: aiRec.at, findings: aiRec.findings.length, byClass: aiByClass(aiRec), errors: aiRec.errors?.length || 0 } : null;
   let state;
   if (!src) state = 'novideo';
   else if (!sheet || !sheet.fresh) state = 'nosheet';
@@ -232,7 +277,7 @@ export function sceneState(sc) {
   else if (check.open.length) state = 'issues';
   else state = 'checked';
   const stateRu = { novideo: sc.waiting || 'ролика сцены нет', nosheet: 'лист не снят (или ролик перерисован после него)', unchecked: 'лист не проверен', issues: `ошибки не исправлены: ${(check?.open || []).map((x) => CHECKS.find((c) => c.id === x.id)?.ru || x.id).join(', ')}`, checked: 'лист проверен' }[state];
-  return { key: sc.key, id: sc.id, title: sc.title, shots: sc.shots.length, state, stateRu, sheet, check };
+  return { key: sc.key, id: sc.id, title: sc.title, shots: sc.shots.length, state, stateRu, sheet, check, ai };
 }
 
 /**
@@ -252,6 +297,10 @@ export function recordCheck(key, { session, items }) {
     if (!CHECK_IDS.has(k)) throw new Error(`нет класса ${k}: ${[...CHECK_IDS].join(', ')}`);
     if (v.state !== 'ok' && !String(v.text || '').trim()) throw new Error(`${k}: у ошибки нужен текст (план и что не так)`);
   }
+  // модель нашла ошибки по классу: «ок» по нему не принимается, пока аниматор не отметит их --issue или --known
+  const by = s.ai?.byClass || {};
+  const unseen = Object.entries(by).filter(([k]) => items[k]?.state === 'ok');
+  if (unseen.length) throw new Error(`модель нашла на листе (отметь каждое --issue "класс=..." или --known "класс=... почему так оставлено"):\n${unseen.map(([k, list]) => `  ${k} (${CHECKS.find((c) => c.id === k)?.ru || k}): ${list.join('; ')}`).join('\n')}`);
   const rec = { key, session: session || null, time: new Date().toISOString(), source: sourceOf(sc), sheetMade: s.sheet.made, items };
   writeJsonAtomic(files(key).check, rec);
   return sceneState(sc);

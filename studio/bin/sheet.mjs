@@ -21,7 +21,7 @@ import { parseArgv, sessionName, sendEvent } from '../lib/common.mjs';
 import * as S from '../lib/sheets.mjs';
 import { viaQueue } from '../lib/heavy.mjs';
 
-const a = parseArgv(process.argv.slice(2), ['json', 'help', 'force']);
+const a = parseArgv(process.argv.slice(2), ['json', 'help', 'force', 'no-ai']);
 const cmd = a._[0];
 const list = (v) => (v === undefined || v === true ? [] : Array.isArray(v) ? v : [v]);
 const say = (s) => process.stdout.write(`${s}\n`);
@@ -36,10 +36,19 @@ node studio/bin/sheet.mjs gate --film FILM
   return code;
 }
 
+async function aiOf(sc) {
+  try {
+    const r = await S.aiCheck(sc);
+    const by = S.aiByClass(r);
+    say(`  модель ${r.model}: кадров ${r.frames}, находок ${r.findings.length}${r.errors.length ? `, без ответа ${r.errors.length}` : ''} (${r.sec} с)${Object.keys(by).length ? `: ${Object.entries(by).map(([k, l]) => `${k} ${l.length}`).join(', ')}` : ''}`);
+  } catch (e) { say(`  проверка моделью не вышла: ${e.message.split('\n')[0]}`); }
+}
+
 async function main() {
   if (!cmd || a.help) return usage(a.help ? 0 : 2);
   if (cmd === 'make') {
-    const scenes = typeof a.scene === 'string' ? [S.sceneOf(a.scene)] : typeof a.film === 'string' ? S.filmScenes(a.film) : [];
+    // --scenes k1,k2: несколько сцен одним запуском (сервер студии снимает так листы, которым нужна проверка моделью)
+    const scenes = typeof a.scenes === 'string' ? a.scenes.split(',').map((k) => S.sceneOf(k.trim())) : typeof a.scene === 'string' ? [S.sceneOf(a.scene)] : typeof a.film === 'string' ? S.filmScenes(a.film) : [];
     if (!scenes.length || scenes.some((x) => !x)) { console.error(`нет сцены: ${a.scene || a.film} (status --film покажет сцены фильма)`); return 2; }
     // лист сцены это ~2 с ffmpeg (кадры из куска ролика): до 12 сцен снимаются сразу, не ожидая видеокарты за рендерами
     // (26.11.2026: 11 листов эпизода 1 стояли в очереди за рендерами больше 6 минут); больше — через очередь
@@ -52,11 +61,19 @@ async function main() {
       if (!a.force && st.sheet?.fresh) { kept++; continue; }
       const t = Date.now();
       try { const m = S.makeSheet(sc); made++; say(`${sc.key}: лист ${m.image} (${m.shots} планов, ${((Date.now() - t) / 1000).toFixed(1)} с)`); }
-      catch (e) { console.error(`${sc.key}: лист не снят: ${e.message.split('\n')[0]}`); process.exitCode = 1; }
+      catch (e) { console.error(`${sc.key}: лист не снят: ${e.message.split('\n')[0]}`); process.exitCode = 1; continue; }
+      // проверка кадров листа моделью OpenAI (lib/oaicheck.mjs): находки ложатся в лист, check потребует их отметить
+      if (!a['no-ai']) await aiOf(sc);
     }
     if (scenes.length > 1) say(`снято ${made}, свежих уже было ${kept}`);
     if (scenes.length === 1 && made) say(`Открой картинку, пройди каждый план по классам (sheet.mjs show), запиши: sheet.mjs check --scene ${scenes[0].key} ...`);
     return process.exitCode || 0;
+  }
+  if (cmd === 'ai') {
+    const sc = typeof a.scene === 'string' ? S.sceneOf(a.scene) : null;
+    if (!sc) { console.error(`нет сцены ${a.scene}`); return 2; }
+    await aiOf(sc);
+    return 0;
   }
   if (cmd === 'show') {
     const sc = typeof a.scene === 'string' ? S.sceneOf(a.scene) : null;
@@ -66,6 +83,8 @@ async function main() {
     say(st.sheet ? `лист: ${st.sheet.image}${st.sheet.fresh ? '' : ' (УСТАРЕЛ: ролик перерисован, сними заново: make)'}` : `листа нет: node studio/bin/sheet.mjs make --scene ${sc.key}`);
     say('Строка листа = план (подпись: номер плана, секунды в сцене, длина), три кадра: начало, середина, конец. Проверь каждый план:');
     for (const c of S.CHECKS) say(`  ${c.id.padEnd(7)} ${c.ru}: ${c.hint}`);
+    if (st.ai) for (const [k, list] of Object.entries(st.ai.byClass)) say(`  модель (${st.ai.model}) нашла, ${k}: ${list.join('; ')}`);
+    else if (st.sheet) say('  модель лист ещё не смотрела (sheet.mjs ai --scene ...)');
     if (st.check) say(`прошлая проверка ${st.check.time} («${st.check.session || '?'}»)${st.check.fresh ? '' : ', по прежнему листу'}: ${st.check.open.length ? `открыто: ${st.check.open.map((x) => `${x.id}: ${x.text}`).join('; ')}` : 'без открытых ошибок'}`);
     return 0;
   }

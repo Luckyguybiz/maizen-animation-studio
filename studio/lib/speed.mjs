@@ -109,7 +109,10 @@ export function speedReport({ hours = 24, now = Date.now() } = {}) {
     }
   }
   decisions.scenes.sort((a, b) => b.changes - a.changes);
-  return { hours, since: new Date(since).toISOString(), now: new Date(now).toISOString(), notes, queue, renders, decisions };
+  // замер проверки кадров моделью (studio/tools/oai-measure.mjs): доля правок владельца, которые модель поймала бы
+  let ai = [];
+  try { const dir = path.join(DATA, 'ai-measure'); ai = fs.readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => readJson(path.join(dir, f), null)).filter(Boolean).sort((a, b) => (b.recall ?? 0) - (a.recall ?? 0)); } catch { /* замера нет */ }
+  return { hours, since: new Date(since).toISOString(), now: new Date(now).toISOString(), notes, queue, renders, decisions, ai };
 }
 
 /** итоги рендеров по журналам очереди (studio/data/logs): где уходит время рендера */
@@ -155,6 +158,7 @@ export function speedText(r) {
     n.waitingHand.length ? `  правки без исполнителя: ${n.waitingHand.map((x) => `#${x.id} ${m(x.min)}`).join(', ')}` : '  правок без исполнителя нет',
     n.longWork.length ? `  дольше всего в работе: ${n.longWork.slice(0, 3).map((x) => `#${x.id} ${x.scene || ''} ${m(x.min)}`).join('; ')}` : null,
     r.renders ? `  рендер (по журналам с итогом): прогонов ${r.renders.runs}, всего ${m(r.renders.totalMin)}; планы из кэша ${r.renders.cacheShare ?? '—'}%; нарисовано кадров ${r.renders.drawnFrames} (медиана ${r.renders.msPerFrame ?? '—'} мс на кадр); звук сведён заново ${r.renders.soundMixed}, из кэша ${r.renders.soundCached}; фазы: ${r.renders.phases.slice(0, 5).map((x) => `${x.phase} ${m(x.min)}`).join(', ')}` : null,
+    r.ai?.length ? `  проверка кадров моделью: ${r.ai.map((x) => `${x.model} ловит ${x.recall}% правок (${x.caught} из ${x.answered}), находок на кадр ${x.issuesPerFrame}`).join('; ')}` : null,
     `  решения по сценам: одобрено ${r.decisions.approved}, «нужны правки» ${r.decisions.changes}${r.decisions.scenes.length ? ` (${r.decisions.scenes.slice(0, 4).map((x) => `${x.scene} ×${x.changes}`).join(', ')})` : ''}`,
     n.scenes.length ? `  больше всего правок: ${n.scenes.slice(0, 5).map((x) => `${x.scene} ${x.n}`).join(', ')}` : null];
   return out.filter(Boolean).join('\n');

@@ -29,6 +29,7 @@ function render() {
     kpi('правок', String(n.count), `владелец ${n.owner}, менеджер ${n.manager}; исправлено ${n.fixed}; вернулись ${n.reopened}`),
     kpi('очередь: работа / ожидание', `${m(q.runMin)} / ${m(q.waitMin)}`, `задач ${q.count}, сбоев ${q.fails}`, q.waitMin > q.runMin),
     kpi('решения по сценам', `${d.approved} / ${d.changes}`, 'одобрено / нужны правки'),
+    r.ai?.length ? kpi('модель ловит правок владельца', `${r.ai[0].recall}%`, `${r.ai[0].model}: ${r.ai[0].caught} из ${r.ai[0].answered} кадров правок; находок на кадр ${r.ai[0].issuesPerFrame}; ложные тревоги: ${r.ai[0].falseAlarms ?? 'нет одобренных сцен для замера'}`, r.ai[0].recall < 80) : null,
     r.renders ? kpi('рендер: планы из кэша', r.renders.cacheShare == null ? '—' : `${r.renders.cacheShare}%`, `прогонов ${r.renders.runs}, всего ${m(r.renders.totalMin)}; ${r.renders.msPerFrame ?? '—'} мс на нарисованный кадр`, r.renders.cacheShare != null && r.renders.cacheShare < 90) : null,
     r.renders ? kpi('звук сведён заново / из кэша', `${r.renders.soundMixed} / ${r.renders.soundCached}`, `на звук ушло ${m((r.renders.phases.find((x) => x.phase === 'звук') || {}).min)}`, r.renders.soundMixed > r.renders.soundCached) : null);
   const phases = r.renders?.phases?.length ? h('div', { class: 'speed-list' }, h('div', { class: 'speed-list-t' }, 'Где уходит время рендера (сумма по прогонам)'),

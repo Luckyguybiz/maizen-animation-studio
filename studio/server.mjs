@@ -1303,7 +1303,10 @@ function autoSheets() {
   if (sheetRun && pidAlive(sheetRun.pid)) return;
   if (sheetRun) {
     for (const k of sheetRun.keys) {
-      try { const sc = Sheets.sceneOf(k.key); if (sc && Sheets.sceneState(sc).state === 'nosheet' && Sheets.sourceOf(sc) === k.src) sheetFails.set(`${k.key}|${k.src}`, (sheetFails.get(`${k.key}|${k.src}`) || 0) + 1); } catch { /* */ }
+      try {
+        const sc = Sheets.sceneOf(k.key), st = sc ? Sheets.sceneState(sc) : null, fk = `${k.key}|${k.src}${k.ai ? '|ai' : ''}`;
+        if (st && (k.ai ? !st.ai : st.state === 'nosheet') && Sheets.sourceOf(sc) === k.src) sheetFails.set(fk, (sheetFails.get(fk) || 0) + 1);
+      } catch { /* */ }
     }
     sheetRun = null;
   }
@@ -1329,18 +1332,29 @@ function autoSheets() {
         if ((sheetFails.get(`${sc.key}|${src}`) || 0) >= 2) continue;
         due.push({ key: sc.key, src });
       }
+      // лист есть, аниматор его ещё не проверил, а модель его не смотрела (лист снят до проверки моделью): переснять
+      // с кадрами для модели и проверить (lib/oaicheck.mjs), пока аниматор не взялся за проверку
+      for (const sc of list) {
+        if (!sc.video || due.some((x) => x.key === sc.key)) continue;
+        let st; try { st = Sheets.sceneState(sc); } catch { continue; }
+        if (st.state !== 'unchecked' || st.ai) continue;
+        const src = Sheets.sourceOf(sc);
+        if ((sheetFails.get(`${sc.key}|${src}|ai`) || 0) >= 2) continue;
+        due.push({ key: sc.key, src, ai: true });
+      }
       if (due.length) { pick = { film, due }; break; }
     }
   } catch (e) { log(`листы кадров: ${e.message}`); return; }
   if (!pick) return;
-  const many = pick.due.length >= 3;
-  const args = [path.join(STUDIO, 'bin', 'sheet.mjs'), 'make', ...(many ? ['--film', pick.film] : ['--scene', pick.due[0].key]), '--session', 'Студия: листы кадров'];
+  // до 12 сцен одним запуском (лист ~2 с и проверка моделью ~15 с на сцену; через очередь видеокарты они не идут)
+  const keys = pick.due.slice(0, 12);
+  const args = [path.join(STUDIO, 'bin', 'sheet.mjs'), 'make', '--scenes', keys.map((x) => x.key).join(','), ...(keys.some((x) => x.ai) ? ['--force'] : []), '--session', 'Студия: листы кадров'];
   try {
     const child = spawn(process.execPath, args, { cwd: PROJECT, detached: true, windowsHide: true, stdio: 'ignore' });
     child.on('error', () => { sheetRun = null; });
     child.unref();
-    sheetRun = { pid: child.pid, keys: many ? pick.due : [pick.due[0]] };
-    log(`листы кадров: снимаю ${many ? `${pick.due.length} сцен фильма ${pick.film}` : pick.due[0].key}`);
+    sheetRun = { pid: child.pid, keys };
+    log(`листы кадров: снимаю ${keys.map((x) => x.key).join(', ')}${keys.some((x) => x.ai) ? ' (и проверка моделью)' : ''}`);
   } catch (e) { log(`листы кадров: не запустилось: ${e.message}`); }
 }
 setInterval(autoSheets, 60000).unref();
