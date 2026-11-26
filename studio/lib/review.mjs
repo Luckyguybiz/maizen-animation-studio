@@ -35,6 +35,7 @@ import { queueState } from './gpuq.mjs';
 import { loadSheet, sheetPrint, filmPaths } from './assets.mjs';
 import * as Sheets from './sheets.mjs';
 import * as Rer from './rerender.mjs';
+import { filmVideo } from './join.mjs';
 export const REVIEW_FILE = path.join(DATA, 'review.json');
 /** папка фильма в series: episode1, ep2-beach */
 export const FILM_ID = /^(episode\d+|ep\d+-[\w-]+)$/i;
@@ -220,7 +221,8 @@ function partsReview(film) {
   if (!parts.length) return null;
   const lines = parts.map((x) => { let h = '-'; try { h = sha(fs.readFileSync(x.plan)); } catch { /* плана нет */ } return `part ${x.name} ${h}`; });
   const print = sha(Buffer.from(lines.join('\n'), 'utf8')).slice(0, 12);
-  const draft = fileInfo(path.join(SERIES, film, 'film', `${film}.mp4`));
+  // нынешний ролик сборки: каждая сборка пишет новый файл с версией в имени, карта сборки указывает на него (lib/join.mjs)
+  const draft = fileInfo(filmVideo(film));
   const newer = draft ? parts.filter((x) => { const st = statSafe(x.video); return !st || st.mtimeMs > Date.parse(draft.mtime) + 2000; }).map((x) => x.name) : [];
   const draftFresh = !!draft && !newer.length;
   const rec = autoFit(film, loadReview()[film]?.film || null, print);

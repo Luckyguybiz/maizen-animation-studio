@@ -486,13 +486,22 @@ function watchVideo(res) {
   if (HANDING) res.removeHeader('connection');
   res.on('close', () => { VIDEO_STREAMS.delete(res); lastVideoAt = Date.now(); });
 }
+/** какие ролики смотрят: файл -> { open: открытых потоков, last: последний запрос или конец потока }. По нему сервер
+ *  убирает прежние версии фильма (каждая сборка пишет новый файл, lib/join.mjs), только когда их никто не смотрит */
+const VIDEO_USE = new Map();
+const useKey = (abs) => path.resolve(abs).toLowerCase();
+function useVideo(abs, res) {
+  const k = useKey(abs), u = VIDEO_USE.get(k) || { open: 0, last: 0 };
+  u.open++; u.last = Date.now(); VIDEO_USE.set(k, u);
+  res.on('close', () => { u.open = Math.max(0, u.open - 1); u.last = Date.now(); });
+}
 const watchState = () => ({ watching: VIDEO_STREAMS.size > 0 || (!!lastVideoAt && Date.now() - lastVideoAt < 60000), streams: VIDEO_STREAMS.size, lastVideoSec: lastVideoAt ? Math.round((Date.now() - lastVideoAt) / 1000) : null });
 
 async function sendFile(req, res, abs, extra = null) {
   let st;
   try { st = await fsp.stat(abs); } catch { return fail(res, 404, 'нет файла'); }
   if (!st.isFile()) return fail(res, 404, 'нет файла');
-  if (req.method !== 'HEAD' && EXT.video.has(path.extname(abs).toLowerCase())) watchVideo(res);
+  if (req.method !== 'HEAD' && EXT.video.has(path.extname(abs).toLowerCase())) { watchVideo(res); useVideo(abs, res); }
   const type = MIME[path.extname(abs).toLowerCase()] || 'application/octet-stream';
   const etag = `W/"${st.size.toString(16)}-${Math.floor(st.mtimeMs).toString(16)}"`;
   const head = { 'content-type': type, 'accept-ranges': 'bytes', etag, 'last-modified': st.mtime.toUTCString(), 'cache-control': 'no-cache', 'x-content-type-options': 'nosniff', ...(extra || {}) };
@@ -1536,20 +1545,32 @@ every(autoSheets, 60000);
 
 // Фильм из частей собирается сам (цель ночи 26.11.2026: сборка после перерисовки была ручным шагом аниматора и
 // отставала: после неё перерисовали x11, x07, x09): ролик какой-нибудь части новее фильма и все ролики частей не
-// меняются уже 2 минуты — join.mjs склеивает без перекодирования (секунды) и пишет карту сборки. Не чаще раза в 5 минут.
+// меняются уже 2 минуты — join.mjs склеивает без перекодирования (секунды) в новый файл с версией в имени и пишет карту
+// сборки (она же указатель на нынешний ролик). Не чаще раза в 5 минут.
+// Координатор 26.11.2026: сборка пляжа с 19:58 падала каждые 5 минут на EPERM (прежний ролик держал открытым этот же
+// сервер, отдавая смотрящим), а журнал писал только «собираю сам». Теперь итог сборки пишется в журнал; упавшая сборка
+// с теми же частями не повторяется чаще раза в 30 минут; падение видно у фильма в «Ждёт тебя» и передано хозяину фильма.
 let joinRun = null, joinAt = 0;
 function autoJoin() {
+  let films = [];
+  try { films = fs.readdirSync(SERIES).filter((f) => fs.existsSync(path.join(SERIES, f, 'scenes', 'film-list.txt')) && !fs.existsSync(path.join(SERIES, f, 'render', 'film.json'))); } catch { return; }
+  cleanOldFilms(films);
   if (joinRun && pidAlive(joinRun)) return;
   joinRun = null;
   if (Date.now() - joinAt < 5 * 60000) return;
-  let films = [];
-  try { films = fs.readdirSync(SERIES).filter((f) => fs.existsSync(path.join(SERIES, f, 'scenes', 'film-list.txt')) && !fs.existsSync(path.join(SERIES, f, 'render', 'film.json'))); } catch { return; }
   for (const film of films) {
     let d; try { d = Join.joinDue(film); } catch { continue; }
     if (!d?.due || Date.now() - d.newest < 120000) continue;
+    const last = Join.joinState(film);
+    if (last && !last.ok && Math.floor(last.newest) === Math.floor(d.newest) && Date.now() - Date.parse(last.at) < 30 * 60000) continue;
     try {
       const child = spawn(process.execPath, [path.join(STUDIO, 'bin', 'join.mjs'), '--film', film], { cwd: PROJECT, detached: true, windowsHide: true, stdio: 'ignore' });
       child.on('error', () => { joinRun = null; });
+      child.on('exit', (code) => {
+        const st = Join.joinState(film);
+        if (code === 0 && st?.ok) log(`сборка фильма ${film}: собран film/${st.video} за ${st.sec} с`);
+        else if (code !== 0) log(`сборка фильма ${film}: не вышла: ${st && !st.ok ? st.error : `код ${code}`}${st?.session ? ` (передано ${st.session})` : ''}`);
+      });
       child.unref();
       joinRun = child.pid; joinAt = Date.now();
       log(`сборка фильма ${film}: часть новее фильма, собираю сам`);
@@ -1558,6 +1579,24 @@ function autoJoin() {
   }
 }
 every(autoJoin, 60000);
+
+// Прежние версии ролика фильма (каждая сборка — новый файл, lib/join.mjs) убираются, когда их никто не смотрит: новая
+// версия есть 30 минут, поток этого ролика не открыт и его не спрашивали 30 минут. Первые 30 минут после запуска
+// сервера не убирается ничего: смотрящих прежним процессом этот не видит. Файл держит другой процесс (ffmpeg,
+// антивирус): Windows не даст удалить, повтор через минуту.
+const OLD_FILM_MS = 30 * 60000, oldFilmSaid = new Set();
+function cleanOldFilms(films) {
+  if (Date.now() - BOOT_AT < OLD_FILM_MS) return;
+  for (const film of films) {
+    let olds = []; try { olds = Join.oldVersions(film); } catch { continue; }
+    for (const x of olds) {
+      const u = VIDEO_USE.get(useKey(x.file));
+      if (Date.now() - x.since < OLD_FILM_MS || (u && (u.open > 0 || Date.now() - u.last < OLD_FILM_MS))) continue;
+      try { fs.unlinkSync(x.file); log(`сборка фильма ${film}: прежний ролик ${x.name} убран (нынешний ${x.current}, прежний не смотрят 30 мин)`); }
+      catch (e) { if (!oldFilmSaid.has(x.file)) { oldFilmSaid.add(x.file); log(`сборка фильма ${film}: прежний ролик ${x.name} пока не убрать (${e.code || e.message}): держит другой процесс, повторю`); } }
+    }
+  }
+}
 
 // Студия сама перерисовывает устаревшие части (координатор 26.11.2026; lib/rerender.mjs): обычными задачами рендера сразу
 // после 10 минут тишины плана (сначала было «только при пустой очереди», и перерисовка голодала: очередь не пустела).
@@ -1688,7 +1727,7 @@ function autoSceneFit() {
       const total = fs.existsSync(fp) ? (readJson(fp, null)?._scenes?.length || 0) : 0;
       if (total && recs.length < total) continue;
       // сверка уже отказала по тем же решениям, плану и сборке: не повторять её каждую минуту (раз в 10 минут всё же)
-      const memo = [Math.floor(Date.now() / 600000), statSafe(path.join(DATA, 'review.json'))?.mtimeMs, statSafe(fp)?.mtimeMs, statSafe(path.join(SERIES, film, 'render', 'film-draft.src'))?.mtimeMs, statSafe(path.join(SERIES, film, 'film', `${film}.mp4`))?.mtimeMs].join('|');
+      const memo = [Math.floor(Date.now() / 600000), statSafe(path.join(DATA, 'review.json'))?.mtimeMs, statSafe(fp)?.mtimeMs, statSafe(path.join(SERIES, film, 'render', 'film-draft.src'))?.mtimeMs, statSafe(Join.filmVideo(film))?.mtimeMs].join('|');
       if (filmAutoMemo.get(film) === memo) continue;
       filmAutoMemo.set(film, memo);
       const sr = sceneReviews(film);

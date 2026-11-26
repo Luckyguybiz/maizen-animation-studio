@@ -13,6 +13,7 @@ import { pipelineState } from './pipeline.mjs';
 import { filmReview, voicesState, animationFinal, montageReview } from './review.mjs';
 import { finalDrawn } from './finalpieces.mjs';
 import { readHistory } from './gpuq.mjs';
+import { joinState, currentVideo } from './join.mjs';
 import { openaiDown } from './oaicheck.mjs';
 import { loadRoles } from './roles.mjs';
 
@@ -212,6 +213,11 @@ export function releasesBody({ films = {}, videoUrl = () => null, now = Date.now
     // черновик целиком ждёт владельца: все сцены проверены аниматорами, фильм собран из нынешних роликов сцен, не всё одобрено
     const draftReady = raw.length > 0 && !inWork && !!fr?.draftFresh && approvedShare < 1;
     const left = [];
+    // сборка черновика из частей упала (lib/join.mjs, data/join.json; координатор 26.11.2026: пляж падал с 19:58 молча):
+    // видно первым шагом, пока новая сборка не выйдет; кому передано — там же
+    // (ролик фильма новее падения — его собрали после, руками или build-film.sh: падение уже не держит)
+    let joinFail = null; try { const js = joinState(r.id); if (js && !js.ok && !((currentVideo(r.id)?.mtimeMs || 0) > Date.parse(js.at))) joinFail = { at: js.at, error: js.error, session: js.session || null }; } catch { /* */ }
+    if (joinFail) left.push(`сборка черновика не вышла в ${hhmm(Date.parse(joinFail.at))}: ${String(joinFail.error || '').slice(0, 140)}${joinFail.session ? `; передано ${joinFail.session}` : ''}`);
     if (inWork) left.push(`${inWork} ${plural(inWork, 'сцена правится', 'сцены правятся', 'сцен правятся')}`);
     if (approvedShare < 1) left.push('ваша проверка черновика');
     if (v.lines > v.voiced) left.push(`голоса (${v.lines - v.voiced} ${plural(v.lines - v.voiced, 'реплика', 'реплики', 'реплик')})`);
@@ -229,6 +235,7 @@ export function releasesBody({ films = {}, videoUrl = () => null, now = Date.now
     let need;
     if (montageWaiting) need = 'Посмотрите монтаж выпуска и одобрите';
     else if (draftReady) need = `Посмотрите черновик целиком (${mmss(seconds)}) и одобрите`;
+    else if (joinFail && !inWork) need = `Черновик целиком не собрался: ${String(joinFail.error || '').slice(0, 140)}. ${joinFail.session ? `Передано ${joinFail.session}; ` : ''}позовём, когда соберётся`;
     else if (scenes.length && approved === scenes.length) need = 'Черновик одобрен: дальше голоса и финал, на проверку монтажа позовём';
     else need = `Сейчас от вас ничего: аниматоры правят и проверяют ${inWork || scenes.length - approved} ${plural(inWork || scenes.length - approved, 'сцену', 'сцены', 'сцен')}; позовём, когда черновик соберётся целиком${eta ? `, около ${hhmm(eta)}` : ''}`;
     // ролик черновика целиком и монтажа (для просмотра): фильм из частей — сборка, эпизод — film-draft.mp4
@@ -246,6 +253,6 @@ export function releasesBody({ films = {}, videoUrl = () => null, now = Date.now
       return { id: x.id, name: x.name, state, stateRu: { done: 'сделано', now: 'сейчас', next: 'дальше' }[state] };
     });
     return { id: r.id, title: r.title, youtube: youtubeTitle(r.titles), seconds: Math.round(seconds), lengthText: mmss(seconds), need, total: scenes.length, approved, waiting: waiting.length, work, inWork, due: r.due || null, steps, scenes,
-      percent, left: left.length ? `осталось: ${left.join(' → ')}` : 'готово', draftReady, draft, montageWaiting, montage, eta: eta ? new Date(eta).toISOString() : null };
+      percent, left: left.length ? `осталось: ${left.join(' → ')}` : 'готово', draftReady, draft, montageWaiting, montage, joinFail, eta: eta ? new Date(eta).toISOString() : null };
   });
 }

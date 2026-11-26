@@ -5,7 +5,7 @@ import { execFile } from 'node:child_process';
 import { SERIES, SCENES, VOICE_WORK, TAKES, EXT, readJson, fileInfo, statSafe, fileUrl } from './common.mjs';
 import { animationFinal } from './review.mjs';
 import { criticReportFile } from './aiwatch.mjs';
-import { mapFor } from './join.mjs';
+import { mapFor, currentVideo, isFilmVideo } from './join.mjs';
 
 /** итог автопроверки кадров ролика (отчёт сторожа): { problem, unsure, ok, reviewed, fresh }; fresh: отчёт по этой версии файла */
 const criticCache = new Map();
@@ -205,9 +205,13 @@ async function otherFilms(scenes) {
     const onApproval = !!montage && fin.accepted && Date.parse(montage.video.mtime) >= Date.parse(fin.at);
     if (montage) out.push({ id: onApproval ? g : `${g}-montage`, film: g, n: null, title: `${OTHER_TITLES[g]}: ${onApproval ? 'монтаж' : 'СТАРЫЙ монтаж, не смотреть'}${onApproval ? '' : ' (собран до принятия анимации)'}`, videos: [montage.video], video: montage.video, duration: montage.video.duration || montage.seconds, parts: montage.parts, updated: montage.video.mtime, montage: true, ...(onApproval ? {} : { early: true }) });
     let names; try { names = fs.readdirSync(path.join(SERIES, g, 'film')).filter((f) => EXT.video.has(path.extname(f).toLowerCase())); } catch { continue; }
+    // каждая сборка пишет новый файл с версией в имени (lib/join.mjs); прежние версии ждут, пока их досмотрят, и не
+    // показываются: главный ролик фильма тот, на который указывает карта сборки
+    const cur = currentVideo(g);
+    names = names.filter((f) => !isFilmVideo(g, f) || f === cur?.name);
     const videos = (await Promise.all(names.map((f) => videoInfo(path.join(SERIES, g, 'film', f))))).filter(Boolean).sort((a, b) => b.mtime.localeCompare(a.mtime));
     if (!videos.length) continue;
-    const main = videos.find((v) => !/small|preview|proxy/i.test(v.name)) || videos[0];
+    const main = (cur && videos.find((v) => v.name === cur.name)) || videos.find((v) => !/small|preview|proxy/i.test(v.name)) || videos[0];
     // части фильма в порядке склейки: файлы из film-list.txt (ffmpeg concat)
     const order = (readText(path.join(SERIES, g, 'scenes', 'film-list.txt')) || '').split(/\r?\n/).map((l) => /^file '(.+)'$/.exec(l.trim())?.[1]).filter(Boolean);
     let t = 0;
