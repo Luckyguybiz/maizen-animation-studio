@@ -23,6 +23,7 @@ import * as Seg from './lib/segcache.mjs';
 import * as Join from './lib/join.mjs';
 import * as Rerender from './lib/rerender.mjs';
 import * as SceneFit from './lib/scenefit.mjs';
+import * as Resume from './lib/resume.mjs';
 import * as Board from './lib/board.mjs';
 import * as OAI from './lib/oaicheck.mjs';
 import { speedReport } from './lib/speed.mjs';
@@ -1542,6 +1543,49 @@ function autoSceneFit() {
   }
 }
 setInterval(autoSceneFit, 60000).unref();
+
+// Работа не встаёт (lib/resume.mjs, список инженера п. 17): включение машины записывается при старте студии; через
+// 5 минут после старта прерванные выключением задачи (рендер, куски черновика) поднимаются сами по одной через очередь.
+// Два включения за 2 часа: сами не поднимаются, владельцу сигнал (поднять: node studio/bin/gpu.mjs resume).
+// И чужая видеопамять: игра держит видеокарту, а задачи ждут — владельцу «закройте игру, ждут N задач».
+const SERVER_STARTED = Date.now();
+try {
+  const bs = Resume.noteBoot();
+  log(`включение машины: ${bs.boot ? new Date(bs.boot).toLocaleString('ru-RU') : '?'}${bs.twice ? ` (прошлое ${new Date(bs.prevBoot).toLocaleString('ru-RU')}: два за 2 часа)` : ''}; прерванных выключением задач поднять: ${bs.todo.length}`);
+} catch (e) { log(`включение машины не записано: ${e.message}`); }
+let resumeTold = null, gameTold = 0;
+function autoResume() {
+  if (Date.now() - SERVER_STARTED < Resume.WAIT_MS) return;
+  let st; try { st = Resume.resumeState(); } catch { return; }
+  if (!st.todo.length || st.running) return;
+  if (st.twice && !st.allowed) {
+    if (resumeTold === st.boot) return;
+    resumeTold = st.boot;
+    const msg = `Машина включалась дважды за 2 часа (${new Date(st.prevBoot).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })} и ${new Date(st.boot).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })}): ${st.todo.length} прерванных задач сами не поднимаются. Проверьте питание и нагрев (25.11 и 26.11 машина выключалась под нагрузкой). Поднять: node studio/bin/gpu.mjs resume`;
+    log(msg);
+    appendEventLine(normalizeEvent({ stage: 'gpu', status: 'error', session: 'Студия: работа не встаёт', message: msg, source: 'agent' }));
+    pumpEvents();
+    return;
+  }
+  try {
+    const r = Resume.resumeOne(st.todo[0]);
+    const msg = `задача, прерванная выключением, поднята через очередь: ${r.label} («${st.todo[0].session}»)${st.todo.length > 1 ? `; ещё ждут ${st.todo.length - 1}` : ''}`;
+    log(msg);
+    appendEventLine(normalizeEvent({ stage: 'gpu', status: 'progress', session: 'Студия: работа не встаёт', message: msg, source: 'agent' }));
+    pumpEvents();
+  } catch (e) { log(`прерванная задача не поднялась: ${e.message}`); }
+}
+function gameHoldsGpu() {
+  let q; try { q = queueState({ clean: false }); } catch { return; }
+  const game = (lastSample?.jobs || []).filter((j) => j.kind === 'game' && (Number(j.vram) || 0) > 5e8).sort((a, b) => b.vram - a.vram)[0];
+  if (!game || !q.waiting.length || Date.now() - gameTold < 30 * 60000) return;
+  gameTold = Date.now();
+  const msg = `Видеокарту занимает ${game.title} (${(game.vram / 1024 ** 3).toFixed(1)} ГБ видеопамяти): ждут ${q.waiting.length} задач очереди${q.running.length ? `, идут ${q.running.length}` : ''}. Закройте игру, и они пойдут быстрее.`;
+  log(msg);
+  appendEventLine(normalizeEvent({ stage: 'gpu', status: 'error', session: 'Студия: работа не встаёт', message: msg, source: 'agent' }));
+  pumpEvents();
+}
+setInterval(() => { autoResume(); gameHoldsGpu(); }, 60000).unref();
 
 // Регулятор мест очереди видеокарты (координатор 26.11.2026: при одной задаче машина простаивала на ~70%: видеокарта
 // 0-8% и 55 Вт, процессор 25-31%). Два места, пока весь процессор занят не больше чем на 70% (задачи очереди и так идут на половине потоков,

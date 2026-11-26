@@ -38,7 +38,7 @@ const sub = argv[0];
 const say = (s) => process.stderr.write(`[gpu] ${s}\n`);
 const mm = (ms) => { const s = Math.round(ms / 1000); return s >= 60 ? `${Math.floor(s / 60)} мин ${s % 60} с` : `${s} с`; };
 const USAGE = `node studio/bin/gpu.mjs run --session NAME --label TEXT [--stage S] [--scene ID] [--weight N] [--priority] [--need-vram GB] [--max-wait MIN] [--ignore-foreign] [ключи run.mjs] -- COMMAND [ARGS...]
-node studio/bin/gpu.mjs status [--json] | limit [--outside] | slots N | foreign on|off | cancel ID | clean | history [--seed]`;
+node studio/bin/gpu.mjs status [--json] | limit [--outside] | slots N | foreign on|off | cancel ID | clean | history [--seed] | interrupted | resume`;
 const tasks = (n) => (n % 10 === 1 && n % 100 !== 11 ? 'задача' : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'задачи' : 'задач');
 
 function describe(t) { return `${t.label || t.cmd || t.id} («${t.session}»${t.scene ? ', ' + t.scene : ''})`; }
@@ -81,6 +81,17 @@ if (sub === 'slots') {
   if (!(n >= 1 && n <= 8)) { console.error('нужно число мест от 1 до 8'); return 2; }
   const c = writeConfig({ slots: n });
   console.log(`мест на видеокарте: ${c.slots}`);
+  return 0;
+}
+// задачи, прерванные выключением машины (lib/resume.mjs): список и «поднимать» после двух включений за 2 часа
+if (sub === 'interrupted' || sub === 'resume') {
+  const R = await import('../lib/resume.mjs');
+  if (sub === 'resume') { const b = R.allowThisBoot(); console.log(`прерванные задачи этого включения (${new Date(b).toLocaleString('ru-RU')}) студия поднимет сама по одной, через минуту`); }
+  const st = R.resumeState();
+  console.log(`включение машины: ${st.boot ? new Date(st.boot).toLocaleString('ru-RU') : 'студия его не видела'}${st.twice ? `; прошлое: ${new Date(st.prevBoot).toLocaleString('ru-RU')} (два включения за 2 часа${st.allowed ? ', поднимать разрешено' : ': сама не поднимает'})` : ''}`);
+  console.log(`поднимет: ${st.todo.length}${st.running ? `; идёт поднятая (pid ${st.running})` : ''}`);
+  for (const t of st.todo) console.log(`  ${t.id} «${t.session}» ${t.stage}: ${t.label}`);
+  for (const x of st.skipped) console.log(`  не поднимет ${x.id}: ${x.label} — ${x.why}`);
   return 0;
 }
 if (sub === 'foreign') {
@@ -176,12 +187,18 @@ const needVram = Number(o['need-vram']) > 0 ? Number(o['need-vram']) : 0;
 const maxWait = Number(o['max-wait']) > 0 ? Number(o['max-wait']) * 60000 : 0;
 
 ensureGpuDirs();
+// переменные, с которыми задача поднимется после выключения (белый список: никаких токенов и ключей)
+const RESUME_ENV = ['SANCHO_SEGMENTS', 'SANCHO_STILLS', 'SANCHO_NO_TALK', 'MAIZEN_GPU_STAGE', 'MAIZEN_FIX_DIR', 'MAIZEN_SCENES_DIR', 'MAIZEN_ENGINE', 'STUDIO_SERIES_DIR', 'STUDIO_DATA_DIR', 'STUDIO_VOICE_DIR'];
 const id = newTicketId();
 const cwd = typeof o.cwd === 'string' ? path.resolve(o.cwd) : process.cwd();
 const explicitPlans = typeof o.plan === 'string' ? o.plan.split(',').filter(Boolean) : [];
 let ticket = {
   id, session, label, stage, scene, weight, priority: o.priority ? 1 : 0, needVram: needVram || undefined,
   cmd: command.join(' ').slice(0, 600), cwd,
+  // команда массивом и переменные движка и студии: по ним студия поднимет задачу, прерванную выключением (lib/resume.mjs)
+  argv: command.length <= 80 && command.every((x) => String(x).length <= 1000) ? command : undefined,
+  // (только известные переменные рендера: в окружении сессий бывают токены, им в файлах билетов не место)
+  env: Object.fromEntries(RESUME_ENV.filter((k) => process.env[k] != null && process.env[k] !== '').map((k) => [k, String(process.env[k]).slice(0, 500)])),
   pid: process.pid, created: new Date().toISOString(), state: 'waiting',
   plans: planFilesOf(command, cwd, explicitPlans),
 };

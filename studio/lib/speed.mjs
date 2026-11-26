@@ -12,6 +12,7 @@ import { DATA, readJson } from './common.mjs';
 import { loadNotes } from './notes.mjs';
 import { readHistory } from './gpuq.mjs';
 import { aiPrecision, SHEETS } from './sheets.mjs';
+import { idleAfterBoots } from './resume.mjs';
 
 const MIN = 60000;
 const median = (xs) => { const s = xs.filter((x) => Number.isFinite(x)).sort((a, b) => a - b); return s.length ? s[Math.floor((s.length - 1) / 2)] : null; };
@@ -157,7 +158,10 @@ export function speedReport({ hours = 24, now = Date.now() } = {}) {
     seen.known++;
     if (n.seen.old) seen.old++; else if (n.seen.pending) seen.pending++;
   }
-  return { hours, since: new Date(since).toISOString(), now: new Date(now).toISOString(), notes, queue, renders, decisions, fits, seen, ai, marks };
+  // простой после включения машины (lib/resume.mjs, п. 17): от включения до старта студии и до первой задачи; цель ≤5 мин
+  let boots = [];
+  try { boots = idleAfterBoots(since); } catch { /* журнала включений нет */ }
+  return { hours, since: new Date(since).toISOString(), now: new Date(now).toISOString(), notes, queue, renders, decisions, fits, seen, boots, ai, marks };
 }
 
 /** итоги рендеров по журналам очереди (studio/data/logs): где уходит время рендера */
@@ -206,6 +210,7 @@ export function speedText(r) {
     r.ai?.length ? `  проверка кадров моделью: ${r.ai.map((x) => `${x.model} ловит ${x.recall}% правок (${x.caught} из ${x.answered}), находок на кадр ${x.issuesPerFrame}`).join('; ')}` : null,
     r.marks?.marks ? `  точность модели по отметкам аниматоров: ${Object.entries(r.marks.byClass).filter(([, v]) => v.n).map(([k, v]) => `${k} ${Math.round(v.precision * 100)}% из ${v.n}${v.muted ? ' (приглушён)' : ''}`).join(', ')}; разметка листа ${m(r.marks.markMin)} (листов ${r.marks.checks})` : null,
     `  решения по сценам: одобрено ${r.decisions.approved}, «нужны правки» ${r.decisions.changes}${r.decisions.scenes.length ? ` (${r.decisions.scenes.slice(0, 4).map((x) => `${x.scene} ×${x.changes}`).join(', ')})` : ''}`,
+    r.boots?.length ? `  после включения машины: ${r.boots.map((b) => `${new Date(b.boot).toLocaleString('ru-RU')}: студия через ${b.studioMin} мин, первая задача через ${b.firstTaskMin ?? '—'} мин`).join('; ')} (цель ≤5)` : null,
     r.seen?.known ? `  правки с сайта, где известно, что смотрел автор: ${r.seen.known}; к прежней версии ${r.seen.old} (цель 0), «уже исправлено, ролик рисуется» ${r.seen.pending}` : null,
     r.fits && (r.fits.runs || r.fits.failed || r.fits.pending || r.fits.reapproved) ? `  подгонка сцен по дублям (студия сама): ${r.fits.runs}, одобрение сохранено ${r.fits.carried}, постановка изменилась ${r.fits.refused}, не собралось ${r.fits.failed}, отложено ${r.fits.pending}; медиана ${r.fits.sec ?? '—'} с; повторных одобрений после дублей ${r.fits.reapproved} (цель 0)` : null,
     n.scenes.length ? `  больше всего правок: ${n.scenes.slice(0, 5).map((x) => `${x.scene} ${x.n}`).join(', ')}` : null];

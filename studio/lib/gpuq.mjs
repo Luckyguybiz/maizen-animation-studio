@@ -2,6 +2,7 @@
 // не забивали 8 ГБ видеопамяти. Всё в файлах studio/data/gpu: config.json (места), tickets/<id>.json (билеты),
 // mutex/ (папка-замок на время раздачи мест). Билет живёт, пока жив процесс gpu.mjs, который его взял.
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { GPU_DIR, DATA, readJson } from './common.mjs';
@@ -46,6 +47,23 @@ export function readTickets() {
 }
 
 export function ticketFile(id) { return path.join(TICKETS, `${id}.json`); }
+
+/**
+ * Прерванные выключением билеты (список инженера 26.11.2026, п. 17, Р12: после выключения машины работа стояла 233
+ * минуты). Билет живёт, пока жив его gpu.mjs; после выключения все они мертвы, и первая же сверка очереди их снимала без
+ * следа. Мёртвый билет, поставленный до нынешнего включения машины, прерван выключением: он сохраняется в
+ * data/gpu/interrupted, и студия поднимает его сама (lib/resume.mjs). Мёртвый билет этого включения (задачу остановили
+ * руками или она упала) не сохраняется.
+ */
+export const INTERRUPTED = path.join(GPU_DIR, 'interrupted');
+/** время включения машины, мс */
+export const bootTime = () => Date.now() - os.uptime() * 1000;
+function keepInterrupted(t) {
+  const created = Date.parse(t.created);
+  if (!Number.isFinite(created) || created > bootTime() - 60000) return;
+  const f = path.join(INTERRUPTED, `${t.id}.json`);
+  try { if (fs.existsSync(f)) return; fs.mkdirSync(INTERRUPTED, { recursive: true }); fs.writeFileSync(f, JSON.stringify({ ...t, interrupted: { boot: new Date(bootTime()).toISOString(), at: new Date().toISOString() } }, null, 1)); } catch { /* не сохранился: билет снимается, как раньше */ }
+}
 const sleepSync = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
 export function writeTicket(t) {
   ensureGpuDirs();
@@ -132,7 +150,7 @@ export function queueState({ clean = true } = {}) {
   const live = [];
   for (const t of all) {
     if (alive(t.pid)) live.push(t);
-    else if (clean) removeTicket(t.id);
+    else if (clean) { keepInterrupted(t); removeTicket(t.id); }
   }
   const running = live.filter((t) => t.state === 'running').sort((a, b) => String(a.started).localeCompare(String(b.started)));
   const now = Date.now();
