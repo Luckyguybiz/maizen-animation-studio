@@ -315,13 +315,15 @@ POS.update(JJ=(CHEST[0] - 3.6, CHEST[1] + 3.6))
 t = beat({'SIS': A('SIS', 'hold_up_trophy', 'joy', look='JJ', props=[hold('prize', scale=0.25)],
                    act=[{'t': 0.15, 'lift': 0.9, 'dur': 0.4}, {'t': 0.7, 'lift': 0.9, 'dur': 0.4}, {'t': 1.3, 'pose': 'proud_hands_hips', 'face': 'smug'}]),
           'JJ': A('JJ', 'hands_up_small', 'joy', look='SIS')},
-         lens('SIS', 'JJ', d=7.4, side=34), [('SIS', 'Did you see that, JJ?', 0.3)], gaze=False, props=[CH],
+         # (the standard's hand: from her right the lifted right arm crossed her face, 77%: the pair is shot from her left,
+         # the lens looking higher so the chest over her head is in the frame)
+         lens('SIS', 'JJ', d=8.0, side=-34, lh=HEAD + 1.0), [('SIS', 'Did you see that, JJ?', 0.3)], gaze=False, props=[CH],
          fx=[fx('sparkles', 'SIS', 0.2), fx('sparkles', 'SIS', 0.8), fx('hearts', 'SIS', 1.4)])
 cue(t + 0.15, 'random/levelup', -14)
 t = beat({'JJ': A('JJ', 'hands_up_small', 'joy', look='SIS', act=[{'t': 0.1, 'pose': 'jump_joy', 'lift': 0.8, 'dur': 0.4}, {'t': 0.6, 'pose': 'cheer_arms_up'},
                                                                   {'t': 1.4, 'pose': 'point_side_happy'}]),
           'SIS': A('SIS', 'proud_hands_hips', 'smug', look='JJ', props=[hold('prize', scale=0.25)])},
-         lens('JJ', 'SIS', d=7.4, side=-34), [('JJ', "You're the best digger, sis!", 0.4)], gaze=False, props=[CH],
+         lens('JJ', 'SIS', d=7.4, side=34), [('JJ', "You're the best digger, sis!", 0.4)], gaze=False, props=[CH],
          fx=[fx('hearts', 'JJ', 0.7)])
 
 # 14. the fake villager growls... in the boss's voice
