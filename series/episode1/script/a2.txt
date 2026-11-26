@@ -70,7 +70,7 @@ beat full MIKC | MIKC: Give back the book! | MIKC face anger @0.1 | MIKC pose an
 beat close JJ | JJ: This book did this to you! | JJ face fear @0.1 | fx sweat JJ @0.3
 beat wide JJ dur=2.0 | JJ pose stand_worried @0.0 | JJ walk 78,-13 run @0.35 | JJ pose hide_peek @1.2 | MIKC walk 70,-9 run @0.2 dur=1.0
 beat medium MIKC | MIKC turn -40 @0.2 | MIKC turn 80 @0.7 | MIKC: I can smell your hoodie! | MIKC face anger @0.1
-beat low MIKC dur=2.0 | MIKC pose sneak @0.1 | MIKC walk 75,-10.5 @0.2 dur=1.4 | MIKC turn 30 @1.6 | fx sweat JJ @0.8 | snd step/grass1 @0.5 -12 | snd step/grass2 @1.0 -12
+beat full MIKC dur=2.0 | MIKC pose sneak @0.1 | MIKC walk 75,-10.5 @0.2 dur=1.4 | MIKC turn 30 @1.6 | fx sweat JJ @0.8 | snd step/grass1 @0.5 -12 | snd step/grass2 @1.0 -12
 beat close JJ | JJ face fear @0.1 | JJ pose hide_peek | JJ: Don't sniff here, don't sniff here... | fx sweat JJ @0.3
 beat full SIS | SIS: MIKEY! The wedding cake! | SIS pose angry_shout_point @0.2 | SIS face anger @0.1
 beat face MIKC | MIKC face love @0.2 | fx hearts MIKC @0.2 dur=1.6 rate=2 | MIKC: Coming, my queen! | MIKC walk 57.5,-11 run @0.6 dur=1.0
@@ -105,6 +105,7 @@ put SISB -110,-21,90 power_spread anger
 put SIS2 off
 put SIS3 off
 put MIKS -102,-15,90 cop_stop anger
+accept empty - 2 невеста на 1 с: реакция лицом со сменой выражения
 prop altar -111.25,0,-27 0 1
 prop arch -111.25,0,-31.5 0 1
 prop aisle -111.25,0,-24 0 0.5
@@ -126,8 +127,8 @@ accept slide SIS3 9 клон исчезает в облачке
 
 === s36b | Танцы | light=blocky-plain
 cast JJ SISL MIKS VIL VIL2 VIL3
-put JJ -114,-18,180 stand_smile joy
-put SISL -110,-18,180 stand_smile joy
+put JJ -115,-18,180 stand_smile joy
+put SISL -111.5,-18,180 stand_smile joy
 put MIKS -106,-18,180 stand_smile joy
 put VIL -120,-15,90 stand_smile joy
 put VIL2 -102,-15,-90 stand_smile joy
@@ -153,7 +154,7 @@ beat wide MIK dur=2.2 | prop bat_mail -42.5,1.6,-13 180 0.0625 to=-45,4.6,-27.4 
 beat close MIK | prop bat_mail_up -45,5.4,-27.2 180 0.0625 | MIK hold letter scale=0.28 | MIK pose hold_item_forward @0.2 | MIK: A letter? For ME? | fx emote MIK @0.3 icon=question dur=1.0
 beat wide MIK dur=1.8 | prop bat_mail -43.5,3.2,-27.2 0 0.0625 to=-42.5,2.4,-12 tm=0.1 dur=1.4 | MIK hold letter scale=0.28 | MIK pose hold_item_forward | snd mob/bat/takeoff @0.1 -8
 beat medium MIK az=35 | MIK: "Will you marry me? Love, your Dark Mikey Sister." | MIK face calm @0.2 | MIK face surprise @1.8
-beat face MIK | MIK face fear @0.1 | MIK pose scream_arms_up @0.1 | MIK lift 0.8 @0.1 | MIK: I HAVE A SISTER?! NOOOOOO! | cam shake=0.6 shake_t=0.2 | fx sweat MIK @0.2 | snd note/bassattack @0.1 -3
+beat face MIK | MIK face fear @0.1 | MIK pose scream_arms_up @0.1 | MIK lift 0.8 @0.1 | MIK: I HAVE A SISTER?! NOOOOOO! | MIK pose scared_hands_up @1.0 | MIK lift 0.4 @1.3 | MIK tip 8 @0.7 dur=0.4 | cam shake=0.6 shake_t=0.2 | fx sweat MIK @0.2 | snd note/bassattack @0.1 -3
 
 === s00 | Тизер: что будет | light=blocky-plain set=wedding ambient=petals
 # the bride and the groom face each other before the altar (the owner, #194)
@@ -223,7 +224,7 @@ prop altar -111.25,0,-27 0 1
 prop arch -111.25,0,-31.5 0 1
 beat medium SISB | prop aisle -111.25,0,-24 0 0.5 | SISB: Come here, my husband! | SISB walk -111.25,-17 @0.3 | SISB pose vamp_creep @0.3
 beat close JJ | prop aisle -111.25,0,-24 0 0.5 | JJ face smug @0.2 | JJ: Hey, sis! Nice carpet! | JJ pose look_down @0.3
-beat full JJ | prop aisle -111.25,0,-24 0 0.5 to=-111.25,0,-14 tm=0.4 dur=0.35 | JJ pose pull_back @0.35 | JJ: HUP! | fx dust JJ @0.5 tex=stone_bricks | snd random/bow @0.4 -6
+beat medium JJ | prop aisle -111.25,0,-24 0 0.5 to=-111.25,0,-14 tm=0.4 dur=0.35 | JJ pose pull_back @0.35 | JJ: HUP! | fx dust JJ @0.5 tex=stone_bricks | snd random/bow @0.4 -6
 beat full SISB dur=2.2 | prop aisle -111.25,0,-14 0 0.5 | SISB pose fall_forward @0.0 | SISB face surprise @0.0 | SISB: Whoa-oa-oa! | fx land SISB @0.5 | snd damage/fallsmall @0.5 -4 | fx dizzy SISB @0.6 dur=1.4
 beat close MIKS | prop aisle -111.25,0,-14 0 0.5 | MIKS face laugh @0.2 | MIKS: Good one, JJ! | MIKS pose point_laugh @0.3
 beat face SISB | prop aisle -111.25,0,-14 0 0.5 | SISB face anger @0.2 | fx angry SISB @0.3 | SISB: You... little... brother!

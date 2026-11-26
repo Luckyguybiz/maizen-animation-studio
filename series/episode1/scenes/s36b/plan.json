@@ -65,7 +65,7 @@
    "actors": {
     "JJ": {
      "place": [
-      -114,
+      -115,
       -18,
       180
      ],
@@ -100,7 +100,7 @@
     },
     "SISL": {
      "place": [
-      -110,
+      -111.5,
       -18,
       180
      ],
@@ -321,7 +321,7 @@
    "actors": {
     "JJ": {
      "place": [
-      -114,
+      -115,
       -18,
       -90
      ],
@@ -368,7 +368,7 @@
     },
     "SISL": {
      "place": [
-      -110,
+      -111.5,
       -18,
       -90
      ],
@@ -668,9 +668,9 @@
    "actors": {
     "JJ": {
      "place": [
-      -114,
+      -115,
       -18,
-      116.565
+      120.964
      ],
      "pose": "fist_pump",
      "face": "joy",
@@ -709,9 +709,9 @@
     },
     "SISL": {
      "place": [
-      -110,
+      -111.5,
       -18,
-      106.699
+      109.44
      ],
      "pose": "cheer_arms_up",
      "face": "joy",
@@ -983,9 +983,9 @@
    "actors": {
     "JJ": {
      "place": [
-      -114,
+      -115,
       -18,
-      116.565
+      120.964
      ],
      "pose": "fist_pump",
      "face": "joy",
@@ -1024,9 +1024,9 @@
     },
     "SISL": {
      "place": [
-      -110,
+      -111.5,
       -18,
-      106.699
+      109.44
      ],
      "pose": "cheer_arms_up",
      "face": "joy",
@@ -1288,7 +1288,7 @@
    ]
   },
   {
-   "dur": 2.4,
+   "dur": 1,
    "at": [
     0,
     0,
@@ -1298,9 +1298,9 @@
    "actors": {
     "JJ": {
      "place": [
-      -114,
+      -115,
       -18,
-      116.565
+      120.964
      ],
      "pose": "fist_pump",
      "face": "joy",
@@ -1312,54 +1312,24 @@
        "ease": "linear"
       },
       {
-       "t": 0.78,
-       "lift": 0.16,
-       "dur": 0.33,
-       "ease": "linear"
-      },
-      {
-       "t": 1.33,
-       "lift": 0.16,
-       "dur": 0.33,
-       "ease": "linear"
-      },
-      {
        "t": 1.8,
        "pose": "point_laugh",
        "dur": 0.35,
        "ease": "smooth"
-      },
-      {
-       "t": 1.88,
-       "lift": 0.16,
-       "dur": 0.33,
-       "ease": "linear"
       }
      ]
     },
     "SISL": {
      "place": [
-      -110,
+      -111.5,
       -18,
-      106.699
+      109.44
      ],
      "pose": "cheer_arms_up",
      "face": "joy",
      "act": [
       {
        "t": 0.18,
-       "lift": 0.14,
-       "dur": 0.42,
-       "ease": "linear"
-      },
-      {
-       "t": 0.88,
-       "lift": 0.14,
-       "dur": 0.42,
-       "ease": "linear"
-      },
-      {
-       "t": 1.58,
        "lift": 0.14,
        "dur": 0.42,
        "ease": "linear"
@@ -1388,13 +1358,7 @@
       },
       {
        "t": 0.2,
-       "lift": 0.6
-      },
-      {
-       "t": 0.88,
-       "lift": 0.14,
-       "dur": 0.39,
-       "ease": "linear"
+       "lift": 0.1
       },
       {
        "t": 1,
@@ -1407,12 +1371,6 @@
        "pose": "fall_back",
        "dur": 0.35,
        "ease": "smooth"
-      },
-      {
-       "t": 1.53,
-       "lift": 0.14,
-       "dur": 0.39,
-       "ease": "linear"
       }
      ]
     },
@@ -1436,12 +1394,6 @@
        "pose": "cheer_arms_up",
        "dur": 0.42,
        "ease": "smooth"
-      },
-      {
-       "t": 1.48,
-       "pose": "arms_crossed",
-       "dur": 0.42,
-       "ease": "smooth"
       }
      ]
     },
@@ -1457,18 +1409,6 @@
       {
        "t": 0.18,
        "pose": "arms_crossed",
-       "dur": 0.42,
-       "ease": "smooth"
-      },
-      {
-       "t": 0.88,
-       "pose": "stand_smile",
-       "dur": 0.42,
-       "ease": "smooth"
-      },
-      {
-       "t": 1.58,
-       "pose": "idle_relaxed",
        "dur": 0.42,
        "ease": "smooth"
       }
@@ -1488,30 +1428,20 @@
        "pose": "hands_on_hips",
        "dur": 0.42,
        "ease": "smooth"
-      },
-      {
-       "t": 0.93,
-       "pose": "stand_smile",
-       "dur": 0.42,
-       "ease": "smooth"
-      },
-      {
-       "t": 1.63,
-       "pose": "head_tilt_curious",
-       "dur": 0.42,
-       "ease": "smooth"
       }
      ]
     }
    },
    "cam": {
     "on": "MIKS",
-    "rig": "low",
+    "rig": "face",
     "auto": false,
-    "az": -40,
-    "dist": 0.9,
-    "orbit": 18,
-    "push": 0.05,
+    "az": 8,
+    "dist": 1.2,
+    "aim": -0.45,
+    "push": 0.08,
+    "orbit": 6,
+    "ease": "smooth",
     "whip_deg": 10,
     "whip_dur": 0.22,
     "whip_dir": "right"
@@ -1530,16 +1460,6 @@
      "t": 0.2,
      "dur": 1.4,
      "seed": 656
-    },
-    {
-     "type": "land",
-     "on": "MIKS",
-     "t": 0.42,
-     "power": 0.5,
-     "tex": "stone_bricks",
-     "key": "land",
-     "auto": true,
-     "seed": 657
     }
    ],
    "light": "blocky-plain",
@@ -1573,7 +1493,7 @@
    "actors": {
     "JJ": {
      "place": [
-      -114,
+      -115,
       -18,
       -90
      ],
@@ -1620,9 +1540,9 @@
     },
     "SISL": {
      "place": [
-      -110,
+      -111.5,
       -18,
-      106.699
+      109.44
      ],
      "pose": "laugh_bend",
      "face": "joy",
@@ -1668,7 +1588,7 @@
       },
       {
        "t": 1.96,
-       "lift": 0.18,
+       "lift": 0.315,
        "dur": 0.3,
        "ease": "linear"
       },
@@ -1725,7 +1645,7 @@
      "place": [
       -120,
       -15,
-      -73.301
+      -70.56
      ],
      "pose": "cheer_arms_up",
      "face": "joy",
@@ -1766,7 +1686,7 @@
      "place": [
       -102,
       -15,
-      69.444
+      72.474
      ],
      "pose": "stand_smile",
      "face": "joy",
@@ -1807,7 +1727,7 @@
      "place": [
       -96,
       -17,
-      85.914
+      86.309
      ],
      "pose": "stand_smile",
      "face": "joy",
@@ -1847,14 +1767,12 @@
    },
    "cam": {
     "on": "SISL",
-    "rig": "face",
+    "rig": "close",
     "auto": false,
-    "az": 60,
-    "dist": 1.3,
-    "aim": -0.45,
-    "push": 0.12,
-    "orbit": -6,
-    "ease": "smooth"
+    "az": 120,
+    "dist": 0.9,
+    "orbit": -16,
+    "push": 0.05
    },
    "light": "blocky-plain",
    "gaze": {
@@ -1897,7 +1815,7 @@
    "actors": {
     "JJ": {
      "place": [
-      -114,
+      -115,
       -18,
       -90
      ],
@@ -1960,7 +1878,7 @@
     },
     "SISL": {
      "place": [
-      -110,
+      -111.5,
       -18,
       90
      ],
@@ -2044,7 +1962,7 @@
      "place": [
       -120,
       -15,
-      -63.435
+      -59.036
      ],
      "pose": "cheer_arms_up",
      "face": "joy",
@@ -2085,7 +2003,7 @@
      "place": [
       -102,
       -15,
-      75.964
+      77.005
      ],
      "pose": "stand_smile",
      "face": "joy",
@@ -2126,7 +2044,7 @@
      "place": [
       -96,
       -17,
-      86.82
+      86.987
      ],
      "pose": "stand_smile",
      "face": "joy",
@@ -2217,7 +2135,7 @@
    "actors": {
     "JJ": {
      "place": [
-      -114,
+      -115,
       -18,
       -90
      ],
@@ -2264,7 +2182,7 @@
     },
     "SISL": {
      "place": [
-      -110,
+      -111.5,
       -18,
       -90
      ],
@@ -2540,7 +2458,7 @@
    "actors": {
     "JJ": {
      "place": [
-      -114,
+      -115,
       -18,
       -90
      ],
@@ -2579,7 +2497,7 @@
     },
     "SISL": {
      "place": [
-      -110,
+      -111.5,
       -18,
       -90
      ],
@@ -2878,7 +2796,7 @@
    "actors": {
     "JJ": {
      "place": [
-      -114,
+      -115,
       -18,
       -90
      ],
@@ -2907,7 +2825,7 @@
     },
     "SISL": {
      "place": [
-      -110,
+      -111.5,
       -18,
       -90
      ],
@@ -3100,19 +3018,19 @@
    "sub": false
   },
   {
-   "t": 9.713,
+   "t": 8.313,
    "who": "SISL",
    "text": "Way more fun than a wedding!",
    "sub": false
   },
   {
-   "t": 12.413,
+   "t": 11.013,
    "who": "JJ",
    "text": "Mikey, your dance is terrible!",
    "sub": false
   },
   {
-   "t": 15.213,
+   "t": 13.813,
    "who": "MIKS",
    "text": "It's not terrible, it's ART!",
    "voice": "E:/ai-voice/work/ep1/takes/5d7dcd28a2764d2fc3e2.wav",
@@ -3157,17 +3075,17 @@
     "gain": -8
    },
    {
-    "t": 18.9,
+    "t": 17.5,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/random/levelup.ogg",
     "gain": -10
    },
    {
-    "t": 20.6,
+    "t": 19.2,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/banjo.ogg",
     "gain": -8
    },
    {
-    "t": 21.2,
+    "t": 19.8,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/flute.ogg",
     "gain": -8
    }
@@ -3198,7 +3116,8 @@
   }
  ],
  "_notes": [
-  "план 3: длинный план с репликой разрезан на 1.23 с вторым ракурсом medium"
+  "план 3: длинный план с репликой разрезан на 1.23 с вторым ракурсом medium",
+  "план 6: объектив close заменён на medium: второе лицо подряд, одно из двух без реплики"
  ],
  "_beatOf": [
   0,
