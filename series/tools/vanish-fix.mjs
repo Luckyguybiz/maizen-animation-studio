@@ -9,6 +9,8 @@
 // A hero is NOT put back, and its line stays for the animator, when:
 //   - the body would be under `--min` of the frame's height (a sixth by default): nobody misses it;
 //   - the body would be over `--max` of the frame's height (1.2 by default): it stands at the lens, a back before the frame;
+//   - only a strip of the body would be seen at the frame's edge, or the hero would stand before another hero of the shot
+//     or half behind one (by the lens and the places of the plan): it would look like a fault of the frame;
 //   - with the hero in, the engine's check says anything new of that shot (bodies in each other, a body through a thing
 //     or a block, the face of the shot's hero covered, another body at the lens, a hero over nothing): the plan with
 //     the heroes in is checked, and who brought a new line is taken out again.
@@ -40,6 +42,37 @@ export function lastOf(rec, key, dur) {
 
 /** the turn of a body at (x, z) that faces the point (tx, tz), degrees of a plan's `place` (a body at 0 looks along -z) */
 export const faceTo = (x, z, tx, tz) => { const d = Math.round((Math.atan2(-(tx - x), -(tz - z)) * 1800) / Math.PI) / 10; return d <= -180 ? d + 360 : d === 0 ? 0 : d; };
+
+/** Where a point of the world stands in the frame of a shot's lens as the plan sets it (its start): -1..1 across and
+ *  up, how far along the lens's way, and `stud`: how much of the frame's width a stud takes there. Null: behind the
+ *  lens, or a lens the plan does not set by an eye and a look. */
+export function inLens(cam, p, aspect) {
+  if (!Array.isArray(cam?.eye) || !Array.isArray(cam?.look)) return null;
+  const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const unit = (a) => { const n = Math.hypot(...a) || 1; return [a[0] / n, a[1] / n, a[2] / n]; };
+  const f = unit(sub(cam.look, cam.eye)), right = unit([-f[2], 0, f[0]]), up = [right[1] * f[2] - right[2] * f[1], right[2] * f[0] - right[0] * f[2], right[0] * f[1] - right[1] * f[0]];
+  const d = sub(p, cam.eye), depth = dot(d, f), k = 1 / Math.tan(((cam.fov ?? 40) * Math.PI) / 360);
+  return depth <= 0.05 ? null : { x: ((dot(d, right) / depth) * k) / aspect, y: (dot(d, up) / depth) * k, depth, stud: k / (depth * aspect) / 2 };
+}
+
+/** Why a hero put back at its point would look like a fault of the frame (null: it would not): a strip of a body at
+ *  the frame's edge, a body before another hero of the shot, a body half behind one. By the lens and the places the
+ *  plan sets at the start of the shot. */
+export function looksWrong(plan, f, o = {}) {
+  const shot = plan.shots[f.shot - 1], aspect = (plan.width ?? 16) / (plan.height ?? 9), edge = o.edge ?? 0.85, wide = o.wide ?? 1, apart = o.apart ?? 1.5;
+  const g = inLens(shot?.cam, f.at, aspect);
+  if (!g) return null;
+  if (Math.abs(g.x) > edge) return 'у края кадра: была бы видна полоска тела';
+  for (const [id, a] of Object.entries(shot.actors ?? {})) {
+    if (id === f.id || !Array.isArray(a.place)) continue;
+    const q = inLens(shot.cam, [a.place[0], f.at[1] + (a.place[3] ?? 0), a.place[1]], aspect);
+    // (two torsos, a stud of half a width each, that lie over each other in the frame with one clearly nearer the lens;
+    // who stand side by side at one depth do not hide each other: the engine's `bodies` asks them)
+    if (!q || Math.abs(q.depth - g.depth) < apart || Math.abs(q.x - g.x) >= wide * 2 * (g.stud + q.stud)) continue;
+    return g.depth < q.depth ? `встанет перед ${id}: закроет его в кадре` : `наполовину за ${id}: была бы видна часть тела`;
+  }
+  return null;
+}
 
 /** The record of a hero put back into a shot: where the engine saw it, as it was when last seen (`from`: the shot it
  *  stood in, or stands in next). Who stands turns to the hero of the shot in the pose `calm`; who lies or sits stays as
@@ -101,6 +134,8 @@ export async function fixPlan(file, lib, o = {}) {
   write(plan);
   const base = await check(tmp, lib);
   if (base.broken) { fs.rmSync(tmp, { force: true }); return { file, error: base.out.split(/\r?\n/).filter(Boolean).slice(-2).join(' | ').slice(0, 240) }; }
+  // (an engine before work/win 6613a8ad names the lines and prints nothing for the tool: that is not «no hero to put back»)
+  if (!base.fixes.length && base.items.some((x) => x.startsWith('vanish '))) { fs.rmSync(tmp, { force: true }); return { file, error: `движок ${ENGINE} называет строки vanish, но не печатает их для инструмента: нужен work/win от 6613a8ad (render-blocky --check --vanish)` }; }
   // (--logs DIR: the check of the plan as it was and as it is left, a file each, for a count of the other rules)
   const label = path.basename(file) === 'plan.json' ? path.basename(path.dirname(file)) : path.basename(file, '.json');
   if (o.logs) fs.writeFileSync(path.join(o.logs, `${label}.log`), base.out);
@@ -114,6 +149,8 @@ export async function fixPlan(file, lib, o = {}) {
       if (left.some((x) => x.id === f.id && x.shot === f.shot) || plan.shots[f.shot - 1].actors?.[f.id]) continue;
       if (f.tall < min) { left.push({ ...f, why: `мелко: ${Math.round(f.tall * 100)}% высоты кадра` }); continue; }
       if (f.tall > max) { left.push({ ...f, why: `у самого объектива: тело ${Math.round(f.tall * 100)}% высоты кадра, встанет спиной перед кадром` }); continue; }
+      const wrong = looksWrong(plan, f);
+      if (wrong) { left.push({ ...f, why: wrong }); continue; }
       const rec = backRecord(plan, f, o.calm ?? null);
       if (!rec) { left.push({ ...f, why: 'нет записи героя в плане-источнике' }); continue; }
       adds.push({ ...f, rec });

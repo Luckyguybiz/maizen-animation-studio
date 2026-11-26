@@ -2,7 +2,7 @@
 //   node --test series/tools/vanish-fix.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { MARK, backRecord, faceTo, itemsOf, lastOf, shotsOf, stripAuto } from './vanish-fix.mjs';
+import { MARK, backRecord, faceTo, inLens, itemsOf, lastOf, looksWrong, shotsOf, stripAuto } from './vanish-fix.mjs';
 
 const plan = () => ({
   shots: [
@@ -65,4 +65,26 @@ test('the lines of a check as items of a shot each', () => {
   assert.ok(items[1].startsWith('wall JJ: план 5'));
   assert.deepEqual(shotsOf(items[3]), [7, 8]);
   assert.deepEqual(shotsOf(items[4]), [], 'мерка по всему ролику без плана');
+});
+
+test('where a point stands in the lens of a plan', () => {
+  const cam = { eye: [0, 3, 12], look: [0, 3, 0], fov: 40 };
+  const mid = inLens(cam, [0, 3, 0], 16 / 9);
+  assert.ok(Math.abs(mid.x) < 1e-9 && Math.abs(mid.y) < 1e-9 && Math.abs(mid.depth - 12) < 1e-9);
+  assert.ok(inLens(cam, [3, 3, 0], 16 / 9).x > 0, 'правее середины: объектив смотрит вдоль -z, право это +x');
+  assert.ok(inLens(cam, [0, 5, 0], 16 / 9).y > 0, 'выше середины');
+  assert.equal(inLens(cam, [0, 3, 20], 16 / 9), null, 'за спиной объектива');
+  assert.equal(inLens({ on: 'JJ', recipe: 'close' }, [0, 3, 0], 16 / 9), null, 'объектив задан рецептом: не меряется');
+});
+
+test('a hero put back must not look like a fault of the frame', () => {
+  const plan = { width: 1920, height: 1080, shots: [{ dur: 2, cam: { on: 'SIS', eye: [0, 3, 12], look: [0, 3, 0], fov: 40 }, actors: { SIS: { place: [0, 0, 0], pose: 'stand_smile' } } }] };
+  const f = (x, z) => ({ id: 'JJ', shot: 1, from: 1, branch: 'stood', at: [x, 2.8, z], yaw: 0, tall: 0.5, posture: 'stand' });
+  assert.equal(looksWrong(plan, f(4, 0)), null, 'рядом с героем плана, в кадре целиком');
+  assert.match(looksWrong(plan, f(7.4, 0)), /у края кадра/, 'у самого края: полоска тела');
+  assert.match(looksWrong(plan, f(0.5, 4)), /встанет перед SIS/, 'между объективом и героем плана');
+  assert.match(looksWrong(plan, f(0.5, -4)), /наполовину за SIS/, 'за героем плана, видна часть');
+  assert.equal(looksWrong(plan, f(2.2, 0.5)), null, 'плечом к плечу на одной глубине: друг друга не закрывают');
+  assert.equal(looksWrong(plan, f(2.5, -4)), null, 'за героем плана, но в стороне: виден целиком');
+  assert.equal(looksWrong({ ...plan, shots: [{ ...plan.shots[0], cam: { on: 'SIS' } }] }, f(0.5, 4)), null, 'объектив без глаза и взгляда: не меряется, решает проверка движка');
 });
