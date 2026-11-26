@@ -372,13 +372,14 @@ export function sceneReviews(ep) {
     }
     return { ep, kind: 'plan', scenes, approved: scenes.filter((x) => x.approved).length, total: scenes.length };
   }
-  // фильм из частей: часть видна, если её ролик нарисован не раньше её плана
+  // фильм из частей: часть видна, если её ролик нарисован не раньше её плана и не на прежней библиотеке
   let t = 0;
+  const lt = Sheets.libTime(ep);
   for (const x of partsOf(ep)) {
     let print = null, title = x.name;
     try { const raw = fs.readFileSync(x.plan); print = sha(raw).slice(0, 12); title = JSON.parse(raw.toString('utf8')).title || x.name; } catch { /* плана нет */ }
     const pv = statSafe(x.video), pp = statSafe(x.plan);
-    const drawn = !pv ? null : !pp || pv.mtimeMs >= pp.mtimeMs - 2000;
+    const drawn = !pv ? null : (!pp || pv.mtimeMs >= pp.mtimeMs - 2000) && pv.mtimeMs >= lt - 2000;
     const dur = Number(readJson(x.plan, null)?.shots?.reduce((a, s) => a + (Number(s.dur) || 0), 0)) || 0;
     scenes.push(item(x.name, title, print, drawn, t, t + dur));
     t += dur;

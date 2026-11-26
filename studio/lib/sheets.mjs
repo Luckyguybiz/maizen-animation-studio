@@ -15,6 +15,8 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { DATA, SERIES, STUDIO, readJson, writeJsonAtomic, statSafe, fileUrl } from './common.mjs';
+import { libTime } from './rerender.mjs';
+export { libTime };
 
 export const SHEETS = path.join(DATA, 'sheets');
 /** классы ошибок, по которым аниматор проходит лист (классы заметок владельца и менеджера 25-26.11.2026) */
@@ -133,11 +135,14 @@ export function filmScenes(film) {
     }
     return out;
   }
+  let lt;
   for (const p of partsOf(film)) {
     const plan = readJson(p.plan, null);
     if (!plan || !statSafe(p.video)) { out.push({ key: `${film}/${p.id}`, film, id: p.id, title: plan?.title || p.id, video: null, t0: 0, t1: 0, shots: [] }); continue; }
     // план части новее её ролика: ролик показывает прежнюю постановку, лист с него не снимается
     if (statSafe(p.plan).mtimeMs > statSafe(p.video).mtimeMs + 2000) { out.push({ key: `${film}/${p.id}`, film, id: p.id, title: plan.title || p.id, video: null, t0: 0, t1: 0, shots: [], waiting: 'план новее ролика: ждёт перерисовки' }); continue; }
+    // ролик нарисован на прежней библиотеке (до её пересборки или подмены): на нём прежний облик предметов и героев
+    if ((lt ??= libTime(film)) > statSafe(p.video).mtimeMs + 2000) { out.push({ key: `${film}/${p.id}`, film, id: p.id, title: plan.title || p.id, video: null, t0: 0, t1: 0, shots: [], waiting: 'библиотека новее ролика: ждёт перерисовки' }); continue; }
     const d = dursOf(plan), shots = []; let t = 0;
     d.forEach((x, i) => { shots.push({ n: i + 1, t0: t, t1: t + x }); t += x; });
     out.push({ key: `${film}/${p.id}`, film, id: p.id, title: plan.title || p.id, video: p.video, t0: 0, t1: t, shots });

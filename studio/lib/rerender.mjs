@@ -14,6 +14,21 @@ export const LOG = path.join(DATA, 'rerender-log.jsonl');
 export const QUIET_MS = 10 * 60000;
 export const HOLD_MS = 60 * 60000;
 
+/** время библиотеки серии: позже из её сборки (manifest.json) и последней подмены (lib-swap: lib -> lib-old-<время>).
+ *  Ролик части старше него нарисован на прежней библиотеке («Ночь: пляж, новые сцены», 26.11.2026: x04, x06, x09
+ *  нарисованы за минуты до подмены 06:13 и остались со старой маской Майки, хотя ролик новее плана) */
+export function libTime(film) {
+  const dir = path.join(SERIES, film);
+  let t = statSafe(path.join(dir, 'lib', 'manifest.json'))?.mtimeMs || 0;
+  try {
+    for (const n of fs.readdirSync(dir)) {
+      const m = /^lib-old-(\d{4})(\d{2})(\d{2})-(\d{2})(\d{2})(\d{2})$/.exec(n);
+      if (m) t = Math.max(t, new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +m[6]).getTime());
+    }
+  } catch { /* нет папки */ }
+  return t;
+}
+
 /** фильмы из частей: есть scenes/film-list.txt и нет общего плана render/film.json */
 export function partFilms() {
   try { return fs.readdirSync(SERIES).filter((f) => fs.existsSync(path.join(SERIES, f, 'scenes', 'film-list.txt')) && !fs.existsSync(path.join(SERIES, f, 'render', 'film.json'))); } catch { return []; }
@@ -39,19 +54,21 @@ export function staleParts(now = Date.now(), queued = new Set()) {
     let text = '';
     try { text = fs.readFileSync(path.join(SERIES, film, 'scenes', 'film-list.txt'), 'utf8'); } catch { continue; }
     const libPending = fs.existsSync(path.join(SERIES, film, 'lib-new'));
+    const lt = libTime(film);
     for (const l of text.split(/\r?\n/)) {
       const m = /scenes[\\/]([^\\/]+)[\\/]([^\\/']+\.mp4)/i.exec(l);
       if (!m) continue;
       const id = m[1], key = `${film}/${id}`;
       const plan = path.join(SERIES, film, 'scenes', id, 'plan.json'), video = path.join(SERIES, film, 'scenes', id, m[2]);
       const ps = statSafe(plan), vs = statSafe(video);
-      if (!ps || (vs && ps.mtimeMs <= vs.mtimeMs + 2000)) continue;
+      const oldLib = !!vs && lt > vs.mtimeMs + 2000;
+      if (!ps || (vs && ps.mtimeMs <= vs.mtimeMs + 2000 && !oldLib)) continue;
       const quietMin = Math.floor((now - ps.mtimeMs) / 60000);
       const held = hs[key] || null;
       const why = held ? `удержана сессией «${held.session || '?'}» до ${new Date(held.until).toLocaleTimeString('ru-RU')}`
         : libPending ? 'ждёт подмены библиотеки (lib-new)' : queued.has(key) ? 'её задача уже в очереди'
           : now - ps.mtimeMs < QUIET_MS ? `план правят: тишина ${quietMin} мин из 10` : null;
-      out.push({ key, film, id, plan, video, lib: path.join(SERIES, film, 'lib'), quietMin, held, libPending, why });
+      out.push({ key, film, id, plan, video, lib: path.join(SERIES, film, 'lib'), quietMin, held, libPending, why, reason: vs && ps.mtimeMs <= vs.mtimeMs + 2000 ? 'библиотека новее ролика' : 'план новее ролика' });
     }
   }
   return out.sort((a, b) => b.quietMin - a.quietMin);
