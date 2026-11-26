@@ -3763,12 +3763,16 @@
      "face": "joy",
      "act": [
       {
+       "t": 0.75,
+       "pose": "stand_smile"
+      },
+      {
        "t": 1.55,
        "pose": "flinch",
        "face": "surprise"
       },
       {
-       "t": 1.7,
+       "t": 1.75,
        "reach": [
         -164.6,
         3.4,
@@ -3777,7 +3781,7 @@
        "dur": 0.4
       },
       {
-       "t": 2.15,
+       "t": 2.2,
        "reach": [
         -162.39999999999998,
         1.2,
@@ -3786,7 +3790,7 @@
        "dur": 0.35
       },
       {
-       "t": 2.55,
+       "t": 2.6,
        "pose": "shocked_freeze"
       },
       {
@@ -3819,13 +3823,6 @@
        "dur": 0.28,
        "sway": true
       }
-     ],
-     "props": [
-      {
-       "kind": "cake_item",
-       "hand": "Right",
-       "t1": 1.55
-      }
      ]
     },
     "MIK": {
@@ -3844,10 +3841,15 @@
         3.3,
         3.6
        ],
-       "dur": 0.55
+       "dur": 0.4
       },
       {
-       "t": 0.8,
+       "t": 0.7,
+       "pose": "hold_item_forward",
+       "face": "love"
+      },
+      {
+       "t": 1,
        "pose": "look_up",
        "face": "closed"
       },
@@ -3859,7 +3861,7 @@
        "dur": 0.35
       },
       {
-       "t": 1.8,
+       "t": 1.85,
        "reach": [
         -164.6,
         3.4,
@@ -3869,7 +3871,7 @@
        "face": "surprise"
       },
       {
-       "t": 2.3,
+       "t": 2.35,
        "pose": "shocked_freeze",
        "face": "surprise"
       },
@@ -3937,18 +3939,46 @@
      "on": "MIK",
      "t": 2.1,
      "tex": "sand"
+    },
+    {
+     "tex": "sand",
+     "type": "hearts",
+     "on": "MIK",
+     "t": 0.7,
+     "dur": 0.5,
+     "rate": 5,
+     "size": 1,
+     "key": "face love",
+     "auto": true,
+     "seed": 1753
     }
    ],
    "props": [
     {
-     "kind": "cake",
+     "kind": "cake_item",
      "at": [
       -166.8,
       3.3,
       3.6
      ],
+     "from": "JJ",
+     "into": "MIK",
+     "tm": 0.45,
+     "dur": 0.3,
+     "arc": 0.4,
+     "t1": 1.55,
+     "scale": 0.36
+    },
+    {
+     "kind": "cake_item",
+     "at": [
+      -166.8,
+      3.3,
+      3.6
+     ],
+     "from": "MIK",
      "to": [
-      -162.4,
+      -162.39999999999998,
       0.35,
       0
      ],
@@ -3956,8 +3986,8 @@
      "dur": 0.9,
      "arc": 2.6,
      "spin": 180,
-     "scale": 0.4,
-     "t0": 1.55
+     "t0": 1.55,
+     "scale": 0.36
     },
     {
      "kind": "seabuoy",
@@ -4193,13 +4223,13 @@
    },
    "props": [
     {
-     "kind": "cake",
+     "kind": "cake_item",
      "at": [
       -162.4,
       0.35,
       0
      ],
-     "scale": 0.4
+     "scale": 0.64
     },
     {
      "kind": "seabuoy",
@@ -4347,9 +4377,8 @@
      ],
      "props": [
       {
-       "kind": "cake_item",
-       "hand": "Right",
-       "t0": 0.45
+       "kind": "spade",
+       "hand": "Right"
       }
      ]
     },
@@ -4411,14 +4440,17 @@
    },
    "props": [
     {
-     "kind": "cake",
+     "kind": "cake_item",
      "at": [
-      -162.4,
+      -162.39999999999998,
       0.35,
       0
      ],
-     "t1": 0.45,
-     "scale": 0.4
+     "into": "MIK",
+     "tm": 0.3,
+     "dur": 0.25,
+     "arc": 0.3,
+     "scale": 0.36
     },
     {
      "kind": "seabuoy",
@@ -6171,8 +6203,24 @@
    "why": "Майки бежит к ларьку по песку"
   },
   {
-   "gap": "ground cake@16",
+   "gap": "wall cake_item@14",
+   "why": "торт падает в песок"
+  },
+  {
+   "gap": "wall JJ@14",
+   "why": "торт в руке (бросок движка: рука держит его у себя)"
+  },
+  {
+   "gap": "wall MIK@14",
+   "why": "торт в руке (бросок движка: рука держит его у себя)"
+  },
+  {
+   "gap": "ground cake_item@16",
    "why": "торт упал и лежит в песке"
+  },
+  {
+   "gap": "wall MIK@16",
+   "why": "торт в руке (бросок движка: рука держит его у себя)"
   },
   {
    "gap": "slide JJ@5",

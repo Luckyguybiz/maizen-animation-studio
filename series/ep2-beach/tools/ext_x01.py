@@ -101,29 +101,37 @@ LAND = [M[0] - 1.2, 0.35, M[1] - 3.2]
 # the cake out, Mikey's hand goes to it; the sneeze knocks it out of JJ's hand; both lunge for it in the air and miss)
 CAKE0 = [J[0] + 1.6, 3.3, J[1] + 0.6]
 MIDC = [round((CAKE0[0] + LAND[0]) / 2, 2), 3.4, round((CAKE0[2] + LAND[2]) / 2, 2)]
-t = beat({'JJ': A('JJ', 'hold_out_r', 'joy', look='MIK', props=[hold('cake_item', scale=0.4, t1=1.55)],
-                  act=[{'t': 1.55, 'pose': 'flinch', 'face': 'surprise'}, {'t': 1.7, 'reach': MIDC, 'dur': 0.4},
-                       {'t': 2.15, 'reach': [LAND[0], 1.2, LAND[2]], 'dur': 0.35}, {'t': 2.55, 'pose': 'shocked_freeze'}]),
-          'MIK': A('MIK', 'hold_out_r', 'joy', look='JJ', act=[{'t': 0.1, 'reach': CAKE0, 'dur': 0.55}, {'t': 0.8, 'pose': 'look_up', 'face': 'closed'},
+# (the coordinator, 26.11, on the engine's throw and catch, ADR 0018): the cake really goes from JJ's hand into Mikey's;
+# then the sneeze throws it out of Mikey's own hand onto the sand; both lunge for it and miss
+HAND = {'kind': 'cake_item', 'at': CAKE0, 'from': 'JJ', 'into': 'MIK', 'tm': 0.45, 'dur': 0.3, 'arc': 0.4, 't1': 1.55, 'scale': 0.36}
+FALL = {'kind': 'cake_item', 'at': CAKE0, 'from': 'MIK', 'to': LAND, 'tm': 1.55, 'dur': 0.9, 'arc': 2.6, 'spin': 180, 't0': 1.55, 'scale': 0.36}
+t = beat({'JJ': A('JJ', 'hold_out_r', 'joy', look='MIK',
+                  act=[{'t': 0.75, 'pose': 'stand_smile'}, {'t': 1.55, 'pose': 'flinch', 'face': 'surprise'}, {'t': 1.75, 'reach': MIDC, 'dur': 0.4},
+                       {'t': 2.2, 'reach': [LAND[0], 1.2, LAND[2]], 'dur': 0.35}, {'t': 2.6, 'pose': 'shocked_freeze'}]),
+          'MIK': A('MIK', 'hold_out_r', 'joy', look='JJ', act=[{'t': 0.1, 'reach': CAKE0, 'dur': 0.4}, {'t': 0.7, 'pose': 'hold_item_forward', 'face': 'love'},
+                                                              {'t': 1.0, 'pose': 'look_up', 'face': 'closed'},
                                                               {'t': 1.5, 'pose': 'jolt_startle', 'face': 'shout', 'lift': 0.3},
-                                                              {'t': 1.8, 'reach': MIDC, 'dur': 0.35, 'face': 'surprise'}, {'t': 2.3, 'pose': 'shocked_freeze', 'face': 'surprise'}])},
+                                                              {'t': 1.85, 'reach': MIDC, 'dur': 0.35, 'face': 'surprise'}, {'t': 2.35, 'pose': 'shocked_freeze', 'face': 'surprise'}])},
          two('MIK', 'JJ', lean=0.25), [('MIK', "Oh no... I'm gonna sneeze!", 0.2)], dur=2.8,
-         props=[prop('cake', CAKE0, to=LAND, tm=1.55, dur=0.9, arc=2.6, spin=180, scale=0.4, t0=1.55)],
+         props=[HAND, FALL],
          fx=[fx('poof', 'MIK', 1.5), fx('crumbs', 'MIK', 2.1, tex='sand')])
+accept(f'wall cake_item@{len(S["shots"])}', 'торт падает в песок')
+for w_ in ('JJ', 'MIK'):
+    accept(f'wall {w_}@{len(S["shots"])}', 'торт в руке (бросок движка: рука держит его у себя)')
 cue(t + 1.5, 'entity/player/attack/sweep2', -6)
 cue(t + 2.1, 'block/sand/sand6', 0)
 
 # 15. from above: the cake upside down in the sand, the two look down at it
 t = beat({'JJ': A('JJ', 'look_down', 'sad', look=(LAND[0], LAND[2])), 'MIK': A('MIK', 'look_down', 'worry', look=(LAND[0], LAND[2]))},
          wide('JJ', [LAND[0] + 3.0, 6.2, LAND[2] - 9.5], [LAND[0], 2.0, LAND[2] + 1.0], 50),   # (the sheet: from right above their heads were cut off)
-         [('JJ', 'Oh no... my cake!')], gaze=False, props=[prop('cake', LAND, scale=0.4)], dur=1.8)
-accept('ground cake@15', 'торт упал и лежит в песке')
+         [('JJ', 'Oh no... my cake!')], gaze=False, props=[prop('cake_item', LAND, scale=0.04)], dur=1.8)
+accept('ground cake_item@15', 'торт упал и лежит в песке')
 
 # 16. Mikey: five-second rule! he snatches it up
 t = talk('MIK', 'Five-second rule!', 'JJ', 'dig', 'joy', side=56,
          act=[{'t': 0.0, 'pose': 'dig'}, {'t': 0.45, 'pose': 'hold_item_forward', 'lift': 0.2}],
-         props=[prop('cake', LAND, t1=0.45, scale=0.4)])
-S['shots'][-1]['actors']['MIK']['props'] = [hold('cake_item', scale=0.4, t0=0.45)]
+         props=[{'kind': 'cake_item', 'at': LAND, 'into': 'MIK', 'tm': 0.3, 'dur': 0.25, 'arc': 0.3, 'scale': 0.36}])   # (ADR 0018: from the sand into his hand)
+accept(f'wall MIK@{len(S["shots"])}', 'торт в руке (бросок движка: рука держит его у себя)')
 # (the sheet: bent down to the cake, his head went out of the bottom of the lens): the lens further back, looking lower
 _c = S['shots'][-1]['cam']
 _m = POS['MIK']
