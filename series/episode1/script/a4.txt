@@ -73,7 +73,7 @@ put PRI -111.25,-29.9,180 stand_neutral surprise
 prop altar -111.25,0,-27 0 1
 prop arch -111.25,0,-31.5 0 1
 prop aisle -111.25,0,-24 0 0.5
-beat side JJ | JJ drop | JJ pose throw_up_r @0.1 | prop potion -113,5.4,-23.4 0 0.34 to=-106,4.6,-20.5 tm=0.2 dur=0.55 arc=2.5 spin=540 t1=0.74 | snd random/bow @0.15 -4
+beat side JJ dur=0.9 | JJ drop | JJ pose throw_up_r @0.1 | prop potion -113,5.4,-23.4 0 0.34 to=-106,4.6,-20.5 tm=0.2 dur=0.55 arc=2.5 spin=540 t1=0.74 | snd random/bow @0.15 -4
 beat close MIKC | MIKC face surprise @0.1 | MIKC: Huh?! | fx flash MIKC @0.1 color=255,160,220 | fx poof MIKC @0.15 | snd random/explode1 @0.1 -14 | cam shake=0.5 shake_t=0.1
 beat wide MIKC dur=2.0 | fx spell MIKC @0.0 dur=1.6 color=255,160,220 | fx hearts MIKC @0.0 dur=0.8 rate=4 | fx smoke MIKC @0.2 | MIKC turn 360 @0.2 dur=1.0 | MIKC pose dizzy_sway @0.2 | SISB pose scared_hands_up @0.4 | snd random/fizz @0.2 -6
 beat full SISB dur=2.2 | set MIKC off | set MIKS at=-105,-20,0 pose=dizzy_sway face=dizzy | fx sparkles MIKS @0.1 color=255,160,220 | fx dizzy MIKS @0.0 dur=2 | SISB pose scream_arms_up @0.2 | SISB face surprise @0.1 | JJ@0.15: Yes!
@@ -96,7 +96,7 @@ prop aisle -111.25,0,-24 0 0.5
 accept blocked SISB 6 сестра взлетает в заклинании, JJ в испуге поднимает руки перед объективом на 0,43 с
 beat low MIKS | MIKS face anger @0.2 | MIKS pose angry_shout_point @0.3 | MIKS: STOP THIS WEDDING! Nobody marries my best friend! | cam shake=0.4 shake_t=0.4 | fx angry MIKS @0.5
 beat close SISB | SISB: NOOO! You RUINED everything! | SISB face anger @0.1 | SISB pose angry_fists @0.2 | fx angry SISB @0.3 | cam punch=0.25 punch_t=0.3 | snd note/bassattack @0.3 -4
-beat close PRI | PRI face fear @0.1 | PRI: Hmm?! Hmmmm! | PRI pose scared_hands_up @0.2 | PRI lift 0.6 @0.5 | PRI pose flinch @0.9
+beat face PRI | PRI face fear @0.1 | PRI: Hmm?! Hmmmm! | PRI pose scared_hands_up @0.2 | PRI lift 0.6 @0.5 | PRI pose flinch @0.9
 beat full VIL3 dur=2.0 | VIL3 face fear @0.1 | VIL3 walk -92,-14 run @0.2 dur=1.2 | VIL2 face fear @0.1 | VIL2 walk -130,-14 run @0.3 dur=1.2 | snd mob/villager/idle3 @0.2 -6
 beat medium SISB az=-30 | SISB pose power_spread @0.2 | fx runes SISB @0.2 dur=1.2 hand=Right color=150,60,200 | fx runes SISB @0.2 dur=1.2 hand=Left color=150,60,200 | SISB: If I can't have JJ... NOBODY CAN! | snd mob/evocation_illager/cast2 @0.3 -5
 beat full SISB dur=2.0 | SISB lift 1.2 @0.1 dur=0.6 | fx spell SISB @0.0 dur=1.8 color=150,60,200 | fx flash SISB @0.6 color=200,140,255 | cam shake=0.4 shake_t=0.6 | PRI walk -118,-27.5 run @0.4 dur=0.6 | JJ pose scared_hands_up @0.5 | snd mob/evocation_illager/cast2 @0.2 -6
@@ -116,9 +116,9 @@ accept slide MIKS 3 бег с места: шаги бега движка про�
 accept slide MIKS 5 бег с места: шаги бега движка проскальзывают на разгоне (нужно в движке)
 beat medium SISB | SISB pose push_hands @0.2 | fx spell SISB @0.1 dur=0.9 hand=Right color=150,60,200 | fx flash MIKS @0.6 color=200,140,255 | snd random/fizz @0.5 -6 | SISB: Take THIS!
 beat medium MIKS | MIKS walk -106,-19 run @0.0 dur=0.7 | MIKS pose jolt_startle @0.0 | MIKS lift 0.8 @0.0 dur=0.5 | fx dust MIKS @0.4 tex=stone_bricks | MIKS: Missed me! | MIKS pose point_laugh @0.6
-beat full MIKS dur=2.2 | SISB pose push_hands @0.1 | fx heart_shot SISB @0.2 to=-106,2.5,-19 count=4 gap=0.12 flight=0.5 color=150,60,200 | MIKS walk -104,-17 run @0.2 | MIKS turn 360 @0.2 dur=0.6 | MIKS pose fall_forward @0.8 | fx land MIKS @1.2 | fx dust MIKS @1.2 tex=stone_bricks | snd random/fizz @0.2 -6 | snd damage/fallsmall @1.2 -8
+beat medium MIKS dur=2.2 | SISB pose push_hands @0.1 | fx heart_shot SISB @0.2 to=-106,2.5,-19 count=4 gap=0.12 flight=0.5 color=150,60,200 | MIKS walk -104,-17 run @0.2 | MIKS turn 360 @0.2 dur=0.6 | MIKS pose fall_forward @0.8 | fx land MIKS @1.2 | fx dust MIKS @1.2 tex=stone_bricks | snd random/fizz @0.2 -6 | snd damage/fallsmall @1.2 -8
 beat face SISB | SISB face anger @0.1 | fx angry SISB @0.2 | SISB: Stand STILL, turtle!
-beat full MIKS dur=2.2 | SISB pose push_hands @0.1 | fx heart_shot SISB @0.2 to=-106,2.5,-19 count=5 gap=0.1 flight=0.5 color=150,60,200 | MIKS walk -101,-14 run @0.2 | MIKS pose run_scared @0.2 | snd random/pop @0.7 -8 | snd random/pop @0.9 -8
+beat medium MIKS dur=2.2 | SISB pose push_hands @0.1 | fx heart_shot SISB @0.2 to=-106,2.5,-19 count=5 gap=0.1 flight=0.5 color=150,60,200 | MIKS walk -101,-14 run @0.2 | MIKS pose run_scared @0.2 | snd random/pop @0.7 -8 | snd random/pop @0.9 -8
 beat medium MIKS dur=1.8 | MIKS pose hide_peek @0.1 | MIKS face fear @0.1 | fx hearts MIKS @0.2 at=-104,3,-13 dur=1.4 rate=3 | fx sweat MIKS @0.4 | snd random/pop @0.2 -8 | snd random/pop @0.6 -8
 beat close JJ | JJ face worry @0.1 | JJ: Mikey needs help! | fx sweat JJ @0.2 | JJ pose look_left @0.6
 beat close JJ az=-40 | JJ face joy @0.2 | JJ: The wedding cake! | fx emote JJ @0.2 icon=idea dur=1.2 | snd note/pling @0.2 -6
@@ -138,7 +138,7 @@ beat close SISB | JJ hold cake scale=0.45 | SISB face surprise @0.1 | SISB: Cake
 beat full JJ dur=1.8 nocut | JJ pose throw_up_r @0.2 | JJ drop | prop cake -116.2,4.6,-22 0 0.45 to=-113.6,4.8,-22 tm=0.25 dur=0.32 arc=1.2 spin=200 t1=0.55 | snd random/bow @0.2 -6
 beat face SISB | fx eat SISB @0.0 count=14 | fx poof SISB @0.0 | SISB face dizzy @0.1 | SISB pose dizzy_sway @0.2 | snd damage/hit1 @0.0 -4 | cam shake=0.5 shake_t=0.05 | SISB: MMPH!
 beat full JJ dur=2.0 | SISB pose fall_back @0.2 | fx land SISB @0.5 | fx dizzy SISB @0.3 dur=1.6 | snd damage/fallsmall @0.5 -4
-beat low SISB dur=1.8 | prop cake -112.5,4.6,-22 0 0.4 to=-112.5,0.4,-20.5 tm=0.3 dur=0.8 arc=0.5 | fx eat SISB @0.3 count=10 | SISB face dizzy @0.1 | snd random/pop @1.1 -8
+beat medium SISB dur=1.8 | prop cake -112.5,4.6,-22 0 0.4 to=-112.5,0.4,-20.5 tm=0.3 dur=0.8 arc=0.5 | fx eat SISB @0.3 count=10 | SISB face dizzy @0.1 | snd random/pop @1.1 -8
 beat medium MIKS | MIKS walk -106,-20 @0.0 dur=0.8 | MIKS: Hahaha! Bullseye! | MIKS face laugh @0.3 | MIKS pose point_laugh @0.4
 beat close JJ | JJ face joy @0.2 | JJ: Sorry, sis! It was a really good cake! | JJ pose shrug @0.3
 beat medium SISB | set SISB pose=sit_dizzy face=dizzy | fx dizzy SISB @0.0 dur=2 | SISB: Ugh... my beautiful... dress... | SISB face anger @1.0
@@ -173,7 +173,7 @@ beat full SIS dur=1.8 | fx poof SIS @0.4 | fx spell SIS @0.0 dur=0.6 color=60,20
 beat close SISL | set SIS off | set SISL at=-112.5,-22,90 pose=sit_dizzy face=closed | fx sparkles SISL @0.1 color=255,255,255 | SISL eyes open @0.3 | SISL face surprise @0.4 | SISL: JJ? Mikey? What happened? | fx emote SISL @0.5 icon=question dur=1.2
 beat face JJ | JJ face joy @0.2 | JJ: Sis! Your eyes are blue again! | fx sparkles JJ @0.3
 beat medium SISL | set SISL pose=stand_worried | SISL: Is that cake on my face?! | SISL face surprise @0.2 | fx sweat SISL @0.4
-beat medium SISL dur=2.2 | SISL pose reach_window @0.2 | prop cake -112.5,5.6,-22 0 0.3 to=-110.5,0.3,-23.5 tm=0.5 dur=0.6 arc=1 | fx eat SISL @0.5 count=8 | SISL pose stand_worried @1.2 | MIKS face laugh @0.9 | snd random/pop @0.5 -8
+beat medium SISL dur=2.8 | SISL pose reach_window @0.2 | prop cake -112.5,5.6,-22 0 0.3 to=-110.5,0.3,-23.5 tm=0.5 dur=0.6 arc=1 | fx eat SISL @0.5 count=8 | SISL pose stand_worried @1.2 | MIKS face laugh @0.9 | snd random/pop @0.5 -8
 beat close MIKS | MIKS: You wanted to marry JJ! | MIKS pose open_palms_explain @0.2 | MIKS face calm @0.1
 beat face SISL | SISL face fear @0.1 | SISL: WHAT?! Ew! JJ is my BROTHER! | SISL pose scared_hands_up @0.3 | cam punch=0.2 punch_t=0.3
 beat full SISL dur=2.0 | SISL walk -110.5,-22 @0.1 dur=0.5 | SISL pose scared_hands_up @0.1 | JJ pose laugh_bend @0.6 | JJ face laugh @0.6 | MIKS pose point_laugh @0.7 | MIKS face laugh @0.7 | snd note/banjo @0.5 -10
@@ -190,7 +190,7 @@ beat medium SISL | SISL: You forgive me? | SISL face sad @0.1 | SISL pose hand_o
 beat close JJ | JJ: Of course! Come here! | JJ face joy @0.2 | JJ pose open_palms_explain @0.2
 beat full JJ dur=1.8 | JJ walk -114.5,-22 @0.0 dur=0.5 | JJ pose hug @0.5 | SISL pose hug @0.5 | SISL face joy @0.6 | fx hearts JJ @0.6 dur=1.6 rate=1.5 | snd note/harp @0.6 -8
 beat close MIKS | MIKS: Group hug! Don't forget the hero! | MIKS face joy @0.2 | MIKS walk -110.5,-20.5 @0.4 dur=0.6 | MIKS pose hug @1.0 | gaze MIKS
-beat wide JJ dur=1.0 | fx sparkles JJ @0.2 | fx sparkles MIKS @0.4 | snd note/harp2 @0.3 -8 | JJ face laugh @0.3 | MIKS face laugh @0.3 | SISL face laugh @0.3
+beat full JJ dur=1.0 | fx sparkles JJ @0.2 | fx sparkles MIKS @0.4 | snd note/harp2 @0.3 -8 | JJ face laugh @0.3 | MIKS face laugh @0.3 | SISL face laugh @0.3
 beat close MIKS | MIKS: So, no wedding today? | MIKS face smug @0.2 | MIKS pose shrug @0.3
 beat face JJ | JJ: NO wedding! Never! | JJ face laugh @0.2 | JJ pose point_laugh @0.3
 beat medium SISL | SISL face laugh @0.2 | SISL: Hahaha! Definitely not! | SISL pose laugh_bend @0.3
@@ -205,7 +205,7 @@ put VIL2 -100,-14,110 stand_smile love
 put VIL3 -96,-17,100 stand_smile joy
 accept wall JJ 9 JJ берёт зелье: на первые 0,1 с флакон у тела, 0,28 стада
 beat medium JJ dur=1.8 | MIKS hold cake scale=0.45 | VIL walk -117,-15 @0.2 | VIL3 walk -101,-17 @0.2 | snd note/harp @0.2 -8 | snd note/banjo @0.8 -10 | snd note/flute @1.4 -10
-beat medium VIL | VIL: Hmm! Hmm-hmm! | VIL pose cheer_arms_up @0.2 | fx note VIL @0.2 dur=1.6 | VIL lift 0.5 @0.4
+beat medium VIL | VIL: Hmm! Hmm-hmm! | VIL pose cheer_arms_up @0.2 | JJ pose cheer_arms_up @0.5 | JJ pose jump_joy @1.3 | fx note VIL @0.2 dur=1.6 | VIL lift 0.5 @0.4
 beat close MIKS | MIKS hold cake scale=0.45 | MIKS: Party time! The cake is ALL MINE! | MIKS face joy @0.2 | MIKS pose eat_bite @0.8
 beat full MIKS dur=2.2 | MIKS hold cake scale=0.45 | MIKS pose eat_bite @0.1 | fx eat MIKS @0.3 count=14 | MIKS pose eat_bite @0.9 | fx eat MIKS @1.1 count=14 | MIKS face love @1.5 | snd random/pop @0.3 -10 | snd random/pop @1.1 -10
 beat medium JJ | JJ: You earned it, buddy! | JJ face laugh @0.2 | JJ pose point_laugh @0.3
