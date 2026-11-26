@@ -14,8 +14,9 @@
 // 5% высоты кадра не на первом плане сцены (hero-face той же проверки).
 //
 // Что пробуется у бита с ошибкой: тот же объектив с азимутом рядом с исходным (±15, ±30, ±45 градусов), и на шаг
-// крупнее (wide -> full -> medium), если фигура мелкая или кадр закрыт. Чего не делает: не переходит ось (знак азимута
-// исходного плана остаётся, передняя полусфера остаётся передней), не снимает сверху (вкус владельца: сверху герои
+// крупнее (wide -> full -> medium), если фигура мелкая или кадр закрыт, пока крупных планов в сцене не больше нормы
+// faces; затылок с объективом за спиной героя ещё и спереди с той же стороны оси (az -100 -> -65; s17b план 8).
+// Средний план крупным (medium -> close) не лечит: проба 26.11 на 4 битах, 0 из 4. Чего не делает: не переходит ось (знак азимута исходного плана остаётся), не снимает сверху (вкус владельца: сверху герои
 // мелкие, лица это макушки), не меняет героя плана, его длину и склейки. Берётся объектив с наименьшим весом ошибок,
 // при равенстве ближайший к исходному; сцене в целом не стало лучше: правки прохода снимаются.
 //
@@ -77,6 +78,8 @@ function camErrors(said, firstShot = 1) {
     if (m) { if (Number(m[2]) >= CROWD_FROM) add(Number(m[1]), 'crowd', `${m[2]}% ${m[3]}`); continue; }
     m = /^hero-face (\d+) \S+ (\d+)/.exec(line);
     if (m) { const tall = Number(m[2]); if (tall > 0 && tall < SMALL && Number(m[1]) !== firstShot) add(Number(m[1]), 'small', `лицо ${(tall / 10).toFixed(1)}% кадра`); continue; }
+    // (faces: доля крупных планов сцены выше нормы; строка о сцене, не о плане: в счёт ошибок камеры не идёт)
+    if (/^faces:/.test(line)) { by.faces = true; continue; }
     m = /^([a-z]+)\b[^:]*:/.exec(line);
     if (!m || WEIGHT[m[1]] === undefined || m[1] === 'crowd' || m[1] === 'small') continue;
     // (lost: только «герой плана вне кадра»; предмет, что двоится или мигает, объективом не лечится)
@@ -123,7 +126,10 @@ async function pickScene(sc) {
     const near = (v) => { const a = Math.abs(v); return Math.sign(v || sign) === sign && (front ? a >= 4 && a <= 85 : a >= 95 && a <= 176); };
     for (const d of STEPS) if (near(az + d)) list.push({ az: az + d });
     const closer = CLOSER[lens];
-    if (closer && (kinds.has('small') || kinds.has('crowd') || kinds.has('fore') || kinds.has('screen') || kinds.has('veil') || kinds.has('blocked'))) { list.push({ lens: closer, az }); if (near(az + 20 * sign)) list.push({ lens: closer, az: az + 20 * sign }); }
+    const shut = kinds.has('crowd') || kinds.has('fore') || kinds.has('screen') || kinds.has('veil') || kinds.has('blocked');
+    if (closer && (kinds.has('small') || shut)) { list.push({ lens: closer, az }); if (near(az + 20 * sign)) list.push({ lens: closer, az: az + 20 * sign }); }
+    // (затылок с объективом за спиной героя, поставленным не рецептом behind: та же сторона оси, но спереди)
+    if (kinds.has('back') && !front && lens !== 'behind') { const m = 180 - Math.abs(az); for (const d of [0, 15, -15]) if (m + d >= 20 && m + d <= 85) list.push({ az: sign * (m + d) }); }
     cands.set(b, list);
   }
   // по одной сборке сцены на номер пробы: биты друг другу почти не мешают (объектив героев не двигает), итог сверяется
@@ -157,6 +163,17 @@ async function pickScene(sc) {
   }
   write(fixes);
   let end = await measure(DRY ? tmp : out);
+  // (крупных планов стало больше нормы сцены: подборы объектива крупнее сняты, остальные остаются)
+  if (end.err.faces && !now.err.faces) {
+    for (let i = 0; i < beats.length; i++) {
+      const b = beats[i], w0 = was.get(b);
+      if (!best.get(b).cand?.lens) continue;
+      if (base[b]) fixes[b] = structuredClone(base[b]); else delete fixes[b];
+      best.get(b).cand = null; changed--;
+      rows[i] = `${sc.id}: план ${w0.shots.join(', ')}: ${say(w0.kinds)}: объектив крупнее лечит, но крупных в сцене стало бы больше нормы (faces): переставить героев`;
+    }
+    write(fixes); end = await measure(DRY ? tmp : out);
+  }
   if (changed && total(end) >= before.total) {
     console.log(`${sc.id}: после смены объективов вес ошибок камеры ${total(end)} (было ${before.total}): сцене не лучше, правки прохода сняты`);
     write(base); changed = 0; end = await measure(DRY ? tmp : out);
