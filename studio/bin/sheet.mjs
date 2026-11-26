@@ -46,6 +46,8 @@ async function aiOf(sc) {
 
 async function main() {
   if (!cmd || a.help) return usage(a.help ? 0 : 2);
+  // переданные сессии правки печатаются и здесь (Р16)
+  if (typeof a.session === 'string') try { await (await import('../lib/noteflow.mjs')).tellHanded(sessionName(a.session)); } catch { /* */ }
   if (cmd === 'make') {
     // --scenes k1,k2: несколько сцен одним запуском (сервер студии снимает так листы, которым нужна проверка моделью)
     const scenes = typeof a.scenes === 'string' ? a.scenes.split(',').map((k) => S.sceneOf(k.trim())) : typeof a.scene === 'string' ? [S.sceneOf(a.scene)] : typeof a.film === 'string' ? S.filmScenes(a.film) : [];

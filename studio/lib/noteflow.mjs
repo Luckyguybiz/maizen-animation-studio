@@ -113,6 +113,21 @@ export function typicalFix(notes) {
 }
 
 /** переданные сессии правки, о которых ей ещё не сказано (notes.mjs wait) */
+/**
+ * «Тебе переданы правки» (список инженера 26.11.2026, Р16: координатор раздавал правки руками, у хозяев стояло «сессия
+ * ещё не знает»): строка для сессии из команд, которые она и так зовёт (gpu.mjs run, deadline.mjs check, sheet.mjs).
+ * Правки отмечаются «сессия знает» через сервер (POST /api/notes/told) и печатаются один раз; без сервера только печать.
+ */
+export async function tellHanded(session, { out = (s) => process.stderr.write(`${s}\n`) } = {}) {
+  if (!session || session === 'без имени') return 0;
+  let list = null;
+  try { const { api } = await import('./common.mjs'); const r = await api('POST', '/api/notes/told', { session }, 3000); list = r?.notes || null; } catch { /* сервер молчит */ }
+  if (!list) { try { list = untold(N.loadNotes(), session); } catch { list = []; } }
+  if (!list.length) return 0;
+  out(`ТЕБЕ ПЕРЕДАНЫ ПРАВКИ (${list.length}): ${list.slice(0, 12).map((n) => `#${n.id}${n.scene ? ` ${n.scene}` : ''}`).join(', ')}${list.length > 12 ? ' и ещё' : ''}. Текст: node studio/bin/notes.mjs show <id>; взял в работу: node studio/bin/notes.mjs set <id>,<id> in_progress`);
+  return list.length;
+}
+
 export function untold(notes, session, now = Date.now()) {
   const held = new Set(N.settling(notes, now).flatMap((b) => b.ids.map(String)));
   return notes.filter((n) => n.assigned?.session === session && n.status === 'open' && !n.assigned.told && !held.has(String(n.id)));

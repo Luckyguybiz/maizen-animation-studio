@@ -51,6 +51,8 @@ if (cmd === 'set') {
   console.log(`срок поставлен: ${say(d)}`);
   await tell(session, 'start', `срок ${minutes} мин (до ${clock(d.deadline)}): ${task}`);
 } else if (cmd === 'check') {
+  // переданные сессии правки печатаются и здесь: срок сессия проверяет между шагами (Р16)
+  try { await (await import('../lib/noteflow.mjs')).tellHanded(session); } catch { /* правки не прочитались */ }
   const d = deadlineState(all[session]);
   if (!d) { console.log('срока нет: поставь его командой set перед работой'); process.exit(3); }
   if (a.json) console.log(JSON.stringify(d)); else console.log(say(d));
