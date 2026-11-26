@@ -115,7 +115,7 @@ cue(t + 2.1, 'block/sand/sand6', 0)
 
 # 15. from above: the cake upside down in the sand, the two look down at it
 t = beat({'JJ': A('JJ', 'look_down', 'sad', look=(LAND[0], LAND[2])), 'MIK': A('MIK', 'look_down', 'worry', look=(LAND[0], LAND[2]))},
-         wide('JJ', [LAND[0] + 2.0, 7.5, LAND[2] - 6.5], [LAND[0], 1.0, LAND[2] + 1.0], 46),
+         wide('JJ', [LAND[0] + 3.0, 6.2, LAND[2] - 9.5], [LAND[0], 2.0, LAND[2] + 1.0], 50),   # (the sheet: from right above their heads were cut off)
          [('JJ', 'Oh no... my cake!')], gaze=False, props=[prop('cake', LAND, scale=0.4)], dur=1.8)
 accept('ground cake@15', 'торт упал и лежит в песке')
 
@@ -124,6 +124,12 @@ t = talk('MIK', 'Five-second rule!', 'JJ', 'dig', 'joy', side=56,
          act=[{'t': 0.0, 'pose': 'dig'}, {'t': 0.45, 'pose': 'hold_item_forward', 'lift': 0.2}],
          props=[prop('cake', LAND, t1=0.45, scale=0.4)])
 S['shots'][-1]['actors']['MIK']['props'] = [hold('cake', scale=0.4, t0=0.45)]
+# (the sheet: bent down to the cake, his head went out of the bottom of the lens): the lens further back, looking lower
+_c = S['shots'][-1]['cam']
+_m = POS['MIK']
+_c['eye'] = [round(_m[0] + (_c['eye'][0] - _m[0]) * 1.35, 3), 4.0, round(_m[1] + (_c['eye'][2] - _m[1]) * 1.35, 3)]
+_c['look'] = [_m[0], 2.4, _m[1]]
+_c['fov'] = 46
 cue(t + 0.4, 'block/sand/sand9', -6)
 
 # 17. he bites: crunch, sand flies
