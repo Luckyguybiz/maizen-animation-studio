@@ -10,7 +10,8 @@
 // подбирает объектив по одной мерке (чужое тело); здесь мерка вся камера плана.
 //
 // Что считается ошибкой плана (вес): back, blocked, sight, lens, lost «герой плана вне кадра» (3); crowd, screen, fore, veil, hand, small (2);
-// headroom (1). crowd: чужое тело закрывает от 20% кадра дольше 0,4 с (правило crowd движка); small: лицо героя плана ниже
+// headroom (1); camera (2): склейка с соседним планом почти той же камерой (скачок на месте) лечится азимутом.
+// crowd: чужое тело закрывает от 20% кадра дольше 0,4 с (правило crowd движка); small: лицо героя плана ниже
 // 5% высоты кадра не на первом плане сцены (hero-face той же проверки).
 //
 // Что пробуется у бита с ошибкой: тот же объектив с азимутом рядом с исходным (±15, ±30, ±45 градусов), и на шаг
@@ -46,7 +47,7 @@ const FIX_DIR = process.env.MAIZEN_FIX_DIR ? path.resolve(process.env.MAIZEN_FIX
 const SCENES_DIR = DRY ? path.join(WORK, 'scenes') : process.env.MAIZEN_SCENES_DIR ? path.resolve(process.env.MAIZEN_SCENES_DIR) : path.join(EP, 'scenes');
 
 /** вес ошибки камеры по виду строки проверки */
-const WEIGHT = { back: 3, blocked: 3, sight: 3, lens: 3, lost: 3, crowd: 2, screen: 2, fore: 2, veil: 2, hand: 2, small: 2, headroom: 1 };
+const WEIGHT = { back: 3, blocked: 3, sight: 3, lens: 3, lost: 3, camera: 2, crowd: 2, screen: 2, fore: 2, veil: 2, hand: 2, small: 2, headroom: 1 };
 const SMALL = 50;
 /** азимут рецепта объектива, когда бит его не называет (sancho-engine, stager.ts) */
 const RECIPE_AZ = { face: 8, close: 14, medium: 20, full: 24, wide: 28, low: 16, worm: 10, high: 20, top: 0, side: 80, behind: 158 };
