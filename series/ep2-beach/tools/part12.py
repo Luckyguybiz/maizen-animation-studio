@@ -134,14 +134,20 @@ t = shot(1.0, {
     props=[prop('duckring', [BEACH[0] + 4.5, 5.0, BEACH[1] - 0.5], to=[BEACH[0] + 2, 13, BEACH[1] - 30], tm=0.2, dur=0.8, arc=6, spin=720, scale=RING)])
 cue(t + 0.2, 'entity/player/attack/sweep1', -6)
 
-# 12. wide over the pier: the ring whirls down at JJ standing at the end
+# 12. the ring whirls down at JJ standing at the end
+# (the manager, 26.11, #66: «he must look the other way, at the water, looking for Mikey; he must not know yet that
+# something flies at him»; #91: «no shark in the background»): from behind him over his shoulder to the sea, Mikey crying
+# on his duck far off and the fin circling him; JJ peers out for him, the ring coming down on him from over the lens.
+# (#114: no shake, no breathing nod of the head)
+_J12 = (PE[0], PE[1] + 3)
+FIN12 = swim('fin', (MX + 7, MZ + 1), (MX + 1, MZ + 7), 1.3, scale=FIN_SCALE)
 t = shot(1.3, {
-    # (the manager, #114: his head jerked; the pose stays, he looks out over the water for Mikey, the ring coming down
-    # on him from behind): no shake, no breathing nod of the head, his eyes on the sea where Mikey is
-    'JJ': actor(PE[0], PE[1] + 3, 0, 'stand_worried', 'worry', dy=2.5, life=False),
-}, cam('JJ', [PE[0] - 3.5, 6.2, PE[1] + 10.5], [PE[0] + 0.2, 5.8, PE[1] + 3], 44),   # (the manager, #172: he was soft) the lens on his head, so the focus holds him   # closer, clear of the pier's posts, three quarters: he looks off to the sea
+    'JJ': actor(*_J12, yaw_to(_J12, SEA_MIK), 'stand_worried', 'worry', dy=2.5, life=False),
+    'MIKF': actor(MX, MZ, 160, 'idle_relaxed', 'cry', act=[{'t': 0.0, 'pose': 'scared_hands_up'}], dy=-1.9),
+}, cam('JJ', [PE[0] + 1.5, 7.5, PE[1] + 11.0], [SEA_MIK[0], 1.5, SEA_MIK[1]], 44), back=True, yaw_ok=True,
     gaze={'at': [SEA_MIK[0], 1.0, SEA_MIK[1]], 'who': ['JJ']},
-    props=[prop('duckring', [PE[0] + 10, 22, PE[1] + 30], to=[PE[0], 14, PE[1] + 3], tm=0.0, dur=1.3, arc=3, spin=900, scale=RING)])
+    props=[prop('duckring', [PE[0] + 10, 22, PE[1] + 30], to=[PE[0], 14, PE[1] + 3], tm=0.0, dur=1.3, arc=3, spin=900, scale=RING)] + FIN12[0],
+    fx=FIN12[1])
 cue(t, 'entity/player/attack/sweep2', -8)
 
 # 13. BONK (the owner, 24.11: the ring should hit him funnier, bounce off him): it smacks his head, he squashes, the ring

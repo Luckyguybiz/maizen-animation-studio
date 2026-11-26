@@ -14,14 +14,10 @@ with after(10):
              fx=[fx('crit', 'SIS', 0.35, count=8)])
     cue(t + 0.35, 'random/bow', -6)
 
-# 3-6, after shot 12: a bump off the forearms, a set and a spike over the net, JJ's dive saves it over the sand, and the ball
+# 3-6, after shot 12: (the bump is shot 11) a set and a spike over the net, JJ's dive saves it over the sand, and the ball
 # flies over the net three times, the heads of the players turning after it
 with after(12):
-    t = shot(1.2, {'P1': actor(*P1_P, 180, 'push_hands', 'shout', act=[{'t': 0.4, 'pose': 'hands_up_small'}])},
-             cam('P1', [P1_P[0] + 3.0, 3.6, P1_P[1] + 5.0], [P1_P[0], 3.8, P1_P[1]], 46),
-             props=[ball([P1_P[0] + 2, 9, P1_P[1] + 6], [P1_P[0] + 0.2, 3.8, P1_P[1] + 0.6], tm=0.0, dur=0.4, arc=0, t1=0.4),
-                    ball([P1_P[0] + 0.2, 3.8, P1_P[1] + 0.6], [P1_P[0] + 0.6, 11.0, P1_P[1] + 0.8], tm=0.4, dur=0.8, arc=0, t0=0.4)])
-    cue(t + 0.4, 'random/pop', -6)
+    # (the close bump is out: the bump is shot 11, the manager, #294)
     t = shot(1.5, {'BOSS': actor(*BOSS_P, 180, 'hands_up_small', 'smug'),
                    'P2': actor(*P2_P, 180, 'hands_up_small', 'anger', act=[{'t': 0.55, 'lift': 1.0, 'dur': 0.5}, {'t': 0.75, 'pose': 'punch_r'}])},
              cam('P2', [NX + 14, 6.0, NZ - 2], [NX + 2, 4.0, NZ - 9], 50),
@@ -61,7 +57,5 @@ with after(28):
     cue(t + 1.15, 'damage/fallsmall', -4)
     cue(t + 1.3, 'random/pop', -6)
 for g in ('slide', 'wall', 'ground'):
-    accept_final(f'{g} JJ@17', 'JJ в броске падает на песок')
-    accept_final(f'{g} BOSS@35', 'главарь пятится и падает на спину')
-accept_final('wall P1@15', 'мяч отскакивает от предплечий разбойника')
-accept_final('hand P1@15', 'разбойник принимает мяч на предплечья у лица')
+    accept_final(f'{g} JJ@16', 'JJ в броске падает на песок')
+    accept_final(f'{g} BOSS@34', 'главарь пятится и падает на спину')

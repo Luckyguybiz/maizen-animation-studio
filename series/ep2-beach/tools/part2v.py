@@ -146,10 +146,11 @@ t = shot(1.2, {**pillagers('surprise', act_1=[{'t': 0.0, 'walk': [[P1_P[0] + 1.5
          props=[ball([SIS_P[0] - 1, 9.5, SIS_P[1] - 6], [P1_P[0] + 1.5, 5.5, P1_P[1] + 1], tm=0.0, dur=1.2, arc=5)])
 cue(t + 0.1, 'entity/player/attack/sweep1', -12)
 
-# 11. a pillager bumps it back
+# 11. a pillager bumps it up to the boss: the first touch of three (the manager, 26.11, #294: it came into his hands twice,
+# here and close in the next shot; the close bump is out, the boss sets, the third spikes)
 t = shot(1.4, {**pillagers(act_1=[{'t': 0.0, 'pose': 'hands_up_small'}, {'t': 0.2, 'pose': 'push_hands', 'lift': 0.3}]), **team()},
          cam('P1', [P1_P[0] + 5, 4.0, P1_P[1] - 6], [P1_P[0], 4.4, P1_P[1]], 44),
-         props=[ball([P1_P[0] + 0.3, 5.0, P1_P[1]], [JJ_P[0] + 1, 8.0, JJ_P[1] - 2], tm=0.2, dur=1.1, arc=7)])
+         props=[ball([P1_P[0] + 0.3, 5.0, P1_P[1]], [BOSS_P[0], 10.0, BOSS_P[1]], tm=0.2, dur=1.1, arc=3)])
 cue(t + 0.2, 'entity/player/attack/weak3', -6)
 
 # 12. JJ leaps and spikes it: a low angle, a shake
