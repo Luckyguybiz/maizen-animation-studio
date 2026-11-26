@@ -367,6 +367,22 @@ setInterval(async () => {
     for (const [pid, at] of outsideSaid) if (Date.now() - at > 3600000) outsideSaid.delete(pid);
   } catch (e) { log(`нагрузка мимо очереди: ${e.message}`); } finally { outsideBusy = false; }
 }, 60000).unref();
+// Сторож места на дисках (цель ночи 26.11.2026: работа не встаёт): раз в 5 минут свободное место C:, D:, E:; меньше
+// порога — ошибка в ленте студии (не чаще раза в час на диск), чтобы рендер не упал посреди ночи от полного диска.
+// Пороги: C: системный и почти полный (Windows и временные файлы растут сами), E: проект, D: кэш кадров и модели.
+const DISK_MIN_GB = { 'C:': 8, 'E:': 25, 'D:': 50 };
+const diskSaid = new Map();
+setInterval(() => {
+  for (const [d, min] of Object.entries(DISK_MIN_GB)) {
+    let gb;
+    try { const st = fs.statfsSync(`${d}\\`); gb = (st.bavail * st.bsize) / 2 ** 30; } catch { continue; }
+    if (gb >= min || Date.now() - (diskSaid.get(d) || 0) < 3600000) continue;
+    diskSaid.set(d, Date.now());
+    const msg = `мало места на ${d} свободно ${gb.toFixed(1)} ГБ (порог ${min} ГБ). Тяжёлое (кэш, модели, ролики) держим на D:; удалять только по списку, одобренному владельцем`;
+    log(msg);
+    sendEvent({ stage: 'machine', status: 'error', message: msg, session: 'Студия: место на дисках', source: 'agent' }).catch(() => {});
+  }
+}, 5 * 60000).unref();
 // правка страницы студии: открытые окна перезагружаются сами
 try {
   let t = null;
