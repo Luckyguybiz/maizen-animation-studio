@@ -38,7 +38,7 @@ CR = (TOWER[0] - 0.6, TOWER[1] + 2.2)
 with after(16):
     t = shot(2.0, {'JJ': actor(*JJ_P, yaw_to(JJ_P, TOWER), 'sad_slump', 'sad', act=[{'t': 0.2, 'lift': 0.15, 'dur': 0.6}, {'t': 0.9, 'pose': 'dig', 'face': 'joy'}, {'t': 1.5, 'pose': 'hands_up_small'}])},
              cam('JJ', *lens(JJ_P, TOWER, 6.0, 4.0, 2.5), 46),
-             props=[prop('bucket', [TOWER[0], 1.0, TOWER[1]], to=[TOWER[0], 3.0, TOWER[1]], tm=1.2, dur=0.3, scale=0.035, t0=0.9, t1=1.6),
+             props=[prop('bucket', [TOWER[0], 0.6, TOWER[1]], to=[TOWER[0], 3.0, TOWER[1]], tm=1.2, dur=0.3, scale=0.035, t0=0.9, t1=1.6),   # (the sheet: at 1.0 it hung over the sand till lifted) upside down on the sand
                     prop('tower_fall', [TOWER[0], 0, TOWER[1]], scale=0.2, t0=1.25)])
     cue(t + 1.25, 'random/pop', -6)
     t = shot(1.5, {'JJ': actor(*JJ_P, yaw_to(JJ_P, C1), 'dig', 'joy', act=[{'t': 0.2, 'pose': 'push_hands'}, {'t': 0.8, 'pose': 'dig'}, {'t': 1.4, 'pose': 'push_hands'}])}, cam('JJ', [CR[0] + 3.5, 3.6, CR[1] + 4.5], [CR[0] - 0.4, 1.4, CR[1] - 0.6], 46),   # (the sheet: JJ's head was cut off) the crab and JJ above it
