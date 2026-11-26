@@ -262,12 +262,13 @@ sailboat(100, -42); sailboat(-70, -55, flip=True); sailboat(210, -90)
 # (the net itself is a model now, beach-props `vnet`, put in every shot of part 2v: the owner, 25.11, #67)
 fill(-112, 0, 4, -98, 0, 4, 'smooth_sandstone'); fill(-112, 0, 12, -98, 0, 12, 'smooth_sandstone')
 # the umpire's chair east of the net (the owner, 24.11: Mikey should sit on a tower and get hit there): four legs, a
-# seat of slabs, a back and arm rails, a little ladder of trapdoors on its west side
+# seat of slabs, a little ladder of trapdoors on its west side. (The owner, 26.11, #244: the two posts of its back hung
+# half a block over the slab of the seat, «левитируют»; gone: under them the seat is where Mikey sits, and he flips back
+# off it through that place)
 for x in (-97, -96):
     for z in (8, 9):
         put(x, 1, z, 'oak_fence'); put(x, 2, z, 'oak_fence')
         put(x, 3, z, 'oak_slab')
-put(-96, 4, 8, 'oak_fence'); put(-96, 4, 9, 'oak_fence')
 put(-98, 1, 9, 'oak_trapdoor[facing=west,half=bottom,open=true]'); put(-98, 2, 9, 'oak_trapdoor[facing=west,half=bottom,open=true]')
 # round the court (the owner, 24.11: the place behind them looked empty): low dunes with dry bushes, palms, a towel and
 # an umbrella or two, a rope fence of posts along the back of the court

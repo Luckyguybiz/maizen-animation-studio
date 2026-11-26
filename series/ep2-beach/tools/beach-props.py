@@ -150,7 +150,9 @@ PROPS = {
     'shovel': {'cells': [[0, 0, 0, 'oak_fence'], [0, 1, 0, 'oak_fence'], [0, 2, 0, 'iron_block']], 'hand': 0},
     'bucket': {'cells': [[0, 0, 0, 'light_blue_concrete']], 'carry': 30},
     'barrel': {'cells': [[0, 0, 0, 'barrel'], [0, 1, 0, 'light_blue_stained_glass']]},
-    'megaphone': {'cells': [[0, 0, 0, 'yellow_concrete'], [0, 1, 0, 'yellow_concrete']], 'hand': 0},
+    # out of the fist forward, as the game holds a thing (the sheet check of x11, 26.11: with 'hand': 0 it lay along his
+    # arm, through his body and his head, the fist empty under it; the old shovels of cells, #133, #134)
+    'megaphone': {'cells': [[0, 0, 0, 'yellow_concrete'], [0, 1, 0, 'yellow_concrete']], 'hand': 90},
     'sign': {'cells': [[0, 0, 0, 'oak_fence'], [2, 0, 0, 'oak_fence'], [0, 1, 0, 'oak_fence'], [2, 1, 0, 'oak_fence']]
              + [[x, y, 0, 'yellow_wool' if (x + y) % 2 else 'white_wool'] for x in range(-1, 4) for y in range(2, 5)]},
     'prize': {'cells': [[0, 0, 0, 'barrel'], [1, 0, 0, 'barrel'], [0, 1, 0, 'emerald_block'], [1, 1, 0, 'emerald_block'], [0, 2, 0, 'emerald_block']]},
