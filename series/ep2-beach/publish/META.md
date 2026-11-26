@@ -24,12 +24,14 @@
 | 2:05 | Free Cake for the Hero | x01 |
 | 3:20 | The Bandits' Secret Plan | x02 |
 | 4:23 | Buried in the Sand | part3 |
-| 5:29 | The Sandcastle Contest | x11, part4, part4m, x03, part5, part6 |
+| 5:29 | The Sandcastle Contest | x11, part4, part4m, x03 |
+| 8:27 | Sister's Sand Tornado | part5, part6 |
 | 10:06 | Cheaters Caught! | part7, part8 |
 | 10:59 | The Beach Games | x04, x05 |
 | 14:17 | Race and Cake Contest | x06, x07 |
 | 17:00 | King of the Sand Hill | x08, x09 |
 | 19:55 | Sister Wins! | x10 |
+| 21:02 | The Chest Won't Budge! | x12 |
 | 20:47 | Sunset on the Beach | part8s, part8b, part9 |
 
 Если сцены перемонтируют или поменяют порядок, главы надо пересчитать заново.
