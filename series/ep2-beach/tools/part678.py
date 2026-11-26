@@ -488,7 +488,7 @@ say(t + 0.1, 'HOST', 'And the emeralds for the greatest castle!', 1.5)
 t = shot(1.6, {'SIS': actor(*SIS_ST, 0, 'hold_out_r', 'joy', act=busy('hold_out_r', 'stand_smile', 0.0, 1.6, 0.5), dy=STAGE_Y),
                'JJ': actor(*JJ_ST, 20, 'stand_smile', 'joy', act=busy('fist_pump', 'stand_smile', 0.2, 1.6, 0.6), dy=STAGE_Y),
                'MIK': actor(*MIK_ST, yaw_to(MIK_ST, SIS_ST), 'stand_smile', 'joy', act=busy('stand_smile', 'fist_pump', 0.4, 1.6, 0.6), dy=STAGE_Y, props=[{'kind': 'spade_gold', 'hand': 'Right'}])},   # (vanish) he gets his share
-         cam('SIS', [ST[0] - 4.6, 7.0, ST[1] - 7], [ST[0] - 4.6, 6.4, ST[1]], 42),
+         cam('SIS', [ST[0] - 4.6, 7.0, ST[1] - 7], [ST[0] - 4.6, 6.4, ST[1]], 42), gaze={'on': 'SIS', 'who': ['MIK']},   # (the standard's gaze: the part's yaws are mirrored, his turned him away from her)
          props=[prop('prize', [ST[0] - 8.0, STAGE_Y, ST[1] - 2.6], scale=0.4)])
 say(t + 0.1, 'SIS', 'One for you, one for me, one for Mikey!', 1.5)
 cue(t + 0.5, 'random/orb', -6)
