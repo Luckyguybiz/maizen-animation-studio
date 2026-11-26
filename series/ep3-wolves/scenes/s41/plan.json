@@ -77,7 +77,7 @@
       {
        "kind": "wolf_luna",
        "hand": "Right",
-       "scale": 1
+       "scale": 0.0625
       }
      ],
      "act": [
@@ -135,13 +135,12 @@
    },
    "cam": {
     "on": "DAD",
-    "rig": "wide",
+    "rig": "close",
     "auto": false,
-    "az": -70,
-    "dist": 0.78,
-    "push": 0.2,
-    "orbit": 6,
-    "ease": "smooth"
+    "az": 40,
+    "dist": 0.9,
+    "orbit": 16,
+    "push": 0.05
    },
    "light": "blocky-moon",
    "props": [
@@ -351,7 +350,7 @@
    ]
   },
   {
-   "dur": 2.2666666666666666,
+   "dur": 0.9666666666666667,
    "at": [
     0,
     0,
@@ -444,7 +443,7 @@
     "on": "VIL",
     "rig": "close",
     "auto": false,
-    "az": 60,
+    "az": -20,
     "dist": 0.9,
     "orbit": -16,
     "push": 0.05
@@ -468,6 +467,139 @@
     }
    ],
    "light": "blocky-moon",
+   "props": [
+    {
+     "kind": "bridge_broken",
+     "at": [
+      7.5,
+      0,
+      15
+     ],
+     "yaw": 0,
+     "scale": 1
+    }
+   ]
+  },
+  {
+   "dur": 1.3,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "VIL": {
+     "place": [
+      -45,
+      21,
+      0
+     ],
+     "pose": "stand_neutral",
+     "face": "calm",
+     "act": [
+      {
+       "t": -0.867,
+       "face": "fear"
+      },
+      {
+       "t": -0.867,
+       "pose": "jolt_startle",
+       "dur": 0.35,
+       "ease": "smooth"
+      },
+      {
+       "t": -0.427,
+       "lift": 0.45,
+       "dur": 0.3,
+       "ease": "linear"
+      },
+      {
+       "t": 0.203,
+       "lift": 0.315,
+       "dur": 0.3,
+       "ease": "linear"
+      },
+      {
+       "t": 0.613,
+       "lift": 0.315,
+       "dur": 0.3,
+       "ease": "linear"
+      },
+      {
+       "t": 0.993,
+       "lift": 0.14,
+       "dur": 0.42,
+       "ease": "linear"
+      }
+     ]
+    },
+    "VIL2": {
+     "place": [
+      -50,
+      12,
+      -90
+     ],
+     "pose": "stand_neutral",
+     "face": "calm",
+     "act": [
+      {
+       "t": -0.837,
+       "pose": "head_tilt_curious",
+       "dur": 0.42,
+       "ease": "smooth"
+      },
+      {
+       "t": -0.137,
+       "pose": "stand_neutral",
+       "dur": 0.42,
+       "ease": "smooth"
+      },
+      {
+       "t": 0.563,
+       "pose": "hands_on_hips",
+       "dur": 0.42,
+       "ease": "smooth"
+      },
+      {
+       "t": 0.923,
+       "lift": 0.196,
+       "dur": 0.28,
+       "ease": "linear"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "VIL",
+    "rig": "medium",
+    "auto": false,
+    "az": 24,
+    "dist": 1,
+    "push": 0.16,
+    "orbit": 6,
+    "ease": "smooth"
+   },
+   "light": "blocky-moon",
+   "continued": true,
+   "fx": [
+    {
+     "type": "emote",
+     "on": "VIL",
+     "t": -0.767,
+     "icon": "exclaim",
+     "dur": 1,
+     "seed": 262
+    },
+    {
+     "type": "sweat",
+     "on": "VIL",
+     "t": -0.867,
+     "key": "face fear",
+     "auto": true,
+     "seed": 263
+    }
+   ],
    "props": [
     {
      "kind": "bridge_broken",
@@ -521,7 +653,7 @@
      "face": "fear",
      "act": [
       {
-       "t": 0.18,
+       "t": 0.13,
        "lift": 0.14,
        "dur": 0.42,
        "ease": "linear"
@@ -533,13 +665,13 @@
        "ease": "smooth"
       },
       {
-       "t": 0.88,
+       "t": 0.83,
        "lift": 0.14,
        "dur": 0.42,
        "ease": "linear"
       },
       {
-       "t": 1.58,
+       "t": 1.53,
        "lift": 0.14,
        "dur": 0.42,
        "ease": "linear"
@@ -549,13 +681,12 @@
    },
    "cam": {
     "on": "VIL2",
-    "rig": "wide",
+    "rig": "close",
     "auto": false,
-    "az": -70,
-    "dist": 0.78,
-    "push": 0.2,
-    "orbit": 6,
-    "ease": "smooth"
+    "az": 40,
+    "dist": 0.9,
+    "orbit": -16,
+    "push": 0.05
    },
    "fx": [
     {
@@ -568,7 +699,7 @@
      "up": 4.5,
      "key": "run",
      "auto": true,
-     "seed": 393
+     "seed": 524
     },
     {
      "type": "kick",
@@ -578,7 +709,7 @@
      "tex": "dirt_path_top",
      "key": "run",
      "auto": true,
-     "seed": 394
+     "seed": 525
     }
    ],
    "light": "blocky-moon",
@@ -663,7 +794,7 @@
      ],
      "yaw": 90,
      "scale": 0.071875,
-     "t0": 1.04
+     "t0": 0.9
     },
     {
      "kind": "bridge_broken",
@@ -678,7 +809,7 @@
    ]
   },
   {
-   "dur": 1.4,
+   "dur": 4.266666666666667,
    "at": [
     0,
     0,
@@ -698,7 +829,7 @@
       {
        "kind": "wolf_luna",
        "hand": "Right",
-       "scale": 1
+       "scale": 0.0625
       }
      ],
      "act": [
@@ -773,9 +904,9 @@
     "on": "DAD",
     "rig": "close",
     "auto": false,
-    "az": -20,
+    "az": 20,
     "dist": 0.9,
-    "orbit": -16,
+    "orbit": 16,
     "push": 0.05
    },
    "fx": [
@@ -785,264 +916,10 @@
      "t": 0.2,
      "key": "face anger",
      "auto": true,
-     "seed": 524
+     "seed": 655
     }
    ],
    "light": "blocky-moon",
-   "props": [
-    {
-     "kind": "bridge_broken",
-     "at": [
-      7.5,
-      0,
-      15
-     ],
-     "yaw": 0,
-     "scale": 1
-    }
-   ]
-  },
-  {
-   "dur": 1.5666666666666667,
-   "at": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "actors": {
-    "DAD": {
-     "place": [
-      -38,
-      15,
-      90
-     ],
-     "pose": "carry_front",
-     "face": "worry",
-     "props": [
-      {
-       "kind": "wolf_luna",
-       "hand": "Right",
-       "scale": 1
-      }
-     ],
-     "act": [
-      {
-       "t": -1.22,
-       "lift": 0.12,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": -1.2,
-       "face": "anger"
-      },
-      {
-       "t": -0.74,
-       "lift": 0.35,
-       "dur": 0.3,
-       "ease": "linear"
-      },
-      {
-       "t": -0.34,
-       "lift": 0.12,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": 0.04,
-       "lift": 0.12,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": 0.37,
-       "lift": 0.12,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": 0.9,
-       "lift": 0.12,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": 1.29,
-       "lift": 0.12,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": 1.63,
-       "lift": 0.12,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": 2.18,
-       "lift": 0.35,
-       "dur": 0.3,
-       "ease": "linear"
-      },
-      {
-       "t": 2.54,
-       "lift": 0.12,
-       "dur": 0.5,
-       "ease": "linear"
-      }
-     ]
-    }
-   },
-   "cam": {
-    "on": "DAD",
-    "rig": "face",
-    "auto": false,
-    "az": 14,
-    "dist": 1.3,
-    "aim": -0.45,
-    "push": 0.12,
-    "orbit": 6,
-    "ease": "smooth"
-   },
-   "light": "blocky-moon",
-   "continued": true,
-   "fx": [
-    {
-     "type": "angry",
-     "on": "DAD",
-     "t": -1.2,
-     "key": "face anger",
-     "auto": true,
-     "seed": 524
-    }
-   ],
-   "props": [
-    {
-     "kind": "bridge_broken",
-     "at": [
-      7.5,
-      0,
-      15
-     ],
-     "yaw": 0,
-     "scale": 1
-    }
-   ]
-  },
-  {
-   "dur": 1.3,
-   "at": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "actors": {
-    "DAD": {
-     "place": [
-      -38,
-      15,
-      90
-     ],
-     "pose": "carry_front",
-     "face": "worry",
-     "props": [
-      {
-       "kind": "wolf_luna",
-       "hand": "Right",
-       "scale": 1
-      }
-     ],
-     "act": [
-      {
-       "t": -2.787,
-       "lift": 0.12,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": -2.767,
-       "face": "anger"
-      },
-      {
-       "t": -2.307,
-       "lift": 0.35,
-       "dur": 0.3,
-       "ease": "linear"
-      },
-      {
-       "t": -1.907,
-       "lift": 0.12,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": -1.527,
-       "lift": 0.12,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": -1.197,
-       "lift": 0.12,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": -0.667,
-       "lift": 0.12,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": -0.277,
-       "lift": 0.12,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": 0.063,
-       "lift": 0.12,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": 0.613,
-       "lift": 0.35,
-       "dur": 0.3,
-       "ease": "linear"
-      },
-      {
-       "t": 0.973,
-       "lift": 0.12,
-       "dur": 0.5,
-       "ease": "linear"
-      }
-     ]
-    }
-   },
-   "cam": {
-    "on": "DAD",
-    "rig": "close",
-    "auto": false,
-    "az": -20,
-    "dist": 0.9,
-    "orbit": -16,
-    "push": 0.05
-   },
-   "light": "blocky-moon",
-   "continued": true,
-   "fx": [
-    {
-     "type": "angry",
-     "on": "DAD",
-     "t": -2.767,
-     "key": "face anger",
-     "auto": true,
-     "seed": 524
-    }
-   ],
    "props": [
     {
      "kind": "bridge_broken",
@@ -1105,37 +982,37 @@
      "face": "fear",
      "act": [
       {
-       "t": 0.18,
-       "pose": "arms_crossed",
+       "t": 0.23,
+       "pose": "hands_on_hips",
        "dur": 0.42,
        "ease": "smooth"
       },
       {
-       "t": 0.88,
+       "t": 0.93,
        "pose": "scared_hands_up",
        "dur": 0.42,
        "ease": "smooth"
       },
       {
-       "t": 1.58,
-       "pose": "idle_relaxed",
+       "t": 1.63,
+       "pose": "head_tilt_curious",
        "dur": 0.42,
        "ease": "smooth"
       },
       {
-       "t": 2.28,
+       "t": 2.33,
        "pose": "scared_hands_up",
        "dur": 0.42,
        "ease": "smooth"
       },
       {
-       "t": 2.98,
-       "pose": "arms_crossed",
+       "t": 3.03,
+       "pose": "hands_on_hips",
        "dur": 0.42,
        "ease": "smooth"
       },
       {
-       "t": 3.68,
+       "t": 3.73,
        "pose": "scared_hands_up",
        "dur": 0.42,
        "ease": "smooth"
@@ -1153,9 +1030,9 @@
     "on": "BJJW",
     "rig": "close",
     "auto": false,
-    "az": -60,
+    "az": -20,
     "dist": 0.9,
-    "orbit": 16,
+    "orbit": -16,
     "push": 0.05
    },
    "fx": [
@@ -1166,7 +1043,7 @@
      "dur": 0.9,
      "key": "face cry",
      "auto": true,
-     "seed": 917
+     "seed": 786
     }
    ],
    "light": "blocky-moon",
@@ -1250,20 +1127,20 @@
      "face": "cry",
      "act": [
       {
-       "t": 0.23,
-       "pose": "head_tilt_curious",
+       "t": 0.08,
+       "pose": "stand_worried",
        "dur": 0.33,
        "ease": "smooth"
       },
       {
-       "t": 0.78,
+       "t": 0.63,
        "pose": "open_palms_explain",
        "dur": 0.33,
        "ease": "smooth"
       },
       {
-       "t": 1.33,
-       "pose": "hands_on_hips",
+       "t": 1.18,
+       "pose": "idle_relaxed",
        "dur": 0.33,
        "ease": "smooth"
       },
@@ -1280,9 +1157,9 @@
     "on": "VIL",
     "rig": "close",
     "auto": false,
-    "az": 60,
+    "az": 20,
     "dist": 0.9,
-    "orbit": -16,
+    "orbit": 16,
     "push": 0.05
    },
    "fx": [
@@ -1295,7 +1172,7 @@
       100,
       140
      ],
-     "seed": 1048
+     "seed": 917
     }
    ],
    "light": "blocky-moon",
@@ -1313,7 +1190,7 @@
    ]
   },
   {
-   "dur": 4.6,
+   "dur": 1.5,
    "at": [
     0,
     0,
@@ -1414,11 +1291,11 @@
     "on": "BJJW",
     "rig": "face",
     "auto": false,
-    "az": 14,
+    "az": -14,
     "dist": 1.3,
     "aim": -0.45,
     "push": 0.12,
-    "orbit": 6,
+    "orbit": -6,
     "ease": "smooth"
    },
    "fx": [
@@ -1429,7 +1306,7 @@
      "count": 4,
      "key": "face joy",
      "auto": true,
-     "seed": 1179
+     "seed": 1048
     }
    ],
    "light": "blocky-moon",
@@ -1447,7 +1324,275 @@
    ]
   },
   {
-   "dur": 2.4,
+   "dur": 1.7,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BJJW": {
+     "place": [
+      -43,
+      19,
+      104.036
+     ],
+     "pose": "open_palms_explain",
+     "face": "cry",
+     "props": [
+      {
+       "kind": "potion",
+       "hand": "Left",
+       "scale": 0.4
+      }
+     ],
+     "act": [
+      {
+       "t": -1.4,
+       "face": "joy"
+      },
+      {
+       "t": -1.32,
+       "lift": 0.16,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": -1.2,
+       "pose": "cheer_arms_up",
+       "dur": 0.35,
+       "ease": "smooth"
+      },
+      {
+       "t": -0.62,
+       "lift": 0.18,
+       "dur": 0.3,
+       "ease": "linear"
+      },
+      {
+       "t": -0.22,
+       "lift": 0.16,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 0.18,
+       "lift": 0.16,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 0.58,
+       "lift": 0.16,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 1.05,
+       "lift": 0.18,
+       "dur": 0.3,
+       "ease": "linear"
+      },
+      {
+       "t": 1.45,
+       "lift": 0.16,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 1.76,
+       "lift": 0.16,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 2.37,
+       "lift": 0.18,
+       "dur": 0.3,
+       "ease": "linear"
+      },
+      {
+       "t": 2.8,
+       "lift": 0.16,
+       "dur": 0.33,
+       "ease": "linear"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BJJW",
+    "rig": "close",
+    "auto": false,
+    "az": 20,
+    "dist": 0.9,
+    "orbit": 16,
+    "push": 0.05
+   },
+   "light": "blocky-moon",
+   "continued": true,
+   "fx": [
+    {
+     "type": "sparkles",
+     "on": "BJJW",
+     "t": -1.4,
+     "count": 4,
+     "key": "face joy",
+     "auto": true,
+     "seed": 1048
+    }
+   ],
+   "props": [
+    {
+     "kind": "bridge_broken",
+     "at": [
+      7.5,
+      0,
+      15
+     ],
+     "yaw": 0,
+     "scale": 1
+    }
+   ]
+  },
+  {
+   "dur": 1.4,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BJJW": {
+     "place": [
+      -43,
+      19,
+      104.036
+     ],
+     "pose": "open_palms_explain",
+     "face": "cry",
+     "props": [
+      {
+       "kind": "potion",
+       "hand": "Left",
+       "scale": 0.4
+      }
+     ],
+     "act": [
+      {
+       "t": -3.1,
+       "face": "joy"
+      },
+      {
+       "t": -3.02,
+       "lift": 0.16,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": -2.9,
+       "pose": "cheer_arms_up",
+       "dur": 0.35,
+       "ease": "smooth"
+      },
+      {
+       "t": -2.32,
+       "lift": 0.18,
+       "dur": 0.3,
+       "ease": "linear"
+      },
+      {
+       "t": -1.92,
+       "lift": 0.16,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": -1.52,
+       "lift": 0.16,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": -1.12,
+       "lift": 0.16,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": -0.65,
+       "lift": 0.18,
+       "dur": 0.3,
+       "ease": "linear"
+      },
+      {
+       "t": -0.25,
+       "lift": 0.16,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 0.06,
+       "lift": 0.16,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 0.67,
+       "lift": 0.18,
+       "dur": 0.3,
+       "ease": "linear"
+      },
+      {
+       "t": 1.1,
+       "lift": 0.16,
+       "dur": 0.33,
+       "ease": "linear"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BJJW",
+    "rig": "face",
+    "auto": false,
+    "az": -14,
+    "dist": 1.3,
+    "aim": -0.45,
+    "push": 0.12,
+    "orbit": -6,
+    "ease": "smooth"
+   },
+   "light": "blocky-moon",
+   "continued": true,
+   "fx": [
+    {
+     "type": "sparkles",
+     "on": "BJJW",
+     "t": -3.1,
+     "count": 4,
+     "key": "face joy",
+     "auto": true,
+     "seed": 1048
+    }
+   ],
+   "props": [
+    {
+     "kind": "bridge_broken",
+     "at": [
+      7.5,
+      0,
+      15
+     ],
+     "yaw": 0,
+     "scale": 1
+    }
+   ]
+  },
+  {
+   "dur": 1.1666666666666667,
    "at": [
     0,
     0,
@@ -1472,7 +1617,13 @@
      ],
      "act": [
       {
-       "t": 0.23,
+       "t": 0.13,
+       "lift": 0.14,
+       "dur": 0.42,
+       "ease": "linear"
+      },
+      {
+       "t": 0.83,
        "lift": 0.14,
        "dur": 0.42,
        "ease": "linear"
@@ -1500,10 +1651,10 @@
     "on": "VIL",
     "rig": "wide",
     "auto": false,
-    "az": -28,
+    "az": 28,
     "dist": 0.78,
     "push": 0.2,
-    "orbit": -6,
+    "orbit": 6,
     "ease": "smooth"
    },
    "fx": [
@@ -1512,7 +1663,7 @@
      "on": "VIL",
      "t": 1.6,
      "dur": 0.8,
-     "seed": 1310
+     "seed": 1441
     }
    ],
    "light": "blocky-moon",
@@ -1633,14 +1784,121 @@
      "yaw": 102.095,
      "scale": 0.071875,
      "to": [
+      -34.693,
+      0,
+      15.006
+     ],
+     "tm": 1.094,
+     "dur": 0.072,
+     "t0": 1.094
+    },
+    {
+     "kind": "bridge_broken",
+     "at": [
+      7.5,
+      0,
+      15
+     ],
+     "yaw": 0,
+     "scale": 1
+    }
+   ]
+  },
+  {
+   "dur": 1.2333333333333334,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "VIL": {
+     "place": [
+      -45,
+      21,
+      0
+     ],
+     "pose": "hold_item_forward",
+     "face": "fear",
+     "props": [
+      {
+       "kind": "potion",
+       "hand": "Right",
+       "scale": 0.4
+      }
+     ],
+     "act": [
+      {
+       "t": -1.037,
+       "lift": 0.14,
+       "dur": 0.42,
+       "ease": "linear"
+      },
+      {
+       "t": -0.337,
+       "lift": 0.14,
+       "dur": 0.42,
+       "ease": "linear"
+      },
+      {
+       "t": -0.167,
+       "face": "fear"
+      },
+      {
+       "t": 0.033,
+       "lift": 0.14,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 0.233,
+       "pose": "fall_back",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "VIL",
+    "rig": "medium",
+    "auto": false,
+    "az": -24,
+    "dist": 1,
+    "push": 0.16,
+    "orbit": -6,
+    "ease": "smooth"
+   },
+   "light": "blocky-moon",
+   "continued": true,
+   "fx": [
+    {
+     "type": "dizzy",
+     "on": "VIL",
+     "t": 0.433,
+     "dur": 0.8,
+     "seed": 1441
+    }
+   ],
+   "props": [
+    {
+     "kind": "wolf_black_step2",
+     "at": [
+      -34.693,
+      0,
+      15.006
+     ],
+     "yaw": 102.095,
+     "scale": 0.071875,
+     "to": [
       -35.25,
       0,
       15.125
      ],
-     "tm": 1.094,
-     "dur": 0.199,
-     "t0": 1.094,
-     "t1": 1.293
+     "tm": 0,
+     "dur": 0.126,
+     "t1": 0.126
     },
     {
      "kind": "wolf_black_step1",
@@ -1656,10 +1914,10 @@
       0,
       15.313
      ],
-     "tm": 1.293,
+     "tm": 0.126,
      "dur": 0.199,
-     "t0": 1.293,
-     "t1": 1.492
+     "t0": 0.126,
+     "t1": 0.325
     },
     {
      "kind": "wolf_black_step2",
@@ -1675,10 +1933,10 @@
       0,
       15.5
      ],
-     "tm": 1.492,
+     "tm": 0.325,
      "dur": 0.199,
-     "t0": 1.492,
-     "t1": 1.691
+     "t0": 0.325,
+     "t1": 0.524
     },
     {
      "kind": "wolf_black_step1",
@@ -1694,10 +1952,10 @@
       0,
       15.688
      ],
-     "tm": 1.691,
+     "tm": 0.524,
      "dur": 0.199,
-     "t0": 1.691,
-     "t1": 1.89
+     "t0": 0.524,
+     "t1": 0.723
     },
     {
      "kind": "wolf_black_step2",
@@ -1713,10 +1971,10 @@
       0,
       15.875
      ],
-     "tm": 1.89,
+     "tm": 0.723,
      "dur": 0.199,
-     "t0": 1.89,
-     "t1": 2.089
+     "t0": 0.723,
+     "t1": 0.922
     },
     {
      "kind": "wolf_black_step1",
@@ -1732,10 +1990,10 @@
       0,
       16.063
      ],
-     "tm": 2.089,
+     "tm": 0.922,
      "dur": 0.199,
-     "t0": 2.089,
-     "t1": 2.287
+     "t0": 0.922,
+     "t1": 1.121
     },
     {
      "kind": "wolf_black_step2",
@@ -1751,9 +2009,9 @@
       0,
       16.169
      ],
-     "tm": 2.287,
+     "tm": 1.121,
      "dur": 0.113,
-     "t0": 2.287
+     "t0": 1.121
     },
     {
      "kind": "bridge_broken",
@@ -1864,44 +2122,12 @@
  },
  "accept": [
   {
-   "gap": "slide VIL@10",
+   "gap": "slide VIL@17",
    "why": "скользит нарочно: плывёт в корзине, едет верхом или на тележке, его тащат"
   },
   {
-   "gap": "lens в блоке@1",
-   "why": "исправитель перебрал 14 ракурсов, чище не нашёл"
-  },
-  {
-   "gap": "lens в блоке@3",
-   "why": "исправитель перебрал 14 ракурсов, чище не нашёл"
-  },
-  {
-   "gap": "sight DAD@1",
-   "why": "исправитель перебрал 14 ракурсов, чище не нашёл"
-  },
-  {
-   "gap": "wall VIL@2",
-   "why": "часть тела задевает блок рядом: влезает на дерево, сидит у стены, в бочке"
-  },
-  {
-   "gap": "wall VIL@3",
-   "why": "часть тела задевает блок рядом: влезает на дерево, сидит у стены, в бочке"
-  },
-  {
-   "gap": "wall VIL@7",
-   "why": "часть тела задевает блок рядом: влезает на дерево, сидит у стены, в бочке"
-  },
-  {
-   "gap": "wall VIL@8",
-   "why": "часть тела задевает блок рядом: влезает на дерево, сидит у стены, в бочке"
-  },
-  {
-   "gap": "sight VIL2@3",
-   "why": "исправитель перебрал 14 ракурсов, чище не нашёл"
-  },
-  {
-   "gap": "wall BJJW@7",
-   "why": "часть тела задевает блок рядом: влезает на дерево, сидит у стены, в бочке"
+   "gap": "slide VIL@12",
+   "why": "скользит нарочно: плывёт в корзине, едет верхом или на тележке, его тащат"
   },
   {
    "gap": "ground CAM@1",
@@ -1942,6 +2168,14 @@
   {
    "gap": "ground CAM@10",
    "why": "держатель объектива под землёй, его не видно"
+  },
+  {
+   "gap": "ground CAM@11",
+   "why": "держатель объектива под землёй, его не видно"
+  },
+  {
+   "gap": "ground CAM@12",
+   "why": "держатель объектива под землёй, его не видно"
   }
  ],
  "_steps": [
@@ -1951,21 +2185,25 @@
   }
  ],
  "_notes": [
-  "план 4: длинный план с репликой разрезан на 1.40 с вторым ракурсом close",
-  "план 5: длинный план с репликой разрезан на 2.97 с вторым ракурсом medium",
-  "план 7: объектив close заменён на medium: в плане действие тела"
+  "план 2: длинный план с репликой разрезан на 0.97 с вторым ракурсом full",
+  "план 6: объектив close заменён на medium: в плане действие тела",
+  "план 8: длинный план с репликой разрезан на 1.50 с вторым ракурсом medium",
+  "план 9: длинный план с репликой разрезан на 3.20 с вторым ракурсом close",
+  "план 11: длинный план с репликой разрезан на 1.17 с вторым ракурсом full"
  ],
  "title": "Дорога в деревню: стая идёт следом",
  "_beatOf": [
   0,
   1,
+  1,
   2,
-  3,
-  3,
   3,
   4,
   5,
   6,
+  6,
+  6,
+  7,
   7
  ]
 }

@@ -50,6 +50,30 @@ def keep(x0, z0, x1, z1):
     AVOID.append([min(x0, x1), min(z0, z1), max(x0, x1), max(z0, z1)])
 
 
+SCATTER = []   # flowers and grass, written last, outside the places
+
+
+def scatter(area, blocks, chance, seed):
+    SCATTER.append((area, blocks, chance, seed))
+
+
+def scatter_steps():
+    """the scatters row by row, each row cut round the places: no flower or tuft where the heroes act (a daisy as tall
+    as a baby filled the low lenses of the picnic, s18); the same cells as one scatter would give outside them"""
+    out = []
+    for (x0, z0, x1, z1), blocks, chance, seed in SCATTER:
+        for z in range(z0, z1 + 1):
+            cuts = sorted((a[0], a[2]) for a in AVOID if a[1] <= z <= a[3] and a[2] >= x0 and a[0] <= x1)
+            x = x0
+            for c0, c1 in cuts:
+                if c0 > x:
+                    out.append({'scatter': {'area': [x, z, min(c0 - 1, x1), z], 'blocks': blocks, 'chance': chance, 'seed': seed}})
+                x = max(x, c1 + 1)
+            if x <= x1:
+                out.append({'scatter': {'area': [x, z, x1, z], 'blocks': blocks, 'chance': chance, 'seed': seed}})
+    return out
+
+
 # ---------------------------------------------------------------- the ground
 steps.append({'ground': {'area': [-90, -70, 100, 90], 'block': 'grass_block', 'under': 'dirt', 'depth': 3, 'hills': {'from': 78, 'height': 10, 'seed': 31}}})
 
@@ -122,7 +146,8 @@ def house(x0, z0, x1, z1, wall='oak_planks', inner=None, roof='spruce', door=Non
 
 # the road along z 15 studs (block 6): light paving, from Dad's yard to the old bridge
 steps.append({'path': {'points': [[-46, 6], [-20, 6], [-2, 6]], 'width': 3, 'block': 'smooth_stone'}})
-for x in range(-46, -1, 9):                                       # lamps along the road's north edge
+for x in (-46, -19, -10):                                         # lamps along the road's north edge (none before Dad's door
+                                                                  # and the farewell's spot, -92..-64 studs: a post went through LUNA, s44)
     fill(x, 1, 4, x, 2, 4, 'oak_fence'); put(x, 3, 4, 'lantern')
 keep(-48, 3, -1, 9)
 # Dad's house: the room x -100..-80, z -10..5 studs (blocks -41..-32, -5..2); the door in the south wall (-92..-88 studs)
@@ -140,26 +165,24 @@ keep(CX0 - 2, CZ0 - 2, CX1 + 2, CZ1 + 1)
 # the yard z 5..25 studs (blocks 2..10): the fire pit (-90,16), the bench (-84,10), the notice board (-74,12)
 keep(-44, 2, -26, 12)
 fill(-37, 0, 6, -36, 0, 7, 'cobblestone')                         # the fire pit's stones (the fire is a prop)
-put(-31, 1, 3, 'oak_stairs[facing=north]'); put(-30, 1, 3, 'oak_stairs[facing=north]')                  # the bench
-fill(-30, 1, 5, -30, 2, 5, 'oak_fence'); fill(-29, 1, 5, -29, 2, 5, 'oak_fence')                        # the notice board
-fill(-31, 3, 5, -28, 4, 5, 'oak_planks')
-for x in range(-44, -25):                                         # a low fence round the yard, open to the road
-    if not -38 <= x <= -34:
-        put(x, 1, 11, 'oak_fence')
+# (no bench in the yard: the farewell stands round its spot and it stood before the baby in half the shots, s44)
+# (the notice board is the script's prop poster_lost: a board of the world there put Dad between its posts, s10)
+# (no fence round the yard: its posts, single without the game's joins, stood before every lens from the south, s46)
 for x in (-40, -39, -33):                                         # flowers by the house
     put(x, 1, 3, 'poppy' if x % 2 else 'dandelion')
 # two more houses of the village north of the road, and the umbrella stall (-45,21 studs) south of it
-house(-27, -8, -20, -2, wall='birch_planks', roof='dark_oak', door=(-24, -2), windows=((-26, -2, 1, 2), (-21, -2, 1, 2)))
+house(-30, -8, -23, -2, wall='birch_planks', roof='dark_oak', door=(-27, -2), windows=((-29, -2, 1, 2), (-24, -2, 1, 2)))   # (3 blocks west: the pack leaves the farewell by -52,-6 studs and went into its wall, s44)
 house(-16, -7, -9, -2, wall='oak_planks', roof='spruce', door=(-13, -2), windows=((-15, -2, 1, 2), (-10, -2, 1, 2)))
-keep(-29, -11, -7, 2)
-for x in (-25, -22, -14, -11):
+keep(-32, -11, -7, 2)
+for x in (-28, -25, -14, -11):
     put(x, 1, -1, 'poppy' if x % 2 else 'oxeye_daisy')
-SX, SZ = -19, 7                                                   # the stall: the counter on the road side (z 17.5..20 studs),
-for x in (SX, SX + 2):                                            # posts at the corners, the vendor between them (z 21)
-    for z in (SZ, SZ + 2):
-        fill(x, 1, z, x, 2, z, 'oak_fence')
-fill(SX, 3, SZ, SX + 2, 3, SZ + 2, 'red_wool'); put(SX + 1, 3, SZ, 'white_wool'); put(SX + 1, 3, SZ + 2, 'white_wool'); put(SX, 3, SZ + 1, 'white_wool'); put(SX + 2, 3, SZ + 1, 'white_wool')
-keep(SX - 2, SZ - 1, SX + 4, SZ + 3)
+SX, SZ = -20, 8                                                   # the stall south of the road, 5 by 5 blocks, the vendor (-45,21 studs) under its front edge:
+for x in (SX, SX + 4):                                            # posts at the corners only, the roof 7.5 studs up (at 5
+    for z in (SZ, SZ + 4):                                        # studs it touched the heads and the vendor's lenses saw
+        fill(x, 1, z, x, 3, z, 'oak_fence')                       # its underside, s41)
+for x in range(SX, SX + 5):
+    fill(x, 4, SZ, x, 4, SZ + 4, 'red_wool' if (x - SX) % 2 == 0 else 'white_wool')
+keep(SX - 2, SZ - 2, SX + 6, SZ + 6)
 # the hill over the village (-60,-40 studs: block -24,-16), its top 7.5 studs up (3 blocks)
 for r, y in ((7, 1), (5, 2), (4, 3)):
     for x in range(-24 - r, -23 + r):
@@ -167,23 +190,23 @@ for r, y in ((7, 1), (5, 2), (4, 3)):
             if (x + 23.5) ** 2 + (z + 15.5) ** 2 <= r * r:
                 put(x, y, z, 'grass_block' if y == 3 or (x + 23.5) ** 2 + (z + 15.5) ** 2 > (r - 1.5) ** 2 else 'dirt')
 keep(-33, -25, -14, -6)
-steps.append({'scatter': {'area': [-60, -30, -2, 16], 'blocks': ['short_grass', 'dandelion', 'poppy', 'oxeye_daisy'], 'chance': 0.02, 'seed': 3}})
+scatter([-60, -30, -2, 16], ['short_grass', 'dandelion', 'poppy', 'oxeye_daisy'], 0.02, 3)
 
 # ---------------------------------------------------------------- the forest on the east bank
-# the den (cave mouth 115,-45 studs; inside x 105..125, z -65..-47: blocks 42..50, -26..-19): a rock hill, open in front
-DX0, DX1, DZ0, DZ1 = 41, 51, -28, -19
-for x in range(DX0 - 3, DX1 + 4):
-    for z in range(DZ0 - 4, DZ0 + 6):
-        h = 6 - max(0, abs(x - 46) - 4) // 2 - max(0, DZ0 - z) // 2
-        for y in range(1, max(2, h) + 1):
-            put(x, y, z, 'grass_block' if y == max(2, h) else ('stone' if (x + y + z) % 5 else 'cobblestone'))
-fill(DX0 + 1, 1, DZ0 + 2, DX1 - 1, 4, DZ0 + 5, 'air')               # the hollow under the rock
-for x in (DX0, DX1):                                                # the side walls of the mouth
-    fill(x, 1, DZ0 + 2, x, 4, DZ1 - 2, 'stone')
-fill(DX0 + 1, 0, DZ0 + 2, DX1 - 1, 0, DZ1, 'coarse_dirt' if False else 'dirt')   # the floor of the den
-fill(DX0 + 1, 0, DZ1 - 3, DX1 - 1, 0, DZ1, 'podzol' if False else 'dirt')
-light(46, 3, -22, (255, 170, 90), 0.8, 12)
-keep(DX0 - 4, DZ0 - 5, DX1 + 5, -10)                                # and the clearing before it (115,-35 studs)
+# the den (cave mouth 115,-45 studs; inside x 105..125, z -65..-47: blocks 42..50, -26..-19): a hill of rock between
+# Dad's oak (its branch ends at block 37, the wolves lie at 36..38) and the moon rock (from block 55), with a wide, high
+# hollow open to the south: the first den's hollow was 4 blocks deep and 4 high, and its lenses went into the stone (s11)
+HX0, HX1, HZ0, HZ1 = 40, 54, -38, -21
+for x in range(HX0, HX1 + 1):
+    for z in range(HZ0, HZ1 + 1):
+        edge = min(x - HX0, HX1 - x, z - HZ0, HZ1 - z)
+        top = min(10, 4 + 2 * edge)
+        for y in range(1, top + 1):
+            put(x, y, z, 'grass_block' if y == top else ('stone' if (x * 3 + y + z) % 7 else 'andesite'))
+fill(42, 1, -33, 52, 6, HZ1, 'air')                                 # the hollow (11 by 13 blocks, 15 studs high), open in front
+fill(42, 0, -33, 52, 0, HZ1, 'dirt')                                # its floor
+light(46, 5, -29, (255, 180, 110), 1.0, 18); light(46, 5, -24, (255, 200, 140), 0.8, 16)
+keep(HX0 - 1, HZ0 - 2, HX1 + 2, -10)                                # and the clearing before it (115,-35 studs)
 # the moon rock (150,-70 studs: block 60,-28), its top 3 blocks up
 for x in range(55, 64):
     for z in range(-32, -22):
@@ -200,7 +223,7 @@ for x in range(24, 33):
 put(31, 1, -11, 'mossy_cobblestone')
 keep(21, -14, 35, -2)
 # the meadow (45,-55 studs: block 18,-22): open grass and flowers
-steps.append({'scatter': {'area': [10, -30, 30, -14], 'blocks': ['dandelion', 'poppy', 'oxeye_daisy', 'short_grass'], 'chance': 0.035, 'seed': 11}})
+scatter([4, -36, 36, -8], ['dandelion', 'poppy', 'oxeye_daisy', 'short_grass'], 0.035, 11)   # round its edges
 keep(8, -32, 32, -12)
 # Dad's oak (85,-60 studs): the trunk at blocks 31..32, a thick branch east at y 4 (10 studs) where Dad sits (85 studs)
 fill(31, 1, -25, 32, 10, -24, 'oak_log')
@@ -236,8 +259,8 @@ for x in range(5, 66):                                              # (flush wit
 for z in range(8, 19):                                               # the siding at x 40
     fill(39, 0, z, 41, 0, z, 'oak_planks' if z % 2 == 0 else 'gravel')
     put(39, 0, z, 'light_gray_concrete'); put(41, 0, z, 'light_gray_concrete')
-fill(38, 1, 18, 42, 2, 20, 'hay_block'); put(40, 3, 19, 'hay_block')
-put(42, 1, 8, 'oak_fence'); put(42, 2, 8, 'lever_post' if False else 'red_wool')                       # the lever
+fill(38, 1, 18, 42, 1, 20, 'hay_block'); fill(38, 2, 20, 42, 2, 20, 'hay_block'); put(40, 3, 20, 'hay_block')   # (Dad lands in its front row waist-deep: two blocks high it hid him whole, s36)
+put(40, 1, 7, 'oak_fence'); put(40, 2, 7, 'red_wool')            # the lever, at the script's spot (100,19 studs): at 105,21 Dad ran through it (s35)
 fill(48, 0, 8, 61, 0, 10, 'smooth_stone')                            # the platform
 # (no lamp posts on the platform: Dad runs along it and they stood in front of him; the light of the station house)
 light(64, 3, 10, (255, 200, 120), 1.0, 12)
@@ -249,7 +272,8 @@ keep(3, 3, 70, 21)
 CLEAR = [[x0 - 6, z0 - 6, x1 + 6, z1 + 6] for x0, z0, x1, z1 in AVOID]
 steps.append({'forest': {'area': [8, -60, 95, 75], 'chance': 0.07, 'seed': 21, 'kinds': ['oak', 'birch', 'oak', 'oak'], 'gap': 3, 'avoid': CLEAR}})
 steps.append({'forest': {'area': [-85, -65, -4, 75], 'chance': 0.04, 'seed': 22, 'kinds': ['oak', 'birch'], 'gap': 4, 'avoid': CLEAR}})
-steps.append({'scatter': {'area': [8, -60, 95, 75], 'blocks': ['short_grass', 'short_grass', 'dandelion', 'poppy'], 'chance': 0.025, 'seed': 5}})
+scatter([8, -60, 95, 75], ['short_grass', 'short_grass', 'dandelion', 'poppy'], 0.025, 5)
+steps.extend(scatter_steps())
 
 # ---------------------------------------------------------------- the props: the video's models and the game's items
 ITEMS = {

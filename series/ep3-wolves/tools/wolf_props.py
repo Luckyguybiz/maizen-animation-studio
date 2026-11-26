@@ -184,17 +184,19 @@ def flat_cart(z0):
 
 
 def train_cells():
-    """the engine at the front (north, -z) and three flat carts with a cage each behind it, along z"""
+    """the engine at the front (north, -z) and four flat carts behind it, along z: 30 studs, the riders of the script
+    every 6 studs from its front (-12, -6, 0, 6, 12 from its middle) each in the middle of a cart or of the engine's deck
+    between the boiler and the cab (with three carts they stood on the joints, Luna in the cab, s37)"""
     c = []
     c += flat_cart(0)                                                         # the engine
-    c += box(1, 2, 0, 2, 3, 3, 'black_concrete')                              # the boiler
+    c += box(1, 2, 0, 2, 3, 2, 'black_concrete')                              # the boiler
     c += box(1, 4, 1, 1, 5, 1, 'coal_block')                                  # the chimney
     c += walls(0, 2, 4, 3, 4, 5, 'red_concrete')                              # the cab
     c = without(c, lambda x, y, z: z in (4, 5) and y == 3 and x in (0, 3))
     c += [[x, 3, z, 'glass'] for z in (4, 5) for x in (0, 3)]                 # its windows
     c += box(0, 5, 4, 3, 5, 5, 'red_carpet')                                  # its roof
     c.append([0, 2, 0, 'glowstone'])                                          # the lamp
-    for n in range(1, 4):
+    for n in range(1, 5):
         z0 = n * CART
         c += flat_cart(z0)
         # low bars along both sides of the deck, no roof and no corner posts: the riders and the lenses round them stay
