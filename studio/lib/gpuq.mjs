@@ -100,7 +100,10 @@ const agedOf = (t, now) => (now - Date.parse(t.created) > AGE_MS ? 0 : 1);
  * Ступень конвейера (список инженера 26.11.2026, п. 1: производство ждало в очереди 1152 минуты за сутки):
  * 0 — сцена, к которой есть открытые правки владельца или менеджера, и кусок черновика фильма на одобрение;
  * 1 — остальное производство (рендеры, листы, раскадровки, сборки планов, голоса);
- * 2 — опыты и сверки инженеров: только когда нет задач производства (кроме сверки перед слиянием, по слову координатора).
+ * 2 — опыты и сверки инженеров: только когда нет задач производства.
+ * 1.5 — сверка и слияние движка (слово координатора 26.11.2026, 14:00: во время волны правок они держали место, а задачи
+ *       сцен ждали): после задач сцен и производства, раньше опытов; слияние с меткой «слово координатора» — как
+ *       производство.
  */
 let peopleScenes = { at: 0, mtime: -1, set: new Set() };
 function scenesWithNotes() {
@@ -127,9 +130,8 @@ export const isLight = (t) => ['plan', 'sheet'].includes(t.stage) && Number(t.es
 
 export function tierOf(t) {
   const label = String(t.label || ''), session = String(t.session || '');
-  if ((/^Инженер/.test(session) && ['check', 'gpu'].includes(t.stage)) || /^(опыт|проба)/i.test(label) || /^сверка (планов|ключей)/i.test(label)) {
-    if (!/слиян/i.test(label)) return 2;
-  }
+  if (/слиян/i.test(label)) return /слово координатора/i.test(label) ? 1 : 1.5;
+  if ((/^Инженер/.test(session) && ['check', 'gpu'].includes(t.stage)) || /^(опыт|проба)/i.test(label) || /^сверка (планов|ключей)/i.test(label)) return 2;
   if (t.stage === 'draft' || (t.scene && scenesWithNotes().has(t.scene))) return 0;
   return 1;
 }

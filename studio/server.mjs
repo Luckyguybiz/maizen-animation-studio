@@ -1650,7 +1650,11 @@ every(autoFinalPieces, 60000);
 // 120 Вт и греется не больше 75°C; перешло за предел — сразу одно место (идущие задачи доигрывают), обратно на два —
 // после трёх спокойных замеров подряд. Модели по-прежнему только при пустой очереди (machine.json). Выключение
 // регулятора: STUDIO_GPU_GOVERNOR=0 (места тогда как в config.json).
-const GOV = { maxCpu: 0.7, maxW: 120, maxC: 75, calm: 3, every: 20000 };
+// Третье место (слово координатора 26.11.2026, 14:00: эп.1 правят пять рук, их задачи ждали за сверкой движка, а
+// машина простаивала: видеокарта 0-12%, 16-48 Вт, процессор 30-36%): до трёх мест; за пределом регулятор снимает по
+// одному месту за замер (3 -> 2 -> 1), спокойно три замера подряд — добавляет по одному. STUDIO_GPU_MAX_SLOTS меняет
+// верх (1-4). Замок тяжёлой задачи движка (heavySlot) следует за числом мест: gpu.mjs передаёт его задаче.
+const GOV = { maxCpu: 0.7, maxW: 120, maxC: 75, calm: 3, every: 20000, max: Math.max(1, Math.min(4, Number(process.env.STUDIO_GPU_MAX_SLOTS) || 3)) };
 let govPrev = null, govCalm = 0, govLast = null;
 const cpuTimes = () => os.cpus().reduce((a, c) => { a.idle += c.times.idle; a.total += c.times.user + c.times.nice + c.times.sys + c.times.idle + c.times.irq; return a; }, { idle: 0, total: 0 });
 async function governor() {
@@ -1666,12 +1670,13 @@ async function governor() {
   }));
   const hot = cpu > GOV.maxCpu || (gpu && (gpu.w > GOV.maxW || gpu.c > GOV.maxC));
   govCalm = hot ? 0 : govCalm + 1;
-  const want = hot ? 1 : govCalm >= GOV.calm ? 2 : null;
-  govLast = { at: new Date().toISOString(), cpu: Math.round(cpu * 100), w: gpu?.w ?? null, c: gpu?.c ?? null, want };
-  if (want == null) return;
   let cur;
   try { cur = queueState({ clean: false }).slots; } catch { return; }
-  if (cur === want) return;
+  // за пределом — на одно место меньше (до одного); спокойно три замера подряд — на одно больше (до GOV.max)
+  const want = hot ? Math.max(1, cur - 1) : govCalm >= GOV.calm ? Math.min(GOV.max, cur + 1) : null;
+  govLast = { at: new Date().toISOString(), cpu: Math.round(cpu * 100), w: gpu?.w ?? null, c: gpu?.c ?? null, want };
+  if (want == null || cur === want) return;
+  if (!hot) govCalm = 0;   // следующее место — снова после трёх спокойных замеров
   writeConfig({ slots: want });
   const why = hot ? `процессор ${Math.round(cpu * 100)}%${gpu ? `, видеокарта ${gpu.w} Вт, ${gpu.c}°C` : ''} — за пределом (70%, 120 Вт, 75°C)` : `спокойно ${GOV.calm} замера подряд: процессор ${Math.round(cpu * 100)}%${gpu ? `, видеокарта ${gpu.w} Вт, ${gpu.c}°C` : ''}`;
   log(`регулятор очереди: мест ${cur} -> ${want} (${why})`);
