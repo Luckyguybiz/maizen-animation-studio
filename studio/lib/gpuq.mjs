@@ -67,8 +67,17 @@ export function removeTicket(id) { try { fs.unlinkSync(ticketFile(id)); return t
 /** локальная модель (этап ai) идёт только при пустой очереди (studio/machine.json, models.onlyWhenQueueEmpty; решение
  *  координатора 26.11.2026 после двух отключений компьютера под пиковой нагрузкой): в ожидании она позади всех задач */
 const yields = (t) => (t.stage === 'ai' && machineConfig().models.onlyWhenQueueEmpty ? 1 : 0);
-/** порядок ожидания: модели позади всех, срочные вперёд, дальше кто раньше встал */
-export const byOrder = (a, b) => yields(a) - yields(b) || (Number(b.priority) || 0) - (Number(a.priority) || 0) || String(a.created).localeCompare(String(b.created));
+/** Короткое раньше долгого (координатор 26.11.2026: за сутки очередь ждала 13,2 ч при 9,2 ч работы; кусок черновика на
+ *  52 с ждал за семиминутной сверкой планов): задача с оценкой до 2 минут идёт раньше задачи без оценки, та раньше
+ *  длинной. Задача, которая ждёт дольше 15 минут, идёт вперёд всех остальных по старшинству: долгая не ждёт вечно. */
+export const SHORT_S = 120, AGE_MS = 15 * 60000;
+const lenOf = (t) => { const s = Number(t.estimate?.seconds); return !(s > 0) ? 1 : s <= SHORT_S ? 0 : 2; };
+const agedOf = (t, now) => (now - Date.parse(t.created) > AGE_MS ? 0 : 1);
+/** порядок ожидания: модели позади всех; ждущие дольше 15 минут вперёд всех по старшинству, даже срочных (сессия,
+ *  ставившая каждую задачу с --priority, держала кусок черновика 37 минут); дальше срочные, короткие раньше длинных,
+ *  при равенстве кто раньше встал */
+export const byOrder = (a, b, now = Date.now()) => yields(a) - yields(b) || agedOf(a, now) - agedOf(b, now)
+  || (agedOf(a, now) ? (Number(b.priority) || 0) - (Number(a.priority) || 0) || lenOf(a) - lenOf(b) : 0) || String(a.created).localeCompare(String(b.created));
 
 /** очередь как её видит страница и gpu.mjs status: мёртвые билеты убираются */
 export function queueState({ clean = true } = {}) {
@@ -80,7 +89,8 @@ export function queueState({ clean = true } = {}) {
     else if (clean) removeTicket(t.id);
   }
   const running = live.filter((t) => t.state === 'running').sort((a, b) => String(a.started).localeCompare(String(b.started)));
-  const waiting = live.filter((t) => t.state !== 'running').sort(byOrder);
+  const now = Date.now();
+  const waiting = live.filter((t) => t.state !== 'running').sort((x, y) => byOrder(x, y, now));
   waiting.forEach((t, i) => { t.position = i + 1; });
   const used = running.reduce((a, t) => a + (Number(t.weight) || 1), 0);
   return { slots: cfg.slots, foreignCounts: cfg.foreign, used, free: Math.max(0, cfg.slots - used), running, waiting };
