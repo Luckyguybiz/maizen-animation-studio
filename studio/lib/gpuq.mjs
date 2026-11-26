@@ -341,7 +341,13 @@ export function changedPlan(plans) {
 }
 
 /** семейство задачи для оценки: подпись без цифр (кусок 3 и кусок 7 одного фильма одно семейство) */
-export const labelFamily = (label) => String(label || '').replace(/\d+/g, '#').replace(/\s+/g, ' ').trim().toLowerCase();
+const FAMILY = new Map();   // подпись -> семейство: оценка спрашивает одни и те же 3000 подписей истории снова и снова
+export const labelFamily = (label) => {
+  const k = String(label || '');
+  let f = FAMILY.get(k);
+  if (f === undefined) { f = k.replace(/\d+/g, '#').replace(/\s+/g, ' ').trim().toLowerCase(); if (FAMILY.size > 20000) FAMILY.clear(); FAMILY.set(k, f); }
+  return f;
+};
 
 export function appendHistory(rec) {
   try { ensureGpuDirs(); fs.appendFileSync(HISTORY, JSON.stringify(rec) + '\n'); } catch { /* */ }

@@ -1,30 +1,71 @@
 #!/usr/bin/env node
 // Запуск студии как приложения: поднимает сервер в фоне, если порт 4747 молчит, и открывает окно Edge в режиме приложения.
-//   node studio/bin/open.mjs [--no-window] [--restart] [--cpu]   (--cpu: the window draws without the graphics card)
+//   node studio/bin/open.mjs [--no-window] [--cpu]   (--cpu: the window draws without the graphics card)
+//   node studio/bin/open.mjs --restart --no-window [--why "что поменялось"] [--now] [--wait-min 15]
+// Перезапуск без обрыва (координатор 26.11.2026): ждёт, пока никто не смотрит ролик (до --wait-min минут, --now: не ждать),
+// поднимает новый процесс целиком, и тот забирает порт у прежнего (server.mjs: STUDIO_TAKEOVER, POST /api/handoff);
+// прежний дописывает начатые ответы и выходит. Сервер не отвечает, но его процесс жив (завис): новый забирает порт силой.
+// Перезапускать редко, пачкой правок: каждый перезапуск с причиной пишется в studio/data/open.log.
 // Сервер пишет журнал в studio/data/server.log. Окно Edge живёт со своим профилем в studio/data/edge-profile (на диске E:).
 import { spawn, execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-import { STUDIO, DATA, BASE_URL, serverUp, api, ensureDirs, parseArgv } from '../lib/common.mjs';
+import { STUDIO, DATA, BASE_URL, serverUp, api, ensureDirs, parseArgv, readJson } from '../lib/common.mjs';
 
-const a = parseArgv(process.argv.slice(2), ['no-window', 'restart', 'cpu']);
+const a = parseArgv(process.argv.slice(2), ['no-window', 'restart', 'cpu', 'now']);
 ensureDirs();
 const logFile = path.join(DATA, 'server.log');
 const say = (s) => { try { fs.appendFileSync(path.join(DATA, 'open.log'), `${new Date().toLocaleString('ru-RU')} ${s}\n`); } catch { /* */ } console.log(s); };
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const ping = async (ms = 3000) => { try { const r = await api('GET', '/api/ping', undefined, ms); return r?.name === 'maizen-studio' ? r : null; } catch { return null; } };
+const alive = (pid) => { try { process.kill(pid, 0); return true; } catch { return false; } };
 
-if (a.restart && await serverUp()) {
-  try { const { pid } = await api('GET', '/api/ping'); process.kill(pid); say(`сервер ${pid} остановлен`); await wait(600); } catch (e) { say(`не остановил сервер: ${e.message}`); }
+/** новый процесс сервера; takeover: забрать порт у прежнего ('1' — попросить, 'force' — и остановить зависший) */
+function startServer(takeover = '') {
+  const out = fs.openSync(logFile, 'a');
+  const env = { ...process.env };
+  if (takeover) env.STUDIO_TAKEOVER = takeover; else delete env.STUDIO_TAKEOVER;
+  if (a.why) env.STUDIO_RESTART_WHY = String(a.why).slice(0, 120);
+  const child = spawn(process.execPath, [path.join(STUDIO, 'server.mjs')], { cwd: STUDIO, detached: true, windowsHide: true, stdio: ['ignore', out, out], env });
+  child.unref();
+  return child.pid;
+}
+/** ждать, пока порт отвечает новым процессом (не прежним) */
+async function waitNew(oldPid, ms = 40000) {
+  const t0 = Date.now();
+  for (;;) {
+    const r = await ping(1500);
+    if (r && r.pid !== oldPid && r.serving !== false) return { r, ms: Date.now() - t0 };
+    if (Date.now() - t0 > ms) return { r: null, ms: Date.now() - t0 };
+    await wait(250);
+  }
 }
 
-if (!(await serverUp())) {
-  const out = fs.openSync(logFile, 'a');
-  const child = spawn(process.execPath, [path.join(STUDIO, 'server.mjs')], { cwd: STUDIO, detached: true, windowsHide: true, stdio: ['ignore', out, out] });
-  child.unref();
-  say(`сервер запущен, pid ${child.pid}`);
-  let up = false;
-  for (let i = 0; i < 60 && !up; i++) { await wait(250); up = await serverUp(); }
-  if (!up) say(`сервер не ответил за 15 с, смотрите ${logFile}`);
+let cur = await ping(3000);
+if (a.restart && cur) {
+  // никто не смотрит ролик: ни открытого потока ролика, ни запроса ролика за минуту
+  const cap = (Number(a['wait-min']) || 15) * 60000, t0 = Date.now();
+  let told = false;
+  while (!a.now && cur?.watch?.watching && Date.now() - t0 < cap) {
+    if (!told) { say(`перезапуск ждёт: смотрят ролик (потоков ${cur.watch.streams}, последний запрос ${cur.watch.lastVideoSec ?? '?'} с назад); не дольше ${cap < 60000 ? `${Math.round(cap / 1000)} с` : `${Math.round(cap / 60000)} мин`}, без ожидания: --now`); told = true; }
+    await wait(3000);
+    cur = (await ping(3000)) || cur;
+  }
+  if (told) say(`дождался ${Math.round((Date.now() - t0) / 1000)} с${cur?.watch?.watching ? ': всё ещё смотрят, прежний процесс доиграет начатый ролик' : ''}`);
+  const pid = startServer('1');
+  say(`перезапуск${a.why ? ` (${a.why})` : ''}: новый процесс ${pid} забирает порт у ${cur.pid}`);
+  const { r, ms } = await waitNew(cur.pid);
+  if (r) say(`сервер ${r.pid} отвечает через ${(ms / 1000).toFixed(1)} с; прежний ${cur.pid} дописывает начатое и выходит`);
+  else say(`новый сервер не ответил за ${Math.round(ms / 1000)} с, смотрите ${logFile}`);
+} else if (!cur) {
+  // порт молчит. Процесс прежнего сервера жив (data/server.json) — он завис или занят: новый забирает порт силой
+  const was = readJson(path.join(DATA, 'server.json'), null);
+  const hung = was?.pid && alive(was.pid);
+  const pid = startServer(hung ? 'force' : '');
+  say(hung ? `сервер ${was.pid} жив, но не отвечает: новый процесс ${pid} забирает порт (попросит, не отдаст за 8 с — остановит)` : `сервер запущен, pid ${pid}`);
+  const { r, ms } = await waitNew(hung ? was.pid : -1, 45000);
+  if (!r) say(`сервер не ответил за ${Math.round(ms / 1000)} с, смотрите ${logFile}`);
+  else if (hung) say(`сервер ${r.pid} отвечает через ${(ms / 1000).toFixed(1)} с`);
 } else say(`сервер уже работает: ${BASE_URL}`);
 
 // без process.exit: после fetch он роняет Node в Windows (UV_HANDLE_CLOSING)

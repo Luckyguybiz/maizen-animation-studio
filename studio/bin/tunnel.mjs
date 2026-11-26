@@ -16,14 +16,17 @@
 // внешнему адресу. Не открылся:
 //   ворота на этом компьютере отвечают -> упал проброс: снимает его, освобождает порт на сервере от зависшей сессии и
 //     поднимает заново (сайт возвращается меньше чем за минуту);
-//   ворота не отвечают -> студия остановлена: проброс не трогает, через 40 секунд сам запускает студию (open.mjs).
+//   ворота не отвечают -> студия остановлена: проброс не трогает. Молчат оба порта (ворота и студия 4747) дольше
+//     30 секунд -> сам запускает студию (open.mjs --no-window); пока ворота молчат, проверка раз в 5 секунд. Процесс
+//     прежнего сервера жив, но не отвечает (завис 26.11.2026 16:54–16:59, порт держал, новые запуски выходили на «порт
+//     занят») -> open.mjs поднимает новый процесс, и тот забирает порт силой.
 // Каждая перемена пишется в журнал studio/data/logs/tunnel-watch.log; что сказал ssh текущего проброса, лежит в
 // studio/data/logs/tunnel-ssh.log (файл начинается заново с каждым пробросом).
 import { spawn, execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { DATA, STUDIO } from '../lib/common.mjs';
+import { DATA, STUDIO, PORT as STUDIO_PORT } from '../lib/common.mjs';
 import { GATE_PORT } from '../lib/gate.mjs';
 
 const HOST = process.env.STUDIO_TUNNEL_HOST || 'lucky-vps';
@@ -34,9 +37,9 @@ const LOGS = path.join(DATA, 'logs');
 const JOURNAL = path.join(LOGS, 'tunnel-watch.log');
 const SSH_LOG = path.join(LOGS, 'tunnel-ssh.log');
 /** версия сторожа: start перезапускает сторожа старой версии (после правки этого файла подними число) */
-const WATCH_VERSION = 2;
+const WATCH_VERSION = 3;
 /** как часто сторож открывает сайт снаружи, сколько ждёт студию перед её запуском, как часто её запускает */
-const EVERY = 20000, STUDIO_AFTER = 40000, STUDIO_EVERY = 180000;
+const EVERY = 20000, STUDIO_AFTER = 30000, STUDIO_EVERY = 90000, GATE_EVERY = 5000;
 /** имя, под которым сессия проброса видна на сервере: по нему находится зависшая (у сессии -N имени нет) */
 const TAG = `maizen-forward-${REMOTE_PORT}`;
 const SELF = fileURLToPath(import.meta.url);
@@ -80,6 +83,10 @@ async function siteUp() {
 /** ворота отвечают на этом компьютере? (нет: студия остановлена или перезапускается, проброс тут ни при чём) */
 async function gateUp() {
   try { const r = await fetch(`http://127.0.0.1:${GATE_PORT}/login`, { redirect: 'manual', signal: AbortSignal.timeout(5000) }); return r.status === 200; } catch { return false; }
+}
+/** студия (порт 4747) отвечает? */
+async function studioUp() {
+  try { const r = await fetch(`http://127.0.0.1:${STUDIO_PORT}/api/ping`, { signal: AbortSignal.timeout(5000) }); return r.ok; } catch { return false; }
 }
 /** команда на сервере (коротко, без вопросов); null: сервер не ответил */
 function remote(script, ms = 20000) {
@@ -165,23 +172,27 @@ if (cmd === 'status') {
 } else if (cmd === 'watch') {
   save({ watch: process.pid, watchVersion: WATCH_VERSION });
   note(`сторож запущен (pid ${process.pid}, версия ${WATCH_VERSION}): проверка снаружи раз в ${EVERY / 1000} с`);
-  let state = 'up', since = Date.now(), studioTried = 0;
+  let state = 'up', since = Date.now(), studioTried = 0, bothSince = 0;
   const turn = (to, text) => { if (state !== to) { note(text); state = to; since = Date.now(); } };
   for (;;) {
     if (!fs.existsSync(STATE)) { note('сайт выключен (stop): сторож остановлен'); break; }
     if (saved().watch !== process.pid) { note('запущен другой сторож: этот остановлен'); break; }
     try {
       if (await siteUp()) {
+        bothSince = 0;
         if (state !== 'up') turn('up', `сайт снова открывается снаружи (не открывался ${Math.round((Date.now() - since) / 1000)} с)`);
       } else if (!(await gateUp())) {
-        // студия остановлена или перезапускается: проброс ни при чём, его не трогаем
-        turn('gate', `сайт снаружи не открывается: ворота на порту ${GATE_PORT} не отвечают (студия остановлена или перезапускается)`);
-        if (Date.now() - since >= STUDIO_AFTER && Date.now() - studioTried >= STUDIO_EVERY) {
+        // студия остановлена, перезапускается или зависла: проброс ни при чём, его не трогаем
+        const main = await studioUp();
+        bothSince = main ? 0 : bothSince || Date.now();
+        turn('gate', `сайт снаружи не открывается: ворота на порту ${GATE_PORT} не отвечают${main ? ', студия отвечает' : `, студия (${STUDIO_PORT}) тоже молчит: остановлена, перезапускается или зависла`}`);
+        if (bothSince && Date.now() - bothSince >= STUDIO_AFTER && Date.now() - studioTried >= STUDIO_EVERY) {
           studioTried = Date.now();
-          note('ворота молчат дольше 40 с: запускаю студию (open.mjs --no-window)');
+          note(`оба порта молчат ${Math.round((Date.now() - bothSince) / 1000)} с: запускаю студию (open.mjs --no-window; завис прежний процесс — новый заберёт порт силой)`);
           spawn(process.execPath, [path.join(STUDIO, 'bin', 'open.mjs'), '--no-window'], { cwd: path.dirname(STUDIO), detached: true, windowsHide: true, stdio: 'ignore' }).unref();
         }
       } else {
+        bothSince = 0;
         turn('forward', 'сайт снаружи не открывается, ворота работают: упал проброс, поднимаю заново');
         const ok = await raise();
         if (ok) turn('up', `проброс поднят, сайт открывается (не открывался ${Math.round((Date.now() - since) / 1000)} с)`);
@@ -189,7 +200,7 @@ if (cmd === 'status') {
       }
       save({ beat: new Date().toISOString(), state });
     } catch (e) { note(`ошибка сторожа: ${String(e.message).split('\n')[0]}`); }
-    await wait(EVERY);
+    await wait(state === 'gate' ? GATE_EVERY : EVERY);
   }
 } else if (cmd === 'stop') {
   try { fs.unlinkSync(STATE); } catch { /* */ }

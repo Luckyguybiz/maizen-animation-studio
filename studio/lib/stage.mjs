@@ -35,6 +35,19 @@ export function libFor(planFile, plan) {
 }
 
 function readHead(file) { try { return JSON.parse(fs.readFileSync(file, 'utf8').replace(/^﻿/, '')); } catch { return null; } }
+/** заголовок плана для списка (название, планы, реплики, длина): план разбирается заново, только когда файл изменился —
+ *  список планов спрашивают каждые 30 с и на каждой странице, а планов сотни (профиль сервера 26.11.2026: 1,3 с из 40) */
+const HEADS = new Map();
+function headOf(file, st) {
+  const k = `${st.mtimeMs}:${st.size}`, was = HEADS.get(file);
+  if (was?.k === k) return was.h;
+  const plan = readHead(file);
+  let dur = 0; for (const s of plan?.shots || []) dur += Number(s.dur) || 0;
+  const libRef = plan && { _lib: plan._lib, lib: plan.lib };
+  const h = { title: plan?.title || null, id: plan?.id || null, shots: plan?.shots?.length ?? null, lines: plan?.lines?.length ?? null, duration: Math.round(dur * 100) / 100, broken: !plan, libRef };
+  HEADS.set(file, { k, h });
+  return h;
+}
 const listDirs = (d) => { try { return fs.readdirSync(d, { withFileTypes: true }).filter((x) => x.isDirectory()).map((x) => x.name); } catch { return []; } };
 
 /** все планы: series/scenes/*, series/<папка>/scenes/* (episode1, ep2-beach ...), песочница студии */
@@ -45,13 +58,12 @@ export function listPlans() {
       const file = path.join(scenesDir, name, 'plan.json');
       const st = statSafe(file);
       if (!st) continue;
-      const plan = readHead(file);
-      let dur = 0; for (const s of plan?.shots || []) dur += Number(s.dur) || 0;
+      const h = headOf(file, st);
       const rel = `${relBase}/${name}`;
-      const lib = libFor(file, plan);
+      const lib = libFor(file, h.libRef);
       out.push({
-        rel, group, groupTitle, name, file, title: plan?.title || null, id: plan?.id || null, mtime: new Date(st.mtimeMs).toISOString(),
-        shots: plan?.shots?.length ?? null, lines: plan?.lines?.length ?? null, duration: Math.round(dur * 100) / 100, broken: !plan,
+        rel, group, groupTitle, name, file, title: h.title, id: h.id, mtime: new Date(st.mtimeMs).toISOString(),
+        shots: h.shots, lines: h.lines, duration: h.duration, broken: h.broken,
         lib, libUrl: fileUrl(lib), libName: path.relative(SERIES, lib).split(path.sep).join('/'),
         noteScene: group === 'scenes' ? name : `${group}/${name}`, root: root === SERIES ? 'series' : 'data',
       });

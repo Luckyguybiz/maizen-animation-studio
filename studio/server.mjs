@@ -14,7 +14,7 @@ import path from 'node:path';
 import os from 'node:os';
 import {
   STUDIO, PROJECT, SERIES, SCENES, VOICE_WORK, DATA, FRAMES, MEDIA, UI, EVENTS_FILE, NOTES_FILE, HOST, PORT, ROOTS, GPU_DIR, KNOWN_SESSIONS, NO_SESSION, EXT,
-  ensureDirs, normalizeEvent, appendEventLine, resolveFileUrl, fileUrl, kindOf, statSafe, isInside, sendEvent, readJson,
+  ensureDirs, normalizeEvent, appendEventLine, resolveFileUrl, fileUrl, kindOf, statSafe, isInside, sendEvent, readJson, writeJsonAtomic,
 } from './lib/common.mjs';
 import { buildState, episodeToScene, shotAt } from './lib/state.mjs';
 import * as N from './lib/notes.mjs';
@@ -57,7 +57,47 @@ import * as Seen from './lib/seen.mjs';
 // очередь мимо живой: 26 рендеров и 37 раскадровок, 65 минут видеокарты. Включить у пробы: STUDIO_AUTO=1; выключить у
 // настоящей: STUDIO_AUTO=0.
 const AUTO = process.env.STUDIO_AUTO === '1' || (process.env.STUDIO_AUTO !== '0' && !process.env.STUDIO_DATA_DIR && !process.env.STUDIO_SERIES_DIR);
-const every = (fn, ms) => { if (AUTO) setInterval(fn, ms).unref(); };
+// Перезапуск без обрыва (координатор 26.11.2026: студия и ворота лежали 16:54–16:59, владелец смотрел черновик). Сервер
+// «живой», пока слушает свой порт и не отдал его новому процессу (POST /api/handoff): новый процесс, ещё не взявший порт,
+// и старый, уже отдавший его, автоматику не крутят — два процесса не ставят одни задачи дважды и не раздают правки дважды.
+let SERVING = false, HANDING = false;
+const live = () => SERVING && !HANDING;
+const every = (fn, ms) => { if (AUTO) setInterval(() => runJob(fn), ms).unref(); };
+/** запросы, ответ на которые ещё пишется (поток событий не в счёт), и недавно законченные: кто занимал сервер */
+const INFLIGHT = new Map(), DONE = [];
+/** медленное (запрос дольше 1,5 с или задача, державшая сервер дольше 1,5 с): в журнал раз в 5 минут на одно и то же */
+const SLOW = [], slowSaid = new Map();
+function slowNote(what, ms) {
+  if (ms < 1500) return;
+  SLOW.push({ what, ms: Math.round(ms), at: new Date().toISOString() });
+  if (SLOW.length > 40) SLOW.shift();
+  if (Date.now() - (slowSaid.get(what) || 0) > 300000) { slowSaid.set(what, Date.now()); log(`медленно: ${what} ${(ms / 1000).toFixed(1)} с`); }
+}
+/** периодическая задача: только у живого сервера; время, которое она держит сервер сама (до первого await), и её падение — в журнал, а не обрушение студии */
+function runJob(fn) {
+  if (!live()) return;
+  const name = `задача ${fn.name || 'без имени'}`, t0 = performance.now();
+  const fellOver = (e) => log(`${name} упала: ${String(e?.message || e).split('\n')[0]}`);
+  let r;
+  try { r = fn(); } catch (e) { fellOver(e); }
+  slowNote(name, performance.now() - t0);
+  if (r && typeof r.then === 'function') r.then(null, fellOver);
+}
+/** стоянка сервера: раз в секунду таймер; опоздал больше чем на 2 с — сервер стоял, и в журнал идёт, что шло в это время */
+const LAG = { max: 0, last: null };
+{
+  let prev = performance.now();
+  setInterval(() => {
+    const now = performance.now(), lag = now - prev - 1000;
+    prev = now;
+    if (lag < 2000) return;
+    const recentDone = DONE.filter((d) => Date.now() - d.at < lag + 1500).map((d) => d.what);
+    const what = [...new Set([...INFLIGHT.values(), ...recentDone, ...SLOW.filter((x) => Date.now() - Date.parse(x.at) < lag + 1500).map((x) => x.what)])].slice(0, 8).join('; ') || 'ни запросов, ни задач (таймер, наблюдение за файлами)';
+    LAG.last = { ms: Math.round(lag), at: new Date().toISOString(), what };
+    LAG.max = Math.max(LAG.max, Math.round(lag));
+    log(`сервер стоял ${(lag / 1000).toFixed(1)} с: шло ${what}`);
+  }, 1000).unref();
+}
 
 const VERSION = '2.0.0';
 const STARTED = new Date().toISOString();
@@ -435,10 +475,24 @@ async function readBody(req, limit = 40 * 1024 * 1024) {
   try { return JSON.parse(text); } catch { const e = new Error('тело запроса: нужен JSON'); e.status = 400; throw e; }
 }
 
+/** ролик смотрят: открытые потоки роликов и время последнего запроса ролика (перезапуск ждёт, пока никто не смотрит) */
+const VIDEO_STREAMS = new Set();
+let lastVideoAt = 0;
+function watchVideo(res) {
+  lastVideoAt = Date.now();
+  VIDEO_STREAMS.add(res);
+  // соединение ролика прежний процесс при передаче порта не закрывает сам, пока клиент не дочитал (см. handOff)
+  if (res.socket) res.socket.hadVideo = true;
+  if (HANDING) res.removeHeader('connection');
+  res.on('close', () => { VIDEO_STREAMS.delete(res); lastVideoAt = Date.now(); });
+}
+const watchState = () => ({ watching: VIDEO_STREAMS.size > 0 || (!!lastVideoAt && Date.now() - lastVideoAt < 60000), streams: VIDEO_STREAMS.size, lastVideoSec: lastVideoAt ? Math.round((Date.now() - lastVideoAt) / 1000) : null });
+
 async function sendFile(req, res, abs, extra = null) {
   let st;
   try { st = await fsp.stat(abs); } catch { return fail(res, 404, 'нет файла'); }
   if (!st.isFile()) return fail(res, 404, 'нет файла');
+  if (req.method !== 'HEAD' && EXT.video.has(path.extname(abs).toLowerCase())) watchVideo(res);
   const type = MIME[path.extname(abs).toLowerCase()] || 'application/octet-stream';
   const etag = `W/"${st.size.toString(16)}-${Math.floor(st.mtimeMs).toString(16)}"`;
   const head = { 'content-type': type, 'accept-ranges': 'bytes', etag, 'last-modified': st.mtime.toUTCString(), 'cache-control': 'no-cache', 'x-content-type-options': 'nosniff', ...(extra || {}) };
@@ -557,15 +611,14 @@ function flowCtx(now = Date.now()) {
   }
   let tickets = [], hist = [];
   try { const q = queueState({ clean: false }); tickets = [...q.running.map((t) => ({ ...t, running: true })), ...q.waiting]; hist = readHistory(); } catch { /* очередь не прочиталась: без оценки */ }
+  // время конца каждой задачи очереди считается один раз на снимок, а не для каждой правки заново: раньше оценка шла
+  // правки × задачи × 3000 строк истории, и сервер был занят половину времени (зависание студии 26.11.2026 16:54–16:59)
+  const ends = [];
+  { let at = now; for (const t of tickets) { if (t.stage === 'ai') continue; const sec = estimate(t, hist)?.seconds ?? 180; at += t.running ? Math.max(20, sec - (now - (Date.parse(t.started) || now)) / 1000) * 1000 : sec * 1000; if (t.scene) ends.push({ scene: t.scene, at }); } }
   const etaOf = (scene) => {
     const film = N.filmOfNote({ scene });
-    let at = now, eta = null;
-    for (const t of tickets) {
-      if (t.stage === 'ai') continue;
-      const sec = estimate(t, hist)?.seconds ?? 180;
-      at += t.running ? Math.max(20, sec - (now - (Date.parse(t.started) || now)) / 1000) * 1000 : sec * 1000;
-      if (t.scene && (t.scene === scene || t.scene === film || String(scene).startsWith(`${t.scene}/`))) eta = at;
-    }
+    let eta = null;
+    for (const t of ends) if (t.scene === scene || t.scene === film || String(scene).startsWith(`${t.scene}/`)) eta = t.at;
     return eta ? Math.ceil(eta / 60000) * 60000 : null;
   };
   const videoOf = (scene) => {
@@ -589,6 +642,7 @@ const outNote = (n, c = flowCtx()) => { const d = N.decorate(n), hs = humanOf(n,
 const outNotes = (list = notes) => { const c = flowCtx(); return list.map((n) => outNote(n, c)); };
 /** раз в 15 секунд: раздать правки закрытых пачек, обновить окна, если статус какой-то правки для человека сменился */
 async function flowTick() {
+  if (!live()) return;
   try {
     if (!lastSt || Date.now() - lastStAt > 60000) { lastSt = await buildState(); lastStAt = Date.now(); }
     flowCache = null;
@@ -706,7 +760,16 @@ const localAuthor = (body) => ({ ...body, author: body.author === 'agent' ? 'age
 async function handleApi(req, res, url) {
   const p = url.pathname;
   const m = req.method;
-  if (p === '/api/ping') return json(res, 200, { ok: true, name: 'maizen-studio', version: VERSION, started: STARTED, pid: process.pid, port: PORT, auto: AUTO });
+  if (p === '/api/ping') return json(res, 200, { ok: true, name: 'maizen-studio', version: VERSION, started: STARTED, pid: process.pid, port: PORT, auto: AUTO, serving: SERVING, handing: HANDING, watch: watchState(), lag: LAG, slow: SLOW.slice(-5) });
+  // передача порта новому процессу (bin/open.mjs --restart): только с этого компьютера и только со знаком из data/server.json
+  if (p === '/api/handoff' && m === 'POST') {
+    if (res.guest) return fail(res, 403, 'только на этом компьютере');
+    const body = await readBody(req);
+    if (!body?.token || body.token !== HANDOFF_TOKEN) return fail(res, 403, 'нет знака передачи');
+    json(res, 200, { ok: true, pid: process.pid, watch: watchState() });
+    setImmediate(() => handOff(String(body.why || 'перезапуск').slice(0, 120)));
+    return;
+  }
   if (p === '/api/state' && m === 'GET') {
     const b = await stateBody();
     if (res.guest) b.guest = { name: res.guest.name, role: res.guest.role };   // страница открыта с сайта проверки: только просмотр и правки
@@ -1051,20 +1114,38 @@ const voiceRuns = new Map();   // фильм/сцена -> pid заказа го
 /** голоса сцены сами после её одобрения (решение владельца 26.11.2026, CLAUDE.md ea59a23): заказ монтажёра для реплик
  *  этой сцены (studio/bin/scene-voices.mjs: ворота, бюджет, v4), потом событие аниматору «голоса готовы, подгони» */
 const voiceQueue = [];   // сцены, чьи голоса ждут своей очереди (по одному заказу за раз: одобрение всего черновика)
+// очередь заказов голосов и идущий заказ пишутся на диск: перезапуск сервера их не теряет (новый процесс продолжает с файла)
+const VOICE_Q = path.join(DATA, 'voice-queue.json');
+const saveVoiceQueue = () => { try { const run = [...voiceRuns].find(([, pid]) => pidAlive(pid)); writeJsonAtomic(VOICE_Q, { running: run ? { key: run[0], pid: run[1] } : null, queue: voiceQueue }); } catch { /* */ } };
+function loadVoiceQueue() {
+  const q = readJson(VOICE_Q, null);
+  if (!q) return;
+  if (q.running?.pid && pidAlive(q.running.pid)) voiceRuns.set(q.running.key, q.running.pid);
+  for (const k of q.queue || []) if (!voiceQueue.includes(k)) voiceQueue.push(k);
+  if (q.running || voiceQueue.length) log(`голоса: с прошлого запуска ${q.running && voiceRuns.has(q.running.key) ? `идёт заказ ${q.running.key}, ` : ''}в очереди ${voiceQueue.length}`);
+}
+/** раз в 30 с: заказ кончился, а следующий не пошёл (его процесс запустил прежний сервер) — запустить следующий */
+function voiceQueueTick() {
+  if (!voiceQueue.length || [...voiceRuns.values()].some((pid) => pidAlive(pid))) return;
+  const nx = voiceQueue.shift(); saveVoiceQueue();
+  const [e2, ...rest] = nx.split('/'); startSceneVoices(e2, rest.join('/'));
+}
+every(voiceQueueTick, 30000);
 function startSceneVoices(ep, id) {
   const key = `${ep}/${id}`;
   if (!AUTO) { log(`голоса сцены ${key}: проба (автоматика выключена), не заказываются`); return; }
   if (!fs.existsSync(path.join(SERIES, ep, 'voice', 'order-v4-isolated.py'))) return;
   const was = voiceRuns.get(key);
   if (was && pidAlive(was)) return;
-  if ([...voiceRuns.values()].some((pid) => pidAlive(pid))) { if (!voiceQueue.includes(key)) voiceQueue.push(key); log(`голоса сцены ${key}: в очереди заказов (${voiceQueue.length})`); return; }
+  if ([...voiceRuns.values()].some((pid) => pidAlive(pid))) { if (!voiceQueue.includes(key)) voiceQueue.push(key); saveVoiceQueue(); log(`голоса сцены ${key}: в очереди заказов (${voiceQueue.length})`); return; }
   try {
     const child = spawn(process.execPath, [path.join(STUDIO, 'bin', 'scene-voices.mjs'), '--ep', ep, '--scene', id], { cwd: PROJECT, detached: true, windowsHide: true, stdio: 'ignore' });
     child.on('error', () => voiceRuns.delete(key));
     // следующая сцена очереди заказов — когда этот кончился
-    child.on('exit', () => { voiceRuns.delete(key); const nx = voiceQueue.shift(); if (nx) { const [e2, ...rest] = nx.split('/'); startSceneVoices(e2, rest.join('/')); } });
+    child.on('exit', () => { voiceRuns.delete(key); if (!live()) return; const nx = voiceQueue.shift(); saveVoiceQueue(); if (nx) { const [e2, ...rest] = nx.split('/'); startSceneVoices(e2, rest.join('/')); } });
     child.unref();
     voiceRuns.set(key, child.pid);
+    saveVoiceQueue();
     log(`голоса сцены ${key}: сцена одобрена, заказ пошёл сам (pid ${child.pid})`);
   } catch (e) { log(`голоса сцены ${key}: заказ не запустился: ${e.message}`); }
 }
@@ -1749,6 +1830,7 @@ const GOV = { maxCpu: 0.7, maxW: 120, maxC: 75, calm: 3, every: 20000, max: Math
 let govPrev = null, govCalm = 0, govLast = null;
 const cpuTimes = () => os.cpus().reduce((a, c) => { a.idle += c.times.idle; a.total += c.times.user + c.times.nice + c.times.sys + c.times.idle + c.times.irq; return a; }, { idle: 0, total: 0 });
 async function governor() {
+  if (!live()) return;
   if (process.env.STUDIO_GPU_GOVERNOR === '0') return;
   const now = cpuTimes();
   const cpu = govPrev && now.total > govPrev.total ? 1 - (now.idle - govPrev.idle) / (now.total - govPrev.total) : null;
@@ -2116,17 +2198,122 @@ const server = http.createServer(async (req, res) => {
 });
 
 pumpEvents(true);
-server.on('error', (e) => {
-  if (e.code === 'EADDRINUSE') { log(`порт ${PORT} занят: студия, видимо, уже запущена`); process.exit(3); }
-  log('ошибка сервера', e); process.exit(1);
-});
-server.listen(PORT, HOST, () => {
-  log(`Maizen Animation Studio: http://${HOST}:${PORT}/  (pid ${process.pid})`);
+// Кто занимал сервер: каждый запрос (кроме потока событий) от начала до конца ответа; медленный ответ — в журнал.
+const SOCKETS = new Set();   // открытые соединения обоих портов: прежний процесс выходит, когда они закрыты мягко
+function trackRequests(srv, name) {
+  srv.on('connection', (sock) => { SOCKETS.add(sock); sock.on('close', () => SOCKETS.delete(sock)); });
+  srv.prependListener('request', (req, res) => {
+    if (HANDING) res.setHeader('connection', 'close');   // порт отдан: после этого ответа соединение закрывается
+    const p = String(req.url || '').split('?')[0];
+    if (p === '/api/events' && req.method === 'GET') return;   // поток событий открыт, пока открыто окно
+    const what = `${name}${req.method} ${p.slice(0, 70)}`, t0 = performance.now();
+    INFLIGHT.set(res, what);
+    if (req.socket) req.socket.idleSince = 0;
+    const done = () => {
+      if (req.socket) req.socket.idleSince = Date.now();
+      if (!INFLIGHT.delete(res)) return;
+      DONE.push({ what, at: Date.now() }); if (DONE.length > 40) DONE.shift();
+      if (!p.startsWith('/files/')) slowNote(what, performance.now() - t0);   // файлы по сети идут долго сами по себе
+    };
+    res.on('finish', done); res.on('close', done);
+  });
+}
+trackRequests(server, '');
+trackRequests(gateServer, 'ворота: ');
+
+/**
+ * Перезапуск без обрыва. Новый процесс (STUDIO_TAKEOVER=1, его запускает bin/open.mjs --restart) поднимается целиком,
+ * потом просит прежний отдать порт (POST /api/handoff со знаком из data/server.json) и сразу его берёт. Прежний перестаёт
+ * слушать оба порта, останавливает автоматику, закрывает потоки событий (окна переподключаются к новому сами) и дописывает
+ * начатые ответы — ролик, который смотрят, доигрывается из прежнего процесса; потом выходит. STUDIO_TAKEOVER=force
+ * (сторож: оба порта молчат дольше 30 с): прежний не ответил на просьбу за 8 с — он завис, его процесс останавливается.
+ */
+const TAKEOVER = String(process.env.STUDIO_TAKEOVER || '');
+const BOOT_AT = Date.now();
+const SERVER_FILE = path.join(DATA, 'server.json');
+const HANDOFF_TOKEN = crypto.randomBytes(16).toString('hex');
+let askedOld = false;
+async function askOldToGo() {
+  if (askedOld) return;
+  askedOld = true;
+  const old = readJson(SERVER_FILE, null);
+  const t0 = Date.now();
+  try {
+    const r = await fetch(`http://${HOST}:${PORT}/api/handoff`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token: old?.token, why: process.env.STUDIO_RESTART_WHY || 'перезапуск' }), signal: AbortSignal.timeout(8000) });
+    const x = await r.json().catch(() => ({}));
+    if (r.ok) { log(`прежний сервер pid ${x.pid} отдаёт порт (${Date.now() - t0} мс)${x.watch?.streams ? `; ролик смотрят: ${x.watch.streams} — доиграет прежний` : ''}`); return; }
+    log(`прежний сервер не отдал порт: ${x.error || r.status}`);
+  } catch (e) { log(`прежний сервер не ответил на просьбу отдать порт за ${Math.round((Date.now() - t0) / 1000)} с: ${String(e.message).split('\n')[0]}`); }
+  if (TAKEOVER === 'force' && old?.pid && old.pid !== process.pid && pidAlive(old.pid)) {
+    try { process.kill(old.pid); log(`прежний сервер pid ${old.pid} завис (порт держит, не отвечает): остановлен`); } catch (e) { log(`прежний сервер pid ${old.pid} не остановлен: ${e.message}`); }
+  }
+}
+function retryListen(srv, port, label) {
+  if (!TAKEOVER || Date.now() - BOOT_AT > 30000) return false;
+  askOldToGo();
+  setTimeout(() => { try { srv.close(); } catch { /* */ } srv.listen(port, HOST); }, 150);
+  if (!retryListen[label]) { retryListen[label] = true; log(`${label}: порт ${port} занят прежним процессом, забираю`); }
+  return true;
+}
+let handedAt = 0;
+function handOff(why) {
+  if (HANDING) return;
+  HANDING = true; handedAt = Date.now();
+  log(`передаю порт новому процессу (${why}): перестаю слушать, автоматика стоит, начатые ответы допишу`);
+  try { saveVoiceQueue(); } catch { /* */ }
+  server.close(); gateServer.close();
+  // соединения ролика сервер сам не рвёт по простою (keepAliveTimeout 0): их закрывает handOff, когда клиент дочитал
+  server.keepAliveTimeout = 0; gateServer.keepAliveTimeout = 0;
+  for (const res of clients) { try { res.end(); } catch { /* */ } }
+  clients.clear();
+  let quietAt = 0;
+  const tick = setInterval(() => {
+    const s = Math.round((Date.now() - handedAt) / 1000);
+    const rest = INFLIGHT.size, videos = VIDEO_STREAMS.size;
+    // соединения без начатого ответа закрываются мягко (end: досылается всё, потом FIN). Не destroy: так обрывался хвост
+    // дописанного ролика (проба 26.11.2026: клиент получил весь файл и «terminated»)
+    // Ответ «дописан», когда данные отданы системе, а клиент дочитывает их ещё секунды (поток ролика — десятки секунд):
+    // выход процесса в это время рвёт хвост (проба 26.11.2026: весь файл и «terminated»). Поэтому соединение ролика
+    // закрывается, только когда по нему минуту ничего не идёт (данные дошли); прочие — сразу после ответа.
+    const busy = new Set([...INFLIGHT.keys()].map((r) => r.socket).filter(Boolean));
+    for (const sk of SOCKETS) {
+      if (busy.has(sk) || sk.endedByHandoff) continue;
+      if (sk.hadVideo && !(sk.idleSince && Date.now() - sk.idleSince > 60000)) continue;
+      sk.endedByHandoff = true; try { sk.end(); } catch { /* */ }
+    }
+    const videoSocks = [...SOCKETS].filter((sk) => sk.hadVideo).length;
+    if (!rest && !SOCKETS.size) quietAt ||= Date.now(); else quietAt = 0;
+    // всё дописано и закрыто (секунда сверху); остались только не ролики дольше 30 с; ролик дольше 20 минут
+    if ((quietAt && Date.now() - quietAt > 1000) || (!videos && !videoSocks && s > 30) || s > 1200) {
+      clearInterval(tick);
+      log(`порт передан, выхожу: ${rest ? `обрываю ${rest} (${[...INFLIGHT.values()].slice(0, 3).join(', ')})` : 'всё дописано'} за ${s} с`);
+      setTimeout(() => process.exit(0), 100);
+    }
+  }, 500);
+}
+function onServing() {
+  SERVING = true;
+  try { writeJsonAtomic(SERVER_FILE, { pid: process.pid, port: PORT, gate: G.GATE_PORT, started: STARTED, token: HANDOFF_TOKEN }); } catch (e) { log(`data/server.json не записан: ${e.message}`); }
+  log(`Maizen Animation Studio: http://${HOST}:${PORT}/  (pid ${process.pid}${TAKEOVER ? `, порт взят за ${Date.now() - BOOT_AT} мс от запуска` : ''})`);
   log(`события: ${EVENTS_FILE}`);
   log(`заметки: ${NOTES_FILE} (${notes.length})`);
+  if (AUTO) loadVoiceQueue();
+}
+server.on('error', (e) => {
+  if (e.code === 'EADDRINUSE') {
+    if (retryListen(server, PORT, 'студия')) return;
+    log(`порт ${PORT} занят: студия, видимо, уже запущена${TAKEOVER ? ' (прежний процесс порт так и не отдал за 30 с)' : ''}`); process.exit(3);
+  }
+  log('ошибка сервера', e); process.exit(1);
 });
-gateServer.on('error', (e) => { log(e.code === 'EADDRINUSE' ? `ворота: порт ${G.GATE_PORT} занят, сайт проверки не поднят` : `ворота: ошибка ${e.message}`); });
-gateServer.listen(G.GATE_PORT, HOST, () => {
+server.once('listening', onServing);
+server.listen(PORT, HOST);
+gateServer.on('error', (e) => {
+  if (e.code === 'EADDRINUSE' && retryListen(gateServer, G.GATE_PORT, 'ворота')) return;
+  log(e.code === 'EADDRINUSE' ? `ворота: порт ${G.GATE_PORT} занят, сайт проверки не поднят` : `ворота: ошибка ${e.message}`);
+});
+gateServer.listen(G.GATE_PORT, HOST);
+gateServer.once('listening', () => {
   log(`сайт проверки (ворота): http://${HOST}:${G.GATE_PORT}/  пользователей: ${gate.userCount()}${gate.userCount() ? '' : ' (добавить: node studio/bin/access.mjs add --name ИМЯ)'}`);
   const asked = String(process.env.STUDIO_GATE_PROXY || '').trim().toLowerCase();
   log(`ворота: адрес клиента берётся ${G.PROXY_MODE === 'cloudflare' ? 'из cf-connecting-ip (Cloudflare)' : G.PROXY_MODE === 'xff' ? 'из x-forwarded-for' : 'из сокета'}${asked && asked !== G.PROXY_MODE ? `; STUDIO_GATE_PROXY=${asked} не понят (cloudflare, xff или none)` : ''}`);

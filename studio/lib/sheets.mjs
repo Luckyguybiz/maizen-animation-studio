@@ -264,14 +264,23 @@ export async function stdCheck(sc) {
  * реплик; у пляжа у всех 325). Лист пишет их «проверится при подгонке».
  */
 export const SPEECH_RULES = new Set(['wpm', 'speech', 'silence']);
+/** реплики без дублей по сценам плана фильма: план (у эп.1 2,3 МБ) разбирается один раз на его версию, а не для каждой сцены */
+const UNVOICED = new Map();
+function unvoicedByScene(filmPlan) {
+  const st = statSafe(filmPlan);
+  if (!st) return null;
+  const k = `${st.mtimeMs}:${st.size}`, was = UNVOICED.get(filmPlan);
+  if (was?.k === k) return was.by;
+  const plan = readJson(filmPlan, null), by = new Map();
+  for (const s of plan?._scenes || []) by.set(s.id, (plan.lines || []).filter((l) => l.t >= s.t0 - 1e-6 && l.t < s.t1 - 1e-6 && !l.voice).length);
+  UNVOICED.set(filmPlan, { k, by });
+  return by;
+}
 export function unvoicedLines(sc) {
   const [film, id] = String(sc.key).split('/');
   const filmPlan = path.join(SERIES, film, 'render', 'film.json');
-  if (fs.existsSync(filmPlan)) {
-    const plan = readJson(filmPlan, null), s = plan?._scenes?.find((x) => x.id === id);
-    if (!s) return 0;
-    return (plan.lines || []).filter((l) => l.t >= s.t0 - 1e-6 && l.t < s.t1 - 1e-6 && !l.voice).length;
-  }
+  const by = unvoicedByScene(filmPlan);
+  if (by) return by.get(id) || 0;
   const plan = readJson(path.join(SERIES, film, 'scenes', id, 'plan.json'), null);
   return (plan?.lines || []).filter((l) => !l.voice).length;
 }
