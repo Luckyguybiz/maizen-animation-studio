@@ -163,4 +163,5 @@ t = beat({'SIS': on_stage('SIS', 'point_side_happy', 'joy', 'JJ', act=calm('poin
 for w in ('JJ', 'MIK'):
     accept(f'ground {w}@{len(S["shots"])}', 'прыгают от радости на сцене')
 accept(f'slide JJ@{len(S["shots"])}', 'JJ подпрыгивает от радости на месте')
+accept(f'bodies JJ+MIK@{len(S["shots"])}', 'стоят рядом на сцене, руки между телами закрыты телом (ложная, сверено кадрами координатором)')
 finish()

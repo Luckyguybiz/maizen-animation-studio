@@ -85,6 +85,7 @@ t = beat({'BOSS': A('BOSS', 'angry_fists', 'anger', look='P1', act=[{'t': 0.4, '
 cue(t + 0.8, 'random/anvil_land', -16)
 cue(t + 0.9, 'damage/fallsmall', -6)
 here('slide P1', 'slide P2', why='главарь стукает их лбами, оба валятся в песок')
+here('bodies BOSS+P2', why='главарь стукает их лбами: ноги главаря и разбойника рядом, пока тот садится в песок (ложная, сверено кадрами координатором)')
 quiet()
 POS.update(P1=(POS['P1'][0] - 1.4, POS['P1'][1] + 1.4), P2=(POS['P2'][0] + 1.4, POS['P2'][1] + 1.4))
 
@@ -253,7 +254,10 @@ def _jam(w, spot, d0, poses):
     return acts
 
 
-SPOTS = {'BOSS': (DOOR[0], DOOR[1] - 0.6), 'P1': (DOOR[0] + 1.6, DOOR[1] - 0.9), 'P2': (DOOR[0] - 1.6, DOOR[1] - 0.9)}
+# (the engine's rule bodies, the coordinator 27.11: «три тела слиты в одну фигуру»: 1.6 apart, less than a body with its
+# arms): 2.2 apart, the two at the sides pressed into the door's frame
+JAM = 2.2
+SPOTS = {'BOSS': (DOOR[0], DOOR[1] - 0.6), 'P1': (DOOR[0] + JAM, DOOR[1] - 0.9), 'P2': (DOOR[0] - JAM, DOOR[1] - 0.9)}
 t = beat({'BOSS': A('BOSS', 'run_scared', 'fear', at=POS['BOSS'], look=SPOTS['BOSS'], act=_jam('BOSS', SPOTS['BOSS'], 0.0, ['push_hands', 'pull_back', 'angry_fists'])),
           'P1': A('P1', 'run_scared', 'fear', at=POS['P1'], look=SPOTS['P1'], act=_jam('P1', SPOTS['P1'], 0.1, ['push_hands', 'flinch', 'pull_back'])),
           'P2': A('P2', 'run_scared', 'fear', at=POS['P2'], look=SPOTS['P2'], act=_jam('P2', SPOTS['P2'], 0.05, ['push_hands', 'cower', 'pull_back']))},
@@ -267,9 +271,10 @@ for w in ('BOSS', 'P1', 'P2'):
 quiet()
 
 # C3. the boss, squeezed in the middle, heaves, and all three pop inside
-t = beat({'BOSS': A('BOSS', 'push_hands', 'anger', at=(DOOR[0], DOOR[1] - 0.6), yaw=180, act=[{'t': 0.6, 'move': [0.0, 3.0], 'dur': 0.3}]),
-          'P1': A('P1', 'push_hands', 'fear', at=(DOOR[0] + 1.6, DOOR[1] - 0.9), yaw=180, act=[{'t': 0.6, 'move': [-1.2, 3.4], 'dur': 0.3}]),
-          'P2': A('P2', 'push_hands', 'fear', at=(DOOR[0] - 1.6, DOOR[1] - 0.9), yaw=180, act=[{'t': 0.6, 'move': [1.2, 3.4], 'dur': 0.3}])},
+# (bodies: they popped in to one spot and were one body): one after another, each to his own depth in the hut
+t = beat({'BOSS': A('BOSS', 'push_hands', 'anger', at=SPOTS['BOSS'], yaw=180, act=[{'t': 0.6, 'move': [0.0, 6.4], 'dur': 0.3}]),
+          'P1': A('P1', 'push_hands', 'fear', at=SPOTS['P1'], yaw=180, act=[{'t': 0.68, 'move': [-(JAM - 0.6), 4.7], 'dur': 0.3}]),
+          'P2': A('P2', 'push_hands', 'fear', at=SPOTS['P2'], yaw=180, act=[{'t': 0.76, 'move': [JAM - 0.6, 2.9], 'dur': 0.3}])},
          wide('BOSS', [DOOR[0] - 4.0, 5.0, DOOR[1] - 7.0], [DOOR[0], 3.6, DOOR[1]], 44), dur=1.5, gaze=False, back=True,
          fx=[fx('poof', 'BOSS', 0.8), fx('angry', 'BOSS', 0.2)])
 cue(t + 0.8, 'random/pop', -4)

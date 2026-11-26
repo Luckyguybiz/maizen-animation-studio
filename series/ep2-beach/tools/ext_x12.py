@@ -215,7 +215,9 @@ t = beat({'SIS': A('SIS', 'head_tilt_curious', 'smug', look=RING0, act=[{'t': 0.
 cue(t + 0.5, 'note/pling', -6)
 
 # 17. the three shove the chest into the float: the float squashes flat and springs back, the chest sits in it like a nest
-POS.update(JJ=(C0[0] - 2.5, C0[1] + 0.5), SIS=(C0[0] - 2.4, C0[1] - 1.2), MIK=(C0[0] - 2.2, C0[1] - 2.8))
+# (the engine's rule bodies, the coordinator 27.11: Mikey's arm in the sister 1.9 s: 1.6-1.7 apart, less than a body with
+# its arms): 2.3 apart
+POS.update(JJ=(C0[0] - 2.5, C0[1] + 1.1), SIS=(C0[0] - 2.4, C0[1] - 1.2), MIK=(C0[0] - 2.2, C0[1] - 3.5))
 t = beat({w: A(w, 'push_hands', 'anger', look=RING0, act=busy('push_hands', 'pull_back', 0.0, 1.6, 0.3) + [{'t': 1.7, 'pose': 'hands_up_small', 'face': 'joy'}], **({'props': SPADE} if w == 'MIK' else {}))
           for w in ('JJ', 'SIS', 'MIK')},
          wide('MIK', [C0[0] + 1.0, 6.0, C0[1] - 13.0], [C0[0] + 1.0, 1.5, C0[1] + 2.0], 50), [], gaze=False, dur=2.5,
@@ -249,13 +251,16 @@ accept(f'slide MIK@{len(S["shots"])}', 'Майки пятится по песк�
 cue(t + 0.4, 'block/sand/sand5', -8)
 
 # 20. wide: they push the sled up the hill; along its foot the host races past, his hat in his hand
-HF = (80.0, H[1] + 7.5)
+# (the engine's rule through, the coordinator 27.11: Mikey, walking backwards before the sled, went into the hill, and the
+# host ran straight through it: the engine takes no body up a slope): they push the sled to the hill's foot, Mikey's back
+# at its edge (the hill 12.5 studs across), and the host runs round the hill's near side
+HF = (80.0, H[1] + 10.3)
 D = (HF[0] - A1[0], HF[1] - A1[1])
 t = beat({'JJ': A('JJ', 'push_hands', 'anger', look=HF, act=[{'t': 0.0, 'move': list(D), 'dur': 2.4}]),
           'SIS': A('SIS', 'push_hands', 'anger', look=HF, act=[{'t': 0.0, 'move': list(D), 'dur': 2.4}]),
           'MIK': A('MIK', 'pull_back', 'joy', look='JJ', act=[{'t': 0.0, 'move': list(D), 'dur': 2.4}]),
           'HOST': A('HOST', 'run_scared', 'fear', at=(H[0] + 22.0, H[1] + 2.0), look=(H[0] - 30.0, H[1] + 2.0),
-                    act=[{'t': 0.2, 'walk': [[H[0] - 26.0, H[1] + 2.0]], 'dur': 2.2, 'run': True}])},
+                    act=[{'t': 0.2, 'walk': [[H[0] + 8.0, H[1] - 7.6], [H[0] - 8.0, H[1] - 7.6], [H[0] - 26.0, H[1] + 2.0]], 'dur': 2.2, 'run': True}])},
          wide('SIS', [H[0] + 20.0, 9.0, H[1] - 6.0], [H[0] + 1.0, 3.0, H[1] + 6.0], 56), [], gaze=False, dur=2.5,
          props=sled(A1, HF, 0.0, 2.4) + [HILL])
 sand(t, 7, -8)

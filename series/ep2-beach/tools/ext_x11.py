@@ -138,6 +138,7 @@ for k in (0.1, 0.8):
 for k_ in (1, 0):
     for w in ('JJ', 'SIS'):
         accept(f'slide {w}@{len(S["shots"]) - k_}', 'кричат нос к носу, подаются вперёд на полшага')
+    accept(f'bodies JJ+SIS@{len(S["shots"]) - k_}', 'нос к носу по сценарию, руки между телами закрыты телом (ложная, сверено кадрами координатором)')
 
 # 7. the host, tired: how about... team JJ and Sister?
 t = talk('HOST', 'How about... Team JJ and Sister?', 'JJ', 'shrug', 'calm', alt='open_palms_explain', props=[SIGN], d=9.0,

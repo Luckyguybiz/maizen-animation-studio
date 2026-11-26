@@ -158,7 +158,9 @@ accept(f'slide V1@{len(S["shots"])}', 'сестра отталкивает «ж�
 # sister braces JJ's back with hers; then they speak
 VO = (POS['V2'][0] + 1.2, POS['V2'][1] - 1.8)
 t = beat({'JJ': top('JJ', 'push_hands', 'anger', 'V2', act=[{'t': 0.4, 'pose': 'push_hands', 'move': [0.6, -0.6], 'dur': 0.3}, {'t': 1.2, 'pose': 'stand_worried', 'face': 'surprise'}]),
-          'SIS': top('SIS', 'push_hands', 'anger', 'JJ', act=[{'t': 0.0, 'pose': 'push_hands'}, {'t': 1.0, 'pose': 'hands_on_hips', 'face': 'smug'}]),
+          # (the engine's rule bodies, the coordinator 27.11: «головы JJ и сестры слиплись»: 1.8 apart, her hands in his
+          # back from the first frame): she stands 2.3 off him, still on the top
+          'SIS': top('SIS', 'push_hands', 'anger', 'JJ', at=(H[0] - 0.1, H[1] + 2.4), act=[{'t': 0.0, 'pose': 'push_hands'}, {'t': 1.0, 'pose': 'hands_on_hips', 'face': 'smug'}]),
           'V2': top('V2', 'push_hands', 'anger', 'JJ', at=VO, act=[{'t': 0.45, 'pose': 'fall_back', 'face': 'surprise', 'move': [2.5, -3.5], 'dur': 0.8, 'lift': 0.6}])},
          duo('JJ', 'SIS'), [('JJ', 'These villagers push really hard, sis!', 1.2), ('SIS', 'Villagers? I am not so sure.')], gaze=False, props=[HILL],
          fx=[fx('crit', 'V2', 0.45), fx('dust', 'V2', 0.9), fx('crumbs', 'V2', 1.0, tex='sand')])

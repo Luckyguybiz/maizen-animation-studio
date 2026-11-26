@@ -310,7 +310,9 @@ quiet()
 POS['V1'] = VW
 
 # C6. the second slaps the back of his head and shows how: arms folded, back straight
-POS['V2'] = (VW[0] + 2.0, VW[1] + 0.4)
+# (the engine's rule bodies, the coordinator 27.11: «двухголовый житель»: 2.0 apart, both leaning in, their heads were one):
+# 2.7 apart, the slap a shove at the back of his head
+POS['V2'] = (VW[0] + 2.7, VW[1] + 0.4)
 t = beat({'V2': A('V2', 'push_hands', 'anger', look='V1', act=[{'t': 0.5, 'pose': 'arms_crossed', 'face': 'smug'}]),
           'V1': A('V1', 'sneak', 'surprise', look='V2', act=[{'t': 0.25, 'pose': 'flinch'}, {'t': 0.7, 'pose': 'stand_worried'}])},
          two('V2', 'V1', d=8.0, lean=0.15), dur=1.5, gaze=False, fx=[fx('crit', 'V1', 0.25)])

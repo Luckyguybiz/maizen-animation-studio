@@ -205,8 +205,10 @@ accept('ground JJ@14', 'JJ лежит лицом в песке')
 POS['MIK'] = (JJD[0] - 1.6, JJD[1] - 0.4)
 # (action-x #10: Mikey runs back and pulls JJ's head out of the sand like a carrot)
 t = beat({'MIK': A('MIK', 'run_happy', 'worry', at=(JJD[0] - 6.0, JJD[1] - 2.0), look=JJD, props=[hold('spade_gold', scale=0.03, side='Left')],
-                   act=[{'t': 0.0, 'walk': [list(POS['MIK'])], 'dur': 0.6, 'run': True}, {'t': 0.65, 'pose': 'pull_back', 'face': 'anger'},
-                        {'t': 1.2, 'pose': 'fall_back', 'face': 'surprise', 'move': [-0.8, 0.0], 'dur': 0.3}, {'t': 1.6, 'pose': 'push_hands', 'face': 'joy'}]),
+                   # (the engine's rule bodies, the coordinator 27.11: «Майки стоит в спине JJ»: he stopped 1.6 off JJ, on his
+                   # shoulders; at 3.2 still on the top of his head, which lies 2.75 off his place): he stops past JJ's head to pull it, falls back, and steps up to him again as JJ sits up
+                   act=[{'t': 0.0, 'walk': [[JJD[0] - 4.0, JJD[1] - 0.4]], 'dur': 0.6, 'run': True}, {'t': 0.65, 'pose': 'pull_back', 'face': 'anger'},
+                        {'t': 1.2, 'pose': 'fall_back', 'face': 'surprise', 'move': [-0.8, 0.0], 'dur': 0.3}, {'t': 1.6, 'pose': 'push_hands', 'face': 'joy', 'move': [1.8, 0.0], 'dur': 0.35}]),
           'JJ': A('JJ', 'lying_face_down', 'dizzy', yaw=90, act=[{'t': 1.2, 'pose': 'sit_dizzy', 'lift': 0.6, 'dur': 0.3}])},
          wide('MIK', [JJD[0] - 6.0, 4.0, JJD[1] + 7.0], [JJD[0] - 0.8, 1.6, JJD[1]], 48), [], gaze=False, dur=2.0,
          fx=[fx('poof', 'JJ', 1.2), fx('crumbs', 'JJ', 1.25, tex='sand'), fx('dust', 'JJ', 1.7)])
@@ -232,6 +234,7 @@ t = talk('MIK', "No way! You're my buddy! Up you get!", 'JJ', 'hold_out_r', 'joy
 S['shots'][-1]['actors']['MIK']['props'] = LEFT
 accept('ground JJ@17', 'JJ сидит на песке, Майки помогает ему встать')
 accept('wall JJ@17', 'JJ поднимается с песка, ноги на миг в песке')
+accept('bodies JJ+MIK@17', 'Майки подаёт руку JJ, руки между телами закрыты телом (ложная, сверено кадрами координатором)')
 
 # 18. the «villager» runs right past the two, laughing
 POS['JJ'] = (JJD[0] + 0.5, JJD[1] + 1.5)
