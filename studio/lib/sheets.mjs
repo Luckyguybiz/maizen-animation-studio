@@ -225,13 +225,24 @@ export function finalMisses(film, s0, s1) {
   if (!full || full.plan !== sha(raw) || full.failed) return null;
   return full.misses.filter((m) => m.shot != null && m.shot >= s0 && m.shot <= s1);
 }
+/** готовая отметка фильма для FILM_ACCEPT: место названо сценой и битом (у сцены ручной постановки её планом), у смены
+ *  музыки сценой, с которой начинается новая пьеса. Номер плана фильма в отметку не пишется: он сдвигается при каждой
+ *  подгонке по дублям (26.11.2026: пять номерных отметок за два часа перестали попадать в свои планы) */
+export function filmMark(plan, sc, m) {
+  if (!sc) return '';
+  const k = m.shot - sc.shot0, changes = new Set((plan?._music || []).slice(1).map((p) => p.scenes?.[0]));
+  const next = plan._scenes[plan._scenes.indexOf(sc) + 1];
+  const at = m.rule === 'air' && k === 0 && changes.has(sc.id) ? sc : m.rule === 'air' && m.shot === sc.shot1 && next && changes.has(next.id) ? next : null;
+  const where = at ? `'scene': '${at.id}'` : Array.isArray(sc.beatOf) ? `'scene': '${sc.id}', 'beat': ${sc.beatOf[k]}` : `'scene': '${sc.id}', 'shot': ${k + 1}`;
+  return `: {'gap': '${m.rule}', ${where}, 'why': '<почему так>'}`;
+}
 /** что вписать, чтобы промах не держал финал: строка accept сценария (stagekit: accept KIND ID BEAT почему) или где ещё */
 export function acceptHints(film, misses) {
   const plan = readJson(path.join(SERIES, film, 'render', 'film.json'), null);
   return (misses || []).map((m) => {
     const sc = plan?._scenes?.find((s) => m.shot >= s.shot0 && m.shot <= s.shot1);
     const who = /^([A-Z][A-Z0-9]*):/.exec(String(m.text || ''))?.[1] || '-';
-    if (FILM_WHOLE_RULES.has(m.rule)) return `план ${m.shot} ${m.rule}: мера всего фильма — исправить план или принять в series/tools/film.py (FILM_ACCEPT) с причиной`;
+    if (FILM_WHOLE_RULES.has(m.rule)) return `план ${m.shot} ${m.rule}: мера всего фильма — исправить план или принять в series/tools/film.py (FILM_ACCEPT) с причиной${filmMark(plan, sc, m)}`;
     if (!sc) return `план ${m.shot} ${m.rule}: сцена не найдена в плане фильма`;
     if (!Array.isArray(sc.beatOf)) return `план ${m.shot} ${m.rule}: сцена ручной постановки ${sc.id} — accept в её плане (series/tools/make-${sc.id}.py) с причиной`;
     const beat = (sc.beatOf[m.shot - sc.shot0] ?? 0) + 1;
