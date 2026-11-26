@@ -62,7 +62,9 @@ def main():
     added = []
     for rel in extras(old, only):
         dst = os.path.join(new, rel)
-        if os.path.exists(dst) and rel != 'poses/poses.json':
+        # (a file that is there already is left only when it is the same file: a copy of the library in use, taken to swap
+        # one thing, kept the words font of before and the table put right on 26.11.2026 did not reach it)
+        if os.path.exists(dst) and open(dst, 'rb').read() == open(os.path.join(old, rel), 'rb').read():
             continue
         os.makedirs(os.path.dirname(dst), exist_ok=True)
         shutil.copyfile(os.path.join(old, rel), dst)
