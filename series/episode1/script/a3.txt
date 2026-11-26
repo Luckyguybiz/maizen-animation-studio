@@ -138,7 +138,7 @@ put SIS 50,-23,0 stand_smile joy
 put MIKC 52,-24,0 carry_front love
 accept gaze MIKC 9 JJ убегает с криком: Майки смотрит ему вслед до предела поворота шеи
 accept gaze SIS 9 JJ убегает с криком: сестра смотрит ему вслед до предела поворота шеи
-beat wide SIS dur=2.4 | SIS walk 50,-28 @0.2 | SIS: Mikey, put the cake there. | SIS face joy @0.2 | MIKC hold cake scale=0.45 | MIKC walk 54,-30 @0.4
+beat wide SIS dur=2.4 | SIS walk 50,-28 @0.2 | SIS: Mikey, put the cake there. | SIS face joy @0.2 | MIKC hold cake scale=0.45 | MIKC walk 54,-30 @0.4 | JJ hold spellbook scale=0.3
 beat close JJ | JJ face fear @0.1 | fx sweat JJ @0.2 | JJ hold spellbook scale=0.3 | JJ: Oh no oh no oh no...
 beat medium MIKC | MIKC: Yes, my queen! | MIKC pose carry_front @0.1 | MIKC drop | MIKC pose bow_low @0.8
 beat close SIS | SIS: Where's my spellbook? | SIS pose head_tilt_curious @0.2 | SIS face calm @0.1 | fx emote SIS @0.3 icon=question dur=1.2
@@ -205,6 +205,9 @@ beat wide JJ dur=1.8 | JJ hold glow scale=0.25 | JJ walk -96,-26 -95,-18 -88,-17
 cast JJ
 put JJ -44,-27.5,-90 stand_neutral calm
 prop altar -37.5,0,-27.5 90 1
+accept continuity JJ 1 JJ раскладывает собранное по одному: пыль светокамня кладёт, в руке то яблоко, то цветок
+accept continuity JJ 2 то же
+accept continuity JJ 3 то же
 beat wide JJ dur=1.8 | JJ walk -41.0,-27.5 @0.2 | JJ face joy @0.2 | snd note/harp @0.3 -10
 beat close JJ | JJ: Golden apple... | JJ hold golden scale=0.25 | JJ pose hold_item_forward @0.2 | fx sparkles JJ @0.4 color=255,220,90 | snd random/pop @0.6 -8
 beat medium JJ az=-30 | JJ: ...pink flower... | JJ hold flower scale=0.4 | JJ pose hold_item_forward @0.2 | fx sparkles JJ @0.4 color=255,140,200 | snd random/pop @0.6 -8
