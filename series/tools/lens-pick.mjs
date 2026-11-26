@@ -9,7 +9,7 @@
 // и тела у объектива, столбы и листва перед героями, мелкие фигуры на общих планах, затылки. Проход fix.mjs --crowd
 // подбирает объектив по одной мерке (чужое тело); здесь мерка вся камера плана.
 //
-// Что считается ошибкой плана (вес): back, blocked, sight, lens (3); crowd, screen, fore, veil, hand, small (2);
+// Что считается ошибкой плана (вес): back, blocked, sight, lens, lost «герой плана вне кадра» (3); crowd, screen, fore, veil, hand, small (2);
 // headroom (1). crowd: чужое тело закрывает от 20% кадра (render-blocky --check --crowd); small: лицо героя плана ниже
 // 5% высоты кадра не на первом плане сцены (hero-face той же проверки).
 //
@@ -45,7 +45,7 @@ const FIX_DIR = process.env.MAIZEN_FIX_DIR ? path.resolve(process.env.MAIZEN_FIX
 const SCENES_DIR = DRY ? path.join(WORK, 'scenes') : process.env.MAIZEN_SCENES_DIR ? path.resolve(process.env.MAIZEN_SCENES_DIR) : path.join(EP, 'scenes');
 
 /** вес ошибки камеры по виду строки проверки */
-const WEIGHT = { back: 3, blocked: 3, sight: 3, lens: 3, crowd: 2, screen: 2, fore: 2, veil: 2, hand: 2, small: 2, headroom: 1 };
+const WEIGHT = { back: 3, blocked: 3, sight: 3, lens: 3, lost: 3, crowd: 2, screen: 2, fore: 2, veil: 2, hand: 2, small: 2, headroom: 1 };
 const CROWD_FROM = 20, SMALL = 50;
 /** азимут рецепта объектива, когда бит его не называет (sancho-engine, stager.ts) */
 const RECIPE_AZ = { face: 8, close: 14, medium: 20, full: 24, wide: 28, low: 16, worm: 10, high: 20, top: 0, side: 80, behind: 158 };
@@ -79,6 +79,8 @@ function camErrors(said, firstShot = 1) {
     if (m) { const tall = Number(m[2]); if (tall > 0 && tall < SMALL && Number(m[1]) !== firstShot) add(Number(m[1]), 'small', `лицо ${(tall / 10).toFixed(1)}% кадра`); continue; }
     m = /^([a-z]+)\b[^:]*:/.exec(line);
     if (!m || WEIGHT[m[1]] === undefined || m[1] === 'crowd' || m[1] === 'small') continue;
+    // (lost: только «герой плана вне кадра»; предмет, что двоится или мигает, объективом не лечится)
+    if (m[1] === 'lost' && !line.includes('герой плана вне кадра')) continue;
     for (const x of line.matchAll(/план (\d+)/g)) add(Number(x[1]), m[1], '');
   }
   return by;
