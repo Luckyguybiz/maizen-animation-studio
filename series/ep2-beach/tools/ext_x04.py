@@ -209,7 +209,7 @@ prefer(lambda e: e[2])                       # the lens on the sea side, the hut
 t = beat({'BOSS': A('BOSS', 'arms_crossed_annoyed', 'anger', look='P1', act=[{'t': 0.2, 'pose': 'kick_front'}, {'t': 0.6, 'pose': 'angry_fists'},
                                                                               {'t': 1.4, 'pose': 'kick_front'}, {'t': 1.8, 'pose': 'arms_crossed_annoyed'}]),
           'P1': A('P1', 'sad_slump', 'sad', look='BOSS', act=[{'t': 0.3, 'pose': 'flinch'}, {'t': 0.8, 'pose': 'sad_slump'}])},
-         wide('BOSS', [HUT[0] + 9.0, 9.0, HUT[1] - 22.0], [HUT[0], 2.5, HUT[1] + 3.0], 50, move='push', amt=0.1),
+         wide('BOSS', [HUT[0] + 5.0, 6.0, HUT[1] - 12.0], [HUT[0], 2.8, HUT[1] + 1.0], 48, move='push', amt=0.1),   # (the sheet: from 24 studs the kicks were specks)
          [('BOSS', 'They kicked us out of the contest...', 0.3)], gaze=False,
          fx=[fx('crumbs', 'BOSS', 0.25, tex='sand'), fx('dust', 'BOSS', 0.3), fx('crumbs', 'BOSS', 1.45, tex='sand'), fx('angry', 'BOSS', 0.5)])
 cue(t + 0.3, 'mob/pillager/idle3', -12)
@@ -336,6 +336,9 @@ POS.update(V2=WE, V1=(WE[0] + 0.5, WE[1] + 2.2))
 # 14. they snicker... in the bandits' voice
 talk('V1', 'Nobody will ever know! Ha ha!', 'V2', 'evil_rub_hands', 'smug', alt='laugh_bend',
      more=[('V2', 'Quiet! Villagers do not laugh like bandits!')], others={'V2': ('stand_worried', 'worry')})
+# (the sheet: villagers are taller than the talk's lens height: their heads went out of the top)
+for _k in ('eye', 'look'):
+    S['shots'][-1]['cam'][_k][1] += 0.9
 
 # ---------------------------------------------------------------- back at the stage: the sign-up
 POS.update(V1=(90.5, 46.0), V2=(94.0, 46.5))
@@ -361,7 +364,7 @@ talk('SIS', "New friends? I don't think so...", 'V1', 'head_tilt_curious', 'ange
 
 # 18. JJ: what is it, sis? — nothing... yet
 talk('JJ', 'What is it, sis?', 'SIS', 'head_tilt_curious', 'surprise', alt='stand_smile',
-     more=[('SIS', 'Nothing... yet.')], others={'SIS': ('arms_crossed', 'anger')})
+     more=[('SIS', 'Nothing... yet.')], others={'SIS': ('arms_crossed', 'anger')}, nosplit=True)   # (the sheet: the second angle showed her from behind; the side lens shows both)
 
 for k, why in SILENT:
     accept(f'empty@{k}', why)
