@@ -264,8 +264,10 @@ def hold(kind, side='Right', **kw):
     return p
 
 
-def steps(t0, dur, n=None, base='block/sand/sand', gain=-12):
-    """the sound of steps on the sand from t0 for dur seconds"""
+def steps(t0, dur, n=None, base='step/sand', gain=-12):
+    """the sound of steps on the sand from t0 for dur seconds: the game's footsteps on sand (step/sand1-5, a fraction of a
+    second each). It used to be block/sand/sand1-21, the game's sound of sand blowing: 8-9 s of wind a file, one every
+    0.3-0.5 s, and the steps of a walk piled up into a roar (the editor, 26.11.2026: 537 such cues in the beach plans)"""
     import glob
     n = n or max(2, int(dur / 0.3))
     have = max(1, len(glob.glob(os.path.join(EP, 'sounds', base + '[0-9]*.ogg'))))
