@@ -68,6 +68,8 @@ t = talk('BOSS', "Then don't dig. We'll BORROW some!", 'P2', 'point_side_happy',
          others={'P1': ('head_tilt_curious', 'surprise'), 'P2': ('head_tilt_curious', 'surprise')}, props=[MND])
 cue(t + 0.4, 'mob/pillager/idle2', -12)
 
+# (the sheet, 26.11: the host stood 15 studs off the heap, the statue gag was two specks: he works near it now)
+POS['HOST'] = (POS['HEAP'][0] - 8.0, POS['HEAP'][1] - 3.0)
 # 4. (action №2, in place of «quietly... borrowing»): side, the lens going with him: the first bandit tiptoes to the
 # festival's heap with an empty bucket, scoops it full (sand, a sound) and sneaks back a step
 P1W = (POS['HEAP'][0] - 1.0, POS['HEAP'][1] - 6.0)
@@ -208,7 +210,7 @@ accept('wall BOSS@13', 'главарь по грудь в куче песка')
 # 14. the first: sorry, boss!
 t = beat({'P1': A('P1', 'sit_scared', 'worry', look='BOSS', act=[{'t': 0.4, 'pose': 'sit_point'}]),
           'BOSS': A('BOSS', 'angry_fists', 'anger', look='P1', dy=-1.2)},
-         two('P1', 'BOSS', d=8.0, lean=0.2), [('P1', 'Sorry, boss!')], gaze=False, props=[SANDY, PILE3])
+         two('P1', 'BOSS', d=11.0, lean=0.2, h=4.6, lh=2.4, fov=46), [('P1', 'Sorry, boss!')], gaze=False, props=[SANDY, PILE3])   # (the sheet: from 8 studs the two low heads were cut at the edges)
 accept('ground BOSS@14', 'главарь по грудь в куче песка')
 accept('wall BOSS@14', 'главарь по грудь в куче песка')
 
@@ -217,7 +219,7 @@ accept('wall BOSS@14', 'главарь по грудь в куче песка')
 POS['P2'] = (BO[0] + 3.0, BO[1] - 2.6)
 t = beat({'P2': A('P2', 'reach_table', 'worry', look='BOSS', act=[{'t': 0.2, 'pose': 'dig'}, {'t': 0.8, 'pose': 'salute', 'face': 'joy'}]),
           'BOSS': A('BOSS', 'angry_fists', 'anger', look='P2', dy=-1.2, act=[{'t': 0.6, 'face': 'dizzy'}])},
-         lens('P2', 'BOSS', d=7.4, side=-45), dur=1.5, gaze=False, props=[SANDY],
+         two('P2', 'BOSS', d=10.0, lean=0.15, h=4.6, lh=2.6, fov=46), dur=1.5, gaze=False, props=[SANDY],   # (the sheet: the two heads cut at the edges)
          fx=[fx('crumbs', 'BOSS', 0.25, tex='sand'), fx('crumbs', 'BOSS', 0.55, tex='sand')])
 sand(t + 0.25, -6)
 sand(t + 0.55, -6)
