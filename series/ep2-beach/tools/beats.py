@@ -57,3 +57,27 @@ BEATS = {
         15: {'HOST': [{'t': 0.5, 'pose': 'angry_shout_point', 'dur': 0.25}]},
     },
 }
+
+
+# Throws as the engine's ADR 0018 has them (the coordinator, 26.11: only the throws the check names floating, «ничего не
+# касается», and the shots of open notes, #294): a thing of the place flies out of a hand (`from`) into a hand (`into`),
+# the ends of its arc are the hands of the frame. Keyed by the final number of the shot, then the kind of the thing: a
+# patch for each of its records in the order of the plan (None: as it is). A record given `from` drops the ball worn on
+# that body (it is in the hand until the throw). `ground`: where it lands, it lies on the sand.
+THROWS = {
+    'part2v': {
+        1: {'vball': [{'from': 'BOSS', 'into': 'P1'}, {'from': 'P1', 'into': 'P2'}]},   # the warm-up: boss to P1, P1 bumps it to P2, who catches it
+        11: {'vball': [{'from': 'SIS'}]},                                                # the toss of her serve out of her hand
+        12: {'vball': [None, {'from': 'SIS', 't1': 0.86}]},                              # the serve off her hand, away over the net
+        18: {'vball': [{'from': 'JJ', 't1': 0.76}]},                                     # JJ's spike off his hand
+        19: {'vball': [None, None, {'arc': 0.6, 'ground': True}]},                       # off the pillager's head onto the sand
+        23: {'vball': [None, {'to': [-249.0, 0.5, 26.5], 'arc': 5, 'dur': 0.9, 'ground': True}]},   # off Mikey's head, down on the sand
+        31: {'vball': [{'from': 'SIS', 't1': 0.91}]},                                    # her spike off her hand
+        32: {'vball': [None, {'ground': True}]},                                         # off the boss onto the sand
+        34: {'vball': [{'t0': 0.4}, {'ground': True}]},                                  # out of the sky onto his belly, then the sand
+    },
+    'part5': {
+        7: {'ball': [{'from': 'P1'}]},                                                   # the pillager holds the beach ball
+        9: {'ball': [{'from': 'P1'}]},                                                   # and punches it away out of his hand
+    },
+}

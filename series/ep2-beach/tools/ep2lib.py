@@ -1034,6 +1034,30 @@ def done(music=None):
                         a['act'] = a.get('act', []) + [dict(x) for x in acts]
     except ImportError:
         pass
+    # throws from a hand into a hand (the engine's ADR 0018, tools/beats.py THROWS)
+    try:
+        from beats import THROWS
+        for n, kinds in THROWS.get(pid, {}).items():
+            if n > len(S['shots']):
+                continue
+            sh = S['shots'][n - 1]
+            for kind, patches in kinds.items():
+                recs = [q for q in sh.get('props', []) if q.get('kind') == kind]
+                for i, (q, patch) in enumerate(zip(recs, patches)):
+                    if not patch:
+                        continue
+                    q.update(patch)
+                    # (the first record thrown from a hand is in that hand from the start of the shot: its t0 had been the
+                    # moment of the throw, when the ball was worn on the body before it)
+                    if i == 0 and patch.get('from') and q.get('t0') is not None and abs(q.get('t0', 0) - q.get('tm', 0)) < 1e-6:
+                        q.pop('t0')
+                    who = patch.get('from')
+                    if who and who.split('.')[0] in sh['actors']:
+                        a = sh['actors'][who.split('.')[0]]
+                        a['wear'] = [w for w in a.get('wear', []) if w.get('kind') != kind]
+                        a['props'] = [w for w in a.get('props', []) or [] if w.get('kind') != kind]
+    except ImportError:
+        pass
     waved = waves()
     heard = foley()
     if heard:
