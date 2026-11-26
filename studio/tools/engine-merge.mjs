@@ -113,8 +113,10 @@ if (a.barrier) {
   const copy = path.resolve(wt.dir);
   const gitCopy = (...args) => execFileSync('git', ['-C', copy, ...args], { encoding: 'utf8', windowsHide: true }).trim();
   if (gitCopy('status', '--porcelain', '--untracked-files=no')) fail(4, `в копии ${path.basename(copy)} есть незакоммиченные правки: закоммить, потом сливай`);
-  if (viaQueue({ label: `слияние движка ${branch}: сверка парой и слияние (барьер)`, stage: 'engine' })) await new Promise(() => {});
-  // внутри билета: место в очереди одно, значит рисовать может только задача мимо очереди
+  // (вес больше любого числа мест: барьер занимает очередь целиком. 26.11.2026 мест стало два, и первый барьер встал
+  // рядом с идущей сверкой: отказ через секунду)
+  if (viaQueue({ label: `слияние движка ${branch}: сверка парой и слияние (барьер)`, stage: 'engine', weight: 99 })) await new Promise(() => {});
+  // внутри билета: очередь занята им целиком, значит рисовать может только задача мимо очереди
   const me = process.env.MAIZEN_GPU_TICKET;
   const others = (() => { try { return queueState({ clean: false }).running.filter((t) => t.id !== me && t.stage !== 'ai'); } catch { return []; } })();
   const drawing = (R.list || []).filter((p) => p.draws), drivers = (R.list || []).filter((p) => !p.draws);
