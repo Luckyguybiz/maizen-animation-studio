@@ -1472,6 +1472,41 @@ function autoBoard() {
 }
 setInterval(autoBoard, 30000).unref();
 
+// Регулятор мест очереди видеокарты (координатор 26.11.2026: при одной задаче машина простаивала на ~70%: видеокарта
+// 0-8% и 55 Вт, процессор 25-31%). Два места, пока весь процессор занят не больше чем на 70% (задачи очереди и так идут на половине потоков,
+// machine.json cpu.share), видеокарта берёт не больше
+// 120 Вт и греется не больше 75°C; перешло за предел — сразу одно место (идущие задачи доигрывают), обратно на два —
+// после трёх спокойных замеров подряд. Модели по-прежнему только при пустой очереди (machine.json). Выключение
+// регулятора: STUDIO_GPU_GOVERNOR=0 (места тогда как в config.json).
+const GOV = { maxCpu: 0.7, maxW: 120, maxC: 75, calm: 3, every: 20000 };
+let govPrev = null, govCalm = 0, govLast = null;
+const cpuTimes = () => os.cpus().reduce((a, c) => { a.idle += c.times.idle; a.total += c.times.user + c.times.nice + c.times.sys + c.times.idle + c.times.irq; return a; }, { idle: 0, total: 0 });
+async function governor() {
+  if (process.env.STUDIO_GPU_GOVERNOR === '0') return;
+  const now = cpuTimes();
+  const cpu = govPrev && now.total > govPrev.total ? 1 - (now.idle - govPrev.idle) / (now.total - govPrev.total) : null;
+  govPrev = now;
+  if (cpu == null) return;
+  const gpu = await new Promise((res) => execFile('nvidia-smi', ['--query-gpu=power.draw,temperature.gpu', '--format=csv,noheader,nounits'], { windowsHide: true, timeout: 10000 }, (e, out) => {
+    if (e) return res(null);
+    const [w, c] = String(out).trim().split('\n')[0].split(',').map((x) => Number(x));
+    res(Number.isFinite(w) && Number.isFinite(c) ? { w, c } : null);
+  }));
+  const hot = cpu > GOV.maxCpu || (gpu && (gpu.w > GOV.maxW || gpu.c > GOV.maxC));
+  govCalm = hot ? 0 : govCalm + 1;
+  const want = hot ? 1 : govCalm >= GOV.calm ? 2 : null;
+  govLast = { at: new Date().toISOString(), cpu: Math.round(cpu * 100), w: gpu?.w ?? null, c: gpu?.c ?? null, want };
+  if (want == null) return;
+  let cur;
+  try { cur = queueState({ clean: false }).slots; } catch { return; }
+  if (cur === want) return;
+  writeConfig({ slots: want });
+  const why = hot ? `процессор ${Math.round(cpu * 100)}%${gpu ? `, видеокарта ${gpu.w} Вт, ${gpu.c}°C` : ''} — за пределом (70%, 120 Вт, 75°C)` : `спокойно ${GOV.calm} замера подряд: процессор ${Math.round(cpu * 100)}%${gpu ? `, видеокарта ${gpu.w} Вт, ${gpu.c}°C` : ''}`;
+  log(`регулятор очереди: мест ${cur} -> ${want} (${why})`);
+  sendEvent({ stage: 'machine', status: hot ? 'progress' : 'done', message: `очередь видеокарты: мест ${want} (${why})`, session: 'Студия: регулятор очереди', source: 'agent' }).catch(() => {});
+}
+setInterval(() => { governor().catch(() => {}); }, GOV.every).unref();
+
 function sheetGate(scene) {
   const key = String(scene);
   if (!key.includes('/')) return Sheets.gate(key);
