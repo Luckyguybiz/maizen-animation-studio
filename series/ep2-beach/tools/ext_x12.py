@@ -102,6 +102,10 @@ for g in ('slide', 'wall', 'ground'):
     accept(f'{g} JJ@6', 'JJ падает на спину, сундук у него на животе')
 accept('wall prize@6', 'сундук падает на JJ')
 
+# (vanish-fix 27.11 put the sister back where JJ had moved her aside, right between the lens and him: she covered the
+# hero of the shot): she is out of this lens, aside
+accept('vanish SIS@6', 'JJ отодвинул сестру в сторону, она вне этого объектива: на своём месте она закрывала JJ')
+
 # 7. under the chest, stars round his head: a little help?
 UNDER = [prop('prize', [JL[0] + 1.4, 0.8, JL[1]], scale=CHEST_S)]   # (on his belly: at 1.2 it hung over him, float)
 t = beat({'JJ': A('JJ', 'lying_back', 'dizzy', at=JL, look=(JL[0], JL[1] - 10))},
