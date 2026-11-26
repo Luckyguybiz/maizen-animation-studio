@@ -1,0 +1,752 @@
+// Builds the scenes of the third video («Baby JJ Adopted by a Wolf Pack») from its script with the engine's stager,
+// the way series/tools/stagekit.mjs builds the first video's (the same script format, read by the same rules).
+//   node series/ep3-wolves/tools/stage.mjs [s01,s02]      -> series/ep3-wolves/scenes/<id>/plan.json
+//
+// What is this video's own:
+// - the babies are heroes at 0.6 of a grown hero's height (the cast's `scale`, core evaluate.ts);
+// - the wolves, the chicken and Mikey in his shell are not heroes of the engine (it has no wolf of the game yet): they
+//   are models of cells with a frame for each pose (wolf_props.py), moved as props of the shot. Their lines are the
+//   game's sounds, shown as captions; a beat whose hero is one of them is shot by a lens computed here (lens `point`);
+// - the script's props take the size of this video's models (wolf_props.SCALE), not the script's scale numbers;
+// - rain (no rain in the engine) is drops of light blue glass falling round the hero;
+// - the lines show as words on the screen (no voice takes yet) without the tags of the voices ([whispers]).
+import fs from 'node:fs';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const EP = path.resolve(HERE, '..');
+const SERIES = path.resolve(EP, '..');
+const ENGINE = path.resolve(SERIES, '..', 'sancho-engine');
+const { Stage, takeKey } = await import(pathToFileURL(path.join(ENGINE, 'packages/backends/own/src/stager.ts')).href);
+
+// the sizes of the video's models and their frames, from wolf_props.py
+const PROPS_INFO = JSON.parse(execFileSync(process.env.PYTHON || 'python3', ['-c', `
+import sys, json; sys.dont_write_bytecode = True; sys.path.insert(0, ${JSON.stringify(HERE)})
+import wolf_props as w
+print(json.dumps({'scale': w.SCALE, 'pup': w.PUP_SCALE, 'kinds': sorted(w.PROPS)}))`], { encoding: 'utf8' }));
+const SCALE = PROPS_INFO.scale;
+
+// ---------------------------------------------------------------- the cast
+const BABY = 0.6;
+export const CAST = {
+  BJJ: { role: 'jj_baby', outfit: 1, scale: BABY }, BJJ0: { role: 'jj_baby_plain', outfit: 1, scale: BABY }, BJJW: { role: 'jj_baby_wolf', outfit: 1, scale: BABY },
+  DAD: { role: 'jj_dad', outfit: 1 },
+  BMK: { role: 'mikey_baby', outfit: 1, scale: BABY }, BMKB: { role: 'mikey_baby_bush', outfit: 1, scale: BABY },
+  BOSS: { role: 'pillager_boss', outfit: 1 }, PIL: { role: 'pillager_plain', outfit: 1 }, PIL2: { role: 'pillager', outfit: 1 },
+  VIL: { role: 'villager_vendor', outfit: 1 }, VIL2: { role: 'villager', outfit: 1 },
+  CAM: { role: 'villager', outfit: 1 },
+};
+// baby JJ before the river has both shoes (the scenes of the day before: s02-s05)
+const BEFORE = new Set(['s02', 's03', 's04', 's05']);
+const castOf = (id, scene) => (id === 'BJJ' && BEFORE.has(scene) ? { ...CAST.BJJ, role: 'jj_baby_before' } : CAST[id]);
+const VOICE = { jj_baby: 'jj_baby', jj_dad: 'jj_dad', mikey_baby: 'mikey_baby', pillager_boss: 'pillager_boss', pillager: 'pillager', villager: 'villager' };
+// the colours of the words: the game's chat palette only (the standard's rule words)
+export const SPEAKERS = {
+  BJJ: { color: '#55ffff', voice: 'jj_baby' }, BJJ0: { color: '#55ffff', voice: 'jj_baby' }, BJJW: { color: '#55ffff', voice: 'jj_baby' },
+  DAD: { color: '#ffaa00', voice: 'jj_dad' },
+  BMK: { color: '#55ff55', voice: 'mikey_baby' }, BMKB: { color: '#55ff55', voice: 'mikey_baby' }, BMKS: { color: '#55ff55', voice: 'mikey_baby' },
+  BOSS: { color: '#ff5555', voice: 'pillager_boss' }, PIL: { color: '#aaaaaa', voice: 'pillager_kind' }, PIL2: { color: '#aaaaaa', voice: 'pillager_sleepy' },
+  VIL: { color: '#ffff55', voice: 'villager' }, VIL2: { color: '#ffff55', voice: 'villager' }, CAM: { color: '#ffffff' },
+};
+const STYLE = { BJJ: 'fidgety', BJJ0: 'fidgety', BJJW: 'fidgety', DAD: 'plain', BMK: 'calm', BMKB: 'calm', BOSS: 'commanding', PIL: 'calm', PIL2: 'calm', VIL: 'calm', VIL2: 'calm', CAM: 'plain' };
+export const VOICE_MODEL = { model: 'eleven_v4', stability: 0.5, similarity: 0.75 };
+// the creatures: drawn as props of cells, a model a frame
+const MOBS = {
+  LUNA: { kind: 'wolf', coat: 'pale', scale: SCALE.wolf_pale_stand, color: '#ffffff', speed: [4.5, 9] },
+  ALPHA: { kind: 'wolf', coat: 'black', scale: SCALE.wolf_black_stand, color: '#ffffff', speed: [4.5, 9] },
+  PUP: { kind: 'wolf', coat: 'pale', scale: PROPS_INFO.pup, color: '#ffffff', speed: [4, 7.5] },
+  W2: { kind: 'wolf', coat: 'ashen', scale: SCALE.wolf_ashen_stand, color: '#ffffff', speed: [4.5, 9] },
+  W3: { kind: 'wolf', coat: 'ashen', scale: SCALE.wolf_ashen_stand, color: '#ffffff', speed: [4.5, 9] },
+  CHK: { kind: 'chicken', scale: SCALE.chicken_stand, color: '#ffffff', speed: [3, 6.5] },
+  BMKS: { kind: 'shell', scale: SCALE.mikey_shell, color: '#9be15d', speed: [3, 5] },
+};
+const isMob = (id) => !!MOBS[id];
+// the height of a creature's head over its feet and its length (studs), for lenses and effects
+const headOf = (m) => (m.kind === 'wolf' ? 17 : m.kind === 'chicken' ? 12 : 6) * 2.5 * m.scale;
+const frameKind = (m, frame) => {
+  if (m.kind === 'wolf') return `wolf_${m.coat}_${frame.replace(/^wolf_/, '')}`;
+  if (m.kind === 'chicken') return `chicken_${frame.replace(/^chicken_/, '')}`;
+  return 'mikey_shell';
+};
+const restFrame = (m) => (m.kind === 'wolf' ? 'stand' : m.kind === 'chicken' ? 'stand' : 'shell');
+const validFrame = (m, f) => {
+  const name = String(f).replace(/^(wolf|chicken)_/, '');
+  if (m.kind === 'wolf') return ['stand', 'sit', 'lie', 'howl', 'snarl', 'beg', 'step1', 'step2', 'stand_open', 'sit_open', 'lie_open'].includes(name) ? name : 'stand';
+  if (m.kind === 'chicken') return ['stand', 'peck', 'step1', 'step2'].includes(name) ? name : 'stand';
+  return 'shell';
+};
+
+// ---------------------------------------------------------------- sounds, props
+const SND = path.join(SERIES, 'sounds');
+// the game's sounds that are not in git come from the game itself (26.3, Mojang's asset server, by the launcher's index:
+// ~/maizen-game/sounds); the wolves have their own voices there (classic, big, baby) and no howl: the howl is the
+// wolf's whine drawn out and echoed (series/ep3-wolves/tools/wolf-sounds.sh)
+const GAME_SND = path.join(process.env.HOME || '', 'maizen-game', 'sounds');
+const sound = (name) => { for (const dir of [SND, GAME_SND]) { const f = path.join(dir, `${name}.ogg`); if (fs.existsSync(f)) return f; } return null; };
+const WOLF_VOICE = { LUNA: 'classic', W2: 'classic', W3: 'classic', ALPHA: 'big', PUP: 'baby' };
+function wolfSound(name, who) {
+  const v = WOLF_VOICE[who] ?? 'classic', m = /^mob\/wolf\/([a-z]+)(\d?)$/.exec(name);
+  if (!m) return sound(name);
+  const [, kind, n] = m;
+  if (kind === 'shake') return sound('mob/wolf/shake');
+  if (v === 'baby') {
+    const b = { bark: `ambient${n || 1}`, growl: `angry${n || 1}`, whine: `whine${n || 1}`, howl: null, panting: 'pant1' }[kind];
+    return b ? sound(`mob/wolf/baby/${b}`) : sound(`mob/wolf/classic/howl${n || 1}`);
+  }
+  const f = { bark: `bark${n || 1}`, growl: `growl${n || 1}`, whine: 'whine', howl: `howl${n || 1}`, panting: 'panting' }[kind];
+  return f ? sound(`mob/wolf/${v}/${f}`) : sound(name);
+}
+const soundOfWords = (who, text) => {
+  const t = text.toLowerCase();
+  if (MOBS[who]?.kind === 'chicken') return sound(/bawk!$|hurt/.test(t) && t === 'bawk!' ? 'mob/chicken/hurt1' : 'mob/chicken/say1');
+  const kind = /awoo/.test(t) ? 'howl1' : /gr+|rrr/.test(t) ? 'growl1' : /hm+|hr+/.test(t) ? 'whine1' : 'bark1';
+  return wolfSound(`mob/wolf/${kind}`, who);
+};
+// items of the game on the ground: their size (a block is 1)
+const GROUND_ITEM = { cookie: 0.32, lily_pad: 1.0, keys: 0.35, bone: 0.4, steak: 0.45, potion: 0.4, letter: 0.4, baby_shoe: 0.35, drawing: 0.45 };
+const HELD_CELLS = { headphones: 'hand', umbrella: 'hand', wolf_luna: 'carry' };
+function sizeProp(p) {
+  const k = p.scale ?? 1;
+  if (SCALE[p.kind] !== undefined) return { ...p, scale: +(SCALE[p.kind] * k).toFixed(5) };
+  if (GROUND_ITEM[p.kind] !== undefined) return { ...p, scale: GROUND_ITEM[p.kind] };
+  return p;
+}
+
+// ---------------------------------------------------------------- parsing (the format of stagekit.mjs)
+const num = (s) => Number(s);
+const vec = (s) => s.split(',').map(Number);
+function val(s) {
+  if (/^-?\d+(\.\d+)?$/.test(s)) return Number(s);
+  if (/^-?[\d.]+(,-?[\d.]+)+$/.test(s)) return vec(s);
+  if (s === 'true') return true; if (s === 'false') return false;
+  return s;
+}
+function kv(tokens) {
+  const o = {}, rest = [];
+  for (const t of tokens) { const m = /^([a-zA-Z_][a-zA-Z0-9_]*)=(.*)$/.exec(t); if (m) o[m[1]] = val(m[2]); else rest.push(t); }
+  return { o, rest };
+}
+function atOf(tokens) {
+  const i = tokens.findIndex((t) => t.startsWith('@'));
+  if (i < 0) return { t: 0, rest: tokens };
+  return { t: Number(tokens[i].slice(1)), rest: tokens.filter((_, j) => j !== i) };
+}
+function propOf(tok0) {
+  const { o, rest } = kv(tok0);
+  const [kind, at, yaw, scale] = rest;
+  const p = vec(at);
+  const pr = { kind, at: [p[0], p[1], p[2]], ...(yaw !== undefined ? { yaw: num(yaw) } : {}), ...(scale !== undefined ? { scale: num(scale) } : {}) };
+  for (const k of ['to', 'tm', 'dur', 'spin', 'arc', 'ease', 't0', 't1']) if (o[k] !== undefined) pr[k] = o[k];
+  if (pr.spin !== undefined && !pr.to) pr.to = [...pr.at];
+  return sizeProp(pr);
+}
+export function parseScript(text, file) {
+  const scenes = [];
+  let sc = null;
+  for (const [n, raw] of text.split(/\r?\n/).entries()) {
+    const line = raw.replace(/\s+#.*$/, '').trim();
+    if (!line || line.startsWith('#')) continue;
+    const where = `${path.basename(file)}:${n + 1}`;
+    if (line.startsWith('===')) {
+      const parts = line.slice(3).split('|').map((s) => s.trim());
+      const { o } = kv((parts[2] ?? '').split(/\s+/).filter(Boolean));
+      sc = { id: parts[0], title: parts[1] ?? '', light: o.light ?? 'blocky-plain', doors: o.doors ?? null, ground: o.ground ?? null, cast: [], put: {}, props: [], beats: [], where };
+      scenes.push(sc);
+      continue;
+    }
+    if (!sc) throw new Error(`${where}: строка до первой сцены`);
+    const [head, ...clauses] = line.split('|').map((s) => s.trim());
+    const tok = head.split(/\s+/);
+    if (tok[0] === 'cast') { sc.cast = tok.slice(1); continue; }
+    if (tok[0] === 'put' && tok[2] === 'off') { sc.put[tok[1]] = 'off'; continue; }
+    if (tok[0] === 'put') { const [, id, at, pose, face] = tok; const p = vec(at); sc.put[id] = { place: [p[0], p[1], p[2] ?? 0, ...(p[3] !== undefined ? [p[3]] : [])], pose: pose ?? 'stand_neutral', face: face ?? 'calm' }; continue; }
+    if (tok[0] === 'prop') { sc.props.push(propOf(tok.slice(1))); continue; }
+    if (tok[0] === 'accept') { (sc.accept ??= []).push({ kind: tok[1].replace(/_/g, ' '), who: tok[2], beat: Number(tok[3]) - 1, why: tok.slice(4).join(' ') }); continue; }
+    if (tok[0] !== 'beat') throw new Error(`${where}: не понял «${tok[0]}»`);
+    const [, lens, hero, ...opts] = tok;
+    const { o } = kv(opts);
+    const flags = new Set(opts.filter((t) => !t.includes('=')));
+    const b = { lens, on: hero, where };
+    if (o.dur !== undefined) b.dur = o.dur;
+    if (o.az !== undefined) b.az = o.az;
+    if (o.move) b.move = o.move;
+    if (flags.has('still')) b.move = 'still';
+    if (o.amt !== undefined) b.amount = o.amt;
+    if (o.cast !== undefined) b.cast = o.cast === '-' ? [] : String(o.cast).split(',');
+    if (flags.has('nofx')) b.effects = false;
+    if (o.eye) b.eye = o.eye; if (o.look) b.look = o.look; if (o.fov) b.fov = o.fov;
+    for (const c of clauses) clause(b, c, where);
+    sc.beats.push(b);
+  }
+  return scenes;
+}
+function addAct(b, who, act) { (b.acts ??= {})[who] ??= []; b.acts[who].push(act); }
+function clause(b, c, where) {
+  const m = /^([A-Z][A-Z0-9]*)(?:@([\d.]+))?:\s*(.+)$/.exec(c);
+  if (m) {
+    const say = { who: m[1], text: m[3].trim() };
+    if (m[2] !== undefined) say.t = Number(m[2]);
+    if (!b.say) b.say = say; else (b.more ??= []).push(say);
+    return;
+  }
+  for (const part of c.split(';').map((s) => s.trim()).filter(Boolean)) {
+    const tok = part.split(/\s+/);
+    const { t, rest } = atOf(tok);
+    const { o, rest: r } = kv(rest);
+    const [w0, w1, ...more] = r;
+    switch (w0) {
+      case 'fx': { const f = { type: w1, on: more[0] ?? b.on, t, ...o }; (b.fx ??= []).push(f); continue; }
+      case 'snd': { if (/^mob\/wolf\//.test(w1)) { (b.wsnd ??= []).push({ t, name: w1, gain: more[0] !== undefined ? Number(more[0]) : -6 }); continue; } const f = sound(w1); if (!f) { (b.missing ??= []).push(w1); continue; } b.snd ??= []; b.snd.push([t, f, more[0] !== undefined ? Number(more[0]) : -6]); continue; }
+      case 'set': { if (more[0] === 'off') { (b.set ??= {})[w1] = null; continue; } const s = {}; for (const [k, v] of Object.entries(o)) { if (k === 'at') s.place = Array.isArray(v) ? v : [v]; else s[k] = v; } (b.set ??= {})[w1] = { ...(b.set?.[w1] ?? {}), ...s }; continue; }
+      case 'cam': { b.cam = { ...(b.cam ?? {}), ...o }; continue; }
+      case 'gaze': { b.gaze = /^[A-Z]/.test(w1) ? { on: w1 } : { at: vec(w1) }; continue; }
+      case 'touch': { const tt = { kind: w1, who: more[0], to: more[1], at: t, ...o }; b.touch = [...(b.touch ?? []), tt]; continue; }
+      case 'tag': { (b.tag ??= []).push([Number(w1), Number(more[0]), more.slice(1).join(' ')]); continue; }
+      case 'light': { b.light = w1; continue; }
+      case 'prop': { (b.props ??= []).push(propOf(tok.filter((x) => !x.startsWith('@')).slice(1))); continue; }
+    }
+    const who = w0, verb = w1;
+    if (!/^[A-Z][A-Z0-9]*$/.test(who)) throw new Error(`${where}: не понял «${part}»`);
+    switch (verb) {
+      case 'walk': { const pts = more.filter((x) => /,/.test(x)).map(vec), run = more.includes('run'); addAct(b, who, { t, walk: pts, ...(o.dur !== undefined ? { dur: o.dur } : {}), ...(run ? { gait: 'run' } : {}) }); continue; }
+      case 'pose': addAct(b, who, { t, pose: more[0], dur: 0.35, ease: 'smooth', ...o }); continue;
+      case 'face': addAct(b, who, { t, face: more[0] }); continue;
+      case 'turn': addAct(b, who, { t, turn: Number(more[0]), dur: o.dur ?? 0.35 }); continue;
+      case 'lift': addAct(b, who, { t, lift: Number(more[0]), ...(o.dur !== undefined ? { dur: o.dur } : {}) }); continue;
+      case 'move': addAct(b, who, { t, move: vec(more[0]), dur: o.dur ?? 0.4 }); continue;
+      case 'snore': addAct(b, who, { t, do: 'snore' }); continue;
+      case 'eyes': addAct(b, who, { t, eyes: more[0] }); continue;
+      case 'hold': { const h = { kind: more[0], hand: o.hand ?? 'Right', scale: o.scale }; b.set ??= {}; b.set[who] = { ...(b.set[who] ?? {}), props: [h] }; continue; }
+      case 'drop': { b.set ??= {}; b.set[who] = { ...(b.set[who] ?? {}), props: [] }; continue; }
+    }
+    throw new Error(`${where}: действие «${verb}» не знаю`);
+  }
+}
+
+// ---------------------------------------------------------------- the creatures as props
+const R = Math.PI / 180;
+const fwd = (yaw) => [-Math.sin(yaw * R), -Math.cos(yaw * R)];            // the way a yaw looks (0 north, 90 west)
+const yawOf = (dx, dz) => Math.atan2(-dx, -dz) / R;
+const r3 = (x) => Math.round(x * 1000) / 1000;
+const lerp = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k);
+
+/** The segments of a creature in a beat: { kind, scale, a: [x,y,z], b: [x,y,z], t0, t1, yaw, spin } in beat seconds;
+ *  its state moves on. Its last segment lasts to the end of the beat (t1 Infinity). */
+function mobSegments(id, st, acts) {
+  const m = MOBS[id], out = [];
+  let c = 0;
+  const here = () => [st.x, st.y, st.z];
+  const seg = (t0, t1, frame, a, b, spin = 0, yaw = st.yaw) => { if (t1 > t0 + 1e-6) out.push({ who: id, kind: frameKind(m, frame), scale: m.scale, a, b, t0, t1, yaw, spin }); };
+  const events = [...acts].sort((p, q) => (p.t ?? 0) - (q.t ?? 0));
+  for (const e of events) {
+    const t = Math.max(e.t ?? 0, c);
+    if (t > c) seg(c, t, st.frame, here(), here());
+    c = t;
+    if (e.pose) { st.frame = validFrame(m, e.pose); continue; }
+    if (e.talk !== undefined) {
+      // the jaw opens and shuts by turns (a frame of its own pose with the mouth open), if the pose has one
+      const base = st.frame, open = `${base}_open`;
+      if (m.kind !== 'wolf' || !['stand', 'sit', 'lie'].includes(base)) continue;
+      let tt = c, k = 0;
+      while (tt < c + e.talk - 0.05) { const d = k % 2 ? 0.12 : 0.2; seg(tt, Math.min(c + e.talk, tt + d), k % 2 ? base : open, here(), here()); tt += d; k++; }
+      c = Math.max(c, tt); continue;
+    }
+    if (e.turn !== undefined) {
+      const d = e.dur ?? 0.35;
+      seg(c, c + d, st.frame, here(), here(), e.turn);
+      st.yaw += e.turn; c += d; continue;
+    }
+    if (e.walk) {
+      const run = e.gait === 'run', speed = m.speed[run ? 1 : 0];
+      let pts = [[st.x, st.z], ...e.walk.map((p) => [p[0], p[1]])];
+      const lens = pts.slice(1).map((p, i) => Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1]));
+      const total = lens.reduce((s, x) => s + x, 0);
+      if (total < 1e-3) continue;
+      const dur = e.dur ?? Math.max(0.4, total / speed), step = run ? 0.12 : 0.2;
+      let tt = c, k = 0;
+      for (let i = 1; i < pts.length; i++) {
+        const segDur = dur * lens[i - 1] / total, yaw = yawOf(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+        const n = Math.max(1, Math.round(segDur / step));
+        for (let j = 0; j < n; j++) {
+          const a = lerp(pts[i - 1], pts[i], j / n), b2 = lerp(pts[i - 1], pts[i], (j + 1) / n);
+          const frame = m.kind === 'shell' ? 'shell' : k++ % 2 ? 'step2' : 'step1';
+          seg(tt, tt + segDur / n, frame, [a[0], st.y, a[1]], [b2[0], st.y, b2[1]], 0, yaw);
+          tt += segDur / n;
+        }
+        st.yaw = yaw;
+      }
+      st.x = pts[pts.length - 1][0]; st.z = pts[pts.length - 1][1];
+      if (m.kind !== 'shell' && ['step1', 'step2', 'lie', 'sit'].includes(st.frame)) st.frame = restFrame(m);
+      if (m.kind !== 'shell' && st.frame !== 'snarl' && st.frame !== 'howl' && st.frame !== 'beg') st.frame = restFrame(m);
+      c = tt; continue;
+    }
+    if (e.move) {
+      const d = e.dur ?? 0.4, to = [st.x + e.move[0], st.y, st.z + e.move[1]];
+      seg(c, c + d, st.frame, here(), to);
+      st.x = to[0]; st.z = to[2]; c += d; continue;
+    }
+    if (e.lift !== undefined) {
+      const d = e.dur ?? 0.5, h = Math.abs(e.lift) > 0 ? e.lift : 1;
+      const up = [st.x, st.y + h, st.z];
+      seg(c, c + d / 2, st.frame, here(), up); seg(c + d / 2, c + d, st.frame, up, here());
+      c += d; continue;
+    }
+    // a face, the eyes, a snore: a creature of cells has none
+  }
+  seg(c, Infinity, st.frame, here(), here());
+  return out;
+}
+/** a creature pushes (licks, noses) a hero: it leans half a stud towards it and back */
+function nudge(id, st, at, toPlace) {
+  const m = MOBS[id];
+  const dx = toPlace[0] - st.x, dz = toPlace[1] - st.z, d = Math.hypot(dx, dz) || 1;
+  const k = Math.min(0.8, Math.max(0, d - 1.2)) / d, far = [st.x + dx * k, st.y, st.z + dz * k];
+  return [{ t: at, move: [far[0] - st.x, far[2] - st.z], dur: 0.25 }, { t: at + 0.3, move: [-(far[0] - st.x), -(far[2] - st.z)], dur: 0.3 }];
+}
+
+// ---------------------------------------------------------------- a lens for a creature
+const LENS_OF = { face: [3.4, 0.85, 34], close: [4.6, 0.85, 40], medium: [7.5, 1.4, 44], full: [10, 2.2, 46], wide: [16, 4.5, 50], low: [6, 0.35, 52], side: [8.5, 1.6, 44], high: [10, 9, 48], behind: [8, 2.2, 46] };
+function mobCam(lens, st, m, az = 20, blockers = []) {
+  const [dist, hk, fov] = LENS_OF[lens] ?? LENS_OF.medium;
+  const head = headOf(m), face = fwd(st.yaw);
+  const look = [st.x + face[0] * head * 0.25, st.y + head * (lens === 'low' ? 0.75 : 0.78), st.z + face[1] * head * 0.25];
+  const eyeY = lens === 'low' ? st.y + 1.3 : lens === 'high' ? st.y + 9 : st.y + Math.max(2.4, head * hk);
+  const base = lens === 'side' ? 80 : lens === 'behind' ? 160 : az;
+  // the first side, from the creature's front, whose lens stands clear of the heroes and the things of the place and
+  // sees the creature past them (a lens inside the basket, a fern, a hero's back was the first try's fault)
+  const tries = [base, -base, base + 25, -(base + 25), base + 50, -(base + 50), base + 80, -(base + 80), 120, -120, 150];
+  const clearOf = (eye) => blockers.every((p) => {
+    const ex = eye[0] - p[0], ez = eye[2] - p[1];
+    if (Math.hypot(ex, ez) < p[2] + 1.2) return false;
+    // the line from the lens to the creature must not pass through it
+    const vx = look[0] - eye[0], vz = look[2] - eye[2], L = Math.hypot(vx, vz) || 1;
+    const k = Math.max(0, Math.min(1, ((p[0] - eye[0]) * vx + (p[1] - eye[2]) * vz) / (L * L)));
+    const cx = eye[0] + vx * k - p[0], cz = eye[2] + vz * k - p[1];
+    return k > 0.85 || Math.hypot(cx, cz) > p[2] + 0.4;
+  });
+  let pick = null;
+  for (const side of tries) {
+    const ang = Math.atan2(face[0], face[1]) + side * R;
+    const eye = [look[0] + Math.sin(ang) * dist, eyeY, look[2] + Math.cos(ang) * dist];
+    if (clearOf(eye)) { pick = eye; break; }
+  }
+  if (!pick) { const ang = Math.atan2(face[0], face[1]) + base * R; pick = [look[0] + Math.sin(ang) * dist, eyeY, look[2] + Math.cos(ang) * dist]; }
+  return { eye: pick.map(r3), look: look.map(r3), fov };
+}
+
+// ---------------------------------------------------------------- rain: drops falling round a point
+function rainDrops(center, t0, dur, seed) {
+  let s = seed >>> 0;
+  const rnd = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+  const out = [], fall = 0.32, perCycle = 38;
+  for (let t = t0; t < t0 + dur; t += fall) {
+    for (let i = 0; i < perCycle; i++) {
+      const x = center[0] + (rnd() * 2 - 1) * 9, z = center[2] + (rnd() * 2 - 1) * 9, start = t + rnd() * fall;
+      if (start > t0 + dur) continue;
+      out.push({ kind: 'raindrop', scale: SCALE.raindrop, a: [x, 9, z], b: [x - 0.6, 0, z], t0: start, t1: start + fall, yaw: 0, spin: 0 });
+    }
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------- building
+// the music of each scene: the owner's library (series/sounds/music-km, Kevin MacLeod, CC BY 4.0), by the mood the
+// README asks for: grief Heartbreaking, chases Run Amok and Hyperfun, the hunters Sneaky Snitch and Scheming Weasel,
+// the pack's days Carefree and Fluffing a Duck. One piece a scene, under the sounds; the words have no voices yet.
+const MUSIC = {
+  s01: 'Heartbreaking', s02: 'Carefree', s03: 'Fluffing a Duck', s04: 'Run Amok', s05: 'Run Amok', s06: 'Heartbreaking',
+  s07: 'Sneaky Adventure', s08: 'Heartbreaking', s09: 'Carefree', s10: 'Sneaky Snitch', s11: 'Fluffing a Duck',
+  s12: 'Monkeys Spinning Monkeys', s13: 'Hyperfun', s14: 'Quirky Dog', s15: 'Fluffing a Duck', s16: 'Fun in a Bottle',
+  s17: 'Quirky Dog', s18: 'Sneaky Adventure', s19: 'Carefree', s19b: 'Heartbreaking', s20: 'Scheming Weasel faster',
+  s21: 'Sneaky Snitch', s22: 'Run Amok', s23: 'Hyperfun', s24: 'Heartbreaking', s25: 'Heartbreaking', s26: 'Marty Gots a Plan',
+  s27: 'Heartbreaking', s28: 'Sneaky Snitch', s29: 'Sneaky Adventure', s30: 'Scheming Weasel faster', s31: 'Hyperfun',
+  s32: 'Carefree', s34: 'Hidden Agenda', s35: 'Heartbreaking', s36: 'Run Amok', s37: 'Pixel Peeker Polka - faster',
+  s38: 'Spazzmatica Polka', s39: 'Run Amok', s40: 'Heartbreaking', s41: 'Heartbreaking', s42: 'Carefree', s43: 'Merry Go',
+  s44: 'Heartbreaking', s45: 'Fluffing a Duck', s46: 'Monkeys Spinning Monkeys', s47: 'Life of Riley', s48: 'Life of Riley',
+};
+const musicFile = (id) => { const t = MUSIC[id]; const f = t && path.join(SERIES, 'sounds', 'music-km', `${t}.mp3`); return f && fs.existsSync(f) ? f : null; };
+const SHOW_MOB_WORDS = false;
+// Dad's room (blocks x -41..-32, z -5..2 of the world: inside x -100..-82.5, z -10..2.5 studs): a lens of a shot in it
+// stays inside its walls
+const ROOM = { x0: -100 + 0.7, x1: -82.5 - 0.7, z0: -10 + 0.7, z1: 2.5 - 0.7, y0: 1.2, y1: 6.5 };
+const inRoom = (p) => p[0] > ROOM.x0 - 0.7 && p[0] < ROOM.x1 + 0.7 && p[1] > ROOM.z0 - 0.7 && p[1] < ROOM.z1 + 0.7;
+const STRIP = (text) => text.replace(/\[[^\]]*\]\s*/g, '').replace(/\s+/g, ' ').trim();
+// the lenses the fixer changed (series/ep3-wolves/tools/fix.mjs): series/ep3-wolves/fix/<scene>.json, { beat: { az, lens, cut } }
+export const loadFixes = (id) => { const f = path.join(EP, 'fix', `${id}.json`); return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : {}; };
+export function buildScene(sc, takes = {}, fixes = loadFixes(sc.id)) {
+  const humans = sc.cast.filter((id) => !isMob(id));
+  const mobsHere = sc.cast.filter(isMob);
+  const needCam = true;
+  const castIds = [...humans, ...(needCam ? ['CAM'] : [])];
+  const cast = Object.fromEntries(castIds.map((id) => { const c = castOf(id, sc.id); if (!c) throw new Error(`${sc.where}: героя ${id} нет в CAST`); return [id, c]; }));
+  const speakers = Object.fromEntries(castIds.map((id) => [id, SPEAKERS[id]]));
+  const st = new Stage({
+    id: `ep3-${sc.id}`, fps: 30, width: 1920, height: 1080, cast, speakers,
+    voice: VOICE_MODEL, take: (k) => takes[k] ?? null, sound,
+    // (a hero asleep in bed has no gestures of its own: it rose to point and explain in its sleep, s48)
+    life: true, steps: { look: 'reference' }, gestures: Object.fromEntries(castIds.filter((id) => sc.put[id]?.pose !== 'sleep_back').map((id) => [id, STYLE[id] ?? 'plain'])),
+    rules: true, motion: 1, swing: 6, breath: 0.42, lineAt: 0.18, split: 2.0,
+  });
+  const standing = {};
+  for (const id of humans) {
+    // (a hero without a put comes in later by a `set ... at=`)
+    if (sc.put[id] && sc.put[id] !== 'off') standing[id] = sc.put[id];
+  }
+  // the camera's stand-in: far under the ground, never seen; it holds the lens of a shot that has only creatures
+  standing.CAM = { place: [0, 0, 0, -60], pose: 'stand_neutral', face: 'calm' };
+  const mob = {};
+  for (const id of mobsHere) {
+    const p = sc.put[id];
+    if (!p || p === 'off') { mob[id] = { x: 0, z: 0, y: 0, yaw: 0, frame: restFrame(MOBS[id]), visible: false }; continue; }
+    mob[id] = { x: p.place[0], z: p.place[1], yaw: p.place[2] ?? 0, y: p.place[3] ?? 0, frame: validFrame(MOBS[id], p.pose ?? 'stand'), visible: true };
+  }
+  // a baby carried in a basket (s03, s04: the script puts it on Dad's own spot, three studs up): it sits in the basket
+  // in front of the carrier's chest and goes where the carrier goes, until the script sets it somewhere else
+  const carry = {};
+  for (const [id, p] of Object.entries(standing)) {
+    if ((p.place[3] ?? 0) < 1) continue;
+    const carrier = Object.entries(standing).find(([k, q]) => k !== id && q.pose === 'carry_front' && Math.hypot(q.place[0] - p.place[0], q.place[1] - p.place[1]) < 1);
+    if (!carrier) continue;
+    const basket = sc.props.findIndex((q) => q.kind === 'basket' && Math.hypot(q.at[0] - p.place[0], q.at[2] - p.place[1]) < 1);
+    carry[id] = { by: carrier[0], basket: basket >= 0 ? sc.props.splice(basket, 1)[0] : null, h: 2.2 };
+    const f = fwd(carrier[1].place[2] ?? 0);
+    // (1.7 studs before the chest: nearer, the basket went into Dad's body)
+    p.place = [r3(carrier[1].place[0] + f[0] * 1.7), r3(carrier[1].place[1] + f[1] * 1.7), carrier[1].place[2] ?? 0, carry[id].h];
+  }
+  st.scene([0, 0, 0, 0], standing, sc.light, { ...(sc.ground ? { ground: sc.ground } : {}) });
+  st.step('1');
+  const humanAt = Object.fromEntries(Object.entries(standing).map(([k, v]) => [k, v.place]));
+  const beatOf = [], segsOf = [], mobLinesOf = [], notes = [];
+  for (const [i, b0] of sc.beats.entries()) {
+    const fix = fixes[i] ?? {};
+    const { where, missing, _try, ...beat0 } = { ...b0, ...fix };
+    const beat = JSON.parse(JSON.stringify(beat0));
+    // a hero the beat itself takes off (BMK hides in his shell): the shot is on the first of its cast still there
+    if (beat.set && beat.set[beat.on] === null) {
+      const next = (beat.cast ?? []).find((x) => x !== beat.on && beat.set[x] !== null);
+      if (next) beat.on = next;
+    }
+    // a thing in the right hand of a hero whose right hand goes to the chest or up in the beat (Dad's bag of cookies
+    // rose to his face, s17): it goes in the left hand
+    for (const [who, v] of Object.entries(beat.set ?? {})) {
+      const held = v?.props?.[0];
+      if (!held || held.hand !== 'Right') continue;
+      const poses = (beat.acts?.[who] ?? []).map((x) => x.pose).filter(Boolean);
+      if (poses.some((q) => /hand_on_chest|point_up|cheer_arms_up|hands_up_small|eat_bite/.test(q))) held.hand = 'Left';
+    }
+    // the humans' stands as the beat sets them (for the creatures' touches and looks)
+    for (const [k, v] of Object.entries(beat.set ?? {})) if (!isMob(k) && v?.place) humanAt[k] = v.place;
+    // the creatures: their sets, their acts, their lines
+    const segs = [], lines = [];
+    for (const [k, v] of Object.entries(beat.set ?? {})) {
+      if (!isMob(k)) continue;
+      const s = mob[k];
+      if (v === null) s.visible = false;
+      else {
+        if (v.place) { s.x = v.place[0]; s.z = v.place[1]; if (v.place[2] !== undefined) s.yaw = v.place[2]; s.y = v.place[3] ?? 0; s.visible = true; }
+        if (v.pose) s.frame = validFrame(MOBS[k], v.pose);
+        if (v.props) s.hold = v.props[0]?.kind ?? null;
+      }
+      delete beat.set[k];
+    }
+    if (beat.set && !Object.keys(beat.set).length) delete beat.set;
+    const say = [...(beat.say ? [beat.say] : []), ...(beat.more ?? [])];
+    const humanSay = say.filter((x) => !isMob(x.who));
+    for (const x of say.filter((x) => isMob(x.who))) lines.push({ who: x.who, t: x.t ?? 0.2, text: x.text });
+    delete beat.say; delete beat.more;
+    // the wolves' sounds by the wolf that makes them: the nearest of its lines, or the shot's creature
+    for (const w of beat.wsnd ?? []) {
+      const near = [...lines].sort((p, q) => Math.abs(p.t - w.t) - Math.abs(q.t - w.t))[0];
+      const who = near && Math.abs(near.t - w.t) < 0.9 ? near.who : isMob(beat.on) ? beat.on : mobsHere.find((k) => MOBS[k].kind === 'wolf') ?? 'LUNA';
+      const f = wolfSound(w.name, who);
+      if (f) (beat.snd ??= []).push([w.t, f, w.gain]);
+      if (near && near.who === who) near.voiced = true;
+    }
+    delete beat.wsnd;
+    // a line of a creature with no sound of its own near it: the sound its words say (Grrr a growl, Woof a bark)
+    for (const l of lines) {
+      if (l.voiced) continue;
+      const f = soundOfWords(l.who, l.text);
+      if (f) (beat.snd ??= []).push([l.t, f, -5]);
+    }
+    // its jaw drops while it sounds
+    for (const l of lines) if (MOBS[l.who]?.kind === 'wolf') ((beat.acts ??= {})[l.who] ??= []).push({ t: l.t, talk: Math.min(1.4, 0.45 + 0.05 * l.text.length) });
+    if (humanSay.length) { beat.say = humanSay[0]; if (humanSay.length > 1) beat.more = humanSay.slice(1); }
+    // the lines' words without the tags of the voices; a line of a creature makes the shot long enough to read
+    for (const x of humanSay) { x.tts = x.text; x.text = STRIP(x.text); }
+    if (!humanSay.length && lines.length && beat.dur === undefined) beat.dur = Math.max(1.4, Math.max(...lines.map((l) => l.t + 0.9 + 0.04 * l.text.length)));
+    // the creatures in the shot
+    const listed = beat.cast ? new Set([beat.on, ...beat.cast]) : null;
+    const present = mobsHere.filter((k) => mob[k].visible && (!listed || listed.has(k)));
+    // touches with creatures: a nudge of the creature, nothing for the stager
+    const touches = [];
+    for (const tt of beat.touch ?? []) {
+      if (isMob(tt.who) && humanAt[tt.to]) (beat.acts ??= {})[tt.who] = [...(beat.acts?.[tt.who] ?? []), ...nudge(tt.who, mob[tt.who], tt.at ?? 0.5, humanAt[tt.to])];
+      else if (isMob(tt.who) || isMob(tt.to)) continue;
+      else touches.push(tt);
+    }
+    if (beat.touch) { if (touches.length) beat.touch = touches; else delete beat.touch; }
+    // looks at a creature: at its head
+    if (beat.gaze?.on && isMob(beat.gaze.on)) { const s = mob[beat.gaze.on]; beat.gaze = { at: [s.x, s.y + headOf(MOBS[beat.gaze.on]), s.z] }; }
+    // the lens of a creature's beat (before it moves)
+    let host = null;
+    if (isMob(beat.on)) {
+      const s = mob[beat.on], m = MOBS[beat.on];
+      // what stands round it: the heroes (a radius of 1) and the things of the place (their size)
+      const blockers = [];
+      for (const [k2, p] of Object.entries(humanAt)) if (k2 !== 'CAM' && p) blockers.push([p[0], p[1], 0.9]);
+      for (const k2 of mobsHere) if (k2 !== beat.on && mob[k2].visible) blockers.push([mob[k2].x, mob[k2].z, headOf(MOBS[k2]) * 0.5]);
+      for (const pr of [...sc.props, ...(beat.props ?? [])]) { const r = SCALE[pr.kind] !== undefined ? 1.6 : 0.4; blockers.push([pr.at[0], pr.at[2], r]); if (pr.to) blockers.push([pr.to[0], pr.to[2], r]); }
+      const c = mobCam(beat.lens, s, m, beat.az ?? 20, blockers);
+      const others = (beat.cast ?? humans).filter((x) => !isMob(x) && x !== 'CAM' && standing[x] !== undefined);
+      host = beat.cast ? (others[0] ?? 'CAM') : 'CAM';
+      beat.lens = 'point'; beat.eye = c.eye; beat.look = c.look; beat.fov = c.fov; beat.on = host; beat.cut = false; delete beat.az; delete beat.move; delete beat.amount;
+      if (beat.cast) beat.cast = beat.cast.filter((x) => !isMob(x) && x !== host);
+    } else if (beat.cast) beat.cast = beat.cast.filter((x) => !isMob(x));
+    if (beat.cast && beat.on === 'CAM') beat.cast = beat.cast.filter((x) => x !== 'CAM');
+    // effects on a creature: at its head
+    for (const f of beat.fx ?? []) {
+      if (isMob(f.on)) { const s = mob[f.on]; f.at = [r3(s.x), r3(s.y + headOf(MOBS[f.on]) * 0.9), r3(s.z)]; f.on = beat.on; }
+    }
+    // rain: drops round the hero of the effect
+    const fx = [];
+    for (const f of beat.fx ?? []) {
+      if (f.type !== 'rain') { fx.push(f); continue; }
+      const who = f.on, p = humanAt[who] ?? (mob[who] ? [mob[who].x, mob[who].z] : [0, 0]);
+      segs.push(...rainDrops([p[0], 0, p[1]], f.t ?? 0, f.dur ?? 2.2, i * 7919 + 13));
+    }
+    if (beat.fx) beat.fx = fx;
+    // the creatures' acts become their props' ways
+    for (const k of present) {
+      const acts = beat.acts?.[k] ?? [];
+      const s = mob[k];
+      const pieces = mobSegments(k, s, acts);
+      segs.push(...pieces);
+      if (s.hold) for (const p of pieces) {
+        const f = fwd(p.yaw), h = headOf(MOBS[k]);
+        segs.push({ ...p, kind: s.hold, scale: 0.32, a: [p.a[0] + f[0] * h * 0.5, p.a[1] + h * 0.55, p.a[2] + f[1] * h * 0.5], b: [p.b[0] + f[0] * h * 0.5, p.b[1] + h * 0.55, p.b[2] + f[1] * h * 0.5], spin: 0 });
+      }
+    }
+    // a creature out of the shot still does what the beat says (its place moves on unseen)
+    for (const k of mobsHere) if (!present.includes(k) && beat.acts?.[k]) mobSegments(k, mob[k], beat.acts[k]);
+    for (const k of mobsHere) if (beat.acts?.[k]) delete beat.acts[k];
+    // a mob that is not in the shot still moves on with its acts (nobody sees it)
+    // the humans who ride (sit high on a cart, a train, a wolf): their walk is a ride, not steps
+    for (const [who, acts] of Object.entries(beat.acts ?? {})) {
+      const p = beat.set?.[who]?.place ?? humanAt[who];
+      const high = p && (p[3] ?? 0) > 0.4;
+      if (!high) continue;
+      beat.acts[who] = acts.flatMap((x) => {
+        if (!x.walk) return [x];
+        let from = [p[0], p[1]], out = [], total = 0;
+        const pts = x.walk;
+        for (const q of pts) total += Math.hypot(q[0] - from[0], q[1] - from[1]), from = q;
+        const dur = x.dur ?? Math.max(0.5, total / (x.gait === 'run' ? 9 : 4.5));
+        from = [p[0], p[1]];
+        let t = x.t ?? 0;
+        for (const q of pts) { const d = Math.hypot(q[0] - from[0], q[1] - from[1]); const dd = total ? dur * d / total : dur; out.push({ t, move: [q[0] - from[0], q[1] - from[1]], dur: Math.max(0.05, dd) }); t += dd; from = q; }
+        humanAt[who] = [from[0], from[1], p[2], p[3]];
+        return out;
+      });
+    }
+    for (const [rid, c] of Object.entries(carry)) {
+      if (beat.set?.[rid]?.place || beat.set?.[rid] === null) { delete carry[rid]; continue; }   // the script takes the baby elsewhere
+      const cp = humanAt[c.by], rp = humanAt[rid];
+      if (!cp || !rp) continue;
+      const walks = (beat.acts?.[c.by] ?? []).filter((x) => x.walk);
+      let at = [rp[0], c.h + 0.0, rp[1]], t0 = 0;
+      const pieces = [];
+      for (const w of walks) {
+        let from = [cp[0], cp[1]], total = 0;
+        for (const q of w.walk) { total += Math.hypot(q[0] - from[0], q[1] - from[1]); from = q; }
+        // (the engine's own gait: 8 studs a second at a walk, 15 at a run; a slower walk slid the feet)
+        const dur = w.dur ?? Math.max(0.6, total / (w.gait === 'run' ? 15 : 8));
+        w.dur = r3(dur);
+        const end = w.walk[w.walk.length - 1], dx = end[0] - cp[0], dz = end[1] - cp[1];
+        (beat.acts[rid] ??= []).push({ t: w.t ?? 0, move: [r3(dx), r3(dz)], dur: r3(dur), ease: 'linear' });
+        pieces.push({ t: w.t ?? 0, dur, to: [at[0] + dx, at[1], at[2] + dz] });
+        humanAt[c.by] = [end[0], end[1], cp[2], cp[3]]; humanAt[rid] = [rp[0] + dx, rp[1] + dz, rp[2], rp[3]];
+      }
+      if (c.basket) {
+        const bk = { ...c.basket, at: [r3(at[0]), r3(at[1] - 0.2), r3(at[2])] };
+        if (pieces.length) Object.assign(bk, { to: pieces[0].to.map((v, k) => r3(k === 1 ? v - 0.2 : v)), tm: r3(pieces[0].t), dur: r3(pieces[0].dur), ease: 'linear' });
+        (beat.props ??= []).push(bk);
+      }
+    }
+    // the baby on the water (the river, the reeds' bay) or in a basket a wolf drags: he does not walk, he floats sitting in
+    // his basket; the script names his way as a walk and gives no basket in s05 (it ran on the water)
+    for (const baby of ['BJJ', 'BJJ0', 'BJJW']) {
+      if (!humanAt[baby] || carry[baby]) continue;
+      const onWater = (x, z) => (x > -1 && x < 13 && z < 86) || (x > 11 && x < 31 && z > 94 && z < 113);
+      const p0 = humanAt[baby];
+      const own = beat.acts?.[baby] ?? [];
+      const basketProps = (beat.props ?? []).filter((q) => q.kind === 'basket');
+      let pos = [p0[0], p0[1]], floated = false;
+      beat.acts && (beat.acts[baby] = own.flatMap((x) => {
+        if (!x.walk) return [x];
+        const end = x.walk[x.walk.length - 1];
+        const dragged = basketProps.some((q) => q.to && Math.hypot(q.to[0] - end[0], q.to[2] - end[1]) < 2.5);
+        if (!dragged && !(onWater(pos[0], pos[1]) && onWater(end[0], end[1]))) { pos = end; return [x]; }
+        let total = 0, from = pos;
+        for (const q of x.walk) { total += Math.hypot(q[0] - from[0], q[1] - from[1]); from = q; }
+        const dur = x.dur ?? Math.max(0.6, total / 3.2), out = [];
+        let t = x.t ?? 0; from = pos;
+        for (const q of x.walk) { const d = Math.hypot(q[0] - from[0], q[1] - from[1]), dd = total ? dur * d / total : dur; out.push({ t: r3(t), move: [r3(q[0] - from[0]), r3(q[1] - from[1])], dur: r3(Math.max(0.05, dd)), ease: 'linear' }); t += dd; from = q; }
+        // (the baby and his basket go the same way at the same even speed, or the basket slips out from under him)
+        if (!dragged) (beat.props ??= []).push({ kind: 'basket', at: [r3(pos[0]), -0.7, r3(pos[1])], to: [r3(end[0]), -0.7, r3(end[1])], tm: r3(x.t ?? 0), dur: r3(dur), ease: 'linear', yaw: 0, scale: SCALE.basket });
+        floated = true; pos = end;
+        return out;
+      }));
+      if (beat.acts && !beat.acts[baby]?.length) delete beat.acts[baby];
+      // sitting still on the water: the basket under him (s05 names none)
+      if (!floated && onWater(p0[0], p0[1]) && !basketProps.length && !sc.props.some((q) => q.kind === 'basket' && Math.hypot(q.at[0] - p0[0], q.at[2] - p0[1]) < 2)) {
+        const shown = !beat.cast || beat.cast.includes(baby) || beat.on === baby;
+        if (shown) (beat.props ??= []).push({ kind: 'basket', at: [r3(p0[0]), -0.7, r3(p0[1])], yaw: 0, scale: SCALE.basket });
+      }
+      humanAt[baby] = [pos[0], pos[1], p0[2], p0[3]];
+    }
+    segsOf[i] = segs; mobLinesOf[i] = lines;
+    const before = st.shots.length;
+    try { st.beat(beat); } catch (e) { throw new Error(`${where}: ${e.message}`); }
+    for (let k = before; k < st.shots.length; k++) beatOf[k] = i;
+  }
+  const gameCatalog = path.join(GAME_SND, 'catalog.json');
+  const plan = st.plan({ cues: [], sources: { game: SND, voice: path.join(process.env.STUDIO_VOICE_DIR || path.join(process.env.HOME || '', 'ai-voice', 'work'), 'ep3-wolves'), ...(fs.existsSync(gameCatalog) ? { catalogs: [gameCatalog] } : {}) } }, []);
+  // the times of the shots, and where each beat starts
+  let t = 0;
+  const shotT = plan.shots.map((s) => { const a = t; t += s.dur; return a; });
+  const beatStart = {};
+  plan.shots.forEach((s, k) => { const i = beatOf[k]; if (beatStart[i] === undefined) beatStart[i] = shotT[k]; });
+  // the creatures' segments cut into the shots of their beat
+  plan.shots.forEach((s, k) => {
+    const i = beatOf[k], o = shotT[k] - beatStart[i], d = s.dur;
+    const kept = s.props ?? [];
+    const add = [];
+    for (const g of segsOf[i] ?? []) {
+      const a0 = Math.max(g.t0, o), a1 = Math.min(g.t1, o + d);
+      if (a1 <= a0 + 1e-4) continue;
+      const span = Number.isFinite(g.t1) ? g.t1 - g.t0 : 1, k0 = Number.isFinite(g.t1) ? (a0 - g.t0) / span : 0, k1 = Number.isFinite(g.t1) ? (a1 - g.t0) / span : 0;
+      const p0 = lerp(g.a, g.b, k0), p1 = lerp(g.a, g.b, k1);
+      const yaw0 = g.yaw + g.spin * k0, spin = g.spin * (k1 - k0);
+      const moving = Math.hypot(p1[0] - p0[0], p1[1] - p0[1], p1[2] - p0[2]) > 1e-4 || Math.abs(spin) > 1e-3;
+      const pr = { kind: g.kind, at: p0.map(r3), yaw: r3(yaw0), scale: g.scale };
+      if (moving) Object.assign(pr, { to: p1.map(r3), tm: r3(a0 - o), dur: r3(a1 - a0), ...(Math.abs(spin) > 1e-3 ? { spin: r3(spin) } : {}) });
+      if (a0 - o > 1e-3) pr.t0 = r3(a0 - o);
+      if (a1 < o + d - 1e-3) pr.t1 = r3(a1 - o);
+      add.push(pr);
+    }
+    s.props = [...kept, ...sc.props, ...add];
+  });
+  // a shot whose hero is in Dad's room: its lens computed here, inside the walls (the stager's lens stood outside the
+  // wall and saw the wall: s02, plan 13)
+  const ROOM_LENS = { face: [2.4, 34], close: [3.2, 40], medium: [4.6, 46], full: [5.6, 52], wide: [6.4, 62], low: [4, 52], side: [4.6, 46], behind: [4.6, 46], high: [5, 56], worm: [3, 56], top: [5, 60], point: [4.6, 50] };
+  plan.shots.forEach((s, k) => {
+    const c = s.cam ?? {}, hero = s.actors?.[c.on];
+    if (!hero || !Array.isArray(hero.place) || !inRoom([hero.place[0], hero.place[1]]) || c.on === 'CAM') return;
+    const lens = c.rig ?? 'medium', [dist0, fov] = ROOM_LENS[lens] ?? ROOM_LENS.medium;
+    const role = plan.cast[c.on] ?? {}, k2 = role.scale ?? 1, h = hero.place[3] ?? 0;
+    const headY = h + (hero.pose && /sit|sleep|lie/.test(hero.pose) ? 2.6 : 4.6) * k2;
+    const look = [hero.place[0], headY - (lens === 'wide' || lens === 'full' ? 1.2 * k2 : 0.15), hero.place[1]];
+    const face = fwd(hero.place[2] ?? 0);
+    // what stands in the room besides the hero: the other heroes, the things of the shot (the bathtub hid JJ, s45)
+    const others = [];
+    for (const [id2, a2] of Object.entries(s.actors ?? {})) if (id2 !== c.on && id2 !== 'CAM' && Array.isArray(a2.place)) others.push([a2.place[0], a2.place[1], 0.9 * ((plan.cast[id2] ?? {}).scale ?? 1)]);
+    for (const q of s.props ?? []) if (SCALE[q.kind] !== undefined && !/^bridge|^raindrop/.test(q.kind)) others.push([q.at[0], q.at[2], q.kind === 'bathtub' ? 3.2 : 1.4]);
+    // the furniture of the room (make-forest.py): JJ's bed, the shelf and the table by the west wall, the barrel
+    others.push([-98.75, -7.5, 2.6], [-98.75, 2.5, 2.6], [-81.25, 3.75, 1.8]);
+    const clear = (eye) => others.every((o) => {
+      if (Math.hypot(eye[0] - o[0], eye[2] - o[1]) < o[2] + 0.5) return false;
+      const vx = look[0] - eye[0], vz = look[2] - eye[2], L2 = vx * vx + vz * vz || 1;
+      const k = Math.max(0, Math.min(1, ((o[0] - eye[0]) * vx + (o[1] - eye[2]) * vz) / L2));
+      return k > 0.9 || Math.hypot(eye[0] + vx * k - o[0], eye[2] + vz * k - o[1]) > o[2] * 0.8;
+    });
+    let best = null;
+    for (const side of [20, -20, 40, -40, 60, -60, 0, 80, -80, 100, -100, 130, -130, 160]) {
+      for (let d = dist0; d >= 1.6; d -= 0.4) {
+        const ang = Math.atan2(face[0], face[1]) + side * R;
+        const eye = [look[0] + Math.sin(ang) * d, Math.min(ROOM.y1, Math.max(ROOM.y0, look[1] + (lens === 'low' ? -1.2 : lens === 'high' ? 2 : 0.3))), look[2] + Math.cos(ang) * d];
+        if (eye[0] > ROOM.x0 && eye[0] < ROOM.x1 && eye[2] > ROOM.z0 && eye[2] < ROOM.z1 && clear(eye)) { best = { eye, d }; break; }
+      }
+      if (best && best.d >= dist0 * 0.75) break;
+    }
+    if (!best) return;
+    // a lens that had to come nearer than its size (a wall behind it) widens, so the frame holds as much of the hero
+    const fovNear = Math.min(84, 2 * Math.atan(Math.tan((fov * R) / 2) * dist0 / best.d) / R);
+    s.cam = { on: c.on, eye: best.eye.map(r3), look: look.map(r3), fov: r3(fovNear), ...(c.shake ? { shake: c.shake, shake_t: c.shake_t } : {}), ...(c.punch ? { punch: c.punch, punch_t: c.punch_t } : {}) };
+  });
+  // the old bridge over the river: whole the day before, broken from the storm (s04, its fifth beat) to the end
+  const WHOLE = new Set(['s02', 's03']);
+  plan.shots.forEach((s, k) => {
+    const whole = WHOLE.has(sc.id) || (sc.id === 's04' && beatOf[k] < 4);
+    s.props.push({ kind: whole ? 'bridge_whole' : 'bridge_broken', at: [7.5, 0, 15], yaw: 0, scale: 1 });
+  });
+  // the creatures' lines: captions in their colour
+  plan.captions ??= [];
+  for (const [i, lines] of (SHOW_MOB_WORDS ? mobLinesOf : []).entries()) for (const l of lines ?? []) {
+    const t0 = (beatStart[i] ?? 0) + l.t, len = 0.9 + 0.04 * l.text.length;
+    plan.captions.push({ t0: r3(t0), t1: r3(t0 + len), text: STRIP(l.text), color: MOBS[l.who].color });
+  }
+  const caps = [...plan.captions].sort((p, q) => p.t0 - q.t0);
+  for (let k = 0; k + 1 < caps.length; k++) if (caps[k].t1 > caps[k + 1].t0 - 0.04) caps[k].t1 = r3(caps[k + 1].t0 - 0.04);
+  plan.captions = caps;
+  // no words of the lines on the screen, as the references (the owner, 26.11.2026: «субтитров не делаем, как и в рефах»)
+  for (const l of plan.lines ?? []) { l.sub = false; }
+  // a sleeper on its back
+  for (const s of plan.shots) for (const [id, a] of Object.entries(s.actors)) {
+    if (a.pose !== 'sleep_back') continue;
+    a.neck ??= [30, 0, 0];
+    if (!(a.act ?? []).some((x) => x.eyes)) a.eyes ??= 'closed';
+    for (const x of a.act ?? []) if (x.do === 'snore') x.lying = true;
+    if (s.cam.on === id) s.cam.back = true;
+  }
+  for (const a of fixes._accept ?? []) plan.accept.push(a);
+  for (const a of sc.accept ?? []) beatOf.forEach((b, k) => { if (b === a.beat) plan.accept.push({ gap: a.who === '-' ? `${a.kind}@${k + 1}` : `${a.kind} ${a.who}@${k + 1}`, why: a.why }); });
+  // heroes the script puts up on purpose (a baby in a carried basket, a rider on a wolf, a baby held up, a cart's deck):
+  // nothing of the world under them, and that is meant
+  plan.shots.forEach((s, k) => {
+    for (const [id, a] of Object.entries(s.actors ?? {})) {
+      const h = Array.isArray(a.place) ? a.place[3] ?? 0 : 0;
+      if (h > 0.4) plan.accept.push({ gap: `ground ${id}@${k + 1}`, why: 'герой нарочно над землёй: в корзине на руках, верхом, в руках, на тележке' });
+    }
+  });
+  // the camera's stand-in is under the ground on purpose
+  plan.shots.forEach((s, k) => plan.accept.push({ gap: `ground CAM@${k + 1}`, why: 'держатель объектива под землёй, его не видно' }));
+  // the scene's music: one piece under the whole scene, quiet under the sounds, faded at the end
+  const mf = musicFile(sc.id);
+  if (mf) plan.audio = { ...(plan.audio ?? {}), music: { file: mf, gain: -9, fadeIn: 0.6, fadeOut: 1.2 } };
+  plan.title = sc.title;
+  plan._beatOf = beatOf;
+  const wanted = st.wanted.filter((w) => w.voice).map((w) => ({ ...w, scene: sc.id, key: takeKey(w.voice, VOICE_MODEL.model, VOICE_MODEL.stability, VOICE_MODEL.similarity, w.text) }));
+  return { plan, wanted, notes: st.notes };
+}
+
+// ---------------------------------------------------------------- main
+if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
+  const only = process.argv[2] ? new Set(process.argv[2].split(',')) : null;
+  const dir = path.join(EP, 'script');
+  const files = fs.readdirSync(dir).filter((f) => /^a\d+\.txt$/.test(f)).sort();
+  const takesFile = path.join(EP, 'voice', 'takes.json');
+  const takes = fs.existsSync(takesFile) ? JSON.parse(fs.readFileSync(takesFile, 'utf8')) : {};
+  let total = 0, n = 0;
+  const wanted = [], list = [];
+  for (const f of files) {
+    for (const sc of parseScript(fs.readFileSync(path.join(dir, f), 'utf8'), path.join(dir, f))) {
+      if (only && !only.has(sc.id)) continue;
+      const { plan, wanted: w } = buildScene(sc, takes);
+      const out = path.join(EP, 'scenes', sc.id);
+      fs.mkdirSync(out, { recursive: true });
+      fs.writeFileSync(path.join(out, 'plan.json'), JSON.stringify(plan, null, 1));
+      const dur = plan.shots.reduce((s, x) => s + x.dur, 0);
+      total += dur; n++; wanted.push(...w); list.push(sc.id);
+      console.log(`${sc.id}: ${plan.shots.length} планов, ${dur.toFixed(1)} с, реплик ${plan.lines.length}  ${sc.title}`);
+    }
+  }
+  if (!only) {
+    fs.mkdirSync(path.join(EP, 'voice'), { recursive: true });
+    fs.writeFileSync(path.join(EP, 'voice', 'wanted.json'), JSON.stringify(wanted, null, 1));
+    fs.writeFileSync(path.join(EP, 'scenes', 'film-list.txt'), list.map((id) => `scenes/${id}/plan.json`).join('\n') + '\n');
+  }
+  console.log(`итого ${n} сцен, ${(total / 60).toFixed(1)} мин`);
+}

@@ -331,6 +331,9 @@ def pillagers():
     for n in ('pillager.png', 'pillager.json', 'pillager-helmet.png', 'pillager_boss.png', 'pillager_boss.json', 'pillager_boss-helmet.png', 'pillager_boss-patch.png'):
         shutil.copyfile(os.path.join(BEACH, n), os.path.join(SKINS, n))
     shutil.copyfile(os.path.join(BEACH, 'pillager.png'), os.path.join(SKINS, 'pillager_plain.png'))
+    # the villagers of the first video, as they are (cli-blocky takes one folder of skins)
+    for n in ('villager.png', 'villager.json', 'villager_vendor.png', 'villager_vendor.json', 'villager_vendor-hat.png'):
+        shutil.copyfile(os.path.join(BASE, n), os.path.join(SKINS, n))
     base = {k: v for k, v in read_json(BEACH, 'pillager.json').items() if k not in ('boxes', 'hero')}
     put_json('pillager_plain.json', {'hero': {'name': 'Pillager (no helmet)'}, **base, 'boxes': []})
 
