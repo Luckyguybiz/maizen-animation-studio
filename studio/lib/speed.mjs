@@ -13,6 +13,28 @@ import { loadNotes } from './notes.mjs';
 import { readHistory } from './gpuq.mjs';
 import { aiPrecision, SHEETS } from './sheets.mjs';
 import { idleAfterBoots } from './resume.mjs';
+import { execFileSync } from 'node:child_process';
+import { PROJECT } from './common.mjs';
+
+/** строка «до/после» правки софта (список инженера п. 18: у каждой правки софта замер до и после) */
+export const MARKS = path.join(DATA, 'speed-marks.jsonl');
+export function addMark({ what, before, after, commit, session }) {
+  const rec = { at: new Date().toISOString(), what: String(what || '').slice(0, 300), before: String(before || '').slice(0, 500), after: String(after || '').slice(0, 500), ...(commit ? { commit: String(commit).slice(0, 12) } : {}), ...(session ? { session: String(session).slice(0, 100) } : {}) };
+  if (!rec.what || !rec.before || !rec.after) throw new Error('нужны --what, --before и --after');
+  fs.mkdirSync(DATA, { recursive: true });
+  fs.appendFileSync(MARKS, JSON.stringify(rec) + '\n');
+  return rec;
+}
+function readMarks(since) {
+  try { return fs.readFileSync(MARKS, 'utf8').trim().split('\n').map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter((x) => x && Date.parse(x.at) >= since); } catch { return []; }
+}
+/** коммиты софта студии за окно (студия, её инструменты, общие инструменты серии): у каждого должна быть строка до/после */
+function softCommits(since) {
+  try {
+    const out = execFileSync('git', ['log', `--since=${new Date(since).toISOString()}`, '--format=%h|%s', '--', 'studio/lib', 'studio/bin', 'studio/server.mjs', 'studio/ui', 'studio/tools', 'series/tools'], { cwd: PROJECT, encoding: 'utf8', windowsHide: true, timeout: 10000, maxBuffer: 1 << 24 });
+    return out.trim().split('\n').filter(Boolean).map((l) => { const i = l.indexOf('|'); return { commit: l.slice(0, i), subject: l.slice(i + 1).slice(0, 160) }; });
+  } catch { return null; }
+}
 
 const MIN = 60000;
 const median = (xs) => { const s = xs.filter((x) => Number.isFinite(x)).sort((a, b) => a - b); return s.length ? s[Math.floor((s.length - 1) / 2)] : null; };
@@ -158,10 +180,37 @@ export function speedReport({ hours = 24, now = Date.now() } = {}) {
     seen.known++;
     if (n.seen.old) seen.old++; else if (n.seen.pending) seen.pending++;
   }
+  // ---- п. 18: правок владельца на сцену, ручных шагов аниматора, ожидание решений, мерки до/после у правок софта
+  // правок людей на нарисованную сцену: правки окна на сцены, нарисованные в окне (успешный рендер или черновик)
+  const drawn = new Set(hist.filter((x) => x.code === 0 && x.scene && ['render', 'draft', 'final', 'gpu'].includes(x.stage)).map((x) => x.scene));
+  const noted = new Set(rows.map((r) => r.scene).filter(Boolean));
+  const perScene = { notes: rows.length, drawn: drawn.size, noted: noted.size, perDrawn: drawn.size ? r1(rows.filter((r) => drawn.has(r.scene)).length / drawn.size) : null, perNoted: noted.size ? r1(rows.length / noted.size) : null };
+  // ручные задачи аниматоров в очереди (не студия сама): рендер, черновик, раскадровка, проверки; и сами студией
+  const auto = (x) => /^Студия/.test(String(x.session || ''));
+  const work = hist.filter((x) => ['render', 'draft', 'board', 'plan', 'check', 'sheet', 'final'].includes(x.stage));
+  const bySession = new Map();
+  for (const x of work.filter((y) => !auto(y))) bySession.set(x.session || '—', (bySession.get(x.session || '—') || 0) + 1);
+  const manual = { byHand: work.filter((x) => !auto(x)).length, renderByHand: work.filter((x) => !auto(x) && x.stage === 'render').length, auto: work.filter(auto).length, sessions: [...bySession.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5).map(([session, n]) => ({ session, n })) };
+  // ожидание решения: от проверенного листа сцены (сдана владельцу) до решения по ней
+  const waits = [];
+  for (const [ep, r] of Object.entries(review)) {
+    for (const [id, rec] of Object.entries(r?.scenes || {})) {
+      const chk = readJson(path.join(SHEETS, ep, `${id}.check.json`), null);
+      const ready = chk ? Date.parse(chk.time) : NaN;
+      for (const e of rec.history || []) {
+        const t = Date.parse(e.time);
+        if (t >= since && Number.isFinite(ready) && ready <= t) waits.push((t - ready) / MIN);
+      }
+    }
+  }
+  const decisionWait = { n: waits.length, median: r1(median(waits)), p90: r1(p90(waits)) };
+  const marksList = readMarks(since), commits = softCommits(since);
+  const marked = commits ? commits.filter((c) => marksList.some((m) => m.commit && c.commit.startsWith(m.commit.slice(0, 7)))).length : null;
+  const softMarks = { marks: marksList.slice(-12).reverse(), commits: commits ? commits.length : null, marked, unmarked: commits ? commits.filter((c) => !marksList.some((m) => m.commit && c.commit.startsWith(m.commit.slice(0, 7)))).slice(0, 8) : [] };
   // простой после включения машины (lib/resume.mjs, п. 17): от включения до старта студии и до первой задачи; цель ≤5 мин
   let boots = [];
   try { boots = idleAfterBoots(since); } catch { /* журнала включений нет */ }
-  return { hours, since: new Date(since).toISOString(), now: new Date(now).toISOString(), notes, queue, renders, decisions, fits, seen, boots, ai, marks };
+  return { hours, since: new Date(since).toISOString(), now: new Date(now).toISOString(), notes, queue, renders, decisions, fits, seen, boots, perScene, manual, decisionWait, softMarks, ai, marks };
 }
 
 /** итоги рендеров по журналам очереди (studio/data/logs): где уходит время рендера */
@@ -210,6 +259,10 @@ export function speedText(r) {
     r.ai?.length ? `  проверка кадров моделью: ${r.ai.map((x) => `${x.model} ловит ${x.recall}% правок (${x.caught} из ${x.answered}), находок на кадр ${x.issuesPerFrame}`).join('; ')}` : null,
     r.marks?.marks ? `  точность модели по отметкам аниматоров: ${Object.entries(r.marks.byClass).filter(([, v]) => v.n).map(([k, v]) => `${k} ${Math.round(v.precision * 100)}% из ${v.n}${v.muted ? ' (приглушён)' : ''}`).join(', ')}; разметка листа ${m(r.marks.markMin)} (листов ${r.marks.checks})` : null,
     `  решения по сценам: одобрено ${r.decisions.approved}, «нужны правки» ${r.decisions.changes}${r.decisions.scenes.length ? ` (${r.decisions.scenes.slice(0, 4).map((x) => `${x.scene} ×${x.changes}`).join(', ')})` : ''}`,
+    r.perScene ? `  правок людей на нарисованную сцену: ${r.perScene.perDrawn ?? '—'} (нарисовано сцен ${r.perScene.drawn}, правок к ним ${Math.round((r.perScene.perDrawn || 0) * r.perScene.drawn)}; на сцену с правками ${r.perScene.perNoted ?? '—'}; цель ≤0,5)` : null,
+    r.manual ? `  ручных задач аниматоров в очереди: ${r.manual.byHand} (рендеров ${r.manual.renderByHand}), сами студией: ${r.manual.auto}${r.manual.sessions.length ? `; больше всего: ${r.manual.sessions.map((x) => `${x.session} ${x.n}`).join(', ')}` : ''}` : null,
+    r.decisionWait?.n ? `  ожидание решения по сцене (от проверенного листа): медиана ${m(r.decisionWait.median)}, у 90% не дольше ${m(r.decisionWait.p90)} (решений ${r.decisionWait.n})` : null,
+    r.softMarks ? `  правки софта: коммитов ${r.softMarks.commits ?? '—'}, со строкой до/после ${r.softMarks.marked ?? '—'} (цель — все)${r.softMarks.marks.length ? `; последние: ${r.softMarks.marks.slice(0, 3).map((x) => `${x.what}: ${x.before} → ${x.after}`).join('; ')}` : ''}` : null,
     r.boots?.length ? `  после включения машины: ${r.boots.map((b) => `${new Date(b.boot).toLocaleString('ru-RU')}: студия через ${b.studioMin} мин, первая задача через ${b.firstTaskMin ?? '—'} мин`).join('; ')} (цель ≤5)` : null,
     r.seen?.known ? `  правки с сайта, где известно, что смотрел автор: ${r.seen.known}; к прежней версии ${r.seen.old} (цель 0), «уже исправлено, ролик рисуется» ${r.seen.pending}` : null,
     r.fits && (r.fits.runs || r.fits.failed || r.fits.pending || r.fits.reapproved) ? `  подгонка сцен по дублям (студия сама): ${r.fits.runs}, одобрение сохранено ${r.fits.carried}, постановка изменилась ${r.fits.refused}, не собралось ${r.fits.failed}, отложено ${r.fits.pending}; медиана ${r.fits.sec ?? '—'} с; повторных одобрений после дублей ${r.fits.reapproved} (цель 0)` : null,
