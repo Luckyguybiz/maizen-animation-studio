@@ -94,6 +94,9 @@ export function speedReport({ hours = 24, now = Date.now() } = {}) {
     longestWaits: hist.map((x) => ({ label: x.label, session: x.session, min: Math.round((Number(x.waited) || 0) / 60), at: x.at })).sort((a, b) => b.min - a.min).slice(0, 5),
   };
 
+  // ---- сам рендер (журналы studio/data/logs/*.log: итог render-blocky с фазами, кэшем и скоростью кадра)
+  const renders = renderStats(since);
+
   // ---- решения по сценам: одобрения, «нужны правки» (переделка: сцена вернулась от владельца или менеджера)
   const review = readJson(path.join(DATA, 'review.json'), {}) || {};
   const decisions = { approved: 0, changes: 0, scenes: [] };
@@ -106,7 +109,37 @@ export function speedReport({ hours = 24, now = Date.now() } = {}) {
     }
   }
   decisions.scenes.sort((a, b) => b.changes - a.changes);
-  return { hours, since: new Date(since).toISOString(), now: new Date(now).toISOString(), notes, queue, decisions };
+  return { hours, since: new Date(since).toISOString(), now: new Date(now).toISOString(), notes, queue, renders, decisions };
+}
+
+/** итоги рендеров по журналам очереди (studio/data/logs): где уходит время рендера */
+function renderStats(since) {
+  const dir = path.join(DATA, 'logs');
+  let files = [];
+  try { files = fs.readdirSync(dir).filter((f) => f.endsWith('.log')); } catch { return null; }
+  const out = { runs: 0, wall: 0, phases: {}, shots: 0, cachedShots: 0, drawnFrames: 0, msPerFrame: [], soundMixed: 0, soundCached: 0 };
+  for (const f of files) {
+    const full = path.join(dir, f);
+    let st; try { st = fs.statSync(full); } catch { continue; }
+    if (st.mtimeMs < since || st.size > 8 * 1024 * 1024) continue;
+    let text; try { text = fs.readFileSync(full, 'utf8'); } catch { continue; }
+    const i = text.indexOf('\n{\n'); if (i < 0) continue;
+    const j = text.indexOf('\n}\n', i); if (j < 0) continue;
+    let r; try { r = JSON.parse(text.slice(i + 1, j + 2)); } catch { continue; }
+    if (!r.phases || typeof r.wallSeconds !== 'number') continue;
+    out.runs++; out.wall += r.wallSeconds;
+    for (const [k, v] of Object.entries(r.phases)) out.phases[k] = (out.phases[k] || 0) + (Number(v) || 0);
+    out.shots += Number(r.shots) || 0; out.cachedShots += Number(r.cached) || 0;
+    const drawn = (Number(r.frames) || 0) * ((Number(r.drawn) || 0) / Math.max(1, Number(r.shots) || 1));
+    out.drawnFrames += Math.round(drawn);
+    if (r.msPerDrawnFrame > 0) out.msPerFrame.push(r.msPerDrawnFrame);
+    if (r.sound === 'сведён') out.soundMixed++; else if (r.sound) out.soundCached++;
+  }
+  out.totalMin = Math.round(Object.values(out.phases).reduce((x, v) => x + v, 0) / 60);   // wallSeconds итога: только картинка
+  out.cacheShare = out.shots ? Math.round((100 * out.cachedShots) / out.shots) : null;
+  out.msPerFrame = out.msPerFrame.length ? Math.round(median(out.msPerFrame)) : null;
+  out.phases = Object.entries(out.phases).map(([k, v]) => ({ phase: k, min: Math.round(v / 6) / 10 })).sort((a, b) => b.min - a.min);
+  return out;
 }
 
 /** то же словами (bin/speed.mjs и итог координатору) */
@@ -121,6 +154,7 @@ export function speedText(r) {
     q.longestWaits.length ? `  дольше всего ждали в очереди: ${q.longestWaits.slice(0, 3).map((x) => `${x.label} (${m(x.min)})`).join('; ')}` : null,
     n.waitingHand.length ? `  правки без исполнителя: ${n.waitingHand.map((x) => `#${x.id} ${m(x.min)}`).join(', ')}` : '  правок без исполнителя нет',
     n.longWork.length ? `  дольше всего в работе: ${n.longWork.slice(0, 3).map((x) => `#${x.id} ${x.scene || ''} ${m(x.min)}`).join('; ')}` : null,
+    r.renders ? `  рендер (по журналам с итогом): прогонов ${r.renders.runs}, всего ${m(r.renders.totalMin)}; планы из кэша ${r.renders.cacheShare ?? '—'}%; нарисовано кадров ${r.renders.drawnFrames} (медиана ${r.renders.msPerFrame ?? '—'} мс на кадр); звук сведён заново ${r.renders.soundMixed}, из кэша ${r.renders.soundCached}; фазы: ${r.renders.phases.slice(0, 5).map((x) => `${x.phase} ${m(x.min)}`).join(', ')}` : null,
     `  решения по сценам: одобрено ${r.decisions.approved}, «нужны правки» ${r.decisions.changes}${r.decisions.scenes.length ? ` (${r.decisions.scenes.slice(0, 4).map((x) => `${x.scene} ×${x.changes}`).join(', ')})` : ''}`,
     n.scenes.length ? `  больше всего правок: ${n.scenes.slice(0, 5).map((x) => `${x.scene} ${x.n}`).join(', ')}` : null];
   return out.filter(Boolean).join('\n');

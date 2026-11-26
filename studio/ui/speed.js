@@ -28,7 +28,11 @@ function render() {
     kpi('до передачи исполнителю', m(n.toHanded), 'пачка правок закрывается сама или кнопкой', n.toHanded != null && n.toHanded > 10),
     kpi('правок', String(n.count), `владелец ${n.owner}, менеджер ${n.manager}; исправлено ${n.fixed}; вернулись ${n.reopened}`),
     kpi('очередь: работа / ожидание', `${m(q.runMin)} / ${m(q.waitMin)}`, `задач ${q.count}, сбоев ${q.fails}`, q.waitMin > q.runMin),
-    kpi('решения по сценам', `${d.approved} / ${d.changes}`, 'одобрено / нужны правки'));
+    kpi('решения по сценам', `${d.approved} / ${d.changes}`, 'одобрено / нужны правки'),
+    r.renders ? kpi('рендер: планы из кэша', r.renders.cacheShare == null ? '—' : `${r.renders.cacheShare}%`, `прогонов ${r.renders.runs}, всего ${m(r.renders.totalMin)}; ${r.renders.msPerFrame ?? '—'} мс на нарисованный кадр`, r.renders.cacheShare != null && r.renders.cacheShare < 90) : null,
+    r.renders ? kpi('звук сведён заново / из кэша', `${r.renders.soundMixed} / ${r.renders.soundCached}`, `на звук ушло ${m((r.renders.phases.find((x) => x.phase === 'звук') || {}).min)}`, r.renders.soundMixed > r.renders.soundCached) : null);
+  const phases = r.renders?.phases?.length ? h('div', { class: 'speed-list' }, h('div', { class: 'speed-list-t' }, 'Где уходит время рендера (сумма по прогонам)'),
+    h('table', { class: 'speed-table' }, h('tbody', null, ...r.renders.phases.map((x) => h('tr', null, h('td', null, x.phase), h('td', null, m(x.min))))))) : null;
   const stages = h('table', { class: 'speed-table' },
     h('thead', null, h('tr', null, ...['вид задачи', 'задач', 'работа', 'ожидание', 'медиана ожидания', 'сбои'].map((x) => h('th', null, x)))),
     h('tbody', null, ...q.stages.map((s) => h('tr', null, h('td', null, s.stage), h('td', null, String(s.count)), h('td', null, m(s.runMin)), h('td', { class: s.waitMin > s.runMin ? 'warn' : '' }, m(s.waitMin)), h('td', null, m(s.medianWait)), h('td', { class: s.fails ? 'warn' : '' }, String(s.fails))))));
@@ -37,7 +41,7 @@ function render() {
     h('div', { class: 'muted speed-pad' }, `за ${r.hours} ч, с ${new Date(r.since).toLocaleString('ru-RU')}; посчитано ${new Date(r.now).toLocaleTimeString('ru-RU')}`),
     kpis,
     h('div', { class: 'speed-cols' },
-      h('div', null, h('div', { class: 'speed-list-t' }, 'Очередь видеокарты по видам задач'), stages,
+      h('div', null, h('div', { class: 'speed-list-t' }, 'Очередь видеокарты по видам задач'), stages, phases,
         list('Дольше всего ждали в очереди', q.longestWaits, (x) => `${x.label}: ${m(x.min)}${x.session ? ` («${x.session}»)` : ''}`)),
       h('div', null,
         list('Правки без исполнителя (ждут передачи)', n.waitingHand, (x) => `#${x.id} ${x.scene || ''}: ${m(x.min)}`),
