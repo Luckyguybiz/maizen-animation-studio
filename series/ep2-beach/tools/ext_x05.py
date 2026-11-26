@@ -338,6 +338,9 @@ cue(t + 0.1, 'mob/pillager/idle4', -10)
 # 15. he coughs: ahem... congratulations!
 talk('V1', 'I mean... congratulations, neighbor!', 'SIS', 'wave_hi', 'joy', alt='stand_smile',
      others={'SIS': ('arms_crossed', 'anger')}, fx_=[fx('sweat', 'V1', 0.3)])
+# (the coordinator 27.11: vanish-fix put the second «villager» back near him, and the engine turns a speaker's head to the
+# nearest one: he waved to his mate, not to the sister): the mate is out of this lens
+accept(f'vanish V2@{len(S["shots"])}', 'житель машет сестре: с напарником рядом движок поворачивал его к напарнику (координатор 27.11)')
 
 # 16. the host: the score
 t = talk('HOST', "The score: JJ's team one, our new friends zero!", 'JJ', 'open_palms_explain', 'joy', alt='point_side_happy', props=[CH])

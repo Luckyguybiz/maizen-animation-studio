@@ -83,7 +83,11 @@ accept(f'wall V1@{len(S["shots"])}', 'житель у склона горы, р�
 # his eyes and nods (ext_split gives JJ's line its own lens on his face)
 talk('SIS', 'Watch those two, JJ. Something smells fishy.', 'JJ', 'lean_in', 'anger',
      act=[{'t': 0.0, 'pose': 'lean_in'}, {'t': 1.0, 'pose': 'point_right', 'face': 'smug'}, {'t': 2.0, 'pose': 'arms_crossed_annoyed', 'face': 'anger'}],
-     others={'JJ': A('JJ', 'stand_worried', 'worry', look='SIS', act=[{'t': 1.1, 'pose': 'look_over_shoulder'}, {'t': 2.0, 'pose': 'thinking_chin', 'face': 'anger'}])},
+     others={'JJ': A('JJ', 'stand_worried', 'worry', look='SIS', act=[{'t': 1.1, 'pose': 'look_over_shoulder'}, {'t': 2.0, 'pose': 'thinking_chin', 'face': 'anger'}]),
+             # (the coordinator 27.11: vanish-fix put Mikey back facing her, and her pointing hand met his spade's blade):
+             # turned to the lens, the spade down in his far hand (his left, away from her); the hill behind him leaves no room
+             # further back, and further right is the frame's edge
+             'MIK': A('MIK', 'stand_smile', 'joy', at=(H[0] + 1.3, H[1] + 8.5), look=(H[0] - 5.5, H[1] + 15.5), props=[hold(side='Left', **SPADE)])},
      more=[('JJ', "I'm watching them, sis!")], props=[HILL])
 
 # 5. the host: ready... set... CLIMB!
@@ -310,6 +314,8 @@ steps(t + 0.2, 1.6, gain=-8)
 for w in ('JJ', 'SIS', 'MIK'):
     for g in ('slide', 'ground', 'wall'):
         accept(f'{g} {w}@{len(S["shots"])}', 'герои съезжают с кучи песка и бегут за разбойниками')
+for w in ('BOSS', 'P1'):
+    accept(f'vanish {w}@{len(S["shots"])}', 'разбойники удрали («Run!»), их уже нет на месте, координатор 27.11')
 
 turn_toward()
 for k in range(7, len(S['shots'])):

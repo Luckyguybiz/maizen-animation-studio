@@ -116,8 +116,10 @@ accept('wall MIK@5', 'Майки спотыкается о кучку песка
 
 # 6. ...and lands on his shell's belly and slides down the sand like a sled, faster than anyone
 # (the manager #232: a slide on the belly moved oddly: he sprints instead, a green streak)
+# (the coordinator 27.11, the v4 take made the shot 3.35 s: he stopped at 2.0 and stood, and vanish-fix put him standing
+# in 7 where the sister asks «Was that... Mikey?»): he runs on and out of the frame past the lens's side
 t = beat({'MIK': A('MIK', 'run_happy', 'joy', at=(PILE[0] - 2.0, PILE[1]), look=(PILE[0] - 30.0, PILE[1]),
-                   act=[{'t': 0.0, 'walk': [[PILE[0] - 26.0, PILE[1]]], 'dur': 2.0, 'run': True}]),
+                   act=[{'t': 0.0, 'walk': [[PILE[0] - 26.0, PILE[1]], [PILE[0] - 30.0, PILE[1] + 12.0]], 'dur': 3.05, 'run': True}]),
           'JJ': A('JJ', 'run_happy', 'anger', at=(PILE[0] - 13.0, PILE[1] + 2.2), look=(PILE[0] - 6.0, PILE[1]),   # (the standard's gaze: they look back at him as he speeds up)
                   act=[{'t': 0.9, 'pose': 'jolt_startle', 'face': 'surprise', 'move': [0.0, 2.5], 'dur': 0.4, 'lift': 1.0}, {'t': 1.5, 'pose': 'point_side_happy', 'face': 'laugh'}]),
           'SIS': A('SIS', 'run_happy', 'anger', at=(PILE[0] - 13.5, PILE[1] - 2.2), look=(PILE[0] - 6.0, PILE[1]),
@@ -138,6 +140,7 @@ POS.update(JJ=(-60.0, LANE + 5.0), SIS=(-58.0, LANE - 1.0))
 t = beat({'JJ': A('JJ', 'shocked_freeze', 'surprise', look='SIS', act=[{'t': 0.4, 'pose': 'point_side_happy', 'face': 'laugh'}] + shake(0.6, 2.4, 1.2)),
           'SIS': A('SIS', 'shocked_freeze', 'surprise', look='JJ', act=[{'t': 0.2, 'pose': 'head_tilt_curious'}] + shake(0.4, 2.4, 1.2))},
          duo('SIS', 'JJ', dy=0.0, sign=-1), [('SIS', 'Was that... Mikey?', 0.2), ('JJ', 'Go, Mikey, GO!')], gaze=False)
+accept('vanish MIK@7', 'Майки умчался вперёд: шутка в его пропаже («Was that... Mikey?»), координатор 27.11')
 
 # 8. the bandits look back: a turtle shooting at them across the sand. To the pier!
 POS.update(BOSS=(-72.0, LANE - 6.0), P1=(-68.5, LANE - 2.0))
