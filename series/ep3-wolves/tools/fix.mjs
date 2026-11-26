@@ -4,7 +4,7 @@
 // Another side round the hero first, then another size. Round after round until those are gone or the tries run out.
 // The changes stay in series/ep3-wolves/fix/<scene>.json; stage.mjs reads them.
 //
-//   node series/ep3-wolves/tools/fix.mjs [s01,s02] [--rounds 5] [--jobs 3]
+//   node series/ep3-wolves/tools/fix.mjs [s01,s02] [--rounds 5] [--jobs 3] [--fresh]
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
@@ -21,7 +21,13 @@ const only = args[0] && !args[0].startsWith('--') ? new Set(args[0].split(',')) 
 const ROUNDS = Number(opt('--rounds', 5)), JOBS = Number(opt('--jobs', 3));
 const LENS_GAPS = new Set(['lens', 'sight', 'blocked', 'hand']);
 const LENS_NORMS = new Set(['hand', 'headroom', 'fore', 'veil', 'lost', 'cut']);
-const TRIES = [{ az: 60 }, { az: -60 }, { az: 120 }, { az: -120 }, { az: 30 }, { az: -30 }, { az: 160 }, { az: 90 }, { az: -90 }, { lens: 'medium', az: 40 }, { lens: 'full', az: -40 }, { lens: 'full', az: 100 }, { lens: 'wide', az: 20 }, { lens: 'wide', az: -70 }];
+// the sides that show the face first; from behind only when nothing in front is clean (a lens behind the head took
+// the third try and gave the back of Dad's head for a whole line, s17), and the last a full shot from the front
+// (a wider frame from the front before a profile: at 90 degrees a hand by the face simply went out of sight with the
+// face, and Dad's line was said to the side of his head, s19b)
+const TRIES = [{ az: 60 }, { az: -60 }, { az: 30 }, { az: -30 }, { lens: 'medium', az: 40 }, { lens: 'medium', az: -40 }, { lens: 'full', az: 20 },
+  { lens: 'full', az: -60 }, { az: 90 }, { az: -90 }, { lens: 'wide', az: 20 }, { lens: 'wide', az: -70 }, { az: 120 }, { az: -120 }, { lens: 'full', az: 30 }];
+const FRESH = args.includes('--fresh');      // start from no changes (after the order of the tries changed)
 
 const scenes = fs.readdirSync(path.join(EP, 'script')).filter((f) => /^a\d+\.txt$/.test(f)).sort()
   .flatMap((f) => parseScript(fs.readFileSync(path.join(EP, 'script', f), 'utf8'), path.join(EP, 'script', f)))
@@ -29,7 +35,7 @@ const scenes = fs.readdirSync(path.join(EP, 'script')).filter((f) => /^a\d+\.txt
 
 function check(planFile) {
   return new Promise((resolve) => {
-    const p = spawn(process.execPath, ['--no-warnings', 'packages/backends/own/tools/render-blocky.ts', planFile, '/tmp/ep3-fix.mp4', '--lib', LIB, '--check'], { cwd: ENGINE });
+    const p = spawn(process.execPath, ['--no-warnings', 'packages/backends/own/tools/render-blocky.ts', planFile, '/tmp/ep3-fix.mp4', '--lib', LIB, '--check'], { cwd: ENGINE, windowsHide: true });
     let out = '';
     p.stdout.on('data', (d) => (out += d)); p.stderr.on('data', (d) => (out += d));
     p.on('close', () => resolve(out));
@@ -56,7 +62,7 @@ function lensFaults(out) {
 }
 async function fixScene(sc) {
   const fixFile = path.join(EP, 'fix', `${sc.id}.json`);
-  const fixes = loadFixes(sc.id);
+  const fixes = FRESH ? {} : loadFixes(sc.id);
   const out = path.join(EP, 'scenes', sc.id, 'plan.json');
   let last = [];
   for (let round = 1; round <= ROUNDS; round++) {
