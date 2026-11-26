@@ -117,10 +117,17 @@ cue(t + 0.7, 'random/pop', -8)
 quiet()
 FIN_TO = len(S['shots'])                     # in his hand until here; on his head from the next shot
 
+
+def stroke(t0, t1, step=0.3):
+    """the crawl through the sand (#306, the manager: «персонаж залагал»: the boss lay flat and slid with no limb moving):
+    he rows with his arms in turn (the swim poses of part8b), his chest up and the fin upright over his head"""
+    return [{'t': round(t0 + step * k, 2), 'pose': ('swim_a', 'swim_b')[k % 2], 'dur': 0.25} for k in range(int((t1 - t0) / step + 0.5))]
+
 # B2. he dives flat on the sand and crawls: only the fin shows above it
 BO = POS['BOSS']
-t = beat({'BOSS': A('BOSS', 'lying_face_down', 'smug', look='P1', act=[{'t': 0.2, 'move': [2.5, -1.5], 'dur': 1.6}])},
-         wide('BOSS', [BO[0] - 6.0, 4.5, BO[1] - 8.0], [BO[0] + 1.0, 1.0, BO[1] - 0.5], 46), dur=2.0, gaze=False, props=[BAR],
+# (#306) he rows toward the lens, seen from the sea side ahead of him: the barrel beside him, not before him
+t = beat({'BOSS': A('BOSS', 'swim_b', 'smug', look='P1', act=[{'t': 0.2, 'move': [2.5, -1.5], 'dur': 1.6}] + stroke(0.2, 1.8))},
+         wide('BOSS', [BO[0] + 9.0, 9.5, BO[1] - 12.3], [BO[0] + 1.0, 0.6, BO[1] - 0.8], 44), dur=2.0, gaze=False, props=[BAR],
          fx=[fx('crumbs', 'BOSS', 0.2, tex='sand'), fx('dust', 'BOSS', 0.8), fx('crumbs', 'BOSS', 1.4, tex='sand')])
 cue(t + 0.3, 'block/sand/sand9', -6)
 cue(t + 1.2, 'block/sand/sand10', -8)
@@ -132,7 +139,9 @@ P1P = POS['P1']
 R = 3.2
 ring = [[P1P[0] + R * dx, P1P[1] + R * dz] for dx, dz in ((0, -1), (1, 0), (0, 1), (-1, 0), (0, -1))]
 moves = [{'t': round(0.1 + 0.55 * k, 2), 'move': [ring[k + 1][0] - ring[k][0], ring[k + 1][1] - ring[k][1]], 'dur': 0.55} for k in range(4)]
-t = beat({'BOSS': A('BOSS', 'lying_face_down', 'smug', at=tuple(ring[0]), look='P1', act=moves),
+ys = [yaw_to(ring[k], ring[k + 1]) for k in range(4)]          # (#306) he faces the way he crawls, turning at each corner
+turns = [{'t': round(0.05 + 0.55 * k, 2), 'turn': round((ys[k] - ys[k - 1] + 180) % 360 - 180, 1), 'dur': 0.2} for k in range(1, 4)]
+t = beat({'BOSS': A('BOSS', 'swim_b', 'smug', at=tuple(ring[0]), yaw=ys[0], act=moves + turns + stroke(0.1, 2.3)),
           'P1': A('P1', 'stand_worried', 'surprise', look='BOSS', act=[{'t': 0.3, 'turn': 90, 'dur': 1.6}])},
          wide('P1', [P1P[0] + 0.5, 15.0, P1P[1] - 4.0], [P1P[0], 0.0, P1P[1]], 50), dur=2.5, gaze=False, props=[BAR],
          fx=[fx('crumbs', 'BOSS', round(0.3 + 0.55 * k, 2), tex='sand') for k in range(4)])
@@ -151,7 +160,7 @@ quiet()
 rp = [[P1P[0] + 1.8 * dx, P1P[1] + 1.8 * dz] for dx, dz in ((1, 0), (0, 1), (-1, 0), (0, -1), (1, 0))]
 t = beat({'P1': A('P1', 'run_scared', 'fear', at=tuple(rp[0]), look=tuple(rp[1]), act=[{'t': 0.1, 'walk': rp[1:], 'dur': 2.2, 'run': True}]),
           'P2': A('P2', 'point_laugh', 'laugh', look='P1', act=[{'t': 1.2, 'pose': 'laugh_bend'}]),
-          'BOSS': A('BOSS', 'lying_face_down', 'smug', at=(P1P[0] - 3.5, P1P[1] - 1.0), look='P1', act=[{'t': 0.2, 'move': [1.5, 2.5], 'dur': 2.0}])},
+          'BOSS': A('BOSS', 'swim_b', 'smug', at=(P1P[0] - 3.5, P1P[1] - 1.0), look=(P1P[0] - 2.0, P1P[1] + 1.5), act=[{'t': 0.2, 'move': [1.5, 2.5], 'dur': 2.0}] + stroke(0.2, 2.2))},
          wide('P2', [P1P[0] - 2.0, 6.0, P1P[1] - 13.0], [P1P[0] - 1.5, 2.0, P1P[1]], 50), dur=2.5, gaze=False, props=[BAR])
 cue(t + 0.3, 'mob/pillager/celebrate2', -10)
 steps(t + 0.1, 2.2, gain=-14)
