@@ -566,8 +566,10 @@ def finish(video):
         for n in left:
             print(f"открыта заметка #{n['id']} {n['scene']} {n.get('time')}: {n['text'][:150]}")
         raise SystemExit(f'мастер не собран: открыто заметок владельца по сценам фильма {len(left)}')
-    """chapters of the description by the scenes of the film plan; the master copied with its index at the front
-    (faststart) to series/episode1/master/episode1-4k.mp4 and measured (size, length, loudness, true peak)"""
+    """chapters of the description by the table of publish/META.md (or, without it, by the scenes of the film plan); the
+    master copied with its index at the front (faststart) to series/episode1/master/episode1.mp4 (the final is
+    1920x1080 since the owner's decision of 25.11.2026: the name no longer says 4k) and measured (size, length,
+    loudness, true peak)"""
     film = load(os.path.join(WORK, 'film.json'))
     chapters = []
     for s in film['_scenes']:
@@ -583,13 +585,30 @@ def finish(video):
             kept.append(c)
     lines = [c[1] for c in kept]
     pub = os.path.join(EP, 'publish')
+    # the chapters the coordinator keeps in publish/META.md («| Время | Глава | Сцены |», 27.11.2026) stand before the
+    # list above: timed by the map of the montage this video was cut by (edit/*.map.json that names it), else by the
+    # plan of the film (series/tools/chapters.py)
+    ch = import_module('chapters')
+    meta_file = os.path.join(pub, 'META.md')
+    tabled = os.path.exists(meta_file) and len(ch.table(open(meta_file, encoding='utf-8').read())) >= 3
+    how = ['--order']
+    if tabled:
+        edit = os.path.join(EP, 'edit')
+        for f in (sorted(os.listdir(edit)) if video and os.path.isdir(edit) else []):
+            mv = (load(os.path.join(edit, f), {}).get('video') or '').replace('\\', '/') if f.endswith('.map.json') else ''
+            mv = os.path.join(os.path.dirname(SERIES), mv) if mv and not os.path.isabs(mv) else mv
+            if mv and os.path.exists(mv) and os.path.samefile(mv, video):
+                how = ['--map', os.path.join(edit, f)]
+        lines = ch.main([os.path.basename(EP), *how, '--dry'])
     open(os.path.join(pub, 'chapters.txt'), 'w', encoding='utf-8').write('\n'.join(lines) + '\n')
     tpl = open(os.path.join(pub, 'description.template.md'), encoding='utf-8').read()
     open(os.path.join(pub, 'description.md'), 'w', encoding='utf-8').write(tpl.replace('{CHAPTERS}', 'Chapters:\n' + '\n'.join(lines)).replace('{MUSIC}', music_credit(film)))
+    if tabled:
+        ch.main([os.path.basename(EP), *how])   # (the same lines, and the column of time of the table of META.md)
     print('глав:', len(lines))
     if video:
         os.makedirs(os.path.join(EP, 'master'), exist_ok=True)
-        out = os.path.join(EP, 'master', 'episode1-4k.mp4')
+        out = os.path.join(EP, 'master', 'episode1.mp4')
         subprocess.run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-i', video, '-c', 'copy', '-map', '0', '-movflags', '+faststart', out], check=True)
         pr = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'stream=codec_name,width,height,r_frame_rate:format=duration,size,bit_rate', '-of', 'json', out], capture_output=True, text=True)
         print(pr.stdout)
