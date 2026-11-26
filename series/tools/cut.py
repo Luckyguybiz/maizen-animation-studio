@@ -70,13 +70,17 @@ def rel(p):
 
 def load_sources(edl):
     out = {}
+    # (все источники сверяются за один проход: лист от 25.11 на частях 26.11 падал на первом источнике и молчал про
+    # остальные 22, монтажёр узнавал о них по одному за запуск; холостой прогон 26.11.2026)
+    bad = []
     for sid, spec in edl['sources'].items():
         if isinstance(spec, str):
             d = rel(spec)
             spec = {'video': os.path.join(d, f'{sid}.mp4'), 'plan': os.path.join(d, 'plan.json')}
         video, plan = rel(spec['video']), rel(spec['plan']) if spec.get('plan') else None
         if not os.path.exists(video):
-            raise SystemExit(f'источник {sid}: нет ролика {video}')
+            bad.append(f'источник {sid}: нет ролика {video}')
+            continue
         p = json.load(open(plan, encoding='utf-8')) if plan and os.path.exists(plan) else None
         starts, t = [], 0.0
         for s in (p or {}).get('shots', []):
@@ -84,10 +88,13 @@ def load_sources(edl):
             t += s['dur']
         vlen = probe_dur(video)
         if p and abs(t - vlen) > 2.5 / 30:
-            raise SystemExit(f'источник {sid}: план {t:.2f} с, а ролик {vlen:.2f} с: план не тот, по которому нарисован ролик '
-                             f'(аниматор уже переставил сцену?); заморозь план сданного ролика в edit/plans/{sid}.json')
+            bad.append(f'источник {sid}: план {t:.2f} с ({len(starts)} планов), а ролик {vlen:.2f} с: план не тот, по которому '
+                       f'нарисован ролик (аниматор уже переставил сцену?); заморозь план сданного ролика в edit/plans/{sid}.json')
+            continue
         out[sid] = {'id': sid, 'video': video, 'plan_file': plan, 'plan': p, 'starts': starts, 'plan_len': t,
                     'dur': probe_dur(video), 'stems': spec.get('stems')}
+    if bad:
+        raise SystemExit('\n'.join(bad) + f'\nисточников с расхождением: {len(bad)} из {len(edl["sources"])}')
     return out
 
 
