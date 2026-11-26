@@ -189,14 +189,16 @@ t = beat({'BOSS': A('BOSS', 'look_down', 'surprise', yaw=0, dy=DECK, act=[{'t': 
          fx=[fx('sweat', 'BOSS', 0.4), fx('sweat', 'P1', 1.3)])
 
 # 11b. the second, face to face with his boss: I can't swim very well
-t = beat({'P1': A('P1', 'stand_worried', 'fear', look='BOSS', dy=DECK, props=[hold(**SPADE)], act=shake(0.0, 3.0, 2.0)),
+# (the finals standard on the sheet: he stood 1.2 s still in his own beat): he looks down at the water, back at the boss, shrugs
+t = beat({'P1': A('P1', 'stand_worried', 'fear', look='BOSS', dy=DECK, props=[hold(**SPADE)],
+                  act=[{'t': 0.15, 'pose': 'look_down'}, {'t': 0.9, 'pose': 'stand_worried'}, {'t': 1.6, 'pose': 'shrug', 'face': 'worry'}]),
           'BOSS': A('BOSS', 'stand_worried', 'fear', look='P1', dy=DECK)},
          duo('P1', 'BOSS'), [('P1', "Boss... I can't swim very well...")], gaze={'on': 'P1', 'who': ['BOSS']},
          fx=[fx('sweat', 'P1', 0.4)])
 
 # 12. JJ and the sister arrive on the pier and stop: nowhere to run
 POS.update(JJ=(3.5, -78.0), SIS=(6.5, -79.0))
-t = beat({'JJ': A('JJ', 'angry_fists', 'anger', look='BOSS', dy=DECK, act=calm('angry_fists', 'point_side_happy', 0.0, 4.0, 0.6)),
+t = beat({'JJ': A('JJ', 'angry_fists', 'anger', look='BOSS', dy=DECK, act=[{'t': 0.1, 'pose': 'point_side_happy'}, {'t': 1.0, 'pose': 'angry_fists'}, {'t': 1.8, 'pose': 'cop_stop'}]),   # (standard: 1.4 s still in his beat)
           'SIS': A('SIS', 'hands_on_hips', 'anger', look='BOSS', dy=DECK, act=calm('hands_on_hips', 'angry_fists', 0.1, 4.0, 0.7)),
           'BOSS': A('BOSS', 'stand_worried', 'fear', look='JJ', dy=DECK), 'P1': A('P1', 'stand_worried', 'fear', look='JJ', dy=DECK, props=[hold(**SPADE)])},
          lens('JJ', 'BOSS', d=8.0, side=-50, dy=DECK), [('JJ', 'Nowhere to run now! Give back the spade!', 0.2)],
@@ -272,10 +274,10 @@ accept(f'wall spade_gold@{len(S["shots"])}', 'лопатка летит над �
 # 18. ...and Mikey, running up at last, catches it: my spade!
 POS['MIK'] = (5.0, -76.0)
 t = beat({'MIK': A('MIK', 'hands_up_small', 'surprise', look='P1', dy=DECK, at=(5.0, -70.0),
-                   act=[{'t': 0.0, 'walk': [list(POS['MIK'])], 'dur': 0.6, 'run': True}, {'t': 0.62, 'pose': 'hold_item_forward', 'face': 'surprise'}, {'t': 1.1, 'face': 'joy'}],
+                   act=[{'t': 0.0, 'walk': [list(POS['MIK'])], 'dur': 0.6, 'run': True}, {'t': 0.62, 'pose': 'hold_item_forward', 'face': 'surprise'}, {'t': 1.1, 'pose': 'hold_up_trophy', 'face': 'joy'}],   # (the sheet: held before him the spade covered half his face; he lifts it high)
                    props=[hold(t0=0.85, **SPADE)])},
          lens('MIK', 'P1', d=7.5, side=50, dy=DECK), [('MIK', 'Got it! MY golden spade!', 0.9)], gaze=False,
-         props=[prop('spade_gold', [5.0, DECK + 8.0, -77.0], to=[5.0, DECK + 3.6, -76.9], tm=0.0, dur=0.85, scale=0.035, t1=0.85)],   # (#234: into his hands)
+         props=[prop('spade_gold', [5.0, DECK + 8.0, -77.0], to=[5.0, DECK + 2.6, -76.7], tm=0.0, dur=0.85, scale=0.035, t1=0.85)],   # (#234: into his hands; the sheet: at the chest, not over his head)
          fx=[fx('sparkles', 'MIK', 1.0), fx('hearts', 'MIK', 1.4)])
 cue(t + 0.9, 'random/levelup', -12)
 accept(f'slide MIK@{len(S["shots"])}', 'Майки вбегает на пирс')
@@ -284,7 +286,8 @@ accept('wall P1@19', 'разбойник прижимает лопатку к с
 
 # 19. the second bandit looks at the water, at them, at the water: wait for me, boss! a jump and a splash
 t = beat({'P1': A('P1', 'stand_worried', 'fear', look='JJ', dy=DECK,
-                  act=[{'t': 0.2, 'turn': 0, 'dur': 0.3}, {'t': 1.2, 'pose': 'fall_forward', 'move': [0.0, -9.0], 'dur': 0.7, 'lift': 2.0}])},
+                  act=[{'t': 0.2, 'turn': 0, 'dur': 0.3}, {'t': 0.45, 'pose': 'look_down'}, {'t': 0.8, 'pose': 'wind_up_r', 'face': 'shout'},   # (the sheet: he stood with his arms down before the jump)
+                       {'t': 1.2, 'pose': 'fall_forward', 'move': [0.0, -9.0], 'dur': 0.7, 'lift': 2.0}])},
          wide('P1', [20.0, 6.0, -86.0], [6.0, 3.8, -95.0], 48),
          [('P1', 'Wait for me, boss! Cannonball!', 0.2)], gaze=False,
          fx=[{'type': 'splash', 't': 1.9, 'at': [6.5, 0.3, -104.0], 'count': 30, 'fall': 0}])
@@ -310,14 +313,15 @@ t = beat({'JJ': A('JJ', 'point_side_happy', 'laugh', look='SIS', dy=DECK, act=ca
 
 # 21. on the pier: the three, the spade, bullseye
 POS.update(JJ=(3.0, -80.0), SIS=(6.0, -81.0), MIK=(1.0, -76.5))
-t = beat({'SIS': A('SIS', 'proud_hands_hips', 'smug', look='JJ', dy=DECK, act=calm('proud_hands_hips', 'proud_chest_out', 0.0, 3.0, 0.8)),
+t = beat({'SIS': A('SIS', 'proud_hands_hips', 'smug', look='JJ', dy=DECK, act=[{'t': 0.05, 'pose': 'jump_joy', 'face': 'laugh', 'lift': 0.6, 'dur': 0.4}, {'t': 0.6, 'pose': 'fist_pump'}, {'t': 1.1, 'pose': 'proud_hands_hips', 'face': 'smug'}] + calm('proud_hands_hips', 'proud_chest_out', 1.6, 3.0, 0.8)),   # (standard: 1.2 s still in her beat)
           'JJ': A('JJ', 'laugh_bend', 'laugh', look='SIS', dy=DECK, act=calm('laugh_bend', 'point_side_happy', 0.0, 3.0, 0.5)),
           'MIK': A('MIK', 'hold_item_forward', 'joy', look='SIS', dy=DECK, props=[hold(**SPADE)])},
          duo('SIS', 'JJ', d=9.5, fov=46), [('SIS', 'Bullseye!', 0.2), ('JJ', 'Sis, that was AWESOME!')],
          gaze=False, fx=[fx('sparkles', 'SIS', 0.3)])
 
 # 22. Mikey hugs his spade
-talk('MIK', 'You are never leaving my hand again, golden spade!', 'JJ', 'hold_item_forward', 'love', alt='hands_up_small', side=-56,
+talk('MIK', 'You are never leaving my hand again, golden spade!', 'JJ', 'hold_item_forward', 'love', side=-56,
+     act=[{'t': 0.0, 'pose': 'hold_item_forward'}, {'t': 0.4, 'pose': 'hug_tight'}, {'t': 1.4, 'pose': 'hold_up_trophy', 'face': 'joy'}, {'t': 2.3, 'pose': 'hug_tight', 'face': 'love'}],   # (standard: 2.1 s still in his own beat)
      others={'JJ': A('JJ', 'stand_smile', 'joy', look='MIK', dy=DECK), 'SIS': A('SIS', 'stand_smile', 'joy', look='MIK', dy=DECK)},
      fx_=[fx('hearts', 'MIK', 0.3)])
 sh = S['shots'][-1]
@@ -330,10 +334,11 @@ sh['cam']['look'][1] += DECK
 POS.update(JJ=(3.0, -80.0), SIS=(6.0, -81.0))
 # (action-x x09 №12, in place of «Come on, boys!..» cut by the editor's map)
 POS.update(MIK=(1.0, -78.0))
-t = beat({'SIS': A('SIS', 'hold_up_trophy', 'laugh', look='JJ', dy=DECK, act=[{'t': 1.4, 'walk': [[6.0, -64.0]], 'dur': 1.6}]),
-          'JJ': A('JJ', 'hands_up_small', 'laugh', look='SIS', dy=DECK, act=[{'t': 0.2, 'pose': 'point_side_happy'}, {'t': 1.45, 'walk': [[3.0, -63.5]], 'dur': 1.6}]),
+# (the sheet: they walked out of the frame and the last frame was an empty pier): a few steps, still in the frame
+t = beat({'SIS': A('SIS', 'hold_up_trophy', 'laugh', look='JJ', dy=DECK, act=[{'t': 1.4, 'walk': [[6.0, -72.0]], 'dur': 1.6}]),
+          'JJ': A('JJ', 'hands_up_small', 'laugh', look='SIS', dy=DECK, act=[{'t': 0.2, 'pose': 'point_side_happy'}, {'t': 1.45, 'walk': [[3.0, -71.5]], 'dur': 1.6}]),
           'MIK': A('MIK', 'hold_item_forward', 'love', look='JJ', dy=DECK, props=[hold(**SPADE)],
-                   act=[{'t': 0.6, 'pose': 'hug_tight'}, {'t': 1.0, 'pose': 'hold_item_forward'}, {'t': 1.5, 'walk': [[1.0, -62.0]], 'dur': 1.6}])},
+                   act=[{'t': 0.6, 'pose': 'hug_tight'}, {'t': 1.0, 'pose': 'hold_item_forward'}, {'t': 1.5, 'walk': [[1.0, -70.0]], 'dur': 1.6}])},
          wide('SIS', [4.0, DECK + 4.5, -94.0], [4.0, DECK + 3.0, -76.0], 48), [], gaze=False, dur=3.2,
          fx=[fx('sparkles', 'SIS', 0.2), fx('hearts', 'MIK', 0.7)])
 cue(t + 0.7, 'random/orb', -10)
