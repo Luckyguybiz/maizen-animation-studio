@@ -383,7 +383,7 @@ export function sceneReviews(ep) {
     let print = null, title = x.name;
     try { const raw = fs.readFileSync(x.plan); print = sha(raw).slice(0, 12); title = JSON.parse(raw.toString('utf8')).title || x.name; } catch { /* плана нет */ }
     const pv = statSafe(x.video), pp = statSafe(x.plan);
-    const drawn = !pv ? null : (!pp || pv.mtimeMs >= pp.mtimeMs - 2000) && pv.mtimeMs >= lt - 2000;
+    const drawn = !pv ? null : (!pp || pv.mtimeMs >= pp.mtimeMs - 2000) && (pv.mtimeMs >= lt - 2000 || Sheets.libStale(ep, x.name, { lt, vm: pv.mtimeMs, pm: pp?.mtimeMs || 0 }) !== true);
     const dur = Number(readJson(x.plan, null)?.shots?.reduce((a, s) => a + (Number(s.dur) || 0), 0)) || 0;
     scenes.push(item(x.name, title, print, drawn, t, t + dur, linesPrint(readJson(x.plan, null)?.lines)));
     t += dur;

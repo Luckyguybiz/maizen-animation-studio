@@ -29,6 +29,50 @@ export function libTime(film) {
   return t;
 }
 
+/**
+ * Ролик части старше библиотеки — это ещё не значит, что его картинка устарела: подмена библиотеки меняет только то, что
+ * в ней поменяли (инженер студии, 26.11.2026: после подмены студия перерисовала все сцены пляжа, хотя по ключам устарели
+ * 3 плана, и сданные сцены потеряли проверку листа). Устаревшей часть считается, только если по нынешней библиотеке ей
+ * есть что рисовать (render-blocky --cache-plan: todo > 0; ключи кусков сменились). Ответ хранится по времени
+ * библиотеки, плана и ролика; пока его нет — null (часть не перерисовывается, лист и решение не снимаются).
+ */
+export const LIBCHECK = path.join(DATA, 'rerender-libcheck.json');
+const ENGINE = path.join(path.dirname(SERIES), 'sancho-engine');
+const libKey = (lt, vm, pm) => `${Math.round(lt / 1000)}|${Math.round(vm / 1000)}|${Math.round(pm / 1000)}`;
+export function libStale(film, id, { lt = libTime(film), vm, pm } = {}) {
+  const all = readJson(LIBCHECK, {}) || {};
+  const r = all[`${film}/${id}`];
+  return r && r.k === libKey(lt, vm, pm) ? r.todo > 0 : null;
+}
+/** проверить ключи одной части, у которой ролик старше библиотеки и ответа ещё нет (сервер зовёт по одной) */
+export async function checkLibOne() {
+  const { execFile } = await import('node:child_process');
+  for (const film of partFilms()) {
+    const lt = libTime(film);
+    let text = '';
+    try { text = fs.readFileSync(path.join(SERIES, film, 'scenes', 'film-list.txt'), 'utf8'); } catch { continue; }
+    for (const l of text.split(/\r?\n/)) {
+      const m = /scenes[\\/]([^\\/]+)[\\/]([^\\/']+\.mp4)/i.exec(l);
+      if (!m) continue;
+      const id = m[1], plan = path.join(SERIES, film, 'scenes', id, 'plan.json'), video = path.join(SERIES, film, 'scenes', id, m[2]);
+      const ps = statSafe(plan), vs = statSafe(video);
+      if (!ps || !vs || lt <= vs.mtimeMs + 2000 || ps.mtimeMs > vs.mtimeMs + 2000) continue;
+      if (libStale(film, id, { lt, vm: vs.mtimeMs, pm: ps.mtimeMs }) !== null) continue;
+      const out = await new Promise((res) => execFile(process.execPath, ['--no-warnings', 'packages/backends/own/tools/render-blocky.ts', plan, path.join(path.dirname(video), '.libcheck.mp4'), '--lib', path.join(SERIES, film, 'lib'), '--cache-plan'],
+        { cwd: ENGINE, encoding: 'utf8', windowsHide: true, timeout: 600000, maxBuffer: 1 << 26 }, (err, so) => res(err ? null : so)));
+      let todo = null;
+      try { const j = JSON.parse(out.slice(out.indexOf('{'), out.lastIndexOf('}') + 1)); todo = Number(j.todo); } catch { /* не разобран */ }
+      if (todo === null || !Number.isFinite(todo)) return { key: `${film}/${id}`, error: true };
+      const all = readJson(LIBCHECK, {}) || {};
+      all[`${film}/${id}`] = { k: libKey(lt, vs.mtimeMs, ps.mtimeMs), todo, at: new Date().toISOString() };
+      fs.mkdirSync(DATA, { recursive: true });
+      writeJsonAtomic(LIBCHECK, all);
+      return { key: `${film}/${id}`, todo };
+    }
+  }
+  return null;
+}
+
 /** фильмы из частей: есть scenes/film-list.txt и нет общего плана render/film.json */
 export function partFilms() {
   try { return fs.readdirSync(SERIES).filter((f) => fs.existsSync(path.join(SERIES, f, 'scenes', 'film-list.txt')) && !fs.existsSync(path.join(SERIES, f, 'render', 'film.json'))); } catch { return []; }
@@ -61,7 +105,8 @@ export function staleParts(now = Date.now(), queued = new Set()) {
       const id = m[1], key = `${film}/${id}`;
       const plan = path.join(SERIES, film, 'scenes', id, 'plan.json'), video = path.join(SERIES, film, 'scenes', id, m[2]);
       const ps = statSafe(plan), vs = statSafe(video);
-      const oldLib = !!vs && lt > vs.mtimeMs + 2000;
+      // ролик старше библиотеки: устарел, только если по ключам есть что рисовать (null — ключи ещё не проверены)
+      const oldLib = !!vs && lt > vs.mtimeMs + 2000 && libStale(film, id, { lt, vm: vs.mtimeMs, pm: ps?.mtimeMs || 0 }) === true;
       if (!ps || (vs && ps.mtimeMs <= vs.mtimeMs + 2000 && !oldLib)) continue;
       const quietMin = Math.floor((now - ps.mtimeMs) / 60000);
       const held = hs[key] || null;

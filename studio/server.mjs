@@ -1433,6 +1433,14 @@ function autoRerender() {
   }
 }
 setInterval(autoRerender, 60000).unref();
+// ключи частей, у которых ролик старше библиотеки (lib/rerender.mjs checkLibOne): по одной части за раз, в фоне
+let libChecking = false;
+setInterval(async () => {
+  if (libChecking) return;
+  libChecking = true;
+  try { const r = await Rerender.checkLibOne(); if (r && !r.error) log(`библиотека новее ролика ${r.key}: ${r.todo ? `по ключам рисовать ${r.todo} планов — перерисуется` : 'по ключам всё в кэше — ролик годен'}`); }
+  catch (e) { log(`ключи частей: ${e.message}`); } finally { libChecking = false; }
+}, 20000).unref();
 
 // Раскадровка сама после правки плана (координатор 26.11.2026: лист раскадровки не позже 2 минут после правки плана,
 // аниматор правит план до полного рендера; lib/board.mjs): часть фильма из частей с планом новее ролика или сцена

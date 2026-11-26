@@ -15,8 +15,8 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { execFile } from 'node:child_process';
 import { DATA, SERIES, STUDIO, readJson, writeJsonAtomic, statSafe, fileUrl } from './common.mjs';
-import { libTime } from './rerender.mjs';
-export { libTime };
+import { libTime, libStale } from './rerender.mjs';
+export { libTime, libStale };
 
 export const SHEETS = path.join(DATA, 'sheets');
 /** классы ошибок, по которым аниматор проходит лист (классы заметок владельца и менеджера 25-26.11.2026) */
@@ -142,7 +142,7 @@ export function filmScenes(film) {
     // план части новее её ролика: ролик показывает прежнюю постановку, лист с него не снимается
     if (statSafe(p.plan).mtimeMs > statSafe(p.video).mtimeMs + 2000) { out.push({ key: `${film}/${p.id}`, film, id: p.id, title: plan.title || p.id, video: null, t0: 0, t1: 0, shots: [], waiting: 'план новее ролика: ждёт перерисовки' }); continue; }
     // ролик нарисован на прежней библиотеке (до её пересборки или подмены): на нём прежний облик предметов и героев
-    if ((lt ??= libTime(film)) > statSafe(p.video).mtimeMs + 2000) { out.push({ key: `${film}/${p.id}`, film, id: p.id, title: plan.title || p.id, video: null, t0: 0, t1: 0, shots: [], waiting: 'библиотека новее ролика: ждёт перерисовки' }); continue; }
+    if ((lt ??= libTime(film)) > statSafe(p.video).mtimeMs + 2000 && libStale(film, p.id, { lt, vm: statSafe(p.video).mtimeMs, pm: statSafe(p.plan).mtimeMs }) === true) { out.push({ key: `${film}/${p.id}`, film, id: p.id, title: plan.title || p.id, video: null, t0: 0, t1: 0, shots: [], waiting: 'библиотека новее ролика: ждёт перерисовки' }); continue; }
     const d = dursOf(plan), shots = []; let t = 0;
     d.forEach((x, i) => { shots.push({ n: i + 1, t0: t, t1: t + x }); t += x; });
     out.push({ key: `${film}/${p.id}`, film, id: p.id, title: plan.title || p.id, video: p.video, t0: 0, t1: t, shots });
@@ -401,7 +401,19 @@ export async function makeSheet(sc) {
     fs.mkdirSync(f.frames, { recursive: true });
     const frames = [];
     shots.forEach((s) => { for (let c = 0; c < 3; c++) { const p = pick.get(`${s.r}:${c}`); if (!p) continue; const name = `r${s.r + 1}c${c + 1}.jpg`; fs.copyFileSync(p.big, path.join(f.frames, name)); frames.push({ row: s.r + 1, col: c + 1, shot: s.n, film: s.film || null, file: name }); } });
-    const meta = { key: sc.key, title: sc.title, video: sc.video, t0: sc.t0, t1: sc.t1, shots: sc.shots.length, source: sourceOf(sc), made: new Date().toISOString(), image: f.image, frames, missing: jobs.length - pick.size };
+    // отпечаток содержимого листа: байты всех его кадров. Ролик перерисован, а кадры те же (кадры из кэша, сменилась
+    // только библиотека в том, чего сцена не показывает): проверка аниматора, отчёт модели и стандарт переносятся на новый
+    // лист (инженер студии, 26.11.2026: после подмены библиотеки сданные сцены пляжа теряли проверку, ~10 минут работы)
+    const content = createHash('sha256');
+    for (const x of frames) content.update(fs.readFileSync(path.join(f.frames, x.file)));
+    const meta = { key: sc.key, title: sc.title, video: sc.video, t0: sc.t0, t1: sc.t1, shots: sc.shots.length, source: sourceOf(sc), made: new Date().toISOString(), image: f.image, frames, missing: jobs.length - pick.size, content: content.digest('hex').slice(0, 24) };
+    const before = readJson(f.meta, null);
+    if (before?.content && before.content === meta.content && before.source !== meta.source) {
+      for (const file of [f.check, f.ai, f.std]) {
+        const rec = readJson(file, null);
+        if (rec && rec.source === before.source) writeJsonAtomic(file, { ...rec, source: meta.source, carried: { from: before.source, at: meta.made } });
+      }
+    }
     writeJsonAtomic(f.meta, meta);
     return meta;
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
