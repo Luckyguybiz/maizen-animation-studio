@@ -3,20 +3,30 @@
  "film": "ep3-wolves",
  "_doc": "Лист фильма: герои, костюмы, предметы, мобы и места, подготовленные до анимации (studio/README.md, «Лист героев и реквизита»). Правит аниматор; собрать заново из планов: node studio/tools/assets.mjs collect --film ep3-wolves. В плане сцены можно использовать только то, что есть в листе.",
  "_draft": "Составлен по сценарию script/a1-a5.txt и README (планов ещё нет, поэтому plans: 0 и нет first). В note у каждой строки: ЕСТЬ (где лежит) или СДЕЛАТЬ (что нужно), сцены и число планов по сценарию. Чего нет в движке и вопросы владельцу: studio/night/mac-ep3-wolves.md.",
- "updated": "2026-11-25T23:24:23.957Z",
+ "updated": "2026-11-26T00:04:24.028Z",
  "by": "Mac: ep3-wolves",
  "heroes": [
   {
    "role": "jj_baby",
    "outfit": 1,
    "hero": "Малыш JJ",
-   "costume": "большие красные наушники, один башмак",
+   "costume": "красные наушники, один башмак",
    "ids": [
     "BJJ"
    ],
    "plans": 0,
    "card": "assets/hero-jj_baby-1.png",
-   "note": "СДЕЛАТЬ: новый скин (JJ в детском росте, 0,6 от взрослого), наушники деталью на голове. Сцены s01-s19, около 122 планов."
+   "note": "ЕСТЬ: скин и наушники (series/ep3-wolves/skins/jj_baby), сняты пробным кадром. Сцены s01-s19, около 122 планов. Детского роста (0,6) в движке пока нет."
+  },
+  {
+   "role": "jj_baby_before",
+   "outfit": 1,
+   "hero": "Малыш JJ",
+   "costume": "красные наушники, оба башмака (до грозы)",
+   "ids": [],
+   "plans": 0,
+   "card": "assets/hero-jj_baby_before-1.png",
+   "note": "ЕСТЬ: скин (series/ep3-wolves/skins/jj_baby_before). В сценарии у него нет своего имени: BJJ один на весь акт 1, а башмак теряется только в реке. Для s02-s04 нужен свой идентификатор, иначе малыш там уже в одном башмаке."
   },
   {
    "role": "jj_baby_plain",
@@ -28,7 +38,7 @@
    ],
    "plans": 0,
    "card": "assets/hero-jj_baby_plain-1.png",
-   "note": "СДЕЛАТЬ: тот же скин без наушников. Только s02, 6 планов."
+   "note": "ЕСТЬ: скин (series/ep3-wolves/skins/jj_baby_plain). Только s02, 6 планов."
   },
   {
    "role": "jj_baby_wolf",
@@ -40,7 +50,7 @@
    ],
    "plans": 0,
    "card": "assets/hero-jj_baby_wolf-1.png",
-   "note": "СДЕЛАТЬ: новый скин и детали (серая шубка, капюшон, уши, наушники). Главный костюм фильма: s19-s48, около 162 планов. В этом же костюме сидит в клетке, купается (s45) и спит в кровати (s48)."
+   "note": "ЕСТЬ: скин, уши и наушники (series/ep3-wolves/skins/jj_baby_wolf), сняты пробным кадром. Главный костюм фильма: s19-s48, около 162 планов. В этом же костюме сидит в клетке, купается (s45) и спит в кровати (s48)."
   },
   {
    "role": "jj_dad",
@@ -52,7 +62,7 @@
    ],
    "plans": 0,
    "card": "assets/hero-jj_dad-1.png",
-   "note": "СДЕЛАТЬ: новый скин взрослого (каштановые волосы, короткая борода). 25 сцен, около 162 планов. Мокрого костюма в сценарии нет: дождь идёт эффектом."
+   "note": "ЕСТЬ: скин (series/ep3-wolves/skins/jj_dad): каштановые волосы, короткая борода, ремень, коричневые ботинки. 25 сцен, около 162 планов. Мокрого костюма в сценарии нет: дождь идёт эффектом."
   },
   {
    "role": "mikey_baby",
@@ -64,19 +74,7 @@
    ],
    "plans": 0,
    "card": "assets/hero-mikey_baby-1.png",
-   "note": "СДЕЛАТЬ: новый скин (Майки в детском росте). 15 сцен, около 89 планов."
-  },
-  {
-   "role": "mikey_baby_shell",
-   "outfit": 1,
-   "hero": "Малыш Майки",
-   "costume": "спрятался в панцирь (катится как мяч)",
-   "ids": [
-    "BMKS"
-   ],
-   "plans": 0,
-   "card": "assets/hero-mikey_baby_shell-1.png",
-   "note": "СДЕЛАТЬ: это модель, а не скин (один панцирь без головы и ног, крутится: turn 720 и 1080). s15, s17, s23, s31, 9 планов. Говорит голосом BMK."
+   "note": "ЕСТЬ: скин Майки (series/ep3-wolves/skins/mikey_baby). 15 сцен, около 89 планов. Детского роста (0,6) в движке пока нет."
   },
   {
    "role": "mikey_baby_bush",
@@ -88,7 +86,19 @@
    ],
    "plans": 0,
    "card": "assets/hero-mikey_baby_bush-1.png",
-   "note": "СДЕЛАТЬ: модель (куст листвы с зелёными ножками, ходит). s29, s30, 6 планов. Говорит голосом BMK."
+   "note": "ЕСТЬ: костюм (series/ep3-wolves/skins/mikey_baby_bush): куб листвы поверх тела и головы, свои зелёные ножки. s29, s30, 6 планов. Говорит голосом BMK."
+  },
+  {
+   "role": "pillager",
+   "outfit": 1,
+   "hero": "Разбойник",
+   "costume": "соня PIL2: в шлеме",
+   "ids": [
+    "PIL2"
+   ],
+   "plans": 0,
+   "card": "assets/hero-pillager-1.png",
+   "note": "ЕСТЬ: скин с пляжа, копия в series/ep3-wolves/skins. Около 36 планов. В s23 у него застревает шлем."
   },
   {
    "role": "pillager_boss",
@@ -100,32 +110,19 @@
    ],
    "plans": 0,
    "card": "assets/hero-pillager_boss-1.png",
-   "note": "ЕСТЬ: скин series/ep2-beach/skins/pillager_boss.png со шлемом и повязкой. 11 сцен, около 45 планов."
+   "note": "ЕСТЬ: скин с пляжа со шлемом и повязкой, копия в series/ep3-wolves/skins. 11 сцен, около 45 планов."
   },
   {
-   "role": "pillager",
+   "role": "pillager_plain",
    "outfit": 1,
    "hero": "Разбойник",
-   "costume": "разбойники: PIL добрый простак, PIL2 соня",
+   "costume": "добрый простак PIL: без шлема",
    "ids": [
-    "PIL",
-    "PIL2"
+    "PIL"
    ],
    "plans": 0,
-   "card": "assets/hero-pillager-1.png",
-   "note": "ЕСТЬ: скин series/ep2-beach/skins/pillager.png со шлемом. Вопрос владельцу: два разных характера в одном костюме, в кадре их не различить. Около 41 и 36 планов."
-  },
-  {
-   "role": "villager_vendor",
-   "outfit": 1,
-   "hero": "Житель",
-   "costume": "продавец зонтиков",
-   "ids": [
-    "VIL"
-   ],
-   "plans": 0,
-   "card": "assets/hero-villager_vendor-1.png",
-   "note": "ЕСТЬ: скин series/skins/villager_vendor.png со шляпой. 5 сцен, около 30 планов."
+   "card": "assets/hero-pillager_plain-1.png",
+   "note": "ЕСТЬ: тот же скин без шлема (series/ep3-wolves/skins/pillager_plain), чтобы двух разбойников было видно в кадре (решение аниматора по слову владельца «делай, не спрашивай»). Около 41 плана."
   },
   {
    "role": "villager",
@@ -138,6 +135,18 @@
    "plans": 0,
    "card": "assets/hero-villager-1.png",
    "note": "ЕСТЬ: скин series/skins/villager.png. 4 сцены, около 17 планов."
+  },
+  {
+   "role": "villager_vendor",
+   "outfit": 1,
+   "hero": "Житель",
+   "costume": "продавец зонтиков",
+   "ids": [
+    "VIL"
+   ],
+   "plans": 0,
+   "card": "assets/hero-villager_vendor-1.png",
+   "note": "ЕСТЬ: скин series/skins/villager_vendor.png со шляпой. 5 сцен, около 30 планов."
   }
  ],
  "items": [
@@ -152,8 +161,8 @@
    "plans": 0,
    "first": null,
    "card": "assets/item-baby_shoe.png",
-   "note": "СДЕЛАТЬ картинку 16x16 (как кольцо: studio/tools/custom-item.mjs). Второй башмак на ноге у JJ. s08, s10, s19b, s32 (6 планов).",
-   "cardFrom": "stub"
+   "note": "ЕСТЬ: картинка 16x16 и файлы предмета в series/ep3-wolves/items/baby_shoe. Второй башмак на ноге у JJ. s08, s10, s19b, s32 (6 планов).",
+   "cardFrom": "texture"
   },
   {
    "kind": "barrel",
@@ -163,10 +172,15 @@
     "scene"
    ],
    "plans": 0,
-   "first": null,
+   "first": {
+    "plan": "props-test",
+    "shot": 15,
+    "t": 0.5
+   },
    "card": "assets/item-barrel.png",
-   "note": "ЕСТЬ: модель бочки в библиотеке пляжа. s29-s30: JJ «я бочка», на неё садится разбойник. В сценарии строки prop нет: без бочки шутку не видно.",
-   "cardFrom": "stub"
+   "note": "ЕСТЬ: модель из клеток (series/ep3-wolves/tools/wolf_props.py), снята пробным кадром. Блок игры barrel. s29-s30: JJ «я бочка», на неё садится разбойник. В сценарии строки prop нет: без бочки шутку не видно.",
+   "frame": "assets/frame-barrel.jpg",
+   "cardFrom": "frame"
   },
   {
    "kind": "basket",
@@ -176,10 +190,15 @@
     "scene"
    ],
    "plans": 0,
-   "first": null,
+   "first": {
+    "plan": "props-test",
+    "shot": 2,
+    "t": 0.5
+   },
    "card": "assets/item-basket.png",
-   "note": "СДЕЛАТЬ. JJ сидит в ней, папа несёт, она плывёт по реке и едет на спине волчицы: s01, s03-s07, s09, около 55 планов. В s05 корзина не названа строкой prop, хотя JJ плывёт в ней.",
-   "cardFrom": "stub"
+   "note": "ЕСТЬ: модель из клеток (series/ep3-wolves/tools/wolf_props.py), снята пробным кадром. JJ сидит в ней, папа несёт, она плывёт по реке и едет на спине волчицы: s01, s03-s07, s09, около 55 планов. В s05 корзина не названа строкой prop, хотя JJ плывёт в ней.",
+   "frame": "assets/frame-basket.jpg",
+   "cardFrom": "frame"
   },
   {
    "kind": "bathtub",
@@ -189,10 +208,15 @@
     "scene"
    ],
    "plans": 0,
-   "first": null,
+   "first": {
+    "plan": "props-test",
+    "shot": 11,
+    "t": 0.5
+   },
    "card": "assets/item-bathtub.png",
-   "note": "СДЕЛАТЬ. Папа купает «мальчика-волка»: s45.",
-   "cardFrom": "stub"
+   "note": "ЕСТЬ: модель из клеток (series/ep3-wolves/tools/wolf_props.py), снята пробным кадром. Папа купает «мальчика-волка»: s45.",
+   "frame": "assets/frame-bathtub.jpg",
+   "cardFrom": "frame"
   },
   {
    "kind": "blanket",
@@ -203,10 +227,15 @@
     "scene"
    ],
    "plans": 0,
-   "first": null,
+   "first": {
+    "plan": "props-test",
+    "shot": 12,
+    "t": 0.5
+   },
    "card": "assets/item-blanket.png",
-   "note": "СДЕЛАТЬ (шерсть игры). Плед на пикнике s18; в s34 разбойник даёт одеяло малышу, но в сценарии нет строки hold.",
-   "cardFrom": "stub"
+   "note": "ЕСТЬ: модель из клеток (series/ep3-wolves/tools/wolf_props.py), снята пробным кадром. Плед на пикнике s18; в s34 разбойник даёт одеяло малышу, но в сценарии нет строки hold.",
+   "frame": "assets/frame-blanket.jpg",
+   "cardFrom": "frame"
   },
   {
    "kind": "bone",
@@ -245,10 +274,15 @@
     "scene"
    ],
    "plans": 0,
-   "first": null,
+   "first": {
+    "plan": "props-test",
+    "shot": 3,
+    "t": 0.5
+   },
    "card": "assets/item-cage.png",
-   "note": "СДЕЛАТЬ. Лагерь: s28-s30; те же клетки стоят на платформах поезда s34-s38. JJ вытаскивает шпильку дверцы крупным планом (s38).",
-   "cardFrom": "stub"
+   "note": "ЕСТЬ: модель из клеток (series/ep3-wolves/tools/wolf_props.py), снята пробным кадром. Лагерь: s28-s30; такие же клетки стоят на платформах поезда s34-s38. JJ вытаскивает шпильку дверцы крупным планом (s38): шпилька это цепь на месте прута.",
+   "frame": "assets/frame-cage.jpg",
+   "cardFrom": "frame"
   },
   {
    "kind": "cage_cart",
@@ -258,10 +292,15 @@
     "scene"
    ],
    "plans": 0,
-   "first": null,
+   "first": {
+    "plan": "props-test",
+    "shot": 5,
+    "t": 0.5
+   },
    "card": "assets/item-cage_cart.png",
-   "note": "СДЕЛАТЬ. Увозит волчицу и щенка, едет: s24.",
-   "cardFrom": "stub"
+   "note": "ЕСТЬ: модель из клеток (series/ep3-wolves/tools/wolf_props.py), снята пробным кадром. Увозит волчицу и щенка, едет: s24.",
+   "frame": "assets/frame-cage_cart.jpg",
+   "cardFrom": "frame"
   },
   {
    "kind": "cage_trap",
@@ -271,10 +310,15 @@
     "scene"
    ],
    "plans": 0,
-   "first": null,
+   "first": {
+    "plan": "props-test",
+    "shot": 4,
+    "t": 0.5
+   },
    "card": "assets/item-cage_trap.png",
-   "note": "СДЕЛАТЬ: дверца падает сама. Малыш Майки проходит между прутьев, щенок нет. s20-s22.",
-   "cardFrom": "stub"
+   "note": "ЕСТЬ: модель из клеток (series/ep3-wolves/tools/wolf_props.py), снята пробным кадром. Дверца поднята над входом. Малыш Майки проходит между прутьев, щенок нет. s20-s22.",
+   "frame": "assets/frame-cage_trap.jpg",
+   "cardFrom": "frame"
   },
   {
    "kind": "cake",
@@ -292,16 +336,21 @@
   },
   {
    "kind": "campfire",
-   "what": "своя модель: костёр (блок игры campfire)",
+   "what": "своя модель: костёр",
    "source": "model",
    "use": [
     "scene"
    ],
    "plans": 0,
-   "first": null,
+   "first": {
+    "plan": "props-test",
+    "shot": 9,
+    "t": 0.5
+   },
    "card": "assets/item-campfire.png",
-   "note": "СДЕЛАТЬ из блока игры, огонь эффектом. Лагерь s28, s29 и папин двор s42.",
-   "cardFrom": "stub"
+   "note": "ЕСТЬ: модель из клеток (series/ep3-wolves/tools/wolf_props.py), снята пробным кадром. Брёвна и тлеющий блок, пламя эффектом: блока campfire в движке нет. Лагерь s28, s29 и папин двор s42.",
+   "frame": "assets/frame-campfire.jpg",
+   "cardFrom": "frame"
   },
   {
    "kind": "cookie",
@@ -343,21 +392,26 @@
    "plans": 0,
    "first": null,
    "card": "assets/item-drawing.png",
-   "note": "СДЕЛАТЬ картинку 16x16. s16 (2 плана): шутка держится на том, что рисунок виден.",
-   "cardFrom": "stub"
+   "note": "ЕСТЬ: картинка 16x16 и файлы предмета в series/ep3-wolves/items/drawing. s16 (2 плана): шутка держится на том, что рисунок виден.",
+   "cardFrom": "texture"
   },
   {
    "kind": "headphones",
-   "what": "своя модель: большие красные наушники",
+   "what": "своя модель: красные наушники в руке",
    "source": "model",
    "use": [
     "hand"
    ],
    "plans": 0,
-   "first": null,
+   "first": {
+    "plan": "props-test",
+    "shot": 19,
+    "t": 0.5
+   },
    "card": "assets/item-headphones.png",
-   "note": "СДЕЛАТЬ. В руке у папы в s02 (1 план); на голове малыша это деталь костюма jj_baby и jj_baby_wolf.",
-   "cardFrom": "stub"
+   "note": "ЕСТЬ: модель из клеток (series/ep3-wolves/tools/wolf_props.py), снята пробным кадром. В руке у папы в s02 (1 план); на голове малыша это деталь костюма.",
+   "frame": "assets/frame-headphones.jpg",
+   "cardFrom": "frame"
   },
   {
    "kind": "hollow_log",
@@ -367,10 +421,15 @@
     "scene"
    ],
    "plans": 0,
-   "first": null,
+   "first": {
+    "plan": "props-test",
+    "shot": 7,
+    "t": 0.5
+   },
    "card": "assets/item-hollow_log.png",
-   "note": "СДЕЛАТЬ (дуб игры). JJ пролезает внутри, разбойник застревает: s23.",
-   "cardFrom": "stub"
+   "note": "ЕСТЬ: модель из клеток (series/ep3-wolves/tools/wolf_props.py), снята пробным кадром. Длина 10 стадов, лаз 2 стада. JJ пролезает внутри, разбойник застревает: s23.",
+   "frame": "assets/frame-hollow_log.jpg",
+   "cardFrom": "frame"
   },
   {
    "kind": "keys",
@@ -415,17 +474,40 @@
    "cardFrom": "texture"
   },
   {
-   "kind": "minecart",
-   "what": "своя модель: вагонетка игры",
+   "kind": "mikey_shell",
+   "what": "своя модель: панцирь малыша Майки",
    "source": "model",
    "use": [
     "scene"
    ],
    "plans": 0,
-   "first": null,
+   "first": {
+    "plan": "props-test",
+    "shot": 1,
+    "t": 0.5
+   },
+   "card": "assets/item-mikey_shell.png",
+   "note": "ЕСТЬ: модель из клеток (series/ep3-wolves/tools/wolf_props.py), снята пробным кадром. В сценарии это роль BMKS (ходит, крутится, щенок катает его как мяч): s15, s17, s23, s31, 9 планов. Костюмом её сделать нельзя: прозрачный скин движок рисует чёрным.",
+   "frame": "assets/frame-mikey_shell.jpg",
+   "cardFrom": "frame"
+  },
+  {
+   "kind": "minecart",
+   "what": "своя модель: вагонетка",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "plans": 0,
+   "first": {
+    "plan": "props-test",
+    "shot": 16,
+    "t": 0.5
+   },
    "card": "assets/item-minecart.png",
-   "note": "СДЕЛАТЬ: в игре вагонетка это существо, модели в движке нет. На ней едут папа и Майки, потом главарь: s36, s39. Едет по рельсам, сворачивает на стрелке, падает с моста.",
-   "cardFrom": "stub"
+   "note": "ЕСТЬ: модель из клеток (series/ep3-wolves/tools/wolf_props.py), снята пробным кадром. На ней едут папа и Майки, потом главарь: s36, s39. Едет по рельсам, сворачивает на стрелке, падает с моста.",
+   "frame": "assets/frame-minecart.jpg",
+   "cardFrom": "frame"
   },
   {
    "kind": "net",
@@ -435,10 +517,15 @@
     "scene"
    ],
    "plans": 0,
-   "first": null,
+   "first": {
+    "plan": "props-test",
+    "shot": 6,
+    "t": 0.5
+   },
    "card": "assets/item-net.png",
-   "note": "СДЕЛАТЬ. Падает сверху на волчицу и лежит на ней: s22 (2 плана).",
-   "cardFrom": "stub"
+   "note": "ЕСТЬ: модель из клеток (series/ep3-wolves/tools/wolf_props.py), снята пробным кадром. Плоская: падает сверху на волчицу и лежит на ней: s22 (2 плана).",
+   "frame": "assets/frame-net.jpg",
+   "cardFrom": "frame"
   },
   {
    "kind": "pond_small",
@@ -448,10 +535,15 @@
     "scene"
    ],
    "plans": 0,
-   "first": null,
+   "first": {
+    "plan": "props-test",
+    "shot": 14,
+    "t": 0.5
+   },
    "card": "assets/item-pond_small.png",
-   "note": "СДЕЛАТЬ: вода, три кувшинки, камень. Папин подарок Майки: s46.",
-   "cardFrom": "stub"
+   "note": "ЕСТЬ: модель из клеток (series/ep3-wolves/tools/wolf_props.py), снята пробным кадром. Вода, три кувшинки, камень Рокки. Папин подарок Майки: s46.",
+   "frame": "assets/frame-pond_small.jpg",
+   "cardFrom": "frame"
   },
   {
    "kind": "poster_lost",
@@ -461,10 +553,15 @@
     "scene"
    ],
    "plans": 0,
-   "first": null,
+   "first": {
+    "plan": "props-test",
+    "shot": 13,
+    "t": 0.5
+   },
    "card": "assets/item-poster_lost.png",
-   "note": "СДЕЛАТЬ: листок «Lost: one baby» на доске объявлений (надпись шрифтом слов). s10 (1 строка, читает папа и главарь).",
-   "cardFrom": "stub"
+   "note": "ЕСТЬ: модель из клеток (series/ep3-wolves/tools/wolf_props.py), снята пробным кадром. Доска с листком; надпись «Lost: one baby» нужна шрифтом слов. s10.",
+   "frame": "assets/frame-poster_lost.jpg",
+   "cardFrom": "frame"
   },
   {
    "kind": "potion",
@@ -488,10 +585,15 @@
     "scene"
    ],
    "plans": 0,
-   "first": null,
+   "first": {
+    "plan": "props-test",
+    "shot": 8,
+    "t": 0.5
+   },
    "card": "assets/item-red_mushroom_big.png",
-   "note": "СДЕЛАТЬ из блоков игры (red_mushroom_block, mushroom_stem). JJ сидит под ним в дождь: s27.",
-   "cardFrom": "stub"
+   "note": "ЕСТЬ: модель из клеток (series/ep3-wolves/tools/wolf_props.py), снята пробным кадром. Пока из шерсти: грибных блоков игры (red_mushroom_block, mushroom_stem) в движке нет. JJ сидит под ним в дождь: s27.",
+   "frame": "assets/frame-red_mushroom_big.jpg",
+   "cardFrom": "frame"
   },
   {
    "kind": "soup_pot",
@@ -501,10 +603,15 @@
     "scene"
    ],
    "plans": 0,
-   "first": null,
+   "first": {
+    "plan": "props-test",
+    "shot": 10,
+    "t": 0.5
+   },
    "card": "assets/item-soup_pot.png",
-   "note": "СДЕЛАТЬ из блока игры cauldron, стоит на костре. s29: в него падают ключи.",
-   "cardFrom": "stub"
+   "note": "ЕСТЬ: модель из клеток (series/ep3-wolves/tools/wolf_props.py), снята пробным кадром. Блока cauldron в движке нет. s29: в него падают ключи.",
+   "frame": "assets/frame-soup_pot.jpg",
+   "cardFrom": "frame"
   },
   {
    "kind": "steak",
@@ -557,10 +664,15 @@
     "scene"
    ],
    "plans": 0,
-   "first": null,
+   "first": {
+    "plan": "props-test",
+    "shot": 17,
+    "t": 0.5
+   },
    "card": "assets/item-train.png",
-   "note": "СДЕЛАТЬ: вагонетка-паровоз и три платформы с клетками. s34, s35, s37, s38: герои стоят и ходят по платформам, поезд едет вместе с ними. Клетки на платформах сценарий отдельно не называет.",
-   "cardFrom": "stub"
+   "note": "ЕСТЬ: модель из клеток (series/ep3-wolves/tools/wolf_props.py), снята пробным кадром. Паровоз и три платформы с клетками, платформа 6 стадов, палуба на высоте 2. s34, s35, s37, s38: герои стоят и ходят по платформам, поезд едет вместе с ними. Рельсов в движке нет.",
+   "frame": "assets/frame-train.jpg",
+   "cardFrom": "frame"
   },
   {
    "kind": "umbrella",
@@ -570,10 +682,15 @@
     "hand"
    ],
    "plans": 0,
-   "first": null,
+   "first": {
+    "plan": "props-test",
+    "shot": 18,
+    "t": 0.5
+   },
    "card": "assets/item-umbrella.png",
-   "note": "СДЕЛАТЬ. В руке у продавца: s03, s48 (2 плана). В лавке зонтики стоят как часть места.",
-   "cardFrom": "stub"
+   "note": "ЕСТЬ: модель из клеток (series/ep3-wolves/tools/wolf_props.py), снята пробным кадром. В руке у продавца: s03, s48 (2 плана). В лавке зонтики стоят как часть места.",
+   "frame": "assets/frame-umbrella.jpg",
+   "cardFrom": "frame"
   },
   {
    "kind": "wolf_hood",
@@ -586,8 +703,8 @@
    "plans": 0,
    "first": null,
    "card": "assets/item-wolf_hood.png",
-   "note": "СДЕЛАТЬ картинку 16x16. Волчица несёт в пасти: s19 (1 план), потом это костюм jj_baby_wolf.",
-   "cardFrom": "stub"
+   "note": "ЕСТЬ: картинка 16x16 и файлы предмета в series/ep3-wolves/items/wolf_hood. Волчица несёт в пасти: s19 (1 план), потом это костюм jj_baby_wolf.",
+   "cardFrom": "texture"
   }
  ],
  "mobs": [
@@ -643,7 +760,7 @@
    "plans": 0,
    "first": null,
    "card": "assets/mob-wolf_black.png",
-   "note": "СДЕЛАТЬ в движке: модели волка нет (сейчас существа движка: летучая мышь и житель), текстур entity/wolf нет в копии игры в git. 17 сцен, около 100 планов. На нём верхом едут папа и Майки (s36); по реплике у него крем на носу (s19).",
+   "note": "СДЕЛАТЬ в движке: модели волка нет (сейчас существа движка: летучая мышь и житель), текстур entity/wolf нет в копии игры в git. 17 сцен, около 100 планов. На нём верхом едут папа и Майки (s36). Крем на носу в s19 показывать: нужна вторая текстура морды.",
    "cardFrom": "stub"
   },
   {
