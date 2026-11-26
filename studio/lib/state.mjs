@@ -5,6 +5,7 @@ import { execFile } from 'node:child_process';
 import { SERIES, SCENES, VOICE_WORK, TAKES, EXT, readJson, fileInfo, statSafe, fileUrl } from './common.mjs';
 import { animationFinal } from './review.mjs';
 import { criticReportFile } from './aiwatch.mjs';
+import { mapFor } from './join.mjs';
 
 /** итог автопроверки кадров ролика (отчёт сторожа): { problem, unsure, ok, reviewed, fresh }; fresh: отчёт по этой версии файла */
 const criticCache = new Map();
@@ -210,8 +211,12 @@ async function otherFilms(scenes) {
     // части фильма в порядке склейки: файлы из film-list.txt (ffmpeg concat)
     const order = (readText(path.join(SERIES, g, 'scenes', 'film-list.txt')) || '').split(/\r?\n/).map((l) => /^file '(.+)'$/.exec(l.trim())?.[1]).filter(Boolean);
     let t = 0;
-    const parts = [];
-    for (const f of order) {
+    let parts = [];
+    // карта сборки (lib/join.mjs): части и их длины ровно те, из которых склеен этот ролик; верна и после перерисовки
+    // части. Без неё длины берутся у нынешних роликов частей (после перерисовки сервер такую карту отбрасывает)
+    const map = mapFor(g, path.join(SERIES, g, 'film', main.name));
+    if (map) { parts = map.parts.map((x) => ({ scene: x.scene, start: r2(x.start), dur: x.dur })); t = parts.reduce((a, x) => a + x.dur, 0); }
+    else for (const f of order) {
       const id = `${g}/${path.basename(path.dirname(f))}`;
       const v = await videoInfo(f);
       const s = scenes.find((x) => x.id === id);
@@ -222,7 +227,7 @@ async function otherFilms(scenes) {
     // есть монтаж: склейка частей остаётся аниматорам для проверки отдельным роликом, на одобрение идёт монтаж
     out.push(onApproval
       ? { id: `${g}-join`, film: g, n: null, title: `${OTHER_TITLES[g]}: сборка анимации (принята)`, videos, video: main, duration: main.duration || r2(t), parts, updated: videos[0].mtime, join: true }
-      : { id: g, film: g, n: null, title: `${OTHER_TITLES[g]}: анимация (сборка частей)`, videos, video: main, duration: main.duration || r2(t), parts, updated: videos[0].mtime });
+      : { id: g, film: g, n: null, title: `${OTHER_TITLES[g]}: анимация (сборка частей)`, videos, video: main, duration: main.duration || r2(t), parts, updated: videos[0].mtime, ...(map ? { exactMap: true } : {}) });
   }
   return out;
 }

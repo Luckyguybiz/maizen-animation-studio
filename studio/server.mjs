@@ -20,6 +20,7 @@ import { buildState, episodeToScene, shotAt } from './lib/state.mjs';
 import * as N from './lib/notes.mjs';
 import * as Sheets from './lib/sheets.mjs';
 import * as Seg from './lib/segcache.mjs';
+import * as Join from './lib/join.mjs';
 import { speedReport } from './lib/speed.mjs';
 import * as Flow from './lib/noteflow.mjs';
 import * as Soft from './lib/soft.mjs';
@@ -1129,7 +1130,8 @@ function siteHeavy() {
       const sum = parts.reduce((a, x) => a + (Number(x.dur) || 0), 0);
       // у монтажа место считается по его карте (клип -> часть и время в ней): карта остаётся верной, пока монтаж не
       // пересобран, даже если часть потом перерисована; правку внутри части монтажёр передаёт её аниматору
-      const stale = parts.length > 0 && ((e.video.duration != null && Math.abs(sum - e.video.duration) > 0.5)
+      // (карта сборки lib/join.mjs точна для своего ролика: перерисовка части после сборки её не портит)
+      const stale = !e.exactMap && parts.length > 0 && ((e.video.duration != null && Math.abs(sum - e.video.duration) > 0.5)
         || (!e.montage && parts.some((x) => { const pv = sceneById.get(x.scene)?.video; return !!pv && Date.parse(pv.mtime) > filmMs; })));
       if (stale) { v.parts = []; v.partsStale = true; v.partScenes = parts.map((x) => ({ scene: x.scene, title: x.title })); }
       // решение и финальный рендер есть только у черновика фильма эпизода (план series/<эп>/render/film.json)
@@ -1282,6 +1284,31 @@ function autoSheets() {
   } catch (e) { log(`листы кадров: не запустилось: ${e.message}`); }
 }
 setInterval(autoSheets, 60000).unref();
+
+// Фильм из частей собирается сам (цель ночи 26.11.2026: сборка после перерисовки была ручным шагом аниматора и
+// отставала: после неё перерисовали x11, x07, x09): ролик какой-нибудь части новее фильма и все ролики частей не
+// меняются уже 2 минуты — join.mjs склеивает без перекодирования (секунды) и пишет карту сборки. Не чаще раза в 5 минут.
+let joinRun = null, joinAt = 0;
+function autoJoin() {
+  if (joinRun && pidAlive(joinRun)) return;
+  joinRun = null;
+  if (Date.now() - joinAt < 5 * 60000) return;
+  let films = [];
+  try { films = fs.readdirSync(SERIES).filter((f) => fs.existsSync(path.join(SERIES, f, 'scenes', 'film-list.txt')) && !fs.existsSync(path.join(SERIES, f, 'render', 'film.json'))); } catch { return; }
+  for (const film of films) {
+    let d; try { d = Join.joinDue(film); } catch { continue; }
+    if (!d?.due || Date.now() - d.newest < 120000) continue;
+    try {
+      const child = spawn(process.execPath, [path.join(STUDIO, 'bin', 'join.mjs'), '--film', film], { cwd: PROJECT, detached: true, windowsHide: true, stdio: 'ignore' });
+      child.on('error', () => { joinRun = null; });
+      child.unref();
+      joinRun = child.pid; joinAt = Date.now();
+      log(`сборка фильма ${film}: часть новее фильма, собираю сам`);
+    } catch (e) { log(`сборка фильма ${film}: не запустилась: ${e.message}`); }
+    return;
+  }
+}
+setInterval(autoJoin, 60000).unref();
 
 function sheetGate(scene) {
   const key = String(scene);
