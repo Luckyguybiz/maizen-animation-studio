@@ -857,10 +857,16 @@ def digs():
         for who, a in sh['actors'].items():
             acts = a.get('act', [])
             poses = [a.get('pose')] + [x.get('pose') for x in acts if x.get('pose')]
+            pl = a['place']
+            dry = not (len(pl) > 3 and pl[3] < 0)
+            # (the engine's rule continuity, 26.11: a digger with no shovel in a shot between two with it, part 5 shots 21
+            # and 25: a dig too short for the engine's action, or one that starts in the middle of the shot): whoever
+            # digs on the sand has the shovel in the hand
+            if dry and 'dig' in poses and not [q for q in a.get('props', []) or [] if q.get('hand')]:
+                a['props'] = [{'kind': 'spade', 'hand': 'Right'}]
             if a.get('pose') != 'dig' and not (poses and poses[0] in DIG_POSES and 'dig' in poses):
                 continue
-            pl = a['place']
-            if (len(pl) > 3 and pl[3] < 0) or any('walk' in x or 'move' in x for x in acts):
+            if not dry or any('walk' in x or 'move' in x for x in acts):
                 continue
             other = [x for x in acts if x.get('pose') and x['pose'] not in DIG_POSES and x.get('t', 0) > 0.2]
             t1 = min([x['t'] for x in other] + [sh['dur']])
