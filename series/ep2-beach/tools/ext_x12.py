@@ -122,17 +122,32 @@ sand(t, 6, -8)
 accept('wall mound@8', 'песок поднимается вокруг ног Майки')
 accept('wall MIK@8', 'Майки зарывается в песок по колено')
 
-# 9. the sister and JJ pull Mikey out by the hands: pop! all three fall in a heap
-t = beat({'MIK': A('MIK', 'hands_up_small', 'worry', at=MK, look='SIS', props=SPADE, act=[{'t': 1.0, 'pose': 'fall_forward', 'face': 'surprise', 'move': [-2.0, -1.0], 'dur': 0.4, 'lift': 0.6}, {'t': 1.6, 'pose': 'sit_dizzy', 'face': 'dizzy'}]),
-          'SIS': A('SIS', 'pull_back', 'anger', at=(MK[0] - 2.0, MK[1] - 1.5), look='MIK', act=[{'t': 1.0, 'pose': 'fall_back', 'move': [-1.2, -0.6], 'dur': 0.4}, {'t': 1.6, 'pose': 'sit_dizzy', 'face': 'laugh'}]),
-          'JJ': A('JJ', 'pull_back', 'anger', at=(MK[0] - 3.0, MK[1] - 0.2), look='MIK', act=[{'t': 1.0, 'pose': 'fall_back', 'move': [-1.2, 0.0], 'dur': 0.4}, {'t': 1.6, 'pose': 'sit_dizzy', 'face': 'laugh'}])},
-         wide('MIK', [MK[0] - 2.0, 6.0, MK[1] - 11.0], [MK[0] - 1.5, 1.5, MK[1]], 50), [], gaze=False, dur=2.5,
-         props=[chest(C0)], fx=[fx('poof', 'MIK', 1.0), fx('dust', 'SIS', 1.4), fx('dust', 'JJ', 1.4)])
+# 9. (the owner #300: «вообще не правильная сценка») the sister and JJ pull Mikey out like a turnip: Mikey sits in the
+# sand to the knees, JJ pulls him by the hands, the sister pulls JJ by the waist; a tug, a tug... pop! Mikey flies out
+# onto them and all three fall in a heap. The lens from the side of the line, so the chain of three reads
+P1, P2 = (MK[0] + 1.7, MK[1]), (MK[0] + 3.3, MK[1])
+t = beat({'MIK': A('MIK', 'hands_up_small', 'worry', at=MK, yaw=yaw_to(MK, P1), props=SPADE,
+                   act=[{'t': 0.4, 'lift': 0.12}, {'t': 0.75, 'lift': 0.12},
+                        {'t': 1.0, 'pose': 'fall_forward', 'face': 'surprise', 'move': [1.8, 0.0], 'dur': 0.45, 'lift': 0.9},
+                        {'t': 1.6, 'pose': 'sit_dizzy', 'face': 'dizzy'}]),
+          'SIS': A('SIS', 'pull_back', 'anger', at=P2, look=MK,
+                   act=[{'t': 0.4, 'lift': 0.1}, {'t': 0.75, 'lift': 0.1},
+                        {'t': 1.0, 'pose': 'fall_back', 'move': [1.3, 0.0], 'dur': 0.4}, {'t': 1.6, 'pose': 'sit_dizzy', 'face': 'laugh'}]),
+          'JJ': A('JJ', 'pull_back', 'anger', at=P1, look=MK,
+                  act=[{'t': 0.4, 'lift': 0.1}, {'t': 0.75, 'lift': 0.1},
+                       {'t': 1.0, 'pose': 'fall_back', 'move': [1.3, 0.0], 'dur': 0.4}, {'t': 1.6, 'pose': 'sit_dizzy', 'face': 'laugh'}])},
+         wide('JJ', [P1[0] + 0.2, 3.2, MK[1] - 6.5], [P1[0] + 0.2, 1.7, MK[1]], 56), [], gaze=False, dur=2.5,
+         props=[chest(C0), prop('mound', [MK[0], -0.15, MK[1]], scale=0.4)],
+         fx=[fx('crumbs', 'MIK', 1.0, tex='sand'), fx('poof', 'MIK', 1.0), fx('dust', 'SIS', 1.4), fx('dust', 'JJ', 1.4)])
+cue(t + 0.4, 'block/sand/sand3', -10)
+cue(t + 0.75, 'block/sand/sand4', -10)
 cue(t + 1.0, 'random/pop', -4)
 cue(t + 1.4, 'damage/fallsmall', -8)
 for w in ('MIK', 'SIS', 'JJ'):
     for g in ('slide', 'wall', 'ground'):
         accept(f'{g} {w}@9', 'трое выдёргивают Майки и валятся кучей')
+accept('wall mound@9', 'Майки сидит в песке по колено')
+KEEP_LENS.add(len(S['shots']))
 
 # ================================================================ Б. the lever
 # 10. Mikey: an idea; he raises the golden spade, a glint
@@ -255,11 +270,13 @@ t = beat({'JJ': A('JJ', 'push_hands', 'worry', look=HF, act=[{'t': 0.6, 'pose': 
 cue(t + 0.6, 'random/fizz', -14)
 
 # 22. wide: the sled slides back: the sister jumps aside, JJ goes down under it face first, Mikey dragged by the beak
+# (the owner #299: «не понятно что происходит»: the side lens from afar and above hid JJ behind the sled; now the lens
+# stands low at the foot, the sled slides at it with the hill behind, JJ flat under it, the sister leaps aside)
 BK = (HF[0] + 1.0, HF[1] + 10.0)
 t = beat({'SIS': A('SIS', 'push_hands', 'surprise', look=HF, act=[{'t': 0.3, 'pose': 'jolt_startle', 'move': [3.0, 0.0], 'dur': 0.4, 'lift': 0.6}]),
           'JJ': A('JJ', 'push_hands', 'surprise', look=HF, act=[{'t': 0.4, 'pose': 'lying_face_down', 'face': 'dizzy', 'move': [1.0, 7.0], 'dur': 1.2}]),
           'MIK': A('MIK', 'pull_back', 'surprise', look=HF, act=[{'t': 0.3, 'pose': 'fall_forward', 'move': [1.0, 9.5], 'dur': 1.4}])},
-         wide('SIS', [HF[0] + 14.0, 6.0, HF[1] + 2.0], [HF[0], 1.5, HF[1] + 4.0], 52), [], gaze=False, dur=2.5,
+         wide('JJ', [HF[0] - 6.0, 4.2, HF[1] + 14.0], [HF[0] + 0.5, 1.4, HF[1] + 5.0], 50), [], gaze=False, dur=2.5, back=True,
          props=sled(HF, BK, 0.3, 1.4) + [HILL], fx=[fx('dust', 'JJ', 0.8), fx('dust', 'MIK', 1.2)])
 cue(t + 0.4, 'block/sand/sand12', -4)
 cue(t + 1.6, 'damage/fallsmall', -6)
@@ -370,9 +387,11 @@ accept('wall vball@31', 'мяч отскакивает от головы JJ')
 # ================================================================ Г. the boss and the counter
 # 33. wide: the strip of sand by the water: the wet boss trudges up from the sea, shaking out his helmet; far off the host
 # dives behind the counter of the stand
+# (the owner #301: «что-то висит в воздухе»: the low lens took the sea's far edge, a pale wall over the horizon; the
+# lens stands higher and looks down at the sand by the water, the horizon is out of the frame)
 POS['BOSS'] = BW
 t = beat({'BOSS': A('BOSS', 'sad_slump', 'sad', at=(BW[0], BW[1] - 5.0), look=(BW[0], BW[1] + 10), act=[{'t': 0.0, 'walk': [list(BW)], 'dur': 1.4}, {'t': 1.5, 'pose': 'sad_slump'}])},
-         wide('BOSS', [BW[0] + 6.0, 5.0, BW[1] + 9.0], [BW[0], 3.5, BW[1] - 2.0], 48), [('BOSS', 'Worst. Day. Ever.', 0.4)], gaze=False, dur=2.4,
+         wide('BOSS', [BW[0] + 4.5, 8.0, BW[1] + 5.5], [BW[0], 2.4, BW[1] - 4.5], 46), [('BOSS', 'Worst. Day. Ever.', 0.4)], gaze=False, dur=2.4,
          fx=[fx('sweat', 'BOSS', 0.3), fx('sweat', 'BOSS', 1.2), fx('splash', 'BOSS', 0.1)])
 steps(t, 1.4, gain=-10)
 accept('slide BOSS@32', 'главарь бредёт от воды по песку')
