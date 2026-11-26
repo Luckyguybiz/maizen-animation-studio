@@ -201,13 +201,17 @@ cue(t + 0.35, 'entity/player/attack/strong4', -2)
 
 # 17. the referee's chair (the owner: Mikey should sit up on the tower and get hit): the ball smacks his head, he
 # flips back off the chair
-t = shot(1.4, referee('sit_point', 'joy', act=[{'t': 0.25, 'pose': 'fall_back', 'face': 'dizzy', 'move': [5.0, 0.0], 'dur': 0.55, 'lift': 0.8}]),
+# (26.11 15:40: flung 5 blocks off the chair he hung in the air at the seat's height to the end of the shot, 1.2 s, while
+# he said «Ow! My head!»: the engine has no way down inside a shot. He reels on the chair through his line and tips over
+# backwards off its open back at the end; the cut to him on the sand is the fall)
+t = shot(1.4, referee('sit_point', 'joy', act=[{'t': 0.25, 'pose': 'sit_scared', 'face': 'dizzy', 'dur': 0.15},
+                                               {'t': 1.25, 'tip': 70, 'move': [1.0, 0.0], 'dur': 0.5}]),
          cam('MIK', [CH[0] - 9, 5.5, CH[1] + 6], [CH[0] + 1, 6.0, CH[1]], 44, shake=0.5, shake_t=0.25),
          props=[ball([CH[0] - 14, 9.0, CH[1] - 4], [CH[0] - 0.4, SEAT + 2.6, CH[1]], tm=0.0, dur=0.25, arc=0, t1=0.25),
                 ball([CH[0] - 0.4, SEAT + 2.6, CH[1]], [CH[0] - 7, 11, CH[1] + 3], tm=0.25, dur=0.7, arc=3, t0=0.25)],
          fx=[fx('crit', 'MIK', 0.25, count=12), fx('dizzy', 'MIK', 0.35, dur=1.0)])
 cue(t + 0.25, 'random/anvil_land', -10)
-cue(t + 0.8, 'damage/fallsmall', -4)
+cue(t + 1.75, 'damage/fallsmall', -4)   # (the thud as he goes over the back of the chair: the fall is at the end now)
 seat_ok(k_now(), 'мяч сбивает Майки с вышки судьи')
 
 # 18. behind the chair: Mikey lands flat on the sand in a puff, then sits up dizzy
