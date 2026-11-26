@@ -48,8 +48,9 @@ accept wall JJ 16 JJ выходит в открытую дверь: плечо �
 accept hand MIK 5 Майки хохочет, сгибаясь: своя рука на миг у лица
 accept gaze JJ 14 JJ в отчаянии смотрит в пол, а не на Майки
 accept gaze JJ 16 финальный выход, JJ на миг отворачивается 0.7 с
+accept slide JJ 2 JJ останавливается после бега: ступни сходятся из шага в стойку
 beat point JJ eye=-36.8,5.4,-34.6 look=-45,3.4,-29 fov=36 | JJ: This is a disaster! | JJ pose scared_hands_up @0.3 | fx tears JJ @0 dur=2 | JJ hold letter scale=0.28
-beat point JJ dur=2.2 eye=-36.8,5.8,-34.6 look=-45.5,3,-30 fov=56 | JJ hold letter scale=0.28 | JJ walk -48,-31 -43,-31 -45,-29 run @0.1 dur=1.8 | JJ pose run_scared @0.1 | fx tears JJ @0.1 dur=2.0 | snd note/bass @0.3 -10
+beat point JJ dur=2.2 eye=-36.8,5.8,-34.6 look=-45.5,3,-30 fov=56 | JJ hold letter scale=0.28 | JJ walk -48,-31 -43,-31 -45,-29 run @0.1 dur=1.8 | JJ pose run_scared @0.1 | JJ pose cry_standing @1.9 | fx tears JJ @0.1 dur=2.0 | snd note/bass @0.3 -10
 beat point MIK dur=2.6 eye=-36.8,5.4,-34.6 look=-43.2,3.6,-23.5 fov=50 | MIK walk -42.5,-24 -41,-28.5 @0.1 | MIK: Hey JJ! I'm here! Got any snacks? | snd block/wooden_door/open1 @0.1 -6
 beat medium MIK | gaze JJ | JJ pose cry_standing @0.0 | MIK face surprise @0.2 | MIK: Whoa, why are you crying, buddy? | MIK pose head_tilt_curious @0.3
 beat close JJ dur=1.2 | JJ hold letter scale=0.28 | JJ pose hold_item_forward @0.2 | JJ face worry @0.1
@@ -149,12 +150,14 @@ put SIS -104,-14,-90 vamp_creep joy
 put VIL -81.5,-25,180 stand_neutral calm
 accept gaze SIS 11 все бегут: сестра на бегу смотрит, куда бежит
 accept slide MIK 6 Майки машет и подпрыгивает над упавшим JJ: ступни сдвигаются на долю шага
+accept slide JJ 2 JJ останавливается после бега: ступни сходятся из шага в стойку
+accept slide MIK 2 Майки останавливается после бега: ступни сходятся из шага в стойку
 beat medium JJ dur=2.2 | MIK@0.15: Uh-oh! | JJ walk -72,-6 run @0.0 | MIK walk -72,-9 run @0.05 | fx dust JJ @0.3 tex=stone_bricks | snd step/stone1 @0.2 -10
-beat full SIS | SIS walk -92,-12 run @0.1 | SIS: You can't run forever! | SIS face joy @0.2 | fx sparkles SIS @0.4 color=150,60,200
+beat full SIS | SIS walk -92,-12 run @0.1 | JJ pose stand_worried @0.5 | MIK pose stand_worried @0.5 | SIS: You can't run forever! | SIS face joy @0.2 | fx sparkles SIS @0.4 color=150,60,200
 beat wide JJ dur=2.0 | JJ walk -68,-5 run @0.0 dur=1.6 | MIK walk -68,-9 run @0.05 dur=1.6 | JJ pose look_over_shoulder @0.9 | fx dust MIK @0.3 tex=stone_bricks | snd step/stone1 @0.2 -10 | snd step/stone1 @0.7 -10 | snd step/stone1 @1.2 -10
 beat medium VIL dur=1.8 | VIL face surprise @0.1 | VIL pose jolt_startle @0.2 | fx emote VIL @0.25 icon=question dur=1.0
 beat side JJ | JJ walk -64,-4 run @0.0 dur=2.1 | JJ pose fall_forward @2.1 | JJ face surprise @0.15 | fx land JJ @2.45 | snd damage/fallsmall @2.4 -6 | JJ@0.15: Whoa-oa-oa!
-beat close MIK | MIK: JJ! Get up, get up! | MIK pose wave_hi @0.3 | MIK face fear @0.1 | JJ pose sit_ground_sad @0.5 | JJ face dizzy @0.5
+beat close MIK | MIK pose stand_worried @0.0 | MIK: JJ! Get up, get up! | MIK pose wave_hi @0.3 | MIK face fear @0.1 | JJ pose sit_ground_sad @0.5 | JJ face dizzy @0.5
 beat medium MIK dur=1.8 | MIK walk -65.5,-5.5 @0.0 dur=0.5 | MIK pose pull_back @0.5 | touch push MIK JJ @0.7 | JJ lift 0.4 @0.8 | fx dust JJ @0.8 tex=stone_bricks | snd random/pop @0.8 -10
 accept slide JJ 6 JJ приподнимается после падения (fall_forward в sit_ground_sad): ступни у земли сдвигаются
 beat medium JJ | set JJ pose=stand_worried | JJ face dizzy @0.0 | JJ pose dizzy_sway @0.2 | JJ lift 0.2 @0.6 | fx dizzy JJ @0.0 dur=1.4 | JJ: Ow, my face... | JJ face worry @1.0 | JJ pose sad_slump @1.1
