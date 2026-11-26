@@ -5,7 +5,7 @@
 //   node studio/bin/sheet.mjs make --scene ep2-beach/part5         снять лист сцены (три кадра на план, одна картинка)
 //   node studio/bin/sheet.mjs make --film episode1                 листы всех сцен фильма (снимаются только устаревшие)
 //   node studio/bin/sheet.mjs show --scene ep2-beach/part5         где картинка и что на ней проверять
-//   node studio/bin/sheet.mjs check --scene ep2-beach/part5 --session "ИМЯ" --ok faces,action,grip,float,empty,heads
+//   node studio/bin/sheet.mjs check --scene ep2-beach/part5 --session "ИМЯ" --ok all     (или --ok faces,action,grip,float,empty,heads)
 //        [--issue "grip=план 5: лопата в спине"] [--known "empty=план 2: пауза перед криком, так задумано"]
 //   node studio/bin/sheet.mjs status --film episode1 [--json]      по каждой сцене: лист, проверка, открытые ошибки
 //   node studio/bin/sheet.mjs gate --film episode1                 можно ли сдавать анимацию (код 0 да, 6 нет)
@@ -13,6 +13,8 @@
 // Порядок аниматора: нарисовал сцену -> make -> открой картинку (Read) и пройди КАЖДЫЙ план по классам ниже -> check.
 // Нашёл ошибку: --issue, исправь план, перерисуй, снова make и check. Сдача анимации (event.mjs --stage animation
 // --status done --scene <фильм>) не принимается, пока у каждой сцены нет свежей проверки без --issue.
+// Лист снимается сам: студия снимает его после каждого нового ролика сцены (сервер, раз в минуту). Проверка без
+// --issue сама сдаёт сцену (событие animation/done со сценой), и сцена идёт к владельцу на решение.
 // Классы: faces (лица видны), action (действие понятно), grip (предмет в кисти), float (никто не висит и не пропал),
 // empty (нет пустых и скучных кадров), heads (нет чужих голов у объектива).
 import { parseArgv, sessionName, sendEvent } from '../lib/common.mjs';
@@ -27,7 +29,7 @@ const say = (s) => process.stdout.write(`${s}\n`);
 function usage(code = 2) {
   say(`node studio/bin/sheet.mjs make --scene FILM/SCENE | --film FILM [--force]
 node studio/bin/sheet.mjs show --scene FILM/SCENE
-node studio/bin/sheet.mjs check --scene FILM/SCENE --session NAME --ok ${S.CHECKS.map((c) => c.id).join(',')} [--issue "класс=план N: что не так"] [--known "класс=план N: почему так оставлено"]
+node studio/bin/sheet.mjs check --scene FILM/SCENE --session NAME --ok all|${S.CHECKS.map((c) => c.id).join(',')} [--issue "класс=план N: что не так"] [--known "класс=план N: почему так оставлено"]
 node studio/bin/sheet.mjs status --film FILM [--json]
 node studio/bin/sheet.mjs gate --film FILM
 Классы: ${S.CHECKS.map((c) => `${c.id} (${c.ru})`).join(', ')}`);
@@ -69,13 +71,19 @@ async function main() {
   if (cmd === 'check') {
     if (typeof a.scene !== 'string') return usage();
     const items = {};
-    for (const id of String(a.ok === true ? '' : a.ok || '').split(',').map((x) => x.trim()).filter(Boolean)) items[id] = { state: 'ok' };
+    const okList = String(a.ok === true ? '' : a.ok || '').split(',').map((x) => x.trim()).filter(Boolean);
+    for (const id of okList.includes('all') ? S.CHECKS.map((c) => c.id) : okList) items[id] = { state: 'ok' };
     const take = (v, state) => { for (const x of list(v)) { const m = /^\s*([a-z]+)\s*=\s*([\s\S]+)$/.exec(String(x)); if (!m) throw new Error(`«${x}»: нужно класс=текст`); items[m[1]] = { state, text: m[2].trim() }; } };
     try {
       take(a.issue, 'issue'); take(a.known, 'known');
       const st = S.recordCheck(a.scene, { session: sessionName(a.session), items });
       say(`${a.scene}: проверка записана: ${st.stateRu}`);
       await sendEvent({ stage: 'sheet', status: st.state === 'checked' ? 'done' : 'error', scene: a.scene, session: sessionName(a.session), message: `лист кадров ${a.scene}: ${st.stateRu}`, image: st.sheet?.image, source: 'agent' }).catch(() => {});
+      // проверка чистая: сцена сдана сама (отдельной команды сдачи не нужно), она идёт к владельцу на решение
+      if (st.state === 'checked') {
+        const sent = await sendEvent({ stage: 'animation', status: 'done', scene: a.scene, session: sessionName(a.session), message: `${a.scene}: сцена сдана, лист кадров проверен; ждёт решения владельца`, source: 'agent' }).then(() => true, () => false);
+        say(sent ? `${a.scene}: сцена сдана сама, теперь она у владельца на решение` : `${a.scene}: студия не ответила, сдай рукой: node studio/bin/event.mjs --stage animation --status done --scene ${a.scene}`);
+      }
       return st.state === 'checked' ? 0 : 6;
     } catch (e) { console.error(e.message); return 2; }
   }

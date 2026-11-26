@@ -33,6 +33,7 @@ import { DATA, SERIES, readJson, writeJsonAtomic, fileInfo, statSafe } from './c
 import { queueState } from './gpuq.mjs';
 
 import { loadSheet, sheetPrint, filmPaths } from './assets.mjs';
+import * as Sheets from './sheets.mjs';
 export const REVIEW_FILE = path.join(DATA, 'review.json');
 /** папка фильма в series: episode1, ep2-beach */
 export const FILM_ID = /^(episode\d+|ep\d+-[\w-]+)$/i;
@@ -329,20 +330,27 @@ function sliceOf(plan, sc) {
   const caps = (plan.captions || []).filter((c) => inside(c.t0)).map((c) => ({ ...c, t0: r3(c.t0 - sc.t0), t1: r3(c.t1 - sc.t0) }));
   return sha(Buffer.from(JSON.stringify({ shots, lines, caps }), 'utf8')).slice(0, 12);
 }
-const SCENE_RU = { approved: 'одобрена', waiting: 'ждёт решения', changes: 'нужны правки', drawing: 'план новее ролика, ждёт перерисовки', stale: 'изменена после черновика, ждёт перерисовки', none: 'ещё не нарисована' };
+const SCENE_RU = { approved: 'одобрена', waiting: 'ждёт решения', unchecked: 'ждёт проверки листа кадров аниматором', changes: 'нужны правки', drawing: 'план новее ролика, ждёт перерисовки', stale: 'изменена после черновика, ждёт перерисовки', none: 'ещё не нарисована' };
 
 /** сцены фильма на одобрение: { ep, kind, scenes: [{ id, key, title, t0, t1, print, state, stateRu, approved, by, time, note }], approved, total } */
 export function sceneReviews(ep) {
   const recs = loadReview()[ep]?.scenes || {};
   const scenes = [];
+  // лист кадров сцены (lib/sheets.mjs): к владельцу на решение сцена идёт только с листом, который аниматор проверил
+  // (цель ночи 26.11.2026); листы фильма читаются один раз
+  let sheetOf = () => null;
+  try { const m = new Map(Sheets.filmScenes(ep).map((s) => [s.key, s])); sheetOf = (key) => { const sc = m.get(key); try { return sc ? Sheets.sceneState(sc) : null; } catch { return null; } }; } catch { /* листов нет */ }
   const item = (id, title, print, drawn, t0, t1) => {
     const rec = recs[id] || null;
-    let state;
+    let state, sheet = null;
     if (rec && rec.status === 'approved' && rec.source === print) state = 'approved';
     else if (!drawn) state = drawn === null ? 'none' : 'drawing';
-    else if (rec && rec.status === 'changes' && rec.source === print) state = 'changes';
-    else state = 'waiting';
-    return { id, key: `${ep}/${id}`, title: title || id, t0, t1, print, state, stateRu: SCENE_RU[state], approved: state === 'approved', by: rec ? byRu(rec.by) : null, time: rec?.time || null, note: rec?.note || null };
+    else {
+      state = rec && rec.status === 'changes' && rec.source === print ? 'changes' : 'waiting';
+      sheet = sheetOf(`${ep}/${id}`);
+      if (sheet && sheet.state !== 'checked') state = 'unchecked';
+    }
+    return { id, key: `${ep}/${id}`, title: title || id, t0, t1, print, state, stateRu: state === 'unchecked' && sheet ? `${SCENE_RU.unchecked} (${sheet.stateRu})` : SCENE_RU[state], approved: state === 'approved', by: rec ? byRu(rec.by) : null, time: rec?.time || null, note: rec?.note || null };
   };
   const p = paths(ep);
   if (statSafe(p.plan)) {

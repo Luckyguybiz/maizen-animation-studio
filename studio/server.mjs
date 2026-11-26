@@ -1212,6 +1212,55 @@ let segCache = null;
 const cacheRuns = new Map();   // фильм -> pid подсчёта «сколько в кэше» (он ждёт своей очереди)
 const pidAlive = (pid) => { try { process.kill(pid, 0); return true; } catch { return false; } };
 let sheetsCache = null;
+// Лист кадров снимается сам (цель ночи 26.11.2026: у аниматора ни одного ручного шага сверх постановки): раз в минуту
+// сцена, у которой ролик новее листа (или листа нет) и ролик не меняется уже 90 с, отдаётся sheet.mjs make; у фильма
+// таких сцен три и больше (перерисован черновик): sheet.mjs make --film, он сам встаёт в очередь. Один запуск за раз;
+// сцена, чей лист не снялся дважды с одного и того же ролика, больше сама не пробуется (снимет make руками).
+let sheetRun = null;
+const sheetFails = new Map();   // ключ сцены + источник -> сколько раз не снялся
+function autoSheets() {
+  if (sheetRun && pidAlive(sheetRun.pid)) return;
+  if (sheetRun) {
+    for (const k of sheetRun.keys) {
+      try { const sc = Sheets.sceneOf(k.key); if (sc && Sheets.sceneState(sc).state === 'nosheet' && Sheets.sourceOf(sc) === k.src) sheetFails.set(`${k.key}|${k.src}`, (sheetFails.get(`${k.key}|${k.src}`) || 0) + 1); } catch { /* */ }
+    }
+    sheetRun = null;
+  }
+  let pick = null;
+  try {
+    for (const film of Sheets.sheetFilms()) {
+      // черновик фильма с планом устарел (план ушёл вперёд, черновик перерисовывается): его листы пропали бы зря
+      if (fs.existsSync(path.join(SERIES, film, 'render', 'film.json')) && !filmReview(film)?.draftFresh) continue;
+      const due = [];
+      for (const sc of Sheets.filmScenes(film)) {
+        if (!sc.video) continue;
+        // часть, чей план новее ролика, сейчас перерисуют: лист снимется с нового ролика
+        const pl = statSafe(path.join(SERIES, film, 'scenes', sc.id, 'plan.json')), vv = statSafe(sc.video);
+        if (pl && vv && sc.video !== path.join(SERIES, film, 'render', 'film-draft.mp4') && pl.mtimeMs > vv.mtimeMs + 2000) continue;
+        const st = Sheets.sceneState(sc);
+        if (st.state !== 'nosheet') continue;
+        const v = statSafe(sc.video);
+        if (!v || Date.now() - v.mtimeMs < 90000) continue;
+        const src = Sheets.sourceOf(sc);
+        if ((sheetFails.get(`${sc.key}|${src}`) || 0) >= 2) continue;
+        due.push({ key: sc.key, src });
+      }
+      if (due.length) { pick = { film, due }; break; }
+    }
+  } catch (e) { log(`листы кадров: ${e.message}`); return; }
+  if (!pick) return;
+  const many = pick.due.length >= 3;
+  const args = [path.join(STUDIO, 'bin', 'sheet.mjs'), 'make', ...(many ? ['--film', pick.film] : ['--scene', pick.due[0].key]), '--session', 'Студия: листы кадров'];
+  try {
+    const child = spawn(process.execPath, args, { cwd: PROJECT, detached: true, windowsHide: true, stdio: 'ignore' });
+    child.on('error', () => { sheetRun = null; });
+    child.unref();
+    sheetRun = { pid: child.pid, keys: many ? pick.due : [pick.due[0]] };
+    log(`листы кадров: снимаю ${many ? `${pick.due.length} сцен фильма ${pick.film}` : pick.due[0].key}`);
+  } catch (e) { log(`листы кадров: не запустилось: ${e.message}`); }
+}
+setInterval(autoSheets, 60000).unref();
+
 function sheetGate(scene) {
   const key = String(scene);
   if (!key.includes('/')) return Sheets.gate(key);

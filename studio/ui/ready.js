@@ -169,7 +169,7 @@ function sheetsFold(film) {
 
 /** одобрение по сценам (решение владельца 26.11.2026: сцена около 2 минут доводится как маленький фильм): сцену
  *  одобряют, как только она нарисована. Сцены фильма: /api/review/scenes?ep=; решение: POST /api/review {ep, scene, action} */
-const SCENE_CHIP = { approved: 'ok', waiting: 'warn', changes: 'bad', drawing: '', stale: '', none: '' };
+const SCENE_CHIP = { approved: 'ok', waiting: 'warn', changes: 'bad', unchecked: '', drawing: '', stale: '', none: '' };
 async function decideScene(ep, sc, action) {
   try {
     const r = await fetch('/api/review', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ep, scene: sc.id, action }) });
