@@ -60,7 +60,8 @@ shots, lines, cues = [], [], []
 OUTSIDE = []                            # the night shots outside where JJ sleeps in the window
 T = [0.0]
 
-
+
+
 ACCEPT = []   # gaps accepted at a shot (the sheets of 26.11)
 
 def shot(dur, actors, c, fx=None, light=MOON, **kw):
@@ -116,6 +117,8 @@ say(t + 0.15, 'MIKS', 'Yaaawn...', 1.0)
 # 3. ... and falls asleep standing
 t = shot(2.0, {
     'MIKS': actor(*GUARD, 180, 'sad_slump', 'closed', act=[{'t': 0.0, 'do': 'snore'}]),
+    # the sister already waits round the corner where shot 4 finds her (the vanish check, 26.11: her place is in frame)
+    'SIS': actor(-62.5, -13.8, -115, 'hide_peek', 'smug'),
 }, cam('MIKS', [-30.5, 6.4, -11.0], [-38.3, 4.2, -15.6], 40, move='push', amt=0.12))
 say(t + 0.15, 'MIKS', 'Mmm, five more minutes.', 1.7)
 
@@ -202,6 +205,8 @@ t = shot(2.0, {
     'SIS': actor(*S2, 0, 'hide_peek', 'love', act=[{'t': 0.2, 'pose': 'lean_in', 'face': 'love', 'dur': 0.3},
                                                    {'t': 0.9, 'pose': 'cast_hearts', 'face': 'joy', 'dur': 0.3},
                                                    {'t': 1.5, 'face': 'laugh', 'lift': 0.15, 'dur': 0.3}]),
+    # the guard still asleep at the door, far right (the vanish check, 26.11: his place is in frame)
+    'MIKS': actor(*GUARD, 180, 'sad_slump', 'closed', act=[{'t': 0.0, 'do': 'snore'}]),
 }, cam('SIS', [-56.5, 4.6, -10.0], [-51.25, 3.6, -15.8], 46, move='push', amt=0.1),
     fx=[fx('runes', 'SIS', 0.9, dur=1.0, hand='Right', color=[255, 120, 200]), fx('hearts', 'SIS', 0.5, dur=1.4, rate=4)])
 cue(t + 0.9, 'mob/evocation_illager/cast1', -14)

@@ -76,7 +76,8 @@ T = [0.0]
 
 
 OUTSIDE = []                            # the night shots outside where JJ sleeps in the window
-
+
+
 ACCEPT = []   # gaps accepted at a shot (the sheets of 26.11)
 
 def shot(dur, actors, c, fx=None, light=MOON, **kw):
@@ -258,6 +259,8 @@ t = shot(1.6, {
     'MIKC': actor(*R, R_AT_Q + 180, 'lying_back', 'dizzy', act=[{'t': 0.0, 'lift': 0.35, 'dur': 0.3}, {'t': 0.3, 'turn': 20, 'dur': 0.3},
                                                              {'t': 0.4, 'lift': 0.2}, {'t': 0.6, 'face': 'love'}, {'t': 0.65, 'turn': -35, 'dur': 0.35},
                                                              {'t': 1.0, 'lift': 0.2}, {'t': 1.05, 'turn': 15, 'dur': 0.3}]),
+    # the sister stays where she blew the kiss and giggles over him (the vanish check, 26.11: her place is in frame)
+    'SIS': actor(*Q, Q_AT_R, 'evil_rub_hands', 'laugh'),
 }, cam('MIKC', [R[0] + 2.4, 7.5, R[1] + 3.2], [R[0], 0.6, R[1]], 46, move='push', amt=0.12, back=True),
     fx=[fx('land', 'MIKC', 0.3, power=0.6), fx('dizzy', 'MIKC', 0.0, dur=1.6), fx('hearts', 'MIKC', 0.6, dur=1.0, rate=2.5)])
 cue(t + 0.05, 'damage/fallsmall', -4)

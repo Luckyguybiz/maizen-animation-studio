@@ -213,6 +213,8 @@ t = shot(1.4, {
         {'t': 0.6, 'pose': 'kick_wind', 'face': 'smug'},
         {'t': 0.85, 'pose': 'kick_front', 'face': 'joy'},
     ]),
+    # JJ stays where shot 6b left him, inside behind the wall (the vanish check, 26.11: his place is in this frame)
+    'JJ': actor(-37.6, -33.0, -90, 'point_forward', 'joy'),
 }, cam('MIK', [-35.5, 3.6, -9.5], [-42.5, 3.4, -17.5], 46, punch=0.25, punch_t=0.88, shake=0.5, shake_t=0.9),
     fx=[fx('poof', 'MIK', 0.9), fx('crumbs', 'MIK', 0.05, tex='dirt')],
     props=doors(burst=0.88, dur=0.3), acc=[('slide MIK', 'Майки с разбега бьёт дверь ногой: ступни сдвигаются на долю шага')])
