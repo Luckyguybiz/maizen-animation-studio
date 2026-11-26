@@ -1091,6 +1091,9 @@ def done(music=None):
     plan = {
         'id': f'ep2-{pid}', 'fps': 30, 'width': 1920, 'height': 1080,
         'steps': {'look': 'reference'}, 'life': True,
+        # a flat item of the game in a hand (a bucket, a clock, a slice) faces the lens, not its edge (the coordinator,
+        # 26.11, by the owner's #259, #265 «в руке непонятно что»; the x-scenes by ext_lib.flat_items_to_lens)
+        'flat_items': 'lens',
         'cast': {k: {'role': CAST[k], 'outfit': 1} for k in sorted(used)},
         'speakers': {k: {'color': COLORS[k]} for k in sorted(used)},
         'shots': S['shots'],
