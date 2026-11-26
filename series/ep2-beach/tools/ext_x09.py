@@ -240,10 +240,11 @@ t = beat({'JJ': A('JJ', 'scared_hands_up', 'fear', look='SIS', dy=DECK, act=[{'t
          duo('JJ', 'SIS'), [('JJ', "Sis... please don't hit ME again!")], fx=[fx('sweat', 'JJ', 0.3)])
 
 # 15. she winds up: this time I don't miss
-t = beat({'SIS': A('SIS', 'wind_up_r', 'anger', look='BOSS', dy=DECK, props=[hold('duckring', scale=RING_HAND, t1=1.3)],
+t = beat({'SIS': A('SIS', 'wind_up_r', 'anger', look='BOSS', dy=DECK,
                    act=[{'t': 0.0, 'pose': 'wind_up_r'}, {'t': 1.3, 'pose': 'push_hands'}, {'t': 1.7, 'pose': 'point_side_happy'}])},
          lens('SIS', 'BOSS', d=7.5, side=-100, dy=DECK), [('SIS', "This time... I don't miss!", 0.1)],
-         props=[prop('duckring', [6.0, DECK + 4.0, -80.5], to=[4.5, DECK + 3.4, -91.0], tm=1.3, dur=1.2, arc=5.0, spin=1080, scale=RING, t0=1.3)],
+         # (the coordinator, 26.11, ADR 0018): the ring goes from her hand, wound up, to the boss's chest
+         props=[{'kind': 'duckring', 'at': [6.0, DECK + 4.0, -80.5], 'from': 'SIS', 'to': [4.5, DECK + 3.4, -91.0], 'tm': 1.3, 'dur': 1.7, 'arc': 5.0, 'spin': 1080, 'scale': RING}],
          fx=[fx('angry', 'SIS', 0.2)], dur=3.0)
 cue(t + 1.9, 'random/bow', -6)
 cue(t + 1.3, 'entity/player/attack/sweep5', -4)
@@ -254,7 +255,7 @@ t = beat({'BOSS': A('BOSS', 'stand_worried', 'fear', look='SIS', dy=DECK,
                         [{'t': 1.45, 'pose': 'fall_back', 'face': 'fear', 'move': [0.0, -9.0], 'dur': 0.6, 'lift': 1.0}])},
          wide('BOSS', [20.0, 6.5, -88.0], [4.0, 3.8, -96.0], 48, shake=0.3, shake_t=0.2),
          [('BOSS', 'No, no, NO!', 0.2)], gaze=False,
-         props=[prop('duckring', [4.5, DECK + 3.4, -90.0], to=[3.0, DECK + 0.4, -88.0], tm=0.0, dur=0.35, spin=300, scale=RING)],
+         props=[prop('duckring', [4.5, DECK + 3.4, -90.0], to=[3.0, DECK + 0.05, -88.0], tm=0.0, dur=0.35, spin=300, scale=RING)],   # (on the planks: at 0.4 it hung over them)
          fx=[fx('crit', 'BOSS', 0.15), fx('sweat', 'BOSS', 0.5),
              {'type': 'splash', 't': 2.05, 'at': [3.5, 0.3, -106.0], 'count': 30, 'fall': 0}, {'type': 'splash', 't': 2.2, 'at': [3.5, 0.3, -106.0], 'count': 20}])
 cue(t + 0.15, 'damage/hit2', -4)

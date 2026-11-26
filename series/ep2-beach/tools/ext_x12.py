@@ -95,7 +95,7 @@ t = beat({'JJ': A('JJ', 'pull_back', 'anger', at=(C0[0] - 2.2, C0[1]), look=C0,
                   act=[{'t': 0.3, 'pose': 'hold_item_forward', 'lift': 0.2}, {'t': 1.0, 'pose': 'pull_back'}, {'t': 1.5, 'pose': 'fall_back', 'face': 'dizzy', 'move': [-2.3, 0.0], 'dur': 0.4}])},
          wide('JJ', [C0[0] - 4.0, 5.0, C0[1] - 9.0], [C0[0] - 2.0, 2.0, C0[1]], 46), [], gaze=False, dur=2.5,
          props=[prop('prize', [C0[0], 0, C0[1]], to=[C0[0], 1.0, C0[1]], tm=0.3, dur=0.3, scale=CHEST_S, t1=1.5),
-                prop('prize', [C0[0], 1.0, C0[1]], to=[JL[0] + 1.4, 1.2, JL[1]], tm=1.5, dur=0.4, scale=CHEST_S, t0=1.5)],
+                prop('prize', [C0[0], 1.0, C0[1]], to=[JL[0] + 1.4, 0.8, JL[1]], tm=1.5, dur=0.4, scale=CHEST_S, t0=1.5)],
          fx=[fx('sweat', 'JJ', 0.6), fx('dust', 'JJ', 1.9)])
 cue(t + 1.9, 'damage/fallsmall', -4)
 for g in ('slide', 'wall', 'ground'):
@@ -103,7 +103,7 @@ for g in ('slide', 'wall', 'ground'):
 accept('wall prize@6', 'сундук падает на JJ')
 
 # 7. under the chest, stars round his head: a little help?
-UNDER = [prop('prize', [JL[0] + 1.4, 1.2, JL[1]], scale=CHEST_S)]
+UNDER = [prop('prize', [JL[0] + 1.4, 0.8, JL[1]], scale=CHEST_S)]   # (on his belly: at 1.2 it hung over him, float)
 t = beat({'JJ': A('JJ', 'lying_back', 'dizzy', at=JL, look=(JL[0], JL[1] - 10))},
          wide('JJ', [JL[0] - 4.5, 4.5, JL[1] - 4.0], [JL[0] - 0.5, 0.8, JL[1]], 44), [('JJ', 'A little help?', 0.3)], gaze=False, dur=1.6,
          props=UNDER, fx=[fx('dizzy', 'JJ', 0.1)])
@@ -357,8 +357,8 @@ for w in ('JJ', 'SIS', 'MIK'):
 JN = (NET[0] + 1.0, NET[1] + 1.2)
 t = beat({'JJ': A('JJ', 'sit_dizzy', 'dizzy', at=JN, look=(JN[0], JN[1] - 8), act=[{'t': 0.9, 'pose': 'flinch'}, {'t': 1.2, 'pose': 'sit_dizzy'}])},
          lens('JJ', (JN[0], JN[1] - 8), d=7.0, side=30, h=3.8, lh=2.6), [], gaze=False, dur=2.0,
-         props=[NP, prop('vball', [JN[0], 9.0, JN[1]], to=[JN[0], 3.2, JN[1]], tm=0.3, dur=0.6, scale=0.035, t1=0.9),
-                prop('vball', [JN[0], 3.2, JN[1]], to=[JN[0] - 4.0, 0.5, JN[1] - 3.0], tm=0.9, dur=0.7, arc=2.0, scale=0.035, t0=0.9)],
+         props=[NP, prop('vball', [JN[0], 9.0, JN[1]], to=[JN[0], 3.2, JN[1]], tm=0.3, dur=0.6, scale=0.035, t0=0.3, t1=0.9),
+                prop('vball', [JN[0], 3.2, JN[1]], to=[JN[0] - 4.0, 0.05, JN[1] - 3.0], tm=0.9, dur=0.7, arc=2.0, scale=0.035, t0=0.9)],   # (onto the sand: 0.5 hung)
          fx=[fx('dizzy', 'JJ', 0.1), fx('crit', 'JJ', 0.9)])
 cue(t + 0.9, 'random/pop', -4)
 accept('wall vball@31', 'мяч отскакивает от головы JJ')

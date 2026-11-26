@@ -97,11 +97,12 @@ t = beat({'HOST': A('HOST', 'hold_item_forward', 'surprise', look='JJ', dy=SY, p
                     act=busy('hold_item_forward', 'push_hands', 0.0, 1.4, 0.25) + [{'t': 1.5, 'pose': 'shrug', 'face': 'calm'}, {'t': 2.1, 'pose': 'point_right', 'face': 'joy'}])},
          host_lens(side=15, d=11.0), dur=2.5, gaze=False,
          props=[prop('heap', [FEET[0], FEET[1] - 0.6, FEET[2]], to=FEET, tm=0.1, dur=1.2, scale=0.08),
-                prop('ball', [FEET[0], SY + 4.4, FEET[2]], to=[FEET[0], SY + 0.9, FEET[2]], tm=1.2, dur=0.3, scale=0.2, t0=1.2)],
+                # (the coordinator, 26.11: a throw by the engine, ADR 0018): the ball drops out of the megaphone in his hand onto the sand
+                {'kind': 'ball', 'at': [FEET[0], SY + 4.4, FEET[2]], 'from': 'HOST', 'to': [FEET[0], SY + 0.25, FEET[2]], 'tm': 1.2, 'dur': 0.35, 'arc': 0.4, 'spin': 200, 'scale': 0.2, 't0': 1.2}],
          fx=[fx('crumbs', 'HOST', 0.2, tex='sand'), fx('crumbs', 'HOST', 0.7, tex='sand')])
 cue(t + 0.2, 'block/sand/sand13', -6)
 cue(t + 1.5, 'random/pop', -6)
-here('wall heap', 'wall ball', 'ground heap', why='из рупора высыпается горка песка, сверху падает мячик')
+here('wall heap', 'wall ball', 'ground heap', 'wall HOST', why='из рупора высыпается горка песка, сверху падает мячик')
 quiet()
 
 # 3. the prize: the festival chest of emeralds, sparkling
@@ -154,7 +155,7 @@ here('ground SIS', 'slide SIS', why='сестра прыгает с развор
 quiet()
 
 # B4. low: she winds up and kicks a volleyball lying on the sand
-BALL = [SW[0] - 1.2, 0.45, SW[1] - 1.2]
+BALL = [SW[0] - 1.2, 0.05, SW[1] - 1.2]   # (on the sand: at 0.45 it hung over it, the standard's float)
 t = beat({'SIS': A('SIS', 'wind_up_r', 'anger', at=SW, look=(BALL[0], BALL[2]), act=[{'t': 0.6, 'pose': 'kick_front'}, {'t': 0.95, 'pose': 'proud_hands_hips', 'face': 'smug'}])},
          wide('SIS', [SW[0] - 4.5, 1.8, SW[1] - 3.8], [SW[0], 2.6, SW[1]], 48), dur=2.0, gaze=False,
          props=[prop('ball', BALL, to=[BALL[0] - 3.0, 9.0, BALL[2] + 16.0], tm=0.65, dur=0.8, arc=3.0, spin=400, scale=0.2)],
@@ -171,7 +172,7 @@ t = beat({'JJ': A('JJ', 'laugh_bend', 'laugh', look='MIK', act=[{'t': 1.4, 'pose
          wide('JJ', [JP[0] - 12.0, 9.0, JP[1] - 22.0], [JP[0] + 1.0, 6.0, JP[1] + 8.0], 56), dur=2.6, gaze=False,
          props=[prop('ball', [BALL[0] - 3.0, 9.0, BALL[2] + 16.0], to=ARCH, tm=0.0, dur=0.6, scale=0.2, spin=300, t1=0.6),
                 prop('ball', ARCH, to=[JP[0], 5.4, JP[1]], tm=0.6, dur=0.8, arc=2.0, spin=300, scale=0.2, t0=0.6, t1=1.45),
-                prop('ball', [JP[0], 5.4, JP[1]], to=[JP[0] - 2.5, 0.45, JP[1] - 2.0], tm=1.45, dur=0.5, arc=1.0, spin=200, scale=0.2, t0=1.45)],
+                prop('ball', [JP[0], 5.4, JP[1]], to=[JP[0] - 2.5, 0.05, JP[1] - 2.0], tm=1.45, dur=0.5, arc=1.0, spin=200, scale=0.2, t0=1.45)],
          fx=[fx('crit', 'JJ', 1.45), fx('dizzy', 'JJ', 1.7)])
 cue(t + 0.6, 'random/anvil_land', -18)
 cue(t + 1.45, 'random/pop', -4)

@@ -154,19 +154,22 @@ steps(t, 2.4, gain=-8)
 accept('sight MIK@10', 'Майки бежит позади всех, его на миг закрывают другие бегуны')
 
 # 11. behind an umbrella: the second «villager» crouches with a beach ball
-BALL0 = [POS['V2'][0] - 1.6, 0.6, POS['V2'][1] - 2.4]
+BALL0 = [POS['V2'][0] - 1.6, 0.05, POS['V2'][1] - 2.4]   # (on the sand: at 0.6 it hung over it, float)
 # (action-x #7: no words: behind the umbrella the hand takes the ball and sets it rolling)
 t = beat({'V2': A('V2', 'sneak', 'smug', look=TRIP, act=[{'t': 0.2, 'pose': 'reach_table'}, {'t': 0.8, 'pose': 'push_hands'}, {'t': 1.2, 'pose': 'evil_rub_hands'}])},
          lens('V2', TRIP, d=6.5, side=50), [], gaze=False, dur=1.5,
-         props=[prop('ball', BALL0, to=[BALL0[0] - 1.5, 0.6, BALL0[2] - 1.5], tm=0.8, dur=0.7, spin=200, scale=0.3)])
+         # (the coordinator, 26.11, ADR 0018): his hand takes the ball off the sand and sets it rolling
+         props=[{'kind': 'ball', 'at': BALL0, 'into': 'V2', 'tm': 0.2, 'dur': 0.35, 'arc': 0.3, 'scale': 0.3, 't1': 0.8},
+                {'kind': 'ball', 'at': BALL0, 'from': 'V2', 'to': [BALL0[0] - 1.5, 0.05, BALL0[2] - 1.5], 'tm': 0.8, 'dur': 0.7, 'arc': 0.1, 'spin': 200, 'scale': 0.3, 't0': 0.8}])
 cue(t + 0.8, 'block/sand/sand7', -8)
 accept('wall ball@11', 'житель толкает мяч по песку')
+accept('wall V2@11', 'мяч в руке жителя (бросок движка)')
 
 # 12. he rolls the ball out across the sand
 t = beat({'V2': A('V2', 'sneak', 'smug', look=TRIP, act=[{'t': 0.2, 'pose': 'push_hands'}, {'t': 0.8, 'pose': 'evil_rub_hands'}])},
          wide('V2', [POS['V2'][0] - 6.0, 4.0, -2.0], [POS['V2'][0] - 1.0, 1.0, -12.0], 50),
          [('V2', 'Roll, little ball. Roll!', 0.2)],
-         props=[prop('ball', BALL0, to=[TRIP[0] + 1.0, 0.6, TRIP[1]], tm=0.4, dur=1.2, spin=540, scale=0.3)])
+         props=[prop('ball', BALL0, to=[TRIP[0] + 1.0, 0.05, TRIP[1]], tm=0.4, dur=1.2, spin=540, scale=0.3)])
 cue(t + 0.4, 'block/sand/sand7', -10)
 accept('wall ball@12', 'мяч катится по песку')
 
@@ -177,8 +180,8 @@ t = beat({'JJ': A('JJ', 'run_happy', 'joy', at=(TRIP[0] + 9, TRIP[1]), yaw=90,
                        {'t': 1.6, 'pose': 'fall_forward', 'face': 'fear', 'move': [-2.6, 0.0], 'dur': 0.5, 'lift': 0.6}])},
          wide('JJ', [TRIP[0] + 0.5, 3.6, TRIP[1] + 10.0], [TRIP[0] - 1.0, 1.6, TRIP[1]], 54),
          [], gaze=False, dur=2.6,
-         props=[prop('ball', [TRIP[0] + 1.0, 0.6, TRIP[1]], to=[TRIP[0] - 1.4, 0.6, TRIP[1]], tm=0.7, dur=0.9, spin=720, scale=0.3, t1=1.6),
-                prop('ball', [TRIP[0] - 1.4, 0.6, TRIP[1]], to=[TRIP[0] - 8.0, 0.6, TRIP[1] - 4.0], tm=1.6, dur=1.0, spin=400, scale=0.3, t0=1.6)],
+         props=[prop('ball', [TRIP[0] + 1.0, 0.05, TRIP[1]], to=[TRIP[0] - 1.4, 0.05, TRIP[1]], tm=0.7, dur=0.9, spin=720, scale=0.3, t1=1.6),
+                prop('ball', [TRIP[0] - 1.4, 0.05, TRIP[1]], to=[TRIP[0] - 8.0, 0.05, TRIP[1] - 4.0], tm=1.6, dur=1.0, spin=400, scale=0.3, t0=1.6)],
          fx=[fx('crit', 'JJ', 1.6), fx('dust', 'JJ', 2.1), fx('crumbs', 'JJ', 2.15, tex='sand')])
 steps(t, 0.8, gain=-8)
 for k in (0.75, 1.05, 1.35):
