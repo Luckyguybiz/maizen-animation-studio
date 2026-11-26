@@ -239,14 +239,25 @@ def line_spans(p):
 
 def body_lines(film_dir):
     """реплики, у которых звук тела убран из текста и ставится звуком (voice/lines.json, поле body_sound): текст -> род"""
-    f = os.path.join(film_dir, 'voice', 'lines.json') if film_dir else None
-    if not f or not os.path.exists(f):
-        return {}
     out = {}
-    for l in json.load(open(f, encoding='utf-8')):
-        b = l.get('body_sound') or ''
-        if b:
-            out[(l.get('who'), l['text'])] = 'sneeze' if 'чих' in b or 'sneeze' in b else 'snore'
+    if not film_dir:
+        return out
+    # свой лист монтажёра (voice/body-sounds.json: id, who, text, text_was, sound), он не переписывается постановкой;
+    # реплика узнаётся и по новому тексту, и по прежнему (сборка аниматора могла вернуть прежний)
+    f = os.path.join(film_dir, 'voice', 'body-sounds.json')
+    if os.path.exists(f):
+        for l in json.load(open(f, encoding='utf-8')).get('lines', []):
+            for t in (l.get('text'), l.get('text_was')):
+                if t:
+                    out[(l.get('who'), t)] = l.get('sound', 'snore')
+    f = os.path.join(film_dir, 'voice', 'lines.json')
+    if os.path.exists(f):
+        for l in json.load(open(f, encoding='utf-8')):
+            b = l.get('body_sound') or ''
+            if b:
+                for t in (l.get('text'), l.get('text_was')):
+                    if t:
+                        out.setdefault((l.get('who'), t), 'sneeze' if 'чих' in b or 'sneeze' in b else 'snore')
     return out
 
 
