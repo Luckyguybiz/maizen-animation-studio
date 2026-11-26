@@ -33,6 +33,27 @@ const safe = (s) => String(s).replace(/[^\p{L}\p{N}._-]+/gu, '_');
 const quote = (s) => (/[\s"&|<>^()%!]/.test(s) || s === '' ? `"${String(s).replace(/"/g, '""')}"` : s);
 const cmdline = [cmd, ...args].map(quote).join(' ');
 
+// Тяжёлая команда мимо очереди (список инженера 26.11.2026, п. 17): рендер и кадры движка, видео, апскейл, движения и
+// музыка на видеокарте сами встают в очередь (gpu.mjs) и идут внутри билета: одна тяжёлая задача на машину и та на
+// половине ядер (studio/machine.json; 25.11 и 26.11 машина выключалась под пиковой нагрузкой). Голоса и распознавание
+// сюда не входят: голоса ElevenLabs идут по сети тем же Python, за рендерами им ждать нечего. Уже в билете
+// (MAIZEN_GPU_TICKET) или MAIZEN_NO_QUEUE=1: как раньше.
+if (!process.env.MAIZEN_GPU_TICKET && process.env.MAIZEN_NO_QUEUE !== '1') {
+  const QUEUE_KINDS = new Set(['render', 'videogen', 'upscale', 'motion', 'music']);
+  let c = null;
+  try { c = (await import('../lib/resources.mjs')).classify({ name: path.basename(String(cmd)).replace(/\.(exe|cmd|bat)$/i, ''), cmd: o.shell ? String(cmd) : cmdline, exe: String(cmd) }); } catch { c = null; }
+  if (c && c.heavy && QUEUE_KINDS.has(c.kind)) {
+    const gpuArgs = [path.join(path.dirname((await import('node:url')).fileURLToPath(import.meta.url)), 'gpu.mjs'), 'run', '--session', session, '--stage', stage, '--label', typeof o.msg === 'string' ? o.msg : c.title, ...(scene ? ['--scene', scene] : [])];
+    for (const [k, v] of Object.entries(o)) { if (['_', 'session', 'stage', 'scene', 'msg', 'help'].includes(k)) continue; if (v === true) gpuArgs.push(`--${k}`); else gpuArgs.push(`--${k}`, String(v)); }
+    gpuArgs.push('--', cmd, ...args);
+    process.stderr.write(`run.mjs: ${c.title} — тяжёлая задача, встаёт в очередь видеокарты (gpu.mjs)\n`);
+    const child = spawn(process.execPath, gpuArgs, { stdio: 'inherit', windowsHide: true, cwd: here });
+    child.on('close', (code) => process.exit(code ?? 1));
+    child.on('error', () => process.exit(127));
+    await new Promise(() => {});
+  }
+}
+
 fs.mkdirSync(LOGS, { recursive: true });
 const logFile = path.join(LOGS, `${stamp(new Date(started))}-${safe(stage)}${scene ? '-' + safe(scene) : ''}.log`);
 const logStream = fs.createWriteStream(logFile);
