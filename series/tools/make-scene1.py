@@ -98,7 +98,7 @@ t = shot(2.2, {
         {'t': 0.05, 'walk': [[-41.5, -4.5]], 'dur': 2.1},
         {'t': 1.1, 'pose': 'look_over_shoulder'},
     ]),
-}, cam('JJ', [-33.4, 6.8, -0.4], [-41, 4.5, -8], 46, move='push', amt=0.15), establish=True)
+}, cam('JJ', [-40.0, 5.6, -10.5], [-41.5, 4.2, 0.0], 44, move='push', amt=0.15), establish=True)
 say(t + 0.1, 'JJ', "Oh no, she's coming tonight!", 2.0)
 # 1c. the hook at the second second (the owner, 24.11: «хук: на 2 секунде вампир хитро посмотрел бы»): meanwhile on
 # the street the dark sister from below, rubbing her hands

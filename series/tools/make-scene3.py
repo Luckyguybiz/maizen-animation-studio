@@ -119,7 +119,7 @@ R_AT_Q = yaw_to(R, Q)        # he turned round to her
 # 1. the town at night from above, the house and its guard
 t = shot(2.6, {
     'MIKS': actor(*GUARD, 180, 'proud_hands_hips', 'smug', act=[{'t': 0.9, 'turn': 30, 'dur': 0.35}, {'t': 1.8, 'turn': -30, 'dur': 0.35}]),
-}, cam('MIKS', [-33.2, 7.7, -1.6], [-42.0, 3.5, -12.0], 46, move='push', amt=0.15), establish=True)
+}, cam('MIKS', [-36.7, 6.0, -5.8], [-42.0, 3.5, -12.0], 46, move='push', amt=0.15), establish=True)
 say(t + 0.15, 'MIKS', 'Finally, some peace and quiet.', 1.8)
 
 # 2. a purple swirl on the street: she is back, in a puff
@@ -177,7 +177,7 @@ say(t + 0.15, 'MIKS', 'Bring it on!', 0.9)
 t = shot(2.6, {
     'SIS': actor(*P, S_AT_M, 'cast_hearts', 'anger', act=[{'t': 1.2, 'pose': 'angry_fists'}, {'t': 1.9, 'pose': 'cast_hearts'}]),
     'MIKS': actor(*GUARD, M_AT_P, 'cop_stop', 'anger', act=[{'t': 0.75, 'move': [2.0, -0.4], 'dur': 0.4, 'pose': 'flinch'}, {'t': 0.75, 'lift': 0.9, 'dur': 0.4}, {'t': 1.5, 'pose': 'angry_fists'}]),
-}, cam('SIS', [-30.2, 5.2, -0.6], [-42.6, 3.8, -10.3], 50),
+}, cam('SIS', [-35.8, 4.6, -5.0], [-42.6, 3.8, -10.3], 50),
     fx=[fx('heart_shot', 'SIS', 0.15, to=[GUARD[0], 3.2, GUARD[1] - 1.6], count=5, gap=0.12, flight=0.7, color=PINK),
         fx('land', 'MIKS', 1.15), fx('drag', 'MIKS', 0.75, dur=0.4, tex='dirt')])
 cue(t + 0.15, 'mob/evocation_illager/cast1', -6)
@@ -211,7 +211,7 @@ N_GUARD = len(shots)
 t = shot(2.2, {
     'MIKS': actor(*D8, M_AT_P, 'angry_fists', 'anger', act=[{'t': 0.05, 'walk': [list(R)], 'dur': 1.5, 'gait': 'run'}]),
     'SIS': actor(*P, S_AT_M, 'cast_hearts', 'smug', act=[{'t': 1.05, 'pose': 'evil_rub_hands', 'face': 'joy'}, {'t': 1.3, 'grow': 0.05}]),
-}, cam('MIKS', [-30.2, 5.2, -0.6], [-42.6, 3.8, -9.0], 50),
+}, cam('MIKS', [-35.8, 4.6, -4.4], [-42.6, 3.8, -9.0], 50),
     fx=[fx('crumbs', 'MIKS', 0.1, tex='dirt'), fx('kick', 'MIKS', 0.2, tex='dirt'), fx('dust', 'MIKS', 1.55, tex='dirt'), fx('poof', 'SIS', 1.35)])
 cue(t + 1.35, 'random/pop', -4)
 N_RUN = len(shots)
