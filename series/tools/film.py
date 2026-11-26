@@ -4,6 +4,7 @@ draws it in one run: one picture, one mix of the sound at -14 LUFS, the shots ke
 
     python series/tools/film.py [--size 3840x2160]      ->  series/episode1/render/film.json
     python series/tools/film.py --where 812             (which scene and shot of the scene a shot of the film is)
+    python series/tools/film.py --selftest              (the film's own accepts: scene and beat to the film's shots)
 
 The three hand-made scenes (series/scenes/scene1..3) are timed for lines of a guessed length: their takes are laid in
 at their own speed (the voice is never sped up, the owner's rule), and where a take is longer than the room its line
@@ -41,14 +42,24 @@ AIR = 1.6
 sys.path.insert(0, HERE)
 from assemble import MOOD  # noqa: E402
 
+# what the film accepts as a whole, each with its reason. A mark of a place names the scene and the beat inside it, never
+# a shot number of the film: those move at every fit to the takes and at every cut (26.11.2026: the five numbered marks
+# of 16:52-18:09 pointed past their shots by 19:08 and caught nothing). The film's shots are found at the build
+# (film_accepts):
+#   {'gap': 'air', 'scene': S}           the change of music at the start of scene S (the check names a change by the shot
+#                                        it falls in: the last one before the cut or the first one after it)
+#   {'gap': G, 'scene': S, 'beat': B}    every shot of beat B of scene S (0-based, as in the scene's _beatOf and --where)
+#   {'gap': G, 'scene': S, 'shot': K}    shot K of scene S (1-based: a hand-made scene has no beats)
+#   {'gap': G}                           the film as a whole (an actor's measure over the film)
+# A mark whose place is gone (no such scene or beat, no change of music there any more) accepts nothing and is told at
+# the build; a mark that names a shot number of the film is refused.
 FILM_ACCEPT = [
-    {'gap': 'air@255', 'why': 'смена музыки рядом с речью: паузу у смены выставит монтажёр при подгонке под дубли'},
-    {'gap': 'air@645', 'why': 'смена музыки рядом с речью: паузу у смены выставит монтажёр при подгонке под дубли'},
-    {'gap': 'air@181', 'why': 'смена музыки рядом с речью: паузу у смены выставит монтажёр при подгонке под дубли (длины реплик сейчас расчётные)'},
-    {'gap': 'air@307', 'why': 'смена музыки рядом с речью: паузу у смены выставит монтажёр при подгонке под дубли (длины реплик сейчас расчётные)'},
-    {'gap': 'air@648', 'why': 'смена музыки рядом с речью: паузу у смены выставит монтажёр при подгонке под дубли (длины реплик сейчас расчётные)'},
-    {'gap': 'establishing@1', 'why': 'решение владельца (#130): фильм открывается крупным планом невесты «I DO!» как хуком, общий вид площади идёт вторым планом'},
-    {'gap': 'silence@23', 'why': 'сестра колдует сердцами без слов: звук заклинания и сердца, действие всё время в кадре'},
+    {'gap': 'air@254', 'why': 'смена музыки совпадает со склейкой сцен (scene3) и сменой места, переход слышен'},
+    {'gap': 'air', 'scene': 'scene1', 'why': 'смена музыки рядом с речью: паузу у смены выставит монтажёр при подгонке под дубли (длины реплик сейчас расчётные)'},
+    {'gap': 'air', 'scene': 'scene3', 'why': 'смена музыки рядом с речью: паузу у смены выставит монтажёр при подгонке под дубли'},
+    {'gap': 'air', 'scene': 's35', 'why': 'смена музыки рядом с речью: паузу у смены выставит монтажёр при подгонке под дубли'},
+    {'gap': 'establishing', 'scene': 's00', 'beat': 0, 'why': 'решение владельца (#130): фильм открывается крупным планом невесты «I DO!» как хуком, общий вид площади идёт вторым планом'},
+    {'gap': 'silence', 'scene': 's01', 'beat': 10, 'why': 'сестра колдует сердцами без слов: звук заклинания и сердца, действие всё время в кадре'},
     {'gap': 'face art mikey_charmed', 'why': 'замечание к лицу sick (зелень на 79% кожи вместо 80%): очарованный Майки в эпизоде больным не бывает, лицо не показывается'},
     {'gap': 'still JJP', 'why': 'JJ в пижаме почти всё своё время спит в кровати: неподвижность сна, дышит и храпит'},
     {'gap': 'still PRI', 'why': 'священник стоит у алтаря и ведёт обряд: покой по роли (11% при норме 10%), живут голова, руки и речь'},
@@ -69,9 +80,76 @@ def load(p, d=None):
     return json.load(open(p, encoding='utf-8')) if os.path.exists(p) else d
 
 
+def film_accepts(scenes, changes, marks=None):
+    """The film's own marks as the engine reads them (`gap@<shot of the film>`), and the marks whose place is gone.
+    scenes: the film's _scenes (id, shot0, shot1, beatOf); changes: the ids of the scenes a new piece of music starts at."""
+    out, lost = [], []
+    by = {s['id']: s for s in scenes}
+    for a in (FILM_ACCEPT if marks is None else marks):
+        gap, why, sc = a['gap'], a['why'], a.get('scene')
+        if sc is None:
+            if re.search(r'@\d+$', gap):
+                raise SystemExit(f'film.py: отметка «{gap}» названа номером плана фильма: номера сдвигаются при каждой подгонке. '
+                                 f"Назови место: {{'gap': ..., 'scene': ..., 'beat': ...}} (python series/tools/film.py --where N скажет сцену и бит)")
+            out.append({'gap': gap, 'why': why})
+            continue
+        s = by.get(sc)
+        if s is None:
+            lost.append(f'{gap}: сцены {sc} нет в фильме')
+            continue
+        count = s['shot1'] - s['shot0'] + 1
+        if 'beat' in a:
+            shots = [s['shot0'] + i for i, b in enumerate(s.get('beatOf') or []) if b == a['beat']]
+            if not shots:
+                lost.append(f"{gap}: у сцены {sc} нет бита {a['beat']}" + ('' if s.get('beatOf') else ' (сцена ручной постановки: назови план сцены, shot)'))
+        elif 'shot' in a:
+            shots = [s['shot0'] + a['shot'] - 1] if 1 <= a['shot'] <= count else []
+            if not shots:
+                lost.append(f"{gap}: у сцены {sc} нет плана {a['shot']} (планов {count})")
+        elif gap == 'air':
+            shots = [n for n in (s['shot0'] - 1, s['shot0']) if n >= 1] if sc in changes else []
+            if not shots:
+                lost.append(f'{gap}: в начале сцены {sc} нет смены музыки')
+        else:
+            raise SystemExit(f'film.py: отметке «{gap}» сцены {sc} нужен бит (beat) или план сцены (shot)')
+        out += [{'gap': f'{gap}@{n}', 'why': why, 'scene': sc, 'film': True} for n in shots]
+    return out, lost
+
+
+def selftest():
+    scenes = [{'id': 'a', 'shot0': 1, 'shot1': 3, 'beatOf': [0, 1, 1]}, {'id': 'old', 'shot0': 4, 'shot1': 6, 'beatOf': None},
+              {'id': 'b', 'shot0': 7, 'shot1': 10, 'beatOf': [0, 0, 1, 2]}]
+    why = {'why': 'x'}
+    gaps = lambda marks, changes=('b',), sc=scenes: (lambda r: ([m['gap'] for m in r[0]], len(r[1])))(film_accepts(sc, list(changes), marks))  # noqa: E731
+    assert gaps([{'gap': 'air', 'scene': 'b', **why}]) == (['air@6', 'air@7'], 0)             # both sides of the cut
+    assert gaps([{'gap': 'air', 'scene': 'a', **why}], ('a',)) == (['air@1'], 0)              # no shot before the first
+    assert gaps([{'gap': 'air', 'scene': 'old', **why}]) == ([], 1)                           # the music changes elsewhere now
+    assert gaps([{'gap': 'silence', 'scene': 'a', 'beat': 1, **why}]) == (['silence@2', 'silence@3'], 0)
+    assert gaps([{'gap': 'silence', 'scene': 'old', 'shot': 2, **why}]) == (['silence@5'], 0)
+    assert gaps([{'gap': 'silence', 'scene': 'old', 'beat': 0, **why}]) == ([], 1)            # a hand-made scene has no beats
+    assert gaps([{'gap': 'silence', 'scene': 'gone', 'beat': 0, **why}]) == ([], 1)
+    assert gaps([{'gap': 'still JJP', **why}]) == (['still JJP'], 0)
+    # a fit that adds a shot to scene a (its beat 0 cut in two): the marks of b move with it, the mark of a's beat 1 too
+    fitted = [{'id': 'a', 'shot0': 1, 'shot1': 4, 'beatOf': [0, 0, 1, 1]}, {'id': 'old', 'shot0': 5, 'shot1': 7, 'beatOf': None},
+              {'id': 'b', 'shot0': 8, 'shot1': 11, 'beatOf': [0, 0, 1, 2]}]
+    assert gaps([{'gap': 'air', 'scene': 'b', **why}, {'gap': 'silence', 'scene': 'a', 'beat': 1, **why}], sc=fitted) == (['air@7', 'air@8', 'silence@3', 'silence@4'], 0)
+    for bad in ([{'gap': 'air@255', **why}], [{'gap': 'silence', 'scene': 'a', **why}]):
+        try:
+            film_accepts(scenes, [], bad)
+        except SystemExit:
+            continue
+        raise AssertionError(f'не отказано: {bad}')
+    marks, lost = film_accepts(scenes, [])   # the list of the film itself is well formed (its places are checked at the build)
+    print(f'film.py selftest: 11 случаев, отметок фильма {len(FILM_ACCEPT)}')
+
+
 def plan_of(item):
     if item.startswith('old:'):
         return os.path.join(SERIES, 'scenes', item[4:], 'plan.json')
+    # (a trial of a fit: FILM_SCENES=<folder> holds <scene>/plan.json for the scenes it replaces; with FILM_OUT=<full path>)
+    trial = os.environ.get('FILM_SCENES')
+    if trial and os.path.exists(os.path.join(trial, item, 'plan.json')):
+        return os.path.join(trial, item, 'plan.json')
     return os.path.join(EP, 'scenes', item, 'plan.json')
 
 
@@ -431,8 +509,11 @@ def build(size):
                 film['accept'].append({'gap': f'music quiet@{shot}', 'why': f'пауза внутри самой пьесы «{track}» ({q[1] - q[0]:.1f} с, цезура трека), у настроения {mood} в библиотеке один трек'})
     film['_music'] = [{'t0': film['_scenes'][i]['t0'], 't1': film['_scenes'][j - 1]['t1'], 'mood': m, 'track': chosen[n],
                        'scenes': [s['id'] for s in film['_scenes'][i:j]]} for n, (i, j, m) in enumerate(music)]
-    # what the film accepts as a whole, with its reason
-    film['accept'] += FILM_ACCEPT
+    # what the film accepts as a whole, with its reason: each mark at the shots its scene and beat have in this build
+    marks, lost = film_accepts(film['_scenes'], [p['scenes'][0] for p in film['_music'][1:]])
+    film['accept'] += marks
+    for x in lost:
+        print(f'ОТМЕТКА ФИЛЬМА БЕЗ МЕСТА (ничего не принимает; FILM_ACCEPT в series/tools/film.py): {x}', file=sys.stderr)
     os.makedirs(WORK, exist_ok=True)
     out = os.path.join(WORK, os.environ.get('FILM_OUT', 'film.json'))
     json.dump(film, open(out, 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
@@ -519,6 +600,8 @@ if __name__ == '__main__':
     a = sys.argv[1:]
     if '--finish' in a:
         finish(a[a.index('--finish') + 1] if len(a) > a.index('--finish') + 1 else None)
+    elif '--selftest' in a:
+        selftest()
     elif '--where' in a:
         print(where(int(a[a.index('--where') + 1])))
     else:
