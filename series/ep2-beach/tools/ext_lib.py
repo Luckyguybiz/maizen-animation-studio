@@ -230,6 +230,83 @@ def beat(actors, c, lines=(), dur=None, gaze=True, **kw):
         say(t0 + off, who, text, est(text))
     return t0
 
+LOW_POSES = ('cower', 'lying', 'kneel', 'fall', 'run', 'hole', 'duck', 'crouch', 'pit', 'sleep', 'freeze', 'hide', 'float', 'swim', 'tread', 'hang', 'laugh_bend')
+# gestures of the hands by mood, none that covers the face (the standard's «hand»)
+TALK_HANDS = {'joy': ('open_palms_explain', 'point_side_happy', 'hand_on_chest', 'hands_up_small', 'proud_hands_hips'),
+              'laugh': ('point_laugh', 'hands_up_small', 'open_palms_explain', 'proud_hands_hips'),
+              'anger': ('angry_shout_point', 'angry_fists', 'arms_crossed_annoyed', 'hands_on_hips'),
+              'shout': ('angry_shout_point', 'angry_fists', 'hands_on_hips', 'arms_crossed_annoyed'),
+              'smug': ('evil_rub_hands', 'point_side_happy', 'arms_crossed_smug', 'proud_hands_hips'),
+              'worry': ('hands_up_small', 'stand_worried', 'shrug', 'open_palms_explain'),
+              'fear': ('hands_up_small', 'stand_worried', 'shrug', 'open_palms_explain'),
+              'surprise': ('hands_up_small', 'head_tilt_curious', 'shrug', 'open_palms_explain'),
+              'sad': ('sad_slump', 'shrug', 'hand_on_chest', 'look_down'),
+              'cry': ('sad_slump', 'hand_on_chest', 'look_down', 'shrug'),
+              'love': ('hand_on_chest', 'hands_up_small', 'open_palms_explain', 'stand_smile'),
+              'calm': ('open_palms_explain', 'point_side_happy', 'shrug', 'hands_on_hips')}
+# (no thinking_chin, fist_pump, point_forward, cop_stop, scared_hands_up: on the sheets and in the standard's «hand» they
+# put a hand before the face, 26.11)
+
+
+def gestures(pose, face, who='', first=None):
+    """an endless run of different gestures for a body in `pose` with `face`: of the hands only, in the body's family (a
+    sitter points and waves sitting); a start of its own for each line, so two speakers are not in step"""
+    if any(w in str(pose) for w in ('sit', 'lying', 'kneel', 'pit', 'hole')):
+        pool = [g for g in ('sit_point', 'sit_wave', 'sit_raise_hand') if g != pose]
+        first = None
+    else:
+        pool = [g for g in TALK_HANDS.get(face, TALK_HANDS['calm']) if g != pose]
+        if first and (first == pose or any(w in first for w in LOW_POSES)):
+            first = None
+        if first:
+            pool = [first] + [g for g in pool if g != first]
+    for g in TALK_HANDS['calm'] + TALK_HANDS['joy']:   # three at least: two flipped back and forth (the engine's fidget)
+        if len(pool) >= 3:
+            break
+        if g != pose and g not in pool and 'sit' not in str(pose):
+            pool.append(g)
+    k = (sum(map(ord, who)) % len(pool)) if who and not first else 0
+    while True:
+        for i in range(len(pool)):
+            yield pool[(k + i) % len(pool)]
+
+
+def line_beats(text, t0, t1):
+    """the moments of a line to gesture on: the start of a phrase and its stressed words (capitals, «!» and «?», long
+    words), 2-3 a line by its length, at least 0.7 s apart and no hold longer than 1.3 s (the standard's frozen)"""
+    import re as _re
+    text = text or ''
+    total = max(0.6, t1 - t0)
+    words, pos, cands = _re.findall(r"\S+", text), 0, []
+    L = max(1, len(text))
+    span = est(text) if text else total
+    for i, w in enumerate(words):
+        j = text.find(w, pos)
+        pos = j + len(w)
+        tw = t0 + 0.05 + span * j / L
+        c = _re.sub(r"[^\w']", '', w)
+        score = (3 if i == 0 or _re.search(r"[.!?,…]$", words[i - 1]) else 0) + (3 if c.isupper() and len(c) > 1 else 0) + \
+                (2 if w.endswith(('!', '?')) else 0) + (1 if len(c) >= 6 else 0)
+        if t0 + 0.1 <= tw < t1 - 0.3:
+            cands.append((tw, score))
+    n = max(2, math.ceil((total - 0.3) / 1.3)) if total > 1.4 else 1
+    picked = []
+    for tw, sc in sorted(cands, key=lambda c: -c[1]):
+        if len(picked) >= n:
+            break
+        if all(abs(tw - q) >= 0.7 for q in picked):
+            picked.append(tw)
+    if not picked:
+        picked = [t0 + 0.3]
+    # no hold over 1.3 s from the line's start to its end: a beat in the middle of a long hold
+    while True:
+        marks = sorted([t0] + picked + [t1])
+        g, a = max((y - x, x) for x, y in zip(marks, marks[1:]))
+        if g <= 1.3:
+            break
+        picked.append(a + g / 2)
+    return [round(x, 2) for x in sorted(picked)]
+
 
 def talk(who, text, to, pose="open_palms_explain", face="joy", others=None, act=None, d=7.6, side=56, fov=40,
          more=(), props=None, fx_=None, dur=None, alt=None, dy=0.0, **kw):
@@ -248,28 +325,17 @@ def talk(who, text, to, pose="open_palms_explain", face="joy", others=None, act=
         starts.append(t_)
         t_ += est(l[1]) + 0.12
 
-    def hands(p0, a0, f0, t0, t1):
-        """a body that talks with its hands from t0 to t1: a new gesture about once a second, three in turn"""
-        # gestures of the hands only, in the body's own family: a sitter points and waves sitting (a standing gesture
-        # stood him up mid-line, his feet slid: x06, x07), a stander does not crouch (cower: x05)
-        if any(w in str(p0) for w in ('sit', 'lying', 'kneel', 'pit', 'hole')):
-            gest = [g for g in ('sit_point', 'sit_wave', 'sit_raise_hand') if g != p0][:2] + [p0]
-        else:
-            low = ('cower', 'sit', 'lying', 'kneel', 'fall', 'run', 'hole', 'duck', 'crouch', 'pit', 'laugh_bend')
-            third = next((g for g in SETTLE.get(f0, SETTLE['calm']) if g not in (p0, a0) and not any(w in g for w in low)), 'hand_on_chest')
-            a1 = a0 if a0 and not any(w in a0 for w in low) else 'hands_up_small'
-            gest = [a1, third, p0]
-        out, k = [], 0
-        while t0 + 0.35 + k * 1.0 < t1 - 0.25:
-            out.append({'t': round(t0 + 0.35 + k * 1.0, 2), 'pose': gest[k % 3]})
-            k += 1
-        return out
+    def hands(p0, a0, f0, t0, t1, text=''):
+        """a body that talks with its hands in its own line: a gesture at the start of a phrase and on the stressed words
+        (2-3 a line by its length), different gestures, the pose held between (the coordinator, 26.11: a gesture each
+        second read as a metronome, the owner's #258, #264)"""
+        return [{'t': tb, 'pose': g} for tb, g in zip(line_beats(text, t0, t1), gestures(p0, f0, who=text, first=a0))]
 
     if act is None:
         mine = [i for i, l in enumerate(lines) if l[0] == who]
         a_act = [{'t': 0.0, 'pose': pose}]
         for i in mine:
-            a_act += hands(pose, alt, face, starts[i], starts[i] + est(lines[i][1]) + (0.4 if i == len(lines) - 1 else 0.12))
+            a_act += hands(pose, alt, face, starts[i], starts[i] + est(lines[i][1]) + (0.4 if i == len(lines) - 1 else 0.12), lines[i][1])
     else:
         a_act = act
     up = {'dy': dy} if dy else {}
@@ -289,7 +355,7 @@ def talk(who, text, to, pose="open_palms_explain", face="joy", others=None, act=
             o_act = []
             for i, l in enumerate(lines):
                 if l[0] == o:
-                    o_act += hands(spec[0], None, spec[1], starts[i], starts[i] + est(l[1]) + 0.4)
+                    o_act += hands(spec[0], None, spec[1], starts[i], starts[i] + est(l[1]) + 0.4, l[1])
             acts[o] = A(o, spec[0], spec[1], look=who, act=(o_act or None), **up)
     if to in POS and to not in acts:
         acts[to] = A(to, 'stand_smile', 'calm', look=(cheat(to, who, c, k=0.3) if close else who), **up)
@@ -490,7 +556,7 @@ def hands_in_lines(plan_file, gap=1.0):
     import json as _j
     plan = _j.load(open(plan_file, encoding='utf-8'))
     t0, n = 0.0, 0
-    low = ('cower', 'lying', 'kneel', 'fall', 'run', 'hole', 'duck', 'crouch', 'pit', 'sleep', 'freeze', 'hide', 'float', 'swim', 'tread', 'hang')
+    low = LOW_POSES
     for sh in plan['shots']:
         for l in plan['lines']:
             if not (t0 <= l['t'] < t0 + sh['dur']) or l['who'] not in sh['actors']:
@@ -513,19 +579,21 @@ def hands_in_lines(plan_file, gap=1.0):
             if any(w in str(pose) for w in low):
                 continue
             face = a.get('face', 'calm')
-            sit = 'sit' in str(pose)
-            gest = (['sit_point', 'sit_wave'] if sit else
-                    [g for g in SETTLE.get(face, SETTLE['calm']) if g != pose and not any(w in g for w in low)] + ['hands_up_small'])
+            beats = line_beats(l.get('text', ''), a0, a1)
+            gen = gestures(pose, face, who=l.get('text', '') + l['who'])
             marks = [a0] + [m for m in moves if a0 < m < a1] + [a1]
             k = 0
             for p_, q_ in zip(marks, marks[1:]):
-                t = p_ + 0.35
-                while q_ - p_ > gap and t < q_ - 0.3:
-                    acts.append({'t': round(t, 2), 'pose': gest[k % len(gest)], 'dur': 0.35})
+                if q_ - p_ <= gap:
+                    continue
+                inside = [b_ for b_ in beats if p_ + 0.3 <= b_ < q_ - 0.3] or [round((p_ + q_) / 2, 2)]
+                for b_ in inside:
+                    acts.append({'t': b_, 'pose': next(gen), 'dur': 0.35})
                     k += 1
-                    t += 1.0
-            if k:
-                acts.append({'t': round(min(a1 + 0.1, sh['dur'] - 0.3), 2), 'pose': pose, 'dur': 0.35})
+            back = round(min(a1 + 0.1, sh['dur'] - 0.3), 2)
+            last = max([x.get('t', 0.0) for x in acts if 'pose' in x] + [0.0])
+            if k and back - last >= 0.7:   # (back to his pose only after a hold: 0.09 s after a gesture read as a twitch)
+                acts.append({'t': back, 'pose': pose, 'dur': 0.35})
                 a['act'] = sorted(acts, key=lambda x: x.get('t', 0.0))
                 n += 1
         t0 += sh['dur']

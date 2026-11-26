@@ -65,7 +65,8 @@ accept(f'slide SIS@{len(S["shots"])}', 'сестра оглядывается ч
 
 # 6. she jumps for joy: I won! I actually won something!
 t = talk('SIS', 'I WON! I actually won something!', 'JJ', 'jump_joy', 'laugh', alt='hands_up_small', dy=Y,
-         act=[{'t': k, 'lift': 0.5} for k in (0.1, 0.7, 1.3)] + calm('jump_joy', 'hands_up_small', 0.0, 2.6, 0.6),
+         act=[{'t': k, 'lift': 0.5} for k in (0.1, 0.7)] + [{'t': 0.0, 'pose': 'jump_joy'}, {'t': 1.25, 'pose': 'cheer_arms_up'},
+                                                            {'t': 1.9, 'pose': 'hand_on_chest', 'face': 'love'}, {'t': 2.5, 'pose': 'point_laugh', 'face': 'laugh'}],   # (the engine's fidget: two poses in turn)
          fx_=[fx('hearts', 'SIS', 0.3), fx('sparkles', 'SIS', 1.0)])
 cue(t + 0.1, 'random/orb', -8)
 accept(f'ground SIS@{len(S["shots"])}', 'сестра прыгает от радости на сцене')

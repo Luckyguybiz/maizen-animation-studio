@@ -66,11 +66,13 @@ cue(t + 0.2, 'note/trumpet', -10)
 talk('MIK', "I'm taking my golden spade up there!", 'JJ', 'hold_item_forward', 'joy', alt='hands_up_small',
      others={'JJ': ('stand_smile', 'joy')}, props=[HILL], fx_=[fx('sparkles', 'MIK', 0.4)])
 S['shots'][-1]['actors']['MIK']['props'] = [hold(**SPADE)]
+accept(f'wall MIK@{len(S["shots"])}', 'Майки у склона горы, рука с лопатой касается песка')
 
 # 3. the two «villagers», side by side: the top is ours, neighbour
 t = beat({'V1': A('V1', 'evil_rub_hands', 'smug', look='V2', act=[{'t': 0.05, 'pose': 'evil_rub_hands'}, {'t': 1.6, 'pose': 'arms_crossed_smug'}]),
           'V2': A('V2', 'stand_smile', 'smug', look='V1', act=[{'t': 0.05, 'pose': 'stand_smile'}, {'t': 1.6, 'pose': 'evil_rub_hands'}])},
          duo('V1', 'V2', dy=0.0), [('V1', 'The top is ours, neighbor.'), ('V2', 'Yes, neighbor.')], gaze=False, props=[HILL])
+accept(f'wall V1@{len(S["shots"])}', 'житель у склона горы, рука касается песка')
 
 # 4. the sister to JJ, low: watch those two
 # (#286, the owner 26.11: «персонажи просто стоят, лиц не видно, больше раскадровок»): she leans in to JJ and
