@@ -420,6 +420,39 @@ export async function makeSheet(sc) {
 }
 
 /** состояние листа и проверки сцены: { sheet: { url, made, fresh } | null, check: { ..., fresh, open } | null, state, stateRu } */
+/**
+ * Темп сцены при сдаче (список инженера 26.11.2026, п. 20, критик: у пляжа 14 из 21 минуты медленнее эталона): склейки в
+ * минуту по планам сцены против эталона конкурентов (studio/tempo/benchmark.json, tempo.mjs build: склеек в минуте —
+ * медиана и нижняя четверть). Окно минуты (хвост от 30 с — своим окном, склейки пересчитаны на минуту) ниже нижней
+ * четверти: его длинные планы (дольше p90 плана эталона) просятся вторым ракурсом. Только совет: сдачу не держит.
+ */
+export function sceneTempo(sc) {
+  const bench = readJson(path.join(STUDIO, 'tempo', 'benchmark.json'), null)?.target;
+  if (!bench || !sc?.shots?.length) return null;
+  const base = sc.shots[0].t0;
+  const shots = sc.shots.map((s) => ({ n: s.n, film: s.film, t: s.t0 - base, dur: s.t1 - s.t0 }));
+  const end = shots.at(-1).t + shots.at(-1).dur;
+  if (!(end > 0)) return null;
+  const p25 = bench.minute_cuts?.p25 ?? 18, median = bench.minute_cuts?.median ?? 23, longShot = bench.p90_shot ?? 4.1;
+  const windows = [];
+  for (let w0 = 0; w0 < end; w0 += 60) {
+    const w1 = Math.min(end, w0 + 60), len = w1 - w0;
+    if (len < 30) break;   // хвост короче 30 с: мало планов, чтобы судить о минуте
+    const inW = shots.filter((s) => s.t >= w0 - 1e-6 && s.t < w1 - 1e-6);
+    const cuts = Math.round((inW.length * 60) / len);
+    windows.push({ from: w0, to: w1, cuts, slow: cuts < median, veryslow: cuts < p25, long: inW.filter((s) => s.dur > longShot).sort((a, b) => b.dur - a.dur).map((s) => ({ n: s.n, film: s.film, dur: Math.round(s.dur * 10) / 10 })) });
+  }
+  return { perMin: Math.round((shots.length / end) * 600) / 10, p25, median, seconds: Math.round(end), windows, slow: windows.filter((w) => w.slow).length, veryslow: windows.filter((w) => w.veryslow).length };
+}
+const mmss = (t) => `${Math.floor(t / 60)}:${String(Math.round(t % 60)).padStart(2, '0')}`;
+/** темп сцены строками для листа (sheet.mjs make и show) */
+export function tempoLines(t) {
+  if (!t) return [];
+  const out = [`темп: ${t.perMin} склеек в минуту (эталон: минута медианой ${t.median}, нижняя четверть ${t.p25}); ${t.windows.length ? `медленнее эталона ${t.slow} из ${t.windows.length} минут` : 'сцена короче 30 с: по минутам не судится'}`];
+  for (const w of t.windows.filter((x) => x.slow)) out.push(`  ${mmss(w.from)}–${mmss(w.to)}: ${w.cuts} склеек в минуту${!w.veryslow ? ' — медленнее медианы эталона' : ` — ниже нижней четверти: второй ракурс${w.long.length ? ` в длинных планах ${w.long.slice(0, 5).map((s) => `${s.n}${s.film ? ` (${s.film} в фильме)` : ''} ${String(s.dur).replace('.', ',')} с`).join(', ')}` : ': планов дольше эталона нет, чаще склейки по репликам'}`}`);
+  return out;
+}
+
 export function sceneState(sc) {
   const f = files(sc.key), src = sourceOf(sc);
   const meta = readJson(f.meta, null), st = statSafe(f.image);
@@ -442,7 +475,9 @@ export function sceneState(sc) {
   else if (check.open.length) state = 'issues';
   else state = 'checked';
   const stateRu = { novideo: sc.waiting || 'ролика сцены нет', nosheet: 'лист не снят (или ролик перерисован после него)', unchecked: 'лист не проверен', issues: `ошибки не исправлены: ${(check?.open || []).map((x) => CHECKS.find((c) => c.id === x.id)?.ru || x.id).join(', ')}`, checked: 'лист проверен' }[state];
-  return { key: sc.key, id: sc.id, title: sc.title, shots: sc.shots.length, state, stateRu, sheet, check, ai, aiFailed, std };
+  let tempo = null;
+  try { tempo = sceneTempo(sc); } catch { /* эталона нет */ }
+  return { key: sc.key, id: sc.id, title: sc.title, shots: sc.shots.length, state, stateRu, sheet, check, ai, aiFailed, std, tempo };
 }
 
 /**

@@ -67,6 +67,8 @@ async function main() {
       // стандарт финала по плану сцены (render-blocky --check, секунды процессора): промахи ложатся рядом с листом
       try { const r = await S.stdCheck(sc); if (r) say(`  стандарт: промахов ${r.misses.length}${r.misses.length ? ` (${Object.entries(S.stdByRule(r)).map(([k, l]) => `${k} ${l.length}`).join(', ')})` : ''}, предупреждений ${r.warnings.length}`); }
       catch (e) { say(`  стандарт не проверен: ${e.message.split('\n')[0]}`); }
+      // темп сцены против эталона (п. 20): совет, сдачу не держит
+      for (const l of S.tempoLines(S.sceneTempo(sc))) say(`  ${l}`);
       // проверка кадров листа моделью OpenAI (lib/oaicheck.mjs): находки ложатся в лист, check потребует их отметить
       if (!a['no-ai']) await aiOf(sc);
     }
@@ -93,6 +95,7 @@ async function main() {
     if (st.ai) for (const [k, list] of Object.entries(st.ai.byClass)) say(`  модель (${st.ai.model}) нашла, ${k}${prec[k]?.muted ? ` (приглушено: точность ${Math.round(prec[k].precision * 100)}% на ${prec[k].n} отметках, сдачу не держит)` : ''}: ${list.join('; ')}`);
     else if (st.aiFailed) say(`  модель лист НЕ смотрела: без ответа ${st.aiFailed.errors} кадров из ${st.aiFailed.frames} (${st.aiFailed.why}); проверь лист глазами, модель потом: sheet.mjs ai --scene ${sc.key}`);
     else if (st.sheet) say('  модель лист ещё не смотрела (sheet.mjs ai --scene ...)');
+    for (const l of S.tempoLines(st.tempo)) say(l);
     if (st.check) say(`прошлая проверка ${st.check.time} («${st.check.session || '?'}»)${st.check.fresh ? '' : ', по прежнему листу'}: ${st.check.open.length ? `открыто: ${st.check.open.map((x) => `${x.id}: ${x.text}`).join('; ')}` : 'без открытых ошибок'}`);
     return 0;
   }
