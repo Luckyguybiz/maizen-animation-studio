@@ -34,7 +34,7 @@
  },
  "shots": [
   {
-   "dur": 1.8,
+   "dur": 1,
    "at": [
     0,
     0,
@@ -52,19 +52,11 @@
      "face": "joy",
      "act": [
       {
+       "t": 0.1,
+       "face": "surprise"
+      },
+      {
        "t": 0.23,
-       "lift": 0.16,
-       "dur": 0.33,
-       "ease": "linear"
-      },
-      {
-       "t": 0.78,
-       "lift": 0.16,
-       "dur": 0.33,
-       "ease": "linear"
-      },
-      {
-       "t": 1.33,
        "lift": 0.16,
        "dur": 0.33,
        "ease": "linear"
@@ -91,12 +83,6 @@
        "lift": 0.14,
        "dur": 0.42,
        "ease": "linear"
-      },
-      {
-       "t": 1.48,
-       "lift": 0.14,
-       "dur": 0.42,
-       "ease": "linear"
       }
      ]
     },
@@ -112,18 +98,6 @@
       {
        "t": 0.18,
        "pose": "arms_crossed",
-       "dur": 0.42,
-       "ease": "smooth"
-      },
-      {
-       "t": 0.88,
-       "pose": "stand_smile",
-       "dur": 0.42,
-       "ease": "smooth"
-      },
-      {
-       "t": 1.58,
-       "pose": "idle_relaxed",
        "dur": 0.42,
        "ease": "smooth"
       }
@@ -183,7 +157,7 @@
       -90
      ],
      "pose": "sit_ground",
-     "face": "joy",
+     "face": "surprise",
      "act": [
       {
        "t": 0.08,
@@ -420,7 +394,7 @@
       -90
      ],
      "pose": "sit_ground",
-     "face": "joy",
+     "face": "surprise",
      "act": [
       {
        "t": 0.18,
@@ -553,6 +527,17 @@
     "orbit": 6,
     "ease": "smooth"
    },
+   "fx": [
+    {
+     "type": "sparkles",
+     "on": "JJ",
+     "t": 0.2,
+     "count": 4,
+     "key": "face joy",
+     "auto": true,
+     "seed": 393
+    }
+   ],
    "light": "blocky-sunset",
    "gaze": {
     "on": "JJ",
@@ -1849,52 +1834,52 @@
  ],
  "lines": [
   {
-   "t": 1.98,
+   "t": 1.18,
    "who": "MIK",
    "text": "Mmm, wedding cake tastes better without a wedding.",
    "sub": false
   },
   {
-   "t": 5.98,
+   "t": 5.18,
    "who": "JJ",
    "text": "Thanks for saving me, Mikey.",
    "sub": false
   },
   {
-   "t": 8.68,
+   "t": 7.88,
    "who": "MIK",
    "text": "You saved ME first!",
    "sub": false
   },
   {
-   "t": 10.847,
+   "t": 10.047,
    "who": "SISL",
    "text": "No more love spells. Promise!",
    "sub": false
   },
   {
-   "t": 13.613,
+   "t": 12.813,
    "who": "JJ",
    "text": "Good! And next time someone sends me a letter...",
    "voice": "E:/ai-voice/work/ep1/takes/82594e20e8842d9cd058.wav",
    "sub": false
   },
   {
-   "t": 16.513,
+   "t": 15.713,
    "who": "MIK",
    "text": "...I'm reading it FIRST!",
    "voice": "E:/ai-voice/work/ep1/takes/765e558c4653aaac2373.wav",
    "sub": false
   },
   {
-   "t": 21.217,
+   "t": 20.417,
    "who": "JJ",
    "text": "Hehe!",
    "voice": "E:/ai-voice/work/ep1/takes/1f68588711931ac1bc00.wav",
    "sub": false
   },
   {
-   "t": 21.898,
+   "t": 21.098,
    "who": "MIK",
    "text": "Haha!",
    "voice": "E:/ai-voice/work/ep1/takes/16821a33a4f5c5078a0e.wav",
@@ -1919,17 +1904,17 @@
     "gain": -10
    },
    {
-    "t": 18.967,
+    "t": 18.167,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/harp2.ogg",
     "gain": -10
    },
    {
-    "t": 21.567,
+    "t": 20.767,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/harp.ogg",
     "gain": -8
    },
    {
-    "t": 23.267,
+    "t": 22.467,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/bell.ogg",
     "gain": -8
    }
