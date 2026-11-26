@@ -381,4 +381,10 @@ def balls_in_hands():
 
 balls_in_hands()
 
+# (26.11 09:20: the posts of the umpire's chair are gone from the world, #244, but the key of a shot did not see the
+# change of the zone, and the shots that see the chair came from the cache with the posts. A line accepted for a shot
+# is in its key alone: these shots are drawn again with the zone as it is. The engineer is told.)
+for _n in (1, 8, 9, 21, 24, 36):
+    accept_final(f'ground MIK@{_n}', 'судья и его вышка без висящих столбов (#244): план рисуется заново с нынешним миром')
+
 done()
