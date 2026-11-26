@@ -13,7 +13,9 @@ export const DATA = process.env.STUDIO_DATA_DIR ? path.resolve(process.env.STUDI
 export const OUT = path.join(DATA, 'cache');
 export const SEGMENTS = process.env.SANCHO_SEGMENTS ? path.resolve(process.env.SANCHO_SEGMENTS) : path.join(ENGINE, '.cache', 'segments');
 export const SOUND = path.join(path.dirname(SEGMENTS), 'sound');
-export const NEED_GB = 300;   // норма владельца: на диске кэша свободно не меньше 300 ГБ
+// норма места на диске кэша: сначала 300 ГБ на D:, но D: — жёсткий диск, и кэш вернули на SSD E: (26.11.2026); там
+// держим не меньше 50 ГБ свободными
+export const NEED_GB = 50;
 // фильм одним планом (эпизод 1): его библиотека и размер черновика, как у series/tools/render-film.py
 export const PLAN_LIB = path.join(SERIES, 'tests', 'town', 'lib');
 export const DRAFT = [1280, 720];
