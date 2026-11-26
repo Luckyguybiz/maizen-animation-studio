@@ -168,7 +168,62 @@ export function sourceOf(sc) {
   return sha(JSON.stringify({ v: path.basename(sc.video), size: st.size, mtime: Math.floor(st.mtimeMs / 1000), t0: r2(sc.t0), t1: r2(sc.t1), shots: sc.shots.map((s) => [r2(s.t0), r2(s.t1)]) }));
 }
 
-const files = (key) => { const [film, id] = key.split('/'); const dir = path.join(SHEETS, film); return { dir, image: path.join(dir, `${id}.jpg`), meta: path.join(dir, `${id}.json`), check: path.join(dir, `${id}.check.json`), frames: path.join(dir, `${id}.frames`), ai: path.join(dir, `${id}.ai.json`) }; };
+const files = (key) => { const [film, id] = key.split('/'); const dir = path.join(SHEETS, film); return { dir, image: path.join(dir, `${id}.jpg`), meta: path.join(dir, `${id}.json`), check: path.join(dir, `${id}.check.json`), frames: path.join(dir, `${id}.frames`), ai: path.join(dir, `${id}.ai.json`), std: path.join(dir, `${id}.std.json`) }; };
+
+/**
+ * Стандарт финала при сдаче сцены (список инженера 26.11.2026, п. 6: у пляжа черновые части и есть финал, 354 промаха
+ * в 24 сценах): движок проверяет план сцены без рендера (render-blocky --check, секунды процессора), промахи (still,
+ * frozen, empty, hang, silence, face...) ложатся рядом с листом. Сцену с промахом не сдать, пока его не исправят или не
+ * отметят --std «правило=почему так» (ложный промах — та же отметка, её разбирает инженер студии для правки нормы).
+ */
+const ENGINE = path.join(path.dirname(SERIES), 'sancho-engine');
+/** --check движка: { misses, warnings, failed } (промахи и предупреждения с номером плана, если он назван) */
+async function engineCheck(args) {
+  const out = await new Promise((res) => execFile(process.execPath, ['packages/backends/own/tools/render-blocky.ts', ...args], { cwd: ENGINE, windowsHide: true, timeout: 600000, maxBuffer: 1 << 26, env: { ...process.env, NODE_NO_WARNINGS: '1' } }, (err, so, se) => res({ err, text: `${so || ''}\n${se || ''}` })));
+  const misses = [], warnings = [];
+  let into = null;
+  for (const line of out.text.split(/\r?\n/)) {
+    if (/^стандарт: промахи/.test(line)) { into = misses; continue; }
+    if (/^стандарт: предупреждения/.test(line)) { into = warnings; continue; }
+    const m = /^\s{2}([a-z]+)\s+(.+)$/.exec(line);
+    if (into && m) { const shot = /планы? (\d+)/.exec(m[2]); into.push({ rule: m[1], text: m[2].slice(0, 300), shot: shot ? Number(shot[1]) : null }); }
+    else if (into && !/^\s/.test(line)) into = null;
+  }
+  return { misses, warnings, failed: !!out.err && !misses.length && !/пропусков нет|промах/.test(out.text) };
+}
+
+export async function stdCheck(sc) {
+  const f = files(sc.key), meta = readJson(f.meta, null);
+  const [film, id] = sc.key.split('/');
+  const filmPlan = path.join(SERIES, film, 'render', 'film.json');
+  let misses, warnings, failed;
+  if (fs.existsSync(filmPlan)) {
+    // фильм с планом: проверка всего фильма один раз на версию film.json (около полутора минут), сцене — промахи её
+    // планов (промахи без номера плана, вроде доли неподвижности за весь фильм, к сцене не относятся)
+    const nums = sc.shots.map((s) => s.film).filter(Boolean);
+    if (!nums.length) return null;
+    const plan = sha(fs.readFileSync(filmPlan)), cacheF = path.join(SHEETS, film, '_film.std.json');
+    let full = readJson(cacheF, null);
+    if (!full || full.plan !== plan) {
+      const r = await engineCheck([filmPlan, path.join(f.dir, `.${film}.check.mp4`), '--lib', path.join(SERIES, 'tests', 'town', 'lib'), '--check']);
+      full = { plan, at: new Date().toISOString(), ...r };
+      if (!r.failed) { fs.mkdirSync(path.dirname(cacheF), { recursive: true }); writeJsonAtomic(cacheF, full); }
+    }
+    const lo = Math.min(...nums), hi = Math.max(...nums), mine = (x) => x.shot != null && x.shot >= lo && x.shot <= hi;
+    misses = full.misses.filter(mine); warnings = full.warnings.filter(mine); failed = full.failed;
+  } else {
+    ({ misses, warnings, failed } = await engineCheck([path.join(SERIES, film, 'scenes', id, 'plan.json'), path.join(f.dir, `.${id}.check.mp4`), '--lib', path.join(SERIES, film, 'lib'), '--check']));
+  }
+  const rec = { key: sc.key, source: meta?.source || null, at: new Date().toISOString(), failed, misses, warnings };
+  writeJsonAtomic(f.std, rec);
+  return rec;
+}
+/** промахи стандарта по правилам: { <правило>: [текст, ...] } (по свежему листу) */
+export function stdByRule(std) {
+  const by = {};
+  for (const x of std?.misses || []) (by[x.rule] ||= []).push(x.text);
+  return by;
+}
 
 /**
  * Проверка кадров листа моделью OpenAI до аниматора и владельца (координатор 26.11.2026: правок владельца на сцену 1,5 ->
@@ -330,7 +385,8 @@ export function sceneState(sc) {
   const sheet = meta && st ? { url: fileUrl(f.image, st.mtimeMs), made: meta.made, fresh: !!src && meta.source === src, image: f.image } : null;
   const rec = readJson(f.check, null);
   const check = rec ? { ...rec, fresh: !!src && rec.source === src, open: Object.entries(rec.items || {}).filter(([, v]) => v.state === 'issue').map(([k, v]) => ({ id: k, text: v.text })) } : null;
-  const aiRec = readJson(f.ai, null);
+  const aiRec = readJson(f.ai, null), stdRec = readJson(f.std, null);
+  const std = stdRec && meta && stdRec.source === meta.source && sheet?.fresh ? { at: stdRec.at, misses: stdRec.misses.length, byRule: stdByRule(stdRec), warnings: stdRec.warnings.length } : null;
   const ai = aiRec && meta && aiRec.source === meta.source && sheet?.fresh ? { model: aiRec.model, at: aiRec.at, findings: aiRec.findings.length, byClass: aiByClass(aiRec), errors: aiRec.errors?.length || 0 } : null;
   let state;
   if (!src) state = 'novideo';
@@ -339,7 +395,7 @@ export function sceneState(sc) {
   else if (check.open.length) state = 'issues';
   else state = 'checked';
   const stateRu = { novideo: sc.waiting || 'ролика сцены нет', nosheet: 'лист не снят (или ролик перерисован после него)', unchecked: 'лист не проверен', issues: `ошибки не исправлены: ${(check?.open || []).map((x) => CHECKS.find((c) => c.id === x.id)?.ru || x.id).join(', ')}`, checked: 'лист проверен' }[state];
-  return { key: sc.key, id: sc.id, title: sc.title, shots: sc.shots.length, state, stateRu, sheet, check, ai };
+  return { key: sc.key, id: sc.id, title: sc.title, shots: sc.shots.length, state, stateRu, sheet, check, ai, std };
 }
 
 /**
@@ -356,6 +412,7 @@ export function recordCheck(key, { session, items }) {
   const missing = CHECKS.filter((c) => !items[c.id]).map((c) => `${c.id} (${c.ru})`);
   if (missing.length) throw new Error(`не по всем классам: нет ${missing.join(', ')}. Каждый класс: --ok или --issue/--known с текстом`);
   for (const [k, v] of Object.entries(items)) {
+    if (k === 'std') continue;
     if (!CHECK_IDS.has(k)) throw new Error(`нет класса ${k}: ${[...CHECK_IDS].join(', ')}`);
     if (v.state !== 'ok' && !String(v.text || '').trim()) throw new Error(`${k}: у ошибки нужен текст (план и что не так)`);
   }
@@ -368,6 +425,8 @@ export function recordCheck(key, { session, items }) {
     const falses = new Set((items[k].false || []).map(Number));
     return [...plansOf(k)].some((shot) => !falses.has(shot));
   });
+  const stdLeft = Object.entries(s.std?.byRule || {}).filter(([rule]) => !String(items.std?.[rule] || '').trim());
+  if (stdLeft.length) throw new Error(`стандарт финала: промахи в плане сцены (исправь план и перерисуй, или отметь --std "правило=почему так оставлено"; ложный промах — так же, с пометкой «ложный»):\n${stdLeft.map(([rule, list]) => `  ${rule}: ${list.slice(0, 4).join('; ')}${list.length > 4 ? ` и ещё ${list.length - 4}` : ''}`).join('\n')}`);
   if (unseen.length) throw new Error(`модель нашла на листе (отметь каждое --issue "класс=..." (исправлю), --known "класс=... почему так оставлено" или --false "класс=план N, план M" (модель ошиблась)):\n${unseen.map(([k, list]) => `  ${k} (${CHECKS.find((c) => c.id === k)?.ru || k}): ${list.join('; ')}`).join('\n')}`);
   const rec = { key, session: session || null, time: new Date().toISOString(), source: sourceOf(sc), sheetMade: s.sheet.made, items };
   writeJsonAtomic(files(key).check, rec);

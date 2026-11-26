@@ -62,6 +62,9 @@ async function main() {
       const t = Date.now();
       try { const m = await S.makeSheet(sc); made++; say(`${sc.key}: лист ${m.image} (${m.shots} планов, ${((Date.now() - t) / 1000).toFixed(1)} с)`); }
       catch (e) { console.error(`${sc.key}: лист не снят: ${e.message.split('\n')[0]}`); process.exitCode = 1; continue; }
+      // стандарт финала по плану сцены (render-blocky --check, секунды процессора): промахи ложатся рядом с листом
+      try { const r = await S.stdCheck(sc); if (r) say(`  стандарт: промахов ${r.misses.length}${r.misses.length ? ` (${Object.entries(S.stdByRule(r)).map(([k, l]) => `${k} ${l.length}`).join(', ')})` : ''}, предупреждений ${r.warnings.length}`); }
+      catch (e) { say(`  стандарт не проверен: ${e.message.split('\n')[0]}`); }
       // проверка кадров листа моделью OpenAI (lib/oaicheck.mjs): находки ложатся в лист, check потребует их отметить
       if (!a['no-ai']) await aiOf(sc);
     }
@@ -83,6 +86,7 @@ async function main() {
     say(st.sheet ? `лист: ${st.sheet.image}${st.sheet.fresh ? '' : ' (УСТАРЕЛ: ролик перерисован, сними заново: make)'}` : `листа нет: node studio/bin/sheet.mjs make --scene ${sc.key}`);
     say('Строка листа = план (подпись: номер плана, секунды в сцене, длина), три кадра: начало, середина, конец. Проверь каждый план:');
     for (const c of S.CHECKS) say(`  ${c.id.padEnd(7)} ${c.ru}: ${c.hint}`);
+    if (st.std) for (const [rule, list] of Object.entries(st.std.byRule)) say(`  стандарт, ${rule}: ${list.join('; ')}`);
     const prec = S.aiPrecision().byClass;
     if (st.ai) for (const [k, list] of Object.entries(st.ai.byClass)) say(`  модель (${st.ai.model}) нашла, ${k}${prec[k]?.muted ? ` (приглушено: точность ${Math.round(prec[k].precision * 100)}% на ${prec[k].n} отметках, сдачу не держит)` : ''}: ${list.join('; ')}`);
     else if (st.sheet) say('  модель лист ещё не смотрела (sheet.mjs ai --scene ...)');
@@ -109,6 +113,12 @@ async function main() {
     };
     try {
       take(every('known'), 'known'); take(every('issue'), 'issue');
+      // --std «правило=почему так»: промах стандарта финала оставлен с причиной (или ложный: «ложный: ...»)
+      for (const x of every('std')) {
+        const m = /^\s*([a-z]+)\s*=\s*([\s\S]+)$/.exec(String(x));
+        if (!m) throw new Error(`«${x}»: нужно правило=почему так оставлено`);
+        (items.std ||= {})[m[1]] = m[2].trim();
+      }
       // --false «класс=план N, план M»: находка модели на этих планах ложная (по ним студия считает точность модели)
       for (const x of every('false')) {
         const m = /^\s*([a-z]+)\s*=\s*([\s\S]+)$/.exec(String(x));
