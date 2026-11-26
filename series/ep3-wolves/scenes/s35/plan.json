@@ -174,7 +174,7 @@
    "light": "blocky-sunset"
   },
   {
-   "dur": 2.1666666666666665,
+   "dur": 1.1333333333333333,
    "at": [
     0,
     0,
@@ -216,20 +216,12 @@
    },
    "cam": {
     "on": "DAD",
-    "eye": [
-     128.216,
-     3.55,
-     21.554
-    ],
-    "look": [
-     116,
-     3.2,
-     26
-    ],
-    "fov": 50,
-    "push": 0.12,
-    "orbit": -6,
-    "ease": "smooth"
+    "rig": "close",
+    "auto": false,
+    "az": -20,
+    "dist": 0.9,
+    "orbit": -24,
+    "push": 0.05
    },
    "fx": [
     {
@@ -454,6 +446,116 @@
    ]
   },
   {
+   "dur": 1.0333333333333334,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "DAD": {
+     "place": [
+      116,
+      26,
+      -90
+     ],
+     "pose": "run_scared",
+     "face": "fear",
+     "act": [
+      {
+       "t": -1.133,
+       "walk": [
+        [
+         124,
+         24
+        ]
+       ],
+       "gait": "run"
+      },
+      {
+       "t": -1.033,
+       "face": "fear"
+      },
+      {
+       "t": -0.733,
+       "pose": "reach_window",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "DAD",
+    "rig": "medium",
+    "auto": false,
+    "az": 24,
+    "dist": 1,
+    "push": 0.24,
+    "orbit": 9,
+    "ease": "smooth"
+   },
+   "light": "blocky-sunset",
+   "continued": true,
+   "fx": [
+    {
+     "type": "crumbs",
+     "on": "DAD",
+     "t": -1.083,
+     "tex": "stone",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 262
+    },
+    {
+     "type": "kick",
+     "on": "DAD",
+     "t": -0.983,
+     "dur": 2.02,
+     "tex": "stone",
+     "key": "run",
+     "auto": true,
+     "seed": 263
+    }
+   ],
+   "props": [
+    {
+     "kind": "train",
+     "at": [
+      120,
+      0,
+      15
+     ],
+     "yaw": 90,
+     "scale": 0.4
+    },
+    {
+     "kind": "wolf_black_stand",
+     "at": [
+      122,
+      0,
+      28
+     ],
+     "yaw": -75.964,
+     "scale": 0.071875
+    },
+    {
+     "kind": "bridge_broken",
+     "at": [
+      7.5,
+      0,
+      15
+     ],
+     "yaw": 0,
+     "scale": 1
+    }
+   ]
+  },
+  {
    "dur": 1.6,
    "at": [
     0,
@@ -495,11 +597,11 @@
     "on": "BJJW",
     "rig": "face",
     "auto": false,
-    "az": 8,
+    "az": -8,
     "dist": 1.2,
     "aim": -0.45,
     "push": 0.08,
-    "orbit": 6,
+    "orbit": -9,
     "ease": "smooth"
    },
    "fx": [
@@ -509,7 +611,7 @@
      "t": 0.2,
      "icon": "exclaim",
      "dur": 1,
-     "seed": 393
+     "seed": 524
     }
    ],
    "light": "blocky-sunset",
@@ -537,7 +639,7 @@
    ]
   },
   {
-   "dur": 1.4666666666666666,
+   "dur": 2.8,
    "at": [
     0,
     0,
@@ -607,11 +709,11 @@
     "on": "DAD",
     "rig": "face",
     "auto": false,
-    "az": -14,
+    "az": 14,
     "dist": 1.3,
     "aim": -0.45,
-    "push": 0.12,
-    "orbit": -6,
+    "push": 0.18,
+    "orbit": 9,
     "ease": "smooth"
    },
    "fx": [
@@ -620,7 +722,7 @@
      "on": "DAD",
      "t": 0.3,
      "dur": 1.6,
-     "seed": 524
+     "seed": 655
     },
     {
      "type": "tears",
@@ -629,7 +731,7 @@
      "dur": 0.9,
      "key": "face cry",
      "auto": true,
-     "seed": 525
+     "seed": 656
     }
    ],
    "light": "blocky-sunset",
@@ -657,126 +759,7 @@
    ]
   },
   {
-   "dur": 1.3333333333333333,
-   "at": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "actors": {
-    "DAD": {
-     "place": [
-      124,
-      24,
-      -75.964
-     ],
-     "pose": "reach_window",
-     "face": "fear",
-     "act": [
-      {
-       "t": -1.287,
-       "lift": 0.12,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": -1.267,
-       "face": "cry"
-      },
-      {
-       "t": -1.267,
-       "pose": "reach_window",
-       "dur": 0.35,
-       "ease": "smooth"
-      },
-      {
-       "t": -0.887,
-       "lift": 0.12,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": -0.477,
-       "lift": 0.18,
-       "dur": 0.3,
-       "ease": "linear"
-      },
-      {
-       "t": 0.063,
-       "lift": 0.12,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": 0.653,
-       "lift": 0.18,
-       "dur": 0.3,
-       "ease": "linear"
-      },
-      {
-       "t": 1.033,
-       "lift": 0.12,
-       "dur": 0.5,
-       "ease": "linear"
-      }
-     ]
-    }
-   },
-   "cam": {
-    "on": "DAD",
-    "rig": "close",
-    "auto": false,
-    "az": 20,
-    "dist": 0.9,
-    "orbit": 16,
-    "push": 0.05
-   },
-   "light": "blocky-sunset",
-   "continued": true,
-   "fx": [
-    {
-     "type": "tears",
-     "on": "DAD",
-     "t": -1.167,
-     "dur": 1.6,
-     "seed": 524
-    },
-    {
-     "type": "tears",
-     "on": "DAD",
-     "t": -1.267,
-     "dur": 0.9,
-     "key": "face cry",
-     "auto": true,
-     "seed": 525
-    }
-   ],
-   "props": [
-    {
-     "kind": "train",
-     "at": [
-      120,
-      0,
-      15
-     ],
-     "yaw": 90,
-     "scale": 0.4
-    },
-    {
-     "kind": "bridge_broken",
-     "at": [
-      7.5,
-      0,
-      15
-     ],
-     "yaw": 0,
-     "scale": 1
-    }
-   ]
-  },
-  {
-   "dur": 1.5333333333333334,
+   "dur": 3,
    "at": [
     0,
     0,
@@ -853,9 +836,9 @@
     "on": "BJJW",
     "rig": "close",
     "auto": false,
-    "az": -20,
+    "az": 30,
     "dist": 0.9,
-    "orbit": -16,
+    "orbit": -24,
     "push": 0.05
    },
    "fx": [
@@ -911,144 +894,7 @@
    ]
   },
   {
-   "dur": 1.4666666666666666,
-   "at": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "actors": {
-    "BJJW": {
-     "place": [
-      120,
-      15,
-      180,
-      2
-     ],
-     "pose": "sit_ground",
-     "face": "surprise",
-     "act": [
-      {
-       "t": -1.433,
-       "face": "joy"
-      },
-      {
-       "t": -1.353,
-       "lift": 0.6,
-       "dur": 0.3,
-       "ease": "linear"
-      },
-      {
-       "t": -1.333,
-       "pose": "reach_window",
-       "dur": 0.35,
-       "ease": "smooth"
-      },
-      {
-       "t": -0.933,
-       "lift": 0.16,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": -0.533,
-       "lift": 0.16,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": -0.193,
-       "lift": 0.42,
-       "dur": 0.3,
-       "ease": "linear"
-      },
-      {
-       "t": 0.327,
-       "lift": 0.16,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": 0.787,
-       "lift": 0.42,
-       "dur": 0.3,
-       "ease": "linear"
-      },
-      {
-       "t": 1.147,
-       "lift": 0.16,
-       "dur": 0.33,
-       "ease": "linear"
-      }
-     ]
-    }
-   },
-   "cam": {
-    "on": "BJJW",
-    "rig": "medium",
-    "auto": false,
-    "az": 24,
-    "dist": 1,
-    "push": 0.16,
-    "orbit": 6,
-    "ease": "smooth"
-   },
-   "light": "blocky-sunset",
-   "continued": true,
-   "fx": [
-    {
-     "type": "tears",
-     "on": "BJJW",
-     "t": -1.233,
-     "dur": 1.6,
-     "seed": 786
-    },
-    {
-     "type": "sparkles",
-     "on": "BJJW",
-     "t": -1.433,
-     "count": 4,
-     "key": "face joy",
-     "auto": true,
-     "seed": 787
-    },
-    {
-     "type": "land",
-     "on": "BJJW",
-     "t": -1.053,
-     "power": 0.5,
-     "tex": "stone",
-     "key": "land",
-     "auto": true,
-     "seed": 788
-    }
-   ],
-   "props": [
-    {
-     "kind": "train",
-     "at": [
-      120,
-      0,
-      15
-     ],
-     "yaw": 90,
-     "scale": 0.4
-    },
-    {
-     "kind": "bridge_broken",
-     "at": [
-      7.5,
-      0,
-      15
-     ],
-     "yaw": 0,
-     "scale": 1
-    }
-   ]
-  },
-  {
-   "dur": 2.4,
+   "dur": 1.1,
    "at": [
     0,
     0,
@@ -1118,8 +964,8 @@
     "auto": false,
     "az": 60,
     "dist": 1.25,
-    "push": 0.1,
-    "orbit": -6,
+    "push": 0.15000000000000002,
+    "orbit": 9,
     "ease": "smooth"
    },
    "fx": [
@@ -1131,7 +977,7 @@
      "tex": "stone",
      "key": "drag",
      "auto": true,
-     "seed": 1048
+     "seed": 917
     },
     {
      "type": "crumbs",
@@ -1143,7 +989,7 @@
      "up": 4.5,
      "key": "run",
      "auto": true,
-     "seed": 1049
+     "seed": 918
     },
     {
      "type": "kick",
@@ -1153,7 +999,7 @@
      "tex": "stone",
      "key": "run",
      "auto": true,
-     "seed": 1050
+     "seed": 919
     }
    ],
    "props": [
@@ -1186,6 +1032,146 @@
     }
    ],
    "light": "blocky-sunset"
+  },
+  {
+   "dur": 1.3,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "DAD": {
+     "place": [
+      124,
+      24,
+      -75.964
+     ],
+     "pose": "reach_window",
+     "face": "cry",
+     "act": [
+      {
+       "t": -1.1,
+       "walk": [
+        [
+         108,
+         22
+        ]
+       ],
+       "dur": 2.4,
+       "gait": "run"
+      },
+      {
+       "t": -1.1,
+       "pose": "reach_window",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
+     ]
+    },
+    "BJJW": {
+     "place": [
+      120,
+      15,
+      180,
+      2
+     ],
+     "pose": "reach_window",
+     "face": "joy",
+     "act": [
+      {
+       "t": -1.1,
+       "move": [
+        -24,
+        0
+       ],
+       "dur": 2.4,
+       "ease": "linear"
+      },
+      {
+       "t": -1.1,
+       "pose": "reach_window",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "DAD",
+    "rig": "close",
+    "auto": false,
+    "az": -20,
+    "dist": 0.9,
+    "orbit": -24,
+    "push": 0.05
+   },
+   "light": "blocky-sunset",
+   "continued": true,
+   "fx": [
+    {
+     "type": "drag",
+     "on": "BJJW",
+     "t": -1.1,
+     "dur": 2.4,
+     "tex": "stone",
+     "key": "drag",
+     "auto": true,
+     "seed": 917
+    },
+    {
+     "type": "crumbs",
+     "on": "DAD",
+     "t": -1.05,
+     "tex": "stone",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 918
+    },
+    {
+     "type": "kick",
+     "on": "DAD",
+     "t": -0.95,
+     "dur": 2.25,
+     "tex": "stone",
+     "key": "run",
+     "auto": true,
+     "seed": 919
+    }
+   ],
+   "props": [
+    {
+     "kind": "train",
+     "at": [
+      109,
+      0,
+      15
+     ],
+     "yaw": 90,
+     "scale": 0.4,
+     "to": [
+      96,
+      0,
+      15
+     ],
+     "tm": 0,
+     "dur": 1.3
+    },
+    {
+     "kind": "bridge_broken",
+     "at": [
+      7.5,
+      0,
+      15
+     ],
+     "yaw": 0,
+     "scale": 1
+    }
+   ]
   },
   {
    "dur": 2.2,
@@ -1264,8 +1250,8 @@
     "auto": false,
     "az": 28,
     "dist": 0.78,
-    "push": 0.2,
-    "orbit": 6,
+    "push": 0.30000000000000004,
+    "orbit": 9,
     "ease": "smooth"
    },
    "fx": [
@@ -1406,8 +1392,8 @@
     "az": -14,
     "dist": 1.3,
     "aim": -0.45,
-    "push": 0.12,
-    "orbit": -6,
+    "push": 0.18,
+    "orbit": -9,
     "ease": "smooth"
    },
    "fx": [
@@ -1510,7 +1496,7 @@
     "auto": false,
     "az": 20,
     "dist": 0.9,
-    "orbit": 16,
+    "orbit": 24,
     "push": 0.05
    },
    "light": "blocky-sunset",
@@ -1548,7 +1534,7 @@
    ]
   },
   {
-   "dur": 1.6333333333333333,
+   "dur": 1.2,
    "at": [
     0,
     0,
@@ -1633,7 +1619,7 @@
     "auto": false,
     "az": -20,
     "dist": 0.9,
-    "orbit": -16,
+    "orbit": -24,
     "push": 0.05
    },
    "fx": [
@@ -1669,7 +1655,7 @@
    ]
   },
   {
-   "dur": 1.9666666666666666,
+   "dur": 1.1,
    "at": [
     0,
     0,
@@ -1688,59 +1674,59 @@
      "face": "smug",
      "act": [
       {
-       "t": -1.453,
+       "t": -1.02,
        "lift": 0.14,
        "dur": 0.25,
        "ease": "linear"
       },
       {
-       "t": -1.433,
+       "t": -1,
        "face": "laugh"
       },
       {
-       "t": -1.333,
+       "t": -0.9,
        "pose": "wave_hi",
        "dur": 0.35,
        "ease": "smooth"
       },
       {
-       "t": -1.053,
+       "t": -0.62,
        "lift": 0.14,
        "dur": 0.25,
        "ease": "linear"
       },
       {
-       "t": -0.643,
+       "t": -0.21,
        "lift": 0.35,
        "dur": 0.3,
        "ease": "linear"
       },
       {
-       "t": -0.103,
+       "t": 0.33,
        "lift": 0.14,
        "dur": 0.25,
        "ease": "linear"
       },
       {
-       "t": 0.297,
+       "t": 0.73,
        "lift": 0.14,
        "dur": 0.25,
        "ease": "linear"
       },
       {
-       "t": 0.717,
+       "t": 1.15,
        "lift": 0.14,
        "dur": 0.25,
        "ease": "linear"
       },
       {
-       "t": 1.247,
+       "t": 1.68,
        "lift": 0.35,
        "dur": 0.3,
        "ease": "linear"
       },
       {
-       "t": 1.647,
+       "t": 2.08,
        "lift": 0.14,
        "dur": 0.39,
        "ease": "linear"
@@ -1755,8 +1741,8 @@
     "az": 14,
     "dist": 1.3,
     "aim": -0.45,
-    "push": 0.12,
-    "orbit": 6,
+    "push": 0.18,
+    "orbit": 9,
     "ease": "smooth"
    },
    "light": "blocky-sunset",
@@ -1765,7 +1751,129 @@
     {
      "type": "sweep",
      "on": "BOSS",
-     "t": -1.433,
+     "t": -1,
+     "seed": 1572
+    }
+   ],
+   "props": [
+    {
+     "kind": "train",
+     "at": [
+      60,
+      0,
+      15
+     ],
+     "yaw": 90,
+     "scale": 0.4
+    },
+    {
+     "kind": "bridge_broken",
+     "at": [
+      7.5,
+      0,
+      15
+     ],
+     "yaw": 0,
+     "scale": 1
+    }
+   ]
+  },
+  {
+   "dur": 1.3,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BOSS": {
+     "place": [
+      132,
+      15,
+      90,
+      2
+     ],
+     "pose": "hands_hips",
+     "face": "smug",
+     "act": [
+      {
+       "t": -2.12,
+       "lift": 0.14,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": -2.1,
+       "face": "laugh"
+      },
+      {
+       "t": -2,
+       "pose": "wave_hi",
+       "dur": 0.35,
+       "ease": "smooth"
+      },
+      {
+       "t": -1.72,
+       "lift": 0.14,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": -1.31,
+       "lift": 0.35,
+       "dur": 0.3,
+       "ease": "linear"
+      },
+      {
+       "t": -0.77,
+       "lift": 0.14,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": -0.37,
+       "lift": 0.14,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 0.05,
+       "lift": 0.14,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 0.58,
+       "lift": 0.35,
+       "dur": 0.3,
+       "ease": "linear"
+      },
+      {
+       "t": 0.98,
+       "lift": 0.14,
+       "dur": 0.39,
+       "ease": "linear"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BOSS",
+    "rig": "close",
+    "auto": false,
+    "az": -20,
+    "dist": 0.9,
+    "orbit": -24,
+    "push": 0.05
+   },
+   "light": "blocky-sunset",
+   "continued": true,
+   "fx": [
+    {
+     "type": "sweep",
+     "on": "BOSS",
+     "t": -2.1,
      "seed": 1572
     }
    ],
@@ -1888,7 +1996,7 @@
    "why": "резкая смена позы или шаг на месте: ступни сдвигаются на долю шага"
   },
   {
-   "gap": "slide DAD@10",
+   "gap": "slide DAD@11",
    "why": "резкая смена позы или шаг на месте: ступни сдвигаются на долю шага"
   },
   {
@@ -1904,6 +2012,10 @@
    "why": "папа упал на перрон и плачет: тело у земли, живут лицо и слёзы"
   },
   {
+   "gap": "hang DAD@14",
+   "why": "папа упал на перрон и плачет: тело у земли, живут лицо и слёзы"
+  },
+  {
    "gap": "ground BOSS@1",
    "why": "герой нарочно над землёй: в корзине на руках, верхом, в руках, на тележке"
   },
@@ -1912,7 +2024,7 @@
    "why": "герой нарочно над землёй: в корзине на руках, верхом, в руках, на тележке"
   },
   {
-   "gap": "ground BJJW@3",
+   "gap": "ground BJJW@4",
    "why": "герой нарочно над землёй: в корзине на руках, верхом, в руках, на тележке"
   },
   {
@@ -1937,6 +2049,10 @@
   },
   {
    "gap": "ground BOSS@13",
+   "why": "герой нарочно над землёй: в корзине на руках, верхом, в руках, на тележке"
+  },
+  {
+   "gap": "ground BOSS@14",
    "why": "герой нарочно над землёй: в корзине на руках, верхом, в руках, на тележке"
   },
   {
@@ -1990,6 +2106,10 @@
   {
    "gap": "ground CAM@13",
    "why": "держатель объектива под землёй, его не видно"
+  },
+  {
+   "gap": "ground CAM@14",
+   "why": "держатель объектива под землёй, его не видно"
   }
  ],
  "_steps": [
@@ -1999,24 +2119,26 @@
   }
  ],
  "_notes": [
-  "план 4: длинный план с репликой разрезан на 1.47 с вторым ракурсом medium",
-  "план 6: длинный план с репликой разрезан на 1.53 с вторым ракурсом full",
+  "план 2: длинный план с репликой разрезан на 1.13 с вторым ракурсом full",
+  "план 7: длинный план с репликой разрезан на 1.10 с вторым ракурсом medium",
   "план 10: длинный план с репликой разрезан на 1.37 с вторым ракурсом medium",
-  "план 12: длинный план с репликой разрезан на 1.63 с вторым ракурсом close"
+  "план 12: длинный план с репликой разрезан на 1.20 с вторым ракурсом close",
+  "план 13: длинный план с репликой разрезан на 2.30 с вторым ракурсом medium"
  ],
  "title": "Поезд уходит: «Dada!»",
  "_beatOf": [
   0,
   1,
+  1,
   2,
   3,
-  3,
   4,
-  4,
+  5,
   5,
   6,
   7,
   7,
+  8,
   8,
   8
  ]

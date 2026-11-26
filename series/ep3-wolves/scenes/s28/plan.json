@@ -185,8 +185,8 @@
     "auto": false,
     "az": 60,
     "dist": 0.78,
-    "push": 0.2,
-    "orbit": 6,
+    "push": 0.30000000000000004,
+    "orbit": 9,
     "ease": "smooth"
    },
    "light": "blocky-moon",
@@ -295,8 +295,8 @@
     "az": -14,
     "dist": 1.3,
     "aim": -0.45,
-    "push": 0.12,
-    "orbit": -6,
+    "push": 0.18,
+    "orbit": -9,
     "ease": "smooth"
    },
    "fx": [
@@ -415,7 +415,7 @@
     "auto": false,
     "az": 20,
     "dist": 0.9,
-    "orbit": 16,
+    "orbit": 24,
     "push": 0.05
    },
    "light": "blocky-moon",
@@ -567,7 +567,7 @@
     "dist": 1.2,
     "aim": -0.45,
     "push": 0.08,
-    "orbit": -6,
+    "orbit": -9,
     "ease": "smooth"
    },
    "fx": [
@@ -631,7 +631,7 @@
    ]
   },
   {
-   "dur": 4.133333333333334,
+   "dur": 1.4,
    "at": [
     0,
     0,
@@ -720,14 +720,295 @@
     "on": "BOSS",
     "rig": "face",
     "auto": false,
-    "az": 14,
+    "az": 60,
     "dist": 1.3,
     "aim": -0.45,
-    "push": 0.12,
-    "orbit": 6,
+    "push": 0.18,
+    "orbit": 9,
     "ease": "smooth"
    },
    "light": "blocky-moon",
+   "props": [
+    {
+     "kind": "campfire",
+     "at": [
+      130,
+      0,
+      55
+     ],
+     "yaw": 0,
+     "scale": 0.3
+    },
+    {
+     "kind": "cage",
+     "at": [
+      140,
+      0,
+      50
+     ],
+     "yaw": 0,
+     "scale": 0.25
+    },
+    {
+     "kind": "cage",
+     "at": [
+      146,
+      0,
+      50
+     ],
+     "yaw": 0,
+     "scale": 0.25
+    },
+    {
+     "kind": "bridge_broken",
+     "at": [
+      7.5,
+      0,
+      15
+     ],
+     "yaw": 0,
+     "scale": 1
+    }
+   ]
+  },
+  {
+   "dur": 1.5333333333333334,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BOSS": {
+     "place": [
+      132,
+      56,
+      90
+     ],
+     "pose": "show_money_r",
+     "face": "anger",
+     "props": [
+      {
+       "kind": "letter",
+       "hand": "Right",
+       "scale": 0.3
+      }
+     ],
+     "act": [
+      {
+       "t": -1.2,
+       "face": "smug"
+      },
+      {
+       "t": -1.1,
+       "pose": "hold_item_forward",
+       "dur": 0.35,
+       "ease": "smooth"
+      },
+      {
+       "t": -0.97,
+       "lift": 0.18,
+       "dur": 0.3,
+       "ease": "linear"
+      },
+      {
+       "t": -0.42,
+       "lift": 0.14,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 0.04,
+       "lift": 0.14,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 0.44,
+       "lift": 0.14,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 0.91,
+       "lift": 0.14,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 1.31,
+       "lift": 0.14,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 1.77,
+       "lift": 0.14,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 2.42,
+       "lift": 0.14,
+       "dur": 0.39,
+       "ease": "linear"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BOSS",
+    "rig": "close",
+    "auto": false,
+    "az": -20,
+    "dist": 0.9,
+    "orbit": -24,
+    "push": 0.05
+   },
+   "light": "blocky-moon",
+   "continued": true,
+   "props": [
+    {
+     "kind": "campfire",
+     "at": [
+      130,
+      0,
+      55
+     ],
+     "yaw": 0,
+     "scale": 0.3
+    },
+    {
+     "kind": "cage",
+     "at": [
+      140,
+      0,
+      50
+     ],
+     "yaw": 0,
+     "scale": 0.25
+    },
+    {
+     "kind": "cage",
+     "at": [
+      146,
+      0,
+      50
+     ],
+     "yaw": 0,
+     "scale": 0.25
+    },
+    {
+     "kind": "bridge_broken",
+     "at": [
+      7.5,
+      0,
+      15
+     ],
+     "yaw": 0,
+     "scale": 1
+    }
+   ]
+  },
+  {
+   "dur": 1.2,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BOSS": {
+     "place": [
+      132,
+      56,
+      90
+     ],
+     "pose": "show_money_r",
+     "face": "anger",
+     "props": [
+      {
+       "kind": "letter",
+       "hand": "Right",
+       "scale": 0.3
+      }
+     ],
+     "act": [
+      {
+       "t": -2.733,
+       "face": "smug"
+      },
+      {
+       "t": -2.633,
+       "pose": "hold_item_forward",
+       "dur": 0.35,
+       "ease": "smooth"
+      },
+      {
+       "t": -2.503,
+       "lift": 0.18,
+       "dur": 0.3,
+       "ease": "linear"
+      },
+      {
+       "t": -1.953,
+       "lift": 0.14,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": -1.493,
+       "lift": 0.14,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": -1.093,
+       "lift": 0.14,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": -0.623,
+       "lift": 0.14,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": -0.223,
+       "lift": 0.14,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 0.237,
+       "lift": 0.14,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 0.887,
+       "lift": 0.14,
+       "dur": 0.39,
+       "ease": "linear"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BOSS",
+    "rig": "medium",
+    "auto": false,
+    "az": 24,
+    "dist": 1,
+    "push": 0.24,
+    "orbit": 9,
+    "ease": "smooth"
+   },
+   "light": "blocky-moon",
+   "continued": true,
    "props": [
     {
      "kind": "campfire",
@@ -884,43 +1165,43 @@
      ],
      "act": [
       {
-       "t": 0.23,
+       "t": 0.13,
        "lift": 0.14,
        "dur": 0.39,
        "ease": "linear"
       },
       {
-       "t": 0.88,
+       "t": 0.78,
        "lift": 0.14,
        "dur": 0.39,
        "ease": "linear"
       },
       {
-       "t": 1.53,
+       "t": 1.43,
        "lift": 0.14,
        "dur": 0.39,
        "ease": "linear"
       },
       {
-       "t": 2.18,
+       "t": 2.08,
        "lift": 0.14,
        "dur": 0.39,
        "ease": "linear"
       },
       {
-       "t": 2.83,
+       "t": 2.73,
        "lift": 0.14,
        "dur": 0.39,
        "ease": "linear"
       },
       {
-       "t": 3.48,
+       "t": 3.38,
        "lift": 0.14,
        "dur": 0.39,
        "ease": "linear"
       },
       {
-       "t": 4.13,
+       "t": 4.03,
        "lift": 0.14,
        "dur": 0.39,
        "ease": "linear"
@@ -940,7 +1221,7 @@
     "auto": false,
     "az": 60,
     "dist": 0.9,
-    "orbit": -16,
+    "orbit": -24,
     "push": 0.05
    },
    "light": "blocky-moon",
@@ -1101,7 +1382,7 @@
     "auto": false,
     "az": 20,
     "dist": 0.9,
-    "orbit": 16,
+    "orbit": 24,
     "push": 0.05
    },
    "fx": [
@@ -1111,7 +1392,7 @@
      "t": 0.1,
      "key": "face anger",
      "auto": true,
-     "seed": 917
+     "seed": 1179
     },
     {
      "type": "land",
@@ -1121,7 +1402,7 @@
      "tex": "dirt_path_top",
      "key": "land",
      "auto": true,
-     "seed": 918
+     "seed": 1180
     }
    ],
    "light": "blocky-moon",
@@ -1282,8 +1563,8 @@
     "auto": false,
     "az": -24,
     "dist": 1,
-    "push": 0.16,
-    "orbit": -6,
+    "push": 0.24,
+    "orbit": -9,
     "ease": "smooth"
    },
    "light": "blocky-moon",
@@ -1295,7 +1576,7 @@
      "t": -1.633,
      "key": "face anger",
      "auto": true,
-     "seed": 917
+     "seed": 1179
     },
     {
      "type": "land",
@@ -1305,7 +1586,7 @@
      "tex": "dirt_path_top",
      "key": "land",
      "auto": true,
-     "seed": 918
+     "seed": 1180
     }
    ],
    "props": [
@@ -1465,7 +1746,7 @@
     "auto": false,
     "az": 20,
     "dist": 0.9,
-    "orbit": 16,
+    "orbit": 24,
     "push": 0.05
    },
    "light": "blocky-moon",
@@ -1477,7 +1758,7 @@
      "t": -3.066,
      "key": "face anger",
      "auto": true,
-     "seed": 917
+     "seed": 1179
     },
     {
      "type": "land",
@@ -1487,7 +1768,7 @@
      "tex": "dirt_path_top",
      "key": "land",
      "auto": true,
-     "seed": 918
+     "seed": 1180
     }
    ],
    "props": [
@@ -1630,7 +1911,7 @@
     "auto": false,
     "az": -20,
     "dist": 0.9,
-    "orbit": -16,
+    "orbit": -24,
     "push": 0.05
    },
    "light": "blocky-moon",
@@ -1770,12 +2051,13 @@
    },
    "cam": {
     "on": "PIL2",
-    "rig": "medium",
+    "rig": "face",
     "auto": false,
-    "az": 24,
-    "dist": 1,
-    "push": 0.16,
-    "orbit": 6,
+    "az": 14,
+    "dist": 1.3,
+    "aim": -0.45,
+    "push": 0.18,
+    "orbit": 9,
     "ease": "smooth"
    },
    "light": "blocky-moon",
@@ -1920,7 +2202,7 @@
     "auto": false,
     "az": -20,
     "dist": 0.9,
-    "orbit": -16,
+    "orbit": -24,
     "push": 0.05
    },
    "light": "blocky-moon",
@@ -2086,6 +2368,14 @@
   {
    "gap": "ground CAM@12",
    "why": "держатель объектива под землёй, его не видно"
+  },
+  {
+   "gap": "ground CAM@13",
+   "why": "держатель объектива под землёй, его не видно"
+  },
+  {
+   "gap": "ground CAM@14",
+   "why": "держатель объектива под землёй, его не видно"
   }
  ],
  "_steps": [
@@ -2096,11 +2386,13 @@
  ],
  "_notes": [
   "план 2: длинный план с репликой разрезан на 1.03 с вторым ракурсом medium",
-  "план 7: объектив face заменён на medium: лиц уже 3 из 6, больше доли стандарта",
-  "план 7: длинный план с репликой разрезан на 1.73 с вторым ракурсом full",
-  "план 8: длинный план с репликой разрезан на 3.17 с вторым ракурсом medium",
-  "план 10: длинный план с репликой разрезан на 1.47 с вторым ракурсом full",
-  "план 11: длинный план с репликой разрезан на 2.83 с вторым ракурсом medium"
+  "план 5: длинный план с репликой разрезан на 1.40 с вторым ракурсом medium",
+  "план 6: длинный план с репликой разрезан на 2.93 с вторым ракурсом full",
+  "план 9: объектив face заменён на medium: лиц уже 3 из 8, больше доли стандарта",
+  "план 9: длинный план с репликой разрезан на 1.73 с вторым ракурсом full",
+  "план 10: длинный план с репликой разрезан на 3.17 с вторым ракурсом medium",
+  "план 12: длинный план с репликой разрезан на 1.47 с вторым ракурсом close",
+  "план 13: длинный план с репликой разрезан на 2.83 с вторым ракурсом medium"
  ],
  "title": "Лагерь охотников",
  "_beatOf": [
@@ -2108,6 +2400,8 @@
   1,
   1,
   2,
+  3,
+  3,
   3,
   4,
   5,
