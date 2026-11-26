@@ -2484,7 +2484,7 @@
    ]
   },
   {
-   "dur": 1.8,
+   "dur": 1,
    "at": [
     0,
     0,
@@ -2516,7 +2516,7 @@
       },
       {
        "t": 0.08,
-       "lift": 0.16,
+       "lift": 0.1,
        "dur": 0.33,
        "ease": "linear"
       },
@@ -2531,13 +2531,7 @@
       },
       {
        "t": 0.63,
-       "lift": 0.16,
-       "dur": 0.33,
-       "ease": "linear"
-      },
-      {
-       "t": 1.18,
-       "lift": 0.16,
+       "lift": 0.1,
        "dur": 0.33,
        "ease": "linear"
       },
@@ -2572,12 +2566,6 @@
       {
        "t": 0.9,
        "lift": 0.2
-      },
-      {
-       "t": 1.53,
-       "lift": 0.14,
-       "dur": 0.39,
-       "ease": "linear"
       }
      ]
     },
@@ -2601,12 +2589,6 @@
        "pose": "hand_on_chest",
        "dur": 0.39,
        "ease": "smooth"
-      },
-      {
-       "t": 1.38,
-       "pose": "idle_relaxed",
-       "dur": 0.39,
-       "ease": "smooth"
       }
      ]
     },
@@ -2621,18 +2603,6 @@
      "act": [
       {
        "t": 0.13,
-       "lift": 0.14,
-       "dur": 0.42,
-       "ease": "linear"
-      },
-      {
-       "t": 0.83,
-       "lift": 0.14,
-       "dur": 0.42,
-       "ease": "linear"
-      },
-      {
-       "t": 1.53,
        "lift": 0.14,
        "dur": 0.42,
        "ease": "linear"
@@ -2659,12 +2629,6 @@
        "pose": "jolt_startle",
        "dur": 0.42,
        "ease": "smooth"
-      },
-      {
-       "t": 1.48,
-       "pose": "arms_crossed",
-       "dur": 0.42,
-       "ease": "smooth"
       }
      ]
     },
@@ -2689,29 +2653,18 @@
        "lift": 0.14,
        "dur": 0.42,
        "ease": "linear"
-      },
-      {
-       "t": 0.83,
-       "lift": 0.14,
-       "dur": 0.42,
-       "ease": "linear"
-      },
-      {
-       "t": 1.53,
-       "lift": 0.14,
-       "dur": 0.42,
-       "ease": "linear"
       }
      ]
     }
    },
    "cam": {
     "on": "JJ",
-    "rig": "top",
+    "rig": "face",
     "auto": false,
-    "az": 0,
-    "dist": 1.25,
-    "push": 0.14,
+    "az": -8,
+    "dist": 1.2,
+    "aim": -0.45,
+    "push": 0.08,
     "orbit": -6,
     "ease": "smooth",
     "whip_deg": 10,
@@ -2735,7 +2688,7 @@
      "rate": 7,
      "on": "JJ",
      "t": 0,
-     "dur": 1.8,
+     "dur": 1,
      "key": "air",
      "seed": 787
     }
@@ -3058,13 +3011,13 @@
       },
       {
        "t": 0.33,
-       "lift": 0.18,
+       "lift": 0.5,
        "dur": 0.3,
        "ease": "linear"
       },
       {
        "t": 0.8,
-       "lift": 0.18
+       "lift": 0.3
       },
       {
        "t": 0.84,
@@ -3078,7 +3031,7 @@
       },
       {
        "t": 1.5,
-       "lift": 0.18
+       "lift": 0.3
       },
       {
        "t": 2.07,
@@ -3087,7 +3040,7 @@
       },
       {
        "t": 2.2,
-       "lift": 0.18,
+       "lift": 0.2,
        "dur": 0.39,
        "ease": "linear"
       }
@@ -3214,14 +3167,12 @@
    },
    "cam": {
     "on": "MIKC",
-    "rig": "face",
+    "rig": "close",
     "auto": false,
-    "az": 14,
-    "dist": 1.3,
-    "aim": -0.45,
-    "push": 0.12,
-    "orbit": 6,
-    "ease": "smooth"
+    "az": 20,
+    "dist": 0.9,
+    "orbit": 16,
+    "push": 0.05
    },
    "fx": [
     {
@@ -3248,6 +3199,16 @@
      "key": "face cry",
      "auto": true,
      "seed": 919
+    },
+    {
+     "type": "land",
+     "on": "MIKC",
+     "t": 0.63,
+     "power": 0.42,
+     "tex": "stone_bricks",
+     "key": "land",
+     "auto": true,
+     "seed": 920
     }
    ],
    "light": "blocky-plain",
@@ -3578,13 +3539,13 @@
       },
       {
        "t": -0.97,
-       "lift": 0.18,
+       "lift": 0.5,
        "dur": 0.3,
        "ease": "linear"
       },
       {
        "t": -0.5,
-       "lift": 0.18
+       "lift": 0.3
       },
       {
        "t": -0.46,
@@ -3598,7 +3559,7 @@
       },
       {
        "t": 0.2,
-       "lift": 0.18
+       "lift": 0.3
       },
       {
        "t": 0.77,
@@ -3607,7 +3568,7 @@
       },
       {
        "t": 0.9,
-       "lift": 0.18,
+       "lift": 0.2,
        "dur": 0.39,
        "ease": "linear"
       }
@@ -3734,12 +3695,13 @@
    },
    "cam": {
     "on": "MIKC",
-    "rig": "close",
+    "rig": "medium",
     "auto": false,
-    "az": -20,
-    "dist": 0.9,
-    "orbit": -16,
-    "push": 0.05
+    "az": -24,
+    "dist": 1,
+    "push": 0.16,
+    "orbit": -6,
+    "ease": "smooth"
    },
    "light": "blocky-plain",
    "gaze": {
@@ -3778,6 +3740,16 @@
      "key": "face cry",
      "auto": true,
      "seed": 919
+    },
+    {
+     "type": "land",
+     "on": "MIKC",
+     "t": -0.67,
+     "power": 0.42,
+     "tex": "stone_bricks",
+     "key": "land",
+     "auto": true,
+     "seed": 920
     }
    ],
    "props": [
@@ -6121,26 +6093,26 @@
    "sub": false
   },
   {
-   "t": 13.713,
+   "t": 12.913,
    "who": "MIKC",
    "text": "I ALWAYS cry at weddings!",
    "sub": false
   },
   {
-   "t": 16.213,
+   "t": 15.413,
    "who": "SISB",
    "text": "Just say I DO already!",
    "sub": false
   },
   {
-   "t": 18.547,
+   "t": 17.747,
    "who": "PRI",
    "text": "Hmm... Hmm-hmm?",
    "voice": "E:/ai-voice/work/ep1/takes/fe3e5f08654473bfb52d.wav",
    "sub": false
   },
   {
-   "t": 21.28,
+   "t": 20.48,
    "who": "JJ",
    "text": "Finally! I DO... throw THIS!",
    "voice": "E:/ai-voice/work/ep1/takes/b9727c3db359531435de.wav",
@@ -6180,12 +6152,12 @@
     "gain": -10
    },
    {
-    "t": 16.433,
+    "t": 15.633,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/bassattack.ogg",
     "gain": -6
    },
    {
-    "t": 21.4,
+    "t": 20.6,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/bass.ogg",
     "gain": -6
    }
@@ -6208,7 +6180,8 @@
   }
  ],
  "_notes": [
-  "план 7: длинный план с репликой разрезан на 1.30 с вторым ракурсом medium",
+  "план 7: объектив close заменён на medium: второе лицо подряд, одно из двух без реплики",
+  "план 7: длинный план с репликой разрезан на 1.30 с вторым ракурсом full",
   "план 9: объектив face заменён на medium: лиц уже 2 из 8, больше доли стандарта",
   "план 9: длинный план с репликой разрезан на 1.17 с вторым ракурсом close",
   "план 12: объектив face заменён на medium: лиц уже 3 из 11, больше доли стандарта"

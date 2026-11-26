@@ -28,7 +28,8 @@ const LIB = path.join(SERIES, 'tests', 'town', 'lib');
 const FIX_DIR = process.env.MAIZEN_FIX_DIR ? path.resolve(process.env.MAIZEN_FIX_DIR) : path.join(EP, 'fix');
 const SCENES_DIR = process.env.MAIZEN_SCENES_DIR ? path.resolve(process.env.MAIZEN_SCENES_DIR) : path.join(EP, 'scenes');
 /** объективы прохода --crowd: выше камера, сверху, другая сторона, крупнее, шире; выбирает замер, а не порядок */
-const CROWD_TRIES = [{ lens: 'high', az: 20 }, { lens: 'high', az: -30 }, { lens: 'top' }, { az: 60 }, { az: -60 }, { az: 120 }, { az: -120 }, { lens: 'face' }, { lens: 'close', az: 15 }, { lens: 'medium', az: 40 }, { lens: 'full', az: -40 }];
+// (no 'top' and no 'high': from above the heroes are tiny and their faces are crowns, the owner's taste 1 and 3, sheets of 26.11)
+const CROWD_TRIES = [{ az: 60 }, { az: -60 }, { az: 120 }, { az: -120 }, { lens: 'face' }, { lens: 'close', az: 15 }, { lens: 'medium', az: 40 }, { lens: 'full', az: -40 }];
 /** от какой доли кадра под чужим телом бит перебирается и на сколько она должна упасть, чтобы объектив сменился, % */
 const CROWD_FROM = 20, CROWD_GAIN = 8;
 const args = process.argv.slice(2);
