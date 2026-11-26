@@ -16,7 +16,11 @@
     <img src="/icon.png" alt="" width="28" height="28">
     <b>Проверка роликов</b>
   </div>
-  <button id="homeBtn" class="btn small home-btn" type="button" title="Выпуски: что готовится и что нужно от вас">Выпуски</button>
+  <nav class="top-tabs" aria-label="Разделы">
+    <button id="tabWait" class="top-tab" type="button" title="Только то, что ждёт вашего решения или действия">Ждёт тебя <b id="waitCount" class="tab-count" hidden></b></button>
+    <button id="tabRel" class="top-tab" type="button" title="Что готовится, на сколько готово и что осталось">Выпуски</button>
+    <button id="tabMore" class="top-tab quiet" type="button" title="Все ролики, куски, сцены по одной и кто работает">Подробнее</button>
+  </nav>
   <button id="whoToggle" class="who-strip" type="button" aria-expanded="false" title="Кто работает сейчас: нажмите, чтобы раскрыть">
     <span id="whoPills" class="who-pills"></span>
     <span id="whoSummary" class="who-summary"></span>

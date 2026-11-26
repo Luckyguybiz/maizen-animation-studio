@@ -269,13 +269,13 @@ function releasesBlock() {
   return h('div', { class: 'ready-rel' },
     h('div', { class: 'ready-rel-h' }, `Готовятся ${n} ${word}`),
     ...rels.map((r) => h('div', { class: 'ready-rel-card' },
-      h('div', { class: 'ready-rel-title' }, r.title),
+      h('div', { class: 'ready-rel-title' }, r.title, h('span', { class: 'ready-rel-pct' }, ` ${r.percent ?? ''}%`)),
       r.youtube ? h('div', { class: 'muted' }, `На YouTube: «${r.youtube}»`) : null,
       h('div', { class: 'ready-rel-need' }, r.need),
-      h('div', { class: 'muted' }, `Одобрено ${r.approved} из ${r.total} · длина ${r.lengthText}`),
+      h('div', { class: 'muted' }, r.left || `длина ${r.lengthText}`),
       h('div', { class: 'ready-rel-steps' }, ...r.steps.map((x) => h('span', { class: `st ${x.state}`, title: x.stateRu }, x.name))),
       h('div', { class: 'ready-wait-btns' },
-        r.waiting ? h('a', { class: 'btn', href: `/review/#r=${encodeURIComponent(r.id)}&seq=1`, target: '_blank', rel: 'noopener' }, `Смотреть по порядку (${r.waiting})`) : h('span', { class: 'muted' }, 'Сейчас смотреть нечего'),
+        r.draft ? h('a', { class: 'btn', href: `/review/#r=${encodeURIComponent(r.id)}&draft=1`, target: '_blank', rel: 'noopener' }, 'Смотреть черновик целиком') : h('span', { class: 'muted' }, 'Черновик ещё собирается'),
         h('a', { class: 'btn small ghost', href: `/review/#r=${encodeURIComponent(r.id)}`, target: '_blank', rel: 'noopener' }, 'Все сцены')))));
 }
 

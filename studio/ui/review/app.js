@@ -354,19 +354,20 @@ function render() {
   if (!site) return;
   renderMe();
   // первый экран — выпуски (просьба владельца 26.11.2026); прежний вид — «подробнее» и просмотр по порядку
-  if (!S.view) S.view = hashVideo() ? 'video' : hashRelease() ? 'release' : 'releases';
+  // первая вкладка — «Ждёт тебя» (просьба владельца 26.11.2026), затем «Выпуски»; прежний вид — «Подробнее»
+  if (!S.view) S.view = hashVideo() ? 'video' : hashRelease() ? 'release' : location.hash === '#releases' ? 'releases' : 'wait';
   if (S.view === 'release' && !S.rel) S.rel = hashRelease();
   const home = S.view !== 'video';
   document.body.classList.toggle('home', home);
   $('releasesView').hidden = !home;
-  $('homeBtn').hidden = home;
+  renderTabs();
   if (home) {
-    renderReleases();
-    // ссылка «смотреть по порядку» из «Готового» студии: #r=<выпуск>&seq=1 — сразу просмотр, один раз
+    if (S.view === 'wait') renderWait(); else renderReleases();
+    // ссылка из «Готового» студии: #r=<выпуск>&draft=1 — сразу черновик целиком, один раз
     if (S.view === 'release' && !S.autoSeq) {
-      let want = null; try { want = new URLSearchParams(location.hash.slice(1)).get('seq'); } catch { /* */ }
+      let want = null; try { want = new URLSearchParams(location.hash.slice(1)).get('draft'); } catch { /* */ }
       const r = (S.site.releases || []).find((x) => x.id === S.rel);
-      if (want && r) { S.autoSeq = true; startSeq(r); }
+      if (want && r?.draft) { S.autoSeq = true; startDraft(r); }
     }
     return;
   }
@@ -453,26 +454,52 @@ function renderQueue(q) {
 // =====================================================================================================
 const PAGE_OPENED = Date.now();
 function hashRelease() { try { return new URLSearchParams(location.hash.slice(1)).get('r'); } catch { return null; } }
-function goHome(view = 'releases', rel = null) {
+/** вкладки первого экрана: «Ждёт тебя» (что ждёт решения человека), «Выпуски» и «Подробнее» (прежний вид) */
+function goHome(view = 'wait', rel = null) {
   if (S.composer && $('cText').value.trim()) { toast('Сначала сохраните или отмените начатую правку', true); return; }
   closeComposer();
-  S.seq = null; S.view = view; S.rel = rel; S.sigs.releases = null;
+  S.seq = null; S.view = view; S.rel = rel; S.sigs.releases = null; S.sigs.wait = null;
   try { video?.pause(); } catch { /* */ }
-  try { history.replaceState(null, '', rel ? `#r=${encodeURIComponent(rel)}` : '#'); } catch { /* */ }
+  try { history.replaceState(null, '', view === 'release' && rel ? `#r=${encodeURIComponent(rel)}` : view === 'releases' ? '#releases' : '#'); } catch { /* */ }
   render();
   window.scrollTo({ top: 0 });
 }
+function renderTabs() {
+  const w = S.site.waiting || { count: 0 };
+  const tab = S.view === 'wait' ? 'wait' : S.view === 'video' && !S.seq ? 'more' : S.view === 'video' ? null : 'releases';
+  for (const [id, key] of [['tabWait', 'wait'], ['tabRel', 'releases'], ['tabMore', 'more']]) $(id).classList.toggle('on', tab === key);
+  $('waitCount').textContent = w.count ? String(w.count) : '';
+  $('waitCount').hidden = !w.count;
+}
+// ---------- «Ждёт тебя»: только то, что ждёт решения или действия человека, по одному пункту, крупно
+function renderWait() {
+  const w = S.site.waiting || { items: [], count: 0 }, rels = S.site.releases || [];
+  once('wait', [S.view, w, rels.map((r) => [r.id, r.percent, r.left])], () => {
+    const box = $('releasesView');
+    const item = (x) => {
+      const r = rels.find((y) => y.id === x.ep);
+      const go = x.kind === 'draft' && r ? () => startDraft(r) : x.kind === 'montage' && r ? () => startMontage(r) : null;
+      return h('article', { class: `wait-item ${x.kind}` },
+        h('h2', null, x.title),
+        x.sub ? h('div', { class: 'wait-sub' }, x.sub) : null,
+        go ? h('button', { class: 'btn big good', type: 'button', onclick: go }, x.button || 'Открыть') : null);
+    };
+    box.replaceChildren(
+      h('div', { class: 'rel-head' }, h('h1', null, w.count ? 'Ждёт вас' : 'Сейчас от вас ничего не нужно')),
+      w.count ? h('div', { class: 'wait-list' }, ...w.items.map(item))
+        : h('div', { class: 'wait-empty' }, w.next ? `Следующее: ${w.next}.` : 'Когда что-то будет готово, оно появится здесь.'),
+      h('div', { class: 'wait-rels' }, ...rels.map((r) => h('div', { class: 'wait-rel' }, h('b', null, r.title), ` — готов на ${r.percent}%. `, h('span', { class: 'muted' }, r.left)))));
+  });
+}
+// ---------- «Выпуски»: карточки выпусков с готовностью, что осталось и что нужно от вас
 function renderReleases() {
   const rels = S.site.releases || [];
-  once('releases', [S.view, S.rel, rels.map((r) => [r.id, r.need, r.approved, r.total, r.waiting, r.steps.map((x) => x.state), r.scenes.map((x) => [x.id, x.status, x.watch?.url, x.title])])], () => {
+  once('releases', [S.view, S.rel, rels.map((r) => [r.id, r.need, r.percent, r.left, r.approved, r.total, r.draftReady, r.steps.map((x) => x.state), r.scenes.map((x) => [x.id, x.status, x.watch?.url, x.title])])], () => {
     const box = $('releasesView');
     const r = S.view === 'release' ? rels.find((x) => x.id === S.rel) : null;
     if (r) { box.replaceChildren(releaseDetail(r)); lazyThumbs(box); return; }
     box.replaceChildren(
-      h('div', { class: 'rel-head' },
-        h('h1', null, rels.length ? `Готовятся ${rels.length} ${plural(rels.length, 'выпуск', 'выпуска', 'выпусков')}` : 'Выпусков пока нет'),
-        h('span', { class: 'grow' }),
-        h('button', { class: 'btn quiet small', type: 'button', onclick: () => goHome('video') }, 'Подробнее: все ролики, куски и кто работает')),
+      h('div', { class: 'rel-head' }, h('h1', null, rels.length ? `Готовятся ${rels.length} ${plural(rels.length, 'выпуск', 'выпуска', 'выпусков')}` : 'Выпусков пока нет')),
       h('div', { class: 'rel-cards' }, ...rels.map(releaseCard)));
   });
 }
@@ -481,31 +508,41 @@ function stepsStrip(r) {
     h('ol', { class: 'rel-steps', 'aria-label': 'Шаги выпуска' }, ...r.steps.map((x) => h('li', { class: x.state }, h('span', null, x.name), h('small', null, x.stateRu)))),
     r.due ? h('div', { class: 'rel-due' }, `Срок выпуска: ${new Date(r.due).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' })}`) : null);
 }
+function draftButton(r) {
+  if (r.montageWaiting) return h('button', { class: 'btn big good', type: 'button', onclick: () => startMontage(r) }, 'Смотреть монтаж');
+  return h('button', { class: `btn big${r.draft ? ' good' : ''}`, type: 'button', disabled: !r.draft, onclick: () => r.draft && startDraft(r) }, r.draft ? 'Смотреть черновик целиком' : 'Черновик ещё собирается');
+}
 function releaseCard(r) {
-  const share = r.total ? r.approved / r.total : 0;
   return h('article', { class: 'rel-card' },
-    h('h2', null, r.title),
+    h('div', { class: 'rel-top' }, h('h2', null, r.title), h('div', { class: 'rel-pct', title: 'готовность выпуска по шагам: сценарий, анимация, проверка, голоса, финал, монтаж, выпуск' }, `${r.percent}%`)),
     r.youtube ? h('div', { class: 'rel-yt' }, `На YouTube: «${r.youtube}»`) : null,
-    h('div', { class: 'rel-len' }, `Длина ${r.lengthText}, сцен ${r.total}`),
+    h('div', { class: 'rel-count' }, h('span', { class: 'rel-bar' }, h('i', { style: { width: `${r.percent}%` } })), h('span', { class: 'rel-len' }, `${r.lengthText}`)),
     h('div', { class: 'rel-need' }, r.need),
-    h('div', { class: 'rel-count' }, h('span', null, `Одобрено ${r.approved} из ${r.total}`), h('span', { class: 'rel-bar' }, h('i', { style: { width: `${Math.round(share * 100)}%` } }))),
-    h('div', { class: 'rel-actions' },
-      h('button', { class: `btn big${r.waiting ? ' good' : ''}`, type: 'button', disabled: !r.waiting, onclick: () => startSeq(r) }, r.waiting ? `Смотреть по порядку (${r.waiting})` : 'Сейчас смотреть нечего'),
-      h('button', { class: 'btn big quiet', type: 'button', onclick: () => goHome('release', r.id) }, 'Все сцены')),
+    h('div', { class: 'rel-left' }, r.left),
+    h('div', { class: 'rel-actions' }, draftButton(r), h('button', { class: 'btn big quiet', type: 'button', onclick: () => goHome('release', r.id) }, 'Сцены выпуска')),
     stepsStrip(r));
 }
 function releaseDetail(r) {
   return h('div', null,
-    h('button', { class: 'btn quiet small rel-back', type: 'button', onclick: () => goHome() }, '← Все выпуски'),
+    h('button', { class: 'btn quiet small rel-back', type: 'button', onclick: () => goHome('releases') }, '← Все выпуски'),
     h('div', { class: 'rel-card' },
-      h('h2', null, r.title), r.youtube ? h('div', { class: 'rel-yt' }, `На YouTube: «${r.youtube}»`) : null,
-      h('div', { class: 'rel-need' }, r.need),
-      h('div', { class: 'rel-actions' }, h('button', { class: `btn big${r.waiting ? ' good' : ''}`, type: 'button', disabled: !r.waiting, onclick: () => startSeq(r) }, r.waiting ? `Смотреть по порядку (${r.waiting})` : 'Сейчас смотреть нечего')),
+      h('div', { class: 'rel-top' }, h('h2', null, r.title), h('div', { class: 'rel-pct' }, `${r.percent}%`)),
+      h('div', { class: 'rel-need' }, r.need), h('div', { class: 'rel-left' }, r.left),
+      h('div', { class: 'rel-actions' }, draftButton(r)),
       stepsStrip(r)),
-    h('div', { class: 'rel-scenes' }, ...r.scenes.map((sc) => h('button', { class: 'rel-scene', type: 'button', disabled: !sc.watch, title: sc.watch ? 'Смотреть эту сцену' : 'Сцену правят: её пока нечего смотреть', onclick: () => sc.watch && startSeq(r, [sc]) },
+    h('div', { class: 'rel-hint muted' }, 'Сцены по порядку сюжета. Одобряется черновик целиком; сцену по одной можно открыть в «Подробнее».'),
+    h('div', { class: 'rel-scenes' }, ...r.scenes.map((sc) => h('button', { class: 'rel-scene', type: 'button', disabled: !sc.watch, title: sc.watch ? 'Открыть сцену в «Подробнее»' : 'Сцену правят: её пока нечего смотреть', onclick: () => sc.watch && openScene(sc) },
       h('span', { class: 'thumb', ...(sc.watch ? { 'data-src': `${sc.watch.url}#t=${(sc.watch.t + Math.min(2, sc.dur / 2)).toFixed(2)}` } : {}) }),
-      h('span', { class: 'meta' }, h('span', { class: 't' }, `${sc.n}. ${sc.title}`), h('span', { class: 'd' }, h('span', null, sc.durText), h('span', { class: `chip ${sc.status}` }, sc.statusRu)))))),
-    h('div', { class: 'rel-tech' }, h('button', { class: 'btn quiet small', type: 'button', onclick: () => goHome('video') }, 'Подробнее: ролики, куски и коды сцен')));
+      h('span', { class: 'meta' }, h('span', { class: 't' }, `${sc.n}. ${sc.title}`), h('span', { class: 'd' }, h('span', null, sc.durText), h('span', { class: `chip ${sc.status}` }, sceneWord(sc))))))));
+}
+/** статус сцены для человека: сцены владельцу по одной не показываются, их одобряют черновиком целиком */
+const sceneWord = (sc) => (sc.status === 'approved' ? 'одобрена' : sc.status === 'waiting' ? 'готова' : sc.status === 'changes' ? 'правится по вашим правкам' : 'правится');
+/** сцена в «Подробнее»: прежний вид с её решением по одной */
+function openScene(sc) {
+  goHome('video');
+  selectVideo(sc.watch.id);
+  const to = () => seek(sc.watch.t);
+  if (S.loadedId === sc.watch.id && video?.readyState >= 1) to(); else video?.addEventListener('loadedmetadata', to, { once: true });
 }
 /** кадр сцены — сам ролик на её секунде, грузится, когда карточка видна */
 let thumbObs = null;
@@ -521,64 +558,61 @@ function lazyThumbs(box) {
   }, { rootMargin: '200px' });
   for (const el of box.querySelectorAll('.thumb[data-src]')) thumbObs.observe(el);
 }
-// ---------- просмотр по порядку: ждущие сцены подряд, после каждой — решение
-function startSeq(r, list) {
-  const scenes = (list || r.scenes.filter((x) => x.status === 'waiting')).filter((x) => x.watch);
-  if (!scenes.length) { toast('Сейчас смотреть нечего: сцены у аниматоров', true); return; }
-  S.seq = { ep: r.id, title: r.title, list: scenes, i: 0, ended: false };
-  S.view = 'video'; S.sigs.releases = null;
-  playSeq();
+// ---------- черновик целиком и монтаж: весь ролик подряд, правки к месту, в конце решение по всему
+function startWhole(r, kind, videoId) {
+  if (!videoId) { toast('Ролик ещё собирается', true); return; }
+  S.seq = { kind, ep: r.id, title: r.title, len: r.lengthText, videoId, ended: false };
+  S.view = 'video'; S.sigs.releases = null; S.sigs.wait = null;
+  selectVideo(videoId);
+  const go = () => seek(0, { play: true });
+  if (S.loadedId === videoId && video?.readyState >= 1) go(); else video?.addEventListener('loadedmetadata', go, { once: true });
+  render();
 }
-function playSeq() {
-  const q = S.seq, sc = q?.list[q.i];
-  if (!sc) return;
-  q.ended = false;
-  const go = () => seek(sc.watch.t, { play: true });
-  if (S.selId === sc.watch.id && S.loadedId === sc.watch.id && video?.readyState >= 1) { render(); go(); }
-  else { selectVideo(sc.watch.id); video?.addEventListener('loadedmetadata', go, { once: true }); }
-  renderSeqBar();
-}
-function seqNext() {
+const startDraft = (r) => startWhole(r, 'draft', r.draft?.id);
+const startMontage = (r) => startWhole(r, 'montage', r.montage?.id || r.id);
+async function wholeDecide(body, done) {
   const q = S.seq;
   if (!q) return;
-  if (S.composer && $('cText').value.trim()) { toast('Сначала сохраните или отмените начатую правку', true); return; }
-  closeComposer();
-  q.i++;
-  if (q.i >= q.list.length) { toast('Все сцены просмотрены. Спасибо!'); goHome(); return; }
-  playSeq();
-}
-async function seqDecide(action) {
-  const q = S.seq, sc = q?.list[q.i];
-  if (!sc) return;
   try {
-    const body = { ep: q.ep, scene: sc.id, action };
     if (!S.decided) body.sinceOpen = Math.round((Date.now() - PAGE_OPENED) / 1000);   // мерка: от открытия сайта до первого решения
-    await api('POST', '/api/review', body);
+    const res = await api('POST', '/api/review', { ep: q.ep, ...body });
     S.decided = true;
-    sc.status = action === 'changes' ? 'changes' : 'approved';
-    toast(action === 'approve' ? `«${sc.title}»: одобрено` : action === 'approve_notes' ? `«${sc.title}»: одобрено с правками` : `«${sc.title}»: нужны правки`);
-    S.epoch++; S.sigs.scenes = null; S.sigs.review = null; refresh();
-    seqNext();
+    toast(done(res || {}));
+    S.epoch++; S.sigs.scenes = null; S.sigs.review = null;
+    goHome('wait');
+    refresh();
   } catch (e) { if (e.status === 401) { toLogin(); return; } toast(`Не сохранилось: ${e.message}`, true); }
 }
 function renderSeqBar() {
-  const bar = $('seqBar'), q = S.seq, sc = q?.list[q.i];
-  bar.hidden = !sc;
-  if (!sc) return;
+  const bar = $('seqBar'), q = S.seq;
+  bar.hidden = !q;
+  if (!q) return;
   bar.classList.toggle('ended', !!q.ended);
-  bar.replaceChildren(
-    h('div', { class: 'seq-info' }, h('b', null, `${sc.n}. ${sc.title}`), ` · ${sc.durText} · «${q.title}», сцена ${q.i + 1} из ${q.list.length}${q.ended ? ' — досмотрели: ваше решение?' : ''}`),
-    h('button', { class: 'btn good', type: 'button', onclick: () => seqDecide('approve') }, 'Одобрить'),
-    h('button', { class: 'btn', type: 'button', title: 'реплики утверждены: голоса заказываются сразу; мелкие правки картинки вносятся без нового одобрения', onclick: () => seqDecide('approve_notes') }, 'Одобрить с правками'),
-    h('button', { class: 'btn', type: 'button', onclick: () => { video?.pause(); openComposer(); } }, 'Написать правку'),
-    h('button', { class: 'btn', type: 'button', onclick: seqNext }, q.i + 1 < q.list.length ? 'Дальше →' : 'Закончить'),
-    h('button', { class: 'btn quiet small', type: 'button', onclick: () => goHome(q.list.length === 1 ? 'release' : 'releases', q.list.length === 1 ? q.ep : null) }, 'Выйти'));
+  const write = h('button', { class: 'btn', type: 'button', onclick: () => { video?.pause(); openComposer(); } }, 'Написать правку');
+  const leave = h('button', { class: 'btn quiet small', type: 'button', onclick: () => goHome('wait') }, 'Выйти');
+  if (q.kind === 'draft') {
+    bar.replaceChildren(
+      h('div', { class: 'seq-info' }, h('b', null, `Черновик «${q.title}» целиком`), ` · ${q.len}${q.ended ? ' — досмотрели: ваше решение?' : ' · правки пишите прямо по ходу, к месту'}`),
+      write,
+      h('button', { class: 'btn good', type: 'button', title: 'одобряет все сцены разом; сцены с вашими открытыми правками — «с правками»', onclick: () => wholeDecide({ action: 'approve_draft' }, (r) => `Черновик одобрен: сцен ${r.approved ?? '?'}${r.withNotes ? `, из них с правками ${r.withNotes}` : ''}`) }, 'Одобрить весь черновик'),
+      h('button', { class: 'btn', type: 'button', title: 'все сцены «с правками»: голоса заказываются сразу, правки картинки вносятся без нового одобрения', onclick: () => wholeDecide({ action: 'approve_draft_notes' }, (r) => `Черновик одобрен с правками: сцен ${r.approved ?? '?'}`) }, 'Одобрить с правками'),
+      leave);
+    return;
+  }
+  if (q.kind === 'montage') {
+    bar.replaceChildren(
+      h('div', { class: 'seq-info' }, h('b', null, `Монтаж «${q.title}»`), q.ended ? ' — досмотрели: ваше решение?' : ' · правки пишите прямо по ходу, к месту'),
+      write,
+      h('button', { class: 'btn good', type: 'button', onclick: () => wholeDecide({ action: 'approve', what: 'montage' }, () => 'Монтаж одобрен') }, 'Одобрить монтаж'),
+      h('button', { class: 'btn', type: 'button', onclick: () => wholeDecide({ action: 'changes', what: 'montage' }, () => 'Монтаж: нужны правки') }, 'Нужны правки'),
+      leave);
+  }
 }
-/** конец сцены в просмотре по порядку: у куска эпизода — её последняя секунда, у части пляжа — конец ролика */
+/** досмотрели черновик или монтаж до конца: решение под глазами */
 function seqTick(ended = false) {
-  const q = S.seq, sc = q?.list[q.i];
-  if (!sc || q.ended || S.loadedId !== sc.watch.id) return;
-  if (ended || video.currentTime >= sc.watch.end - 0.05) { video.pause(); q.ended = true; renderSeqBar(); $('seqBar').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+  const q = S.seq;
+  if (!q || q.ended || S.loadedId !== q.videoId || !ended) return;
+  q.ended = true; renderSeqBar(); $('seqBar').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 }
 
 function hashVideo() {
@@ -1354,7 +1388,9 @@ function initReview() {
   video = $('video');
   video.addEventListener('timeupdate', () => seqTick());
   video.addEventListener('ended', () => seqTick(true));
-  $('homeBtn').addEventListener('click', () => goHome());
+  $('tabWait').addEventListener('click', () => goHome('wait'));
+  $('tabRel').addEventListener('click', () => goHome('releases'));
+  $('tabMore').addEventListener('click', () => goHome('video'));
   // досмотрели ролик: решение по его сценам сразу под глазами (список инженера, п. 10: кнопки решения в конце просмотра)
   video.addEventListener('ended', () => {
     const b = $('scenesBox');

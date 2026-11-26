@@ -812,7 +812,7 @@ async function handleApi(req, res, url) {
   if (p === '/api/sessions' && m === 'GET') return json(res, 200, lanesBody());
   if (p === '/api/deadlines' && m === 'GET') return json(res, 200, deadlinesForLanes());
   if (p === '/api/pipeline' && m === 'GET') return json(res, 200, pipelineState());
-  if (p === '/api/releases' && m === 'GET') return json(res, 200, { releases: (await siteHeavy()).releases || [] });   // выпуски: первый экран «Готового» и сайта   // конвейер фильма (lib/pipeline.mjs, ROLES.md)
+  if (p === '/api/releases' && m === 'GET') { const rel = (await siteHeavy()).releases || []; return json(res, 200, { releases: rel, waiting: Releases.waitingFor(rel, { owner: true }) }); }   // выпуски и «Ждёт тебя»: «Готовое» и сайт   // конвейер фильма (lib/pipeline.mjs, ROLES.md)
   if (p === '/api/tempo' && m === 'GET') return json(res, 200, tempoBody());   // темп против эталона (studio/tempo, монтажёр)
   if (p === '/api/budget' && m === 'GET') return json(res, 200, budgetState());   // бюджет: заказы ElevenLabs (lib/budget.mjs, tools/eleven_gate.py)
   if (p === '/api/soft' && m === 'GET') return json(res, 200, softBody());   // очередь «Софт» (lib/soft.mjs, ENGINEER.md)
@@ -934,6 +934,9 @@ async function handleApi(req, res, url) {
     }
     const by = body.by === 'owner-chat' ? 'owner-chat' : 'owner';   // на этом порту решает владелец; менеджер решает на воротах
     if (by === 'owner-chat' && !(typeof body.quote === 'string' && body.quote.trim().length >= 3)) return fail(res, 400, 'одобрение из чата: нужна цитата владельца (quote)');
+    if (body.action === 'approve_draft' || body.action === 'approve_draft_notes') {
+      try { const r = approveDraft(ep, body.action === 'approve_draft_notes', { by, sinceOpen: Number(body.sinceOpen) }); siteCache = null; return json(res, 200, { ok: true, ...r }); } catch (e) { return fail(res, e.status || 400, e.message); }
+    }
     if (typeof body.scene === 'string' && body.scene) {
       let r;
       try { r = sceneDecision(ep, body.scene.slice(0, 80), body.action, { by, note: by === 'owner-chat' ? `«${body.quote.trim().slice(0, 300)}»` : body.note, sinceOpen: Number(body.sinceOpen) }); } catch (e) { return fail(res, e.status || 400, e.message); }
@@ -1047,15 +1050,19 @@ function siteScenes(ep, sceneById) {
 const voiceRuns = new Map();   // фильм/сцена -> pid заказа голосов
 /** голоса сцены сами после её одобрения (решение владельца 26.11.2026, CLAUDE.md ea59a23): заказ монтажёра для реплик
  *  этой сцены (studio/bin/scene-voices.mjs: ворота, бюджет, v4), потом событие аниматору «голоса готовы, подгони» */
+const voiceQueue = [];   // сцены, чьи голоса ждут своей очереди (по одному заказу за раз: одобрение всего черновика)
 function startSceneVoices(ep, id) {
   const key = `${ep}/${id}`;
   if (!AUTO) { log(`голоса сцены ${key}: проба (автоматика выключена), не заказываются`); return; }
   if (!fs.existsSync(path.join(SERIES, ep, 'voice', 'order-v4-isolated.py'))) return;
   const was = voiceRuns.get(key);
   if (was && pidAlive(was)) return;
+  if ([...voiceRuns.values()].some((pid) => pidAlive(pid))) { if (!voiceQueue.includes(key)) voiceQueue.push(key); log(`голоса сцены ${key}: в очереди заказов (${voiceQueue.length})`); return; }
   try {
     const child = spawn(process.execPath, [path.join(STUDIO, 'bin', 'scene-voices.mjs'), '--ep', ep, '--scene', id], { cwd: PROJECT, detached: true, windowsHide: true, stdio: 'ignore' });
     child.on('error', () => voiceRuns.delete(key));
+    // следующая сцена очереди заказов — когда этот кончился
+    child.on('exit', () => { voiceRuns.delete(key); const nx = voiceQueue.shift(); if (nx) { const [e2, ...rest] = nx.split('/'); startSceneVoices(e2, rest.join('/')); } });
     child.unref();
     voiceRuns.set(key, child.pid);
     log(`голоса сцены ${key}: сцена одобрена, заказ пошёл сам (pid ${child.pid})`);
@@ -1081,10 +1088,33 @@ function closeFixedOnApproval(ep, sceneId, title, by) {
   return { closed, kept };
 }
 
+/**
+ * Одобрить весь черновик (дополнение владельца 26.11.2026: «ждёт вас» — только черновик выпуска целиком, в конце
+ * «Одобрить весь черновик» / «Одобрить с правками»): все сцены на решении одобряются разом, каждая своим отпечатком;
+ * сцена, к которой есть открытые правки людей, — «с правками»; notesAll — все сцены «с правками». Голоса сцен
+ * заказываются по очереди, фильм одобряется сам, как и при последнем решении по сцене.
+ */
+function approveDraft(ep, notesAll, { by, sinceOpen }) {
+  const sr = sceneReviews(ep);
+  const open = new Set(notes.filter((n) => (n.author === 'owner' || n.author === 'manager') && (n.status === 'open' || n.status === 'in_progress') && n.scene).map((n) => n.scene));
+  const out = { approved: 0, withNotes: 0, skipped: [] };
+  let first = true;
+  for (const s of sr.scenes) {
+    if (s.state === 'approved') continue;
+    if (s.state !== 'waiting' && s.state !== 'changes') { out.skipped.push(`${s.id}: ${s.stateRu}`); continue; }
+    const action = notesAll || open.has(s.key) ? 'approve_notes' : 'approve';
+    try { sceneDecision(ep, s.id, action, { by, note: 'черновик целиком', sinceOpen: first ? sinceOpen : undefined }); first = false; out.approved++; if (action === 'approve_notes') out.withNotes++; }
+    catch (e) { out.skipped.push(`${s.id}: ${e.message}`); }
+  }
+  log(`${ep}: черновик целиком одобрен (${byRu(by)}): сцен ${out.approved}, из них с правками ${out.withNotes}${out.skipped.length ? `; не одобрены ${out.skipped.length}` : ''}`);
+  return out;
+}
+
 function sceneDecision(ep, scene, action, { by, note, sinceOpen }) {
   let was = null;
   try { was = sceneReviews(ep).scenes.find((x) => x.id === String(scene))?.state || null; } catch { /* решится ниже */ }
   const r = decideScene(ep, scene, action, { by, note, sinceOpen });
+  try { Releases.releasesTouched(); } catch { /* */ }
   if (action !== 'changes' && was !== 'approved') startSceneVoices(ep, r.scene.id);
   if (action !== 'changes') { try { closeFixedOnApproval(ep, r.scene.id, r.scene.title, by); } catch (e) { log(`закрытие правок одобрением: ${e.message}`); } }
   siteCache = null;
@@ -1339,6 +1369,8 @@ async function siteBody(me) {
     },
     steps,
     releases: releases || [],
+    // «Ждёт тебя» (просьба владельца 26.11.2026): черновик целиком, монтаж и (владельцу) его собственные дела
+    waiting: Releases.waitingFor(releases || [], { owner: me.role === 'owner' }),
   });
 }
 
@@ -1787,7 +1819,8 @@ function gateBusy(res, me) {
 const GATE_JSON = new Set(['.json']);
 // студия вживую на сайте проверки: та же страница студии, только чтение. Что вошедший может запросить:
 // каждый модуль, который грузит ui/app.js: без ready.js (25.11) страница у вошедшего не открывалась вовсе
-const GUEST_UI = new Map(['style.css', 'app.js', 'panels.js', 'stage.js', 'util.js', 'ready.js', 'soft.js'].map((f) => [`/${f}`, f]));
+// (speed.js — вкладка «Скорость», wait.js — «Ждёт тебя»: без них страница у вошедшего не грузит модули)
+const GUEST_UI = new Map(['style.css', 'app.js', 'panels.js', 'stage.js', 'util.js', 'ready.js', 'soft.js', 'speed.js', 'wait.js'].map((f) => [`/${f}`, f]));
 const GUEST_API = new Set(['/api/state', '/api/events', '/api/feed', '/api/stage/plans', '/api/stage/meta', '/api/stage/frames', '/api/resources', '/api/sessions',
   '/api/deadlines', '/api/models', '/api/downloads', '/api/gpu', '/api/production', '/api/review', '/api/publish', '/api/soft', '/api/pipeline', '/api/tempo', '/api/assets', '/api/releases']);
 let studioPage = null;   // { mtime, csp }: страница студии несёт встроенную карту модулей, её отпечаток идёт в защиту страницы
@@ -2006,7 +2039,10 @@ const gateServer = http.createServer(async (req, res) => {
       const ep = typeof body.ep === 'string' && FILM_ID.test(body.ep) ? body.ep : null;
       if (!ep) return fail(res, 400, 'ep: папка фильма (episode1, ep2-beach)');
       const what = body.what === 'montage' ? 'montage' : 'animation';
-      if (!(body.action === 'approve' || body.action === 'changes' || (body.action === 'approve_notes' && typeof body.scene === 'string'))) return fail(res, 400, 'action: approve (всё готово) или changes (нужны правки)');
+      if (!(body.action === 'approve' || body.action === 'changes' || body.action === 'approve_draft' || body.action === 'approve_draft_notes' || (body.action === 'approve_notes' && typeof body.scene === 'string'))) return fail(res, 400, 'action: approve (всё готово) или changes (нужны правки)');
+      if (body.action === 'approve_draft' || body.action === 'approve_draft_notes') {
+        try { const r = approveDraft(ep, body.action === 'approve_draft_notes', { by: me.role === 'owner' ? 'owner' : `manager:${me.name}`, sinceOpen: Number(body.sinceOpen) }); siteCache = null; log(`ворота: ${me.name}: ${ep}: черновик целиком одобрен (сцен ${r.approved})`); return json(res, 200, { ok: true, ...r }); } catch (e) { return fail(res, e.status || 400, e.message); }
+      }
       if (typeof body.scene === 'string' && body.scene) {
         let r;
         try { r = sceneDecision(ep, body.scene.slice(0, 80), body.action, { by: me.role === 'owner' ? 'owner' : `manager:${me.name}`, sinceOpen: Number(body.sinceOpen) }); } catch (e) { return fail(res, e.status || 400, e.message); }

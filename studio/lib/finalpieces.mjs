@@ -68,6 +68,14 @@ export function piecesState(ep) {
   });
 }
 
+/** сколько кусков фильма уже нарисовано финалом по нынешним отпечаткам (без сверки решений: для процента готовности) */
+export function finalDrawn(ep) {
+  const film = readJson(path.join(SERIES, ep, 'render', 'film.json'), null);
+  if (!film?.shots) return null;
+  const st = load()[ep] || {}, list = filmPieces(film);
+  return { total: list.length, drawn: list.filter((p) => st[p.k]?.ok && st[p.k].print === piecePrint(ep, film, p)).length };
+}
+
 /** что поставить следующим: кусок готов, по нынешнему отпечатку финала нет, не падал последние 30 минут */
 export function nextPiece(ep, now = Date.now()) {
   return piecesState(ep).find((p) => p.ready && !p.drawn && !(p.rec?.print === p.print && p.rec?.failedAt && now - Date.parse(p.rec.failedAt) < 30 * 60000)) || null;

@@ -7,8 +7,54 @@
 // /api/notes): здесь только то, что показать.
 import fs from 'node:fs';
 import path from 'node:path';
-import { STUDIO, PROJECT, SERIES, readJson } from './common.mjs';
+import { spawnSync } from 'node:child_process';
+import { STUDIO, PROJECT, SERIES, DATA, readJson } from './common.mjs';
 import { pipelineState } from './pipeline.mjs';
+import { filmReview, voicesState, animationFinal, montageReview } from './review.mjs';
+import { finalDrawn } from './finalpieces.mjs';
+import { openaiDown } from './oaicheck.mjs';
+import { loadRoles } from './roles.mjs';
+
+/**
+ * Готовность выпуска в процентах из настоящих состояний (дополнение владельца 26.11.2026): веса шагов — сценарий 5,
+ * анимация нарисована 35 × доля нарисованных сцен, сцены проверены аниматором 15 × доля, проверка владельца 5 × доля
+ * одобренных сцен, голоса 10 × доля реплик с дублем, подгонка и финал 10 × доля, монтаж 15, проверка монтажа 3, выпуск 2.
+ */
+const WEIGHTS = { script: 5, drawn: 35, checked: 15, review: 5, voices: 10, final: 10, montage: 15, montage_ok: 3, release: 2 };
+const DRAWN = new Set(['waiting', 'approved', 'changes', 'unchecked']), CHECKED = new Set(['waiting', 'approved']);
+const hhmm = (ms) => new Date(ms).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+/** когда, по сроку аниматоров фильма, всё будет у владельца: самый поздний открытый срок их сессий (null — сроков нет) */
+function animatorsEta(film, now = Date.now()) {
+  let roles; try { roles = loadRoles(); } catch { return null; }
+  const names = Object.entries(roles.sessions || {}).filter(([, s]) => s.role === 'animator' && (s.scope || []).some((g) => g.startsWith(`series/${film}/`))).map(([n]) => n);
+  const d = readJson(path.join(DATA, 'deadlines.json'), {}) || {};
+  const ends = names.map((n) => d[n]).filter((x) => x && !x.done).map((x) => Date.parse(x.deadline || x.until)).filter((t) => Number.isFinite(t) && t > now);
+  return ends.length ? Math.max(...ends) : null;
+}
+const heavyCache = new Map();
+function heavyOf(film) {
+  const hit = heavyCache.get(film);
+  if (hit && Date.now() - hit.at < 20000) return hit.v;
+  let v = { lines: 0, voiced: 0 }; try { v = voicesState(film); } catch { /* */ }
+  let fin = { accepted: false }; try { fin = animationFinal(film); } catch { /* */ }
+  let pieces = null; try { pieces = finalDrawn(film); } catch { pieces = null; }
+  let mr = { state: 'none' }; try { mr = montageReview(film); } catch { /* */ }
+  let fr = null; try { fr = filmReview(film); } catch { /* */ }
+  const out = { v, fin, pieces, mr, fr };
+  heavyCache.set(film, { at: Date.now(), v: out });
+  return out;
+}
+/** сбросить запомненное (после решения: процент и «ждёт вас» сразу новые) */
+export function releasesTouched() { heavyCache.clear(); }
+/** автозапуск студии установлен (studio/tools/autostart.ps1: задача планировщика «Maizen Studio»); раз в 10 минут */
+let autoCache = { at: 0, v: null };
+export function autostartInstalled() {
+  if (Date.now() - autoCache.at < 600000) return autoCache.v;
+  let v = null;
+  if (process.platform === 'win32') { try { const r = spawnSync('schtasks', ['/Query', '/TN', 'Maizen Studio'], { windowsHide: true, timeout: 10000, encoding: 'utf8' }); v = r.status === 0; } catch { v = null; } }
+  autoCache = { at: Date.now(), v };
+  return v;
+}
 
 const CONFIG = path.join(STUDIO, 'releases.json');
 const STEPS = [
@@ -64,6 +110,30 @@ function pipeline() {
  * Выпуски для первого экрана. films: { [фильм]: [сцены sceneReviews с watch] } (сервер берёт их из того же, что
  * отдаёт сайту); videoUrl(id): адрес ролика по id ролика сайта (сцена пляжа, кусок черновика эп.1).
  */
+/**
+ * «Ждёт тебя» (просьба владельца 26.11.2026): только то, что ждёт решения или действия человека, по одному пункту —
+ * черновик выпуска целиком, монтаж выпуска на одобрение и (владельцу) его собственные дела: пополнить счёт OpenAI,
+ * разрешить автозапуск студии. Ничего поштучного и технического. Пусто — что будет следующим и около какого времени.
+ */
+export function waitingFor(releases, { owner = false } = {}) {
+  const items = [];
+  for (const r of releases || []) {
+    if (r.montageWaiting) items.push({ kind: 'montage', ep: r.id, title: `Монтаж «${r.title}» — посмотреть и одобрить`, sub: `выпуск готов на ${r.percent}%`, button: 'Смотреть монтаж' });
+    if (r.draftReady) items.push({ kind: 'draft', ep: r.id, title: `Черновик «${r.title}» целиком — посмотреть и одобрить`, sub: `${r.lengthText}, сцен ${r.total}; выпуск готов на ${r.percent}%`, button: 'Смотреть черновик целиком' });
+  }
+  if (owner) {
+    try { if (openaiDown()) items.push({ kind: 'openai', title: 'Пополнить счёт OpenAI — проверка кадров стоит', sub: 'platform.openai.com → Billing; после пополнения проверка кадров пойдёт сама', button: null }); } catch { /* */ }
+    try { if (autostartInstalled() === false) items.push({ kind: 'autostart', title: 'Разрешить автозапуск студии', sub: 'после перезагрузки компьютера студия поднимется сама; скажите координатору «разрешаю автозапуск»', button: null }); } catch { /* */ }
+  }
+  let next = null;
+  if (!items.length) {
+    const cand = (releases || []).filter((r) => !r.draftReady && !r.montageWaiting && r.approved < r.total).sort((a, b) => (Date.parse(a.eta || 0) || Infinity) - (Date.parse(b.eta || 0) || Infinity));
+    const r = cand[0];
+    if (r) next = `черновик «${r.title}» целиком${r.eta ? ` около ${hhmm(Date.parse(r.eta))}` : `, когда аниматоры проверят ${r.inWork} ${plural(r.inWork, 'сцену', 'сцены', 'сцен')}`}`;
+  }
+  return { items, count: items.length, next };
+}
+
 export function releasesBody({ films = {}, videoUrl = () => null, now = Date.now() } = {}) {
   const cfg = readJson(CONFIG, null)?.releases || [];
   const pipe = pipeline();
@@ -82,15 +152,44 @@ export function releasesBody({ films = {}, videoUrl = () => null, now = Date.now
         watch: url ? { id: watchId, url, t, end: t + dur } : null,
       };
     });
+    // ---- готовность и «что осталось» (из настоящих состояний)
+    const states = raw.map((s) => s.state), n = states.length || 1;
+    const drawnShare = states.filter((x) => DRAWN.has(x)).length / n, checkedShare = states.filter((x) => CHECKED.has(x)).length / n;
+    const approvedShare = states.filter((x) => x === 'approved').length / n;
+    // (голоса, финал, куски, монтаж и сборка читают планы и ролики с диска: раз в 20 секунд на фильм, сайт спрашивает чаще)
+    const { v, fin, pieces, mr, fr } = heavyOf(r.id);
+    const finalShare = fin.accepted ? 1 : pieces?.total ? pieces.drawn / pieces.total : 0;
+    const pipeOf = (id) => pipe?.films?.find((f) => f.id === r.id)?.steps?.find((x) => x.id === id)?.state || 'wait';
+    const montageDone = mr.state !== 'none' && !mr.early, montageOk = mr.state === 'approved', released = pipeOf('release') === 'done' && pipeOf('montage_ok') === 'done';
+    const share = { script: pipeOf('script') === 'done' ? 1 : 0, drawn: drawnShare, checked: checkedShare, review: approvedShare, voices: v.lines ? v.voiced / v.lines : 0, final: finalShare, montage: montageDone ? 1 : 0, montage_ok: montageOk ? 1 : 0, release: released ? 1 : 0 };
+    const percent = Math.round(Object.entries(WEIGHTS).reduce((a, [k, w]) => a + w * (share[k] || 0), 0));
+    const inWork = raw.filter((s) => !CHECKED.has(s.state)).length;
+    // черновик целиком ждёт владельца: все сцены проверены аниматорами, фильм собран из нынешних роликов сцен, не всё одобрено
+    const draftReady = raw.length > 0 && !inWork && !!fr?.draftFresh && approvedShare < 1;
+    const left = [];
+    if (inWork) left.push(`${inWork} ${plural(inWork, 'сцена правится', 'сцены правятся', 'сцен правятся')}`);
+    if (approvedShare < 1) left.push('ваша проверка черновика');
+    if (v.lines > v.voiced) left.push(`голоса (${v.lines - v.voiced} ${plural(v.lines - v.voiced, 'реплика', 'реплики', 'реплик')})`);
+    if (!fin.accepted) left.push(pieces?.total ? `финал ~${Math.max(3, (pieces.total - pieces.drawn) * 3)} мин` : 'финал ~10 мин');
+    if (!montageDone) left.push('монтаж ~2 ч');
+    if (!montageOk) left.push('проверка монтажа');
+    if (!released) left.push('выпуск');
+    const eta = animatorsEta(r.id);
     const count = (st) => scenes.filter((x) => x.status === st).length;
     const waiting = scenes.filter((x) => x.status === 'waiting' && x.watch), work = count('work') + count('changes'), approved = count('approved');
     const waitMin = Math.max(1, Math.round(waiting.reduce((a, x) => a + x.dur, 0) / 60));
     const seconds = scenes.reduce((a, x) => a + x.dur, 0);
+    void waitMin;
+    const montageWaiting = mr.state === 'waiting' && !mr.early;
     let need;
-    if (scenes.length && approved === scenes.length) need = 'Все сцены одобрены: дальше голоса и финал, вас позовём на проверку монтажа';
-    else if (waiting.length && !work) need = `Посмотрите и одобрите ${waiting.length} ${plural(waiting.length, 'сцену', 'сцены', 'сцен')}, ≈ ${waitMin} мин`;
-    else if (waiting.length) need = `Посмотрите и одобрите ${waiting.length} ${plural(waiting.length, 'сцену', 'сцены', 'сцен')} (≈ ${waitMin} мин); ещё ${work} правят аниматоры — придут к вам волнами`;
-    else need = `Сейчас от вас ничего: аниматоры правят ${work} ${plural(work, 'сцену', 'сцены', 'сцен')}, к вам придут волнами`;
+    if (montageWaiting) need = 'Посмотрите монтаж выпуска и одобрите';
+    else if (draftReady) need = `Посмотрите черновик целиком (${mmss(seconds)}) и одобрите`;
+    else if (scenes.length && approved === scenes.length) need = 'Черновик одобрен: дальше голоса и финал, на проверку монтажа позовём';
+    else need = `Сейчас от вас ничего: аниматоры правят и проверяют ${inWork || scenes.length - approved} ${plural(inWork || scenes.length - approved, 'сцену', 'сцены', 'сцен')}; позовём, когда черновик соберётся целиком${eta ? `, около ${hhmm(eta)}` : ''}`;
+    // ролик черновика целиком и монтажа (для просмотра): фильм из частей — сборка, эпизод — film-draft.mp4
+    const draftId = videoUrl(r.id) ? r.id : videoUrl(`${r.id}-film`) ? `${r.id}-film` : null;
+    const draft = draftReady && draftId ? { id: draftId, url: videoUrl(draftId) } : null;
+    const montage = montageWaiting && mr.draft ? { id: r.id, montage: true } : null;
     // шаги выпуска по конвейеру (lib/pipeline.mjs): сделано, сейчас, дальше
     const pf = pipe?.films?.find((f) => f.id === r.id);
     const st = (id) => pf?.steps?.find((x) => x.id === id)?.state || 'wait';
@@ -101,6 +200,7 @@ export function releasesBody({ films = {}, videoUrl = () => null, now = Date.now
       if (x.id === 'release' && st('montage_ok') !== 'done') state = 'next';   // файлы публикации готовят заранее: это ещё не выпуск
       return { id: x.id, name: x.name, state, stateRu: { done: 'сделано', now: 'сейчас', next: 'дальше' }[state] };
     });
-    return { id: r.id, title: r.title, youtube: youtubeTitle(r.titles), seconds: Math.round(seconds), lengthText: mmss(seconds), need, total: scenes.length, approved, waiting: waiting.length, work, due: r.due || null, steps, scenes };
+    return { id: r.id, title: r.title, youtube: youtubeTitle(r.titles), seconds: Math.round(seconds), lengthText: mmss(seconds), need, total: scenes.length, approved, waiting: waiting.length, work, inWork, due: r.due || null, steps, scenes,
+      percent, left: left.length ? `осталось: ${left.join(' → ')}` : 'готово', draftReady, draft, montageWaiting, montage, eta: eta ? new Date(eta).toISOString() : null };
   });
 }

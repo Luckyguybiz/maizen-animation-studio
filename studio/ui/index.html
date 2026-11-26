@@ -33,6 +33,7 @@
   </div>
   <div class="nav-row">
     <nav class="tabs" id="tabs">
+      <a href="#wait" data-tab="wait" title="только то, что ждёт вашего решения или действия">Ждёт тебя <span class="badge hot" id="waitBadge"></span></a>
       <a href="#stage" data-tab="stage">Вживую</a>
       <a href="#ready" data-tab="ready" title="все ролики, которые уже есть, одним списком">Готовое</a>
       <a href="#scenes" data-tab="scenes">Сцены</a>
@@ -53,6 +54,7 @@
 </header>
 <div class="layout" id="layout">
   <main id="main">
+    <section id="tab-wait" class="tab" hidden></section>
     <section id="tab-stage" class="tab" hidden></section>
     <section id="tab-ready" class="tab" hidden></section>
     <section id="tab-scenes" class="tab">
