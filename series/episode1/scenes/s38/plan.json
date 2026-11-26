@@ -508,6 +508,16 @@
        "ease": "linear"
       },
       {
+       "t": 0.3,
+       "pose": "wave_hi",
+       "dur": 0.35,
+       "ease": "smooth"
+      },
+      {
+       "t": 0.3,
+       "face": "joy"
+      },
+      {
        "t": 0.78,
        "lift": 0.14,
        "dur": 0.42,
@@ -531,6 +541,17 @@
     "orbit": 16,
     "push": 0.05
    },
+   "fx": [
+    {
+     "type": "sparkles",
+     "on": "MIK",
+     "t": 0.3,
+     "count": 4,
+     "key": "face joy",
+     "auto": true,
+     "seed": 655
+    }
+   ],
    "props": [
     {
      "kind": "bat_mail",
@@ -585,8 +606,8 @@
       -29,
       180
      ],
-     "pose": "hold_item_forward",
-     "face": "surprise",
+     "pose": "wave_hi",
+     "face": "joy",
      "props": [
       {
        "kind": "letter",
@@ -595,6 +616,12 @@
       }
      ],
      "act": [
+      {
+       "t": 0,
+       "pose": "hold_item_forward",
+       "dur": 0.35,
+       "ease": "smooth"
+      },
       {
        "t": 0.18,
        "lift": 0.14,
@@ -618,6 +645,12 @@
        "ease": "linear"
       },
       {
+       "t": 1,
+       "pose": "head_tilt_curious",
+       "dur": 0.35,
+       "ease": "smooth"
+      },
+      {
        "t": 1.25,
        "lift": 0.14,
        "dur": 0.25,
@@ -632,6 +665,12 @@
       {
        "t": 1.8,
        "face": "surprise"
+      },
+      {
+       "t": 1.8,
+       "pose": "jolt_startle",
+       "dur": 0.35,
+       "ease": "smooth"
       },
       {
        "t": 2.05,
@@ -710,8 +749,8 @@
       -29,
       180
      ],
-     "pose": "hold_item_forward",
-     "face": "surprise",
+     "pose": "wave_hi",
+     "face": "joy",
      "props": [
       {
        "kind": "letter",
@@ -720,6 +759,12 @@
       }
      ],
      "act": [
+      {
+       "t": -1.867,
+       "pose": "hold_item_forward",
+       "dur": 0.35,
+       "ease": "smooth"
+      },
       {
        "t": -1.687,
        "lift": 0.14,
@@ -743,6 +788,12 @@
        "ease": "linear"
       },
       {
+       "t": -0.867,
+       "pose": "head_tilt_curious",
+       "dur": 0.35,
+       "ease": "smooth"
+      },
+      {
        "t": -0.617,
        "lift": 0.14,
        "dur": 0.25,
@@ -757,6 +808,12 @@
       {
        "t": -0.067,
        "face": "surprise"
+      },
+      {
+       "t": -0.067,
+       "pose": "jolt_startle",
+       "dur": 0.35,
+       "ease": "smooth"
       },
       {
        "t": 0.183,
@@ -838,7 +895,7 @@
       -29,
       180
      ],
-     "pose": "hold_item_forward",
+     "pose": "jolt_startle",
      "face": "surprise",
      "props": [
       {

@@ -18,7 +18,7 @@ beat close JJ | JJ: On three! One... two... | JJ face anger @0.2 | JJ pose stand
 beat medium MIK | MIK: THREE! | MIK face anger @0.0 | MIK pose angry_fists @0.2
 accept slide MIK 10 Майки срывается с места на счёт три (поза бега): ступни сдвигаются на старте
 beat full JJ dur=2.4 | JJ walk -74,-5 -80,-10 run @0.1 dur=1.4 | MIK walk -74,5 -80,-12 run @0.1 dur=1.6 | SIS pose jolt_startle @0.4 | SIS face surprise @0.4 | SIS turn 90 @0.6 | fx dust JJ @0.4 tex=stone_bricks | JJ face smug @0.1
-beat low SIS dur=1.8 | SIS turn 360 @0.1 dur=0.8 | SIS pose dizzy_sway @0.9 | SIS face dizzy @0.9 | fx dizzy SIS @0.9 dur=0.8 | fx dust SIS @0.2 tex=stone_bricks | snd random/pop @0.2 -10
+beat full SIS dur=1.8 | SIS turn 360 @0.1 dur=0.8 | SIS pose dizzy_sway @0.9 | SIS face dizzy @0.9 | fx dizzy SIS @0.9 dur=0.8 | fx dust SIS @0.2 tex=stone_bricks | snd random/pop @0.2 -10
 accept slide SIS 1 она появляется из облачка
 accept slide SIS 5 исчезает в облачке
 accept slide SIS 6 снова появляется из облачка
@@ -153,8 +153,8 @@ accept frozen MIK 6 финальная пауза Майки над письмо
 beat medium MIK | MIK: Finally, some peace and quiet. | MIK face joy @0.2 | MIK pose idle_relaxed @0.3 | snd note/harp @0.3 -10
 beat wide MIK dur=2.2 | prop bat_mail -42.5,1.6,-13 180 0.0625 to=-45,4.6,-27.4 tm=0.1 dur=1.6 | snd mob/bat/takeoff @0.1 -6 | MIK face worry @0.15 | MIK@0.15: Uh-oh! | MIK face surprise @1.4 | MIK pose jolt_startle @1.4
 beat close MIK | prop bat_mail_up -45,5.4,-27.2 180 0.0625 | MIK hold letter scale=0.28 | MIK pose hold_item_forward @0.2 | MIK: A letter? For ME? | fx emote MIK @0.3 icon=question dur=1.0
-beat wide MIK dur=1.8 | prop bat_mail -43.5,3.2,-27.2 0 0.0625 to=-42.5,2.4,-12 tm=0.1 dur=1.4 | MIK hold letter scale=0.28 | MIK pose hold_item_forward | snd mob/bat/takeoff @0.1 -8
-beat medium MIK az=35 | MIK: "Will you marry me? Love, your Dark Mikey Sister." | MIK face calm @0.2 | MIK face surprise @1.8
+beat wide MIK dur=1.8 | prop bat_mail -43.5,3.2,-27.2 0 0.0625 to=-42.5,2.4,-12 tm=0.1 dur=1.4 | MIK hold letter scale=0.28 | MIK pose hold_item_forward | MIK pose wave_hi @0.3 | MIK face joy @0.3 | snd mob/bat/takeoff @0.1 -8
+beat medium MIK az=35 | MIK: "Will you marry me? Love, your Dark Mikey Sister." | MIK face calm @0.2 | MIK pose hold_item_forward @0.0 | MIK pose head_tilt_curious @1.0 | MIK face surprise @1.8 | MIK pose jolt_startle @1.8
 beat face MIK | MIK face fear @0.1 | MIK pose scream_arms_up @0.1 | MIK lift 0.8 @0.1 | MIK: I HAVE A SISTER?! NOOOOOO! | MIK pose scared_hands_up @1.0 | MIK lift 0.4 @1.3 | MIK tip 8 @0.7 dur=0.4 | MIK lift 0.5 @2.0 | MIK pose hold_item_forward @2.3 | fx emote MIK @2.4 icon=exclaim dur=0.7 | MIK tip -8 @2.8 dur=0.35 | cam shake=0.6 shake_t=0.2 | fx sweat MIK @0.2 | snd note/bassattack @0.1 -3
 
 === s00 | Тизер: что будет | light=blocky-plain set=wedding ambient=petals
@@ -200,7 +200,7 @@ beat full MIKS dur=2.6 | MIKS face closed @0.4 | MIKS snore @0.6 | MIKS pose sad
 === s27b | Что это у тебя в руке? | light=blocky-plain set=wedding ambient=petals
 cast JJ SIS
 put JJ -102,-16,90 stand_worried worry
-put SIS -110,-20,-90 stand_smile joy
+put SIS -108.5,-18.5,-90 stand_smile joy
 prop altar -111.25,0,-27 0 1
 prop arch -111.25,0,-31.5 0 1
 prop aisle -111.25,0,-24 0 0.5
@@ -226,7 +226,7 @@ prop arch -111.25,0,-31.5 0 1
 beat medium SISB | prop aisle -111.25,0,-24 0 0.5 | SISB: Come here, my husband! | SISB walk -111.25,-17 @0.3 | SISB pose vamp_creep @0.3
 beat close JJ | prop aisle -111.25,0,-24 0 0.5 | JJ face smug @0.2 | JJ: Hey, sis! Nice carpet! | JJ pose look_down @0.3
 beat medium JJ | prop aisle -111.25,0,-24 0 0.5 to=-111.25,0,-14 tm=0.4 dur=0.35 | JJ pose pull_back @0.35 | JJ: HUP! | fx dust JJ @0.5 tex=stone_bricks | snd random/bow @0.4 -6
-beat full SISB dur=2.2 | prop aisle -111.25,0,-14 0 0.5 | SISB pose fall_forward @0.0 | SISB face surprise @0.0 | SISB: Whoa-oa-oa! | fx land SISB @0.5 | snd damage/fallsmall @0.5 -4 | fx dizzy SISB @0.6 dur=1.4
+beat medium SISB dur=2.2 | prop aisle -111.25,0,-14 0 0.5 | SISB pose fall_forward @0.0 | SISB face surprise @0.0 | SISB: Whoa-oa-oa! | fx land SISB @0.5 | snd damage/fallsmall @0.5 -4 | fx dizzy SISB @0.6 dur=1.4
 beat close MIKS | prop aisle -111.25,0,-14 0 0.5 | MIKS face laugh @0.2 | MIKS: Good one, JJ! | MIKS pose point_laugh @0.3
 beat face SISB | prop aisle -111.25,0,-14 0 0.5 | SISB face anger @0.2 | fx angry SISB @0.3 | SISB: You... little... brother!
 beat close JJ | prop aisle -111.25,0,-14 0 0.5 | JJ hold cake scale=0.45 | JJ pose carry_front @0.0 dur=0.2 | JJ face smug @0.1 | JJ: Hey, sis! Want some CAKE?!
