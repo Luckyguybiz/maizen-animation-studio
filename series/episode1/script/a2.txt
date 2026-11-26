@@ -167,6 +167,7 @@ prop altar -111.25,0,-27 0 1
 prop arch -111.25,0,-31.5 0 1
 prop aisle -111.25,0,-24 0 0.5
 # the hook (the owner, #130): the brightest second first, the whole dressed place from the front, the guests cheer
+accept empty - 4 гости ликуют без слов 1.2 с со звуком колокола: реакция площади на «I DO!»
 beat face SISB nocut | SISB: I DO! | SISB face joy @0.1 | SISB pose cheer_arms_up @0.2 | fx hearts SISB @0.1 dur=1 rate=2.5
 beat wide SISB dur=2.0 az=170 nocut | snd note/bell @0.1 -4 | snd note/bassattack @0.1 -6 | fx sparkles SISB @0.1 color=255,140,200 | fx hearts SISB @0.2 dur=1.4 rate=2 | VIL2 pose cheer_arms_up @0.2 | VIL3 pose cheer_arms_up @0.3 | MIKC wave @0.4
 beat face JJ nocut | JJ: NOOOOO! | JJ face cry @0.0 | JJ pose scream_arms_up @0.0 | cam shake=0.6 shake_t=0.1 | fx tears JJ @0.1 dur=1.2

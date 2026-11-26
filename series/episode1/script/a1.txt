@@ -23,6 +23,7 @@ cast JJP JJ
 put JJP -51.25,-33.95,180,1.606 sleep_back calm
 put JJ off
 accept hang JJP 2 JJ лежит на спине в кровати и только проснулся: лежащее тело не жестикулирует (взмах руки бьёт в стену у изголовья), живут глаза и лицо
+accept empty - 7 короткая реакция 1 с: в комнату влетает летучая мышь со звуком
 beat point JJP dur=2.4 eye=-47.5,5.0,-31.5 look=-51.0,2.5,-34.8 fov=42 noauto | JJP snore @0.0 | snd note/harp @0.3 -12
 accept empty - 1 JJ спит и храпит: сон без движения тела по замыслу, звук храпа и арфа есть
 accept empty - 2 JJ просыпается в кровати: открывает глаза и улыбается, тело лежит
@@ -44,6 +45,8 @@ put JJ -45,-29,180 cry_standing cry
 put MIK -42.5,-16,0 stand_smile joy
 accept wall MIK 16 Майки выбегает в дверь вслед за JJ: плечо проходит по краю открытой створки 0,17 с
 accept wall JJ 16 JJ выходит в открытую дверь: плечо проходит по краю створки 0,27 с
+accept hand MIK 5 Майки хохочет, сгибаясь: своя рука на миг у лица
+accept gaze JJ 14 JJ в отчаянии смотрит в пол, а не на Майки
 beat point JJ eye=-36.8,5.4,-34.6 look=-45,3.4,-29 fov=36 | JJ: This is a disaster! | JJ pose scared_hands_up @0.3 | fx tears JJ @0 dur=2 | JJ hold letter scale=0.28
 beat point JJ dur=2.2 eye=-36.8,5.8,-34.6 look=-45.5,3,-30 fov=56 | JJ hold letter scale=0.28 | JJ walk -48,-31 -43,-31 -45,-29 run @0.1 dur=1.8 | JJ pose scared_hands_up @0.1 | fx tears JJ @0.1 dur=2.0 | snd note/bass @0.3 -10
 beat point MIK dur=2.6 eye=-36.8,5.4,-34.6 look=-43.2,3.6,-23.5 fov=50 | MIK walk -42.5,-24 -41,-28.5 @0.1 | MIK: Hey JJ! I'm here! Got any snacks? | snd block/wooden_door/open1 @0.1 -6
