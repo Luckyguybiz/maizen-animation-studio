@@ -22,17 +22,19 @@ with after(2):
 
 # 2-3, after shot 9: low, the spade hooks the fin: it is on a helmet, the helmet slides back, the boss's eyes under it; the
 # cardboard fin keels over on the sand, dripping
+# (the sheet's «висит в воздухе», 26.11: at 0.4 the knocked-off fin hung over the sand, a gap and its shadow under it) on the sand
+FIN_LIE = 0.0
 with after(9):
     t = shot(1.5, {'BOSS': actor(BOSS_OUT[0], BOSS_OUT[1] - 2.0, yaw_to((BOSS_OUT[0], BOSS_OUT[1] - 2.0), EDGE), 'sad_slump', 'surprise', act=[{'t': 0.5, 'pose': 'flinch'}], dy=-1.0,
                                 wear=[dict(FIN_HEAD, t1=0.5)]),
                    'MIK': actor(*EDGE, yaw_to(EDGE, BOSS_OUT), 'wind_up_r', 'anger', act=[{'t': 0.4, 'pose': 'punch_r'}], props=[SPADE7])},
              cam('BOSS', [BOSS_OUT[0] + 4.5, 1.4, BOSS_OUT[1] + 1.0], [BOSS_OUT[0], 3.6, BOSS_OUT[1] - 2.0], 46),
-             props=[prop('fin_helmet', [BOSS_OUT[0], 4.0, BOSS_OUT[1] - 2.0], to=[BOSS_OUT[0] + 2.0, 0.4, BOSS_OUT[1] + 0.5], tm=0.5, dur=0.6, spin=300, arc=1.5, scale=0.1, t0=0.5)],
+             props=[prop('fin_helmet', [BOSS_OUT[0], 4.0, BOSS_OUT[1] - 2.0], to=[BOSS_OUT[0] + 2.0, FIN_LIE, BOSS_OUT[1] + 0.5], tm=0.5, dur=0.6, spin=300, arc=1.5, scale=0.1, t0=0.5)],
              fx=[fx('crit', 'BOSS', 0.5, count=8)])
     cue(t + 0.5, 'damage/hit1', -4)
     t = shot(1.5, {'BOSS': actor(BOSS_OUT[0], BOSS_OUT[1] - 2.0, yaw_to((BOSS_OUT[0], BOSS_OUT[1] - 2.0), EDGE), 'sad_slump', 'sad', act=[{'t': 0.2, 'cycle': 'shake', 'cdur': 0.9}], dy=-1.0)},   # (the standard, 26.11: he stood frozen) dazed by the blow, he shakes his bare head
              cam('BOSS', [BOSS_OUT[0] + 4.0, 1.0, BOSS_OUT[1] + 2.5], [BOSS_OUT[0] + 2.0, 0.4, BOSS_OUT[1] + 0.5], 38),
-             props=[prop('fin_helmet', [BOSS_OUT[0] + 2.0, 0.4, BOSS_OUT[1] + 0.5], scale=0.1, yaw=30)],
+             props=[prop('fin_helmet', [BOSS_OUT[0] + 2.0, FIN_LIE, BOSS_OUT[1] + 0.5], scale=0.1, yaw=30)],
              fx=[{'type': 'splash', 't': k, 'at': [BOSS_OUT[0] + 2.0, 1.6, BOSS_OUT[1] + 0.5], 'count': 3} for k in (0.2, 0.6, 1.0)])
 
 # 4, after shot 11: the host's megaphone points the way out like a hand; a whistle
