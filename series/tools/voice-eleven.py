@@ -63,9 +63,20 @@ Refused = eleven_gate.Refused
 GATE = None
 
 
-def open_gate(film, tool, approved=None, reroll=None):
+def open_gate(film, tool, approved=None, reroll=None, scenes=None):
+    """`scenes`: голоса только этих сцен, и ворота спрашивают одобрение каждой сцены (review.mjs gate --scene; решение
+    владельца 26.11.2026: сцена это единица работы), а не всего фильма"""
     global GATE
-    GATE = eleven_gate.Gate(film, tool, approved=approved, reroll=reroll)
+    check = None
+    if scenes:
+        def check(f):
+            for sc in sorted(scenes):
+                r = subprocess.run(['node', os.path.join(os.path.dirname(SERIES), 'studio', 'bin', 'review.mjs'), 'gate', '--ep', f, '--for', 'voices', '--scene', sc],
+                                   capture_output=True, text=True, encoding='utf-8', errors='replace', cwd=os.path.dirname(SERIES))
+                if r.returncode != 0:
+                    return False, [(r.stderr or r.stdout or '').strip().splitlines()[0] if (r.stderr or r.stdout) else f'сцена {sc} не одобрена']
+            return True, ['']
+    GATE = eleven_gate.Gate(film, tool, approved=approved, reroll=reroll, check_review=check)
     return GATE
 
 

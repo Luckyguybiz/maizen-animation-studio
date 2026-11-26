@@ -4,7 +4,7 @@ of every word (the mouth moves by the words, a shot lasts as long as its take). 
 cloned: each hero's voice is designed once from a description (VoiceDesign), then every line is spoken by the Base
 model in the voice of that sample, so the voice stays the same from line to line.
 
-    E:\\ai-voice\\.venv\\Scripts\\python.exe series/tools/voice-ep1.py [--design] [--limit N]
+    E:\\ai-voice\\.venv\\Scripts\\python.exe series/tools/voice-ep1.py [--design] [--limit N] [--wanted FILE]
 
 Reads series/episode1/voice/wanted.json (stagekit.mjs) and series/episode1/voice/extra.json (lines of the hand-made
 scenes), writes E:/ai-voice/work/ep1/takes/<key>.wav and series/episode1/voice/takes.json {key: {file, seconds,
@@ -133,7 +133,11 @@ def main():
     if '--design' in a or not all(os.path.exists(f'{REF}/{h}.wav') for h in HEROES):
         design()
     limit = int(a[a.index('--limit') + 1]) if '--limit' in a else None
-    wanted = load_json(os.path.join(VOICE, 'wanted.json'), []) + load_json(os.path.join(VOICE, 'extra.json'), [])
+    # --wanted FILE: only these lines (the voices of one scene, order-v4-isolated.py --scene), not the whole list
+    if '--wanted' in a:
+        wanted = load_json(a[a.index('--wanted') + 1], [])
+    else:
+        wanted = load_json(os.path.join(VOICE, 'wanted.json'), []) + load_json(os.path.join(VOICE, 'extra.json'), [])
     takes_file = os.path.join(VOICE, 'takes.json')
     takes = load_json(takes_file, {})
     todo, seen = [], set()

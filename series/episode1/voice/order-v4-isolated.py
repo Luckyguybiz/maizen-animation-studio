@@ -8,6 +8,20 @@ and the takes the draft is drawn from untouched, the swap at stage 2).
     ... --voice jj --script --limit 3     a try on the first 3 lines (timing: the summary line at the end)
     ... --voice jj --install     puts the v4 takes into takes.json under the script's stagekit keys (by text)
     [--approved "слова владельца"]  the owner's words past the studio's gate (an animation not approved yet, a limit)
+
+Voices of one scene (the owner's decision of 26.11.2026: a scene of about 2 minutes is the unit of work; its voices are
+ordered by themselves as soon as its animation is approved, by «Инженер рендера», without the editor's session):
+    node studio/bin/run.mjs --session "Инженер рендера" --stage voice --scene episode1/s04 --
+        E:/ai-voice/.venv/Scripts/python.exe series/episode1/voice/order-v4-isolated.py --ep episode1 --scene s04 [--dry]
+    [--budget 3000] [--jobs N] [--approved "слова владельца"] [--no-sister] [--session NAME]
+It rebuilds script-lines.json (the stager's own lines and keys), orders the JJ and Mikey lines of the scene that have
+no v4 take of the same text yet (a take of the same text in another scene is reused), as many at once as the plan
+allows, through the gate with the approval of that scene (review.mjs gate --for voices --scene), within --budget
+characters for the scene (default 3000, the gate's own limits too), puts the scene's takes into takes.json (only its
+lines: other scenes keep their lengths until their own approval), voices the sister's new lines locally (Qwen,
+voice-ep1.py through the GPU queue), and writes the sum to the studio's feed (event.mjs: characters, lengths,
+clarity). With --dry: the counts only, nothing ordered or written but script-lines.json. Exit 4: the gate refused
+(the scene not approved, a limit), nothing ordered past it.
 Every take goes through the studio's gate (studio/tools/eleven_gate.py, voice-eleven.tts): the episode's animation
 approved, eleven_v4, the limits of studio/budget.json; a refusal stops the run (exit 4), a refused second take keeps the first.
 
@@ -38,6 +52,84 @@ def mod(name, file):
 
 VE = mod('voice_eleven', 'voice-eleven.py')
 VR = mod('voice_reroll', 'voice-reroll.py')
+ROOT = os.path.dirname(os.path.dirname(TOOLS))
+EP = argv[argv.index('--ep') + 1] if '--ep' in argv else 'episode1'
+if EP != 'episode1':
+    sys.exit(f'--ep {EP}: этот заказ знает сценарий и ключи дублей только эпизода 1 (stagekit.mjs); у пляжа свой: series/ep2-beach/tools/make-voices-11labs.py')
+SCENES = set(argv[argv.index('--scene') + 1].split(',')) if '--scene' in argv else None
+LINES = os.path.join(HERE, 'script-lines.json')
+
+
+def opt(name):
+    return [name, argv[argv.index(name) + 1]] if name in argv else []
+
+
+def scene_order():
+    """голоса сцены целиком: список реплик, JJ и Майки v4, установка, сестра локально, итог в ленту студии"""
+    import statistics
+    import subprocess
+    tag = ','.join(sorted(SCENES))
+    dry = '--dry' in argv
+    session = argv[argv.index('--session') + 1] if '--session' in argv else (os.environ.get('MAIZEN_SESSION') or 'голоса сцены')
+    r = subprocess.run(['node', os.path.join(HERE, 'script-lines.mjs')], cwd=ROOT, capture_output=True, text=True, encoding='utf-8', errors='replace')
+    if r.returncode:
+        sys.exit(f'список реплик не собран (script-lines.mjs): {(r.stderr or r.stdout)[-400:]}')
+    lines = json.load(open(LINES, encoding='utf-8'))
+    unknown = SCENES - {ln['scene'] for ln in lines}
+    if unknown:
+        sys.exit(f'сцен {sorted(unknown)} нет в сценарии эпизода 1 с репликами (script/a*.txt; ручные scene1-3 идут через extra.json)')
+    mine = [ln for ln in lines if ln['scene'] in SCENES]
+    batch = (opt('--batch') or ['--batch', f'scene-{tag}'])[1]
+    VE.log(f'голоса сцены {tag}: реплик {len(mine)} (JJ {sum(ln["voice"] == "jj" for ln in mine)}, Майки {sum(ln["voice"] == "mikey" for ln in mine)}, '
+           f'сестра {sum(ln["voice"] == "sister" for ln in mine)}, жители {sum(ln["voice"] == "villager" for ln in mine)}: звуки игры)')
+    passthrough = (['--dry'] if dry else []) + opt('--approved') + opt('--budget') + opt('--jobs')
+    for v in ('jj', 'mikey'):
+        if not any(ln['voice'] == v for ln in mine):
+            continue
+        code = subprocess.run([sys.executable, os.path.abspath(__file__), '--voice', v, '--script', '--scene', tag, '--batch', batch, *passthrough]).returncode
+        if code == 4:
+            VE.log(f'голоса сцены {tag}: ворота не пустили заказ (выше причина), дальше не заказывалось')
+            sys.exit(4)
+        if code:
+            VE.log(f'голоса сцены {tag}: заказ {v} кончился с ошибками (код {code}), готовое сохранено; повторный запуск закажет оставшееся')
+    sis = [ln for ln in mine if ln['voice'] == 'sister' and not ln['has']]
+    if dry:
+        VE.log(f'проба: сестре нужно локально {len(sis)} реплик; ничего не заказано и не записано')
+        return 0
+    subprocess.run([sys.executable, os.path.abspath(__file__), '--voice', 'jj', '--install', '--scene', tag], check=True)
+    if sis and '--no-sister' not in argv:
+        wf = os.path.join(HERE, 'scene-wanted.json')
+        json.dump([{'key': ln['key'], 'text': ln['text'], 'voice': 'sister', 'scene': ln['scene'], 'label': ln['who']} for ln in sis], open(wf, 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
+        code = subprocess.run(['node', os.path.join(ROOT, 'studio', 'bin', 'gpu.mjs'), 'run', '--session', session, '--label', f'голоса сцены {tag}: сестра (локально)',
+                               '--stage', 'voice', '--scene', f'episode1/{tag}', '--need-vram', '5', '--', sys.executable,
+                               os.path.join(TOOLS, 'voice-ep1.py'), '--wanted', wf], cwd=ROOT).returncode
+        VE.log(f'сестра: {len(sis)} реплик локально, код {code}')
+    # итог: символы этого заказа, длины и чистота дублей сцены
+    recs, miss = [], []
+    for v in ('jj', 'mikey'):
+        f = os.path.join(HERE, f'v4-{v}.json')
+        by_text = {r['text']: r for r in (json.load(open(f, encoding='utf-8')) if os.path.exists(f) else {}).values()}
+        for ln in mine:
+            if ln['voice'] == v:
+                if ln['text'] in by_text:
+                    recs.append(by_text[ln['text']])
+                else:
+                    miss.append(ln['text'])
+    spent = sum(r.get('chars', 0) for r in recs if r.get('batch') == batch)
+    hnr = [r['hnr'] for r in recs if r.get('hnr') is not None]
+    if recs:
+        msg = (f'голоса сцены {tag}: JJ и Майки {len(recs)} реплик v4 (без дубля {len(miss)}), символов {spent}, длина {sum(r["seconds"] for r in recs):.1f} с, '
+               f'чистота медиана {statistics.median(hnr) if hnr else 0:.1f} дБ, ниже 7 дБ {sum(h < 7 for h in hnr)}; сестра локально {len(sis)}')
+    else:
+        msg = f'голоса сцены {tag}: дублей v4 нет (без дубля {len(miss)})'
+    VE.log(msg)
+    subprocess.run(['node', os.path.join(ROOT, 'studio', 'bin', 'event.mjs'), '--session', session, '--stage', 'voice', '--status', 'done' if not miss else 'error',
+                    '--scene', f'episode1/{tag}', '--msg', msg], cwd=ROOT)
+    return 0 if not miss else 1
+
+
+if SCENES and '--voice' not in argv:
+    sys.exit(scene_order())
 voice = argv[argv.index('--voice') + 1]
 jobs = int(argv[argv.index('--jobs') + 1]) if '--jobs' in argv else None   # None: by the plan (voice-eleven.jobs_by_plan)
 tj = json.load(open(argv[argv.index('--texts') + 1], encoding='utf-8')) if '--texts' in argv else {}
@@ -53,9 +145,8 @@ text_of = VR.texts(takes)
 vid = VE.VOICES[voice]
 import hashlib
 man = json.load(open(MAN, encoding='utf-8')) if os.path.exists(MAN) else {}
-LINES = os.path.join(HERE, 'script-lines.json')
 BATCH = argv[argv.index('--batch') + 1] if '--batch' in argv else 'script-2026-11-25'
-BUDGET = int(argv[argv.index('--budget') + 1]) if '--budget' in argv else 8000
+BUDGET = int(argv[argv.index('--budget') + 1]) if '--budget' in argv else (3000 if SCENES else 8000)
 
 
 def manifests():
@@ -77,7 +168,7 @@ if '--install' in argv:
     for v, m in manifests().items():
         by_text = {r['text']: r for r in m.values()}
         for ln in lines:
-            if ln['voice'] != v:
+            if ln['voice'] != v or (SCENES and ln['scene'] not in SCENES):
                 continue
             r = by_text.get(ln['text'])
             if not r:
@@ -91,13 +182,17 @@ if '--install' in argv:
     tmp = os.path.join(HERE, 'takes.json.tmp')
     json.dump(takes, open(tmp, 'w', encoding='utf-8'), ensure_ascii=False)
     os.replace(tmp, os.path.join(HERE, 'takes.json'))
-    VE.log(f'в takes.json поставлено дублей v4: {put}, реплик JJ и Майки ещё без v4: {len(miss)}')
+    VE.log(f'в takes.json поставлено дублей v4: {put}' + (f' (сцены {",".join(sorted(SCENES))})' if SCENES else '') + f', реплик JJ и Майки ещё без v4: {len(miss)}')
     sys.exit(0)
 if '--script' in argv:
     # the frozen script (script-lines.json from script-lines.mjs, the stager's own parse and keys) instead of the film
     # plan: every line of the voice whose text has no v4 take yet, keyed by its stagekit key
     have = {r['text'] for r in man.values()}
-    todo = [(ln['key'], ln['text']) for ln in json.load(open(LINES, encoding='utf-8')) if ln['voice'] == voice and ln['text'] not in have]
+    todo, seen_t = [], set()
+    for ln in json.load(open(LINES, encoding='utf-8')):
+        if ln['voice'] == voice and ln['text'] not in have and ln['text'] not in seen_t and (not SCENES or ln['scene'] in SCENES):
+            todo.append((ln['key'], ln['text']))
+            seen_t.add(ln['text'])
     texts = {}
 else:
     todo = [(k, t) for k, t in text_of.items() if takes[k].get('voice_id') == vid]
@@ -120,7 +215,7 @@ if dry:
 # every take through the studio's gate (studio/tools/eleven_gate.py via voice-eleven.tts): the episode's animation
 # approved (or the owner's words --approved), eleven_v4, the limits of studio/budget.json; the second take of a line is
 # a reroll with the coordinator's rule as its reason
-VE.open_gate('episode1', 'order-v4-isolated', approved=argv[argv.index('--approved') + 1] if '--approved' in argv else None)
+VE.open_gate('episode1', 'order-v4-scene' if SCENES else 'order-v4-isolated', approved=argv[argv.index('--approved') + 1] if '--approved' in argv else None, scenes=SCENES)
 SECOND = 'второй дубль по правилу координатора 25.11: первый лепет или чистота тона ниже 7 дБ'
 settings = VE.settings_of(vid)
 lock = threading.Lock()
