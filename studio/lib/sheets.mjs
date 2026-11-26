@@ -220,6 +220,24 @@ export async function stdCheck(sc) {
   writeJsonAtomic(f.std, rec);
   return rec;
 }
+/**
+ * Промахи по времени речи (wpm, speech, silence) у сцены, где не у всех реплик есть дубли, при сдаче не держат: длина
+ * речи там расчётная, и подгонка по дублям всё равно её поменяет (координатор 26.11.2026: у эп.1 дубли есть у 230 из 407
+ * реплик; у пляжа у всех 325). Лист пишет их «проверится при подгонке».
+ */
+export const SPEECH_RULES = new Set(['wpm', 'speech', 'silence']);
+export function unvoicedLines(sc) {
+  const [film, id] = String(sc.key).split('/');
+  const filmPlan = path.join(SERIES, film, 'render', 'film.json');
+  if (fs.existsSync(filmPlan)) {
+    const plan = readJson(filmPlan, null), s = plan?._scenes?.find((x) => x.id === id);
+    if (!s) return 0;
+    return (plan.lines || []).filter((l) => l.t >= s.t0 - 1e-6 && l.t < s.t1 - 1e-6 && !l.voice).length;
+  }
+  const plan = readJson(path.join(SERIES, film, 'scenes', id, 'plan.json'), null);
+  return (plan?.lines || []).filter((l) => !l.voice).length;
+}
+
 /** промахи стандарта по правилам: { <правило>: [текст, ...] } (по свежему листу) */
 export function stdByRule(std) {
   const by = {};
@@ -388,7 +406,8 @@ export function sceneState(sc) {
   const rec = readJson(f.check, null);
   const check = rec ? { ...rec, fresh: !!src && rec.source === src, open: Object.entries(rec.items || {}).filter(([, v]) => v.state === 'issue').map(([k, v]) => ({ id: k, text: v.text })) } : null;
   const aiRec = readJson(f.ai, null), stdRec = readJson(f.std, null);
-  const std = stdRec && meta && stdRec.source === meta.source && sheet?.fresh ? { at: stdRec.at, misses: stdRec.misses.length, byRule: stdByRule(stdRec), warnings: stdRec.warnings.length } : null;
+  let std = stdRec && meta && stdRec.source === meta.source && sheet?.fresh ? { at: stdRec.at, misses: stdRec.misses.length, byRule: stdByRule(stdRec), warnings: stdRec.warnings.length } : null;
+  if (std) { let un = 0; try { un = unvoicedLines(sc); } catch { /* */ } std = { ...std, unvoiced: un, deferred: un ? Object.keys(std.byRule).filter((r) => SPEECH_RULES.has(r)) : [] }; }
   const ai = aiRec && meta && aiRec.source === meta.source && sheet?.fresh ? { model: aiRec.model, at: aiRec.at, findings: aiRec.findings.length, byClass: aiByClass(aiRec), errors: aiRec.errors?.length || 0 } : null;
   let state;
   if (!src) state = 'novideo';
@@ -427,7 +446,8 @@ export function recordCheck(key, { session, items }) {
     const falses = new Set((items[k].false || []).map(Number));
     return [...plansOf(k)].some((shot) => !falses.has(shot));
   });
-  const stdLeft = Object.entries(s.std?.byRule || {}).filter(([rule]) => !String(items.std?.[rule] || '').trim());
+  const deferred = new Set(s.std?.deferred || []);
+  const stdLeft = Object.entries(s.std?.byRule || {}).filter(([rule]) => !deferred.has(rule) && !String(items.std?.[rule] || '').trim());
   if (stdLeft.length) throw new Error(`стандарт финала: промахи в плане сцены (исправь план и перерисуй, или отметь --std "правило=почему так оставлено"; ложный промах — так же, с пометкой «ложный»):\n${stdLeft.map(([rule, list]) => `  ${rule}: ${list.slice(0, 4).join('; ')}${list.length > 4 ? ` и ещё ${list.length - 4}` : ''}`).join('\n')}`);
   if (unseen.length) throw new Error(`модель нашла на листе (отметь каждое --issue "класс=..." (исправлю), --known "класс=... почему так оставлено" или --false "класс=план N, план M" (модель ошиблась)):\n${unseen.map(([k, list]) => `  ${k} (${CHECKS.find((c) => c.id === k)?.ru || k}): ${list.join('; ')}`).join('\n')}`);
   const rec = { key, session: session || null, time: new Date().toISOString(), source: sourceOf(sc), sheetMade: s.sheet.made, items };
