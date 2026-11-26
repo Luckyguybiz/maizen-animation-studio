@@ -339,7 +339,7 @@ t = beat({'SIS': A('SIS', 'hold_up_trophy', 'laugh', look='JJ', dy=DECK, act=[{'
           'JJ': A('JJ', 'hands_up_small', 'laugh', look='SIS', dy=DECK, act=[{'t': 0.2, 'pose': 'point_side_happy'}, {'t': 1.45, 'walk': [[3.0, -71.5]], 'dur': 1.6}]),
           'MIK': A('MIK', 'hold_item_forward', 'love', look='JJ', dy=DECK, props=[hold(**SPADE)],
                    act=[{'t': 0.6, 'pose': 'hug_tight'}, {'t': 1.0, 'pose': 'hold_item_forward'}, {'t': 1.5, 'walk': [[1.0, -70.0]], 'dur': 1.6}])},
-         wide('SIS', [4.0, DECK + 4.5, -94.0], [4.0, DECK + 3.0, -76.0], 48), [], gaze=False, dur=3.2,
+         wide('SIS', [4.0, DECK + 4.5, -54.0], [4.0, DECK + 3.0, -76.0], 44), [], gaze=False, dur=3.2,   # (the sheet: from the pier's end they walked into the lens; from the shore they come towards us, faces seen)
          fx=[fx('sparkles', 'SIS', 0.2), fx('hearts', 'MIK', 0.7)])
 cue(t + 0.7, 'random/orb', -10)
 for k in range(5):
