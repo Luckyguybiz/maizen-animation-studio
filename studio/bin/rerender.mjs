@@ -44,9 +44,9 @@ if (cmd === 'run') {
   const out = path.join(path.dirname(x.video), `${x.id}.new.mp4`);
   const planMs0 = statSafe(x.plan).mtimeMs, t0 = Date.now();
   fs.rmSync(out, { force: true });
-  // этап auto: задача студии идёт только на пустую машину и после всех задач сессий (lib/gpuq.mjs); --plan: правка плана,
-  // пока задача ждёт, снимает её (её ролик уже никому не нужен)
-  const r = spawnSync(process.execPath, [path.join(STUDIO, 'bin', 'gpu.mjs'), 'run', '--session', SESSION, '--label', `сама: перерисовка ${key} (${x.reason})`, '--stage', 'auto', '--scene', key, '--plan', x.plan, '--no-progress', '--',
+  // обычная задача рендера (старшинство и «короткие раньше» в очереди её продвигают); --plan: правка плана, пока задача
+  // ждёт, снимает её (её ролик уже никому не нужен)
+  const r = spawnSync(process.execPath, [path.join(STUDIO, 'bin', 'gpu.mjs'), 'run', '--session', SESSION, '--label', `сама: перерисовка ${key} (${x.reason})`, '--stage', 'render', '--scene', key, '--plan', x.plan, '--no-progress', '--',
     process.execPath, 'packages/backends/own/tools/render-blocky.ts', x.plan, out, '--lib', x.lib], { cwd: ENGINE, encoding: 'utf8', windowsHide: true, timeout: 3 * 3600 * 1000, maxBuffer: 64 * 1024 * 1024, env: { ...process.env, NODE_NO_WARNINGS: '1' } });
   const sec = Math.round((Date.now() - t0) / 1000);
   const ok = r.status === 0 && (statSafe(out)?.size || 0) > 1000;

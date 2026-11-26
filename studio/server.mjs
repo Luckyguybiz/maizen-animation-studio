@@ -1386,48 +1386,49 @@ function autoJoin() {
 }
 setInterval(autoJoin, 60000).unref();
 
-// Студия сама перерисовывает устаревшие части, когда очередь видеокарты пуста (координатор 26.11.2026; lib/rerender.mjs):
-// одна часть за раз, та, чей план дольше всех не менялся; после рендера лист, проверка моделью и сборка идут сами.
-let rerenderRun = null;
+// Студия сама перерисовывает устаревшие части (координатор 26.11.2026; lib/rerender.mjs): обычными задачами рендера сразу
+// после 10 минут тишины плана (сначала было «только при пустой очереди», и перерисовка голодала: очередь не пустела).
+// Каждая устаревшая часть своей задачей, не больше 8 ждущих разом; часть, у которой уже есть задача в очереди (своя
+// или сессии), не ставится; правило старшинства и «короткие раньше» в очереди их продвигают. После рендера лист,
+// проверка моделью и сборка идут сами.
+const rerenderRuns = new Map();   // фильм/часть -> pid процесса rerender.mjs run (или render-film.py для фильма)
 function autoRerender() {
-  if (rerenderRun && pidAlive(rerenderRun)) return;
-  rerenderRun = null;
+  for (const [k, pid] of rerenderRuns) if (!pidAlive(pid)) rerenderRuns.delete(k);
   let q;
   try { q = queueState({ clean: false }); } catch { return; }
-  if (q.running.length || q.waiting.some((t) => t.stage !== 'ai')) return;
-  let pick = null;
-  try { pick = Rerender.staleParts(Date.now(), new Set([...q.running, ...q.waiting].map((t) => t.scene))).find((x) => !x.why); } catch { return; }
-  if (!pick) {
-    // эпизод с планом: перерисовка черновика (render-film.py сам пропускает неизменные куски), его задачи этапом auto
-    for (const film of Sheets.sheetFilms()) {
-      if (!fs.existsSync(path.join(SERIES, film, 'render', 'film.json'))) continue;
-      let stale = 0;
-      try { stale = Sheets.filmScenes(film).filter((x) => /изменена после черновика|ещё нет в нарисованном черновике/.test(x.waiting || '')).length; } catch { continue; }
-      const due = Rerender.planFilmDue(film, { tickets: [...q.running, ...q.waiting], staleScenes: stale });
-      if (!due || due.why) continue;
-      const tool = path.join(SERIES, 'tools', 'render-film.py');
-      if (!fs.existsSync(tool)) continue;
-      try {
-        const child = spawn('python', [tool], { cwd: PROJECT, detached: true, windowsHide: true, stdio: 'ignore', env: { ...process.env, MAIZEN_GPU_STAGE: 'auto', PYTHONIOENCODING: 'utf-8' } });
-        child.on('error', () => { rerenderRun = null; });
-        child.unref();
-        rerenderRun = child.pid;
-        Rerender.logRun({ at: new Date().toISOString(), key: film, film: true, stale });
-        log(`перерисовка сама: черновик ${film} (сцен изменено после черновика: ${stale}, план тих 10 мин, очередь пуста)`);
-        appendEventLine(normalizeEvent({ stage: 'draft', scene: film, status: 'start', message: `${film}: студия сама перерисовывает черновик (сцен изменено после черновика: ${stale}); неизменные куски пропускаются, задачи идут после задач сессий`, source: 'agent', session: 'Студия: перерисовка' }));
-        pumpEvents();
-      } catch (e) { log(`перерисовка сама: черновик ${film} не запустился: ${e.message}`); }
-      return;
-    }
-    return;
+  const tickets = [...q.running, ...q.waiting];
+  let list = [];
+  try { list = Rerender.staleParts(Date.now(), new Set(tickets.map((t) => t.scene))).filter((x) => !x.why && !rerenderRuns.has(x.key)); } catch { return; }
+  for (const x of list) {
+    if (rerenderRuns.size >= 8) break;
+    try {
+      const child = spawn(process.execPath, [path.join(STUDIO, 'bin', 'rerender.mjs'), 'run', '--scene', x.key], { cwd: PROJECT, detached: true, windowsHide: true, stdio: 'ignore' });
+      child.on('error', () => rerenderRuns.delete(x.key));
+      child.unref();
+      rerenderRuns.set(x.key, child.pid);
+      log(`перерисовка сама: ${x.key} (${x.reason}, тишина плана ${x.quietMin} мин): задача в очереди`);
+    } catch (e) { log(`перерисовка сама: ${x.key} не запустилась: ${e.message}`); }
   }
-  try {
-    const child = spawn(process.execPath, [path.join(STUDIO, 'bin', 'rerender.mjs'), 'run', '--scene', pick.key], { cwd: PROJECT, detached: true, windowsHide: true, stdio: 'ignore' });
-    child.on('error', () => { rerenderRun = null; });
-    child.unref();
-    rerenderRun = child.pid;
-    log(`перерисовка сама: ${pick.key} (план новее ролика, тишина ${pick.quietMin} мин, очередь пуста)`);
-  } catch (e) { log(`перерисовка сама: не запустилась: ${e.message}`); }
+  // эпизод с планом: перерисовка черновика (render-film.py сам пропускает неизменные куски), обычными задачами
+  for (const film of Sheets.sheetFilms()) {
+    if (rerenderRuns.has(film) || !fs.existsSync(path.join(SERIES, film, 'render', 'film.json'))) continue;
+    let stale = 0;
+    try { stale = Sheets.filmScenes(film).filter((x) => /изменена после черновика|ещё нет в нарисованном черновике/.test(x.waiting || '')).length; } catch { continue; }
+    const due = Rerender.planFilmDue(film, { tickets, staleScenes: stale });
+    if (!due || due.why) continue;
+    const tool = path.join(SERIES, 'tools', 'render-film.py');
+    if (!fs.existsSync(tool)) continue;
+    try {
+      const child = spawn('python', [tool], { cwd: PROJECT, detached: true, windowsHide: true, stdio: 'ignore', env: { ...process.env, PYTHONIOENCODING: 'utf-8' } });
+      child.on('error', () => rerenderRuns.delete(film));
+      child.unref();
+      rerenderRuns.set(film, child.pid);
+      Rerender.logRun({ at: new Date().toISOString(), key: film, film: true, stale });
+      log(`перерисовка сама: черновик ${film} (сцен изменено после черновика: ${stale}, план тих 10 мин)`);
+      appendEventLine(normalizeEvent({ stage: 'draft', scene: film, status: 'start', message: `${film}: студия сама перерисовывает черновик (сцен изменено после черновика: ${stale}); неизменные куски пропускаются`, source: 'agent', session: 'Студия: перерисовка' }));
+      pumpEvents();
+    } catch (e) { log(`перерисовка сама: черновик ${film} не запустился: ${e.message}`); }
+  }
 }
 setInterval(autoRerender, 60000).unref();
 
