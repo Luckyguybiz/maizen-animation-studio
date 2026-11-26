@@ -128,6 +128,10 @@ def main():
                 os.remove(os.path.join(WORK, 'film-draft.src'))
             except OSError:
                 pass
+    # the print of the plan the pieces are drawn by (the first 16 hex of sha256 of its bytes): written into piece-NN.sig.json
+    # of every piece drawn or kept as the same video by this run, so the studio takes the scene sheets from the pieces of
+    # this very plan (studio/lib/sheets.mjs) without waiting for the whole draft
+    draft_stamp = hashlib.sha256(open(plan, 'rb').read()).hexdigest()[:16] if quality == 'draft' else None
     stage = 'final' if quality == 'final' else 'draft'
 
     def same():
@@ -163,6 +167,8 @@ def main():
                     was = None
                 if sig and laid.get('todo') == 0 and was and was.get('sig') == sig:
                     log(f'кусок {k}/{len(pieces)} планы {s0}-{s1}: тот же ролик (все {laid["shots"]} планов в кэше, звук и границы те же), в очередь не ставится')
+                    if was.get('draft') != draft_stamp:
+                        json.dump({**was, 'draft': draft_stamp}, open(sig_file, 'w', encoding='utf-8'))
                     continue
             for attempt in range(3):
                 code, said, sec = job(f'{"черновик" if quality == "draft" else "чистовой 4K"} фильма эпизода 1: кусок {k} из {len(pieces)} (планы {s0}-{s1})', [plan, out, '--lib', LIB, *flag, '--shots', f'{s0}-{s1}'], stage=stage)
@@ -175,7 +181,7 @@ def main():
             open(out.replace('.mp4', '.log'), 'w', encoding='utf-8').write(said)
             ok = code == 0 and os.path.exists(out)
             if ok and sig:
-                json.dump({'sig': sig, 'shots': f'{s0}-{s1}', 'at': time.strftime('%Y-%m-%d %H:%M:%S')}, open(sig_file, 'w', encoding='utf-8'))
+                json.dump({'sig': sig, 'shots': f'{s0}-{s1}', 'at': time.strftime('%Y-%m-%d %H:%M:%S'), 'draft': draft_stamp}, open(sig_file, 'w', encoding='utf-8'))
             elif not ok:
                 try:
                     os.remove(sig_file)
