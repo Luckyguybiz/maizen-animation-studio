@@ -156,7 +156,8 @@ def lens(who, look, d=7.6, side=56, h=EYE, lh=HEAD, fov=40, at=None, dy=0.0, lx=
     t = where(look)
     # (#250, the owner 26.11: «мы смотрим в бока персонажей»: a talk's lens 50-60 degrees off the line to the listener
     # showed the speaker half in profile; 34 degrees keeps his face to us, clear_lenses turns it off a blocker)
-    if 40 <= abs(side) <= 60:
+    near = isinstance(look, str) and look in POS and math.hypot(t[0] - p[0], t[1] - p[1]) < 6.0
+    if 40 <= abs(side) <= 60 and not near:   # (a near listener at 34 degrees is a head before the lens: talk() cheats it)
         side = math.copysign(34, side)
     base = math.atan2(t[1] - p[1], t[0] - p[0])
     eyes = []
@@ -241,21 +242,27 @@ def talk(who, text, to, pose="open_palms_explain", face="joy", others=None, act=
     # one change of gesture in a line, not two poses in turn (the owner, 25.11: «просто дёргается»; the engine's rule fidget)
     a_act = act if act is not None else [{'t': 0.0, 'pose': pose}, {'t': round(0.55 * need, 2), 'pose': alt or 'stand_smile'}]
     up = {'dy': dy} if dy else {}
-    acts[who] = A(who, pose, face, look=to, act=a_act, **up)
+    # (the sheet checks, 26.11: a listener close to the speaker (under 6 studs) came into his lens as a big back of the
+    # head at its corner, «чужая голова у объектива»; at any angle in front of the speaker the near listener is nearer
+    # the lens than he is): the lens goes round to the side of the two (72 degrees) and both are turned a third of the
+    # way to it, the film's cheat: two faces side by side, nobody's head before the lens
+    close = isinstance(to, str) and to in POS and who in POS and math.hypot(POS[to][0] - POS[who][0], POS[to][1] - POS[who][1]) < 6.0
+    c = lens(who, to, d=d, side=(math.copysign(72, side) if close and 40 <= abs(side) <= 60 else side), fov=fov, dy=dy)
+    acts[who] = A(who, pose, face, look=(cheat(who, to, c) if close else to), act=a_act, **up)
     for o, spec in (others or {}).items():
         if isinstance(spec, dict):
             acts[o] = spec
         else:
             acts[o] = A(o, spec[0], spec[1], look=who, **up)
     if to in POS and to not in acts:
-        acts[to] = A(to, 'stand_smile', 'calm', look=who, **up)
+        acts[to] = A(to, 'stand_smile', 'calm', look=(cheat(to, who, c, k=0.3) if close else who), **up)
     extra = {}
     if props:
         extra['props'] = props
     if fx_:
         extra['fx'] = fx_
     extra.update(kw)
-    return beat(acts, lens(who, to, d=d, side=side, fov=fov, dy=dy), lines, dur=dur, **extra)
+    return beat(acts, c, lines, dur=dur, **extra)
 
 
 GAME_ITEMS = ('spade', 'spade_gold', 'spade_wood', 'shovel', 'shovel_gold', 'slice', 'bucket', 'water_bucket', 'clock')   # bucket: the game's (#259, #265)

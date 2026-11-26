@@ -12,6 +12,9 @@ POS.update(HOST=H, JJ=(H[0] - 2.0, H[1] - 6.0), SIS=(H[0] + 2.0, H[1] - 6.2), MI
 SIGN = prop('sign', [H[0] + 5.0, 0, H[1] + 1.0], scale=0.4)
 prefer(lambda e: e[2])                       # the lens on the field's side
 MEGA = [hold('megaphone', scale=0.3)]
+# (the sheet check, 26.11: at the board the megaphone sat on his forearm as he wrote and pointed: after the start he
+# has put it down; the shots at the board have him with his hands free)
+FREE = []
 
 # 1. wide: the board by the stage, the host with a megaphone; the three run up
 t = beat({'HOST': A('HOST', 'open_palms_explain', 'joy', look=(H[0], H[1] - 10), props=MEGA, act=[{'t': 0.05, 'pose': 'open_palms_explain'}, {'t': 1.6, 'pose': 'point_up'}]),
@@ -65,7 +68,7 @@ POS.update(JJ=(H[0] - 1.1, H[1] - 6.0), SIS=(H[0] + 1.1, H[1] - 6.0))
 # (the second sheet check: a lens in front of one still had the other's head at its edge): from the side, both turned a
 # third of the way to the lens (the cheat), both faces seen; the second shot from the same side, drawn to the sister
 C6 = two('JJ', 'SIS', d=8.0, lean=0.15, h=4.6, lh=4.0, fov=40)
-C7 = two('SIS', 'JJ', d=8.0, lean=0.15, h=4.6, lh=4.0, fov=40, flip=True)
+C7 = dict(two('JJ', 'SIS', d=8.0, lean=-0.05, h=4.6, lh=4.0, fov=40), on='SIS')   # (the sheet check: the board stood at the lens of the other side)
 t = beat({'JJ': A('JJ', 'angry_shout_point', 'shout', look=cheat('JJ', 'SIS', C6), act=[{'t': 0.05, 'move': [0.25, 0.0], 'dur': 0.2, 'lift': 0.3}, {'t': 0.75, 'pose': 'angry_fists', 'face': 'anger', 'move': [-0.25, 0.0], 'dur': 0.2}]),
           'SIS': A('SIS', 'angry_fists', 'anger', look=cheat('SIS', 'JJ', C6), act=[{'t': 0.75, 'pose': 'angry_shout_point', 'face': 'shout', 'move': [-0.25, 0.0], 'dur': 0.2, 'lift': 0.3}])},
          C6, [('JJ', 'JJ!', 0.1), ('SIS', 'Sister!', 0.8)],
@@ -85,7 +88,7 @@ for k_ in (1, 0):
 # 7. the host, tired: how about... team JJ and Sister?
 t = talk('HOST', 'How about... Team JJ and Sister?', 'JJ', 'shrug', 'calm', alt='open_palms_explain', props=[SIGN], d=9.0,
          fx_=[fx('sweat', 'HOST', 0.2)])
-S['shots'][-1]['actors']['HOST']['props'] = MEGA
+S['shots'][-1]['actors']['HOST']['props'] = FREE
 
 # 8. the two, arms crossed: fine. — fine. but sister first.
 # rock, paper, scissors: the fists shake three times on the beat (a lift of the arms, not a change of pose), then the throw
@@ -103,7 +106,7 @@ cue(t + 2.3, 'random/levelup', -14)
 MW = POS['MIK']
 POS['MIK'] = (H[0] + 3.5, H[1] - 6.5)
 t = beat({'MIK': A('MIK', 'run_happy', 'joy', at=MW, look='HOST', act=[{'t': 0.0, 'walk': [list(POS['MIK'])], 'dur': 0.6}, {'t': 0.7, 'pose': 'proud_chest_out', 'lift': 0.3}]),
-          'HOST': A('HOST', 'stand_smile', 'calm', look='MIK', props=MEGA)},
+          'HOST': A('HOST', 'stand_smile', 'calm', look='MIK')},
          lens('MIK', 'HOST', d=7.6, side=50), [('MIK', 'Team Mikey! Just me! Party of one!', 0.7)], gaze=False, props=[SIGN],
          fx=[fx('sparkles', 'MIK', 0.8)])
 accept(f'slide MIK@{len(S["shots"])}', 'Майки вприпрыжку подскакивает к доске')
@@ -115,7 +118,7 @@ SG = [SIGN['at'][0], SIGN['at'][1] + 3.2, SIGN['at'][2]]
 talk('HOST', 'Party of one. Got it.', 'MIK', 'reach_table', 'joy', props=[SIGN], d=9.0,
      act=[{'t': 0.1, 'reach': [SG[0] - 0.5, SG[1] + 0.3, SG[2]], 'dur': 0.35}, {'t': 0.5, 'reach': [SG[0] + 0.5, SG[1], SG[2]], 'dur': 0.3},
           {'t': 0.85, 'reach': [SG[0], SG[1] - 0.3, SG[2]], 'dur': 0.3}, {'t': 1.3, 'pose': 'stand_smile'}])
-S['shots'][-1]['actors']['HOST']['props'] = MEGA
+S['shots'][-1]['actors']['HOST']['props'] = FREE
 cue(S['T'] - 1.2, 'random/click', -8)
 
 # 11. the bandits step up, all smiles: team totally not bandits
@@ -141,13 +144,13 @@ S['shots'][-1]['actors']['HOST']['place'][2] = yaw_to('HOST', cheat('HOST', 'BOS
 for k in (0.1, 0.55, 1.0):
     cue(S['T'] - 2.2 + k, 'mob/pillager/idle4', -14)
 cue(S['T'] - 1.9, 'random/levelup', -16)
-S['shots'][-1]['actors']['HOST']['props'] = MEGA
+S['shots'][-1]['actors']['HOST']['props'] = FREE
 
 # 13. the sister watches them walk off: totally not bandits... hmm
 POS.update(JJ=(H[0] - 9.0, H[1] - 12.0), SIS=(H[0] - 6.5, H[1] - 12.5))
 t = talk('SIS', "Totally not bandits... I don't believe it.", 'BOSS', 'head_tilt_curious', 'anger', props=[SIGN],
          act=[{'t': 0.0, 'pose': 'head_tilt_curious'}, {'t': 1.2, 'pose': 'arms_crossed_annoyed', 'face': 'anger', 'lift': 0.25, 'dur': 0.3}],
-         others={'JJ': A('JJ', 'stand_smile', 'joy', look='SIS')}, fx_=[fx('emote', 'SIS', 0.6, icon='question', dur=0.9)])
+         fx_=[fx('emote', 'SIS', 0.6, icon='question', dur=0.9)])   # (JJ stood behind her, only his arm seen: the sheet check; he is in the next shot)
 # 14. JJ: come on, sis, let's build! (the lens further back: in the sheet check they walked into it)
 GO = (H[0] - 14.0, H[1] - 24.0)
 t = beat({'JJ': A('JJ', 'hold_out_r', 'joy', look='SIS', act=[{'t': 0.2, 'pose': 'pull_back', 'face': 'laugh'}, {'t': 0.6, 'walk': [list(GO)], 'dur': 1.6}]),
