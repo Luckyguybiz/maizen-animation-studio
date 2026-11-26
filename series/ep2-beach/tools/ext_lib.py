@@ -19,6 +19,12 @@ import ep2lib  # noqa: E402
 from ep2lib import *  # noqa: E402,F401,F403
 from ep2lib import S, actor, cam, shot, say, cue, fx, prop, accept, busy, shake, done, B, EP  # noqa: E402
 
+# ep2lib.done()'s talk_gestures (945a694: a gesture at the line's start and every 0.9 s) is off in the new scenes: the
+# coordinator, 26.11, 07:55: a gesture each second reads as a metronome (#258, #264); here the hands go on the words of
+# the line (talk(): line_beats, gestures; after done(): hands_in_lines)
+if hasattr(ep2lib, 'talk_gestures'):
+    ep2lib.talk_gestures = lambda *a, **k: 0
+
 ME = 'Ночь: пляж, новые сцены'
 HERE_TOOLS = os.path.dirname(os.path.abspath(__file__))
 os.environ['EP2_SESSION'] = ME             # done() names the session of its «Вживую» events by it (ep2lib, 25.11)
