@@ -1641,7 +1641,7 @@
     "on": "JJ",
     "rig": "close",
     "auto": false,
-    "az": -120,
+    "az": -60,
     "dist": 0.9,
     "orbit": -16,
     "push": 0.05,
@@ -1718,7 +1718,7 @@
    ]
   },
   {
-   "dur": 1.6,
+   "dur": 1,
    "at": [
     0,
     0,
@@ -1753,12 +1753,6 @@
        "lift": 0.16,
        "dur": 0.33,
        "ease": "linear"
-      },
-      {
-       "t": 1.18,
-       "lift": 0.16,
-       "dur": 0.33,
-       "ease": "linear"
       }
      ]
     },
@@ -1787,12 +1781,6 @@
        ],
        "dur": 0.5,
        "gait": "run"
-      },
-      {
-       "t": 0.82,
-       "lift": 0.14,
-       "dur": 0.39,
-       "ease": "linear"
       }
      ]
     },
@@ -1821,25 +1809,18 @@
        "lift": 0.2,
        "dur": 0.39,
        "ease": "linear"
-      },
-      {
-       "t": 1.38,
-       "lift": 0.2,
-       "dur": 0.39,
-       "ease": "linear"
       }
      ]
     }
    },
    "cam": {
     "on": "SIS",
-    "rig": "medium",
+    "rig": "close",
     "auto": false,
-    "az": 100,
-    "dist": 1,
-    "push": 0.16,
-    "orbit": 6,
-    "ease": "smooth"
+    "az": -20,
+    "dist": 0.9,
+    "orbit": 16,
+    "push": 0.05
    },
    "fx": [
     {
@@ -2023,7 +2004,7 @@
     "on": "SIS",
     "rig": "close",
     "auto": false,
-    "az": 120,
+    "az": -90,
     "dist": 0.9,
     "orbit": -16,
     "push": 0.05
@@ -2287,14 +2268,14 @@
    "sub": false
   },
   {
-   "t": 20.913,
+   "t": 20.313,
    "who": "SIS",
    "text": "Hey! That's MY book!",
    "voice": "E:/ai-voice/work/ep1/takes/92221ae982869e8817a2.wav",
    "sub": false
   },
   {
-   "t": 23.15,
+   "t": 22.55,
    "who": "JJ",
    "text": "Sorry, sis! Borrowing it!",
    "voice": "E:/ai-voice/work/ep1/takes/89dd8d54ecc417d97a49.wav",
@@ -2332,6 +2313,14 @@
  },
  "accept": [
   {
+   "gap": "face pair@6",
+   "why": "немая реакция JJ на вопрос сестры, пара лиц на месте"
+  },
+  {
+   "gap": "hand SIS@12",
+   "why": "сестра вздрагивает (jolt_startle): её же рука у лица 0,17 с в начале плана"
+  },
+  {
    "gap": "gaze MIKC@10",
    "why": "JJ убегает с криком: Майки смотрит ему вслед до предела поворота шеи"
   },
@@ -2355,6 +2344,7 @@
   "план 6: объектив face заменён на medium: второе лицо подряд, одно из двух без реплики",
   "план 9: объектив close заменён на medium: в плане действие тела",
   "план 10: объектив face заменён на medium: в плане действие тела",
+  "план 11: объектив close заменён на medium: в плане действие тела",
   "план 12: объектив close заменён на medium: в плане действие тела"
  ],
  "_beatOf": [
