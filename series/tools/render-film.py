@@ -194,6 +194,54 @@ def main():
     if only:
         return
     same()
+    if quality == 'draft' and '--whole-render' not in a:
+        # The whole draft is its pieces joined by stream copy: seconds and no video card (the coordinator, 26.11.2026,
+        # the engineer list R13: the old way drew the whole film again from the cache and mixed its sound anew, 15-26 min
+        # and 89 min of the card over 5 joins). The pieces carry the words and their own sound, mixed from their takes,
+        # cues and the slice of the music. Every piece must be drawn by this very film-draft.json (stamped draft, or drawn
+        # after it): a piece that is not is an error to fix, not a silent redraw. --whole-render: the old way.
+        pst = os.path.getmtime(plan)
+        files, stale = [], []
+        for k in range(1, len(pieces) + 1):
+            out_k = os.path.join(pieces_dir, f'piece-{k:02d}.mp4')
+            try:
+                sj = json.load(open(out_k.replace('.mp4', '.sig.json'), encoding='utf-8'))
+            except Exception:
+                sj = {}
+            if not os.path.exists(out_k) or not (sj.get('draft') == draft_stamp or os.path.getmtime(out_k) >= pst):
+                stale.append(k)
+            files.append(out_k)
+        if stale:
+            log(f'черновик целиком не собран: куски {stale} нарисованы не по нынешнему film-draft.json; перерисуй их (--only N) и запусти снова')
+            sys.exit(1)
+        out = whole.replace('.mp4', '.tmp.mp4')
+        lst = os.path.join(pieces_dir, 'join.txt')
+        open(lst, 'w', encoding='utf-8').write(''.join("file '" + f.replace(chr(92), '/') + "'\n" for f in files))
+        t = time.time()
+        r = subprocess.run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy', '-movflags', '+faststart', out],
+                           capture_output=True, text=True, encoding='utf-8', errors='replace', creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
+        want = sum(round(s['dur'] * fps) for s in film['shots']) / fps
+        try:
+            got = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', out], capture_output=True, text=True,
+                                       creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0)).stdout.strip() or 0)
+        except Exception:
+            got = 0
+        if r.returncode != 0 or abs(got - want) > 0.5:
+            log(f'склейка кусков не вышла: код {r.returncode}, длина {got:.2f} с из {want:.2f} с по плану: {(r.stderr or "")[-400:]}')
+            sys.exit(1)
+        for attempt in range(10):
+            try:
+                os.replace(out, whole)
+                break
+            except OSError:
+                time.sleep(3)
+        else:
+            log(f'не переименовал {out} в {whole}: файл занят')
+            sys.exit(1)
+        open(os.path.join(WORK, 'film-draft.shown.json'), 'wb').write(raw)
+        open(os.path.join(WORK, 'film-draft.src'), 'w', encoding='utf-8').write(print_)
+        log(f'черновик целиком: {len(files)} кусков склеены копированием за {time.time() - t:.1f} с, {got:.1f} с видео; владелец смотрит его на вкладке «Эпизод» и одобряет')
+        return
     # the whole is made under a name of its own and takes the real name only when it is whole
     out = whole.replace('.mp4', '.tmp.mp4')
     for attempt in range(3):
