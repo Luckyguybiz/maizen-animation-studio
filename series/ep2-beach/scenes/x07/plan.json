@@ -3390,16 +3390,16 @@
    "cam": {
     "on": "V1",
     "eye": [
-     -166.4,
+     -168.2,
      4.7,
-     7.257
+     7.273
     ],
     "look": [
      -160,
      4.15,
      7.2
     ],
-    "fov": 40
+    "fov": 44
    },
    "fx": [
     {
@@ -5893,7 +5893,7 @@
      "place": [
       -175,
       1,
-      68.2
+      -112.5
      ],
      "pose": "shocked_freeze",
      "face": "surprise",
@@ -5901,7 +5901,8 @@
       {
        "t": 0.1,
        "pose": "jolt_startle",
-       "lift": 0.3
+       "lift": 0.3,
+       "dur": 0.35
       },
       {
        "t": 0.6,
@@ -5953,10 +5954,10 @@
      "place": [
       -177.5,
       0,
-      -111.8
+      -112.4
      ],
-     "pose": "stand_smile",
-     "face": "calm",
+     "pose": "angry_fists",
+     "face": "anger",
      "act": [
       {
        "t": 0.44,
@@ -5984,6 +5985,51 @@
       },
       {
        "t": 1.57,
+       "pose": "arms_crossed_annoyed",
+       "dur": 0.35
+      },
+      {
+       "t": 2.36,
+       "pose": "angry_fists",
+       "dur": 0.35
+      }
+     ]
+    },
+    "V1": {
+     "place": [
+      -160,
+      7.2,
+      67.5
+     ],
+     "pose": "stand_smile",
+     "face": "calm",
+     "act": [
+      {
+       "t": 0.57,
+       "turn": -2.4,
+       "dur": 0.93,
+       "sway": true
+      },
+      {
+       "t": 1.73,
+       "turn": 4.8,
+       "dur": 0.93,
+       "sway": true
+      },
+      {
+       "t": 2.89,
+       "turn": -4.8,
+       "dur": 0.93,
+       "sway": true
+      },
+      {
+       "t": 4.05,
+       "turn": 2.4,
+       "dur": 0.6,
+       "sway": true
+      },
+      {
+       "t": 1.57,
        "pose": "stand_smile",
        "dur": 0.35
       },
@@ -5998,14 +6044,14 @@
    "cam": {
     "on": "JJ",
     "eye": [
-     -171.692,
+     -167.554,
      4.7,
-     -5.843
+     -0.521
     ],
     "look": [
-     -175.0,
+     -175,
      4.15,
-     1.0
+     1
     ],
     "fov": 40,
     "punch": 0.3,
@@ -6023,7 +6069,8 @@
    "gaze": {
     "on": "JJ",
     "who": [
-     "SIS"
+     "SIS",
+     "V1"
     ]
    },
    "props": [
@@ -6121,6 +6168,15 @@
      "kind": "seabuoy",
      "at": [
       -50,
+      -0.5,
+      -110
+     ],
+     "scale": 0.22
+    },
+    {
+     "kind": "seabuoy",
+     "at": [
+      -27.5,
       -0.5,
       -110
      ],
@@ -6398,7 +6454,7 @@
    },
    {
     "t": 28.44,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand1.ogg",
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/step/sand1.ogg",
     "gain": -16
    },
    {
@@ -6408,12 +6464,12 @@
    },
    {
     "t": 28.76,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand8.ogg",
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/step/sand3.ogg",
     "gain": -16
    },
    {
     "t": 29.08,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand15.ogg",
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/step/sand5.ogg",
     "gain": -16
    },
    {
@@ -6423,12 +6479,12 @@
    },
    {
     "t": 29.4,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand1.ogg",
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/step/sand2.ogg",
     "gain": -16
    },
    {
     "t": 29.72,
-    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/block/sand/sand8.ogg",
+    "file": "E:/Манйкрафт Анимации Майзен/series/ep2-beach/sounds/step/sand4.ogg",
     "gain": -16
    },
    {
@@ -6709,6 +6765,10 @@
   },
   {
    "gap": "slide SIS@24",
+   "why": "переносит вес с ноги на ногу"
+  },
+  {
+   "gap": "slide V1@24",
    "why": "переносит вес с ноги на ногу"
   },
   {

@@ -140,7 +140,7 @@ t = beat({'V1': A('V1', 'hold_item_forward', 'smug', look=(SPOT[0], SPOT[2]), pr
                   act=[{'t': 0.0, 'pose': 'look_over_shoulder'}, {'t': 0.3, 'reach': SPOT, 'dur': 0.45},
                        {'t': 0.85, 'reach': [SPOT[0], 3.3, SPOT[2]], 'dur': 0.25}, {'t': 1.15, 'reach': [SPOT[0], 3.2, SPOT[2]], 'dur': 0.25},
                        {'t': 1.5, 'pose': 'evil_rub_hands'}])},
-         lens('V1', (SPOT[0], SPOT[2]), d=6.4, side=34),
+         lens('V1', (SPOT[0], SPOT[2]), d=9.5, side=75, fov=44),   # (sheet check: from in front his head and his reaching arm came at the lens; from the side the hand goes across the counter)
          [('V1', 'A special cake for you, turtle. Enjoy!', 0.4)], gaze=False,
          props=cakes([-2.4, -1.2]) + [dict(SAND, t0=0.75)], fx=[fx('crumbs', 'V1', 0.8, tex='sand'), fx('crumbs', 'V1', 1.2, tex='sand')])
 cue(t + 0.75, 'block/sand/sand5', -8)
@@ -210,8 +210,11 @@ t = talk('SIS', 'That laugh... I KNOW that laugh!', 'V1', 'arms_crossed_annoyed'
 cue(t + 0.2, 'note/bass', -6)
 
 # 22. JJ, the penny drops: the bandits?!
-t = talk('JJ', 'The... the bandits?!', 'SIS', 'shocked_freeze', 'surprise', alt='jolt_startle', side=-56,
+# (the sheet check 26.11: the lens on JJ turned to his sister showed the back of her head): both turn to the
+# «villager» they have just seen through, side by side, their faces to the lens
+t = talk('JJ', 'The... the bandits?!', 'V1', 'shocked_freeze', 'surprise', alt='jolt_startle', side=-34,
          act=[{'t': 0.1, 'pose': 'jolt_startle', 'lift': 0.3}, {'t': 0.6, 'pose': 'shocked_freeze'}],
+         others={'SIS': A('SIS', 'angry_fists', 'anger', look='V1')},
          fx_=[fx('emote', 'JJ', 0.1, icon='exclaim', dur=1.0)], dur=2.2)
 S['shots'][-1]['cam'].update(punch=0.3, punch_t=0.1)
 cue(t + 0.1, 'note/bassattack', -4)

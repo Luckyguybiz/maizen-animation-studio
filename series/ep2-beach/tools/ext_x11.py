@@ -60,16 +60,17 @@ for w in ('JJ', 'SIS'):
 # 6. nose to nose: JJ! sister! JJ! SISTER!
 POS.update(JJ=(H[0] - 1.1, H[1] - 6.0), SIS=(H[0] + 1.1, H[1] - 6.0))
 # (#281, the owner 26.11: «не видно лица сестры»: one lens from the side showed JJ's face and the back of her head):
-# two shots, each on the face of the one who shouts first in it, the other's shoulder at the edge
+# two shots, each on the face of the one who shouts first in it, the other's shoulder at the edge (from 9 studs with a
+# narrow lens: at 6.6 the other's head filled a third of the frame, the sheet check)
 t = beat({'JJ': A('JJ', 'angry_shout_point', 'shout', look='SIS', act=[{'t': 0.05, 'move': [0.25, 0.0], 'dur': 0.2, 'lift': 0.3}, {'t': 0.75, 'pose': 'angry_fists', 'face': 'anger', 'move': [-0.25, 0.0], 'dur': 0.2}]),
           'SIS': A('SIS', 'angry_fists', 'anger', look='JJ', act=[{'t': 0.75, 'pose': 'angry_shout_point', 'face': 'shout', 'move': [-0.25, 0.0], 'dur': 0.2, 'lift': 0.3}])},
-         lens('JJ', 'SIS', d=6.6, side=34), [('JJ', 'JJ!', 0.1), ('SIS', 'Sister!', 0.8)],
+         lens('JJ', 'SIS', d=9.0, side=34, fov=34), [('JJ', 'JJ!', 0.1), ('SIS', 'Sister!', 0.8)],
          gaze=False, props=[SIGN], fx=[fx('angry', 'JJ', 0.2), fx('angry', 'SIS', 0.9)])
 for k in (0.1, 0.8):
     cue(t + k, 'note/bass', -10)
 t = beat({'SIS': A('SIS', 'angry_fists', 'anger', look='JJ', act=[{'t': 0.75, 'pose': 'angry_shout_point', 'face': 'shout', 'move': [-0.25, 0.0], 'dur': 0.2, 'lift': 0.3}]),
           'JJ': A('JJ', 'angry_shout_point', 'shout', look='SIS', act=[{'t': 0.05, 'move': [0.25, 0.0], 'dur': 0.2, 'lift': 0.3}, {'t': 0.75, 'pose': 'angry_fists', 'face': 'anger', 'move': [-0.25, 0.0], 'dur': 0.2}])},
-         lens('SIS', 'JJ', d=6.6, side=-34), [('JJ', 'JJ!!', 0.1), ('SIS', 'SISTER!!', 0.8)],
+         lens('SIS', 'JJ', d=9.0, side=-34, fov=34), [('JJ', 'JJ!!', 0.1), ('SIS', 'SISTER!!', 0.8)],
          gaze=False, props=[SIGN], fx=[fx('spark', 'JJ', 0.1), fx('angry', 'SIS', 0.9)])
 for k in (0.1, 0.8):
     cue(t + k, 'note/bass', -10)
@@ -131,12 +132,12 @@ POS.update(JJ=(H[0] - 9.0, H[1] - 12.0), SIS=(H[0] - 6.5, H[1] - 12.5))
 t = talk('SIS', "Totally not bandits... I don't believe it.", 'BOSS', 'head_tilt_curious', 'anger', props=[SIGN],
          act=[{'t': 0.0, 'pose': 'head_tilt_curious'}, {'t': 1.2, 'pose': 'arms_crossed_annoyed', 'face': 'anger', 'lift': 0.25, 'dur': 0.3}],
          others={'JJ': A('JJ', 'stand_smile', 'joy', look='SIS')}, fx_=[fx('emote', 'SIS', 0.6, icon='question', dur=0.9)])
-# 14. JJ: come on, sis, let's build!
+# 14. JJ: come on, sis, let's build! (the lens further back: in the sheet check they walked into it)
 GO = (H[0] - 14.0, H[1] - 24.0)
 t = beat({'JJ': A('JJ', 'hold_out_r', 'joy', look='SIS', act=[{'t': 0.2, 'pose': 'pull_back', 'face': 'laugh'}, {'t': 0.6, 'walk': [list(GO)], 'dur': 1.6}]),
           'SIS': A('SIS', 'head_tilt_curious', 'surprise', look='JJ', act=[{'t': 0.4, 'pose': 'hands_up_small', 'face': 'joy'}, {'t': 0.7, 'walk': [[GO[0] + 1.6, GO[1] + 0.8]], 'dur': 1.6}]),
           'MIK': A('MIK', 'proud_chest_out', 'joy', at=(H[0] - 3.0, H[1] - 9.0), look=GO, act=[{'t': 0.5, 'walk': [[GO[0] + 4.0, GO[1] + 3.0]], 'dur': 2.0}])},
-         wide('JJ', [H[0] - 16.0, 7.0, H[1] - 30.0], [H[0] - 9.0, 2.5, H[1] - 15.0], 50), [], gaze=False, dur=2.6, props=[SIGN],
+         wide('JJ', [H[0] - 20.0, 8.0, H[1] - 38.0], [H[0] - 11.0, 2.5, H[1] - 18.0], 48), [], gaze=False, dur=2.6, props=[SIGN],
          fx=[fx('hearts', 'SIS', 0.5)])
 steps(t + 0.6, 1.8, gain=-10)
 for w in ('JJ', 'SIS', 'MIK'):
