@@ -601,6 +601,8 @@ t = shot(1.8, {'JJ': actor(BACK[0] - 1.4, BACK[1] + 1, 160, 'laugh_bend', 'laugh
                'SIS': actor(BACK[0] + 1.8, BACK[1] + 1.5, 200, 'laugh_bend', 'laugh', act=[{'t': 0.4, 'pose': 'stand_smile'}, {'t': 1.1, 'pose': 'laugh_bend'}], dy=-1.2)},   # she straightens and doubles up again
          cam('JJ', [BACK[0], 3.4, BACK[1] + 9], [BACK[0], 2.6, BACK[1]], 42), light=SUN)
 say(t + 0.1, 'SIS', 'Hahaha! Silly Mikey!', 1.3)
+for k, n in ((0.3, 3), (0.9, 7)):   # (the standard, 26.11: with her line cut the shot was silent) they double up knee-deep: the water splashes
+    cue(t + k, f'liquid/swim{n}', -12)
 for w in ('wall', 'ground'):
     accept(f'{w} JJ@13', 'JJ стоит по колено в воде')
     accept(f'{w} SIS@13', 'сестра стоит по колено в воде')

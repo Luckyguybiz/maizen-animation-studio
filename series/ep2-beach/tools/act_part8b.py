@@ -24,6 +24,8 @@ with after(13):
     t = shot(1.5, {'JJ': actor(SAND[0] - 2, SAND[1] - 10, 180, 'arms_up', 'joy', act=[{'t': 0.1, 'pose': 'hands_up_small'}, {'t': 0.5, 'pose': 'arms_up'}, {'t': 0.9, 'pose': 'hands_up_small'}], dy=-1.0),
                    'SIS': actor(SAND[0] + 1.5, SAND[1] - 9.5, 200, 'laugh_bend', 'laugh', act=[{'t': 0.5, 'pose': 'stand_smile'}], dy=-1.0)},
              cam('JJ', [SAND[0], 4.0, SAND[1] - 20], [SAND[0], 2.4, SAND[1] - 10], 46, move='pull', amt=0.35), light=SUN)
+    for k, n in ((0.2, 4), (0.9, 9)):   # (the standard, 26.11: a shot of action without a sound) his arms wave, the water splashes round them
+        cue(t + k, f'liquid/swim{n}', -12)
 for g in ('slide', 'wall', 'ground'):
     for k in (9, 10, 16):
         for w in ('MIKF', 'JJ', 'SIS'):
