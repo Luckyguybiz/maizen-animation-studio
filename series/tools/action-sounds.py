@@ -22,6 +22,8 @@ series/<фильм>/sounds/<имя>.ogg.
 - брызги: эффект `splash` liquid/splash; поза плавания (swim_a, swim_b) liquid/swim;
 - бросок и ловля: предмет летит (`to`, дуга или подъём, не звено цепочки): у героя на старте random/bow, на конце у
   героя на высоте руки random/pop (как подбор предмета в игре), в море liquid/splash, на земле шаг поверхности.
+- храп: действие `do: snore` (спящий) звуком игры mob/fox/sleep раз в вдох, не поверх его же речи во сне; чих:
+  после реплики, у которой «ACHOO» убран из текста (voice/lines.json, поле body_sound), mob/panda/sneeze.
 Замена: `block/sand/sand*` это не шаги, а фоновый шорох песка игры (8-9 с ветра); стоящие шагами, они заменяются на
 step/sand того же времени и громкости (урок 26.11, общая причина передана инженеру).
 """
@@ -44,7 +46,7 @@ NEAR = 0.3         # звук того же рода ближе этого к с
 STEP = {'walk': 0.45, 'run': 0.3}
 COUNT = {'step/sand': 5, 'step/wood': 6, 'step/grass': 6, 'step/stone': 6, 'step/cloth': 4, 'step/gravel': 4, 'step/snow': 4,
          'liquid/swim': 18, 'liquid/splash': 2, 'entity/player/attack/strong': 6, 'entity/player/attack/knockback': 4,
-         'damage/hit': 3}
+         'damage/hit': 3, 'mob/fox/sleep': 5, 'mob/panda/sneeze': 3}
 FALLS = ('fall_forward', 'fall_back', 'lying_face_down')
 HITS = ('punch_r', 'kick_front')
 REACT = ('flinch', 'fall_back', 'fall_forward', 'jolt_startle', 'lying_face_down', 'sit_dizzy', 'cower', 'scared_hands_up')
@@ -102,6 +104,10 @@ def family(file):
         return 'catch'
     if n == 'random/bow':
         return 'throw'
+    if n == 'mob/fox/sleep':
+        return 'snore'
+    if n.startswith('mob/panda/sneeze') or n == 'mob/panda/pre_sneeze':
+        return 'sneeze'
     return None
 
 
@@ -212,9 +218,48 @@ def quieter(cam, x, z):
     return -min(14.0, 20 * math.log10(max(1.0, far / 12)))
 
 
-def events(p, world):
+def line_spans(p):
+    """(кто, начало, конец) каждой реплики плана: конец по длине дубля (wav), без дубля по числу букв"""
+    import wave
+    out = []
+    for ln in p.get('lines', []):
+        d = None
+        v = ln.get('voice')
+        if v and os.path.exists(v):
+            try:
+                with wave.open(v) as w:
+                    d = w.getnframes() / w.getframerate()
+            except (wave.Error, OSError):
+                d = None
+        if ln.get('stop') is not None:
+            d = min(d or ln['stop'], ln['stop'])
+        out.append((ln.get('who'), ln['t'], ln['t'] + (d if d is not None else 0.4 + 0.06 * len(ln.get('text', '')))))
+    return out
+
+
+def body_lines(film_dir):
+    """реплики, у которых звук тела убран из текста и ставится звуком (voice/lines.json, поле body_sound): текст -> род"""
+    f = os.path.join(film_dir, 'voice', 'lines.json') if film_dir else None
+    if not f or not os.path.exists(f):
+        return {}
+    out = {}
+    for l in json.load(open(f, encoding='utf-8')):
+        b = l.get('body_sound') or ''
+        if b:
+            out[(l.get('who'), l['text'])] = 'sneeze' if 'чих' in b or 'sneeze' in b else 'snore'
+    return out
+
+
+def events(p, world, film_dir=None):
     """события действий плана: (t плана, род, имя звука или род поверхности, громкость, почему)"""
     out, T = [], 0.0
+    spans = line_spans(p)
+    talking = lambda who, t: any(w == who and a - 0.3 <= t <= b + 0.2 for w, a, b in spans)
+    # чих: после реплики «Ah... ah...», у которой чих убран из текста (lines.json body_sound)
+    body = body_lines(film_dir)
+    for ln, (w, a, b) in zip(p.get('lines', []), spans):
+        if body.get((ln.get('who'), ln.get('text'))) == 'sneeze':
+            out.append((round(b + 0.05, 3), 'sneeze', 'mob/panda/sneeze', -6.0, f'{w}: чих (звук игры вместо «ACHOO»)'))
     for si, sh in enumerate(p['shots']):
         dur, cam, off = sh['dur'], sh.get('cam') or {}, (sh.get('at') or [0, 0, 0])
         actors = sh.get('actors') or {}
@@ -279,6 +324,14 @@ def events(p, world):
                     if ps in SWIM and inside(t):
                         out.append((round(T + t, 3), 'swim', 'liquid/swim', -13.0, f'{on}: гребок ({ps}), пл.{si + 1}'))
                     pose = ps
+                if x.get('do') == 'snore':
+                    # храп звуком игры (mob/fox/sleep), раз в вдох (ddur, не чаще 1,6 с) до конца плана; не поверх
+                    # его же речи во сне
+                    every, u = max(1.6, float(x.get('ddur', 2.0))), t + 0.2
+                    while inside(u):
+                        if not talking(on, T + u):
+                            out.append((round(T + u, 3), 'snore', 'mob/fox/sleep', -13.0 + quieter(cam, *pos) / 2, f'{on}: храп, пл.{si + 1}'))
+                        u += every
         # брызги: одиночные это всплеск; цепочка (3 и больше, промежутки меньше 0,6 с: след плывущего) это тихие гребки
         # раз в 0,8 с
         ts = sorted(fx.get('t', 0.0) for fx in sh.get('fx', []) or [] if fx.get('type') == 'splash')
@@ -371,7 +424,7 @@ def build(plan_file, world_file=None, film_dir=None):
         return any(f == fam and abs(tt - t) <= win for tt, f in have) or any(f == fam and abs(tt - t) <= win for tt, f in made.get(fam, []))
 
     engine_steps = bool((p.get('audio') or {}).get('steps'))   # шаги считает движок (эпизод 1): своих не ставим
-    for e in events(p, world):
+    for e in events(p, world, film_dir):
         if e[0] == 'walk':
             _, t0, t1, steps = e
             if engine_steps:

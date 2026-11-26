@@ -4,7 +4,7 @@ real person). The key is the environment's ELEVENLABS_API_KEY; it is never writt
 
 Takes go to E:/ai-voice/work/ep2-11labs/<id>.wav (mono 44.1 kHz); ep2lib.py reads the takes from there.
 
-    python make-voices-11labs.py [--only id,id] [--redo --reroll "почему заново"] [--approved "слова владельца"]
+    python make-voices-11labs.py [--only id,id] [--redo --reroll "почему заново"] [--approved "слова владельца"] [--jobs 8] [--backup NAME] [--dry]
 
 Every take goes through the studio's gate (studio/tools/eleven_gate.py, the owner's budget rule of 25.11.2026): the
 beach's animation approved (or the owner's words --approved), eleven_v4, one paid take a line (--redo of a line that
@@ -78,9 +78,17 @@ def send(path, body):
 
 
 def main():
+    """the lines in parallel (as many at once as the plan takes less two, --jobs N), every one through the gate; a take
+    that replaces an older one keeps the older in OUT/_before-<--backup NAME, default v4> once; a refusal of the gate
+    stops the run (exit 4), nothing ordered past it"""
+    import shutil
+    import threading
+    from concurrent.futures import ThreadPoolExecutor
     a = sys.argv[1:]
     only = set(a[a.index('--only') + 1].split(',')) if '--only' in a else None
     redo = '--redo' in a
+    jobs = int(a[a.index('--jobs') + 1]) if '--jobs' in a else 8
+    backup = f"{OUT}/_before-{a[a.index('--backup') + 1] if '--backup' in a else 'v4'}"
     if redo and '--reroll' not in a:
         sys.exit('--redo заказывает реплику второй раз: нужна причина --reroll "..." (ворота студии, правило владельца о бюджете)')
     global GATE
@@ -89,25 +97,49 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     lines = json.load(open(LINES, encoding='utf-8'))
     todo = [l for l in lines if (not only or l['id'] in only) and (redo or not os.path.exists(f"{OUT}/{l['id']}.wav"))]
-    print(f'{len(todo)} of {len(lines)} lines to speak')
-    failed = []
-    for k, l in enumerate(todo, 1):
+    print(f'{len(todo)} of {len(lines)} lines to speak, {sum(len(l["text"]) for l in todo)} characters, {jobs} at once', flush=True)
+    if '--dry' in a:
+        return
+    failed, stop, done, lock, t0 = [], [], [0], threading.Lock(), time.time()
+
+    def one(k, l):
+        if stop:
+            return
+        f = f"{OUT}/{l['id']}.wav"
         try:
             pcm = tts(l['text'], VOICES[l['voice']][0], l['id'])
         except eleven_gate.Refused as e:
-            print(f"{k}/{len(todo)} {l['id']}: ворота не пустили заказ, дальше не заказывается: {e}", flush=True)
-            sys.exit(4)
+            stop.append(str(e))
+            return
         except RuntimeError as e:
+            with lock:
+                failed.append(l['id'])
             print(f"{k}/{len(todo)} {l['id']}: НЕТ ДУБЛЯ, файл не записан: {e}", flush=True)
-            failed.append(l['id'])
-            continue
-        with wave.open(f"{OUT}/{l['id']}.wav", 'wb') as w:
+            return
+        old = None
+        if os.path.exists(f):
+            with wave.open(f) as w:
+                old = w.getnframes() / w.getframerate()
+            os.makedirs(backup, exist_ok=True)
+            if not os.path.exists(f"{backup}/{l['id']}.wav"):
+                shutil.copy2(f, f"{backup}/{l['id']}.wav")
+        tmp = f + '.tmp'
+        with wave.open(tmp, 'wb') as w:
             w.setnchannels(1); w.setsampwidth(2); w.setframerate(44100); w.writeframes(pcm)
-        print(f"{k}/{len(todo)} {l['id']} {l['voice']} {len(pcm) / 88200:.2f}s  {l['text']}", flush=True)
-    if failed:
-        print(f"без дублей {len(failed)}: {','.join(failed)}")
-        sys.exit(3)
+        os.replace(tmp, f)
+        with lock:
+            done[0] += 1
+        print(f"{done[0]}/{len(todo)} {l['id']} {l['voice']} {'' if old is None else f'{old:.2f} -> '}{len(pcm) / 88200:.2f}s  {l['text']}", flush=True)
 
+    with ThreadPoolExecutor(jobs) as ex:
+        list(ex.map(lambda kl: one(*kl), enumerate(todo, 1)))
+    print(f'готово: {done[0]} из {len(todo)} за {time.time() - t0:.0f} с, символов {GATE.spent}; без дублей {len(failed)}'
+          + (f': {",".join(failed)}' if failed else ''), flush=True)
+    if stop:
+        print(f'ворота не пустили заказ, дальше не заказывалось: {stop[0]}', flush=True)
+        sys.exit(4)
+    if failed:
+        sys.exit(3)
 
 if __name__ == '__main__':
     main()

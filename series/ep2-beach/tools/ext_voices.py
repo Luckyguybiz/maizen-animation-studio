@@ -9,7 +9,7 @@ series/tools/voice-reroll.py: rough, «robotic» takes measure 2-5 dB, clean one
 shortest of them. The manager, 25.11: «голос странный и роботизированный».
 
     python ext_voices.py [--only id,id] [--parts x01,x02] [--takes 3] [--redo]
-    python ext_voices.py --measure [--below 7]          # the purity of every x take, the rough ones listed
+    python ext_voices.py --measure [--below 7] [--all]  # the purity of every x take (--all: every line), the rough ones listed
 """
 import importlib.util
 import json
@@ -75,7 +75,7 @@ def one_take(l):
     """one real take of a line, or None after TRIES failures"""
     for n in range(TRIES):
         try:
-            pcm = mv.tts(l['text'], mv.VOICES[l['voice']][0])
+            pcm = mv.tts(l['text'], mv.VOICES[l['voice']][0], l['id'])
         except BaseException as e:  # noqa: BLE001 (make-voices-11labs.tts may raise or exit on a refusal)
             pcm, why = b'', str(e)[:80]
         else:
@@ -91,7 +91,7 @@ def one_take(l):
 
 def main():
     a = sys.argv[1:]
-    lines = [l for l in json.load(open(mv.LINES, encoding='utf-8')) if l['id'].startswith('x')]
+    lines = [l for l in json.load(open(mv.LINES, encoding='utf-8')) if l['id'].startswith('x') or '--all' in a]
     if '--measure' in a:
         below = float(a[a.index('--below') + 1]) if '--below' in a else 7.0
         rough = []
@@ -107,6 +107,9 @@ def main():
         return
     only = set(a[a.index('--only') + 1].split(',')) if '--only' in a else None
     parts = set(a[a.index('--parts') + 1].split(',')) if '--parts' in a else None
+    # every take through the studio's gate (make-voices-11labs.tts): a line with a take already is a second take
+    mv.GATE = mv.eleven_gate.Gate('ep2-beach', 'ext_voices', approved=a[a.index('--approved') + 1] if '--approved' in a else None,
+                                  reroll=a[a.index('--reroll') + 1] if '--reroll' in a else None)
     takes = int(a[a.index('--takes') + 1]) if '--takes' in a else 1
     redo = '--redo' in a
     todo = [l for l in lines if (not only or l['id'] in only) and (not parts or l['part'] in parts)
