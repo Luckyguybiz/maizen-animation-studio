@@ -69,7 +69,6 @@ accept_final('vanish P1@24', 'разбойник далеко за сеткой,
 
 # (vanish-fix, 2nd run 27.11: what the tool would not put back, by its own reason)
 accept_final('vanish MIK@7', 'у края кадра: была бы видна полоска тела')
-accept_final('vanish JJ@12', 'наполовину за сестрой')
-accept_final('vanish P2@16', 'наполовину за JJ')
-accept_final('vanish BOSS@36', 'наполовину за JJ')
 accept_final('vanish SIS@38', 'встала бы перед JJ и закрыла его')
+accept_final('vanish JJ@12', 'наполовину за сестрой: торсы накладываются в кадре')
+accept_final('vanish P2@16', 'наполовину за JJ: торсы накладываются в кадре')

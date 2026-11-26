@@ -121,4 +121,3 @@ accept_final('vanish P1@51', 'разбойник говорит за кадро�
 # (vanish-fix, 2nd run 27.11: what the tool would not put back, by its own reason)
 accept_final('vanish JJ@17', 'у края кадра: была бы видна полоска тела')
 accept_final('vanish JJ@40', 'у края кадра: была бы видна полоска тела')
-accept_final('vanish BOSS@50', 'наполовину за сестрой')

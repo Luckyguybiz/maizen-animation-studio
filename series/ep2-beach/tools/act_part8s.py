@@ -39,5 +39,4 @@ accept_final('vanish HOST@4', 'место ведущего у стены нав�
 accept_final('vanish MIK@8', 'Майки уже убежал за кадр, сестра смеётся ему вслед')
 
 # (vanish-fix, 2nd run 27.11: what the tool would not put back, by its own reason)
-accept_final('vanish JJ@2', 'наполовину за сестрой')
-accept_final('vanish SIS@6', 'наполовину за Майки')
+accept_final('vanish JJ@2', 'наполовину за сестрой: торсы накладываются в кадре')
