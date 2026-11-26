@@ -365,7 +365,8 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
       const { plan, wanted: w } = buildScene(sc, takes);
       const out = path.join(EP, 'scenes', sc.id);
       fs.mkdirSync(out, { recursive: true });
-      fs.writeFileSync(path.join(out, 'plan.json'), JSON.stringify(plan, null, 1));
+      // (only a plan that changed is written: the time of plan.json is what the studio redraws a scene by)
+      { const f = path.join(out, 'plan.json'), text = JSON.stringify(plan, null, 1); if (!fs.existsSync(f) || fs.readFileSync(f, 'utf8') !== text) fs.writeFileSync(f, text); }
       const dur = plan.shots.reduce((t, s) => t + s.dur, 0);
       total += dur; n++;
       wanted.push(...w);

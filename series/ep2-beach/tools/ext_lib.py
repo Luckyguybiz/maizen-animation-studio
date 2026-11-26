@@ -773,6 +773,13 @@ def clear_lenses(plan_file, near=12.0, radius=1.3, front=3.6):
 
 
 def finish(music=None):
+    # (the plan of before the build: the passes below write plan.json seven times; a build that changes nothing must leave
+    # the file's time as it was, or the studio takes the scene for a changed one and redraws it, with its critic)
+    plan_file = os.path.join(EP, 'scenes', S['id'], 'plan.json')
+    try:
+        before = (open(plan_file, 'rb').read(), os.stat(plan_file))
+    except OSError:
+        before = None
     bandit_faces()
     stand_after_runs()
     rest_after_moves()
@@ -802,6 +809,9 @@ def finish(music=None):
     # (#286, #289, the owner 26.11: «больше раскадровок»: a shot of two lines over 3.2 s gets its second angle)
     subprocess.run(['node', os.path.join(HERE_TOOLS, 'ext_split.mjs'), os.path.join(EP, 'scenes', pid, 'plan.json'), '--min', '3.2'] + pref, check=True)
     clear_lenses(os.path.join(EP, 'scenes', pid, 'plan.json'))
+    if before and open(plan_file, 'rb').read() == before[0]:
+        os.utime(plan_file, ns=(before[1].st_atime_ns, before[1].st_mtime_ns))
+        print(f'{pid}: план не изменился, время файла прежнее (перерисовки не будет)')
     # the engine's check of the plan (gaps and the standard) into the scene's check.log, as tools/check-all.sh does
     eng = os.path.abspath(os.path.join(EP, '..', '..', 'sancho-engine'))
     plan = os.path.join(EP, 'scenes', pid, 'plan.json')
