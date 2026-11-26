@@ -177,6 +177,8 @@ const command = rest.slice(sep + 1);
 const session = sessionName(o.session);
 // переданные сессии правки печатаются здесь же: сессия зовёт очередь и так (Р16)
 try { await (await import('../lib/noteflow.mjs')).tellHanded(session); } catch { /* правки не прочитались */ }
+// ворота монтажа открыты (lib/montagegate.mjs, п. 23): монтажёру один раз, в его же команде
+try { const { sessionRole } = await import('../lib/roles.mjs'); (await import('../lib/montagegate.mjs')).tellEditor(session, sessionRole(session)?.role || null); } catch { /* */ }
 // MAIZEN_GPU_STAGE: этап для всех задач процесса и его детей (студия запускает так перерисовку черновика эпизода сама:
 // render-film.py ставит куски этапом auto, и они идут после всех задач сессий; lib/rerender.mjs)
 const stage = process.env.MAIZEN_GPU_STAGE || (typeof o.stage === 'string' ? o.stage : 'gpu');

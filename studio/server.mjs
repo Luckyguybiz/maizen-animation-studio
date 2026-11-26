@@ -25,6 +25,7 @@ import * as Rerender from './lib/rerender.mjs';
 import * as SceneFit from './lib/scenefit.mjs';
 import * as Resume from './lib/resume.mjs';
 import * as FinalPieces from './lib/finalpieces.mjs';
+import * as MontageGate from './lib/montagegate.mjs';
 import * as Board from './lib/board.mjs';
 import * as OAI from './lib/oaicheck.mjs';
 import { speedReport } from './lib/speed.mjs';
@@ -1663,6 +1664,24 @@ function autoFinalPieces() {
   }
 }
 every(autoFinalPieces, 60000);
+
+// Ворота монтажа открылись (lib/montagegate.mjs, список инженера п. 23): финал анимации фильма принят — событие в ленте;
+// монтажёру строка в его командах (deadline.mjs check, gpu.mjs run), сессия сама не запускается. Сверка не чаще раза в
+// 5 минут, если решения не менялись.
+let gateMemo = '';
+every(() => {
+  const memo = `${Math.floor(Date.now() / 300000)}|${statSafe(path.join(DATA, 'review.json'))?.mtimeMs}`;
+  if (memo === gateMemo) return;
+  gateMemo = memo;
+  try {
+    for (const g of MontageGate.checkGates(Sheets.sheetFilms())) {
+      const msg = `ворота монтажа открыты: ${g.ep} — ${g.why}. Монтажёру сказано в его командах (deadline.mjs check, gpu.mjs); сессия сама не запускается. Главы по карте монтажа: node studio/bin/chapters.mjs --film ${g.ep}`;
+      log(msg);
+      appendEventLine(normalizeEvent({ stage: 'montage', scene: g.ep, status: 'done', message: msg, source: 'agent', session: 'Студия: ворота монтажа' }));
+      pumpEvents();
+    }
+  } catch (e) { log(`ворота монтажа: ${e.message}`); }
+}, 60000);
 
 // Регулятор мест очереди видеокарты (координатор 26.11.2026: при одной задаче машина простаивала на ~70%: видеокарта
 // 0-8% и 55 Вт, процессор 25-31%). Два места, пока весь процессор занят не больше чем на 70% (задачи очереди и так идут на половине потоков,

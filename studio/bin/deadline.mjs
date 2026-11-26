@@ -57,8 +57,11 @@ if (cmd === 'set') {
   try {
     const [{ limitWarning }, { sessionRole }] = await Promise.all([import('../lib/limit.mjs'), import('../lib/roles.mjs')]);
     let agents = null; try { agents = (await import('../lib/agents.mjs')).loadAgents(); } catch { /* */ }
-    const w = limitWarning(sessionRole(session, agents)?.role || null);
+    const role = sessionRole(session, agents)?.role || null;
+    const w = limitWarning(role);
     if (w) console.log(w);
+    // ворота монтажа открыты (lib/montagegate.mjs, п. 23): монтажёру один раз
+    try { (await import('../lib/montagegate.mjs')).tellEditor(session, role, { out: (s) => console.log(s) }); } catch { /* */ }
   } catch { /* лимит не прочитан */ }
   const d = deadlineState(all[session]);
   if (!d) { console.log('срока нет: поставь его командой set перед работой'); process.exit(3); }
