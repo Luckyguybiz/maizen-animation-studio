@@ -73,7 +73,7 @@ beat close MIK | MIK face love @0.1 | MIK: Ooooh, cake! Even better! | fx hearts
 beat medium MIK dur=2.0 | MIK hold cake scale=0.45 | MIK pose hug @0.2 | MIK face love @0.1 | MIK lift 0.4 @0.6 | MIK lift 0.4 @1.2 | fx hearts MIK @0.3 dur=1.4 rate=2 | snd note/harp2 @0.3 -10
 beat medium JJ az=30 | JJ: Mikey! Focus! The wedding is TOMORROW! | JJ pose open_palms_explain @0.2 | JJ face worry @0.1
 beat medium JJ dur=1.8 | JJ walk 2.6,10.5 @0.0 dur=0.5 | JJ pose push_hands @0.5 | touch push JJ MIK @0.6 | MIK lift 0.3 @0.7 | MIK lift 0.3 @1.0 | MIK lift 0.3 @1.3 | MIK face dizzy @0.8 | snd random/pop @0.7 -10
-beat close MIK | MIK: Relax! Nobody gets married without saying "yes". | MIK face calm @0.1 | MIK pose carry_front | VIL pose head_tilt_curious @1.2
+beat close MIK | MIK: Relax! Nobody gets married without saying "yes". | MIK face calm @0.1 | MIK pose carry_front | MIK pose shrug @0.5 | MIK pose carry_front @1.9 | VIL pose head_tilt_curious @1.2
 beat face JJ | JJ: But what if her spell makes me say yes?! | JJ face fear @0.4 | fx sweat JJ @0.5
 beat face MIK | MIK face surprise @0.1 | MIK pose jolt_startle @0.2 | MIK lift 0.3 @0.2 | MIK: ...Oh. | snd note/bass @0.2 -6
 beat medium VIL dur=1.8 | VIL face surprise @0.1 | fx emote VIL @0.2 icon=exclaim dur=1.0
@@ -86,18 +86,19 @@ put JJ -84,-14,90 stand_neutral calm
 put MIK -84,-11,90 carry_front joy
 put VIL2 -108,-19,-90 stand_smile joy
 put VIL3 -104,-20,-90 stand_smile joy
-beat wide JJ dur=2.0 | JJ@0.15: Huh?! | JJ walk -99,-14 run @0.0 | MIK walk -98,-11 run @0.1 | MIK hold cake scale=0.45 | JJ face surprise @0.7 | JJ pose jolt_startle @0.8 | fx emote JJ @0.8 icon=exclaim dur=0.9 | cam punch=0.2 punch_t=0.8
+accept hand VIL2 7 житель машет руками от радости, своя рука на миг у лица
+beat wide JJ dur=2.0 | JJ@0.15: Huh?! | JJ walk -99,-14 run @0.0 | MIK walk -98,-11 run @0.1 | MIK hold cake scale=0.3 | JJ face surprise @0.7 | JJ pose jolt_startle @0.8 | fx emote JJ @0.8 icon=exclaim dur=0.9 | cam punch=0.2 punch_t=0.8
 beat medium VIL2 | VIL2 pose point_forward @0.2 | VIL2: Hmm! Hmm-hmm-hmm! | VIL3 pose point_laugh @0.4 | snd mob/villager/idle1 @0.2 -6
-beat wide VIL3 dur=2.2 | VIL2 walk -103,-16 @0.1 dur=1.2 | VIL3 walk -101,-17 @0.2 dur=1.2 | VIL2 pose point_forward @1.3 | VIL3 pose point_forward @1.4 | JJ walk -96,-12 @0.5 dur=0.8 | JJ face fear @0.3 | MIK hold cake scale=0.45 | snd mob/villager/idle2 @0.4 -8
+beat wide VIL3 dur=2.2 | VIL2 walk -103,-16 @0.1 dur=1.2 | VIL3 walk -101,-17 @0.2 dur=1.2 | VIL2 pose point_forward @1.3 | VIL3 pose point_forward @1.4 | JJ walk -96,-12 @0.5 dur=0.8 | JJ face fear @0.3 | MIK hold cake scale=0.3 | snd mob/villager/idle2 @0.4 -8
 beat close JJ | JJ: Why is everybody looking at me? | JJ face worry @0.2 | fx sweat JJ @0.4
-beat medium VIL3 dur=1.8 | VIL3 walk -101,-16.5 @0.1 | VIL3 hold bouquet scale=0.4 | VIL3 pose hold_item_forward @0.9 | snd mob/villager/idle3 @0.6 -6
+beat medium VIL3 dur=1.8 | VIL3 walk -99.5,-18 @0.1 | VIL3 hold bouquet scale=0.4 | VIL3 pose hold_item_forward @0.9 | snd mob/villager/idle3 @0.6 -6
 beat close JJ | JJ face surprise @0.1 | JJ: Flowers? For my wedding?! | fx emote JJ @0.3 icon=question dur=1.2
 beat full VIL2 dur=1.8 | VIL2 pose cheer_arms_up @0.2 | fx hearts VIL2 @0.2 dur=1.4 rate=2 | snd mob/villager/idle2 @0.2 -6
 beat face JJ | JJ: Oh no! EVERYBODY knows! | JJ face fear @0.2 | JJ pose scared_hands_up @0.3 | cam punch=0.2 punch_t=0.4
-beat medium MIK | MIK: Don't panic! Act normal. Eat some cake. | MIK pose carry_front | MIK face smug @0.2
+beat medium MIK | MIK: Don't panic! Act normal. Eat some cake. | MIK pose carry_front | MIK pose point_side_happy @0.5 | MIK pose carry_front @1.6 | MIK face smug @0.2
 beat close JJ | JJ: Cake?! At a time like this?! | JJ pose angry_fists @0.3 | JJ face anger @0.2 | fx angry JJ @0.4
 beat full MIK dur=2.4 | MIK face joy @0.1 | MIK pose eat_bite @0.3 | MIK: Easy! Like this! Mmm, yummy! | snd random/pop @0.6 -6
-beat wide VIL2 dur=2.0 | VIL2 pose point_laugh @0.2 | VIL3 pose cheer_arms_up @0.4 | JJ pose sad_slump @0.5 | JJ face sad @0.5 | MIK hold cake scale=0.45 | fx hearts VIL2 @0.3 dur=1.4 rate=2 | snd mob/villager/idle2 @0.3 -8
+beat wide VIL2 dur=2.0 | VIL2 pose point_laugh @0.2 | VIL3 pose cheer_arms_up @0.4 | JJ pose sad_slump @0.5 | JJ face sad @0.5 | MIK hold cake scale=0.3 | fx hearts VIL2 @0.3 dur=1.4 rate=2 | snd mob/villager/idle2 @0.3 -8
 
 === s06 | Сестра появляется с кольцом | light=blocky-plain
 cast JJ MIK SIS
