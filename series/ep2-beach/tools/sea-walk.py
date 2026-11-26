@@ -111,7 +111,33 @@ def check(sid, world):
     return lines
 
 
+def selftest(world):
+    """регрессия по правкам #303 и #304: на клетке моря стоящий, идущий и лежащий в позе плавания названы; тот, кто в
+    воде глубиной, кто прыгает и кто на песке, нет"""
+    sea = next(((x, z) for z in range(-30, -200, -5) for x in range(-100, 101, 25) if world.under(x, z) == 'water' and world.under(x, z - 10) == 'water'), None)
+    sand = next(((x, z) for z in range(30, -14, -2) for x in (0, 40, -40) if world.under(x, z) == 'sand'), None)
+    assert sea and sand, 'в мире пляжа не нашлось клетки моря или песка'
+    cases = {
+        'идёт по морю (#304)': ({'place': [sea[0], sea[1], 0], 'pose': 'run_happy', 'act': [{'t': 0, 'walk': [[sea[0], sea[1] - 8]], 'dur': 1.5, 'run': True}]}, True),
+        'лежит в позе плавания на поверхности (#303)': ({'place': [sea[0], sea[1], 0], 'pose': 'swim_a', 'act': [{'t': 0.2, 'move': [0, -4], 'dur': 1.0}]}, True),
+        'в воде по пояс': ({'place': [sea[0], sea[1], 0, -1.9], 'pose': 'swim_a', 'act': [{'t': 0.2, 'move': [0, -4], 'dur': 1.0}]}, False),
+        'прыжок над водой': ({'place': [sea[0], sea[1], 0], 'pose': 'jump', 'act': [{'t': 0, 'lift': 1.5, 'dur': 2.0}]}, False),
+        'на песке': ({'place': [sand[0], sand[1], 0], 'pose': 'run_happy', 'act': [{'t': 0, 'move': [2, 0], 'dur': 1.0}]}, False),
+    }
+    bad = 0
+    for name, (actor, want) in cases.items():
+        run = [t for t, x, z in track(actor, 2.0) if world.under(x, z) == 'water' and not in_jump(actor, t)]
+        deep = len(actor['place']) > 3 and actor['place'][3] <= DEEP
+        got = (not deep) and bool(run) and (max(run) - min(run) + STEP >= LEAST - 1e-6)
+        print(('да ' if got == want else 'НЕТ ') + name + (': названо' if got else ': не названо'))
+        bad += got != want
+    print(f'самопроверка: {"все " + str(len(cases)) + " случаев верны" if not bad else str(bad) + " неверно"}')
+    sys.exit(1 if bad else 0)
+
+
 def main():
+    if '--selftest' in sys.argv:
+        selftest(AS.World(os.path.join(EP, 'world', 'beach.json')))
     order = [l.strip() for l in open(os.path.join(EP, 'scenes', 'film-order.txt'), encoding='utf-8') if l.strip() and not l.startswith('#')]
     ids = [a for a in sys.argv[1:] if not a.startswith('--')] or order
     world = AS.World(os.path.join(EP, 'world', 'beach.json'))
