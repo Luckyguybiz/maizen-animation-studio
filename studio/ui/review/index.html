@@ -16,6 +16,7 @@
     <img src="/icon.png" alt="" width="28" height="28">
     <b>Проверка роликов</b>
   </div>
+  <button id="homeBtn" class="btn small home-btn" type="button" title="Выпуски: что готовится и что нужно от вас">Выпуски</button>
   <button id="whoToggle" class="who-strip" type="button" aria-expanded="false" title="Кто работает сейчас: нажмите, чтобы раскрыть">
     <span id="whoPills" class="who-pills"></span>
     <span id="whoSummary" class="who-summary"></span>
@@ -51,6 +52,8 @@
   <button id="helpClose" class="btn small" type="button">Закрыть</button>
 </section>
 
+<section id="releasesView" class="releases" aria-label="Выпуски" hidden></section>
+
 <main class="main">
 
   <section id="videosPanel" class="panel videos" aria-labelledby="videosTitle">
@@ -72,6 +75,7 @@
       <h1>Общие правки (без ролика)</h1>
       <p>Здесь правки, которые не привязаны к месту в ролике из списка: общие замечания и правки к сценам, ролика которых сейчас нет. Они в списке справа (на телефоне ниже). Исправленные принимают так же: «Принято» или «Не исправлено».</p>
     </div>
+    <div id="seqBar" class="seq-bar" hidden></div>
     <div id="player" hidden>
       <div class="stage-head">
         <h1 id="vTitle"></h1>

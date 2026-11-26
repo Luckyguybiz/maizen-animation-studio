@@ -449,7 +449,7 @@ export function sceneReviews(ep) {
 
 /** решение по одной сцене: approve или changes. allApproved: после него одобрены все сцены фильма (сервер тогда одобряет
  *  фильм, если сборка свежая) */
-export function decideScene(ep, sceneId, action, { by = 'owner', note } = {}) {
+export function decideScene(ep, sceneId, action, { by = 'owner', note, sinceOpen } = {}) {
   if (!FILM_ID.test(String(ep))) throw Object.assign(new Error('ep: папка фильма (episode1, ep2-beach)'), { status: 400 });
   if (!['approve', 'approve_notes', 'changes'].includes(action)) throw Object.assign(new Error('action: approve, approve_notes (одобрить с правками) или changes'), { status: 400 });
   const cur = sceneReviews(ep), s = cur.scenes.find((x) => x.id === String(sceneId));
@@ -460,7 +460,9 @@ export function decideScene(ep, sceneId, action, { by = 'owner', note } = {}) {
   const withNotes = action === 'approve_notes';
   // постановка сцены по битам (п. 11): по ней одобрение держится после подгонки плана по дублям
   const stg = s.staging ? { staging: s.staging } : {};
-  const entry = { time, status, by, source: s.print, ...stg, ...(withNotes ? { withNotes: true, lines: s.lines } : {}), ...(note ? { note: String(note).slice(0, 1000) } : {}) };
+  // (мерка первого экрана «Выпуски»: секунд от открытия сайта до первого решения в этот приход)
+  const open = Number(sinceOpen) > 0 && Number(sinceOpen) < 86400 ? { sinceOpen: Math.round(Number(sinceOpen)) } : {};
+  const entry = { time, status, by, source: s.print, ...stg, ...open, ...(withNotes ? { withNotes: true, lines: s.lines } : {}), ...(note ? { note: String(note).slice(0, 1000) } : {}) };
   all[ep] = { ...(all[ep] || {}), scenes: { ...(all[ep]?.scenes || {}), [s.id]: { status, source: s.print, time, by, ...stg, ...(withNotes ? { withNotes: true, lines: s.lines } : {}), ...(note ? { note: entry.note } : {}), history: [...(prev.history || []), entry].slice(-20) } } };
   fs.mkdirSync(DATA, { recursive: true });
   writeJsonAtomic(REVIEW_FILE, all);

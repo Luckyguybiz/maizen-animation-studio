@@ -140,6 +140,11 @@ export function speedReport({ hours = 24, now = Date.now() } = {}) {
     }
   }
   decisions.scenes.sort((a, b) => b.changes - a.changes);
+  // первый экран «Выпуски» (просьба владельца 26.11.2026): секунд от открытия сайта до первого решения в этот приход
+  const opens = [];
+  for (const r of Object.values(review)) for (const rec of Object.values(r?.scenes || {})) for (const e of rec.history || []) if (Date.parse(e.time) >= since && Number(e.sinceOpen) > 0) opens.push(Number(e.sinceOpen));
+  decisions.firstDecisionSec = opens.length ? Math.round(median(opens)) : null;
+  decisions.firstDecisionN = opens.length;
   // подгонка сцен по дублям (lib/scenefit.mjs, список инженера, п. 11): сколько раз студия сама пересобрала план сцены
   // и сохранила одобрение; повторное одобрение после дублей — одобрение сцены, у которой уже было одобрение той же
   // постановки (его не должно быть: цель 0)
@@ -276,6 +281,7 @@ export function speedText(r) {
     r.renders ? `  рендер (по журналам с итогом): прогонов ${r.renders.runs}, всего ${m(r.renders.totalMin)}; планы из кэша ${r.renders.cacheShare ?? '—'}%; нарисовано кадров ${r.renders.drawnFrames} (медиана ${r.renders.msPerFrame ?? '—'} мс на кадр); звук сведён заново ${r.renders.soundMixed}, из кэша ${r.renders.soundCached}; фазы: ${r.renders.phases.slice(0, 5).map((x) => `${x.phase} ${m(x.min)}`).join(', ')}` : null,
     r.ai?.length ? `  проверка кадров моделью: ${r.ai.map((x) => `${x.model} ловит ${x.recall}% правок (${x.caught} из ${x.answered}), находок на кадр ${x.issuesPerFrame}`).join('; ')}` : null,
     r.marks?.marks ? `  точность модели по отметкам аниматоров: ${Object.entries(r.marks.byClass).filter(([, v]) => v.n).map(([k, v]) => `${k} ${Math.round(v.precision * 100)}% из ${v.n}${v.muted ? ' (приглушён)' : ''}`).join(', ')}; разметка листа ${m(r.marks.markMin)} (листов ${r.marks.checks})` : null,
+    r.decisions.firstDecisionN ? `  от открытия сайта до первого решения: медиана ${r.decisions.firstDecisionSec} с (приходов ${r.decisions.firstDecisionN})` : null,
     `  решения по сценам: одобрено ${r.decisions.approved}, «нужны правки» ${r.decisions.changes}${r.decisions.scenes.length ? ` (${r.decisions.scenes.slice(0, 4).map((x) => `${x.scene} ×${x.changes}`).join(', ')})` : ''}`,
     r.fails?.n ? `  падения перерисовки хозяину сцены: ${r.fails.n}, узнал ${r.fails.told} (медиана ${r.fails.toldMin ?? '—'} мин от падения)${r.fails.waiting ? `, ещё не узнал ${r.fails.waiting} (дольше всего ${r.fails.oldestUntoldMin} мин)` : ''}` : null,
     r.limit ? `  ${r.limit.line}${r.limit.mode === 'production' ? ' — ТОЛЬКО ПРОИЗВОДСТВО' : r.limit.mode === 'tight' ? ' — тесно' : ''}` : '  лимит подписки: показания нет (node studio/bin/limit.mjs set --used N --resets ISO)',

@@ -350,3 +350,51 @@ textarea:focus, input:focus { outline: 1px solid var(--accent); outline-offset: 
 @media (max-width: 760px) { .scene-btns { flex-basis: 100%; } .scene-btns .btn { flex: 1; } }
 
 .scenes-box.flash { box-shadow: 0 0 0 2px var(--accent); transition: box-shadow .3s; }
+
+/* ---------- Выпуски: первый экран (просьба владельца 26.11.2026) ---------- */
+body.home .main, body.home #who, body.home .who-strip, body.home #liveLink, body.home #help { display: none !important; }
+.releases { max-width: 1200px; margin: 0 auto; padding: 18px 16px 40px; }
+.rel-head { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
+.rel-head h1 { font-size: 28px; margin: 0; }
+.rel-head .grow { flex: 1; }
+.rel-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 18px; }
+.rel-card { background: var(--panel, #171a21); border: 1px solid var(--line, #2a2f3a); border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+.rel-card h2 { font-size: 24px; margin: 0; line-height: 1.2; }
+.rel-yt { color: var(--muted, #9aa3b2); font-size: 14px; }
+.rel-len { color: var(--muted, #9aa3b2); font-size: 14px; }
+.rel-need { font-size: 19px; line-height: 1.35; font-weight: 600; }
+.rel-count { display: flex; align-items: center; gap: 10px; font-size: 15px; }
+.rel-bar { flex: 1; height: 8px; background: #2a2f3a; border-radius: 4px; overflow: hidden; }
+.rel-bar > i { display: block; height: 100%; background: #3fb950; }
+.rel-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn.big { font-size: 18px; padding: 12px 20px; border-radius: 10px; }
+.rel-steps { display: flex; flex-wrap: wrap; gap: 4px; list-style: none; padding: 0; margin: 4px 0 0; }
+.rel-steps li { display: flex; flex-direction: column; padding: 6px 9px; border-radius: 8px; background: #20242d; font-size: 13px; min-width: 84px; }
+.rel-steps li small { color: var(--muted, #9aa3b2); }
+.rel-steps li.done { background: #183a24; }
+.rel-steps li.done small { color: #7ee2a0; }
+.rel-steps li.now { background: #3a3215; outline: 1px solid #d29922; }
+.rel-steps li.now small { color: #f0c048; font-weight: 600; }
+.rel-due { color: var(--muted, #9aa3b2); font-size: 13px; }
+.rel-back { margin-bottom: 10px; }
+.rel-scenes { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; margin-top: 14px; }
+.rel-scene { background: var(--panel, #171a21); border: 1px solid var(--line, #2a2f3a); border-radius: 10px; overflow: hidden; cursor: pointer; display: flex; flex-direction: column; text-align: left; padding: 0; color: inherit; font: inherit; }
+.rel-scene:disabled { cursor: default; opacity: .75; }
+.rel-scene .thumb { aspect-ratio: 16 / 9; background: #0b0d11; display: block; width: 100%; }
+.rel-scene .thumb video { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+.rel-scene .meta { padding: 8px 10px 10px; display: flex; flex-direction: column; gap: 4px; }
+.rel-scene .t { font-weight: 600; font-size: 15px; }
+.rel-scene .d { display: flex; justify-content: space-between; align-items: center; color: var(--muted, #9aa3b2); font-size: 13px; }
+.chip { font-size: 12px; padding: 2px 8px; border-radius: 10px; background: #2a2f3a; color: #cfd6e2; white-space: nowrap; }
+.chip.waiting { background: #12355e; color: #8cc4ff; }
+.chip.approved { background: #183a24; color: #7ee2a0; }
+.chip.changes { background: #3a3215; color: #f0c048; }
+.rel-tech { margin-top: 26px; color: var(--muted, #9aa3b2); font-size: 13px; }
+.seq-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 10px 12px; margin-bottom: 10px; border-radius: 10px; background: #12355e; }
+.seq-bar.ended { background: #3a3215; outline: 2px solid #d29922; }
+.seq-bar .seq-info { flex: 1 1 320px; font-size: 16px; }
+.seq-bar .seq-info b { font-size: 18px; }
+.seq-bar .btn { font-size: 16px; padding: 10px 14px; }
+.rel-card h2, .rel-head h1 { text-transform: none; letter-spacing: normal; color: inherit; }
+body.seq #videosPanel, body.seq .who-strip, body.seq #who, body.seq #liveLink { display: none !important; }
+body.seq .main { grid-template-columns: minmax(0, 1fr) minmax(300px, 380px); }

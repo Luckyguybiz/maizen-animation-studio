@@ -260,6 +260,25 @@ function cacheWhere() {
     `Кэш кадров: ${GB(w.bytes)}, планов ${w.segments}; на диске ${String(w.real).slice(0, 2)} свободно ${w.disk ? GB(w.disk.free) : '?'}${low ? ` (меньше нормы ${w.needGb || 300} ГБ)` : ''}; ничего не вытесняется`);
 }
 
+/** Выпуски первым блоком (просьба владельца 26.11.2026: «готовятся 2 выпуска — какие, как называются, что я сейчас
+ *  проверяю»): данные /api/releases (studio/lib/releases.mjs); смотреть по порядку — на сайте проверки */
+function releasesBlock() {
+  const rels = V.releases || [];
+  if (!rels.length) return '';   // (replaceChildren пишет null буквами)
+  const n = rels.length, word = n % 10 === 1 && n % 100 !== 11 ? 'выпуск' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'выпуска' : 'выпусков';
+  return h('div', { class: 'ready-rel' },
+    h('div', { class: 'ready-rel-h' }, `Готовятся ${n} ${word}`),
+    ...rels.map((r) => h('div', { class: 'ready-rel-card' },
+      h('div', { class: 'ready-rel-title' }, r.title),
+      r.youtube ? h('div', { class: 'muted' }, `На YouTube: «${r.youtube}»`) : null,
+      h('div', { class: 'ready-rel-need' }, r.need),
+      h('div', { class: 'muted' }, `Одобрено ${r.approved} из ${r.total} · длина ${r.lengthText}`),
+      h('div', { class: 'ready-rel-steps' }, ...r.steps.map((x) => h('span', { class: `st ${x.state}`, title: x.stateRu }, x.name))),
+      h('div', { class: 'ready-wait-btns' },
+        r.waiting ? h('a', { class: 'btn', href: `/review/#r=${encodeURIComponent(r.id)}&seq=1`, target: '_blank', rel: 'noopener' }, `Смотреть по порядку (${r.waiting})`) : h('span', { class: 'muted' }, 'Сейчас смотреть нечего'),
+        h('a', { class: 'btn small ghost', href: `/review/#r=${encodeURIComponent(r.id)}`, target: '_blank', rel: 'noopener' }, 'Все сцены')))));
+}
+
 function render() {
   const st = V.st;
   if (!st) return;
@@ -276,6 +295,7 @@ function render() {
   const sum = (list) => list.filter((x) => x.url).reduce((a, x) => a + (x.duration || 0), 0);
   const top = V.list.scrollTop;
   V.list.replaceChildren(
+    releasesBlock(),
     h('div', { class: 'ready-wait' },
       h('div', { class: 'ready-wait-t' }, 'Ждёт вашего решения'),
       ...waiting.map((w) => h('div', { class: 'ready-wait-item', 'data-id': w.id },
@@ -340,6 +360,10 @@ export function show(root, st, go) {
     V.scenesAt = Date.now();
     Promise.all(V.filmKeys.map((ep) => fetch(`/api/review/scenes?ep=${encodeURIComponent(ep)}`).then((r) => (r.ok ? r.json() : null)).catch(() => null)))
       .then((list) => { let any = false; list.forEach((x, i) => { if (x) { V.scenes[V.filmKeys[i]] = x; any = true; } }); if (any) render(); });
+  }
+  if (Date.now() - (V.relAt || 0) > 15000) {
+    V.relAt = Date.now();
+    fetch('/api/releases').then((r) => (r.ok ? r.json() : null)).then((x) => { if (x) { V.releases = x.releases || []; render(); } }).catch(() => {});
   }
   if (Date.now() - V.pipeAt > 15000) {
     V.pipeAt = Date.now();

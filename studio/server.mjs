@@ -26,6 +26,7 @@ import * as SceneFit from './lib/scenefit.mjs';
 import * as Resume from './lib/resume.mjs';
 import * as FinalPieces from './lib/finalpieces.mjs';
 import * as MontageGate from './lib/montagegate.mjs';
+import * as Releases from './lib/releases.mjs';
 import * as Board from './lib/board.mjs';
 import * as OAI from './lib/oaicheck.mjs';
 import { speedReport } from './lib/speed.mjs';
@@ -810,7 +811,8 @@ async function handleApi(req, res, url) {
   if (p === '/api/resources' && m === 'GET') return json(res, 200, resources.snapshot());
   if (p === '/api/sessions' && m === 'GET') return json(res, 200, lanesBody());
   if (p === '/api/deadlines' && m === 'GET') return json(res, 200, deadlinesForLanes());
-  if (p === '/api/pipeline' && m === 'GET') return json(res, 200, pipelineState());   // конвейер фильма (lib/pipeline.mjs, ROLES.md)
+  if (p === '/api/pipeline' && m === 'GET') return json(res, 200, pipelineState());
+  if (p === '/api/releases' && m === 'GET') return json(res, 200, { releases: (await siteHeavy()).releases || [] });   // выпуски: первый экран «Готового» и сайта   // конвейер фильма (lib/pipeline.mjs, ROLES.md)
   if (p === '/api/tempo' && m === 'GET') return json(res, 200, tempoBody());   // темп против эталона (studio/tempo, монтажёр)
   if (p === '/api/budget' && m === 'GET') return json(res, 200, budgetState());   // бюджет: заказы ElevenLabs (lib/budget.mjs, tools/eleven_gate.py)
   if (p === '/api/soft' && m === 'GET') return json(res, 200, softBody());   // очередь «Софт» (lib/soft.mjs, ENGINEER.md)
@@ -934,7 +936,7 @@ async function handleApi(req, res, url) {
     if (by === 'owner-chat' && !(typeof body.quote === 'string' && body.quote.trim().length >= 3)) return fail(res, 400, 'одобрение из чата: нужна цитата владельца (quote)');
     if (typeof body.scene === 'string' && body.scene) {
       let r;
-      try { r = sceneDecision(ep, body.scene.slice(0, 80), body.action, { by, note: by === 'owner-chat' ? `«${body.quote.trim().slice(0, 300)}»` : body.note }); } catch (e) { return fail(res, e.status || 400, e.message); }
+      try { r = sceneDecision(ep, body.scene.slice(0, 80), body.action, { by, note: by === 'owner-chat' ? `«${body.quote.trim().slice(0, 300)}»` : body.note, sinceOpen: Number(body.sinceOpen) }); } catch (e) { return fail(res, e.status || 400, e.message); }
       return json(res, 200, { ok: true, scenes: r.scenes, review: r.film?.review || null, final: r.film?.final || null });
     }
     let r;
@@ -1079,10 +1081,10 @@ function closeFixedOnApproval(ep, sceneId, title, by) {
   return { closed, kept };
 }
 
-function sceneDecision(ep, scene, action, { by, note }) {
+function sceneDecision(ep, scene, action, { by, note, sinceOpen }) {
   let was = null;
   try { was = sceneReviews(ep).scenes.find((x) => x.id === String(scene))?.state || null; } catch { /* решится ниже */ }
-  const r = decideScene(ep, scene, action, { by, note });
+  const r = decideScene(ep, scene, action, { by, note, sinceOpen });
   if (action !== 'changes' && was !== 'approved') startSceneVoices(ep, r.scene.id);
   if (action !== 'changes') { try { closeFixedOnApproval(ep, r.scene.id, r.scene.title, by); } catch (e) { log(`закрытие правок одобрением: ${e.message}`); } }
   siteCache = null;
@@ -1262,7 +1264,16 @@ function siteHeavy() {
     let steps = [];
     try { steps = (await productionState('episode1', { events: recent, running: runningList() })).steps.map((x) => ({ key: x.key, title: x.title, status: x.status, summary: scrub(x.summary || '') })); }
     catch (e) { log(`сайт проверки: шаги эпизода не прочитаны: ${e.message}`); }
-    return { videos: [...films.sort(newest), ...scenes.sort(newest), ...pieces], steps };
+    // выпуски для первого экрана (lib/releases.mjs): сцены фильмов с их роликами, по порядку сюжета
+    let releases = [];
+    try {
+      const all = [...films, ...scenes, ...pieces];
+      const urlOf = (id) => all.find((v) => v.id === id && !v.pending)?.url || null;
+      const byFilm = {};
+      for (const v of all) if (Array.isArray(v.scenes) && !v.montage && !v.old) byFilm[String(v.id).replace(/-film$/, '')] ||= v.scenes;
+      releases = Releases.releasesBody({ films: byFilm, videoUrl: urlOf });
+    } catch (e) { log(`выпуски: ${e.message}`); }
+    return { videos: [...films.sort(newest), ...scenes.sort(newest), ...pieces], steps, releases };
   })();
   siteCache = { at: now, p };
   p.catch(() => { if (siteCache && siteCache.p === p) siteCache = null; });
@@ -1288,7 +1299,7 @@ function siteWorkers() {
 }
 
 async function siteBody(me) {
-  const { videos, steps } = await siteHeavy();
+  const { videos, steps, releases } = await siteHeavy();
   const counts = (pred) => { const c = N.countNotes(notes.filter(pred)); return { open: c.open || 0, in_progress: c.in_progress || 0, fixed: c.fixed || 0, verified: c.verified || 0, total: c.total }; };
   const q = queueState({ clean: false });
   const forOwner = me.role === 'owner';
@@ -1327,6 +1338,7 @@ async function siteBody(me) {
       waiting: q.waiting.map((t) => ({ label: scrub(t.label || ''), session: t.session || NO_SESSION, position: t.position })),
     },
     steps,
+    releases: releases || [],
   });
 }
 
@@ -1777,7 +1789,7 @@ const GATE_JSON = new Set(['.json']);
 // каждый модуль, который грузит ui/app.js: без ready.js (25.11) страница у вошедшего не открывалась вовсе
 const GUEST_UI = new Map(['style.css', 'app.js', 'panels.js', 'stage.js', 'util.js', 'ready.js', 'soft.js'].map((f) => [`/${f}`, f]));
 const GUEST_API = new Set(['/api/state', '/api/events', '/api/feed', '/api/stage/plans', '/api/stage/meta', '/api/stage/frames', '/api/resources', '/api/sessions',
-  '/api/deadlines', '/api/models', '/api/downloads', '/api/gpu', '/api/production', '/api/review', '/api/publish', '/api/soft', '/api/pipeline', '/api/tempo', '/api/assets']);
+  '/api/deadlines', '/api/models', '/api/downloads', '/api/gpu', '/api/production', '/api/review', '/api/publish', '/api/soft', '/api/pipeline', '/api/tempo', '/api/assets', '/api/releases']);
 let studioPage = null;   // { mtime, csp }: страница студии несёт встроенную карту модулей, её отпечаток идёт в защиту страницы
 function studioCsp() {
   const file = path.join(UI, 'index.html');
@@ -1997,7 +2009,7 @@ const gateServer = http.createServer(async (req, res) => {
       if (!(body.action === 'approve' || body.action === 'changes' || (body.action === 'approve_notes' && typeof body.scene === 'string'))) return fail(res, 400, 'action: approve (всё готово) или changes (нужны правки)');
       if (typeof body.scene === 'string' && body.scene) {
         let r;
-        try { r = sceneDecision(ep, body.scene.slice(0, 80), body.action, { by: me.role === 'owner' ? 'owner' : `manager:${me.name}` }); } catch (e) { return fail(res, e.status || 400, e.message); }
+        try { r = sceneDecision(ep, body.scene.slice(0, 80), body.action, { by: me.role === 'owner' ? 'owner' : `manager:${me.name}`, sinceOpen: Number(body.sinceOpen) }); } catch (e) { return fail(res, e.status || 400, e.message); }
         log(`ворота: ${me.name}: ${ep}, сцена ${body.scene}: ${body.action === 'approve' ? 'одобрена' : 'нужны правки'}`);
         return json(res, 200, { ok: true, scenes: { ...r.scenes, scenes: r.scenes.scenes.map(({ print: _p, ...x }) => x), scene: (({ print: _p, ...x }) => x)(r.scenes.scene) }, review: r.film ? siteReview(r.film.review) : null });
       }
