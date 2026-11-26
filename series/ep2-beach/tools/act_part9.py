@@ -10,6 +10,8 @@ with after(2):
                    'BOSS': actor(*P(-9, -6), yaw_to(P(-9, -6), MIK_B), 'sneak', 'smug', act=[{'t': 0.0, 'walk': [list(P(-6.5, -4))], 'dur': 2.0}]),
                    'P1': actor(*P(-11, -8), yaw_to(P(-11, -8), MIK_B), 'sneak', 'smug', act=[{'t': 0.1, 'walk': [list(P(-8.5, -6))], 'dur': 1.9}])},
              cam('MIK', *top((X0 - 3, Z0 - 2), 13.0), 56), light=MOON)
+    for k in (0.25, 0.75, 1.25, 1.7):   # (the standard, 26.11: a shot of action without a sound) their tiptoes in the sand
+        cue(t + k, f'block/sand/sand{1 + int(k * 2)}', -16)
     t = shot(2.0, {'BOSS': actor(*P(-6.5, -4), yaw_to(P(-6.5, -4), MIK_B), 'sneak', 'smug', act=[{'t': 0.0, 'walk': [list(P(-4.5, -3))], 'dur': 0.7}, {'t': 0.8, 'pose': 'shocked_freeze'}, {'t': 1.5, 'pose': 'sneak'}]),
                    'P1': actor(*P(-8.5, -5.5), yaw_to(P(-8.5, -5.5), MIK_B), 'sneak', 'smug', act=[{'t': 0.05, 'walk': [list(P(-6.5, -4.5))], 'dur': 0.7}, {'t': 0.8, 'pose': 'scared_hands_up'}, {'t': 1.5, 'pose': 'sneak'}]),
                    'P2': actor(*P(-10.5, -7), yaw_to(P(-10.5, -7), MIK_B), 'sneak', 'smug', act=[{'t': 0.1, 'walk': [list(P(-8.5, -6))], 'dur': 0.7}, {'t': 0.8, 'pose': 'shocked_freeze'}, {'t': 1.5, 'pose': 'sneak'}]),

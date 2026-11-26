@@ -10,7 +10,11 @@ with after(8):
     cue(t + 0.3, 'ambient/underwater/additions/bubbles2', -16)
     t = shot(2.5, {'MIKF': actor(*FAR, 240, 'idle_relaxed', 'closed', act=snore(0.0, 2.5) + [{'t': 1.0, 'move': [4.0, -6.0], 'dur': 1.5}], dy=-1.9)},
              cam('MIKF', [FAR[0] + 10, 4.0, FAR[1] + 6], [FAR[0] + 0.5, 1.0, FAR[1] - 1], 50), light=SUN,
-             props=[prop('dolphin', [FAR[0] - 3, -1.5, FAR[1] + 3], to=[FAR[0] + 2.5, SEA_Y, FAR[1] - 3], tm=0.2, dur=2.2, arc=2.5, scale=0.5)],
+             # (the check, 26.11: the prop kept the scale 0.5 of the old dolphin of five blocks; the game's dolphin is 18 times
+             # finer, and it went over the lens filling the frame, through Mikey): the game's dolphin at its size, its tail
+             # beating, comes up behind him on the far side and noses the ring out to sea alongside him
+             props=critter(['dolphin_up', 'dolphin', 'dolphin_down', 'dolphin'], [FAR[0] - 5.0, -1.5, FAR[1] + 3.0], to=[FAR[0] - 2.5, -0.6, FAR[1] + 1.5], t0=0.0, t1=1.0, every=0.08, tm=0.2, dur=0.8, scale=1 / 11, arc=1.5)
+             + critter(['dolphin_up', 'dolphin', 'dolphin_down', 'dolphin'], [FAR[0] - 2.5, -0.6, FAR[1] + 1.5], to=[FAR[0] + 1.5, -0.6, FAR[1] - 4.5], t0=1.0, every=0.12, tm=1.0, dur=1.5, scale=1 / 11),
              fx=[{'type': 'splash', 't': 0.4, 'at': [FAR[0] - 2, SEA_Y + 0.2, FAR[1] + 2], 'count': 20}, {'type': 'splash', 't': 2.3, 'at': [FAR[0] + 2.5, SEA_Y + 0.2, FAR[1] - 3], 'count': 14}])
     cue(t + 0.4, 'liquid/splash', -8)
     cue(t + 2.3, 'liquid/splash2', -8)
@@ -24,4 +28,6 @@ for g in ('slide', 'wall', 'ground'):
     for k in (9, 10, 16):
         for w in ('MIKF', 'JJ', 'SIS'):
             accept_final(f'{g} {w}@{k}', 'в воде у берега и на уточке')
-accept_final('wall dolphin@10', 'дельфин выныривает из воды')
+for _d in ('dolphin', 'dolphin_up', 'dolphin_down'):
+    for g in ('wall', 'ground'):
+        accept_final(f'{g} {_d}@10', 'дельфин выныривает из воды и плывёт у поверхности')

@@ -7,7 +7,7 @@ RING_SAND = lambda t0: [{'type': 'crumbs', 't': round(t0 + k * 0.25, 2), 'at': [
 
 # 1, after shot 3: low at her feet, red sparks, the sand round her lifting in a ring
 with after(3):
-    t = shot(1.5, {'DSIS': actor(*SIS_S, 180, 'power_spread', 'anger', dy=3.0)},
+    t = shot(1.5, {'DSIS': actor(*SIS_S, 180, 'power_spread', 'anger', act=cast(0.3, 1.5, 'push_hands', 'power_spread', 0.6), dy=3.0)},
              cam('DSIS', [SIS_S[0] + 2.0, 0.8, SIS_S[1] + 6.0], [SIS_S[0], 4.0, SIS_S[1]], 50), light=SUN,
              fx=AURA() + RING_SAND(0.1) + [fx('spark', 'DSIS', 0.3, color=RED, count=14)])
     cue(t + 0.1, 'random/fizz', -6)
@@ -24,32 +24,32 @@ with after(4):
     cue(t, 'entity/player/attack/sweep3', -6)
     cue(t + 0.9, 'entity/player/attack/sweep2', -8)
     G = (GREAT[0], GREAT[1])
-    t = shot(1.0, {'DSIS': actor(*SIS_S, 0, 'push_hands', 'anger', dy=3.0)},
+    t = shot(1.0, {'DSIS': actor(*SIS_S, 0, 'power_spread', 'anger', act=thrust(0.05), dy=3.0)},
              cam('DSIS', [G[0] + 10, 5.0, G[1] + 32], [G[0], 3.0, G[1] + 6], 48), light=SUN, back=True,
              props=[great('castle_great1', at=[G[0], -6, G[1]], to=[G[0], 0, G[1]], tm=0.0, dur=0.9, ease='out')],
              fx=[{'type': 'crumbs', 't': k, 'at': [G[0] + 4, 0.5, G[1] + 9], 'tex': 'sand'} for k in (0.1, 0.4, 0.7)])
     cue(t + 0.1, 'block/sand/sand13', -4)
-    t = shot(1.0, {'DSIS': actor(*SIS_S, 0, 'push_hands', 'anger', dy=3.0)},
+    t = shot(1.0, {'DSIS': actor(*SIS_S, 0, 'power_spread', 'anger', act=thrust(0.3), dy=3.0)},
              cam('DSIS', [G[0] - 24, 2.0, G[1] + 34], [G[0] - 8.5, 7.0, G[1] + 8.5], 50), light=SUN, back=True,
              props=[great('castle_great1'), prop('tower_fall', [G[0] - 8.5, -6, G[1] + 8.5], to=[G[0] - 8.5, 0, G[1] + 8.5], tm=0.0, dur=0.5, ease='out', scale=0.85)],
              fx=[{'type': 'poof', 't': 0.4, 'at': [G[0] - 8.5, 0.5, G[1] + 8.5], 'color': [230, 215, 160]}])
     cue(t + 0.3, 'random/pop', -4)
-    t = shot(1.0, {'DSIS': actor(*SIS_S, 0, 'push_hands', 'anger', dy=3.0)},
+    t = shot(1.0, {'DSIS': actor(*SIS_S, 0, 'power_spread', 'anger', act=thrust(0.3), dy=3.0)},
              cam('DSIS', [G[0] + 26, 2.0, G[1] + 34], [G[0] + 8.5, 8.0, G[1] + 8.5], 50), light=SUN, back=True,
              props=[great('castle_great1'), prop('tower_fall', [G[0] - 8.5, 0, G[1] + 8.5], scale=0.85),
                     prop('tower_fall', [G[0] + 8.5, -8, G[1] + 8.5], to=[G[0] + 8.5, 0, G[1] + 8.5], tm=0.0, dur=0.5, ease='out', scale=1.1)],
              fx=[{'type': 'poof', 't': 0.4, 'at': [G[0] + 8.5, 0.5, G[1] + 8.5], 'color': [230, 215, 160]}])
     cue(t + 0.3, 'random/pop', -3)
-    t = shot(1.0, {'DSIS': actor(*SIS_S, 0, 'power_spread', 'anger', dy=3.0)},
+    t = shot(1.0, {'DSIS': actor(*SIS_S, 0, 'power_spread', 'anger', act=thrust(0.15), dy=3.0)},
              cam('DSIS', [G[0] + 3, 5.0, G[1] + 30], [G[0], 5.0, G[1] + 8], 46), light=SUN, back=True,
              props=[great('castle_great2', at=[G[0], -2, G[1]], to=[G[0], 0, G[1]], tm=0.0, dur=0.8, ease='out')],
              fx=[{'type': 'crumbs', 't': 0.2, 'at': [G[0], 1.5, G[1] + 9.5], 'tex': 'sand'}])
     cue(t + 0.2, 'block/sand/sand15', -4)
-    t = shot(1.0, {'DSIS': actor(*SIS_S, 0, 'power_spread', 'anger', dy=3.0)},
+    t = shot(1.0, {'DSIS': actor(*SIS_S, 0, 'power_spread', 'anger', act=thrust(0.3), dy=3.0)},
              cam('DSIS', [G[0] + 6, 30.0, G[1] + 18], [G[0], 24.0, G[1]], 40), light=SUN, back=True,
              props=[great('castle_great3')])
     cue(t + 0.3, 'note/pling', -4)
-    t = shot(1.5, {'DSIS': actor(*SIS_S, 0, 'power_spread', 'anger', dy=3.0)},
+    t = shot(1.5, {'DSIS': actor(*SIS_S, 0, 'power_spread', 'anger', act=thrust(0.1, 'push_hands', 'power_spread'), dy=3.0)},
              cam('DSIS', *top(G, 42.0), 56), light=SUN, back=True, props=[great('castle_great3')],
              fx=[{'type': 'poof', 't': 0.1 + k * 0.1, 'at': [G[0] + 12 * dx, 0.5, G[1] + 12 * dz], 'count': 10, 'color': [230, 215, 160]}
                  for k, (dx, dz) in enumerate(((1, 0), (0, 1), (-1, 0), (0, -1), (0.7, 0.7), (-0.7, -0.7), (0.7, -0.7), (-0.7, 0.7)))])

@@ -35,7 +35,7 @@ def P(dx, dz):
 
 # 1. the beach at night, the moon over the sea; the towel and the sleeping Mikey far off, lanterns on the boardwalk
 t = shot(3.0, {'MIK': actor(*MIK_B, 0, 'lying_back', 'closed', act=snore(0.0, 3.0))},
-         cam('MIK', [X0 + 2.5, 7.0, Z0 - 13.0], [X0, 0.6, Z0 + 0.5], 50, move='push', amt=0.15), light=MOON, props=[SPADE], establish=True)   # (the manager, #235; the owner, #270: an umbrella hid him): from the sea, between the umbrellas, Mikey asleep on his towel in the middle
+         cam('MIK', [X0 + 4.0, 10.0, Z0 - 21.0], [X0, 0.6, Z0 + 0.5], 50, move='push', amt=0.15), light=MOON, props=[SPADE], establish=True)   # (the manager, #235; the owner, #270: an umbrella hid him): from the sea, between the umbrellas, Mikey asleep on his towel in the middle; (the standard, 26.11: the first sight of the beach is wide, the lens 24 studs off, 20 after the push)
 cue(t + 0.3, 'note/harp', -12)
 cue(t + 1.4, 'note/harp', -12)
 

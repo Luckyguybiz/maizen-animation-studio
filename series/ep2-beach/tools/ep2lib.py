@@ -173,7 +173,7 @@ ITEMS = {'spade', 'spade_gold', 'spade_wood', 'slice', 'shovel', 'shovel_gold', 
 def prop(kind, at, **kw):
     p = {'kind': kind, 'at': [round(v, 3) for v in at]}
     for k, v in kw.items():
-        p[k] = [round(x, 3) for x in v] if isinstance(v, (list, tuple)) else v
+        p[k] = [round(x, 3) if isinstance(x, (int, float)) else x for x in v] if isinstance(v, (list, tuple)) else v
     if kind in ITEMS and 'hand' not in p and isinstance(p.get('scale'), (int, float)):
         p['scale'] = round(p['scale'] * 16, 3)
     return p
@@ -231,26 +231,30 @@ def yaw_to(frm, to):
     return round(math.degrees(math.atan2(-(to[0] - frm[0]), -(to[1] - frm[1]))), 1)
 
 
-def critter(frames, at, to=None, t0=0.0, t1=None, every=0.12, tm=0.0, dur=None, scale=1 / 12, yaw=None, arc=0.0, y=0.0):
+def critter(frames, at, to=None, t0=0.0, t1=None, every=0.12, tm=0.0, dur=None, scale=1 / 12, yaw=None, arc=0.0, y=0.0, ground=None):
     """a creature that moves by the frames of its model (game_cells.py: chicken, chicken_step1 ...), shown in turn every
-    `every` seconds from t0 to t1, all of them on the same way (from `at` to `to` between tm and tm + dur, turned along
-    it: the front of a model is -x). Returns props."""
+    `every` seconds from t0 to t1, on its way (from `at` to `to` between tm and tm + dur, turned along it: the front of a
+    model is -x). One record for its whole time (the engine, 26.11: a record a frame made the crab blink out between
+    them and walk on the air, #276-#278; 442 records of crab in part 5): `ground` stands it on what is under it, as a
+    crab or a chicken on the sand does; a creature in the air (an arc, a height) or in the water is not grounded.
+    Returns props."""
     import math
     at = [at[0], y, at[1]] if len(at) == 2 else list(at)
     if to is not None:
         to = [to[0], y, to[1]] if len(to) == 2 else list(to)
         if yaw is None:
             yaw = round(math.degrees(math.atan2(to[2] - at[2], -(to[0] - at[0]))), 1)
-    t1 = t1 if t1 is not None else 8.0          # to the end of the shot, however long its lines make it (pace)
-    out, t, k = [], t0, 0
-    while t < t1 - 1e-3:
-        e = {'t0': round(t, 3), 't1': round(min(t1, t + every), 3)}
-        if to is not None:
-            e.update(to=to, tm=tm, dur=dur if dur is not None else t1 - tm, arc=arc)
-        out.append(prop(frames[k % len(frames)], at, scale=scale, yaw=yaw or 0, **e))
-        t += every
-        k += 1
-    return out
+    if ground is None:
+        high = max(at[1], to[1] if to is not None else at[1]) > 0.6 or (to is not None and arc > 0.6)
+        ground = frames[0].startswith(('crab', 'chicken')) and not high
+    e = {'frames': list(frames), 'every': every, 't0': round(t0, 3)}
+    if t1 is not None:
+        e['t1'] = round(t1, 3)
+    if to is not None:
+        e.update(to=to, tm=tm, dur=dur if dur is not None else (t1 if t1 is not None else 8.0) - tm, arc=arc)
+    if ground:
+        e['ground'] = True
+    return [prop(frames[0], at, scale=scale, yaw=yaw or 0, **e)]
 
 
 def worn_crab(part='Head', at=(0, -0.15, -0.75), turn=(0, 90, 0), scale=1 / 26, t0=0.0, t1=8.0, every=0.14):
@@ -324,6 +328,23 @@ def busy(a, b, t0, t1, step=0.5, face=None):
     if face:
         e['face'] = face
     return [e]
+
+
+def cast(t0, t1, first='push_hands', then='power_spread', every=0.8):
+    """a body that works a power by the beat (the coordinator, 26.11: the hero of a shot does what its beat is, not a
+    sway; the standard counted the sister frozen in one pose while her castle rose): it thrusts its hands, spreads them,
+    thrusts again, a beat every `every` seconds, a pose to the next over 0.3 s"""
+    out, t, k = [], t0, 0
+    while t < t1 - 0.3:
+        out.append({'t': round(t, 2), 'pose': first if k % 2 == 0 else then, 'dur': 0.3})
+        t += every
+        k += 1
+    return out
+
+
+def thrust(t, wind='power_spread', push='push_hands'):
+    """one beat of a power: the arms wide, then the thrust of the hands at `t` (as the wall or the tower pops up)"""
+    return [{'t': 0.0, 'pose': wind}, {'t': round(t, 2), 'pose': push, 'dur': 0.2}]
 
 
 def sway(t0, t1, deg=3.0, every=0.9, lift=0.0):
@@ -521,6 +542,100 @@ def fidget(gap=0.6):
             if not any(x.get('sway') for x in acts) and not any('walk' in x or 'move' in x for x in acts) and not turns                     and (holes or (not moves and swayed < 0.5 * s['dur'])):
                 acts.extend(sway(0.05, s['dur']))
             a['act'] = acts
+
+
+# the hands a body talks with, by its face (no pose that brings a hand over the face or points into the lens: the rule
+# hand of the standard, and a finger at the lens reads as a hand over the face)
+TALK = {
+    'anger': ['angry_fists', 'hands_on_hips'], 'shout': ['angry_fists', 'hands_on_hips'],
+    'joy': ['open_palms_explain', 'hands_up_small', 'point_side_happy'], 'laugh': ['open_palms_explain', 'hands_up_small'],
+    'smug': ['arms_crossed_smug', 'evil_rub_hands', 'hands_on_hips'],
+    'surprise': ['hands_up_small', 'open_palms_explain'],
+    'worry': ['stand_worried', 'open_palms_explain', 'shrug'], 'fear': ['stand_worried', 'hands_up_small'],
+    'sad': ['shrug', 'stand_worried'],
+}
+TALK_CALM = ['open_palms_explain', 'shrug', 'hands_on_hips']
+# a body in these poses has its hands taken (it sits, lies, swims, carries, holds, digs, runs, casts) or is in an
+# action of its own: it is not given hands to talk with
+NO_TALK = ('sit', 'lie', 'lying', 'sleep', 'swim', 'dig', 'carry', 'crouch', 'run', 'walk', 'float', 'power', 'fall', 'kneel',
+           'crawl', 'hole', 'pit', 'hug', 'reach', 'eat', 'hold', 'throw', 'wind_up', 'punch', 'scream', 'cower', 'flinch', 'drag',
+           'pull', 'push', 'salute', 'wave', 'dizzy', 'look_at_phone', 'trophy', 'cheer', 'jump', 'dance', 'cry', 'climb', 'sneak')
+
+
+def talk_gestures(step=0.9, most=3):
+    """(the coordinator, 26.11, by the owner's notes #284, #286: «ничего не происходит, просто стоят»; the standard's still
+    and frozen counted the hero of a shot standing through its own line): a body that says a line standing, its hands
+    free and still through it, talks with its hands by its face: a gesture at the start of the line and one every
+    `step` seconds (at most `most`), its own pose back after the line. No hop, no sway: a pose to the next pose."""
+    starts, t = [], 0.0
+    for sh in S['shots']:
+        starts.append(t); t += sh['dur']
+    n = 0
+    for l in S.get('lines', []):
+        l0, l1 = l['t'], l['t'] + l.get('dur', 0)
+        for si, sh in enumerate(S['shots']):
+            a0, a1 = starts[si], starts[si] + sh['dur']
+            if min(l1, a1) - max(l0, a0) < 0.6:
+                continue
+            a = sh['actors'].get(l['who'])
+            if not a or a.get('life') is False or a.get('props') or (len(a.get('place', [])) > 3 and a['place'][3] < -0.3):
+                continue
+            acts = a.get('act', [])
+            poses = [str(a.get('pose', ''))] + [str(x.get('pose', '')) for x in acts if 'pose' in x]
+            if any(w in p for p in poses for w in NO_TALK):
+                continue
+            # (the line's stretch in this shot, times of the shot)
+            s0, s1 = max(l0, a0) - a0, min(l1, a1) - a0
+            if any(('walk' in x or 'move' in x or 'dig' in x) and x.get('t', 0) < s1 and x.get('t', 0) + x.get('dur', 0) > s0 for x in acts):
+                continue
+            own = [x for x in acts if 'pose' in x and s0 - 0.1 <= x.get('t', 0) <= s1]
+            if len(own) >= 2:
+                continue
+            # the face it says the line with, and the pose it stands in
+            face, base = str(a.get('face', 'calm')), str(a.get('pose', 'stand_neutral'))
+            for x in sorted(acts, key=lambda y: y.get('t', 0)):
+                if x.get('t', 0) <= s0 + 0.05:
+                    face = str(x.get('face', face)); base = str(x.get('pose', base))
+            talk = next((v for k, v in TALK.items() if face.startswith(k)), TALK_CALM)
+            talk = [p for p in talk if p != base] or talk
+            added, k = [], 0
+            g = max(0.05, s0 - 0.05)
+            while g < s1 - 0.35 and len(added) < most:
+                if not any('pose' in x and abs(x.get('t', 0) - g) < 0.35 for x in acts):
+                    added.append({'t': round(g, 2), 'pose': talk[k % len(talk)], 'dur': 0.3}); k += 1
+                g += step
+            if not added:
+                continue
+            back = s1 + 0.15
+            if back < sh['dur'] - 0.2 and not any('pose' in x and x.get('t', 0) > s1 - 0.1 for x in acts):
+                added.append({'t': round(back, 2), 'pose': base, 'dur': 0.3})
+            a['act'] = acts + added
+            n += 1
+    return n
+
+
+def waves():
+    """a wave is a hand that waves: where a body stands in the pose wave_hi and the plan gives it no cycle of a wave,
+    the engine's wave (the arm beside the head, side to side twice a second) for the time of that pose (the standard
+    counted the raised arm as a body standing still: part 7, Mikey's hello)"""
+    n = 0
+    for s in S['shots']:
+        for a in s['actors'].values():
+            acts = a.get('act', [])
+            if any(x.get('cycle') == 'wave' for x in acts):
+                continue
+            marks = sorted([(0.0, str(a.get('pose', '')))] + [(x.get('t', 0.0), str(x['pose'])) for x in acts if 'pose' in x])
+            add = []
+            for i, (t, p) in enumerate(marks):
+                if 'wave' not in p:
+                    continue
+                end = marks[i + 1][0] if i + 1 < len(marks) else s['dur']
+                if end - t >= 0.45:
+                    add.append({'t': round(t + 0.1, 2), 'cycle': 'wave', 'cdur': round(min(end - t - 0.15, 2.5), 2)})
+            if add:
+                a['act'] = acts + add
+                n += 1
+    return n
 
 
 def air(need=1.52):
@@ -724,7 +839,7 @@ def game_creatures():
         out = []
         for p in props:
             kind = p.get('kind')
-            if kind not in ('gull', 'crab'):
+            if kind not in ('gull', 'crab') or 'frames' in p:   # (a creature of critter() is one record already)
                 out.append(p)
                 continue
             t0, t1 = p.get('t0', 0.0), p.get('t1', 8.0)
@@ -743,19 +858,14 @@ def game_creatures():
                 dx, dz = p['to'][0] - p['at'][0], p['to'][2] - p['at'][2]
                 if math.hypot(dx, dz) > 0.5:
                     yaw = round(math.degrees(math.atan2(dz, -dx)), 1) + (90 if kind == 'crab' else 0)   # a crab walks sideways
-            t, k = t0, 0
-            while t < t1 - 1e-3:
-                q = {kk: v for kk, v in p.items() if kk not in ('t0', 't1', 'kind', 'scale', 'yaw', 'spin')}
-                q.update(kind=frames[k % len(frames)], scale=round(scale, 4), yaw=yaw)
-                if flying:
-                    q['spin'] = p.get('spin', 720)
-                if k or 't0' in p:
-                    q['t0'] = round(t, 3)
-                if t + every < t1 - 1e-3 or 't1' in p:
-                    q['t1'] = round(min(t1, t + every), 3)
-                out.append(q)
-                t += every
-                k += 1
+            # one record for its whole time (the engine, 26.11: frames, every; a crab on the sand stands on it)
+            q = {kk: v for kk, v in p.items() if kk not in ('kind', 'scale', 'yaw', 'spin')}
+            q.update(kind=frames[0], frames=frames, every=every, scale=round(scale, 4), yaw=yaw)
+            if flying:
+                q['spin'] = p.get('spin', 720)
+            elif kind == 'crab' and max(p['at'][1], p.get('to', p['at'])[1]) <= 0.6:
+                q['ground'] = True
+            out.append(q)
         sh['props'] = out
 
 
@@ -818,6 +928,12 @@ def done(music=None):
     sea_life()
     moved = unlate()
     air()
+    talked = talk_gestures()
+    waved = waves()
+    if waved:
+        print(f'{pid}: {waved} bodies wave their hands')
+    if talked:
+        print(f'{pid}: {talked} speakers talk with their hands through their lines')
     fidget()
     dug = digs()
     slow_hops()

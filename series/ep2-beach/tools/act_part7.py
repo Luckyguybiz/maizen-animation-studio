@@ -30,7 +30,7 @@ with after(9):
              props=[prop('fin_helmet', [BOSS_OUT[0], 4.0, BOSS_OUT[1] - 2.0], to=[BOSS_OUT[0] + 2.0, 0.4, BOSS_OUT[1] + 0.5], tm=0.5, dur=0.6, spin=300, arc=1.5, scale=0.1, t0=0.5)],
              fx=[fx('crit', 'BOSS', 0.5, count=8)])
     cue(t + 0.5, 'damage/hit1', -4)
-    t = shot(1.5, {'BOSS': actor(BOSS_OUT[0], BOSS_OUT[1] - 2.0, yaw_to((BOSS_OUT[0], BOSS_OUT[1] - 2.0), EDGE), 'sad_slump', 'sad', dy=-1.0)},
+    t = shot(1.5, {'BOSS': actor(BOSS_OUT[0], BOSS_OUT[1] - 2.0, yaw_to((BOSS_OUT[0], BOSS_OUT[1] - 2.0), EDGE), 'sad_slump', 'sad', act=[{'t': 0.2, 'cycle': 'shake', 'cdur': 0.9}], dy=-1.0)},   # (the standard, 26.11: he stood frozen) dazed by the blow, he shakes his bare head
              cam('BOSS', [BOSS_OUT[0] + 4.0, 1.0, BOSS_OUT[1] + 2.5], [BOSS_OUT[0] + 2.0, 0.4, BOSS_OUT[1] + 0.5], 38),
              props=[prop('fin_helmet', [BOSS_OUT[0] + 2.0, 0.4, BOSS_OUT[1] + 0.5], scale=0.1, yaw=30)],
              fx=[{'type': 'splash', 't': k, 'at': [BOSS_OUT[0] + 2.0, 1.6, BOSS_OUT[1] + 0.5], 'count': 3} for k in (0.2, 0.6, 1.0)])

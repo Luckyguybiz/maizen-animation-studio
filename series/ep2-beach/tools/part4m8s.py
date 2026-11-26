@@ -156,7 +156,9 @@ accept('wall HOST@3', 'продавец кладёт дольки на прил�
 accept('wall SIS@2', 'сестра протягивает изумруд через прилавок')
 
 # 8. at the water he flops onto his rubber ring and paddles after it
-WX = MIK_A[0] + 4
+# (the check, 26.11: at MIK_A + 4 his lane went through the rock at the water, blocks x -66..-62, z -13..-9: he ran
+# over it and paddled out of it, hidden by it): east of the rock, open sand into open water
+WX = MIK_A[0] + 11.5
 # (the sheet, 26.11: he flopped twice and swam out of the frame) in the water already: he paddles after it, seen from his side
 t = shot(2.0, {'MIKF': actor(WX, -32.0, 0, 'idle_relaxed', 'anger', act=[{'t': 0.2, 'move': [0.0, -6.0], 'dur': 1.7}, {'t': 0.2, 'pose': 'push_hands'}, {'t': 1.0, 'pose': 'point_forward'}], dy=-1.9)},
          cam('MIKF', [WX + 9, 6.0, -35.0], [WX, 1.0, -35.0], 50),

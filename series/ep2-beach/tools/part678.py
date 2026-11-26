@@ -33,7 +33,7 @@ HEAP = prop('heap', [C3[0], 0, C3[1]], scale=0.6)
 part('part6')
 
 # 113. she floats over the field, the sand rising round her in a whirl
-t = shot(2.0, {'DSIS': actor(*SIS_S, 180, 'float_hover', 'anger', act=busy('float_hover', 'power_spread', 0.0, 2.0, 0.5), dy=3.0)},
+t = shot(2.0, {'DSIS': actor(*SIS_S, 180, 'float_hover', 'anger', act=cast(0.5, 2.0, 'power_spread', 'float_hover', 0.8), dy=3.0)},
          cam('DSIS', [SIS_S[0] + 16, 6.0, SIS_S[1] + 14], [SIS_S[0], 5.5, SIS_S[1]], 50, move='push', amt=0.15), light=SUN,
          fx=[fx('runes', 'DSIS', 0.0, dur=1.9, hand='Right', color=RED), fx('runes', 'DSIS', 0.0, dur=1.9, hand='Left', color=RED),
              fx('crumbs', 'DSIS', 0.3, tex='sand'), fx('crumbs', 'DSIS', 1.1, tex='sand')], establish=True)
@@ -54,7 +54,7 @@ say(t + 0.1, 'DSIS', 'HAAA!', 0.8)
 cue(t + 0.12, 'random/explode2', -8)
 
 # 115. walls of sand rise out of the beach
-t = shot(2.2, {'DSIS': actor(*SIS_S, 0, 'power_spread', 'anger', act=busy('power_spread', 'push_hands', 0.0, 2.2, 0.4), dy=3.0)},
+t = shot(2.2, {'DSIS': actor(*SIS_S, 0, 'power_spread', 'anger', act=cast(0.1, 2.2, every=0.75), dy=3.0)},
          cam('DSIS', [GREAT[0] - 4, 6.0, GREAT[1] + 40], [GREAT[0], 4.0, GREAT[1]], 52), light=SUN,
          props=[great('castle_great1', at=[GREAT[0], -11, GREAT[1]], to=[GREAT[0], 0, GREAT[1]], tm=0.1, dur=1.6, ease='out')],
          fx=[fx('crumbs', 'DSIS', k, tex='sand') for k in (0.3, 0.9, 1.5)], back=True)
@@ -69,7 +69,7 @@ t = shot(1.0, {'JJ': actor(*JJ_S, 20, 'sit_ground', 'surprise', act=shake(0.0, 1
 say(t + 0.1, 'JJ', 'Whoa...', 0.7)
 
 # 117. towers burst up at the corners
-t = shot(1.8, {'DSIS': actor(*SIS_S, 0, 'power_spread', 'anger', act=busy('push_hands', 'power_spread', 0.0, 1.8, 0.4), dy=3.0)},
+t = shot(1.8, {'DSIS': actor(*SIS_S, 0, 'power_spread', 'anger', act=cast(0.2, 1.8, every=0.7), dy=3.0)},
          cam('DSIS', [GREAT[0] + 22, 8.0, GREAT[1] + 30], [GREAT[0], 6.0, GREAT[1]], 52), light=SUN,
          props=[great('castle_great1', t1=0.2), great('castle_great2', at=[GREAT[0], -9, GREAT[1]], to=[GREAT[0], 0, GREAT[1]], tm=0.2, dur=1.2, ease='out')],
          fx=[fx('crumbs', 'DSIS', 0.4, tex='sand')])
@@ -84,7 +84,7 @@ t = shot(1.0, {'MIK': actor(*MIK_P, 230, 'hold_item_forward', 'surprise', act=[{
 cue(t + 0.55, 'random/anvil_land', -14)
 
 # 119. low: the keep shoots up to the sky, the flag on top
-t = shot(2.2, {'DSIS': actor(*SIS_S, 0, 'power_spread', 'anger', act=busy('power_spread', 'push_hands', 0.0, 2.2, 0.45), dy=3.0)},
+t = shot(2.2, {'DSIS': actor(*SIS_S, 0, 'power_spread', 'anger', act=cast(0.15, 2.2, every=0.75), dy=3.0)},
          cam('DSIS', [GREAT[0] - 6, 1.5, GREAT[1] + 34], [GREAT[0], 14.0, GREAT[1]], 56, move='push', amt=0.1), light=SUN,
          props=[great('castle_great2', t1=0.15), great('castle_great3', at=[GREAT[0], -10, GREAT[1]], to=[GREAT[0], 0, GREAT[1]], tm=0.15, dur=1.2, ease='pop')], back=True)
 cue(t + 0.2, 'block/sand/sand20', 0)

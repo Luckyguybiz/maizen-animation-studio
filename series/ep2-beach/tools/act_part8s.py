@@ -18,7 +18,7 @@ with after(7):   # (the sheet, 26.11: it came after he was already swimming) the
     t = shot(2.5, {'MIKF': actor(*R0, 180, 'run_happy', 'anger', act=[{'t': 0.0, 'walk': [[WX, -30.0]], 'dur': 1.2, 'run': True}, {'t': 1.25, 'pose': 'swim_a', 'lift': 0.5, 'dur': 0.4},
                                                                      {'t': 1.65, 'move': [0.0, -5.0], 'dur': 0.85}] + [{'t': round(1.7 + k * 0.25, 2), 'pose': 'swim_b' if k % 2 else 'swim_a'} for k in range(3)],
                                  wear=[{'kind': 'duckring', 'part': 'Torso', 'at': [0, -0.45, 0], 'scale': 0.09, 'turn': [0, 0, 0]}])},
-             cam('MIKF', [WX + 4, 12.0, -6.0], [WX, 0.8, -27.0], 56),   # (the sheet: the rocks hid him once he was in the water) high, down his way
+             cam('MIKF', [WX + 9, 4.5, -21.0], [WX, 1.2, -24.0], 56),   # (the check, 26.11: from high behind he came in big at the lens, ran over the rock and hid behind it) from his east side (the rock beyond him): the run, the flop into the water   # (the sheet: the rocks hid him once he was in the water) high, down his way
              fx=[{'type': 'splash', 't': 1.6, 'at': [WX, SEA_Y + 0.2, -31.0], 'count': 24}] + [fx('splash', 'MIKF', round(1.9 + k * 0.25, 2)) for k in range(3)])
     for k in (0.2, 0.5, 0.8, 1.1):
         cue(t + k, f'block/sand/sand{1 + int(k * 4)}', -10)
