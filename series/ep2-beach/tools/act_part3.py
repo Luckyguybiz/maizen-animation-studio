@@ -67,7 +67,7 @@ with after(7):
 with after(10):
     t = shot(1.5, {'MIK': actor(*P(-2.6, -1), yaw_to(P(-2.6, -1), P(0, -1)), 'reach_table', 'smug', act=[{'t': 0.9, 'pose': 'proud_chest_out'}]),
                    'JJ': actor(*JJ_BED, 0, 'lying_back', 'closed', act=snore(0.0, 1.5)),
-                   'SIS': actor(*SIS_L, yaw_to(SIS_L, P(-2.6, -1)), 'laugh_bend', 'laugh', act=busy('hand_to_mouth', 'laugh_bend', 0.0, 1.5, 0.5))},   # (#311: she had vanished) she giggles at it
+                   'SIS': actor(*P(2.0, 1.5), yaw_to(P(2.0, 1.5), P(-2.6, -1)), 'laugh_bend', 'laugh', act=busy('hand_to_mouth', 'laugh_bend', 0.0, 1.5, 0.5))},   # (#311: she had vanished) she giggles at it, a step in from the frame's edge (the sheet: half her face was cut off)
              cam('MIK', E(2.5, 5.6, -7.2), E(-1.0, 2.2, -1.0), 48), props=[BODY],   # (the sheet: his head was cut off) higher and further
              fx=[fx('crumbs', 'MIK', 0.2, tex='sand'), fx('crumbs', 'MIK', 0.5, tex='sand'), fx('sparkles', 'MIK', 0.95)])
     cue(t + 0.2, 'block/sand/sand2', -10)

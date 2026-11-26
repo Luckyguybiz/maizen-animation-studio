@@ -189,7 +189,7 @@ say(t + 0.1, 'MIK', 'Look at those muscles!', 1.4)
 
 # (#311, 26.11: the two pranksters were gone from every shot from here on) they have crept off towards the sea and crouch
 # there to watch him wake: the shots that look past him to the sea see them peeking and giggling
-MIK_W, SIS_W = P(-3.5, -7.5), P(3.5, -8.0)
+MIK_W, SIS_W = P(-3.5, -7.5), P(3.0, -8.5)
 
 
 def watchers(dur):
@@ -208,7 +208,7 @@ cue(t + 1.3, 'mob/chicken/step1', -8)
 
 # 39. it pecks his nose; he wrinkles it and sneezes, the chicken jumps
 t = shot(1.3, {
-    'JJ': actor(*JJ_BED, 0, 'lying_back', 'closed', act=snore(0.0, 0.6) + [{'t': 0.6, 'face': 'surprise', 'lift': 0.2, 'dur': 0.2}]), **watchers(1.3),
+    'JJ': actor(*JJ_BED, 0, 'lying_back', 'closed', act=snore(0.0, 0.6) + [{'t': 0.6, 'face': 'surprise', 'lift': 0.2, 'dur': 0.2}]),   # (the sheet: a sliver of the sister at the frame's edge) the two by the sea are off this lens
 }, cam('JJ', E(-5.5, 5.0, 2.2), E(0, 1.0, 1.2), 44, shake=0.3, shake_t=0.65),   # (the manager, #185: nobody could tell what happened) wider: the chicken at his nose and his face both clear; the sneeze a jolt of the body, not the head's jerk
     props=[BODY] + critter(PECK, FACE, t0=0.0, t1=0.65, every=0.16, scale=CHICK, yaw=180)
     + critter(FLAP, FACE, to=[FACE[0], FACE[1] + 1.2, FACE[2]], t0=0.65, every=0.08, tm=0.65, dur=0.3, scale=CHICK, yaw=180, arc=0.5))
