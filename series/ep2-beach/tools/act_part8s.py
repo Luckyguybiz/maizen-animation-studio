@@ -6,7 +6,9 @@ with after(4):
     t = shot(1.5, {'HOST': actor(*SELLER, yaw_to(SELLER, JJ_A), 'reach_table', 'joy', act=[{'t': 0.6, 'pose': 'open_palms_explain'}]),
                    'JJ': actor(*JJ_A, yaw_to(JJ_A, SELLER), 'stand_smile', 'joy', act=[{'t': 0.7, 'pose': 'eat_bite', 'face': 'closed'}])},
              cam('JJ', *lens(JJ_A, SELLER, 5.5, 4.4, -1.5), 46),
-             props=[prop('slice', [SX + dx, 3.0, SZ - 3.6], to=[SX + dx - 1.2, 3.0, SZ - 4.6], tm=0.1, dur=0.5, scale=0.035) for dx in (-1.6, 0.0, 1.6)],
+             # (the sheet's «висит в воздухе», 26.11: pushed to SZ - 4.6 they left the counter, which ends at z 10, and hung
+             # over the sand; behind the lens here, but pushed along it they stay on its top)
+             props=[prop('slice', [SX + dx, 3.0, SZ - 3.6], to=[SX + dx - 1.2, 3.0, SZ - 3.7], tm=0.1, dur=0.5, scale=0.035) for dx in (-1.6, 0.0, 1.6)],
              fx=[fx('eat', 'JJ', 0.75), fx('splash', 'JJ', 0.8, count=6)])
     cue(t + 0.1, 'random/click', -8)
     cue(t + 0.75, 'random/eat1', -4)
