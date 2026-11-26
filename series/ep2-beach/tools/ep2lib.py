@@ -1152,10 +1152,13 @@ def done(music=None):
         # (27.11: a rebuild wrote the editor's text edits back to the staging's: «Zzz...» returned to the spoken text he
         # had taken it out of, his text_was and body_sound gone) the editor's edit of a line stays while the staging's
         # text is still the one he edited or his own: his text and every field of his
-        if was and l['text'] in (was.get('text_was'), was['text']):
-            e['text'] = was['text']
+        if was and 'text_was' in was and l['text'] in (was['text_was'], was['text']):
+            e = dict(was)          # the editor's edit of the line: his text, his room (his takes are made to it), his fields
+        elif was and l['text'] == was['text']:
             for k, v in was.items():
                 e.setdefault(k, v)
         allines.append(e)
-    json.dump(sorted(allines, key=lambda l: l['id']), open(LINES_OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    with open(LINES_OUT, 'w', encoding='utf-8') as f:     # (as the editor's tools write it: the last line ends too)
+        json.dump(sorted(allines, key=lambda l: l['id']), f, ensure_ascii=False, indent=1)
+        f.write('\n')
     print(f"{pid}: {len(S['shots'])} shots, {S['T']:.1f} s, {len(S['lines'])} lines, {len(S['cues'])} sounds")

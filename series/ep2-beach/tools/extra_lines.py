@@ -4,7 +4,7 @@ them into the plan before the shots are paced; their takes are <part>_xNN.wav (m
 """
 EXTRA = {
     'part12': [
-        (1, 0.2, 'MIKF', 'Zzz... mmm... pizza...'),
+        (1, 0.2, 'MIKF', 'Mmm... pizza...'),   # (the editor, eleven_v4 27.11: the snore is the game's sound, voice/body-sounds.json)
         (3, 0.1, 'MIKF', "Huh? What's that?"),
         (10, 0.1, 'JJ', "I'm coming, buddy!"),
         (12, 0.1, 'SIS', 'JJ! Catch this!'),
@@ -46,7 +46,7 @@ EXTRA = {
     ],
     'part3': [
         (4, 0.2, 'MIK', 'Mmm, watermelon! Want some, JJ?'),
-        (5, 0.1, 'JJ', 'Zzz... no thanks... zzz...'),
+        (5, 0.1, 'JJ', 'No thanks...'),   # (the editor, eleven_v4 27.11: the snore is the game's sound)
         (7, 0.1, 'MIK', 'More sand! More sand!'),
         (7, 1.3, 'MIK', 'Sis, help me bury him!'),
         (9, 0.1, 'MIK', 'Pat, pat... a six-pack!'),
@@ -110,7 +110,7 @@ EXTRA = {
         (11, 0.1, 'HOST', 'Off my beach!'),
     ],
     'part8s': [
-        (5, 0.1, 'MIK', 'Aaand... CHOMP!'),
+        (5, 0.1, 'MIK', 'Aaand...'),   # (the editor, eleven_v4 27.11: the bite is the game's sound)
         (9, 0.1, 'MIKF', 'Come back, birdie! Pleeease!'),
         (9, 1.8, 'SIS', "He'll be fine... probably."),
     ],
@@ -127,8 +127,8 @@ EXTRA = {
     ],
     'part9': [
         (1, 0.2, 'MIK', 'Zzz... snore... zzz...'),
-        (3, 0.1, 'P1', 'Tiptoe... tiptoe...'),
-        (9, 0.1, 'MIK', 'Zzz... crabby... good boy...'),
+        (3, 0.1, 'P1', 'Tiptoe, tiptoe.'),   # (the editor, eleven_v4 27.11: said, not babbled)
+        (9, 0.1, 'MIK', 'Crabby... good boy...'),   # (the editor, eleven_v4 27.11: the snore is the game's sound)
         (2, 0.1, 'MIK', 'Zzz... shiny... spade...'),
         (7, 1.0, 'P2', 'Wait for me!'),
         (9, 2.3, 'MIK', 'Zzz... mine... all mine...'),
