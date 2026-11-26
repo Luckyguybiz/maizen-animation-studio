@@ -10,6 +10,20 @@ import { execFile } from 'node:child_process';
 
 export const toolOf = (engine) => path.join(engine, 'packages', 'backends', 'own', 'tools', 'render-blocky.ts');
 
+/** нынешние планы фильмов и их библиотеки: фильм эпизода 1 и части пляжа по порядку фильма (как у engine-check.mjs) */
+export function filmPlans(series) {
+  const out = [];
+  const film = path.join(series, 'episode1', 'render', 'film.json');
+  if (fs.existsSync(film)) out.push({ id: 'episode1', plan: film, lib: path.join(series, 'tests', 'town', 'lib') });
+  const list = path.join(series, 'ep2-beach', 'scenes', 'film-list.txt');
+  if (fs.existsSync(list)) for (const l of fs.readFileSync(list, 'utf8').split(/\r?\n/)) {
+    const m = /scenes[\\/]([^\\/]+)[\\/][^\\/']+\.mp4/.exec(l);
+    const plan = m && path.join(series, 'ep2-beach', 'scenes', m[1], 'plan.json');
+    if (plan && fs.existsSync(plan)) out.push({ id: `ep2-beach/${m[1]}`, plan, lib: path.join(series, 'ep2-beach', 'lib') });
+  }
+  return out;
+}
+
 /** ключи кусков плана p ({ plan, lib }) на движке: Map(номер плана (shot), как в «план N» -> { count, key, legacy }).
  *  legacy: ключ того же куска по прежней формуле, если движок сменил формулу ключа и подхватывает старые куски
  *  (картинка та же, ключ другой: такой план не перерисовывается) */

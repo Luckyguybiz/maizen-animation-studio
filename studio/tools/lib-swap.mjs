@@ -3,13 +3,17 @@
 // Библиотеку собирают в соседнюю папку (cli-blocky --out .../lib-new), а эта команда:
 //   1) проверяет новую библиотеку: manifest.json есть, каждый файл из него на месте и того же размера и отпечатка;
 //   2) сравнивает со старой: что добавлено, убрано, изменено по видам (меши, картинки и атлас, позы, герои...);
-//   3) ждёт, пока на старой библиотеке никто не рисует: процессы render-blocky с этим --lib и билеты очереди видеокарты
-//      этой серии (идущие и ждущие); не дождалась за --max-wait минут: код 4, ничего не тронуто;
+//   3) встаёт в очередь видеокарты барьером (билет весом во всю очередь): в свой черёд никто не рисует, и папка
+//      подменяется. Раньше команда ждала, пока у серии не останется ни одного билета, и голодала часами, пока аниматор
+//      ставил рендеры (26.11.2026: подмена ждала с 05:43). Прежний способ: --wait-idle (ждать пустой очереди серии
+//      до --max-wait минут; не дождалась: код 4, ничего не тронуто);
 //   4) подменяет папку двумя переименованиями: lib -> lib-old-<время>, lib-new -> lib (второе не вышло: первое откатывается);
 //   5) старые копии хранит (--keep, по умолчанию 2), пишет событие в студию.
 //
 //   node studio/tools/lib-swap.mjs --lib series/ep2-beach/lib [--new series/ep2-beach/lib-new] [--max-wait 60] [--session ИМЯ]
-//   node studio/tools/lib-swap.mjs --lib series/ep2-beach/lib --check        только проверить и сравнить, без подмены
+//   node studio/tools/lib-swap.mjs --lib series/ep2-beach/lib --check        только проверить и сравнить, без подмены;
+//        считает, сколько планов (кусков кэша) нынешних фильмов устареет после подмены: ключи кусков с прежней и с новой
+//        библиотекой (через очередь, около минуты; --no-stale пропускает)
 //   node studio/tools/lib-swap.mjs --lib series/ep2-beach/lib --rollback     вернуть последнюю старую копию (с той же проверкой рендеров)
 //   node studio/tools/lib-swap.mjs --lib series/ep2-beach/lib --users        кто сейчас рисует на этой библиотеке
 // Коды выхода: 0 подменено (или --check без ошибок), 2 ошибка в новой библиотеке или в ключах, 4 библиотека занята рендером.
@@ -19,8 +23,10 @@ import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { PROJECT, SERIES, parseArgv, sendEvent, sessionName, stamp } from '../lib/common.mjs';
 import { queueState } from '../lib/gpuq.mjs';
+import { viaQueue } from '../lib/heavy.mjs';
+import { filmPlans, keysOf, changedShots } from '../lib/enginekeys.mjs';
 
-const a = parseArgv(process.argv.slice(2), ['check', 'rollback', 'users', 'help', 'no-wait']);
+const a = parseArgv(process.argv.slice(2), ['check', 'rollback', 'users', 'help', 'no-wait', 'wait-idle', 'no-stale']);
 if (a.help || typeof a.lib !== 'string') {
   console.log(fs.readFileSync(new URL(import.meta.url), 'utf8').split('\n').filter((l) => l.startsWith('//')).map((l) => l.slice(3)).join('\n'));
   process.exit(a.help ? 0 : 2);
@@ -98,10 +104,17 @@ function libsOf(cmd) {
   }
   return out;
 }
-function users() {
+/** barrier: команда держит очередь целиком. Тогда рисовать может только задача мимо очереди: билеты в ожидании (их
+ *  gpu.mjs и run.mjs держат команду рендера в своей строке) и раскладка по кэшу ждущего билета библиотеку не держат */
+function users(barrier = false) {
   const who = [];
   const procs = renderProcesses();
-  if (procs) for (const p of procs) if (libsOf(p.cmd).includes(norm(LIB)) && p.pid !== process.pid) who.push(`процесс ${p.pid}: ${p.cmd.replace(/\s+/g, ' ').slice(0, 160)}`);
+  const idle = (cmd) => barrier && (/[\\/]bin[\\/](gpu|run)\.mjs/.test(cmd) || /--cache-plan(\s|$|")/.test(cmd) || /lib-swap\.mjs/.test(cmd));
+  if (procs) for (const p of procs) if (libsOf(p.cmd).includes(norm(LIB)) && p.pid !== process.pid && !idle(p.cmd)) who.push(`процесс ${p.pid}: ${p.cmd.replace(/\s+/g, ' ').slice(0, 160)}`);
+  if (barrier) {
+    try { for (const t of queueState({ clean: false }).running) if (t.id !== process.env.MAIZEN_GPU_TICKET && t.stage !== 'ai') who.push(`билет ${t.id} (идёт): ${t.label || t.cmd} («${t.session || '?'}»)`); } catch { /* очереди нет */ }
+    return { who, procsKnown: !!procs };
+  }
   // билеты очереди этой серии: рендер серии может запустить процесс на этой библиотеке позже (куски фильма, части по очереди)
   // папка серии библиотеки (ep2-beach), только если библиотека лежит внутри series
   const fromSeries = path.relative(SERIES, PARENT);
@@ -117,17 +130,18 @@ function users() {
   return { who, procsKnown: !!procs };
 }
 
-async function waitFree() {
-  const maxMs = (Number(a['max-wait']) || 60) * 60000, t0 = Date.now();
+async function waitFree(barrier = false) {
+  // (барьером ждать почти нечего: только задачу мимо очереди, две минуты)
+  const maxMs = barrier ? 120000 : (Number(a['max-wait']) || 60) * 60000, t0 = Date.now();
   let told = '';
   for (;;) {
-    const u = users();
+    const u = users(barrier);
     if (!u.procsKnown) console.log('список процессов не прочитан: проверяю только очередь видеокарты');
     if (!u.who.length) return true;
     const now = u.who.join('\n  ');
     if (now !== told) { console.log(`на ${rel(LIB)} сейчас рисуют:\n  ${now}`); told = now; }
     if (a['no-wait'] || Date.now() - t0 > maxMs) return false;
-    await sleep(20000);
+    await sleep(barrier ? 5000 : 20000);
   }
 }
 
@@ -170,9 +184,36 @@ const v = verify(NEW);
 if (!v.ok) { console.error(`новая библиотека неполная (${v.errors.length}):\n  ${v.errors.slice(0, 20).join('\n  ')}`); process.exit(2); }
 console.log(`файлов ${v.entries}, все на месте`);
 for (const l of sayCompare(fs.existsSync(LIB) ? compare(LIB, NEW) : null)) console.log(l);
-if (a.check) process.exit(0);
+if (a.check) {
+  // сколько кусков кэша устареет: ключи кусков каждого нынешнего плана на этой библиотеке и на новой (кадров не рисует)
+  const plans = filmPlans(SERIES).filter((p) => norm(p.lib) === norm(LIB));
+  if (a['no-stale'] || !fs.existsSync(LIB) || !plans.length) process.exit(0);
+  if (viaQueue({ label: `подмена библиотеки ${rel(LIB)}: сколько кусков кэша устареет`, stage: 'check' })) await new Promise(() => {});
+  const ENGINE = path.join(PROJECT, 'sancho-engine');
+  let stale = 0, total = 0;
+  const rows = [];
+  let next = 0;
+  const worker = async () => {
+    while (next < plans.length) {
+      const p = plans[next++];
+      try {
+        const [was, now] = await Promise.all([keysOf(ENGINE, p), keysOf(ENGINE, { ...p, lib: NEW })]);
+        const ch = changedShots(was, now);
+        stale += ch.length; total += was.size;
+        if (ch.length) rows.push(`  ${p.id}: ${ch.length} из ${was.size}${ch.length < was.size ? `: ${ch.slice(0, 30).join(', ')}${ch.length > 30 ? ', ...' : ''}` : ' (все)'}`);
+      } catch (e) { rows.push(`  ${p.id}: ключи не сняты: ${String(e.message).slice(0, 120)}`); }
+    }
+  };
+  await worker();
+  console.log(`после подмены устареет ${stale} планов из ${total} (их куски кэша рисуются заново, остальные берутся готовыми)${stale ? ':' : ''}`);
+  for (const r of rows.sort()) console.log(r);
+  process.exit(0);
+}
 if (!fs.existsSync(LIB)) { fs.renameSync(NEW, LIB); console.log(`старой не было: ${rel(NEW)} -> ${rel(LIB)}`); await event('done', `библиотека ${rel(LIB)} поставлена`); process.exit(0); }
-if (!(await waitFree())) { console.error(`библиотека занята рендером дольше ${Number(a['max-wait']) || 60} мин: подмена не сделана, ${rel(NEW)} ждёт`); process.exit(4); }
+// барьер: билет весом во всю очередь; в свой черёд никто не рисует (--wait-idle: прежнее ожидание пустой очереди серии)
+const barrier = !a['wait-idle'];
+if (barrier && viaQueue({ label: `подмена библиотеки ${rel(LIB)} (барьер)`, stage: 'studio', weight: 8 })) await new Promise(() => {});
+if (!(await waitFree(barrier))) { console.error(barrier ? `на ${rel(LIB)} рисуют мимо очереди: подмена не сделана, ${rel(NEW)} ждёт` : `библиотека занята рендером дольше ${Number(a['max-wait']) || 60} мин: подмена не сделана, ${rel(NEW)} ждёт`); process.exit(4); }
 const old = path.join(PARENT, `${BASE}-old-${stamp()}`);
 try { rename2(LIB, old, NEW, LIB); }
 catch (e) {
