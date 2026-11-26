@@ -503,6 +503,7 @@ done()
 # ================================================================ part 8b: the sunset (after the snack stand, part8s)
 part('part8b')
 
+accept('sight MIKF@11', 'дельфин проплывает между Майки и объективом')
 for _d in ('dolphin', 'dolphin_up', 'dolphin_down'):
     accept(f'wall {_d}@11', 'дельфин ныряет в воду и плывёт у поверхности')
     accept(f'ground {_d}@11', 'дельфин ныряет в воду и плывёт у поверхности')

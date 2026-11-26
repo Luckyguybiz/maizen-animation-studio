@@ -258,7 +258,7 @@ def talk(who, text, to, pose="open_palms_explain", face="joy", others=None, act=
     return beat(acts, lens(who, to, d=d, side=side, fov=fov, dy=dy), lines, dur=dur, **extra)
 
 
-GAME_ITEMS = ('spade', 'spade_gold', 'spade_wood', 'shovel', 'shovel_gold', 'slice')
+GAME_ITEMS = ('spade', 'spade_gold', 'spade_wood', 'shovel', 'shovel_gold', 'slice', 'bucket', 'water_bucket', 'clock')   # bucket: the game's (#259, #265)
 
 
 def hold(kind, side='Right', **kw):

@@ -144,7 +144,7 @@ armed(S['shots'][-1]['actors'])
 t = beat({'V1': A('V1', 'arms_crossed_smug', 'anger', look='V2', act=[{'t': 0.3, 'pose': 'push_hands'}, {'t': 0.8, 'pose': 'point_side_happy'}]),
           'V2': A('V2', 'hold_out_r', 'joy', look='V1', props=[hold('bucket', scale=0.35, t1=0.45)], act=[{'t': 0.45, 'pose': 'flinch', 'face': 'surprise'}, {'t': 1.0, 'pose': 'dig', 'face': 'sad'}])},
          two('V1', 'V2', lean=0.2), [], gaze=False, dur=1.6,
-         props=HEAPS[3:] + [prop('bucket', [VB[0], 5.0, VB[1]], to=[VB[0] + 4.0, 0.3, VB[1] + 3.0], tm=0.45, dur=0.6, arc=2.0, spin=360, scale=0.35, t0=0.45)],
+         props=HEAPS[3:] + [prop('bucket', [VB[0], 5.0, VB[1]], to=[VB[0] + 4.0, 0.3, VB[1] + 3.0], tm=0.45, dur=0.6, arc=2.0, spin=360, scale=0.035, t0=0.45)],
          fx=[fx('crit', 'V2', 0.45)])
 cue(t + 0.45, 'random/pop', -4)
 cue(t + 1.05, 'item/bucket/empty1', -10)
