@@ -130,6 +130,21 @@ if (!cmd || a.help) {
   try { const res = await api('POST', '/api/review', { ep, action: 'fit', by: sessionName(typeof a.session === 'string' ? a.session : undefined) }); r = res.review; viaServer = true; if (res.finalStart) console.log(res.finalStart.started ? 'Финальный рендер запущен студией.' : `Финальный рендер не запущен: ${res.finalStart.why || res.finalStart.reason || ''}`); }
   catch (e) { if (e.http) { console.error(e.message); process.exitCode = 6; } else { try { r = fit(ep, { by: sessionName(typeof a.session === 'string' ? a.session : undefined) }); } catch (e2) { console.error(e2.message); process.exitCode = 6; } } }
   if (r) { console.log(tell(r)); console.log(tellMontage()); if (!viaServer) console.log('Сервер студии не отвечает: подгонка записана в файл, финальный рендер сам не начался.'); }
+} else if (cmd === 'gate' && a.for === 'piece') {
+  // ворота финала одного куска (список инженера 26.11.2026, п. 12; слово координатора): все сцены куска одобрены (в том
+  // числе «с правками» и подогнанные по дублям) и у всех их реплик есть дубли. Финал фильма целиком — общие ворота ниже.
+  //   node studio/bin/review.mjs gate --ep episode1 --for piece --scenes s04,s05
+  const ids = String(typeof a.scenes === 'string' ? a.scenes : '').split(',').map((x) => x.trim().split('/').pop()).filter(Boolean);
+  const all = sceneReviews(ep).scenes, bad = [];
+  for (const id of ids) {
+    const sc = all.find((x) => x.id === id);
+    if (!sc) bad.push(`${id}: такой сцены у фильма нет`);
+    else if (!sc.approved) bad.push(`${id}: ${sc.stateRu}`);
+    else if (sc.voiced && sc.voiced.voiced < sc.voiced.lines) bad.push(`${id}: дубли у ${sc.voiced.voiced} реплик из ${sc.voiced.lines}`);
+  }
+  if (!ids.length) { console.error('--scenes: сцены куска через запятую'); process.exitCode = 2; }
+  else if (!bad.length) { console.log(`финал куска можно: сцены ${ids.join(', ')} одобрены, у реплик есть дубли`); process.exitCode = 0; }
+  else { console.error(`финал куска не начат: ${bad.join('; ')}`); process.exitCode = 6; }
 } else if (cmd === 'gate' && a.for === 'montage') {
   // ворота монтажа: монтировать можно только фильм, у которого принят финал анимации
   const fin = animationFinal(ep);

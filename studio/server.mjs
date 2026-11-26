@@ -24,6 +24,7 @@ import * as Join from './lib/join.mjs';
 import * as Rerender from './lib/rerender.mjs';
 import * as SceneFit from './lib/scenefit.mjs';
 import * as Resume from './lib/resume.mjs';
+import * as FinalPieces from './lib/finalpieces.mjs';
 import * as Board from './lib/board.mjs';
 import * as OAI from './lib/oaicheck.mjs';
 import { speedReport } from './lib/speed.mjs';
@@ -1596,6 +1597,52 @@ function gameHoldsGpu() {
   pumpEvents();
 }
 every(() => { autoResume(); gameHoldsGpu(); }, 60000);
+
+// Финал эпизода по кускам (lib/finalpieces.mjs, список инженера п. 12, слово координатора 26.11.2026): кусок, все сцены
+// которого одобрены (и «с правками», и подогнанные) и у всех реплик которого есть дубли, рисуется финалом сам:
+// render-film.py --quality final --only K обычной задачей очереди, по одному куску за раз (ворота куска проверяет сам
+// render-film.py). Финал фильма целиком — прежним путём, с воротами всего фильма; руками финал не запускается.
+let finalPieceRun = null;
+const finalPieceMemo = new Map();
+function autoFinalPieces() {
+  for (const ep of Sheets.sheetFilms()) {
+    const fp = path.join(SERIES, ep, 'render', 'film.json');
+    if (!fs.existsSync(fp) || !fs.existsSync(path.join(SERIES, 'tools', 'render-film.py'))) continue;
+    try { const s = FinalPieces.settle(ep, pidAlive); if (s) log(`финал куска ${s.k} ${ep}: ${s.ok ? 'нарисован' : 'не вышел'} (запущен до перезапуска студии)`); } catch { /* */ }
+    if (finalPieceRun && pidAlive(finalPieceRun.pid)) return;
+    // дёшево сначала: одобренных сцен нет — сверять нечего; то же состояние решений и плана — та же сверка
+    const recs = Object.values(loadReview()[ep]?.scenes || {});
+    if (!recs.some((r) => r.status === 'approved')) continue;
+    const memo = [Math.floor(Date.now() / 600000), statSafe(path.join(DATA, 'review.json'))?.mtimeMs, statSafe(fp)?.mtimeMs, statSafe(FinalPieces.STATE)?.mtimeMs].join('|');
+    if (finalPieceMemo.get(ep) === memo) continue;
+    let q; try { q = queueState({ clean: false }); } catch { return; }
+    // финал этого фильма уже в очереди или его рисует сессия: ждать
+    if ([...q.running, ...q.waiting].some((t) => t.stage === 'final' && (t.scene === ep || String(t.scene || '').startsWith(`${ep}/`))) || finalByHand(ep)) continue;
+    let p = null;
+    try { p = FinalPieces.nextPiece(ep); } catch (e) { log(`финал по кускам ${ep}: ${e.message}`); }
+    if (!p) { finalPieceMemo.set(ep, memo); continue; }
+    try {
+      const child = spawn('python', [path.join(SERIES, 'tools', 'render-film.py'), '--quality', 'final', '--only', String(p.k)], { cwd: PROJECT, detached: true, windowsHide: true, stdio: 'ignore', env: { ...process.env, PYTHONIOENCODING: 'utf-8' } });
+      child.on('error', (e) => { FinalPieces.finish(ep, p.k, false); log(`финал куска ${p.k} ${ep} не запустился: ${e.message}`); });
+      child.on('exit', (code) => {
+        FinalPieces.finish(ep, p.k, code === 0);
+        const msg = `${ep}: финал куска ${p.k} (сцены ${p.scenes.join(', ')}) ${code === 0 ? 'нарисован' : code === 6 ? 'не начат: ворота куска не пустили' : `не вышел (код ${code})`}`;
+        log(msg);
+        appendEventLine(normalizeEvent({ stage: 'final', scene: ep, status: code === 0 ? 'done' : 'error', message: msg, source: 'agent', session: 'Студия: финал по кускам' }));
+        pumpEvents();
+      });
+      child.unref();
+      finalPieceRun = { ep, k: p.k, pid: child.pid };
+      FinalPieces.markStarted(ep, p, child.pid);
+      const msg = `${ep}: финал куска ${p.k} (сцены ${p.scenes.join(', ')}) поставлен сам: все сцены куска одобрены, у реплик есть дубли`;
+      log(msg);
+      appendEventLine(normalizeEvent({ stage: 'final', scene: ep, status: 'start', message: msg, source: 'agent', session: 'Студия: финал по кускам' }));
+      pumpEvents();
+    } catch (e) { log(`финал куска ${p.k} ${ep} не запустился: ${e.message}`); }
+    return;
+  }
+}
+every(autoFinalPieces, 60000);
 
 // Регулятор мест очереди видеокарты (координатор 26.11.2026: при одной задаче машина простаивала на ~70%: видеокарта
 // 0-8% и 55 Вт, процессор 25-31%). Два места, пока весь процессор занят не больше чем на 70% (задачи очереди и так идут на половине потоков,

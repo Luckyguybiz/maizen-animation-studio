@@ -5,7 +5,10 @@ last run over the whole film only joins the shots, lays the words over them and 
 
     python series/tools/render-film.py [--quality draft|final] [--size 1280x720] [--fps 30] [--piece 3600] [--only 3] [--final-only]
         draft (the default) ->  render/film-draft.mp4 in 1280x720, render/pieces-draft/piece-NN.mp4
-        final               ->  render/film-4k.mp4 in the plan's 3840x2160, render/pieces/piece-NN.mp4
+        final               ->  render/film-4k.mp4 in the plan's size, render/pieces/piece-NN.mp4
+        final --only K      ->  render/pieces/piece-KK.mp4 alone, as soon as all the scenes of piece K are approved and
+                                have their takes (the piece's gate, studio/bin/review.mjs gate --for piece: the engineer
+                                list of 26.11.2026, item 12, the coordinator's word); the whole final keeps the film's gate
 
 The order of the studio (studio/lib/review.mjs): a draft first, the owner watches it in the studio (the tab «Эпизод»)
 and approves it or writes notes, only then the 4K. --quality final asks `node studio/bin/review.mjs gate` and does not
@@ -44,6 +47,12 @@ DRAFT = (1280, 720)
 def gate(print_):
     return subprocess.run(['node', os.path.join(ROOT, 'studio', 'bin', 'review.mjs'), 'gate', '--ep', 'episode1', '--print', print_],
                           capture_output=True, text=True, encoding='utf-8', errors='replace')
+
+
+def piece_gate(scenes):
+    # the gate of one piece's final: its scenes approved (with notes too, fitted by their takes) and every line voiced
+    return subprocess.run(['node', os.path.join(ROOT, 'studio', 'bin', 'review.mjs'), 'gate', '--ep', 'episode1', '--for', 'piece', '--scenes', ','.join(scenes)],
+                          capture_output=True, text=True, encoding='utf-8', errors='replace', creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
 
 
 def log(*a):
@@ -103,16 +112,21 @@ def main():
     # the print of what the film shows (the plan, tune.json, the library, the voices and sounds it names)
     print_ = film_print(raw, WORK, LIB)
     film = json.loads(raw.decode('utf-8'))
+    # the final of one piece (--only K): its own gate below, once the pieces are known; the whole final keeps the film's
+    piece_final = quality == 'final' and only is not None
     if quality == 'final':
-        # the owner's approval of the draft of this very print (studio/bin/review.mjs gate: code 6 = not approved)
-        g = gate(print_)
-        if g.returncode != 0:
-            log((g.stdout + g.stderr).strip())
-            sys.exit(6)
-        log(g.stdout.strip())
-        # the approved bytes are drawn, whatever film.json becomes during the hours of the 4K
-        plan = os.path.join(WORK, 'film-final.json')
-        open(plan, 'wb').write(raw)
+        if not piece_final:
+            # the owner's approval of the draft of this very print (studio/bin/review.mjs gate: code 6 = not approved)
+            g = gate(print_)
+            if g.returncode != 0:
+                log((g.stdout + g.stderr).strip())
+                sys.exit(6)
+            log(g.stdout.strip())
+        # the approved bytes are drawn, whatever film.json becomes during the hours of the final (a piece's final has a
+        # snapshot of its own, written once its gate passes: two pieces queued at once never draw each other's plan)
+        plan = os.path.join(WORK, f'film-final-piece-{only:02d}.json' if piece_final else 'film-final.json')
+        if not piece_final:
+            open(plan, 'wb').write(raw)
         pieces_dir, whole = os.path.join(WORK, 'pieces'), os.path.join(WORK, 'film-4k.mp4')
     else:
         size = a[a.index('--size') + 1] if '--size' in a else f'{DRAFT[0]}x{DRAFT[1]}'
@@ -132,12 +146,15 @@ def main():
     # of every piece drawn or kept as the same video by this run, so the studio takes the scene sheets from the pieces of
     # this very plan (studio/lib/sheets.mjs) without waiting for the whole draft
     draft_stamp = hashlib.sha256(open(plan, 'rb').read()).hexdigest()[:16] if quality == 'draft' else None
+    # (the final: the print of the film.json bytes a piece was drawn by, in its piece-NN.sig.json too)
+    final_stamp = hashlib.sha256(raw).hexdigest()[:16] if quality == 'final' else None
     stage = 'final' if quality == 'final' else 'draft'
 
     def same():
         # the 4K stops when what the film shows changed after the approval (the drawn shots stay in the cache)
         # (the plan is the snapshot film-final.json; the voices, the library and tune.json are read live)
-        if quality == 'final' and film_print(raw, WORK, LIB) != print_:
+        # (a piece's final is held by its own gate: another scene's voices or plan do not stop it)
+        if quality == 'final' and not piece_final and film_print(raw, WORK, LIB) != print_:
             log('чистовой остановлен: голоса, библиотека или tune.json изменились после одобрения; нужен новый черновик и новое одобрение')
             sys.exit(6)
     fps = film['fps']
@@ -150,15 +167,27 @@ def main():
             start, frames = i + 1, 0
     os.makedirs(pieces_dir, exist_ok=True)
     log(f'фильм {film["width"]}x{film["height"]}, {len(film["shots"])} планов, кусков {len(pieces)}, качество {quality}')
+    if piece_final:
+        if not 1 <= only <= len(pieces):
+            sys.exit(f'--only {only}: у фильма кусков {len(pieces)}')
+        p0, p1, _ = pieces[only - 1]
+        scenes = [s['id'] for s in film.get('_scenes', []) if s['shot0'] <= p1 and s['shot1'] >= p0]
+        g = piece_gate(scenes)
+        if g.returncode != 0:
+            log((g.stdout + g.stderr).strip())
+            sys.exit(6)
+        log(g.stdout.strip())
+        open(plan, 'wb').write(raw)
     if '--final-only' not in a:
         for k, (s0, s1, n) in enumerate(pieces, 1):
             if only and k != only:
                 continue
             out = os.path.join(pieces_dir, f'piece-{k:02d}.mp4')
             same()
-            # (the draft only: a piece already drawn from these very segments and this very sound is not queued again)
+            # (a piece already drawn from these very segments and this very sound is not queued again: the draft and,
+            # since the finals of pieces (item 12), the final, so the whole final draws only what the pieces did not)
             sig, sig_file = None, out.replace('.mp4', '.sig.json')
-            if quality == 'draft':
+            if True:
                 laid = cache_plan([plan, out, '--lib', LIB, *flag, '--shots', f'{s0}-{s1}'])
                 sig = signature(laid)
                 try:
@@ -167,8 +196,10 @@ def main():
                     was = None
                 if sig and laid.get('todo') == 0 and was and was.get('sig') == sig:
                     log(f'кусок {k}/{len(pieces)} планы {s0}-{s1}: тот же ролик (все {laid["shots"]} планов в кэше, звук и границы те же), в очередь не ставится')
-                    if was.get('draft') != draft_stamp:
+                    if quality == 'draft' and was.get('draft') != draft_stamp:
                         json.dump({**was, 'draft': draft_stamp}, open(sig_file, 'w', encoding='utf-8'))
+                    if quality == 'final' and was.get('final') != final_stamp:
+                        json.dump({**was, 'final': final_stamp}, open(sig_file, 'w', encoding='utf-8'))
                     continue
             for attempt in range(3):
                 code, said, sec = job(f'{"черновик" if quality == "draft" else "чистовой 4K"} фильма эпизода 1: кусок {k} из {len(pieces)} (планы {s0}-{s1})', [plan, out, '--lib', LIB, *flag, '--shots', f'{s0}-{s1}'], stage=stage)
@@ -181,7 +212,7 @@ def main():
             open(out.replace('.mp4', '.log'), 'w', encoding='utf-8').write(said)
             ok = code == 0 and os.path.exists(out)
             if ok and sig:
-                json.dump({'sig': sig, 'shots': f'{s0}-{s1}', 'at': time.strftime('%Y-%m-%d %H:%M:%S'), 'draft': draft_stamp}, open(sig_file, 'w', encoding='utf-8'))
+                json.dump({'sig': sig, 'shots': f'{s0}-{s1}', 'at': time.strftime('%Y-%m-%d %H:%M:%S'), 'draft': draft_stamp, 'final': final_stamp}, open(sig_file, 'w', encoding='utf-8'))
             elif not ok:
                 try:
                     os.remove(sig_file)
