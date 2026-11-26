@@ -933,6 +933,22 @@ function grabFrame() {
   return null;
 }
 
+/** версия ролика из адреса (/files/...?v=<время файла>) */
+const verOf = (url) => { const m = /[?&]v=(\d{9,})/.exec(String(url || '')); return m ? Number(m[1]) : null; };
+/** смотрит ли автор прежнюю версию этого места (список инженера 26.11.2026, п. 15: 47 правок из 289 написаны к уже
+ *  перерисованной версии): у ролика вышла новая версия или сцена этого места перерисована после сборки, которую он
+ *  смотрит. { kind: 'new' | 'scene', id?, text } или null */
+function outdated(v, place) {
+  if (!v.pending && S.curUrl && v.url && S.curUrl !== v.url) return { kind: 'new', text: 'Вы смотрите прежнюю версию ролика: уже вышла новая, возможно, это в ней исправлено.' };
+  const watched = verOf(S.curUrl);
+  if (watched && place?.scene && place.scene !== v.id) {
+    const sv = (S.site?.videos || []).find((x) => x.kind === 'scene' && x.id === place.scene && !x.pending && x.url);
+    const at = sv ? Date.parse(sv.updated) : NaN;
+    if (at > watched + 2000) return { kind: 'scene', id: sv.id, text: `Эта сцена перерисована после версии, которую вы смотрите (в ${new Date(at).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })}): возможно, это уже исправлено.` };
+  }
+  return null;
+}
+
 function openComposer() {
   const v = cur();
   if (!v || !video) return;
@@ -944,7 +960,12 @@ function openComposer() {
   const t = here ? video.currentTime || 0 : 0;
   const { part, ...place } = placeAt(v, t);
   const image = here ? grabFrame() : null;
-  S.composer = { videoId: v.id, t, place, image };
+  // что смотрит автор: ролик и его загруженная версия (студия сверит, не прежняя ли это версия, и ответит под правкой)
+  const seen = here && S.curUrl ? { video: v.id, url: S.curUrl } : null;
+  const old = here ? outdated(v, place) : null;
+  S.composer = { videoId: v.id, t, place, image, seen, old };
+  $('cOld').hidden = !old;
+  if (old) { $('cOldText').textContent = old.text; $('cOldBtn').textContent = old.kind === 'scene' ? 'Открыть новую сцену с этого места' : 'Показать новую с этого места'; }
   $('cFrame').hidden = !image; $('cNoFrame').hidden = !!image;
   if (image) $('cFrame').src = image; else $('cFrame').removeAttribute('src');
   // у фильма, части которого перерисованы после сборки, сцена этого места не известна: правка ляжет на время в ролике
@@ -975,7 +996,7 @@ async function saveComposer() {
   btn.disabled = true; btn.textContent = 'Сохраняем...';
   err.hidden = true;
   try {
-    const res = await api('POST', '/api/notes', { text, ...c.place, ...(c.image ? { image: c.image } : {}) });
+    const res = await api('POST', '/api/notes', { text, ...c.place, ...(c.seen ? { seen: c.seen } : {}), ...(c.image ? { image: c.image } : {}) });
     S.epoch++;
     const me = S.site.me || {};
     const { imagePath, ...saved } = res?.note || {};
@@ -1236,6 +1257,20 @@ function initReview() {
   video.addEventListener('error', () => { if (video.getAttribute('src')) $('videoError').hidden = false; });
   video.addEventListener('loadeddata', () => { $('videoError').hidden = true; });
   $('newVersionBtn').addEventListener('click', () => { const v = cur(); if (v && !v.pending && !S.gone) loadVideo(v, video.currentTime || 0); });
+  // правка к прежней версии: открыть новую версию с того же места (ролик целиком или ролик сцены)
+  $('cOldBtn').addEventListener('click', () => {
+    const c = S.composer;
+    if (!c?.old) return;
+    if ($('cText').value.trim()) { toast('Сначала сохраните или отмените начатую правку', true); return; }
+    const { old, t, place } = c;
+    closeComposer();
+    if (old.kind === 'new') { const v = cur(); if (v && !v.pending && !S.gone) loadVideo(v, t); return; }
+    if (old.kind === 'scene' && old.id) {
+      selectVideo(old.id);
+      const to = () => seek(place.time || 0);
+      if (S.loadedId === old.id && video?.readyState >= 1) to(); else video?.addEventListener('loadedmetadata', to, { once: true });
+    }
+  });
 
   // правка
   $('noteBtn').addEventListener('click', openComposer);

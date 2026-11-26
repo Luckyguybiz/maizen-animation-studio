@@ -150,7 +150,14 @@ export function speedReport({ hours = 24, now = Date.now() } = {}) {
     }
     marks = { byClass: p.byClass, marks: p.marks, markMin: r1(median(mins)), checks: mins.length };
   } catch { /* листов нет */ }
-  return { hours, since: new Date(since).toISOString(), now: new Date(now).toISOString(), notes, queue, renders, decisions, fits, ai, marks };
+  // правки к прежней версии ролика (lib/seen.mjs, список инженера п. 15): сайт шлёт, что смотрел автор; цель 0
+  const seen = { known: 0, old: 0, pending: 0 };
+  for (const n of loadNotes()) {
+    if (!n?.seen || Date.parse(n.created) < since) continue;
+    seen.known++;
+    if (n.seen.old) seen.old++; else if (n.seen.pending) seen.pending++;
+  }
+  return { hours, since: new Date(since).toISOString(), now: new Date(now).toISOString(), notes, queue, renders, decisions, fits, seen, ai, marks };
 }
 
 /** итоги рендеров по журналам очереди (studio/data/logs): где уходит время рендера */
@@ -199,6 +206,7 @@ export function speedText(r) {
     r.ai?.length ? `  проверка кадров моделью: ${r.ai.map((x) => `${x.model} ловит ${x.recall}% правок (${x.caught} из ${x.answered}), находок на кадр ${x.issuesPerFrame}`).join('; ')}` : null,
     r.marks?.marks ? `  точность модели по отметкам аниматоров: ${Object.entries(r.marks.byClass).filter(([, v]) => v.n).map(([k, v]) => `${k} ${Math.round(v.precision * 100)}% из ${v.n}${v.muted ? ' (приглушён)' : ''}`).join(', ')}; разметка листа ${m(r.marks.markMin)} (листов ${r.marks.checks})` : null,
     `  решения по сценам: одобрено ${r.decisions.approved}, «нужны правки» ${r.decisions.changes}${r.decisions.scenes.length ? ` (${r.decisions.scenes.slice(0, 4).map((x) => `${x.scene} ×${x.changes}`).join(', ')})` : ''}`,
+    r.seen?.known ? `  правки с сайта, где известно, что смотрел автор: ${r.seen.known}; к прежней версии ${r.seen.old} (цель 0), «уже исправлено, ролик рисуется» ${r.seen.pending}` : null,
     r.fits && (r.fits.runs || r.fits.failed || r.fits.pending || r.fits.reapproved) ? `  подгонка сцен по дублям (студия сама): ${r.fits.runs}, одобрение сохранено ${r.fits.carried}, постановка изменилась ${r.fits.refused}, не собралось ${r.fits.failed}, отложено ${r.fits.pending}; медиана ${r.fits.sec ?? '—'} с; повторных одобрений после дублей ${r.fits.reapproved} (цель 0)` : null,
     n.scenes.length ? `  больше всего правок: ${n.scenes.slice(0, 5).map((x) => `${x.scene} ${x.n}`).join(', ')}` : null];
   return out.filter(Boolean).join('\n');

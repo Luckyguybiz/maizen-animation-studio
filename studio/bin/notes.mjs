@@ -22,6 +22,7 @@ import { api, parseArgv, STATUSES, fmtTime, sendEvent, sessionName } from '../li
 import * as N from '../lib/notes.mjs';
 import * as Soft from '../lib/soft.mjs';
 import * as Flow from '../lib/noteflow.mjs';
+import { seenTag } from '../lib/seen.mjs';
 
 const a = parseArgv(process.argv.slice(2), ['open', 'json', 'help', 'all', 'suggested']);
 const [cmd, ...rest] = a._;
@@ -66,7 +67,7 @@ function softTag(n) {
 }
 function line(n) {
   const where = [n.scene, n.time != null ? fmtTime(n.time) : null, n.shot != null ? `план ${n.shot}` : null].filter(Boolean).join(' ');
-  const head = `#${n.id} [${n.status}]${where ? ' ' + where : ''}${n.group ? ` {${n.group}}` : ''} (${N.authorRu(n)})${softTag(n)}`;
+  const head = `#${n.id} [${n.status}]${where ? ' ' + where : ''}${n.group ? ` {${n.group}}` : ''} (${N.authorRu(n)})${softTag(n)}${(n.status === 'open' || n.status === 'in_progress') ? seenTag(n) : ''}`;
   const out = [`${head}: ${n.text}`];
   const img = n.imagePath || (n.image ? N.decorate(n).imagePath : null);
   if (img) out.push(`    кадр: ${img}`);

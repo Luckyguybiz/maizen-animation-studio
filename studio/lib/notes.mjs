@@ -105,6 +105,15 @@ function storeImage(image, id, scene, time) {
 
 const numOrUndef = (v) => (v === null || v === undefined || v === '' ? undefined : Number.isFinite(Number(v)) ? Math.round(Number(v) * 1000) / 1000 : undefined);
 
+/** что смотрел автор правки (сайт проверки, lib/seen.mjs, список инженера п. 15): только известные поля */
+function cleanSeen(s) {
+  if (!s || typeof s !== 'object') return undefined;
+  const str = (v, n) => (typeof v === 'string' && v ? v.slice(0, n) : undefined);
+  const out = clean({ video: str(s.video, 160), url: str(s.url, 500), at: str(s.at, 40), old: s.old === true ? true : undefined, redrawn: str(s.redrawn, 40), what: s.what === 'video' || s.what === 'scene' ? s.what : undefined,
+    fixed: Array.isArray(s.fixed) && s.fixed.length ? s.fixed.slice(0, 8).map(String) : undefined, later: Array.isArray(s.later) && s.later.length ? s.later.slice(0, 8).map(String) : undefined, pending: s.pending === true ? true : undefined });
+  return out.video && out.url ? out : undefined;
+}
+
 export function createNote(notes, input) {
   const text = String(input.text ?? '').trim();
   if (!text) throw new Error('нужен текст заметки');
@@ -118,7 +127,7 @@ export function createNote(notes, input) {
   const note = clean({
     id, created: now, updated: now, author, by: byOf(author, input.by), scene, time, shot: numOrUndef(input.shot), episodeTime: numOrUndef(input.episodeTime),
     group: input.group ? String(input.group) : undefined, text, status,
-    image: storeImage(input.image, id, scene, time),
+    image: storeImage(input.image, id, scene, time), seen: cleanSeen(input.seen),
   });
   notes.push(note);
   try { fs.appendFileSync(NOTES_LOG, JSON.stringify(note) + '\n'); } catch { /* журнал не обязателен для записи заметки */ }

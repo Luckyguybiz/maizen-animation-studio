@@ -44,6 +44,7 @@ import { sheetState, loadSheet, filmPaths } from './lib/assets.mjs';
 import { startFinal, finalState } from './lib/finalrun.mjs';
 import * as G from './lib/gate.mjs';
 import { loadAgents } from './lib/agents.mjs';
+import * as Seen from './lib/seen.mjs';
 
 const VERSION = '2.0.0';
 const STARTED = new Date().toISOString();
@@ -658,12 +659,20 @@ async function addNote(input) {
   const same = text0 && notes.findLast((n) => n.text === text0 && (n.scene || '') === (input.scene || '') && (n.author || 'owner') === (input.author || 'owner') && (n.by || '') === (input.by || '')
     && now0 - Date.parse(n.created) < 120000 && Math.abs((Number(n.episodeTime ?? n.time) || 0) - (Number(input.episodeTime ?? input.time) || 0)) < 0.5);
   if (same) return N.decorate(same);
-  const note = N.createNote(notes, await prepareNoteInput(input));
+  const prepared = await prepareNoteInput(input);
+  // что смотрел автор (сайт проверки шлёт ролик и его версию): правка к прежней версии помнит это, и студия отвечает
+  // автору под правкой «посмотрите новую версию» (lib/seen.mjs, список инженера п. 15)
+  let seen = null;
+  if (prepared.seen) { try { seen = Seen.seenCheck({ seen: prepared.seen, scene: prepared.scene, videos: (await siteHeavy()).videos, notes }); } catch { seen = null; } }
+  prepared.seen = seen || undefined;
+  const note = N.createNote(notes, prepared);
+  const reply = Seen.seenReply(note.seen, notes);
+  if (reply) { try { N.patchNote(notes, note.id, { author: 'agent', by: 'студия', msg: reply }); } catch { /* ответ не обязателен */ } }
   writeNotes();
   flowCache = null;
   const d = outNote(note);
   broadcast('notes', { op: 'create', note: d });
-  appendEventLine(normalizeEvent({ stage: 'notes', scene: note.scene, status: 'progress', message: `новая заметка #${note.id} (${N.authorRu(note)}): ${note.text}`, note: note.id, source: note.author, image: d.imagePath }));
+  appendEventLine(normalizeEvent({ stage: 'notes', scene: note.scene, status: 'progress', message: `новая заметка #${note.id} (${N.authorRu(note)}): ${note.text}${Seen.seenTag(note)}`, note: note.id, source: note.author, image: d.imagePath }));
   pumpEvents();
   return d;
 }
@@ -1670,6 +1679,8 @@ function gateNoteInput(body, me) {
     out[k] = v;
   }
   if (body.image != null && body.image !== '') out.image = gateImage(body.image);
+  // какую версию ролика смотрел автор (lib/seen.mjs): id ролика и адрес загруженной версии
+  if (body.seen && typeof body.seen === 'object' && typeof body.seen.video === 'string' && typeof body.seen.url === 'string') out.seen = { video: body.seen.video.slice(0, 160), url: body.seen.url.slice(0, 500) };
   return out;
 }
 
