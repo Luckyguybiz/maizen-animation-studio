@@ -124,7 +124,7 @@ put JJ 44,-34,0 hold_item_forward surprise
 beat close JJ | JJ hold spellbook scale=0.3 | JJ: "Love spell. Love potion. Love forever..." | JJ face worry @0.2
 beat medium JJ dur=1.8 | JJ pose look_down @0.3 | fx sweat JJ @0.3
 beat low JJ dur=1.8 | JJ hold spellbook scale=0.3 | JJ pose look_down @0.1 | JJ turn 20 @0.3 | JJ turn -20 @0.8 | JJ turn 20 @1.2 | fx sparkles JJ @0.6 color=150,60,200 | snd step/wood1 @0.3 -14 | snd step/wood2 @0.9 -14
-beat face JJ | JJ face joy @0.3 | JJ: Here! The cure! | fx emote JJ @0.3 icon=idea dur=1.2 | fx sparkles JJ @0.4 | snd note/pling @0.3 -5
+beat face JJ | JJ pose hold_item_forward @0.0 | JJ face joy @0.3 | JJ: Here! The cure! | fx emote JJ @0.3 icon=idea dur=1.2 | fx sparkles JJ @0.4 | snd note/pling @0.3 -5
 beat low JJ | JJ: "Mix a pink flower... | JJ face calm @0.1 | tag 0.2 2.2 1/3 PINK FLOWER
 beat low JJ az=-30 | JJ: ...a golden apple... | tag 0.0 2.0 2/3 GOLDEN APPLE
 beat low JJ az=30 | JJ: ...and a glowing stone. Then throw it on the charmed one!" | tag 0.0 2.4 3/3 GLOWING STONE
@@ -145,7 +145,7 @@ beat close SIS | SIS: Where's my spellbook? | SIS pose head_tilt_curious @0.2 | 
 beat face JJ dur=1.2 | JJ face fear @0.1 | JJ pose hide_peek | cam punch=0.2 punch_t=0.3 | fx sweat JJ @0.3
 beat medium MIKC | MIKC: My queen, I smell something. I smell JJ! | MIKC face surprise @0.3 | MIKC pose point_forward @0.5
 beat full MIKC dur=2.0 | MIKC walk 56.5,-34.5 @0.1 dur=1.4 | MIKC pose sneak @0.1 | MIKC face calm @0.1 | fx sweat JJ @0.6 | snd step/wood1 @0.4 -12 | snd step/wood2 @0.9 -12
-beat close SIS | SIS face smug @0.2 | SIS: JJ? Come out, sweetie! | SIS walk 54,-33 @0.4 | SIS pose vamp_creep @0.4
+beat close SIS | SIS face smug @0.2 | SIS: JJ? Come out, sweetie! | SIS walk 52,-30 @0.4 | SIS pose vamp_creep @0.4
 beat face JJ | JJ: Gotta go! GOTTA GO! | JJ face fear @0.1 | JJ walk 55,-28 50,-23.5 run @0.3 dur=1.0 | fx dust JJ @0.5 tex=quartz_block_top
 beat low SIS dur=1.6 | SIS pose reach_window @0.1 | SIS walk 55,-31 run @0.2 dur=0.5 | MIKC turn 180 @0.4 dur=0.3 | fx dust SIS @0.5 tex=quartz_block_top | snd random/bow @0.2 -10
 beat full SIS | SIS face surprise @0.1 | SIS pose jolt_startle @0.1 | SIS: Hey! That's MY book! | fx angry SIS @0.4 | SIS walk 52,-25 @0.6
@@ -153,18 +153,18 @@ beat wide JJ dur=1.6 | light blocky-plain | set JJ at=50,-14,180 pose=run_scared
 
 === s22 | Розовый цветок | light=blocky-plain
 cast JJ
-put JJ 62,-10,0 stand_smile joy
+put JJ 64,-6,0 stand_smile joy
 accept sight JJ 9 первые 0,2 с бега: JJ на миг за краем блока, объектив идёт за ним
 accept lens_в_блоке - 9 первые 0,2 с бега: объектив касается края блока, на картинке не видно
-beat medium JJ dur=1.8 | JJ walk 64,-14 @0.2 | JJ hold spellbook scale=0.3 | snd note/harp @0.3 -10
+beat medium JJ dur=1.8 | JJ walk 66,-8 @0.2 | JJ hold spellbook scale=0.3 | snd note/harp @0.3 -10
 beat close JJ | JJ: A pink flower! | JJ face joy @0.3 | tag 0.1 2.4 1/3 PINK FLOWER
-beat medium JJ | JJ drop | JJ pose look_down @0.2 | JJ: The pinkest! | JJ turn 40 @0.8
+beat medium JJ | JJ drop | JJ pose look_down @0.2 | JJ: The pinkest!
 beat full JJ dur=1.8 | JJ pose bow_low @0.1 | JJ pose pull_back @0.7 | JJ lift 0.3 @1.1 | fx dust JJ @1.1 tex=dirt | snd random/pop @1.1 -8
 beat close JJ dur=1.2 | JJ hold flower scale=0.4 | JJ pose hold_up_trophy @0.2 | JJ face joy @0.2 | fx sparkles JJ @0.3 color=255,140,200 | snd random/levelup @0.3 -10
 beat face JJ | JJ face surprise @0.2 | JJ: Ah... ah... AH-CHOO! | JJ pose jolt_startle @1.0 | fx smoke JJ @1.0 | cam shake=0.4 shake_t=1.0
 beat wide JJ dur=2.0 | JJ hold flower scale=0.4 | fx sweep JJ @0.1 | fx sparkles JJ @0.1 color=255,140,200 | JJ pose dizzy_sway @0.3 | JJ face dizzy @0.3 | fx dizzy JJ @0.4 dur=1.2 | snd random/pop @0.1 -8
 beat medium JJ | JJ face joy @0.2 | JJ: Hehe. One down, two to go! | JJ pose fist_pump @0.4
-beat wide JJ dur=1.8 | JJ hold flower scale=0.4 | JJ walk 66,-8 run @0.1 dur=1.2 | fx sparkles JJ @0.3 color=255,140,200 | fx dust JJ @0.4 tex=dirt | snd step/grass1 @0.3 -10
+beat wide JJ dur=1.8 | JJ hold flower scale=0.4 | JJ walk 70,-4 run @0.1 dur=1.2 | fx sparkles JJ @0.3 color=255,140,200 | fx dust JJ @0.4 tex=dirt | snd step/grass1 @0.3 -10
 
 === s23 | Золотое яблоко на рынке | light=blocky-plain
 cast JJ VIL
