@@ -383,6 +383,9 @@ def tighten(src, c, fps):
             pieces[-1][1] = b0
         else:
             pieces.append([a0, b0])
+    # (a piece that holds no whole frame is dropped: a scene that ends half a frame into the next shot left a piece of
+    # 0.017 s, «пустой» stopped the check of the whole list; half a frame of picture is nothing to keep)
+    pieces = [(x, y) for x, y in pieces if round(y * fps) - round(x * fps) >= 1]
     note = c.get('note', '')
     return [{'src': c['src'], 'in': x, 'out': y, 'note': (note + ' ' if note else '') + 'сжато', '_edl_n': c['_edl_n']} for x, y in pieces]
 
