@@ -191,8 +191,28 @@ async function montageOf(g) {
   const map = video ? readJson(file.replace(/\.mp4$/i, '.map.json'), null) : null;
   if (!video || !Array.isArray(map?.clips) || !map.clips.length) return null;
   const r3 = (x) => Math.round(Number(x) * 1000) / 1000;
-  const parts = map.clips.map((c) => ({ scene: `${g}/${c.src}`, start: r3(c.t0), dur: r3(c.t1 - c.t0), at: r3(c.in), clip: c.n, cut: c.note || undefined }));
+  // У фильма из частей источник клипа это часть (src: part12), она и есть сцена. У фильма с планом (эпизод 1) источник
+  // один, ролик всего фильма (src: draft), а сцена клипа находится по времени источника в плане, по которому источник
+  // нарисован: его называет лист монтажа (edl.json: sources[src].plan, _scenes с t0 и t1). at: время от начала сцены.
+  const bySrc = sourceScenes(g, map);
+  const parts = map.clips.map((c) => {
+    const scenes = bySrc[c.src];
+    const sc = scenes ? scenes.find((x) => c.in >= x.t0 - 1e-6 && c.in < x.t1 - 1e-6) || scenes.filter((x) => x.t0 <= c.in).at(-1) || scenes[0] : null;
+    if (sc) return { scene: `${g}/${sc.id}`, start: r3(c.t0), dur: r3(c.t1 - c.t0), at: r3(Math.max(0, c.in - sc.t0)), clip: c.n, title: sc.title || sc.id, cut: c.note || undefined };
+    return { scene: `${g}/${c.src}`, start: r3(c.t0), dur: r3(c.t1 - c.t0), at: r3(c.in), clip: c.n, cut: c.note || undefined };
+  });
   return { video, parts, seconds: Number(map.seconds) || null };
+}
+/** сцены источников монтажа: { имя источника: _scenes плана, по которому он нарисован }; у источника без плана записи нет */
+function sourceScenes(g, map) {
+  const root = path.dirname(SERIES), at = (p) => path.resolve(root, String(p).replace(/\\/g, '/'));
+  const edl = readJson(map?.edl ? at(map.edl) : path.join(SERIES, g, 'edit', 'edl.json'), null);
+  const out = {};
+  for (const [name, s] of Object.entries(edl?.sources || {})) {
+    const scenes = s?.plan ? readJson(at(s.plan), null)?._scenes : null;
+    if (Array.isArray(scenes) && scenes.length && scenes.every((x) => x && x.id && Number.isFinite(x.t0) && Number.isFinite(x.t1))) out[name] = scenes;
+  }
+  return out;
 }
 async function otherFilms(scenes) {
   const out = [];
@@ -251,6 +271,16 @@ async function filmEpisodes() {
       if (!video || !plan?._scenes) continue;
       const parts = plan._scenes.map((x) => ({ scene: `${ep}/${x.id}`, start: r2(x.t0), dur: r2(x.t1 - x.t0), title: x.title || x.id }));
       out.push({ id, n, title: `Эпизод ${n}: ${title}`, videos: [video], video, duration: video.duration || r2(parts.at(-1).start + parts.at(-1).dur), parts, updated: video.mtime });
+    }
+    // Монтаж фильма с планом: series/<эпизод>/edit/<эпизод>-montage.mp4 с картой. 28.11.2026: монтаж эпизода 1 был готов,
+    // review.mjs говорил «монтаж ждёт решения», а «Ждёт тебя» показывало «Монтаж ещё собирается»: монтаж искался только
+    // у фильмов из частей (otherFilms). Правило то же: на одобрение идёт монтаж, собранный после принятого финала анимации.
+    const montage = await montageOf(ep);
+    if (montage) {
+      let fin = { accepted: false }; try { fin = animationFinal(ep); } catch { /* решений ещё нет */ }
+      const onApproval = fin.accepted && Date.parse(montage.video.mtime) >= Date.parse(fin.at);
+      out.push({ id: `${ep}-montage`, film: ep, n, title: `Эпизод ${n}: ${onApproval ? 'монтаж' : 'СТАРЫЙ монтаж, не смотреть (собран до принятия анимации)'}`, videos: [montage.video], video: montage.video,
+        duration: montage.video.duration || montage.seconds, parts: montage.parts, updated: montage.video.mtime, montage: true, ...(onApproval ? {} : { early: true }) });
     }
   }
   return out;
