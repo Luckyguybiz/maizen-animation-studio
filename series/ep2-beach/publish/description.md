@@ -4,33 +4,38 @@ Mikey is napping on his rubber duck when a shark fin cuts through the water... b
 
 Chapters:
 0:00 Shark Attack?!
-1:00 Beach Volleyball Showdown
-2:05 Free Cake for the Hero
-3:20 The Bandits' Secret Plan
-4:23 Buried in the Sand
-5:29 The Sandcastle Contest
-10:06 Cheaters Caught!
-10:59 The Beach Games
-14:17 Race and Cake Contest
-17:00 King of the Sand Hill
-19:55 Sister Wins!
-20:47 Sunset on the Beach
+1:09 Beach Volleyball Showdown
+2:27 Free Cake for the Hero
+3:29 The Bandits' Secret Plan
+4:37 Buried in the Sand
+5:52 The Sandcastle Contest
+8:34 Sister's Sand Tornado
+11:17 Cheaters Caught!
+12:20 The Beach Games
+15:38 Race and Cake Contest
+18:07 King of the Sand Hill
+20:43 Sister Wins!
+21:32 The Chest Won't Budge!
+22:50 Sunset on the Beach
 
 Music:
 Music by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0, http://creativecommons.org/licenses/by/4.0/
 "Sneaky Snitch" Kevin MacLeod (incompetech.com)
-"Quirky Dog" Kevin MacLeod (incompetech.com)
-"Scheming Weasel faster" Kevin MacLeod (incompetech.com)
+"Monkeys Spinning Monkeys" Kevin MacLeod (incompetech.com)
 "Fun in a Bottle" Kevin MacLeod (incompetech.com)
 "Hidden Agenda" Kevin MacLeod (incompetech.com)
-"Fluffing a Duck" Kevin MacLeod (incompetech.com)
 "Carefree" Kevin MacLeod (incompetech.com)
-"Hyperfun" Kevin MacLeod (incompetech.com)
-"Monkeys Spinning Monkeys" Kevin MacLeod (incompetech.com)
-"Pixel Peeker Polka - faster" Kevin MacLeod (incompetech.com)
-"Merry Go" Kevin MacLeod (incompetech.com)
 "The Builder" Kevin MacLeod (incompetech.com)
+"Merry Go" Kevin MacLeod (incompetech.com)
+"Quirky Dog" Kevin MacLeod (incompetech.com)
+"Run Amok" Kevin MacLeod (incompetech.com)
+"Hyperfun" Kevin MacLeod (incompetech.com)
+"Marty Gots a Plan" Kevin MacLeod (incompetech.com)
+"Pixel Peeker Polka - faster" Kevin MacLeod (incompetech.com)
+"Spazzmatica Polka" Kevin MacLeod (incompetech.com)
 "Life of Riley" Kevin MacLeod (incompetech.com)
+"Fluffing a Duck" Kevin MacLeod (incompetech.com)
+"Sneaky Adventure" Kevin MacLeod (incompetech.com)
 
 Fan-made animation. JJ and Mikey are characters of Maizen; this video is not affiliated with or endorsed by Maizen (fan content made under their usage guidelines: https://maizen.com/usage-guidelines/). All story, staging and animation are our own. Voices are made with AI text-to-speech.
 
