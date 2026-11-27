@@ -122,13 +122,20 @@ def take_len(f):
     return _len[f]
 
 
+def est_len(ln):
+    """расчётная длина реплики без дубля (черновик до голосов: 0.4 с + 0.07 с на знак, речь дубля чуть быстрее)"""
+    return ln.get('dur') or 0.4 + 0.07 * len(ln.get('text', ''))
+
+
 def speech(src):
-    """реплики источника: (начало, конец, реплика) по длине дубля"""
+    """реплики источника: (начало, конец, реплика) по длине дубля; реплика без дубля (черновик эпизода 1 до голосов
+    v4, 27.11: 178 из 408) по расчётной длине est_len, иначе правила монтажа считали бы её план немым"""
     p = src['plan'] or {}
     out = []
     for ln in p.get('lines', []):
         f = ln.get('voice')
         if not f or not os.path.exists(f):
+            out.append((ln['t'], ln['t'] + est_len(ln), ln))
             continue
         dur = ln['stop'] if ln.get('stop') is not None else take_len(f)
         out.append((ln['t'], ln['t'] + dur, ln))
@@ -140,7 +147,7 @@ def cut_problem(src, t):
     for a, b, ln in speech(src):
         if a + 0.02 < t < b - 0.02:
             inside = t - a
-            if any(g0 - 0.01 <= inside <= g1 + 0.01 for g0, g1 in take_gaps(ln['voice'])):
+            if ln.get('voice') and os.path.exists(ln['voice']) and any(g0 - 0.01 <= inside <= g1 + 0.01 for g0, g1 in take_gaps(ln['voice'])):
                 return None
             return f'рез на {t:.2f} с внутри реплики {ln["who"]}: «{ln["text"][:50]}» ({a:.2f}-{b:.2f} с)'
     return None
@@ -352,6 +359,8 @@ def music_bed(edl, total, out):
             raise SystemExit(f'музыка: нет трека {f} (только библиотека series/sounds/music-km)')
         last = i + 1 >= len(pieces)
         dur = b0 - a0 + (0 if last else xf)
+        if m.get('from', 0) + dur > probe_dur(f) + 0.05:   # (stream_loop: трек начнётся снова посреди куска)
+            print(f'  внимание: трек «{m["track"]}» короче своего куска {a0:.0f}-{b0:.0f} с на {m.get("from", 0) + dur - probe_dur(f):.1f} с: пойдёт по кругу')
         fi = m.get('fade_in', 0.8 if i == 0 else xf)
         fo = 2.5 if last else xf
         ms = round(a0 * 1000)
@@ -425,6 +434,8 @@ def voiced_end(ln):
     """конец голоса реплики в секундах источника: длина дубля без тишины в конце файла (silencedetect)"""
     if ln.get('stop') is not None:
         return ln['t'] + ln['stop']
+    if not ln.get('voice') or not os.path.exists(ln['voice']):
+        return ln['t'] + est_len(ln)
     dur = take_len(ln['voice'])
     tail = [g0 for g0, g1 in take_gaps(ln['voice']) if g1 >= dur - 0.02 and g0 < dur]
     return ln['t'] + (min(tail) if tail else dur)
