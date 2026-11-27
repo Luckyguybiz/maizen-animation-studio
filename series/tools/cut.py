@@ -379,6 +379,7 @@ STILL_OFF = False   # --no-still: без правил хвостов по кар
 VOICE_LOG = []      # хвосты, срезанные по голосу и событиям плана: (источник, план, было, стало)
 VOICE_EXT = []      # хвосты, где событие плана (реакция, ход) держит план дольше правила тишины звука
 DROP_LOG = []       # немые планы-повторы между репликами, убранные целиком: (источник, план, начало, конец)
+RUN_LOG = []        # немые ряды реакций между репликами, убранные целиком: (источник, первый план, последний, начало, конец)
 
 
 def repeats_faces(prev, sh):
@@ -544,11 +545,42 @@ def tighten(src, c, fps):
         ok = [x - 0.03 for x in near if x - 0.03 >= floor]
         return max(ok) if ok else max(near) + 0.3
 
+    # немая каша (владелец 27.11 к x02, 3:13: «непонятно, что происходит… смело вырезать, если неинтересно»): ряд
+    # планов без реплик между репликами клипа, который правило немого плана порезало бы на куски по 0.7 с, теряет
+    # смысл; такой ряд убирается целиком, монтаж идёт от реплики к реплике. Ряд, где действие (ход, бросок,
+    # падение) больше половины планов или летит предмет (мяч в игре, бросок), а немых реакций подряд нет, остаётся
+    mute = set()
+    if pv:
+        def lineless(k):
+            sh, st = p['shots'][k], src['starts'][k]
+            en = st + sh['dur']
+            return ('actors' in sh and not sh.get('establish') and A - 1e-6 <= st and en <= B + 1e-6
+                    and not any(x < en and voiced_end(ln) > st for x, y, ln in sp))
+
+        def quiet(k):
+            return not any(kind == 'move' for _, _, kind in plan_events(p['shots'][k], src['starts'][k]))
+        # ряд: подряд планы без реплик; каша, если в нём два немых плана реакций подряд или (от трёх планов) немых
+        # реакций не меньше половины: x02 пл.3-7, потасовка, где реакции по 0.7 с перемежаются броском 0.6 с и
+        # толчком 0.3 с (владелец: «непонятно, что происходит»)
+        k = 0
+        while k < len(src['starts']):
+            j = k
+            while j < len(src['starts']) and lineless(j):
+                j += 1
+            q = [quiet(i) for i in range(k, j)]
+            flies = any(pr.get('to') for i in range(k, j) for pr in p['shots'][i].get('props') or [])   # мяч, бросок
+            mushy = (any(x and y for x, y in zip(q, q[1:])) or (j - k >= 3 and 2 * sum(q) >= j - k)) and not flies
+            if j - k >= 2 and mushy:
+                r0, r1 = src['starts'][k], src['starts'][j - 1] + p['shots'][j - 1]['dur']
+                if any(A <= x and voiced_end(ln) <= r0 + 0.05 for x, y, ln in sp) and any(r1 - 0.05 <= x < B for x, y, ln in sp):
+                    mute.update(range(k, j))
+                    RUN_LOG.append((src['id'], k + 1, j, round(r0, 3), round(r1, 3)))
+            k = max(j, k + 1)
     pieces = []
     for k, st in enumerate(src['starts']):
         en = st + p['shots'][k]['dur']
         a0, b0 = max(st, A), min(en, B)
-        if b0 - a0 <= 0.5 / fps:
+        if b0 - a0 <= 0.5 / fps or k in mute:
             continue
         inside = [(max(x, a0), min(y, b0)) for x, y in busy if y > a0 and x < b0]
         na, nb = a0, b0
@@ -757,6 +789,9 @@ def main():
                     raise SystemExit(f'музыка {m}: секунда {m["src_t"]} за концом клипа {m["clip"]}')
                 m['at'] = round(k['t0'] + max(0.0, m['src_t'] - k['in']), 3)
     print(f'клипов {len(clips)}, длина {int(total // 60)}:{total % 60:04.1f} ({total:.1f} с), источников {len(src)}')
+    if RUN_LOG:
+        print(f'немых рядов реакций между репликами убрано (каша): {len(RUN_LOG)}, {sum(y - x for _, _, _, x, y in RUN_LOG):.1f} с'
+              + (': ' + ', '.join(f'{sid} пл.{k0}-{k1}' for sid, k0, k1, _, _ in RUN_LOG) if '--still' in a else ''))
     if DROP_LOG:
         print(f'немых планов-повторов между репликами убрано: {len(DROP_LOG)}, {sum(y - x for _, _, x, y in DROP_LOG):.1f} с'
               + (': ' + ', '.join(f'{sid} пл.{k}' for sid, k, _, _ in DROP_LOG) if '--still' in a else ''))
