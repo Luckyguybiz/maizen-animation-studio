@@ -1268,10 +1268,21 @@ def main():
         if tp <= -1.0:
             break
         ceiling -= tp - (-1.0) + 0.3
-    os.replace(tmp, out)
+    # карта до подмены ролика: главы считаются и тогда, когда ролик занят (28.11: подмена упала, карта осталась старой)
     json.dump({'edl': os.path.relpath(edl_file, ROOT), 'video': os.path.relpath(out, ROOT), 'seconds': round(total, 3), 'lufs': round(i_, 1), 'true_peak': round(tp, 1),
                'music': [{'track': m, 't0': round(x, 2), 't1': round(y, 2)} for m, x, y in used], 'clips': clips},
               open(os.path.join(edit, f'{name}.map.json'), 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
+    # ролик могут смотреть (браузер держит файл без права удаления): подмена повторяется 10 раз через 3 с, иначе готовый
+    # ролик остаётся рядом (.tmp.mp4) и это сказано (28.11.2026: WinError 5 после 10 минут сборки)
+    for k_ in range(10):
+        try:
+            os.replace(tmp, out)
+            break
+        except PermissionError:
+            if k_ == 9:
+                raise SystemExit(f'ролик {out} занят (его смотрят): новый готов и лежит в {tmp}; закрой просмотр и подмени его, карта монтажа уже записана')
+            import time
+            time.sleep(3)
     print(f'готово: {out}, {int(total // 60)}:{total % 60:04.1f}, {i_:.1f} LUFS, пик {tp:.1f} дБ, музыка: ' + ', '.join(f'{m} {x:.0f}-{y:.0f} с' for m, x, y in used))
 
 
