@@ -33,8 +33,10 @@ function command(ep) {
   }
   // render-film.py рисует фильм эпизода 1 (папка в нём записана): другой эпизод этой командой не запускаем
   if (ep.toLowerCase() !== 'episode1') return null;
+  // (final-go.mjs: сначала весь план проверяется теми же ключами, что у финала, и при отказе называются сразу все
+  // места; потом тот же render-film.py --quality final. 27.11.2026: финал дважды вставал на куске 1 из 13)
   return [process.execPath, path.join('studio', 'bin', 'run.mjs'), '--session', FINAL_SESSION, '--stage', 'final', '--scene', ep, '--msg', `чистовой 4K: ${ep}`,
-    '--', 'python', path.join('series', 'tools', 'render-film.py'), '--quality', 'final'];
+    '--', process.execPath, path.join('studio', 'bin', 'final-go.mjs'), '--ep', ep];
 }
 
 /**

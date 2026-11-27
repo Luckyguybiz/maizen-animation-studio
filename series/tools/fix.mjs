@@ -240,7 +240,8 @@ async function fixScene(sc, crowd = CROWD) {
     if (!changed) break;
   }
   const lens = last.filter((g) => LENS_KINDS.has(g.kind) || NORM_LENS.has(g.kind)), body = last.filter((g) => !LENS_KINDS.has(g.kind) && !NORM_LENS.has(g.kind) && g.kind !== 'sound');
-  console.log(`${sc.id}: ${last.length ? `пропуски: камера ${lens.length}, тела ${body.length}` : 'чисто'}`);
+  // («чисто» говорит о камере и телах этой сцены, а не о финале: стандарт финала считается по всему фильму, строка в конце запуска)
+  console.log(`${sc.id}: ${last.length ? `пропуски: камера ${lens.length}, тела ${body.length}` : 'камера и тела чисто'}`);
   for (const g of body) console.log(`   ${g.text.slice(0, 200)}`);
   for (const g of lens) console.log(`   (камера) ${g.text.slice(0, 160)}`);
   if (lens.length) tellStuck(sc.id);
@@ -344,9 +345,18 @@ async function filmPass(ran) {
         .flatMap((g) => [...new Set(g.shots)].map((n) => ({ ...g, n, at: where(n) }))).filter((g) => g.at && mine.has(g.at.id));
       const sec = Math.round((Date.now() - t0) / 1000);
       if (!/пропуск|стандарт:/.test(said)) { console.log(`--film: проверка фильма не прошла: ${said.split(/\r?\n/).filter(Boolean).slice(-2).join(' | ').slice(0, 300)}`); return; }
-      if (!found.length) { console.log(`--film: в сетке кадров фильма у сцен запуска пропусков нет (круг ${round}, проверка ${sec} с)`); return; }
+      // остальные промахи стандарта у сцен запуска: fix.mjs их не чинит, но финал на них не начнётся (тот же стандарт
+      // и та же сетка, что у финала: координатор и монтажёр 27.11.2026, #325). Меры всего фильма без названного плана
+      // покажет node studio/bin/review.mjs final-check
+      const std = normsOf(said).filter((n) => !NORM_LENS.has(n.kind)).flatMap((g) => [...new Set(g.shots)].map((n) => ({ ...g, n, at: where(n) }))).filter((g) => g.at && mine.has(g.at.id));
+      const tellStd = () => {
+        if (!std.length) return;
+        console.log(`--film: стандарт финала у сцен запуска: промахов ${std.length}, финал на них не начнётся (исправить план или accept в сценарии сцены с причиной; при подгонке: review.mjs fit --std "правило=почему")`);
+        for (const g of std) console.log(`   стандарт: ${tell(g)}`);
+      };
+      if (!found.length) { console.log(`--film: в сетке кадров фильма у сцен запуска пропусков нет (круг ${round}, проверка ${sec} с)`); tellStd(); return; }
       console.log(`--film, круг ${round}: в сетке кадров фильма пропусков у сцен запуска ${found.length} (проверка ${sec} с)`);
-      if (round > FILM_ROUNDS) { for (const g of found) console.log(`   осталось: ${tell(g)}`); return; }
+      if (round > FILM_ROUNDS) { for (const g of found) console.log(`   осталось: ${tell(g)}`); tellStd(); return; }
       let any = false;
       for (const [id, sc] of mine) {
         const items = found.filter((g) => g.at.id === id);
@@ -387,7 +397,7 @@ async function filmPass(ran) {
         any = true;
       }
       for (const id of mine.keys()) tellStuck(id);
-      if (!any) { console.log('--film: править больше нечем, пропуски выше остаются автору сцены'); return; }
+      if (!any) { console.log('--film: править больше нечем, пропуски выше остаются автору сцены'); tellStd(); return; }
     }
   } finally { try { fs.rmSync(tmp, { force: true }); } catch { /* */ } }
 }
@@ -395,6 +405,7 @@ async function filmPass(ran) {
 const queue = [...scenes], results = [];
 await Promise.all(Array.from({ length: Math.min(JOBS, queue.length) }, async () => { while (queue.length) results.push(await fixScene(queue.shift())); }));
 if (FILM) await filmPass(new Set(results.map((r) => r.id)));
+else console.log('Финал решает по всему фильму в сетке его кадров, а не по сцене: эти сцены в фильме проверит --film, весь план (пропуски и стандарт, как у финала): node studio/bin/review.mjs final-check');
 // the report keeps the scenes of earlier runs (a run over a few scenes replaces only theirs)
 const repFile = path.join(FIX_DIR, 'report.json');
 let prev = [];

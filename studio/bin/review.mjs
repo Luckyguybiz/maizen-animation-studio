@@ -21,7 +21,8 @@
 // Одобряет владелец (вкладка «Эпизод» или страница /review) или менеджер (сайт проверки) кнопкой «Всё готово: запустить
 // финальный рендер 4K». После одобрения сервер студии сам запускает чистовой (lib/finalrun.mjs): второй раз руками его
 // запускать не надо. Подробно: studio/README.md, раздел «Черновик, одобрение и финальный рендер».
-import { parseArgv, api } from '../lib/common.mjs';
+import path from 'node:path';
+import { parseArgv, api, PROJECT } from '../lib/common.mjs';
 import { filmReview, decide, byRu, animationFinal, montageReview, assetsReview, voicesState, fit, sameStaging, sceneReviews, decideScene } from '../lib/review.mjs';
 import { sheetMisses } from '../lib/assets.mjs';
 import { sessionName } from '../lib/common.mjs';
@@ -34,11 +35,20 @@ const a = parseArgv(process.argv.slice(2), ['json', 'help']);
  * держит их подгонка (координатор 26.11.2026): после пересборки планов по дублям фильм проверяется стандартом, и
  * одобрение не переносится, пока такие промахи есть и не отмечены --std «правило=почему так оставлено». true — держат.
  */
-async function speechHolds() {
-  const { filmStdFull, SPEECH_RULES } = await import('../lib/sheets.mjs');
-  let full;
-  try { full = await filmStdFull(ep); } catch (e) { console.error(`стандарт подгонки не проверен: ${e.message}`); return false; }
-  if (!full) return false;
+/**
+ * С 27.11.2026 подгонку держит проверка всего плана финала (lib/finalcheck.mjs; координатор, заметки #325 и #326): финал
+ * эпизода 1 дважды вставал на куске 1 из 13, потому что движок при рендере проверяет только планы своего куска. Здесь
+ * весь план проверяется теми же ключами, что у финала, до переноса одобрения; пропуски и промахи называются сразу все.
+ * Ответ --std «правило=почему» теперь доходит до плана финала: отметки пишутся в series/<фильм>/film-accept.json, план
+ * пересобирается (film.py читает их вместе с FILM_ACCEPT) и проверяется ещё раз. Пропуск (blocked, lens, slide) ответом
+ * --std не снимается: его чинит план сцены (fix.mjs). true — держит.
+ */
+async function finalHolds() {
+  const { finalCheck, tellCheck, marksOf, saveMarks, marksFile } = await import('../lib/finalcheck.mjs');
+  let c;
+  try { c = await finalCheck(ep); } catch (e) { console.error(`подгонка: одобрение не перенесено, стандарт финала не проверен: ${e.message}`); return true; }
+  if (!c) return false;   // фильм из частей: плана фильма нет, отдельного финала тоже
+  if (!c.ran) { console.error(`подгонка: одобрение не перенесено, проверка всего плана движком не прошла: ${c.tail}`); return true; }
   const answers = {};
   const argv = process.argv.slice(2);
   for (let i = 0; i < argv.length; i++) {
@@ -46,12 +56,22 @@ async function speechHolds() {
     const m = v ? /^\s*([a-z]+)\s*=\s*([\s\S]+)$/.exec(v) : null;
     if (m) answers[m[1]] = m[2].trim();
   }
-  const by = {};
-  for (const x of full.misses.filter((y) => SPEECH_RULES.has(y.rule))) (by[x.rule] ||= []).push(x.text);
-  const left = Object.entries(by).filter(([rule]) => !answers[rule]);
-  for (const [rule, why] of Object.entries(answers)) if (by[rule]) console.log(`стандарт подгонки, ${rule}: оставлено (${why}), промахов ${by[rule].length}`);
-  if (!left.length) return false;
-  console.error(`подгонка: одобрение не перенесено, промахи по времени речи в подогнанном плане (исправь план, или отметь --std "правило=почему так оставлено"):\n${left.map(([rule, list]) => `  ${rule} (${list.length}): ${list.slice(0, 5).join('; ')}${list.length > 5 ? ` и ещё ${list.length - 5}` : ''}`).join('\n')}`);
+  const answered = c.misses.filter((x) => answers[x.rule.split(' ')[0]]);
+  if (answered.length) {
+    const marks = marksOf(c.plan, answered, answers), added = saveMarks(ep, marks, { by: `review.mjs fit --std (${sessionName(typeof a.session === 'string' ? a.session : undefined)})` });
+    for (const [rule, why] of Object.entries(answers)) { const n = answered.filter((x) => x.rule.split(' ')[0] === rule).length; if (n) console.log(`стандарт финала, ${rule}: оставлено (${why}), промахов ${n}`); }
+    console.log(`ответы --std записаны отметками плана: ${path.relative(PROJECT, marksFile(ep))} (отметок ${marks.length}, новых ${added}); план фильма пересобирается с ними`);
+    const { execFileSync } = await import('node:child_process');
+    try {
+      const said = execFileSync('python', [path.join('series', 'tools', 'film.py'), '--size', `${c.plan.width}x${c.plan.height}`], { cwd: PROJECT, encoding: 'utf8', env: { ...process.env, PYTHONIOENCODING: 'utf-8' }, stdio: ['ignore', 'pipe', 'pipe'] });
+      console.log(`  ${said.split(/\r?\n/).filter((l) => /^фильм: /.test(l)).pop() || 'film.py: план собран'}`);
+    } catch (e) { console.error(`подгонка: одобрение не перенесено, план с отметками не собрался (python series/tools/film.py): ${String(e.stderr || e.message).trim().split(/\r?\n/).pop()}`); return true; }
+    c = await finalCheck(ep);
+    if (!c?.ran) { console.error(`подгонка: одобрение не перенесено, проверка пересобранного плана не прошла: ${c?.tail || ''}`); return true; }
+  }
+  if (c.ok) { console.log(`стандарт финала: весь план чист (план ${c.print}, ${c.plan.shots.length} планов, проверка ${c.seconds} с)`); return false; }
+  console.error(`подгонка: одобрение не перенесено, финал на этом плане не начнётся: пропусков ${c.gaps.length}, промахов стандарта ${c.misses.length} (весь план ${c.print}, проверка ${c.seconds} с):\n${tellCheck(c)}\n`
+    + 'Пропуски чинит план сцены (node series/tools/fix.mjs <сцены> --film). Промах стандарта исправь в плане или оставь с причиной: --std "правило=почему так" (отметка дойдёт до плана финала).');
   return true;
 }
 const [cmd] = a._;
@@ -122,7 +142,17 @@ if (!cmd || a.help) {
       'Порядок (решение владельца 25.11.2026): черновик анимации по расчётной длине реплик -> одобрение анимации -> голоса только для одобренных реплик -> подгонка и финал.');
     process.exitCode = 6;
   }
-} else if (cmd === 'fit' && await speechHolds()) {
+} else if (cmd === 'final-check') {
+  // весь план финала теми же ключами, что у чистового рендера: что остановит финал, списком и до его запуска
+  const { finalCheck, tellCheck } = await import('../lib/finalcheck.mjs');
+  const c = await finalCheck(ep);
+  if (a.json) console.log(JSON.stringify(c ? { ok: c.ok, ran: c.ran, print: c.print, seconds: c.seconds, gaps: c.gaps, misses: c.misses } : null, null, 1));
+  else if (!c) console.log(`${ep}: плана фильма нет (фильм из частей): отдельного финала и проверки его плана нет`);
+  else if (!c.ran) console.error(`${ep}: проверка всего плана движком не прошла: ${c.tail}`);
+  else if (c.ok) console.log(`${ep}: финал начнётся: весь план чист (план ${c.print}, ${c.plan.shots.length} планов, проверка ${c.seconds} с)`);
+  else console.error(`${ep}: финал на этом плане не начнётся: пропусков ${c.gaps.length}, промахов стандарта ${c.misses.length} (план ${c.print}, проверка ${c.seconds} с):\n${tellCheck(c)}`);
+  process.exitCode = !c || c.ok ? 0 : c.ran ? 7 : 5;
+} else if (cmd === 'fit' && await finalHolds()) {
   process.exitCode = 6;
 } else if (cmd === 'fit') {
   // планы пересобраны под длины дублей: перенос одобрения на них; сервер после этого сам начинает финальный рендер
