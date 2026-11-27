@@ -25,6 +25,10 @@ series/<фильм>/sounds/<имя>.ogg.
 - храп: действие `do: snore` (спящий) звуком игры mob/fox/sleep раз в вдох, не поверх его же речи во сне; чих:
   после реплики, у которой «ACHOO» убран из текста (voice/lines.json, поле body_sound), mob/panda/sneeze; еда: укус
   (eat1) сразу после реплики, жевание (eat2) дважды перед ней, random/eat (voice/body-sounds.json).
+- значки и реакции (заметка владельца №316): у `emote` (? ! идея лайк) и у эффектов пот, слёзы, злость, сердечки,
+  пуф, головокружение, вспышка, искры, чары короткий звук игры точно в момент значка (note/bit, note/pling, note/bell,
+  random/orb, block/beehive/drip, note/bass, note/icechime, random/fizz, note/xylobone, random/click, enchant, note/hat;
+  таблицы ICON и REACT_FX), под репликой на 5 дБ тише, не чаще одного на 0,3 с;
 - акула (плавник `fin`/`shark` плывёт по следу брызг, заметка владельца №315): на старте следа mob/dolphin/splash и
   пузыри block/bubble_column/upwards_ambient (0 и +3 дБ), по следу mob/dolphin/swim раз в 0,8 с (+5 дБ: в игре он на
   13 дБ тише гребка) и гребок liquid/swim между ними (-6 дБ); под репликой на 5 дБ тише. Прочие следы брызг: тихий гребок liquid/swim раз в 0,8 с (-15 дБ).
@@ -51,8 +55,16 @@ STEP = {'walk': 0.45, 'run': 0.3}
 COUNT = {'step/sand': 5, 'step/wood': 6, 'step/grass': 6, 'step/stone': 6, 'step/cloth': 4, 'step/gravel': 4, 'step/snow': 4,
          'liquid/swim': 18, 'liquid/splash': 2, 'entity/player/attack/strong': 6, 'entity/player/attack/knockback': 4,
          'damage/hit': 3, 'mob/fox/sleep': 5, 'mob/panda/sneeze': 3, 'random/eat': 3,
-         'mob/dolphin/swim': 4, 'mob/dolphin/splash': 3, 'block/bubble_column/upwards_ambient': 5}
+         'mob/dolphin/swim': 4, 'mob/dolphin/splash': 3, 'block/bubble_column/upwards_ambient': 5,
+         'block/beehive/drip': 6, 'block/enchantment_table/enchant': 3}
 FIN = re.compile(r'fin|shark')   # плавник над водой: акула плывёт (заметка владельца №315)
+# значки и реакции (заметка владельца №316, 27.11.2026: «нет никакого короткого впопад звука»): короткий звук игры точно
+# в момент значка; громкость по самому файлу (средняя громкость файла + усиление около -24 дБ), под репликой на 5 дБ тише
+ICON = {'question': ('note/bit', 2.0), 'exclaim': ('note/pling', -5.0), 'idea': ('note/bell', 2.0), 'like': ('random/orb', 0.0)}
+REACT_FX = {'sweat': ('block/beehive/drip', 6.0), 'tears': ('block/beehive/drip', 6.0), 'angry': ('note/bass', -8.0),
+            'hearts': ('note/icechime', 8.0), 'poof': ('random/fizz', -2.0), 'dizzy': ('note/xylobone', 2.0),
+            'flash': ('random/click', 0.0), 'sparkles': ('note/icechime', 6.0), 'spell': ('block/enchantment_table/enchant', 4.0),
+            'spark': ('note/hat', -4.0)}
 FALLS = ('fall_forward', 'fall_back', 'lying_face_down')
 HITS = ('punch_r', 'kick_front')
 REACT = ('flinch', 'fall_back', 'fall_forward', 'jolt_startle', 'lying_face_down', 'sit_dizzy', 'cower', 'scared_hands_up')
@@ -402,6 +414,14 @@ def events(p, world, film_dir=None):
                 for t in r:
                     if inside(t):
                         out.append((round(T + t, 3), 'splash', 'liquid/splash', -9.0, f'брызги, пл.{si + 1}'))
+        # значки (emote: ? ! идея лайк) и реакции (пот, слёзы, злость, сердечки, пуф, головокружение, вспышка, искры,
+        # чары): короткий звук игры точно в момент значка (заметка владельца №316); удар (crit) озвучен ударом
+        for x in sh.get('fx') or []:
+            ty, tt = x.get('type'), x.get('t', 0.0)
+            snd = ICON.get(x.get('icon')) if ty == 'emote' else REACT_FX.get(ty)
+            if snd and inside(tt):
+                out.append((round(T + tt, 3), 'icon', snd[0], snd[1] - (5.0 if anyone(tt) else 0.0),
+                            f'{x.get("on", "")}: значок {x.get("icon") or ty}, пл.{si + 1}'))
         # полёт предмета: старт у героя бросок, конец у героя ловля, иначе падение в воду или на землю
         props = sh.get('props') or []
         for pr in props:

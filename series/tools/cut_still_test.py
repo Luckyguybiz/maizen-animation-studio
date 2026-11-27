@@ -74,6 +74,37 @@ def test_without_a_video_the_rule_is_silent():
     assert end_of(src) == 3.0
 
 
+def voice_source(acts, fx=()):
+    # (a shot of 3 s with actors, a line spoken 0.2-1.2 s by the take, no picture: only the rule of the voice works)
+    voice = tempfile.NamedTemporaryFile(suffix='.wav', delete=False)
+    voice.close()
+    line = {'t': 0.2, 'stop': 1.0, 'who': 'MIK', 'text': 'AAAH! SHARK!', 'voice': voice.name}
+    shot = {'dur': 3.0, 'actors': {'MIK': {'act': list(acts)}}, 'fx': list(fx)}
+    return {'id': 'test', 'dur': 3.0, 'starts': [0.0], 'plan': {'shots': [shot], 'lines': [line], 'audio': {'cues': []}}}, voice.name
+
+
+def test_tail_after_the_voice_is_cut():
+    # (the owner's note 317: after the voice only the sway and the bob on the water: the shot ends 0.25 s after the voice)
+    src, f = voice_source([{'t': 0.05, 'turn': 3, 'dur': 0.72, 'sway': True}, {'t': 0.9, 'lift': 0.2, 'dur': 0.9, 'ease': 'smooth'}])
+    try:
+        assert abs(end_of(src) - 1.45) < 0.02, end_of(src)
+    finally:
+        os.remove(f)
+
+
+def test_walk_after_the_voice_stays_and_a_reaction_is_short():
+    src, f = voice_source([{'t': 1.3, 'walk': [[5, 0]], 'dur': 1.2}])
+    try:
+        assert abs(end_of(src) - 2.8) < 0.02, end_of(src)     # (the walk to its end + 0.3 s)
+    finally:
+        os.remove(f)
+    src, f = voice_source([{'t': 1.4, 'pose': 'scared_hands_up', 'dur': 2.0}])
+    try:
+        assert abs(end_of(src) - 2.0) < 0.02, end_of(src)     # (a silent reaction after the voice no longer than 0.6 s)
+    finally:
+        os.remove(f)
+
+
 if __name__ == '__main__':
     n = 0
     for name, fn in sorted(globals().items()):
