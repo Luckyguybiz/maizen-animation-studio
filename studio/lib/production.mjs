@@ -363,6 +363,34 @@ function parseChapters(text) {
   return out;
 }
 
+// Треки, которые звучат в монтаже фильма (слово координатора 27.11.2026: лицензия CC BY 4.0 просит назвать в описании
+// каждый; в пляже описание называло треки частей, а монтаж положил поверх ещё четыре). Источник: самая свежая карта
+// монтажа cut.py (series/<фильм>/edit/*.map.json, music[].track). Лист монтажа новее карты (монтаж ещё не пересобран):
+// треки берутся из листа, и сверка по ним это совет, а не отказ (кусок музыки нулевой длины cut.py выбросит). Карты
+// нет: монтаж не собирался, сверять не с чем (null).
+export function montageMusic(epName) {
+  const edit = path.join(SERIES, epName, 'edit');
+  const maps = list(edit).filter((d) => d.isFile() && d.name.endsWith('.map.json'))
+    .map((d) => ({ name: d.name, file: path.join(edit, d.name), st: statSafe(path.join(edit, d.name)) })).filter((m) => m.st)
+    .sort((a, b) => b.st.mtimeMs - a.st.mtimeMs);
+  const names = (pieces) => {
+    const out = [];
+    for (const p of Array.isArray(pieces) ? pieces : []) {
+      let t = String(p?.track || '');
+      if (/[\\/]/.test(t)) t = path.basename(t.replace(/\\/g, '/')).replace(/\.[^.]+$/, '');
+      if (t && !(p.t1 <= p.t0) && !out.includes(t)) out.push(t);
+    }
+    return out;
+  };
+  const m = maps[0];
+  const map = m ? readJson(m.file) : null;
+  if (!map) return null;
+  const edlFile = map.edl ? path.resolve(path.dirname(SERIES), String(map.edl).replace(/\\/g, '/')) : null;
+  const edlSt = edlFile ? statSafe(edlFile) : null;
+  if (edlSt && edlSt.mtimeMs > m.st.mtimeMs) return { from: 'list', name: path.basename(edlFile), tracks: names(readJson(edlFile)?.music) };
+  return { from: 'map', name: m.name, tracks: names(map.music) };
+}
+
 export function publishState(epName = 'episode1') {
   const dir = path.join(SERIES, epName, 'publish');
   const exists = !!statSafe(dir);
@@ -414,6 +442,13 @@ export function publishState(epName = 'episode1') {
     add('Описание', first.length > 0 && first.length <= 160, `первая строка видна в выдаче: ${first.length} знаков (лучше до 160)`, { warn: true });
     const hasChapters = parseChapters(desc).length >= 3;
     add('Описание', !!(hasChapters || (chapters && chapters.length >= 3)), hasChapters ? 'главы есть в самом описании' : 'главы не вставлены в описание (вставить из chapters.txt при загрузке)', { warn: true });
+    // музыка: каждый трек монтажа назван в описании (название в кавычках, как его пишут chapters.py и film.py)
+    const played = montageMusic(epName);
+    if (played && played.tracks.length) {
+      const lost = played.tracks.filter((t) => !desc.includes(`"${t}"`));
+      const by = played.from === 'map' ? `карта монтажа ${played.name}` : `лист монтажа ${played.name}, монтаж ещё не пересобран`;
+      add('Описание', !lost.length, lost.length ? `в описании нет треков, которые звучат в монтаже (${by}): ${lost.join(', ')}. Лицензия музыки просит назвать каждый: python series/tools/chapters.py ${epName} --map <карта>` : `все ${played.tracks.length} треков монтажа названы в описании (${by})`, played.from === 'map' ? {} : { warn: true });
+    }
   }
   // теги
   if (tags == null) add('Теги', false, 'нет tags.txt');
