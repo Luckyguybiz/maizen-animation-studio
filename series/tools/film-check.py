@@ -67,6 +67,26 @@ def open_notes(film=None):
     return out
 
 
+def stale_scenes(film):
+    """the scenes whose plan on disk is not the one the film plan was built from (a scene was changed and film.py was
+    not run after it): the check tells of the old film then (27.11.2026, episode 1 after the takes: fix.mjs mended
+    the scenes and said they were clean, the film check went on telling the old gaps). By content, shot by shot: the
+    time of a file says it was written, not that it differs. The last shot of a scene is left out (film.py holds it
+    for the air at a change of the music), the hand-made scenes too (film.py patches them)"""
+    out = []
+    for s in film.get('_scenes', []):
+        if str(s.get('item', '')).startswith('old:'):
+            continue
+        try:
+            plan = json.load(open(os.path.join(SERIES, 'episode1', 'scenes', s['id'], 'plan.json'), encoding='utf-8'))
+        except Exception:  # noqa: BLE001
+            continue
+        now, was = plan.get('shots', []), film['shots'][s['shot0'] - 1:s['shot1']]
+        if len(now) != len(was) or now[:-1] != was[:-1]:
+            out.append(s['id'])
+    return out
+
+
 def main():
     a = sys.argv[1:]
     only = set(a[a.index('--kinds') + 1].split(',')) if '--kinds' in a else None
@@ -76,6 +96,10 @@ def main():
     out = r.stdout + r.stderr
     open(os.path.join(WORK, 'film-check.txt'), 'w', encoding='utf-8').write(out)
     items = parse(out)
+    old = stale_scenes(film)
+    if old:
+        print(f"ВНИМАНИЕ: film.json собран не из нынешних планов сцен ({len(old)}): {' '.join(old)}. Проверка ниже говорит о старом "
+              f"фильме: сначала python series/tools/film.py --size {film.get('width')}x{film.get('height')}")
 
     def where(n):
         for s in film['_scenes']:

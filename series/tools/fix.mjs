@@ -14,11 +14,30 @@
 // собирает сцену с каждым объективом из CROWD_TRIES и каждому биту берёт тот, где доля меньше всего и нет пропусков
 // камеры. Меняет только биты, где доля от 20% кадра и стала заметно меньше.
 // MAIZEN_FIX_DIR, MAIZEN_SCENES_DIR, MAIZEN_ENGINE: другие папки правок, планов и движка (пробы не пишут в фильм).
+//
+// Одобренная анимация (fix-keep.mjs; аниматор эпизода 1, 27.11.2026: после дублей объектив бита s17c сменился, и
+// review.mjs fit отказал). Пока у фильма стоит решение «одобрено» (studio/data/review.json), правка бита меняет только
+// сторону камеры (az), второй ракурс и жизнь героев: объектив бита и замороженное решение правила лиц остаются. После
+// каждого круга постановка сцены сверяется с одобренным планом теми же функциями, что у review.mjs fit; круг, который
+// её поменял, снимается. Стороны кончились: пропуск остаётся автору сцены.
+//   --new-staging    менять и объектив, как до одобрения (нужны новый черновик и новое одобрение)
+//   --keep-staging   держать постановку, даже если решения в студии нет (проба)
+//
+// --film [--film-rounds 3] (после обычных кругов): проверка сцен запуска в сетке кадров фильма. Движок проверяет план
+// по кадрам всего ролика. Длины планов округлены до тысячных, и в фильме кадр на стыке планов попадает то в начало
+// нового плана, то в самый конец прежнего: это мгновение отдельная сцена не показывает (эпизод 1 после дублей,
+// 27.11.2026: из 11 пропусков фильма проверка сцены не видела три: объектив в блоке на последнем кадре плана s17b и
+// две ступни, проехавшие на смене позы, s36 и s37; финал вставал, fix.mjs печатал «чисто»). Проход собирает пробный
+// план фильма из нынешних планов сцен (film.py, FILM_OUT: живой film.json не трогается), проверяет его движком (около
+// 4 минут на 741 план; тот же план второй раз берётся из памяти) и чинит пропуски сцен запуска теми же правками, что
+// круги сцены: второй ракурс убирается, первому плану бита другая сторона камеры, короткий проезд ступни принимается.
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseScript, buildScene, markAccept } from './stagekit.mjs';
+import { azOf, triedAz, nextAz, keepTry, sceneStagingDiff } from './fix-keep.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SERIES = path.resolve(HERE, '..');
@@ -37,8 +56,20 @@ const opt = (n, d) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] :
 const only = args[0] && !args[0].startsWith('--') ? new Set(args[0].split(',')) : null;
 const ROUNDS = Number(opt('--rounds', 5)), JOBS = Number(opt('--jobs', 3));
 const CROWD = args.includes('--crowd');
+const FILM = args.includes('--film'), FILM_ROUNDS = Number(opt('--film-rounds', 3));
 const LENS_KINDS = new Set(['lens', 'sight', 'blocked', 'hand']);
 const TRIES = [{ az: 60 }, { az: -60 }, { az: 120 }, { az: -120 }, { az: 30 }, { az: -30 }, { az: 160 }, { az: 90 }, { az: -90 }, { az: -160 }, { lens: 'medium', az: 40 }, { lens: 'full', az: -40 }, { lens: 'full', az: 100 }, { lens: 'medium', az: -100 }, { lens: 'close', az: 0 }, { lens: 'high', az: 30 }];
+
+// одобренная анимация: постановка держится (STUDIO_DATA_DIR: другая папка данных студии, для проб)
+const STUDIO = path.resolve(SERIES, '..', 'studio');
+const STUDIO_DATA = process.env.STUDIO_DATA_DIR ? path.resolve(process.env.STUDIO_DATA_DIR) : path.join(STUDIO, 'data');
+const readJson = (f) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return null; } };
+const KEEP = !args.includes('--new-staging') && (args.includes('--keep-staging') || readJson(path.join(STUDIO_DATA, 'review.json'))?.episode1?.film?.status === 'approved');
+const AZ = azOf(TRIES);
+const approvedFilm = KEEP ? readJson(path.join(STUDIO_DATA, 'review-snap', 'episode1', 'film.json')) : null;
+const review = KEEP && approvedFilm ? await import(pathToFileURL(path.join(STUDIO, 'lib', 'review.mjs')).href) : null;
+const stagingDiffOf = (id, plan) => sceneStagingDiff(review, approvedFilm, id, plan);
+if (KEEP) console.log(`анимация одобрена: постановка держится, меняются сторона камеры (az), второй ракурс и жизнь героев; объектив бита не меняется${approvedFilm ? '' : '; копии одобренного плана нет, сверки постановки не будет'} (--new-staging: менять, нужно новое одобрение)`);
 
 const takes = (() => { const f = path.join(EP, 'voice', 'takes.json'); return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : {}; })();
 const scenes = fs.readdirSync(path.join(EP, 'script')).filter((f) => f.endsWith('.txt')).sort()
@@ -97,18 +128,57 @@ function normsOf(out) {
 // frame is a lens to change (never accepted: the owner's rule about hands over faces)
 const NORM_LENS = new Set(['hand', 'headroom', 'fore', 'veil']);
 
-async function fixScene(sc) {
+/** Следующая проба объектива бита; false: проб больше нет. До одобрения это следующий объектив из TRIES. При одобренной
+ *  анимации только другая сторона камеры: объектив бита и решение правила лиц остаются (fix-keep.mjs). */
+const TRIED = new Map(), STUCK = new Map();   // сцена/бит -> стороны, взятые в этом запуске; сцена -> биты, где они кончились
+function tryBeat(id, fixes, b) {
+  const f = fixes[b] ?? { _try: -1 };
+  if (KEEP) {
+    const key = `${id}/${b}`;
+    if (!TRIED.has(key)) TRIED.set(key, triedAz(f, AZ));
+    const az = nextAz(TRIED.get(key), AZ);
+    if (az === undefined) { STUCK.set(id, (STUCK.get(id) ?? new Set()).add(b)); return false; }
+    TRIED.get(key).add(az);
+    fixes[b] = keepTry(f, az, AZ);
+    return true;
+  }
+  const next = f._try + 1;
+  if (next >= TRIES.length) return false;
+  fixes[b] = { ...TRIES[next], _try: next, ...(f.cut === false ? { cut: false } : {}), ...(f.wake ? { wake: f.wake } : {}) };
+  return true;
+}
+const tellStuck = (id) => { if (STUCK.get(id)?.size) console.log(`   (анимация одобрена) ${id}: у битов ${[...STUCK.get(id)].join(', ')} стороны камеры кончились, объектив не меняется: правка сценария сцены, или --new-staging и новое одобрение`); };
+
+async function fixScene(sc, crowd = CROWD) {
   const fixFile = path.join(FIX_DIR, `${sc.id}.json`);
-  const fixes = fs.existsSync(fixFile) ? JSON.parse(fs.readFileSync(fixFile, 'utf8')) : {};
+  let fixes = fs.existsSync(fixFile) ? JSON.parse(fs.readFileSync(fixFile, 'utf8')) : {};
   const out = path.join(SCENES_DIR, sc.id, 'plan.json');
   let last = [];
+  // одобренная анимация: правки до прошлого круга (круг, который поменял постановку, снимается)
+  let guard = null, before = null, locked = false;
   for (let round = 1; round <= ROUNDS; round++) {
-    const { plan } = buildScene(sc, takes);
+    let { plan } = buildScene(sc, takes);
+    if (KEEP) {
+      const d = stagingDiffOf(sc.id, plan);
+      if (guard === null) {
+        guard = !!d && !d.length;
+        if (d?.length) console.log(`${sc.id}: постановка уже не та, что одобрена (${d[0]}): fix.mjs её не возвращает и объектив не меняет`);
+      } else if (guard && d.length && before) {
+        // (сторона камеры, второй ракурс и жизнь в постановку не входят; если круг её всё же поменял, он снимается)
+        console.log(`${sc.id}: круг ${round - 1} поменял бы постановку (${d[0]}): его правки сняты`);
+        fixes = before;
+        fs.writeFileSync(fixFile, JSON.stringify(fixes, null, 1));
+        ({ plan } = buildScene(sc, takes));
+        locked = true;
+      }
+    }
     fs.mkdirSync(path.dirname(out), { recursive: true });
     fs.writeFileSync(out, JSON.stringify(plan, null, 1));
     const said = await check(out);
     const gaps = gapsOf(said), norms = normsOf(said);
     last = [...gaps, ...norms.filter((n) => NORM_LENS.has(n.kind) || n.kind === 'frozen').map((n) => ({ ...n, norm: true }))];
+    if (locked) break;
+    before = structuredClone(fixes);
     let changedBody = false;
     // a hero frozen in a shot: asleep, it is let be; awake, it moves at the start of the stillness and every 1.4 s of it
     for (const g of norms.filter((n) => n.kind === 'frozen')) {
@@ -158,13 +228,7 @@ async function fixScene(sc) {
     const beats = new Set(lensGaps.flatMap((g) => g.shots.map((s) => plan._beatOf[s - 1])).filter((b) => b !== undefined));
     let changed = false;
     for (const b of second) if (!fixes[b] || fixes[b].cut !== false) { fixes[b] = { ...(fixes[b] ?? { _try: -1 }), cut: false }; beats.delete(b); changed = true; }
-    for (const b of beats) {
-      const f = fixes[b] ?? { _try: -1 };
-      const next = f._try + 1;
-      if (next >= TRIES.length) continue;
-      fixes[b] = { ...TRIES[next], _try: next, ...(f.cut === false ? { cut: false } : {}), ...(f.wake ? { wake: f.wake } : {}) };
-      changed = true;
-    }
+    for (const b of beats) if (tryBeat(sc.id, fixes, b)) changed = true;
     fs.mkdirSync(path.dirname(fixFile), { recursive: true });
     fs.writeFileSync(fixFile, JSON.stringify(fixes, null, 1));
     if (!changed) break;
@@ -173,7 +237,8 @@ async function fixScene(sc) {
   console.log(`${sc.id}: ${last.length ? `пропуски: камера ${lens.length}, тела ${body.length}` : 'чисто'}`);
   for (const g of body) console.log(`   ${g.text.slice(0, 200)}`);
   for (const g of lens) console.log(`   (камера) ${g.text.slice(0, 160)}`);
-  if (CROWD) await crowdPass(sc, fixFile, out);
+  if (lens.length) tellStuck(sc.id);
+  if (crowd) await crowdPass(sc, fixFile, out);
   return { id: sc.id, gaps: last };
 }
 
@@ -205,9 +270,10 @@ async function crowdPass(sc, fixFile, out) {
   if (!beats.length) { console.log(`${sc.id}: --crowd: планов с чужим телом от ${CROWD_FROM}% кадра ${before} (не первые планы своих битов: объектив бита их не меняет)`); return; }
   const best = new Map(beats.map((b) => [b, { share: worst(now, b).share, cand: null }]));
   const was = new Map(beats.map((b) => [b, { ...best.get(b), shot: worst(now, b).n, by: worst(now, b).by }]));
-  for (const cand of CROWD_TRIES) {
+  // (одобренная анимация: только стороны камеры, остальное в правке бита остаётся: объектив, решение правила лиц)
+  for (const cand of KEEP ? CROWD_TRIES.filter((c) => c.lens === undefined) : CROWD_TRIES) {
     const fixes = structuredClone(base);
-    for (const b of beats) fixes[b] = { ...cand, _try: fixes[b]?._try ?? -1, ...(fixes[b]?.cut === false ? { cut: false } : {}), ...(fixes[b]?.wake ? { wake: fixes[b].wake } : {}) };
+    for (const b of beats) fixes[b] = KEEP ? { ...(fixes[b] ?? { _try: -1 }), az: cand.az } : { ...cand, _try: fixes[b]?._try ?? -1, ...(fixes[b]?.cut === false ? { cut: false } : {}), ...(fixes[b]?.wake ? { wake: fixes[b].wake } : {}) };
     write(fixes);
     let m;
     try { m = await measure(tmp); } catch { continue; }   // (объектив, которым этот бит снимать нельзя: постановщик отказал)
@@ -224,7 +290,8 @@ async function crowdPass(sc, fixFile, out) {
   for (const b of beats) {
     const x = best.get(b), w = was.get(b);
     if (!x.cand || w.share - x.share < CROWD_GAIN) { console.log(`${sc.id}: план ${w.shot}: тело ${w.by} закрывает ${w.share}% кадра, объектива лучше не нашлось (лучший ${x.share}%)`); continue; }
-    fixes[b] = { ...x.cand, _try: fixes[b]?._try ?? -1, crowd: `${w.share}% -> ${x.share}%`, ...(fixes[b]?.cut === false ? { cut: false } : {}), ...(fixes[b]?.wake ? { wake: fixes[b].wake } : {}) };
+    fixes[b] = KEEP ? { ...(fixes[b] ?? { _try: -1 }), az: x.cand.az, crowd: `${w.share}% -> ${x.share}%` }
+      : { ...x.cand, _try: fixes[b]?._try ?? -1, crowd: `${w.share}% -> ${x.share}%`, ...(fixes[b]?.cut === false ? { cut: false } : {}), ...(fixes[b]?.wake ? { wake: fixes[b].wake } : {}) };
     console.log(`${sc.id}: план ${w.shot}: тело ${w.by} закрывало ${w.share}% кадра, объектив ${x.cand.lens ?? 'тот же'}${x.cand.az !== undefined ? ` az ${x.cand.az}` : ''}: ${x.share}%`);
     changed++;
   }
@@ -235,12 +302,93 @@ async function crowdPass(sc, fixFile, out) {
     console.log(`${sc.id}: --crowd: после смены объективов планов с чужим телом ${over(end)} (было ${before}): сцене не лучше, правки прохода сняты`);
     write(base); changed = 0; end = await measure(out);
   }
+  if (KEEP && changed) {
+    const d0 = stagingDiffOf(sc.id, now.plan), d1 = stagingDiffOf(sc.id, end.plan);
+    if (d0 && !d0.length && d1.length) {
+      console.log(`${sc.id}: --crowd: смена стороны камеры поменяла бы постановку (${d1[0]}): правки прохода сняты`);
+      write(base); changed = 0; end = await measure(out);
+    }
+  }
   const left = over(end);
   console.log(`${sc.id}: --crowd: планов с чужим телом от ${CROWD_FROM}% кадра было ${before}, объектив сменён у ${changed}, осталось ${left}`);
 }
 
+/** Проход --film: пропуски сцен запуска, которые видны только в сетке кадров фильма (описание в шапке файла). */
+async function filmPass(ran) {
+  const run = (cmd, argv, env) => new Promise((resolve) => {
+    const p = spawn(cmd, argv, { cwd: path.resolve(SERIES, '..'), env, windowsHide: true });
+    let said = '';
+    p.stdout.on('data', (d) => (said += d)); p.stderr.on('data', (d) => (said += d));
+    p.on('error', (e) => resolve(String(e))); p.on('close', () => resolve(said));
+  });
+  const live = readJson(path.join(EP, 'render', 'film.json'));
+  const size = live?.width && live?.height ? `${live.width}x${live.height}` : '1920x1080';
+  const tmp = path.join(os.tmpdir(), `maizen-film-fix-check.${process.pid}.json`);
+  const mine = new Map(scenes.filter((sc) => ran.has(sc.id)).map((sc) => [sc.id, sc]));
+  const tell = (g) => `${g.at.id} план ${g.at.shot} (в фильме ${g.n}): ${g.text.slice(0, 150)}`;
+  try {
+    for (let round = 1; ; round++) {
+      const built = await run('python', [path.join(HERE, 'film.py'), '--size', size], { ...process.env, FILM_SCENES: SCENES_DIR, FILM_OUT: tmp, PYTHONIOENCODING: 'utf-8' });
+      const film = readJson(tmp);
+      if (!film?._scenes) { console.log(`--film: пробный план фильма не собрался: ${built.split(/\r?\n/).filter(Boolean).slice(-2).join(' | ').slice(0, 300)}`); return; }
+      const t0 = Date.now();
+      const said = await check(tmp);
+      const where = (n) => { const s = film._scenes.find((x) => x.shot0 <= n && n <= x.shot1); return s ? { id: s.id, shot: n - s.shot0 + 1 } : null; };
+      const found = [...gapsOf(said).filter((g) => LENS_KINDS.has(g.kind) || g.kind === 'slide'), ...normsOf(said).filter((n) => NORM_LENS.has(n.kind))]
+        .flatMap((g) => [...new Set(g.shots)].map((n) => ({ ...g, n, at: where(n) }))).filter((g) => g.at && mine.has(g.at.id));
+      const sec = Math.round((Date.now() - t0) / 1000);
+      if (!/пропуск|стандарт:/.test(said)) { console.log(`--film: проверка фильма не прошла: ${said.split(/\r?\n/).filter(Boolean).slice(-2).join(' | ').slice(0, 300)}`); return; }
+      if (!found.length) { console.log(`--film: в сетке кадров фильма у сцен запуска пропусков нет (круг ${round}, проверка ${sec} с)`); return; }
+      console.log(`--film, круг ${round}: в сетке кадров фильма пропусков у сцен запуска ${found.length} (проверка ${sec} с)`);
+      if (round > FILM_ROUNDS) { for (const g of found) console.log(`   осталось: ${tell(g)}`); return; }
+      let any = false;
+      for (const [id, sc] of mine) {
+        const items = found.filter((g) => g.at.id === id);
+        if (!items.length) continue;
+        const fixFile = path.join(FIX_DIR, `${id}.json`), out = path.join(SCENES_DIR, id, 'plan.json');
+        const fixes = readJson(fixFile) ?? {}, was = structuredClone(fixes), plan = readJson(out);
+        const done = new Set();
+        let changed = false;
+        for (const g of items) {
+          const shot = g.at.shot, b = plan._beatOf[shot - 1];
+          if (g.kind === 'slide') {
+            const m = new RegExp(`план ${g.n}, ступни проехали по земле ([\\d.]+)`).exec(g.text);
+            if (m && Number(m[1]) <= 0.6 && markAccept(fixes, plan._beatOf, `slide ${g.who}`, shot, 'резкая смена позы (испуг, прыжок, рывок): ступни сдвигаются на долю шага (видно в сетке кадров фильма)')) changed = true;
+            else console.log(`   автору: ${tell(g)}`);
+            continue;
+          }
+          if (b === undefined || done.has(b)) continue;
+          done.add(b);
+          // (второй ракурс длинной реплики: сначала бит без реза, как в кругах сцены; первый план бита: другая проба)
+          if (shot > 1 && plan._beatOf[shot - 2] === b && fixes[b]?.cut !== false) { fixes[b] = { ...(fixes[b] ?? { _try: -1 }), cut: false }; changed = true; }
+          else if (tryBeat(id, fixes, b)) changed = true;
+          else console.log(`   автору: ${tell(g)}`);
+        }
+        if (!changed) continue;
+        fs.writeFileSync(fixFile, JSON.stringify(fixes, null, 1));
+        const next = buildScene(sc, takes).plan;
+        const d0 = KEEP ? stagingDiffOf(id, plan) : null, d1 = KEEP ? stagingDiffOf(id, next) : null;
+        if (d0 && !d0.length && d1.length) {
+          console.log(`${id}: --film: правка поменяла бы постановку (${d1[0]}): снята`);
+          fs.writeFileSync(fixFile, JSON.stringify(was, null, 1));
+          continue;
+        }
+        fs.writeFileSync(out, JSON.stringify(next, null, 1));
+        for (const g of items) console.log(`   чинится: ${tell(g)}`);
+        // новая сторона сначала проходит круги сцены (секунды): проверка фильма (минуты) не тратится на сторону,
+        // с которой пропуск виден и в самой сцене (s17b: вторая сторона дала объектив в двери на 0,4 с)
+        await fixScene(sc, false);
+        any = true;
+      }
+      for (const id of mine.keys()) tellStuck(id);
+      if (!any) { console.log('--film: править больше нечем, пропуски выше остаются автору сцены'); return; }
+    }
+  } finally { try { fs.rmSync(tmp, { force: true }); } catch { /* */ } }
+}
+
 const queue = [...scenes], results = [];
 await Promise.all(Array.from({ length: Math.min(JOBS, queue.length) }, async () => { while (queue.length) results.push(await fixScene(queue.shift())); }));
+if (FILM) await filmPass(new Set(results.map((r) => r.id)));
 // the report keeps the scenes of earlier runs (a run over a few scenes replaces only theirs)
 const repFile = path.join(FIX_DIR, 'report.json');
 let prev = [];
