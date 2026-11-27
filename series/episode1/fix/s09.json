@@ -3,7 +3,9 @@
   "lens": "face",
   "az": -90,
   "_try": 99,
-  "cut": false
+  "cut": false,
+  "lensRule": "keep",
+  "lensFor": "face"
  },
  "1": {
   "_try": -1
@@ -11,7 +13,9 @@
  "2": {
   "az": 60,
   "_try": 0,
-  "cut": false
+  "cut": false,
+  "lensRule": "keep",
+  "lensFor": "face"
  },
  "3": {
   "lens": "medium",
@@ -24,17 +28,23 @@
  },
  "5": {
   "_try": -1,
-  "cut": false
+  "cut": false,
+  "lensRule": "medium: лиц уже 2 из 6, больше доли стандарта",
+  "lensFor": "close"
  },
  "6": {
   "az": 60,
   "_try": 0,
-  "cut": false
+  "cut": false,
+  "lensRule": "medium: лиц уже 2 из 7, больше доли стандарта",
+  "lensFor": "close"
  },
  "7": {
   "lens": "close",
   "az": 45,
-  "_try": 99
+  "_try": 99,
+  "lensRule": "medium: лиц уже 2 из 8, больше доли стандарта",
+  "lensFor": "close"
  },
  "9": {
   "_try": -1,
@@ -54,13 +64,17 @@
   "az": -15,
   "_try": 99,
   "cut": false,
-  "lensPick": "close az -30: crowd 21% JJ -> close az -15: чисто"
+  "lensPick": "close az -30: crowd 21% JJ -> close az -15: чисто",
+  "lensRule": "keep",
+  "lensFor": "close"
  },
  "13": {
   "az": -120,
   "_try": 0,
   "crowd": "24% -> 0%",
-  "cut": false
+  "cut": false,
+  "lensRule": "keep",
+  "lensFor": "close"
  },
  "14": {
   "lens": "full",

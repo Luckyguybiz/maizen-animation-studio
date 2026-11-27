@@ -5,7 +5,9 @@
  },
  "1": {
   "_try": -1,
-  "cut": false
+  "cut": false,
+  "lensRule": "keep",
+  "lensFor": "close"
  },
  "2": {
   "az": -120,
@@ -20,12 +22,18 @@
   "az": -120,
   "_try": 0,
   "crowd": "21% -> 0%",
-  "cut": false
+  "cut": false,
+  "lensRule": "keep",
+  "lensFor": "close"
  },
  "5": {
   "az": 20,
   "_try": 6,
   "lens": "full"
+ },
+ "6": {
+  "lensRule": "medium: лиц уже 2 из 7, больше доли стандарта",
+  "lensFor": "close"
  },
  "7": {
   "_try": -1
@@ -33,18 +41,24 @@
  "8": {
   "az": 30,
   "_try": -1,
-  "lens": "face"
+  "lens": "face",
+  "lensRule": "keep",
+  "lensFor": "face"
  },
  "9": {
   "az": -120,
   "_try": 2,
   "crowd": "21% -> 0%",
-  "cut": false
+  "cut": false,
+  "lensRule": "medium: второе лицо подряд, одно из двух без реплики",
+  "lensFor": "close"
  },
  "10": {
   "az": 120,
   "_try": 0,
-  "crowd": "21% -> 0%"
+  "crowd": "21% -> 0%",
+  "lensRule": "medium: лиц уже 3 из 11, больше доли стандарта",
+  "lensFor": "close"
  },
  "11": {
   "az": 30,
@@ -54,7 +68,9 @@
  "12": {
   "az": -60,
   "_try": 1,
-  "cut": false
+  "cut": false,
+  "lensRule": "keep",
+  "lensFor": "face"
  },
  "13": {
   "az": -60,
@@ -63,7 +79,9 @@
  "14": {
   "lens": "face",
   "_try": -1,
-  "crowd": "22% -> 0%"
+  "crowd": "22% -> 0%",
+  "lensRule": "medium: в плане действие тела",
+  "lensFor": "face"
  },
  "_accept": [
   {

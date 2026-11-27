@@ -4,6 +4,12 @@
   "az": 60,
   "_try": -1
  },
+ "1": {
+  "az": -40,
+  "_try": -1,
+  "lensRule": "keep",
+  "lensFor": "close"
+ },
  "2": {
   "lens": "medium",
   "az": 40,
@@ -16,17 +22,23 @@
  },
  "4": {
   "_try": -1,
-  "cut": false
+  "cut": false,
+  "lensRule": "keep",
+  "lensFor": "close"
  },
  "5": {
   "az": 60,
   "_try": 0,
-  "cut": false
+  "cut": false,
+  "lensRule": "keep",
+  "lensFor": "face"
  },
  "6": {
   "az": 60,
   "_try": 0,
-  "cut": false
+  "cut": false,
+  "lensRule": "medium: лиц уже 3 из 6, больше доли стандарта",
+  "lensFor": "close"
  },
  "7": {
   "cut": false,
@@ -35,12 +47,11 @@
  },
  "_accept": [
   {
-   "gap": "slide MIKC", "beat": 2, "cut": 0, "cuts": 1,
+   "gap": "slide MIKC",
+   "beat": 2,
+   "cut": 0,
+   "cuts": 1,
    "why": "резкая смена позы (испуг, прыжок, рывок): ступни сдвигаются на долю шага"
   }
- ],
- "1": {
-  "az": -40,
-  "_try": -1
- }
+ ]
 }

@@ -1,27 +1,37 @@
 {
  "0": {
   "az": -30,
-  "_try": 5
+  "_try": 5,
+  "lensRule": "keep",
+  "lensFor": "close"
  },
  "1": {
   "az": 60,
-  "_try": 0
+  "_try": 0,
+  "lensRule": "keep",
+  "lensFor": "close"
  },
  "2": {
   "_try": 14,
   "az": 0,
-  "lens": "face"
+  "lens": "face",
+  "lensRule": "keep",
+  "lensFor": "face"
  },
  "3": {
   "lens": "close",
   "az": 15,
   "_try": 1,
-  "crowd": "41% -> 0%"
+  "crowd": "41% -> 0%",
+  "lensRule": "medium: в плане действие тела",
+  "lensFor": "close"
  },
  "4": {
   "az": -120,
   "_try": 3,
-  "cut": false
+  "cut": false,
+  "lensRule": "medium: лиц уже 3 из 6, больше доли стандарта",
+  "lensFor": "close"
  },
  "5": {
   "az": -90,
@@ -31,7 +41,9 @@
    "PRI": [
     1.13
    ]
-  }
+  },
+  "lensRule": "medium: лиц уже 3 из 7, больше доли стандарта",
+  "lensFor": "face"
  },
  "6": {
   "az": -80,

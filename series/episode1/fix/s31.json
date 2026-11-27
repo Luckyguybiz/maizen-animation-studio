@@ -1,26 +1,37 @@
 {
+ "3": {
+  "lensRule": "keep",
+  "lensFor": "face"
+ },
  "4": {
   "az": 45,
   "_try": 0,
   "lensPick": "full az 60: lens -> full az 45: чисто"
  },
- "_accept": [
-  {
-   "gap": "slide MIKS", "beat": 5, "cut": 0, "cuts": 1,
-   "why": "резкая смена позы (испуг, прыжок, рывок): ступни сдвигаются на долю шага"
-  }
- ],
  "6": {
   "cut": false,
   "az": 20,
-  "_try": -1
+  "_try": -1,
+  "lensRule": "keep",
+  "lensFor": "close"
  },
  "7": {
   "az": -20,
-  "_try": -1
+  "_try": -1,
+  "lensRule": "medium: лиц уже 2 из 8, больше доли стандарта",
+  "lensFor": "close"
  },
  "8": {
   "az": 60,
   "_try": -1
- }
+ },
+ "_accept": [
+  {
+   "gap": "slide MIKS",
+   "beat": 5,
+   "cut": 0,
+   "cuts": 1,
+   "why": "резкая смена позы (испуг, прыжок, рывок): ступни сдвигаются на долю шага"
+  }
+ ]
 }
