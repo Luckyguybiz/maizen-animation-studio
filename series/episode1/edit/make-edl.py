@@ -48,6 +48,75 @@ MUSIC = [
 JCUT = [{'src': 'draft', 't': 56.23, 'lead': 0.6, 'why': 's02 пл.30: прилёт мыши с письмом, «Whoa!» JJ'}]
 
 
+# Крючок вместо тизера s00 (заметка владельца №328, 28.11.2026: «вначале нужно вообще из ДВГ монтаж… больше эмоций…
+# это же хук должен быть, прям хук»): ~18 с быстрых кусков из лучших мест всего фильма. Реплика берётся целиком (от
+# начала дубля до конца голоса, голос не ускоряется и не режется, C2); вспышка («flash»: с от начала реплики, длина)
+# это картинка плана без его голоса (звуки игры остаются). В конце вопрос-обрыв, затем резко начало истории (s01)
+HOOK = [
+    ('s00', 'SISB', 'I DO!'),
+    ('s00', 'JJ', 'NOOOOO!'),
+    ('scene3', 'SIS', 'Mwah!'),
+    ('scene3', 'MIKS', 'Wha-?!'),
+    ('s14', 'MIKC', 'I am in LOVE.', {'flash': 0.3, 'dur': 0.6}),
+    ('s17c', 'MIKC', 'My queen!'),
+    ('s08b', 'JJ', 'AAAH!'),
+    ('s31', 'SISB', 'Take THIS!'),
+    ('s32', 'SISB', 'MMPH!'),
+    ('s17c', 'JJ', 'BOOOO!'),
+    ('s17c', 'MIKC', 'AAAAAH!'),
+    ('s00', 'JJ', 'My own SISTER?! Mikey, HELP!'),
+    ('s00', 'JJ', 'But how did it come to THIS?'),
+]
+HOOK_MUSIC = ('Scheming Weasel faster', 8.0, -9)   # трек крючка с сильного места (не повторяет треки глав)
+# перебивки крючка: поверх длинной реплики (номер в HOOK, с от её начала) на 0.5 с картинка другого места фильма: смена
+# картинки каждые 0.4-0.8 с без реза голоса (кадры выбраны по листу кадров 28.11)
+HOOK_INSERTS = [
+    (1, 0.5, 1118.0, 0.5, 'невеста с сердечками в глазах, JJ в ужасе (s28)'),
+    (11, 0.9, 189.3, 0.5, 'сестра с кольцом и сердечками (s06)'),
+    (11, 2.0, 1205.0, 0.5, 'злая невеста с чарами (s31)'),
+    (12, 0.6, 1269.0, 0.5, 'невеста оглушена тортом (s32)'),
+]
+
+
+def hook_clips(plan):
+    """куски крючка по HOOK: источник draft, вход и выход по реплике плана"""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('cut', os.path.join(ROOT, 'series', 'tools', 'cut.py'))
+    cut = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(cut)
+    scenes = {sc['id']: sc for sc in plan['_scenes']}
+    out = []
+    for item in HOOK:
+        sid, who, text = item[:3]
+        opt = item[3] if len(item) > 3 else {}
+        sc = scenes[sid]
+        ln = next((l for l in plan['lines'] if l['who'] == who and l['text'] == text and sc['t0'] <= l['t'] < sc['t1']), None)
+        if not ln:
+            raise SystemExit(f'крючок: нет реплики {who} «{text}» в сцене {sid}')
+        z = {'_zoom': True} if len(out) % 2 == 1 else {}   # каждый второй кусок с наездом ×1.1: рывок камеры на склейке
+        if opt.get('flash') is not None:
+            a0 = ln['t'] + opt['flash']
+            out.append({'src': 'draft', 'in': round(a0, 3), 'out': round(a0 + opt['dur'], 3), 'mute': True, 'cut_line': True, **z,
+                        'note': f'крючок s00: вспышка {sid} {who} «{text}» без голоса'})
+        else:
+            out.append({'src': 'draft', 'in': round(ln['t'] - 0.06, 3), 'out': round(cut.voiced_end(ln) + 0.08, 3), 'cut_line': True, **z,
+                        'note': f'крючок s00: {sid} {who}: {text}'})
+    return out
+
+
+def hook_inserts(plan):
+    """перебивки картинкой поверх реплик крючка (HOOK_INSERTS), формат "inserts" листа cut.py"""
+    scenes = {sc['id']: sc for sc in plan['_scenes']}
+    out = []
+    for n, off, at, dur, why in HOOK_INSERTS:
+        sid, who, text = HOOK[n][:3]
+        sc = scenes[sid]
+        ln = next(l for l in plan['lines'] if l['who'] == who and l['text'] == text and sc['t0'] <= l['t'] < sc['t1'])
+        out.append({'over': {'src': 'draft', 't': round(ln['t'] + off, 3)}, 'src': 'draft', 'in': at, 'out': round(at + dur, 3),
+                    'note': f'крючок: {why} поверх «{text}»'})
+    return out
+
+
 def chapters():
     """[(название, [сцены])] из таблицы глав publish/META.md"""
     out = []
@@ -68,12 +137,16 @@ def main():
     shutil.copyfile(shown, frozen)
     tighten = None if '--no-tighten' in a else {'min': 0.8, 'before': 0.25, 'after': 0.45}
     clips, index = [], {}
-    for i, sc in enumerate(plan['_scenes']):
+    for sc in plan['_scenes']:
+        if sc['id'] == 's00' and HOOK:   # тизер заменён крючком
+            index['s00'] = len(clips) + 1
+            clips += hook_clips(plan)
+            continue
         c = {'src': 'draft', 'in': round(sc['t0'], 4), 'out': round(sc['t1'], 4), 'note': f'{sc["id"]}: {sc.get("title") or ""}'.strip()}
         if tighten:
             c['tighten'] = tighten
         clips.append(c)
-        index[sc['id']] = i + 1
+        index[sc['id']] = len(clips)
     ch = chapters()
     if len(ch) < max(n for n, _, _ in MUSIC):
         raise SystemExit(f'в META.md глав {len(ch)}, а музыка расписана до главы {max(n for n, _, _ in MUSIC)}')
@@ -82,6 +155,10 @@ def main():
         title, scenes = ch[n - 1]
         if scenes[0] not in index:
             raise SystemExit(f'глава {n} «{title}»: сцены {scenes[0]} нет в плане')
+        if n == 1 and HOOK:   # крючок: свой трек с сильного места, трек первой главы начинается с истории (s01)
+            music.append({'clip': 1, 'track': HOOK_MUSIC[0], 'from': HOOK_MUSIC[1], 'gain': HOOK_MUSIC[2], 'note': 'крючок (заметка владельца №328)'})
+            music.append({'clip': index['s01'], 'track': track, 'from': 0, 'gain': -11, 'note': f'глава {n} «{title}», история: {why}'})
+            continue
         music.append({'clip': index[scenes[0]], 'track': track, 'from': 0, 'gain': -11, 'note': f'глава {n} «{title}»: {why}'})
     edl = {
         'film': 'episode1',
@@ -95,6 +172,7 @@ def main():
         'clips': clips,
         'music': music,
         'jcut': JCUT,
+        'inserts': hook_inserts(plan) if HOOK else [],
         'music_xfade': 2.5,
         'music_center': True,
         'duck': 8,

@@ -918,7 +918,8 @@ def main():
         n = f1 - f0 if not c.get('_speed') else max(1, int((f1 - f0) / c['_speed']))   # кадров в монтаже
         clips.append({'n': i + 1, 'edl': c['_edl_n'], 'src': c['src'], 'f0': f0, 'f1': f1, 'in': f0 / fps, 'out': f1 / fps, 't0': t, 't1': t + n / fps, 'note': c.get('note', ''),
                       'mf': n, **({'zoom': True} if c.get('_zoom') else {}), **({'speed': c['_speed']} if c.get('_speed') else {}),
-                      **({'ain': c['_ain']} if c.get('_ain') is not None else {}), **({'aout': c['_aout']} if c.get('_aout') is not None else {})})
+                      **({'ain': c['_ain']} if c.get('_ain') is not None else {}), **({'aout': c['_aout']} if c.get('_aout') is not None else {}),
+                      **({'mute': True} if c.get('mute') else {})})   # "mute": кадр-вспышка без голоса своего плана (крючок, №328)
         t += n / fps
     total = t
     # музыка может стоять на начале клипа («clip»: номер клипа с 1): после срезов её время пересчитывается само;
@@ -1206,7 +1207,8 @@ def main():
                           f'afade=t=in:d={FADE},afade=t=out:st={max(0, d2 - FADE):.4f}:d={FADE}[c{i}]')
                 continue
             ai, ao = c.get('ain', c['in']), c.get('aout', c['out'])   # J-склейка: звук куска сдвинут против картинки
-            fc.append(f'[r{i}]atrim={ai:.4f}:{ao:.4f},asetpts=PTS-STARTPTS,afade=t=in:d={FADE},afade=t=out:st={max(0, ao - ai - FADE):.4f}:d={FADE}[c{i}]')
+            hush = ',volume=0' if kind == 'voices' and c.get('mute') else ''
+            fc.append(f'[r{i}]atrim={ai:.4f}:{ao:.4f},asetpts=PTS-STARTPTS{hush},afade=t=in:d={FADE},afade=t=out:st={max(0, ao - ai - FADE):.4f}:d={FADE}[c{i}]')
         fc.append(''.join(f'[c{i}]' for i in range(len(clips))) + f'concat=n={len(clips)}:v=0:a=1[a]')
         out = os.path.join(cache, f'{name}.{kind}.wav')
         script = os.path.join(cache, f'{name}.{kind}.filter.txt')

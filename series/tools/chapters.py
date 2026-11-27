@@ -90,6 +90,13 @@ def times_by_map(m, named, of_source, fallback=None):
     начинается там, где в монтаже впервые показан её кусок."""
     start, seen, total = {}, [], 0.0
     for c in m['clips']:
+        hook = re.match(r'крючок (\S+)', c.get('note', ''))
+        if hook:   # крючок (заметка владельца №328): короткие куски со всего фильма засчитываются только своей сцене (s00)
+            if hook.group(1) not in start:
+                start[hook.group(1)] = c['t0']
+                seen.append(hook.group(1))
+            total = max(total, c['t1'])
+            continue
         scenes = of_source.get(c['src']) or (fallback if c['src'] not in named else None)
         if scenes:
             for s in scenes:
