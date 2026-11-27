@@ -506,7 +506,7 @@ def tighten(src, c, fps):
     lines = [(a, voiced_end(ln)) for a, b, ln in sp]   # конец реплики по голосу дубля, не по длине файла (№317)
     busy = list(lines)
     pv = tg.get('voice', {})
-    pv = None if pv is False or STILL_OFF else {'after': 0.25, 'move': 0.3, 'react': 0.6, 'gain': 0.1, 'establish': 1.5,
+    pv = None if pv is False or STILL_OFF else {'after': 0.25, 'move': 0.3, 'react': 0.6, 'gain': 0.1, 'establish': 1.5, 'silent': 1.0,
                                                  **(pv if isinstance(pv, dict) else {})}
     cues = (p.get('audio') or {}).get('cues', [])
     if src.get('actions'):   # звуки по действию (шаги, удары) тоже звук: тишина режется только вокруг них
@@ -571,6 +571,11 @@ def tighten(src, c, fps):
             pb = min(pb, b0)
             if Vm is None:
                 pb = min(pb, nb)
+                # немой план из одних реакций (никто не говорит и не движется) не длиннее voice.silent (1.0 с), вводный
+                # не длиннее establish (1.5 с): заметка владельца №321, 27.11.2026, «тут тоже скучный момент» (part12 пл.33:
+                # три реакции подряд 1.8 с без голоса)
+                if not any(kind == 'move' for _, _, kind in plan_events(sh, st)):
+                    pb = min(pb, max(na + (pv['establish'] if sh.get('establish') else pv['silent']), na + SHORT))
             # у плана с репликой хвост решает это правило, а не тишина звука: немая реакция после голоса держится,
             # хотя тишина длиннее min (прежнее правило звука срезало её через after 0.45 с)
             if pb < nb - pv['gain']:
