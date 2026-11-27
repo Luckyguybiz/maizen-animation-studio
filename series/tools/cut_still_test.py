@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cut  # noqa: E402
 
 FPS = 30
-TIGHT = {'min': 0.8, 'before': 0.25, 'after': 0.45}
+TIGHT = {'min': 0.8, 'before': 0.25, 'after': 0.45, 'voice': {'speed': 1.0}}   # (ускорение проверяется отдельно)
 
 
 def motion(dur, moving_until, blocks=16):
@@ -131,6 +131,23 @@ def test_gesture_loop_is_no_action():
         assert abs(end_of(src) - 1.45) < 0.02, end_of(src)
     finally:
         os.remove(f)
+
+
+def test_silent_walk_is_sped_up():
+    # (note 327: a walk with no voice in the frame plays 1.6 times faster; the line stays at its own speed)
+    src, f = voice_source([{'t': 1.3, 'walk': [[5, 0]], 'dur': 1.2}])
+    try:
+        pieces = cut.tighten(src, {'src': 'test', 'in': 0.0, 'out': 3.0, 'tighten': {**TIGHT, 'voice': {}}, '_edl_n': 1}, FPS)
+        fast = [x for x in pieces if x.get('_speed')]
+        assert len(fast) == 1 and fast[0]['_speed'] == 1.6 and fast[0]['in'] >= 1.35 - 0.01, pieces
+        assert all(not x.get('_speed') for x in pieces if x['in'] < 1.2), pieces   # (the line 0.2-1.2 s is never sped up)
+    finally:
+        os.remove(f)
+
+
+def test_villager_hum_is_filler():
+    assert cut.filler({'who': 'VIL2', 'text': 'Hmm, hmm, hmm...'}) and cut.filler({'who': 'VIL', 'text': 'Hmm! Hmm-hmm!'})
+    assert not cut.filler({'who': 'JJ', 'text': 'Hmm?'}) and not cut.filler({'who': 'VIL', 'text': 'Hmm, the cake!'})
 
 
 if __name__ == '__main__':

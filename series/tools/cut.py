@@ -145,6 +145,8 @@ def speech(src):
 def cut_problem(src, t):
     """рез в момент t источника: None, если не режет слово; иначе что режет"""
     for a, b, ln in speech(src):
+        if filler(ln):   # пустое «Hmm» жителя убирается вместе с планом: рез по нему не держит (№327)
+            continue
         if a + 0.02 < t < b - 0.02:
             inside = t - a
             if ln.get('voice') and os.path.exists(ln['voice']) and any(g0 - 0.01 <= inside <= g1 + 0.01 for g0, g1 in take_gaps(ln['voice'])):
@@ -390,6 +392,13 @@ VOICE_EXT = []      # хвосты, где событие плана (реакц
 DROP_LOG = []       # немые планы-повторы между репликами, убранные целиком: (источник, план, начало, конец)
 RUN_LOG = []        # немые ряды реакций между репликами, убранные целиком: (источник, первый план, последний, начало, конец)
 GAP_LOG = []        # немые паузы между репликами внутри плана, вырезанные (№324): (источник, план, начало, конец)
+SPEED_LOG = []      # немое движение, ускоренное (№327): (источник, план, начало, конец)
+FILLER_LOG = []     # планы пустых «Hmm» жителей, убранные (№327): (источник, план, начало, конец)
+
+
+def filler(ln):
+    """реплика-звук жителя без смысла: «Hmm», «Hmm-hmm!», «Hm?» (заметка владельца №327)"""
+    return str(ln.get('who', '')).startswith('VIL') and bool(re.fullmatch(r'[\W_]*(h+m+[\W_]*)+', str(ln.get('text', '')).lower()))
 
 
 def repeats_faces(prev, sh):
@@ -450,6 +459,17 @@ def plan_events(sh, st):
     for k in ('punch_t', 'shake_t'):
         if cam.get(k) is not None:
             out.append((st + cam[k], st + cam[k] + 0.3, 'react'))
+    # движение цепочкой (мышь машет крыльями шагами по 0.12 с с паузами) это одно движение; одиночный короткий рывок
+    # (письмо пролетело 0.35 с, мышь дёрнулась на 0.12 с) не держит план как ход, это реакция (заметка владельца №327:
+    # «держит предмет и молчит» до ~0.5 с; часть 1 эпизода 1, пл.31-32 держались по 1.1-1.6 с)
+    mv = sorted((a, b) for a, b, kind in out if kind == 'move')
+    chains = []
+    for a, b in mv:
+        if chains and a <= chains[-1][1] + 0.35:
+            chains[-1][1] = max(chains[-1][1], b)
+        else:
+            chains.append([a, b])
+    out = [e for e in out if e[2] != 'move'] + [(a, b, 'move' if b - a >= 0.6 else 'react') for a, b in chains]
     return out
 
 
@@ -554,7 +574,7 @@ def tighten(src, c, fps):
     lines = [(a, voiced_end(ln)) for a, b, ln in sp]   # конец реплики по голосу дубля, не по длине файла (№317)
     busy = list(lines)
     pv = tg.get('voice', {})
-    pv = None if pv is False or STILL_OFF else {'after': 0.25, 'move': 0.3, 'react': 0.6, 'gain': 0.1, 'establish': 1.5, 'silent': 0.7, 'end': 0.5, 'head': 0.1, 'hold': 1.5, 'gap': 0.85,
+    pv = None if pv is False or STILL_OFF else {'after': 0.25, 'move': 0.3, 'react': 0.6, 'gain': 0.1, 'establish': 1.5, 'silent': 0.7, 'end': 0.5, 'head': 0.1, 'hold': 1.5, 'gap': 0.85, 'speed': 1.6, 'speed_min': 0.6,
                                                  **(pv if isinstance(pv, dict) else {})}
     cues = (p.get('audio') or {}).get('cues', [])
     if src.get('actions'):   # звуки по действию (шаги, удары) тоже звук: тишина режется только вокруг них
@@ -584,6 +604,17 @@ def tighten(src, c, fps):
     # смысл; такой ряд убирается целиком, монтаж идёт от реплики к реплике. Ряд, где действие (ход, бросок,
     # падение) больше половины планов или летит предмет (мяч в игре, бросок), а немых реакций подряд нет, остаётся
     mute = set()
+    # пустые «Hmm, hmm» жителей (заметка владельца №327, 28.11.2026: «пустые реакции без смысла»): план, где говорит
+    # только житель таким звуком, убирается целиком
+    if pv:
+        for k, st in enumerate(src['starts']):
+            sh = p['shots'][k]
+            en = st + sh['dur']
+            said = [ln for x, y, ln in sp if st <= x < en]
+            if said and all(filler(ln) for ln in said) and not sh.get('establish') and A - 1e-6 <= st and en <= B + 1e-6 \
+                    and not any(not filler(ln) and x < en and voiced_end(ln) > st for x, y, ln in sp):   # чужой голос через план: не трогать
+                mute.add(k)
+                FILLER_LOG.append((src['id'], k + 1, round(st, 3), round(en, 3)))
     if pv:
         def lineless(k):
             sh, st = p['shots'][k], src['starts'][k]
@@ -717,17 +748,62 @@ def tighten(src, c, fps):
             pos = g1
             GAP_LOG.append((src['id'], k + 1, round(g0, 3), round(g1, 3)))
         segs.append([pos, b0])
+        # немое движение без голоса (заметка владельца №327, 28.11.2026: «летучая мышь как-то медленно прилетает…
+        # моменты, в которых ничего не происходит, можно ускорить»): ход, подход, полёт предмета в куске без голоса
+        # (голос плана ± 0.15 с) от voice.speed_min (0.6 с) идёт быстрее в voice.speed (1.6) раза; голос никогда (C2)
+        fast = []
+        if pv and pv.get('speed', 1) > 1 and 'actors' in sh:
+            mv = sorted((max(q0, a0), min(q1, b0)) for q0, q1, kind in plan_events(sh, st) if kind == 'move' and q1 > a0 and q0 < b0)
+            busy_v = [(x - 0.15, voiced_end(ln) + 0.15) for x, y, ln in sp if x < b0 and voiced_end(ln) > a0]
+            for m0, m1 in mv:
+                if fast and m0 <= fast[-1][1] + 0.1:
+                    fast[-1][1] = max(fast[-1][1], m1)
+                else:
+                    fast.append([m0, m1])
+            out_f = []
+            for m0, m1 in fast:
+                cur = [[m0, m1]]
+                for v0, v1 in busy_v:
+                    nxt = []
+                    for u0, u1 in cur:
+                        if v1 <= u0 or v0 >= u1:
+                            nxt.append([u0, u1])
+                        else:
+                            if v0 > u0:
+                                nxt.append([u0, v0])
+                            if v1 < u1:
+                                nxt.append([v1, u1])
+                    cur = nxt
+                out_f += [u for u in cur if u[1] - u[0] >= pv['speed_min']]
+            fast = out_f
         for i_, (x0, x1) in enumerate(segs):
-            if pieces and abs(pieces[-1][1] - x0) < 0.5 / fps and not pieces[-1][2] and i_ == 0:
-                pieces[-1][1] = x1
-            else:
-                pieces.append([x0, x1, i_ % 2 == 1])
+            parts_ = [[x0, x1, 1.0]]
+            for f0_, f1_ in fast:
+                nxt = []
+                for u0, u1, sp_ in parts_:
+                    if sp_ != 1.0 or f1_ <= u0 or f0_ >= u1:
+                        nxt.append([u0, u1, sp_])
+                        continue
+                    if f0_ > u0:
+                        nxt.append([u0, f0_, 1.0])
+                    nxt.append([max(u0, f0_), min(u1, f1_), pv['speed']])
+                    if f1_ < u1:
+                        nxt.append([f1_, u1, 1.0])
+                parts_ = nxt
+            for j_, (u0, u1, sp_) in enumerate(parts_):
+                z_ = i_ % 2 == 1
+                if sp_ != 1.0:
+                    SPEED_LOG.append((src['id'], k + 1, round(u0, 3), round(u1, 3)))
+                if pieces and abs(pieces[-1][1] - u0) < 0.5 / fps and pieces[-1][2] == z_ and pieces[-1][3] == sp_ and (i_ == 0 or j_ > 0):
+                    pieces[-1][1] = u1
+                else:
+                    pieces.append([u0, u1, z_, sp_])
     # (a piece that holds no whole frame is dropped: a scene that ends half a frame into the next shot left a piece of
     # 0.017 s, «пустой» stopped the check of the whole list; half a frame of picture is nothing to keep)
-    pieces = [(x, y, z) for x, y, z in pieces if round(y * fps) - round(x * fps) >= 1]
+    pieces = [(x, y, z, v) for x, y, z, v in pieces if round(y * fps) - round(x * fps) >= (2 if v != 1.0 else 1)]
     note = c.get('note', '')
-    return [{'src': c['src'], 'in': x, 'out': y, 'note': (note + ' ' if note else '') + 'сжато', '_edl_n': c['_edl_n'], **({'_zoom': True} if z else {})}
-            for x, y, z in pieces]
+    return [{'src': c['src'], 'in': x, 'out': y, 'note': (note + ' ' if note else '') + 'сжато', '_edl_n': c['_edl_n'], **({'_zoom': True} if z else {}),
+             **({'_speed': v} if v != 1.0 else {})} for x, y, z, v in pieces]
 
 
 def freeze(edl_file, edl):
@@ -829,9 +905,9 @@ def main():
             p = cut_problem(s, fr / fps)
             if p:
                 problems.append(f'клип {c["_edl_n"]} ({c["src"]}) {edge}: {p}')
-        n = f1 - f0
+        n = f1 - f0 if not c.get('_speed') else max(1, int((f1 - f0) / c['_speed']))   # кадров в монтаже
         clips.append({'n': i + 1, 'edl': c['_edl_n'], 'src': c['src'], 'f0': f0, 'f1': f1, 'in': f0 / fps, 'out': f1 / fps, 't0': t, 't1': t + n / fps, 'note': c.get('note', ''),
-                      **({'zoom': True} if c.get('_zoom') else {})})
+                      'mf': n, **({'zoom': True} if c.get('_zoom') else {}), **({'speed': c['_speed']} if c.get('_speed') else {})})
         t += n / fps
     total = t
     # музыка может стоять на начале клипа («clip»: номер клипа с 1): после срезов её время пересчитывается само;
@@ -848,8 +924,14 @@ def main():
                 k = next((c for c in clips if c['edl'] == m['clip'] and c['out'] > m['src_t']), None)
                 if k is None:
                     raise SystemExit(f'музыка {m}: секунда {m["src_t"]} за концом клипа {m["clip"]}')
-                m['at'] = round(k['t0'] + max(0.0, m['src_t'] - k['in']), 3)
+                m['at'] = round(k['t0'] + max(0.0, m['src_t'] - k['in']) / k.get('speed', 1.0), 3)
     print(f'клипов {len(clips)}, длина {int(total // 60)}:{total % 60:04.1f} ({total:.1f} с), источников {len(src)}')
+    if SPEED_LOG:
+        print(f'немого движения ускорено ×1.6 (№327): {len(SPEED_LOG)} мест, {sum(y - x for _, _, x, y in SPEED_LOG):.1f} с источника, '
+              f'выиграно {sum((y - x) * (1 - 1 / 1.6) for _, _, x, y in SPEED_LOG):.1f} с')
+    if FILLER_LOG:
+        print(f'планов с пустым «Hmm» жителей убрано (№327): {len(FILLER_LOG)}, {sum(y - x for _, _, x, y in FILLER_LOG):.1f} с'
+              + (': ' + ', '.join(f'{sid} пл.{k}' for sid, k, _, _ in FILLER_LOG) if '--still' in a else ''))
     if GAP_LOG:
         print(f'немых пауз между репликами внутри плана вырезано (№324): {len(GAP_LOG)}, {sum(y - x for _, _, x, y in GAP_LOG):.1f} с')
     if RUN_LOG:
@@ -883,15 +965,22 @@ def main():
         for k, st in enumerate(s['starts']):
             a0, b0 = max(st, c['in']), min(st + p['shots'][k]['dur'], c['out'])
             if b0 - a0 > 0.5 / fps:   # кусочек соседнего плана меньше полукадра от округления по кадрам не считается
+                d_ = (b0 - a0) / c.get('speed', 1.0)
+                last = plan_out['shots'][-1] if plan_out['shots'] else None
+                if last and last.get('_src') == [c['src'], k + 1] and last.get('_f1') == c['f0'] and a0 == c['in']:
+                    last['dur'] = round(last['dur'] + d_, 4)   # тот же план встык (смена скорости): не склейка
+                    last['_f1'] = c['f1']
+                    continue
                 sh = {kk: vv for kk, vv in p['shots'][k].items() if kk in ('cam', 'dur')}
-                sh['dur'] = round(b0 - a0, 4)
+                sh['dur'] = round(d_, 4)
                 sh['_src'] = [c['src'], k + 1]
+                sh['_f1'] = c['f1']
                 plan_out['shots'].append(sh)
         if not s['starts']:
             plan_out['shots'].append({'dur': round(c['out'] - c['in'], 4), '_src': [c['src'], 0]})
         for ln in p.get('lines', []):
             if c['in'] - 1e-3 <= ln['t'] < c['out']:
-                plan_out['lines'].append({**{k: v for k, v in ln.items() if k in ('who', 'text', 'voice')}, 't': round(ln['t'] - c['in'] + c['t0'], 3)})
+                plan_out['lines'].append({**{k: v for k, v in ln.items() if k in ('who', 'text', 'voice')}, 't': round((ln['t'] - c['in']) / c.get('speed', 1.0) + c['t0'], 3)})
         plan_out['_scenes'].append({'id': f'{c["n"]}:{c["src"]}', 't0': round(c['t0'], 3), 't1': round(c['t1'], 3), 'shot0': first, 'shot1': len(plan_out['shots'])})
     # перебивки картинкой (J/L-склейка): кадры другого места источника поверх монтажа, звук монтажа не меняется.
     # "inserts": [{"over": {"src": "x05", "t": 34.2}, "src": "x05", "in": 50.1, "out": 51.1, "note": "реакция Майки"}]:
@@ -899,7 +988,7 @@ def main():
     inserts = []
     for k, ins in enumerate(edl.get('inserts', []), 1):
         o = ins['over']
-        host = next((c for c in clips if c['src'] == o['src'] and c['in'] - 1e-6 <= o['t'] < c['out']), None)
+        host = next((c for c in clips if c['src'] == o['src'] and c['in'] - 1e-6 <= o['t'] < c['out'] and not c.get('speed')), None)
         if not host:
             raise SystemExit(f'перебивка {k}: момент {o["src"]} {o["t"]} с не вошёл в монтаж')
         F = round((host['t0'] + o['t'] - host['in']) * fps)
@@ -943,6 +1032,8 @@ def main():
         PZ = {'zoom': 1.1, 'min': 1.5, 'lead': 0.5, 'shortest': 0.6, **(PZ if isinstance(PZ, dict) else {})}
         for c in clips:
             s = src[c['src']]
+            if c.get('speed'):   # ускоренный кусок без наезда
+                continue
             if c.get('zoom'):   # кусок после вырезанной немой паузы внутри плана (№324): весь с наездом, скачок как склейка
                 M0 = round(c['t0'] * fps)
                 if not any(x['F'] < M0 + c['f1'] - c['f0'] and M0 < x['F'] + x['n'] for x in inserts):
@@ -996,15 +1087,17 @@ def main():
         return
 
     # 2. картинка: клипы по кадрам (с перебивками поверх), склейка встык
-    def segment(sid, f0, f1, zoom=None):
+    def segment(sid, f0, f1, zoom=None, speed=None, mf=None):
         s = src[sid]
         zk = f'|z{zoom}' if zoom else ''   # (кэш прежних кусков без наезда не сбрасывается)
+        zk += f'|v{speed}|{mf}' if speed else ''
         key = hashlib.sha1(f'{s["video"]}|{os.path.getmtime(s["video"])}|{f0}|{f1}|{W}x{H}{zk}'.encode()).hexdigest()[:12]
         f = os.path.join(cache, f'clip-{sid}-{f0}-{f1}-{key}.mp4')
         if not os.path.exists(f):
             crop = f'crop=trunc(iw/{zoom}/2)*2:trunc(ih/{zoom}/2)*2,' if zoom else ''
-            run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-ss', f'{f0 / fps:.4f}', '-i', s['video'], '-frames:v', str(f1 - f0), '-an',
-                 '-vf', f'{crop}scale={W}:{H}:flags=lanczos,fps={fps},format=yuv420p', '-c:v', 'libx264', '-preset', 'medium', '-crf', '16', '-r', str(fps), f + '.tmp.mp4'])
+            fast = f'setpts=(PTS-STARTPTS)/{speed},' if speed else ''
+            run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-ss', f'{f0 / fps:.4f}', '-i', s['video'], '-frames:v', str(mf if speed else f1 - f0), '-an',
+                 '-vf', f'{fast}{crop}scale={W}:{H}:flags=lanczos,fps={fps},format=yuv420p', '-c:v', 'libx264', '-preset', 'medium', '-crf', '16', '-r', str(fps), f + '.tmp.mp4'])
             os.replace(f + '.tmp.mp4', f)
         return f
 
@@ -1025,6 +1118,9 @@ def main():
 
     parts = []
     for c in clips:
+        if c.get('speed'):   # ускоренный кусок целиком одним отрезком (перебивок и наездов на нём нет)
+            parts.append(segment(c['src'], c['f0'], c['f1'], speed=c['speed'], mf=c['mf']))
+            continue
         M0 = round(c['t0'] * fps)
         pos = c['f0']
         for x in inserts:
@@ -1041,7 +1137,7 @@ def main():
     video = os.path.join(cache, f'{name}.video.mp4')
     run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy', video])
     nf = frames_of(video)
-    want = sum(c['f1'] - c['f0'] for c in clips)
+    want = sum(c['mf'] for c in clips)
     if nf != want:
         raise SystemExit(f'в склейке {nf} кадров вместо {want}')
 
@@ -1060,6 +1156,12 @@ def main():
             fc.append(f'[{k}:a]asplit={len(uses[sid])}' + ''.join(f'[r{i}]' for i in uses[sid]) if len(uses[sid]) > 1 else f'[{k}:a]anull[r{uses[sid][0]}]')
         for i, c in enumerate(clips):
             d = c['out'] - c['in']
+            if c.get('speed'):   # ускоренный кусок: звуки игры сжаты atempo по новому времени, голоса нет (C2: голос не ускоряется)
+                d2 = c['mf'] / fps
+                mute = ',volume=0' if kind == 'voices' else ''
+                fc.append(f'[r{i}]atrim={c["in"]:.4f}:{c["out"]:.4f},asetpts=PTS-STARTPTS,atempo={c["speed"]}{mute},atrim=0:{d2:.4f},apad=whole_dur={d2:.4f},'
+                          f'afade=t=in:d={FADE},afade=t=out:st={max(0, d2 - FADE):.4f}:d={FADE}[c{i}]')
+                continue
             fc.append(f'[r{i}]atrim={c["in"]:.4f}:{c["out"]:.4f},asetpts=PTS-STARTPTS,afade=t=in:d={FADE},afade=t=out:st={max(0, d - FADE):.4f}:d={FADE}[c{i}]')
         fc.append(''.join(f'[c{i}]' for i in range(len(clips))) + f'concat=n={len(clips)}:v=0:a=1[a]')
         out = os.path.join(cache, f'{name}.{kind}.wav')
