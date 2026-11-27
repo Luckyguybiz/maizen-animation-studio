@@ -95,12 +95,40 @@ def test_tail_after_the_voice_is_cut():
 def test_walk_after_the_voice_stays_and_a_reaction_is_short():
     src, f = voice_source([{'t': 1.3, 'walk': [[5, 0]], 'dur': 1.2}])
     try:
-        assert abs(end_of(src) - 2.8) < 0.02, end_of(src)     # (the walk to its end + 0.3 s)
+        assert abs(end_of(src) - 2.7) < 0.02, end_of(src)     # (the walk to its end + 0.3 s, silent no longer than 1.5 s)
     finally:
         os.remove(f)
     src, f = voice_source([{'t': 1.4, 'pose': 'scared_hands_up', 'dur': 2.0}])
     try:
         assert abs(end_of(src) - 2.0) < 0.02, end_of(src)     # (a silent reaction after the voice no longer than 0.6 s)
+    finally:
+        os.remove(f)
+
+
+def test_silent_gap_between_two_lines_is_cut():
+    # (note 324: two lines in one shot, 1.6 s of gestures between them: the gap goes, the second piece is punched in)
+    voice = tempfile.NamedTemporaryFile(suffix='.wav', delete=False)
+    voice.close()
+    try:
+        lines = [{'t': 0.2, 'stop': 1.0, 'who': 'SIS', 'text': 'You little brother!', 'voice': voice.name},
+                 {'t': 2.8, 'stop': 1.0, 'who': 'JJ', 'text': 'Hi, sis...', 'voice': voice.name}]
+        shot = {'dur': 4.0, 'actors': {'SISB': {'act': [{'t': 1.5 + 0.65 * i, 'pose': p, 'dur': 0.39} for i, p in
+                                                         enumerate(['arms_crossed', 'stand_smile', 'head_tilt_curious'])]}}}
+        src = {'id': 'test', 'dur': 4.0, 'starts': [0.0], 'plan': {'shots': [shot], 'lines': lines, 'audio': {'cues': []}}}
+        pieces = cut.tighten(src, {'src': 'test', 'in': 0.0, 'out': 4.0, 'tighten': dict(TIGHT), '_edl_n': 1}, FPS)
+        assert len(pieces) == 2, pieces
+        assert abs(pieces[0]['out'] - 1.45) < 0.02 and abs(pieces[1]['in'] - 2.7) < 0.02, pieces
+        assert pieces[1].get('_zoom') and not pieces[0].get('_zoom'), pieces
+    finally:
+        os.remove(voice.name)
+
+
+def test_gesture_loop_is_no_action():
+    # (the owner's note 324: the bride only waves her arms after the voice, a loop of idle poses: 0.25 s after the voice)
+    loop = [{'t': 1.3 + 0.65 * i, 'pose': p, 'dur': 0.39} for i, p in enumerate(['arms_crossed', 'stand_smile', 'head_tilt_curious'])]
+    src, f = voice_source(loop)
+    try:
+        assert abs(end_of(src) - 1.45) < 0.02, end_of(src)
     finally:
         os.remove(f)
 

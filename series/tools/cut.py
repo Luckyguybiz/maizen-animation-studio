@@ -389,6 +389,7 @@ VOICE_LOG = []      # хвосты, срезанные по голосу и со
 VOICE_EXT = []      # хвосты, где событие плана (реакция, ход) держит план дольше правила тишины звука
 DROP_LOG = []       # немые планы-повторы между репликами, убранные целиком: (источник, план, начало, конец)
 RUN_LOG = []        # немые ряды реакций между репликами, убранные целиком: (источник, первый план, последний, начало, конец)
+GAP_LOG = []        # немые паузы между репликами внутри плана, вырезанные (№324): (источник, план, начало, конец)
 
 
 def repeats_faces(prev, sh):
@@ -402,21 +403,43 @@ def repeats_faces(prev, sh):
     return bool(now) and all(who in was and (f - {None}) <= (was[who] - {None}) for who, f in now.items())
 
 
+# «живые» позы движка: стоит, улыбается, руки в боки, наклон головы, объясняет ладонями, грозит пальцем. Сами по себе это
+# жест, а не событие (заметка владельца №324, 27.11.2026, свадьба: «женщина в свадебном платье просто махает руками,
+# ничего не происходит, ничего не говорят… супер скучно»)
+GESTURE_POSES = {'arms_crossed', 'arms_crossed_smug', 'hands_on_hips', 'hands_hips', 'head_tilt_curious', 'stand_smile',
+                 'stand_neutral', 'idle_relaxed', 'open_palms_explain', 'angry_shout_point', 'point_forward', 'stand_worried',
+                 'hand_on_chest', 'proud_hands_hips', 'look_down', 'look_left', 'look_right', 'shrug', 'thinking_chin'}
+MOVE_KEYS = ('walk', 'move', 'dig', 'cycle')
+
+
 def plan_events(sh, st):
     """события плана в кадре (время источника): (начало, конец, 'move' | 'react'). Ход, перенос, копание, цикл и
     летящий предмет это движение; поза, лицо, наклон, поворот, прыжок, значок, эффект, удар камеры это реакция.
-    Покачивание (sway), качание на воде и дыхание (lift с ease smooth), храп не в счёт (заметка владельца №317)"""
+    Не события (заметки владельца №317, №324): покачивание (sway), качание на воде и дыхание (lift с ease smooth), храп;
+    жест-петля (у героя три и больше смены позы в плане: движок держит его «живым» по кругу) и «живая» поза
+    (GESTURE_POSES) без нового лица; мелкие подпрыгивания по кругу (три и больше lift до 0.35 без позы); эффект-следствие
+    («auto»: крошки, пыль от шага, пот к лицу)"""
     out = []
     for a in (sh.get('actors') or {}).values():
-        for x in a.get('act', []) or []:
+        acts = [x for x in a.get('act', []) or [] if not x.get('sway') and not x.get('do')]
+        poses = [x for x in acts if isinstance(x.get('pose'), str) and not any(k in x for k in MOVE_KEYS)]
+        loop = len(poses) >= 3
+        hops = [x for x in acts if 'lift' in x and 'pose' not in x and not any(k in x for k in MOVE_KEYS) and x.get('ease') != 'smooth']
+        bounce = len(hops) >= 3 and all((x.get('lift') or 0) <= 0.35 for x in hops)
+        for x in acts:
             t, d = x.get('t', 0.0), x.get('dur', x.get('cdur', 0.0)) or 0.0
-            if x.get('sway') or x.get('do'):
-                continue
-            if any(k in x for k in ('walk', 'move', 'dig', 'cycle')):
+            if any(k in x for k in MOVE_KEYS):
                 out.append((st + t, st + t + d, 'move'))
-            elif any(k in x for k in ('pose', 'face', 'tip', 'reach', 'turn')) or ('lift' in x and x.get('ease') != 'smooth'):
+                continue
+            if isinstance(x.get('pose'), str) and (loop or x['pose'] in GESTURE_POSES) and not x.get('face')                     and not any(k in x for k in ('tip', 'reach', 'lift')):
+                continue
+            if 'lift' in x and not any(k in x for k in ('pose', 'face', 'tip', 'reach', 'turn')) and (x.get('ease') == 'smooth' or bounce):
+                continue
+            if any(k in x for k in ('pose', 'face', 'tip', 'reach', 'turn')) or ('lift' in x and x.get('ease') != 'smooth'):
                 out.append((st + t, st + t + max(d, 0.35), 'react'))
     for x in sh.get('fx') or []:
+        if x.get('auto'):
+            continue
         t = x.get('t', 0.0)
         out.append((st + t, st + t + max(x.get('dur', 0.0) or 0.0, 0.4), 'react'))
     for x in sh.get('props') or []:
@@ -531,7 +554,7 @@ def tighten(src, c, fps):
     lines = [(a, voiced_end(ln)) for a, b, ln in sp]   # конец реплики по голосу дубля, не по длине файла (№317)
     busy = list(lines)
     pv = tg.get('voice', {})
-    pv = None if pv is False or STILL_OFF else {'after': 0.25, 'move': 0.3, 'react': 0.6, 'gain': 0.1, 'establish': 1.5, 'silent': 0.7, 'end': 0.5, 'head': 0.1,
+    pv = None if pv is False or STILL_OFF else {'after': 0.25, 'move': 0.3, 'react': 0.6, 'gain': 0.1, 'establish': 1.5, 'silent': 0.7, 'end': 0.5, 'head': 0.1, 'hold': 1.5, 'gap': 0.85,
                                                  **(pv if isinstance(pv, dict) else {})}
     cues = (p.get('audio') or {}).get('cues', [])
     if src.get('actions'):   # звуки по действию (шаги, удары) тоже звук: тишина режется только вокруг них
@@ -648,8 +671,8 @@ def tighten(src, c, fps):
                     for e0, e1, kind in evs:   # держит только действие, начатое после голоса (под голосом его уже видели)
                         if Vm is not None and e0 < Vm - 0.05:
                             continue
-                        if kind == 'move':
-                            keep.append(e1 + pv['move'])
+                        if kind == 'move':   # немое действие после голоса не дольше voice.hold (1.5 с) от голоса (№324)
+                            keep.append(min(e1 + pv['move'], Vm + pv['hold']) if Vm is not None else e1 + pv['move'])
                         else:
                             keep.append(min(e1 + pv['move'], e0 + pv['react']))
                     low = pv['establish'] if sh.get('establish') else SHORT
@@ -670,15 +693,41 @@ def tighten(src, c, fps):
                 pad = (low - (nb - na)) / 2
                 na, nb = max(a0, na - pad), min(b0, nb + pad)
             a0, b0 = na, nb
-        if pieces and abs(pieces[-1][1] - a0) < 0.5 / fps:
-            pieces[-1][1] = b0
-        else:
-            pieces.append([a0, b0])
+        # немая пауза между двумя репликами внутри плана (заметка владельца №324: «махает руками, ничего не происходит,
+        # ничего не говорят»): от голоса до следующей реплики дольше voice.gap (0.85 с), в паузе ни хода, ни настоящей
+        # реакции (жест-петля не в счёт): пауза вырезается, остаётся voice.after (0.25 с) после голоса и voice.head
+        # (0.1 с) до реплики; кусок после реза идёт с наездом ×1.1 (наезд через раз), чтобы скачок в плане был склейкой
+        cuts = []
+        if pv and 'actors' in sh:
+            evs = plan_events(sh, st)
+            own = sorted((x, voiced_end(ln)) for x, y, ln in sp if a0 <= x < b0)
+            for (x1, e1), (x2, _) in zip(own, own[1:]):
+                g0 = e1 + pv['after']
+                for q0, q1, kind in evs:
+                    if kind == 'react' and e1 - 0.05 <= q0 < x2:
+                        g0 = max(g0, min(q1 + pv['move'], q0 + pv['react']))
+                g1 = x2 - pv['head']
+                moving = any(kind == 'move' and q0 < g1 and q1 > g0 for q0, q1, kind in evs)
+                talking = any(x < g1 and voiced_end(ln) > g0 for x, y, ln in sp)
+                if x2 - e1 >= pv['gap'] and g1 - g0 >= 0.4 and not moving and not talking and a0 < g0 < g1 < b0:
+                    cuts.append((g0, g1))
+        segs, pos = [], a0
+        for g0, g1 in cuts:
+            segs.append([pos, g0])
+            pos = g1
+            GAP_LOG.append((src['id'], k + 1, round(g0, 3), round(g1, 3)))
+        segs.append([pos, b0])
+        for i_, (x0, x1) in enumerate(segs):
+            if pieces and abs(pieces[-1][1] - x0) < 0.5 / fps and not pieces[-1][2] and i_ == 0:
+                pieces[-1][1] = x1
+            else:
+                pieces.append([x0, x1, i_ % 2 == 1])
     # (a piece that holds no whole frame is dropped: a scene that ends half a frame into the next shot left a piece of
     # 0.017 s, «пустой» stopped the check of the whole list; half a frame of picture is nothing to keep)
-    pieces = [(x, y) for x, y in pieces if round(y * fps) - round(x * fps) >= 1]
+    pieces = [(x, y, z) for x, y, z in pieces if round(y * fps) - round(x * fps) >= 1]
     note = c.get('note', '')
-    return [{'src': c['src'], 'in': x, 'out': y, 'note': (note + ' ' if note else '') + 'сжато', '_edl_n': c['_edl_n']} for x, y in pieces]
+    return [{'src': c['src'], 'in': x, 'out': y, 'note': (note + ' ' if note else '') + 'сжато', '_edl_n': c['_edl_n'], **({'_zoom': True} if z else {})}
+            for x, y, z in pieces]
 
 
 def freeze(edl_file, edl):
@@ -781,7 +830,8 @@ def main():
             if p:
                 problems.append(f'клип {c["_edl_n"]} ({c["src"]}) {edge}: {p}')
         n = f1 - f0
-        clips.append({'n': i + 1, 'edl': c['_edl_n'], 'src': c['src'], 'f0': f0, 'f1': f1, 'in': f0 / fps, 'out': f1 / fps, 't0': t, 't1': t + n / fps, 'note': c.get('note', '')})
+        clips.append({'n': i + 1, 'edl': c['_edl_n'], 'src': c['src'], 'f0': f0, 'f1': f1, 'in': f0 / fps, 'out': f1 / fps, 't0': t, 't1': t + n / fps, 'note': c.get('note', ''),
+                      **({'zoom': True} if c.get('_zoom') else {})})
         t += n / fps
     total = t
     # музыка может стоять на начале клипа («clip»: номер клипа с 1): после срезов её время пересчитывается само;
@@ -800,6 +850,8 @@ def main():
                     raise SystemExit(f'музыка {m}: секунда {m["src_t"]} за концом клипа {m["clip"]}')
                 m['at'] = round(k['t0'] + max(0.0, m['src_t'] - k['in']), 3)
     print(f'клипов {len(clips)}, длина {int(total // 60)}:{total % 60:04.1f} ({total:.1f} с), источников {len(src)}')
+    if GAP_LOG:
+        print(f'немых пауз между репликами внутри плана вырезано (№324): {len(GAP_LOG)}, {sum(y - x for _, _, x, y in GAP_LOG):.1f} с')
     if RUN_LOG:
         print(f'немых рядов реакций между репликами убрано (каша): {len(RUN_LOG)}, {sum(y - x for _, _, _, x, y in RUN_LOG):.1f} с'
               + (': ' + ', '.join(f'{sid} пл.{k0}-{k1}' for sid, k0, k1, _, _ in RUN_LOG) if '--still' in a else ''))
@@ -891,6 +943,12 @@ def main():
         PZ = {'zoom': 1.1, 'min': 1.5, 'lead': 0.5, 'shortest': 0.6, **(PZ if isinstance(PZ, dict) else {})}
         for c in clips:
             s = src[c['src']]
+            if c.get('zoom'):   # кусок после вырезанной немой паузы внутри плана (№324): весь с наездом, скачок как склейка
+                M0 = round(c['t0'] * fps)
+                if not any(x['F'] < M0 + c['f1'] - c['f0'] and M0 < x['F'] + x['n'] for x in inserts):
+                    punches.append({'clip': c['n'], 'src': c['src'], 'shot': None, 'f0': c['f0'], 'f1': c['f1'], 'M0': M0,
+                                    'M1': M0 + c['f1'] - c['f0'], 'who': '', 'still': 0.0, 'gap': True})
+                continue
             if not s.get('plan') or not os.path.exists(s['video']):
                 continue
             caps = [(x['t0'] - 0.2, x['t1'] + 0.2) for x in s['plan'].get('captions', []) or []]
@@ -924,10 +982,11 @@ def main():
                 t = b0
             plan_out['shots'] = shots
             plan_out['_punches'] = punches
-            print(f'наездов ×{PZ["zoom"]} на стоящую картинку под репликой: {len(punches)} '
-                  f'(стоит {sum(z["still"] for z in punches):.1f} с)')
+            still = [z for z in punches if not z.get('gap')]
+            print(f'наездов ×{PZ["zoom"]} на стоящую картинку под репликой: {len(still)} (стоит {sum(z["still"] for z in still):.1f} с)'
+                  + (f', на кусках после вырезанной паузы: {len(punches) - len(still)}' if len(punches) > len(still) else ''))
             if '--still' in a:
-                for z in punches:
+                for z in [z for z in punches if not z.get('gap')]:
                     print(f'   {z["src"]} план {z["shot"]}: {z["f0"] / fps:.2f}-{z["f1"] / fps:.2f} с ({z["who"]}, стоит {z["still"]} с)')
     if '--plan-out' in a:
         po = rel(a[a.index('--plan-out') + 1])
