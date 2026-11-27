@@ -335,12 +335,13 @@ def plan_stems(src, cache, cues=None):
 
 
 def music_bed(edl, total, out):
-    """музыка поверх монтажа: куски по EDL, смена со скрещиванием 0.4 с, первый с нарастанием, последний с затуханием"""
+    """музыка поверх монтажа: куски по EDL, смена со скрещиванием music_xfade (0.4 с; пляж 27.11: 2.5 с), первый с
+    нарастанием, последний с затуханием"""
     pieces = sorted(edl.get('music', []), key=lambda m: m['at'])
     if not pieces:
         run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo', '-t', f'{total:.3f}', '-c:a', 'pcm_f32le', out])
         return []
-    xf, inputs, chain, used = 0.4, [], [], []
+    xf, inputs, chain, used = edl.get('music_xfade', 0.4), [], [], []
     for i, m in enumerate(pieces):
         a0 = m['at']
         b0 = pieces[i + 1]['at'] if i + 1 < len(pieces) else total
@@ -742,9 +743,14 @@ def main():
     total = t
     # музыка может стоять на начале клипа («clip»: номер клипа с 1): после срезов её время пересчитывается само;
     # «clip» и «src_t» (секунда источника клипа): смена внутри клипа, в срезанной паузе на начале следующего куска
+    # смена трека по центру склейки ("music_center": true): новый трек входит за music_xfade/2 до склейки, старый уходит
+    # через столько же после неё, рез сцены не звучит обрывом музыки (владелец 27.11: «резко меняется музыка… нужно, чтобы
+    # все органично было, это же один видос»)
+    half = edl.get('music_xfade', 0.4) / 2 if edl.get('music_center') else 0.0
     for m in edl.get('music', []):
         if 'clip' in m:
-            m['at'] = round(clips[first_of[m['clip']]]['t0'], 3)
+            t0 = clips[first_of[m['clip']]]['t0']
+            m['at'] = round(max(0.0, t0 - half) if t0 > 0 else 0.0, 3)
             if m.get('src_t') is not None:
                 k = next((c for c in clips if c['edl'] == m['clip'] and c['out'] > m['src_t']), None)
                 if k is None:
