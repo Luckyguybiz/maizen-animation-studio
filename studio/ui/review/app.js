@@ -494,7 +494,7 @@ function renderWait() {
 // ---------- «Выпуски»: карточки выпусков с готовностью, что осталось и что нужно от вас
 function renderReleases() {
   const rels = S.site.releases || [];
-  once('releases', [S.view, S.rel, rels.map((r) => [r.id, r.need, r.percent, r.left, r.approved, r.total, r.draftReady, r.steps.map((x) => x.state), r.scenes.map((x) => [x.id, x.status, x.watch?.url, x.title])])], () => {
+  once('releases', [S.view, S.rel, rels.map((r) => [r.id, r.need, r.percent, r.left, r.approved, r.total, r.draftReady, r.steps.map((x) => [x.state, x.stateRu]), r.scenes.map((x) => [x.id, x.status, x.watch?.url, x.title])])], () => {
     const box = $('releasesView');
     const r = S.view === 'release' ? rels.find((x) => x.id === S.rel) : null;
     if (r) { box.replaceChildren(releaseDetail(r)); lazyThumbs(box); return; }
@@ -595,7 +595,7 @@ function renderSeqBar() {
       h('div', { class: 'seq-info' }, h('b', null, `Черновик «${q.title}» целиком`), ` · ${q.len}${q.ended ? ' — досмотрели: ваше решение?' : ' · правки пишите прямо по ходу, к месту'}`),
       write,
       h('button', { class: 'btn good', type: 'button', title: 'одобряет все сцены разом; сцены с вашими открытыми правками — «с правками»', onclick: () => wholeDecide({ action: 'approve_draft' }, (r) => `Черновик одобрен: сцен ${r.approved ?? '?'}${r.withNotes ? `, из них с правками ${r.withNotes}` : ''}`) }, 'Одобрить весь черновик'),
-      h('button', { class: 'btn', type: 'button', title: 'все сцены «с правками»: голоса заказываются сразу, правки картинки вносятся без нового одобрения', onclick: () => wholeDecide({ action: 'approve_draft_notes' }, (r) => `Черновик одобрен с правками: сцен ${r.approved ?? '?'}`) }, 'Одобрить с правками'),
+      h('button', { class: 'btn', type: 'button', title: (S.site.releases || []).find((r) => r.id === q.ep)?.after?.notes || 'все сцены «с правками»: правки картинки вносятся без нового одобрения', onclick: () => wholeDecide({ action: 'approve_draft_notes' }, (r) => `Черновик одобрен с правками: сцен ${r.approved ?? '?'}`) }, 'Одобрить с правками'),
       leave);
     return;
   }

@@ -232,11 +232,17 @@ export function releasesBody({ films = {}, videoUrl = () => null, now = Date.now
     const seconds = scenes.reduce((a, x) => a + x.dur, 0);
     void waitMin;
     const montageWaiting = mr.state === 'waiting' && !mr.early;
+    // Что будет после одобрения черновика, говорит состояние фильма, а не общий порядок (слово владельца 27.11.2026:
+    // «что мне нужно сейчас делать?»; у пляжа стояло «голоса заказываются сами», а дубли были у всех 325 реплик).
+    const voicesReady = v.lines > 0 && v.voiced >= v.lines;
+    const after = voicesReady
+      ? { line: 'После одобрения монтаж соберётся сам, потом вы его посмотрите; правки картинки аниматоры вносят без нового одобрения.', notes: 'все сцены «с правками»: голоса уже готовы, монтаж соберётся сам; правки картинки вносятся без нового одобрения' }
+      : { line: 'После одобрения голоса заказываются сами, по одной сцене; правки картинки аниматоры вносят без нового одобрения.', notes: 'все сцены «с правками»: голоса заказываются сразу, правки картинки вносятся без нового одобрения' };
     let need;
     if (montageWaiting) need = 'Посмотрите монтаж выпуска и одобрите';
     else if (draftReady) need = `Посмотрите черновик целиком (${mmss(seconds)}) и одобрите`;
     else if (joinFail && !inWork) need = `Черновик целиком не собрался: ${String(joinFail.error || '').slice(0, 140)}. ${joinFail.session ? `Передано ${joinFail.session}; ` : ''}позовём, когда соберётся`;
-    else if (scenes.length && approved === scenes.length) need = 'Черновик одобрен: дальше голоса и финал, на проверку монтажа позовём';
+    else if (scenes.length && approved === scenes.length) need = voicesReady ? 'Черновик одобрен: голоса готовы, дальше монтаж; на его проверку позовём' : 'Черновик одобрен: дальше голоса и финал, на проверку монтажа позовём';
     else need = `Сейчас от вас ничего: аниматоры правят и проверяют ${inWork || scenes.length - approved} ${plural(inWork || scenes.length - approved, 'сцену', 'сцены', 'сцен')}; позовём, когда черновик соберётся целиком${eta ? `, около ${hhmm(eta)}` : ''}`;
     // ролик черновика целиком и монтажа (для просмотра): фильм из частей — сборка, эпизод — film-draft.mp4
     // (черновик фильма одним планом первым: под id эпизода может лежать старый ролик нескольких сцен, у эп.1 — трёх)
@@ -251,9 +257,14 @@ export function releasesBody({ films = {}, videoUrl = () => null, now = Date.now
       let state = s === 'done' ? 'done' : s === 'now' || s === 'begun' ? 'now' : 'next';
       if (x.id === 'review') state = approved === scenes.length && scenes.length ? 'done' : waiting.length || approved ? 'now' : state;
       if (x.id === 'release' && st('montage_ok') !== 'done') state = 'next';   // файлы публикации готовят заранее: это ещё не выпуск
+      // голоса: шаг показывает факт (дубли реплик по планам, review.mjs voicesState), а не «всё после текущего шага — дальше»
+      if (x.id === 'voices' && v.lines > 0 && v.voiced > 0) {
+        if (voicesReady) return { id: x.id, name: x.name, state: 'done', stateRu: `готовы, ${v.voiced} из ${v.lines}` };
+        return { id: x.id, name: x.name, state, stateRu: `${state === 'now' ? 'сейчас, ' : ''}${v.voiced} из ${v.lines}` };
+      }
       return { id: x.id, name: x.name, state, stateRu: { done: 'сделано', now: 'сейчас', next: 'дальше' }[state] };
     });
     return { id: r.id, title: r.title, youtube: youtubeTitle(r.titles), seconds: Math.round(seconds), lengthText: mmss(seconds), need, total: scenes.length, approved, waiting: waiting.length, work, inWork, due: r.due || null, steps, scenes,
-      percent, left: left.length ? `осталось: ${left.join(' → ')}` : 'готово', draftReady, draft, montageWaiting, montage, joinFail, eta: eta ? new Date(eta).toISOString() : null };
+      percent, left: left.length ? `осталось: ${left.join(' → ')}` : 'готово', draftReady, draft, montageWaiting, montage, joinFail, voices: { lines: v.lines || 0, voiced: v.voiced || 0, ready: voicesReady }, after, eta: eta ? new Date(eta).toISOString() : null };
   });
 }
