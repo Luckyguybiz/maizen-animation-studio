@@ -911,16 +911,25 @@ def main():
 
     # 3. звук: голоса и звуки по клипам, музыка поверх, громкость
     tracks = {}
+    # (дорожка каждого источника подключается один раз и делится asplit, фильтр пишется в файл: 27.11 лист в 444
+    # куска дал командную строку длиннее предела Windows, WinError 206, после 8 минут сборки картинки)
     for kind in ('voices', 'cues'):
-        ins, fc = [], []
+        ins, fc, idx = [], [], {}
+        for c in clips:
+            if c['src'] not in idx:
+                idx[c['src']] = len(idx)
+                ins += ['-i', stems(src[c['src']], cache)[kind]]
+        uses = {sid: [i for i, c in enumerate(clips) if c['src'] == sid] for sid in idx}
+        for sid, k in idx.items():
+            fc.append(f'[{k}:a]asplit={len(uses[sid])}' + ''.join(f'[r{i}]' for i in uses[sid]) if len(uses[sid]) > 1 else f'[{k}:a]anull[r{uses[sid][0]}]')
         for i, c in enumerate(clips):
-            st = stems(src[c['src']], cache)[kind]
-            ins += ['-i', st]
             d = c['out'] - c['in']
-            fc.append(f'[{i}:a]atrim={c["in"]:.4f}:{c["out"]:.4f},asetpts=PTS-STARTPTS,afade=t=in:d={FADE},afade=t=out:st={max(0, d - FADE):.4f}:d={FADE}[c{i}]')
+            fc.append(f'[r{i}]atrim={c["in"]:.4f}:{c["out"]:.4f},asetpts=PTS-STARTPTS,afade=t=in:d={FADE},afade=t=out:st={max(0, d - FADE):.4f}:d={FADE}[c{i}]')
         fc.append(''.join(f'[c{i}]' for i in range(len(clips))) + f'concat=n={len(clips)}:v=0:a=1[a]')
         out = os.path.join(cache, f'{name}.{kind}.wav')
-        run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', *ins, '-filter_complex', ';'.join(fc), '-map', '[a]', '-c:a', 'pcm_f32le', out])
+        script = os.path.join(cache, f'{name}.{kind}.filter.txt')
+        open(script, 'w', encoding='utf-8').write(';\n'.join(fc))
+        run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', *ins, '-/filter_complex', script, '-map', '[a]', '-c:a', 'pcm_f32le', out])
         tracks[kind] = out
     bed = os.path.join(cache, f'{name}.music.wav')
     used = music_bed(edl, total, bed)
