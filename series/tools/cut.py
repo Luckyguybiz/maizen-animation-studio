@@ -404,6 +404,31 @@ def last_action(src, st, en, fps, act, pan):
     return (F0 + on[-1] + 2) / fps if len(on) else None
 
 
+def still_runs(s, k, st, en, a0, b0, fps, minrun, lines=None, act=14.0, pan=2.0):
+    """куски [x, y) плана k (st-en) внутри [a0, b0), где картинка стоит (last_action: ни героя, ни камеры), а реплика
+    звучит, не короче minrun: (x, y, кто)"""
+    import numpy as np
+    blk = motion(s)
+    F0, F1 = round(st * fps), round(en * fps)
+    B = blk[F0:F1 - 1]
+    if len(B) < 3:
+        return []
+    ex = (B - np.median(B, axis=0)).max(axis=1)
+    moving = (ex >= act) | (B.mean(axis=1) >= pan)
+    talk = [(x, voiced_end(ln), ln['who']) for x, y, ln in (speech(s) if lines is None else lines)]
+    out, run = [], None
+    for f in range(round(a0 * fps), round(b0 * fps) + 1):
+        t, i = f / fps, f - F0
+        who = next((w for x, y, w in talk if x <= t < y), None)
+        if t < b0 and 0 <= i < len(moving) and not moving[i] and who:
+            run = run or (t, who)
+        else:
+            if run and t - run[0] >= minrun:
+                out.append((run[0], t, run[1]))
+            run = None
+    return out
+
+
 def tighten(src, c, fps):
     """клип с "tighten": {"min": 0.8, "before": 0.25, "after": 0.45} режется по планам: у каждого плана тишина в начале
     и в конце (нет реплики и нет звука игры) длиннее min укорачивается до before перед первым звуком и after после
@@ -659,6 +684,55 @@ def main():
         plan_out['shots'] = shots
         plan_out['_inserts'] = inserts
         print(f'перебивок картинкой: {len(inserts)}')
+    # наезд ×1.1 на стоящую картинку под репликой (координатор 27.11.2026 к заметке владельца №314: картинка стоит,
+    # пока звучит реплика, «зависание»): у куска плана, где картинка стоит под репликой от punch.min (1.5 с), через
+    # punch.lead (0.5 с) после начала стоянки кадр резко кадрируется на ×1.1 до конца плана (больше ×1.1 1080p мылится,
+    # заметка владельца №6). Не трогаются: место под перебивкой, надпись на экране (captions плана), кусок короче
+    # punch.shortest (0.6 с). "punch": false у листа выключает; --no-still тоже.
+    PZ = edl.get('punch', {})
+    punches = []
+    if PZ is not False and not STILL_OFF:
+        PZ = {'zoom': 1.1, 'min': 1.5, 'lead': 0.5, 'shortest': 0.6, **(PZ if isinstance(PZ, dict) else {})}
+        for c in clips:
+            s = src[c['src']]
+            if not s.get('plan') or not os.path.exists(s['video']):
+                continue
+            caps = [(x['t0'] - 0.2, x['t1'] + 0.2) for x in s['plan'].get('captions', []) or []]
+            lines = speech(s)
+            for k, st in enumerate(s['starts']):
+                en = st + s['plan']['shots'][k]['dur']
+                a0, b0 = max(st, c['in']), min(en, c['out'])
+                if b0 - a0 < PZ['min']:
+                    continue
+                for x0, x1, who in still_runs(s, k, st, en, a0, b0, fps, PZ['min'], lines):
+                    p0, p1 = round((x0 + PZ['lead']) * fps), min(round(b0 * fps), c['f1'])
+                    if (p1 - p0) / fps < PZ['shortest'] or any(y0 < p1 / fps and p0 / fps < y1 for y0, y1 in caps):
+                        continue
+                    M0 = round(c['t0'] * fps) + p0 - c['f0']
+                    M1 = M0 + p1 - p0
+                    if any(x['F'] < M1 and M0 < x['F'] + x['n'] for x in inserts):
+                        continue
+                    punches.append({'clip': c['n'], 'src': c['src'], 'shot': k + 1, 'f0': p0, 'f1': p1, 'M0': M0, 'M1': M1,
+                                    'who': who, 'still': round(x1 - x0, 2)})
+                    break
+        if punches:
+            shots, t = [], 0.0
+            for sh in plan_out['shots']:
+                a0, b0 = t, t + sh['dur']
+                z = next((z for z in punches if a0 + 0.5 / fps < z['M0'] / fps < b0 - 0.5 / fps), None)
+                if z and (sh.get('_src') or [None, None])[1] != 'перебивка':
+                    shots.append({**sh, 'dur': round(z['M0'] / fps - a0, 4)})
+                    shots.append({**sh, 'dur': round(b0 - z['M0'] / fps, 4), '_src': [z['src'], 'наезд']})
+                else:
+                    shots.append(sh)
+                t = b0
+            plan_out['shots'] = shots
+            plan_out['_punches'] = punches
+            print(f'наездов ×{PZ["zoom"]} на стоящую картинку под репликой: {len(punches)} '
+                  f'(стоит {sum(z["still"] for z in punches):.1f} с)')
+            if '--still' in a:
+                for z in punches:
+                    print(f'   {z["src"]} план {z["shot"]}: {z["f0"] / fps:.2f}-{z["f1"] / fps:.2f} с ({z["who"]}, стоит {z["still"]} с)')
     if '--plan-out' in a:
         po = rel(a[a.index('--plan-out') + 1])
         json.dump(plan_out, open(po, 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
@@ -667,15 +741,32 @@ def main():
         return
 
     # 2. картинка: клипы по кадрам (с перебивками поверх), склейка встык
-    def segment(sid, f0, f1):
+    def segment(sid, f0, f1, zoom=None):
         s = src[sid]
-        key = hashlib.sha1(f'{s["video"]}|{os.path.getmtime(s["video"])}|{f0}|{f1}|{W}x{H}'.encode()).hexdigest()[:12]
+        zk = f'|z{zoom}' if zoom else ''   # (кэш прежних кусков без наезда не сбрасывается)
+        key = hashlib.sha1(f'{s["video"]}|{os.path.getmtime(s["video"])}|{f0}|{f1}|{W}x{H}{zk}'.encode()).hexdigest()[:12]
         f = os.path.join(cache, f'clip-{sid}-{f0}-{f1}-{key}.mp4')
         if not os.path.exists(f):
+            crop = f'crop=trunc(iw/{zoom}/2)*2:trunc(ih/{zoom}/2)*2,' if zoom else ''
             run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-ss', f'{f0 / fps:.4f}', '-i', s['video'], '-frames:v', str(f1 - f0), '-an',
-                 '-vf', f'scale={W}:{H}:flags=lanczos,fps={fps},format=yuv420p', '-c:v', 'libx264', '-preset', 'medium', '-crf', '16', '-r', str(fps), f + '.tmp.mp4'])
+                 '-vf', f'{crop}scale={W}:{H}:flags=lanczos,fps={fps},format=yuv420p', '-c:v', 'libx264', '-preset', 'medium', '-crf', '16', '-r', str(fps), f + '.tmp.mp4'])
             os.replace(f + '.tmp.mp4', f)
         return f
+
+    def pieces_of(c, a, b):
+        """кадры источника [a, b) клипа c кусками: с наездом и без"""
+        out, pos = [], a
+        for z in punches:
+            z0, z1 = max(z['f0'], pos), min(z['f1'], b)
+            if z['clip'] != c['n'] or z1 <= z0:
+                continue
+            if z0 > pos:
+                out.append(segment(c['src'], pos, z0))
+            out.append(segment(c['src'], z0, z1, PZ['zoom']))
+            pos = z1
+        if b > pos:
+            out.append(segment(c['src'], pos, b))
+        return out
 
     parts = []
     for c in clips:
@@ -685,11 +776,11 @@ def main():
             if M0 <= x['F'] < M0 + (c['f1'] - c['f0']):
                 at = c['f0'] + (x['F'] - M0)
                 if at > pos:
-                    parts.append(segment(c['src'], pos, at))
+                    parts += pieces_of(c, pos, at)
                 parts.append(segment(x['src'], x['f0'], x['f0'] + x['n']))
                 pos = at + x['n']
         if c['f1'] > pos:
-            parts.append(segment(c['src'], pos, c['f1']))
+            parts += pieces_of(c, pos, c['f1'])
     lst = os.path.join(cache, f'{name}.concat.txt')
     open(lst, 'w', encoding='utf-8').write(''.join(f"file '{p.replace(os.sep, '/')}'\n" for p in parts))
     video = os.path.join(cache, f'{name}.video.mp4')

@@ -24,28 +24,7 @@ cut = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(cut)
 
 
-def still_runs(s, k, st, en, a0, b0, fps, minrun, lines, act=14.0, pan=2.0):
-    """куски [x, y) плана k (st-en) внутри [a0, b0), где картинка стоит, а реплика звучит, не короче minrun: (x, y, кто)"""
-    import numpy as np
-    blk = cut.motion(s)
-    F0, F1 = round(st * fps), round(en * fps)
-    B = blk[F0:F1 - 1]
-    if len(B) < 3:
-        return []
-    ex = (B - np.median(B, axis=0)).max(axis=1)
-    moving = (ex >= act) | (B.mean(axis=1) >= pan)
-    talk = [(x, cut.voiced_end(ln), ln['who']) for x, y, ln in lines]
-    out, run = [], None
-    for f in range(round(a0 * fps), round(b0 * fps) + 1):
-        t, i = f / fps, f - F0
-        who = next((w for x, y, w in talk if x <= t < y), None)
-        if t < b0 and 0 <= i < len(moving) and not moving[i] and who:
-            run = run or (t, who)
-        else:
-            if run and t - run[0] >= minrun:
-                out.append((run[0], t, run[1]))
-            run = None
-    return out
+still_runs = cut.still_runs   # (живёт в cut.py: им же ставятся наезды)
 
 
 def main():
