@@ -58,13 +58,13 @@ COUNT = {'step/sand': 5, 'step/wood': 6, 'step/grass': 6, 'step/stone': 6, 'step
          'mob/dolphin/swim': 4, 'mob/dolphin/splash': 3, 'block/bubble_column/upwards_ambient': 5,
          'block/beehive/drip': 6, 'block/enchantment_table/enchant': 3}
 FIN = re.compile(r'fin|shark')   # плавник над водой: акула плывёт (заметка владельца №315)
-# значки и реакции (заметка владельца №316, 27.11.2026: «нет никакого короткого впопад звука»): короткий звук игры точно
-# в момент значка; громкость по самому файлу (средняя громкость файла + усиление около -24 дБ), под репликой на 5 дБ тише
-ICON = {'question': ('note/bit', 2.0), 'exclaim': ('note/pling', -5.0), 'idea': ('note/bell', 2.0), 'like': ('random/orb', 0.0)}
-REACT_FX = {'sweat': ('block/beehive/drip', 6.0), 'tears': ('block/beehive/drip', 6.0), 'angry': ('note/bass', -8.0),
-            'hearts': ('note/icechime', 8.0), 'poof': ('random/fizz', -2.0), 'dizzy': ('note/xylobone', 2.0),
-            'flash': ('random/click', 0.0), 'sparkles': ('note/icechime', 6.0), 'spell': ('block/enchantment_table/enchant', 4.0),
-            'spark': ('note/hat', -4.0)}
+# значки и реакции (заметка владельца №316, 27.11.2026: «нет никакого короткого впопад звука»). Нотные стингеры
+# (note/bit, pling, bell, bass, xylobone, hat, icechime, click), капля на пот и слёзы и fizz на «пуф» владелец по пробе
+# назвал «странные неприятные звуки» (27.11, проба №2): убраны, таблицы пусты. На «?» и «!» без своей реплики рядом
+# ставится короткий звук голосом самого героя (заметка №320), это реплика монтажа (edit/voice-add.json), не звук игры.
+# Формат таблицы, если владелец скажет вернуть звук: {'question': ('звук игры', усиление дБ)}
+ICON = {}
+REACT_FX = {}
 FALLS = ('fall_forward', 'fall_back', 'lying_face_down')
 HITS = ('punch_r', 'kick_front')
 REACT = ('flinch', 'fall_back', 'fall_forward', 'jolt_startle', 'lying_face_down', 'sit_dizzy', 'cower', 'scared_hands_up')
