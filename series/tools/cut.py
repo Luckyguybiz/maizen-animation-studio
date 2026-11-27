@@ -889,6 +889,16 @@ def main():
     for i, c in enumerate(edl['clips']):
         c = {**c, '_edl_n': i + 1}
         wanted += tighten(src[c['src']], c, fps) if c.get('tighten') else [c]
+    # J-склейка (координатор 28.11.2026 к заметке владельца №327, «летучая мышь медленно прилетает»): "jcut": [{"src",
+    # "t": начало куска в источнике, "lead": с}]: картинка куска начинается на lead позже (мышь уже близко), его звук
+    # (реплика) на lead раньше, поверх конца прошлого куска; длины не меняются, голос не ускоряется и не режется
+    for j in edl.get('jcut', []):
+        i_ = next((i for i, c in enumerate(wanted) if c['src'] == j['src'] and abs(c.get('in', -1) - j['t']) < 0.05), None)
+        if i_ is None or i_ == 0 or wanted[i_ - 1]['src'] != j['src'] or wanted[i_ - 1].get('_speed') or wanted[i_].get('_speed'):
+            raise SystemExit(f'J-склейка {j}: нет куска с началом {j["t"]} с после куска того же источника (без ускорения)')
+        prev, cur = wanted[i_ - 1], wanted[i_]
+        wanted[i_ - 1] = {**prev, '_aout': prev['out'] - j['lead']}
+        wanted[i_] = {**cur, 'in': cur['in'] + j['lead'], '_ain': cur['in'], 'cut_line': True}   # (вход картинки внутри реплики, звук цел)
     first_of = {}
     clips, problems, t = [], [], 0.0
     ranges = [clip_range(src[c['src']], c, fps) for c in wanted]
@@ -907,7 +917,8 @@ def main():
                 problems.append(f'клип {c["_edl_n"]} ({c["src"]}) {edge}: {p}')
         n = f1 - f0 if not c.get('_speed') else max(1, int((f1 - f0) / c['_speed']))   # кадров в монтаже
         clips.append({'n': i + 1, 'edl': c['_edl_n'], 'src': c['src'], 'f0': f0, 'f1': f1, 'in': f0 / fps, 'out': f1 / fps, 't0': t, 't1': t + n / fps, 'note': c.get('note', ''),
-                      'mf': n, **({'zoom': True} if c.get('_zoom') else {}), **({'speed': c['_speed']} if c.get('_speed') else {})})
+                      'mf': n, **({'zoom': True} if c.get('_zoom') else {}), **({'speed': c['_speed']} if c.get('_speed') else {}),
+                      **({'ain': c['_ain']} if c.get('_ain') is not None else {}), **({'aout': c['_aout']} if c.get('_aout') is not None else {})})
         t += n / fps
     total = t
     # музыка может стоять на начале клипа («clip»: номер клипа с 1): после срезов её время пересчитывается само;
@@ -1026,10 +1037,10 @@ def main():
     # punch.lead (0.5 с) после начала стоянки кадр резко кадрируется на ×1.1 до конца плана (больше ×1.1 1080p мылится,
     # заметка владельца №6). Не трогаются: место под перебивкой, надпись на экране (captions плана), кусок короче
     # punch.shortest (0.6 с). "punch": false у листа выключает; --no-still тоже.
-    PZ = edl.get('punch', {})
+    PZ = edl.get('punch', {})   # {"zoom", "min", "lead", "shortest", "long": 3.0, "every": 2.2}
     punches = []
     if PZ is not False and not STILL_OFF:
-        PZ = {'zoom': 1.1, 'min': 1.5, 'lead': 0.5, 'shortest': 0.6, **(PZ if isinstance(PZ, dict) else {})}
+        PZ = {'zoom': 1.1, 'min': 1.5, 'lead': 0.5, 'shortest': 0.6, 'long': 3.0, 'every': 2.2, **(PZ if isinstance(PZ, dict) else {})}
         for c in clips:
             s = src[c['src']]
             if c.get('speed'):   # ускоренный кусок без наезда
@@ -1060,24 +1071,56 @@ def main():
                     punches.append({'clip': c['n'], 'src': c['src'], 'shot': k + 1, 'f0': p0, 'f1': p1, 'M0': M0, 'M1': M1,
                                     'who': who, 'still': round(x1 - x0, 2)})
                     break
+        # длинный план под репликой (координатор 28.11.2026 к заметке владельца №327: «темп даём картинкой… смена картинки
+        # примерно каждые 2 с»): кусок плана с голосом дольше punch.long (3 с) делится на доли по ~punch.every (2.2 с), каждая
+        # вторая доля с наездом ×1.1; голос не трогается, склейка по картинке. Не там, где уже наезд или перебивка
+        if PZ.get('long', 3.0):
+            for c in clips:
+                s = src[c['src']]
+                if c.get('speed') or c.get('zoom') or not s.get('plan'):
+                    continue
+                lines = speech(s)
+                for k, st in enumerate(s['starts']):
+                    en = st + s['plan']['shots'][k]['dur']
+                    a0, b0 = max(st, c['in']), min(en, c['out'])
+                    if b0 - a0 < PZ.get('long', 3.0) or not any(x < b0 and voiced_end(ln) > a0 for x, y, ln in lines):
+                        continue
+                    n = max(2, round((b0 - a0) / PZ.get('every', 2.2)))
+                    edges = [round((a0 + (b0 - a0) * j / n) * fps) for j in range(n + 1)]
+                    for j in range(1, n, 2):
+                        p0, p1 = edges[j], edges[j + 1]
+                        M0 = round(c['t0'] * fps) + p0 - c['f0']
+                        M1 = M0 + p1 - p0
+                        if p1 - p0 < round(0.6 * fps) or any(z['clip'] == c['n'] and z['f0'] < p1 and p0 < z['f1'] for z in punches) \
+                                or any(x['F'] < M1 and M0 < x['F'] + x['n'] for x in inserts):
+                            continue
+                        punches.append({'clip': c['n'], 'src': c['src'], 'shot': k + 1, 'f0': p0, 'f1': p1, 'M0': M0, 'M1': M1,
+                                        'who': '', 'still': 0.0, 'long': True})
+            punches.sort(key=lambda z: (z['clip'], z['f0']))
         if punches:
             shots, t = [], 0.0
             for sh in plan_out['shots']:
                 a0, b0 = t, t + sh['dur']
-                z = next((z for z in punches if a0 + 0.5 / fps < z['M0'] / fps < b0 - 0.5 / fps), None)
-                if z and (sh.get('_src') or [None, None])[1] != 'перебивка':
-                    shots.append({**sh, 'dur': round(z['M0'] / fps - a0, 4)})
-                    shots.append({**sh, 'dur': round(b0 - z['M0'] / fps, 4), '_src': [z['src'], 'наезд']})
-                else:
+                if (sh.get('_src') or [None, None])[1] == 'перебивка':
                     shots.append(sh)
+                    t = b0
+                    continue
+                cuts_ = sorted({e / fps for z in punches for e in (z['M0'], z['M1']) if a0 + 0.5 / fps < e / fps < b0 - 0.5 / fps})
+                pos = a0
+                for e in cuts_ + [b0]:
+                    zoomed = any(z['M0'] / fps <= pos + 1e-6 < z['M1'] / fps for z in punches)
+                    shots.append({**sh, 'dur': round(e - pos, 4), **({'_src': [sh.get('_src', [None])[0], 'наезд']} if zoomed else {})})
+                    pos = e
                 t = b0
             plan_out['shots'] = shots
             plan_out['_punches'] = punches
-            still = [z for z in punches if not z.get('gap')]
+            still = [z for z in punches if not z.get('gap') and not z.get('long')]
+            if any(z.get('long') for z in punches):
+                print(f'наездов в длинных планах под репликой (смена картинки ~2 с): {sum(1 for z in punches if z.get("long"))}')
             print(f'наездов ×{PZ["zoom"]} на стоящую картинку под репликой: {len(still)} (стоит {sum(z["still"] for z in still):.1f} с)'
-                  + (f', на кусках после вырезанной паузы: {len(punches) - len(still)}' if len(punches) > len(still) else ''))
+                  + (f', на кусках после вырезанной паузы: {sum(1 for z in punches if z.get("gap"))}' if any(z.get('gap') for z in punches) else ''))
             if '--still' in a:
-                for z in [z for z in punches if not z.get('gap')]:
+                for z in [z for z in punches if not z.get('gap') and not z.get('long')]:
                     print(f'   {z["src"]} план {z["shot"]}: {z["f0"] / fps:.2f}-{z["f1"] / fps:.2f} с ({z["who"]}, стоит {z["still"]} с)')
     if '--plan-out' in a:
         po = rel(a[a.index('--plan-out') + 1])
@@ -1162,7 +1205,8 @@ def main():
                 fc.append(f'[r{i}]atrim={c["in"]:.4f}:{c["out"]:.4f},asetpts=PTS-STARTPTS,atempo={c["speed"]}{mute},atrim=0:{d2:.4f},apad=whole_dur={d2:.4f},'
                           f'afade=t=in:d={FADE},afade=t=out:st={max(0, d2 - FADE):.4f}:d={FADE}[c{i}]')
                 continue
-            fc.append(f'[r{i}]atrim={c["in"]:.4f}:{c["out"]:.4f},asetpts=PTS-STARTPTS,afade=t=in:d={FADE},afade=t=out:st={max(0, d - FADE):.4f}:d={FADE}[c{i}]')
+            ai, ao = c.get('ain', c['in']), c.get('aout', c['out'])   # J-склейка: звук куска сдвинут против картинки
+            fc.append(f'[r{i}]atrim={ai:.4f}:{ao:.4f},asetpts=PTS-STARTPTS,afade=t=in:d={FADE},afade=t=out:st={max(0, ao - ai - FADE):.4f}:d={FADE}[c{i}]')
         fc.append(''.join(f'[c{i}]' for i in range(len(clips))) + f'concat=n={len(clips)}:v=0:a=1[a]')
         out = os.path.join(cache, f'{name}.{kind}.wav')
         script = os.path.join(cache, f'{name}.{kind}.filter.txt')

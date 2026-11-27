@@ -42,6 +42,11 @@ MUSIC = [
     (14, 'Merry Go', 'праздник, ещё одно письмо'),
 ]
 
+# J-склейки (координатор 28.11 к заметке владельца №327, «летучая мышь как-то медленно прилетает»): кусок с началом t
+# источника показывает картинку на lead позже (мышь уже близко), а его звук («Whoa!» JJ) идёт на lead раньше поверх
+# прошлого куска
+JCUT = [{'src': 'draft', 't': 56.23, 'lead': 0.6, 'why': 's02 пл.30: прилёт мыши с письмом, «Whoa!» JJ'}]
+
 
 def chapters():
     """[(название, [сцены])] из таблицы глав publish/META.md"""
@@ -89,6 +94,7 @@ def main():
                               'stems': {'voices': R(os.path.join(stems, 'stems-run.voices.wav')), 'cues': R(os.path.join(stems, 'stems-run.cues.wav'))}}},
         'clips': clips,
         'music': music,
+        'jcut': JCUT,
         'music_xfade': 2.5,
         'music_center': True,
         'duck': 8,
