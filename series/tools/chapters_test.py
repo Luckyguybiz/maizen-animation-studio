@@ -59,6 +59,105 @@ def test_the_beach_as_before_a_clip_is_a_scene():
     assert start == {'part12': 0.0, 'x01': 18.9} and seen == ['part12', 'x01'] and total == 50.9, (start, seen, total)
 
 
+# The music of the description by the map of the montage (the coordinator's word of 27.11.2026): the beach description
+# named the tracks of the parts, and the montage laid four more over the cut (Run Amok, Marty Gots a Plan, Spazzmatica
+# Polka, Sneaky Adventure). The licence (CC BY 4.0) asks to name every track that plays.
+MAP_MUSIC = {'music': [{'track': 'Sneaky Snitch', 't0': 0.0, 't1': 55.0}, {'track': 'Run Amok', 't0': 55.0, 't1': 80.0}, {'track': 'Sneaky Snitch', 't0': 80.0, 't1': 90.0},
+                       {'track': 'E:/x/series/sounds/music-km/Carefree.mp3', 't0': 90.0, 't1': 120.0}, {'track': 'Hyperfun', 't0': 120.0, 't1': 120.0}]}
+DESC = ['Title', '', 'Chapters:', '0:00 One', '0:15 Two', '1:05 Three', '', 'Music:', C.CREDIT, '"Sneaky Snitch" Kevin MacLeod (incompetech.com)', '"Carefree" Kevin MacLeod (incompetech.com)',
+        '"Merry Go" Kevin MacLeod (incompetech.com)', '', 'Fan-made animation.', '']
+
+
+def test_the_tracks_of_a_montage_in_the_order_they_first_play():
+    # (a track twice is named once; a path gives the name of its file; a piece of no length does not play)
+    assert C.music_tracks(MAP_MUSIC) == ['Sneaky Snitch', 'Run Amok', 'Carefree']
+    assert C.music_tracks({}) == [] and C.music_tracks({'music': []}) == []
+
+
+def test_the_block_of_music_is_rewritten_only_when_its_tracks_are_not_those_of_the_montage():
+    tracks = C.music_tracks(MAP_MUSIC)
+    assert C.music_named(DESC) == ['Sneaky Snitch', 'Carefree', 'Merry Go']
+    assert C.music_missing('\n'.join(DESC), tracks) == ['Run Amok']
+    lib, C.MUSIC = C.MUSIC, os.path.dirname(os.path.abspath(__file__))   # (a library where every track of the test is a file)
+    exists, os.path.exists = os.path.exists, lambda f: True
+    try:
+        ls, did = C.set_music(list(DESC), tracks)
+    finally:
+        os.path.exists, C.MUSIC = exists, lib
+    assert did == 'переписан' and C.music_named(ls) == tracks and C.music_missing('\n'.join(ls), tracks) == [], (did, ls)
+    assert ls[:7] == DESC[:7] and ls[-3:] == DESC[-3:], 'the text around the block stays'
+    # (the same tracks in another order or another look of the block: not touched)
+    same = DESC[:9] + ['"Run Amok" x', '"Carefree" x', '"Sneaky Snitch" x'] + DESC[-3:]
+    assert C.set_music(same, tracks) == (same, 'тот же')
+    one_line = ['Title', '', 'Music by Kevin MacLeod (incompetech.com): "Carefree", "Sneaky Snitch", "Run Amok".', 'Licensed under Creative Commons: By Attribution 4.0 License', '']
+    assert C.set_music(one_line, tracks) == (one_line, 'тот же')
+
+
+def test_a_description_without_a_block_of_music_gets_one_after_the_chapters():
+    tracks = ['Sneaky Snitch', 'Run Amok']
+    bare = ['Title', '', 'Chapters:', '0:00 One', '0:15 Two', '', 'Fan-made animation.']
+    exists, os.path.exists = os.path.exists, lambda f: True
+    try:
+        ls, did = C.set_music(list(bare), tracks)
+    finally:
+        os.path.exists = exists
+    assert did == 'добавлен' and ls == bare[:5] + ['', 'Music:', C.CREDIT, '"Sneaky Snitch" Kevin MacLeod (incompetech.com)', '"Run Amok" Kevin MacLeod (incompetech.com)'] + bare[5:], ls
+    assert C.set_music(['Title', 'text'], tracks) == (['Title', 'text'], 'негде')
+
+
+def test_a_whole_run_a_track_of_the_map_the_description_does_not_name_is_a_refusal():
+    import io
+    import json
+    import tempfile
+    box = tempfile.mkdtemp(prefix='chapters-music-')
+    pub = os.path.join(box, 'series', 'toy', 'publish')
+    lib = os.path.join(box, 'series', 'sounds', 'music-km')
+    os.makedirs(pub)
+    os.makedirs(lib)
+    for t in ('Sneaky Snitch', 'Run Amok', 'Carefree'):
+        open(os.path.join(lib, t + '.mp3'), 'w').close()
+    meta = '| Время | Глава | Сцены |\n|---|---|---|\n| 0:00 | One | a |\n| 0:09 | Two | b |\n| 0:09 | Three | c |\n'
+    io.open(os.path.join(pub, 'META.md'), 'w', encoding='utf-8', newline='').write(meta)
+    io.open(os.path.join(pub, 'description.md'), 'w', encoding='utf-8', newline='').write('\r\n'.join(DESC))
+    m = dict(music=list(MAP_MUSIC['music']), clips=[{'src': s, 'in': 0.0, 'out': 40.0, 't0': 40.0 * i, 't1': 40.0 * (i + 1)} for i, s in enumerate('abc')])
+    mf = os.path.join(box, 'toy.map.json')
+    json.dump(m, io.open(mf, 'w', encoding='utf-8'))
+    root, music, C.ROOT, C.MUSIC = C.ROOT, C.MUSIC, box, lib
+    try:
+        before = io.open(os.path.join(pub, 'description.md'), encoding='utf-8', newline='').read()
+        try:
+            C.main(['toy', '--map', mf, '--check'])
+            raise AssertionError('the check must refuse: Run Amok plays and is not named')
+        except SystemExit as e:
+            assert 'Run Amok' in str(e) and 'Carefree' not in str(e), e
+        assert io.open(os.path.join(pub, 'description.md'), encoding='utf-8', newline='').read() == before, 'the check writes nothing'
+        assert C.main(['toy', '--map', mf]) == ['0:00 One', '0:40 Two', '1:20 Three']
+        after = io.open(os.path.join(pub, 'description.md'), encoding='utf-8', newline='').read()
+        assert '\r\n' in after and '\n' not in after.replace('\r\n', ''), 'the line ends of the file stay'
+        assert C.music_named(after.split('\r\n')) == ['Sneaky Snitch', 'Run Amok', 'Carefree'] and '0:40 Two' in after and 'Fan-made animation.' in after, after
+        C.main(['toy', '--map', mf, '--check'])   # (now the check passes)
+        again = io.open(os.path.join(pub, 'description.md'), encoding='utf-8', newline='').read()
+        C.main(['toy', '--map', mf])
+        assert io.open(os.path.join(pub, 'description.md'), encoding='utf-8', newline='').read() == again == after, 'a second run changes nothing'
+        # (a track that is not in the owner's library is not written under the name of its author: a refusal by its name)
+        m['music'].append({'track': 'Somebody Else', 't0': 120.0, 't1': 130.0})
+        json.dump(m, io.open(mf, 'w', encoding='utf-8'))
+        try:
+            C.main(['toy', '--map', mf])
+            raise AssertionError('a track out of the library must stop the run')
+        except SystemExit as e:
+            assert 'Somebody Else' in str(e), e
+        assert '"Somebody Else"' not in io.open(os.path.join(pub, 'description.md'), encoding='utf-8').read()
+        # (--order knows no montage: the music is not touched and not checked)
+        os.makedirs(os.path.join(box, 'series', 'toy', 'render'))
+        json.dump({'_scenes': [{'id': s, 't0': 40.0 * i, 't1': 40.0 * (i + 1)} for i, s in enumerate('abc')]}, io.open(os.path.join(box, 'series', 'toy', 'render', 'film.json'), 'w', encoding='utf-8'))
+        C.main(['toy', '--order'])
+    finally:
+        C.ROOT, C.MUSIC = root, music
+        import shutil
+        shutil.rmtree(box, ignore_errors=True)
+
+
 if __name__ == '__main__':
     n = 0
     for name, fn in sorted(globals().items()):

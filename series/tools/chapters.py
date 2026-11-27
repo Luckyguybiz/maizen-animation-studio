@@ -20,6 +20,14 @@ scenes/film-order.txt нет, порядок и начала сцен берут
 
 Правила YouTube и студии, о которых говорит отчёт: первая глава с 0:00, глав не меньше трёх, глава не короче 10 с;
 глава длиннее 4 минут (MONTAGE.md: длинную главу стоит разбить).
+
+Музыка описания (слово координатора 27.11.2026: лицензия CC BY 4.0 просит назвать каждый трек, который звучит). С
+--map блок «Music:» в description.md пишется по трекам карты монтажа (cut.py: music[].track), а не по плану фильма и
+не по списку частей: в пляже так не хватало четырёх треков, которые монтаж положил поверх. Блок переписывается, только
+если треки в нём не те, что в карте. После записи описание сверяется с картой: трек карты, которого в описании нет,
+это отказ с названием трека (код 1). Та же сверка без записи:
+
+    python series/tools/chapters.py ep2-beach --map <карта> --check
 """
 import json
 import os
@@ -29,6 +37,8 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 ROW = re.compile(r'^\|\s*(\d+:\d\d(?::\d\d)?)\s*\|\s*(.+?)\s*\|\s*([^|]+?)\s*\|\s*$')
+MUSIC = os.path.join(ROOT, 'series', 'sounds', 'music-km')   # (библиотека треков владельца: Kevin MacLeod, CC BY 4.0)
+CREDIT = 'Music by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0, http://creativecommons.org/licenses/by/4.0/'
 
 
 def stamp(t):
@@ -124,11 +134,69 @@ def chapters_of(rows, start, total, seen):
     return chapters, notes
 
 
+def music_tracks(m):
+    """треки, которые звучат в монтаже, по порядку первого звучания (карта cut.py: music[].track, t0, t1)"""
+    out = []
+    for p in m.get('music') or []:
+        t = p.get('track') or ''
+        if os.path.isabs(t) or '/' in t or '\\' in t:   # (cut.py пускает и путь к файлу)
+            t = os.path.splitext(os.path.basename(t.replace('\\', '/')))[0]
+        if t and p.get('t1', 1) > p.get('t0', 0) and t not in out:
+            out.append(t)
+    return out
+
+
+def music_block(tracks):
+    """блок музыки описания, как у пляжа; трек не из библиотеки владельца под именем её автора не пишется"""
+    return ['Music:', CREDIT] + [f'"{t}" Kevin MacLeod (incompetech.com)' for t in tracks if os.path.exists(os.path.join(MUSIC, t + '.mp3'))]
+
+
+def music_missing(text, tracks):
+    """треки, которых описание не называет (название в кавычках, как в блоке музыки)"""
+    return [t for t in tracks if f'"{t}"' not in text]
+
+
+def _music_at(ls):
+    """блок музыки в строках описания: (первая строка, строка за последней) или None; блок идёт до пустой строки"""
+    k = next((i for i, l in enumerate(ls) if re.match(r'music\b', l.strip(), re.I)), None)
+    if k is None:
+        return None
+    j = k
+    while j < len(ls) and ls[j].strip():
+        j += 1
+    return k, j
+
+
+def music_named(ls):
+    """треки, названные в блоке музыки описания"""
+    at = _music_at(ls)
+    return re.findall(r'"([^"]+)"', '\n'.join(ls[at[0]:at[1]])) if at else []
+
+
+def set_music(ls, tracks):
+    """строки описания с блоком музыки по трекам монтажа: (строки, что сделано). Блок с теми же треками не трогается
+    (каким бы ни был его вид); блока нет: он встаёт после глав."""
+    at = _music_at(ls)
+    block = music_block(tracks)
+    if at:
+        if set(music_named(ls)) == set(music_named(block)):
+            return ls, 'тот же'
+        return ls[:at[0]] + block + ls[at[1]:], 'переписан'
+    k = next((i for i, l in enumerate(ls) if l.strip().lower().startswith('chapters')), None)
+    if k is None:
+        return ls, 'негде'
+    j = k + 1
+    while j < len(ls) and re.match(r'^\d+:\d\d(:\d\d)? ', ls[j]):
+        j += 1
+    return ls[:j] + [''] + block + ls[j:], 'добавлен'
+
+
 def main(a=None):
     a = sys.argv[1:] if a is None else list(a)
     if not a or a[0].startswith('--'):
         raise SystemExit(__doc__)
-    film, dry = a[0], '--dry' in a
+    film, check = a[0], '--check' in a
+    dry = '--dry' in a or check
     ep = os.path.join(ROOT, 'series', film)
     pub = os.path.join(ep, 'publish')
     meta_file = os.path.join(pub, 'META.md')
@@ -138,6 +206,7 @@ def main(a=None):
         raise SystemExit(f'{meta_file}: в таблице глав меньше трёх строк «| Время | Глава | Сцены |»')
     # начала сцен в ролике и его длина
     film_plan = os.path.join(ep, 'render', 'film.json')
+    tracks = None   # (треки монтажа: знает только карта)
     if '--map' in a:
         m = _load(a[a.index('--map') + 1])
         if m is None:
@@ -145,6 +214,7 @@ def main(a=None):
         plan = _load(film_plan)
         start, total, seen = times_by_map(m, {s for _, ss in rows for s in ss}, source_scenes(m), (plan or {}).get('_scenes'))
         how = 'по карте монтажа'
+        tracks = music_tracks(m)
     elif '--order' in a:
         order_file = os.path.join(ep, 'scenes', 'film-order.txt')
         if os.path.exists(order_file):
@@ -168,6 +238,24 @@ def main(a=None):
         print('  ' + l)
     for n in notes:
         print('  ! ' + n)
+    # музыка: что звучит в монтаже и что называет описание
+    desc_file = os.path.join(pub, 'description.md')
+    desc = open(desc_file, encoding='utf-8', newline='').read() if os.path.exists(desc_file) else None
+    if tracks:
+        lost = music_missing(desc or '', tracks)
+        extra = [t for t in music_named((desc or '').splitlines()) if t not in tracks]
+        alien = [t for t in tracks if not os.path.exists(os.path.join(MUSIC, t + '.mp3'))]
+        print(f'  музыка монтажа: треков {len(tracks)}, в описании названо {len(tracks) - len(lost)}')
+        if lost:
+            print('  ! описание не называет треки монтажа: ' + ', '.join(lost))
+        if extra:
+            print('  ! описание называет треки, которых в монтаже нет: ' + ', '.join(extra))
+        if alien:
+            print('  ! треки не из библиотеки series/sounds/music-km (автора инструмент не знает, в описание не пишет): ' + ', '.join(alien))
+        if check and lost:
+            raise SystemExit('ОТКАЗ: в описании нет треков, которые звучат в монтаже (CC BY 4.0 просит назвать каждый): ' + ', '.join(f'«{t}»' for t in lost))
+    elif tracks is not None:
+        print('  музыка монтажа: в карте треков нет, блок музыки описания не трогаю')
     if dry:
         return lines
     eol = '\r\n' if '\r\n' in meta else '\n'
@@ -190,6 +278,9 @@ def main(a=None):
             while j < len(ls) and re.match(r'^\d+:\d\d(:\d\d)? ', ls[j]):
                 j += 1
             ls[k + 1:j] = lines
+            if tracks:
+                ls, did = set_music(ls, tracks)
+                print(f'  блок музыки описания: {did}')
             open(f, 'w', encoding='utf-8', newline='').write(e.join(ls))
     # META.md: столбец времени
     by = {title: stamp(t) for t, title, _ in chapters}
@@ -199,6 +290,12 @@ def main(a=None):
         out.append(f'| {by[m.group(2)]} | {m.group(2)} | {m.group(3)} |' if m and m.group(2) in by else l)
     open(meta_file, 'w', encoding='utf-8', newline='').write(eol.join(out))
     print(f'записано: {os.path.relpath(pub, ROOT)}/chapters.txt, description.md, META.md')
+    # сверка после записи: каждый трек монтажа назван в описании (блока музыки и строки «Chapters:» нет, трек не из
+    # библиотеки: назвать было негде или нечем)
+    if tracks:
+        lost = music_missing(open(desc_file, encoding='utf-8').read() if os.path.exists(desc_file) else '', tracks)
+        if lost:
+            raise SystemExit('ОТКАЗ: в описании нет треков, которые звучат в монтаже (CC BY 4.0 просит назвать каждый): ' + ', '.join(f'«{t}»' for t in lost))
     return lines
 
 

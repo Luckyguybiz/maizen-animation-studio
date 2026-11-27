@@ -171,12 +171,21 @@ def seconds_of(f):
 _QUIET = {}
 
 
-def music_credit(film):
-    """the credit the licence of the music asks for (CC BY 4.0): the author, the tracks of this film, the licence"""
+def music_tracks(film):
+    """the tracks of the film plan, in the order they first play"""
     tracks = []
     for p in film.get('_music', []):
         if p.get('track') and p['track'] not in tracks:
             tracks.append(p['track'])
+    return tracks
+
+
+def music_credit(film, tracks=None):
+    """the credit the licence of the music asks for (CC BY 4.0): the author, the tracks that play, the licence. The
+    tracks are those of the montage (the map cut.py wrote) when the video was cut by one, else those of the film plan:
+    the montage lays its own music over the cut, and a track it adds is not in the plan (27.11.2026)"""
+    if tracks is None:
+        tracks = music_tracks(film)
     if not tracks:
         return ''
     return ('Music by Kevin MacLeod (incompetech.com): ' + ', '.join(f'"{t}"' for t in tracks) + '.\n'
@@ -591,18 +600,26 @@ def finish(video):
     ch = import_module('chapters')
     meta_file = os.path.join(pub, 'META.md')
     tabled = os.path.exists(meta_file) and len(ch.table(open(meta_file, encoding='utf-8').read())) >= 3
-    how = ['--order']
+    cut_map, edit = None, os.path.join(EP, 'edit')
+    for f in (sorted(os.listdir(edit)) if video and os.path.isdir(edit) else []):
+        mv = (load(os.path.join(edit, f), {}).get('video') or '').replace('\\', '/') if f.endswith('.map.json') else ''
+        mv = os.path.join(os.path.dirname(SERIES), mv) if mv and not os.path.isabs(mv) else mv
+        if mv and os.path.exists(mv) and os.path.samefile(mv, video):
+            cut_map = os.path.join(edit, f)
+    how = ['--map', cut_map] if cut_map else ['--order']
     if tabled:
-        edit = os.path.join(EP, 'edit')
-        for f in (sorted(os.listdir(edit)) if video and os.path.isdir(edit) else []):
-            mv = (load(os.path.join(edit, f), {}).get('video') or '').replace('\\', '/') if f.endswith('.map.json') else ''
-            mv = os.path.join(os.path.dirname(SERIES), mv) if mv and not os.path.isabs(mv) else mv
-            if mv and os.path.exists(mv) and os.path.samefile(mv, video):
-                how = ['--map', os.path.join(edit, f)]
         lines = ch.main([os.path.basename(EP), *how, '--dry'])
-    open(os.path.join(pub, 'chapters.txt'), 'w', encoding='utf-8').write('\n'.join(lines) + '\n')
+    # the music of the description: the tracks of the montage this video was cut by (its map), else of the film plan.
+    # The licence asks to name every track that plays: a description that does not name one is not written
+    played = ch.music_tracks(load(cut_map)) if cut_map else music_tracks(film)
+    print('музыка описания:', f'по карте монтажа {os.path.basename(cut_map)}' if cut_map else 'по плану фильма (карты монтажа этого ролика нет)', f'треков {len(played)}')
     tpl = open(os.path.join(pub, 'description.template.md'), encoding='utf-8').read()
-    open(os.path.join(pub, 'description.md'), 'w', encoding='utf-8').write(tpl.replace('{CHAPTERS}', 'Chapters:\n' + '\n'.join(lines)).replace('{MUSIC}', music_credit(film)))
+    desc = tpl.replace('{CHAPTERS}', 'Chapters:\n' + '\n'.join(lines)).replace('{MUSIC}', music_credit(film, played))
+    lost = ch.music_missing(desc, played)
+    if lost:
+        raise SystemExit('описание не собрано: в нём нет треков, которые звучат (CC BY 4.0 просит назвать каждый): ' + ', '.join(f'«{t}»' for t in lost) + '; в description.template.md нужна строка {MUSIC}')
+    open(os.path.join(pub, 'chapters.txt'), 'w', encoding='utf-8').write('\n'.join(lines) + '\n')
+    open(os.path.join(pub, 'description.md'), 'w', encoding='utf-8').write(desc)
     if tabled:
         ch.main([os.path.basename(EP), *how])   # (the same lines, and the column of time of the table of META.md)
     print('глав:', len(lines))
