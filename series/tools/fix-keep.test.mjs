@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { buildScene, parseScript } from './stagekit.mjs';
 import { beatStaging, stagingDiff } from '../../studio/lib/review.mjs';
-import { azOf, triedAz, nextAz, keepTry, sceneStagingDiff } from './fix-keep.mjs';
+import { azOf, triedAz, nextAz, keepTry, sceneStagingDiff, azOrder, approvedAz } from './fix-keep.mjs';
 
 // (таблица проб fix.mjs: десять сторон, потом пробы со своим объективом)
 const TRIES = [{ az: 60 }, { az: -60 }, { az: 120 }, { az: -120 }, { az: 30 }, { az: -30 }, { az: 160 }, { az: 90 }, { az: -90 }, { az: -160 }, { lens: 'medium', az: 40 }, { lens: 'full', az: -40 }];
@@ -30,6 +30,36 @@ test('бит со своим объективом (одобрен таким): �
   const tried = triedAz(f, AZ);
   assert.deepEqual([...tried], [40]);
   assert.deepEqual(keepTry(f, nextAz(tried, AZ), AZ), { lens: 'medium', az: 60, _try: 10 });
+});
+
+test('малые шаги от одобренной стороны идут первыми, таблица потом (s17b: одобрена -65, руками -55)', () => {
+  const order = azOrder(-65, AZ);
+  assert.deepEqual(order.slice(0, 5), [-65, -55, -75, -45, -85]);
+  assert.deepEqual(order.slice(5), AZ);
+  const f = { lens: 'medium', az: -65, _try: 13, lensPick: 'medium az -100: back -> medium az -65: чисто' };
+  const tried = triedAz(f, AZ);
+  const az = nextAz(tried, order);
+  assert.equal(az, -55, 'первая проба: шаг на 10 градусов, как аниматор поставил руками');
+  assert.deepEqual(keepTry(f, az, AZ), { lens: 'medium', az: -55, _try: 13, lensPick: f.lensPick });
+});
+
+test('бит ушёл с одобренной стороны раньше: первой пробуется она сама; сторона таблицы в порядке не повторяется', () => {
+  const order = azOrder(-60, AZ);
+  assert.equal(nextAz(triedAz({ az: -120, _try: 3 }, AZ), order), -50, 'одобренная -60 уже была среди проб таблицы: дальше шаг от неё');
+  assert.equal(nextAz(triedAz({ lens: 'close', az: -120, _try: 14 }, AZ), order), -60, 'у бита со своим объективом одобренная сторона ещё не бралась');
+  assert.equal(order.filter((a) => a === -60).length, 1);
+  assert.deepEqual(azOrder(175, AZ).slice(0, 5), [175, -175, 165, -165, 155], 'шаг через 180 градусов заворачивается');
+  assert.deepEqual(azOrder(undefined, AZ), AZ, 'одобренной стороны нет: одна таблица');
+});
+
+test('одобренная сторона бита берётся из первого плана бита в одобренном плане фильма', () => {
+  const film = { shots: [{ cam: { az: 5 } }, { cam: { az: 40 } }, { cam: { az: 99 } }, { cam: { az: -65 } }, { cam: {} }],
+    _scenes: [{ id: 'a', shot0: 1, shot1: 1, beatOf: [0] }, { id: 'b', shot0: 2, shot1: 5, beatOf: [0, 0, 1, 2] }] };
+  assert.equal(approvedAz(film, 'b', 0), 40);
+  assert.equal(approvedAz(film, 'b', '1'), -65, 'ключ бита в правках строка');
+  assert.equal(approvedAz(film, 'b', 2), undefined, 'у плана нет стороны');
+  assert.equal(approvedAz(film, 'b', 7), undefined);
+  assert.equal(approvedAz(null, 'b', 0), undefined);
 });
 
 test('стороны кончились: пробы нет, объектив не трогается', () => {

@@ -19,7 +19,8 @@
 // review.mjs fit отказал). Пока у фильма стоит решение «одобрено» (studio/data/review.json), правка бита меняет только
 // сторону камеры (az), второй ракурс и жизнь героев: объектив бита и замороженное решение правила лиц остаются. После
 // каждого круга постановка сцены сверяется с одобренным планом теми же функциями, что у review.mjs fit; круг, который
-// её поменял, снимается. Стороны кончились: пропуск остаётся автору сцены.
+// её поменял, снимается. Стороны идут так: сначала одобренная сторона бита и малые шаги от неё (на 10 и 20 градусов,
+// кадр меньше уходит от того, что видел владелец), потом стороны таблицы. Стороны кончились: пропуск остаётся автору.
 //   --new-staging    менять и объектив, как до одобрения (нужны новый черновик и новое одобрение)
 //   --keep-staging   держать постановку, даже если решения в студии нет (проба)
 //
@@ -37,7 +38,7 @@ import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseScript, buildScene, markAccept } from './stagekit.mjs';
-import { azOf, triedAz, nextAz, keepTry, sceneStagingDiff } from './fix-keep.mjs';
+import { azOf, triedAz, nextAz, keepTry, sceneStagingDiff, azOrder, approvedAz } from './fix-keep.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SERIES = path.resolve(HERE, '..');
@@ -130,13 +131,18 @@ const NORM_LENS = new Set(['hand', 'headroom', 'fore', 'veil']);
 
 /** Следующая проба объектива бита; false: проб больше нет. До одобрения это следующий объектив из TRIES. При одобренной
  *  анимации только другая сторона камеры: объектив бита и решение правила лиц остаются (fix-keep.mjs). */
-const TRIED = new Map(), STUCK = new Map();   // сцена/бит -> стороны, взятые в этом запуске; сцена -> биты, где они кончились
-function tryBeat(id, fixes, b) {
+const TRIED = new Map(), ORDER = new Map(), STUCK = new Map();   // сцена/бит -> стороны, взятые в этом запуске, и их порядок; сцена -> биты, где они кончились
+function tryBeat(id, fixes, b, plan) {
   const f = fixes[b] ?? { _try: -1 };
   if (KEEP) {
     const key = `${id}/${b}`;
-    if (!TRIED.has(key)) TRIED.set(key, triedAz(f, AZ));
-    const az = nextAz(TRIED.get(key), AZ);
+    if (!TRIED.has(key)) {
+      // сначала малые шаги от одобренной стороны (её помнит копия одобренного плана), потом таблица
+      const now = f.az ?? plan?.shots?.[plan._beatOf.indexOf(Number(b))]?.cam?.az;
+      TRIED.set(key, triedAz({ ...f, az: now }, AZ));
+      ORDER.set(key, azOrder(approvedAz(approvedFilm, id, b) ?? now, AZ));
+    }
+    const az = nextAz(TRIED.get(key), ORDER.get(key));
     if (az === undefined) { STUCK.set(id, (STUCK.get(id) ?? new Set()).add(b)); return false; }
     TRIED.get(key).add(az);
     fixes[b] = keepTry(f, az, AZ);
@@ -228,7 +234,7 @@ async function fixScene(sc, crowd = CROWD) {
     const beats = new Set(lensGaps.flatMap((g) => g.shots.map((s) => plan._beatOf[s - 1])).filter((b) => b !== undefined));
     let changed = false;
     for (const b of second) if (!fixes[b] || fixes[b].cut !== false) { fixes[b] = { ...(fixes[b] ?? { _try: -1 }), cut: false }; beats.delete(b); changed = true; }
-    for (const b of beats) if (tryBeat(sc.id, fixes, b)) changed = true;
+    for (const b of beats) if (tryBeat(sc.id, fixes, b, plan)) changed = true;
     fs.mkdirSync(path.dirname(fixFile), { recursive: true });
     fs.writeFileSync(fixFile, JSON.stringify(fixes, null, 1));
     if (!changed) break;
@@ -361,7 +367,7 @@ async function filmPass(ran) {
           done.add(b);
           // (второй ракурс длинной реплики: сначала бит без реза, как в кругах сцены; первый план бита: другая проба)
           if (shot > 1 && plan._beatOf[shot - 2] === b && fixes[b]?.cut !== false) { fixes[b] = { ...(fixes[b] ?? { _try: -1 }), cut: false }; changed = true; }
-          else if (tryBeat(id, fixes, b)) changed = true;
+          else if (tryBeat(id, fixes, b, plan)) changed = true;
           else console.log(`   автору: ${tell(g)}`);
         }
         if (!changed) continue;

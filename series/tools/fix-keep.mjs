@@ -21,6 +21,23 @@ export function triedAz(f, AZ) {
 /** следующая сторона камеры бита; undefined: стороны кончились */
 export const nextAz = (tried, AZ) => AZ.find((a) => !tried.has(a));
 
+/** Малые шаги от одобренной стороны идут первыми, таблица потом (аниматор эпизода 1, 27.11.2026: кадр меньше уходит от
+ *  того, что видел владелец; s17b: руками -55 при одобренной -65, а таблица дала -90). Сначала сама одобренная сторона
+ *  (бит мог уйти с неё раньше), потом на 10 и на 20 градусов в обе стороны. */
+export const NUDGES = [0, 10, -10, 20, -20];
+const wrap = (a) => { const x = (((a + 180) % 360) + 360) % 360 - 180; return x === -180 ? 180 : x; };
+/** порядок сторон бита: шаги от одобренной стороны, потом стороны таблицы; без одобренной стороны одна таблица */
+export function azOrder(base, AZ) {
+  return [...new Set([...(Number.isFinite(base) ? NUDGES.map((d) => wrap(base + d)) : []), ...AZ])];
+}
+/** одобренная сторона камеры бита: первый план бита в копии одобренного плана фильма; undefined: копии, сцены или стороны нет */
+export function approvedAz(approved, id, b) {
+  const sc = approved?._scenes?.find((x) => x.id === id);
+  const i = Array.isArray(sc?.beatOf) ? sc.beatOf.indexOf(Number(b)) : -1;
+  const az = i < 0 ? undefined : approved.shots?.[sc.shot0 - 1 + i]?.cam?.az;
+  return Number.isFinite(az) ? az : undefined;
+}
+
 /** правка бита с другой стороной камеры: всё остальное остаётся (объектив, lensRule, lensFor, cut, wake, where, doors);
  *  заметка прохода --crowd говорила про прежнюю сторону и убирается; у бита без своего объектива _try идёт дальше */
 export function keepTry(f, az, AZ) {
