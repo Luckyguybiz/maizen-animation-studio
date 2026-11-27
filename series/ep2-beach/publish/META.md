@@ -4,7 +4,7 @@
 
 | Что | Файл |
 |---|---|
-| Ролик: 1920x1080, около 24:15 (монтаж по листу 27.11: 113 клипов из 24 частей) | `series/ep2-beach/edit/ep2-beach-montage.mp4` (собирает `cut.py` по `edit/edl.json` сам, как только откроются ворота монтажа: `edit/build-when-open.sh`; выкладывается после одобрения монтажа) |
+| Ролик: 1920x1080, 22:01, -14.3 LUFS (монтаж 27.11 18:44: 439 клипов из 24 частей) | `series/ep2-beach/edit/ep2-beach-montage.mp4` (собран `cut.py` по `edit/edl.json`; выкладывается после одобрения монтажа владельцем) |
 | Обложки для теста A/B/C (1280x720, JPEG до 2 МБ) | `thumb-a.jpg`, `thumb-b.jpg`, `thumb-c.jpg` (все три готовы с 25.11) |
 | Три названия к ним | `titles.json` (A «SHARK Attack at the Beach?!», B «JJ's Sister Got ANGRY at the Beach!», C «Who Wins the Sand Castle Contest?») |
 | Описание с главами и музыкой | `description.md` (английский: крючок, главы, авторы музыки, оговорка о фан-контенте как у эпизода 1, три хэштега) |
@@ -15,30 +15,31 @@
 
 ## Главы
 
-Времена посчитаны по листу монтажа от 27.11 02:14 (`edit/edl.json`) и по нынешним частям: координатор 27.11 06:35 прогнал копию листа (`cut.py --freeze`, `--check`: 113 клипов, 24:15, сверка без ошибок) и `chapters.py --map --dry` по её плану. После сборки монтажа их перепишет последний шаг `build-when-open.sh`: `python series/tools/chapters.py ep2-beach --map series/ep2-beach/edit/ep2-beach-montage.map.json` (столбец времени, `chapters.txt`, главы в `description.md`). Глав 14, у сцены x12 своя глава.
+Времена по карте собранного монтажа 27.11 18:44 (`edit/ep2-beach-montage.map.json`, 22:01): их записал `python series/tools/chapters.py ep2-beach --map series/ep2-beach/edit/ep2-beach-montage.map.json` (столбец времени, `chapters.txt`, главы в `description.md`). Глав 14, у сцены x12 своя глава. Координатор сверил 27.11: главы в описании и в `chapters.txt` одинаковые, от 0:00 по возрастанию, последняя 20:38.
 
 | Время | Глава | Сцены |
 |---|---|---|
 | 0:00 | Shark Attack?! | part12 |
-| 1:08 | Beach Volleyball Showdown | part2v |
-| 2:25 | Free Cake for the Hero | x01 |
-| 3:27 | The Bandits' Secret Plan | x02 |
-| 4:33 | Buried in the Sand | part3 |
-| 5:46 | The Sandcastle Contest | x11, part4, part4m, x03 |
-| 8:28 | Sister's Sand Tornado | part5, part6 |
-| 11:11 | Cheaters Caught! | part7, part8 |
-| 12:13 | The Beach Games | x04, x05 |
-| 15:29 | Race and Cake Contest | x06, x07 |
-| 17:56 | King of the Sand Hill | x08, x09 |
-| 20:32 | Sister Wins! | x10 |
-| 21:20 | The Chest Won't Budge! | x12 |
-| 22:37 | Sunset on the Beach | part8s, part8b, part9 |
+| 0:59 | Beach Volleyball Showdown | part2v |
+| 2:08 | Free Cake for the Hero | x01 |
+| 3:02 | The Bandits' Secret Plan | x02 |
+| 4:03 | Buried in the Sand | part3 |
+| 5:07 | The Sandcastle Contest | x11, part4, part4m, x03 |
+| 7:37 | Sister's Sand Tornado | part5, part6 |
+| 10:02 | Cheaters Caught! | part7, part8 |
+| 10:59 | The Beach Games | x04, x05 |
+| 14:02 | Race and Cake Contest | x06, x07 |
+| 16:15 | King of the Sand Hill | x08, x09 |
+| 18:48 | Sister Wins! | x10 |
+| 19:34 | The Chest Won't Budge! | x12 |
+| 20:38 | Sunset on the Beach | part8s, part8b, part9 |
 
 Если сцены перемонтируют или поменяют порядок, главы надо пересчитать заново.
 
 ## Как сделан ролик
 
-- 24 части своего сюжета (12 первых частей и 12 новых сцен x01-x12), монтаж около 24:15.
+- 24 части своего сюжета (12 первых частей и 12 новых сцен x01-x12), монтаж 22:01.
+- Монтаж по слову владельца 27.11 (главное вовлечённость): пустоты после голоса и застывшие хвосты планов срезаны, немая реакция до 0.7 с, повторная реакция между репликами убрана, наезд x1.1 на картинку, стоящую под репликой, перебивки. 14 коротких реплик монтажа тоже ElevenLabs v4: сонное бормотание Майки про еду в начале, удивлённые «Hmm?», «Whoa!» у значков «?» и «!». Звуки акулы из игры. Темп около 31 склейки в минуту.
 - Голоса: все 325 реплик в ElevenLabs моделью eleven_v4 (владелец 27.11.2026: голоса только ElevenLabs v4). JJ и Майки голосами из аккаунта владельца (выбор владельца 24.11.2026), сестра голосом Jessica (тот же голос у сестры в эпизоде 1), ведущий голосом Larry, главарь разбойников голосом Callum, все из библиотеки ElevenLabs. Каждый дубль сверен по словам (локальное распознавание речи) и по звуку, 5 перезаказаны с причиной (`voice/check-v4.json`). Голос нигде не ускорен.
 - Звуки тела (храп во сне, чих, еда) звуками игры, не голосом (заметки менеджера #180, #184, #296; `voice/body-sounds.json`). Звуки только игровые, без ИИ-звука.
 
