@@ -69,12 +69,23 @@ NOT_SPEECH = [
 ]
 
 
+def _not_speech():
+    """Список «не речь» из studio/not-speech.json: тот же, что у ворот голосов студии (review.mjs gate --for voices,
+    review.mjs lines: все реплики фильма до первого заказа). Файл не прочитался: список выше, без подсказки звука."""
+    try:
+        cfg = json.load(open(os.path.join(STUDIO, 'not-speech.json'), encoding='utf-8'))
+        sounds = cfg.get('sounds') or {}
+        return [(re.compile(p['re'], re.I if 'i' in (p.get('flags') or '') else 0), p['why'], sounds.get(p.get('sound'))) for p in cfg['patterns']]
+    except Exception:  # noqa: BLE001
+        return [(rx, why, None) for rx, why in NOT_SPEECH]
+
+
 def text_check(text):
     """(отказ или None, [предупреждения]): не речь — отказ; «...» и повтор слова три раза подряд — предупреждение"""
-    for rx, why in NOT_SPEECH:
+    for rx, why, sound in _not_speech():
         m = rx.search(text)
         if m:
-            return f'{why}: «{m.group(0)}»', []
+            return f'{why}: «{m.group(0)}»' + (f' ({sound})' if sound else ''), []
     warns = []
     if '...' in text or '\u2026' in text:
         warns.append('многоточие: голос тянет паузу или обрывает слово')

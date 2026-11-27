@@ -28,7 +28,7 @@ import { sheetMisses } from '../lib/assets.mjs';
 import { sessionName } from '../lib/common.mjs';
 import { finalState, finalWords } from '../lib/finalrun.mjs';
 
-const a = parseArgv(process.argv.slice(2), ['json', 'help']);
+const a = parseArgv(process.argv.slice(2), ['json', 'help', 'all']);
 
 /**
  * Промахи по времени речи (wpm, speech, silence) при сдаче сцены без дублей откладываются до подгонки (lib/sheets.mjs);
@@ -77,6 +77,20 @@ async function finalHolds() {
 }
 const [cmd] = a._;
 const ep = typeof a.ep === 'string' ? a.ep : 'episode1';
+
+/**
+ * Ворота голосов держит реплика без дубля, в тексте которой не речь (lib/speechtext.mjs; заметки #180, #184: «Zzz»
+ * голос читает буквами, «ACHOO» не похож на чих). Ворота заказа отказали бы ей в момент её заказа, посреди прохода;
+ * здесь все такие реплики фильма (или сцен scenes) называются до первого заказа, со звуком игры на замену. Текст
+ * отказа или null.
+ */
+async function voiceTextHolds(scenes) {
+  const { speechTextMisses, tellSpeechText } = await import('../lib/speechtext.mjs');
+  const bad = speechTextMisses(ep, scenes ? { scenes } : {});
+  if (!bad.length) return null;
+  return `голоса не заказываются: в тексте ${bad.length} ${bad.length === 1 ? 'реплики' : 'реплик'} без дубля не речь (голос прочтёт это буквами):\n${tellSpeechText(bad)}\n`
+    + 'Убери звук тела из текста реплики (слова рядом остаются речью) и поставь его звуком игры в это место; ремарку в звёздочках перенеси в постановку. Весь список: node studio/bin/review.mjs lines --ep ' + ep;
+}
 
 function tellMontage() {
   const fin = animationFinal(ep), m = montageReview(ep), v = voicesState(ep);
@@ -128,7 +142,9 @@ if (!cmd || a.help) {
   // ворота голосов одной сцены: её реплики заказываются, когда одобрена эта сцена (а не весь фильм)
   const id = a.scene.includes('/') ? a.scene.split('/').pop() : a.scene;
   const sc = sceneReviews(ep).scenes.find((x) => x.id === id);
-  if (sc?.approved) { console.log(`голоса сцены ${ep}/${id} заказывать можно: сцена одобрена (${sc.by}${sc.time ? `, ${new Date(sc.time).toLocaleString('ru-RU')}` : ''})`); process.exitCode = 0; }
+  const notSaid = sc?.approved ? await voiceTextHolds([id]) : null;
+  if (notSaid) { console.error(notSaid); process.exitCode = 6; }
+  else if (sc?.approved) { console.log(`голоса сцены ${ep}/${id} заказывать можно: сцена одобрена (${sc.by}${sc.time ? `, ${new Date(sc.time).toLocaleString('ru-RU')}` : ''})`); process.exitCode = 0; }
   else {
     console.error(`голоса сцены ${ep}/${id} не заказываются: ${sc ? `сцена ${sc.stateRu}` : 'такой сцены у фильма нет (review.mjs scenes --ep ' + ep + ')'}.\n` +
       'Порядок (решение владельца 26.11.2026): сцена нарисована -> лист кадров и самопроверка -> владелец или менеджер одобряет сцену -> голоса её реплик.');
@@ -137,12 +153,23 @@ if (!cmd || a.help) {
 } else if (cmd === 'gate' && a.for === 'voices') {
   // ворота заказа голосов: дубли заказываются только для фильма с одобренной анимацией (одобренные реплики)
   const r = filmReview(ep);
-  if (r?.approved || (r?.record?.status === 'approved' && !sameStaging(ep).length)) { console.log(`голоса заказывать можно: анимация ${ep} одобрена ${byRu(r.record.by, true)}`); process.exitCode = 0; }
+  const allowed = r?.approved || (r?.record?.status === 'approved' && !sameStaging(ep).length);
+  const notSaid = allowed ? await voiceTextHolds(null) : null;
+  if (notSaid) { console.error(notSaid); process.exitCode = 6; }
+  else if (allowed) { console.log(`голоса заказывать можно: анимация ${ep} одобрена ${byRu(r.record.by, true)}`); process.exitCode = 0; }
   else {
     console.error(`голоса не заказываются: анимация ${ep} ещё не одобрена (${r ? r.stateRu : 'нет плана фильма'}).\n` +
       'Порядок (решение владельца 25.11.2026): черновик анимации по расчётной длине реплик -> одобрение анимации -> голоса только для одобренных реплик -> подгонка и финал.');
     process.exitCode = 6;
   }
+} else if (cmd === 'lines') {
+  // реплики фильма, в тексте которых не речь (звук тела, ремарка): до заказа голосов; --all: и уже озвученные
+  const { speechTextMisses, tellSpeechText } = await import('../lib/speechtext.mjs');
+  const bad = speechTextMisses(ep, { all: !!a.all });
+  if (a.json) console.log(JSON.stringify(bad, null, 1));
+  else if (!bad.length) console.log(`${ep}: в тексте реплик${a.all ? '' : ' без дубля'} только речь`);
+  else console.error(`${ep}: не речь в тексте ${bad.length} ${bad.length === 1 ? 'реплики' : 'реплик'}${a.all ? '' : ' без дубля'}:\n${tellSpeechText(bad)}`);
+  process.exitCode = bad.some((x) => !x.voiced) ? 7 : 0;
 } else if (cmd === 'final-check') {
   // весь план финала теми же ключами, что у чистового рендера: что остановит финал, списком и до его запуска
   const { finalCheck, tellCheck, tellMotion } = await import('../lib/finalcheck.mjs');
