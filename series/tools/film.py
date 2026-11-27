@@ -79,12 +79,27 @@ def load(p, d=None):
     return json.load(open(p, encoding='utf-8')) if os.path.exists(p) else d
 
 
+# The marks of the fit: `node studio/bin/review.mjs fit --std "rule=why"` writes them here in the form of FILM_ACCEPT
+# (studio/lib/finalcheck.mjs). The final reads only the accept of the plan, so an answer given at the fit has to reach
+# the plan: three silent stretches accepted at the fit stopped the final of 27.11.2026 until the same marks were
+# written into FILM_ACCEPT by hand (#326). FILM_ACCEPT_FILE: another file (trials).
+FIT_ACCEPT = os.environ.get('FILM_ACCEPT_FILE') or os.path.join(EP, 'film-accept.json')
+
+
+def fit_accepts():
+    try:
+        marks = json.load(open(FIT_ACCEPT, encoding='utf-8'))
+    except FileNotFoundError:
+        return []
+    return [a for a in marks if isinstance(a, dict) and a.get('gap') and a.get('why')] if isinstance(marks, list) else []
+
+
 def film_accepts(scenes, changes, marks=None):
     """The film's own marks as the engine reads them (`gap@<shot of the film>`), and the marks whose place is gone.
     scenes: the film's _scenes (id, shot0, shot1, beatOf); changes: the ids of the scenes a new piece of music starts at."""
     out, lost = [], []
     by = {s['id']: s for s in scenes}
-    for a in (FILM_ACCEPT if marks is None else marks):
+    for a in (FILM_ACCEPT + fit_accepts() if marks is None else marks):
         gap, why, sc = a['gap'], a['why'], a.get('scene')
         if sc is None:
             if re.search(r'@\d+$', gap):
