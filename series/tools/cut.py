@@ -506,7 +506,7 @@ def tighten(src, c, fps):
     lines = [(a, voiced_end(ln)) for a, b, ln in sp]   # конец реплики по голосу дубля, не по длине файла (№317)
     busy = list(lines)
     pv = tg.get('voice', {})
-    pv = None if pv is False or STILL_OFF else {'after': 0.25, 'move': 0.3, 'react': 0.6, 'gain': 0.1, 'establish': 1.5, 'silent': 1.0,
+    pv = None if pv is False or STILL_OFF else {'after': 0.25, 'move': 0.3, 'react': 0.6, 'gain': 0.1, 'establish': 1.5, 'silent': 0.7, 'end': 0.5, 'head': 0.1,
                                                  **(pv if isinstance(pv, dict) else {})}
     cues = (p.get('audio') or {}).get('cues', [])
     if src.get('actions'):   # звуки по действию (шаги, удары) тоже звук: тишина режется только вокруг них
@@ -521,6 +521,16 @@ def tighten(src, c, fps):
     A, B = f0 / fps, f1 / fps
     # без ролика (источник без картинки, тест) правило картинки молчит, а не падает
     has_picture = src.get('_motion') is not None or bool(src.get('video') and os.path.exists(src['video']))
+    def guard(pb, floor):
+        """рез не обрывает звук игры, начатый перед ним: рез переходит перед последним таким звуком (если не раньше floor), иначе
+        звук один раз дозвучивает 0.3 с. Без цепочки: частые звуки (шаги, мокрые шлепки через 0.15 с) не тянут рез до
+        конца плана (part12 пл.32, 27.11)"""
+        near = [x for x in short if pb - 0.25 < x < pb]
+        if not near:
+            return pb
+        ok = [x - 0.03 for x in near if x - 0.03 >= floor]
+        return max(ok) if ok else max(near) + 0.3
+
     pieces = []
     for k, st in enumerate(src['starts']):
         en = st + p['shots'][k]['dur']
@@ -539,56 +549,59 @@ def tighten(src, c, fps):
             la = na if la is None else la
             if b0 - la > sv['min']:
                 # реплика в хвосте: конец по голосу дубля (тишина в конце файла не в счёт) + still.line (0.3 с)
-                pb = max([la + sv['after'], na + SHORT] + [voiced_end(ln) + sv['line'] for x, y, ln in speech(src) if x < b0 and y > a0])
-                for x in sorted(short):
-                    if pb - 0.25 < x < pb:
-                        pb = x + 0.3
+                floor = max([la + 0.1, na + SHORT] + [voiced_end(ln) + 0.1 for x, y, ln in speech(src) if x < b0 and y > a0])
+                pb = guard(max([la + sv['after'], na + SHORT] + [voiced_end(ln) + sv['line'] for x, y, ln in speech(src) if x < b0 and y > a0]), floor)
                 pic = min(pb, b0)
         sh = p['shots'][k]
-        if pv and b0 == en and 'actors' in sh:
-            # хвост после голоса (заметка владельца №317, 27.11.2026: «момент который лишний где ничего не
-            # происходит… некоторые сцены в конце затянуты»): после конца голоса последней реплики плана держится
-            # voice.after (0.25 с), если дальше не начинается действие плана; движение (ход, полёт предмета) держится до
-            # конца + voice.move (0.3 с), немая реакция, начатая после голоса (поза, значок, эффект), не дольше
-            # voice.react (0.6 с) от начала; реакция, начатая ещё под голосом, хвост не держит (её уже видели).
-            # План без реплики: до последнего события, но не дольше правила тишины звука. План не короче shortest
-            # (вводный план establish: 1.5 с). Замер 27.11: реакции до 0.8 с и без этих двух ограничений удлиняли
-            # фильм на 43 с (67 планов), владелец просил резать жёстче
+        low = SHORT   # нижняя граница длины этого плана
+        if pv and 'actors' in sh:
+            # Правила владельца 27.11.2026 (заметки №317, №321: «всё, где нет голоса или нового действия, скучно»):
+            # пауза между репликами около 0.3 с (хвост voice.after 0.25 с + начало voice.head 0.1 с), немая реакция
+            # после голоса до voice.react (0.6 с), немой план из одних реакций voice.silent (0.7 с), последний немой план
+            # сцены voice.end (0.5 с). Ход и полёт предмета держатся до конца + voice.move (0.3 с). Покачивание (sway),
+            # качание на воде и дыхание (lift с ease smooth), храп действием не считаются (plan_events)
+            evs = [e for e in plan_events(sh, st) if e[0] < en]
             V = [voiced_end(ln) for x, y, ln in sp if x < b0 and voiced_end(ln) > a0]
             Vm = max(V) if V else None
-            keep = [Vm + pv['after']] if V else []
-            for e0, e1, kind in plan_events(sh, st):
-                if e0 >= b0:
-                    continue
-                if kind == 'move':
-                    keep.append(e1 + pv['move'])
-                elif Vm is None or e0 >= Vm - 0.05:
-                    keep.append(min(e1 + pv['move'], e0 + pv['react']))
-            pb = max(keep + [na + (pv['establish'] if sh.get('establish') else SHORT)])
-            for x in sorted(short):
-                if pb - 0.25 < x < pb:
-                    pb = x + 0.3
-            pb = min(pb, b0)
-            if Vm is None:
-                pb = min(pb, nb)
-                # немой план из одних реакций (никто не говорит и не движется) не длиннее voice.silent (1.0 с), вводный
-                # не длиннее establish (1.5 с): заметка владельца №321, 27.11.2026, «тут тоже скучный момент» (part12 пл.33:
-                # три реакции подряд 1.8 с без голоса)
-                if not any(kind == 'move' for _, _, kind in plan_events(sh, st)):
-                    pb = min(pb, max(na + (pv['establish'] if sh.get('establish') else pv['silent']), na + SHORT))
-            # у плана с репликой хвост решает это правило, а не тишина звука: немая реакция после голоса держится,
-            # хотя тишина длиннее min (прежнее правило звука срезало её через after 0.45 с)
-            if pb < nb - pv['gain']:
-                VOICE_LOG.append((src['id'], k + 1, round(nb, 3), round(pb, 3)))
-            elif pb > nb + pv['gain']:
-                VOICE_EXT.append((src['id'], k + 1, round(nb, 3), round(pb, 3)))
-            nb = pb
+            starts_line = [x for x, y, ln in sp if a0 - 1e-6 <= x < b0]
+            silent = Vm is None and not any(kind == 'move' for _, _, kind in evs) and not sh.get('establish')
+            # начало плана: за voice.head до первой реплики, действия или звука, если голос не идёт через склейку
+            if a0 == st and not sh.get('establish') and (starts_line or silent) \
+                    and not any(x < a0 + 0.05 and y > a0 for x, y in lines):
+                firsts = starts_line + [e0 for e0, e1, kind in evs if e0 > st + 0.02] + [x for x in short if a0 <= x < b0]
+                if firsts:
+                    na = max(a0, min(firsts) - pv['head'])
+            if b0 == en:
+                if silent:
+                    # немой план из одних реакций: самая первая, самая смешная часть (заметка №321: part12 пл.33, три
+                    # реакции подряд 1.8 с без голоса); в конце сцены ещё короче
+                    low = pv['end'] if en >= B - 1.5 / fps else pv['silent']
+                    pb = na + low
+                else:
+                    keep = [Vm + pv['after']] if V else []
+                    for e0, e1, kind in evs:   # держит только действие, начатое после голоса (под голосом его уже видели)
+                        if Vm is not None and e0 < Vm - 0.05:
+                            continue
+                        if kind == 'move':
+                            keep.append(e1 + pv['move'])
+                        else:
+                            keep.append(min(e1 + pv['move'], e0 + pv['react']))
+                    low = pv['establish'] if sh.get('establish') else SHORT
+                    pb = guard(max(keep + [na + low]), max([na + low] + ([Vm + 0.1] if V else [])))
+                    if Vm is None:
+                        pb = min(pb, nb)
+                pb = min(pb, b0)
+                if pb < nb - pv['gain']:
+                    VOICE_LOG.append((src['id'], k + 1, round(nb, 3), round(pb, 3)))
+                elif pb > nb + pv['gain']:
+                    VOICE_EXT.append((src['id'], k + 1, round(nb, 3), round(pb, 3)))
+                nb = pb
         if pic < nb - (sv['gain'] if sv else 0):   # срез меньше still.gain (0.15 с) не стоит склейки
             STILL_LOG.append((src['id'], k + 1, round(nb, 3), round(pic, 3)))
             nb = pic
         if (na, nb) != (a0, b0):
-            if nb - na < SHORT:   # не короче SHORT: добираем поровну с обеих сторон в пределах плана
-                pad = (SHORT - (nb - na)) / 2
+            if nb - na < low:   # не короче low (1 с; немой план 0.7, в конце сцены 0.5): добираем поровну в пределах плана
+                pad = (low - (nb - na)) / 2
                 na, nb = max(a0, na - pad), min(b0, nb + pad)
             a0, b0 = na, nb
         if pieces and abs(pieces[-1][1] - a0) < 0.5 / fps:
