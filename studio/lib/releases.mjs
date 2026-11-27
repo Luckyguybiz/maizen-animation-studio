@@ -165,7 +165,7 @@ export function waitingFor(releases, { owner = false } = {}) {
   const items = [];
   for (const r of releases || []) {
     if (r.montageWaiting) items.push({ kind: 'montage', ep: r.id, title: `Монтаж «${r.title}» — посмотреть и одобрить`, sub: `выпуск готов на ${r.percent}%`, button: 'Смотреть монтаж' });
-    if (r.draftReady) items.push({ kind: 'draft', ep: r.id, title: `Черновик «${r.title}» целиком — посмотреть и одобрить`, sub: `${r.lengthText}, сцен ${r.total}; выпуск готов на ${r.percent}%`, button: 'Смотреть черновик целиком' });
+    if (r.draftReady) items.push({ kind: 'draft', ep: r.id, title: `Черновик анимации «${r.title}» — посмотреть картинку и одобрить`, sub: `${r.lengthText}, сцен ${r.total}; выпуск готов на ${r.percent}%`, button: 'Смотреть черновик целиком' });
   }
   if (owner) {
     try { if (openaiDown()) items.push({ kind: 'openai', title: 'Пополнить счёт OpenAI — проверка кадров стоит', sub: 'platform.openai.com → Billing; после пополнения проверка кадров пойдёт сама', button: null }); } catch { /* */ }
@@ -175,7 +175,7 @@ export function waitingFor(releases, { owner = false } = {}) {
   if (!items.length) {
     const cand = (releases || []).filter((r) => !r.draftReady && !r.montageWaiting && r.approved < r.total).sort((a, b) => (Date.parse(a.eta || 0) || Infinity) - (Date.parse(b.eta || 0) || Infinity));
     const r = cand[0];
-    if (r) next = `черновик «${r.title}» целиком${r.eta ? ` около ${hhmm(Date.parse(r.eta))}` : `, когда аниматоры проверят ${r.inWork} ${plural(r.inWork, 'сцену', 'сцены', 'сцен')}`}`;
+    if (r) next = `черновик анимации «${r.title}» целиком${r.eta ? ` около ${hhmm(Date.parse(r.eta))}` : `, когда аниматоры проверят ${r.inWork} ${plural(r.inWork, 'сцену', 'сцены', 'сцен')}`}`;
   }
   return { items, count: items.length, next };
 }

@@ -41,6 +41,11 @@ export function show(root, onCount, ctx = {}) {
 }
 /** вкладку закрыли: ролик на паузу */
 export function hide() { try { W.video?.pause(); } catch { /* */ } }
+/** Черновик везде назван «черновик анимации», и под заголовком просмотра крупно сказано, что в нём оценивать: владелец
+ *  27.11.2026 принял черновик пляжа за монтаж («тут просто тишина, не хватает звуков. Это же всё-таки монтаж»). */
+const DRAFT_WHAT = 'Это черновик анимации: оцениваете картинку. Звук черновой. Музыку, звуки и резы делает монтаж после одобрения.';
+const draftName = (title) => `Черновик анимации «${title}»`;
+
 /** начата правка: окно не перезагружается само (app.js, событие reload) */
 export const busy = () => !!(W.compose && W.composer?.querySelector('textarea')?.value.trim());
 /** перед перезагрузкой окна: место в ролике, чтобы вернуться туда же */
@@ -57,8 +62,10 @@ function render() {
     if (V.ctx.guest) { location.href = `/review/#r=${encodeURIComponent(ep)}${kind === 'draft' ? '&draft=1' : ''}`; return; }
     V.ctx.go?.(`wait/${kind}/${ep}`);
   };
+  // карточку черновика называет страница: так название видно без перезапуска студии; сервер говорит то же (releases.mjs: waitingFor)
+  const cardTitle = (x) => (x.kind === 'draft' ? `${draftName(rels.find((r) => r.id === x.ep)?.title || x.ep)} — посмотреть картинку и одобрить` : x.title);
   const item = (x) => h('article', { class: `wait-card ${x.kind}` },
-    h('div', { class: 'wait-card-t' }, x.title),
+    h('div', { class: 'wait-card-t' }, cardTitle(x)),
     x.sub ? h('div', { class: 'muted' }, x.sub) : null,
     x.kind === 'draft' || x.kind === 'montage' ? h('button', { class: 'btn wait-go', type: 'button', onclick: () => open(x.kind, x.ep) }, x.button || 'Смотреть') : null);
   V.root.replaceChildren(h('div', { class: 'wait-tab' },
@@ -168,8 +175,9 @@ function buildWatch(q, r, epi, key) {
   });
   const el = h('div', { class: 'wait-tab watch' },
     h('div', { class: 'watch-top' }, backButton(),
-      h('h1', { class: 'watch-title' }, q.kind === 'montage' ? `Монтаж «${title}»` : `Черновик «${title}» целиком`),
+      h('h1', { class: 'watch-title' }, q.kind === 'montage' ? `Монтаж «${title}»` : `${draftName(title)} целиком`),
       h('span', { class: 'muted watch-meta' }, '')),
+    q.kind === 'draft' ? h('div', { class: 'watch-what' }, DRAFT_WHAT) : null,
     video, strip,
     h('div', { class: 'watch-now' }, nowEl,
       h('button', { class: 'btn primary watch-note', type: 'button', title: 'пауза, кадр и место в ролике сохранятся вместе с текстом', onclick: () => openComposer() }, 'Правка здесь')),
@@ -203,7 +211,7 @@ function buildWatch(q, r, epi, key) {
 function drawHead() {
   if (!W.key) return;
   const title = W.r?.title || W.q.ep;
-  W.el.querySelector('.watch-title').textContent = W.q.kind === 'montage' ? `Монтаж «${title}»` : `Черновик «${title}» целиком`;
+  W.el.querySelector('.watch-title').textContent = W.q.kind === 'montage' ? `Монтаж «${title}»` : `${draftName(title)} целиком`;
   W.el.querySelector('.watch-meta').textContent = `${mmss(W.total)} · сцен ${new Set(W.segs.map((s) => s.scene)).size}${W.r?.percent != null ? ` · выпуск готов на ${W.r.percent}%` : ''}`;
   // номера и названия сцен по сценарию — тоже из выпуска: шкала, построенная до него, получает их на месте
   if (W.r && !W.named) {

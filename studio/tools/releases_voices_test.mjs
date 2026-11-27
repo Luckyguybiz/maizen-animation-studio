@@ -32,4 +32,6 @@ for (const r of rels) {
 }
 // карточки «Ждёт тебя» называют выпуск его названием
 for (const it of waitingFor(rels).items.filter((x) => x.ep)) assert.ok(it.title.includes(`«${rels.find((r) => r.id === it.ep).title}»`), it.title);
+// черновик назван «черновик анимации»: владелец 27.11.2026 принял черновик пляжа за монтаж («не хватает звуков»)
+for (const it of waitingFor(rels).items.filter((x) => x.kind === 'draft')) assert.ok(/^Черновик анимации «.+» — посмотреть картинку и одобрить$/.test(it.title), it.title);
 console.log(`releases_voices_test: прошёл; выпуски считаются ${ms.toFixed(0)} мс`);
