@@ -377,6 +377,18 @@ STILL_LOG = []      # хвосты, срезанные по картинке: (�
 STILL_OFF = False   # --no-still: без правил хвостов по картинке и по голосу (замер до и после)
 VOICE_LOG = []      # хвосты, срезанные по голосу и событиям плана: (источник, план, было, стало)
 VOICE_EXT = []      # хвосты, где событие плана (реакция, ход) держит план дольше правила тишины звука
+DROP_LOG = []       # немые планы-повторы между репликами, убранные целиком: (источник, план, начало, конец)
+
+
+def repeats_faces(prev, sh):
+    """у каждого героя плана sh лица (начальное и по ходу) уже были у него в плане prev: реакция повторяет показанную"""
+    def faces(shot):
+        out = {}
+        for who, a in (shot.get('actors') or {}).items():
+            out[who] = {a.get('face')} | {x.get('face') for x in a.get('act', []) or [] if x.get('face')}
+        return out
+    was, now = faces(prev), faces(sh)
+    return bool(now) and all(who in was and (f - {None}) <= (was[who] - {None}) for who, f in now.items())
 
 
 def plan_events(sh, st):
@@ -565,6 +577,16 @@ def tighten(src, c, fps):
             Vm = max(V) if V else None
             starts_line = [x for x, y, ln in sp if a0 - 1e-6 <= x < b0]
             silent = Vm is None and not any(kind == 'move' for _, _, kind in evs) and not sh.get('establish')
+            # немой план-повтор между репликами убирается целиком (владелец 27.11 по пробе №4, «на 19 секунде тоже можно
+            # обрезать», part12 пл.10: JJ и сестра снова вздрагивают, испуг уже был в пл.9; между голосами ~1.1 с):
+            # немой план из одних реакций стоит между двумя репликами (голос кончился не раньше 1.5 с до него, следующий
+            # начинается не позже 1.2 с после) и ни у кого нет нового лица против прошлого плана. Ход, падение, удар
+            # (движение плана) и новое лицо (смех после испуга) остаются
+            if silent and a0 == st and b0 == en and 0 < k < len(p['shots']) - 1 and en < B - 0.5 / fps \
+                    and any(st - 1.5 <= voiced_end(ln) <= st + 0.05 for x, y, ln in sp) \
+                    and any(en - 0.05 <= x <= en + 1.2 for x, y, ln in sp) and repeats_faces(p['shots'][k - 1], sh):
+                DROP_LOG.append((src['id'], k + 1, round(st, 3), round(en, 3)))
+                continue
             # начало плана: за voice.head до первой реплики, действия или звука, если голос не идёт через склейку
             if a0 == st and not sh.get('establish') and (starts_line or silent) \
                     and not any(x < a0 + 0.05 and y > a0 for x, y in lines):
@@ -729,6 +751,9 @@ def main():
                     raise SystemExit(f'музыка {m}: секунда {m["src_t"]} за концом клипа {m["clip"]}')
                 m['at'] = round(k['t0'] + max(0.0, m['src_t'] - k['in']), 3)
     print(f'клипов {len(clips)}, длина {int(total // 60)}:{total % 60:04.1f} ({total:.1f} с), источников {len(src)}')
+    if DROP_LOG:
+        print(f'немых планов-повторов между репликами убрано: {len(DROP_LOG)}, {sum(y - x for _, _, x, y in DROP_LOG):.1f} с'
+              + (': ' + ', '.join(f'{sid} пл.{k}' for sid, k, _, _ in DROP_LOG) if '--still' in a else ''))
     if VOICE_LOG:
         print(f'хвостов, срезанных по голосу и событиям плана (№317): {len(VOICE_LOG)}, срезано {sum(x - y for _, _, x, y in VOICE_LOG):.1f} с')
         if '--still' in a:
