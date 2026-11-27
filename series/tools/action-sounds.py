@@ -26,8 +26,8 @@ series/<фильм>/sounds/<имя>.ogg.
   после реплики, у которой «ACHOO» убран из текста (voice/lines.json, поле body_sound), mob/panda/sneeze; еда: укус
   (eat1) сразу после реплики, жевание (eat2) дважды перед ней, random/eat (voice/body-sounds.json).
 - акула (плавник `fin`/`shark` плывёт по следу брызг, заметка владельца №315): на старте следа mob/dolphin/splash и
-  пузыри block/bubble_column/upwards_ambient, по следу mob/dolphin/swim раз в 0,8 с (-8 дБ) и гребок liquid/swim
-  между ними (-11 дБ); под репликой на 5 дБ тише. Прочие следы брызг: тихий гребок liquid/swim раз в 0,8 с (-15 дБ).
+  пузыри block/bubble_column/upwards_ambient (0 и +3 дБ), по следу mob/dolphin/swim раз в 0,8 с (+5 дБ: в игре он на
+  13 дБ тише гребка) и гребок liquid/swim между ними (-6 дБ); под репликой на 5 дБ тише. Прочие следы брызг: тихий гребок liquid/swim раз в 0,8 с (-15 дБ).
 Замена: `block/sand/sand*` это не шаги, а фоновый шорох песка игры (8-9 с ветра); стоящие шагами, они заменяются на
 step/sand того же времени и громкости (урок 26.11, общая причина передана инженеру).
 """
@@ -374,22 +374,23 @@ def events(p, world, film_dir=None):
         # акула: плавник (props fin, shark) плывёт по следу брызг: заметно громче и гуще тихих гребков (заметка владельца
         # №315, 27.11.2026: начало пляжа «слишком тихое», «добавить звуки плавания акулы»). На старте следа плеск
         # mob/dolphin/splash и пузыри block/bubble_column, по следу рывок mob/dolphin/swim раз в 0,8 с и между ними
-        # гребок liquid/swim; под чужой репликой на 5 дБ тише
+        # гребок liquid/swim; под чужой репликой на 5 дБ тише. Громкость по самим файлам: звуки дельфина и пузырей в игре
+        # на 8-14 дБ тише гребка (средняя -33 дБ против -20), поэтому им усиление, гребку -6 вместо прежних -15
         shark = any(FIN.search(str(pr.get('kind', ''))) and pr.get('to') for pr in sh.get('props') or [])
         anyone = lambda t: any(a - 0.1 <= T + t <= b + 0.1 for _, a, b in spans)
         for r in runs:
             if len(r) >= 3 and shark:
                 q = lambda t: -5.0 if anyone(t) else 0.0
                 if inside(r[0]):
-                    out.append((round(T + r[0], 3), 'shark', 'mob/dolphin/splash', -9.0 + q(r[0]), f'акула: плеск плавника, пл.{si + 1}'))
-                    out.append((round(T + r[0] + 0.05, 3), 'bubble', 'block/bubble_column/upwards_ambient', -12.0 + q(r[0]),
+                    out.append((round(T + r[0], 3), 'shark', 'mob/dolphin/splash', 0.0 + q(r[0]), f'акула: плеск плавника, пл.{si + 1}'))
+                    out.append((round(T + r[0] + 0.05, 3), 'bubble', 'block/bubble_column/upwards_ambient', 3.0 + q(r[0]),
                                 f'акула: пузыри под плавником, пл.{si + 1}'))
                 t = r[0]
                 while t <= r[-1] + 1e-6:
                     if inside(t):
-                        out.append((round(T + t, 3), 'shark', 'mob/dolphin/swim', -8.0 + q(t), f'акула плывёт, пл.{si + 1}'))
+                        out.append((round(T + t, 3), 'shark', 'mob/dolphin/swim', 5.0 + q(t), f'акула плывёт, пл.{si + 1}'))
                     if inside(t + 0.4) and t + 0.4 <= r[-1] + 0.2:
-                        out.append((round(T + t + 0.4, 3), 'swim', 'liquid/swim', -11.0 + q(t + 0.4), f'акула: гребок, пл.{si + 1}'))
+                        out.append((round(T + t + 0.4, 3), 'swim', 'liquid/swim', -6.0 + q(t + 0.4), f'акула: гребок, пл.{si + 1}'))
                     t += 0.8
             elif len(r) >= 3:
                 t = r[0]

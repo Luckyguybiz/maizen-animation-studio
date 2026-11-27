@@ -353,9 +353,11 @@ STILL_OFF = False   # --no-still: без правила хвостов по ка
 
 def voiced_end(ln):
     """конец голоса реплики в секундах источника: длина дубля без тишины в конце файла (silencedetect)"""
-    dur = ln['stop'] if ln.get('stop') is not None else take_len(ln['voice'])
+    if ln.get('stop') is not None:
+        return ln['t'] + ln['stop']
+    dur = take_len(ln['voice'])
     tail = [g0 for g0, g1 in take_gaps(ln['voice']) if g1 >= dur - 0.02 and g0 < dur]
-    return ln['t'] + (min(tail) if tail and ln.get('stop') is None else dur)
+    return ln['t'] + (min(tail) if tail else dur)
 
 
 def motion(src):
@@ -363,6 +365,8 @@ def motion(src):
     разница с прошлым кадром. Строка f: разница кадров f и f+1. Кэш edit/cache/motion/<id>-<размер>-<время>.npy:
     тот же ролик не декодируется второй раз (1-2 с на минуту ролика)."""
     import numpy as np
+    if src.get('_motion') is not None:   # тест: движение задано числами
+        return np.asarray(src['_motion'], np.float32)
     st = os.stat(src['video'])
     f = os.path.join(MOTION_DIR, f'{src["id"]}-{st.st_size}-{st.st_mtime_ns}.npy') if MOTION_DIR else None
     if f and os.path.exists(f):
@@ -430,6 +434,8 @@ def tighten(src, c, fps):
             short.append(q['t'])
     f0, f1 = clip_range(src, c, fps)
     A, B = f0 / fps, f1 / fps
+    # без ролика (источник без картинки, тест) правило картинки молчит, а не падает
+    has_picture = src.get('_motion') is not None or bool(src.get('video') and os.path.exists(src['video']))
     pieces = []
     for k, st in enumerate(src['starts']):
         en = st + p['shots'][k]['dur']
@@ -442,7 +448,7 @@ def tighten(src, c, fps):
             first, last = min(x for x, _ in inside), max(y for _, y in inside)
             na = first - BEF if first - a0 > MIN else a0
             nb = last + AFT if b0 - last > MIN else b0
-        if sv and b0 == en:   # хвост плана по картинке (план кончается в этом клипе)
+        if sv and b0 == en and has_picture:   # хвост плана по картинке (план кончается в этом клипе)
             la = last_action(src, st, en, fps, sv['act'], sv['pan'])
             la = na if la is None else la
             if b0 - la > sv['min']:
