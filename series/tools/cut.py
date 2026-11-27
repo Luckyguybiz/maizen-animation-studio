@@ -346,22 +346,88 @@ def loud(f):
     return float(j['input_i']), float(j['input_tp'])
 
 
+MOTION_DIR = None   # edit/cache/motion: движение картинки источников (main ставит)
+STILL_LOG = []      # хвосты, срезанные по картинке: (источник, план, было, стало), для замера в --check
+STILL_OFF = False   # --no-still: без правила хвостов по картинке (замер до и после)
+
+
+def voiced_end(ln):
+    """конец голоса реплики в секундах источника: длина дубля без тишины в конце файла (silencedetect)"""
+    dur = ln['stop'] if ln.get('stop') is not None else take_len(ln['voice'])
+    tail = [g0 for g0, g1 in take_gaps(ln['voice']) if g1 >= dur - 0.02 and g0 < dur]
+    return ln['t'] + (min(tail) if tail and ln.get('stop') is None else dur)
+
+
+def motion(src):
+    """движение картинки источника по кадрам: ролик в сером 192x108, разбит на 16x12 блоков, у каждого блока средняя
+    разница с прошлым кадром. Строка f: разница кадров f и f+1. Кэш edit/cache/motion/<id>-<размер>-<время>.npy:
+    тот же ролик не декодируется второй раз (1-2 с на минуту ролика)."""
+    import numpy as np
+    st = os.stat(src['video'])
+    f = os.path.join(MOTION_DIR, f'{src["id"]}-{st.st_size}-{st.st_mtime_ns}.npy') if MOTION_DIR else None
+    if f and os.path.exists(f):
+        return np.load(f).astype(np.float32)
+    W, H, BX, BY = 192, 108, 16, 12
+    r = subprocess.run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-i', src['video'], '-an', '-vf',
+                        f'scale={W}:{H}:flags=area,format=gray', '-f', 'rawvideo', '-'], capture_output=True)
+    if r.returncode:
+        raise SystemExit(f'движение картинки {src["id"]}: ffmpeg {r.stderr[-300:]!r}')
+    a = np.frombuffer(r.stdout, np.uint8).reshape(-1, H, W).astype(np.int16)
+    d = np.abs(np.diff(a, axis=0)).astype(np.float32)
+    blk = d.reshape(len(d), BY, H // BY, BX, W // BX).mean(axis=(2, 4)).reshape(len(d), -1)
+    if f:
+        os.makedirs(MOTION_DIR, exist_ok=True)
+        for old in os.listdir(MOTION_DIR):
+            if old.startswith(src['id'] + '-'):
+                os.remove(os.path.join(MOTION_DIR, old))
+        np.save(f, blk.astype(np.float16))
+    return blk
+
+
+def last_action(src, st, en, fps, act, pan):
+    """момент (с), когда в плане [st, en) в последний раз что-то происходит в картинке; None: план стоит весь.
+    Действие в кадре: какой-то блок изменился сильнее своего обычного уровня в этом плане на act (герой двинулся, сменил
+    позу или лицо, брызги, частицы) или изменился весь кадр (камера едет: средняя разница от pan). Рябь воды, дыхание и
+    медленный дрейф героя ниже порога: такой хвост для зрителя стоит («зависание», заметка владельца №314)."""
+    import numpy as np
+    blk = motion(src)
+    F0, F1 = round(st * fps), min(round(en * fps), len(blk) + 1)
+    B = blk[F0:F1 - 1]          # разницы внутри плана (без склейки на входе и выходе)
+    if len(B) < 3:
+        return None
+    ex = (B - np.median(B, axis=0)).max(axis=1)
+    on = np.nonzero((ex >= act) | (B.mean(axis=1) >= pan))[0]
+    return (F0 + on[-1] + 2) / fps if len(on) else None
+
+
 def tighten(src, c, fps):
     """клип с "tighten": {"min": 0.8, "before": 0.25, "after": 0.45} режется по планам: у каждого плана тишина в начале
     и в конце (нет реплики и нет звука игры) длиннее min укорачивается до before перед первым звуком и after после
     последнего. Планы без единого звука (немое действие) не трогаются; план не короче 1.0 с. Соседние куски без среза
-    между ними сливаются. Звук: реплики по длине дубля, звуки игры по моменту (фоновые длиннее 2 с не считаются)."""
+    между ними сливаются. Звук: реплики по длине дубля, звуки игры по моменту (фоновые длиннее 2 с не считаются).
+    Хвост по картинке (заметка владельца №314, 27.11.2026: «моменты зависания 1-2 секунды, где ничего не происходит…
+    заканчивания кадра или сцены можно» вырезать): если в конце плана картинка стоит дольше still.min (0.7 с) и реплики
+    там нет, план кончается через still.after (0.4 с) после последнего действия в кадре (last_action), не раньше конца
+    реплики + after и не короче shortest; звук игры в срезанном хвосте уходит вместе с ним (плеск, храп при стоящей
+    картинке тоже «зависание»), а звук, начатый в последние 0.25 с, дозвучивает 0.3 с. Начало плана по картинке не
+    режется. "still": false у tighten выключает правило; порог действия still.act (14), камеры still.pan (2.0)."""
     tg = c['tighten'] if isinstance(c['tighten'], dict) else {}
     MIN, BEF, AFT, SHORT = tg.get('min', 0.8), tg.get('before', 0.25), tg.get('after', 0.45), tg.get('shortest', 1.0)
+    sv = tg.get('still', {})
+    sv = None if sv is False or STILL_OFF else {'min': 0.7, 'after': 0.4, 'line': 0.3, 'gain': 0.15, 'act': 14.0, 'pan': 2.0,
+                                                 **(sv if isinstance(sv, dict) else {})}
     p = src['plan']
-    busy = [(a, b) for a, b, _ in speech(src)]
+    lines = [(a, b) for a, b, _ in speech(src)]
+    busy = list(lines)
     cues = (p.get('audio') or {}).get('cues', [])
     if src.get('actions'):   # звуки по действию (шаги, удары) тоже звук: тишина режется только вокруг них
         cues = action_module().apply(cues, src['actions'])
+    short = []
     for q in cues:
         d = q.get('dur')
         if d is None or d <= 2:
             busy.append((q['t'], q['t'] + min(d or 0.4, 0.6)))
+            short.append(q['t'])
     f0, f1 = clip_range(src, c, fps)
     A, B = f0 / fps, f1 / fps
     pieces = []
@@ -371,10 +437,25 @@ def tighten(src, c, fps):
         if b0 - a0 <= 0.5 / fps:
             continue
         inside = [(max(x, a0), min(y, b0)) for x, y in busy if y > a0 and x < b0]
+        na, nb = a0, b0
         if inside:
             first, last = min(x for x, _ in inside), max(y for _, y in inside)
             na = first - BEF if first - a0 > MIN else a0
             nb = last + AFT if b0 - last > MIN else b0
+        if sv and b0 == en:   # хвост плана по картинке (план кончается в этом клипе)
+            la = last_action(src, st, en, fps, sv['act'], sv['pan'])
+            la = na if la is None else la
+            if b0 - la > sv['min']:
+                # реплика в хвосте: конец по голосу дубля (тишина в конце файла не в счёт) + still.line (0.3 с)
+                pb = max([la + sv['after'], na + SHORT] + [voiced_end(ln) + sv['line'] for x, y, ln in speech(src) if x < b0 and y > a0])
+                for x in sorted(short):
+                    if pb - 0.25 < x < pb:
+                        pb = x + 0.3
+                pb = min(pb, b0)
+                if pb < nb - sv['gain']:   # срез меньше still.gain (0.15 с) не стоит склейки
+                    STILL_LOG.append((src['id'], k + 1, round(nb, 3), round(pb, 3)))
+                    nb = pb
+        if (na, nb) != (a0, b0):
             if nb - na < SHORT:   # не короче SHORT: добираем поровну с обеих сторон в пределах плана
                 pad = (SHORT - (nb - na)) / 2
                 na, nb = max(a0, na - pad), min(b0, nb + pad)
@@ -461,6 +542,9 @@ def main():
     name = a[a.index('--out') + 1] if '--out' in a else edl.get('name', 'montage')
     cache = os.path.join(edit, 'cache')
     os.makedirs(cache, exist_ok=True)
+    global MOTION_DIR, STILL_OFF
+    MOTION_DIR = os.path.join(cache, 'motion')
+    STILL_OFF = '--no-still' in a
     src = load_sources(edl)
     attach_actions(edl, src, edit)
 
@@ -500,6 +584,12 @@ def main():
                     raise SystemExit(f'музыка {m}: секунда {m["src_t"]} за концом клипа {m["clip"]}')
                 m['at'] = round(k['t0'] + max(0.0, m['src_t'] - k['in']), 3)
     print(f'клипов {len(clips)}, длина {int(total // 60)}:{total % 60:04.1f} ({total:.1f} с), источников {len(src)}')
+    if STILL_LOG:
+        cut_s = sum(x - y for _, _, x, y in STILL_LOG)
+        print(f'хвостов, срезанных по картинке (стоит, реплики нет): {len(STILL_LOG)}, срезано {cut_s:.1f} с')
+        if '--still' in a:
+            for sid, k, x, y in STILL_LOG:
+                print(f'   {sid} план {k}: конец {x:.2f} -> {y:.2f} с (-{x - y:.2f})')
     for p in problems:
         print('  РЕЗ ПО СЛОВУ:', p)
     if problems:

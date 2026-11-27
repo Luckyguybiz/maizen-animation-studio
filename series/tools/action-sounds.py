@@ -25,6 +25,9 @@ series/<фильм>/sounds/<имя>.ogg.
 - храп: действие `do: snore` (спящий) звуком игры mob/fox/sleep раз в вдох, не поверх его же речи во сне; чих:
   после реплики, у которой «ACHOO» убран из текста (voice/lines.json, поле body_sound), mob/panda/sneeze; еда: укус
   (eat1) сразу после реплики, жевание (eat2) дважды перед ней, random/eat (voice/body-sounds.json).
+- акула (плавник `fin`/`shark` плывёт по следу брызг, заметка владельца №315): на старте следа mob/dolphin/splash и
+  пузыри block/bubble_column/upwards_ambient, по следу mob/dolphin/swim раз в 0,8 с (-8 дБ) и гребок liquid/swim
+  между ними (-11 дБ); под репликой на 5 дБ тише. Прочие следы брызг: тихий гребок liquid/swim раз в 0,8 с (-15 дБ).
 Замена: `block/sand/sand*` это не шаги, а фоновый шорох песка игры (8-9 с ветра); стоящие шагами, они заменяются на
 step/sand того же времени и громкости (урок 26.11, общая причина передана инженеру).
 """
@@ -47,7 +50,9 @@ NEAR = 0.3         # звук того же рода ближе этого к с
 STEP = {'walk': 0.45, 'run': 0.3}
 COUNT = {'step/sand': 5, 'step/wood': 6, 'step/grass': 6, 'step/stone': 6, 'step/cloth': 4, 'step/gravel': 4, 'step/snow': 4,
          'liquid/swim': 18, 'liquid/splash': 2, 'entity/player/attack/strong': 6, 'entity/player/attack/knockback': 4,
-         'damage/hit': 3, 'mob/fox/sleep': 5, 'mob/panda/sneeze': 3, 'random/eat': 3}
+         'damage/hit': 3, 'mob/fox/sleep': 5, 'mob/panda/sneeze': 3, 'random/eat': 3,
+         'mob/dolphin/swim': 4, 'mob/dolphin/splash': 3, 'block/bubble_column/upwards_ambient': 5}
+FIN = re.compile(r'fin|shark')   # плавник над водой: акула плывёт (заметка владельца №315)
 FALLS = ('fall_forward', 'fall_back', 'lying_face_down')
 HITS = ('punch_r', 'kick_front')
 REACT = ('flinch', 'fall_back', 'fall_forward', 'jolt_startle', 'lying_face_down', 'sit_dizzy', 'cower', 'scared_hands_up')
@@ -366,8 +371,27 @@ def events(p, world, film_dir=None):
             cur.append(t)
         if cur:
             runs.append(cur)
+        # акула: плавник (props fin, shark) плывёт по следу брызг: заметно громче и гуще тихих гребков (заметка владельца
+        # №315, 27.11.2026: начало пляжа «слишком тихое», «добавить звуки плавания акулы»). На старте следа плеск
+        # mob/dolphin/splash и пузыри block/bubble_column, по следу рывок mob/dolphin/swim раз в 0,8 с и между ними
+        # гребок liquid/swim; под чужой репликой на 5 дБ тише
+        shark = any(FIN.search(str(pr.get('kind', ''))) and pr.get('to') for pr in sh.get('props') or [])
+        anyone = lambda t: any(a - 0.1 <= T + t <= b + 0.1 for _, a, b in spans)
         for r in runs:
-            if len(r) >= 3:
+            if len(r) >= 3 and shark:
+                q = lambda t: -5.0 if anyone(t) else 0.0
+                if inside(r[0]):
+                    out.append((round(T + r[0], 3), 'shark', 'mob/dolphin/splash', -9.0 + q(r[0]), f'акула: плеск плавника, пл.{si + 1}'))
+                    out.append((round(T + r[0] + 0.05, 3), 'bubble', 'block/bubble_column/upwards_ambient', -12.0 + q(r[0]),
+                                f'акула: пузыри под плавником, пл.{si + 1}'))
+                t = r[0]
+                while t <= r[-1] + 1e-6:
+                    if inside(t):
+                        out.append((round(T + t, 3), 'shark', 'mob/dolphin/swim', -8.0 + q(t), f'акула плывёт, пл.{si + 1}'))
+                    if inside(t + 0.4) and t + 0.4 <= r[-1] + 0.2:
+                        out.append((round(T + t + 0.4, 3), 'swim', 'liquid/swim', -11.0 + q(t + 0.4), f'акула: гребок, пл.{si + 1}'))
+                    t += 0.8
+            elif len(r) >= 3:
                 t = r[0]
                 while t <= r[-1] + 1e-6:
                     if inside(t):
