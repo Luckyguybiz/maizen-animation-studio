@@ -38,6 +38,29 @@ def main():
         for x in todo:
             print(f'  {x["id"]:18s} {x["who"]:5s} {x["voice"]:7s} {x["src"]} {x["t"]:6.2f} с  «{x["text"]}»  ({len(x["text"])})')
         return
+    if not os.path.exists(tool):
+        # эпизод 1: свой заказ (series/tools/voice-eleven.py: голоса героев, eleven_v4, скорость 1.0, ворота студии и
+        # бюджет), дубль в поле "take" реплики (подрезка тишины как у дублей фильма); жители звуками игры не заказываются
+        spec = importlib.util.spec_from_file_location('voice_eleven', os.path.join(HERE, 'voice-eleven.py'))
+        ve = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(ve)
+        only = set(a[a.index('--only') + 1].split(',')) if '--only' in a else None
+        todo = [x for x in lines if x.get('voice') in ve.VOICES and ve.VOICES[x['voice']] and x.get('take')
+                and not os.path.exists(x['take']) and (not only or x['id'] in only)]
+        print(f'к заказу {len(todo)}, знаков {sum(len(x["text"]) for x in todo)}')
+        if not todo:
+            return
+        ve.open_gate(m.group(1), 'voice-add', approved=a[a.index('--approved') + 1] if '--approved' in a else None)
+        sets = {}
+        for x in todo:
+            vid = ve.VOICES[x['voice']]
+            sets.setdefault(vid, ve.settings_of(vid))
+            pcm, al = ve.speak(x['text'], vid, sets[vid], 11, x['id'])
+            pcm, al, sec = ve.trim(pcm, al)
+            os.makedirs(os.path.dirname(x['take']), exist_ok=True)
+            ve.write_wav(x['take'], pcm)
+            print(f'  {x["id"]} {x["voice"]} {sec:.2f} с  «{x["text"]}»')
+        return
     spec = importlib.util.spec_from_file_location('make_voices', tool)
     mv = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mv)
