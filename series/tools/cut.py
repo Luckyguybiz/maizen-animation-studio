@@ -201,7 +201,7 @@ def attach_voice_add(edl, src, edit):
     have, wait = 0, []
     for x in json.load(open(f, encoding='utf-8')):
         s = src.get(x['src'])
-        if not s or not s.get('plan'):
+        if not s or not s.get('plan') or x.get('t') is None:   # реплика крючка ставится клипом ("say"), не в план
             continue
         take = rel(x['take']) if x.get('take') else os.path.join(edl.get('voice_add_dir') or VOICE_ADD_DIR.get(edl.get('film'), edit), f'{x["id"]}.wav')
         if not os.path.exists(take):
@@ -291,6 +291,19 @@ def stems(src, cache):
                      f'[0:a]{STEREO}[x];[1:a]{STEREO}[y];[x][y]amix=inputs=2:normalize=0:duration=first[a]', '-map', '[a]', '-c:a', 'pcm_f32le', f])
                 os.remove(extra)
             out['cues'] = f
+        added = [ln for ln in ((src['plan'] or {}).get('lines') or []) if ln.get('_montage')]
+        if added:   # реплики монтажа (edit/voice-add.json) подмешиваются к голосам движка (до 28.11 у эпизода 1 их не было слышно)
+            key = hashlib.sha1(json.dumps([out['voices'], os.path.getmtime(out['voices']), [[ln['voice'], ln['t'], ln.get('gain', 0)] for ln in added]],
+                                          sort_keys=True).encode()).hexdigest()[:12]
+            f = os.path.join(cache, f'{src["id"]}.voices.montage.{key}.wav')
+            if not os.path.exists(f):
+                extra = f + '.add.wav'
+                mix_items([(ln['voice'], f'{STEREO},volume={ln.get("gain", 0)}dB,adelay={round(ln["t"] * 1000)}|{round(ln["t"] * 1000)}') for ln in added],
+                          src['dur'], extra)
+                run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-i', out['voices'], '-i', extra, '-filter_complex',
+                     f'[0:a]{STEREO}[x];[1:a]{STEREO}[y];[x][y]amix=inputs=2:normalize=0:duration=first[a]', '-map', '[a]', '-c:a', 'pcm_f32le', f])
+                os.remove(extra)
+            out['voices'] = f
         return out
     return plan_stems(src, cache, action_module().apply((((src['plan'] or {}).get('audio') or {}).get('cues', [])), layer) if layer else None)
 
@@ -919,7 +932,7 @@ def main():
         clips.append({'n': i + 1, 'edl': c['_edl_n'], 'src': c['src'], 'f0': f0, 'f1': f1, 'in': f0 / fps, 'out': f1 / fps, 't0': t, 't1': t + n / fps, 'note': c.get('note', ''),
                       'mf': n, **({'zoom': True} if c.get('_zoom') else {}), **({'speed': c['_speed']} if c.get('_speed') else {}),
                       **({'ain': c['_ain']} if c.get('_ain') is not None else {}), **({'aout': c['_aout']} if c.get('_aout') is not None else {}),
-                      **({'mute': True} if c.get('mute') else {})})   # "mute": кадр-вспышка без голоса своего плана (крючок, №328)
+                      **({'mute': True} if c.get('mute') else {}), **({'say': c['say']} if c.get('say') else {})})   # "mute": кадр-вспышка без голоса своего плана (крючок, №328)
         t += n / fps
     total = t
     # музыка может стоять на начале клипа («clip»: номер клипа с 1): после срезов её время пересчитывается само;
@@ -1196,6 +1209,12 @@ def main():
                 idx[c['src']] = len(idx)
                 ins += ['-i', stems(src[c['src']], cache)[kind]]
         uses = {sid: [i for i, c in enumerate(clips) if c['src'] == sid] for sid in idx}
+        says = {}   # "say": {"take", "at"} клипа: свой дубль поверх заглушённых голосов плана (обрыв крючка, №329)
+        if kind == 'voices':
+            for i, c in enumerate(clips):
+                if c.get('say'):
+                    says[i] = len(idx) + len(says)
+                    ins += ['-i', rel(c['say']['take'])]
         for sid, k in idx.items():
             fc.append(f'[{k}:a]asplit={len(uses[sid])}' + ''.join(f'[r{i}]' for i in uses[sid]) if len(uses[sid]) > 1 else f'[{k}:a]anull[r{uses[sid][0]}]')
         for i, c in enumerate(clips):
@@ -1208,6 +1227,12 @@ def main():
                 continue
             ai, ao = c.get('ain', c['in']), c.get('aout', c['out'])   # J-склейка: звук куска сдвинут против картинки
             hush = ',volume=0' if kind == 'voices' and c.get('mute') else ''
+            if i in says:
+                ms = round(c['say'].get('at', 0.0) * 1000)
+                fc.append(f'[r{i}]atrim={ai:.4f}:{ao:.4f},asetpts=PTS-STARTPTS,volume=0[q{i}]')
+                fc.append(f'[{says[i]}:a]{STEREO},volume={c["say"].get("gain", 0)}dB,adelay={ms}|{ms},apad=whole_dur={ao - ai:.4f},atrim=0:{ao - ai:.4f}[w{i}]')
+                fc.append(f'[q{i}][w{i}]amix=inputs=2:normalize=0:duration=first,afade=t=in:d={FADE},afade=t=out:st={max(0, ao - ai - FADE):.4f}:d={FADE}[c{i}]')
+                continue
             fc.append(f'[r{i}]atrim={ai:.4f}:{ao:.4f},asetpts=PTS-STARTPTS{hush},afade=t=in:d={FADE},afade=t=out:st={max(0, ao - ai - FADE):.4f}:d={FADE}[c{i}]')
         fc.append(''.join(f'[c{i}]' for i in range(len(clips))) + f'concat=n={len(clips)}:v=0:a=1[a]')
         out = os.path.join(cache, f'{name}.{kind}.wav')

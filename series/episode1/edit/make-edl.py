@@ -64,7 +64,9 @@ HOOK = [
     ('s32', 'SISB', 'MMPH!'),
     ('s17c', 'JJ', 'BOOOO!'),
     ('s17c', 'MIKC', 'AAAAAH!'),
-    ('s00', 'JJ', 'My own SISTER?! Mikey, HELP!'),
+    # обрыв (слово владельца 28.11: «My own sister wants to marry me… вот это прям реплика в хуке»): картинка плана JJ
+    # из s00 без его голоса, поверх новая реплика монтажа (edit/voice-add.json, m_ep1_hook_marry)
+    ('s00', 'JJ', 'My own SISTER?! Mikey, HELP!', {'say': 'm_ep1_hook_marry'}),
     ('s00', 'JJ', 'But how did it come to THIS?'),
 ]
 HOOK_MUSIC = ('Scheming Weasel faster', 8.0, -9)   # трек крючка с сильного места (не повторяет треки глав)
@@ -94,6 +96,14 @@ def hook_clips(plan):
         if not ln:
             raise SystemExit(f'крючок: нет реплики {who} «{text}» в сцене {sid}')
         z = {'_zoom': True} if len(out) % 2 == 1 else {}   # каждый второй кусок с наездом ×1.1: рывок камеры на склейке
+        if opt.get('say'):
+            x = next(v for v in json.load(open(os.path.join(HERE, 'voice-add.json'), encoding='utf-8')) if v['id'] == opt['say'])
+            import wave
+            with wave.open(x['take']) as w:
+                sec = w.getnframes() / w.getframerate()
+            out.append({'src': 'draft', 'in': round(ln['t'] - 0.06, 3), 'out': round(ln['t'] + sec + 0.25, 3), 'mute': True, 'cut_line': True,
+                        'say': {'take': x['take'], 'at': 0.06}, **z, 'note': f'крючок s00: {sid} {who}: «{x["text"]}» (реплика монтажа)'})
+            continue
         if opt.get('flash') is not None:
             a0 = ln['t'] + opt['flash']
             out.append({'src': 'draft', 'in': round(a0, 3), 'out': round(a0 + opt['dur'], 3), 'mute': True, 'cut_line': True, **z,
