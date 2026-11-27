@@ -6,36 +6,28 @@ Chapters:
 0:00 Shark Attack?!
 0:59 Beach Volleyball Showdown
 2:08 Free Cake for the Hero
-3:02 The Bandits' Secret Plan
-4:03 Buried in the Sand
-5:07 The Sandcastle Contest
-7:37 Sister's Sand Tornado
-10:02 Cheaters Caught!
-10:59 The Beach Games
-14:02 Race and Cake Contest
-16:15 King of the Sand Hill
-18:48 Sister Wins!
-19:34 The Chest Won't Budge!
-20:38 Sunset on the Beach
+3:01 The Bandits' Secret Plan
+3:54 Buried in the Sand
+4:55 The Sandcastle Contest
+7:22 Sister's Sand Tornado
+9:46 Cheaters Caught!
+10:42 The Beach Games
+13:35 Race and Cake Contest
+15:44 King of the Sand Hill
+18:17 Sister Wins!
+19:03 The Chest Won't Budge!
+20:07 Sunset on the Beach
 
 Music:
 Music by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0, http://creativecommons.org/licenses/by/4.0/
 "Sneaky Snitch" Kevin MacLeod (incompetech.com)
-"Monkeys Spinning Monkeys" Kevin MacLeod (incompetech.com)
-"Fun in a Bottle" Kevin MacLeod (incompetech.com)
 "Hidden Agenda" Kevin MacLeod (incompetech.com)
-"Carefree" Kevin MacLeod (incompetech.com)
-"The Builder" Kevin MacLeod (incompetech.com)
-"Merry Go" Kevin MacLeod (incompetech.com)
-"Quirky Dog" Kevin MacLeod (incompetech.com)
-"Run Amok" Kevin MacLeod (incompetech.com)
 "Hyperfun" Kevin MacLeod (incompetech.com)
-"Marty Gots a Plan" Kevin MacLeod (incompetech.com)
+"Carefree" Kevin MacLeod (incompetech.com)
 "Pixel Peeker Polka - faster" Kevin MacLeod (incompetech.com)
-"Spazzmatica Polka" Kevin MacLeod (incompetech.com)
+"Quirky Dog" Kevin MacLeod (incompetech.com)
+"Marty Gots a Plan" Kevin MacLeod (incompetech.com)
 "Life of Riley" Kevin MacLeod (incompetech.com)
-"Fluffing a Duck" Kevin MacLeod (incompetech.com)
-"Sneaky Adventure" Kevin MacLeod (incompetech.com)
 
 Fan-made animation. JJ and Mikey are characters of Maizen; this video is not affiliated with or endorsed by Maizen (fan content made under their usage guidelines: https://maizen.com/usage-guidelines/). All story, staging and animation are our own. Voices are made with AI text-to-speech.
 
