@@ -53,6 +53,55 @@ export function parseCheck(text) {
   return { gaps, misses, ran: /пропуск|стандарт:/.test(String(text || '')) };
 }
 
+/**
+ * Темп до сборки (координатор, 27.11.2026). Движок меряет движение готового файла уже после всех кусков и сборки со
+ * звуком (render-blocky.ts: motionOf, нормы cuts, shot median, shot p90 стандарта) и при промахе не принимает финал:
+ * у эпизода 1 это стоило 34 минуты сборки и ещё одной сборки после отметки. Две из этих мер видны заранее по длинам
+ * планов: мера берёт кадр каждые четверть секунды, склейка видна в паре кадров, между которыми она лежит, а склейка в
+ * соседней паре сразу после другой не считается. Замер: план отказанного финала по этому счёту 29,5 склейки в минуту
+ * и медиана 2 с; движок по файлу намерил 28 и 2 с (часть склеек между похожими кадрами мера файла не видит, поэтому
+ * счёт по плану даёт склеек не меньше, а медиану не больше: если по плану промах, по файлу он будет точно).
+ * Изменение кадра и неподвижные участки по плану не видны: их по-прежнему меряет движок по файлу.
+ */
+const STEP = 0.25;
+/** цели стандарта движка (sancho-engine: standard.ts); если файл не прочитался, числа стандарта на 27.11.2026 */
+export function motionGoals() {
+  const fallback = { cutsPerMin: 30, shotMedian: 1.8, shotP90: 3.5 };
+  try {
+    const src = fs.readFileSync(path.join(ENGINE, 'packages', 'backends', 'own', 'src', 'standard.ts'), 'utf8');
+    const num = (id, key) => { const m = new RegExp(`id: '${id}'[^\\n]*?n: \\{[^}]*?${key}: ([\\d.]+)`).exec(src); return m ? Number(m[1]) : null; };
+    return { cutsPerMin: num('cuts', 'min') ?? fallback.cutsPerMin, shotMedian: num('shot median', 'max') ?? fallback.shotMedian, shotP90: num('shot p90', 'max') ?? fallback.shotP90 };
+  } catch { return fallback; }
+}
+/** темп плана по длинам его планов, как его увидит мера готового файла: { shots, seconds, cutsPerMin, shotMedian, shotP90 } */
+export function planMotion(plan) {
+  const durs = (plan?.shots || []).map((s) => Number(s.dur) || 0), total = durs.reduce((x, y) => x + y, 0);
+  let t = 0;
+  const idx = [];
+  for (const d of durs.slice(0, -1)) { t += d; idx.push(Math.ceil(t / STEP - 1e-9)); }
+  // (у движка склейка считается, только если разница в паре кадров перед ней мала: подряд идущие пары дают одну склейку)
+  const pairs = [...new Set(idx)], seen = pairs.filter((i, k) => k === 0 || i - pairs[k - 1] > 1);
+  const gaps = seen.slice(1).map((c, i) => Math.round((c - seen[i]) * STEP * 100) / 100).sort((x, y) => x - y);
+  const span = Math.max(0, Math.floor(total / STEP) * STEP - STEP);
+  return { shots: durs.length, seconds: Math.round(total * 10) / 10, cutsPerMin: span ? Math.round((seen.length / span) * 600) / 10 : null,
+    shotMedian: gaps.length ? gaps[Math.trunc(gaps.length / 2)] : null, shotP90: gaps.length ? gaps[Math.trunc(0.9 * (gaps.length - 1))] : null };
+}
+/** цели, которые план не держит, теми же словами, что у движка */
+export function planMotionMisses(m, g = motionGoals()) {
+  const out = [];
+  if (m.cutsPerMin !== null && m.cutsPerMin < g.cutsPerMin) out.push(`склеек в минуту ${m.cutsPerMin}, цель от ${g.cutsPerMin}`);
+  if (m.shotMedian !== null && m.shotMedian > g.shotMedian) out.push(`медиана плана ${m.shotMedian} с, цель до ${g.shotMedian}`);
+  if (m.shotP90 !== null && m.shotP90 > g.shotP90) out.push(`90% планов короче ${m.shotP90} с, цель ${g.shotP90}`);
+  return out;
+}
+/** движение готового ролика мерой движка (тот же модуль, что у финала: motion-metric.ts): { stats, misses } */
+export async function fileMotion(file) {
+  const { pathToFileURL } = await import('node:url');
+  const mm = await import(pathToFileURL(path.join(ENGINE, 'packages', 'backends', 'own', 'src', 'motion-metric.ts')).href);
+  const stats = mm.motionOf(file);
+  return { stats, misses: mm.motionMisses(stats) };
+}
+
 /** место плана фильма: сцена, план сцены, бит сценария */
 export function whereIn(plan, n) {
   const s = (plan?._scenes || []).find((x) => x.shot0 <= n && n <= x.shot1);
@@ -74,7 +123,17 @@ export async function finalCheck(ep, { planFile = path.join(SERIES, ep, 'render'
   const text = await new Promise((res) => execFile(process.execPath, args, { cwd: ENGINE, windowsHide: true, timeout: 20 * 60000, maxBuffer: 1 << 26, env: { ...process.env, NODE_NO_WARNINGS: '1' } }, (_err, so, se) => res(`${so || ''}\n${se || ''}`)));
   const r = parseCheck(text);
   let plan = null; try { plan = JSON.parse(raw.toString('utf8')); } catch { /* */ }
-  return { ...r, ok: r.ran && !r.gaps.length && !r.misses.length, seconds: Math.round((Date.now() - t0) / 1000),
+  // темп по длинам планов: промах без отметки motion в плане остановит финал после всех кусков и сборки, поэтому он
+  // в том же списке. У фильма с монтажным листом темп делает монтаж: film.py сам ставит отметку, здесь это предупреждение
+  const pm = plan ? planMotion(plan) : null, slow = pm ? planMotionMisses(pm) : [];
+  const accepted = (plan?.accept || []).some((x) => String(x?.gap || '').split('@')[0].trim() === 'motion');
+  const montage = fs.existsSync(path.join(SERIES, ep, 'edit', 'edl.json'));
+  const motion = { ...pm, misses: slow, accepted, montage, holds: r.ran && slow.length > 0 && !accepted };
+  if (motion.holds) {
+    r.misses.push({ name: 'motion', rule: 'motion', who: '', shots: [], text: `motion: ${slow.join('; ')} (по длинам планов: движок не примет готовый файл после всех кусков и сборки${montage
+      ? '; у фильма есть монтажный лист, темп делает монтаж: пересобери план, python series/tools/film.py сам ставит отметку motion' : '; исправить темп или оставить с причиной: --std "motion=почему"'})` });
+  }
+  return { ...r, motion, ok: r.ran && !r.gaps.length && !r.misses.length, seconds: Math.round((Date.now() - t0) / 1000),
     print: crypto.createHash('sha256').update(raw).digest('hex').slice(0, 12), plan, tail: r.ran ? '' : text.split(/\r?\n/).filter(Boolean).slice(-3).join(' | ').slice(0, 400) };
 }
 
@@ -86,6 +145,13 @@ export function tellCheck(c, { limit = 60 } = {}) {
   };
   const rows = [...c.gaps.map((x) => row(x, 'пропуск')), ...c.misses.map((x) => row(x, 'стандарт'))];
   return rows.length > limit ? [...rows.slice(0, limit), `  ... и ещё ${rows.length - limit}`].join('\n') : rows.join('\n');
+}
+/** темп плана одной строкой; '' когда план держит цели. Промах с отметкой motion финал не держит: это предупреждение */
+export function tellMotion(c, ep) {
+  const m = c?.motion;
+  if (!m?.misses?.length || m.holds) return '';
+  return `темп анимации по длинам планов (предупреждение, финал не держит: в плане есть отметка motion): ${m.misses.join('; ')}.${m.montage
+    ? ` У фильма есть монтажный лист: темп делает монтаж, норма меряется на нём: node studio/bin/review.mjs motion --ep ${ep}` : ''}`;
 }
 
 /**

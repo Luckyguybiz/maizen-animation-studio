@@ -9,7 +9,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { parseCheck, whereIn, tellCheck, marksOf, saveMarks } from '../lib/finalcheck.mjs';
+import { parseCheck, whereIn, tellCheck, marksOf, saveMarks, planMotion, planMotionMisses, motionGoals, tellMotion } from '../lib/finalcheck.mjs';
 
 const OUT = `план ep1-film: пропуски (3: lens 1, blocked 1, slide 1):
   lens в блоке: план 6 с 1.66 по 1.66 с; план 9 с 0.23 по 0.23 с
@@ -70,4 +70,37 @@ try {
   const got = JSON.parse(said.trim().split(/\r?\n/).pop());
   assert.deepEqual(got.out.map((x) => x.gap).sort(), ['air@5', 'air@6', 'hang MIKS@4', 'silence@1', 'silence@2', 'silence@7', 'still PRI'].sort(), 'film.py: отметки файла стали отметками планов фильма');
 } finally { fs.rmSync(dir, { recursive: true, force: true }); }
-console.log('finalcheck_test: прошёл (разбор вывода движка, места, отметки «сцена и бит», файл отметок, film.py)');
+
+// темп по длинам планов, как его увидит мера готового файла (кадр каждые четверть секунды): 28.11.2026, финал эпизода 1
+// нарисовался целиком, собирался 34 минуты и не был принят: «склеек в минуту 28, цель от 30; медиана плана 2 с»
+const g = motionGoals();
+assert.deepEqual(g, { cutsPerMin: 30, shotMedian: 1.8, shotP90: 3.5 }, 'цели стандарта движка читаются из standard.ts');
+const film = (durs) => ({ shots: durs.map((dur) => ({ dur })) });
+const fast = planMotion(film(Array(120).fill(1.5)));   // 3 минуты планов по полторы секунды
+assert.deepEqual([fast.cutsPerMin, fast.shotMedian, fast.shotP90], [39.7, 1.5, 1.5]);
+assert.deepEqual(planMotionMisses(fast, g), []);
+const slow = planMotion(film(Array(90).fill(2)));      // те же 3 минуты планами по две секунды
+assert.deepEqual([slow.cutsPerMin, slow.shotMedian], [29.7, 2]);
+assert.deepEqual(planMotionMisses(slow, g), ['склеек в минуту 29.7, цель от 30', 'медиана плана 2 с, цель до 1.8'], 'те же слова, что у движка');
+// склейки в подряд идущих парах кадров мера файла считает одной: четыре склейки за 0,75 с и ещё одна дают две,
+// как у плана [2.75, 2, 2]
+const burst = planMotion(film([2, 0.25, 0.25, 0.25, 2, 2]));
+assert.equal(burst.shots, 6);
+assert.equal(burst.cutsPerMin, planMotion(film([2.75, 2, 2])).cutsPerMin);
+assert.equal(planMotion(film([])).cutsPerMin, null);
+// промах темпа с отметкой motion в плане финал не держит: это предупреждение, у фильма с монтажным листом с адресом меры
+const note = tellMotion({ motion: { ...slow, misses: planMotionMisses(slow, g), accepted: true, montage: true, holds: false } }, 'episode1');
+assert.ok(/предупреждение/.test(note) && /review\.mjs motion --ep episode1/.test(note), note);
+assert.equal(tellMotion({ motion: { ...slow, misses: planMotionMisses(slow, g), accepted: false, montage: false, holds: true } }, 'episode1'), '', 'без отметки это строка списка отказа, а не предупреждение');
+assert.equal(tellMotion({ motion: { ...fast, misses: [], accepted: false, montage: false, holds: false } }, 'episode1'), '');
+// ответ --std "motion=почему" становится отметкой всего фильма
+assert.deepEqual(marksOf(plan, [{ name: 'motion', rule: 'motion', who: '', shots: [], text: 'motion: ...' }], { motion: 'темп по сценарию' }), [{ gap: 'motion', why: 'темп по сценарию' }]);
+// film.py: фильм с монтажным листом принимает motion сам; уже записанная отметка остаётся как есть
+{
+  const tools = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'series', 'tools');
+  const py = `import sys, os, json, importlib\nsys.path.insert(0, sys.argv[1])\nfilm = importlib.import_module('film')\nhas = os.path.exists(os.path.join(film.EP, 'edit', 'edl.json'))\nprint(json.dumps({'edl': has, 'auto': [a['gap'] for a in film.montage_accepts([])], 'kept': film.montage_accepts([{'gap': 'motion', 'why': 'рукой'}])}))`;
+  const got = JSON.parse(execFileSync('python', ['-c', py, tools], { encoding: 'utf8', env: { ...process.env, PYTHONIOENCODING: 'utf-8' } }).trim().split(/\r?\n/).pop());
+  assert.deepEqual(got.auto, got.edl ? ['motion'] : [], 'монтажный лист есть: отметка motion ставится сама');
+  assert.deepEqual(got.kept, []);
+}
+console.log('finalcheck_test: прошёл (разбор вывода движка, места, отметки «сцена и бит», файл отметок, film.py, темп по длинам планов)');

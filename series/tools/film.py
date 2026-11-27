@@ -99,12 +99,25 @@ def fit_accepts():
     return [a for a in marks if isinstance(a, dict) and a.get('gap') and a.get('why')] if isinstance(marks, list) else []
 
 
+def montage_accepts(have):
+    """A film with an edit list (edit/edl.json) is paced by the montage: cut.py cuts the tails, the silent pauses and
+    the gestures, and the measure of motion of the finished file (cuts a minute, the length of a shot) is the montage's.
+    The final of the animation accepts it by itself: on 27.11.2026 the final of episode 1 was drawn whole, joined for
+    34 minutes and then refused for 28 cuts a minute against 30. Measured on the montage: review.mjs motion.
+    A `motion` mark already written (FILM_ACCEPT, the marks of the fit) stands as it is."""
+    if any(a.get('gap') == 'motion' for a in have) or not os.path.exists(os.path.join(EP, 'edit', 'edl.json')):
+        return []
+    return [{'gap': 'motion', 'why': 'темп фильма делает монтаж (монтажный лист edit/edl.json режет хвосты, паузы и жесты): '
+                                     'норма движения меряется на монтаже, не на финале анимации'}]
+
+
 def film_accepts(scenes, changes, marks=None):
     """The film's own marks as the engine reads them (`gap@<shot of the film>`), and the marks whose place is gone.
     scenes: the film's _scenes (id, shot0, shot1, beatOf); changes: the ids of the scenes a new piece of music starts at."""
     out, lost = [], []
     by = {s['id']: s for s in scenes}
-    for a in (FILM_ACCEPT + fit_accepts() if marks is None else marks):
+    own = FILM_ACCEPT + fit_accepts()
+    for a in (own + montage_accepts(own) if marks is None else marks):
         gap, why, sc = a['gap'], a['why'], a.get('scene')
         if sc is None:
             if re.search(r'@\d+$', gap):

@@ -11,7 +11,7 @@
 import { spawn } from 'node:child_process';
 import path from 'node:path';
 import { parseArgv, PROJECT } from '../lib/common.mjs';
-import { finalCheck, tellCheck } from '../lib/finalcheck.mjs';
+import { finalCheck, tellCheck, tellMotion } from '../lib/finalcheck.mjs';
 
 const a = parseArgv(process.argv.slice(2), ['help']);
 const ep = typeof a.ep === 'string' ? a.ep : 'episode1';
@@ -26,8 +26,10 @@ if (c?.ran && !c.ok) {
   console.log('Пропуски чинит план сцены (node series/tools/fix.mjs <сцены> --film); промах стандарта правится в плане или оставляется с причиной при подгонке: node studio/bin/review.mjs fit --std "правило=почему так".');
   process.exit(7);
 }
-if (c?.ran) console.log(`${stamp()} весь план чист (план ${c.print}, проверка ${c.seconds} с): рендер начинается`);
-else if (c) console.log(`${stamp()} проверка всего плана не прошла (${c.tail}): рендер начинается, движок проверит каждый кусок сам`);
+if (c?.ran) {
+  console.log(`${stamp()} весь план чист (план ${c.print}, проверка ${c.seconds} с): рендер начинается`);
+  if (tellMotion(c, ep)) console.log(`${stamp()} ${tellMotion(c, ep)}`);
+} else if (c) console.log(`${stamp()} проверка всего плана не прошла (${c.tail}): рендер начинается, движок проверит каждый кусок сам`);
 
 // (STUDIO_FINAL_RENDER_CMD: массив JSON, программа и аргументы вместо рендера, для проб)
 let cmd = ['python', path.join('series', 'tools', 'render-film.py'), '--quality', 'final'];

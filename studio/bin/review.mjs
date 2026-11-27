@@ -22,7 +22,7 @@
 // финальный рендер 4K». После одобрения сервер студии сам запускает чистовой (lib/finalrun.mjs): второй раз руками его
 // запускать не надо. Подробно: studio/README.md, раздел «Черновик, одобрение и финальный рендер».
 import path from 'node:path';
-import { parseArgv, api, PROJECT } from '../lib/common.mjs';
+import { parseArgv, api, PROJECT, SERIES } from '../lib/common.mjs';
 import { filmReview, decide, byRu, animationFinal, montageReview, assetsReview, voicesState, fit, sameStaging, sceneReviews, decideScene } from '../lib/review.mjs';
 import { sheetMisses } from '../lib/assets.mjs';
 import { sessionName } from '../lib/common.mjs';
@@ -44,7 +44,7 @@ const a = parseArgv(process.argv.slice(2), ['json', 'help']);
  * --std не снимается: его чинит план сцены (fix.mjs). true — держит.
  */
 async function finalHolds() {
-  const { finalCheck, tellCheck, marksOf, saveMarks, marksFile } = await import('../lib/finalcheck.mjs');
+  const { finalCheck, tellCheck, tellMotion, marksOf, saveMarks, marksFile } = await import('../lib/finalcheck.mjs');
   let c;
   try { c = await finalCheck(ep); } catch (e) { console.error(`подгонка: одобрение не перенесено, стандарт финала не проверен: ${e.message}`); return true; }
   if (!c) return false;   // фильм из частей: плана фильма нет, отдельного финала тоже
@@ -69,8 +69,9 @@ async function finalHolds() {
     c = await finalCheck(ep);
     if (!c?.ran) { console.error(`подгонка: одобрение не перенесено, проверка пересобранного плана не прошла: ${c?.tail || ''}`); return true; }
   }
+  if (tellMotion(c, ep)) console.log(tellMotion(c, ep));
   if (c.ok) { console.log(`стандарт финала: весь план чист (план ${c.print}, ${c.plan.shots.length} планов, проверка ${c.seconds} с)`); return false; }
-  console.error(`подгонка: одобрение не перенесено, финал на этом плане не начнётся: пропусков ${c.gaps.length}, промахов стандарта ${c.misses.length} (весь план ${c.print}, проверка ${c.seconds} с):\n${tellCheck(c)}\n`
+  console.error(`подгонка: одобрение не перенесено, финал на этом плане не начнётся или не будет принят: пропусков ${c.gaps.length}, промахов стандарта ${c.misses.length} (весь план ${c.print}, проверка ${c.seconds} с):\n${tellCheck(c)}\n`
     + 'Пропуски чинит план сцены (node series/tools/fix.mjs <сцены> --film). Промах стандарта исправь в плане или оставь с причиной: --std "правило=почему так" (отметка дойдёт до плана финала).');
   return true;
 }
@@ -144,14 +145,32 @@ if (!cmd || a.help) {
   }
 } else if (cmd === 'final-check') {
   // весь план финала теми же ключами, что у чистового рендера: что остановит финал, списком и до его запуска
-  const { finalCheck, tellCheck } = await import('../lib/finalcheck.mjs');
+  const { finalCheck, tellCheck, tellMotion } = await import('../lib/finalcheck.mjs');
   const c = await finalCheck(ep);
-  if (a.json) console.log(JSON.stringify(c ? { ok: c.ok, ran: c.ran, print: c.print, seconds: c.seconds, gaps: c.gaps, misses: c.misses } : null, null, 1));
+  if (a.json) console.log(JSON.stringify(c ? { ok: c.ok, ran: c.ran, print: c.print, seconds: c.seconds, gaps: c.gaps, misses: c.misses, motion: c.motion } : null, null, 1));
   else if (!c) console.log(`${ep}: плана фильма нет (фильм из частей): отдельного финала и проверки его плана нет`);
   else if (!c.ran) console.error(`${ep}: проверка всего плана движком не прошла: ${c.tail}`);
   else if (c.ok) console.log(`${ep}: финал начнётся: весь план чист (план ${c.print}, ${c.plan.shots.length} планов, проверка ${c.seconds} с)`);
-  else console.error(`${ep}: финал на этом плане не начнётся: пропусков ${c.gaps.length}, промахов стандарта ${c.misses.length} (план ${c.print}, проверка ${c.seconds} с):\n${tellCheck(c)}`);
+  else console.error(`${ep}: финал на этом плане не начнётся или не будет принят: пропусков ${c.gaps.length}, промахов стандарта ${c.misses.length} (план ${c.print}, проверка ${c.seconds} с):\n${tellCheck(c)}`);
+  if (c && !a.json && tellMotion(c, ep)) console.log(tellMotion(c, ep));
   process.exitCode = !c || c.ok ? 0 : c.ran ? 7 : 5;
+} else if (cmd === 'motion') {
+  // Движение готового ролика мерой движка (та же, что у финала): у фильма с монтажным листом темп делает монтаж, и
+  // норма меряется на нём, а не на финале анимации (координатор 27.11.2026). --file: другой ролик.
+  const { fileMotion } = await import('../lib/finalcheck.mjs');
+  const mr = montageReview(ep);
+  const file = typeof a.file === 'string' ? path.resolve(a.file) : mr?.draft?.name ? path.join(SERIES, ep, 'edit', mr.draft.name) : null;
+  if (!file) { console.error(`${ep}: монтажа ещё нет (series/${ep}/edit/${ep}-montage.mp4): мерить нечего; другой ролик: --file <путь>`); process.exitCode = 5; }
+  else {
+    let r; try { r = await fileMotion(file); } catch (e) { console.error(`движение не измерено: ${e.message}`); process.exitCode = 5; }
+    if (r) {
+      const s = r.stats;
+      if (a.json) console.log(JSON.stringify({ file, ...r }, null, 1));
+      else console.log(`${ep}: ${path.basename(file)}, ${Math.round(s.seconds)} с: склеек в минуту ${s.cutsPerMin}, медиана плана ${s.shotLen.median} с, 90% планов короче ${s.shotLen.p90} с, изменение кадра ${s.diff.p50}, неподвижных участков ${s.stillRuns}\n`
+        + (r.misses.length ? `  норму движения не держит: ${r.misses.join('; ')}` : '  норму движения держит'));
+      process.exitCode = r.misses.length ? 7 : 0;
+    }
+  }
 } else if (cmd === 'fit' && await finalHolds()) {
   process.exitCode = 6;
 } else if (cmd === 'fit') {
