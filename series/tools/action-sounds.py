@@ -281,10 +281,35 @@ def body_lines(film_dir):
     return out
 
 
+TAKES = {'ep2-beach': 'E:/ai-voice/work/ep2-11labs'}   # дубли реплик монтажа (как VOICE_ADD_DIR в cut.py)
+
+
+def montage_spans(p, film_dir):
+    """(кто, начало, конец) реплик монтажа этого плана с готовым дублем (edit/voice-add.json, заметки №319, №320):
+    храп не ложится поверх сонного бормотания, звуки под ними тише"""
+    import wave
+    if not film_dir:
+        return []
+    f = os.path.join(film_dir, 'edit', 'voice-add.json')
+    if not os.path.exists(f):
+        return []
+    sid, out = str(p.get('id', '')).split('-')[-1], []
+    for x in json.load(open(f, encoding='utf-8')):
+        take = x.get('take') or os.path.join(TAKES.get(os.path.basename(film_dir), ''), f'{x["id"]}.wav')
+        if x.get('src') != sid or not os.path.exists(take):
+            continue
+        try:
+            with wave.open(take) as w:
+                out.append((x['who'], x['t'], x['t'] + w.getnframes() / w.getframerate()))
+        except (wave.Error, OSError):
+            continue
+    return out
+
+
 def events(p, world, film_dir=None):
     """события действий плана: (t плана, род, имя звука или род поверхности, громкость, почему)"""
     out, T = [], 0.0
-    spans = line_spans(p)
+    spans = line_spans(p) + montage_spans(p, film_dir)
     talking = lambda who, t: any(w == who and a - 0.3 <= t <= b + 0.2 for w, a, b in spans)
     # чих: после реплики «Ah... ah...», у которой чих убран из текста (lines.json body_sound)
     body = body_lines(film_dir)

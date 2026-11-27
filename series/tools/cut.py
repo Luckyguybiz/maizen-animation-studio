@@ -178,6 +178,32 @@ def action_module():
     return _AS
 
 
+VOICE_ADD_DIR = {'ep2-beach': 'E:/ai-voice/work/ep2-11labs'}   # дубли реплик монтажа: куда их пишет заказ фильма
+
+
+def attach_voice_add(edl, src, edit):
+    """реплики монтажа (заметки владельца №319, №320, 27.11.2026: сонное бормотание, «Huh?!» на значок без своей
+    реплики): edit/voice-add.json (или "voice_add" листа), список {id, src, t, who, voice, text, gain}. Реплика с готовым
+    дублем (series/tools/voice-add.py заказывает их через ворота ElevenLabs) встаёт в реплики плана источника в памяти:
+    её слышно в голосах, её не режут резы и хвосты. План аниматора не меняется. Без дубля реплика ждёт и не мешает"""
+    f = rel(edl['voice_add']) if edl.get('voice_add') else os.path.join(edit, 'voice-add.json')
+    if not os.path.exists(f):
+        return
+    have, wait = 0, []
+    for x in json.load(open(f, encoding='utf-8')):
+        s = src.get(x['src'])
+        if not s or not s.get('plan'):
+            continue
+        take = rel(x['take']) if x.get('take') else os.path.join(edl.get('voice_add_dir') or VOICE_ADD_DIR.get(edl.get('film'), edit), f'{x["id"]}.wav')
+        if not os.path.exists(take):
+            wait.append(x['id'])
+            continue
+        s['plan'].setdefault('lines', []).append({'t': x['t'], 'who': x['who'], 'text': x['text'], 'voice': take.replace('\\', '/'),
+                                                 'gain': x.get('gain', 0), '_montage': x['id']})
+        have += 1
+    print(f'  реплики монтажа ({os.path.relpath(f, ROOT)}): с дублем {have}' + (f', ждут дубля {len(wait)} ({", ".join(wait)})' if wait else ''))
+
+
 def attach_actions(edl, src, edit):
     """слой звуков по действию каждого источника: "action_sounds" у источника (файл) или edit/action-sounds/<id>.json;
     "action_sounds": false у листа выключает все. Слой по другому плану (plan_sha) не берётся: перестрой его"""
@@ -647,6 +673,7 @@ def main():
     STILL_OFF = '--no-still' in a
     src = load_sources(edl)
     attach_actions(edl, src, edit)
+    attach_voice_add(edl, src, edit)   # после звуков по действию: слой сверяется с планом аниматора без реплик монтажа
 
     # 1. клипы по кадрам и сверка резов с репликами; клип с "tighten" раскладывается на сжатые куски
     wanted = []
