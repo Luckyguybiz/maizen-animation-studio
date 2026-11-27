@@ -4,7 +4,7 @@
 
 | Что | Файл |
 |---|---|
-| Ролик: 1920x1080, около 24:30 (монтаж по листу 27.11: 100 клипов из 24 частей) | `series/ep2-beach/edit/ep2-beach-montage.mp4` (собирает `cut.py` по `edit/edl.json` сам, как только откроются ворота монтажа: `edit/build-when-open.sh`; выкладывается после одобрения монтажа) |
+| Ролик: 1920x1080, около 24:15 (монтаж по листу 27.11: 113 клипов из 24 частей) | `series/ep2-beach/edit/ep2-beach-montage.mp4` (собирает `cut.py` по `edit/edl.json` сам, как только откроются ворота монтажа: `edit/build-when-open.sh`; выкладывается после одобрения монтажа) |
 | Обложки для теста A/B/C (1280x720, JPEG до 2 МБ) | `thumb-a.jpg`, `thumb-b.jpg`, `thumb-c.jpg` (все три готовы с 25.11) |
 | Три названия к ним | `titles.json` (A «SHARK Attack at the Beach?!», B «JJ's Sister Got ANGRY at the Beach!», C «Who Wins the Sand Castle Contest?») |
 | Описание с главами и музыкой | `description.md` (английский: крючок, главы, авторы музыки, оговорка о фан-контенте как у эпизода 1, три хэштега) |
@@ -15,30 +15,30 @@
 
 ## Главы
 
-Времена посчитаны по листу монтажа от 27.11 02:14 (`edit/edl.json`, 24:30): `chapters.py --map --dry` по плану сверки `edit/montage-plan.json`, координатор 27.11 06:10. После сборки монтажа их перепишет последний шаг `build-when-open.sh`: `python series/tools/chapters.py ep2-beach --map series/ep2-beach/edit/ep2-beach-montage.map.json` (столбец времени, `chapters.txt`, главы в `description.md`). Глав 14, у сцены x12 своя глава.
+Времена посчитаны по листу монтажа от 27.11 02:14 (`edit/edl.json`) и по нынешним частям: координатор 27.11 06:35 прогнал копию листа (`cut.py --freeze`, `--check`: 113 клипов, 24:15, сверка без ошибок) и `chapters.py --map --dry` по её плану. После сборки монтажа их перепишет последний шаг `build-when-open.sh`: `python series/tools/chapters.py ep2-beach --map series/ep2-beach/edit/ep2-beach-montage.map.json` (столбец времени, `chapters.txt`, главы в `description.md`). Глав 14, у сцены x12 своя глава.
 
 | Время | Глава | Сцены |
 |---|---|---|
 | 0:00 | Shark Attack?! | part12 |
-| 1:09 | Beach Volleyball Showdown | part2v |
-| 2:27 | Free Cake for the Hero | x01 |
-| 3:29 | The Bandits' Secret Plan | x02 |
-| 4:37 | Buried in the Sand | part3 |
-| 5:52 | The Sandcastle Contest | x11, part4, part4m, x03 |
-| 8:34 | Sister's Sand Tornado | part5, part6 |
-| 11:17 | Cheaters Caught! | part7, part8 |
-| 12:20 | The Beach Games | x04, x05 |
-| 15:38 | Race and Cake Contest | x06, x07 |
-| 18:07 | King of the Sand Hill | x08, x09 |
-| 20:43 | Sister Wins! | x10 |
-| 21:32 | The Chest Won't Budge! | x12 |
-| 22:50 | Sunset on the Beach | part8s, part8b, part9 |
+| 1:08 | Beach Volleyball Showdown | part2v |
+| 2:25 | Free Cake for the Hero | x01 |
+| 3:27 | The Bandits' Secret Plan | x02 |
+| 4:33 | Buried in the Sand | part3 |
+| 5:46 | The Sandcastle Contest | x11, part4, part4m, x03 |
+| 8:28 | Sister's Sand Tornado | part5, part6 |
+| 11:11 | Cheaters Caught! | part7, part8 |
+| 12:13 | The Beach Games | x04, x05 |
+| 15:29 | Race and Cake Contest | x06, x07 |
+| 17:56 | King of the Sand Hill | x08, x09 |
+| 20:32 | Sister Wins! | x10 |
+| 21:20 | The Chest Won't Budge! | x12 |
+| 22:37 | Sunset on the Beach | part8s, part8b, part9 |
 
 Если сцены перемонтируют или поменяют порядок, главы надо пересчитать заново.
 
 ## Как сделан ролик
 
-- 24 части своего сюжета (12 первых частей и 12 новых сцен x01-x12), монтаж около 24:30.
+- 24 части своего сюжета (12 первых частей и 12 новых сцен x01-x12), монтаж около 24:15.
 - Голоса: все 325 реплик в ElevenLabs моделью eleven_v4 (владелец 27.11.2026: голоса только ElevenLabs v4). JJ и Майки голосами из аккаунта владельца (выбор владельца 24.11.2026), сестра голосом Jessica (тот же голос у сестры в эпизоде 1), ведущий голосом Larry, главарь разбойников голосом Callum, все из библиотеки ElevenLabs. Каждый дубль сверен по словам (локальное распознавание речи) и по звуку, 5 перезаказаны с причиной (`voice/check-v4.json`). Голос нигде не ускорен.
 - Звуки тела (храп во сне, чих, еда) звуками игры, не голосом (заметки менеджера #180, #184, #296; `voice/body-sounds.json`). Звуки только игровые, без ИИ-звука.
 
