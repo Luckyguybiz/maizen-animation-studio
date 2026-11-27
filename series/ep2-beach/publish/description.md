@@ -4,19 +4,19 @@ Mikey is napping on his rubber duck when a shark fin cuts through the water... b
 
 Chapters:
 0:00 Shark Attack?!
-1:08 Beach Volleyball Showdown
-2:25 Free Cake for the Hero
-3:27 The Bandits' Secret Plan
-4:33 Buried in the Sand
-5:46 The Sandcastle Contest
-8:28 Sister's Sand Tornado
-11:11 Cheaters Caught!
-12:13 The Beach Games
-15:29 Race and Cake Contest
-17:56 King of the Sand Hill
-20:32 Sister Wins!
-21:20 The Chest Won't Budge!
-22:37 Sunset on the Beach
+0:59 Beach Volleyball Showdown
+2:08 Free Cake for the Hero
+3:02 The Bandits' Secret Plan
+4:03 Buried in the Sand
+5:07 The Sandcastle Contest
+7:37 Sister's Sand Tornado
+10:02 Cheaters Caught!
+10:59 The Beach Games
+14:02 Race and Cake Contest
+16:15 King of the Sand Hill
+18:48 Sister Wins!
+19:34 The Chest Won't Budge!
+20:38 Sunset on the Beach
 
 Music:
 Music by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0, http://creativecommons.org/licenses/by/4.0/
