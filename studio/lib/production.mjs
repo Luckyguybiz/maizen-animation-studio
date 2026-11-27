@@ -6,7 +6,7 @@ import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { SERIES, TAKES, EXT, readJson, fileInfo, statSafe } from './common.mjs';
 import { parseCheck } from './state.mjs';
-import { filmReview, byRu } from './review.mjs';
+import { filmReview, byRu, FILM_ID, montageReview } from './review.mjs';
 import { finalState, finalWords } from './finalrun.mjs';
 
 export const TARGET_SECONDS = 22 * 60;
@@ -15,8 +15,10 @@ const readText = (f) => { try { return fs.readFileSync(f, 'utf8'); } catch { ret
 const r2 = (x) => Math.round(x * 100) / 100;
 const list = (dir) => { try { return fs.readdirSync(dir, { withFileTypes: true }); } catch { return []; } };
 
+// Папки фильмов: эпизоды (episode1) и фильмы из частей (ep2-beach). Раньше брались только episodeN, и у пляжа не было
+// ни вкладки «Эпизод», ни списка выпуска: проверки выпуска для него не считались вовсе (27.11.2026).
 export function episodeDirs() {
-  return list(SERIES).filter((d) => d.isDirectory() && /^episode\d+$/i.test(d.name)).map((d) => d.name).sort(natural);
+  return list(SERIES).filter((d) => d.isDirectory() && FILM_ID.test(d.name)).map((d) => d.name).sort(natural);
 }
 
 // ---------------------------------------------------------------- ffprobe: длительность и размер кадра
@@ -385,10 +387,26 @@ export function montageMusic(epName) {
   const m = maps[0];
   const map = m ? readJson(m.file) : null;
   if (!map) return null;
+  const mapTracks = names(map.music);
+  // Лист новее карты ещё не значит, что музыка другая: cut.py --freeze переписывает лист при каждом запуске, даже без
+  // изменений. Лист берётся вместо карты, только если он читается и играет другой набор треков. Иначе ролик это
+  // по-прежнему карта, и трек карты, которого нет в описании, держит выпуск (лист без музыки или недописанный её не снимает).
   const edlFile = map.edl ? path.resolve(path.dirname(SERIES), String(map.edl).replace(/\\/g, '/')) : null;
   const edlSt = edlFile ? statSafe(edlFile) : null;
-  if (edlSt && edlSt.mtimeMs > m.st.mtimeMs) return { from: 'list', name: path.basename(edlFile), tracks: names(readJson(edlFile)?.music) };
-  return { from: 'map', name: m.name, tracks: names(map.music) };
+  if (edlSt && edlSt.mtimeMs > m.st.mtimeMs) {
+    const listTracks = names(readJson(edlFile)?.music);
+    if (listTracks.length && (listTracks.length !== mapTracks.length || listTracks.some((t) => !mapTracks.includes(t)))) return { from: 'list', name: path.basename(edlFile), map: m.name, tracks: listTracks };
+  }
+  return { from: 'map', name: m.name, tracks: mapTracks };
+}
+
+/** Ролик на выпуск: мастер из master/, а без него одобренный монтаж (mr: review.mjs montageReview). Монтаж, который не
+ *  одобрен (собран до финала анимации, ждёт решения, нужны правки), не в счёт, и строка говорит почему. */
+export function releaseVideo(mfile, mr) {
+  const gb = (f) => `${(f.size / 1024 ** 3).toFixed(2)} ГБ`;
+  if (mfile) return { video: mfile, text: `мастер: ${mfile.name}, ${gb(mfile)}` };
+  if (mr?.approved && mr.draft) return { video: mr.draft, text: `ролик на выпуск: одобренный монтаж ${mr.draft.name}, ${gb(mr.draft)}` };
+  return { video: null, text: `мастера в master/ ещё нет${mr?.draft ? `; монтаж ${mr.draft.name} не в счёт: ${mr.stateRu}` : ''}` };
 }
 
 export function publishState(epName = 'episode1') {
@@ -446,8 +464,13 @@ export function publishState(epName = 'episode1') {
     const played = montageMusic(epName);
     if (played && played.tracks.length) {
       const lost = played.tracks.filter((t) => !desc.includes(`"${t}"`));
-      const by = played.from === 'map' ? `карта монтажа ${played.name}` : `лист монтажа ${played.name}, монтаж ещё не пересобран`;
-      add('Описание', !lost.length, lost.length ? `в описании нет треков, которые звучат в монтаже (${by}): ${lost.join(', ')}. Лицензия музыки просит назвать каждый: python series/tools/chapters.py ${epName} --map <карта>` : `все ${played.tracks.length} треков монтажа названы в описании (${by})`, played.from === 'map' ? {} : { warn: true });
+      const byMap = played.from === 'map';
+      const by = byMap ? `карта монтажа ${played.name}` : `лист монтажа ${played.name}, монтаж ещё не пересобран`;
+      // Что делать, зависит от источника. По карте: описание переписывает chapters.py по этой же карте. По листу карта
+      // старая: запуск chapters.py по ней вернул бы в описание и META старые главы и музыку, поэтому его не советуем.
+      const fix = byMap ? `python series/tools/chapters.py ${epName} --map series/${epName}/edit/${played.name}`
+        : `допиши их в description.md руками или пересобери монтаж и перепиши описание по новой карте. chapters.py --map по старой карте ${played.map} не запускай: она вернёт старые главы и музыку`;
+      add('Описание', !lost.length, lost.length ? `в описании нет треков, которые звучат в монтаже (${by}): ${lost.join(', ')}. Лицензия музыки просит назвать каждый: ${fix}` : `все ${played.tracks.length} треков монтажа названы в описании (${by})`, byMap ? {} : { warn: true });
     }
   }
   // теги
@@ -472,8 +495,13 @@ export function publishState(epName = 'episode1') {
   // мастер
   const mdir = path.join(SERIES, epName, 'master');
   const mfile = list(mdir).filter((d) => d.isFile() && EXT.video.has(path.extname(d.name).toLowerCase())).map((d) => fileInfo(path.join(mdir, d.name))).sort((a, b) => b.mtime.localeCompare(a.mtime))[0];
-  add('Видео', !!mfile, mfile ? `мастер: ${mfile.name}, ${(mfile.size / 1024 ** 3).toFixed(2)} ГБ` : 'мастера в master/ ещё нет');
-  if (mfile) add('Видео', mfile.size < 256 * 1024 ** 3, 'файл меньше 256 ГБ');
+  // У фильма из частей (пляж) папки master/ нет: его ролик на выпуск это одобренный монтаж. Без этого строка «мастера
+  // нет» держала бы выпуск пляжа всегда, и после одобрения монтажа тоже (ложная тревога).
+  // Одобрение монтажа читается, только когда мастера нет, а файл монтажа есть: у фильма без монтажа список не дорожает.
+  const mr = !mfile && statSafe(path.join(SERIES, epName, 'edit', `${epName}-montage.mp4`)) ? montageReview(epName) : null;
+  const rv = releaseVideo(mfile, mr);
+  add('Видео', !!rv.video, rv.text);
+  if (rv.video) add('Видео', rv.video.size < 256 * 1024 ** 3, 'файл меньше 256 ГБ');
   // вручную: решает владелец
   for (const t of ['Указать, сделано ли видео для детей (решает владелец)', 'Проверить права на музыку и звуки', 'Выбрать время публикации', 'Включить тест обложек A/B/C в YouTube Studio']) add('Вручную при загрузке', null, t, { manual: true });
   // готовность: три обложки, названия, описание, теги, главы
@@ -483,7 +511,7 @@ export function publishState(epName = 'episode1') {
   const known = new Set(['titles.json', 'description.md', 'tags.txt', 'chapters.txt', ...variants.map((v) => v.thumb?.name).filter(Boolean)]);
   const otherFiles = list(dir).filter((d) => d.isFile() && !known.has(d.name)).map((d) => fileInfo(path.join(dir, d.name))).filter(Boolean).sort((a, b) => a.name.localeCompare(b.name));
   return {
-    episode: epName, dir, exists, variants, otherFiles,
+    episode: epName, episodes: episodeDirs(), dir, exists, variants, otherFiles,
     titlesFile: fileInfo(titlesFile), titlesRaw: titles,
     description: desc == null ? null : { ...fileInfo(descFile), text: desc.slice(0, 6000), bytes: Buffer.byteLength(desc, 'utf8') },
     tags: tags == null ? null : { ...fileInfo(tagsFile), list: tags },

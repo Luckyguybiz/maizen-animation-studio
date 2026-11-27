@@ -545,7 +545,10 @@ function renderPublish() {
   const p = R.pub;
   if (!p) { root.replaceChildren(h('div', { class: 'empty' }, R.pubError ? `Не получил данные публикации: ${R.pubError}` : 'Загружаю публикацию...')); return; }
   const need = ['thumb-a.png', 'thumb-b.png', 'thumb-c.png', 'titles.json', 'description.md', 'tags.txt', 'chapters.txt'];
-  const head = h('div', { class: 'board-bar' }, h('h2', null, 'Публикация'),
+  // выбор фильма: тот же, что на вкладке «Эпизод» (R.ep), чтобы список выпуска пляжа открывался прямо здесь
+  const epSel = (p.episodes || []).length > 1 ? h('select', { onchange: (e) => { R.ep = e.target.value; R.pub = null; R.prod = null; show('publish'); } }, p.episodes.map((x) => h('option', { value: x }, x))) : null;
+  if (epSel) epSel.value = p.episode;
+  const head = h('div', { class: 'board-bar' }, h('h2', null, 'Публикация'), epSel,
     h('span', { class: `chip ${p.ready ? 'ok' : p.present ? 'warn' : ''}` }, `готово ${p.present} из ${p.total}`),
     p.problems.length ? h('span', { class: 'chip bad' }, `замечаний ${p.problems.length}`) : null,
     h('span', { class: 'grow' }), h('span', { class: 'muted mono' }, p.dir));

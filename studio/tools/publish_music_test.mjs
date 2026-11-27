@@ -10,7 +10,9 @@ import path from 'node:path';
 
 const box = fs.mkdtempSync(path.join(os.tmpdir(), 'publish-music-'));
 process.env.STUDIO_SERIES_DIR = path.join(box, 'series');
-const { montageMusic, publishState } = await import('../lib/production.mjs');
+process.env.STUDIO_DATA_DIR = path.join(box, 'data');
+fs.mkdirSync(process.env.STUDIO_DATA_DIR, { recursive: true });
+const { montageMusic, publishState, episodeDirs, releaseVideo } = await import('../lib/production.mjs');
 
 const ep = path.join(box, 'series', 'toy');
 fs.mkdirSync(path.join(ep, 'publish'), { recursive: true });
@@ -37,6 +39,24 @@ try {
   assert.equal(music(st)[0].ok, false);
   assert.ok(!music(st)[0].warn && /Run Amok/.test(music(st)[0].text) && !/Sneaky Snitch/.test(music(st)[0].text.split(': ')[1]), music(st)[0].text);
   assert.ok(st.problems.some((p) => /Run Amok/.test(p)) && st.ready === false, 'трек, не названный в описании, держит выпуск');
+  assert.ok(music(st)[0].text.includes('python series/tools/chapters.py toy --map series/toy/edit/toy.map.json'), 'по карте подсказка зовёт chapters.py по этой же карте');
+
+  // лист пересохранён без изменений (cut.py --freeze пишет его при каждом запуске): тот же набор треков, новее карты.
+  // Ролик это по-прежнему карта: задержка выпуска остаётся (проверка координатора 27.11.2026)
+  const held = (why) => {
+    const s = publishState('toy');
+    assert.deepEqual(montageMusic('toy'), { from: 'map', name: 'toy.map.json', tracks: ['Sneaky Snitch', 'Run Amok'] }, why);
+    assert.ok(music(s).length === 1 && music(s)[0].ok === false && !music(s)[0].warn && s.problems.some((p) => /Run Amok/.test(p)) && s.ready === false, why);
+  };
+  write(path.join(ep, 'edit', 'edl.json'), JSON.stringify({ music: [{ clip: 1, track: 'Run Amok' }, { clip: 2, track: 'Sneaky Snitch' }] }), t2);
+  held('лист с тем же набором треков задержку не снимает');
+  // лист недописан на середине: не читается, остаётся карта (раньше строка про музыку пропадала совсем)
+  write(path.join(ep, 'edit', 'edl.json'), JSON.stringify(edl).slice(0, 40), t2);
+  held('битый лист задержку не снимает');
+  // лист без музыки: сверять не с чем, остаётся карта
+  write(path.join(ep, 'edit', 'edl.json'), JSON.stringify({ music: [] }), t2);
+  held('лист без музыки задержку не снимает');
+  write(path.join(ep, 'edit', 'edl.json'), JSON.stringify(edl), t0);
 
   // описание называет все треки карты: строка в порядке, отказа нет
   write(path.join(ep, 'publish', 'description.md'), desc(['Sneaky Snitch', 'Run Amok']));
@@ -44,18 +64,36 @@ try {
   assert.equal(music(st)[0].ok, true);
   assert.ok(!st.problems.some((p) => /трек/.test(p)));
 
-  // лист новее карты (монтаж ещё не пересобран): треки листа, сверка это совет, выпуск она не держит
+  // лист новее карты и играет другой набор треков (монтаж ещё не пересобран): треки листа, сверка это совет, выпуск она не держит
   write(path.join(ep, 'edit', 'edl.json'), JSON.stringify(edl), t2);
-  assert.deepEqual(montageMusic('toy'), { from: 'list', name: 'edl.json', tracks: ['Sneaky Snitch', 'Run Amok', 'Fluffing a Duck'] });
+  assert.deepEqual(montageMusic('toy'), { from: 'list', name: 'edl.json', map: 'toy.map.json', tracks: ['Sneaky Snitch', 'Run Amok', 'Fluffing a Duck'] });
   st = publishState('toy');
   assert.equal(music(st)[0].ok, false);
   assert.ok(music(st)[0].warn === true && /Fluffing a Duck/.test(music(st)[0].text) && /не пересобран/.test(music(st)[0].text), music(st)[0].text);
   assert.ok(!st.problems.some((p) => /трек/.test(p)), 'совет по листу в отказы не идёт');
+  // подсказка по листу не зовёт chapters.py по старой карте: он переписал бы описание и META старыми главами и музыкой
+  assert.ok(!/python /.test(music(st)[0].text) && /description\.md руками/.test(music(st)[0].text) && /по старой карте toy\.map\.json не запускай/.test(music(st)[0].text), music(st)[0].text);
 
   // из двух карт берётся та, что записана позже
   write(path.join(ep, 'edit', 'toy-v2.map.json'), JSON.stringify({ ...map, music: [{ track: 'E:/x/series/sounds/music-km/Carefree.mp3', t0: 0, t1: 90 }] }), new Date('2026-11-28T12:00:00Z'));
   assert.deepEqual(montageMusic('toy'), { from: 'map', name: 'toy-v2.map.json', tracks: ['Carefree'] });
-  console.log('publish_music_test: 5 случаев прошли');
+
+  // список выпуска считается и для фильмов из частей (ep2-beach), не только episodeN: папки фильмов для выбора во вкладке
+  for (const d of ['ep2-toy', 'episode7', 'tools', 'sounds']) fs.mkdirSync(path.join(box, 'series', d), { recursive: true });
+  assert.deepEqual(episodeDirs(), ['ep2-toy', 'episode7']);
+  assert.deepEqual(publishState('ep2-toy').episodes, ['ep2-toy', 'episode7']);
+
+  // ролик на выпуск: мастер, а у фильма из частей (папки master/ нет) одобренный монтаж; неодобренный монтаж не в счёт
+  const file = { name: 'toy-montage.mp4', size: 3 * 1024 ** 3 };
+  assert.deepEqual(releaseVideo({ name: 'toy.mp4', size: 1024 ** 3 }, null), { video: { name: 'toy.mp4', size: 1024 ** 3 }, text: 'мастер: toy.mp4, 1.00 ГБ' });
+  assert.deepEqual(releaseVideo(null, null), { video: null, text: 'мастера в master/ ещё нет' });
+  assert.deepEqual(releaseVideo(null, { approved: true, state: 'approved', draft: file }), { video: file, text: 'ролик на выпуск: одобренный монтаж toy-montage.mp4, 3.00 ГБ' });
+  assert.deepEqual(releaseVideo(null, { approved: false, state: 'waiting', stateRu: 'монтаж ждёт решения', draft: file }), { video: null, text: 'мастера в master/ ещё нет; монтаж toy-montage.mp4 не в счёт: монтаж ждёт решения' });
+  // в списке: монтаж без одобренной анимации (собран рано) выпуск держит, строка называет причину
+  fs.writeFileSync(path.join(ep, 'edit', 'toy-montage.mp4'), 'x');
+  st = publishState('toy');
+  assert.ok(st.checks.some((c) => c.group === 'Видео' && c.ok === false && /toy-montage\.mp4 не в счёт/.test(c.text)), JSON.stringify(st.checks.filter((c) => c.group === 'Видео')));
+  console.log('publish_music_test: 12 случаев прошли');
 } finally {
   fs.rmSync(box, { recursive: true, force: true });
 }

@@ -925,10 +925,10 @@ async function handleApi(req, res, url) {
     return json(res, 200, { ok: true });
   }
   // ---- производство эпизода и публикация
-  const epParam = () => { const e = url.searchParams.get('ep'); if (e) return /^episode\d+$/i.test(e) ? e : null; const all = episodeDirs(); return all.includes('episode1') ? 'episode1' : all[0] || 'episode1'; };
+  const epParam = () => { const e = url.searchParams.get('ep'); if (e) return FILM_ID.test(e) ? e : null; const all = episodeDirs(); return all.includes('episode1') ? 'episode1' : all[0] || 'episode1'; };
   if (p === '/api/production' && m === 'GET') {
     const ep = epParam();
-    if (!ep) return fail(res, 400, 'ep: episodeN');
+    if (!ep) return fail(res, 400, 'ep: папка фильма (episode1, ep2-beach)');
     const body = await productionState(ep, { events: recent, running: runningList() });
     body.sceneNotes = Object.fromEntries(body.scenes.map((s) => [s.noteScene, N.countNotes(notes.filter((n) => n.scene === s.noteScene))]));
     // открытые заметки владельца и менеджера по фильму эпизода (сцены episodeN/...): пока они есть, одобрять рано
@@ -1022,7 +1022,7 @@ async function handleApi(req, res, url) {
   }
   if (p === '/api/publish' && m === 'GET') {
     const ep = epParam();
-    if (!ep) return fail(res, 400, 'ep: episodeN');
+    if (!ep) return fail(res, 400, 'ep: папка фильма (episode1, ep2-beach)');
     return json(res, 200, publishState(ep));
   }
   return fail(res, 404, 'нет такого пути API');
