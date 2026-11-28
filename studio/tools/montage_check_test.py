@@ -93,6 +93,15 @@ try:
     assert not has(res, 'тишина') and not has(res, 'чёрный') and not has(res, 'громкость'), res['problems']
     assert mc.main([FILM]) == 7
 
+    # ролик старше карты на пять минут: он от прежней сборки (длина та же, сверка длины этого не видит)
+    films()
+    was = os.stat(VIDEO)
+    os.utime(VIDEO, (was.st_atime, os.stat(os.path.join(EDIT, f'{FILM}-montage.map.json')).st_mtime - 300))
+    res = mc.check(FILM)
+    assert has(res, 'ролик не от этой сборки') and len(res['problems']) == 1, res['problems']
+    assert not has(mc.check(FILM, VIDEO), 'ролик не от этой сборки'), 'другой ролик, названный вторым словом, с картой по времени не сверяется'
+    os.utime(VIDEO, (was.st_atime, was.st_mtime))
+
     # тишина две секунды и чёрный кадр секунду; громкость мимо нормы
     films()
     make(VIDEO, gain=gain, audio_filter="volume=enable='between(t,4,6.2)':volume=0", video_filter="drawbox=enable='between(t,8,9.2)':color=black:t=fill")
