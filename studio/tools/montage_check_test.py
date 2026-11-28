@@ -106,6 +106,15 @@ try:
     assert mc.check(FILM)['ok'], mc.check(FILM)['problems']
     os.utime(VIDEO, (was.st_atime, was.st_mtime))
 
+    # карта называет размер ролика (поле bytes): тот же размер чисто, другой это ролик не от этой сборки
+    mp = os.path.join(EDIT, f'{FILM}-montage.map.json')
+    mm = json.load(open(mp, encoding='utf-8'))
+    json.dump({**mm, 'bytes': os.stat(VIDEO).st_size}, open(mp, 'w', encoding='utf-8'))
+    assert mc.check(FILM)['ok'], mc.check(FILM)['problems']
+    json.dump({**mm, 'bytes': os.stat(VIDEO).st_size + 1}, open(mp, 'w', encoding='utf-8'))
+    res = mc.check(FILM)
+    assert has(res, 'ролик не от этой сборки: его размер') and len(res['problems']) == 1, res['problems']
+
     # тишина две секунды и чёрный кадр секунду; громкость мимо нормы
     films()
     make(VIDEO, gain=gain, audio_filter="volume=enable='between(t,4,6.2)':volume=0", video_filter="drawbox=enable='between(t,8,9.2)':color=black:t=fill")
