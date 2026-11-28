@@ -1270,6 +1270,7 @@ def main():
         ceiling -= tp - (-1.0) + 0.3
     # карта до подмены ролика: главы считаются и тогда, когда ролик занят (28.11: подмена упала, карта осталась старой)
     json.dump({'edl': os.path.relpath(edl_file, ROOT), 'video': os.path.relpath(out, ROOT), 'seconds': round(total, 3), 'lufs': round(i_, 1), 'true_peak': round(tp, 1),
+               'bytes': os.path.getsize(tmp),   # размер ролика этой сборки: проверка монтажа отличит прежний ролик той же длины
                'music': [{'track': m, 't0': round(x, 2), 't1': round(y, 2)} for m, x, y in used], 'clips': clips},
               open(os.path.join(edit, f'{name}.map.json'), 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
     # ролик могут смотреть (браузер держит файл без права удаления): подмена повторяется 10 раз через 3 с, иначе готовый
