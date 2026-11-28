@@ -93,13 +93,17 @@ try:
     assert not has(res, 'тишина') and not has(res, 'чёрный') and not has(res, 'громкость'), res['problems']
     assert mc.main([FILM]) == 7
 
-    # ролик старше карты на пять минут: он от прежней сборки (длина та же, сверка длины этого не видит)
-    films()
+    # ролик старше карты на пять минут и короче её на 0,4 с: он от прежней сборки (прежний допуск 0,5 с это пропускал);
+    # тот же по длине ролик старше карты не проблема: карту могли переписать позже
+    films(seconds=LEN + 0.4)
     was = os.stat(VIDEO)
     os.utime(VIDEO, (was.st_atime, os.stat(os.path.join(EDIT, f'{FILM}-montage.map.json')).st_mtime - 300))
     res = mc.check(FILM)
-    assert has(res, 'ролик не от этой сборки') and len(res['problems']) == 1, res['problems']
-    assert not has(mc.check(FILM, VIDEO), 'ролик не от этой сборки'), 'другой ролик, названный вторым словом, с картой по времени не сверяется'
+    assert has(res, 'он от прежней сборки') and len(res['problems']) == 1, res['problems']
+    assert not has(mc.check(FILM, VIDEO), 'от прежней сборки'), 'другой ролик, названный вторым словом, по времени с картой не сверяется'
+    films()
+    os.utime(VIDEO, (was.st_atime, os.stat(os.path.join(EDIT, f'{FILM}-montage.map.json')).st_mtime - 300))
+    assert mc.check(FILM)['ok'], mc.check(FILM)['problems']
     os.utime(VIDEO, (was.st_atime, was.st_mtime))
 
     # тишина две секунды и чёрный кадр секунду; громкость мимо нормы
