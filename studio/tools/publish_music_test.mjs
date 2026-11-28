@@ -12,7 +12,7 @@ const box = fs.mkdtempSync(path.join(os.tmpdir(), 'publish-music-'));
 process.env.STUDIO_SERIES_DIR = path.join(box, 'series');
 process.env.STUDIO_DATA_DIR = path.join(box, 'data');
 fs.mkdirSync(process.env.STUDIO_DATA_DIR, { recursive: true });
-const { montageMusic, publishState, episodeDirs, releaseVideo } = await import('../lib/production.mjs');
+const { montageMusic, publishState, episodeDirs, releaseVideo, montageCheckRow } = await import('../lib/production.mjs');
 
 const ep = path.join(box, 'series', 'toy');
 fs.mkdirSync(path.join(ep, 'publish'), { recursive: true });
@@ -93,7 +93,21 @@ try {
   fs.writeFileSync(path.join(ep, 'edit', 'toy-montage.mp4'), 'x');
   st = publishState('toy');
   assert.ok(st.checks.some((c) => c.group === 'Видео' && c.ok === false && /toy-montage\.mp4 не в счёт/.test(c.text)), JSON.stringify(st.checks.filter((c) => c.group === 'Видео')));
-  console.log('publish_music_test: 12 случаев прошли');
+  // строка «Проверка монтажа»: итог montage_check.py годится только для этого самого ролика (размер и время файла)
+  const mfile = path.join(ep, 'edit', 'toy-montage.mp4'), mst = fs.statSync(mfile);
+  const resFile = path.join(process.env.STUDIO_DATA_DIR, 'montage-check', 'toy.json');
+  const row = () => publishState('toy').checks.find((c) => c.group === 'Проверка монтажа');
+  assert.equal(montageCheckRow('ep2-toy'), null, 'нет ролика монтажа: строки нет');
+  assert.ok(row().ok === false && row().warn === true && /не проверен: python studio\/tools\/montage_check\.py toy/.test(row().text), 'не проверен: совет с командой, выпуск не держит');
+  fs.mkdirSync(path.dirname(resFile), { recursive: true });
+  const res = { film: 'toy', ok: true, problems: [], notes: ['картинка стоит дольше 1,5 с, мест 2: 0:10 (1.8 с), 0:40 (2.0 с)'], facts: { lufs: -14.1, peak: -1.2, chapters: 9, tracks: 7 }, size: mst.size, mtime: mst.mtimeMs / 1000 };
+  fs.writeFileSync(resFile, JSON.stringify(res));
+  assert.ok(row().ok === true && !row().warn && /проверен, чисто: громкость -14\.1 LUFS, пик -1\.2 dBFS/.test(row().text) && /картинка стоит/.test(row().text), row().text);
+  fs.writeFileSync(resFile, JSON.stringify({ ...res, ok: false, problems: ['громкость -11.2 LUFS, нужна -14', 'тишина дольше 1 с, мест 1: 3:05 (1.4 с)'] }));
+  assert.ok(row().ok === false && !row().warn && /нашла проблемы \(2\): громкость -11\.2 LUFS/.test(row().text), 'проблемы держат выпуск');
+  fs.writeFileSync(resFile, JSON.stringify({ ...res, size: mst.size + 5 }));
+  assert.ok(row().warn === true && /от прежней сборки ролика/.test(row().text), 'итог другой сборки не годится');
+  console.log('publish_music_test: 17 случаев прошли');
 } finally {
   fs.rmSync(box, { recursive: true, force: true });
 }

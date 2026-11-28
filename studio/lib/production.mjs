@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFile } from 'node:child_process';
-import { SERIES, TAKES, EXT, readJson, fileInfo, statSafe } from './common.mjs';
+import { SERIES, DATA, TAKES, EXT, readJson, fileInfo, statSafe } from './common.mjs';
 import { parseCheck } from './state.mjs';
 import { filmReview, byRu, FILM_ID, montageReview } from './review.mjs';
 import { finalState, finalWords } from './finalrun.mjs';
@@ -402,6 +402,23 @@ export function montageMusic(epName) {
 
 /** Ролик на выпуск: мастер из master/, а без него одобренный монтаж (mr: review.mjs montageReview). Монтаж, который не
  *  одобрен (собран до финала анимации, ждёт решения, нужны правки), не в счёт, и строка говорит почему. */
+/**
+ * Строка «Проверка монтажа» списка выпуска: итог studio/tools/montage_check.py по ролику монтажа фильма (громкость,
+ * тишина, чёрное, главы, музыка описания, реплики монтажа; монтажёр запускает проверку последним шагом сборки).
+ * Итог годится, только если он про этот самый ролик (размер и время файла те же): после новой сборки прежний итог
+ * ничего не говорит. Проблемы выпуск держат; не проверенный ролик это совет с командой. null: ролика монтажа нет.
+ */
+export function montageCheckRow(epName) {
+  const st = statSafe(path.join(SERIES, epName, 'edit', `${epName}-montage.mp4`));
+  if (!st) return null;
+  const cmd = `python studio/tools/montage_check.py ${epName}`;
+  const r = readJson(path.join(DATA, 'montage-check', `${epName}.json`), null);
+  const same = !!r && r.size === st.size && Math.abs(Number(r.mtime) * 1000 - st.mtimeMs) < 2000;
+  if (!same) return { ok: false, warn: true, text: `монтаж после сборки не проверен${r ? ' (итог есть, но от прежней сборки ролика)' : ''}: ${cmd} (длина против карты, громкость, тишина, чёрное, главы, музыка описания, реплики монтажа)` };
+  if (!r.ok) return { ok: false, text: `проверка монтажа нашла проблемы (${r.problems.length}): ${r.problems.slice(0, 4).join('; ')}${r.problems.length > 4 ? ' ...' : ''}. После правки и сборки: ${cmd}` };
+  const f = r.facts || {};
+  return { ok: true, text: `монтаж после сборки проверен, чисто: громкость ${f.lufs} LUFS, пик ${f.peak} dBFS, тишины и чёрного нет, глав ${f.chapters}, треков ${f.tracks}${r.notes?.length ? `; ${r.notes[0]}` : ''}` };
+}
 export function releaseVideo(mfile, mr) {
   const gb = (f) => `${(f.size / 1024 ** 3).toFixed(2)} ГБ`;
   if (mfile) return { video: mfile, text: `мастер: ${mfile.name}, ${gb(mfile)}` };
@@ -502,6 +519,8 @@ export function publishState(epName = 'episode1') {
   const rv = releaseVideo(mfile, mr);
   add('Видео', !!rv.video, rv.text);
   if (rv.video) add('Видео', rv.video.size < 256 * 1024 ** 3, 'файл меньше 256 ГБ');
+  const mc = montageCheckRow(epName);
+  if (mc) add('Проверка монтажа', mc.ok, mc.text, mc.warn ? { warn: true } : {});
   // вручную: решает владелец
   for (const t of ['Указать, сделано ли видео для детей (решает владелец)', 'Проверить права на музыку и звуки', 'Выбрать время публикации', 'Включить тест обложек A/B/C в YouTube Studio']) add('Вручную при загрузке', null, t, { manual: true });
   // готовность: три обложки, названия, описание, теги, главы
