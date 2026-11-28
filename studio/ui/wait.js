@@ -130,6 +130,11 @@ function renderWatch() {
   const epi = episodeOf(q, r);
   const key = `${q.kind}/${q.ep}/${epi?.video?.url || ''}`;
   if (W.key === key && W.el && V.root.contains(W.el)) { W.r = r; drawHead(); drawDecide(); drawMarks(); return; }
+  // Собрана новая сборка того же ролика (адрес ролика сменился, 28.11.2026: владелец часами видел прежний монтаж):
+  // просмотр берёт её сам и остаётся на том же месте. Пока пишется правка, ролик под ней не меняется.
+  const same = !!W.key && W.q?.kind === q.kind && W.q?.ep === q.ep && !!W.video && !!epi?.video?.url && V.root.contains(W.el);
+  if (same && busy()) return;
+  const newBuild = same ? { t: W.video.currentTime || 0, paused: W.video.paused } : null;
   closeWatch();
   if (!epi?.video?.url) {
     V.root.replaceChildren(h('div', { class: 'wait-tab' }, backButton(),
@@ -137,7 +142,7 @@ function renderWatch() {
       h('div', { class: 'muted' }, V.data ? 'Когда ролик соберётся, он откроется здесь.' : 'Загружаю...')));
     return;
   }
-  buildWatch(q, r, epi, key);
+  buildWatch(q, r, epi, key, newBuild);
 }
 function backButton() {
   return h('button', { class: 'btn small ghost watch-back', type: 'button', onclick: () => leave() }, '← Ждёт тебя');
@@ -153,7 +158,7 @@ function closeWatch() {
   W = { key: null };
 }
 
-function buildWatch(q, r, epi, key) {
+function buildWatch(q, r, epi, key, newBuild = null) {
   const segs = segsOf(epi, r, q.kind);
   const total = Number(epi.duration) || (segs.length ? segs.at(-1).start + segs.at(-1).dur : 0);
   const title = r?.title || q.ep;
@@ -202,9 +207,11 @@ function buildWatch(q, r, epi, key) {
     const at = back ?? V.ctx.at;
     if (at != null && Number.isFinite(Number(at))) video.currentTime = Number(at);
     tick();
-    if (back == null) video.play().catch(() => { /* без звука браузер может не дать начать сам: кнопка плеера */ });
+    if (newBuild) { video.currentTime = Math.max(0, Math.min(newBuild.t, (video.duration || newBuild.t) - 0.5)); tick(); }
+    if (newBuild ? !newBuild.paused : back == null) video.play().catch(() => { /* без звука браузер может не дать начать сам: кнопка плеера */ });
   }, { once: true });
   drawHead(); drawMarks(); drawDecide(); tick();
+  if (newBuild) toast(q.kind === 'montage' ? 'Собран новый монтаж: показан он, место то же' : 'Собран новый ролик: показан он, место то же');
 }
 
 /** заголовок: название выпуска приходит с /api/releases, и по прямой ссылке (#wait/draft/...) — позже ролика */

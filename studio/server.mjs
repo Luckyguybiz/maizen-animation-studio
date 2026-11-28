@@ -501,7 +501,8 @@ async function sendFile(req, res, abs, extra = null) {
   let st;
   try { st = await fsp.stat(abs); } catch { return fail(res, 404, 'нет файла'); }
   if (!st.isFile()) return fail(res, 404, 'нет файла');
-  if (req.method !== 'HEAD' && EXT.video.has(path.extname(abs).toLowerCase())) { watchVideo(res); useVideo(abs, res); }
+  const video = EXT.video.has(path.extname(abs).toLowerCase());
+  if (req.method !== 'HEAD' && video) { watchVideo(res); useVideo(abs, res); }
   const type = MIME[path.extname(abs).toLowerCase()] || 'application/octet-stream';
   const etag = `W/"${st.size.toString(16)}-${Math.floor(st.mtimeMs).toString(16)}"`;
   const head = { 'content-type': type, 'accept-ranges': 'bytes', etag, 'last-modified': st.mtime.toUTCString(), 'cache-control': 'no-cache', 'x-content-type-options': 'nosniff', ...(extra || {}) };
@@ -517,12 +518,44 @@ async function sendFile(req, res, abs, extra = null) {
     if (start == null || start > end || start >= size) { res.writeHead(416, { 'content-range': `bytes */${size}` }); return res.end(); }
     res.writeHead(206, { ...head, 'content-range': `bytes ${start}-${end}/${size}`, 'content-length': end - start + 1 });
     if (req.method === 'HEAD') return res.end();
+    if (video) return sendVideo(res, abs, start, end, st);
     return pipe(fs.createReadStream(abs, { start, end }), res);
   }
   if (req.headers['if-none-match'] === etag) { res.writeHead(304, head); return res.end(); }
   res.writeHead(200, { ...head, 'content-length': size });
   if (req.method === 'HEAD') return res.end();
+  if (video && size > 0) return sendVideo(res, abs, 0, size - 1, st);
   pipe(fs.createReadStream(abs), res);
+}
+/**
+ * Ролик отдаётся кусками, и между кусками файл закрыт (28.11.2026). Раньше ответ держал файл открытым, пока плеер не
+ * дочитает его до конца, а плеер на паузе не дочитывает никогда: Windows не даёт подменить открытый файл, и новая
+ * сборка монтажа свадьбы почти 4 часа ждала в .tmp.mp4 (os.replace: WinError 5), пока в чьей-то вкладке стоял на
+ * паузе прежний ролик; владелец всё это время видел старый. Теперь файл открыт только на время чтения куска
+ * (миллисекунды), пока сервер ждёт клиента, он свободен. Файл подменили посреди ответа: этот ответ обещал байты
+ * прежнего файла, поэтому он обрывается; плеер спросит снова и получит новый ролик (страница видит новый адрес с ?v=).
+ */
+const VIDEO_CHUNK = 1 << 20;
+async function sendVideo(res, abs, start, end, st) {
+  let pos = start, closed = false;
+  res.on('close', () => { closed = true; });
+  try {
+    while (pos <= end && !closed) {
+      const want = Math.min(VIDEO_CHUNK, end - pos + 1), buf = Buffer.allocUnsafe(want);
+      let got = 0, fh = null;
+      try {
+        fh = await fsp.open(abs, 'r');
+        const now = await fh.stat();
+        if (now.size !== st.size || Math.floor(now.mtimeMs) !== Math.floor(st.mtimeMs)) { res.destroy(); return; }
+        got = (await fh.read(buf, 0, want, pos)).bytesRead;
+      } finally { if (fh) await fh.close().catch(() => {}); }
+      if (!got) { res.destroy(); return; }
+      pos += got;
+      if (closed) return;
+      if (!res.write(got === want ? buf : buf.subarray(0, got))) await new Promise((done) => { const go = () => { res.off('drain', go); res.off('close', go); done(); }; res.on('drain', go); res.on('close', go); });
+    }
+    if (!closed) res.end();
+  } catch { try { res.destroy(); } catch { /* */ } }
 }
 function pipe(stream, res) {
   stream.on('error', () => { try { res.destroy(); } catch { /* */ } });
