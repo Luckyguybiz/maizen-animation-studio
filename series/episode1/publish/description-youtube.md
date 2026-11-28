@@ -8,7 +8,7 @@ Click here for details → https://maizen.com/usage-guidelines/
 A bat brings JJ a strange letter: his own sister, under the spell of a dark book of love spells, has planned a wedding... with JJ! Mikey promises to guard his best friend day and night, but the Dark Sister has a few tricks left, and one of them hits Mikey right in the heart. Can JJ find the cure before the wedding bells ring?
 
 Music by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0, http://creativecommons.org/licenses/by/4.0/
-"Sneaky Snitch", "Quirky Dog", "Run Amok", "Marty Gots a Plan", "Hyperfun", "Life of Riley", "Canon in D Major", "Pixel Peeker Polka - faster", "Merry Go" Kevin MacLeod (incompetech.com)
+"Scheming Weasel faster", "Sneaky Snitch", "Quirky Dog", "Run Amok", "Marty Gots a Plan", "Hyperfun", "Life of Riley", "Canon in D Major", "Pixel Peeker Polka - faster", "Merry Go" Kevin MacLeod (incompetech.com)
 
 #maizen #minecraft #animation
 

@@ -5,22 +5,23 @@ A bat brings JJ a strange letter: his own sister, under the spell of a dark book
 Chapters:
 0:00 What Happened?!
 0:17 The Book of Love Spells
-0:59 The Whole Town Knows
-2:25 Love Spell Missed!
-3:09 Peekaboo Chase
-4:21 Bodyguard Mikey
-6:43 Mikey Is Charmed
-8:17 The Cake Trap
-10:02 Looking for the Cure
-12:19 Brewing the Potion
-13:42 The Wedding
-15:54 Stop the Wedding!
-17:22 Cake in the Face!
-18:50 The Party
-20:21 One More Letter...
+0:56 The Whole Town Knows
+2:13 Love Spell Missed!
+2:56 Peekaboo Chase
+4:01 Bodyguard Mikey
+6:17 Mikey Is Charmed
+7:50 The Cake Trap
+9:29 Looking for the Cure
+11:31 Brewing the Potion
+12:42 The Wedding
+14:45 Stop the Wedding!
+16:08 Cake in the Face!
+17:31 The Party
+18:52 One More Letter...
 
 Music:
 Music by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0, http://creativecommons.org/licenses/by/4.0/
+"Scheming Weasel faster" Kevin MacLeod (incompetech.com)
 "Sneaky Snitch" Kevin MacLeod (incompetech.com)
 "Quirky Dog" Kevin MacLeod (incompetech.com)
 "Run Amok" Kevin MacLeod (incompetech.com)
