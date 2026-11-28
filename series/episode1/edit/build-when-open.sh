@@ -45,5 +45,14 @@ if [ $rc -ne 0 ]; then
 fi
 node studio/bin/tempo.mjs series/episode1/edit/montage-plan.json --save episode1-montage | head -8
 python series/tools/chapters.py episode1 --map series/episode1/edit/episode1-montage.map.json
+# проверка монтажа последним шагом (инженер студии по слову координатора, 28.11.2026; studio/tools/montage_check.py):
+# размер, звук, длина против карты, -14 LUFS и пик, тишина и чёрное, главы и треки описания, реплики монтажа.
+# Код 7: проблемы названы строками «ПРОБЛЕМА», итог в studio/data/montage-check/episode1.json, выпуск держится
+python studio/tools/montage_check.py episode1
+mc=$?
+if [ $mc -ne 0 ]; then
+  ev --status error --msg "проверка монтажа episode1: код $mc (studio/data/montage-check/episode1.json), нужен монтажёр"
+  exit $mc
+fi
 ev --status done --video series/episode1/edit/episode1-montage.mp4 --msg "монтаж эпизода 1 собран сам после принятого финала: ролик на сайте проверки, ждёт одобрения монтажа"
 echo "готово $(date +%H:%M:%S)"

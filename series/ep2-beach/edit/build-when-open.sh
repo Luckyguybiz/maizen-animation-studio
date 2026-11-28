@@ -40,5 +40,14 @@ if [ $rc -ne 0 ]; then
 fi
 node studio/bin/tempo.mjs series/ep2-beach/edit/montage-plan.json --save ep2-beach-montage-v4 | head -8
 python series/tools/chapters.py ep2-beach --map series/ep2-beach/edit/ep2-beach-montage.map.json
+# проверка монтажа последним шагом (инженер студии по слову координатора, 28.11.2026; studio/tools/montage_check.py):
+# размер, звук, длина против карты, -14 LUFS и пик, тишина и чёрное, главы и треки описания, реплики монтажа.
+# Код 7: проблемы названы строками «ПРОБЛЕМА», итог в studio/data/montage-check/ep2-beach.json, выпуск держится
+python studio/tools/montage_check.py ep2-beach
+mc=$?
+if [ $mc -ne 0 ]; then
+  ev --status error --msg "проверка монтажа ep2-beach: код $mc (studio/data/montage-check/ep2-beach.json), нужен монтажёр"
+  exit $mc
+fi
 ev --status done --video series/ep2-beach/edit/ep2-beach-montage.mp4 --msg "монтаж пляжа собран сам после открытия ворот: ролик на сайте проверки, ждёт одобрения монтажа"
 echo "готово $(date +%H:%M:%S)"
