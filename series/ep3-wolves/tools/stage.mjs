@@ -462,6 +462,29 @@ const ROOM = { x0: -100 + 0.7, x1: -82.5 - 0.7, z0: -10 + 0.7, z1: 2.5 - 0.7, y0
 const inRoom = (p) => p[0] > ROOM.x0 - 0.7 && p[0] < ROOM.x1 + 0.7 && p[1] > ROOM.z0 - 0.7 && p[1] < ROOM.z1 + 0.7;
 const STRIP = (text) => text.replace(/\[[^\]]*\]\s*/g, '').replace(/\s+/g, ' ').trim();
 // the lenses the fixer changed (series/ep3-wolves/tools/fix.mjs): series/ep3-wolves/fix/<scene>.json, { beat: { az, lens, cut } }
+/**
+ * An accept mark of the fixer is bound to the beat of the script, never to a shot number of the scene (as the first
+ * film's marks are since 26.11.2026, series/tools/stagekit.mjs): a fit to the voice takes cuts a long line by a second
+ * angle or takes one away, the numbers of the shots after it move, and a mark by number would sit on the next shot and
+ * hide its gap (the lessons audit of 28.11.2026, cause 6: all 234 marks of this film were written by number).
+ *   { gap, beat, cut, cuts }   shot `cut` (0-based) of beat `beat` while the beat is cut in `cuts` shots, as it was when
+ *                              the mark was made; cut another way: every shot of the beat
+ *   { gap: 'kind who@N' }      the older form: shot N of the scene, kept as it is (fix.mjs --rebeat turns it over)
+ */
+export function acceptShots(a, beatOf) {
+  if (a.beat === undefined) { const m = /@(\d+)$/.exec(a.gap); return m ? (Number(m[1]) >= 1 && Number(m[1]) <= beatOf.length ? [Number(m[1])] : []) : null; }
+  const shots = beatOf.flatMap((b, k) => (b === a.beat ? [k + 1] : []));
+  return shots.length === a.cuts && a.cut < shots.length ? [shots[a.cut]] : shots;
+}
+/** The fixer accepts gap `kind who` in shot `shot` (1-based) of the scene: written by its beat. True when the mark is new. */
+export function markAccept(fixes, beatOf, gap, shot, why) {
+  const beat = beatOf[shot - 1];
+  if (beat === undefined) return false;
+  const list = (fixes._accept ??= []), shots = beatOf.flatMap((b, k) => (b === beat ? [k + 1] : []));
+  if (list.some((x) => x.gap.replace(/@\d+$/, '') === gap && (acceptShots(x, beatOf) ?? [shot]).includes(shot))) return false;
+  list.push({ gap, beat, cut: shots.indexOf(shot), cuts: shots.length, why });
+  return true;
+}
 export const loadFixes = (id) => { const f = path.join(EP, 'fix', `${id}.json`); return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : {}; };
 export { solidAt };
 export function buildScene(sc, takes = {}, fixes = loadFixes(sc.id)) {
@@ -1016,7 +1039,11 @@ export function buildScene(sc, takes = {}, fixes = loadFixes(sc.id)) {
     for (const x of a.act ?? []) if (x.do === 'snore') x.lying = true;
     if (s.cam.on === id) s.cam.back = true;
   }
-  for (const a of fixes._accept ?? []) plan.accept.push(a);
+  // (a mark bound to a beat goes to the shots that beat has in this build; a mark of the older form goes as it is)
+  for (const a of fixes._accept ?? []) {
+    if (a.beat === undefined) { plan.accept.push(a); continue; }
+    for (const n of acceptShots(a, beatOf)) plan.accept.push({ gap: `${a.gap}@${n}`, why: a.why });
+  }
   for (const a of sc.accept ?? []) beatOf.forEach((b, k) => { if (b === a.beat) plan.accept.push({ gap: a.who === '-' ? `${a.kind}@${k + 1}` : `${a.kind} ${a.who}@${k + 1}`, why: a.why }); });
   // heroes the script puts up on purpose (a baby in a carried basket, a rider on a wolf, a baby held up, a cart's deck):
   // nothing of the world under them, and that is meant
