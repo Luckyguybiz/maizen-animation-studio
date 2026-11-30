@@ -1,0 +1,68 @@
+# Video 8 «Vampire JJ Bites Mikey Before SUNRISE?!» (draft, 01.12.2026). Our own story: the reference gives the theme
+# only (a vampire bites his friend; the cure before dawn). 15 scenes v01-v15, about 8 minutes with the voices.
+# The world is the town of episode 1 (series/world/town.json), nothing new to build: JJ's room x -52.5..-35,
+# z -38..-20, its door x -45..-40 at z -20, the yard south to the street z 0; the market stalls x -85..-72 at
+# z -22.5..-20 (behind them the hiding spot of s09, (-76.5,-25.5)); the square, the fountain x -122..-100, z -10..11,
+# its south rim (-111,13), the town lamp (-111.25,-30.6); the pink house x 37.5..60, z -38..-22.5, its door
+# x 47.5..52.5 at z -20, the garden (62,-10). Coordinates in studs (1 block = 2.5); yaw 0 north (-z), 180 south.
+# Roles: JJ, MIK, SISL, VIL, VIL2 as in episode 1; new: JJV (jj_vampire), MIKV (mikey_vampire) (README).
+# Kids' film: the vampires are hungry, not scary; a bite is a nibble on the arm, no blood anywhere.
+# Tags in square brackets are for Eleven v4; they are not shown in subtitles.
+
+# Act 1: the cape.
+
+=== v01 | Крючок: ночью у фонтана | light=blocky-moon
+cast MIK JJV
+put MIK -108,12,180 carry_front worry
+put JJV -116,4,90 vamp_creep smug
+beat wide MIK dur=2.0 | MIK hold cake scale=0.4 | MIK@0.2: [whispers] JJ? Is that you? | snd mob/bat/takeoff @0.6 -6 | MIK turn 90 @1.0
+beat low JJV | JJV lift 0.6 @0.2 | JJV pose vamp_creep @0.1 | JJV: Mikey... hold still. It won't hurt! | fx spell JJV @0.2 dur=1.4 color=200,30,40
+beat face MIK | MIK face fear @0.1 | MIK pose jolt_startle @0.1 | MIK: JJ?! Why are your eyes RED?! | fx sweat MIK @0.3 | cam punch=0.2 punch_t=0.3
+beat close JJV | JJV face smug @0.1 | JJV: [laughs] Just a tiny nibble! | fx flash JJV @0.6 color=200,30,40 | snd note/bassattack @0.6 -4
+beat wide JJV dur=2.0 | JJV walk -110,11 run @0.0 dur=0.6 | touch push JJV MIK @0.7 | fx crit MIK @0.8 | MIK@0.8: [screams] NOOO! | fx flash MIK @1.2 color=255,255,255 | cam shake=0.5 shake_t=0.8
+beat face MIK | MIK face dizzy @0.1 | fx dizzy MIK @0.1 dur=1.2 | MIK: How did my best friend become a VAMPIRE?! | snd note/bass @0.4 -6
+
+=== v02 | Шесть часов назад: вечер кино и посылка | light=blocky-sunset doors=open
+cast JJ MIK
+put JJ -46,-31,180 sit_ground joy
+put MIK -42,-31,180 sit_ground worry
+beat wide JJ dur=2.4 | tag 0.1 2.2 SIX HOURS EARLIER | MIK hold cake scale=0.4 | MIK@0.3: Movie night! Vampire marathon! | snd note/harp @0.2 -10
+beat medium JJ | JJ pose hands_up_small @0.2 | JJ face smug @0.2 | JJ: Lights off. Spooky mode ON! | snd random/wood_click @0.6 -8
+beat close MIK | MIK face fear @0.2 | MIK pose hands_up_small @0.3 | MIK: Vampires aren't real... right, JJ?
+beat medium JJ | JJ face laugh @0.2 | JJ pose laugh_bend @0.3 | JJ: [laughs] Of course not! You're scared of a movie!
+beat wide JJ dur=2.2 | prop bat_mail -42.5,1.6,-13 180 0.0625 to=-44,4.2,-29.5 tm=0.1 dur=1.6 | snd mob/bat/takeoff @0.1 -6 | MIK pose jolt_startle @0.9 | MIK@1.0: A BAT!
+beat close MIK | MIK face fear @0.1 | MIK pose scared_hands_up @0.2 | MIK: It's a sign! It's a vampire sign! | fx sweat MIK @0.3
+beat medium JJ | set JJ pose=stand_smile | JJ hold letter scale=0.28 | JJ pose hold_item_forward @0.3 | JJ: It's a package. "For JJ. A Halloween costume." | prop bat_mail -44,4.4,-29.8 0 0.0625 to=-42.5,1.6,-12 tm=0.1 dur=1.2
+beat close JJ | JJ face joy @0.2 | JJ: A cape! And fangs! The party's tomorrow! | fx sparkles JJ @0.3
+beat close MIK | MIK face worry @0.2 | MIK: Who sends a costume by BAT?
+beat medium JJ | JJ face smug @0.2 | JJ pose shrug @0.3 | JJ: A very cool friend. Obviously.
+
+=== v03 | Плащ не снимается | light=blocky-sunset doors=open
+cast JJ MIK JJV
+put JJ -46,-29,180 stand_smile joy
+put MIK -41,-31,90 stand_neutral worry
+put JJV off
+beat full JJV cast=JJV | set JJ off | set JJV at=-46,-29,180 pose=power_spread face=smug | fx poof JJV @0.0 | fx sparkles JJV @0.2 color=200,30,40 | JJV: Ta-da! Count JJ! | snd random/pop @0.0 -6
+beat medium JJV | JJV pose vamp_creep @0.2 | JJV: [laughs] I want to eat... your COOKIES! | JJV face laugh @0.3
+beat close MIK | MIK face laugh @0.2 | MIK pose point_laugh @0.3 | MIK: [laughs] Your red eyes look so real!
+beat medium JJV | JJV pose power_spread @0.2 | JJV turn 360 @0.3 dur=0.8 | JJV@0.3: [laughs] Swoosh! Count JJ's cape! | fx sweep JJV @0.4
+beat medium JJV | JJV pose pull_back @0.2 | JJV face worry @0.6 | JJV: Okay, fun's over. Off with the cape... | fx sweat JJV @0.9
+beat full JJV | JJV pose pull_back @0.1 | JJV lift 0.3 @0.6 | JJV pose pull_back @1.0 | JJV: Hnnngh! It won't come OFF! | fx dust JJV @0.6 tex=oak_planks
+beat wide JJV dur=2.2 | JJV lift 2.0 @0.3 dur=0.8 | JJV pose scared_hands_up @0.4 | JJV face surprise @0.4 | JJV@0.5: Whoa! I'm FLOATING! | MIK pose jolt_startle @0.6
+beat close MIK | MIK face surprise @0.1 | MIK: Cool trick! How do you do that?!
+beat wide JJV dur=2.0 | JJV lift -2.0 @0.2 dur=0.6 | JJV pose fall_back @0.8 | fx land JJV @1.1 | snd damage/fallsmall @1.1 -6 | JJV@0.9: Oof!
+beat face JJV | JJV face fear @0.1 | JJV: It's NOT a trick! | cam punch=0.2 punch_t=0.3 | snd note/bass @0.3 -6
+
+=== v04 | Обрыв акта 1: «ты пахнешь вкусно» | light=blocky-moon doors=open
+cast JJV MIK
+put JJV -46,-29,180 stand_worried worry
+put MIK -41,-31,90 stand_neutral worry
+beat medium MIK | MIK hold letter scale=0.28 | MIK pose hold_item_forward @0.2 | MIK: There's a note! "Whoever wears this cape..."
+beat close MIK | MIK face fear @0.3 | MIK: "...becomes a REAL vampire. If the sun rises... it's FOREVER." | fx sweat MIK @0.6
+beat face JJV | JJV face fear @0.1 | JJV: FOREVER?! I don't want to be a vampire forever! | fx tears JJV @0.4 dur=1.2
+beat close MIK | MIK face worry @0.2 | MIK pose hand_on_chest @0.3 | MIK: Don't worry, buddy. We'll fix it. Somehow.
+beat medium MIK | MIK hold cake scale=0.4 | MIK pose hold_item_forward @0.3 | MIK: Have some cake! Cake fixes everything!
+beat close JJV | JJV pose eat_bite @0.2 | fx eat JJV @0.3 | JJV face dizzy @0.7 | JJV: Blech! Cake tastes like... DUST! | snd random/eat1 @0.3 -6
+beat medium JJV | JJV turn 30 @0.2 | JJV face love @0.4 | JJV pose vamp_creep @0.6 | JJV: But YOU smell... really yummy, Mikey. | fx spell JJV @0.6 dur=1.0 color=200,30,40
+beat face MIK | MIK face fear @0.1 | MIK pose scared_hands_up @0.2 | MIK: [gasps] Uh-oh. | cam punch=0.25 punch_t=0.2
+beat wide MIK dur=2.0 | MIK walk -42.5,-16 -42.5,-4 run @0.1 dur=1.2 | MIK@0.2: [screams] RUN, MIKEY, RUN! | JJV lift 0.6 @0.6 | fx flash JJV @1.4 color=200,30,40 | snd note/bassattack @1.4 -3

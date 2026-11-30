@@ -1,0 +1,68 @@
+# Act 3: the recipe. The sister stops the vampires with the town lamp's glowing stone, the Sunrise Potion recipe, three
+# ingredients before dawn; the cliff: one bottle for two vampires, and the sky is turning pink.
+
+=== v08 | Сестра и свет фонаря | light=blocky-moon
+cast SISL MIKV JJV
+put SISL -104,6,90 scared_hands_up fear
+put MIKV -101,7,-90 vamp_creep love
+put JJV -108,10,90 stand_worried fear
+beat medium JJV | JJV walk -103,6.5 run @0.0 dur=0.5 | JJV pose cop_stop @0.5 | JJV: NOT my sister! | touch push JJV MIKV @0.7 | fx dust JJV @0.3 tex=stone_bricks
+beat close SISL | SISL face anger @0.2 | SISL hold glow scale=0.25 | SISL pose hold_up_trophy @0.3 | SISL: Back off, both of you! | fx flash SISL @0.6 color=255,240,170 | fx sparkles SISL @0.6 color=255,230,120
+beat close JJV | JJV face fear @0.1 | JJV pose flinch @0.2 | JJV: Sis! It's me, JJ! Don't shine it at me!
+beat wide MIKV dur=2.0 | MIKV pose scared_hands_up @0.1 | JJV pose scared_hands_up @0.15 | MIKV@0.2: [screams] AAAH! The LIGHT! | JJV@0.7: It burns my eyes! | MIKV walk -98,8 @0.3 dur=0.6 | JJV walk -110,12 @0.3 dur=0.6
+beat medium SISL | SISL hold glow scale=0.25 | SISL face smug @0.2 | SISL: The glowing stone from the town lamp. Works every time.
+beat close JJV | JJV face sad @0.2 | JJV pose hand_on_chest @0.3 | JJV: Sis, it was a cursed cape! And I bit Mikey! | fx tears JJV @0.6 dur=1.2
+beat medium SISL | SISL hold letter scale=0.28 | SISL pose hold_item_forward @0.2 | SISL: Let me see that note... There's more on the back!
+beat close MIKV | MIKV face sad @0.2 | MIKV pose hands_up_small @0.3 | MIKV: Is it a recipe for cake? Please be cake.
+beat close SISL | SISL face surprise @0.2 | SISL: "The Sunrise Potion. A golden apple. A pink flower. Fountain water."
+beat close SISL | SISL face worry @0.2 | SISL: "Drink it before the first ray of sun." | tag 0.2 2.2 3 HOURS TO SUNRISE
+
+=== v09 | Золотое яблоко: можно войти? | light=blocky-moon
+cast JJV MIKV SISL VIL
+put JJV -74,-14,0 stand_worried worry
+put MIKV -78,-14,0 stand_neutral joy
+put SISL -70,-13,0 stand_worried calm
+put VIL -81.5,-25,180 sad_slump closed
+beat wide JJV dur=2.2 | tag 0.1 2.0 1/3 GOLDEN APPLE | JJV walk -78,-18 @0.2 dur=0.8 | JJV pose push_hands @1.1 | JJV@1.1: Ow! | fx crit JJV @1.1 | snd damage/hit1 @1.1 -8
+beat close JJV | JJV face surprise @0.1 | JJV pose push_hands @0.2 | JJV: An invisible wall?! I can't get behind the stall!
+beat wide MIKV dur=2.0 | MIKV walk -79,-18 run @0.1 dur=0.5 | MIKV pose push_hands @0.6 | fx crit MIKV @0.7 | snd damage/hit1 @0.7 -8 | MIKV@0.7: Ow! My nose!
+beat medium SISL | SISL pose open_palms_explain @0.2 | SISL: Vampires can't go in anywhere without an invitation!
+beat close MIKV | MIKV face smug @0.2 | MIKV pose wave_hi @0.3 | MIKV: [whispers] Mister! Can we come in? Pretty please?
+beat medium VIL | VIL snore @0.1 | VIL face closed @0.1 | VIL lift 0.2 @0.5 | VIL: Hmm-hmm... | snd mob/villager/idle2 @0.4 -10
+beat close JJV | JJV face joy @0.2 | JJV: That's a yes! A sleepy yes! | JJV walk -80,-21 @0.4 dur=0.6
+beat full JJV | JJV hold golden scale=0.25 | JJV pose hold_up_trophy @0.2 | fx sparkles JJV @0.3 color=255,220,90 | snd random/levelup @0.3 -10 | JJV@0.3: Got it!
+beat medium VIL | VIL snore @0.2 | VIL turn 30 @0.6 | VIL: Hmm... mmm... | snd mob/villager/idle1 @0.5 -12 | JJV pose sneak @0.3
+beat medium MIKV | MIKV pose show_money_r @0.2 | MIKV: [whispers] One emerald. We're vampires, not thieves! | MIKV drop
+
+=== v10 | Розовый цветок и укус не туда | light=blocky-moon
+cast JJV MIKV SISL
+put JJV 62,-10,0 stand_worried worry
+put MIKV 58,-12,0 stand_neutral joy
+put SISL 66,-8,0 stand_worried calm
+beat wide JJV dur=2.2 | tag 0.1 2.0 2/3 PINK FLOWER | JJV pose dizzy_sway @0.4 | JJV face dizzy @0.4 | fx dizzy JJV @0.5 dur=1.2 | JJV@0.5: I feel weaker every minute...
+beat close SISL | SISL face worry @0.2 | SISL pose hand_on_chest @0.3 | SISL: Hang on, JJ. Two more things.
+beat medium MIKV | MIKV hold flower scale=0.4 | MIKV pose hold_up_trophy @0.2 | MIKV: Found one! The pinkest flower in town!
+beat close MIKV | MIKV face love @0.2 | MIKV: It looks like... a strawberry cupcake. | fx hearts MIKV @0.4 dur=1.0 rate=2
+beat close MIKV | MIKV pose eat_bite @0.2 | fx eat MIKV @0.3 | snd random/eat1 @0.3 -6 | MIKV@0.6: Chomp!
+beat face JJV | JJV face anger @0.1 | JJV: MIKEY! You BIT the flower! | fx angry JJV @0.3 | cam punch=0.2 punch_t=0.3
+beat close MIKV | MIKV face sad @0.2 | MIKV pose shrug @0.3 | MIKV: Sorry! Vampire reflexes!
+beat close JJV | JJV face anger @0.1 | JJV pose angry_fists @0.2 | JJV: Mikey, we have ONE hour! | fx sweat JJV @0.4
+beat medium SISL | SISL walk 64,-11 @0.1 dur=0.5 | SISL hold flower scale=0.4 | SISL pose hold_up_trophy @0.6 | SISL: I'll carry the flowers. Nobody bites anything. | fx sparkles SISL @0.6 color=255,140,200
+beat wide SISL dur=2.0 | SISL walk 50,-4 run @0.1 dur=1.2 | JJV walk 52,-2 run @0.2 dur=1.2 | MIKV walk 54,0 run @0.3 dur=1.2 | SISL@0.2: To the fountain! Hurry! | tag 0.2 1.8 1 HOUR TO SUNRISE
+
+=== v11 | Обрыв акта 3: одна бутылка на двоих | light=blocky-sunset
+cast SISL JJV MIKV
+put SISL -111,13,0 stand_neutral calm
+put JJV -114,15,0 stand_worried worry
+put MIKV -108,15,0 stand_worried worry
+beat wide SISL dur=2.2 | tag 0.1 2.0 3/3 FOUNTAIN WATER | SISL hold potion scale=0.25 | SISL pose reach_window @0.3 | fx sparkles SISL @0.6 color=120,180,255 | snd liquid/splash @0.6 -8 | SISL@0.6: Fountain water!
+beat medium SISL | SISL hold potion scale=0.25 | SISL pose hold_item_forward @0.2 | SISL: Apple... flower... water. Shake it! | fx runes SISL @0.4 dur=1.2 color=255,160,220
+beat close MIKV | MIKV face love @0.2 | MIKV: Can I lick the bottle after? | fx hearts MIKV @0.4 dur=1.0 rate=2
+beat close SISL | SISL face anger @0.1 | SISL: NO.
+beat wide SISL dur=2.0 | fx spell SISL @0.0 dur=1.6 color=255,160,220 | fx flash SISL @0.8 color=255,200,230 | snd mob/evocation_illager/cast2 @0.3 -6 | JJV@0.9: [gasps] It's glowing!
+beat close SISL | SISL hold potion scale=0.25 | SISL pose hold_up_trophy @0.2 | SISL: The Sunrise Potion! | fx sparkles SISL @0.3 color=255,160,220 | snd random/levelup @0.3 -8
+beat close SISL | SISL face fear @0.3 | SISL: Wait... it's only ONE small bottle.
+beat face MIKV | MIKV face surprise @0.1 | MIKV: Only enough for ONE vampire?!
+beat close SISL | SISL face sad @0.2 | SISL: The other one stays a vampire... forever.
+beat medium JJV | JJV pose look_up @0.2 | JJV face fear @0.3 | JJV: And look at the sky. It's turning PINK. | snd note/bell @0.4 -6
+beat face JJV | JJV face fear @0.1 | JJV: The sun is coming up! | cam punch=0.3 punch_t=0.4 | snd note/bassattack @0.6 -3
