@@ -3,6 +3,10 @@ voices of the owner's own ElevenLabs account the owner picked by ear; the villag
 
     python series/tools/voice-eleven.py [--only jj,mikey,villager] [--limit N] [--jobs 4] [--approved "слова владельца"]
                                         [--reroll "почему второй дубль"]
+    python series/tools/voice-eleven.py --ep ep6-prison [--scenes m01,m02] [--limit N] --approved "слова владельца"
+
+--ep: another film (series/<ep>/voice/wanted.json -> series/<ep>/voice/takes.json, the takes in E:/ai-voice/work/ep6/takes
+for ep6-prison); --scenes: only the lines of these scenes. Its stage.mjs then stages every line on the length of its take.
 
 Reads series/episode1/voice/wanted.json (stagekit.mjs, the keys made with VOICE_MODEL.model = eleven_multilingual_v2),
 writes E:/ai-voice/work/ep1/takes/<key>.wav and series/episode1/voice/takes.json {key: {file, seconds, alignment}}:
@@ -279,19 +283,49 @@ def villager(text, key):
         return out, w.getnframes() / w.getframerate()
 
 
+def takes_dir(ep):
+    """the folder of an episode's takes: episode1 -> ep1, ep6-prison -> ep6 (the voice source of its film.py), else the
+    episode's own name"""
+    if ep == 'episode1':
+        return f'{VOICE_ROOT}/ep1/takes'
+    m = re.match(r'ep(\d+)(-|$)', ep)
+    return f'{VOICE_ROOT}/ep{m.group(1)}/takes' if m else f'{VOICE_ROOT}/{ep}/takes'
+
+
 def main():
+    global VOICE, TAKES
     a = sys.argv[1:]
     only = set(a[a.index('--only') + 1].split(',')) if '--only' in a else None
     limit = int(a[a.index('--limit') + 1]) if '--limit' in a else None
     jobs = int(a[a.index('--jobs') + 1]) if '--jobs' in a else None
-    open_gate('episode1', 'voice-eleven', approved=a[a.index('--approved') + 1] if '--approved' in a else None,
-              reroll=a[a.index('--reroll') + 1] if '--reroll' in a else None)
+    # --ep: another film's lines (series/<ep>/voice/wanted.json, written by its stage.mjs); the takes go to its own
+    # folder and its own takes.json, the gate counts them against that film. The coordinator, 1 Dec 2026: the voices of
+    # the new films are ordered before the draft, so the scenes are staged on the lengths of their takes at once
+    ep = a[a.index('--ep') + 1] if '--ep' in a else 'episode1'
+    # --scenes m01,m02: only the lines of these scenes (the scenes whose text is frozen)
+    scenes = set(a[a.index('--scenes') + 1].split(',')) if '--scenes' in a else None
+    if ep != 'episode1':
+        VOICE = os.path.join(SERIES, ep, 'voice')
+        TAKES = takes_dir(ep)
+        if not os.path.exists(os.path.join(VOICE, 'wanted.json')):
+            sys.exit(f'нет {VOICE}/wanted.json: сначала постановка сцен эпизода (его tools/stage.mjs) пишет реплики без дубля')
+    # --dry: what would be ordered (lines, letters, voices) and nothing else: no gate, no request
+    dry = '--dry' in a
+    if not dry:
+        open_gate(ep, 'voice-eleven', approved=a[a.index('--approved') + 1] if '--approved' in a else None,
+                  reroll=a[a.index('--reroll') + 1] if '--reroll' in a else None, scenes=scenes)
     os.makedirs(TAKES, exist_ok=True)
     wanted = json.load(open(os.path.join(VOICE, 'wanted.json'), encoding='utf-8'))
     # the lines of the hand-made scenes 1-3 (extra.json, keyed «old-» for the Qwen takes): «el-» with the same hash
     # for the ElevenLabs takes (film.py voice_old reads them so)
-    for e in json.load(open(os.path.join(VOICE, 'extra.json'), encoding='utf-8')):
+    extra = os.path.join(VOICE, 'extra.json')
+    for e in (json.load(open(extra, encoding='utf-8')) if os.path.exists(extra) else []):
         wanted.append({**e, 'key': 'el-' + e['key'][len('old-'):], 'qwen': e['key']})
+    if scenes:
+        unknown = scenes - {w.get('scene') for w in wanted}
+        if unknown:
+            log(f'в wanted.json нет реплик сцен {sorted(unknown)} (у них все дубли есть, или их нет в постановке)')
+        wanted = [w for w in wanted if w.get('scene') in scenes]
     takes_file = os.path.join(VOICE, 'takes.json')
     takes = json.load(open(takes_file, encoding='utf-8')) if os.path.exists(takes_file) else {}
     todo, seen = [], set()
@@ -307,7 +341,18 @@ def main():
     if limit:
         todo = todo[:limit]
     skipped = sorted({w['voice'] for w in wanted if w['voice'] != 'villager' and not VOICES.get(w['voice'])})
-    if todo:
+    if dry:
+        by = {}
+        for w in todo:
+            by[w['voice']] = by.get(w['voice'], 0) + 1
+        letters = sum(len(w['text']) for w in todo if w['voice'] != 'villager')
+        log(f'{ep}: к заказу {len(todo)} реплик ({by}), букв {letters}; уже есть {len(takes)}; дубли в {TAKES}, список в {takes_file}')
+        for w in todo[:8]:
+            log(f'  {w.get("scene", "")} {w["voice"]}: {w["text"][:70]}')
+        return
+    # (the lenses of an approved plan are frozen before its lines change length: episode 1 only, the new films are
+    # voiced before their draft, nothing is approved yet)
+    if todo and ep == 'episode1':
         freeze_lenses()
     log(f'реплик к озвучке: {len(todo)} (уже есть {len(takes)}){f"; без голоса пока: {skipped}" if skipped else ""}')
     sets = {v: settings_of(i) for v, i in VOICES.items() if i and any(w['voice'] == v for w in todo)}
