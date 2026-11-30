@@ -18,7 +18,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const EP = path.resolve(HERE, '..');
 const SERIES = path.resolve(EP, '..');
-const ENGINE = path.resolve(SERIES, '..', 'sancho-engine');
+// (MAIZEN_ENGINE: a trial of an engine branch stages the scenes with that copy's stager; nothing else reads it here)
+const ENGINE = process.env.MAIZEN_ENGINE ? path.resolve(process.env.MAIZEN_ENGINE) : path.resolve(SERIES, '..', 'sancho-engine');
 const { Stage, takeKey } = await import(pathToFileURL(path.join(ENGINE, 'packages/backends/own/src/stager.ts')).href);
 
 // the sizes of the video's models and their frames, from wolf_props.py
@@ -50,6 +51,16 @@ export const SPEAKERS = {
   BOSS: { color: '#ff5555', voice: 'pillager_boss' }, PIL: { color: '#aaaaaa', voice: 'pillager_kind' }, PIL2: { color: '#aaaaaa', voice: 'pillager_sleepy' },
   VIL: { color: '#ffff55', voice: 'villager' }, VIL2: { color: '#ffff55', voice: 'villager' }, CAM: { color: '#ffffff' },
 };
+/**
+ * How a hero listens (the engine's stager, `listen`): `react` answers the end of a line it hears with one short pose
+ * and stands; the older `loop` shifts from pose to pose all the time it is silent. The owner on the wedding film,
+ * 27.11.2026: «куча моментов, где женщина в свадебном платье просто махает руками, ничего не происходит… супер
+ * скучно»; his word through the coordinator: videos 3-5 are staged without the loop (the lessons audit of 28.11.2026,
+ * cause 7: the stagers did not pass the field). An engine without the manner (before the merge of work/pack) does not
+ * read the field and stages the loop as before: the plans change on the first build with the merged engine, all of
+ * them at once, and the checks idle and frozen then name the silences that are too long (cut them in the script).
+ */
+export const LISTEN = 'react';
 const STYLE = { BJJ: 'fidgety', BJJ0: 'fidgety', BJJW: 'fidgety', DAD: 'plain', BMK: 'calm', BMKB: 'calm', BOSS: 'commanding', PIL: 'calm', PIL2: 'calm', VIL: 'calm', VIL2: 'calm', CAM: 'plain' };
 export const VOICE_MODEL = { model: 'eleven_v4', stability: 0.5, similarity: 0.75 };
 // the creatures: drawn as props of cells, a model a frame
@@ -503,7 +514,7 @@ export function buildScene(sc, takes = {}, fixes = loadFixes(sc.id)) {
     // (a hero asleep in bed has no gestures of its own: it rose to point and explain in its sleep, s48)
     life: true, steps: { look: 'reference' }, gestures: Object.fromEntries(castIds.filter((id) => sc.put[id]?.pose !== 'sleep_back').map((id) => [id, STYLE[id] ?? 'plain'])),
     // (more camera motion: the standard's change of the frame was under 10 in 39 scenes of 48)
-    rules: true, motion: 1.5, swing: 9, breath: 0.42, lineAt: 0.18, split: 1.7,
+    rules: true, motion: 1.5, swing: 9, breath: 0.42, lineAt: 0.18, split: 1.7, listen: LISTEN,
   });
   const standing = {};
   for (const id of humans) {
