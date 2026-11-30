@@ -29,7 +29,7 @@ fs.symlinkSync(path.join(main, 'packages/backends/b'), path.join(main, 'node_mod
 fs.symlinkSync(path.join(main, 'packages/gone'), path.join(main, 'node_modules/@sancho/gone'), 'junction');
 // the copy as they were made: node_modules is a link to the working engine's
 fs.symlinkSync(path.join(main, 'node_modules'), path.join(copy, 'node_modules'), 'junction');
-const run = (dir) => execFileSync(process.execPath, [path.join(dir, 'packages/backends/b/index.mjs')], { encoding: 'utf8' }).trim();
+const run = (dir) => execFileSync(process.execPath, [path.join(dir, 'packages/backends/b/index.mjs')], { encoding: 'utf8', windowsHide: true }).trim();
 
 assert.equal(run(main), 'main lib');
 assert.equal(run(copy), 'main lib', 'the defect: the copy asks package a by its name and gets the working engine');
