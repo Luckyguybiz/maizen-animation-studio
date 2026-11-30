@@ -7,6 +7,7 @@
 //   node studio/tools/engine-merge.mjs work/<тема> --dry        только проверить: можно ли сейчас
 //   node studio/tools/engine-merge.mjs work/<тема> --wait 20    ждать до 20 минут, пока движок освободится, и слить в ту же секунду
 //   node studio/tools/engine-merge.mjs --busy                   кто сейчас рисует на рабочем движке
+//   node studio/tools/engine-merge.mjs work/<тема> --tests      прогнать тесты движка на вершине ветки заранее (без слияния)
 //   node studio/tools/engine-merge.mjs work/<тема> --barrier [--picture "кто сказал и что"] [--dry]
 //        сверка и слияние одним билетом очереди: команда встаёт в очередь, в свой черёд (место одно, значит никто не
 //        рисует) сама гонит прогон парой рабочим движком и копией ветки и сливает, если ни один план не перестал
@@ -27,6 +28,9 @@
 // Перед слиянием прогон всех планов обязателен (engine-check.mjs на обоих движках одновременно): команда спрашивает
 // файл сравнения ключом --checked <after.json> и отказывает, если он старше 30 минут или снят не с этой вершины ветки
 // (или с коммита с тем же содержимым файлов: откат правки проверен прогоном коммита, к которому он возвращает).
+// Тесты (30.11.2026, проверка уроков: тесты при слиянии никто не гонял, standard-plan.test.ts стоял красным с 26.11):
+// перед слиянием гонятся тесты движка в копии, где выложена ветка (lib/enginetests.mjs, набор как у npm test). Красный
+// тест слияние останавливает. Итог помнится по вершине ветки: --tests гонит их заранее, чтобы барьер не держал очередь.
 // Картинка: прогон парой (engine-check --pair) сверяет ключи кусков каждого плана на обоих движках. Если слияние меняет
 // картинку нынешних фильмов, команда печатает, какие планы перерисуются, и отказывает (код 4) без слова, для каких
 // роликов правка: --picture "кто сказал и что" (26.11.2026: правка нормы прошла сверку промахов и сменила 161 план
@@ -38,8 +42,9 @@ import { PROJECT, DATA, parseArgv, sendEvent, sessionName, readJson } from '../l
 import { viaQueue } from '../lib/heavy.mjs';
 import { queueState } from '../lib/gpuq.mjs';
 import { pictureVerdict, pairBroke } from '../lib/enginekeys.mjs';
+import { testsFor, testsVerdict } from '../lib/enginetests.mjs';
 
-const a = parseArgv(process.argv.slice(2), ['dry', 'busy', 'help', 'no-push', 'barrier', 'live']);
+const a = parseArgv(process.argv.slice(2), ['dry', 'busy', 'help', 'no-push', 'barrier', 'live', 'tests']);
 if (a.help) { console.log(fs.readFileSync(new URL(import.meta.url), 'utf8').split('\n').filter((l) => l.startsWith('//')).map((l) => l.slice(3)).join('\n')); process.exit(0); }
 const ENGINE = path.join(PROJECT, 'sancho-engine');
 const git = (...args) => execFileSync('git', ['-C', ENGINE, ...args], { encoding: 'utf8', windowsHide: true }).trim();
@@ -111,6 +116,25 @@ async function merge({ head, pic, word, note = '' }) {
   console.log(`слито: work/win = ${git('rev-parse', '--short', 'HEAD')}`);
 }
 const word = typeof a.picture === 'string' ? a.picture.trim() : '';
+/** копия движка, где выложена ветка (git worktree) */
+const copyOf = () => { const w = git('worktree', 'list', '--porcelain').split(/\r?\n\r?\n/).map((b) => ({ dir: /^worktree (.+)$/m.exec(b)?.[1], ref: /^branch (.+)$/m.exec(b)?.[1] })).find((x) => x.ref === `refs/heads/${branch}`); return w?.dir ? path.resolve(w.dir) : null; };
+/** ворота тестов: тесты движка на вершине ветки (в её копии) зелёные, иначе выход с кодом 4 */
+function testsGate(copy, tip, again = false) {
+  if (!copy) fail(2, `ветка ${branch} не выложена ни в одну копию движка (git worktree): тесты гнать не на чем`);
+  if (execFileSync('git', ['-C', copy, 'status', '--porcelain', '--untracked-files=no'], { encoding: 'utf8', windowsHide: true }).trim()) fail(4, `в копии ${path.basename(copy)} есть незакоммиченные правки: закоммить, потом тесты`);
+  if (execFileSync('git', ['-C', copy, 'rev-parse', '--short', 'HEAD'], { encoding: 'utf8', windowsHide: true }).trim() !== tip) fail(4, `копия ${path.basename(copy)} стоит не на вершине ${branch} (${tip})`);
+  const r = testsFor(copy, tip, path.join(DATA, 'engine-check'), { again });
+  const v = testsVerdict(r);
+  for (const l of v.lines) console.log(l);
+  if (!v.ok) process.exit(4);
+}
+// --tests: только тесты вершины ветки, заранее (процессор на минуты: через очередь, как прогон планов)
+if (a.tests) {
+  let tip; try { tip = git('rev-parse', '--short', branch); } catch { fail(2, `нет ветки ${branch}`); }
+  if (viaQueue({ label: `тесты движка ${branch} (${tip})`, stage: 'engine' })) await new Promise(() => {});
+  testsGate(copyOf(), tip, true);
+  process.exit(0);
+}
 
 // ------------------------------------------------------------------ барьер: сверка и слияние одним билетом очереди
 if (a.barrier || a.live) {
@@ -153,6 +177,7 @@ if (a.barrier || a.live) {
   const { broke, missPlus } = pairBroke(B, F);
   console.log(`прогон парой: планов ${Object.keys(F.plans || {}).length}, сломалось ${broke.length}, промахов норм прибавилось ${missPlus} (подробно: node studio/tools/engine-check.mjs --diff "${before}" "${after}")`);
   if (broke.length) fail(4, `сверка нашла поломку, слияние не сделано:\n  ${broke.join('\n  ')}`);
+  testsGate(copy, tip);
   const verdict = pictureVerdict(F.picture, { sameBase: F.picture?.base === head, word });
   for (const l of verdict.lines) console.log(l);
   if (!verdict.ok) fail(4, verdict.why);
@@ -190,6 +215,7 @@ const sameFiles = !!run.engine?.head && treeOf(run.engine.head) !== null && tree
 if (run.engine?.head !== tip && !sameFiles) fail(4, `прогон ${path.basename(checked)} снят с ${run.engine?.head || '?'}, а вершина ${branch} это ${tip}: прогони заново`);
 if (run.engine?.dirty) fail(4, `прогон ${path.basename(checked)} снят с незакоммиченными правками: закоммить и прогони заново`);
 if (ageMin > 30) fail(4, `прогон ${path.basename(checked)} старше 30 минут (${Math.round(ageMin)} мин): планы сцен за это время изменились, прогони заново`);
+testsGate(copyOf(), tip);
 const errors = Object.entries(run.plans || {}).filter(([, p]) => p.error).map(([id]) => id);
 if (errors.length) fail(4, `в прогоне движок упал на планах: ${errors.join(', ')}`);
 // картинка: в каких планах сменятся ключи кусков. Откат к уже проверенному дереву идёт без этой сверки: он возвращает
