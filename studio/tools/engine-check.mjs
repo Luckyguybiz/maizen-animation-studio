@@ -21,6 +21,7 @@ import path from 'node:path';
 import os from 'node:os';
 import { spawn, execFileSync } from 'node:child_process';
 import { PROJECT, SERIES, DATA, parseArgv, writeJsonAtomic, readJson } from '../lib/common.mjs';
+import { ownPackages, tellOwn } from '../lib/enginecopy.mjs';
 import { viaQueue } from '../lib/heavy.mjs';
 import { pictureOf, pictureSum, pictureLines } from '../lib/enginekeys.mjs';
 
@@ -111,6 +112,8 @@ const TOOL = toolOf(ENGINE);
 if (!fs.existsSync(TOOL)) { console.error(`нет движка: ${TOOL}`); process.exit(2); }
 // второй движок той же задачей (--pair): план за планом, первый движок и сразу второй
 const ENGINE_B = typeof a.pair === 'string' ? path.resolve(PROJECT, a.pair) : null;
+// (копия ветки работает своими пакетами движка, а не пакетами рабочего: lib/enginecopy.mjs, 30.11.2026)
+for (const dir of [ENGINE, ENGINE_B]) if (dir && fs.existsSync(path.join(dir, 'packages'))) { const line = tellOwn(dir, ownPackages(dir, path.join(PROJECT, 'sancho-engine'))); if (line) console.error(line); }
 if (ENGINE_B && !fs.existsSync(toolOf(ENGINE_B))) { console.error(`нет движка: ${toolOf(ENGINE_B)}`); process.exit(2); }
 if (ENGINE_B && typeof a['out-b'] !== 'string') { console.error('--pair: назови файл второго прогона --out-b ПОСЛЕ.json'); process.exit(2); }
 // только через очередь: одна тяжёлая задача на машину

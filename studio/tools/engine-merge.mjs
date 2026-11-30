@@ -43,6 +43,7 @@ import { viaQueue } from '../lib/heavy.mjs';
 import { queueState } from '../lib/gpuq.mjs';
 import { pictureVerdict, pairBroke } from '../lib/enginekeys.mjs';
 import { testsFor, testsVerdict } from '../lib/enginetests.mjs';
+import { ownPackages, tellOwn } from '../lib/enginecopy.mjs';
 
 const a = parseArgv(process.argv.slice(2), ['dry', 'busy', 'help', 'no-push', 'barrier', 'live', 'tests']);
 if (a.help) { console.log(fs.readFileSync(new URL(import.meta.url), 'utf8').split('\n').filter((l) => l.startsWith('//')).map((l) => l.slice(3)).join('\n')); process.exit(0); }
@@ -118,11 +119,20 @@ async function merge({ head, pic, word, note = '' }) {
 const word = typeof a.picture === 'string' ? a.picture.trim() : '';
 /** копия движка, где выложена ветка (git worktree) */
 const copyOf = () => { const w = git('worktree', 'list', '--porcelain').split(/\r?\n\r?\n/).map((b) => ({ dir: /^worktree (.+)$/m.exec(b)?.[1], ref: /^branch (.+)$/m.exec(b)?.[1] })).find((x) => x.ref === `refs/heads/${branch}`); return w?.dir ? path.resolve(w.dir) : null; };
+/**
+ * Копия ветки работает своими пакетами движка, а не пакетами рабочего движка (lib/enginecopy.mjs, 30.11.2026: копии
+ * делили node_modules рабочего движка, и всё, что зовётся по имени пакета, шло из work/win).
+ */
+function ownCode(copy) {
+  if (!copy) return;
+  try { const line = tellOwn(copy, ownPackages(copy, ENGINE)); if (line) console.log(line); } catch (e) { fail(4, `копия ${path.basename(copy)}: свои пакеты движка не подключены (${String(e.message).split(/\r?\n/)[0]}): тесты и сверка шли бы кодом рабочего движка`); }
+}
 /** ворота тестов: тесты движка на вершине ветки (в её копии) зелёные, иначе выход с кодом 4 */
 function testsGate(copy, tip, again = false) {
   if (!copy) fail(2, `ветка ${branch} не выложена ни в одну копию движка (git worktree): тесты гнать не на чем`);
   if (execFileSync('git', ['-C', copy, 'status', '--porcelain', '--untracked-files=no'], { encoding: 'utf8', windowsHide: true }).trim()) fail(4, `в копии ${path.basename(copy)} есть незакоммиченные правки: закоммить, потом тесты`);
   if (execFileSync('git', ['-C', copy, 'rev-parse', '--short', 'HEAD'], { encoding: 'utf8', windowsHide: true }).trim() !== tip) fail(4, `копия ${path.basename(copy)} стоит не на вершине ${branch} (${tip})`);
+  ownCode(copy);
   const r = testsFor(copy, tip, path.join(DATA, 'engine-check'), { again });
   const v = testsVerdict(r);
   for (const l of v.lines) console.log(l);
@@ -145,6 +155,7 @@ if (a.barrier || a.live) {
     let pageFiles;
     try {
       const wtLive = git('worktree', 'list', '--porcelain').split(/\r?\n\r?\n/).map((b) => ({ dir: /^worktree (.+)$/m.exec(b)?.[1], ref: /^branch (.+)$/m.exec(b)?.[1] })).find((w) => w.ref === `refs/heads/${branch}`)?.dir || ENGINE;
+      if (path.resolve(wtLive) !== path.resolve(ENGINE)) ownCode(path.resolve(wtLive));
       const out = execFileSync(process.execPath, ['--no-warnings', '--input-type=module', '-e', "import('./packages/backends/own/src/video.ts').then((v) => console.log(JSON.stringify(v.rendererSources())))"], { cwd: wtLive, encoding: 'utf8', windowsHide: true });
       pageFiles = new Set(JSON.parse(out.slice(out.indexOf('['))).map((f) => path.relative(wtLive, f).split(path.sep).join('/').toLowerCase()));
     } catch (e) { fail(4, `--live: список файлов страницы рендера не получен (${String(e.message).split('\n')[0]}): сливай барьером`); }
@@ -155,6 +166,7 @@ if (a.barrier || a.live) {
   const wt = git('worktree', 'list', '--porcelain').split(/\r?\n\r?\n/).map((b) => ({ dir: /^worktree (.+)$/m.exec(b)?.[1], ref: /^branch (.+)$/m.exec(b)?.[1] })).find((w) => w.ref === `refs/heads/${branch}`);
   if (!wt?.dir) fail(2, `ветка ${branch} не выложена ни в одну копию движка (git worktree): сверять нечем`);
   const copy = path.resolve(wt.dir);
+  ownCode(copy);
   const gitCopy = (...args) => execFileSync('git', ['-C', copy, ...args], { encoding: 'utf8', windowsHide: true }).trim();
   if (gitCopy('status', '--porcelain', '--untracked-files=no')) fail(4, `в копии ${path.basename(copy)} есть незакоммиченные правки: закоммить, потом сливай`);
   // (вес больше любого числа мест: барьер занимает очередь целиком. 26.11.2026 мест стало два, и первый барьер встал
