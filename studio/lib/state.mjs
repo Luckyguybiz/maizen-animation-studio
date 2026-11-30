@@ -2,7 +2,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFile } from 'node:child_process';
-import { SERIES, SCENES, VOICE_WORK, TAKES, EXT, readJson, fileInfo, statSafe, fileUrl } from './common.mjs';
+import { STUDIO, SERIES, SCENES, VOICE_WORK, TAKES, EXT, readJson, fileInfo, statSafe, fileUrl } from './common.mjs';
+import { filmParts, partsFilms } from './filmparts.mjs';
 import { animationFinal } from './review.mjs';
 import { criticReportFile } from './aiwatch.mjs';
 import { mapFor, currentVideo, isFilmVideo } from './join.mjs';
@@ -140,12 +141,14 @@ async function sceneInfo(id) {
     t += dur;
   }
   const files = walk(dir, 2);
+  // (сцена фильма, чей список частей назван планами: ролик сцены лежит в film/parts/<сцена>.mp4, lib/filmparts.mjs)
+  if (id.includes('/')) { const pv = path.join(SERIES, id.split('/')[0], 'film', 'parts', `${id.split('/')[1]}.mp4`); if (fs.existsSync(pv)) files.push(pv); }
   const videos = (await Promise.all(files.filter((f) => EXT.video.has(path.extname(f).toLowerCase())).map(videoInfo))).filter(Boolean).sort((a, b) => b.mtime.localeCompare(a.mtime));
   const images = files.filter((f) => EXT.image.has(path.extname(f).toLowerCase()) && path.basename(f).toLowerCase() !== 'sheet.jpg')
     .map(fileInfo).filter(Boolean).sort((a, b) => b.mtime.localeCompare(a.mtime));
   const updated = files.map((f) => statSafe(f)?.mtimeMs || 0).reduce((a, b) => Math.max(a, b), 0);
   const checkFile = path.join(dir, 'check.log'), renderFile = path.join(dir, 'render.log');
-  const other = OTHER_TITLES[id.split('/')[0]];
+  const other = id.includes('/') ? otherTitle(id.split('/')[0]) : null;
   const n = other ? null : /(\d+)$/.exec(id);
   const gen = path.join(SERIES, 'tools', `make-${id}.py`);
   return {
@@ -168,8 +171,16 @@ async function sceneInfo(id) {
 
 /** другие видео серии (series/<папка>/film/*.mp4 и scenes/film-list.txt: порядок частей), например ep2-beach */
 const OTHER_TITLES = { 'ep2-beach': 'Пляж' };
+/** название фильма из частей: своё, иначе из studio/releases.json без «Видео N: », иначе имя папки */
+function otherTitle(g) {
+  if (OTHER_TITLES[g]) return OTHER_TITLES[g];
+  const t = (readJson(path.join(STUDIO, 'releases.json'), null)?.releases || []).find((r) => r.id === g)?.title;
+  return t ? String(t).replace(/^Видео \d+:\s*/, '') : g;
+}
+/** фильмы из частей: названные выше и любая папка фильма со списком частей без плана всего фильма (lib/filmparts.mjs).
+ *  28.11.2026: студия знала этот вид фильма по одному имени, ep2-beach; третий фильм (ep3-wolves) она бы не показала */
 function otherVideoDirs() {
-  return Object.keys(OTHER_TITLES).filter((g) => fs.existsSync(path.join(SERIES, g, 'scenes')));
+  return [...new Set([...Object.keys(OTHER_TITLES).filter((g) => fs.existsSync(path.join(SERIES, g, 'scenes'))), ...partsFilms()])];
 }
 function listOtherSceneIds() {
   const out = [];
@@ -223,8 +234,8 @@ async function otherFilms(scenes) {
     // не на одобрение (early). После принятого финала главный ролик это монтаж, по нему одобряют монтаж.
     let fin = { accepted: false }; try { fin = animationFinal(g); } catch { /* решений ещё нет */ }
     const onApproval = !!montage && fin.accepted && Date.parse(montage.video.mtime) >= Date.parse(fin.at);
-    if (montage) out.push({ id: onApproval ? g : `${g}-montage`, film: g, n: null, title: `${OTHER_TITLES[g]}: ${onApproval ? 'монтаж' : 'СТАРЫЙ монтаж, не смотреть'}${onApproval ? '' : ' (собран до принятия анимации)'}`, videos: [montage.video], video: montage.video, duration: montage.video.duration || montage.seconds, parts: montage.parts, updated: montage.video.mtime, montage: true, ...(onApproval ? {} : { early: true }) });
-    let names; try { names = fs.readdirSync(path.join(SERIES, g, 'film')).filter((f) => EXT.video.has(path.extname(f).toLowerCase())); } catch { continue; }
+    if (montage) out.push({ id: onApproval ? g : `${g}-montage`, film: g, n: null, title: `${otherTitle(g)}: ${onApproval ? 'монтаж' : 'СТАРЫЙ монтаж, не смотреть'}${onApproval ? '' : ' (собран до принятия анимации)'}`, videos: [montage.video], video: montage.video, duration: montage.video.duration || montage.seconds, parts: montage.parts, updated: montage.video.mtime, montage: true, ...(onApproval ? {} : { early: true }) });
+    let names; try { names = fs.readdirSync(path.join(SERIES, g, 'film')).filter((f) => EXT.video.has(path.extname(f).toLowerCase()) && !/\.tmp\.mp4$/i.test(f)); } catch { continue; }
     // каждая сборка пишет новый файл с версией в имени (lib/join.mjs); прежние версии ждут, пока их досмотрят, и не
     // показываются: главный ролик фильма тот, на который указывает карта сборки
     const cur = currentVideo(g);
@@ -233,16 +244,16 @@ async function otherFilms(scenes) {
     if (!videos.length) continue;
     const main = (cur && videos.find((v) => v.name === cur.name)) || videos.find((v) => !/small|preview|proxy/i.test(v.name)) || videos[0];
     // части фильма в порядке склейки: файлы из film-list.txt (ffmpeg concat)
-    const order = (readText(path.join(SERIES, g, 'scenes', 'film-list.txt')) || '').split(/\r?\n/).map((l) => /^file '(.+)'$/.exec(l.trim())?.[1]).filter(Boolean);
+    const order = filmParts(g);
     let t = 0;
     let parts = [];
     // карта сборки (lib/join.mjs): части и их длины ровно те, из которых склеен этот ролик; верна и после перерисовки
     // части. Без неё длины берутся у нынешних роликов частей (после перерисовки сервер такую карту отбрасывает)
     const map = mapFor(g, path.join(SERIES, g, 'film', main.name));
     if (map) { parts = map.parts.map((x) => ({ scene: x.scene, start: r2(x.start), dur: x.dur })); t = parts.reduce((a, x) => a + x.dur, 0); }
-    else for (const f of order) {
-      const id = `${g}/${path.basename(path.dirname(f))}`;
-      const v = await videoInfo(f);
+    else for (const p of order) {
+      const id = `${g}/${p.id}`;
+      const v = await videoInfo(p.video);
       const s = scenes.find((x) => x.id === id);
       const dur = v?.duration || s?.duration || 0;
       parts.push({ scene: id, start: r2(t), dur });
@@ -250,8 +261,8 @@ async function otherFilms(scenes) {
     }
     // есть монтаж: склейка частей остаётся аниматорам для проверки отдельным роликом, на одобрение идёт монтаж
     out.push(onApproval
-      ? { id: `${g}-join`, film: g, n: null, title: `${OTHER_TITLES[g]}: сборка анимации (принята)`, videos, video: main, duration: main.duration || r2(t), parts, updated: videos[0].mtime, join: true }
-      : { id: g, film: g, n: null, title: `${OTHER_TITLES[g]}: анимация (сборка частей)`, videos, video: main, duration: main.duration || r2(t), parts, updated: videos[0].mtime, ...(map ? { exactMap: true } : {}) });
+      ? { id: `${g}-join`, film: g, n: null, title: `${otherTitle(g)}: сборка анимации (принята)`, videos, video: main, duration: main.duration || r2(t), parts, updated: videos[0].mtime, join: true }
+      : { id: g, film: g, n: null, title: `${otherTitle(g)}: анимация (сборка частей)`, videos, video: main, duration: main.duration || r2(t), parts, updated: videos[0].mtime, ...(map ? { exactMap: true } : {}) });
   }
   return out;
 }

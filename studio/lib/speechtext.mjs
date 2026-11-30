@@ -13,6 +13,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { STUDIO, SERIES, readJson, statSafe } from './common.mjs';
+import { filmParts } from './filmparts.mjs';
 
 // (\b в JavaScript знает только латиницу: граница слова по буквам любого языка, как у Python)
 const WORD = '[\\p{L}\\p{N}_]';
@@ -37,10 +38,7 @@ export function notSpeech(text, list = notSpeechList()) {
 function planFiles(ep) {
   const film = path.join(SERIES, ep, 'render', 'film.json');
   if (statSafe(film)) return [{ name: 'film', file: film }];
-  let text; try { text = fs.readFileSync(path.join(SERIES, ep, 'scenes', 'film-list.txt'), 'utf8'); } catch { return []; }
-  const out = [];
-  for (const l of text.split(/\r?\n/)) { const m = /scenes[\\/]([^\\/]+)[\\/]([^\\/']+\.mp4)/i.exec(l); if (m) out.push({ name: m[1], file: path.join(SERIES, ep, 'scenes', m[1], 'plan.json') }); }
-  return out;
+  return filmParts(ep).map((x) => ({ name: x.id, file: x.plan }));
 }
 /**
  * Реплики фильма, в тексте которых не речь: [{ scene, who, text, why, found, sound, voiced }]. По умолчанию только

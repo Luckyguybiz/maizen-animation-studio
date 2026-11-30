@@ -36,6 +36,7 @@ import { loadSheet, sheetPrint, filmPaths } from './assets.mjs';
 import * as Sheets from './sheets.mjs';
 import * as Rer from './rerender.mjs';
 import { filmVideo } from './join.mjs';
+import { filmParts } from './filmparts.mjs';
 export const REVIEW_FILE = path.join(DATA, 'review.json');
 /** папка фильма в series: episode1, ep2-beach */
 export const FILM_ID = /^(episode\d+|ep\d+-[\w-]+)$/i;
@@ -202,13 +203,8 @@ function paths(ep) {
 
 /** части фильма без общего плана: порядок из scenes/film-list.txt, план и ролик каждой части */
 function partsOf(film) {
-  let text; try { text = fs.readFileSync(path.join(SERIES, film, 'scenes', 'film-list.txt'), 'utf8'); } catch { return []; }
-  const out = [];
-  for (const l of text.split(/\r?\n/)) {
-    const m = /scenes[\\/]([^\\/]+)[\\/]([^\\/']+\.mp4)/i.exec(l);
-    if (m) out.push({ name: m[1], plan: path.join(SERIES, film, 'scenes', m[1], 'plan.json'), video: path.join(SERIES, film, 'scenes', m[1], m[2]) });
-  }
-  return out;
+  // (оба вида списка частей: lib/filmparts.mjs)
+  return filmParts(film).map((x) => ({ name: x.id, plan: x.plan, video: x.video }));
 }
 /**
  * Одобрение анимации фильма из частей (пляж): аниматор собирает части в film/<фильм>.mp4, владелец или менеджер

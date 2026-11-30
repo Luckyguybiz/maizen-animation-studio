@@ -15,6 +15,7 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { execFile } from 'node:child_process';
 import { DATA, SERIES, STUDIO, readJson, writeJsonAtomic, statSafe, fileUrl } from './common.mjs';
+import { filmParts } from './filmparts.mjs';
 import { libTime, libStale, failOf } from './rerender.mjs';
 import { openaiEnabled, OFF_WHY } from './oaicheck.mjs';
 export { libTime, libStale };
@@ -42,13 +43,7 @@ const dursOf = (plan) => (plan.shots || []).map((s) => Number(s.dur) || 0);
 
 /** части фильма из частей по порядку: имя, план, ролик (scenes/film-list.txt, как review.mjs) */
 function partsOf(film) {
-  let text; try { text = fs.readFileSync(path.join(SERIES, film, 'scenes', 'film-list.txt'), 'utf8'); } catch { return []; }
-  const out = [];
-  for (const l of text.split(/\r?\n/)) {
-    const m = /scenes[\\/]([^\\/]+)[\\/]([^\\/']+\.mp4)/i.exec(l);
-    if (m) out.push({ id: m[1], plan: path.join(SERIES, film, 'scenes', m[1], 'plan.json'), video: path.join(SERIES, film, 'scenes', m[1], m[2]) });
-  }
-  return out;
+  return filmParts(film).map((x) => ({ id: x.id, plan: x.plan, video: x.video }));
 }
 
 /**
