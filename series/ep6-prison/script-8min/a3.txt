@@ -1,5 +1,20 @@
 # Act 3: the laser vault. No acrobatics: a lever on the wall switches the lasers off.
 
+=== m09b | Погоня по коридору: охранники сталкиваются (s15 как есть) | light=blocky-plain set=cellblock ground=stone_bricks
+cast JJP MIKP GRD GRD2
+put JJP 16,4,-90 run_scared fear
+put MIKP 12,8,-90 run_scared fear
+put GRD 42,2,90 stand_neutral anger
+put GRD2 42,10,90 stand_neutral anger
+accept slide GRD 3 охранники сталкиваются лбами и падают назад
+accept slide GRD2 3 охранники сталкиваются лбами и падают назад
+accept slide GRD 4 пошатывается после столкновения
+beat wide JJP dur=2.2 | gaze JJP | JJP walk 30,4 run @0.1 | MIKP walk 28,9 run @0.1 | JJP@0.15: Guards straight ahead! Split up on three! | fx dust JJP @0.3 tex=stone_bricks | snd step/stone1 @0.2 -7
+beat medium MIKP az=35 | MIKP: One, two, THREE! Go left, go right! | MIKP walk 38,11 run @0.4 | JJP walk 38,-1 run @0.4 | MIKP face joy @0.2
+beat wide GRD az=-35 dur=2.2 | gaze GRD | GRD walk 32,4.8 run @0.1 | GRD2 walk 32,7.2 run @0.1 | GRD@0.15: Hmmm! | GRD2@0.8: HMMM! | GRD pose fall_back @0.9 | GRD2 pose fall_back @0.9 | fx crit GRD @0.9 | snd damage/hit3 @0.9 -4 | cam shake=0.4 shake_t=0.9
+beat close GRD az=25 | GRD face dizzy @0.1 | GRD pose recoil_back @0.2 | fx dizzy GRD @0.2 dur=1.4 | GRD: Hmm... hmm-hmm... | snd mob/villager/idle1 @0.2 -6
+beat full JJP dur=2.0 | gaze JJP | JJP walk 52,4 run @0.1 | MIKP walk 50,7 run @0.1 | JJP@0.15: [laughs] Nice dodge, Mikey! Straight to the Laser Vault! | JJP face laugh @0.2 | snd note/pling @0.3 -7
+
 === m10 | Лазеры и рычаг (из s15-s17) | light=blocky-plain set=vault_lasers ground=stone_bricks
 cast JJP MIKP GRD
 put JJP 70,-2,-90 run_scared fear

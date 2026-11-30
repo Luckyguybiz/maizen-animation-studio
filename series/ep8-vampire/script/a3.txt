@@ -34,6 +34,23 @@ beat full JJV | JJV hold golden scale=0.25 | JJV pose hold_up_trophy @0.2 | fx s
 beat medium VIL | VIL snore @0.2 | VIL turn 30 @0.6 | VIL: Hmm... mmm... | snd mob/villager/idle1 @0.5 -12 | JJV pose sneak @0.3
 beat medium MIKV | MIKV pose show_money_r @0.2 | MIKV: [whispers] One emerald. We're vampires, not thieves! | MIKV drop
 
+=== v09b | Вампир кусает вампира | light=blocky-moon
+cast JJV MIKV SISL
+put JJV 46,-4,-90 stand_worried worry
+put MIKV 42,-3,-90 sad_slump sad
+put SISL 52,-5,90 stand_worried calm
+beat wide SISL dur=2.2 | SISL turn 180 @0.1 dur=0.3 | SISL walk 55,-6 @0.4 dur=0.8 | JJV walk 48,-4 @0.5 dur=0.8 | MIKV walk 44,-3 @0.6 dur=0.8 | SISL@0.3: The pink flowers are in my garden. This way!
+beat close MIKV | MIKV pose hand_on_chest @0.2 | MIKV face sad @0.1 | MIKV: I'm SO hungry. And cake is dust. | snd note/didgeridoo @0.4 -10
+beat medium MIKV | MIKV face smug @0.2 | MIKV pose vamp_creep @0.3 | MIKV: JJ... you bit me first. Fair is fair!
+beat close JJV | JJV face fear @0.1 | JJV pose scared_hands_up @0.2 | JJV: Vampires can't bite vampires! ...Can they?
+beat wide MIKV dur=2.0 | MIKV walk 47,-4 run @0.1 dur=0.5 | touch push MIKV JJV @0.6 | fx crit JJV @0.6 | JJV pose jolt_startle @0.6 | MIKV@0.7: Chomp! | snd random/pop @0.6 -8
+beat face MIKV | MIKV face dizzy @0.1 | MIKV: Bleh! You taste like OLD SOCKS! | fx dizzy MIKV @0.3 dur=1.0
+beat close MIKV | MIKV face fear @0.2 | MIKV pose pull_back @0.3 | MIKV: And my fangs are STUCK in your cape!
+beat wide JJV dur=2.4 | JJV walk 53,-5 @0.1 dur=1.8 | MIKV walk 51.5,-4.5 @0.1 dur=1.8 | MIKV pose pull_back @0.1 | JJV@0.3: Then you're coming with me! | snd step/grass1 @0.5 -10 | snd step/grass2 @1.1 -10
+beat medium SISL | SISL face anger @0.1 | SISL pose pull_back @0.4 | touch push SISL MIKV @0.6 | SISL: Boys! The sun won't wait! | MIKV pose fall_back @0.8 | fx land MIKV @1.1 | snd random/pop @0.7 -6
+beat close MIKV | set MIKV pose=sit_dizzy | MIKV face joy @0.2 | MIKV: Free! Thanks, sis! ...You still smell like cupcakes.
+beat face SISL | SISL hold glow scale=0.25 | SISL pose hold_item_forward @0.2 | SISL face anger @0.1 | SISL: Don't. Even. Think about it. | fx flash SISL @0.6 color=255,240,170
+
 === v10 | Розовый цветок и укус не туда | light=blocky-moon
 cast JJV MIKV SISL
 put JJV 62,-10,0 stand_worried worry

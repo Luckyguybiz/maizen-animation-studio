@@ -53,6 +53,25 @@ beat close MIK | MIK face surprise @0.1 | MIK: Cool trick! How do you do that?!
 beat wide JJV dur=2.0 | JJV lift -2.0 @0.2 dur=0.6 | JJV pose fall_back @0.8 | fx land JJV @1.1 | snd damage/fallsmall @1.1 -6 | JJV@0.9: Oof!
 beat face JJV | JJV face fear @0.1 | JJV: It's NOT a trick! | cam punch=0.2 punch_t=0.3 | snd note/bass @0.3 -6
 
+=== v03b | Правила вампира: мышь и приглашение | light=blocky-moon doors=open
+cast JJV MIK
+put JJV -46,-29,180 sit_dizzy dizzy
+put MIK -41,-31,90 stand_neutral worry
+beat medium MIK | MIK pose open_palms_explain @0.2 | MIK face worry @0.2 | MIK: Okay. Don't panic. The movie had RULES.
+beat close MIK | MIK pose point_up @0.2 | MIK: Rule one! Real vampires turn into BATS. Try it!
+beat full JJV | set JJV pose=power_spread | JJV face smug @0.2 | JJV: Bat mode... ON! | JJV grow 0.4 @0.9 | fx poof JJV @0.9 | snd random/pop @0.9 -6
+beat close JJV | JJV face surprise @0.1 | JJV pose hands_up_small @0.2 | JJV: I'm not a bat! I'm just TINY!
+beat face MIK | MIK face laugh @0.1 | MIK pose point_laugh @0.2 | MIK: [laughs] Tiny JJ! So cute!
+beat full JJV | JJV grow 1.0 @0.3 | fx poof JJV @0.3 | snd random/pop @0.3 -6 | JJV face anger @0.5 | JJV pose angry_fists @0.6 | JJV: Not funny!
+beat medium MIK | MIK pose point_up @0.2 | MIK: Rule two! A vampire can't come in... unless you invite him.
+beat wide JJV dur=2.4 | JJV walk -42.5,-22 -42.5,-16 @0.1 dur=1.2 | JJV turn 180 @1.4 dur=0.3 | JJV walk -42.5,-19 @1.8 dur=0.4 | JJV@0.3: That's silly. Watch. Out... and in.
+beat low JJV dur=1.8 | JJV pose push_hands @0.1 | fx crit JJV @0.3 | snd damage/hit1 @0.3 -8 | JJV face surprise @0.3 | JJV@0.4: Ow! My nose!
+beat close JJV | JJV pose push_hands @0.1 | JJV face fear @0.2 | JJV: Mikey! I can't get into my OWN room! | fx sweat JJV @0.4
+beat medium MIK | MIK face smug @0.2 | MIK pose arms_crossed @0.3 | MIK: Say the magic word.
+beat close JJV | JJV face anger @0.1 | JJV: [shouts] MIKEY!
+beat wide JJV dur=2.2 | MIK pose wave_hi @0.1 | MIK@0.1: [laughs] Come in, come in! | JJV walk -43,-26 run @0.6 dur=0.6 | JJV pose fall_forward @1.2 | fx land JJV @1.5 | snd damage/fallsmall @1.5 -6
+beat close JJV | set JJV pose=sit_dizzy | JJV face dizzy @0.1 | fx dizzy JJV @0.2 dur=1.2 | JJV: It's real. It's all REAL.
+
 === v04 | Обрыв акта 1: «ты пахнешь вкусно» | light=blocky-moon doors=open
 cast JJV MIK
 put JJV -46,-29,180 stand_worried worry

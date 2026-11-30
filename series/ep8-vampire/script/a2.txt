@@ -33,6 +33,19 @@ beat close MIKV | MIKV face joy @0.4 | MIKV pose proud_chest_out @0.5 | MIKV: Lo
 beat medium JJV | JJV face sad @0.2 | JJV pose sad_slump @0.3 | JJV: Mikey, I'm so sorry... | fx tears JJV @0.5 dur=1.2
 beat close MIKV | MIKV face smug @0.2 | MIKV pose vamp_creep @0.3 | MIKV: Sorry? This is AWESOME! Bleh!
 
+=== v06b | Торт на вкус как пыль | light=blocky-moon
+cast MIKV JJV
+put MIKV -108,12,180 proud_chest_out joy
+put JJV -112,10,90 sad_slump sad
+beat medium MIKV | MIKV hold cake scale=0.4 | MIKV pose hold_item_forward @0.3 | MIKV: Fangs AND cake. Best night ever!
+beat close MIKV | MIKV hold cake scale=0.4 | MIKV pose eat_bite @0.2 | fx eat MIKV @0.3 | snd random/eat1 @0.3 -6 | MIKV face surprise @0.9 | MIKV@1.0: ...Huh?
+beat face MIKV | MIKV face cry @0.2 | MIKV: [gasps] DUST! My cake tastes like DUST! | fx tears MIKV @0.4 dur=1.4
+beat close JJV | JJV face sad @0.2 | JJV pose shrug @0.3 | JJV: Vampires can't taste cake, Mikey.
+beat medium MIKV | MIKV drop | MIKV pose scream_arms_up @0.1 | MIKV: [screams] No cake?! EVER?! | cam shake=0.4 shake_t=0.3 | fx sweat MIKV @0.3
+beat close JJV | JJV face worry @0.2 | JJV pose open_palms_explain @0.3 | JJV: Not if the sun comes up. We need a cure!
+beat face MIKV | MIKV face anger @0.1 | MIKV pose angry_fists @0.2 | MIKV: Then why are we standing here?! CURE! NOW! | fx angry MIKV @0.4
+beat medium MIKV | MIKV face joy @0.6 | MIKV pose look_up @0.5 | MIKV: ...Okay. ONE little flight first.
+
 === v07 | Обрыв акта 2: вампир Майки и сестра | light=blocky-moon
 cast MIKV JJV VIL2 SISL
 put MIKV -108,12,180 proud_chest_out joy
@@ -43,9 +56,9 @@ beat wide MIKV dur=2.2 | MIKV lift 1.5 @0.2 dur=0.8 | MIKV pose cheer_arms_up @0
 beat medium VIL2 | VIL2 walk -100,14 @0.1 dur=0.8 | VIL2 face surprise @0.8 | VIL2: Hmm? | snd mob/villager/idle1 @0.3 -8
 beat low MIKV | MIKV walk -103,13 @0.0 dur=0.4 | MIKV pose scream_arms_up @0.5 | MIKV: BOO! | cam punch=0.25 punch_t=0.5
 beat wide VIL2 dur=1.8 | VIL2 walk -86,18 run @0.1 dur=1.0 | VIL2@0.2: Hmm! Hmm! Hmm! | fx dust VIL2 @0.3 tex=stone_bricks | MIKV pose laugh_bend @0.5
-beat close JJV | JJV face anger @0.2 | JJV pose angry_fists @0.3 | JJV: Mikey! At sunrise we stay vampires FOREVER!
+beat close JJV | JJV face anger @0.2 | JJV pose angry_fists @0.3 | JJV: Mikey! The cure! Sunrise! FOCUS!
 beat medium MIKV | MIKV lift 0.8 @0.2 | MIKV turn 360 @0.3 dur=1.0 | MIKV: Relax! Look, I can spin in the air! | fx sparkles MIKV @0.6
-beat close MIKV | MIKV face joy @0.2 | MIKV: Forever? Cool! ...Wait. No more sunshine? No more BEACH? | MIKV face sad @1.8
+beat close MIKV | MIKV face joy @0.2 | MIKV: Right, right! Cure first. Cake after!
 beat full SISL cast=SISL | set SISL at=-96,4,90 pose=stand_worried face=surprise | SISL walk -102,6 @0.1 dur=0.8 | SISL: JJ? Mikey? Why are you in capes at two in the morning?!
 beat face MIKV | MIKV face love @0.2 | fx spell MIKV @0.3 dur=1.0 color=200,30,40 | MIKV: JJ... your sister smells like... CUPCAKES. | snd note/bass @0.5 -6
 beat wide MIKV dur=2.0 | MIKV walk -104,7 run @0.1 dur=0.6 | MIKV pose vamp_creep @0.2 | SISL pose scared_hands_up @0.3 | SISL@0.4: [screams] JJ! | JJV@0.9: Mikey, NO! | fx flash MIKV @1.2 color=200,30,40 | snd note/bassattack @1.2 -3
