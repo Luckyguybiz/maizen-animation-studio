@@ -1,0 +1,64 @@
+# Act 2: two prisoners. No digging and no tunnel: the pickaxe hooks the sleepy guard's key, the key opens the doors.
+
+=== m06 | Майки в соседней камере (из s08) | light=blocky-plain set=cellblock ground=stone_bricks
+cast JJP MIKP SISP
+put JJP 16,-22,180 stand_worried worry
+put MIKP 46,-22,180 scared_hands_up fear
+put SISP 30,-6,180 hands_on_hips smug
+beat wide SISP dur=2.2 | snd random/door_close @0.3 -4 | SISP@0.2: [laughs] Two prisoners for the price of one! | SISP pose evil_rub_hands @0.4
+beat close MIKP | MIKP face anger @0.2 | MIKP pose angry_fists @0.3 | MIKP: Hey! Why does JJ get the pink rug?! | fx angry MIKP @0.4
+beat medium MIKP | MIKP pose angry_fists @0.2 | MIKP walk 46,-18 @0.2 dur=0.6 | MIKP: And give me back my police hat! | fx angry MIKP @0.5
+beat close SISP | SISP face laugh @0.2 | SISP: Prisoners don't wear hats, Mikey!
+beat wide SISP dur=2.0 | SISP walk 30,-2 @0.2 dur=0.8 | SISP hold key | SISP pose hold_up_trophy @1.0 | SISP@0.3: And only I have the key! | fx sparkles SISP @1.0 color=255,215,70
+beat medium SISP | SISP walk 30,4 @0.6 dur=1.4 | SISP: Enjoy prison bread, boys! | SISP pose wave_hi @0.2 | snd step/stone2 @0.8 -8
+beat wide MIKP dur=2.0 | MIKP hold bread | MIKP pose eat_bite @0.3 | fx eat MIKP @0.4 | MIKP face sad @0.8 | MIKP@0.9: Dry. So dry. | snd random/eat1 @0.4 -6
+beat close JJP | JJP hold pickaxe | JJP pose hold_item_forward @0.2 | JJP face smug @0.2 | JJP: [whispers] Mikey... she didn't see THIS! | fx sparkles JJP @0.4
+beat close MIKP | MIKP face joy @0.1 | MIKP pose cheer_arms_up @0.2 | MIKP: [whispers] The pickaxe! Now what? | fx emote MIKP @0.4 icon=question dur=1.0
+beat wide JJP dur=2.0 | JJP walk 16,-17 @0.1 dur=0.5 | JJP pose look_left @0.7 | MIKP walk 46,-17 @0.1 dur=0.5 | MIKP pose look_left @0.8 | JJP@0.9: [whispers] Who has the keys?
+
+=== m07 | Удочка из кирки: ключ сонного охранника (вместо подкопа s09-s11) | light=blocky-plain set=cellblock ground=stone_bricks
+cast JJP MIKP GRD2
+put JJP 16,-17,180 stand_worried calm
+put MIKP 46,-17,180 stand_worried calm
+put GRD2 18,-9,90 sad_slump closed
+beat wide GRD2 dur=2.2 | GRD2 hold key | GRD2 snore @0.2 | snd note/bass @0.5 -12 | JJP@0.6: [whispers] The sleepy guard... and his KEY!
+beat medium JJP | JJP hold pickaxe | JJP pose reach_window @0.3 | JJP walk 16.5,-15.5 @0.2 dur=0.6 | JJP: [whispers] Pickaxe fishing! Easy... easy... | fx sweat JJP @0.5
+beat medium MIKP | MIKP pose hands_up_small @0.2 | MIKP face worry @0.2 | MIKP: [whispers] Careful! Don't wake him up! | fx sweat MIKP @0.4
+beat close GRD2 dur=1.6 | GRD2 hold key | GRD2 face closed @0.1 | GRD2 lift 0.2 @0.6 | GRD2 snore @0.8 | snd mob/villager/idle1 @0.6 -10
+beat low JJP dur=1.8 | GRD2 drop | prop key 18,2.4,-9 0 0.35 to=16.5,2.8,-15 tm=0.3 dur=0.6 arc=0.8 t1=1.0 | JJP pose hold_up_trophy @1.1 | fx sparkles JJP @1.1 color=255,215,70 | snd random/orb @1.0 -6
+beat close GRD2 dur=1.6 | GRD2 face closed @0.1 | GRD2 lift 0.2 @0.3 | GRD2 snore @0.6 | GRD2: Hmm... mmm... | snd mob/villager/idle2 @0.3 -10
+beat medium JJP | JJP hold key | JJP: [whispers] Got it! | JJP face joy @0.2 | doors open @0.6 | snd block/iron_door/open1 @0.6 -6
+beat wide JJP dur=2.4 | JJP walk 22,-10 40,-10 @0.1 dur=1.8 | JJP pose sneak @0.1 | snd step/stone2 @0.6 -12 | snd step/stone3 @1.2 -12
+beat close MIKP | MIKP face joy @0.2 | MIKP pose cheer_arms_up @0.4 | MIKP: [whispers] My hero! Which way is out? | snd block/iron_door/open1 @0.1 -6
+beat close JJP | JJP pose point_side_happy @0.3 | JJP: [whispers] Through the cafeteria! Tiptoe!
+beat wide JJP dur=2.2 | JJP walk 30,-6 @0.1 dur=1.4 | MIKP walk 32,-8 @0.2 dur=1.4 | JJP pose sneak @0.1 | MIKP pose sneak @0.2 | GRD2 snore @0.6 | MIKP@0.6: [whispers] Bye, sleepy! | snd step/stone2 @0.5 -12
+
+=== m08 | Столовая: карта и торт (из s13) | light=blocky-plain set=cafeteria ground=stone_bricks
+cast JJP MIKP GRD2
+put JJP 24,48,-90 stand_worried calm
+put MIKP 24,54,-90 stand_smile joy
+put GRD2 46,44,90 sad_slump closed
+beat wide JJP dur=2.4 | JJP walk 30,48 @0.2 dur=1.2 | MIKP walk 30,54 @0.3 dur=1.2 | JJP pose sneak @0.2 | MIKP pose sneak @0.3 | JJP@0.3: [whispers] Stay super quiet!
+beat wide GRD2 dur=2.0 | GRD2 snore @0.2 | GRD2 face closed @0.1 | JJP pose sneak @0.1 | JJP walk 36,48 @0.3 dur=1.2 | JJP@0.4: [whispers] Shh... he's still asleep.
+beat medium JJP | JJP hold letter | JJP pose hold_item_forward @0.2 | JJP: [whispers] A map to her Control Room! And the Cure Potion! | fx emote JJP @0.3 icon=exclaim dur=1.0
+beat close MIKP | MIKP face surprise @0.2 | MIKP: [whispers] A Cure Potion? For the curse?! | fx emote MIKP @0.3 icon=exclaim dur=0.8
+beat close MIKP | MIKP hold cake scale=0.38 | MIKP face love @0.2 | MIKP: [whispers] I'm rescuing this cake. | fx hearts MIKP @0.3 dur=1.2 rate=2
+beat medium MIKP | MIKP hold cake scale=0.38 | MIKP pose carry_front @0.1 | MIKP walk 34,52 @0.2 dur=0.8 | MIKP: [whispers] A cake can't stay in prison, JJ!
+beat close JJP | JJP face anger @0.1 | JJP pose open_palms_explain @0.2 | JJP: [whispers] WE can't stay in prison!
+beat close JJP | JJP face anger @0.1 | JJP: [whispers] Mikey, NO! Mind the crate! | fx sweat JJP @0.3
+beat low MIKP dur=1.8 | MIKP hold cake scale=0.38 | MIKP pose carry_front @0.1 | MIKP walk 36,50 @0.2 dur=1.2 | MIKP turn 30 @1.2 | MIKP@0.4: What crate? | snd step/stone2 @0.5 -12
+
+=== m09 | Обрыв акта 2: тревога! (из s14) | light=blocky-plain set=cafeteria ground=stone_bricks
+cast JJP MIKP GRD2 SISP
+put JJP 32,44,0 stand_worried worry
+put MIKP 36,48,0 carry_box joy
+put GRD2 46,44,90 sad_slump closed
+put SISP 30,28,180 evil_rub_hands anger
+beat wide MIKP dur=2.0 | MIKP walk 38,47 @0.1 dur=0.6 | MIKP pose fall_forward @0.7 | fx land MIKP @0.9 | snd damage/fallsmall @0.9 -4 | snd random/break @0.9 -4 | MIKP@0.8: WHOA!
+beat close GRD2 | GRD2 eyes open @0.1 | GRD2 pose jolt_startle @0.2 | GRD2: HMMM?! | fx emote GRD2 @0.3 icon=exclaim dur=0.8 | snd note/bell @0.3 -4 | snd note/bell @0.8 -4
+beat wide GRD2 dur=2.0 | GRD2 pose cheer_arms_up @0.2 | GRD2 face anger @0.2 | GRD2 walk 40,44 @0.4 dur=0.8 | GRD2: Hmm! Hmm-hmm! | snd note/bell @0.2 -4 | snd note/bell @0.7 -4 | snd note/bell @1.2 -4
+beat close MIKP | MIKP face fear @0.1 | MIKP pose scared_hands_up @0.2 | MIKP: [whispers] Sorry, crate...
+beat full SISP | SISP walk 30,36 @0.1 dur=0.7 | SISP: [shouts] Escaping BEFORE dinner?! | SISP pose angry_shout_point @0.8 | fx angry SISP @0.8
+beat wide SISP dur=2.0 | SISP walk 31,40 @0.1 dur=0.6 | JJP pose scared_hands_up @0.3 | MIKP pose scared_hands_up @0.4 | MIKP@0.5: [gasps] The boss!
+beat medium SISP | SISP hold spellbook | SISP pose hold_item_forward @0.2 | SISP: Guards! ACTIVATE THE LASERS! | fx flash SISP @0.6 color=255,40,60 | cam shake=0.4 shake_t=0.6 | snd note/bassattack @0.6 -3
+beat face JJP | JJP face fear @0.1 | JJP pose scared_hands_up @0.2 | JJP: [screams] LASERS?! RUN! | cam punch=0.3 punch_t=0.4
