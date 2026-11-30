@@ -312,12 +312,62 @@ export function unvoicedLines(sc) {
  */
 export const AIR_RULES = { float: 'висит в воздухе', water: 'идёт по воде' };
 const isAir = (x) => !!AIR_RULES[x.rule] || (x.rule === 'flight' && /висит/i.test(String(x.text)));
-/** строки «висит в воздухе» свежей проверки стандартом: [{ n, rule, ru, text, shot, from, to }] (n — номер для --air) */
+/**
+ * Правила на пробе (проверка уроков 28.11.2026, главная причина 1). В стандарте движка 21 правило стоит «на пробе»
+ * (advisory): их строки шли в предупреждения, сдачу не держали, лист их не печатал, и аниматоры их не читали. В плане
+ * вышедшей свадьбы без ответа остались торт в теле и в голове, кольцо не в руке, книга за спиной (grip), crowd 4, back 7,
+ * jerk 89; у пляжа 378 строк. Теперь слово аниматора нужно по каждой строке любого правила на пробе, тем же списком
+ * и теми же словами, что у «висит в воздухе»: исправлю / задумано / ложная. Чтобы это не стоило по слову на строку:
+ * слово можно дать на всё правило сцены (--air "jerk=ложная: почему"), а правило, которое по словам аниматоров шумит
+ * (от TRIAL_MUTE.min слов, ложных от TRIAL_MUTE.falseShare), слова больше не просит и идёт инженеру на правку.
+ * Правило, которое по словам точное (от TRIAL_READY.min слов, ложных до TRIAL_READY.falseShare), готово к снятию с
+ * пробы: sheet.mjs trial печатает счёт.
+ */
+export const TRIAL_RU = { jerk: 'рывок', grip: 'предмет не в кисти', minecraft: 'хват не как в игре', tool: 'инструмент', crowd: 'чужое тело в кадре', back: 'спиной к объективу',
+  bodies: 'тела друг в друге', through: 'сквозь предмет', vanish: 'пропал из плана', camera: 'камера', fidget: 'перебор поз', midstride: 'застыл на шаге', dig: 'копает мимо',
+  lost: 'предмет потерян', continuity: 'склейка', screen: 'заслонён', mobstill: 'существо стоит фигурой', mobpop: 'существо выскочило', asset: 'нет в листе реквизита', flight: 'полёт предмета' };
+export const TRIAL_MUTE = { min: 20, falseShare: 0.8 }, TRIAL_READY = { min: 20, falseShare: 0.1 };
+/** строки правил на пробе свежей проверки стандартом (и промахи «висит в воздухе»): [{ n, rule, ru, air, text, shot,
+ *  from, to }]; n — номер для --air. Сначала промахи «висит», потом предупреждения в порядке движка */
 export function airLines(stdRec) {
-  return [...(stdRec?.misses || []), ...(stdRec?.warnings || [])].filter(isAir).map((x, i) => {
-    const m = /с (\d+(?:\.\d+)?) по (\d+(?:\.\d+)?) с/.exec(String(x.text));
-    return { n: i + 1, rule: x.rule, ru: AIR_RULES[x.rule] || 'висит в воздухе', text: String(x.text), shot: x.shot ?? null, from: m ? Number(m[1]) : null, to: m ? Number(m[2]) : null };
+  return [...(stdRec?.misses || []).filter(isAir), ...(stdRec?.warnings || [])].map((x, i) => {
+    const m = /с (\d+(?:\.\d+)?) по (\d+(?:\.\d+)?) с/.exec(String(x.text)), air = isAir(x);
+    return { n: i + 1, rule: x.rule, ru: air ? AIR_RULES[x.rule] || 'висит в воздухе' : TRIAL_RU[x.rule] || x.rule, air, text: String(x.text), shot: x.shot ?? null, from: m ? Number(m[1]) : null, to: m ? Number(m[2]) : null };
   });
+}
+export const trialLines = airLines;
+/**
+ * Слова аниматора по строкам правил на пробе: given это items.air из команды ({ '3': слово, 'jerk': слово на всё
+ * правило сцены }). Возвращает { <номер строки>: слово с правилом и текстом строки }. Отказ (Error), если названа
+ * строка или правило, которых в сцене нет, слово не из трёх видов, или по строке не шумного правила слова нет.
+ */
+export function trialWords(air, given, key = '') {
+  const words = {};
+  for (const [k, v] of Object.entries(given || {})) if (/^\d+$/.test(k)) words[k] = v;
+  for (const [k, v] of Object.entries(given || {})) {
+    if (/^\d+$/.test(k)) continue;
+    const mine = air.filter((l) => l.rule === k);
+    if (!mine.length) throw new Error(`--air ${k}: строк правила ${k} в этой сцене нет (правила строк: ${[...new Set(air.map((l) => l.rule))].join(', ') || 'нет'})`);
+    for (const l of mine) if (!words[l.n]) words[l.n] = { ...v };
+  }
+  for (const [n, v] of Object.entries(words)) {
+    const l = air.find((x) => String(x.n) === String(n));
+    if (!l) throw new Error(`--air ${n}: такой строки нет (строк правил на пробе ${air.length}: node studio/bin/sheet.mjs show --scene ${key})`);
+    if (!['fix', 'known', 'false'].includes(v.state) || !String(v.text || '').trim()) throw new Error(`--air ${n}: нужно «исправлю: …», «задумано: …» или «ложная: …»`);
+    v.rule = l.rule; v.line = l.text.slice(0, 200);
+  }
+  const silent = air.filter((l) => !words[l.n] && !l.muted);
+  if (silent.length) {
+    const by = {};
+    for (const l of silent) (by[l.rule] ||= []).push(l.n);
+    throw new Error(`правила на пробе: нет слова по строкам ${silent.map((l) => l.n).join(', ')} из ${air.length} (${Object.entries(by).map(([r, ns]) => `${r}: ${ns.join(', ')}`).join('; ')}). По каждой: --air "N=исправлю: что поправлю" (сдача закрыта до перерисовки), --air "N=задумано: почему так" или --air "N=ложная: почему"; несколько строк разом: --air "3,5=..."; всё правило сцены разом: --air "jerk=ложная: почему". Строки и кадры (красная рамка на листе): node studio/bin/sheet.mjs show --scene ${key}`);
+  }
+  return words;
+}
+/** слово, записанное по строке: по её тексту (номера строк сдвигаются, когда список меняется), иначе по номеру */
+export function wordOf(words, l) {
+  const cut = String(l.text).slice(0, 200);
+  return Object.values(words || {}).find((w) => w?.line === cut) || (words?.[l.n] && !words[l.n].line ? words[l.n] : null);
 }
 /** слово аниматора по строке: «исправлю: …» (fix), «задумано: …» (known), «ложная: …» (false) */
 export function airWord(text) {
@@ -335,8 +385,11 @@ function airPlace(sc, line) {
   const c = [0.15, 0.5, 0.85].reduce((best, q, i) => (Math.abs(q - mid) < Math.abs([0.15, 0.5, 0.85][best] - mid) ? i : best), 0);
   return { r, c, n: s.n };
 }
-/** точность правил «висит в воздухе» по словам аниматоров: { <правило>: { words, falses } } */
+/** точность правил на пробе по словам аниматоров: { <правило>: { words, falses, fix, known, muted, ready } }.
+ *  muted: правило шумит, слова больше не просит; ready: правило точное, готово к снятию с пробы (пороги выше) */
+let precMemo = null;
 export function airPrecision() {
+  if (precMemo && Date.now() - precMemo.at < 3000) return precMemo.by;
   const by = {};
   try {
     for (const film of fs.readdirSync(SHEETS)) {
@@ -344,9 +397,28 @@ export function airPrecision() {
       let names = [];
       try { names = fs.readdirSync(dir).filter((n) => n.endsWith('.check.json')); } catch { continue; }
       for (const n of names) for (const v of Object.values(readJson(path.join(dir, n), null)?.items?.air || {})) {
-        const b = (by[v.rule || 'float'] ||= { words: 0, falses: 0 });
-        b.words++; if (v.state === 'false') b.falses++;
+        const b = (by[v.rule || 'float'] ||= { words: 0, falses: 0, fix: 0, known: 0 });
+        b.words++; if (v.state === 'false') b.falses++; else if (v.state === 'fix') b.fix++; else if (v.state === 'known') b.known++;
       }
+    }
+  } catch { /* листов ещё нет */ }
+  for (const b of Object.values(by)) {
+    const share = b.words ? b.falses / b.words : 0;
+    b.muted = b.words >= TRIAL_MUTE.min && share >= TRIAL_MUTE.falseShare;
+    b.ready = b.words >= TRIAL_READY.min && share <= TRIAL_READY.falseShare;
+  }
+  precMemo = { at: Date.now(), by };
+  return by;
+}
+/** сколько строк каждого правила на пробе стоит в проверках стандартом листов: { <правило>: n }; film: только он */
+export function trialSeen(film = null) {
+  const by = {};
+  try {
+    for (const f of fs.readdirSync(SHEETS)) {
+      if (film && f !== film) continue;
+      let names = [];
+      try { names = fs.readdirSync(path.join(SHEETS, f)).filter((n) => n.endsWith('.std.json') && !n.startsWith('_')); } catch { continue; }
+      for (const n of names) for (const l of airLines(readJson(path.join(SHEETS, f, n), null))) by[l.rule] = (by[l.rule] || 0) + 1;
     }
   } catch { /* листов ещё нет */ }
   return by;
@@ -368,7 +440,7 @@ export async function markAir(sc) {
   const parts = [];
   for (const [r, list] of byRow) {
     for (const c of new Set(list.map((x) => x.c))) parts.push(`drawbox=x=${PAD + c * (W + PAD)}:y=${r * rh + LABEL}:w=${W}:h=${H}:color=0xff3030@0.95:t=4`);
-    const what = `${list.some((x) => x.rule === 'water') && list.every((x) => x.rule === 'water') ? 'по воде' : 'висит'}: ${list.map((x) => `${x.n}) ${String(x.text).split(':')[0].slice(0, 16)}${x.from != null ? ` ${x.from}-${x.to}` : ''}`).join('  ')}`;
+    const what = `${list.every((x) => x.rule === 'water') ? 'по воде' : list.every((x) => x.air) ? 'висит' : 'на пробе'}: ${list.map((x) => `${x.n}) ${String(x.text).split(':')[0].slice(0, 16)}${x.from != null ? ` ${x.from}-${x.to}` : ''}`).join('  ')}`;
     parts.push(`drawtext=fontfile=${FONT}:text='${esc(what.slice(0, 60))}':x=${Math.round(cw * 0.42)}:y=${r * rh + 3}:fontsize=15:fontcolor=0xff5050`);
   }
   const out = path.join(f.dir, `.${path.basename(f.image)}.air.${process.pid}.jpg`);
@@ -592,10 +664,10 @@ export function sceneState(sc) {
   const sheet = meta && st ? { url: fileUrl(f.image, st.mtimeMs), made: meta.made, fresh: !!src && meta.source === src, image: f.image } : null;
   const rec = readJson(f.check, null);
   // открытые ошибки: классы с --issue и строки «висит в воздухе» со словом «исправлю» (сдача закрыта до перерисовки)
-  const check = rec ? { ...rec, fresh: !!src && rec.source === src, open: [...Object.entries(rec.items || {}).filter(([, v]) => v.state === 'issue').map(([k, v]) => ({ id: k, text: v.text })), ...Object.entries(rec.items?.air || {}).filter(([, v]) => v.state === 'fix').map(([n, v]) => ({ id: 'float', text: `висит, строка ${n}: ${v.text}` }))] } : null;
+  const check = rec ? { ...rec, fresh: !!src && rec.source === src, open: [...Object.entries(rec.items || {}).filter(([, v]) => v.state === 'issue').map(([k, v]) => ({ id: k, text: v.text })), ...Object.entries(rec.items?.air || {}).filter(([, v]) => v.state === 'fix').map(([n, v]) => ({ id: !v.rule || AIR_RULES[v.rule] || v.rule === 'flight' ? 'float' : v.rule, text: `${!v.rule || AIR_RULES[v.rule] || v.rule === 'flight' ? 'висит' : TRIAL_RU[v.rule] || v.rule}, строка ${n}: ${v.text}` }))] } : null;
   // проверка моделью выключена (oaicheck.mjs openaiEnabled): прежние отчёты модели листа не касаются — ни находок, ни «не смотрела»
   const aiRec = openaiEnabled() ? readJson(f.ai, null) : null, stdRec = readJson(f.std, null);
-  let std = stdRec && meta && stdRec.source === meta.source && sheet?.fresh ? { at: stdRec.at, misses: stdRec.misses.length, byRule: stdByRule(stdRec), warnings: stdRec.warnings.length, air: airLines(stdRec) } : null;
+  let std = stdRec && meta && stdRec.source === meta.source && sheet?.fresh ? { at: stdRec.at, misses: stdRec.misses.length, byRule: stdByRule(stdRec), warnings: stdRec.warnings.length, air: airLines(stdRec).map((l) => ({ ...l, muted: !!airPrecision()[l.rule]?.muted })) } : null;
   if (std) { let un = 0; try { un = unvoicedLines(sc); } catch { /* */ } std = { ...std, unvoiced: un, deferred: un ? Object.keys(std.byRule).filter((r) => SPEECH_RULES.has(r)) : [] }; }
   // модель смотрела лист, только если ответила хотя бы на 80% кадров; иначе лист для модели не просмотрен (aiFailed с
   // причиной), а не «модель ничего не нашла» («Ночь: пляж, правки», 26.11.2026: у OpenAI кончились кредиты)
@@ -644,15 +716,10 @@ export function recordCheck(key, { session, items }) {
   });
   const deferred = new Set(s.std?.deferred || []);
   // «висит в воздухе»: по каждой строке слово аниматора (исправлю / задумано / ложная); правила списка отвечаются здесь, не --std
-  const air = s.std?.air || [], words = items.air || {};
-  for (const [n, v] of Object.entries(words)) {
-    const l = air.find((x) => String(x.n) === String(n));
-    if (!l) throw new Error(`--air ${n}: такой строки нет (строк «висит в воздухе» ${air.length}: node studio/bin/sheet.mjs show --scene ${key})`);
-    if (!['fix', 'known', 'false'].includes(v.state) || !String(v.text || '').trim()) throw new Error(`--air ${n}: нужно «исправлю: …», «задумано: …» или «ложная: …»`);
-    v.rule = l.rule; v.line = l.text.slice(0, 200);
-  }
-  const silent = air.filter((l) => !words[l.n]);
-  if (silent.length) throw new Error(`висит в воздухе: нет слова по строкам ${silent.map((l) => l.n).join(', ')} из ${air.length}. По каждой: --air "N=исправлю: что поправлю" (сдача закрыта до перерисовки), --air "N=задумано: полёт / прыжок / брошенный предмет", --air "N=ложная: почему". Строки и кадры (красная рамка на листе): node studio/bin/sheet.mjs show --scene ${key}`);
+  // и по каждой строке правила на пробе (проверка уроков 28.11.2026): trialWords
+  const air = s.std?.air || [];
+  const words = trialWords(air, items.air, key);
+  if (Object.keys(words).length || items.air) items.air = words;
   const stdLeft = Object.entries(s.std?.byRule || {}).filter(([rule]) => !deferred.has(rule) && !AIR_RULES[rule] && !String(items.std?.[rule] || '').trim());
   if (stdLeft.length) throw new Error(`стандарт финала: промахи в плане сцены (исправь план и перерисуй, или отметь --std "правило=почему так оставлено"; ложный промах — так же, с пометкой «ложный»):\n${stdLeft.map(([rule, list]) => `  ${rule}: ${list.slice(0, 4).join('; ')}${list.length > 4 ? ` и ещё ${list.length - 4}` : ''}`).join('\n')}`);
   if (unseen.length) throw new Error(`модель нашла на листе (отметь каждое --issue "класс=..." (исправлю), --known "класс=... почему так оставлено" или --false "класс=план N, план M" (модель ошиблась)):\n${unseen.map(([k, list]) => `  ${k} (${CHECKS.find((c) => c.id === k)?.ru || k}): ${list.join('; ')}`).join('\n')}`);

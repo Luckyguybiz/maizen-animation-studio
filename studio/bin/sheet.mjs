@@ -72,7 +72,7 @@ async function main() {
       try { const r = await S.stdCheck(sc); if (r) say(`  стандарт: промахов ${r.misses.length}${r.misses.length ? ` (${Object.entries(S.stdByRule(r)).map(([k, l]) => `${k} ${l.length}`).join(', ')})` : ''}, предупреждений ${r.warnings.length}`); }
       catch (e) { say(`  стандарт не проверен: ${e.message.split('\n')[0]}`); }
       // «висит в воздухе»: красная рамка у кадра и подпись с номером строки на листе
-      try { const k = await S.markAir(sc); if (k) say(`  висит в воздухе: ${k} ${lines(k)} — на листе у кадра; при сдаче слово по каждой (sheet.mjs show)`); } catch (e) { say(`  метки «висит в воздухе» не легли: ${e.message.split('\n')[0]}`); }
+      try { const k = await S.markAir(sc); if (k) say(`  правила на пробе: ${k} ${lines(k)} — на листе у кадра; при сдаче слово по каждой (sheet.mjs show)`); } catch (e) { say(`  метки правил на пробе не легли: ${e.message.split('\n')[0]}`); }
       // темп сцены против эталона (п. 20): совет, сдачу не держит
       for (const l of S.tempoLines(S.sceneTempo(sc))) say(`  ${l}`);
       // проверка кадров листа моделью OpenAI (lib/oaicheck.mjs): находки ложатся в лист, check потребует их отметить
@@ -89,6 +89,18 @@ async function main() {
     let total = 0, sheets = 0;
     for (const sc of scenes) { try { const k = await S.markAir(sc); if (k) { total += k; sheets++; say(`${sc.key}: ${k}`); } } catch (e) { say(`${sc.key}: ${e.message.split('\n')[0]}`); } }
     say(`метки «висит в воздухе»: ${total} ${lines(total)}, листов ${sheets}`);
+    return 0;
+  }
+  // trial: счёт точности правил на пробе по словам аниматоров и сколько их строк стоит в свежих листах
+  if (cmd === 'trial') {
+    const prec = S.airPrecision(), seen = S.trialSeen(typeof a.film === 'string' ? a.film : null);
+    const rules = [...new Set([...Object.keys(prec), ...Object.keys(seen)])].sort((x, y) => (seen[y] || 0) - (seen[x] || 0));
+    say(`Правила на пробе: слова аниматоров по строкам (исправлю и задумано: правило право; ложная: правило ошиблось). Точное: от ${S.TRIAL_READY.min} слов и ложных до ${S.TRIAL_READY.falseShare * 100}%; шумит: от ${S.TRIAL_MUTE.min} слов и ложных от ${S.TRIAL_MUTE.falseShare * 100}%.`);
+    for (const r of rules) {
+      const b = prec[r] || { words: 0, falses: 0, fix: 0, known: 0 };
+      const verdict = b.ready ? 'ТОЧНОЕ: снять с пробы (инженеру, standard.ts)' : b.muted ? 'ШУМИТ: слово не просится, правило править (инженеру)' : b.words >= S.TRIAL_READY.min ? 'слов хватает, но правило ни точное, ни шумное: остаётся на пробе, ложные строки разобрать (инженеру)' : `мало слов: нужно ещё ${S.TRIAL_READY.min - b.words}`;
+      say(`  ${r.padEnd(11)} строк в свежих листах ${String(seen[r] || 0).padStart(4)}; слов ${String(b.words).padStart(3)}: исправлю ${b.fix}, задумано ${b.known}, ложная ${b.falses}${b.words ? ` (ложных ${Math.round((b.falses / b.words) * 100)}%)` : ''}; ${verdict}`);
+    }
     return 0;
   }
   if (cmd === 'ai') {
@@ -113,11 +125,12 @@ async function main() {
     else if (st.sheet && openaiEnabled()) say('  модель лист ещё не смотрела (sheet.mjs ai --scene ...)');
     if (st.std?.air?.length) {
       const prec = S.airPrecision(), words = st.check?.fresh ? st.check.items?.air || {} : {};
-      say(`висит в воздухе: ${st.std.air.length} ${lines(st.std.air.length)} (красная рамка на листе у кадра). По каждой при сдаче слово: --air "N=исправлю: что поправлю" (сдача закрыта до перерисовки) | --air "N=задумано: полёт / прыжок / брошенный предмет" | --air "N=ложная: почему"`);
-      for (const l of st.std.air) say(`  ${String(l.n).padStart(2)}. ${l.ru}, ${l.text}${words[l.n] ? `   [слово: ${words[l.n].text}]` : ''}`);
-      const pr = Object.entries(prec).map(([r, b]) => `${r}: ложных ${b.falses} из ${b.words} слов`).join('; ');
+      const need = st.std.air.filter((l) => !l.muted);
+      say(`правила на пробе: ${st.std.air.length} ${lines(st.std.air.length)} (красная рамка на листе у кадра)${need.length < st.std.air.length ? `, слово нужно по ${need.length}` : ''}. По каждой при сдаче слово: --air "N=исправлю: что поправлю" (сдача закрыта до перерисовки) | --air "N=задумано: почему так" | --air "N=ложная: почему". Несколько строк: --air "3,5=..."; всё правило сцены: --air "jerk=ложная: почему"`);
+      for (const l of st.std.air) { const w = S.wordOf(words, l); say(`  ${String(l.n).padStart(2)}. [${l.rule}] ${l.ru}, ${l.text}${l.muted ? '   (правило шумит: слово не нужно)' : ''}${w ? `   [слово: ${w.text}]` : ''}`); }
+      const pr = Object.entries(prec).map(([r, b]) => `${r}: ложных ${b.falses} из ${b.words} слов${b.muted ? ' (шумит)' : b.ready ? ' (точное)' : ''}`).join('; ');
       if (pr) say(`  точность правил по словам аниматоров: ${pr}`);
-      if (st.check?.fresh && st.std.air.some((l) => !words[l.n])) say('  (сцена сдана до этого списка: слово понадобится при следующей сдаче)');
+      if (st.check?.fresh && need.some((l) => !S.wordOf(words, l))) say('  (сцена сдана до этого списка: слово понадобится при следующей сдаче)');
     }
     for (const l of S.tempoLines(st.tempo)) say(l);
     if (st.check) say(`прошлая проверка ${st.check.time} («${st.check.session || '?'}»)${st.check.fresh ? '' : ', по прежнему листу'}: ${st.check.open.length ? `открыто: ${st.check.open.map((x) => `${x.id}: ${x.text}`).join('; ')}` : 'без открытых ошибок'}`);
@@ -151,9 +164,9 @@ async function main() {
       }
       // --air «N=исправлю: …» | «N=задумано: …» | «N=ложная: …»: слово по строке «висит в воздухе» (N или N,M)
       for (const x of every('air')) {
-        const m = /^\s*([\d,\s]+?)\s*=\s*([\s\S]+)$/.exec(String(x));
+        const m = /^\s*([\d,\s]+?|[a-z][a-z ]*?)\s*=\s*([\s\S]+)$/.exec(String(x));
         const w = m ? S.airWord(m[2]) : null;
-        if (!m || !w) throw new Error(`«${x}»: нужно N=исправлю: что поправлю | N=задумано: почему так | N=ложная: почему`);
+        if (!m || !w) throw new Error(`«${x}»: нужно N=исправлю: что поправлю | N=задумано: почему так | N=ложная: почему (N: номер строки, несколько через запятую, или правило: jerk=...)`);
         for (const n of m[1].split(',').map((y) => y.trim()).filter(Boolean)) (items.air ||= {})[n] = { ...w };
       }
       // --false «класс=план N, план M»: находка модели на этих планах ложная (по ним студия считает точность модели)
