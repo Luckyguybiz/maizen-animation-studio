@@ -33,10 +33,19 @@ export function parseTests(out) {
   return res;
 }
 
+/** окружение тестов: без того, что очередь студии ставит своим задачам. 30.11.2026: ворота гонят тесты внутри билета
+ *  очереди, очередь даёт детям SANCHO_HEAVY_SLOTS, и два теста замка тяжёлой задачи («одно место, когда не задано»)
+ *  падали только в воротах, а поодиночке проходили */
+function testEnv() {
+  const env = { ...process.env, NODE_NO_WARNINGS: '1' };
+  for (const k of ['SANCHO_HEAVY_SLOTS', 'SANCHO_LOCK_DIR']) delete env[k];
+  return env;
+}
+
 /** прогон тестов движка в папке dir: { ok, ran, tests, pass, fail, skipped, failing, seconds, tail } */
 export function runEngineTests(dir, { globs = TEST_GLOBS, timeoutMin = 45 } = {}) {
   const t0 = Date.now();
-  const r = spawnSync(process.execPath, ['--test', ...globs], { cwd: dir, encoding: 'utf8', windowsHide: true, maxBuffer: 1 << 28, timeout: timeoutMin * 60000, env: { ...process.env, NODE_NO_WARNINGS: '1' } });
+  const r = spawnSync(process.execPath, ['--test', ...globs], { cwd: dir, encoding: 'utf8', windowsHide: true, maxBuffer: 1 << 28, timeout: timeoutMin * 60000, env: testEnv() });
   const out = `${r.stdout || ''}\n${r.stderr || ''}`, p = parseTests(out);
   return { ...p, ok: p.ran && p.fail === 0 && p.tests > 0, seconds: Math.round((Date.now() - t0) / 1000), at: new Date().toISOString(),
     tail: p.ran ? '' : (r.error ? String(r.error.message) : out.split(/\r?\n/).filter(Boolean).slice(-3).join(' | ')).slice(0, 400) };

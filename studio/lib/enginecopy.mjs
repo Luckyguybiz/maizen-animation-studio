@@ -38,6 +38,15 @@ export function ownPackages(copy, main) {
   if (me.toLowerCase() === base.toLowerCase()) return res;
   const mainNm = path.join(base, 'node_modules'), nm = path.join(me, 'node_modules');
   if (!fs.existsSync(path.join(mainNm, SCOPE))) return res;
+  // the cache is one for all the copies (the engine's rule: `.cache` of a tree is a link to the working engine's cache,
+  // its keys are by content). 30.11.2026: a copy with its own packages looked for the cache in itself, found none, and
+  // the pair run said the picture changes in 1356 plans of 1356. What a copy gathered of its own is set aside, not removed
+  const cache = path.join(me, '.cache'), mainCache = path.join(base, '.cache');
+  if (fs.existsSync(mainCache) && !isLink(cache)) {
+    if (fs.existsSync(cache)) fs.renameSync(cache, `${me}.cache-own-${Date.now()}`);   // (beside the copy, not in its tree)
+    fs.symlinkSync(mainCache, cache, 'junction');
+    res.changed = true;
+  }
   if (isLink(nm)) { dropLink(nm); res.changed = true; }
   fs.mkdirSync(nm, { recursive: true });
   for (const e of fs.readdirSync(mainNm, { withFileTypes: true })) {
