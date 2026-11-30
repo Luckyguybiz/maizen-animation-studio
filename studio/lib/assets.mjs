@@ -74,8 +74,8 @@ export function usedByPlans(ep) {
 
 /** Собрать или дополнить лист по нынешним планам: что уже в листе (имена, пометки, карточки), остаётся; чего в планах
  *  нет, помечается unused (из листа не выбрасывается: предмет может быть заготовлен вперёд). */
-export function collectSheet(ep, { by = '' } = {}) {
-  const P = filmPaths(ep), used = usedByPlans(ep), old = loadSheet(ep) || {};
+export function collectSheet(ep, { by = '', old = loadSheet(ep) || {} } = {}) {
+  const P = filmPaths(ep), used = usedByPlans(ep);
   const libProps = readJson(path.join(P.lib, 'props', 'metrics.json'), {})?.props || {};
   const charName = (role) => readJson(path.join(P.lib, 'characters', `${role}.json`), null)?.name || role;
   const keep = (list, key) => new Map((list || []).map((x) => [key(x), x]));
@@ -112,7 +112,13 @@ export function collectSheet(ep, { by = '' } = {}) {
   for (const o of oldM.values()) mobs.push({ ...o, plans: 0, unused: true });
   // места действия: планы их не называют (у сцены нет имени места), их вписывает аниматор: { id, title, card }
   const places = old.places || [];
-  return { schema: SHEET_SCHEMA, film: ep, _doc: 'Лист фильма: герои, костюмы, предметы, мобы и места, подготовленные до анимации (studio/README.md, «Лист героев и реквизита»). Правит аниматор; собрать заново из планов: node studio/tools/assets.mjs collect --film ' + ep + '. В плане сцены можно использовать только то, что есть в листе.', updated: new Date().toISOString(), ...(by ? { by } : {}), heroes, items, mobs, places };
+  const sheet = { schema: SHEET_SCHEMA, film: ep, _doc: 'Лист фильма: герои, костюмы, предметы, мобы и места, подготовленные до анимации (studio/README.md, «Лист героев и реквизита»). Правит аниматор; собрать заново из планов: node studio/tools/assets.mjs collect --film ' + ep + '. В плане сцены можно использовать только то, что есть в листе.', updated: new Date().toISOString(), ...(by ? { by } : {}), heroes, items, mobs, places };
+  // Одобрение листа держится за его состав (sheetPrint), и отметку читает движок прямо из файла (sheet.ts: sheetApproved).
+  // Сбор писал лист без отметки даже при том же составе: студия по своей записи считала лист одобренным, а правило
+  // движка asset молчало (проверка уроков 28.11.2026, причина 3). Тот же состав остаётся одобренным; другой состав
+  // (предмет добавился или ушёл) одобрение теряет, как и должен.
+  if (old.approved?.print && old.approved.print === sheetPrint(sheet)) sheet.approved = old.approved;
+  return sheet;
 }
 
 /** отпечаток листа для одобрения: состав (костюмы, предметы с их источником, мобы с кадрами), не имена и не пометки */
