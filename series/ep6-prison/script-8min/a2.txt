@@ -56,6 +56,19 @@ beat close MIKP | MIKP face joy @0.2 | MIKP pose cheer_arms_up @0.4 | MIKP: [whi
 beat close JJP | JJP pose point_side_happy @0.3 | JJP: [whispers] Through the cafeteria! Tiptoe!
 beat wide JJP dur=2.4 | JJP walk 44,-10 34,-6 @0.1 dur=1.8 | MIKP walk 48,-11 38,-8 @0.3 dur=1.8 | JJP pose sneak @0.1 | MIKP pose sneak @0.2 | GRD2 snore @0.6 | MIKP@0.6: [whispers] Bye, sleepy! | snd step/stone2 @0.5 -12
 
+=== m07b | Коридор: печенье на полу? (новая, гэг из s12) | light=blocky-plain set=cellblock ground=stone_bricks
+cast JJP MIKP
+put JJP 30,-2,180 sneak calm
+put MIKP 34,-4,180 sneak calm
+beat wide JJP dur=2.2 | JJP walk 30,5 @0.1 dur=1.6 | MIKP walk 34,3 @0.3 dur=1.6 | JJP pose sneak @0.1 | MIKP pose sneak @0.2 | JJP@0.3: [whispers] Left, then straight. Quiet feet! | snd step/stone2 @0.6 -12
+beat close MIKP | MIKP face surprise @0.2 | MIKP pose point_forward @0.3 | MIKP: [whispers] JJ! A cookie! On the floor! | fx emote MIKP @0.3 icon=exclaim dur=0.8
+beat close JJP | JJP face worry @0.2 | JJP pose cop_stop @0.3 | JJP: [whispers] Mikey, don't eat floor food!
+beat medium MIKP | MIKP pose bow_low @0.2 | MIKP hold bread | MIKP pose eat_bite @0.9 | fx eat MIKP @1.0 | snd random/eat1 @1.0 -6 | MIKP@1.3: Too late.
+beat face MIKP | MIKP hold bread | MIKP face dizzy @0.2 | MIKP: Not a cookie. Prison bread. The DRIEST one yet. | fx sweat MIKP @0.4
+beat close JJP | JJP face laugh @0.2 | JJP pose point_laugh @0.3 | JJP: [giggles] Serves you right!
+beat medium MIKP | MIKP drop | MIKP pose hand_on_chest @0.3 | MIKP face sad @0.2 | MIKP: I do have ONE real cookie. For emergencies only.
+beat wide JJP dur=2.0 | JJP walk 30,11 @0.1 dur=1.4 | MIKP walk 34,10 @0.2 dur=1.4 | JJP pose sneak @0.1 | MIKP pose sneak @0.2 | JJP@0.3: [whispers] The cafeteria door! Come on!
+
 === m08 | Столовая: карта и торт (из s13) | light=blocky-plain set=cafeteria ground=stone_bricks
 cast JJP MIKP GRD2
 put JJP 24,48,-90 stand_worried calm

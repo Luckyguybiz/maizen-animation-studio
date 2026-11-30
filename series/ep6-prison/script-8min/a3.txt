@@ -47,6 +47,19 @@ beat face JJP | JJP face fear @0.1 | JJP: Mikey, DON'T... | cam punch=0.2 punch_
 beat medium MIKP | MIKP pose push_hands @0.1 | snd random/wood_click @0.2 -3 | MIKP: Attention, prison! Officer Sister has a SILLY HAT! | MIKP face laugh @0.3
 beat close JJP | JJP face worry @0.2 | JJP: You just told everyone where we are. | fx sweat JJP @0.3 | snd step/stone2 @1.4 -6 | snd step/stone3 @1.8 -6
 
+=== m11b | Штаб: куда прятаться? (новая) | light=blocky-plain set=vault_open ground=stone_bricks
+cast JJP MIKP
+put JJP 117,10,90 stand_worried fear
+put MIKP 117,-5,90 stand_worried fear
+beat wide JJP dur=2.0 | JJP hold potion | JJP pose look_left @0.3 | MIKP pose scared_hands_up @0.4 | snd step/stone2 @0.2 -4 | snd step/stone3 @0.7 -4 | snd step/stone2 @1.2 -4 | MIKP@0.5: [whispers] Footsteps! LOTS of footsteps!
+beat close JJP | JJP hold potion | JJP face fear @0.1 | JJP: [whispers] Hide! Hide anywhere!
+beat medium MIKP | MIKP walk 119,-8 @0.1 dur=0.5 | MIKP pose crouch_hide @0.6 | MIKP: [whispers] Behind her desk! ...My shell sticks out. | fx sweat MIKP @1.0
+beat close JJP | JJP hold potion | JJP pose hand_behind @0.2 | JJP face worry @0.2 | JJP: [whispers] I'll keep the potion behind my back!
+beat close MIKP | set MIKP pose=stand_neutral | MIKP face smug @0.2 | MIKP: [whispers] New plan. We say we're the cleaners. | fx emote MIKP @0.3 icon=idea dur=0.8
+beat face JJP | JJP face worry @0.1 | JJP: [whispers] In prison stripes?!
+beat medium MIKP | MIKP pose shrug @0.2 | MIKP face smug @0.2 | MIKP: [whispers] Very clean prisoners.
+beat wide JJP dur=2.0 | JJP hold potion | JJP walk 114,12 @0.1 dur=0.6 | MIKP walk 115,-4 @0.1 dur=0.6 | snd block/iron_door/open1 @1.2 -2 | cam shake=0.3 shake_t=1.2 | JJP@1.3: [gasps] The door!
+
 === m12 | Обрыв акта 3: зелье выбито (из s20-s21) | light=blocky-plain set=vault_open ground=stone_bricks
 cast JJP MIKP SISP GRD
 put JJP 114,12,90 stand_worried fear
