@@ -18,12 +18,12 @@ beat wide JJ dur=2.0 cast=JJ,MIKV | JJ pose recoil_back @0.1 | JJ walk -25,0 @0.
 beat close MIKV cast=MIKV | MIKV face anger @0.1 | MIKV pose cop_stop @0.2 | MIKV: No! Bad fangs! I only bite PIZZA!
 beat medium JJ cast=JJ,MIKV | JJ face joy @0.1 | JJ pose hand_on_chest @0.2 | JJ: Mikey! You're still YOU!
 beat wide VAMP1 dur=2.0 cast=VAMP1,VAMP5,VAMP4 | VAMP1 walk -10,0 @0.0 dur=1.9 | VAMP5 walk -8,4 @0.0 dur=1.9 | VAMP4 walk -36,2 @0.0 dur=1.9 | fx spell VAMP1 @0.3 dur=1.4 color=200,30,40 | snd note/didgeridoo @0.3 -8
-beat full MIKV dur=2.2 cast=MIKV,JJ | MIKV walk -23.5,0 @0.0 dur=0.4 | MIKV pose carry_front @0.5 | set JJ at=-24.5,0,-90,2.5 pose=sit_scared face=surprise | fx sparkles MIKV @0.6 color=220,40,40 | snd random/pop @0.5 -8
+beat full MIKV dur=2.2 cast=MIKV,JJ | MIKV walk -23.5,0 @0.0 dur=0.4 | MIKV pose carry_front @0.5 | set JJ at=-21.3,0,-90,2.5 pose=sit_scared face=surprise | fx sparkles MIKV @0.6 color=220,40,40 | snd random/pop @0.5 -8
 accept slide JJ 5 Майки-вампир поднимает JJ на руки
-beat medium JJ cast=JJ,MIKV | MIKV pose carry_front @0.0 | set JJ at=-24.5,0,-90,2.5 pose=sit_scared | JJ face surprise @0.0 | JJ: Whoa! Since when are you this STRONG?!
-beat wide MIKV dur=2.4 cast=MIKV,JJ | MIKV pose carry_front @0.0 | set JJ at=-24.5,0,-90,2.5 pose=sit_scared | MIKV walk -41,-10 run @0.0 dur=2.2 | JJ walk -42,-10 run @0.0 dur=2.2 | fx dust MIKV @0.2 tex=dirt_path_top | fx dust MIKV @1.0 tex=dirt_path_top
+beat medium JJ cast=JJ,MIKV | MIKV pose carry_front @0.0 | set JJ at=-21.3,0,-90,2.5 pose=sit_scared | JJ face surprise @0.0 | JJ: Whoa! Since when are you this STRONG?!
+beat wide MIKV dur=2.4 cast=MIKV,JJ | MIKV pose carry_front @0.0 | set MIKV at=-23.5,0,90 | set JJ at=-25.1,-0.8,90,2.5 pose=sit_scared | MIKV walk -41,-10 run @0.0 dur=2.2 | JJ walk -42.4,-10.8 run @0.0 dur=2.2 | fx dust MIKV @0.2 tex=dirt_path_top | fx dust MIKV @1.0 tex=dirt_path_top
 accept slide JJ 7 Майки несёт JJ на руках бегом
-beat medium MIKV cast=MIKV,JJ | set MIKV at=-41,-10,0 pose=carry_front | set JJ at=-42,-10,0,2.5 pose=sit_scared | MIKV face smug @0.1 | MIKV: Vampire power! Next stop... your house!
+beat medium MIKV cast=MIKV,JJ | set MIKV at=-41,-10,0 pose=carry_front | set JJ at=-41,-11.6,0,2.5 pose=sit_scared | MIKV face smug @0.1 | MIKV: Vampire power! Next stop... your house!
 accept ground JJ 5 Майки-вампир держит JJ на руках
 accept ground JJ 6 Майки-вампир держит JJ на руках
 accept ground JJ 7 Майки-вампир несёт JJ на руках
@@ -37,11 +37,11 @@ beat wide JJ dur=2.4 | JJ pose push_hands @0.1 | snd block/wooden_door/close1 @0
 beat full JJ dur=2.2 | set JJ at=-45.6,-23.6,150 pose=stand_neutral | prop chest -42.5,0,-21.8 0 1 | prop planks -42.5,1.4,-21 0 0.6 | prop planks -42.5,2.9,-21 0 0.6 | JJ pose punch_r @0.2 | snd dig/wood1 @0.3 -4 | JJ pose wind_up_r @0.8 | JJ pose punch_r @1.2 | snd dig/wood3 @1.3 -4
 beat medium JJ | prop chest -42.5,0,-21.8 0 1 | prop planks -42.5,1.4,-21 0 0.6 | prop planks -42.5,2.9,-21 0 0.6 | set JJ at=-45.6,-24,20 pose=stand_neutral | JJ face smug @0.1 | JJ pose point_up @0.2 | JJ: Planks on the door. Now... TRAPS!
 beat medium MIKV dur=2.2 | prop chest -42.5,0,-21.8 0 1 | prop planks -42.5,1.4,-21 0 0.6 | prop planks -42.5,2.9,-21 0 0.6 | MIKV walk -42.5,-27.6 @0.0 dur=0.6 | MIKV turn 0 @0.6 | MIKV pose dig @0.7 | fx dust MIKV @0.9 tex=oak_planks | fx dust MIKV @1.4 tex=oak_planks | snd dig/wood4 @0.9 -6 | prop pit_cover -42.5,-0.12,-25.5 0 1
-beat full JJ dur=2.2 | set JJ at=-45.6,-23.6,150 pose=stand_neutral | prop chest -42.5,0,-21.8 0 1 | prop planks -42.5,1.4,-21 0 0.6 | prop planks -42.5,2.9,-21 0 0.6 | prop pit_cover -42.5,-0.12,-25.5 0 1 | prop trap_stick -47.6,0,-27 0 1 t0=0.9 | prop trap_box -48.5,1.2,-27 0 1 t0=0.9 | prop cake -48.5,0.2,-27 0 0.4 t0=0.9 | JJ walk -43.8,-27 -44.5,-32 -48.5,-32.3 @0.0 dur=0.9 | JJ turn 180 @0.6 | JJ pose reach_table @0.7 | JJ pose proud_hands_hips @1.6 | snd random/click @1.2 -6
-beat close MIKV | prop chest -42.5,0,-21.8 0 1 | prop planks -42.5,1.4,-21 0 0.6 | prop planks -42.5,2.9,-21 0 0.6 | prop pit_cover -42.5,-0.12,-25.5 0 1 | prop trap_stick -47.6,0,-27 0 1 | prop trap_box -48.5,1.2,-27 0 1 | prop cake -48.5,0.2,-27 0 0.4 | prop trap_stick -36.9,0,-28.5 0 1 | prop trap_box -37.8,1.2,-28.5 0 1 | prop cake -37.8,0.2,-28.5 0 0.4 | MIKV face love @0.1 | MIKV pose lean_in @0.2 | MIKV: Is that cake... for the TRAP?
+beat point JJ dur=2.2 eye=-41.5,4.5,-35.5 look=-47.5,2.5,-29 fov=55 noauto | set JJ at=-45.6,-23.6,150 pose=stand_neutral | prop chest -42.5,0,-21.8 0 1 | prop planks -42.5,1.4,-21 0 0.6 | prop planks -42.5,2.9,-21 0 0.6 | prop pit_cover -42.5,-0.12,-25.5 0 1 | prop trap_stick -47.6,0,-27 0 1 t0=0.9 | prop trap_box -48.5,1.2,-27 0 1 t0=0.9 | prop cake -48.5,0.2,-27 0 0.4 t0=0.9 | JJ walk -43.8,-27 -44.5,-32 -48.5,-32.3 @0.0 dur=0.9 | JJ turn 180 @0.6 | JJ pose reach_table @0.7 | JJ pose proud_hands_hips @1.6 | snd random/click @1.2 -6
+beat point MIKV eye=-42.5,4.5,-31.8 look=-42.5,3.6,-27.6 fov=45 noauto | prop chest -42.5,0,-21.8 0 1 | prop planks -42.5,1.4,-21 0 0.6 | prop planks -42.5,2.9,-21 0 0.6 | prop pit_cover -42.5,-0.12,-25.5 0 1 | prop trap_stick -47.6,0,-27 0 1 | prop trap_box -48.5,1.2,-27 0 1 | prop cake -48.5,0.2,-27 0 0.4 | prop trap_stick -36.9,0,-28.5 0 1 | prop trap_box -37.8,1.2,-28.5 0 1 | prop cake -37.8,0.2,-28.5 0 0.4 | MIKV face love @0.1 | MIKV pose lean_in @0.2 | MIKV: Is that cake... for the TRAP?
 beat face JJ | prop chest -42.5,0,-21.8 0 1 | prop planks -42.5,1.4,-21 0 0.6 | prop planks -42.5,2.9,-21 0 0.6 | prop pit_cover -42.5,-0.12,-25.5 0 1 | prop trap_stick -47.6,0,-27 0 1 | prop trap_box -48.5,1.2,-27 0 1 | prop cake -48.5,0.2,-27 0 0.4 | prop trap_stick -36.9,0,-28.5 0 1 | prop trap_box -37.8,1.2,-28.5 0 1 | prop cake -37.8,0.2,-28.5 0 0.4 | JJ face anger @0.1 | JJ pose cop_stop @0.2 | JJ: Mikey. Do NOT eat the bait.
 beat medium MIKV dur=1.8 | prop chest -42.5,0,-21.8 0 1 | prop planks -42.5,1.4,-21 0 0.6 | prop planks -42.5,2.9,-21 0 0.6 | prop pit_cover -42.5,-0.12,-25.5 0 1 | prop trap_stick -47.6,0,-27 0 1 | prop trap_box -48.5,1.2,-27 0 1 | prop cake -48.5,0.2,-27 0 0.4 | prop trap_stick -36.9,0,-28.5 0 1 | prop trap_box -37.8,1.2,-28.5 0 1 | prop cake -37.8,0.2,-28.5 0 0.4 | MIKV pose hand_behind @0.1 | MIKV pose look_right @0.6 | fx note MIKV @0.4 | MIKV face smug @0.2
-beat wide JJ dur=2.2 | prop chest -42.5,0,-21.8 0 1 | prop planks -42.5,1.4,-21 0 0.6 | prop planks -42.5,2.9,-21 0 0.6 | prop pit_cover -42.5,-0.12,-25.5 0 1 | prop trap_stick -47.6,0,-27 0 1 | prop trap_box -48.5,1.2,-27 0 1 | prop cake -48.5,0.2,-27 0 0.4 | prop trap_stick -36.9,0,-28.5 0 1 | prop trap_box -37.8,1.2,-28.5 0 1 | prop cake -37.8,0.2,-28.5 0 0.4 | JJ walk -45.5,-35.5 run @0.0 dur=0.8 | MIKV walk -40.5,-35.5 run @0.1 dur=0.8 | JJ turn 180 @0.8 | MIKV turn 180 @0.9 | JJ pose crouch_hide @0.9 | MIKV pose crouch_hide @1.0 | snd dig/wood1 @1.5 -3 | cam shake=0.3 shake_t=1.5
+beat point JJ dur=2.2 eye=-40,6,-24.5 look=-44.5,2.5,-34 fov=60 noauto | prop chest -42.5,0,-21.8 0 1 | prop planks -42.5,1.4,-21 0 0.6 | prop planks -42.5,2.9,-21 0 0.6 | prop pit_cover -42.5,-0.12,-25.5 0 1 | prop trap_stick -47.6,0,-27 0 1 | prop trap_box -48.5,1.2,-27 0 1 | prop cake -48.5,0.2,-27 0 0.4 | prop trap_stick -36.9,0,-28.5 0 1 | prop trap_box -37.8,1.2,-28.5 0 1 | prop cake -37.8,0.2,-28.5 0 0.4 | JJ walk -45.5,-35.5 run @0.0 dur=0.8 | MIKV walk -40.5,-35.5 run @0.1 dur=0.8 | JJ turn 180 @0.8 | MIKV turn 180 @0.9 | JJ pose crouch_hide @0.9 | MIKV pose crouch_hide @1.0 | snd dig/wood1 @1.5 -3 | cam shake=0.3 shake_t=1.5
 accept wall JJ 1 JJ толкает сундук руками
 accept sight JJ 5 JJ на ходу отворачивается на один кадр
 accept sight JJ 9 JJ на миг поворачивается к укрытию, лицо пропадает на 0,1 с
@@ -53,14 +53,14 @@ put MIKV -40.5,-35.5,180 crouch_hide calm
 put VAMP4 -42.5,-16,0 vamp_creep smug
 put VAMP2 -42.5,-12,0 vamp_creep smug
 put SISV -42.5,-11,0 vamp_creep smug
-beat wide VAMP4 dur=2.4 cast=VAMP4,VAMP2 | prop pit_cover -42.5,-0.12,-25.5 0 1 | prop trap_stick -47.6,0,-27 0 1 | prop trap_box -48.5,1.2,-27 0 1 | prop cake -48.5,0.2,-27 0 0.4 | prop trap_stick -36.9,0,-28.5 0 1 | prop trap_box -37.8,1.2,-28.5 0 1 | prop cake -37.8,0.2,-28.5 0 0.4 | doors burst @0.3 | prop chest -42.5,0,-21.8 0 1 to=-47,0,-23 tm=0.3 dur=0.4 spin=40 | prop planks -42.5,1.4,-21 0 0.6 to=-39.2,0,-24 tm=0.3 dur=0.5 arc=0.6 spin=390 | prop planks -42.5,2.9,-21 0 0.6 to=-49.5,0,-25 tm=0.3 dur=0.5 arc=0.4 spin=-270 | snd random/explode1 @0.3 -6 | cam shake=0.5 shake_t=0.3 | VAMP4 walk -42.5,-24.3 @0.6 dur=1.4 | VAMP2 walk -42.5,-17 @0.8 dur=1.4 | fx dust VAMP4 @0.4 tex=oak_planks
+beat point VAMP4 dur=2.4 cast=VAMP4,VAMP2 eye=-38,6.5,-36 look=-42.5,3,-21 fov=55 noauto | prop pit_cover -42.5,-0.12,-25.5 0 1 | prop trap_stick -47.6,0,-27 0 1 | prop trap_box -48.5,1.2,-27 0 1 | prop cake -48.5,0.2,-27 0 0.4 | prop trap_stick -36.9,0,-28.5 0 1 | prop trap_box -37.8,1.2,-28.5 0 1 | prop cake -37.8,0.2,-28.5 0 0.4 | doors burst @0.3 | prop chest -42.5,0,-21.8 0 1 to=-47,0,-23 tm=0.3 dur=0.4 spin=40 | prop planks -42.5,1.4,-21 0 0.6 to=-39.2,0,-24 tm=0.3 dur=0.5 arc=0.6 spin=390 | prop planks -42.5,2.9,-21 0 0.6 to=-49.5,0,-25 tm=0.3 dur=0.5 arc=0.4 spin=-270 | snd random/explode1 @0.3 -6 | cam shake=0.5 shake_t=0.3 | VAMP4 walk -42.5,-24.3 @0.6 dur=1.4 | VAMP2 walk -42.5,-17 @0.8 dur=1.4 | fx dust VAMP4 @0.4 tex=oak_planks
 beat full VAMP4 dur=2.0 cast=VAMP4 | prop pit_cover -42.5,-0.12,-25.5 0 1 t1=0.5 | prop chest -47,0,-23 40 1 | prop planks -39.2,0,-24 90 0.6 | prop planks -49.5,0,-25 90 0.6 | prop trap_stick -47.6,0,-27 0 1 | prop trap_box -48.5,1.2,-27 0 1 | prop cake -48.5,0.2,-27 0 0.4 | prop trap_stick -36.9,0,-28.5 0 1 | prop trap_box -37.8,1.2,-28.5 0 1 | prop cake -37.8,0.2,-28.5 0 0.4 | doors open | VAMP4 walk -42.5,-25.5 @0.0 dur=0.4 | VAMP4 pose pit_fall @0.5 | VAMP4 lift -4 @0.5 dur=0.4 | fx dust VAMP4 @0.9 tex=oak_planks | snd damage/fallsmall @0.9 -3 | cam shake=0.3 shake_t=0.9
 beat medium JJ cast=JJ | prop trap_stick -47.6,0,-27 0 1 | prop trap_box -48.5,1.2,-27 0 1 | prop cake -48.5,0.2,-27 0 0.4 | prop trap_stick -36.9,0,-28.5 0 1 | prop trap_box -37.8,1.2,-28.5 0 1 | prop cake -37.8,0.2,-28.5 0 0.4 | JJ pose fist_pump @0.1 | JJ face joy @0.1 | JJ: Trap one! It WORKS!
-beat full VAMP2 dur=2.2 cast=VAMP2 | prop chest -47,0,-23 40 1 | prop planks -39.2,0,-24 90 0.6 | prop planks -49.5,0,-25 90 0.6 | prop trap_stick -36.9,0,-28.5 0 1 | prop trap_box -37.8,1.2,-28.5 0 1 | prop cake -37.8,0.2,-28.5 0 0.4 | doors open | set VAMP2 at=-42.5,-21,0 pose=vamp_creep | VAMP2 walk -48,-24.6 @0.0 dur=0.8 | VAMP2 pose head_tilt_curious @0.9 | VAMP2 pose reach_table @1.2 | prop trap_stick -47.6,0,-27 0 1 to=-46,0,-27.5 tm=1.5 dur=0.2 spin=80 | prop trap_box -48.5,1.2,-27 0 1 to=-48.5,0,-27 tm=1.5 dur=0.2 | prop cake -48.5,0.2,-27 0 0.4 t1=1.5 | snd random/anvil_land @1.7 -6
+beat point VAMP2 dur=2.2 cast=VAMP2 eye=-41,4.5,-32 look=-47.5,2.5,-25.5 fov=50 noauto | prop chest -47,0,-23 40 1 | prop planks -39.2,0,-24 90 0.6 | prop planks -49.5,0,-25 90 0.6 | prop trap_stick -36.9,0,-28.5 0 1 | prop trap_box -37.8,1.2,-28.5 0 1 | prop cake -37.8,0.2,-28.5 0 0.4 | doors open | set VAMP2 at=-42.5,-21,0 pose=vamp_creep | VAMP2 walk -48,-24.6 @0.0 dur=0.8 | VAMP2 pose head_tilt_curious @0.9 | VAMP2 pose reach_table @1.2 | prop trap_stick -47.6,0,-27 0 1 to=-46,0,-27.5 tm=1.5 dur=0.2 spin=80 | prop trap_box -48.5,1.2,-27 0 1 to=-48.5,0,-27 tm=1.5 dur=0.2 | prop cake -48.5,0.2,-27 0 0.4 t1=1.5 | snd random/anvil_land @1.7 -6
 beat close JJ cast=JJ | prop trap_box -48.5,0,-27 0 1 | prop trap_stick -36.9,0,-28.5 0 1 | prop trap_box -37.8,1.2,-28.5 0 1 | prop cake -37.8,0.2,-28.5 0 0.4 | JJ face laugh @0.1 | JJ pose cheer_arms_up @0.2 | JJ: Trap two! We're GENIUSES!
-beat wide MIKV dur=2.2 cast=MIKV | prop chest -47,0,-23 40 1 | prop planks -39.2,0,-24 90 0.6 | prop planks -49.5,0,-25 90 0.6 | prop trap_box -48.5,0,-27 0 1 | MIKV pose sneak @0.0 | MIKV walk -38,-32.5 @0.1 dur=0.8 | MIKV turn 0 @0.9 | MIKV pose eat_bite @1.0 | fx eat MIKV @1.1 | prop cake -37.8,0.2,-28.5 0 0.4 t1=1.1 | prop trap_stick -36.9,0,-28.5 0 1 to=-36.5,0,-31 tm=1.5 dur=0.2 spin=80 | prop trap_box -37.8,1.2,-28.5 0 1 to=-37,0,-27.6 tm=1.5 dur=0.25 spin=30 | snd random/eat1 @1.1 -6 | snd random/anvil_land @1.7 -6
-beat face JJ cast=JJ | prop trap_box -48.5,0,-27 0 1 | prop trap_box -37,0,-27.6 30 1 | JJ face anger @0.1 | JJ pose facepalm @0.2 | JJ: Mikey! That one was for the VAMPIRES!
-beat medium MIKV cast=MIKV | prop trap_box -37,0,-27.6 30 1 | set MIKV at=-38,-32.5,180 pose=sit_ground face=sad | MIKV: It still tastes like dust. Worth it.
+beat point MIKV dur=2.2 cast=MIKV eye=-41.5,4.2,-27 look=-38,2.5,-31.5 fov=50 noauto | prop chest -47,0,-23 40 1 | prop planks -39.2,0,-24 90 0.6 | prop planks -49.5,0,-25 90 0.6 | prop trap_box -48.5,0,-27 0 1 | MIKV pose sneak @0.0 | MIKV walk -38,-32.5 @0.1 dur=0.8 | MIKV turn 180 @0.9 | MIKV pose eat_bite @1.0 | fx eat MIKV @1.1 | prop cake -37.8,0.2,-28.5 0 0.4 t1=1.1 | prop trap_stick -36.9,0,-28.5 0 1 to=-36.5,0,-31 tm=1.5 dur=0.2 spin=80 | prop trap_box -37.8,1.2,-28.5 0 1 to=-38.6,0,-28.6 tm=1.5 dur=0.25 | snd random/eat1 @1.1 -6 | snd random/anvil_land @1.7 -6
+beat face JJ cast=JJ | prop trap_box -48.5,0,-27 0 1 | prop trap_box -38.6,0,-28.6 0 1 | JJ face anger @0.1 | JJ pose facepalm @0.2 | JJ: Mikey! That one was for the VAMPIRES!
+beat medium MIKV cast=MIKV | prop trap_box -38.6,0,-28.6 0 1 | set MIKV at=-38,-32.5,180 pose=sit_ground face=sad | MIKV: It still tastes like dust. Worth it.
 beat medium SISV dur=2.0 cast=SISV | prop chest -47,0,-23 40 1 | prop planks -39.2,0,-24 90 0.6 | doors open | SISV walk -42.5,-24 @0.0 dur=1.2 | SISV pose vampire_hiss @1.3 | fx spell SISV @0.3 dur=1.6 color=200,30,40 | snd note/bassattack @1.3 -6
 accept ground VAMP4 2 вампир проваливается в яму под ковром
 accept wall VAMP4 2 вампир проваливается в яму под ковром
@@ -74,14 +74,14 @@ put MIKV -38,-32.5,180 sit_ground calm
 put SISV -42.5,-22,0 vamp_creep smug
 put VAMP1 -42.5,-17,0 vamp_creep smug
 put VAMP5 -42.5,-13,0 vamp_creep smug
-beat wide SISV dur=2.2 cast=SISV,VAMP1,VAMP5 | prop chest -47,0,-23 40 1 | prop planks -39.2,0,-24 90 0.6 | prop trap_box -48.5,0,-27 0 1 | prop trap_box -37,0,-27.6 30 1 | SISV walk -42.5,-25 @0.0 dur=1.8 | VAMP1 walk -42.5,-22 @0.2 dur=1.8 | VAMP5 walk -42.5,-18.5 @0.3 dur=1.8 | fx spell SISV @0.2 dur=1.8 color=200,30,40
-beat medium JJ cast=JJ,MIKV | prop trap_box -48.5,0,-27 0 1 | prop trap_box -37,0,-27.6 30 1 | JJ walk -40.5,-32.5 run @0.0 dur=0.4 | JJ pose pull_back @0.5 | JJ face fear @0.1 | JJ: Mikey! Can you FLY?!
-beat close MIKV cast=MIKV | prop trap_box -37,0,-27.6 30 1 | MIKV face smug @0.1 | MIKV pose shrug @0.2 | MIKV: I don't know! Let's find out!
-beat full MIKV dur=1.6 cast=MIKV,JJ | prop trap_box -48.5,0,-27 0 1 | prop trap_box -37,0,-27.6 30 1 | set MIKV at=-40.5,-32,0 pose=carry_front | set JJ at=-41.5,-32,0,2.5 pose=sit_scared face=fear | MIKV lift 1.5 @0.3 dur=0.6 | JJ lift 1.5 @0.3 dur=0.6 | fx dust MIKV @0.3 tex=oak_planks | snd mob/bat/takeoff @0.3 -3
-beat high MIKV dur=2.6 cast=MIKV,JJ | set MIKV at=-50,-8,90,30 pose=float_hover | set JJ at=-51,-8,90,32 pose=sit_scared face=fear | MIKV walk -100,0 @0.0 dur=2.6 | JJ walk -101,0 @0.0 dur=2.6 | snd note/flute @0.2 -6
-beat medium JJ cast=JJ,MIKV | set MIKV at=-100,0,90,30 pose=float_hover | set JJ at=-101,0,90,32 pose=sit_scared | JJ face joy @0.3 | JJ: We're FLYING! Mikey, we're actually FLYING!
+beat wide SISV dur=2.2 cast=SISV,VAMP1,VAMP5 | prop chest -47,0,-23 40 1 | prop planks -39.2,0,-24 90 0.6 | prop trap_box -48.5,0,-27 0 1 | prop trap_box -38.6,0,-28.6 0 1 | SISV walk -42.5,-25 @0.0 dur=1.8 | VAMP1 walk -42.5,-22 @0.2 dur=1.8 | VAMP5 walk -42.5,-18.5 @0.3 dur=1.8 | fx spell SISV @0.2 dur=1.8 color=200,30,40
+beat point JJ cast=JJ,MIKV eye=-41.8,4.2,-26.5 look=-40.5,3.5,-32.5 fov=45 noauto | prop trap_box -48.5,0,-27 0 1 | prop trap_box -38.6,0,-28.6 0 1 | JJ walk -40.5,-32.5 run @0.0 dur=0.4 | JJ pose pull_back @0.5 | JJ face fear @0.1 | JJ: Mikey! Can you FLY?!
+beat close MIKV cast=MIKV | prop trap_box -38.6,0,-28.6 0 1 | MIKV face smug @0.1 | MIKV pose shrug @0.2 | MIKV: I don't know! Let's find out!
+beat full MIKV dur=1.6 cast=MIKV,JJ | prop trap_box -48.5,0,-27 0 1 | prop trap_box -38.6,0,-28.6 0 1 | set MIKV at=-40.5,-32,0 pose=carry_front | set JJ at=-40.5,-34.3,0,2.5 pose=sit_scared face=fear | MIKV lift 1.5 @0.3 dur=0.6 | JJ lift 1.5 @0.3 dur=0.6 | fx dust MIKV @0.3 tex=oak_planks | snd mob/bat/takeoff @0.3 -3
+beat high MIKV dur=2.6 cast=MIKV,JJ | set MIKV at=-50,-8,90,30 pose=float_hover | set JJ at=-52.8,-8,90,31.6 pose=sit_scared face=fear | MIKV walk -100,0 @0.0 dur=2.6 | JJ walk -102.8,0 @0.0 dur=2.6 | snd note/flute @0.2 -6
+beat medium JJ cast=JJ,MIKV | set MIKV at=-100,0,90,30 pose=float_hover | set JJ at=-102.2,0,90,31.6 pose=sit_scared | JJ face joy @0.3 | JJ: We're FLYING! Mikey, we're actually FLYING!
 beat low SISV dur=2.2 cast=SISV,VAMP1 | set SISV at=-44,-8,90 pose=float_hover face=anger | set VAMP1 at=-40,-6,90 pose=look_up face=smug | SISV lift 6 @0.4 dur=1.2 | SISV walk -56,-6 @0.4 dur=1.6 | fx spell SISV @0.4 dur=1.6 color=200,30,40
-beat high MIKV dur=2.4 cast=MIKV,JJ | set MIKV at=-140,10,90,34 pose=float_hover | set JJ at=-141,10,90,36 pose=sit_scared | MIKV walk -200,40 @0.0 dur=2.4 | JJ walk -201,40 @0.0 dur=2.4 | snd note/harp @0.4 -8
+beat high MIKV dur=2.4 cast=MIKV,JJ | set MIKV at=-140,10,90,34 pose=float_hover | set JJ at=-142.2,10,90,35.6 pose=sit_scared | MIKV walk -200,40 @0.0 dur=2.4 | JJ walk -202.2,40 @0.0 dur=2.4 | snd note/harp @0.4 -8
 accept slide JJ 4 Майки-вампир взлетает с JJ на руках
 accept slide MIKV 4 вампир взлетает
 accept slide JJ 5 полёт над городом
@@ -99,29 +99,30 @@ accept ground JJ 8 полёт над городом
 accept ground MIKV 8 полёт над городом
 
 === b19 | Заброшенный квартал | light=blocky-dark set=ghost_town ground=cobblestone
-cast JJ MIKV CHK1
+cast JJ MIKV
 put MIKV -14,0,-90,8 float_hover calm
-put JJ -15,0,-90,10 sit_scared fear
-put CHK1 26,-9,90 chicken_stand calm
+put JJ -15,3,-90,10 sit_scared fear
 prop chest -8,0,-8 0 1
-beat wide MIKV dur=2.4 cast=MIKV,JJ | MIKV lift -8 @0.1 dur=0.8 | JJ lift -10 @0.1 dur=0.9 | MIKV walk -8,0 @0.1 dur=0.9 | JJ walk -5,1 @0.1 dur=1.0 | MIKV pose fall_forward @0.9 | JJ pose fall_forward @1.0 | fx land MIKV @0.9 | fx dust JJ @1.0 tex=cobblestone | snd damage/fallsmall @0.9 -3 | cam shake=0.4 shake_t=0.9
+beat wide MIKV dur=2.4 cast=MIKV,JJ | MIKV lift -8 @0.1 dur=0.8 | JJ lift -10 @0.1 dur=0.9 | MIKV walk -8,0 @0.1 dur=0.9 | JJ walk -5,3 @0.1 dur=1.0 | MIKV pose fall_forward @0.9 | JJ pose fall_forward @1.0 | fx land MIKV @0.9 | fx dust JJ @1.0 tex=cobblestone | snd damage/fallsmall @0.9 -3 | cam shake=0.4 shake_t=0.9
 accept slide JJ 1 посадка: герои падают с неба
 accept slide MIKV 1 посадка: герои падают с неба
 beat close MIKV cast=MIKV | set MIKV at=-8,0,-90 pose=sit_dizzy face=dizzy | MIKV: Landing... needs practice. | fx dizzy MIKV @0.1 dur=1.2
-beat medium JJ dur=2.0 cast=JJ | set JJ at=-5,1,-90 pose=stand_worried face=worry | JJ pose look_left @0.3 | JJ pose look_right @1.1 | snd note/didgeridoo @0.3 -8
+beat medium JJ dur=2.0 cast=JJ | set JJ at=-5,3,-90 pose=stand_worried face=worry | JJ pose look_left @0.3 | JJ pose look_right @1.1 | snd note/didgeridoo @0.3 -8
 beat medium JJ cast=JJ,MIKV | JJ face worry @0.1 | JJ: The old town. Nobody has lived here for YEARS.
-beat full MIKV dur=2.0 cast=MIKV | set MIKV at=-8,-5,0 pose=reach_table face=joy | prop chest -8,0,-8 0 1 | prop bat -8,2,-8 0 0.7 to=-20,10,4 tm=0.7 dur=1.0 arc=3 | prop bat -8,2,-8 0 0.7 to=6,11,2 tm=0.8 dur=1.0 arc=4 | prop bat -8,2,-8 0 0.7 to=-6,12,10 tm=0.9 dur=1.0 arc=5 | snd random/door_open @0.5 -4 | snd mob/bat/takeoff @0.7 -3 | MIKV pose jolt_startle @0.8
+beat full MIKV dur=2.0 cast=MIKV | set MIKV at=-8,-4,0 pose=reach_table face=joy | prop chest -8,0,-8 0 1 | prop bat -8,2,-8 0 0.7 to=-20,10,4 tm=0.7 dur=1.0 arc=3 | prop bat -8,2,-8 0 0.7 to=6,11,2 tm=0.8 dur=1.0 arc=4 | prop bat -8,2,-8 0 0.7 to=-6,12,10 tm=0.9 dur=1.0 arc=5 | snd random/door_open @0.5 -4 | snd mob/bat/takeoff @0.7 -3 | MIKV pose jolt_startle @0.8
 beat medium MIKV cast=MIKV | MIKV face anger @0.1 | MIKV pose open_palms_explain @0.2 | MIKV: Why is EVERYTHING full of bats today?!
 beat wide JJ dur=2.2 cast=JJ,MIKV | JJ walk -9,-3 run @0.2 dur=0.5 | JJ pose hide_peek @0.8 | MIKV pose look_right @0.6 | snd step/gravel2 @0.8 -6 | snd step/gravel4 @1.4 -6 | snd note/bass @0.9 -8
-beat medium CHK1 dur=1.8 cast=CHK1 | CHK1 walk 14,-4 @0.0 dur=1.4 | CHK1 pose chicken_peck @1.5 | fx emote CHK1 @0.6 icon=question dur=0.8
-beat face JJ cast=JJ | JJ face surprise @0.1 | JJ: A ghost... chicken?
+beat point JJ dur=1.8 cast=- eye=8,2.6,3 look=17,0.9,-5.5 fov=40 noauto | prop chicken_step1 26.00,0,-9.00 112.6 0.0625 to=24.29,0,-8.29 tm=0.0 dur=0.200 ease=linear t0=0.0 t1=0.2 | prop chicken_step2 24.29,0,-8.29 112.6 0.0625 to=22.57,0,-7.57 tm=0.2 dur=0.200 ease=linear t0=0.2 t1=0.4 | prop chicken_step1 22.57,0,-7.57 112.6 0.0625 to=20.86,0,-6.86 tm=0.4 dur=0.200 ease=linear t0=0.4 t1=0.6 | prop chicken_step2 20.86,0,-6.86 112.6 0.0625 to=19.14,0,-6.14 tm=0.6 dur=0.200 ease=linear t0=0.6 t1=0.8 | prop chicken_step1 19.14,0,-6.14 112.6 0.0625 to=17.43,0,-5.43 tm=0.8 dur=0.200 ease=linear t0=0.8 t1=1.0 | prop chicken_step2 17.43,0,-5.43 112.6 0.0625 to=15.71,0,-4.71 tm=1.0 dur=0.200 ease=linear t0=1.0 t1=1.2 | prop chicken_step1 15.71,0,-4.71 112.6 0.0625 to=14.00,0,-4.00 tm=1.2 dur=0.200 ease=linear t0=1.2 t1=1.4 | prop chicken_peck 14,0,-4 112.6 0.0625 t0=1.4 | snd mob/villager/idle1 @1.5 -14
+beat face JJ cast=JJ | prop chicken 14,0,-4 112.6 0.0625 | JJ face surprise @0.1 | JJ: A ghost... chicken?
+accept ground JJ 1 посадка: герои падают с неба
+accept ground MIKV 1 посадка: герои падают с неба
+accept wall MIKV 5 Майки открывает сундук руками
 
 === b20 | Хижина ведьмы: карта за торт | light=blocky-moon set=witch_in ground=oak_planks
 cast JJ MIKV WITCH
 put WITCH -3,-2,-90 reach_table calm
 put JJ off
 put MIKV off
-prop cauldron 0,0,0 0 1
 beat wide WITCH dur=2.4 cast=WITCH | WITCH pose reach_table @0.0 | fx smoke WITCH @0.3 | fx sparkles WITCH @0.6 color=90,220,90 | snd random/fizz @0.3 -8 | snd dig/wood1 @1.4 -4 | snd dig/wood2 @1.7 -4 | WITCH pose look_over_shoulder @1.8
 beat full JJ dur=2.0 cast=JJ,MIKV,WITCH | set JJ at=-2,9,0 pose=stand_worried face=worry | set MIKV at=2,9.5,0 pose=wave_hi face=joy | WITCH turn 90 @0.3 | WITCH pose head_tilt_curious @0.6 | snd block/wooden_door/open1 @0.0 -4 | snd mob/evocation_illager/celebrate @0.8 -8
 beat medium JJ cast=JJ,WITCH | JJ face worry @0.1 | JJ pose kneel_beg @0.3 | JJ: We need another way into the Bat Cave. Please!
@@ -130,21 +131,24 @@ beat close MIKV cast=MIKV | MIKV hold cake scale=0.4 | MIKV face sad @0.1 | MIKV
 beat full WITCH dur=2.0 cast=WITCH,MIKV | WITCH hold cake scale=0.4 | WITCH pose eat_bite @0.4 | fx eat WITCH @0.5 | WITCH face joy @0.8 | fx hearts WITCH @0.9 dur=0.9 rate=2 | snd random/eat2 @0.5 -5 | MIKV pose sad_slump @0.3
 beat medium JJ cast=JJ | JJ hold letter | JJ pose look_down @0.1 | JJ face joy @0.4 | JJ: A back door! Through the old mine!
 beat medium JJ cast=JJ,WITCH | JJ hold glow scale=0.3 | JJ pose hold_up_trophy @0.1 | fx flash JJ @0.2 color=255,240,170 | JJ: And a sun lantern! Vampires can't come near it!
+accept slide JJ 3 JJ встаёт на колени
+accept slide JJ 7 JJ поднимается с колен
+accept slide JJ 8 JJ поднимается с колен
 
 === b21 | Хижина: красные глаза в окнах | light=blocky-moon set=witch_in ground=oak_planks
 cast JJ MIKV WITCH VAMP1 VAMP4 VAMP5 SISV
 put JJ -2,6,0 hold_up_trophy joy
 put MIKV 2,6,0 stand_smile joy
 put WITCH -1,3,180 stand_smile joy
-put VAMP1 -13.5,-2,-90 vamp_creep smug
-put VAMP4 -13.5,2,-90 vamp_creep smug
-put VAMP5 13.5,0,90 vamp_creep smug
-put SISV 0,14,0 stand_smile smug
-prop cauldron 0,0,0 0 1
-beat wide JJ dur=2.2 cast=JJ,MIKV,WITCH | JJ hold glow scale=0.3 | fx sparkles MIKV @0.4 color=220,40,40 | fx flash MIKV @1.0 color=220,40,40 | MIKV pose look_over_shoulder @0.6 | snd note/pling @0.4 -8 | prop red_eyes -11.5,5,-2 90 1 | prop red_eyes 11.5,5,0 -90 1
+put VAMP1 -20.4,-1.3,-90 vamp_creep smug
+put VAMP4 -20.4,1.3,-90 vamp_creep smug
+put VAMP5 20.4,0,90 vamp_creep smug
+put SISV 0,19.5,0 stand_smile smug
+beat wide JJ dur=2.2 cast=JJ,MIKV,WITCH | JJ hold glow scale=0.3 | fx sparkles MIKV @0.4 color=220,40,40 | fx flash MIKV @1.0 color=220,40,40 | MIKV pose look_over_shoulder @0.6 | snd note/pling @0.4 -8 | prop red_eyes -16.6,4,-1.3 90 1 | prop red_eyes 16.6,4,0 -90 1
 beat close MIKV cast=MIKV | MIKV hold medallion | MIKV face worry @0.1 | MIKV pose hold_item_forward @0.2 | MIKV: Uh-oh. It's glowing again.
 beat medium WITCH dur=1.8 cast=WITCH | WITCH pose look_left @0.2 | WITCH pose look_right @0.8 | WITCH pose flinch @1.3 | WITCH face fear @1.3
-beat wide VAMP1 dur=2.2 cast=VAMP1,VAMP4,VAMP5 | prop red_eyes -11.5,5,-2 90 1 | prop red_eyes -11.5,5,2 90 1 | prop red_eyes 11.5,5,0 -90 1 | VAMP1 pose vampire_hiss @0.3 | VAMP4 pose vampire_hiss @0.6 | VAMP5 pose vampire_hiss @0.9 | fx spell VAMP1 @0.3 dur=1.6 color=200,30,40
+beat wide VAMP1 dur=2.2 cast=VAMP1,VAMP4,VAMP5 | prop red_eyes -16.6,4,-1.3 90 1 | prop red_eyes -16.6,4,1.3 90 1 | prop red_eyes 16.6,4,0 -90 1 | VAMP1 pose vampire_hiss @0.3 | VAMP4 pose vampire_hiss @0.6 | VAMP5 pose vampire_hiss @0.9 | fx spell VAMP1 @0.3 dur=1.6 color=200,30,40
 beat face JJ cast=JJ | JJ face fear @0.1 | JJ: The medallion. It led the whole TOWN here.
 beat medium SISV cast=SISV | SISV face smug @0.1 | SISV pose hand_behind @0.2 | SISV: Little brother... come out and PLAY.
 beat wide JJ dur=2.0 cast=JJ,MIKV,WITCH | JJ pose look_up @0.3 | MIKV pose look_up @0.4 | WITCH pose cower @0.5 | fx dust JJ @0.4 tex=oak_planks | snd dig/wood3 @0.3 -3 | snd dig/wood1 @0.9 -3 | cam shake=0.5 shake_t=0.3 | snd note/bassattack @1.4 -5
+accept slide WITCH 7 ведьма приседает от страха

@@ -19,28 +19,31 @@ beat face JJ dur=1.6 cast=JJ | JJ face fear @0.1 | JJ pose scared_hands_up @0.3 
 beat wide JJ dur=2.4 cast=JJ,MIK | MIK hold medallion | JJ walk -62,0 run @0.0 dur=2.2 | MIK walk -59,2 run @0.1 dur=2.2 | fx dust JJ @0.3 tex=stone_bricks
 beat medium VAMP1 dur=2.0 cast=VAMP1,VAMP4 | VAMP1 lift 0.5 @0.1 | VAMP4 lift 0.5 @0.2 | VAMP1 walk -74,-2 run @0.0 dur=1.9 | VAMP4 walk -70,2 run @0.1 dur=1.9
 beat medium MIK cast=MIK,JJ | set JJ at=-52,0,-90 pose=run_scared | set MIK at=-49,2,-90 pose=run_scared | MIK face fear @0.1 | MIK: Where are we even GOING?!
-beat full VAMP3 dur=2.2 cast=VAMP3,PAT | set VAMP3 at=-36,6,-90 pose=vamp_creep face=smug | VAMP3 walk -32.4,4 run @0.0 dur=0.7 | VAMP3 pose bite_lunge @0.75 | VAMP3 walk -31.4,3.6 @0.75 dur=0.35 | fx crit PAT @0.8 | PAT pose flinch @0.8 | PAT pose dizzy_sway @1.3 | PAT face dizzy @1.3 | fx spell PAT @1.0 dur=1.2 color=200,30,40 | snd random/pop @0.8 -6
+beat full VAMP3 dur=2.2 cast=VAMP3,PAT | set VAMP3 at=-36,6,-90 pose=vamp_creep face=smug | VAMP3 walk -33,4.2 run @0.0 dur=0.7 | VAMP3 pose bite_lunge @0.75 | fx crit PAT @0.8 | PAT pose flinch @0.8 | PAT pose dizzy_sway @1.3 | PAT face dizzy @1.3 | fx spell PAT @1.0 dur=1.2 color=200,30,40 | snd random/pop @0.8 -6
 beat close JJ cast=JJ | JJ face surprise @0.1 | JJ pose point_forward @0.2 | JJ: The hospital! Doctors fix EVERYTHING!
 beat wide JJ dur=2.2 cast=JJ,MIK,PAT | set JJ at=-33,2,-90 pose=carry_front | set MIK at=-28,2,-90 pose=carry_front | set PAT at=-30.5,2,-90 pose=dizzy_sway face=dizzy | JJ walk -11,0 run @0.0 dur=2.0 | MIK walk -6,0 run @0.0 dur=2.0 | PAT walk -8.5,0 run @0.0 dur=2.0
 accept slide PAT 9 укушенного жителя несут под руки
+accept slide VAMP3 7 вампир с разбега бросается на жителя
 
 === b09 | Больница: врач | light=blocky-plain set=hospital ground=quartz_block_top
 cast JJ MIK PAT DOC VAMP5 VAMP6
-put JJ -2,8,0 carry_front fear
-put MIK 2,8,0 carry_front fear
-put PAT 0,8,0 dizzy_sway dizzy
-put DOC -9,3,-90 stand_neutral calm
+put JJ -2,9,0 carry_front fear
+put MIK 2,9,0 carry_front fear
+put PAT 0,9,0 dizzy_sway dizzy
+put DOC -7.5,1,-90 stand_neutral calm
 put VAMP5 off
 put VAMP6 off
-beat wide JJ dur=2.4 cast=JJ,MIK,PAT,DOC | JJ walk 3,-3 @0.0 dur=1.2 | MIK walk 8,-2 @0.0 dur=1.2 | PAT walk 6,-4 @0.0 dur=1.2 | DOC turn 180 @0.6 | DOC pose jolt_startle @0.7 | snd block/wooden_door/open1 @0.0 -4
+beat wide JJ dur=2.4 cast=JJ,MIK,PAT,DOC | JJ walk 2,-3 @0.0 dur=1.2 | MIK walk 10,-3 @0.0 dur=1.2 | PAT walk 6,-3 @0.0 dur=1.2 | DOC turn 180 @0.6 | DOC pose jolt_startle @0.7 | snd block/wooden_door/open1 @0.0 -4
 beat close JJ cast=JJ | JJ face fear @0.1 | JJ pose point_side_happy @0.2 | JJ: Doctor! He's been bitten! Fix him!
-beat medium DOC dur=2.2 cast=DOC,PAT | set PAT at=6,-6,180,2 pose=lie_back face=dizzy | DOC hold potion | DOC walk 3,-5 @0.0 dur=1.0 | DOC pose lean_in @1.1 | DOC pose head_tilt_curious @1.7 | snd mob/villager/idle1 @1.2 -6
+beat medium DOC dur=2.2 cast=DOC,PAT | set PAT at=6.25,-10,180,2.5 pose=lie_back face=dizzy | DOC hold potion | DOC walk 3.4,-9.5 @0.0 dur=1.0 | DOC pose lean_in @1.1 | DOC pose head_tilt_curious @1.7 | snd mob/villager/idle1 @1.2 -6
 beat close MIK cast=MIK | MIK hold medallion | MIK face smug @0.1 | MIK pose proud_chest_out @0.2 | MIK: See? Doctors fix everything.
 beat full PAT dur=2.0 cast=PAT,DOC | DOC hold potion | fx spell PAT @0.1 dur=0.8 color=200,30,40 | PAT pose sit_jolt @0.5 | PAT pose bite_lunge @0.9 | fx crit DOC @1.0 | DOC pose flinch @1.0 | snd random/pop @1.0 -6
-beat wide VAMP5 dur=2.2 cast=VAMP5,VAMP6 | set PAT off | set DOC off | set VAMP6 at=6,-6,180,2 pose=sit face=smug | set VAMP5 at=3,-5,180 pose=dizzy_sway face=dizzy | fx poof VAMP6 @0.1 | fx poof VAMP5 @0.4 | VAMP5 pose vampire_hiss @1.2 | VAMP6 pose vampire_hiss @1.4 | snd random/pop @0.1 -5 | snd random/pop @0.4 -5
+beat wide VAMP5 dur=2.2 cast=VAMP5,VAMP6 | set PAT off | set DOC off | set VAMP6 at=6.25,-9.5,180,2.5 pose=sit face=smug | set VAMP5 at=3.4,-8,180 pose=dizzy_sway face=dizzy | fx poof VAMP6 @0.1 | fx poof VAMP5 @0.4 | VAMP5 pose vampire_hiss @1.2 | VAMP6 pose vampire_hiss @1.4 | snd random/pop @0.1 -5 | snd random/pop @0.4 -5
 beat face MIK cast=MIK | MIK face fear @0.1 | MIK: Okay. Doctors do NOT fix everything.
-beat medium VAMP5 dur=1.8 cast=VAMP5,VAMP6 | VAMP5 pose vamp_creep @0.1 | VAMP5 walk 2,0 @0.3 dur=1.4 | set VAMP6 at=7,-3,180 pose=vamp_creep | VAMP6 walk 6,1 @0.5 dur=1.2
+beat medium VAMP5 dur=1.8 cast=VAMP5,VAMP6 | VAMP5 pose vamp_creep @0.1 | VAMP5 walk 2,0 @0.3 dur=1.4 | set VAMP6 at=8.8,-6,180 pose=vamp_creep | VAMP6 walk 6,1 @0.5 dur=1.2
 beat medium JJ cast=JJ,MIK | JJ face surprise @0.1 | JJ pose point_forward @0.2 | JJ: The other bed! It has WHEELS!
+accept slide PAT 5 укушенный бросается с койки
+accept slide VAMP6 6 вампир на койке шипит сидя
 
 === b10 | Улица: койка на колёсах | light=blocky-moon
 cast JJ MIK VAMP1 VAMP4
@@ -72,7 +75,7 @@ put JJ 48.75,-22,0 run_scared fear
 put MIK 51,-21.5,0 run_scared fear
 put SISL 44,-30,-90 sit_relaxed calm
 put SISV off
-beat wide JJ dur=2.2 cast=JJ,MIK,SISL | SISL hold spellbook | JJ walk 48,-27 run @0.0 dur=0.7 | MIK walk 52,-26 run @0.1 dur=0.7 | SISL pose sit_jolt @0.8 | snd block/wooden_door/open2 @0.0 -3
+beat point JJ dur=2.2 cast=JJ,MIK,SISL eye=57,5.2,-35.5 look=48.5,3,-25.5 fov=62 noauto | SISL hold spellbook | JJ walk 48,-27 run @0.0 dur=0.7 | MIK walk 52,-26 run @0.1 dur=0.7 | SISL pose sit_jolt @0.8 | snd block/wooden_door/open2 @0.0 -3
 beat close JJ cast=JJ | JJ face fear @0.1 | JJ pose scream_arms_up @0.2 | JJ walk 48,-27.6 @0.2 dur=0.3 | JJ: Close the windows! Vampires! Everywhere!
 beat medium SISL cast=SISL | SISL hold spellbook | SISL pose arms_crossed_annoyed @0.2 | SISL face smug @0.1 | SISL: Vampires. Sure, JJ. Did Mikey eat sugar again?
 beat full MIK dur=2.0 cast=MIK | MIK walk 57,-30 @0.0 dur=1.5 | MIK pose cop_stop @1.5 | snd block/wooden_door/close2 @1.0 -4

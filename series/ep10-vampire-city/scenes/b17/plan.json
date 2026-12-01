@@ -48,7 +48,7 @@
  },
  "shots": [
   {
-   "dur": 2.2,
+   "dur": 2.4,
    "at": [
     0,
     0,
@@ -101,11 +101,18 @@
    },
    "cam": {
     "on": "VAMP4",
-    "rig": "wide",
-    "auto": false,
-    "az": 0,
-    "dist": 0.78,
-    "push": 0.2,
+    "eye": [
+     -38,
+     6.5,
+     -36
+    ],
+    "look": [
+     -42.5,
+     3,
+     -21
+    ],
+    "fov": 55,
+    "push": 0.12,
     "orbit": 6,
     "ease": "smooth",
     "shake": 0.5,
@@ -645,7 +652,7 @@
    }
   },
   {
-   "dur": 1,
+   "dur": 2.2,
    "at": [
     0,
     0,
@@ -689,12 +696,20 @@
    },
    "cam": {
     "on": "VAMP2",
-    "rig": "close",
-    "auto": false,
-    "az": 0,
-    "dist": 0.9,
-    "orbit": -16,
-    "push": 0.05
+    "eye": [
+     -41,
+     4.5,
+     -32
+    ],
+    "look": [
+     -47.5,
+     2.5,
+     -25.5
+    ],
+    "fov": 50,
+    "push": 0.12,
+    "orbit": -6,
+    "ease": "smooth"
    },
    "props": [
     {
@@ -886,10 +901,7 @@
     "az": 0,
     "dist": 0.9,
     "orbit": 16,
-    "push": 0.05,
-    "whip_deg": 10,
-    "whip_dur": 0.22,
-    "whip_dir": "right"
+    "push": 0.05
    },
    "fx": [
     {
@@ -970,7 +982,7 @@
    }
   },
   {
-   "dur": 1,
+   "dur": 2.2,
    "at": [
     0,
     0,
@@ -1005,7 +1017,7 @@
       },
       {
        "t": 0.9,
-       "turn": 0,
+       "turn": 180,
        "dur": 0.35
       },
       {
@@ -1019,12 +1031,20 @@
    },
    "cam": {
     "on": "MIKV",
-    "rig": "close",
-    "auto": false,
-    "az": 0,
-    "dist": 0.9,
-    "orbit": -16,
-    "push": 0.05
+    "eye": [
+     -41.5,
+     4.2,
+     -27
+    ],
+    "look": [
+     -38,
+     2.5,
+     -31.5
+    ],
+    "fov": 50,
+    "push": 0.12,
+    "orbit": -6,
+    "ease": "smooth"
    },
    "fx": [
     {
@@ -1114,13 +1134,12 @@
      "yaw": 0,
      "scale": 1,
      "to": [
-      -37,
+      -38.6,
       0,
-      -27.6
+      -28.6
      ],
      "tm": 1.5,
-     "dur": 0.25,
-     "spin": 30
+     "dur": 0.25
     },
     {
      "kind": "jj_door_w",
@@ -1216,7 +1235,7 @@
     "ease": "smooth",
     "whip_deg": 10,
     "whip_dur": 0.22,
-    "whip_dir": "left"
+    "whip_dir": "right"
    },
    "fx": [
     {
@@ -1242,11 +1261,11 @@
     {
      "kind": "trap_box",
      "at": [
-      -37,
+      -38.6,
       0,
-      -27.6
+      -28.6
      ],
-     "yaw": 30,
+     "yaw": 0,
      "scale": 1
     },
     {
@@ -1356,11 +1375,11 @@
     {
      "kind": "trap_box",
      "at": [
-      -37,
+      -38.6,
       0,
-      -27.6
+      -28.6
      ],
-     "yaw": 30,
+     "yaw": 0,
      "scale": 1
     },
     {
@@ -1435,7 +1454,7 @@
     "push": 0.05,
     "whip_deg": 10,
     "whip_dur": 0.22,
-    "whip_dir": "right"
+    "whip_dir": "left"
    },
    "fx": [
     {
@@ -1496,28 +1515,28 @@
  ],
  "lines": [
   {
-   "t": 3.38,
+   "t": 3.58,
    "who": "JJ",
    "text": "Trap one! It WORKS!",
    "voice": "E:/ai-voice/work/ep10/takes/0c8af756a8be4cffd08d.wav",
    "sub": false
   },
   {
-   "t": 7.213,
+   "t": 8.613,
    "who": "JJ",
    "text": "Trap two! We're GENIUSES!",
    "voice": "E:/ai-voice/work/ep10/takes/1b085e9dfb9d6a68ca62.wav",
    "sub": false
   },
   {
-   "t": 11.613,
+   "t": 14.213,
    "who": "JJ",
    "text": "Mikey! That one was for the VAMPIRES!",
    "voice": "E:/ai-voice/work/ep10/takes/889505e491deb4f3a5f7.wav",
    "sub": false
   },
   {
-   "t": 15.18,
+   "t": 17.78,
    "who": "MIKV",
    "text": "It still tastes like dust. Worth it.",
    "voice": "E:/ai-voice/work/ep10/takes/f9cd26159b5c037dd0aa.wav",
@@ -1537,27 +1556,27 @@
     "gain": -6
    },
    {
-    "t": 3.1,
+    "t": 3.3,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/damage/fallsmall.ogg",
     "gain": -3
    },
    {
-    "t": 7.733,
+    "t": 7.933,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/random/anvil_land.ogg",
     "gain": -6
    },
    {
-    "t": 11.533,
+    "t": 12.933,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/random/eat1.ogg",
     "gain": -6
    },
    {
-    "t": 12.133,
+    "t": 13.533,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/random/anvil_land.ogg",
     "gain": -6
    },
    {
-    "t": 20.167,
+    "t": 22.767,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/bassattack.ogg",
     "gain": -6
    }
@@ -1597,7 +1616,6 @@
  ],
  "_notes": [
   "план 2: объектив close заменён на medium: в плане действие тела",
-  "план 4: объектив close заменён на medium: в плане действие тела",
   "план 9: объектив close заменён на medium: в плане действие тела"
  ],
  "_beatOf": [

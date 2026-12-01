@@ -7,7 +7,9 @@ The folder gets every skin of ep8-vampire (it holds series/skins and jj_vampire,
   cape on the back with a red lining, a standing collar black outside and red inside. One skin for all the bitten.
 - jj_sister_vampire: JJ's sister, the skin pale, the eyes red, fangs, a high collar; her hair stays (a cape would hide it),
   the red clip stays.
-The witch comes from the engineer (shared with video 9). Each run makes everything anew.
+The witch comes from the engineer (series/skins/witch*, shared with video 9); when the engineer's own vampires are there
+(series/skins9: villager_vampire, jj_sister_vampire), they are taken instead of the two made here. Each run makes
+everything anew.
 """
 import json
 import os
@@ -22,6 +24,13 @@ os.makedirs(OUT, exist_ok=True)
 for f in os.listdir(BASE):
     if f.endswith('.png') or f.endswith('.json'):
         shutil.copy2(os.path.join(BASE, f), os.path.join(OUT, f))
+
+SKINS = os.path.join(EP, '..', 'skins')
+SKINS9 = os.path.join(EP, '..', 'skins9')
+for f in os.listdir(SKINS):
+    if f.startswith('witch'):
+        shutil.copy2(os.path.join(SKINS, f), os.path.join(OUT, f))
+ENGINEER = [f for f in (os.listdir(SKINS9) if os.path.isdir(SKINS9) else []) if f.startswith(('villager_vampire', 'jj_sister_vampire'))]
 
 BLACK = (22, 20, 26)
 BLACK2 = (38, 32, 42)
@@ -64,6 +73,12 @@ def save_json(name, data):
         json.dump(data, f, indent=1, ensure_ascii=False)
         f.write('\n')
 
+
+if ENGINEER:
+    for f in ENGINEER:
+        shutil.copy2(os.path.join(SKINS9, f), os.path.join(OUT, f))
+    print('skins (the engineer vampires):', OUT)
+    raise SystemExit(0)
 
 # ------------------------------------------------------------------ the villager vampire
 vil = Image.open(os.path.join(BASE, 'villager.png')).convert('RGBA')

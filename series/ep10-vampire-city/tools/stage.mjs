@@ -143,7 +143,7 @@ export function parseScript(text, file) {
     if (line.startsWith('===')) {
       const parts = line.slice(3).split('|').map((s) => s.trim());
       const { o } = kv((parts[2] ?? '').split(/\s+/).filter(Boolean));
-      sc = { id: parts[0], title: parts[1] ?? '', light: o.light ?? 'blocky-plain', music: o.music ?? null, doors: o.doors ?? 'closed', ground: o.ground ?? (o.light === 'blocky-pink' ? 'quartz_block_top' : null), cast: [], put: {}, props: [...(SETS[o.set] ?? [])], beats: [], where, ...(o.ambient ? { ambient: o.ambient } : {}) };
+      sc = { id: parts[0], title: parts[1] ?? '', light: o.light ?? 'blocky-plain', music: o.music ?? null, doors: o.doors ?? 'closed', ground: o.ground ?? (o.light === 'blocky-pink' ? 'quartz_block_top' : null), cast: [], put: {}, props: [...(SETS[o.set] ?? [])], beats: [], where, ...(o.set ? { set: o.set } : {}), ...(o.ambient ? { ambient: o.ambient } : {}) };
       if (o.set && !SETS[o.set]) throw new Error(`${where}: набора «${o.set}» нет (есть: ${Object.keys(SETS).join(', ')})`);
       scenes.push(sc);
       continue;
@@ -176,7 +176,37 @@ export function parseScript(text, file) {
     for (const c of clauses) clause(b, c, where);
     sc.beats.push(b);
   }
+  for (const x of scenes) if (x.set && ORIGINS[x.set]) shiftScene(x, ORIGINS[x.set]);
   return scenes;
+}
+
+// The new places of videos 9 and 10 (series/tools/make-town9.py): each set is built round its own origin in the
+// outskirts, as the scenarist wrote its scenes (studs, x east, z south, no turn); a scene of a set moves into the world
+// by the set's origin (series/world/town9-places.json, world studs). JJ's room (barricade) is in the town's own studs.
+const ORIGINS = (() => {
+  const f = path.join(SERIES, 'world', 'town9-places.json');
+  if (!fs.existsSync(f)) return {};
+  const d = JSON.parse(fs.readFileSync(f, 'utf8'));
+  return Object.fromEntries([...(d.places ?? []), ...Object.values(d.sets ?? {})].filter((x) => x.origin).map((x) => [x.id, x.origin]));
+})();
+// ep10's sets by the names of its script (the engineer named the mine of video 10 mine10)
+ORIGINS.mine ??= ORIGINS.mine10;
+/** every place of a scene moved by [ox, oz] studs: puts, sets, walks, props, effects at a point, a point lens, a gaze */
+function shiftScene(sc, [ox, oz]) {
+  const xz = (p) => (Array.isArray(p) && p.length >= 2 ? [p[0] + ox, p[1] + oz, ...p.slice(2)] : p);
+  const xyz = (p) => (Array.isArray(p) && p.length >= 3 ? [p[0] + ox, p[1], p[2] + oz, ...p.slice(3)] : p);
+  const prop = (q) => ({ ...q, at: xyz(q.at), ...(q.to ? { to: xyz(q.to) } : {}) });
+  for (const [id, v] of Object.entries(sc.put)) if (v !== 'off') v.place = xz(v.place);
+  sc.props = sc.props.map(prop);
+  for (const b of sc.beats) {
+    if (b.props) b.props = b.props.map(prop);
+    for (const v of Object.values(b.set ?? {})) if (v?.place) v.place = xz(v.place);
+    for (const acts of Object.values(b.acts ?? {})) for (const a of acts) if (a.walk) a.walk = a.walk.map(xz);
+    for (const f of b.fx ?? []) if (Array.isArray(f.at)) f.at = xyz(f.at);
+    if (b.gaze?.at) b.gaze.at = xyz(b.gaze.at);
+    if (b.eye) b.eye = xyz(b.eye);
+    if (b.look) b.look = xyz(b.look);
+  }
 }
 
 /** the record of a thing set on the ground, where the library keeps one beside the record for the hands (town-lib-extras.py) */
@@ -388,7 +418,7 @@ export function buildScene(sc, takes, opts = {}) {
   // the doors of JJ's house and the props of the place stand in every shot; no words on the screen (the owner)
   for (const [k, s] of plan.shots.entries()) {
     const kept = s.props ?? [];
-    s.props = [...kept, ...sc.props, ...(kept.some((p) => String(p.kind).startsWith('jj_door')) ? [] : doorsFor(doorsOf[k] ?? sc.doors))];
+    s.props = [...kept, ...sc.props, ...(kept.some((p) => String(p.kind).startsWith('jj_door')) || ORIGINS[sc.set] ? [] : doorsFor(doorsOf[k] ?? sc.doors))];
   }
   // the stager keeps a prop's way but not its time of showing (t0, t1): a thrown potion must vanish when it hits
   for (const [k, sh] of plan.shots.entries()) {

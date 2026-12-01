@@ -9,7 +9,7 @@
 === b22 | Зелёный дым ведьмы | light=blocky-dark set=witch_out ground=grass_block_top
 cast JJ MIKV SISV VAMP1 VAMP4 VAMP5
 put JJ 0,-4,180 sneak fear
-put MIKV 1.5,-5,180 sneak calm
+put MIKV 1.2,-3.6,180 sneak calm
 put VAMP1 -5,6,0 vamp_creep smug
 put VAMP4 6,8,0 vamp_creep smug
 put VAMP5 -9,12,0 vamp_creep smug
@@ -24,6 +24,10 @@ beat close MIKV cast=MIKV | MIKV face worry @0.1 | MIKV pose hand_to_mouth @0.1 
 beat low SISV dur=2.0 cast=SISV | SISV pose float_hover @0.0 | SISV turn -90 @0.4 | SISV pose point_forward @0.9 | fx spell SISV @0.9 dur=1.0 color=200,30,40 | snd note/bassattack @0.9 -6
 beat medium SISV cast=SISV | SISV face smug @0.0 | SISV: THERE you are!
 beat wide JJ dur=2.2 cast=JJ,MIKV,SISV | JJ hold glow scale=0.3 | JJ walk -6,34 run @0.0 dur=1.8 | MIKV walk -2,34 run @0.1 dur=1.8 | SISV walk 4,20 @0.5 dur=1.5 | fx dust JJ @0.2 tex=grass_block_top
+accept ground SISV 8 сестра-вампир летит
+accept ground SISV 9 сестра-вампир висит в воздухе
+accept ground SISV 10 сестра-вампир летит
+accept ground SISV 1 сестра-вампир висит в воздухе
 
 === b23 | Старая шахта: чёрный ход | light=blocky-cave set=mine ground=stone
 cast JJ MIKV VAMP1 VAMP4
@@ -31,39 +35,43 @@ put JJ 2,-1,-90 run_scared fear
 put MIKV 0,1.5,-90 run_scared calm
 put VAMP1 -8,0,-90 vamp_creep smug
 put VAMP4 -11,2,-90 vamp_creep smug
-beat wide JJ dur=2.4 cast=JJ,MIKV | JJ hold glow scale=0.3 | JJ walk 30,-1 run @0.0 dur=2.2 | MIKV walk 28,1.5 run @0.1 dur=2.2 | snd step/stone3 @0.3 -8 | snd step/stone5 @0.9 -8
+beat point JJ dur=2.4 cast=JJ,MIKV eye=34,4,0.5 look=12,2.6,0 fov=50 noauto | JJ hold glow scale=0.3 | JJ walk 30,-1 run @0.0 dur=2.2 | MIKV walk 28,1.5 run @0.1 dur=2.2 | snd step/stone3 @0.3 -8 | snd step/stone5 @0.9 -8
 beat medium JJ cast=JJ,MIKV | set JJ at=30,-1,-90 pose=run_scared | set MIKV at=28,1.5,-90 pose=run_scared | JJ hold letter | JJ face worry @0.1 | JJ: The map says straight, then DOWN!
-beat low VAMP1 dur=2.2 cast=VAMP1,VAMP4 | prop red_eyes -20,5,-2 90 1 | prop red_eyes -24,6,2 90 1 | prop bat -10,7,0 90 0.7 to=24,6,-1 tm=0.2 dur=1.6 arc=1 | prop bat -12,8,2 90 0.7 to=22,7,2 tm=0.5 dur=1.6 arc=1 | VAMP1 walk 6,0 run @0.0 dur=2.0 | VAMP4 walk 3,2 run @0.0 dur=2.0 | snd mob/bat/takeoff @0.2 -3
+beat low VAMP1 dur=2.2 cast=VAMP1,VAMP4 | prop red_eyes -20,5,-2 90 1 | prop red_eyes -24,6,2 90 1 | prop bat -10,4.6,0 90 0.7 to=24,4.2,-1 tm=0.2 dur=1.6 arc=0.3 | prop bat -12,5,1.5 90 0.7 to=22,4.6,1.5 tm=0.5 dur=1.6 arc=0.3 | VAMP1 walk 6,0 run @0.0 dur=2.0 | VAMP4 walk 3,2 run @0.0 dur=2.0 | snd mob/bat/takeoff @0.2 -3
 beat medium MIKV cast=MIKV | MIKV face fear @0.1 | MIKV pose look_back_run @0.0 | MIKV: They're right behind us! ALL of them!
-beat wide JJ dur=2.4 cast=JJ,MIKV | JJ hold glow scale=0.3 | JJ walk 66,-1 run @0.0 dur=2.2 | MIKV walk 64,1.5 run @0.1 dur=2.2 | prop bat 24,6,-1 90 0.7 to=70,8,0 tm=0.3 dur=1.8 arc=1
+beat wide JJ dur=2.4 cast=JJ,MIKV | JJ hold glow scale=0.3 | JJ walk 66,-1 run @0.0 dur=2.2 | MIKV walk 64,1.5 run @0.1 dur=2.2 | prop bat 24,4.2,-1 90 0.7 to=70,4.6,0 tm=0.3 dur=1.8 arc=0.3
 beat full JJ dur=2.0 cast=JJ,VAMP1 | set JJ at=66,-1,90 pose=hold_item_forward | JJ hold glow scale=0.3 | set VAMP1 at=56,0,-90 pose=vamp_creep | fx flash JJ @0.3 color=255,240,170 | VAMP1 pose flinch_cover @0.4 | VAMP1 walk 51,0 @0.6 dur=0.8 | fx smoke VAMP1 @0.5 | snd random/fizz @0.4 -4
 beat close JJ cast=JJ | JJ hold glow scale=0.3 | JJ face joy @0.1 | JJ: The lantern holds them! Keep going!
 beat wide JJ dur=2.2 cast=JJ,MIKV | JJ hold glow scale=0.3 | set JJ at=66,-1,-90 pose=run_scared | JJ walk 89,0 run @0.0 dur=2.0 | MIKV walk 87,1 run @0.0 dur=2.0 | fx flash JJ @1.8 color=220,40,40
 
 === b24 | Зал пещеры: плита | light=blocky-cave set=cave_hall ground=stone
 cast JJ MIKV
-put JJ -2,17,0 run_scared fear
-put MIKV 2,17,0 run_scared calm
+put JJ -1.2,17.5,0 run_scared fear
+put MIKV 1.2,19,0 run_scared calm
 prop pedestal 0,0,0 0 1
-prop stone_slab 0,4,0 0 1
-beat wide JJ dur=2.2 | JJ hold glow scale=0.3 | JJ walk -2,4 run @0.0 dur=1.4 | MIKV walk 3,5 run @0.1 dur=1.4 | snd step/stone2 @0.3 -8
-beat full JJ dur=2.2 | JJ pose push_hands @0.1 | JJ shake @0.4 dur=1.4 | fx sweat JJ @0.6 | snd dig/stone1 @0.5 -6 | snd dig/stone3 @1.2 -6
-beat medium JJ | JJ face fear @0.1 | JJ pose sad_slump @0.3 | JJ: The slab! It won't MOVE!
-beat medium MIKV dur=1.8 | MIKV pose fist_pump @0.2 | MIKV walk 1.5,3 @0.7 dur=0.6 | MIKV face smug @0.2 | snd note/snare @0.2 -10
-beat close MIKV | MIKV face smug @0.0 | MIKV pose proud_chest_out @0.2 | MIKV: Step aside. Vampire coming through.
-beat low MIKV dur=2.0 | MIKV pose push_hands @0.1 | MIKV face anger @0.2 | fx sparkles MIKV @0.4 color=220,40,40 | fx sweat MIKV @0.9 | snd dig/stone2 @0.6 -4 | cam shake=0.3 shake_t=0.6
-beat wide MIKV dur=2.6 | MIKV pose hold_high @0.2 | prop stone_slab 0,4,0 0 1 to=0,11,1 tm=0.2 dur=0.6 | prop stone_slab 0,11,1 0 1 to=13,0,-9 tm=1.2 dur=0.7 arc=4 spin=120 | MIKV pose throw_up_r @1.2 | snd random/explode1 @1.9 -6 | fx dust JJ @1.9 tex=stone | cam shake=0.6 shake_t=1.9 | JJ pose jolt_startle @1.9
-beat face JJ | JJ face surprise @0.1 | JJ: Okay. THAT was awesome.
+beat wide JJ dur=2.2 | prop stone_slab 1.5,2.6,1.5 0 0.6 | JJ hold glow scale=0.3 | JJ walk -1.2,14 -3.4,4.6 run @0.0 dur=1.5 | MIKV walk 1.2,14 3.6,6.5 run @0.1 dur=1.5 | snd step/stone2 @0.3 -8
+beat full JJ dur=2.2 | prop stone_slab 1.5,2.6,1.5 0 0.6 | JJ pose push_hands @0.1 | JJ shake @0.4 dur=1.4 | fx sweat JJ @0.6 | snd dig/stone1 @0.5 -6 | snd dig/stone3 @1.2 -6
+beat medium JJ | prop stone_slab 1.5,2.6,1.5 0 0.6 | JJ face fear @0.1 | JJ pose sad_slump @0.3 | JJ: The slab! It won't MOVE!
+beat medium MIKV dur=1.8 | prop stone_slab 1.5,2.6,1.5 0 0.6 | MIKV pose fist_pump @0.2 | MIKV walk 1.5,4.6 @0.7 dur=0.9 | MIKV face smug @0.2 | snd note/snare @0.2 -10
+beat close MIKV | prop stone_slab 1.5,2.6,1.5 0 0.6 | MIKV face smug @0.0 | MIKV pose proud_chest_out @0.2 | MIKV: Step aside. Vampire coming through.
+beat low MIKV dur=2.0 | prop stone_slab 1.5,2.6,1.5 0 0.6 | MIKV pose push_hands @0.1 | MIKV face anger @0.2 | fx sparkles MIKV @0.4 color=220,40,40 | fx sweat MIKV @0.9 | snd dig/stone2 @0.6 -4 | cam shake=0.3 shake_t=0.6
+beat wide MIKV dur=2.6 | MIKV pose hold_high @0.2 | prop stone_slab 1.5,2.6,1.5 0 0.6 to=1.5,11,2.5 tm=0.2 dur=0.6 | prop stone_slab 1.5,11,2.5 0 0.6 to=14.5,0,-7.5 tm=1.2 dur=0.7 arc=4 spin=120 | MIKV pose throw_up_r @1.2 | snd random/explode1 @1.9 -6 | fx dust JJ @1.9 tex=stone | cam shake=0.6 shake_t=1.9 | JJ pose jolt_startle @1.9
+beat face JJ | prop stone_slab 14.5,0,-7.5 120 0.6 | JJ face surprise @0.1 | JJ: Okay. THAT was awesome.
+accept wall JJ 2 JJ толкает плиту руками
+accept wall MIKV 6 Майки-вампир толкает плиту
+accept wall MIKV 7 Майки-вампир поднимает плиту
+accept wall MIKV 5 Майки-вампир у плиты
+accept slide MIKV 4 Майки разминается перед плитой
 
 === b25 | Зал пещеры: сила или торт | light=blocky-cave set=cave_hall ground=stone
 cast JJ MIKV SISV VAMP1 VAMP4
 put JJ -2,6,180 stand_worried fear
-put MIKV 1.5,3,0 stand_neutral calm
+put MIKV 1.5,4.6,0 stand_neutral calm
 put SISV 0,17,0,2 float_hover smug
-put VAMP1 -4,18,0 vamp_creep smug
-put VAMP4 4,18,0 vamp_creep smug
+put VAMP1 -0.5,21,0 vamp_creep smug
+put VAMP4 0.5,24,0 vamp_creep smug
 prop pedestal 0,0,0 0 1
-beat wide SISV dur=2.4 cast=SISV,VAMP1,VAMP4 | light blocky-pink | SISV walk 0,12 @0.0 dur=2.2 | VAMP1 walk -4,13 @0.2 dur=2.0 | VAMP4 walk 4,13 @0.3 dur=2.0 | fx spell SISV @0.3 dur=1.8 color=200,30,40 | snd note/didgeridoo @0.3 -8
+beat wide SISV dur=2.4 cast=SISV,VAMP1,VAMP4 | light blocky-pink | SISV walk 0,12 @0.0 dur=2.2 | VAMP1 walk -0.5,16 -4,13 @0.2 dur=2.0 | VAMP4 walk 0.5,16 4,13 @0.3 dur=2.0 | fx spell SISV @0.3 dur=1.8 color=200,30,40 | snd note/didgeridoo @0.3 -8
 beat medium JJ dur=2.0 cast=JJ,SISV | JJ hold glow scale=0.3 | JJ pose hold_item_forward @0.1 | fx flash JJ @0.2 color=255,240,170 | SISV pose flinch_cover @0.3 | fx sparkles JJ @1.0 color=255,240,170 | snd random/fizz @1.4 -3
 beat close JJ cast=JJ | JJ face fear @0.1 | JJ pose look_over_shoulder @0.2 | JJ: The lantern's dead! Mikey, the medallion! NOW!
 beat medium MIKV dur=2.0 cast=MIKV | MIKV hold medallion | MIKV pose hold_item_forward @0.1 | MIKV pose hand_on_chest @1.0 | MIKV face sad @1.0 | fx emote MIKV @1.1 icon=question dur=0.7
@@ -72,13 +80,19 @@ beat face JJ cast=JJ | JJ face anger @0.1 | JJ: And cake tastes like dust. FOREV
 beat face MIKV dur=1.6 cast=MIKV | MIKV hold medallion | MIKV face surprise @0.3 | fx emote MIKV @0.4 icon=exclaim dur=0.8 | snd note/pling @0.4 -6
 beat medium MIKV cast=MIKV | MIKV hold medallion | MIKV pose reach_table @0.4 | MIKV face anger @0.0 | MIKV: CAKE!
 beat wide MIKV dur=2.4 cast=MIKV,JJ,SISV | prop medallion 0,4,0 0 0.6 | MIKV pose reach_table @0.0 | fx flash MIKV @0.2 color=255,255,255 | fx flash JJ @0.4 color=220,40,40 | fx runes MIKV @0.3 dur=1.6 color=220,40,40 | snd random/orb @0.2 -2 | snd random/levelup @0.6 -5 | cam shake=0.6 shake_t=0.2 | SISV pose flinch_cover @0.3
-beat medium SISV cast=SISV,JJ | set SISV at=-1,8,0 pose=bite_lunge face=smug | SISV face surprise @0.6 | SISV: Gotcha, little... huh?
+beat medium SISV cast=SISV,JJ | set SISV at=-0.5,9.6,0 pose=bite_lunge face=smug | SISV face surprise @0.6 | SISV: Gotcha, little... huh?
+accept ground SISV 1 сестра-вампир летит
+accept ground SISV 2 сестра-вампир висит в воздухе
+accept wall MIKV 4 Майки у постамента с медальоном
+accept wall MIKV 8 Майки кладёт медальон на постамент
+accept wall MIKV 9 Майки кладёт медальон на постамент
+accept slide SISV 10 сестра бросается укусить
 
 === b26 | Все снова люди | light=blocky-pink set=cave_hall ground=stone
 cast JJ MIK MIKV SISL SISV MINER VIL VAMP1 VAMP4
 put JJ -2,6,180 stand_worried worry
-put MIKV 1.5,3,180 reach_table calm
-put SISV -1,8,0 bite_lunge surprise
+put MIKV 1.5,4.6,180 reach_table calm
+put SISV -0.5,9.6,0 bite_lunge surprise
 put VAMP1 -4,13,0 flinch_cover dizzy
 put VAMP4 4,13,0 flinch_cover dizzy
 put MIK off
@@ -87,14 +101,15 @@ put MINER off
 put VIL off
 prop pedestal 0,0,0 0 1
 prop medallion 0,4,0 0 0.6
-beat wide SISV dur=2.4 cast=SISV,VAMP1,VAMP4 | prop bat -4,8,10 0 0.7 to=-17,7,-8 tm=0.2 dur=1.4 arc=3 | prop bat 6,9,12 0 0.7 to=17,8,-10 tm=0.4 dur=1.4 arc=4 | prop bat 0,10,6 0 0.7 to=2,9,-17 tm=0.6 dur=1.4 arc=3 | snd mob/bat/takeoff @0.2 -4 | fx sparkles SISV @0.5 color=255,255,255 | SISV pose dizzy_sway @0.8 | VAMP1 pose dizzy_sway @1.0 | VAMP4 pose dizzy_sway @1.2
-beat full SISL dur=2.2 cast=SISL | set SISV off | set SISL at=-1,8,0 pose=dizzy_sway face=dizzy | fx poof SISL @0.1 | snd random/pop @0.1 -5 | SISL pose stand_worried @1.2 | SISL face surprise @1.2
+beat wide SISV dur=2.4 cast=SISV,VAMP1,VAMP4 | prop bat -4,7,10 0 0.7 to=-14,8,-8 tm=0.2 dur=1.4 arc=1 | prop bat 6,7.5,12 0 0.7 to=14,8,-10 tm=0.4 dur=1.4 arc=1 | prop bat 0,8,6 0 0.7 to=2,9,-14 tm=0.6 dur=1.4 arc=1 | snd mob/bat/takeoff @0.2 -4 | fx sparkles SISV @0.5 color=255,255,255 | SISV pose dizzy_sway @0.8 | VAMP1 pose dizzy_sway @1.0 | VAMP4 pose dizzy_sway @1.2
+beat full SISL dur=2.2 cast=SISL | set SISV off | set SISL at=-0.5,9.6,0 pose=dizzy_sway face=dizzy | fx poof SISL @0.1 | snd random/pop @0.1 -5 | SISL pose stand_worried @1.2 | SISL face surprise @1.2
 beat medium MINER dur=2.0 cast=MINER,VIL | set VAMP1 off | set VAMP4 off | set MINER at=-4,13,-90 pose=dizzy_sway face=dizzy | set VIL at=4,13,90 pose=dizzy_sway face=dizzy | fx poof MINER @0.1 | fx poof VIL @0.3 | MINER pose shrug @1.2 | VIL pose head_tilt_curious @1.3 | snd random/pop @0.1 -5 | snd mob/villager/idle2 @1.2 -6
-beat full MIK dur=2.0 cast=MIK | set MIKV off | set MIK at=1.5,3,180 pose=dizzy_sway face=dizzy | fx poof MIK @0.1 | snd random/pop @0.1 -5 | MIK pose hand_to_mouth @1.1
+beat full MIK dur=2.0 cast=MIK | set MIKV off | set MIK at=1.5,4.6,180 pose=dizzy_sway face=dizzy | fx poof MIK @0.1 | snd random/pop @0.1 -5 | MIK pose hand_to_mouth @1.1
 beat close MIK cast=MIK | MIK pose hand_to_mouth @0.0 | MIK face sad @0.8 | MIK: My fangs! Gone! ...I kind of miss them.
 beat medium SISL cast=SISL,JJ | SISL face anger @0.1 | SISL pose hands_on_hips @0.2 | SISL: JJ. Why am I standing in a CAVE?
 beat low JJ dur=2.2 cast=JJ,MIK | light blocky-golden | fx sparkles JJ @0.3 color=255,220,120 | JJ pose look_up @0.3 | MIK pose look_up @0.5 | snd note/harp @0.3 -6 | snd note/icechime @0.9 -8
 beat close JJ cast=JJ | light blocky-golden | JJ face joy @0.2 | JJ pose sad_slump @0.3 | JJ: Sunrise. We made it. Just barely.
+accept wall MIKV 1 Майки у постамента с медальоном
 
 === b27 | Рассвет: уроки не отменены | light=blocky-golden set=cave_mouth ground=grass_block_top
 cast JJ MIK SISL TEACH MINER VIL DOC
@@ -104,13 +119,13 @@ put SISL 5,5,180 arms_crossed anger
 put TEACH -8,12,180 stand_neutral calm
 put MINER 8,16,180 stand_neutral calm
 put VIL 12,20,180 stand_neutral calm
-put DOC 4,22,180 stand_neutral calm
-beat wide MINER dur=2.4 cast=MINER,VIL,DOC | MINER pose arms_up @0.2 | MINER walk 10,32 @0.8 dur=1.6 | VIL walk 14,34 @0.4 dur=2.0 | DOC walk 5,34 @0.6 dur=1.8 | snd mob/villager/idle1 @0.4 -6 | snd mob/villager/idle3 @1.2 -6
+put DOC -3,20,180 stand_neutral calm
+beat wide MINER dur=2.4 cast=MINER,VIL,DOC | MINER pose arms_up @0.2 | MINER walk 10,32 @0.8 dur=1.6 | VIL walk 14,34 @0.4 dur=2.0 | DOC walk -4,34 @0.6 dur=1.8 | snd mob/villager/idle1 @0.4 -6 | snd mob/villager/idle3 @1.2 -6
 beat medium TEACH dur=2.0 cast=TEACH,JJ,MIK | TEACH turn 180 @0.2 | TEACH pose point_right @0.6 | TEACH pose cop_stop @1.4 | snd mob/villager/idle2 @0.6 -4
 beat medium MIK cast=MIK,TEACH | MIK face worry @0.1 | MIK pose head_tilt_curious @0.2 | MIK: Why is he pointing at the SCHOOL?
-beat face JJ cast=JJ | JJ face fear @0.1 | JJ pose hands_to_face_shock @0.2 | JJ: No way. We STILL have class?!
+beat face JJ cast=JJ | JJ face fear @0.1 | JJ pose jolt_startle @0.2 | JJ: No way. We STILL have class?!
 beat medium TEACH dur=1.8 cast=TEACH | TEACH pose arms_crossed @0.1 | TEACH walk -10,30 @0.7 dur=1.1 | snd mob/villager/idle1 @0.2 -4
-beat wide JJ dur=2.2 cast=JJ,MIK,SISL | SISL walk 1,3 @0.0 dur=0.8 | SISL pose hands_on_hips @0.9 | JJ pose flinch @1.0 | MIK pose flinch @1.1 | JJ turn 180 @1.0 | MIK turn 180 @1.1
+beat wide JJ dur=2.2 cast=JJ,MIK,SISL | SISL walk 1,3 @0.0 dur=0.8 | SISL pose hands_on_hips @0.9 | JJ pose flinch @1.0 | MIK pose flinch @1.1 | JJ turn 120 @1.0 | MIK turn -120 @1.1
 beat close SISL cast=SISL | SISL face anger @0.1 | SISL pose point_forward @0.3 | SISL: You two. Home. We need to talk.
 
 === b28 | Утро: «я взял ещё это» | light=blocky-plain
