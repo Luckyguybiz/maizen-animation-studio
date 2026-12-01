@@ -328,7 +328,26 @@ avoid = [[a0 - 3 + OX, b0 - 3, a1 + 3 + OX, b1 + 3] for a0, b0, a1, b1 in taken]
 steps.append({'forest': {'area': [OX - EDGE + 2, -EDGE + 2, OX + EDGE - 2, EDGE - 2], 'chance': 0.05, 'seed': 91, 'kinds': ['oak', 'spruce', 'spruce', 'birch'], 'gap': 5, 'avoid': avoid}})
 steps.append({'scatter': {'area': [OX - EDGE, -EDGE, OX + EDGE, EDGE], 'blocks': ['short_grass', 'short_grass', 'fern', 'dandelion', 'poppy', 'cornflower'], 'chance': 0.05, 'seed': 13}})
 
-scene = {'id': 'outskirts', 'clouds': {'y': 64, 'area': [OX - 150, -150, OX + 150, 150], 'seed': 17, 'count': 24}, 'lights': lights, 'steps': steps, 'props': {}}
+# ---------------------------------------------------------------- the things of the videos of events (library props)
+# the chicken of the game in its frames (made for the beach from the game's own model, series/ep2-beach/tools/
+# game_cells.py: chicken, chicken_step1/2, chicken_peck, chicken_flap1/2; a plan scales it as the beach does, 0.03) and a
+# minecart of the game's size in cells of a texel (20 x 16 x 10, along x like the rails of the mines; scale 1/16 = 0.0625
+# makes it 1.25 blocks long) that rolls with `to=` along a tunnel
+BEACH = json.load(open(os.path.join(HERE, '..', 'ep2-beach', 'world', 'beach.json'), encoding='utf-8'))['props']
+PROPS = {k: v for k, v in BEACH.items() if k.startswith('chicken')}
+cart = []
+for x in range(20):
+    for z in range(16):
+        for y in range(10):
+            edge = x in (0, 19) or z in (0, 15)
+            if y < 2 or (edge and y >= 2):
+                block = 'black_concrete' if y == 9 and edge else 'gray_concrete' if y < 2 else 'light_gray_concrete'
+                cart.append([x, y, z, block])
+for x, z in ((3, -1), (16, -1), (3, 16), (16, 16)):          # the wheels at its sides
+    for y in range(0, 3):
+        cart.append([x, y, z, 'black_concrete'])
+PROPS['minecart'] = {'cells': cart, 'origin': [10.0, 0.0, 8.0]}
+scene = {'id': 'outskirts', 'clouds': {'y': 64, 'area': [OX - 150, -150, OX + 150, 150], 'seed': 17, 'count': 24}, 'lights': lights, 'steps': steps, 'props': PROPS}
 with open(OUT, 'w', encoding='utf-8') as f:
     json.dump(scene, f, separators=(',', ':'))
 
