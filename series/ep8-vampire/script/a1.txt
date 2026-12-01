@@ -26,8 +26,8 @@ beat medium MIK | MIK face dizzy @0.1 | MIK pose jolt_startle @0.2 | MIK pose sc
 
 === v02 | Шесть часов назад: вечер кино и посылка | light=blocky-sunset doors=open
 cast JJ MIK
-put JJ -47,-30,180 stand_smile joy
-put MIK -41.5,-31,180 stand_neutral worry
+put JJ -47,-30,110 stand_smile joy
+put MIK -41.5,-31,-70 stand_neutral worry
 beat wide JJ dur=2.4 | tag 0.1 2.2 SIX HOURS EARLIER | MIK hold cake scale=0.4 | MIK@0.3: Movie night! Vampire marathon! | snd note/harp @0.2 -10
 beat medium JJ | JJ pose power_spread @0.2 | JJ face smug @0.2 | JJ: Lights off. Spooky mode ON! | snd random/wood_click @0.6 -8
 beat close MIK | MIK face fear @0.2 | MIK pose hands_up_small @0.3 | MIK: Vampires aren't real... right, JJ?
@@ -41,10 +41,10 @@ beat medium JJ | JJ face smug @0.2 | JJ pose shrug @0.3 | JJ: A very cool friend
 
 === v03 | Плащ не снимается | light=blocky-sunset doors=open
 cast JJ MIK JJV
-put JJ -46,-29,180 stand_smile joy
-put MIK -41,-31,90 stand_neutral worry
+put JJ -46,-29,90 stand_smile joy
+put MIK -41,-31,-90 stand_neutral worry
 put JJV off
-beat full JJV cast=JJV | set JJ off | set JJV at=-46,-29,180 pose=power_spread face=smug | fx poof JJV @0.0 | fx sparkles JJV @0.2 color=200,30,40 | JJV: Ta-da! Count JJ! | snd random/pop @0.0 -6
+beat full JJV cast=JJV | set JJ off | set JJV at=-46,-29,90 pose=power_spread face=smug | fx poof JJV @0.0 | fx sparkles JJV @0.2 color=200,30,40 | JJV: Ta-da! Count JJ! | snd random/pop @0.0 -6
 beat medium JJV | JJV pose vamp_creep @0.2 | JJV: [laughs] I want to eat... your COOKIES! | JJV face laugh @0.3
 beat close MIK | MIK face laugh @0.2 | MIK pose point_laugh @0.3 | MIK: [laughs] Your red eyes look so real!
 beat medium JJV | JJV pose power_spread @0.2 | JJV turn 360 @0.3 dur=0.8 | JJV@0.3: [laughs] Swoosh! Count JJ's cape! | fx sweep JJV @0.4
@@ -58,7 +58,7 @@ beat face JJV | JJV face fear @0.1 | JJV: It's NOT a trick! | cam punch=0.2 punc
 === v03b | Правила вампира: мышь и приглашение | light=blocky-moon doors=open
 cast JJV MIK
 put JJV -46,-29,180 sit_dizzy dizzy
-put MIK -41,-31,90 stand_neutral worry
+put MIK -41,-31,-90 stand_neutral worry
 accept gaze JJV 13 JJ вбегает в комнату и смотрит на дверь, не на Майки
 accept veil JJV 13 первые 0.7 с JJ ещё снаружи за порогом, потом вбегает в комнату
 accept fore JJV 13 стена вокруг двери в кадре, пока JJ снаружи
@@ -87,8 +87,8 @@ beat close JJV | set JJV pose=sit_dizzy | JJV face dizzy @0.1 | JJV pose hand_on
 
 === v04 | Обрыв акта 1: «ты пахнешь вкусно» | light=blocky-moon doors=open
 cast JJV MIK
-put JJV -46,-29,180 stand_worried worry
-put MIK -41,-31,90 stand_neutral worry
+put JJV -46,-29,90 stand_worried worry
+put MIK -41,-31,-90 stand_neutral worry
 beat medium MIK | MIK hold letter scale=0.28 | MIK pose hold_item_forward @0.2 | MIK: There's a note! "Whoever wears this cape..."
 beat close MIK | MIK face fear @0.3 | MIK pose scared_hands_up @1.4 | MIK: "...becomes a REAL vampire. If the sun rises... it's FOREVER." | fx sweat MIK @0.6
 beat face JJV | JJV face fear @0.1 | JJV: FOREVER?! I don't want to be a vampire forever! | fx tears JJV @0.4 dur=1.2
