@@ -409,6 +409,8 @@ export function buildScene(sc, takes, opts = {}) {
   }
   // the face of vampire Mikey: as the prison accepted Mikey's costumes (the sick face is not used in the series)
   if (Object.values(plan.cast ?? {}).some((c) => c.role === 'mikey_vampire')) plan.accept.push({ gap: 'face art mikey_vampire', why: 'замечание к лицу sick (зелень на 79% кожи вместо 80%): родная улыбка Майки, лицо sick в серии не используется' });
+  // a film of parts: the town was shown by the scenes before (the engineer, 01.12: the field takes the false establishing off)
+  if (sc.id !== 'v01') plan.shown = ['town'];
   plan.title = sc.title;
   return { plan, wanted: st.wanted.map((w) => ({ ...w, scene: sc.id, key: takeKey(w.voice, VOICE_MODEL.model, VOICE_MODEL.stability, VOICE_MODEL.similarity, w.text) })) };
 }
