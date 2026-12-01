@@ -200,7 +200,7 @@ export function parseScript(text, file) {
   return scenes;
 }
 
-const CELL_SCALE = { minecart: 0.0625 };
+const CELL_SCALE = { minecart: 0.1 };
 /** the record of a thing set on the ground, where the library keeps one beside the record for the hands (town-lib-extras.py) */
 const SET_KIND = { cake: 'cake_set' };
 function propOf(tok0) {
@@ -214,8 +214,11 @@ function propOf(tok0) {
   // the library is level on the forearms and on its edge when set down; one that flies keeps the carried record)
   if (SET_KIND[pr.kind] && pr.to === undefined) pr.kind = SET_KIND[pr.kind];
   if (pr.spin !== undefined && !pr.to) pr.to = [...pr.at];
-  // (a model of cells of a texel, the engineer's minecart: the script's scale 1 is the game's size, 1/16 of its cells)
+  // (a model of cells of a texel, the engineer's minecart: the script's scale 1 is the game's size, 1/16 of its cells;
+  // the cart is drawn 1.6 times the game's so two heroes crouch in it (5 by 4 studs, walls 2.5 high), and its long side
+  // goes along the rails of mine9 (x): the script's yaw 90 named the rails, the model's long side is along x at 0)
   if (CELL_SCALE[pr.kind]) pr.scale = (pr.scale ?? 1) * CELL_SCALE[pr.kind];
+  if (pr.kind === 'minecart') pr.yaw = (pr.yaw ?? 90) - 90;
   return pr;
 }
 
@@ -356,7 +359,7 @@ export function buildScene(sc, takes, opts = {}) {
   const mob = {}, segsOf = [];
   // (a fix may move where a hero stands at the start: { _put: { JJ: [x, z, yaw] } }, the script's place hit a wall)
   const puts = (opts.fixes ?? loadFixes(sc.id))._put ?? {};
-  sc = { ...sc, put: { ...sc.put, ...Object.fromEntries(Object.entries(puts).filter(([id]) => sc.put[id] && sc.put[id] !== 'off').map(([id, p]) => [id, { ...sc.put[id], place: [p[0], p[1], p[2] ?? sc.put[id].place[2], ...(sc.put[id].place[3] !== undefined ? [sc.put[id].place[3]] : [])] }])) } };
+  sc = { ...sc, put: { ...sc.put, ...Object.fromEntries(Object.entries(puts).filter(([id]) => sc.put[id] && sc.put[id] !== 'off').map(([id, p]) => [id, { ...sc.put[id], place: [p[0], p[1], p[2] ?? sc.put[id].place[2], ...(p[3] !== undefined ? [p[3]] : sc.put[id].place[3] !== undefined ? [sc.put[id].place[3]] : [])] }])) } };
   for (const id of sc.cast) {
     if (!sc.put[id]) throw new Error(`${sc.where}: у ${id} нет строки put`);
     if (isMob(id)) { const p = sc.put[id]; if (p !== 'off') mob[id] = { x: p.place[0], z: p.place[1], yaw: p.place[2] ?? 0, frame: frameOf(p.pose) }; continue; }
