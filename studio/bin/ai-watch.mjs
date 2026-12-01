@@ -405,7 +405,22 @@ const LEARN_EVERY = 10 * 60000;
 let learnBuilt = 0;
 log(`сторож запущен, pid ${process.pid}`);
 let first = !fs.existsSync(W.STATE_FILE);
+// the watcher's own code (this file and studio/lib): a Node process keeps the code it started with. 1 Dec 2026: the
+// watcher started at 06:19:41 on a version of the critic's focus half a minute before its commit (only ep6 and ep8),
+// ran for 13 hours on it, and videos 9 and 10 stood «не проверялся» while their films were staged. Between rounds (never
+// in the middle of a job) a changed code starts a new watcher and this one goes.
+const LIB = path.join(path.dirname(path.dirname(SELF)), 'lib');
+const codeStamp = () => { try { return [SELF, ...fs.readdirSync(LIB).filter((f) => f.endsWith('.mjs')).map((f) => path.join(LIB, f))].map((f) => fs.statSync(f).mtimeMs).reduce((a, b) => Math.max(a, b), 0); } catch { return 0; } };
+const CODE_AT_START = codeStamp();
 for (;;) {
+  const stamp = codeStamp();
+  if (stamp && CODE_AT_START && stamp !== CODE_AT_START) {
+    log('код сторожа изменился: запускаю новый сторож на новом коде и выхожу');
+    try { if (Number(fs.readFileSync(W.PID_FILE, 'utf8')) === process.pid) fs.rmSync(W.PID_FILE); } catch { /* */ }
+    const out = fs.openSync(W.WATCH_LOG, 'a');
+    spawn(process.execPath, [SELF, 'run'], { detached: true, windowsHide: true, stdio: ['ignore', out, out] }).unref();
+    process.exit(0);
+  }
   try {
     const state = loadState();
     if (!state.started) state.started = new Date().toISOString();
