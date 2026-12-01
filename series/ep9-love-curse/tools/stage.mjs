@@ -61,8 +61,31 @@ function doorsFor(state) {
 const SETS = {
   // the new places of videos 9-10 (the outskirts zone, studio/PLACES.md): the scenes there name them; their dressing is the
   // world's own, nothing added yet
-  mine: [], river: [], witch_out: [], witch_in: [], tower_top: [],
-  wedding: [
+  mine: [], mine9: [], river: [], witch_out: [], witch_in: [],
+};
+// where the writer's local coordinates of a set stand in the world (studio/PLACES.md, «Места сценариста: сдвиг в мир»):
+// a scene of the set is moved by its origin, no turn (the script's mine is the engineer's mine9)
+const ORIGIN = { mine: [1160, 45], mine9: [1160, 45], river: [1250, 75], witch_out: [1100, -75], witch_in: [1100, -175] };
+// the water of the outskirts (waist-deep wading: a hero with -2.5 as the 4th number of put), for the engine's checks
+const PLACES9 = JSON.parse(fs.readFileSync(path.join(SERIES, 'world', 'town9-places.json'), 'utf8'));
+/** a scene written in a set's own coordinates moved into the world (every point: put, walk, prop, set at, eye, look, gaze) */
+function shiftScene(sc, [ox, oz]) {
+  const p3 = (v) => (Array.isArray(v) && v.length >= 3 ? [v[0] + ox, v[1], v[2] + oz, ...v.slice(3)] : v);
+  const p2 = (v) => (Array.isArray(v) && v.length >= 2 ? [v[0] + ox, v[1] + oz, ...v.slice(2)] : v);
+  for (const v of Object.values(sc.put)) if (v !== 'off') v.place = p2(v.place);
+  const prop = (q) => ({ ...q, at: p3(q.at), ...(q.to ? { to: p3(q.to) } : {}) });
+  sc.props = sc.props.map(prop);
+  for (const b of sc.beats) {
+    if (b.props) b.props = b.props.map(prop);
+    for (const k of ['eye', 'look']) if (b[k]) b[k] = p3(b[k]);
+    if (b.gaze?.at) b.gaze = { at: b.gaze.at.length === 2 ? p2(b.gaze.at) : p3(b.gaze.at) };
+    for (const v of Object.values(b.set ?? {})) if (v && v.place) v.place = p2(v.place);
+    for (const xs of Object.values(b.acts ?? {})) for (const a of xs) if (a.walk) a.walk = a.walk.map(p2);
+    for (const f of b.fx ?? []) if (Array.isArray(f.at)) f.at = f.at.length === 2 ? p2(f.at) : p3(f.at);
+  }
+  return sc;
+}
+SETS.wedding = [
     { kind: 'arch', at: [-111.25, 0, -6], yaw: 0, scale: 1 },
     { kind: 'glow_block', at: [-113.25, 2.5, -27], scale: 0.28 }, { kind: 'glow_block', at: [-109.25, 2.5, -27], scale: 0.28 },
     { kind: 'golden_block', at: [-111.25, 2.5, -27], scale: 0.2 },
@@ -72,8 +95,7 @@ const SETS = {
     ...[-31, -27].flatMap((z, i) => [{ kind: i % 2 ? 'bouquet_block' : 'flower_block', at: [-121, 0, z], scale: 0.9 }, { kind: i % 2 ? 'flower_block' : 'bouquet_block', at: [-101, 0, z], scale: 0.9 }]),
     // both sides of the far arch
     ...[-8.5, -3.5].flatMap((z, i) => [{ kind: i % 2 ? 'bouquet_block' : 'flower_block', at: [-117.5, 0, z], scale: 0.9 }, { kind: i % 2 ? 'flower_block' : 'bouquet_block', at: [-105, 0, z], scale: 0.9 }]),
-  ],
-};
+];
 
 // the lens of a beat changed by the fixer (fix.mjs): series/episode1/fix/<scene>.json, { beat index: { az, lens } }
 /** The shots of the scene (1-based) an accept of a fix tool holds; null for one that names no place (the whole scene).
@@ -141,7 +163,7 @@ export function parseScript(text, file) {
     if (line.startsWith('===')) {
       const parts = line.slice(3).split('|').map((s) => s.trim());
       const { o } = kv((parts[2] ?? '').split(/\s+/).filter(Boolean));
-      sc = { id: parts[0], title: parts[1] ?? '', ...(o.aura ? { aura: String(o.aura).split(',') } : {}), light: o.light ?? 'blocky-plain', music: o.music ?? null, doors: o.doors ?? 'closed', ground: o.ground ?? (o.light === 'blocky-pink' ? 'quartz_block_top' : null), cast: [], put: {}, props: [...(SETS[o.set] ?? [])], beats: [], where, ...(o.ambient ? { ambient: o.ambient } : {}) };
+      sc = { id: parts[0], title: parts[1] ?? '', ...(o.set ? { set: o.set } : {}), ...(o.aura ? { aura: String(o.aura).split(',') } : {}), light: o.light ?? 'blocky-plain', music: o.music ?? null, doors: o.doors ?? 'closed', ground: o.ground ?? (o.light === 'blocky-pink' ? 'quartz_block_top' : null), cast: [], put: {}, props: [...(SETS[o.set] ?? [])], beats: [], where, ...(o.ambient ? { ambient: o.ambient } : {}) };
       if (o.set && !SETS[o.set]) throw new Error(`${where}: набора «${o.set}» нет (есть: ${Object.keys(SETS).join(', ')})`);
       scenes.push(sc);
       continue;
@@ -174,9 +196,11 @@ export function parseScript(text, file) {
     for (const c of clauses) clause(b, c, where);
     sc.beats.push(b);
   }
+  for (const sc of scenes) if (sc.set && ORIGIN[sc.set]) shiftScene(sc, ORIGIN[sc.set]);
   return scenes;
 }
 
+const CELL_SCALE = { minecart: 0.0625 };
 /** the record of a thing set on the ground, where the library keeps one beside the record for the hands (town-lib-extras.py) */
 const SET_KIND = { cake: 'cake_set' };
 function propOf(tok0) {
@@ -190,6 +214,8 @@ function propOf(tok0) {
   // the library is level on the forearms and on its edge when set down; one that flies keeps the carried record)
   if (SET_KIND[pr.kind] && pr.to === undefined) pr.kind = SET_KIND[pr.kind];
   if (pr.spin !== undefined && !pr.to) pr.to = [...pr.at];
+  // (a model of cells of a texel, the engineer's minecart: the script's scale 1 is the game's size, 1/16 of its cells)
+  if (CELL_SCALE[pr.kind]) pr.scale = (pr.scale ?? 1) * CELL_SCALE[pr.kind];
   return pr;
 }
 
@@ -517,6 +543,7 @@ export function buildScene(sc, takes, opts = {}) {
   }
   // a film of parts: the town was shown by the scenes before (the engineer, 01.12: the field takes the false establishing off)
   if (sc.id !== 'c01') plan.shown = ['town'];
+  plan.water = PLACES9.water;
   plan.title = sc.title;
   return { plan, wanted: st.wanted.map((w) => ({ ...w, scene: sc.id, key: takeKey(w.voice, VOICE_MODEL.model, VOICE_MODEL.stability, VOICE_MODEL.similarity, w.text) })) };
 }
