@@ -345,7 +345,8 @@ def events(p, world, film_dir=None):
                     d = x.get('dur', 1.0)
                     gait = 'run' if x.get('run') or x.get('gait') == 'run' else 'walk'
                     every = STEP[gait]
-                    pts = [[q[0] + off[0], q[1] + (off[2] if len(off) > 2 else 0)] for q in x['walk']]
+                    wk = [x['walk']] if not isinstance(x['walk'][0], (list, tuple)) else x['walk']   # одна точка [x, z] тоже путь (v05b вампиров, 01.12)
+                    pts = [[q[0] + off[0], q[1] + (off[2] if len(off) > 2 else 0)] for q in wk]
                     n = max(1, int(d / every))
                     steps = []
                     for k in range(n):
