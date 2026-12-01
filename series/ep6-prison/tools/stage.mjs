@@ -402,6 +402,8 @@ export function buildScene(sc, takes, fixesOverride = null) {
   for (const l of plan.lines ?? []) l.sub = false;
   plan.title = sc.title;
   if (sc.cut8) {
+    // a part of one film: the prison was shown before every scene after the hook (the engine's field, 01.12.2026)
+    if (sc.id !== 'm01') plan.shown = ['prison'];
     // every scene of the 8-minute cut ends with 1.5 s without words (the standard's «air»: a breath for the music
     // between scenes, the act breaks most of all; it also brings the cut nearer to its 8 minutes)
     const last = plan.shots[plan.shots.length - 1], ends = plan.shots.reduce((t, x) => t + x.dur, 0);
