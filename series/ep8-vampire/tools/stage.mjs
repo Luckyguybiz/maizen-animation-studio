@@ -293,7 +293,10 @@ export function buildScene(sc, takes, opts = {}) {
   const fixes = opts.fixes ?? loadFixes(sc.id), beatOf = [], doorsOf = [];
   let doorState = sc.doors;
   for (const [i, b0] of sc.beats.entries()) {
-    const { where, doors, wake, _try, lensFor, crowd, ...beat } = { ...b0, ...(fixes[i] ?? {}) };
+    // (a beat the script shoots by its own point lens keeps it: the fixer's lens tries are for the recipe lenses)
+    const fx0 = { ...(fixes[i] ?? {}) };
+    if (b0.lens === 'point') { for (const k of ['lens', 'az', 'cut', 'amount', 'move']) delete fx0[k]; fx0.cut = false; }   // (one angle: the stager would split a long line into a recipe close-up)
+    const { where, doors, wake, _try, lensFor, crowd, ...beat } = { ...b0, ...fx0 };
     // (a decision of the rules of faces taken for another lens than the beat has now is stale: the lens was changed since)
     if (lensFor !== undefined && lensFor !== beat.lens) delete beat.lensRule;
     // a hero that would stand idle in the shot (the check `idle`) bobs once, then shifts its weight (fix.mjs)

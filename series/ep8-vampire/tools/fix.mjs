@@ -165,10 +165,12 @@ async function fixScene(sc) {
         }
       }
       for (const b of second) {
+        if (sc.beats[b]?.lens === 'point') continue;
         const f = (fixes[b] ??= { _try: -1 });
         if (f.cut !== false) { f.cut = false; changed = true; }
       }
       for (const b of first) {
+        if (sc.beats[b]?.lens === 'point') continue;   // the script's own lens: the animator moves it
         const f = (fixes[b] ??= { _try: -1 });
         f._try = (f._try ?? -1) + 1;
         if (f._try >= TRIES.length) continue;
