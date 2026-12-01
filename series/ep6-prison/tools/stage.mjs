@@ -385,7 +385,16 @@ export function buildScene(sc, takes, fixesOverride = null) {
   const hasCellDoors = sc.setName === 'cellblock' || sc.setName === 'cellblock_open';
   for (const [k, s] of plan.shots.entries()) {
     const kept = s.props ?? [];
-    s.props = [...kept, ...sc.props, ...(hasCellDoors && !kept.some((p) => p.kind === 'cell_door') ? cellDoorsFor(doorsOf[k] ?? sc.doors) : [])];
+    // fix._scene_props: a scene thing moved by the animator (kind and old place to find it, new fields), gone from
+    // beat `until` (0-based) on, when a hero has taken it in hand
+    const scProps = sc.props.flatMap((p) => {
+      const f = (fixes._scene_props ?? []).find((x) => x.kind === p.kind && (!x.was || x.was.every((v, j) => Math.abs(v - p.at[j]) < 1e-6)));
+      if (!f) return [p];
+      if (f.until !== undefined && (beatOf[k] ?? 0) >= f.until) return [];
+      const { was, until, ...rest } = f;
+      return [{ ...p, ...rest }];
+    });
+    s.props = [...kept, ...scProps, ...(hasCellDoors && !kept.some((p) => p.kind === 'cell_door') ? cellDoorsFor(doorsOf[k] ?? sc.doors) : [])];
     if (!s.continued) {
       const b = sc.beats[beatOf[k]];
       for (const bp of (b?.props ?? []).filter((x) => x.t0 !== undefined || x.t1 !== undefined || x.from !== undefined || x.into !== undefined)) {
