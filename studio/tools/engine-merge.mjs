@@ -93,6 +93,12 @@ if (!branch) { console.error('какую ветку сливать: node studio/
 const fail = (code, msg) => { console.error(msg); process.exit(code); };
 if (R.error) fail(4, `${R.error}: без списка процессов не сливаю`);
 const treeOf = (x) => { try { return git('rev-parse', `${x}^{tree}`); } catch { return null; } };
+// the branch must be checked out in a copy of the engine (its tests and the second half of the pair run there): told
+// at once, not at the ticket's turn. 1 Dec 2026: the engineer switched the copy to another branch while work/tint
+// waited 42 minutes for its place, and the merge failed in its first second there («сверять нечем»)
+if (!git('worktree', 'list', '--porcelain').split(/\r?\n\r?\n/).some((b) => /^branch (.+)$/m.exec(b)?.[1] === `refs/heads/${branch}`)) {
+  fail(2, `ветка ${branch} не выложена ни в одну копию движка (git worktree): выложи её (git -C <копия> checkout ${branch}) и не переключай копию, пока билет слияния ждёт очереди`);
+}
 
 /** ветка есть, рабочий движок на work/win и чистый, ветка его продолжает -> { tip, head } (или выход) */
 function gitChecks() {
