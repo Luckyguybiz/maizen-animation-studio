@@ -1,0 +1,1657 @@
+{
+ "id": "ep10-b23",
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "cast": {
+  "JJ": {
+   "role": "jj",
+   "outfit": 1
+  },
+  "MIKV": {
+   "role": "mikey_vampire",
+   "outfit": 1
+  },
+  "VAMP1": {
+   "role": "villager_vampire",
+   "outfit": 1
+  },
+  "VAMP4": {
+   "role": "villager_vampire",
+   "outfit": 1
+  }
+ },
+ "speakers": {
+  "JJ": {
+   "color": "#5fc8ff"
+  },
+  "MIKV": {
+   "color": "#9be15d"
+  },
+  "VAMP1": {
+   "color": "#d8b48c"
+  },
+  "VAMP4": {
+   "color": "#d8b48c"
+  }
+ },
+ "life": true,
+ "steps": {
+  "look": "reference"
+ },
+ "shots": [
+  {
+   "dur": 2.4,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      2,
+      -1,
+      -90
+     ],
+     "pose": "run_scared",
+     "face": "fear",
+     "props": [
+      {
+       "kind": "glow",
+       "hand": "Right",
+       "scale": 0.34
+      }
+     ],
+     "act": [
+      {
+       "t": 0,
+       "walk": [
+        [
+         30,
+         -1
+        ]
+       ],
+       "dur": 2.2,
+       "gait": "run"
+      }
+     ]
+    },
+    "MIKV": {
+     "place": [
+      0,
+      1.5,
+      -90
+     ],
+     "pose": "run_scared",
+     "face": "calm",
+     "act": [
+      {
+       "t": 0.1,
+       "walk": [
+        [
+         28,
+         1.5
+        ]
+       ],
+       "dur": 2.2,
+       "gait": "run"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "rig": "wide",
+    "auto": false,
+    "az": 28,
+    "dist": 0.78,
+    "push": 0.2,
+    "orbit": 6,
+    "ease": "smooth"
+   },
+   "fx": [
+    {
+     "type": "crumbs",
+     "on": "JJ",
+     "t": 0.05,
+     "tex": "stone",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 131
+    },
+    {
+     "type": "kick",
+     "on": "JJ",
+     "t": 0.15,
+     "dur": 2.05,
+     "tex": "stone",
+     "key": "run",
+     "auto": true,
+     "seed": 132
+    },
+    {
+     "type": "crumbs",
+     "on": "MIKV",
+     "t": 0.15,
+     "tex": "stone",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 133
+    },
+    {
+     "type": "kick",
+     "on": "MIKV",
+     "t": 0.25,
+     "dur": 2.05,
+     "tex": "stone",
+     "key": "run",
+     "auto": true,
+     "seed": 134
+    },
+    {
+     "type": "dust",
+     "on": "JJ",
+     "t": 2.2,
+     "tex": "stone",
+     "count": 3,
+     "key": "brake",
+     "auto": true,
+     "seed": 135
+    }
+   ],
+   "light": "blocky-cave",
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 1.7333333333333334,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      30,
+      -1,
+      -90
+     ],
+     "pose": "run_scared",
+     "face": "fear",
+     "props": [
+      {
+       "kind": "letter",
+       "hand": "Right"
+      }
+     ],
+     "act": [
+      {
+       "t": 0.1,
+       "face": "worry"
+      },
+      {
+       "t": 0.18,
+       "lift": 0.16,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 0.58,
+       "lift": 0.16,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 1.09,
+       "lift": 0.16,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 1.49,
+       "lift": 0.16,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 1.89,
+       "lift": 0.16,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 2.14,
+       "lift": 0.6,
+       "dur": 0.3,
+       "ease": "linear"
+      }
+     ]
+    },
+    "MIKV": {
+     "place": [
+      28,
+      1.5,
+      -38.66
+     ],
+     "pose": "run_scared",
+     "face": "calm",
+     "act": [
+      {
+       "t": 2.61,
+       "lift": 0.196,
+       "dur": 0.28,
+       "ease": "linear"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "rig": "close",
+    "auto": false,
+    "az": -20,
+    "dist": 0.9,
+    "orbit": -16,
+    "push": 0.05
+   },
+   "fx": [
+    {
+     "type": "land",
+     "on": "JJ",
+     "t": 2.44,
+     "power": 0.5,
+     "tex": "stone",
+     "key": "land",
+     "auto": true,
+     "seed": 262
+    }
+   ],
+   "light": "blocky-cave",
+   "gaze": {
+    "on": "JJ",
+    "who": [
+     "MIKV"
+    ]
+   },
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 1.2666666666666666,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      30,
+      -1,
+      -90
+     ],
+     "pose": "run_scared",
+     "face": "fear",
+     "props": [
+      {
+       "kind": "letter",
+       "hand": "Right"
+      }
+     ],
+     "act": [
+      {
+       "t": -1.633,
+       "face": "worry"
+      },
+      {
+       "t": -1.553,
+       "lift": 0.16,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": -1.153,
+       "lift": 0.16,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": -0.643,
+       "lift": 0.16,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": -0.243,
+       "lift": 0.16,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 0.157,
+       "lift": 0.16,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 0.407,
+       "lift": 0.6,
+       "dur": 0.3,
+       "ease": "linear"
+      }
+     ]
+    },
+    "MIKV": {
+     "place": [
+      28,
+      1.5,
+      -38.66
+     ],
+     "pose": "run_scared",
+     "face": "calm",
+     "act": [
+      {
+       "t": 0.877,
+       "lift": 0.196,
+       "dur": 0.28,
+       "ease": "linear"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "rig": "face",
+    "auto": false,
+    "az": 14,
+    "dist": 1.1,
+    "aim": -0.45,
+    "push": 0.12,
+    "orbit": 6,
+    "ease": "smooth"
+   },
+   "light": "blocky-cave",
+   "gaze": {
+    "on": "JJ",
+    "who": [
+     "MIKV"
+    ]
+   },
+   "continued": true,
+   "fx": [
+    {
+     "type": "land",
+     "on": "JJ",
+     "t": 0.707,
+     "power": 0.5,
+     "tex": "stone",
+     "key": "land",
+     "auto": true,
+     "seed": 262
+    }
+   ],
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 2.2,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "VAMP1": {
+     "place": [
+      -8,
+      0,
+      -90
+     ],
+     "pose": "vamp_creep",
+     "face": "smug",
+     "act": [
+      {
+       "t": 0,
+       "walk": [
+        [
+         6,
+         0
+        ]
+       ],
+       "dur": 2,
+       "gait": "run"
+      }
+     ]
+    },
+    "VAMP4": {
+     "place": [
+      -11,
+      2,
+      -90
+     ],
+     "pose": "vamp_creep",
+     "face": "smug",
+     "act": [
+      {
+       "t": 0,
+       "walk": [
+        [
+         3,
+         2
+        ]
+       ],
+       "dur": 2,
+       "gait": "run"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "VAMP1",
+    "rig": "low",
+    "auto": false,
+    "az": -16,
+    "dist": 0.9,
+    "orbit": -18,
+    "push": 0.05,
+    "whip_deg": 10,
+    "whip_dur": 0.22,
+    "whip_dir": "left"
+   },
+   "fx": [
+    {
+     "type": "crumbs",
+     "on": "VAMP1",
+     "t": 0.05,
+     "tex": "stone",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 524
+    },
+    {
+     "type": "crumbs",
+     "on": "VAMP4",
+     "t": 0.05,
+     "tex": "stone",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 525
+    },
+    {
+     "type": "kick",
+     "on": "VAMP1",
+     "t": 0.15,
+     "dur": 1.85,
+     "tex": "stone",
+     "key": "run",
+     "auto": true,
+     "seed": 526
+    },
+    {
+     "type": "kick",
+     "on": "VAMP4",
+     "t": 0.15,
+     "dur": 1.85,
+     "tex": "stone",
+     "key": "run",
+     "auto": true,
+     "seed": 527
+    },
+    {
+     "type": "dust",
+     "on": "VAMP1",
+     "t": 2,
+     "tex": "stone",
+     "count": 3,
+     "key": "brake",
+     "auto": true,
+     "seed": 528
+    },
+    {
+     "type": "dust",
+     "on": "VAMP4",
+     "t": 2,
+     "tex": "stone",
+     "count": 3,
+     "key": "brake",
+     "auto": true,
+     "seed": 529
+    }
+   ],
+   "props": [
+    {
+     "kind": "red_eyes",
+     "at": [
+      -20,
+      5,
+      -2
+     ],
+     "yaw": 90,
+     "scale": 1
+    },
+    {
+     "kind": "red_eyes",
+     "at": [
+      -24,
+      6,
+      2
+     ],
+     "yaw": 90,
+     "scale": 1
+    },
+    {
+     "kind": "bat",
+     "at": [
+      -10,
+      7,
+      0
+     ],
+     "yaw": 90,
+     "scale": 0.7,
+     "to": [
+      24,
+      6,
+      -1
+     ],
+     "tm": 0.2,
+     "dur": 1.6,
+     "arc": 1
+    },
+    {
+     "kind": "bat",
+     "at": [
+      -12,
+      8,
+      2
+     ],
+     "yaw": 90,
+     "scale": 0.7,
+     "to": [
+      22,
+      7,
+      2
+     ],
+     "tm": 0.5,
+     "dur": 1.6,
+     "arc": 1
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ],
+   "light": "blocky-cave"
+  },
+  {
+   "dur": 1.5666666666666667,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "MIKV": {
+     "place": [
+      28,
+      1.5,
+      -38.66
+     ],
+     "pose": "run_scared",
+     "face": "calm",
+     "act": [
+      {
+       "t": 0,
+       "pose": "look_back_run",
+       "dur": 0.35,
+       "ease": "smooth"
+      },
+      {
+       "t": 0.1,
+       "face": "fear"
+      },
+      {
+       "t": 0.18,
+       "lift": 0.14,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 0.58,
+       "lift": 0.14,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 0.98,
+       "lift": 0.14,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 1.38,
+       "lift": 0.14,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 1.66,
+       "lift": 0.315,
+       "dur": 0.3,
+       "ease": "linear"
+      },
+      {
+       "t": 1.9,
+       "lift": 0.45,
+       "dur": 0.3,
+       "ease": "linear"
+      },
+      {
+       "t": 2.54,
+       "lift": 0.315,
+       "dur": 0.3,
+       "ease": "linear"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "MIKV",
+    "rig": "close",
+    "auto": false,
+    "az": 20,
+    "dist": 0.9,
+    "orbit": 16,
+    "push": 0.05
+   },
+   "fx": [
+    {
+     "type": "sweat",
+     "on": "MIKV",
+     "t": 0.1,
+     "key": "face fear",
+     "auto": true,
+     "seed": 655
+    }
+   ],
+   "light": "blocky-cave",
+   "gaze": {
+    "on": "MIKV",
+    "who": []
+   },
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 1.6666666666666667,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "MIKV": {
+     "place": [
+      28,
+      1.5,
+      -38.66
+     ],
+     "pose": "run_scared",
+     "face": "calm",
+     "act": [
+      {
+       "t": -1.567,
+       "pose": "look_back_run",
+       "dur": 0.35,
+       "ease": "smooth"
+      },
+      {
+       "t": -1.467,
+       "face": "fear"
+      },
+      {
+       "t": -1.387,
+       "lift": 0.14,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": -0.987,
+       "lift": 0.14,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": -0.587,
+       "lift": 0.14,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": -0.187,
+       "lift": 0.14,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 0.093,
+       "lift": 0.315,
+       "dur": 0.3,
+       "ease": "linear"
+      },
+      {
+       "t": 0.333,
+       "lift": 0.45,
+       "dur": 0.3,
+       "ease": "linear"
+      },
+      {
+       "t": 0.973,
+       "lift": 0.315,
+       "dur": 0.3,
+       "ease": "linear"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "MIKV",
+    "rig": "face",
+    "auto": false,
+    "az": -14,
+    "dist": 1.1,
+    "aim": -0.45,
+    "push": 0.12,
+    "orbit": -6,
+    "ease": "smooth"
+   },
+   "light": "blocky-cave",
+   "gaze": {
+    "on": "MIKV",
+    "who": []
+   },
+   "continued": true,
+   "fx": [
+    {
+     "type": "sweat",
+     "on": "MIKV",
+     "t": -1.467,
+     "key": "face fear",
+     "auto": true,
+     "seed": 655
+    }
+   ],
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 2.4,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      30,
+      -1,
+      -90
+     ],
+     "pose": "run_scared",
+     "face": "worry",
+     "props": [
+      {
+       "kind": "glow",
+       "hand": "Right",
+       "scale": 0.34
+      }
+     ],
+     "act": [
+      {
+       "t": 0,
+       "walk": [
+        [
+         66,
+         -1
+        ]
+       ],
+       "dur": 2.2,
+       "gait": "run"
+      }
+     ]
+    },
+    "MIKV": {
+     "place": [
+      28,
+      1.5,
+      -38.66
+     ],
+     "pose": "look_back_run",
+     "face": "fear",
+     "act": [
+      {
+       "t": 0.1,
+       "walk": [
+        [
+         64,
+         1.5
+        ]
+       ],
+       "dur": 2.2,
+       "gait": "run"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "rig": "wide",
+    "auto": false,
+    "az": 28,
+    "dist": 0.78,
+    "push": 0.2,
+    "orbit": 6,
+    "ease": "smooth",
+    "whip_deg": 10,
+    "whip_dur": 0.22,
+    "whip_dir": "right"
+   },
+   "fx": [
+    {
+     "type": "crumbs",
+     "on": "JJ",
+     "t": 0.05,
+     "tex": "stone",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 917
+    },
+    {
+     "type": "kick",
+     "on": "JJ",
+     "t": 0.15,
+     "dur": 2.05,
+     "tex": "stone",
+     "key": "run",
+     "auto": true,
+     "seed": 918
+    },
+    {
+     "type": "crumbs",
+     "on": "MIKV",
+     "t": 0.15,
+     "tex": "stone",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 919
+    },
+    {
+     "type": "kick",
+     "on": "MIKV",
+     "t": 0.25,
+     "dur": 2.05,
+     "tex": "stone",
+     "key": "run",
+     "auto": true,
+     "seed": 920
+    },
+    {
+     "type": "dust",
+     "on": "JJ",
+     "t": 2.2,
+     "tex": "stone",
+     "count": 3,
+     "key": "brake",
+     "auto": true,
+     "seed": 921
+    }
+   ],
+   "props": [
+    {
+     "kind": "bat",
+     "at": [
+      24,
+      6,
+      -1
+     ],
+     "yaw": 90,
+     "scale": 0.7,
+     "to": [
+      70,
+      8,
+      0
+     ],
+     "tm": 0.3,
+     "dur": 1.8,
+     "arc": 1
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ],
+   "light": "blocky-cave"
+  },
+  {
+   "dur": 2,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      66,
+      -1,
+      90
+     ],
+     "pose": "hold_item_forward",
+     "face": "worry",
+     "props": [
+      {
+       "kind": "glow",
+       "hand": "Right",
+       "scale": 0.34
+      }
+     ]
+    },
+    "VAMP1": {
+     "place": [
+      56,
+      0,
+      -90
+     ],
+     "pose": "vamp_creep",
+     "face": "smug",
+     "act": [
+      {
+       "t": 0.4,
+       "pose": "flinch_cover",
+       "dur": 0.35,
+       "ease": "smooth"
+      },
+      {
+       "t": 0.6,
+       "walk": [
+        [
+         51,
+         0
+        ]
+       ],
+       "dur": 0.8
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "rig": "medium",
+    "auto": false,
+    "az": -24,
+    "dist": 1,
+    "push": 0.16,
+    "orbit": -6,
+    "ease": "smooth"
+   },
+   "fx": [
+    {
+     "type": "flash",
+     "on": "JJ",
+     "t": 0.3,
+     "color": [
+      255,
+      240,
+      170
+     ],
+     "seed": 1048
+    },
+    {
+     "type": "smoke",
+     "on": "VAMP1",
+     "t": 0.5,
+     "seed": 1049
+    }
+   ],
+   "light": "blocky-cave",
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 1.3666666666666667,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      66,
+      -1,
+      90
+     ],
+     "pose": "hold_item_forward",
+     "face": "worry",
+     "props": [
+      {
+       "kind": "glow",
+       "hand": "Right",
+       "scale": 0.34
+      }
+     ],
+     "act": [
+      {
+       "t": 0.1,
+       "face": "joy"
+      },
+      {
+       "t": 0.18,
+       "lift": 0.16,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 0.58,
+       "lift": 0.16,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 1.01,
+       "lift": 0.16,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 1.58,
+       "lift": 0.18,
+       "dur": 0.3,
+       "ease": "linear"
+      },
+      {
+       "t": 1.98,
+       "lift": 0.16,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 2.41,
+       "lift": 0.18,
+       "dur": 0.3,
+       "ease": "linear"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "rig": "face",
+    "auto": false,
+    "az": 14,
+    "dist": 1.1,
+    "aim": -0.45,
+    "push": 0.12,
+    "orbit": 6,
+    "ease": "smooth"
+   },
+   "fx": [
+    {
+     "type": "sparkles",
+     "on": "JJ",
+     "t": 0.1,
+     "count": 4,
+     "key": "face joy",
+     "auto": true,
+     "seed": 1179
+    }
+   ],
+   "light": "blocky-cave",
+   "gaze": {
+    "on": "JJ",
+    "who": []
+   },
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 1.7333333333333334,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      66,
+      -1,
+      90
+     ],
+     "pose": "hold_item_forward",
+     "face": "worry",
+     "props": [
+      {
+       "kind": "glow",
+       "hand": "Right",
+       "scale": 0.34
+      }
+     ],
+     "act": [
+      {
+       "t": -1.267,
+       "face": "joy"
+      },
+      {
+       "t": -1.187,
+       "lift": 0.16,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": -0.787,
+       "lift": 0.16,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": -0.357,
+       "lift": 0.16,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 0.213,
+       "lift": 0.18,
+       "dur": 0.3,
+       "ease": "linear"
+      },
+      {
+       "t": 0.613,
+       "lift": 0.16,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 1.043,
+       "lift": 0.18,
+       "dur": 0.3,
+       "ease": "linear"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "rig": "close",
+    "auto": false,
+    "az": -20,
+    "dist": 0.9,
+    "orbit": -16,
+    "push": 0.05
+   },
+   "light": "blocky-cave",
+   "gaze": {
+    "on": "JJ",
+    "who": []
+   },
+   "continued": true,
+   "fx": [
+    {
+     "type": "sparkles",
+     "on": "JJ",
+     "t": -1.267,
+     "count": 4,
+     "key": "face joy",
+     "auto": true,
+     "seed": 1179
+    }
+   ],
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 2.2,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      66,
+      -1,
+      -90
+     ],
+     "pose": "run_scared",
+     "face": "joy",
+     "props": [
+      {
+       "kind": "glow",
+       "hand": "Right",
+       "scale": 0.34
+      }
+     ],
+     "act": [
+      {
+       "t": 0,
+       "walk": [
+        [
+         89,
+         0
+        ]
+       ],
+       "dur": 2,
+       "gait": "run"
+      }
+     ]
+    },
+    "MIKV": {
+     "place": [
+      64,
+      1.5,
+      -90
+     ],
+     "pose": "look_back_run",
+     "face": "fear",
+     "act": [
+      {
+       "t": 0,
+       "walk": [
+        [
+         87,
+         1
+        ]
+       ],
+       "dur": 2,
+       "gait": "run"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "rig": "wide",
+    "auto": false,
+    "az": 28,
+    "dist": 0.78,
+    "push": 0.2,
+    "orbit": 6,
+    "ease": "smooth"
+   },
+   "fx": [
+    {
+     "type": "flash",
+     "on": "JJ",
+     "t": 1.8,
+     "color": [
+      220,
+      40,
+      40
+     ],
+     "seed": 1441
+    },
+    {
+     "type": "crumbs",
+     "on": "JJ",
+     "t": 0.05,
+     "tex": "stone",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 1442
+    },
+    {
+     "type": "crumbs",
+     "on": "MIKV",
+     "t": 0.05,
+     "tex": "stone",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 1443
+    },
+    {
+     "type": "kick",
+     "on": "JJ",
+     "t": 0.15,
+     "dur": 1.85,
+     "tex": "stone",
+     "key": "run",
+     "auto": true,
+     "seed": 1444
+    },
+    {
+     "type": "kick",
+     "on": "MIKV",
+     "t": 0.15,
+     "dur": 1.85,
+     "tex": "stone",
+     "key": "run",
+     "auto": true,
+     "seed": 1445
+    },
+    {
+     "type": "dust",
+     "on": "JJ",
+     "t": 2,
+     "tex": "stone",
+     "count": 3,
+     "key": "brake",
+     "auto": true,
+     "seed": 1446
+    },
+    {
+     "type": "dust",
+     "on": "MIKV",
+     "t": 2,
+     "tex": "stone",
+     "count": 3,
+     "key": "brake",
+     "auto": true,
+     "seed": 1447
+    }
+   ],
+   "light": "blocky-cave",
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "t": 2.58,
+   "who": "JJ",
+   "text": "The map says straight, then DOWN!",
+   "sub": false
+  },
+  {
+   "t": 7.78,
+   "who": "MIKV",
+   "text": "They're right behind us! ALL of them!",
+   "sub": false
+  },
+  {
+   "t": 15.413,
+   "who": "JJ",
+   "text": "The lantern holds them! Keep going!",
+   "sub": false
+  }
+ ],
+ "captions": [],
+ "audio": {
+  "sources": {
+   "game": "E:/Манйкрафт Анимации Майзен/series/sounds",
+   "voice": "E:/ai-voice/work/ep10"
+  },
+  "cues": [
+   {
+    "t": 0.3,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/step/stone3.ogg",
+    "gain": -8
+   },
+   {
+    "t": 0.9,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/step/stone5.ogg",
+    "gain": -8
+   },
+   {
+    "t": 5.6,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/mob/bat/takeoff.ogg",
+    "gain": -3
+   },
+   {
+    "t": 11.033,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/harp2.ogg",
+    "gain": -10
+   },
+   {
+    "t": 13.633,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/random/fizz.ogg",
+    "gain": -4
+   },
+   {
+    "t": 18.533,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/harp2.ogg",
+    "gain": -10
+   }
+  ]
+ },
+ "accept": [
+  {
+   "gap": "face art mikey_vampire",
+   "why": "замечание к лицу sick (зелень на 79% кожи вместо 80%): родная улыбка Майки, лицо sick в серии не используется"
+  }
+ ],
+ "_steps": [
+  {
+   "id": "1",
+   "t": 0
+  }
+ ],
+ "_notes": [
+  "план 2: длинный план с репликой разрезан на 1.73 с вторым ракурсом close",
+  "план 5: длинный план с репликой разрезан на 1.57 с вторым ракурсом close",
+  "план 9: длинный план с репликой разрезан на 1.37 с вторым ракурсом medium"
+ ],
+ "_beatOf": [
+  0,
+  1,
+  1,
+  2,
+  3,
+  3,
+  4,
+  5,
+  6,
+  6,
+  7
+ ],
+ "shown": [
+  "town"
+ ],
+ "title": "Старая шахта: чёрный ход"
+}

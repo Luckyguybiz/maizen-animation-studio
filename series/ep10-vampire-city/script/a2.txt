@@ -6,20 +6,20 @@
 
 === b08 | Закат: вампиры выходят из тени | light=blocky-sunset
 cast JJ MIK VAMP1 VAMP2 VAMP3 VAMP4 PAT
-put JJ -100,-8,-90 stand_worried fear
-put MIK -97,-5,-90 stand_worried fear
-put VAMP1 -85,-26,90 vamp_creep smug
-put VAMP4 -81.5,-25,90 vamp_creep smug
-put VAMP2 -88,26,90 vamp_creep smug
-put VAMP3 -84,27,90 vamp_creep smug
+put JJ -94,-7,-90 stand_worried fear
+put MIK -90,-1.5,-90 stand_worried fear
+put VAMP1 -86,-18.5,90 vamp_creep smug
+put VAMP4 -82,-18.5,90 vamp_creep smug
+put VAMP2 -88,21,90 vamp_creep smug
+put VAMP3 -84,21,90 vamp_creep smug
 put PAT -30,3,90 stand_neutral calm
-beat wide VAMP4 dur=2.4 cast=VAMP1,VAMP4 | VAMP1 walk -92,-17 @0.2 dur=2.0 | VAMP4 walk -88,-15 @0.4 dur=1.9 | fx spell VAMP4 @0.5 dur=1.6 color=200,30,40 | snd random/click @0.3 -8 | snd note/didgeridoo @0.4 -8
-beat low VAMP2 dur=1.8 cast=VAMP2,VAMP3 | VAMP2 walk -92,16 @0.0 dur=1.7 | VAMP3 walk -89,18 @0.1 dur=1.7 | VAMP2 lift 0.5 @0.2
+beat wide VAMP4 dur=2.4 cast=VAMP1,VAMP4 | VAMP1 walk -92,-12 @0.2 dur=2.0 | VAMP4 walk -88,-10 @0.4 dur=1.9 | fx spell VAMP4 @0.5 dur=1.6 color=200,30,40 | snd random/click @0.3 -8 | snd note/didgeridoo @0.4 -8
+beat low VAMP2 dur=1.8 cast=VAMP2,VAMP3 | VAMP2 walk -92,14 @0.0 dur=1.7 | VAMP3 walk -89,15 @0.1 dur=1.7 | VAMP2 lift 0.5 @0.2
 beat face JJ dur=1.6 cast=JJ | JJ face fear @0.1 | JJ pose scared_hands_up @0.3 | fx sweat JJ @0.4
 beat wide JJ dur=2.4 cast=JJ,MIK | MIK hold medallion | JJ walk -62,0 run @0.0 dur=2.2 | MIK walk -59,2 run @0.1 dur=2.2 | fx dust JJ @0.3 tex=stone_bricks
 beat medium VAMP1 dur=2.0 cast=VAMP1,VAMP4 | VAMP1 lift 0.5 @0.1 | VAMP4 lift 0.5 @0.2 | VAMP1 walk -74,-2 run @0.0 dur=1.9 | VAMP4 walk -70,2 run @0.1 dur=1.9
 beat medium MIK cast=MIK,JJ | set JJ at=-52,0,-90 pose=run_scared | set MIK at=-49,2,-90 pose=run_scared | MIK face fear @0.1 | MIK: Where are we even GOING?!
-beat full VAMP3 dur=2.2 cast=VAMP3,PAT | set VAMP3 at=-36,6,-90 pose=vamp_creep face=smug | VAMP3 walk -32,4 run @0.0 dur=0.6 | VAMP3 pose bite_lunge @0.7 | fx crit PAT @0.8 | PAT pose flinch @0.8 | PAT pose dizzy_sway @1.3 | PAT face dizzy @1.3 | fx spell PAT @1.0 dur=1.2 color=200,30,40 | snd random/pop @0.8 -6
+beat full VAMP3 dur=2.2 cast=VAMP3,PAT | set VAMP3 at=-36,6,-90 pose=vamp_creep face=smug | VAMP3 walk -32.4,4 run @0.0 dur=0.7 | VAMP3 pose bite_lunge @0.75 | VAMP3 walk -31.4,3.6 @0.75 dur=0.35 | fx crit PAT @0.8 | PAT pose flinch @0.8 | PAT pose dizzy_sway @1.3 | PAT face dizzy @1.3 | fx spell PAT @1.0 dur=1.2 color=200,30,40 | snd random/pop @0.8 -6
 beat close JJ cast=JJ | JJ face surprise @0.1 | JJ pose point_forward @0.2 | JJ: The hospital! Doctors fix EVERYTHING!
 beat wide JJ dur=2.2 cast=JJ,MIK,PAT | set JJ at=-33,2,-90 pose=carry_front | set MIK at=-28,2,-90 pose=carry_front | set PAT at=-30.5,2,-90 pose=dizzy_sway face=dizzy | JJ walk -11,0 run @0.0 dur=2.0 | MIK walk -6,0 run @0.0 dur=2.0 | PAT walk -8.5,0 run @0.0 dur=2.0
 accept slide PAT 9 укушенного жителя несут под руки
@@ -44,26 +44,26 @@ beat medium JJ cast=JJ,MIK | JJ face surprise @0.1 | JJ pose point_forward @0.2 
 
 === b10 | Улица: койка на колёсах | light=blocky-moon
 cast JJ MIK VAMP1 VAMP4
-put JJ 120,0,90,2 sit_ground fear
-put MIK 122.5,0,90,2 sit_ground fear
-put VAMP1 92,-1,-90 vamp_creep smug
-put VAMP4 88,2,-90 vamp_creep smug
+put JJ 120,0,90,2.4 sit_ground fear
+put MIK 122.5,0,90,2.4 sit_ground fear
+put VAMP1 92,-2.4,-90 vamp_creep smug
+put VAMP4 88,2.4,-90 vamp_creep smug
 prop hospital_bed 121,0,0 90 1
 beat wide JJ dur=2.6 cast=JJ,MIK | prop hospital_bed 121,0,0 90 1 to=101,0,0 tm=0.1 dur=2.4 | JJ walk 100,0 @0.1 dur=2.4 | MIK walk 102.5,0 @0.1 dur=2.4 | snd minecart/base @0.1 -5 | cam shake=0.2 shake_t=0.3
 accept slide JJ 1 герой сидит на койке, которая катится
 accept slide MIK 1 герой сидит на койке, которая катится
-beat medium MIK cast=MIK,JJ | set JJ at=100,0,90,2 pose=sit_scared | set MIK at=102.5,0,90,2 pose=sit_scared | prop hospital_bed 101,0,0 90 1 | MIK face fear @0.0 | MIK: [screams] How do you STEER a bed?!
+beat medium MIK cast=MIK,JJ | set JJ at=100,0,90,2.4 pose=sit_scared | set MIK at=102.5,0,90,2.4 pose=sit_scared | prop hospital_bed 101,0,0 90 1 | MIK face fear @0.0 | MIK: [screams] How do you STEER a bed?!
 beat low VAMP1 dur=2.0 cast=VAMP1,VAMP4 | VAMP1 pose vampire_hiss @0.2 | VAMP4 pose vampire_hiss @0.4 | VAMP1 pose jolt_startle @1.3 | VAMP4 pose jolt_startle @1.4 | snd minecart/base @0.6 -8
-beat wide JJ dur=2.2 cast=JJ,MIK,VAMP1,VAMP4 | prop hospital_bed 101,0,0 90 1 to=84,0,0 tm=0.0 dur=2.0 | set JJ at=100,0,90,2 pose=sit_scared | set MIK at=102.5,0,90,2 pose=sit_scared | JJ walk 83,0 @0.0 dur=2.0 | MIK walk 85.5,0 @0.0 dur=2.0 | touch push JJ VAMP1 @0.8 | touch push JJ VAMP4 @1.1 | VAMP1 pose flung_back @0.8 | VAMP4 pose flung_back @1.1 | fx crit VAMP1 @0.8 | fx crit VAMP4 @1.1 | snd damage/hit2 @0.8 -4 | snd damage/hit3 @1.1 -4 | cam shake=0.4 shake_t=0.8
+beat wide JJ dur=2.2 cast=JJ,MIK,VAMP1,VAMP4 | prop hospital_bed 101,0,0 90 1 to=84,0,0 tm=0.0 dur=2.0 | set JJ at=100,0,90,2.4 pose=sit_scared | set MIK at=102.5,0,90,2.4 pose=sit_scared | JJ walk 83,0 @0.0 dur=2.0 | MIK walk 85.5,0 @0.0 dur=2.0 | VAMP1 pose flung_back @0.8 | VAMP4 pose flung_back @1.1 | fx crit VAMP1 @0.8 | fx crit VAMP4 @1.1 | snd damage/hit2 @0.8 -4 | snd damage/hit3 @1.1 -4 | cam shake=0.4 shake_t=0.8
 accept slide JJ 4 герой сидит на койке, которая катится
 accept slide MIK 4 герой сидит на койке, которая катится
 accept slide VAMP1 4 койка сбивает вампира
 accept slide VAMP4 4 койка сбивает вампира
-beat close JJ cast=JJ | set JJ at=83,0,90,2 pose=sit_scared | JJ face fear @0.0 | JJ: You don't! You just HOLD ON!
-beat wide JJ dur=2.4 cast=JJ,MIK | prop hospital_bed 84,0,0 90 1 to=68,0,2 tm=0.0 dur=1.0 | set JJ at=83,0,90,2 pose=sit_scared | set MIK at=85.5,0,90,2 pose=sit_scared | JJ walk 62,3 @0.0 dur=1.5 | MIK walk 60,-2 @0.0 dur=1.6 | JJ lift 3 @1.0 dur=0.5 | MIK lift 3 @1.0 dur=0.6 | JJ pose fall_forward @1.5 | MIK pose fall_forward @1.6 | snd random/anvil_land @1.0 -3 | fx dust JJ @1.5 tex=dirt_path_top | cam shake=0.6 shake_t=1.0
-accept slide JJ 6 койка врезается, героев выбрасывает
-accept slide MIK 6 койка врезается, героев выбрасывает
-beat medium MIK dur=1.6 cast=MIK | set MIK at=60,-2,90 pose=sit_dizzy face=dizzy | fx dizzy MIK @0.1 dur=1.4
+beat close JJ cast=JJ | set JJ at=83,0,90,2.4 pose=sit_scared | JJ face fear @0.0 | JJ: You don't! You just HOLD ON!
+beat wide JJ dur=2.4 cast=JJ,MIK | prop hospital_bed 84,0,0 90 1 to=68,0,0 tm=0.0 dur=1.5 | set JJ at=83,0,90,2.4 pose=sit_scared | set MIK at=85.5,0,90,2.4 pose=sit_scared | JJ walk 67,0 @0.0 dur=1.5 | MIK walk 69.5,0 @0.0 dur=1.5 | JJ pose jolt_startle @1.5 | MIK pose jolt_startle @1.5 | snd random/anvil_land @1.5 -3 | fx dust JJ @1.6 tex=dirt_path_top | cam shake=0.6 shake_t=1.0
+accept slide JJ 6 герой сидит на койке, которая катится
+accept slide MIK 6 герой сидит на койке, которая катится
+beat medium MIK dur=1.6 cast=MIK | set MIK at=58.5,-3.5,90 pose=sit_dizzy face=dizzy | fx dizzy MIK @0.1 dur=1.4 | MIK face dizzy @0.7 | MIK turn 20 @0.7 | snd mob/villager/idle1 @0.7 -12
 beat face JJ cast=JJ | set JJ at=62,3,0 pose=look_up face=fear | JJ: My sister! She's home ALONE!
 
 === b11 | Розовый дом: милая мышка | light=blocky-pink
@@ -73,30 +73,36 @@ put MIK 51,-21.5,0 run_scared fear
 put SISL 44,-30,-90 sit_relaxed calm
 put SISV off
 beat wide JJ dur=2.2 cast=JJ,MIK,SISL | SISL hold spellbook | JJ walk 48,-27 run @0.0 dur=0.7 | MIK walk 52,-26 run @0.1 dur=0.7 | SISL pose sit_jolt @0.8 | snd block/wooden_door/open2 @0.0 -3
-beat close JJ cast=JJ | JJ face fear @0.1 | JJ pose scream_arms_up @0.2 | JJ: Close the windows! Vampires! Everywhere!
+beat close JJ cast=JJ | JJ face fear @0.1 | JJ pose scream_arms_up @0.2 | JJ walk 48,-27.6 @0.2 dur=0.3 | JJ: Close the windows! Vampires! Everywhere!
 beat medium SISL cast=SISL | SISL hold spellbook | SISL pose arms_crossed_annoyed @0.2 | SISL face smug @0.1 | SISL: Vampires. Sure, JJ. Did Mikey eat sugar again?
-beat full MIK dur=2.0 cast=MIK | MIK walk 57,-30 run @0.0 dur=0.8 | MIK pose push_hands @0.9 | snd block/wooden_door/close2 @1.0 -4 | MIK pose cop_stop @1.5
-beat medium SISL dur=2.0 cast=SISL | set SISL at=44,-30,90 pose=stand_neutral | SISL walk 40,-30 @0.0 dur=1.0 | SISL pose head_tilt_curious @1.2 | prop bat 34,6,-30 90 0.7 | snd mob/bat/takeoff @0.8 -8
-beat close SISL cast=SISL | SISL face love @0.1 | SISL pose reach_window @0.5 | prop bat 34,6,-30 90 0.7 | SISL: Aww. Look! A cute little bat!
+beat full MIK dur=2.0 cast=MIK | MIK walk 57,-30 @0.0 dur=1.5 | MIK pose cop_stop @1.5 | snd block/wooden_door/close2 @1.0 -4
+beat medium SISL dur=2.0 cast=SISL | set SISL at=44,-30,90 pose=stand_neutral | SISL walk 40,-30 @0.0 dur=1.0 | SISL pose head_tilt_curious @1.2 | prop bat 35,2.6,-30 90 0.7 | snd mob/bat/takeoff @0.8 -8
+beat close SISL cast=SISL | SISL face love @0.1 | SISL pose reach_window @0.5 | prop bat 35,2.6,-30 90 0.7 | SISL: Aww. Look! A cute little bat!
 beat face JJ cast=JJ | JJ face fear @0.0 | JJ pose cop_stop @0.1 | JJ: NO! Don't open it!
-beat wide SISL dur=2.2 cast=SISL,JJ | prop bat 34,6,-30 90 0.7 to=40,5.5,-30 tm=0.2 dur=0.5 arc=1 | fx crit SISL @0.7 | SISL pose flinch @0.7 | fx spell SISL @0.9 dur=1.2 color=200,30,40 | SISL face dizzy @1.0 | snd random/pop @0.7 -6 | JJ walk 45,-28 run @0.8 dur=0.6
+beat wide SISL dur=2.2 cast=SISL,JJ | prop bat 35,2.6,-30 90 0.7 to=38.6,3.2,-30 tm=0.2 dur=0.5 arc=0.5 | fx crit SISL @0.7 | SISL pose flinch @0.7 | fx spell SISL @0.9 dur=1.2 color=200,30,40 | SISL face dizzy @1.0 | snd random/pop @0.7 -6 | JJ walk 45,-28 run @0.8 dur=0.6
 beat full SISV dur=2.2 cast=SISV | set SISL off | set SISV at=40,-30,90 pose=dizzy_sway face=dizzy | fx poof SISV @0.1 | snd random/pop @0.1 -5 | SISV turn 180 @0.9 | SISV lift 0.5 @1.0 | SISV pose vampire_hiss @1.2 | SISV face smug @1.2
 beat face SISV cast=SISV | SISV face smug @0.0 | fx spell SISV @0.2 dur=1.4 color=200,30,40 | SISV: Little brother... you look DELICIOUS.
+accept wall SISL 8 мышь кусает сестру
+accept wall bat 8 сестра открыла окно, мышь влетает в него
 
 === b12 | Сад: сестра летит | light=blocky-moon
 cast JJ MIK SISV
-put JJ 48.75,-18,180 run_scared fear
-put MIK 51,-17,180 run_scared fear
-put SISV 48.75,-21,180 vamp_creep smug
-beat wide JJ dur=2.4 cast=JJ,MIK | JJ walk 62,-8 run @0.0 dur=2.0 | MIK walk 64,-5 run @0.1 dur=2.0 | fx dust JJ @0.3 tex=grass_block_top
-beat low SISV dur=2.2 cast=SISV | SISV lift 3 @0.1 dur=0.8 | SISV walk 55,-14 @0.2 dur=1.8 | SISV pose float_hover @0.3 | fx spell SISV @0.3 dur=1.8 color=200,30,40
+put JJ 50,-16.5,180 run_scared fear
+put MIK 50,-11.5,180 run_scared fear
+put SISV 50,-12.5,180 vamp_creep smug
+beat wide JJ dur=2.4 cast=JJ,MIK | JJ walk 50,-10 run @0.0 dur=0.7 | JJ walk 62,-8 run @0.7 dur=1.3 | MIK walk 53,-8 run @0.1 dur=0.6 | MIK walk 64,-5 run @0.7 dur=1.3 | fx dust JJ @0.3 tex=grass_block_top
+beat low SISV dur=2.2 cast=SISV | SISV lift 3 @0.1 dur=0.8 | SISV walk 50,-12 @0.2 dur=1.8 | SISV pose float_hover @0.3 | fx spell SISV @0.3 dur=1.8 color=200,30,40
 beat close JJ cast=JJ | JJ face fear @0.1 | JJ pose look_back_run @0.0 | JJ: My own sister wants to EAT me!
-beat medium MIK dur=1.8 cast=MIK | MIK pose bow_low @0.2 | MIK pose stand_neutral @1.0 | fx emote MIK @1.0 icon=idea dur=0.7
-beat full MIK dur=1.6 cast=MIK | MIK pose wind_up_r @0.0 | MIK pose throw_up_r @0.4 | prop bouquet 64,5,-5 0 0.6 to=56,8,-13 tm=0.4 dur=0.8 arc=3 spin=300 | snd random/bow @0.4 -6
-beat medium SISV dur=2.0 cast=SISV | set SISV at=55,-14,-90,3 pose=float_hover face=surprise | SISV hold bouquet | SISV pose hold_item_forward @0.3 | SISV face joy @0.9 | fx hearts SISV @1.0 dur=0.9 rate=2
+beat medium MIK dur=1.8 cast=MIK | MIK face worry @0.2 | MIK turn 30 @0.2 | MIK turn -30 @1.0 | fx emote MIK @1.0 icon=idea dur=0.7
+beat full MIK dur=1.6 cast=MIK | MIK pose wind_up_r @0.0 | MIK pose throw_up_r @0.4 | prop bouquet 63,5,-6 0 0.6 to=51,7,-12 tm=0.4 dur=0.8 arc=3 spin=300 | snd random/bow @0.4 -6
+beat medium SISV dur=2.0 cast=SISV | set SISV at=50,-12,-90,3 pose=float_hover face=surprise | SISV hold bouquet | SISV pose hold_item_forward @0.3 | SISV face joy @0.9 | fx hearts SISV @1.0 dur=0.9 rate=2
 beat close SISV cast=SISV | SISV hold bouquet | SISV face joy @0.0 | SISV face anger @1.2 | SISV: Flowers? For me? ...Wait. Come BACK!
 beat wide JJ dur=2.2 cast=JJ,MIK | JJ walk 40,2 run @0.0 dur=2.0 | MIK walk 43,3 run @0.1 dur=2.0
 beat medium MIK cast=MIK,JJ | set JJ at=30,0,90 pose=run_scared | set MIK at=33,2,90 pose=run_scared | MIK face smug @0.1 | MIK: Girls love flowers. Even vampire ones!
+accept slide MIK 5 замах и бросок букета, ноги на месте
+accept ground SISV 2 сестра-вампир летит
+accept ground SISV 6 сестра-вампир висит в воздухе
+accept ground SISV 7 сестра-вампир висит в воздухе
 
 === b13 | Улица: круг света | light=blocky-moon
 cast JJ MIK SISV VAMP1 VAMP4 VAMP5
@@ -106,7 +112,7 @@ put VAMP1 6,0,-90 vamp_creep smug
 put VAMP4 9,6,-90 vamp_creep smug
 put VAMP5 34,-2,90 vamp_creep smug
 put SISV 40,4,90,3 float_hover smug
-beat wide JJ dur=2.2 cast=JJ,MIK,VAMP1,VAMP4 | JJ pose scared_hands_up @0.3 | MIK pose scared_hands_up @0.4 | VAMP1 walk 12,1 @0.0 dur=2.0 | VAMP4 walk 14,5 @0.0 dur=2.0
+beat wide JJ dur=2.2 cast=JJ,MIK,VAMP1,VAMP4 | JJ pose scared_hands_up @0.3 | MIK pose scared_hands_up @0.4 | JJ walk 21,1.5 @0.3 dur=0.35 | MIK walk 24,2.4 @0.4 dur=0.35 | VAMP1 walk 12,1 @0.0 dur=2.0 | VAMP4 walk 14,5 @0.0 dur=2.0
 beat medium JJ dur=1.8 cast=JJ | JJ walk 20,8 run @0.0 dur=0.5 | JJ lift 2.5 @0.5 dur=0.6 | JJ pose reach_window @0.6 | snd random/click @1.0 -4
 beat close JJ cast=JJ | set JJ at=20,6,180 pose=hold_up_trophy | JJ hold glow scale=0.25 | JJ face joy @0.1 | fx flash JJ @0.1 color=255,240,170 | JJ: Vampires hate light! Stay in the circle!
 beat wide VAMP1 dur=2.2 cast=VAMP1,VAMP4,VAMP5 | VAMP1 pose flinch_cover @0.2 | VAMP4 pose flinch_cover @0.3 | VAMP5 pose flinch_cover @0.4 | VAMP1 walk 8,1 @0.6 dur=0.8 | VAMP4 walk 10,7 @0.7 dur=0.8 | fx smoke VAMP1 @0.3 | snd random/fizz @0.3 -5
@@ -115,6 +121,7 @@ beat medium SISV dur=2.2 cast=SISV | SISV pose float_hover @0.0 | SISV walk 50,9
 beat wide VAMP4 dur=2.0 cast=VAMP4,VAMP5 | light blocky-dark | VAMP4 walk -9,9 run @0.0 dur=0.6 | VAMP4 pose reach_window @0.7 | VAMP5 walk 50,-9 run @0.0 dur=0.6 | VAMP5 pose reach_window @0.8 | snd random/fizz @0.9 -4 | snd random/fizz @1.2 -4
 beat close JJ cast=JJ | light blocky-dark | JJ hold glow scale=0.25 | JJ face fear @0.1 | fx sparkles JJ @0.3 color=255,240,170 | JJ: They're blowing out the lamps! The stone is fading!
 beat face MIK cast=MIK | light blocky-dark | MIK face fear @0.1 | MIK: Run for the dark! ...Wait. That's worse.
+accept ground SISV 6 сестра-вампир летит
 
 === b14 | Тёмная улица: медальон зовёт | light=blocky-dark
 cast JJ MIK MIKV
@@ -132,3 +139,5 @@ beat medium MIK dur=1.8 cast=MIK | MIK pose dizzy_sway @0.1 | MIK face dizzy @0.
 beat full MIKV dur=2.2 cast=MIKV | set MIK off | set MIKV at=-19,2,-90 pose=dizzy_sway face=dizzy | fx poof MIKV @0.1 | snd random/pop @0.1 -5 | MIKV pose vampire_hiss @1.0 | MIKV pose hand_to_mouth_gasp @1.6 | MIKV face surprise @1.6
 beat face JJ cast=JJ | JJ face sad @0.1 | JJ: Mikey...? Please say something.
 beat face MIKV cast=MIKV | MIKV face smug @0.3 | MIKV: JJ... you smell like PIZZA. | cam punch=0.25 punch_t=0.6 | snd note/bassattack @1.0 -5
+accept wall MIK 7 мышь кусает Майки
+accept slide JJ 5 лицо крупно, ноги вне кадра

@@ -192,6 +192,9 @@ function propOf(tok0) {
   // the library is level on the forearms and on its edge when set down; one that flies keeps the carried record)
   if (SET_KIND[pr.kind] && pr.to === undefined) pr.kind = SET_KIND[pr.kind];
   if (pr.spin !== undefined && !pr.to) pr.to = [...pr.at];
+  // (the game's bat is a creature model in pixels: at scale 1 it is 47.5 studs wide; ep8 flew it at 0.0625. The script
+  // of video 10 writes a bat's scale against a bat of the game, 1 = the game's own size)
+  if (pr.kind === 'bat') pr.scale = +((pr.scale ?? 1) * 0.09).toFixed(4);
   return pr;
 }
 

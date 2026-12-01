@@ -1,0 +1,1322 @@
+{
+ "id": "ep10-b10",
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "cast": {
+  "JJ": {
+   "role": "jj",
+   "outfit": 1
+  },
+  "MIK": {
+   "role": "mikey",
+   "outfit": 1
+  },
+  "VAMP1": {
+   "role": "villager_vampire",
+   "outfit": 1
+  },
+  "VAMP4": {
+   "role": "villager_vampire",
+   "outfit": 1
+  }
+ },
+ "speakers": {
+  "JJ": {
+   "color": "#5fc8ff"
+  },
+  "MIK": {
+   "color": "#9be15d"
+  },
+  "VAMP1": {
+   "color": "#d8b48c"
+  },
+  "VAMP4": {
+   "color": "#d8b48c"
+  }
+ },
+ "life": true,
+ "steps": {
+  "look": "reference"
+ },
+ "shots": [
+  {
+   "dur": 2.6,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      120,
+      0,
+      90,
+      2.4
+     ],
+     "pose": "sit_ground",
+     "face": "fear",
+     "act": [
+      {
+       "t": 0.1,
+       "walk": [
+        [
+         100,
+         0
+        ]
+       ],
+       "dur": 2.4
+      }
+     ]
+    },
+    "MIK": {
+     "place": [
+      122.5,
+      0,
+      90,
+      2.4
+     ],
+     "pose": "sit_ground",
+     "face": "fear",
+     "act": [
+      {
+       "t": 0.1,
+       "walk": [
+        [
+         102.5,
+         0
+        ]
+       ],
+       "dur": 2.4
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "rig": "wide",
+    "auto": false,
+    "az": 55,
+    "dist": 0.78,
+    "push": 0.2,
+    "orbit": 6,
+    "ease": "smooth",
+    "shake": 0.2,
+    "shake_t": 0.3
+   },
+   "props": [
+    {
+     "kind": "hospital_bed",
+     "at": [
+      121,
+      0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 1,
+     "to": [
+      101,
+      0,
+      0
+     ],
+     "tm": 0.1,
+     "dur": 2.4
+    },
+    {
+     "kind": "hospital_bed",
+     "at": [
+      121,
+      0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 1
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ],
+   "light": "blocky-moon"
+  },
+  {
+   "dur": 3.4,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "MIK": {
+     "place": [
+      102.5,
+      0,
+      90,
+      2.4
+     ],
+     "pose": "sit_scared",
+     "face": "fear",
+     "act": [
+      {
+       "t": 0,
+       "face": "fear"
+      },
+      {
+       "t": 1.12,
+       "lift": 0.1,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 1.43,
+       "lift": 0.1,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 1.68,
+       "lift": 0.1,
+       "dur": 0.3,
+       "ease": "linear"
+      },
+      {
+       "t": 2.04,
+       "lift": 0.1,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 2.24,
+       "lift": 0.1,
+       "dur": 0.25,
+       "ease": "linear"
+      }
+     ]
+    },
+    "JJ": {
+     "place": [
+      100,
+      0,
+      -90,
+      2.4
+     ],
+     "pose": "sit_scared",
+     "face": "fear",
+     "act": [
+      {
+       "t": 3.02,
+       "lift": 0.22399999999999998,
+       "dur": 0.28,
+       "ease": "linear"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "MIK",
+    "rig": "face",
+    "auto": false,
+    "az": 55,
+    "dist": 0.9,
+    "aim": -0.45,
+    "push": 0.08,
+    "orbit": -6,
+    "ease": "smooth",
+    "whip_deg": 10,
+    "whip_dur": 0.22,
+    "whip_dir": "left"
+   },
+   "props": [
+    {
+     "kind": "hospital_bed",
+     "at": [
+      101,
+      0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 1
+    },
+    {
+     "kind": "hospital_bed",
+     "at": [
+      121,
+      0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 1
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ],
+   "light": "blocky-moon",
+   "gaze": {
+    "on": "MIK",
+    "who": [
+     "JJ"
+    ]
+   }
+  },
+  {
+   "dur": 2,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "VAMP1": {
+     "place": [
+      92,
+      -2.4,
+      -90
+     ],
+     "pose": "vamp_creep",
+     "face": "smug",
+     "act": [
+      {
+       "t": 0.2,
+       "pose": "vampire_hiss",
+       "dur": 0.35,
+       "ease": "smooth"
+      },
+      {
+       "t": 1.3,
+       "pose": "jolt_startle",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
+     ]
+    },
+    "VAMP4": {
+     "place": [
+      88,
+      2.4,
+      -90
+     ],
+     "pose": "vamp_creep",
+     "face": "smug",
+     "act": [
+      {
+       "t": 0.4,
+       "pose": "vampire_hiss",
+       "dur": 0.35,
+       "ease": "smooth"
+      },
+      {
+       "t": 1.4,
+       "pose": "jolt_startle",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "VAMP1",
+    "rig": "low",
+    "auto": false,
+    "az": 16,
+    "dist": 0.9,
+    "orbit": 18,
+    "push": 0.05
+   },
+   "light": "blocky-moon",
+   "props": [
+    {
+     "kind": "hospital_bed",
+     "at": [
+      121,
+      0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 1
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 2.2,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      100,
+      0,
+      90,
+      2.4
+     ],
+     "pose": "sit_scared",
+     "face": "fear",
+     "act": [
+      {
+       "t": 0,
+       "walk": [
+        [
+         83,
+         0
+        ]
+       ],
+       "dur": 2
+      }
+     ]
+    },
+    "MIK": {
+     "place": [
+      102.5,
+      0,
+      90,
+      2.4
+     ],
+     "pose": "sit_scared",
+     "face": "fear",
+     "act": [
+      {
+       "t": 0,
+       "walk": [
+        [
+         85.5,
+         0
+        ]
+       ],
+       "dur": 2
+      }
+     ]
+    },
+    "VAMP1": {
+     "place": [
+      92,
+      -2.4,
+      -90
+     ],
+     "pose": "jolt_startle",
+     "face": "smug",
+     "act": [
+      {
+       "t": 0.8,
+       "pose": "flung_back",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
+     ]
+    },
+    "VAMP4": {
+     "place": [
+      88,
+      2.4,
+      -90
+     ],
+     "pose": "jolt_startle",
+     "face": "smug",
+     "act": [
+      {
+       "t": 1.1,
+       "pose": "flung_back",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "rig": "wide",
+    "auto": false,
+    "az": 55,
+    "dist": 0.78,
+    "push": 0.2,
+    "orbit": -6,
+    "ease": "smooth",
+    "shake": 0.4,
+    "shake_t": 0.8,
+    "whip_deg": 10,
+    "whip_dur": 0.22,
+    "whip_dir": "right"
+   },
+   "fx": [
+    {
+     "type": "crit",
+     "on": "VAMP1",
+     "t": 0.8,
+     "seed": 524
+    },
+    {
+     "type": "crit",
+     "on": "VAMP4",
+     "t": 1.1,
+     "seed": 525
+    }
+   ],
+   "props": [
+    {
+     "kind": "hospital_bed",
+     "at": [
+      101,
+      0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 1,
+     "to": [
+      84,
+      0,
+      0
+     ],
+     "tm": 0,
+     "dur": 2
+    },
+    {
+     "kind": "hospital_bed",
+     "at": [
+      121,
+      0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 1
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ],
+   "light": "blocky-moon"
+  },
+  {
+   "dur": 1.7333333333333334,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      83,
+      0,
+      90,
+      2.4
+     ],
+     "pose": "sit_scared",
+     "face": "fear",
+     "act": [
+      {
+       "t": 0,
+       "face": "fear"
+      },
+      {
+       "t": 0.18,
+       "lift": 0.16,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 0.94,
+       "lift": 0.18,
+       "dur": 0.3,
+       "ease": "linear"
+      },
+      {
+       "t": 1.3,
+       "lift": 0.16,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 1.78,
+       "lift": 0.18,
+       "dur": 0.3,
+       "ease": "linear"
+      },
+      {
+       "t": 2.18,
+       "lift": 0.18,
+       "dur": 0.3,
+       "ease": "linear"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "rig": "face",
+    "auto": false,
+    "az": 14,
+    "dist": 1.1,
+    "aim": -0.45,
+    "push": 0.12,
+    "orbit": 6,
+    "ease": "smooth"
+   },
+   "light": "blocky-moon",
+   "gaze": {
+    "on": "JJ",
+    "who": []
+   },
+   "props": [
+    {
+     "kind": "hospital_bed",
+     "at": [
+      121,
+      0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 1
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 1.5,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      83,
+      0,
+      90,
+      2.4
+     ],
+     "pose": "sit_scared",
+     "face": "fear",
+     "act": [
+      {
+       "t": -1.733,
+       "face": "fear"
+      },
+      {
+       "t": -1.553,
+       "lift": 0.16,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": -0.793,
+       "lift": 0.18,
+       "dur": 0.3,
+       "ease": "linear"
+      },
+      {
+       "t": -0.433,
+       "lift": 0.16,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 0.047,
+       "lift": 0.18,
+       "dur": 0.3,
+       "ease": "linear"
+      },
+      {
+       "t": 0.447,
+       "lift": 0.18,
+       "dur": 0.3,
+       "ease": "linear"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "rig": "close",
+    "auto": false,
+    "az": -20,
+    "dist": 0.9,
+    "orbit": -16,
+    "push": 0.05
+   },
+   "light": "blocky-moon",
+   "gaze": {
+    "on": "JJ",
+    "who": []
+   },
+   "continued": true,
+   "props": [
+    {
+     "kind": "hospital_bed",
+     "at": [
+      121,
+      0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 1
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 2.4,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      83,
+      0,
+      90,
+      2.4
+     ],
+     "pose": "sit_scared",
+     "face": "fear",
+     "act": [
+      {
+       "t": 0,
+       "walk": [
+        [
+         67,
+         0
+        ]
+       ],
+       "dur": 1.5
+      },
+      {
+       "t": 1.5,
+       "pose": "jolt_startle",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
+     ]
+    },
+    "MIK": {
+     "place": [
+      85.5,
+      0,
+      90,
+      2.4
+     ],
+     "pose": "sit_scared",
+     "face": "fear",
+     "act": [
+      {
+       "t": 0,
+       "walk": [
+        [
+         69.5,
+         0
+        ]
+       ],
+       "dur": 1.5
+      },
+      {
+       "t": 1.5,
+       "pose": "jolt_startle",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "rig": "wide",
+    "auto": false,
+    "az": 28,
+    "dist": 0.78,
+    "push": 0.2,
+    "orbit": 6,
+    "ease": "smooth",
+    "shake": 0.6,
+    "shake_t": 1
+   },
+   "fx": [
+    {
+     "type": "dust",
+     "on": "JJ",
+     "t": 1.6,
+     "tex": "dirt_path_top",
+     "seed": 917
+    }
+   ],
+   "props": [
+    {
+     "kind": "hospital_bed",
+     "at": [
+      84,
+      0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 1,
+     "to": [
+      68,
+      0,
+      0
+     ],
+     "tm": 0,
+     "dur": 1.5
+    },
+    {
+     "kind": "hospital_bed",
+     "at": [
+      121,
+      0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 1
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ],
+   "light": "blocky-moon"
+  },
+  {
+   "dur": 1.6,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "MIK": {
+     "place": [
+      58.5,
+      -3.5,
+      90
+     ],
+     "pose": "sit_dizzy",
+     "face": "dizzy",
+     "act": [
+      {
+       "t": 0.7,
+       "face": "dizzy"
+      },
+      {
+       "t": 0.7,
+       "turn": 20,
+       "dur": 0.35
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "MIK",
+    "rig": "close",
+    "auto": false,
+    "az": -20,
+    "dist": 0.9,
+    "orbit": -16,
+    "push": 0.05
+   },
+   "fx": [
+    {
+     "type": "dizzy",
+     "on": "MIK",
+     "t": 0.1,
+     "dur": 1.4,
+     "seed": 1048
+    },
+    {
+     "type": "dizzy",
+     "on": "MIK",
+     "t": 0.05,
+     "dur": 1.4,
+     "key": "face dizzy",
+     "auto": true,
+     "seed": 1049
+    }
+   ],
+   "light": "blocky-moon",
+   "props": [
+    {
+     "kind": "hospital_bed",
+     "at": [
+      121,
+      0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 1
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 1.7,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      62,
+      3,
+      0
+     ],
+     "pose": "look_up",
+     "face": "fear",
+     "act": [
+      {
+       "t": 0.18,
+       "pose": "point_forward",
+       "dur": 0.2
+      },
+      {
+       "t": 1.02,
+       "lift": 0.1,
+       "dur": 0.3,
+       "ease": "linear"
+      },
+      {
+       "t": 1.38,
+       "pose": "open_palms_explain",
+       "dur": 0.2
+      },
+      {
+       "t": 1.74,
+       "lift": 0.1,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 1.98,
+       "pose": "fist_pump",
+       "dur": 0.16
+      },
+      {
+       "t": 1.98,
+       "lift": 0.1,
+       "dur": 0.3,
+       "ease": "linear"
+      },
+      {
+       "t": 2.74,
+       "pose": "look_up",
+       "dur": 0.25
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "rig": "face",
+    "auto": false,
+    "az": 8,
+    "dist": 0.9,
+    "aim": -0.45,
+    "push": 0.08,
+    "orbit": 6,
+    "ease": "smooth",
+    "whip_deg": 10,
+    "whip_dur": 0.22,
+    "whip_dir": "left"
+   },
+   "light": "blocky-moon",
+   "gaze": {
+    "on": "JJ",
+    "who": []
+   },
+   "props": [
+    {
+     "kind": "hospital_bed",
+     "at": [
+      121,
+      0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 1
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 2.538,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      62,
+      3,
+      0
+     ],
+     "pose": "look_up",
+     "face": "fear",
+     "act": [
+      {
+       "t": -1.52,
+       "pose": "point_forward",
+       "dur": 0.2
+      },
+      {
+       "t": -0.68,
+       "lift": 0.1,
+       "dur": 0.3,
+       "ease": "linear"
+      },
+      {
+       "t": -0.32,
+       "pose": "open_palms_explain",
+       "dur": 0.2
+      },
+      {
+       "t": 0.04,
+       "lift": 0.1,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 0.28,
+       "pose": "fist_pump",
+       "dur": 0.16
+      },
+      {
+       "t": 0.28,
+       "lift": 0.1,
+       "dur": 0.3,
+       "ease": "linear"
+      },
+      {
+       "t": 1.04,
+       "pose": "look_up",
+       "dur": 0.25
+      },
+      {
+       "t": 1.72,
+       "turn": 30,
+       "dur": 0.45
+      },
+      {
+       "t": 2.47,
+       "turn": -30,
+       "dur": 0.45
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "rig": "close",
+    "auto": false,
+    "az": -20,
+    "dist": 0.9,
+    "orbit": -16,
+    "push": 0.05
+   },
+   "light": "blocky-moon",
+   "gaze": {
+    "on": "JJ",
+    "who": []
+   },
+   "continued": true,
+   "props": [
+    {
+     "kind": "hospital_bed",
+     "at": [
+      121,
+      0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 1
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "t": 2.78,
+   "who": "MIK",
+   "text": "How do you STEER a bed?!",
+   "voice": "E:/ai-voice/work/ep10/takes/11a092b05ee9934a326c.wav",
+   "sub": false
+  },
+  {
+   "t": 10.38,
+   "who": "JJ",
+   "text": "You don't! You just HOLD ON!",
+   "voice": "E:/ai-voice/work/ep10/takes/b8215780350f9c6a052e.wav",
+   "sub": false
+  },
+  {
+   "t": 17.613,
+   "who": "JJ",
+   "text": "My sister! She's home ALONE!",
+   "voice": "E:/ai-voice/work/ep10/takes/24084ad89701f37b72f5.wav",
+   "sub": false
+  }
+ ],
+ "captions": [],
+ "audio": {
+  "sources": {
+   "game": "E:/Манйкрафт Анимации Майзен/series/sounds",
+   "voice": "E:/ai-voice/work/ep10"
+  },
+  "cues": [
+   {
+    "t": 0.1,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/minecart/base.ogg",
+    "gain": -5
+   },
+   {
+    "t": 6.6,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/minecart/base.ogg",
+    "gain": -8
+   },
+   {
+    "t": 8.8,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/damage/hit2.ogg",
+    "gain": -4
+   },
+   {
+    "t": 9.1,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/damage/hit3.ogg",
+    "gain": -4
+   },
+   {
+    "t": 14.933,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/random/anvil_land.ogg",
+    "gain": -3
+   },
+   {
+    "t": 16.533,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/mob/villager/idle1.ogg",
+    "gain": -12
+   }
+  ]
+ },
+ "accept": [
+  {
+   "gap": "frozen MIK@9",
+   "why": "поза на месте (sit_dizzy)"
+  },
+  {
+   "gap": "frozen MIK@8",
+   "why": "поза на месте (sit_dizzy)"
+  },
+  {
+   "gap": "slide JJ@1",
+   "why": "герой сидит на койке, которая катится"
+  },
+  {
+   "gap": "slide MIK@1",
+   "why": "герой сидит на койке, которая катится"
+  },
+  {
+   "gap": "slide JJ@4",
+   "why": "герой сидит на койке, которая катится"
+  },
+  {
+   "gap": "slide MIK@4",
+   "why": "герой сидит на койке, которая катится"
+  },
+  {
+   "gap": "slide VAMP1@4",
+   "why": "койка сбивает вампира"
+  },
+  {
+   "gap": "slide VAMP4@4",
+   "why": "койка сбивает вампира"
+  },
+  {
+   "gap": "slide JJ@7",
+   "why": "герой сидит на койке, которая катится"
+  },
+  {
+   "gap": "slide MIK@7",
+   "why": "герой сидит на койке, которая катится"
+  }
+ ],
+ "_steps": [
+  {
+   "id": "1",
+   "t": 0
+  }
+ ],
+ "_notes": [
+  "план 5: длинный план с репликой разрезан на 1.73 с вторым ракурсом medium",
+  "план 9: длинный план с репликой разрезан на 1.70 с вторым ракурсом medium"
+ ],
+ "_beatOf": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  4,
+  5,
+  6,
+  7,
+  7
+ ],
+ "shown": [
+  "town"
+ ],
+ "title": "Улица: койка на колёсах"
+}

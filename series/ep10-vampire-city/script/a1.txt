@@ -24,9 +24,13 @@
 
 === b01 | Крючок: сестра за дверью | light=blocky-moon set=barricade doors=closed
 cast JJ MIK SISV
-put JJ -42.5,-23.5,180 punch_r fear
-put MIK -47,-28,180 scared_hands_up fear
-put SISV -42.5,-16,0 stand_smile calm
+put JJ -43.9,-24.2,180 punch_r fear
+prop chest -40.6,0,-21.8 0 1
+prop planks -42.5,1.4,-21 0 0.6
+prop planks -42.5,2.9,-21 0 0.6
+prop pit_cover -42.5,-0.12,-25.5 0 1
+put MIK -47.5,-29,0 scared_hands_up fear
+put SISV -42.5,-14,0 stand_smile calm
 beat full JJ dur=2.0 nocut cast=JJ,MIK | JJ pose punch_r @0.1 | snd dig/wood1 @0.2 -4 | JJ pose wind_up_r @0.5 | JJ pose punch_r @0.8 | snd dig/wood3 @0.9 -4 | snd dig/wood2 @1.4 -2 | cam shake=0.4 shake_t=1.4 | fx dust JJ @1.4 tex=oak_planks | MIK pose cower @1.4
 beat medium SISV cast=SISV | SISV face calm @0.0 | SISV pose hand_behind @0.1 | SISV: JJ... let me in. It's your sister.
 beat medium JJ dur=1.5 cast=JJ | JJ pose duck_peek @0.2 | JJ face worry @0.2
@@ -119,17 +123,17 @@ beat wide JJ dur=2.2 cast=JJ,MIK | set JJ at=-5,10,0 pose=sit_ground | JJ pose r
 
 === b07 | Рынок днём: только по тени | light=blocky-plain
 cast JJ MIK VIL VAMP1 VAMP4
-put JJ -100,-8,-90 stand_worried worry
-put MIK -97,-5,-90 stand_worried worry
+put JJ -94,-7,-90 stand_worried worry
+put MIK -90,-1.5,-90 stand_worried worry
 put VIL -81.5,-25,180 stand_neutral calm
 put VAMP1 -91,-27,-90 vamp_creep smug
 put VAMP4 off
 beat wide VAMP1 dur=2.4 cast=VAMP1,VIL | VAMP1 pose vamp_creep @0.0 | VAMP1 walk -85,-26 @0.2 dur=2.0 | VIL pose look_down @0.3 | snd mob/villager/idle1 @0.6 -8
 beat medium JJ dur=1.8 cast=JJ,MIK | MIK hold medallion | JJ pose point_forward @0.3 | MIK pose hide_peek @0.4 | fx emote JJ @0.4 icon=exclaim dur=0.7
 beat close JJ cast=JJ | JJ face surprise @0.1 | JJ: Look! They only walk in the SHADE!
-beat full VAMP1 dur=2.0 cast=VAMP1,VIL | VAMP1 pose bite_lunge @0.4 | fx crit VIL @0.5 | VIL pose flinch @0.5 | fx spell VIL @0.7 dur=1.2 color=200,30,40 | snd random/pop @0.5 -6 | snd mob/villager/idle3 @0.6 -4
-beat medium VAMP4 dur=2.0 cast=VAMP4,VAMP1 | set VIL off | set VAMP4 at=-81.5,-25,180 pose=dizzy_sway face=dizzy | fx poof VAMP4 @0.1 | VAMP4 pose vampire_hiss @0.9 | snd random/pop @0.1 -5
-beat close MIK cast=MIK | MIK hold medallion | MIK face cry @0.1 | MIK pose hands_to_face @0.2 | MIK: That's the vendor! Who sells me cake now?!
+beat full VAMP1 dur=2.0 cast=VAMP1,VIL | VAMP1 pose bite_lunge @0.4 | VAMP1 walk -83.6,-25.4 @0.4 dur=0.35 | fx crit VIL @0.5 | VIL pose flinch @0.5 | fx spell VIL @0.7 dur=1.2 color=200,30,40 | snd random/pop @0.5 -6 | snd mob/villager/idle3 @0.6 -4
+beat medium VAMP4 dur=2.0 cast=VAMP4 | set VIL off | set VAMP4 at=-81.5,-25,180 pose=dizzy_sway face=dizzy | fx poof VAMP4 @0.1 | VAMP4 pose vampire_hiss @0.9 | snd random/pop @0.1 -5 | snd mob/villager/idle2 @0.9 -6
+beat close MIK cast=MIK | MIK hold medallion | MIK face cry @0.1 | MIK pose jolt_startle @0.1 | MIK pose stand_worried @0.8 | MIK: That's the vendor! Who sells me cake now?!
 beat face JJ cast=JJ | JJ face worry @0.1 | JJ pose cop_stop @0.3 | JJ: Stay in the sun. We're safe until sunset.
-beat wide JJ dur=2.6 cast=JJ,MIK | light blocky-sunset | MIK hold medallion | MIK pose look_up @0.6 | JJ pose look_up @1.0 | snd note/bell @0.5 -6 | snd note/bell @1.5 -6
+beat wide JJ dur=2.6 cast=JJ,MIK | light blocky-sunset | MIK hold medallion | MIK pose look_up @0.6 | JJ pose look_up @1.0 | JJ turn -60 @1.6 | snd note/bell @0.5 -6 | snd note/bell @1.5 -6
 beat face MIK cast=MIK | light blocky-sunset | MIK face fear @0.1 | MIK: JJ? What time is sunset? | snd note/bassattack @1.2 -5
