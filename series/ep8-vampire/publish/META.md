@@ -20,17 +20,17 @@ SEO и время как у конкурентов, файл выбирает в
 | Время | Глава | Сцены |
 |---|---|---|
 | 0:00 | Why Are Your Eyes RED?! | v01 |
-| 0:15 | Movie Night & a Bat Delivery | v02 |
-| 0:40 | The Cape Won't Come Off! | v03, v03b |
-| 1:40 | You Smell Yummy, Mikey... | v04 |
-| 2:05 | Market Chase & Count JJ | v05, v05b |
-| 2:45 | The Bite at the Fountain | v06, v06b |
-| 3:30 | Vampire Mikey Can FLY | v07 |
-| 4:00 | Sister's Glowing Stone & the Dawn Potion Recipe | v08 |
-| 4:35 | Golden Apple & the Invisible Wall | v09, v09b |
-| 5:30 | Pink Flower & Eyes Closed | v10, v10b |
-| 6:20 | One Bottle for Two | v11, v12 |
-| 7:10 | The First Ray of Sunrise | v13, v14, v15 |
+| 0:18 | Movie Night & a Bat Delivery | v02 |
+| 0:53 | The Cape Won't Come Off! | v03, v03b |
+| 2:08 | You Smell Yummy, Mikey... | v04 |
+| 2:42 | Market Chase & Count JJ | v05, v05b |
+| 3:32 | The Bite at the Fountain | v06, v06b |
+| 4:34 | Vampire Mikey Can FLY | v07 |
+| 5:05 | Sister's Glowing Stone & the Dawn Potion Recipe | v08 |
+| 5:44 | Golden Apple & the Invisible Wall | v09, v09b |
+| 6:50 | Pink Flower & Eyes Closed | v10, v10b |
+| 7:52 | One Bottle for Two | v11, v12 |
+| 8:50 | The First Ray of Sunrise | v13, v14, v15 |
 
 ## Правила фан-контента
 Персонажи JJ и Майки принадлежат Maizen (`https://maizen.com/usage-guidelines/`). Сюжет, 3D-мир, костюмы, реквизит, постановка и анимация полностью свои в `sancho-engine`. Музыка: Kevin MacLeod (CC BY 4.0).
