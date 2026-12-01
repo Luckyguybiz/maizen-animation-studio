@@ -106,15 +106,15 @@ beat medium SISL | SISL hold glow scale=0.25 | SISL face worry @0.2 | SISL pose 
 === v11 | Обрыв акта 3: одна бутылка на двоих | light=blocky-sunset
 cast SISL JJV MIKV
 put SISL -111,16.5,180 stand_neutral calm
-put JJV -114,16.5,180 stand_worried worry
-put MIKV -108,16.5,180 stand_worried worry
+put JJV -117,16.5,180 stand_worried worry
+put MIKV -105,16.5,180 stand_worried worry
 accept hand SISL 2 сестра показывает бутылку зелья у лица: так задумано
 accept sight SISL 2 доли секунды: бутылка у лица сестры
-beat wide SISL dur=2.2 | tag 0.1 2.0 3/3 FOUNTAIN WATER | SISL hold potion scale=0.25 | SISL pose reach_window @0.3 | fx sparkles SISL @0.6 color=120,180,255 | snd liquid/splash @0.6 -8 | SISL@0.6: Fountain water!
+beat point SISL eye=-106,6.5,31 look=-111,3.2,16.5 fov=46 noauto still dur=2.2 | tag 0.1 2.0 3/3 FOUNTAIN WATER | SISL hold potion scale=0.25 | SISL pose reach_window @0.3 | fx sparkles SISL @0.6 color=120,180,255 | snd liquid/splash @0.6 -8 | SISL@0.6: Fountain water!
 beat medium SISL | SISL hold potion scale=0.25 | SISL pose hold_item_forward @0.2 | SISL: Apple... flower... water. Shake it! | fx runes SISL @0.4 dur=1.2 color=255,160,220
 beat close MIKV | MIKV face love @0.2 | MIKV: Can I lick the bottle after? | fx hearts MIKV @0.4 dur=1.0 rate=2
 beat close SISL | SISL face anger @0.1 | SISL: NO.
-beat wide SISL dur=2.0 | fx spell SISL @0.0 dur=1.6 color=255,160,220 | fx flash SISL @0.8 color=255,200,230 | snd mob/evocation_illager/cast2 @0.3 -6 | JJV@0.9: [gasps] It's glowing!
+beat point SISL eye=-100,6.5,30 look=-111,3.2,16.5 fov=46 noauto still dur=2.0 | fx spell SISL @0.0 dur=1.6 color=255,160,220 | fx flash SISL @0.8 color=255,200,230 | snd mob/evocation_illager/cast2 @0.3 -6 | JJV@0.9: [gasps] It's glowing!
 beat close SISL | SISL hold potion scale=0.25 | SISL pose hold_up_trophy @0.2 | SISL: The Sunrise Potion! | fx sparkles SISL @0.3 color=255,160,220 | snd random/levelup @0.3 -8
 beat close SISL | SISL face fear @0.3 | SISL pose hold_item_forward @0.2 | SISL pose scared_hands_up @1.4 | SISL: Wait... it's only ONE small bottle.
 beat face MIKV | MIKV face surprise @0.1 | MIKV: Only enough for ONE vampire?!
