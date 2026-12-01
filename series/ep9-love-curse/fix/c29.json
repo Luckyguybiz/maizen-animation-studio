@@ -9,11 +9,83 @@
  },
  "3": {
   "_try": 0,
-  "az": 55
+  "az": 55,
+  "acts": {
+   "JJ": [
+    {
+     "t": 0.1,
+     "pose": "sit_wave",
+     "dur": 0.35,
+     "ease": "smooth"
+    }
+   ],
+   "SIS": [
+    {
+     "t": 0.3,
+     "walk": [
+      [
+       -42,
+       -9
+      ]
+     ],
+     "dur": 0.6
+    },
+    {
+     "t": 0.7,
+     "pose": "sit_ground",
+     "dur": 0.35,
+     "ease": "smooth"
+    },
+    {
+     "t": 1,
+     "face": "joy"
+    }
+   ],
+   "MIK": [
+    {
+     "t": 1.2,
+     "pose": "hold_item_forward",
+     "dur": 0.35,
+     "ease": "smooth"
+    }
+   ]
+  }
  },
  "5": {
   "_try": 0,
   "cut": false,
   "az": 55
- }
+ },
+ "6": {
+  "acts": {
+   "JJ": [
+    {
+     "t": 0.2,
+     "face": "joy"
+    },
+    {
+     "t": 0.3,
+     "pose": "sit_wave",
+     "dur": 0.35,
+     "ease": "smooth"
+    }
+   ]
+  }
+ },
+ "_accept": [
+  {
+   "gap": "slide SIS",
+   "beat": 3,
+   "cut": 0,
+   "cuts": 0,
+   "why": "сестра подходит и садится на землю рядом с братом (sit_ground): ступни уходят при посадке"
+  },
+  {
+   "gap": "wall SIS",
+   "beat": 3,
+   "cut": 0,
+   "cuts": 0,
+   "why": "сестра садится на землю: нога касается земли на кадр"
+  }
+ ]
 }
