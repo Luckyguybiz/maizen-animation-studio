@@ -1,7 +1,5 @@
 """Skins of videos 9 and 10 (the scenarist's list of 1 Dec 2026, series/ep10-vampire-city/script/beats.md, «Скины»):
 
-- witch: a villager of the series as the game's witch: a purple robe with a green band, the nose bigger with a wart, a
-  black pointed hat with a green buckle (three boxes on the head: brim, crown, a bent tip). She does not speak.
 - villager_vampire: one skin for every villager bitten in video 10: the villager's skin pale grey-blue, red eyes, two
   white fangs (the engine's look.fangs), a black cape with a red lining and a high collar, as jj_vampire of video 8.
 - jj_sister_vampire: the sister (jj_sister), pale, red eyes, fangs, the same cape and collar; her red clip stays.
@@ -117,32 +115,6 @@ for b in sd.get('boxes', []):                               # her own boxes keep
 sd['boxes'] = sd.get('boxes', []) + [b for b in cape_boxes('jj_sister_vampire', torso_back=3.6) if b['name'] != 'gem']
 save_json('jj_sister_vampire.json', sd)
 
-# ------------------------------------------------------------------ witch
-w = Image.open(os.path.join(BASE, 'villager.png')).convert('RGBA')
-robe = lambda c: not villager_skin(c) and c[3] and max(c[:3]) < 130 and c[0] >= c[2]
-for y in range(16, 32):                                     # the body, the arms and the legs: a purple robe
-    for x in range(0, 56):
-        c = w.getpixel((x, y))
-        if c[3] and robe(c):
-            k = sum(c[:3]) / 3 / 70
-            w.putpixel((x, y), grain(tuple(min(255, int(v * k)) for v in PURPLE), x, y))
-for x in range(16, 40):                                     # a green band round the waist
-    w.putpixel((x, 28), grain(GREEN, x, 28))
-w.putpixel((12, 13), grain(GREEN, 12, 13))                  # a wart by the nose (the face 8..15 x 8..15)
-w.putpixel((11, 12), grain((150, 100, 80), 11, 12)); w.putpixel((12, 12), grain((150, 100, 80), 12, 12))
-w.save(os.path.join(OUT, 'witch.png'))
-box_image(12, 1, 12, HAT, HAT).save(os.path.join(OUT, 'witch-brim.png'))
-box_image(7, 5, 7, HAT, HAT, band=(4, GREEN)).save(os.path.join(OUT, 'witch-crown.png'))
-box_image(4, 4, 4, HAT, HAT).save(os.path.join(OUT, 'witch-tip.png'))
-box_image(2, 2, 1, (210, 190, 60), (210, 190, 60)).save(os.path.join(OUT, 'witch-buckle.png'))
-wd = json.load(open(os.path.join(BASE, 'villager.json'), encoding='utf-8'))
-wd['hero'] = {'name': 'Witch'}
-wd['look'] = {**wd['look'], 'iris': [120, 40, 160], 'irisDark': [90, 20, 130]}
-wd['boxes'] = [
-    {'name': 'brim', 'attach': 'Head', 'size': [12, 1, 12], 'offset': [0, 4.5, 0], 'image': 'witch-brim.png'},
-    {'name': 'crown', 'attach': 'Head', 'size': [7, 5, 7], 'offset': [0, 7.5, 0], 'image': 'witch-crown.png'},
-    {'name': 'tip', 'attach': 'Head', 'size': [4, 4, 4], 'offset': [0.8, 11.5, 0.8], 'rot': [-12, 0, 8], 'image': 'witch-tip.png'},
-    {'name': 'buckle', 'attach': 'Head', 'size': [2, 2, 1], 'offset': [0, 5.6, -3.6], 'image': 'witch-buckle.png'},
-]
-save_json('witch.json', wd)
+# (the witch is the animator's of video 9: series/skins/witch.*, series/ep9-love-curse/tools/make-witch.py, in its
+# renders since 1 Dec 2026; one witch for both films)
 print('skins9:', sorted(f for f in os.listdir(OUT) if f.endswith('.json')))
