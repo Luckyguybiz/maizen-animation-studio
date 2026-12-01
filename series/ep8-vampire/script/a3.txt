@@ -91,6 +91,7 @@ put JJV -74,-7,90 stand_worried worry
 put MIKV -70,-6,90 stand_worried worry
 accept slide MIKV 7 Майки бежит с закрытыми глазами и падает на скамейку
 accept slide MIKV 9 Майки садится после падения
+accept wall MIKV 9 один кадр: нога Майки в 0.25 стада от скамейки, на которую он упал
 beat wide SISL dur=2.2 | SISL hold glow scale=0.25 | SISL pose hold_item_forward @0.2 | SISL walk -84,-8 @0.3 dur=1.0 | SISL@0.3: Too dark. I'll light the way! | fx flash SISL @0.4 color=255,240,170
 beat close JJV | JJV pose scared_hands_up @0.1 | JJV face fear @0.1 | JJV: [screams] Not the stone! Put it away!
 beat medium SISL | SISL hold glow scale=0.25 | SISL face anger @0.2 | SISL turn 180 @0.1 dur=0.3 | SISL: Then I can't see the road, JJ!
