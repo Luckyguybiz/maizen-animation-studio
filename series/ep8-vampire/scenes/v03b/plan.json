@@ -166,7 +166,7 @@
       },
       {
        "t": 2.55,
-       "lift": 0.18,
+       "lift": 0.315,
        "dur": 0.3,
        "ease": "linear"
       },
@@ -202,7 +202,7 @@
       },
       {
        "t": 4.55,
-       "lift": 0.18,
+       "lift": 0.45,
        "dur": 0.3,
        "ease": "linear"
       },
@@ -220,7 +220,7 @@
       },
       {
        "t": 5.86,
-       "lift": 0.18,
+       "lift": 0.315,
        "dur": 0.3,
        "ease": "linear"
       }
@@ -229,14 +229,12 @@
    },
    "cam": {
     "on": "MIK",
-    "rig": "face",
+    "rig": "close",
     "auto": false,
     "az": 55,
-    "dist": 1.1,
-    "aim": -0.45,
-    "push": 0.12,
-    "orbit": -6,
-    "ease": "smooth"
+    "dist": 0.9,
+    "orbit": -16,
+    "push": 0.05
    },
    "light": "blocky-moon",
    "gaze": {
@@ -321,7 +319,7 @@
       },
       {
        "t": 0.917,
-       "lift": 0.18,
+       "lift": 0.315,
        "dur": 0.3,
        "ease": "linear"
       },
@@ -357,7 +355,7 @@
       },
       {
        "t": 2.917,
-       "lift": 0.18,
+       "lift": 0.45,
        "dur": 0.3,
        "ease": "linear"
       },
@@ -375,7 +373,7 @@
       },
       {
        "t": 4.227,
-       "lift": 0.18,
+       "lift": 0.315,
        "dur": 0.3,
        "ease": "linear"
       }
@@ -384,12 +382,14 @@
    },
    "cam": {
     "on": "MIK",
-    "rig": "close",
+    "rig": "face",
     "auto": false,
-    "az": 20,
-    "dist": 0.9,
-    "orbit": 16,
-    "push": 0.05
+    "az": 14,
+    "dist": 1.1,
+    "aim": -0.45,
+    "push": 0.12,
+    "orbit": 6,
+    "ease": "smooth"
    },
    "light": "blocky-moon",
    "gaze": {
@@ -475,7 +475,7 @@
       },
       {
        "t": -0.683,
-       "lift": 0.18,
+       "lift": 0.315,
        "dur": 0.3,
        "ease": "linear"
       },
@@ -511,7 +511,7 @@
       },
       {
        "t": 1.317,
-       "lift": 0.18,
+       "lift": 0.45,
        "dur": 0.3,
        "ease": "linear"
       },
@@ -529,7 +529,7 @@
       },
       {
        "t": 2.627,
-       "lift": 0.18,
+       "lift": 0.315,
        "dur": 0.3,
        "ease": "linear"
       }
@@ -538,14 +538,12 @@
    },
    "cam": {
     "on": "MIK",
-    "rig": "face",
+    "rig": "close",
     "auto": false,
-    "az": -14,
-    "dist": 1.1,
-    "aim": -0.45,
-    "push": 0.12,
-    "orbit": -6,
-    "ease": "smooth"
+    "az": -20,
+    "dist": 0.9,
+    "orbit": -16,
+    "push": 0.05
    },
    "light": "blocky-moon",
    "gaze": {
@@ -631,7 +629,7 @@
       },
       {
        "t": -1.95,
-       "lift": 0.18,
+       "lift": 0.315,
        "dur": 0.3,
        "ease": "linear"
       },
@@ -667,7 +665,7 @@
       },
       {
        "t": 0.05,
-       "lift": 0.18,
+       "lift": 0.45,
        "dur": 0.3,
        "ease": "linear"
       },
@@ -685,7 +683,7 @@
       },
       {
        "t": 1.36,
-       "lift": 0.18,
+       "lift": 0.315,
        "dur": 0.3,
        "ease": "linear"
       }
@@ -694,12 +692,14 @@
    },
    "cam": {
     "on": "MIK",
-    "rig": "close",
+    "rig": "face",
     "auto": false,
-    "az": 20,
-    "dist": 0.9,
-    "orbit": 16,
-    "push": 0.05
+    "az": 14,
+    "dist": 1.1,
+    "aim": -0.45,
+    "push": 0.12,
+    "orbit": 6,
+    "ease": "smooth"
    },
    "light": "blocky-moon",
    "gaze": {
@@ -860,7 +860,7 @@
       },
       {
        "t": 1.26,
-       "lift": 0.18,
+       "lift": 0.42,
        "dur": 0.3,
        "ease": "linear"
       },
@@ -878,7 +878,7 @@
       },
       {
        "t": 2.18,
-       "lift": 0.18,
+       "lift": 0.6,
        "dur": 0.3,
        "ease": "linear"
       }
@@ -910,15 +910,25 @@
    },
    "cam": {
     "on": "JJV",
-    "rig": "face",
+    "rig": "close",
     "auto": false,
-    "az": 14,
-    "dist": 1.1,
-    "aim": -0.45,
-    "push": 0.12,
-    "orbit": 6,
-    "ease": "smooth"
+    "az": 20,
+    "dist": 0.9,
+    "orbit": 16,
+    "push": 0.05
    },
+   "fx": [
+    {
+     "type": "land",
+     "on": "JJV",
+     "t": 2.48,
+     "power": 0.5,
+     "tex": "dirt",
+     "key": "land",
+     "auto": true,
+     "seed": 917
+    }
+   ],
    "light": "blocky-moon",
    "gaze": {
     "on": "JJV",
@@ -989,7 +999,7 @@
       },
       {
        "t": -0.307,
-       "lift": 0.18,
+       "lift": 0.42,
        "dur": 0.3,
        "ease": "linear"
       },
@@ -1007,7 +1017,7 @@
       },
       {
        "t": 0.613,
-       "lift": 0.18,
+       "lift": 0.6,
        "dur": 0.3,
        "ease": "linear"
       }
@@ -1039,12 +1049,14 @@
    },
    "cam": {
     "on": "JJV",
-    "rig": "close",
+    "rig": "face",
     "auto": false,
-    "az": -20,
-    "dist": 0.9,
-    "orbit": -16,
-    "push": 0.05
+    "az": -14,
+    "dist": 1.1,
+    "aim": -0.45,
+    "push": 0.12,
+    "orbit": -6,
+    "ease": "smooth"
    },
    "light": "blocky-moon",
    "gaze": {
@@ -1054,6 +1066,18 @@
     ]
    },
    "continued": true,
+   "fx": [
+    {
+     "type": "land",
+     "on": "JJV",
+     "t": 0.913,
+     "power": 0.5,
+     "tex": "dirt",
+     "key": "land",
+     "auto": true,
+     "seed": 917
+    }
+   ],
    "props": [
     {
      "kind": "jj_door_w",
@@ -1128,43 +1152,43 @@
       },
       {
        "t": 1.05,
-       "lift": 0.1,
+       "lift": 0.14,
        "dur": 0.25,
        "ease": "linear"
       },
       {
        "t": 1.45,
-       "lift": 0.1,
+       "lift": 0.14,
        "dur": 0.25,
        "ease": "linear"
       },
       {
        "t": 1.61,
-       "lift": 0.1,
+       "lift": 0.18,
        "dur": 0.3,
        "ease": "linear"
       },
       {
        "t": 2.01,
-       "lift": 0.1,
+       "lift": 0.14,
        "dur": 0.25,
        "ease": "linear"
       },
       {
        "t": 2.41,
-       "lift": 0.1,
+       "lift": 0.14,
        "dur": 0.25,
        "ease": "linear"
       },
       {
        "t": 2.73,
-       "lift": 0.1,
+       "lift": 0.14,
        "dur": 0.25,
        "ease": "linear"
       },
       {
        "t": 3.88,
-       "lift": 0.1,
+       "lift": 0.18,
        "dur": 0.3,
        "ease": "linear"
       }
@@ -1175,10 +1199,10 @@
     "on": "MIK",
     "rig": "face",
     "auto": false,
-    "az": 8,
-    "dist": 0.9,
+    "az": 14,
+    "dist": 1.1,
     "aim": -0.45,
-    "push": 0.08,
+    "push": 0.12,
     "orbit": 6,
     "ease": "smooth",
     "whip_deg": 10,
@@ -1266,43 +1290,43 @@
       },
       {
        "t": -0.517,
-       "lift": 0.1,
+       "lift": 0.14,
        "dur": 0.25,
        "ease": "linear"
       },
       {
        "t": -0.117,
-       "lift": 0.1,
+       "lift": 0.14,
        "dur": 0.25,
        "ease": "linear"
       },
       {
        "t": 0.043,
-       "lift": 0.1,
+       "lift": 0.18,
        "dur": 0.3,
        "ease": "linear"
       },
       {
        "t": 0.443,
-       "lift": 0.1,
+       "lift": 0.14,
        "dur": 0.25,
        "ease": "linear"
       },
       {
        "t": 0.843,
-       "lift": 0.1,
+       "lift": 0.14,
        "dur": 0.25,
        "ease": "linear"
       },
       {
        "t": 1.163,
-       "lift": 0.1,
+       "lift": 0.14,
        "dur": 0.25,
        "ease": "linear"
       },
       {
        "t": 2.313,
-       "lift": 0.1,
+       "lift": 0.18,
        "dur": 0.3,
        "ease": "linear"
       }
@@ -1400,43 +1424,43 @@
       },
       {
        "t": -2.117,
-       "lift": 0.1,
+       "lift": 0.14,
        "dur": 0.25,
        "ease": "linear"
       },
       {
        "t": -1.717,
-       "lift": 0.1,
+       "lift": 0.14,
        "dur": 0.25,
        "ease": "linear"
       },
       {
        "t": -1.557,
-       "lift": 0.1,
+       "lift": 0.18,
        "dur": 0.3,
        "ease": "linear"
       },
       {
        "t": -1.157,
-       "lift": 0.1,
+       "lift": 0.14,
        "dur": 0.25,
        "ease": "linear"
       },
       {
        "t": -0.757,
-       "lift": 0.1,
+       "lift": 0.14,
        "dur": 0.25,
        "ease": "linear"
       },
       {
        "t": -0.437,
-       "lift": 0.1,
+       "lift": 0.14,
        "dur": 0.25,
        "ease": "linear"
       },
       {
        "t": 0.713,
-       "lift": 0.1,
+       "lift": 0.18,
        "dur": 0.3,
        "ease": "linear"
       }
@@ -3144,10 +3168,10 @@
   }
  ],
  "_notes": [
-  "план 2: длинный план с репликой разрезан на 1.63 с вторым ракурсом medium",
-  "план 3: длинный план с репликой разрезан на 3.23 с вторым ракурсом close",
-  "план 4: длинный план с репликой разрезан на 4.50 с вторым ракурсом medium",
-  "план 7: длинный план с репликой разрезан на 1.57 с вторым ракурсом medium",
+  "план 2: длинный план с репликой разрезан на 1.63 с вторым ракурсом close",
+  "план 3: длинный план с репликой разрезан на 3.23 с вторым ракурсом medium",
+  "план 4: длинный план с репликой разрезан на 4.50 с вторым ракурсом close",
+  "план 7: длинный план с репликой разрезан на 1.57 с вторым ракурсом close",
   "план 9: длинный план с репликой разрезан на 1.57 с вторым ракурсом medium",
   "план 10: длинный план с репликой разрезан на 3.17 с вторым ракурсом close",
   "план 13: длинный план с репликой разрезан на 2.13 с вторым ракурсом medium",

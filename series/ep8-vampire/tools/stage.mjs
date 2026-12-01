@@ -337,6 +337,13 @@ export function buildScene(sc, takes, opts = {}) {
       const who = names.filter((x) => x !== beat.say.who && !goers.has(x) && !(beat.set && beat.set[x] === null));
       if (who.length && st.actors.has(beat.say.who)) beat.gaze = { on: beat.say.who, who };
     }
+    // (a face or close lens on a hero whose own pose throws the arms up or out: the arms come at the lens and cover a
+    // quarter to a half of the frame, the engineer's check «lens», 01.12; such a beat opens one step wider)
+    if (beat.lens === 'face' || beat.lens === 'close') {
+      const BIG = /^(scared_hands_up|scream_arms_up|cheer_arms_up|power_spread|throw_up_r|hands_up_small|point_laugh|pull_back|push_hands|angry_fists|hug|open_palms_explain|cop_stop|eat_bite|hold_up_trophy|laugh_bend|jolt_startle|wave_hi)$/;
+      const own = (beat.acts?.[beat.on] ?? []).some((x) => x.pose && BIG.test(x.pose)) || BIG.test(beat.set?.[beat.on]?.pose ?? '');
+      if (own) beat.lens = beat.lens === 'face' ? 'close' : 'medium';
+    }
     // the 8-minute cut: the first line of a beat starts at most 0.15 s after the cut (the standard's «late»: up to 0.2)
     if (beat.say && (beat.say.t ?? 0) > 0.15) beat.say = { ...beat.say, t: 0.15 };
     // ... and a scene opens on the place: the first beat a wide shot of 2.2 s at least (the hook v01 opens on its own)
