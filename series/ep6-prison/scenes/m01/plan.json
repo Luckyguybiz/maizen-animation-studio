@@ -1,0 +1,2703 @@
+{
+ "id": "ep6-m01",
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "cast": {
+  "JJP": {
+   "role": "jj_prisoner",
+   "outfit": 1
+  },
+  "SISP": {
+   "role": "jj_sister_police",
+   "outfit": 1
+  }
+ },
+ "speakers": {
+  "JJP": {
+   "color": "#5fc8ff"
+  },
+  "SISP": {
+   "color": "#ff52b0"
+  }
+ },
+ "life": true,
+ "steps": {
+  "look": "reference"
+ },
+ "shots": [
+  {
+   "dur": 1.3666666666666667,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJP": {
+     "place": [
+      15.4,
+      -21.2,
+      180
+     ],
+     "pose": "scared_hands_up",
+     "face": "fear",
+     "act": [
+      {
+       "t": 0.1,
+       "walk": [
+        [
+         15.4,
+         -16.8
+        ]
+       ],
+       "dur": 0.48,
+       "gait": "run"
+      },
+      {
+       "t": 0.65,
+       "reach": [
+        16,
+        3.6,
+        -15
+       ],
+       "hand": "Right",
+       "dur": 2.2,
+       "hold": 1.6
+      },
+      {
+       "t": 0.65,
+       "reach": [
+        14.8,
+        3.6,
+        -15
+       ],
+       "hand": "Left",
+       "dur": 2.2,
+       "hold": 1.6
+      },
+      {
+       "t": 1.26,
+       "lift": 0.35,
+       "dur": 0.3,
+       "ease": "linear"
+      },
+      {
+       "t": 1.62,
+       "lift": 0.5,
+       "dur": 0.3,
+       "ease": "linear"
+      },
+      {
+       "t": 2.5,
+       "lift": 0.12,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 2.74,
+       "lift": 0.5,
+       "dur": 0.3,
+       "ease": "linear"
+      },
+      {
+       "t": 3.22,
+       "lift": 0.12,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 3.86,
+       "lift": 0.5,
+       "dur": 0.3,
+       "ease": "linear"
+      }
+     ]
+    },
+    "SISP": {
+     "place": [
+      20.6,
+      -9.8,
+      24.52
+     ],
+     "pose": "hands_on_hips",
+     "face": "smug",
+     "act": [
+      {
+       "t": 0.18,
+       "pose": "stand_neutral",
+       "dur": 0.39,
+       "ease": "smooth"
+      },
+      {
+       "t": 0.83,
+       "pose": "hands_on_hips",
+       "dur": 0.39,
+       "ease": "smooth"
+      },
+      {
+       "t": 1.48,
+       "pose": "hands_on_hips",
+       "dur": 0.39,
+       "ease": "smooth"
+      },
+      {
+       "t": 2.13,
+       "pose": "hands_on_hips",
+       "dur": 0.39,
+       "ease": "smooth"
+      },
+      {
+       "t": 2.78,
+       "pose": "stand_neutral",
+       "dur": 0.39,
+       "ease": "smooth"
+      },
+      {
+       "t": 3.43,
+       "pose": "hands_on_hips",
+       "dur": 0.39,
+       "ease": "smooth"
+      },
+      {
+       "t": 4.08,
+       "pose": "hands_on_hips",
+       "dur": 0.39,
+       "ease": "smooth"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "SISP",
+    "eye": [
+     12.4,
+     1.8,
+     -4.2
+    ],
+    "look": [
+     17.2,
+     3.3,
+     -13.8
+    ],
+    "fov": 60,
+    "roll": -3,
+    "shake": 0.55,
+    "shake_t": 0.42,
+    "back": true
+   },
+   "fx": [
+    {
+     "type": "flash",
+     "on": "JJP",
+     "t": 0.12,
+     "color": [
+      255,
+      40,
+      40
+     ],
+     "seed": 131
+    },
+    {
+     "type": "sweat",
+     "on": "JJP",
+     "t": 1.45,
+     "seed": 132
+    },
+    {
+     "type": "crumbs",
+     "on": "JJP",
+     "t": 0.15,
+     "tex": "stone_bricks",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 133
+    },
+    {
+     "type": "kick",
+     "on": "JJP",
+     "t": 0.25,
+     "dur": 0.33,
+     "tex": "stone_bricks",
+     "key": "run",
+     "auto": true,
+     "seed": 134
+    },
+    {
+     "type": "dust",
+     "on": "JJP",
+     "t": 0.58,
+     "tex": "stone_bricks",
+     "count": 3,
+     "key": "brake",
+     "auto": true,
+     "seed": 135
+    },
+    {
+     "type": "land",
+     "on": "JJP",
+     "t": 1.92,
+     "power": 0.42,
+     "tex": "stone_bricks",
+     "key": "land",
+     "auto": true,
+     "seed": 136
+    },
+    {
+     "type": "land",
+     "on": "JJP",
+     "t": 3.04,
+     "power": 0.42,
+     "tex": "stone_bricks",
+     "key": "land",
+     "auto": true,
+     "seed": 137
+    },
+    {
+     "type": "land",
+     "on": "JJP",
+     "t": 4.16,
+     "power": 0.42,
+     "tex": "stone_bricks",
+     "key": "land",
+     "auto": true,
+     "seed": 138
+    }
+   ],
+   "light": "blocky-v2",
+   "gaze": {
+    "on": "JJP",
+    "who": [
+     "SISP"
+    ]
+   },
+   "props": [
+    {
+     "kind": "prison_bench",
+     "at": [
+      5,
+      0,
+      -27
+     ],
+     "yaw": 90,
+     "scale": 0.55
+    },
+    {
+     "kind": "prison_bench",
+     "at": [
+      54,
+      0,
+      -27
+     ],
+     "yaw": 90,
+     "scale": 0.55
+    },
+    {
+     "kind": "alarm_lamp",
+     "at": [
+      6.5,
+      0,
+      14
+     ],
+     "yaw": 0,
+     "scale": 0.75
+    },
+    {
+     "kind": "alarm_lamp",
+     "at": [
+      53.5,
+      0,
+      14
+     ],
+     "yaw": 0,
+     "scale": 0.75
+    },
+    {
+     "kind": "cell_door",
+     "at": [
+      12.875,
+      0,
+      -13.75
+     ],
+     "scale": 1,
+     "yaw": 85,
+     "to": [
+      12.875,
+      0,
+      -13.75
+     ],
+     "tm": 0.1,
+     "dur": 0.35,
+     "spin": -85,
+     "ease": "pop"
+    },
+    {
+     "kind": "cell_door",
+     "at": [
+      42.875,
+      0,
+      -13.75
+     ],
+     "scale": 1,
+     "yaw": 0
+    }
+   ]
+  },
+  {
+   "dur": 3.466666666666667,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJP": {
+     "place": [
+      15.4,
+      -21.2,
+      180
+     ],
+     "pose": "scared_hands_up",
+     "face": "fear",
+     "act": [
+      {
+       "t": -1.267,
+       "walk": [
+        [
+         15.4,
+         -16.8
+        ]
+       ],
+       "dur": 0.48,
+       "gait": "run"
+      },
+      {
+       "t": -0.717,
+       "reach": [
+        16,
+        3.6,
+        -15
+       ],
+       "hand": "Right",
+       "dur": 2.2,
+       "hold": 1.6
+      },
+      {
+       "t": -0.717,
+       "reach": [
+        14.8,
+        3.6,
+        -15
+       ],
+       "hand": "Left",
+       "dur": 2.2,
+       "hold": 1.6
+      },
+      {
+       "t": -0.107,
+       "lift": 0.35,
+       "dur": 0.3,
+       "ease": "linear"
+      },
+      {
+       "t": 0.253,
+       "lift": 0.5,
+       "dur": 0.3,
+       "ease": "linear"
+      },
+      {
+       "t": 1.133,
+       "lift": 0.12,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 1.373,
+       "lift": 0.5,
+       "dur": 0.3,
+       "ease": "linear"
+      },
+      {
+       "t": 1.853,
+       "lift": 0.12,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 2.493,
+       "lift": 0.5,
+       "dur": 0.3,
+       "ease": "linear"
+      }
+     ]
+    },
+    "SISP": {
+     "place": [
+      20.6,
+      -9.8,
+      24.52
+     ],
+     "pose": "hands_on_hips",
+     "face": "smug",
+     "act": [
+      {
+       "t": -1.187,
+       "pose": "stand_neutral",
+       "dur": 0.39,
+       "ease": "smooth"
+      },
+      {
+       "t": -0.537,
+       "pose": "hands_on_hips",
+       "dur": 0.39,
+       "ease": "smooth"
+      },
+      {
+       "t": 0.113,
+       "pose": "hands_on_hips",
+       "dur": 0.39,
+       "ease": "smooth"
+      },
+      {
+       "t": 0.763,
+       "pose": "hands_on_hips",
+       "dur": 0.39,
+       "ease": "smooth"
+      },
+      {
+       "t": 1.413,
+       "pose": "stand_neutral",
+       "dur": 0.39,
+       "ease": "smooth"
+      },
+      {
+       "t": 2.063,
+       "pose": "hands_on_hips",
+       "dur": 0.39,
+       "ease": "smooth"
+      },
+      {
+       "t": 2.713,
+       "pose": "hands_on_hips",
+       "dur": 0.39,
+       "ease": "smooth"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJP",
+    "eye": [
+     18.8,
+     3.1,
+     -15.1
+    ],
+    "look": [
+     15.4,
+     3.8,
+     -16.8
+    ],
+    "fov": 62,
+    "roll": 6,
+    "zoom": 0.14
+   },
+   "light": "blocky-v2",
+   "gaze": {
+    "on": "JJP",
+    "who": [
+     "SISP"
+    ]
+   },
+   "continued": true,
+   "fx": [
+    {
+     "type": "flash",
+     "on": "JJP",
+     "t": -1.247,
+     "color": [
+      255,
+      40,
+      40
+     ],
+     "seed": 131
+    },
+    {
+     "type": "sweat",
+     "on": "JJP",
+     "t": 0.083,
+     "seed": 132
+    },
+    {
+     "type": "crumbs",
+     "on": "JJP",
+     "t": -1.217,
+     "tex": "stone_bricks",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 133
+    },
+    {
+     "type": "kick",
+     "on": "JJP",
+     "t": -1.117,
+     "dur": 0.33,
+     "tex": "stone_bricks",
+     "key": "run",
+     "auto": true,
+     "seed": 134
+    },
+    {
+     "type": "dust",
+     "on": "JJP",
+     "t": -0.787,
+     "tex": "stone_bricks",
+     "count": 3,
+     "key": "brake",
+     "auto": true,
+     "seed": 135
+    },
+    {
+     "type": "land",
+     "on": "JJP",
+     "t": 0.553,
+     "power": 0.42,
+     "tex": "stone_bricks",
+     "key": "land",
+     "auto": true,
+     "seed": 136
+    },
+    {
+     "type": "land",
+     "on": "JJP",
+     "t": 1.673,
+     "power": 0.42,
+     "tex": "stone_bricks",
+     "key": "land",
+     "auto": true,
+     "seed": 137
+    },
+    {
+     "type": "land",
+     "on": "JJP",
+     "t": 2.793,
+     "power": 0.42,
+     "tex": "stone_bricks",
+     "key": "land",
+     "auto": true,
+     "seed": 138
+    }
+   ],
+   "props": [
+    {
+     "kind": "prison_bench",
+     "at": [
+      5,
+      0,
+      -27
+     ],
+     "yaw": 90,
+     "scale": 0.55
+    },
+    {
+     "kind": "prison_bench",
+     "at": [
+      54,
+      0,
+      -27
+     ],
+     "yaw": 90,
+     "scale": 0.55
+    },
+    {
+     "kind": "alarm_lamp",
+     "at": [
+      6.5,
+      0,
+      14
+     ],
+     "yaw": 0,
+     "scale": 0.75
+    },
+    {
+     "kind": "alarm_lamp",
+     "at": [
+      53.5,
+      0,
+      14
+     ],
+     "yaw": 0,
+     "scale": 0.75
+    },
+    {
+     "kind": "cell_door",
+     "at": [
+      12.875,
+      0,
+      -13.75
+     ],
+     "scale": 1,
+     "yaw": 0
+    },
+    {
+     "kind": "cell_door",
+     "at": [
+      42.875,
+      0,
+      -13.75
+     ],
+     "scale": 1,
+     "yaw": 0
+    }
+   ]
+  },
+  {
+   "dur": 1.8,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJP": {
+     "place": [
+      15.4,
+      -16.8,
+      -157.521
+     ],
+     "pose": "scared_hands_up",
+     "face": "fear",
+     "act": [
+      {
+       "t": 0.23,
+       "pose": "head_tilt_curious",
+       "dur": 0.5,
+       "ease": "smooth"
+      },
+      {
+       "t": 1.08,
+       "pose": "scared_hands_up",
+       "dur": 0.5,
+       "ease": "smooth"
+      }
+     ]
+    },
+    "SISP": {
+     "place": [
+      17.8,
+      -11,
+      65
+     ],
+     "pose": "stand_smile",
+     "face": "smug",
+     "props": [
+      {
+       "kind": "key",
+       "hand": "Right"
+      }
+     ],
+     "act": [
+      {
+       "t": 0.1,
+       "face": "smug"
+      },
+      {
+       "t": 0.1,
+       "lift": 0.14,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 0.25,
+       "reach": [
+        16.4,
+        2.5,
+        -12.2
+       ],
+       "hand": "Right",
+       "dur": 1.25,
+       "hold": 0.55
+      },
+      {
+       "t": 0.64,
+       "lift": 0.14,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 1.36,
+       "lift": 0.5,
+       "dur": 0.3,
+       "ease": "linear"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "SISP",
+    "eye": [
+     11.8,
+     3.5,
+     -8.2
+    ],
+    "look": [
+     17.2,
+     3.6,
+     -11.2
+    ],
+    "fov": 52,
+    "roll": 0
+   },
+   "fx": [
+    {
+     "type": "sparkles",
+     "on": "SISP",
+     "t": 0.75,
+     "at": [
+      16.4,
+      2.5,
+      -12.2
+     ],
+     "color": [
+      255,
+      220,
+      80
+     ],
+     "seed": 393
+    },
+    {
+     "type": "land",
+     "on": "SISP",
+     "t": 1.66,
+     "power": 0.42,
+     "tex": "stone_bricks",
+     "key": "land",
+     "auto": true,
+     "seed": 394
+    }
+   ],
+   "light": "blocky-v2",
+   "gaze": {
+    "on": "SISP",
+    "who": [
+     "JJP"
+    ]
+   },
+   "props": [
+    {
+     "kind": "prison_bench",
+     "at": [
+      5,
+      0,
+      -27
+     ],
+     "yaw": 90,
+     "scale": 0.55
+    },
+    {
+     "kind": "prison_bench",
+     "at": [
+      54,
+      0,
+      -27
+     ],
+     "yaw": 90,
+     "scale": 0.55
+    },
+    {
+     "kind": "alarm_lamp",
+     "at": [
+      6.5,
+      0,
+      14
+     ],
+     "yaw": 0,
+     "scale": 0.75
+    },
+    {
+     "kind": "alarm_lamp",
+     "at": [
+      53.5,
+      0,
+      14
+     ],
+     "yaw": 0,
+     "scale": 0.75
+    },
+    {
+     "kind": "cell_door",
+     "at": [
+      12.875,
+      0,
+      -13.75
+     ],
+     "scale": 1,
+     "yaw": 0
+    },
+    {
+     "kind": "cell_door",
+     "at": [
+      42.875,
+      0,
+      -13.75
+     ],
+     "scale": 1,
+     "yaw": 0
+    }
+   ]
+  },
+  {
+   "dur": 1.5666666666666667,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJP": {
+     "place": [
+      15.4,
+      -16.8,
+      -157.521
+     ],
+     "pose": "scared_hands_up",
+     "face": "fear",
+     "act": [
+      {
+       "t": 0.08,
+       "lift": 0.12,
+       "dur": 0.5,
+       "ease": "linear"
+      },
+      {
+       "t": 1.2,
+       "walk": [
+        [
+         16.5,
+         -21
+        ]
+       ],
+       "dur": 0.4
+      },
+      {
+       "t": 1.65,
+       "turn": -105,
+       "dur": 0.4
+      },
+      {
+       "t": 1.72,
+       "lift": 0.12,
+       "dur": 0.5,
+       "ease": "linear"
+      },
+      {
+       "t": 1.75,
+       "face": "surprise"
+      },
+      {
+       "t": 1.95,
+       "pose": "jolt_startle",
+       "dur": 0.35,
+       "ease": "smooth"
+      },
+      {
+       "t": 2.57,
+       "lift": 0.12,
+       "dur": 0.5,
+       "ease": "linear"
+      },
+      {
+       "t": 3.42,
+       "lift": 0.12,
+       "dur": 0.5,
+       "ease": "linear"
+      }
+     ]
+    },
+    "SISP": {
+     "place": [
+      17.5,
+      -7.5,
+      165
+     ],
+     "pose": "stand_smile",
+     "face": "smug",
+     "act": [
+      {
+       "t": 0.1,
+       "lift": 0.14,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 0.15,
+       "pose": "throw_up_r",
+       "dur": 0.35,
+       "ease": "smooth"
+      },
+      {
+       "t": 0.2,
+       "face": "love"
+      },
+      {
+       "t": 0.85,
+       "pose": "proud_chest_out",
+       "dur": 0.35,
+       "ease": "smooth"
+      },
+      {
+       "t": 0.92,
+       "lift": 0.14,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 1.32,
+       "lift": 0.5,
+       "dur": 0.3,
+       "ease": "linear"
+      },
+      {
+       "t": 2.04,
+       "lift": 0.14,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 2.36,
+       "lift": 0.5,
+       "dur": 0.3,
+       "ease": "linear"
+      },
+      {
+       "t": 3.49,
+       "lift": 0.35,
+       "dur": 0.3,
+       "ease": "linear"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "SISP",
+    "eye": [
+     14.6,
+     1.6,
+     -1.2
+    ],
+    "look": [
+     17.5,
+     3.8,
+     -7.5
+    ],
+    "fov": 58,
+    "roll": 4,
+    "push": 0.1
+   },
+   "fx": [
+    {
+     "type": "hearts",
+     "on": "SISP",
+     "t": 0.2,
+     "dur": 1.3,
+     "rate": 2.5,
+     "seed": 524
+    },
+    {
+     "type": "emote",
+     "on": "JJP",
+     "t": 1.9,
+     "icon": "exclaim",
+     "dur": 0.7,
+     "seed": 525
+    },
+    {
+     "type": "land",
+     "on": "SISP",
+     "t": 1.62,
+     "power": 0.42,
+     "tex": "stone_bricks",
+     "key": "land",
+     "auto": true,
+     "seed": 526
+    },
+    {
+     "type": "land",
+     "on": "SISP",
+     "t": 2.66,
+     "power": 0.42,
+     "tex": "stone_bricks",
+     "key": "land",
+     "auto": true,
+     "seed": 527
+    }
+   ],
+   "props": [
+    {
+     "kind": "key",
+     "at": [
+      17.5,
+      3,
+      -7.5
+     ],
+     "yaw": 0,
+     "scale": 0.35,
+     "from": "SISP",
+     "into": "SISP",
+     "tm": 0.25,
+     "dur": 0.55,
+     "spin": 360,
+     "arc": 1.4,
+     "t1": 1.45
+    },
+    {
+     "kind": "prison_bench",
+     "at": [
+      5,
+      0,
+      -27
+     ],
+     "yaw": 90,
+     "scale": 0.55
+    },
+    {
+     "kind": "prison_bench",
+     "at": [
+      54,
+      0,
+      -27
+     ],
+     "yaw": 90,
+     "scale": 0.55
+    },
+    {
+     "kind": "alarm_lamp",
+     "at": [
+      6.5,
+      0,
+      14
+     ],
+     "yaw": 0,
+     "scale": 0.75
+    },
+    {
+     "kind": "alarm_lamp",
+     "at": [
+      53.5,
+      0,
+      14
+     ],
+     "yaw": 0,
+     "scale": 0.75
+    },
+    {
+     "kind": "cell_door",
+     "at": [
+      12.875,
+      0,
+      -13.75
+     ],
+     "scale": 1,
+     "yaw": 0
+    },
+    {
+     "kind": "cell_door",
+     "at": [
+      42.875,
+      0,
+      -13.75
+     ],
+     "scale": 1,
+     "yaw": 0
+    }
+   ],
+   "light": "blocky-v2"
+  },
+  {
+   "dur": 2.3666666666666667,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJP": {
+     "place": [
+      15.4,
+      -16.8,
+      -157.521
+     ],
+     "pose": "scared_hands_up",
+     "face": "fear",
+     "act": [
+      {
+       "t": -1.487,
+       "lift": 0.12,
+       "dur": 0.5,
+       "ease": "linear"
+      },
+      {
+       "t": -0.367,
+       "walk": [
+        [
+         16.5,
+         -21
+        ]
+       ],
+       "dur": 0.4
+      },
+      {
+       "t": 0.083,
+       "turn": -105,
+       "dur": 0.4
+      },
+      {
+       "t": 0.153,
+       "lift": 0.12,
+       "dur": 0.5,
+       "ease": "linear"
+      },
+      {
+       "t": 0.183,
+       "face": "surprise"
+      },
+      {
+       "t": 0.383,
+       "pose": "jolt_startle",
+       "dur": 0.35,
+       "ease": "smooth"
+      },
+      {
+       "t": 1.003,
+       "lift": 0.12,
+       "dur": 0.5,
+       "ease": "linear"
+      },
+      {
+       "t": 1.853,
+       "lift": 0.12,
+       "dur": 0.5,
+       "ease": "linear"
+      }
+     ]
+    },
+    "SISP": {
+     "place": [
+      17.5,
+      -7.5,
+      165
+     ],
+     "pose": "stand_smile",
+     "face": "smug",
+     "act": [
+      {
+       "t": -1.467,
+       "lift": 0.14,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": -1.417,
+       "pose": "throw_up_r",
+       "dur": 0.35,
+       "ease": "smooth"
+      },
+      {
+       "t": -1.367,
+       "face": "love"
+      },
+      {
+       "t": -0.717,
+       "pose": "proud_chest_out",
+       "dur": 0.35,
+       "ease": "smooth"
+      },
+      {
+       "t": -0.647,
+       "lift": 0.14,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": -0.247,
+       "lift": 0.5,
+       "dur": 0.3,
+       "ease": "linear"
+      },
+      {
+       "t": 0.473,
+       "lift": 0.14,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 0.793,
+       "lift": 0.5,
+       "dur": 0.3,
+       "ease": "linear"
+      },
+      {
+       "t": 1.923,
+       "lift": 0.35,
+       "dur": 0.3,
+       "ease": "linear"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJP",
+    "eye": [
+     23.8,
+     5.5,
+     -16.2
+    ],
+    "look": [
+     14.5,
+     2.7,
+     -23.5
+    ],
+    "fov": 60,
+    "roll": -3
+   },
+   "light": "blocky-v2",
+   "continued": true,
+   "fx": [
+    {
+     "type": "hearts",
+     "on": "SISP",
+     "t": -1.367,
+     "dur": 1.3,
+     "rate": 2.5,
+     "seed": 524
+    },
+    {
+     "type": "emote",
+     "on": "JJP",
+     "t": 0.333,
+     "icon": "exclaim",
+     "dur": 0.7,
+     "seed": 525
+    },
+    {
+     "type": "land",
+     "on": "SISP",
+     "t": 0.053,
+     "power": 0.42,
+     "tex": "stone_bricks",
+     "key": "land",
+     "auto": true,
+     "seed": 526
+    },
+    {
+     "type": "land",
+     "on": "SISP",
+     "t": 1.093,
+     "power": 0.42,
+     "tex": "stone_bricks",
+     "key": "land",
+     "auto": true,
+     "seed": 527
+    }
+   ],
+   "props": [
+    {
+     "kind": "prison_bench",
+     "at": [
+      5,
+      0,
+      -27
+     ],
+     "yaw": 90,
+     "scale": 0.55
+    },
+    {
+     "kind": "prison_bench",
+     "at": [
+      54,
+      0,
+      -27
+     ],
+     "yaw": 90,
+     "scale": 0.55
+    },
+    {
+     "kind": "alarm_lamp",
+     "at": [
+      6.5,
+      0,
+      14
+     ],
+     "yaw": 0,
+     "scale": 0.75
+    },
+    {
+     "kind": "alarm_lamp",
+     "at": [
+      53.5,
+      0,
+      14
+     ],
+     "yaw": 0,
+     "scale": 0.75
+    },
+    {
+     "kind": "cell_door",
+     "at": [
+      12.875,
+      0,
+      -13.75
+     ],
+     "scale": 1,
+     "yaw": 0
+    },
+    {
+     "kind": "cell_door",
+     "at": [
+      42.875,
+      0,
+      -13.75
+     ],
+     "scale": 1,
+     "yaw": 0
+    }
+   ]
+  },
+  {
+   "dur": 1.7,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJP": {
+     "place": [
+      16.5,
+      -21,
+      -145
+     ],
+     "pose": "stand_worried",
+     "face": "surprise",
+     "act": [
+      {
+       "t": 0.1,
+       "face": "fear"
+      },
+      {
+       "t": 0.1,
+       "lift": 0.12,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 0.15,
+       "pose": "point_forward",
+       "dur": 0.35,
+       "ease": "smooth"
+      },
+      {
+       "t": 0.9,
+       "lift": 0.12,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 1.83,
+       "lift": 0.12,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 2.63,
+       "lift": 0.12,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 2.95,
+       "lift": 0.5,
+       "dur": 0.3,
+       "ease": "linear"
+      },
+      {
+       "t": 3.75,
+       "lift": 0.12,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 4.55,
+       "lift": 0.12,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 4.79,
+       "lift": 0.5,
+       "dur": 0.3,
+       "ease": "linear"
+      }
+     ]
+    },
+    "SISP": {
+     "place": [
+      19.5,
+      -6.5,
+      11.689
+     ],
+     "pose": "stand_smile",
+     "face": "love",
+     "props": [
+      {
+       "kind": "spellbook",
+       "hand": "Right"
+      }
+     ],
+     "act": [
+      {
+       "t": 0.13,
+       "lift": 0.14,
+       "dur": 0.39,
+       "ease": "linear"
+      },
+      {
+       "t": 0.78,
+       "lift": 0.14,
+       "dur": 0.39,
+       "ease": "linear"
+      },
+      {
+       "t": 1.43,
+       "lift": 0.14,
+       "dur": 0.39,
+       "ease": "linear"
+      },
+      {
+       "t": 1.75,
+       "pose": "hold_item_forward",
+       "dur": 0.35,
+       "ease": "smooth"
+      },
+      {
+       "t": 2.08,
+       "lift": 0.14,
+       "dur": 0.39,
+       "ease": "linear"
+      },
+      {
+       "t": 2.73,
+       "lift": 0.14,
+       "dur": 0.39,
+       "ease": "linear"
+      },
+      {
+       "t": 3.38,
+       "lift": 0.14,
+       "dur": 0.39,
+       "ease": "linear"
+      },
+      {
+       "t": 4.03,
+       "lift": 0.14,
+       "dur": 0.39,
+       "ease": "linear"
+      },
+      {
+       "t": 4.68,
+       "lift": 0.14,
+       "dur": 0.39,
+       "ease": "linear"
+      },
+      {
+       "t": 5.33,
+       "lift": 0.14,
+       "dur": 0.39,
+       "ease": "linear"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJP",
+    "eye": [
+     20.4,
+     3.4,
+     -16.2
+    ],
+    "look": [
+     16.5,
+     3.8,
+     -21
+    ],
+    "fov": 60,
+    "roll": 0,
+    "punch": 0.16,
+    "punch_t": 0.75
+   },
+   "fx": [
+    {
+     "type": "sweat",
+     "on": "JJP",
+     "t": 0.25,
+     "seed": 786
+    },
+    {
+     "type": "sparkles",
+     "on": "SISP",
+     "t": 1.85,
+     "color": [
+      255,
+      90,
+      200
+     ],
+     "seed": 787
+    },
+    {
+     "type": "sweat",
+     "on": "JJP",
+     "t": 0.1,
+     "key": "face fear",
+     "auto": true,
+     "seed": 788
+    },
+    {
+     "type": "land",
+     "on": "JJP",
+     "t": 3.25,
+     "power": 0.42,
+     "tex": "stone_bricks",
+     "key": "land",
+     "auto": true,
+     "seed": 789
+    },
+    {
+     "type": "land",
+     "on": "JJP",
+     "t": 5.09,
+     "power": 0.42,
+     "tex": "stone_bricks",
+     "key": "land",
+     "auto": true,
+     "seed": 790
+    }
+   ],
+   "light": "blocky-v2",
+   "gaze": {
+    "on": "JJP",
+    "who": [
+     "SISP"
+    ]
+   },
+   "props": [
+    {
+     "kind": "prison_bench",
+     "at": [
+      5,
+      0,
+      -27
+     ],
+     "yaw": 90,
+     "scale": 0.55
+    },
+    {
+     "kind": "prison_bench",
+     "at": [
+      54,
+      0,
+      -27
+     ],
+     "yaw": 90,
+     "scale": 0.55
+    },
+    {
+     "kind": "alarm_lamp",
+     "at": [
+      6.5,
+      0,
+      14
+     ],
+     "yaw": 0,
+     "scale": 0.75
+    },
+    {
+     "kind": "alarm_lamp",
+     "at": [
+      53.5,
+      0,
+      14
+     ],
+     "yaw": 0,
+     "scale": 0.75
+    },
+    {
+     "kind": "cell_door",
+     "at": [
+      12.875,
+      0,
+      -13.75
+     ],
+     "scale": 1,
+     "yaw": 0
+    },
+    {
+     "kind": "cell_door",
+     "at": [
+      42.875,
+      0,
+      -13.75
+     ],
+     "scale": 1,
+     "yaw": 0
+    }
+   ]
+  },
+  {
+   "dur": 3.933333333333333,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJP": {
+     "place": [
+      16.5,
+      -21,
+      -145
+     ],
+     "pose": "stand_worried",
+     "face": "surprise",
+     "act": [
+      {
+       "t": -1.6,
+       "face": "fear"
+      },
+      {
+       "t": -1.6,
+       "lift": 0.12,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": -1.55,
+       "pose": "point_forward",
+       "dur": 0.35,
+       "ease": "smooth"
+      },
+      {
+       "t": -0.8,
+       "lift": 0.12,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 0.13,
+       "lift": 0.12,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 0.93,
+       "lift": 0.12,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 1.25,
+       "lift": 0.5,
+       "dur": 0.3,
+       "ease": "linear"
+      },
+      {
+       "t": 2.05,
+       "lift": 0.12,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 2.85,
+       "lift": 0.12,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 3.09,
+       "lift": 0.5,
+       "dur": 0.3,
+       "ease": "linear"
+      }
+     ]
+    },
+    "SISP": {
+     "place": [
+      19.5,
+      -6.5,
+      11.689
+     ],
+     "pose": "stand_smile",
+     "face": "love",
+     "props": [
+      {
+       "kind": "spellbook",
+       "hand": "Right"
+      }
+     ],
+     "act": [
+      {
+       "t": -1.57,
+       "lift": 0.14,
+       "dur": 0.39,
+       "ease": "linear"
+      },
+      {
+       "t": -0.92,
+       "lift": 0.14,
+       "dur": 0.39,
+       "ease": "linear"
+      },
+      {
+       "t": -0.27,
+       "lift": 0.14,
+       "dur": 0.39,
+       "ease": "linear"
+      },
+      {
+       "t": 0.05,
+       "pose": "hold_item_forward",
+       "dur": 0.35,
+       "ease": "smooth"
+      },
+      {
+       "t": 0.38,
+       "lift": 0.14,
+       "dur": 0.39,
+       "ease": "linear"
+      },
+      {
+       "t": 1.03,
+       "lift": 0.14,
+       "dur": 0.39,
+       "ease": "linear"
+      },
+      {
+       "t": 1.68,
+       "lift": 0.14,
+       "dur": 0.39,
+       "ease": "linear"
+      },
+      {
+       "t": 2.33,
+       "lift": 0.14,
+       "dur": 0.39,
+       "ease": "linear"
+      },
+      {
+       "t": 2.98,
+       "lift": 0.14,
+       "dur": 0.39,
+       "ease": "linear"
+      },
+      {
+       "t": 3.63,
+       "lift": 0.14,
+       "dur": 0.39,
+       "ease": "linear"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "SISP",
+    "eye": [
+     15.8,
+     2.4,
+     -11
+    ],
+    "look": [
+     19.5,
+     3.9,
+     -6.5
+    ],
+    "fov": 56,
+    "roll": -4,
+    "zoom": 0.12
+   },
+   "light": "blocky-v2",
+   "gaze": {
+    "on": "JJP",
+    "who": [
+     "SISP"
+    ]
+   },
+   "continued": true,
+   "fx": [
+    {
+     "type": "sweat",
+     "on": "JJP",
+     "t": -1.45,
+     "seed": 786
+    },
+    {
+     "type": "sparkles",
+     "on": "SISP",
+     "t": 0.15,
+     "color": [
+      255,
+      90,
+      200
+     ],
+     "seed": 787
+    },
+    {
+     "type": "sweat",
+     "on": "JJP",
+     "t": -1.6,
+     "key": "face fear",
+     "auto": true,
+     "seed": 788
+    },
+    {
+     "type": "land",
+     "on": "JJP",
+     "t": 1.55,
+     "power": 0.42,
+     "tex": "stone_bricks",
+     "key": "land",
+     "auto": true,
+     "seed": 789
+    },
+    {
+     "type": "land",
+     "on": "JJP",
+     "t": 3.39,
+     "power": 0.42,
+     "tex": "stone_bricks",
+     "key": "land",
+     "auto": true,
+     "seed": 790
+    }
+   ],
+   "props": [
+    {
+     "kind": "prison_bench",
+     "at": [
+      5,
+      0,
+      -27
+     ],
+     "yaw": 90,
+     "scale": 0.55
+    },
+    {
+     "kind": "prison_bench",
+     "at": [
+      54,
+      0,
+      -27
+     ],
+     "yaw": 90,
+     "scale": 0.55
+    },
+    {
+     "kind": "alarm_lamp",
+     "at": [
+      6.5,
+      0,
+      14
+     ],
+     "yaw": 0,
+     "scale": 0.75
+    },
+    {
+     "kind": "alarm_lamp",
+     "at": [
+      53.5,
+      0,
+      14
+     ],
+     "yaw": 0,
+     "scale": 0.75
+    },
+    {
+     "kind": "cell_door",
+     "at": [
+      12.875,
+      0,
+      -13.75
+     ],
+     "scale": 1,
+     "yaw": 0
+    },
+    {
+     "kind": "cell_door",
+     "at": [
+      42.875,
+      0,
+      -13.75
+     ],
+     "scale": 1,
+     "yaw": 0
+    }
+   ]
+  },
+  {
+   "dur": 1.3666666666666667,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJP": {
+     "place": [
+      16.5,
+      -21,
+      -168.311
+     ],
+     "pose": "point_forward",
+     "face": "fear",
+     "act": [
+      {
+       "t": 0.08,
+       "lift": 0.12,
+       "dur": 0.5,
+       "ease": "linear"
+      },
+      {
+       "t": 0.93,
+       "lift": 0.12,
+       "dur": 0.5,
+       "ease": "linear"
+      },
+      {
+       "t": 1.35,
+       "face": "cry"
+      },
+      {
+       "t": 1.35,
+       "pose": "scared_hands_up",
+       "dur": 0.35,
+       "ease": "smooth"
+      },
+      {
+       "t": 1.45,
+       "lift": 0.3
+      },
+      {
+       "t": 2.63,
+       "lift": 0.12,
+       "dur": 0.5,
+       "ease": "linear"
+      }
+     ]
+    },
+    "SISP": {
+     "place": [
+      19.5,
+      -6.5,
+      -145
+     ],
+     "pose": "stand_smile",
+     "face": "love",
+     "props": [
+      {
+       "kind": "spellbook",
+       "hand": "Right"
+      }
+     ],
+     "act": [
+      {
+       "t": 0.1,
+       "pose": "hold_item_forward",
+       "dur": 0.35,
+       "ease": "smooth"
+      },
+      {
+       "t": 0.15,
+       "walk": [
+        [
+         20.5,
+         -5.2
+        ]
+       ],
+       "dur": 0.6
+      },
+      {
+       "t": 1.25,
+       "lift": 0.35,
+       "dur": 0.3,
+       "ease": "linear"
+      },
+      {
+       "t": 2.09,
+       "lift": 0.14,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 2.76,
+       "lift": 0.35,
+       "dur": 0.3,
+       "ease": "linear"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "SISP",
+    "eye": [
+     24.6,
+     1.5,
+     -0.5
+    ],
+    "look": [
+     19.8,
+     3.8,
+     -6
+    ],
+    "fov": 62,
+    "roll": 6,
+    "push": 0.12,
+    "punch": 0.22,
+    "punch_t": 0.85,
+    "shake": 0.35,
+    "shake_t": 0.85
+   },
+   "fx": [
+    {
+     "type": "flash",
+     "on": "SISP",
+     "t": 0.85,
+     "color": [
+      255,
+      60,
+      160
+     ],
+     "seed": 1048
+    },
+    {
+     "type": "flash",
+     "on": "JJP",
+     "t": 1.4,
+     "color": [
+      255,
+      60,
+      160
+     ],
+     "seed": 1049
+    },
+    {
+     "type": "tears",
+     "on": "JJP",
+     "t": 1.4,
+     "dur": 1.2,
+     "seed": 1050
+    },
+    {
+     "type": "tears",
+     "on": "JJP",
+     "t": 1.35,
+     "dur": 0.9,
+     "key": "face cry",
+     "auto": true,
+     "seed": 1051
+    }
+   ],
+   "light": "blocky-v2",
+   "gaze": {
+    "on": "SISP",
+    "who": [
+     "JJP"
+    ]
+   },
+   "props": [
+    {
+     "kind": "prison_bench",
+     "at": [
+      5,
+      0,
+      -27
+     ],
+     "yaw": 90,
+     "scale": 0.55
+    },
+    {
+     "kind": "prison_bench",
+     "at": [
+      54,
+      0,
+      -27
+     ],
+     "yaw": 90,
+     "scale": 0.55
+    },
+    {
+     "kind": "alarm_lamp",
+     "at": [
+      6.5,
+      0,
+      14
+     ],
+     "yaw": 0,
+     "scale": 0.75
+    },
+    {
+     "kind": "alarm_lamp",
+     "at": [
+      53.5,
+      0,
+      14
+     ],
+     "yaw": 0,
+     "scale": 0.75
+    },
+    {
+     "kind": "cell_door",
+     "at": [
+      12.875,
+      0,
+      -13.75
+     ],
+     "scale": 1,
+     "yaw": 0
+    },
+    {
+     "kind": "cell_door",
+     "at": [
+      42.875,
+      0,
+      -13.75
+     ],
+     "scale": 1,
+     "yaw": 0
+    }
+   ]
+  },
+  {
+   "dur": 1.8333333333333333,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJP": {
+     "place": [
+      16.5,
+      -21,
+      -168.311
+     ],
+     "pose": "point_forward",
+     "face": "fear",
+     "act": [
+      {
+       "t": -1.287,
+       "lift": 0.12,
+       "dur": 0.5,
+       "ease": "linear"
+      },
+      {
+       "t": -0.437,
+       "lift": 0.12,
+       "dur": 0.5,
+       "ease": "linear"
+      },
+      {
+       "t": -0.017,
+       "face": "cry"
+      },
+      {
+       "t": -0.017,
+       "pose": "scared_hands_up",
+       "dur": 0.35,
+       "ease": "smooth"
+      },
+      {
+       "t": 0.083,
+       "lift": 0.3
+      },
+      {
+       "t": 1.263,
+       "lift": 0.12,
+       "dur": 0.5,
+       "ease": "linear"
+      }
+     ]
+    },
+    "SISP": {
+     "place": [
+      19.5,
+      -6.5,
+      -145
+     ],
+     "pose": "stand_smile",
+     "face": "love",
+     "props": [
+      {
+       "kind": "spellbook",
+       "hand": "Right"
+      }
+     ],
+     "act": [
+      {
+       "t": -1.267,
+       "pose": "hold_item_forward",
+       "dur": 0.35,
+       "ease": "smooth"
+      },
+      {
+       "t": -1.217,
+       "walk": [
+        [
+         20.5,
+         -5.2
+        ]
+       ],
+       "dur": 0.6
+      },
+      {
+       "t": -0.117,
+       "lift": 0.35,
+       "dur": 0.3,
+       "ease": "linear"
+      },
+      {
+       "t": 0.723,
+       "lift": 0.14,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 1.393,
+       "lift": 0.35,
+       "dur": 0.3,
+       "ease": "linear"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJP",
+    "eye": [
+     19.4,
+     3.4,
+     -16.8
+    ],
+    "look": [
+     16.5,
+     3.8,
+     -21
+    ],
+    "fov": 64,
+    "roll": -7,
+    "zoom": 0.16,
+    "shake": 0.35,
+    "shake_t": 0.05
+   },
+   "light": "blocky-v2",
+   "gaze": {
+    "on": "SISP",
+    "who": [
+     "JJP"
+    ]
+   },
+   "continued": true,
+   "fx": [
+    {
+     "type": "flash",
+     "on": "SISP",
+     "t": -0.517,
+     "color": [
+      255,
+      60,
+      160
+     ],
+     "seed": 1048
+    },
+    {
+     "type": "flash",
+     "on": "JJP",
+     "t": 0.033,
+     "color": [
+      255,
+      60,
+      160
+     ],
+     "seed": 1049
+    },
+    {
+     "type": "tears",
+     "on": "JJP",
+     "t": 0.033,
+     "dur": 1.2,
+     "seed": 1050
+    },
+    {
+     "type": "tears",
+     "on": "JJP",
+     "t": -0.017,
+     "dur": 0.9,
+     "key": "face cry",
+     "auto": true,
+     "seed": 1051
+    }
+   ],
+   "props": [
+    {
+     "kind": "prison_bench",
+     "at": [
+      5,
+      0,
+      -27
+     ],
+     "yaw": 90,
+     "scale": 0.55
+    },
+    {
+     "kind": "prison_bench",
+     "at": [
+      54,
+      0,
+      -27
+     ],
+     "yaw": 90,
+     "scale": 0.55
+    },
+    {
+     "kind": "alarm_lamp",
+     "at": [
+      6.5,
+      0,
+      14
+     ],
+     "yaw": 0,
+     "scale": 0.75
+    },
+    {
+     "kind": "alarm_lamp",
+     "at": [
+      53.5,
+      0,
+      14
+     ],
+     "yaw": 0,
+     "scale": 0.75
+    },
+    {
+     "kind": "cell_door",
+     "at": [
+      12.875,
+      0,
+      -13.75
+     ],
+     "scale": 1,
+     "yaw": 0
+    },
+    {
+     "kind": "cell_door",
+     "at": [
+      42.875,
+      0,
+      -13.75
+     ],
+     "scale": 1,
+     "yaw": 0
+    }
+   ]
+  },
+  {
+   "dur": 1.6,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJP": {
+     "place": [
+      16.5,
+      -21,
+      -168.311
+     ],
+     "pose": "scared_hands_up",
+     "face": "cry",
+     "act": [
+      {
+       "t": 0.05,
+       "face": "cry"
+      },
+      {
+       "t": 0.05,
+       "pose": "scared_hands_up",
+       "dur": 0.35,
+       "ease": "smooth"
+      },
+      {
+       "t": 0.18,
+       "lift": 0.12,
+       "dur": 0.5,
+       "ease": "linear"
+      },
+      {
+       "t": 1.03,
+       "lift": 0.12,
+       "dur": 0.5,
+       "ease": "linear"
+      }
+     ]
+    },
+    "SISP": {
+     "place": [
+      20.5,
+      -5.2,
+      -142.431
+     ],
+     "pose": "hold_item_forward",
+     "face": "love",
+     "props": [
+      {
+       "kind": "spellbook",
+       "hand": "Right"
+      }
+     ],
+     "act": [
+      {
+       "t": 0.13,
+       "lift": 0.14,
+       "dur": 0.39,
+       "ease": "linear"
+      },
+      {
+       "t": 0.78,
+       "lift": 0.14,
+       "dur": 0.39,
+       "ease": "linear"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJP",
+    "eye": [
+     22.5,
+     7.2,
+     -16
+    ],
+    "look": [
+     16.5,
+     2.8,
+     -21
+    ],
+    "fov": 64,
+    "roll": 3,
+    "shake": 0.3,
+    "shake_t": 0.15
+   },
+   "fx": [
+    {
+     "type": "tears",
+     "on": "JJP",
+     "t": 0.05,
+     "dur": 1.4,
+     "seed": 1310
+    }
+   ],
+   "light": "blocky-v2",
+   "props": [
+    {
+     "kind": "prison_bench",
+     "at": [
+      5,
+      0,
+      -27
+     ],
+     "yaw": 90,
+     "scale": 0.55
+    },
+    {
+     "kind": "prison_bench",
+     "at": [
+      54,
+      0,
+      -27
+     ],
+     "yaw": 90,
+     "scale": 0.55
+    },
+    {
+     "kind": "alarm_lamp",
+     "at": [
+      6.5,
+      0,
+      14
+     ],
+     "yaw": 0,
+     "scale": 0.75
+    },
+    {
+     "kind": "alarm_lamp",
+     "at": [
+      53.5,
+      0,
+      14
+     ],
+     "yaw": 0,
+     "scale": 0.75
+    },
+    {
+     "kind": "cell_door",
+     "at": [
+      12.875,
+      0,
+      -13.75
+     ],
+     "scale": 1,
+     "yaw": 0
+    },
+    {
+     "kind": "cell_door",
+     "at": [
+      42.875,
+      0,
+      -13.75
+     ],
+     "scale": 1,
+     "yaw": 0
+    }
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "t": 0.12,
+   "who": "JJP",
+   "text": "[screams] Mikey! HELP! My SISTER locked me in PRISON?!",
+   "voice": "E:/ai-voice/work/ep6/takes/4b94484f1d32099cb8cd.wav",
+   "sub": false
+  },
+  {
+   "t": 4.933,
+   "who": "SISP",
+   "text": "Locked tight, JJ!",
+   "voice": "E:/ai-voice/work/ep6/takes/ced3f98a29fc9cea771f.wav",
+   "sub": false,
+   "stop": 1.8
+  },
+  {
+   "t": 6.733,
+   "who": "SISP",
+   "text": "[laughs] You're NEVER escaping MY Love Prison!",
+   "voice": "E:/ai-voice/work/ep6/takes/cfa95eb1e54c488e4220.wav",
+   "sub": false
+  },
+  {
+   "t": 10.667,
+   "who": "JJP",
+   "text": "[gasps] Wait... why is my cell PINK?! With a pink BED?!",
+   "voice": "E:/ai-voice/work/ep6/takes/5f349af937f62845d910.wav",
+   "sub": false
+  },
+  {
+   "t": 16.3,
+   "who": "SISP",
+   "text": "Lock the lasers! Dinner is at seven!",
+   "voice": "E:/ai-voice/work/ep6/takes/7e549c009513d86babfe.wav",
+   "sub": false
+  }
+ ],
+ "captions": [],
+ "audio": {
+  "sources": {
+   "game": "E:/Манйкрафт Анимации Майзен/series/sounds",
+   "voice": "E:/ai-voice/work/ep6"
+  },
+  "cues": [
+   {
+    "t": 0.12,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/bassattack.ogg",
+    "gain": -3
+   },
+   {
+    "t": 0.42,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/random/door_close.ogg",
+    "gain": -2
+   },
+   {
+    "t": 5.583,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/random/click.ogg",
+    "gain": -2
+   },
+   {
+    "t": 6.883,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/mob/evocation_illager/celebrate.ogg",
+    "gain": -7
+   },
+   {
+    "t": 7.433,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/random/pop.ogg",
+    "gain": -5
+   },
+   {
+    "t": 8.533,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/bell.ogg",
+    "gain": -5
+   },
+   {
+    "t": 10.867,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/banjo.ogg",
+    "gain": -7
+   },
+   {
+    "t": 17,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/mob/evocation_illager/cast1.ogg",
+    "gain": -4
+   },
+   {
+    "t": 17.6,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/bassattack.ogg",
+    "gain": -4
+   },
+   {
+    "t": 19.95,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/random/door_close.ogg",
+    "gain": -4
+   }
+  ]
+ },
+ "accept": [],
+ "_steps": [
+  {
+   "id": "1",
+   "t": 0
+  }
+ ],
+ "_beatOf": [
+  0,
+  0,
+  1,
+  2,
+  2,
+  3,
+  3,
+  4,
+  4,
+  5
+ ],
+ "title": "Крючок: захлопываем решётку розовой тюрьмы"
+}
