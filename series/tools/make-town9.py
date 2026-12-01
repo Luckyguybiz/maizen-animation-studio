@@ -408,6 +408,33 @@ for p in TOWN:
 for p in OUTSKIRTS:
     p['zone'] = 'outskirts'
     p['light'] = p.get('light', 'любой')
+# ---------------------------------------------------------------- every spot stands in the air
+# The world's own fills and sets played over the columns of the spots: a spot with a block at a hero's feet or head
+# fails the build (1 Dec 2026: the rock of mine10, built after the cave hall, filled the hall's south rows; the spots
+# there checked with «ground» on every shot, read as a detail, and the animator of video 10 found the stone)
+cols = {}
+for p in OUTSKIRTS:
+    for s_ in p['spots']:
+        cols[(math.floor(s_['at'][0] / S) - OX, math.floor(s_['at'][1] / S))] = s_['id']
+solid = {}
+for st in steps:
+    if 'fill' in st:
+        x0, y0, z0, x1, y1, z1 = st['fill']
+        if y1 < 1 or y0 > 2:
+            continue
+        for (bx, bz) in cols:
+            if x0 <= bx + OX <= x1 and z0 <= bz <= z1:
+                for y in range(max(1, y0), min(2, y1) + 1):
+                    solid[(bx, bz, y)] = st['block']
+    elif 'set' in st:
+        x, y, z = st['set']
+        if 1 <= y <= 2 and (x - OX, z) in cols:
+            solid[(x - OX, z, y)] = st['block']
+FLAT = ('air', 'rail', 'red_carpet', 'white_carpet', 'cobweb', 'short_grass', 'fern', 'dandelion', 'poppy', 'cornflower', 'red_mushroom', 'brown_mushroom', 'lily_pad')
+bad = [f"{name}: {solid[(bx, bz, y)]} на высоте {y}" for (bx, bz), name in cols.items() for y in (1, 2) if solid.get((bx, bz, y), 'air').split('[')[0] not in FLAT]
+if bad:
+    raise SystemExit('точки в блоках (герой там стоит в камне):\n  ' + '\n  '.join(bad))
+
 water = [{'id': w['id'], 'area': [(w['area'][0] + OX) * S, w['area'][1] * S, (w['area'][2] + OX + 1) * S, (w['area'][3] + 1) * S], 'top': 0} for w in WATER]
 with open(os.path.join(HERE, '..', 'world', 'town9-places.json'), 'w', encoding='utf-8') as f:
     json.dump({'worlds': ['series/world/town.json', 'series/world/outskirts9.json'], 'units': 'studs (a block is 2.5)', 'hub': {},
