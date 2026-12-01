@@ -18,7 +18,7 @@ beat low VAMP2 dur=1.8 cast=VAMP2,VAMP3 | VAMP2 walk -92,14 @0.0 dur=1.7 | VAMP3
 beat face JJ dur=1.6 cast=JJ | JJ face fear @0.1 | JJ pose scared_hands_up @0.3 | fx sweat JJ @0.4
 beat wide JJ dur=2.4 cast=JJ,MIK | MIK hold medallion | JJ walk -62,0 run @0.0 dur=2.2 | MIK walk -59,2 run @0.1 dur=2.2 | fx dust JJ @0.3 tex=stone_bricks
 beat medium VAMP1 dur=2.0 cast=VAMP1,VAMP4 | VAMP1 lift 0.5 @0.1 | VAMP4 lift 0.5 @0.2 | VAMP1 walk -74,-2 run @0.0 dur=1.9 | VAMP4 walk -70,2 run @0.1 dur=1.9
-beat medium MIK cast=MIK,JJ | set JJ at=-52,0,-90 pose=run_scared | set MIK at=-49,2,-90 pose=run_scared | MIK face fear @0.1 | MIK: Where are we even GOING?!
+beat medium MIK cast=MIK,JJ | set JJ at=-52,0,-90 pose=stand_worried | set MIK at=-49,2,-90 pose=stand_worried | MIK face fear @0.1 | MIK: Where are we even GOING?!
 beat full VAMP3 dur=2.2 cast=VAMP3,PAT | set VAMP3 at=-36,6,-90 pose=vamp_creep face=smug | VAMP3 walk -33,4.2 run @0.0 dur=0.7 | VAMP3 pose bite_lunge @0.75 | fx crit PAT @0.8 | PAT pose flinch @0.8 | PAT pose dizzy_sway @1.3 | PAT face dizzy @1.3 | fx spell PAT @1.0 dur=1.2 color=200,30,40 | snd random/pop @0.8 -6
 beat close JJ cast=JJ | JJ face surprise @0.1 | JJ pose point_forward @0.2 | JJ: The hospital! Doctors fix EVERYTHING!
 beat wide JJ dur=2.2 cast=JJ,MIK,PAT | set JJ at=-33,2,-90 pose=carry_front | set MIK at=-28,2,-90 pose=carry_front | set PAT at=-30.5,2,-90 pose=dizzy_sway face=dizzy | JJ walk -11,0 run @0.0 dur=2.0 | MIK walk -6,0 run @0.0 dur=2.0 | PAT walk -8.5,0 run @0.0 dur=2.0
@@ -101,7 +101,7 @@ beat full MIK dur=1.6 cast=MIK | MIK pose wind_up_r @0.0 | MIK pose throw_up_r @
 beat medium SISV dur=2.0 cast=SISV | set SISV at=50,-12,-90,3 pose=float_hover face=surprise | SISV hold bouquet | SISV pose hold_item_forward @0.3 | SISV face joy @0.9 | fx hearts SISV @1.0 dur=0.9 rate=2
 beat close SISV cast=SISV | SISV hold bouquet | SISV face joy @0.0 | SISV face anger @1.2 | SISV: Flowers? For me? ...Wait. Come BACK!
 beat wide JJ dur=2.2 cast=JJ,MIK | JJ walk 40,2 run @0.0 dur=2.0 | MIK walk 43,3 run @0.1 dur=2.0
-beat medium MIK cast=MIK,JJ | set JJ at=30,0,90 pose=run_scared | set MIK at=33,2,90 pose=run_scared | MIK face smug @0.1 | MIK: Girls love flowers. Even vampire ones!
+beat medium MIK cast=MIK,JJ | set JJ at=30,0,90 pose=stand_worried | set MIK at=33,2,90 pose=stand_worried | MIK face smug @0.1 | MIK: Girls love flowers. Even vampire ones!
 accept slide MIK 5 замах и бросок букета, ноги на месте
 accept ground SISV 2 сестра-вампир летит
 accept ground SISV 6 сестра-вампир висит в воздухе
