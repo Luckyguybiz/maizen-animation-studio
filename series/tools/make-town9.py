@@ -209,6 +209,10 @@ WI.spot('cauldron_e', 7, 1.25, -15, 1.25, 'у котла с востока, ли
 
 # ---- cave_hall: x -18..18, z -18..18 studs, 6 blocks high: the pedestal at (0, 0), the wall with the glowing writing
 # along z -18, the way out in the south wall (0, 18), a crack in the ceiling over (6, -6)
+# (the rock of mine10 first: built after the hall it filled the hall's south part and its way out, the animator of
+# video 10, 1 Dec 2026; the hall and the tunnel are dug after both rocks)
+M10 = Set('mine10', 24, -65, 'шахта ролика 10: туннель вдоль x от входа (0,0) до (90,0), рельсы по z = 0; в конце поворот на север в южную дверь зала пещеры')
+rock(M10, -3, -6, 38, 6, 6)
 H = Set('cave_hall', 60, -75, 'зал пещеры x -17.5..17.5, z -17.5..17.5, высота 6 блоков: постамент (0,0) высотой 2.5, надпись на северной стене, выход в южной стене (0,18), трещина над (6,-6)')
 rock(H, -10, -10, 9, 9, 9, 'stone')
 H.fill(-7, 1, -7, 6, 6, 6, 'air'); H.fill(-7, 0, -7, 6, 0, 6, 'stone')
@@ -233,8 +237,6 @@ H.spot('door', 0, 10, 0, -17, 'у выхода, лицом в зал', True); H.
 
 # ---- mine10: the back way into the cave of video 10, along x from (0, 0) to (90, 0); its far end opens north into
 # the hall's south door
-M10 = Set('mine10', 24, -65, 'шахта ролика 10: туннель вдоль x от входа (0,0) до (90,0), рельсы по z = 0; в конце поворот на север в южную дверь зала пещеры')
-rock(M10, -3, -6, 38, 6, 6)
 tunnel(M10, 36)
 M10.fill(-3, 1, -2, -1, 3, 2, 'air')
 M10.fill(35, 1, -3, 36, 3, -3, 'air'); M10.fill(35, 0, -3, 36, 0, -3, 'gravel')   # to the hall's door
