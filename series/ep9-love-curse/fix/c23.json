@@ -2,7 +2,45 @@
  "0": {
   "_try": 5,
   "az": -40,
-  "lens": "medium"
+  "lens": "point",
+  "set": {
+   "WITCH": {
+    "props": [
+     {
+      "kind": "ring",
+      "hand": "Right"
+     }
+    ]
+   },
+   "MIKC": {
+    "place": [
+     1101.5,
+     -161.5,
+     0
+    ],
+    "pose": "kick_front",
+    "face": "anger",
+    "props": [
+     {
+      "kind": "bouquet",
+      "hand": "Right"
+     }
+    ]
+   }
+  },
+  "cut": false,
+  "eye": [
+   1088,
+   6.5,
+   -186
+  ],
+  "look": [
+   1101,
+   3,
+   -166
+  ],
+  "fov": 60,
+  "auto": false
  },
  "1": {
   "_try": 5,
@@ -14,7 +52,63 @@
   "_try": 5,
   "az": -40,
   "lens": "full",
-  "crowd": "36% -> 19%"
+  "crowd": "36% -> 19%",
+  "acts": {
+   "WITCH": [
+    {
+     "t": 0,
+     "pose": "stand_neutral",
+     "dur": 0.05
+    },
+    {
+     "t": 0,
+     "walk": [
+      [
+       1097.5,
+       -168
+      ]
+     ],
+     "dur": 0.5
+    },
+    {
+     "t": 0.6,
+     "pose": "pull_back",
+     "dur": 0.35,
+     "ease": "smooth"
+    }
+   ],
+   "MIKC": [
+    {
+     "t": 0,
+     "walk": [
+      [
+       1102.5,
+       -168
+      ]
+     ],
+     "dur": 0.5
+    },
+    {
+     "t": 0.6,
+     "pose": "pull_back",
+     "dur": 0.35,
+     "ease": "smooth"
+    }
+   ],
+   "JJ": [
+    {
+     "t": 0.7,
+     "pose": "squeezed",
+     "dur": 0.35,
+     "ease": "smooth"
+    },
+    {
+     "t": 0.8,
+     "cycle": "shake",
+     "cdur": 1.4
+    }
+   ]
+  }
  },
  "4": {
   "_try": 5,
@@ -30,6 +124,27 @@
   {
    "gap": "slide MIKC@2",
    "why": "резкая смена позы: ступни сдвигаются на долю шага"
+  },
+  {
+   "gap": "slide WITCH",
+   "beat": 2,
+   "cut": 0,
+   "cuts": 0,
+   "why": "ведьма вскакивает с колена и тянет JJ к себе: ступни переставляются"
+  },
+  {
+   "gap": "wall WITCH",
+   "beat": 2,
+   "cut": 0,
+   "cuts": 0,
+   "why": "ведьма встаёт с колена: ступня касается пола на кадр"
+  },
+  {
+   "gap": "ground WITCH",
+   "beat": 2,
+   "cut": 0,
+   "cuts": 0,
+   "why": "ведьма встаёт с колена"
   }
  ]
 }
