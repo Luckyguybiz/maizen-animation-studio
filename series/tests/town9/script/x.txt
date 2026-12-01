@@ -1,0 +1,7 @@
+=== x1 | Вода по пояс, яма, свет, дождь, дым | light=blocky-day
+cast JJ MIK
+put JJ 1250,75,180,-2.5 stand_neutral calm
+put MIK 1250,112.5,0 stand_neutral calm
+beat medium JJ dur=2.0 | JJ face fear @0.1 | fx rain JJ @0.2 color=80,120,255
+beat medium MIK dur=2.0 | MIK lift -1.5 @0.2 dur=0.5 | fx smoke MIK @0.3 color=180,80,255
+beat wide MIK dur=2.0 | light blocky-moon | MIK pose sit_relaxed @0.1 | MIK walk 1270,112.5 @0.3 dur=1.2
