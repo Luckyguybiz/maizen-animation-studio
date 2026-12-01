@@ -191,6 +191,16 @@ function propOf(tok0) {
   return pr;
 }
 
+/** the length of a take (a PCM wav: its data chunk over the byte rate), null without one */
+function wavSeconds(f) {
+  try {
+    if (!f || !fs.existsSync(f)) return null;
+    const b = fs.readFileSync(f), rate = b.readUInt32LE(28);
+    for (let o = 12; o + 8 <= b.length;) { const id = b.toString('ascii', o, o + 4), n = b.readUInt32LE(o + 4); if (id === 'data') return n / rate; o += 8 + n + (n % 2); }
+  } catch { /* not a wav */ }
+  return null;
+}
+
 function addAct(b, who, act) { (b.acts ??= {})[who] ??= []; b.acts[who].push(act); }
 
 function clause(b, c, where) {
@@ -327,7 +337,17 @@ export function buildScene(sc, takes, opts = {}) {
     // the 8-minute cut: the first line of a beat starts at most 0.15 s after the cut (the standard's «late»: up to 0.2)
     if (beat.say && (beat.say.t ?? 0) > 0.15) beat.say = { ...beat.say, t: 0.15 };
     // ... and a scene opens on the place: the first beat a wide shot of 2.2 s at least (the hook v01 opens on its own)
-    if (i === 0 && sc.id !== 'v01' && beat.lens !== 'point') { beat.lens = 'wide'; beat.cut = false; if (!(beat.dur >= 2.2)) beat.dur = 2.2; }
+    // (inside JJ's room, x -52.5..-35, z -38..-20, a wide lens stands in the walls: the opener is the room from its
+    // corner by the window, the eye episode 1 used there, s01 and s05, looking at the middle of the heroes)
+    if (i === 0 && sc.id !== 'v01' && beat.lens !== 'point') {
+      const pts = Object.values(standing).map((p) => p.place);
+      const room = pts.length && pts.every(([x, z]) => x > -52.5 && x < -35 && z > -38 && z < -20);
+      if (room) {
+        const cx = pts.reduce((t, p) => t + p[0], 0) / pts.length, cz = pts.reduce((t, p) => t + p[1], 0) / pts.length;
+        Object.assign(beat, { lens: 'point', eye: [-36.8, 5.6, -36.2], look: [cx, 3.2, cz], fov: 58, cut: false, auto: false });
+      } else { beat.lens = 'wide'; beat.cut = false; }
+      if (!(beat.dur >= 2.2)) beat.dur = 2.2;
+    }
     const before = st.shots.length;
     try { st.beat(beat); } catch (e) { throw new Error(`${where}: ${e.message}`); }
     for (let k = before; k < st.shots.length; k++) { beatOf[k] = i; doorsOf[k] = doorState; }
@@ -381,12 +401,14 @@ export function buildScene(sc, takes, opts = {}) {
   // second), and the hero of the last shot looks round and back in it (the standard's «pause» and «idle»)
   {
     const last = plan.shots[plan.shots.length - 1], ends = plan.shots.reduce((t, x) => t + x.dur, 0);
-    const lineEnd = Math.max(0, ...(plan.lines ?? []).map((l) => l.t + Math.max(1, l.text.replace(/\[[^\]]*\]/g, '').split(/\s+/).filter(Boolean).length / 2.7)));
+    const lineEnd = Math.max(0, ...(plan.lines ?? []).map((l) => l.t + (wavSeconds(l.voice) ?? Math.max(1, l.text.replace(/\[[^\]]*\]/g, '').split(/\s+/).filter(Boolean).length / 2.7))));
     const was = last?.dur ?? 0;
     if (last) last.dur = Math.round((last.dur + Math.max(0, lineEnd + 1.6 - ends)) * 1000) / 1000;
     const hero = last?.cam?.on, ha = hero && last.actors?.[hero];
     if (ha && last.dur - was > 1) (ha.act ??= []).push({ t: Math.round((was + 0.35) * 100) / 100, turn: 30, dur: 0.45 }, { t: Math.round((was + 1.1) * 100) / 100, turn: -30, dur: 0.45 });
   }
+  // the face of vampire Mikey: as the prison accepted Mikey's costumes (the sick face is not used in the series)
+  if (Object.values(plan.cast ?? {}).some((c) => c.role === 'mikey_vampire')) plan.accept.push({ gap: 'face art mikey_vampire', why: 'замечание к лицу sick (зелень на 79% кожи вместо 80%): родная улыбка Майки, лицо sick в серии не используется' });
   plan.title = sc.title;
   return { plan, wanted: st.wanted.map((w) => ({ ...w, scene: sc.id, key: takeKey(w.voice, VOICE_MODEL.model, VOICE_MODEL.stability, VOICE_MODEL.similarity, w.text) })) };
 }
@@ -467,6 +489,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   fs.mkdirSync(path.join(EP, 'scenes'), { recursive: true });
   fs.writeFileSync(path.join(EP, 'scenes', 'film-list.txt'), list.join('\n') + '\n');
   fs.mkdirSync(path.join(EP, 'voice'), { recursive: true });
-  if (!only) fs.writeFileSync(path.join(EP, 'voice', 'wanted.json'), JSON.stringify(wanted, null, 1));
+  // (all lines have takes: the wanted list of the order stays as it was, the record of what was ordered)
+  if (!only && wanted.length) fs.writeFileSync(path.join(EP, 'voice', 'wanted.json'), JSON.stringify(wanted, null, 1));
   console.log(`итого ${n} сцен, ${(total / 60).toFixed(1)} мин, без дубля ${wanted.length}`);
 }

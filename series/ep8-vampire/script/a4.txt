@@ -3,64 +3,77 @@
 
 === v12 | «Ты первый!» — «Нет, ты!» | light=blocky-sunset
 cast JJV MIKV SISL MIK
-put JJV -114,15,0 stand_worried worry
-put MIKV -108,15,0 stand_worried worry
-put SISL -111,13,0 hold_item_forward worry
+put JJV -114,16.5,180 stand_worried worry
+put MIKV -108,16.5,180 stand_worried worry
+put SISL -111,16.5,180 hold_item_forward worry
 put MIK off
+accept wall MIK 10 Майки садится у бортика: ноги в 0.3 стада от плиты
+accept slide MIK 10 облачко превращения: Майки садится
+accept gaze SISL 11 сестра смотрит на вылеченного Майки, пока JJ говорит
 beat medium JJV | JJV face sad @0.2 | JJV pose hand_on_chest @0.3 | JJV: Give it to Mikey. He got bitten because of me.
 beat close MIKV | MIKV face anger @0.2 | MIKV pose cop_stop @0.3 | MIKV: No way! You wore the cape first! YOU drink it!
-beat medium SISL | SISL drop | SISL pose throw_up_r @0.2 | prop potion -111,4,13 0 0.3 to=-108,4,15 tm=0.3 dur=0.5 arc=1.2 t1=0.8 | MIKV hold potion scale=0.25 | SISL: Decide FAST, boys!
+beat medium SISL | SISL drop | SISL pose throw_up_r @0.2 | prop potion -111,4,18 0 0.3 to=-108,4,18 tm=0.3 dur=0.5 arc=1.2 t1=0.8 | MIKV hold potion scale=0.25 | SISL: Decide FAST, boys!
 beat wide SISL dur=2.0 | fx flash SISL @0.3 color=255,200,150 | SISL pose look_up @0.3 | SISL@0.4: The sun is almost here! | snd note/bell @0.4 -6 | snd note/bell @1.2 -6
-beat wide MIKV dur=2.0 | MIKV drop | MIKV pose throw_up_r @0.2 | prop potion -108,4,15 0 0.3 to=-114,4,15 tm=0.3 dur=0.5 arc=1.5 t1=0.8 | JJV hold potion scale=0.25 | MIKV@0.2: You first! | snd random/bow @0.3 -8
-beat wide JJV dur=2.0 | JJV drop | JJV pose throw_up_r @0.2 | prop potion -114,4,15 0 0.3 to=-108,4,15 tm=0.3 dur=0.5 arc=1.5 t1=0.8 | MIKV hold potion scale=0.25 | JJV@0.2: No, YOU first! | snd random/bow @0.3 -8
-beat close MIKV | MIKV drop | MIKV pose throw_up_r @0.1 | MIKV: [shouts] Catch, JJ! | prop potion -108,4,15 0 0.3 to=-111,9,15 tm=0.2 dur=0.6 arc=3
-beat wide JJV dur=2.2 | prop potion -111,9,15 0 0.3 to=-111,4,15 tm=0.0 dur=0.6 | JJV walk -111.5,15 run @0.0 dur=0.6 | MIKV walk -110.5,15 run @0.0 dur=0.6 | fx crit JJV @0.7 | snd damage/hit1 @0.7 -6 | fx flash JJV @0.9 color=255,160,220 | snd damage/hit2 @0.9 -4 | JJV@0.7: Ow! | MIKV@0.8: Ow!
-beat full MIK cast=MIK,JJV | set MIKV off | set MIK at=-110.5,15,0 pose=sit_dizzy face=dizzy | fx sparkles MIK @0.1 color=255,160,220 | fx poof MIK @0.1 | MIK@0.6: My fangs! They're GONE! | snd random/levelup @0.4 -8
+beat wide MIKV dur=2.0 | MIKV drop | MIKV pose throw_up_r @0.2 | prop potion -108,4,18 0 0.3 to=-114,4,18 tm=0.3 dur=0.5 arc=1.5 t1=0.8 | JJV hold potion scale=0.25 | MIKV@0.2: You first! | snd random/bow @0.3 -8
+beat wide JJV dur=2.0 | JJV drop | JJV pose throw_up_r @0.2 | prop potion -114,4,18 0 0.3 to=-108,4,18 tm=0.3 dur=0.5 arc=1.5 t1=0.8 | MIKV hold potion scale=0.25 | JJV@0.2: No, YOU first! | snd random/bow @0.3 -8
+beat close MIKV | MIKV drop | MIKV pose throw_up_r @0.1 | MIKV: [shouts] Catch, JJ! | prop potion -108,4,18 0 0.3 to=-111,9,18 tm=0.2 dur=0.6 arc=3
+beat wide JJV dur=2.2 | prop potion -111,9,18 0 0.3 to=-111,4,18 tm=0.0 dur=0.6 | JJV walk -111.5,16.5 run @0.0 dur=0.6 | MIKV walk -110.5,16.5 run @0.0 dur=0.6 | fx crit JJV @0.7 | snd damage/hit1 @0.7 -6 | fx flash JJV @0.9 color=255,160,220 | snd damage/hit2 @0.9 -4 | JJV@0.7: Ow! | MIKV@0.8: Ow!
+beat full MIK cast=MIK,JJV | set MIKV off | set MIK at=-108.5,16.5,180 pose=sit_dizzy face=dizzy | fx sparkles MIK @0.1 color=255,160,220 | fx poof MIK @0.1 | MIK@0.6: My fangs! They're GONE! | snd random/levelup @0.4 -8
 beat close MIK | MIK face joy @0.2 | MIK pose cheer_arms_up @0.4 | MIK: I'm a normal turtle again!
 beat face JJV | JJV face fear @0.2 | JJV pose look_down @0.3 | JJV: But I'm still... a vampire. | fx tears JJV @0.6 dur=1.4 | snd note/bass @0.5 -6
 
 === v13 | Первый луч | light=blocky-sunset
 cast JJV MIK SISL JJ
 put JJ off
-put JJV -111.5,15,0 stand_worried fear
-put MIK -110.5,15,0 sit_dizzy joy
-put SISL -108,12,0 stand_worried fear
+put JJV -111.5,16.5,180 stand_worried fear
+put MIK -108.5,16.5,180 sit_dizzy joy
+put SISL -115.5,16.5,180 stand_worried fear
+accept wall JJ 10 JJ садится на землю у бортика: ноги в 0.3 стада от края плиты, не в ней
+accept slide MIK 7 рывок плаща: Майки падает назад
+accept slide SISL 7 рывок плаща: сестра падает назад
+accept slide MIK 9 Майки вскакивает после падения
+accept slide JJ 10 JJ садится после превращения
+accept slide SISL 11 сестра поднимается после падения
 beat medium SISL | SISL face worry @0.2 | SISL pose point_forward @0.3 | SISL: The potion was for the BITE. Your curse is the CAPE!
 beat close MIK | set MIK pose=stand_neutral | MIK face anger @0.2 | MIK: Then the cape comes off. Right now!
 beat close JJV | JJV face fear @0.1 | JJV pose pull_back @0.2 | JJV: It's stuck! It's been stuck all night! | fx sweat JJV @0.4
 beat wide JJV dur=2.0 | fx flash JJV @0.3 color=255,230,150 | JJV pose scared_hands_up @0.3 | JJV face fear @0.3 | JJV@0.4: [screams] The SUN! | cam shake=0.3 shake_t=0.4
-beat medium MIK | MIK walk -111,16 @0.0 dur=0.4 | MIK pose pull_back @0.5 | SISL walk -112,16 @0.1 dur=0.4 | SISL pose pull_back @0.6 | MIK@0.4: Pull, sis! PULL! | snd random/bow @0.6 -8
+beat medium MIK | MIK walk -109.4,16.5 @0.0 dur=0.4 | MIK pose pull_back @0.6 | SISL walk -113.6,16.5 @0.1 dur=0.4 | SISL pose pull_back @0.6 | MIK@0.4: Pull, sis! PULL! | snd random/bow @0.6 -8
 beat close JJV | JJV face cry @0.1 | JJV pose hug @0.2 | JJV: Hold on to me! Don't let go!
 beat wide JJV dur=2.2 | fx smoke JJV @0.4 | fx poof JJV @0.6 | fx flash JJV @0.6 color=255,255,255 | MIK pose fall_back @0.7 | SISL pose fall_back @0.8 | fx land MIK @1.0 | snd random/explode1 @0.6 -12 | MIK@0.8: Whoa!
-beat full JJ cast=JJ,MIK,SISL | set JJV off | set JJ at=-111.5,15,0 pose=sit_dizzy face=dizzy | fx sparkles JJ @0.2 color=255,230,150 | fx dizzy JJ @0.2 dur=1.2 | JJ@0.8: Did it... work?
+beat full JJ cast=JJ,MIK,SISL | set JJV off | set JJ at=-111.5,16.5,180 pose=sit_dizzy face=dizzy | fx sparkles JJ @0.2 color=255,230,150 | fx dizzy JJ @0.2 dur=1.2 | JJ@0.8: Did it... work?
 beat close MIK | MIK face joy @0.2 | MIK pose cheer_arms_up @0.3 | MIK: Your eyes are BLUE! You're JJ again!
 beat close JJ | JJ face joy @0.2 | JJ pose cheer_arms_up @0.3 | JJ: [laughs] And the sun feels WARM! | fx hearts JJ @0.4 dur=1.4 rate=2
-beat medium SISL | SISL face joy @0.2 | SISL pose cheer_arms_up @0.3 | SISL: The cape is GONE! Just smoke! | fx smoke SISL @0.4 at=-111,4,16
+beat medium SISL | SISL face joy @0.2 | SISL pose cheer_arms_up @0.3 | SISL: The cape is GONE! Just smoke! | fx smoke SISL @0.4 at=-111.5,4,16.5
 
 === v14 | Утро: торт снова торт | light=blocky-plain
 cast JJ MIK SISL
-put JJ -111.5,15,0 stand_smile joy
-put MIK -108,15,0 carry_front joy
-put SISL -114,13,0 stand_smile joy
+put JJ -111.5,16.5,180 stand_smile joy
+put MIK -108,16.5,180 carry_front joy
+put SISL -114,16.5,180 stand_smile joy
+accept hand JJ 6 JJ кусает торт: торт у лица, так задумано
+accept gaze JJ 8 сестра уходит спать, мальчики смотрят друг на друга
+accept gaze MIK 8 сестра уходит спать, мальчики смотрят друг на друга
 beat wide JJ dur=2.2 | JJ pose hug @0.3 | MIK pose hug @0.3 | SISL pose hug @0.4 | JJ@0.3: Thanks, sis. Thanks, Mikey. | fx hearts JJ @0.6 dur=1.4 rate=2 | snd note/harp2 @0.4 -8
 beat close SISL | SISL face smug @0.2 | SISL pose hands_on_hips @0.3 | SISL: You owe me ONE cupcake. NOT a bite.
 beat close JJ | JJ face sad @0.2 | JJ: Mikey... I'm sorry I bit you. | JJ pose hand_on_chest @0.3
-beat close MIK | MIK face smug @0.2 | MIK: Are you kidding? I could FLY! Best night ever!
+beat close MIK | MIK face smug @0.2 | MIK pose power_spread @0.3 | MIK: Are you kidding? I could FLY! Best night ever!
 beat medium MIK | MIK hold cake scale=0.4 | MIK pose hold_item_forward @0.2 | MIK: Breakfast cake?
 beat close JJ | JJ hold cake scale=0.4 | JJ pose eat_bite @0.2 | fx eat JJ @0.3 | JJ face love @0.8 | JJ: It tastes like CAKE again! | snd random/eat1 @0.3 -6
 beat close MIK | MIK face laugh @0.2 | MIK pose laugh_bend @0.3 | MIK: [laughs] Welcome back, buddy!
-beat medium SISL | SISL face closed @0.2 | SISL pose stand_worried @0.3 | SISL: [yawns] Great. I'm going to sleep for a week. | SISL walk -100,8 @1.4 dur=1.0
+beat medium SISL | SISL face closed @0.2 | SISL pose stand_worried @0.3 | SISL: [yawns] Great. I'm going to sleep for a week. | SISL walk -100,16.5 @1.4 dur=1.0
 beat wide JJ dur=2.0 | JJ pose cheer_arms_up @0.3 | MIK pose cheer_arms_up @0.4 | JJ@0.4: Best sunrise EVER! | fx sparkles JJ @0.5 | snd note/harp @0.4 -8
 
 === v15 | Финал: посылка для Майки | light=blocky-plain
 cast JJ MIK
-put JJ -111.5,15,0 stand_smile joy
-put MIK -108,15,0 stand_smile joy
-beat wide MIK dur=2.2 | prop bat_mail -96,1.6,30 0 0.0625 to=-108,4.6,15.5 tm=0.1 dur=1.6 | snd mob/bat/takeoff @0.1 -6 | MIK face surprise @0.9 | MIK@1.0: Another bat?!
+put JJ -111.5,16.5,180 stand_smile joy
+put MIK -108,16.5,180 stand_smile joy
+accept gaze MIK 8 Майки убегает от костюма оборотня и не оглядывается
+beat wide MIK dur=2.2 | prop bat_mail -96,1.6,30 0 0.0625 to=-107,5.4,18.8 tm=0.1 dur=1.6 | snd mob/bat/takeoff @0.1 -6 | MIK face surprise @0.9 | MIK@1.0: Another bat?!
 beat close MIK | MIK hold letter scale=0.28 | MIK pose hold_item_forward @0.2 | MIK: "For Mikey. A WEREWOLF costume."
 beat close JJ | JJ face surprise @0.2 | JJ: Who sends these things?! | fx emote JJ @0.4 icon=question dur=1.0
 beat medium MIK | MIK face fear @0.2 | MIK pose look_left @0.3 | MIK: And why do they all come at NIGHT?!
 beat wide JJ dur=2.0 | JJ pose laugh_bend @0.2 | JJ face laugh @0.2 | JJ@0.3: [laughs] Because it's more fun! | MIK pose scared_hands_up @0.6
-beat face MIK | MIK face fear @0.1 | MIK pose scream_arms_up @0.1 | MIK: [screams] NOT AGAIN! | cam shake=0.5 shake_t=0.2 | fx sweat MIK @0.2
-beat close JJ | JJ face smug @0.2 | JJ pose point_laugh @0.3 | JJ: [laughs] Come on, Mikey... put it on!
-beat wide MIK dur=2.2 | MIK walk -90,8 run @0.1 dur=1.4 | JJ walk -98,10 run @0.4 dur=1.4 | MIK@0.2: NEVER! | JJ@0.6: [laughs] Just for one night! | fx dust MIK @0.4 tex=stone_bricks
+beat face MIK | MIK face fear @0.1 | MIK pose scream_arms_up @0.1 | MIK pose jolt_startle @1.0 | MIK: [screams] NOT AGAIN! | cam shake=0.5 shake_t=0.2 | fx sweat MIK @0.2
+beat close JJ | JJ face smug @0.2 | JJ pose point_laugh @0.3 | JJ pose laugh_bend @1.6 | JJ: [laughs] Come on, Mikey... put it on!
+beat wide MIK dur=2.2 | MIK walk -92,18 run @0.1 dur=1.4 | JJ walk -98,18.5 run @0.4 dur=1.4 | MIK@0.2: NEVER! | JJ@0.6: [laughs] Just for one night! | fx dust MIK @0.4 tex=stone_bricks
