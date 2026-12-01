@@ -12,6 +12,7 @@
 //
 //   node studio/bin/ai-watch.mjs start            запустить в фоне (если уже работает, ничего не делает)
 //   node studio/bin/ai-watch.mjs stop | status
+//   node studio/bin/ai-watch.mjs focus ep6-prison,ep8-vampire --why "..." | focus --clear   критик только по этим фильмам
 //   node studio/bin/ai-watch.mjs pause --why "..." [--what critic,lines,classify] [--hours N | --until 2026-11-26T08:00]
 //                                                  пауза работы моделей (без --what: всё); resume [--what ...] снимает
 //   node studio/bin/ai-watch.mjs review <ролик.mp4 | plan.json | ключ сцены>   поставить проверку вне очереди изменений
@@ -66,6 +67,14 @@ if (cmd === 'status') {
   const st = readJson(W.STATUS_FILE, null);
   const P = W.pauses();
   console.log(JSON.stringify({ running: !!W.watcherPid(), pid: W.watcherPid() || null, ...(st || {}), pause: P.any ? W.pauseText(P.any) : null, criticPause: P.critic, fuse: W.fuseLast(3) }, null, 1));
+  process.exit(0);
+}
+if (cmd === 'focus') {
+  // ai-watch.mjs focus ep6-prison,ep8-vampire --why "..." : the critic looks only at these films; focus --clear: at all
+  const list = process.argv.includes('--clear') ? [] : String(process.argv[3] || '').split(',').map((x) => x.trim()).filter((x) => x && !x.startsWith('--'));
+  const arg = (k) => { const i = process.argv.indexOf(`--${k}`); return i > 0 ? process.argv[i + 1] : undefined; };
+  const f = W.setFocus(list, { why: arg('why'), by: arg('session') || process.env.MAIZEN_SESSION || '' });
+  console.log(f ? `критик смотрит только: ${f.critic.join(', ')}` : 'критик смотрит все фильмы');
   process.exit(0);
 }
 if (cmd === 'pause' || cmd === 'resume') {
@@ -318,6 +327,8 @@ function scan(state, first) {
   const critic = [], lines = [];
   for (const tg of W.targets()) {
     const dir = tg.dir, key = tg.key;
+    // (a film out of focus, data/ai/focus.json: its videos wait, unmarked, until the focus is taken off)
+    if (!W.inFocus(key)) continue;
     for (const v of W.sceneVideos(dir)) {
       const rel = path.relative(path.dirname(path.dirname(SELF)), v.file).split(path.sep).join('/');
       const rec = state.videos[rel] || (state.videos[rel] = {});

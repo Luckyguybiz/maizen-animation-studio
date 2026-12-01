@@ -148,6 +148,17 @@ export function sceneReport(key) {
 // Урок 25.11.2026, 22:31: на паузе стоял только критик, вычитка реплик пошла посреди перерисовок, висела 7 минут при
 // оценке 53 с, держала видеокарту и память; студия отвечала по 19 с, сайт упал, машина перезагрузилась.
 export const PAUSE_FILE = path.join(AI_DIR, 'pause.json');
+// data/ai/focus.json: { critic: ["ep6-prison", "ep8-vampire"], why, by, at }: the critic looks only at the films in work
+// (the coordinator, 1 Dec 2026: two new films in 12 hours; the released films' parts waited in its queue since 25.11)
+export const FOCUS_FILE = path.join(AI_DIR, 'focus.json');
+export function focus() { try { const f = JSON.parse(fs.readFileSync(FOCUS_FILE, 'utf8')); return Array.isArray(f.critic) && f.critic.length ? f : null; } catch { return null; } }
+/** is a target (its key, ep6-prison/m03) one the critic looks at now */
+export function inFocus(key) { const f = focus(); return !f || f.critic.some((x) => key === x || String(key).startsWith(`${x}/`)); }
+export function setFocus(list, o = {}) {
+  if (!list.length) { try { fs.unlinkSync(FOCUS_FILE); } catch { /* */ } return null; }
+  const f = { critic: list, why: o.why || '', by: o.by || '', at: new Date().toISOString() };
+  fs.mkdirSync(AI_DIR, { recursive: true }); fs.writeFileSync(FOCUS_FILE, JSON.stringify(f, null, 1)); return f;
+}
 export const PAUSE_KINDS = { critic: 'критик кадров', lines: 'вычитка реплик', classify: 'разметка заметок' };
 function pauseFile() {
   try {
