@@ -41,13 +41,12 @@ beat face JJ cast=JJ | JJ pose recoil_back @0.1 | JJ face fear @0.0 | JJ: How di
 cast JJ MIK
 put JJ -3,15,0 stand_neutral calm
 put MIK 2,16,0 stand_smile joy
-prop pedestal 0,0,0 0 1
 beat wide JJ dur=2.4 | prop medallion 0,2.7,0 0 0.6 | tag 0.1 2.2 THIS MORNING | JJ hold torch | JJ walk -3,7 @0.1 dur=2.0 | MIK walk 2,8 @0.3 dur=2.0 | snd step/stone4 @0.4 -8 | snd step/stone2 @1.1 -8
 beat close MIK dur=1.8 | prop medallion 0,2.7,0 0 0.6 | MIK pose lean_in @0.2 | MIK face love @0.4 | fx sparkles MIK @0.5 color=220,40,40 | snd note/pling @0.5 -8
 beat medium MIK | prop medallion 0,2.7,0 0 0.6 | MIK face joy @0.1 | MIK pose point_forward @0.2 | MIK: Ooh! Shiny! Free treasure!
 beat face JJ | prop medallion 0,2.7,0 0 0.6 | JJ hold torch | JJ face worry @0.1 | JJ: Mikey, don't touch ANYTHING in a cave!
 beat full MIK dur=2.0 | prop medallion 0,2.7,0 0 0.6 | MIK walk 1,4.3 @0.0 dur=0.8 | MIK pose reach_table @0.9 | snd random/click @1.5 -4
-beat medium MIK | prop pedestal 0,0,0 0 1 | MIK hold medallion | MIK pose hold_up_trophy @0.1 | MIK face smug @0.1 | MIK: Too late!
+beat medium MIK | MIK hold medallion | MIK pose hold_up_trophy @0.1 | MIK face smug @0.1 | MIK: Too late!
 beat wide JJ dur=2.6 | JJ hold torch | MIK hold medallion | prop bat -14,7,-12 0 0.7 to=14,8,8 tm=0.2 dur=1.4 arc=1 | prop bat 14,6,-12 0 0.7 to=-14,8,8 tm=0.3 dur=1.5 arc=1.2 | prop bat -10,8,-14 0 0.7 to=4,8.5,14 tm=0.4 dur=1.6 arc=1 | prop bat 8,7,-14 0 0.7 to=-6,9,14 tm=0.5 dur=1.6 arc=1 | prop bat 0,9,-14 0 0.7 to=0,8,14 tm=0.6 dur=1.5 arc=1.2 | snd mob/bat/takeoff @0.2 -2 | snd mob/bat/takeoff @0.6 -4 | JJ pose duck_low @0.5 | MIK pose duck_low @0.6 | cam shake=0.4 shake_t=0.3
 accept wall MIK 5 Майки тянется к медальону на постаменте
 accept wall MIK 6 Майки снимает медальон с постамента
@@ -56,8 +55,6 @@ accept wall MIK 6 Майки снимает медальон с постамен
 cast JJ MIK
 put JJ -3,7,0 duck_low fear
 put MIK 1,4.4,0 duck_low fear
-prop pedestal 0,0,0 0 1
-prop inscription 0,6,-17.5 0 1
 beat wide JJ dur=2.2 | JJ hold torch | MIK hold medallion | JJ pose stand_worried @0.2 | JJ walk -5,1 -3,-11 @0.4 dur=1.4 | fx flash JJ @1.0 color=220,40,40 | fx runes JJ @1.2 dur=1.0 color=220,40,40 | snd note/didgeridoo @0.9 -8
 beat close JJ | JJ hold torch | JJ pose look_up @0.1 | JJ face worry @0.1 | JJ: Return it before sunrise...
 beat face JJ | JJ hold torch | JJ face fear @0.3 | JJ: ...or the bitten stay vampires FOREVER.

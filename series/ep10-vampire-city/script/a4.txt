@@ -48,7 +48,6 @@ beat wide JJ dur=2.2 cast=JJ,MIKV | JJ hold glow scale=0.3 | set JJ at=66,-1,-90
 cast JJ MIKV
 put JJ -1.2,17.5,0 run_scared fear
 put MIKV 1.2,19,0 run_scared calm
-prop pedestal 0,0,0 0 1
 beat wide JJ dur=2.2 | prop stone_slab 1.5,2.6,1.5 0 0.6 | JJ hold glow scale=0.3 | JJ walk -1.2,14 -3.4,4.6 run @0.0 dur=1.5 | MIKV walk 1.2,14 3.6,6.5 run @0.1 dur=1.5 | MIKV pose stand_neutral @1.7 | JJ pose stand_worried @1.6 | snd step/stone2 @0.3 -8
 beat full JJ dur=2.2 | prop stone_slab 1.5,2.6,1.5 0 0.6 | JJ pose push_hands @0.1 | JJ shake @0.4 dur=1.4 | fx sweat JJ @0.6 | snd dig/stone1 @0.5 -6 | snd dig/stone3 @1.2 -6
 beat medium JJ | prop stone_slab 1.5,2.6,1.5 0 0.6 | JJ face fear @0.1 | JJ pose sad_slump @0.3 | JJ: The slab! It won't MOVE!
@@ -70,7 +69,6 @@ put MIKV 1.5,4.6,0 stand_neutral calm
 put SISV 0,17,0,2 float_hover smug
 put VAMP1 -0.5,21,0 vamp_creep smug
 put VAMP4 0.5,24,0 vamp_creep smug
-prop pedestal 0,0,0 0 1
 beat wide SISV dur=2.4 cast=SISV,VAMP1,VAMP4 | light blocky-pink | SISV walk 0,12 @0.0 dur=2.2 | VAMP1 walk -0.5,16 -4,13 @0.2 dur=2.0 | VAMP4 walk 0.5,16 4,13 @0.3 dur=2.0 | fx spell SISV @0.3 dur=1.8 color=200,30,40 | snd note/didgeridoo @0.3 -8
 beat medium JJ dur=2.0 cast=JJ,SISV | JJ hold glow scale=0.3 | JJ pose hold_item_forward @0.1 | fx flash JJ @0.2 color=255,240,170 | SISV pose flinch_cover @0.3 | fx sparkles JJ @1.0 color=255,240,170 | snd random/fizz @1.4 -3
 beat close JJ cast=JJ | JJ face fear @0.1 | JJ pose look_over_shoulder @0.2 | JJ: The lantern's dead! Mikey, the medallion! NOW!
@@ -99,7 +97,6 @@ put MIK off
 put SISL off
 put MINER off
 put VIL off
-prop pedestal 0,0,0 0 1
 prop medallion 0,2.7,0 0 0.6
 beat wide SISV dur=2.4 cast=SISV,VAMP1,VAMP4 | prop bat -4,7,10 0 0.7 to=-14,8,-8 tm=0.2 dur=1.4 arc=1 | prop bat 6,7.5,12 0 0.7 to=14,8,-10 tm=0.4 dur=1.4 arc=1 | prop bat 0,8,6 0 0.7 to=2,9,-14 tm=0.6 dur=1.4 arc=1 | snd mob/bat/takeoff @0.2 -4 | fx sparkles SISV @0.5 color=255,255,255 | SISV pose dizzy_sway @0.8 | VAMP1 pose dizzy_sway @1.0 | VAMP4 pose dizzy_sway @1.2
 beat full SISL dur=2.2 cast=SISL | set SISV off | set SISL at=-0.5,9.6,0 pose=dizzy_sway face=dizzy | fx poof SISL @0.1 | snd random/pop @0.1 -5 | SISL pose stand_worried @1.2 | SISL face surprise @1.2
