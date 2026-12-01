@@ -6,13 +6,100 @@
  "3": {
   "_try": 5,
   "az": -40,
-  "lens": "medium"
+  "lens": "medium",
+  "acts": {
+   "JJ": [
+    {
+     "t": 0,
+     "walk": [
+      [
+       0.5,
+       26
+      ]
+     ],
+     "dur": 0.8,
+     "gait": "run"
+    },
+    {
+     "t": 0.65,
+     "pose": "crouch_hide",
+     "dur": 0.35,
+     "ease": "smooth"
+    }
+   ],
+   "SIS": [
+    {
+     "t": 0.1,
+     "walk": [
+      [
+       7,
+       26.5
+      ]
+     ],
+     "dur": 0.8,
+     "gait": "run"
+    },
+    {
+     "t": 0.75,
+     "pose": "crouch_hide",
+     "dur": 0.35,
+     "ease": "smooth"
+    }
+   ]
+  },
+  "set": {
+   "JJ": {
+    "props": [
+     {
+      "kind": "potion",
+      "hand": "Right"
+     }
+    ],
+    "place": [
+     3.75,
+     21.6,
+     180
+    ],
+    "pose": "sneak"
+   },
+   "SIS": {
+    "place": [
+     6.2,
+     21.8,
+     180
+    ],
+    "pose": "sneak"
+   }
+  },
+  "snd": [
+   [
+    0.05,
+    "E:/Манйкрафт Анимации Майзен/series/sounds/block/wooden_door/close2.ogg",
+    -6
+   ]
+  ]
  },
  "4": {
   "_try": 5,
   "cut": false,
   "az": -40,
   "lens": "medium"
+ },
+ "5": {
+  "lens": "point",
+  "cut": false,
+  "eye": [
+   8,
+   4.5,
+   28.5
+  ],
+  "look": [
+   5,
+   3.8,
+   36
+  ],
+  "fov": 45,
+  "auto": false
  },
  "6": {
   "_try": 4,
@@ -22,7 +109,20 @@
    ]
   },
   "az": 40,
-  "lens": "medium"
+  "lens": "point",
+  "cut": false,
+  "eye": [
+   17,
+   5.5,
+   21.5
+  ],
+  "look": [
+   4,
+   3,
+   30
+  ],
+  "fov": 62,
+  "auto": false
  },
  "8": {
   "_try": 0,
@@ -32,6 +132,26 @@
   {
    "gap": "slide SIS@3",
    "why": "резкая смена позы: ступни сдвигаются на долю шага"
+  },
+  {
+   "gap": "slide JJ",
+   "beat": 3,
+   "cut": 0,
+   "cuts": 0,
+   "why": "вбегают в кафе пригнувшись и приседают за дверью: ступни переставляются"
+  },
+  {
+   "gap": "slide SIS",
+   "beat": 3,
+   "cut": 0,
+   "cuts": 0,
+   "why": "вбегают в кафе пригнувшись и приседают за дверью: ступни переставляются"
   }
- ]
+ ],
+ "_put": {
+  "VIL5": [
+   5,
+   36.25
+  ]
+ }
 }
