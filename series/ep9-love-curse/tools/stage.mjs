@@ -98,7 +98,7 @@ export function markAccept(fixes, beatOf, gap, shot, why) {
   list.push({ gap, beat, cut: shots.indexOf(shot), cuts: shots.length, why });
   return true;
 }
-function loadFixes(id) {
+export function loadFixes(id) {
   // (MAIZEN_FIX_DIR: правки объективов из другой папки: пробы подбора ракурса не пишут в папку фильма)
   const f = path.join(process.env.MAIZEN_FIX_DIR || path.join(EP, 'fix'), `${id}.json`);
   return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : {};
@@ -328,6 +328,9 @@ export function buildScene(sc, takes, opts = {}) {
   });
   const standing = {};
   const mob = {}, segsOf = [];
+  // (a fix may move where a hero stands at the start: { _put: { JJ: [x, z, yaw] } }, the script's place hit a wall)
+  const puts = (opts.fixes ?? loadFixes(sc.id))._put ?? {};
+  sc = { ...sc, put: { ...sc.put, ...Object.fromEntries(Object.entries(puts).filter(([id]) => sc.put[id] && sc.put[id] !== 'off').map(([id, p]) => [id, { ...sc.put[id], place: [p[0], p[1], p[2] ?? sc.put[id].place[2], ...(sc.put[id].place[3] !== undefined ? [sc.put[id].place[3]] : [])] }])) } };
   for (const id of sc.cast) {
     if (!sc.put[id]) throw new Error(`${sc.where}: у ${id} нет строки put`);
     if (isMob(id)) { const p = sc.put[id]; if (p !== 'off') mob[id] = { x: p.place[0], z: p.place[1], yaw: p.place[2] ?? 0, frame: frameOf(p.pose) }; continue; }
