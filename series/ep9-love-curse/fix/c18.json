@@ -1,18 +1,74 @@
 {
  "0": {
-  "_try": 5,
-  "az": -40,
-  "lens": "medium"
+  "_try": 99,
+  "az": 0,
+  "lens": "point",
+  "cut": false,
+  "eye": [
+   11.5,
+   6.5,
+   -241
+  ],
+  "look": [
+   8,
+   2.8,
+   -229
+  ],
+  "fov": 55,
+  "auto": false
  },
  "1": {
   "_try": 3,
   "cut": false,
-  "az": -28
+  "az": -28,
+  "acts": {
+   "JJ": [
+    {
+     "t": 0.1,
+     "face": "fear"
+    },
+    {
+     "t": 0,
+     "pose": "kneel_beg",
+     "dur": 0.05,
+     "ease": "smooth"
+    }
+   ]
+  }
  },
  "2": {
   "_try": 5,
   "az": -40,
-  "lens": "medium"
+  "lens": "medium",
+  "acts": {
+   "SIS": [
+    {
+     "t": 0.1,
+     "face": "joy"
+    },
+    {
+     "t": 0.3,
+     "walk": [
+      [
+       10.8,
+       -231.6
+      ]
+     ],
+     "dur": 0.5
+    },
+    {
+     "t": 0.9,
+     "pose": "power_spread",
+     "dur": 0.35,
+     "ease": "smooth"
+    }
+   ]
+  }
+ },
+ "3": {
+  "cut": false,
+  "az": 40.0,
+  "_try": 99
  },
  "4": {
   "_try": 0,
@@ -21,12 +77,63 @@
     1.65
    ]
   },
-  "az": 55
+  "az": 55,
+  "lens": "point",
+  "cut": false,
+  "eye": [
+   -1,
+   5.5,
+   -225
+  ],
+  "look": [
+   7,
+   2.5,
+   -231
+  ],
+  "fov": 60,
+  "auto": false
+ },
+ "5": {
+  "acts": {
+   "VIL4": [
+    {
+     "t": 0.6,
+     "turn": 25,
+     "dur": 0.4
+    },
+    {
+     "t": 1.2,
+     "turn": -25,
+     "dur": 0.4
+    }
+   ],
+   "VIL2": [
+    {
+     "t": 0.9,
+     "turn": -20,
+     "dur": 0.4
+    }
+   ]
+  }
  },
  "6": {
   "_try": 1,
   "az": -55,
-  "cut": false
+  "cut": false,
+  "acts": {
+   "JJ": [
+    {
+     "t": 0.2,
+     "face": "surprise"
+    },
+    {
+     "t": 0,
+     "pose": "stand_neutral",
+     "dur": 0.05,
+     "ease": "smooth"
+    }
+   ]
+  }
  },
  "7": {
   "_try": 5,
@@ -42,6 +149,19 @@
   {
    "gap": "frozen VIL4@7",
    "why": "поза на месте (sit_dizzy)"
+  },
+  {
+   "gap": "slide JJ",
+   "beat": 6,
+   "cut": 0,
+   "cuts": 0,
+   "why": "JJ встаёт с колен после магии сестры: ступни переставляются"
   }
- ]
+ ],
+ "_put": {
+  "JJ": [
+   8.8,
+   -233.8
+  ]
+ }
 }
