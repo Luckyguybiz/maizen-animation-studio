@@ -20,7 +20,7 @@
  "1": {
   "_try": 99,
   "cut": false,
-  "az": 0.0,
+  "az": 0,
   "acts": {
    "JJ": [
     {
@@ -38,7 +38,7 @@
  },
  "2": {
   "_try": 99,
-  "az": -90.0,
+  "az": -90,
   "lens": "medium",
   "acts": {
    "SIS": [
@@ -67,16 +67,11 @@
  },
  "3": {
   "cut": false,
-  "az": 40.0,
+  "az": 40,
   "_try": 99
  },
  "4": {
   "_try": 0,
-  "wake": {
-   "SIS": [
-    1.65
-   ]
-  },
   "az": 55,
   "lens": "point",
   "cut": false,
@@ -91,7 +86,51 @@
    -231
   ],
   "fov": 60,
-  "auto": false
+  "auto": false,
+  "acts": {
+   "SIS": [
+    {
+     "t": 0.2,
+     "pose": "push_hands",
+     "dur": 0.35,
+     "ease": "smooth"
+    },
+    {
+     "t": 1.3,
+     "pose": "arms_crossed_smug",
+     "dur": 0.35,
+     "ease": "smooth"
+    }
+   ],
+   "VIL2": [
+    {
+     "t": 0.4,
+     "pose": "flung_back",
+     "dur": 0.35,
+     "ease": "smooth"
+    },
+    {
+     "t": 1.5,
+     "face": "dizzy"
+    }
+   ],
+   "VIL4": [
+    {
+     "t": 0.4,
+     "pose": "flung_back",
+     "dur": 0.35,
+     "ease": "smooth"
+    }
+   ],
+   "COP": [
+    {
+     "t": 0.5,
+     "pose": "flung_back",
+     "dur": 0.35,
+     "ease": "smooth"
+    }
+   ]
+  }
  },
  "5": {
   "acts": {
