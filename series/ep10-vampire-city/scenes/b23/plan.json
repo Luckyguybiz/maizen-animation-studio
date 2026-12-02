@@ -37,7 +37,19 @@
  },
  "life": true,
  "steps": {
-  "look": "reference"
+  "look": {
+   "walk": {
+    "arms": 34,
+    "lean": 0,
+    "elbow": 0
+   },
+   "run": {
+    "arms": 70,
+    "lean": 24,
+    "elbow": 45,
+    "dip": 0
+   }
+  }
  },
  "shots": [
   {
@@ -930,7 +942,7 @@
    "props": []
   },
   {
-   "dur": 1.154,
+   "dur": 0.5,
    "at": [
     0,
     0,
@@ -995,7 +1007,8 @@
     "rig": "close",
     "auto": false,
     "az": 15,
-    "dist": 0.9
+    "dist": 0.9,
+    "action": true
    },
    "fx": [
     {
@@ -1055,6 +1068,137 @@
     }
    ],
    "light": "blocky-golden",
+   "props": []
+  },
+  {
+   "dur": 0.654,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      1376,
+      -163.5,
+      -90
+     ],
+     "pose": "run_scared",
+     "face": "joy",
+     "props": [
+      {
+       "kind": "glow",
+       "hand": "Right",
+       "scale": 0.34
+      }
+     ],
+     "act": [
+      {
+       "t": -0.5,
+       "walk": [
+        [
+         1399,
+         -162.5
+        ]
+       ],
+       "dur": 2,
+       "gait": "run"
+      }
+     ]
+    },
+    "MIKV": {
+     "place": [
+      1374,
+      -161,
+      -90
+     ],
+     "pose": "look_back_run",
+     "face": "fear",
+     "act": [
+      {
+       "t": -0.5,
+       "walk": [
+        [
+         1397,
+         -161.5
+        ]
+       ],
+       "dur": 2,
+       "gait": "run"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "rig": "medium",
+    "auto": false,
+    "az": 158,
+    "dist": 0.8,
+    "track": true,
+    "action": true
+   },
+   "light": "blocky-golden",
+   "continued": true,
+   "fx": [
+    {
+     "type": "flash",
+     "on": "JJ",
+     "t": 1.3,
+     "color": [
+      220,
+      40,
+      40
+     ],
+     "seed": 1310
+    },
+    {
+     "type": "crumbs",
+     "on": "JJ",
+     "t": -0.45,
+     "tex": "stone",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 1311
+    },
+    {
+     "type": "crumbs",
+     "on": "MIKV",
+     "t": -0.45,
+     "tex": "stone",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 1312
+    },
+    {
+     "type": "kick",
+     "on": "JJ",
+     "t": -0.35,
+     "dur": 1.85,
+     "tex": "stone",
+     "key": "run",
+     "auto": true,
+     "seed": 1313
+    },
+    {
+     "type": "kick",
+     "on": "MIKV",
+     "t": -0.35,
+     "dur": 1.85,
+     "tex": "stone",
+     "key": "run",
+     "auto": true,
+     "seed": 1314
+    }
+   ],
    "props": []
   }
  ],
@@ -1138,10 +1282,11 @@
   }
  ],
  "_notes": [
-  "план 4: длинный план с репликой разрезан на 1.90 с вторым ракурсом close",
+  "план 4: длинный план с репликой разрезан на 1.90 с ракурсом close",
   "план 6: объектив close заменён на medium: в плане действие тела",
-  "план 8: длинный план с репликой разрезан на 1.80 с вторым ракурсом medium",
-  "план 10: объектив close заменён на medium: в плане действие тела"
+  "план 8: длинный план с репликой разрезан на 1.80 с ракурсом medium",
+  "план 10: объектив close заменён на medium: в плане действие тела",
+  "план 10: бег разрезан на 0.50 с ракурсом behind"
  ],
  "_beatOf": [
   0,
@@ -1153,6 +1298,7 @@
   5,
   6,
   6,
+  7,
   7
  ],
  "shown": [

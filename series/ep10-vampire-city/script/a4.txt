@@ -28,6 +28,7 @@ accept ground SISV 8 сестра-вампир летит
 accept ground SISV 9 сестра-вампир висит в воздухе
 accept ground SISV 10 сестра-вампир летит
 accept ground SISV 1 сестра-вампир висит в воздухе
+accept slide JJ 6 лицо крупно, ноги вне кадра
 
 === b23 | Старая шахта: чёрный ход | light=blocky-golden set=mine ground=stone
 cast JJ MIKV VAMP1 VAMP4
@@ -70,7 +71,7 @@ put SISV 0,17,0,2 float_hover smug
 put VAMP1 -0.5,21,0 vamp_creep smug
 put VAMP4 0.5,24,0 vamp_creep smug
 beat wide SISV dur=2.4 cast=SISV,VAMP1,VAMP4 | light blocky-pink | SISV walk 0,12 @0.0 dur=2.2 | VAMP1 walk -0.5,16 -4,13 @0.2 dur=2.0 | VAMP4 walk 0.5,16 4,13 @0.3 dur=2.0 | fx spell SISV @0.3 dur=1.8 color=200,30,40 | snd note/didgeridoo @0.3 -8
-beat medium JJ dur=2.0 cast=JJ,SISV | JJ hold glow scale=0.3 | JJ pose hold_item_forward @0.1 | fx flash JJ @0.2 color=255,240,170 | SISV pose flinch_cover @0.3 | fx sparkles JJ @1.0 color=255,240,170 | snd random/fizz @1.4 -3 | JJ walk -2,7.6 @0.1 dur=0.3 | SISV walk 0,14 @0.3 dur=0.4
+beat medium JJ dur=2.0 cast=JJ,SISV | JJ hold glow scale=0.3 | JJ pose hold_item_forward @0.1 | fx flash JJ @0.2 color=255,240,170 | SISV pose flinch_cover @0.3 | fx sparkles JJ @1.0 color=255,240,170 | snd random/fizz @1.4 -3 | JJ walk -2,6.7 @0.1 dur=0.3 | SISV walk 0,14 @0.3 dur=0.4
 beat close JJ cast=JJ | JJ face fear @0.1 | JJ pose look_over_shoulder @0.2 | JJ: The lantern's dead! Mikey, the medallion! NOW!
 beat medium MIKV dur=2.0 cast=MIKV | MIKV hold medallion | MIKV pose hold_item_forward @0.1 | MIKV pose hand_on_chest @1.0 | MIKV face sad @1.0 | fx emote MIKV @1.1 icon=question dur=0.7 | MIKV turn 60 @0.3 dur=0.3 | MIKV turn -60 @1.2 dur=0.3
 beat close MIKV cast=MIKV | MIKV hold medallion | MIKV face sad @0.0 | MIKV: But... no more flying. No more super strength.

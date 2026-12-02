@@ -37,7 +37,19 @@
  },
  "life": true,
  "steps": {
-  "look": "reference"
+  "look": {
+   "walk": {
+    "arms": 34,
+    "lean": 0,
+    "elbow": 0
+   },
+   "run": {
+    "arms": 70,
+    "lean": 24,
+    "elbow": 45,
+    "dip": 0
+   }
+  }
  },
  "shots": [
   {
@@ -456,12 +468,6 @@
        "face": "fear"
       },
       {
-       "t": 0.18,
-       "lift": 0.1,
-       "dur": 0.3,
-       "ease": "linear"
-      },
-      {
        "t": 2.66,
        "lift": 0.1,
        "dur": 0.3,
@@ -517,12 +523,6 @@
        "face": "fear"
       },
       {
-       "t": -1.62,
-       "lift": 0.1,
-       "dur": 0.3,
-       "ease": "linear"
-      },
-      {
        "t": 0.86,
        "lift": 0.1,
        "dur": 0.3,
@@ -547,7 +547,7 @@
    "props": []
   },
   {
-   "dur": 2,
+   "dur": 1.3,
    "at": [
     0,
     0,
@@ -589,7 +589,8 @@
     "rig": "close",
     "auto": false,
     "az": 20,
-    "dist": 0.9
+    "dist": 0.9,
+    "action": true
    },
    "fx": [
     {
@@ -622,6 +623,87 @@
     }
    ],
    "light": "blocky-plain",
+   "props": []
+  },
+  {
+   "dur": 0.7,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "VAMP1": {
+     "place": [
+      1411,
+      -58,
+      90
+     ],
+     "pose": "vampire_hiss",
+     "face": "smug",
+     "act": [
+      {
+       "t": -1.1,
+       "pose": "flinch_cover",
+       "dur": 0.35,
+       "ease": "smooth"
+      },
+      {
+       "t": -0.5,
+       "walk": [
+        [
+         1381,
+         -51
+        ]
+       ],
+       "dur": 1.1,
+       "gait": "run"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "VAMP1",
+    "rig": "medium",
+    "auto": false,
+    "az": -158,
+    "dist": 0.8,
+    "track": true,
+    "action": true
+   },
+   "light": "blocky-plain",
+   "continued": true,
+   "fx": [
+    {
+     "type": "smoke",
+     "on": "VAMP1",
+     "t": -1,
+     "seed": 917
+    },
+    {
+     "type": "crumbs",
+     "on": "VAMP1",
+     "t": -0.45,
+     "tex": "grass_block_top",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 918
+    },
+    {
+     "type": "kick",
+     "on": "VAMP1",
+     "t": -0.35,
+     "dur": 0.95,
+     "tex": "grass_block_top",
+     "key": "run",
+     "auto": true,
+     "seed": 919
+    }
+   ],
    "props": []
   },
   {
@@ -674,7 +756,7 @@
     "on": "JJ",
     "rig": "close",
     "auto": false,
-    "az": -20,
+    "az": 20,
     "dist": 0.9,
     "whip_deg": 10,
     "whip_dur": 0.22,
@@ -739,7 +821,7 @@
     "on": "JJ",
     "rig": "face",
     "auto": false,
-    "az": 14,
+    "az": -14,
     "dist": 1.1,
     "aim": -0.45
    },
@@ -812,7 +894,7 @@
     "on": "JJ",
     "rig": "wide",
     "auto": false,
-    "az": -28,
+    "az": 28,
     "dist": 0.78
    },
    "light": "blocky-plain",
@@ -853,7 +935,8 @@
       {
        "t": 2.38,
        "pose": "cheer_arms_up",
-       "dur": 0.16
+       "dur": 0.14,
+       "ease": "pop"
       },
       {
        "t": 2.38,
@@ -873,7 +956,7 @@
     "on": "JJ",
     "rig": "face",
     "auto": false,
-    "az": 8,
+    "az": -8,
     "dist": 0.9,
     "aim": -0.45
    },
@@ -884,7 +967,7 @@
      "t": 0.1,
      "key": "face fear",
      "auto": true,
-     "seed": 1441
+     "seed": 1572
     }
    ],
    "light": "blocky-plain",
@@ -929,7 +1012,8 @@
       {
        "t": 0.647,
        "pose": "cheer_arms_up",
-       "dur": 0.16
+       "dur": 0.14,
+       "ease": "pop"
       },
       {
        "t": 0.647,
@@ -959,7 +1043,7 @@
     "on": "JJ",
     "rig": "close",
     "auto": false,
-    "az": -20,
+    "az": 20,
     "dist": 0.9
    },
    "light": "blocky-plain",
@@ -975,7 +1059,7 @@
      "t": -1.633,
      "key": "face fear",
      "auto": true,
-     "seed": 1441
+     "seed": 1572
     }
    ],
    "props": []
@@ -1062,9 +1146,10 @@
   }
  ],
  "_notes": [
-  "план 5: длинный план с репликой разрезан на 1.80 с вторым ракурсом medium",
-  "план 8: длинный план с репликой разрезан на 1.77 с вторым ракурсом close",
-  "план 11: длинный план с репликой разрезан на 1.73 с вторым ракурсом medium"
+  "план 5: длинный план с репликой разрезан на 1.80 с ракурсом medium",
+  "план 7: бег разрезан на 1.30 с ракурсом behind",
+  "план 9: длинный план с репликой разрезан на 1.77 с ракурсом close",
+  "план 12: длинный план с репликой разрезан на 1.73 с ракурсом medium"
  ],
  "_beatOf": [
   0,
@@ -1073,6 +1158,7 @@
   3,
   4,
   4,
+  5,
   5,
   6,
   6,

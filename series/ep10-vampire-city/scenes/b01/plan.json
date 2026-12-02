@@ -30,7 +30,19 @@
  },
  "life": true,
  "steps": {
-  "look": "reference"
+  "look": {
+   "walk": {
+    "arms": 34,
+    "lean": 0,
+    "elbow": 0
+   },
+   "run": {
+    "arms": 70,
+    "lean": 24,
+    "elbow": 45,
+    "dip": 0
+   }
+  }
  },
  "shots": [
   {
@@ -194,12 +206,6 @@
        "pose": "hand_behind",
        "dur": 0.35,
        "ease": "smooth"
-      },
-      {
-       "t": 0.18,
-       "lift": 0.5,
-       "dur": 0.3,
-       "ease": "linear"
       }
      ]
     }
@@ -214,18 +220,6 @@
     "whip_dur": 0.22,
     "whip_dir": "left"
    },
-   "fx": [
-    {
-     "type": "land",
-     "on": "SISV",
-     "t": 0.48,
-     "power": 0.42,
-     "tex": "dirt",
-     "key": "land",
-     "auto": true,
-     "seed": 262
-    }
-   ],
    "light": "blocky-moon",
    "gaze": {
     "on": "SISV",

@@ -30,7 +30,19 @@
  },
  "life": true,
  "steps": {
-  "look": "reference"
+  "look": {
+   "walk": {
+    "arms": 34,
+    "lean": 0,
+    "elbow": 0
+   },
+   "run": {
+    "arms": 70,
+    "lean": 24,
+    "elbow": 45,
+    "dip": 0
+   }
+  }
  },
  "shots": [
   {
@@ -286,12 +298,6 @@
        "face": "worry"
       },
       {
-       "t": 0.18,
-       "lift": 0.5,
-       "dur": 0.3,
-       "ease": "linear"
-      },
-      {
        "t": 2.18,
        "lift": 0.5,
        "dur": 0.3,
@@ -311,22 +317,12 @@
     {
      "type": "land",
      "on": "MIK",
-     "t": 0.48,
-     "power": 0.42,
-     "tex": "dirt",
-     "key": "land",
-     "auto": true,
-     "seed": 393
-    },
-    {
-     "type": "land",
-     "on": "MIK",
      "t": 2.48,
      "power": 0.42,
      "tex": "dirt",
      "key": "land",
      "auto": true,
-     "seed": 394
+     "seed": 393
     }
    ],
    "light": "blocky-moon",
@@ -388,12 +384,6 @@
        "face": "worry"
       },
       {
-       "t": -1.787,
-       "lift": 0.5,
-       "dur": 0.3,
-       "ease": "linear"
-      },
-      {
        "t": 0.213,
        "lift": 0.5,
        "dur": 0.3,
@@ -420,22 +410,12 @@
     {
      "type": "land",
      "on": "MIK",
-     "t": -1.487,
-     "power": 0.42,
-     "tex": "dirt",
-     "key": "land",
-     "auto": true,
-     "seed": 393
-    },
-    {
-     "type": "land",
-     "on": "MIK",
      "t": 0.513,
      "power": 0.42,
      "tex": "dirt",
      "key": "land",
      "auto": true,
-     "seed": 394
+     "seed": 393
     }
    ],
    "props": [
@@ -1282,15 +1262,16 @@
      "face": "surprise",
      "act": [
       {
-       "t": 0.18,
-       "pose": "fist_pump",
-       "dur": 0.16
+       "t": 0.06,
+       "lift": -0.12,
+       "dur": 0.12,
+       "ease": "linear"
       },
       {
        "t": 0.18,
-       "lift": 0.18,
-       "dur": 0.3,
-       "ease": "linear"
+       "pose": "fist_pump",
+       "dur": 0.14,
+       "ease": "pop"
       },
       {
        "t": 0.3,
@@ -1304,7 +1285,8 @@
       {
        "t": 2.34,
        "pose": "fist_pump",
-       "dur": 0.16
+       "dur": 0.14,
+       "ease": "pop"
       },
       {
        "t": 2.34,
@@ -1477,9 +1459,9 @@
   }
  ],
  "_notes": [
-  "план 3: длинный план с репликой разрезан на 1.97 с вторым ракурсом close",
-  "план 6: длинный план с репликой разрезан на 1.50 с вторым ракурсом medium",
-  "план 8: длинный план с репликой разрезан на 1.70 с вторым ракурсом medium"
+  "план 3: длинный план с репликой разрезан на 1.97 с ракурсом close",
+  "план 6: длинный план с репликой разрезан на 1.50 с ракурсом medium",
+  "план 8: длинный план с репликой разрезан на 1.70 с ракурсом medium"
  ],
  "_beatOf": [
   0,

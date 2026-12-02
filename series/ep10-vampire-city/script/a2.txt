@@ -50,7 +50,7 @@ cast JJ MIK VAMP1 VAMP4
 put JJ 124.5,-1.5,90 push_hands fear
 put MIK 124.5,1.5,90 push_hands fear
 put VAMP1 92,-1,-90 vamp_creep smug
-put VAMP4 88,2,-90 vamp_creep smug
+put VAMP4 88,-3.6,-90 vamp_creep smug
 prop hospital_bed 121,0,0 90 1
 beat wide JJ dur=2.6 cast=JJ,MIK | prop hospital_bed 121,0,0 90 1 to=103,0,0 tm=0.1 dur=2.4 | JJ walk 106.5,-1.5 run @0.1 dur=2.4 | MIK walk 106.5,1.5 run @0.1 dur=2.4 | snd minecart/base @0.1 -5 | cam shake=0.2 shake_t=0.3
 beat point MIK cast=MIK,JJ eye=97,4,7.5 look=104.5,3,0 fov=48 noauto | set JJ at=106.5,-1.5,90 pose=push_hands | set MIK at=106.5,1.5,90 pose=push_hands | prop hospital_bed 103,0,0 90 1 to=99,0,0 tm=0.0 dur=2.6 | JJ walk 102.5,-1.5 run @0.0 dur=2.6 | MIK walk 102.5,1.5 run @0.0 dur=2.6 | MIK face fear @0.0 | MIK: [screams] How do you STEER a bed?!
@@ -92,6 +92,10 @@ beat full SISV dur=2.2 cast=SISV | set SISL off | set SISV at=40,-30,90 pose=diz
 beat face SISV cast=SISV | SISV face smug @0.0 | fx spell SISV @0.2 dur=1.4 color=200,30,40 | SISV: Little brother... you look DELICIOUS.
 accept wall SISL 8 мышь кусает сестру
 accept wall bat 8 сестра открыла окно, мышь влетает в него
+accept wall bat_up 8 сестра открыла окно, мышь влетает в него
+accept wall bat_mid 8 сестра открыла окно, мышь влетает в него
+accept wall bat_down 8 сестра открыла окно, мышь влетает в него
+accept wall bat_rise 8 сестра открыла окно, мышь влетает в него
 
 === b12 | Сад: сестра летит | light=blocky-moon
 cast JJ MIK SISV

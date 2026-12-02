@@ -44,7 +44,19 @@
  },
  "life": true,
  "steps": {
-  "look": "reference"
+  "look": {
+   "walk": {
+    "arms": 34,
+    "lean": 0,
+    "elbow": 0
+   },
+   "run": {
+    "arms": 70,
+    "lean": 24,
+    "elbow": 45,
+    "dip": 0
+   }
+  }
  },
  "shots": [
   {
@@ -479,9 +491,16 @@
        "keep": 1.7
       },
       {
+       "t": 1.48,
+       "lift": -0.12,
+       "dur": 0.12,
+       "ease": "linear"
+      },
+      {
        "t": 1.6,
        "pose": "scared_hands_up",
-       "dur": 0.3
+       "dur": 0.14,
+       "ease": "pop"
       }
      ]
     }
@@ -577,7 +596,7 @@
       90,
       30
      ],
-     "pose": "hold_out_r",
+     "pose": "lift_carry",
      "face": "smug",
      "act": [
       {
@@ -598,11 +617,11 @@
       -32,
       -90
      ],
-     "pose": "wave_hi",
+     "pose": "hang_arms_up",
      "face": "fear",
      "held": {
       "by": "MIKV",
-      "grip": "hand"
+      "grip": "lift"
      }
     }
    },
@@ -657,17 +676,23 @@
       -32,
       -90
      ],
-     "pose": "wave_hi",
+     "pose": "hang_arms_up",
      "face": "fear",
      "act": [
       {
        "t": 0.3,
        "face": "joy"
+      },
+      {
+       "t": 2.4,
+       "pose": "hang_arms_up",
+       "dur": 0.35,
+       "ease": "smooth"
       }
      ],
      "held": {
       "by": "MIKV",
-      "grip": "hand"
+      "grip": "lift"
      }
     },
     "MIKV": {
@@ -677,8 +702,22 @@
       -60.903,
       30
      ],
-     "pose": "hold_out_r",
-     "face": "smug"
+     "pose": "lift_carry",
+     "face": "smug",
+     "act": [
+      {
+       "t": 2.8,
+       "pose": "lift_carry",
+       "dur": 0.35,
+       "ease": "smooth"
+      },
+      {
+       "t": 3.4,
+       "pose": "lift_carry",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
+     ]
     }
    },
    "cam": {
@@ -859,7 +898,7 @@
       90,
       34
      ],
-     "pose": "hold_out_r",
+     "pose": "lift_carry",
      "face": "smug",
      "act": [
       {
@@ -880,11 +919,11 @@
       -32,
       -90
      ],
-     "pose": "wave_hi",
+     "pose": "hang_arms_up",
      "face": "joy",
      "held": {
       "by": "MIKV",
-      "grip": "hand"
+      "grip": "lift"
      }
     }
    },

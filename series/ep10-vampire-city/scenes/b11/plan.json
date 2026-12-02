@@ -37,7 +37,19 @@
  },
  "life": true,
  "steps": {
-  "look": "reference"
+  "look": {
+   "walk": {
+    "arms": 34,
+    "lean": 0,
+    "elbow": 0
+   },
+   "run": {
+    "arms": 70,
+    "lean": 24,
+    "elbow": 45,
+    "dip": 0
+   }
+  }
  },
  "shots": [
   {
@@ -388,12 +400,6 @@
        "pose": "arms_crossed_annoyed",
        "dur": 0.35,
        "ease": "smooth"
-      },
-      {
-       "t": 1.94,
-       "lift": 0.5,
-       "dur": 0.3,
-       "ease": "linear"
       }
      ]
     }
@@ -408,18 +414,6 @@
     "whip_dur": 0.22,
     "whip_dir": "left"
    },
-   "fx": [
-    {
-     "type": "land",
-     "on": "SISL",
-     "t": 2.24,
-     "power": 0.42,
-     "tex": "quartz_block_top",
-     "key": "land",
-     "auto": true,
-     "seed": 524
-    }
-   ],
    "light": "blocky-pink",
    "gaze": {
     "on": "SISL",
@@ -477,12 +471,6 @@
        "pose": "arms_crossed_annoyed",
        "dur": 0.35,
        "ease": "smooth"
-      },
-      {
-       "t": 0.04,
-       "lift": 0.5,
-       "dur": 0.3,
-       "ease": "linear"
       }
      ]
     }
@@ -501,18 +489,6 @@
     "who": []
    },
    "continued": true,
-   "fx": [
-    {
-     "type": "land",
-     "on": "SISL",
-     "t": 0.34,
-     "power": 0.42,
-     "tex": "quartz_block_top",
-     "key": "land",
-     "auto": true,
-     "seed": 524
-    }
-   ],
    "props": [
     {
      "kind": "jj_door_w",
@@ -565,12 +541,6 @@
        "pose": "arms_crossed_annoyed",
        "dur": 0.35,
        "ease": "smooth"
-      },
-      {
-       "t": -1.66,
-       "lift": 0.5,
-       "dur": 0.3,
-       "ease": "linear"
       }
      ]
     }
@@ -588,18 +558,6 @@
     "who": []
    },
    "continued": true,
-   "fx": [
-    {
-     "type": "land",
-     "on": "SISL",
-     "t": -1.36,
-     "power": 0.42,
-     "tex": "quartz_block_top",
-     "key": "land",
-     "auto": true,
-     "seed": 524
-    }
-   ],
    "props": [
     {
      "kind": "jj_door_w",
@@ -899,12 +857,6 @@
        "pose": "cop_stop",
        "dur": 0.35,
        "ease": "smooth"
-      },
-      {
-       "t": 0.18,
-       "lift": 0.5,
-       "dur": 0.3,
-       "ease": "linear"
       }
      ]
     }
@@ -916,18 +868,6 @@
     "az": -20,
     "dist": 0.9
    },
-   "fx": [
-    {
-     "type": "land",
-     "on": "JJ",
-     "t": 0.48,
-     "power": 0.42,
-     "tex": "quartz_block_top",
-     "key": "land",
-     "auto": true,
-     "seed": 1310
-    }
-   ],
    "light": "blocky-pink",
    "gaze": {
     "on": "JJ",
@@ -979,12 +919,6 @@
        "pose": "cop_stop",
        "dur": 0.35,
        "ease": "smooth"
-      },
-      {
-       "t": -1.153,
-       "lift": 0.5,
-       "dur": 0.3,
-       "ease": "linear"
       }
      ]
     }
@@ -1003,18 +937,6 @@
     "who": []
    },
    "continued": true,
-   "fx": [
-    {
-     "type": "land",
-     "on": "JJ",
-     "t": -0.853,
-     "power": 0.42,
-     "tex": "quartz_block_top",
-     "key": "land",
-     "auto": true,
-     "seed": 1310
-    }
-   ],
    "props": [
     {
      "kind": "jj_door_w",
@@ -1310,7 +1232,8 @@
       {
        "t": 2.56,
        "pose": "fist_pump",
-       "dur": 0.16
+       "dur": 0.14,
+       "ease": "pop"
       },
       {
        "t": 2.56,
@@ -1407,7 +1330,8 @@
       {
        "t": 0.727,
        "pose": "fist_pump",
-       "dur": 0.16
+       "dur": 0.14,
+       "ease": "pop"
       },
       {
        "t": 0.727,
@@ -1504,7 +1428,8 @@
       {
        "t": -0.14,
        "pose": "fist_pump",
-       "dur": 0.16
+       "dur": 0.14,
+       "ease": "pop"
       },
       {
        "t": -0.14,
@@ -1670,6 +1595,22 @@
   {
    "gap": "wall bat@12",
    "why": "сестра открыла окно, мышь влетает в него"
+  },
+  {
+   "gap": "wall bat_up@12",
+   "why": "сестра открыла окно, мышь влетает в него"
+  },
+  {
+   "gap": "wall bat_mid@12",
+   "why": "сестра открыла окно, мышь влетает в него"
+  },
+  {
+   "gap": "wall bat_down@12",
+   "why": "сестра открыла окно, мышь влетает в него"
+  },
+  {
+   "gap": "wall bat_rise@12",
+   "why": "сестра открыла окно, мышь влетает в него"
   }
  ],
  "_steps": [
@@ -1679,14 +1620,14 @@
   }
  ],
  "_notes": [
-  "план 2: длинный план с репликой разрезан на 1.50 с вторым ракурсом close",
-  "план 4: длинный план с репликой разрезан на 1.90 с вторым ракурсом close",
-  "план 5: длинный план с репликой разрезан на 3.60 с вторым ракурсом medium",
+  "план 2: длинный план с репликой разрезан на 1.50 с ракурсом close",
+  "план 4: длинный план с репликой разрезан на 1.90 с ракурсом close",
+  "план 5: длинный план с репликой разрезан на 3.60 с ракурсом medium",
   "план 10: объектив close заменён на medium: поза cop_stop кидает руки к объективу",
-  "план 10: длинный план с репликой разрезан на 1.33 с вторым ракурсом close",
+  "план 10: длинный план с репликой разрезан на 1.33 с ракурсом close",
   "план 12: объектив close заменён на medium: в плане действие тела",
-  "план 14: длинный план с репликой разрезан на 1.83 с вторым ракурсом medium",
-  "план 15: длинный план с репликой разрезан на 2.70 с вторым ракурсом close"
+  "план 14: длинный план с репликой разрезан на 1.83 с ракурсом medium",
+  "план 15: длинный план с репликой разрезан на 2.70 с ракурсом close"
  ],
  "_beatOf": [
   0,

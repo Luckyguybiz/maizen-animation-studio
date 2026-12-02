@@ -23,7 +23,19 @@
  },
  "life": true,
  "steps": {
-  "look": "reference"
+  "look": {
+   "walk": {
+    "arms": 34,
+    "lean": 0,
+    "elbow": 0
+   },
+   "run": {
+    "arms": 70,
+    "lean": 24,
+    "elbow": 45,
+    "dip": 0
+   }
+  }
  },
  "shots": [
   {
@@ -580,10 +592,22 @@
        "face": "fear"
       },
       {
-       "t": 1.14,
-       "lift": 0.1,
-       "dur": 0.3,
+       "t": 0.1,
+       "pose": "jolt_startle",
+       "dur": 0.14,
+       "ease": "pop"
+      },
+      {
+       "t": 0.58,
+       "lift": -0.12,
+       "dur": 0.12,
        "ease": "linear"
+      },
+      {
+       "t": 0.7,
+       "pose": "jolt_startle",
+       "dur": 0.14,
+       "ease": "pop"
       }
      ]
     }
@@ -616,7 +640,7 @@
    "props": []
   },
   {
-   "dur": 2.4,
+   "dur": 1,
    "at": [
     0,
     0,
@@ -691,10 +715,10 @@
    },
    "cam": {
     "on": "JJ",
-    "rig": "medium",
+    "rig": "close",
     "auto": false,
     "az": -110,
-    "dist": 1,
+    "dist": 0.9,
     "shake": 0.7,
     "shake_t": 0.2
    },
@@ -756,26 +780,6 @@
      "key": "run",
      "auto": true,
      "seed": 1053
-    },
-    {
-     "type": "dust",
-     "on": "MIK",
-     "t": 2,
-     "tex": "stone",
-     "count": 3,
-     "key": "brake",
-     "auto": true,
-     "seed": 1054
-    },
-    {
-     "type": "dust",
-     "on": "JJ",
-     "t": 2.2,
-     "tex": "stone",
-     "count": 3,
-     "key": "brake",
-     "auto": true,
-     "seed": 1055
     }
    ],
    "props": [
@@ -921,7 +925,7 @@
    "sub": false
   },
   {
-   "t": 22.98,
+   "t": 21.58,
    "who": "JJ",
    "text": "We'll find another way in! Before SUNRISE!",
    "voice": "E:/ai-voice/work/ep10/takes/1cc0fc797eab4b00ba1d.wav",
@@ -995,7 +999,8 @@
   }
  ],
  "_notes": [
-  "план 3: объектив face заменён на medium: в плане действие тела"
+  "план 3: объектив face заменён на medium: в плане действие тела",
+  "план 8: объектив face заменён на medium: в плане действие тела"
  ],
  "_beatOf": [
   0,

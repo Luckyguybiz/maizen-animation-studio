@@ -44,7 +44,19 @@
  },
  "life": true,
  "steps": {
-  "look": "reference"
+  "look": {
+   "walk": {
+    "arms": 34,
+    "lean": 0,
+    "elbow": 0
+   },
+   "run": {
+    "arms": 70,
+    "lean": 24,
+    "elbow": 45,
+    "dip": 0
+   }
+  }
  },
  "shots": [
   {
@@ -278,7 +290,8 @@
       {
        "t": 2.09,
        "pose": "fist_pump",
-       "dur": 0.16
+       "dur": 0.14,
+       "ease": "pop"
       },
       {
        "t": 2.09,
@@ -361,7 +374,8 @@
       {
        "t": 0.357,
        "pose": "fist_pump",
-       "dur": 0.16
+       "dur": 0.14,
+       "ease": "pop"
       },
       {
        "t": 0.357,
@@ -936,10 +950,15 @@
        "face": "fear"
       },
       {
-       "t": 0.18,
-       "lift": 0.5,
-       "dur": 0.3,
-       "ease": "linear"
+       "t": 0.1,
+       "pose": "jolt_startle",
+       "dur": 0.14,
+       "ease": "pop"
+      },
+      {
+       "t": 0.7,
+       "pose": "hands_to_face",
+       "dur": 0.3
       },
       {
        "t": 3.35,
@@ -956,10 +975,12 @@
    },
    "cam": {
     "on": "MIK",
-    "rig": "close",
+    "rig": "medium",
     "auto": false,
-    "az": -40,
-    "dist": 0.9
+    "az": 90,
+    "dist": 1,
+    "punch": 0.18,
+    "punch_t": 0.1
    },
    "fx": [
     {
@@ -969,16 +990,6 @@
      "key": "face fear",
      "auto": true,
      "seed": 1441
-    },
-    {
-     "type": "land",
-     "on": "MIK",
-     "t": 0.48,
-     "power": 0.42,
-     "tex": "stone_bricks",
-     "key": "land",
-     "auto": true,
-     "seed": 1442
     }
    ],
    "light": "blocky-sunset",
@@ -1099,9 +1110,9 @@
   }
  ],
  "_notes": [
-  "план 3: длинный план с репликой разрезан на 1.73 с вторым ракурсом medium",
+  "план 3: длинный план с репликой разрезан на 1.73 с ракурсом medium",
   "план 8: объектив close заменён на medium: поза cop_stop кидает руки к объективу",
-  "план 8: длинный план с репликой разрезан на 1.80 с вторым ракурсом close"
+  "план 8: длинный план с репликой разрезан на 1.80 с ракурсом close"
  ],
  "_beatOf": [
   0,

@@ -37,7 +37,19 @@
  },
  "life": true,
  "steps": {
-  "look": "reference"
+  "look": {
+   "walk": {
+    "arms": 34,
+    "lean": 0,
+    "elbow": 0
+   },
+   "run": {
+    "arms": 70,
+    "lean": 24,
+    "elbow": 45,
+    "dip": 0
+   }
+  }
  },
  "shots": [
   {
@@ -416,7 +428,7 @@
     "VAMP4": {
      "place": [
       88,
-      2,
+      -3.6,
       -90
      ],
      "pose": "vamp_creep",
@@ -560,7 +572,7 @@
     "VAMP4": {
      "place": [
       88,
-      2,
+      -3.6,
       -90
      ],
      "pose": "jolt_startle",
@@ -727,7 +739,7 @@
    "light": "blocky-moon"
   },
   {
-   "dur": 1.7333333333333334,
+   "dur": 0.5,
    "at": [
     0,
     0,
@@ -767,7 +779,8 @@
     "rig": "close",
     "auto": false,
     "az": 20,
-    "dist": 0.9
+    "dist": 0.9,
+    "action": true
    },
    "fx": [
     {
@@ -834,7 +847,7 @@
    ]
   },
   {
-   "dur": 1.5,
+   "dur": 0.5,
    "at": [
     0,
     0,
@@ -852,7 +865,7 @@
      "face": "fear",
      "act": [
       {
-       "t": -1.733,
+       "t": -0.5,
        "walk": [
         [
          82.5,
@@ -863,7 +876,7 @@
        "gait": "run"
       },
       {
-       "t": -1.733,
+       "t": -0.5,
        "face": "fear"
       }
      ]
@@ -871,11 +884,12 @@
    },
    "cam": {
     "on": "JJ",
-    "rig": "face",
+    "rig": "medium",
     "auto": false,
-    "az": -14,
-    "dist": 1.1,
-    "aim": -0.45
+    "az": -158,
+    "dist": 0.8,
+    "track": true,
+    "action": true
    },
    "light": "blocky-moon",
    "continued": true,
@@ -883,7 +897,7 @@
     {
      "type": "crumbs",
      "on": "JJ",
-     "t": -1.683,
+     "t": -0.45,
      "tex": "dirt",
      "count": 5,
      "speed": 2.6,
@@ -895,7 +909,7 @@
     {
      "type": "kick",
      "on": "JJ",
-     "t": -1.583,
+     "t": -0.35,
      "dur": 2.45,
      "tex": "dirt",
      "key": "run",
@@ -905,7 +919,447 @@
     {
      "type": "dust",
      "on": "JJ",
-     "t": 0.867,
+     "t": 2.1,
+     "tex": "dirt",
+     "count": 3,
+     "key": "brake",
+     "auto": true,
+     "seed": 657
+    }
+   ],
+   "props": [
+    {
+     "kind": "hospital_bed",
+     "at": [
+      121,
+      0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 1
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 0.5,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      85.5,
+      -1.5,
+      90
+     ],
+     "pose": "push_hands",
+     "face": "fear",
+     "act": [
+      {
+       "t": -1,
+       "walk": [
+        [
+         82.5,
+         -1.5
+        ]
+       ],
+       "dur": 2.6,
+       "gait": "run"
+      },
+      {
+       "t": -1,
+       "face": "fear"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "rig": "medium",
+    "auto": false,
+    "az": 80,
+    "dist": 0.8,
+    "track": true,
+    "action": true
+   },
+   "light": "blocky-moon",
+   "continued": true,
+   "fx": [
+    {
+     "type": "crumbs",
+     "on": "JJ",
+     "t": -0.95,
+     "tex": "dirt",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 655
+    },
+    {
+     "type": "kick",
+     "on": "JJ",
+     "t": -0.85,
+     "dur": 2.45,
+     "tex": "dirt",
+     "key": "run",
+     "auto": true,
+     "seed": 656
+    },
+    {
+     "type": "dust",
+     "on": "JJ",
+     "t": 1.6,
+     "tex": "dirt",
+     "count": 3,
+     "key": "brake",
+     "auto": true,
+     "seed": 657
+    }
+   ],
+   "props": [
+    {
+     "kind": "hospital_bed",
+     "at": [
+      121,
+      0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 1
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 0.5,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      85.5,
+      -1.5,
+      90
+     ],
+     "pose": "push_hands",
+     "face": "fear",
+     "act": [
+      {
+       "t": -1.5,
+       "walk": [
+        [
+         82.5,
+         -1.5
+        ]
+       ],
+       "dur": 2.6,
+       "gait": "run"
+      },
+      {
+       "t": -1.5,
+       "face": "fear"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "rig": "medium",
+    "auto": false,
+    "az": -24,
+    "dist": 0.8,
+    "track": true,
+    "action": true
+   },
+   "light": "blocky-moon",
+   "continued": true,
+   "fx": [
+    {
+     "type": "crumbs",
+     "on": "JJ",
+     "t": -1.45,
+     "tex": "dirt",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 655
+    },
+    {
+     "type": "kick",
+     "on": "JJ",
+     "t": -1.35,
+     "dur": 2.45,
+     "tex": "dirt",
+     "key": "run",
+     "auto": true,
+     "seed": 656
+    },
+    {
+     "type": "dust",
+     "on": "JJ",
+     "t": 1.1,
+     "tex": "dirt",
+     "count": 3,
+     "key": "brake",
+     "auto": true,
+     "seed": 657
+    }
+   ],
+   "props": [
+    {
+     "kind": "hospital_bed",
+     "at": [
+      121,
+      0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 1
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 0.5,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      85.5,
+      -1.5,
+      90
+     ],
+     "pose": "push_hands",
+     "face": "fear",
+     "act": [
+      {
+       "t": -2,
+       "walk": [
+        [
+         82.5,
+         -1.5
+        ]
+       ],
+       "dur": 2.6,
+       "gait": "run"
+      },
+      {
+       "t": -2,
+       "face": "fear"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "rig": "medium",
+    "auto": false,
+    "az": 158,
+    "dist": 0.8,
+    "track": true,
+    "action": true
+   },
+   "light": "blocky-moon",
+   "continued": true,
+   "fx": [
+    {
+     "type": "crumbs",
+     "on": "JJ",
+     "t": -1.95,
+     "tex": "dirt",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 655
+    },
+    {
+     "type": "kick",
+     "on": "JJ",
+     "t": -1.85,
+     "dur": 2.45,
+     "tex": "dirt",
+     "key": "run",
+     "auto": true,
+     "seed": 656
+    },
+    {
+     "type": "dust",
+     "on": "JJ",
+     "t": 0.6,
+     "tex": "dirt",
+     "count": 3,
+     "key": "brake",
+     "auto": true,
+     "seed": 657
+    }
+   ],
+   "props": [
+    {
+     "kind": "hospital_bed",
+     "at": [
+      121,
+      0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 1
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 0.7333333333333333,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      85.5,
+      -1.5,
+      90
+     ],
+     "pose": "push_hands",
+     "face": "fear",
+     "act": [
+      {
+       "t": -2.5,
+       "walk": [
+        [
+         82.5,
+         -1.5
+        ]
+       ],
+       "dur": 2.6,
+       "gait": "run"
+      },
+      {
+       "t": -2.5,
+       "face": "fear"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "rig": "medium",
+    "auto": false,
+    "az": -80,
+    "dist": 0.8,
+    "track": true,
+    "action": true
+   },
+   "light": "blocky-moon",
+   "continued": true,
+   "fx": [
+    {
+     "type": "crumbs",
+     "on": "JJ",
+     "t": -2.45,
+     "tex": "dirt",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 655
+    },
+    {
+     "type": "kick",
+     "on": "JJ",
+     "t": -2.35,
+     "dur": 2.45,
+     "tex": "dirt",
+     "key": "run",
+     "auto": true,
+     "seed": 656
+    },
+    {
+     "type": "dust",
+     "on": "JJ",
+     "t": 0.1,
      "tex": "dirt",
      "count": 3,
      "key": "brake",
@@ -1030,7 +1484,7 @@
      "on": "JJ",
      "t": 1.5,
      "tex": "dirt_path_top",
-     "seed": 917
+     "seed": 1441
     },
     {
      "type": "crumbs",
@@ -1042,7 +1496,7 @@
      "up": 4.5,
      "key": "run",
      "auto": true,
-     "seed": 918
+     "seed": 1442
     },
     {
      "type": "crumbs",
@@ -1054,7 +1508,7 @@
      "up": 4.5,
      "key": "run",
      "auto": true,
-     "seed": 919
+     "seed": 1443
     },
     {
      "type": "kick",
@@ -1064,7 +1518,7 @@
      "tex": "dirt",
      "key": "run",
      "auto": true,
-     "seed": 920
+     "seed": 1444
     },
     {
      "type": "kick",
@@ -1074,7 +1528,7 @@
      "tex": "dirt",
      "key": "run",
      "auto": true,
-     "seed": 921
+     "seed": 1445
     },
     {
      "type": "dust",
@@ -1084,7 +1538,7 @@
      "count": 3,
      "key": "brake",
      "auto": true,
-     "seed": 922
+     "seed": 1446
     },
     {
      "type": "dust",
@@ -1094,7 +1548,7 @@
      "count": 3,
      "key": "brake",
      "auto": true,
-     "seed": 923
+     "seed": 1447
     }
    ],
    "props": [
@@ -1183,7 +1637,7 @@
      "on": "MIK",
      "t": 0.1,
      "dur": 1.4,
-     "seed": 1048
+     "seed": 1572
     },
     {
      "type": "dizzy",
@@ -1192,7 +1646,7 @@
      "dur": 1.4,
      "key": "face dizzy",
      "auto": true,
-     "seed": 1049
+     "seed": 1573
     }
    ],
    "light": "blocky-moon",
@@ -1256,7 +1710,8 @@
       {
        "t": 1.98,
        "pose": "cheer_arms_up",
-       "dur": 0.16
+       "dur": 0.14,
+       "ease": "pop"
       },
       {
        "t": 1.98,
@@ -1348,7 +1803,8 @@
       {
        "t": 0.28,
        "pose": "cheer_arms_up",
-       "dur": 0.16
+       "dur": 0.14,
+       "ease": "pop"
       },
       {
        "t": 0.28,
@@ -1534,7 +1990,23 @@
    "why": "держится за спинку койки и толкает её"
   },
   {
-   "gap": "wall MIK@7",
+   "gap": "wall JJ@8",
+   "why": "держится за спинку койки и толкает её"
+  },
+  {
+   "gap": "wall JJ@9",
+   "why": "держится за спинку койки и толкает её"
+  },
+  {
+   "gap": "wall JJ@10",
+   "why": "держится за спинку койки и толкает её"
+  },
+  {
+   "gap": "wall JJ@11",
+   "why": "держится за спинку койки и толкает её"
+  },
+  {
+   "gap": "wall MIK@11",
    "why": "держится за спинку койки и толкает её"
   },
   {
@@ -1553,14 +2025,22 @@
   }
  ],
  "_notes": [
-  "план 5: длинный план с репликой разрезан на 1.73 с вторым ракурсом close",
-  "план 9: длинный план с репликой разрезан на 1.70 с вторым ракурсом medium"
+  "план 5: бег разрезан на 0.50 с ракурсом behind",
+  "план 6: бег разрезан на 1.00 с ракурсом side",
+  "план 7: бег разрезан на 1.50 с ракурсом full",
+  "план 8: бег разрезан на 2.00 с ракурсом behind",
+  "план 9: бег разрезан на 2.50 с ракурсом side",
+  "план 13: длинный план с репликой разрезан на 1.70 с ракурсом medium"
  ],
  "_beatOf": [
   0,
   1,
   2,
   3,
+  4,
+  4,
+  4,
+  4,
   4,
   4,
   5,
