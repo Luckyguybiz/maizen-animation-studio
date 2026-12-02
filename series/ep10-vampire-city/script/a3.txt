@@ -76,12 +76,13 @@ put VAMP1 -42.5,-17,0 vamp_creep smug
 put VAMP5 -42.5,-13,0 vamp_creep smug
 beat wide SISV dur=2.2 cast=SISV,VAMP1,VAMP5 | prop chest -47,0,-23 40 1 | prop planks -39.2,0,-24 90 0.6 | prop trap_box -48.5,0,-27 0 1 | prop trap_box -38.6,0,-28.6 0 1 | SISV walk -42.5,-25 @0.0 dur=1.8 | VAMP1 walk -42.5,-22 @0.2 dur=1.8 | VAMP5 walk -42.5,-18.5 @0.3 dur=1.8 | fx spell SISV @0.2 dur=1.8 color=200,30,40
 beat point JJ cast=JJ,MIKV eye=-41.8,4.2,-26.5 look=-40.5,3.5,-32.5 fov=45 noauto | prop trap_box -48.5,0,-27 0 1 | prop trap_box -38.6,0,-28.6 0 1 | JJ walk -40.5,-32.5 run @0.0 dur=0.4 | JJ pose pull_back @0.5 | JJ face fear @0.1 | JJ: Mikey! Can you FLY?!
-beat close MIKV cast=MIKV | prop trap_box -38.6,0,-28.6 0 1 | MIKV face smug @0.1 | MIKV pose shrug @0.2 | MIKV: I don't know! Let's find out!
+beat point MIKV cast=MIKV eye=-41.8,3.6,-27.6 look=-38,2.6,-32.5 fov=42 noauto | prop trap_box -38.6,0,-28.6 0 1 | MIKV face smug @0.1 | MIKV pose shrug @0.2 | MIKV: I don't know! Let's find out!
 beat full MIKV dur=1.6 cast=MIKV,JJ | prop trap_box -48.5,0,-27 0 1 | prop trap_box -38.6,0,-28.6 0 1 | set MIKV at=-40.5,-32,0 pose=carry_front | set JJ at=-40.5,-34.3,0,2.5 pose=sit_scared face=fear | MIKV lift 1.5 @0.3 dur=0.6 | JJ lift 1.5 @0.3 dur=0.6 | fx dust MIKV @0.3 tex=oak_planks | snd mob/bat/takeoff @0.3 -3
 beat high MIKV dur=2.6 cast=MIKV,JJ | set MIKV at=-50,-8,90,30 pose=float_hover | set JJ at=-52.8,-8,90,31.6 pose=sit_scared face=fear | MIKV walk -100,0 @0.0 dur=2.6 | JJ walk -102.8,0 @0.0 dur=2.6 | snd note/flute @0.2 -6
 beat medium JJ cast=JJ,MIKV | set MIKV at=-100,0,90,30 pose=float_hover | set JJ at=-102.2,0,90,31.6 pose=sit_scared | JJ face joy @0.3 | JJ: We're FLYING! Mikey, we're actually FLYING!
 beat low SISV dur=2.2 cast=SISV,VAMP1 | set SISV at=-44,-8,90 pose=float_hover face=anger | set VAMP1 at=-40,-6,90 pose=look_up face=smug | SISV lift 6 @0.4 dur=1.2 | SISV walk -56,-6 @0.4 dur=1.6 | fx spell SISV @0.4 dur=1.6 color=200,30,40
 beat high MIKV dur=2.4 cast=MIKV,JJ | set MIKV at=-140,10,90,34 pose=float_hover | set JJ at=-142.2,10,90,35.6 pose=sit_scared | MIKV walk -200,40 @0.0 dur=2.4 | JJ walk -202.2,40 @0.0 dur=2.4 | snd note/harp @0.4 -8
+accept slide MIKV 3 Майки сидит на полу и пожимает плечами
 accept slide JJ 4 Майки-вампир взлетает с JJ на руках
 accept slide MIKV 4 вампир взлетает
 accept slide JJ 5 полёт над городом
@@ -129,8 +130,8 @@ beat medium JJ cast=JJ,WITCH | JJ face worry @0.1 | JJ pose kneel_beg @0.3 | JJ:
 beat medium WITCH dur=2.2 cast=WITCH | WITCH hold letter | WITCH walk -1,4 @0.0 dur=0.7 | WITCH pose hold_item_forward @0.8 | WITCH pose hand_behind @1.5 | WITCH face smug @1.5 | snd random/click @1.5 -6
 beat close MIKV cast=MIKV | MIKV hold cake scale=0.4 | MIKV face sad @0.1 | MIKV pose hold_item_forward @0.3 | MIKV: My last cake. It tastes like dust anyway.
 beat full WITCH dur=2.0 cast=WITCH,MIKV | WITCH hold cake scale=0.4 | WITCH pose eat_bite @0.4 | fx eat WITCH @0.5 | WITCH face joy @0.8 | fx hearts WITCH @0.9 dur=0.9 rate=2 | snd random/eat2 @0.5 -5 | MIKV pose sad_slump @0.3
-beat medium JJ cast=JJ | JJ hold letter | JJ pose look_down @0.1 | JJ face joy @0.4 | JJ: A back door! Through the old mine!
-beat medium JJ cast=JJ,WITCH | JJ hold glow scale=0.3 | JJ pose hold_up_trophy @0.1 | fx flash JJ @0.2 color=255,240,170 | JJ: And a sun lantern! Vampires can't come near it!
+beat point JJ cast=JJ eye=-1.5,4.6,15 look=-2,3.4,9 fov=45 noauto | JJ hold letter | JJ pose look_down @0.1 | JJ face joy @0.4 | JJ: A back door! Through the old mine!
+beat point JJ cast=JJ,WITCH eye=-1.5,4.6,15 look=-2,3.4,9 fov=45 noauto | JJ hold glow scale=0.3 | JJ pose hold_up_trophy @0.1 | fx flash JJ @0.2 color=255,240,170 | JJ: And a sun lantern! Vampires can't come near it!
 accept slide JJ 3 JJ встаёт на колени
 accept slide JJ 7 JJ поднимается с колен
 accept slide JJ 8 JJ поднимается с колен

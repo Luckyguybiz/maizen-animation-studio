@@ -100,7 +100,7 @@ beat medium MIK dur=1.8 cast=MIK | MIK face worry @0.2 | MIK turn 30 @0.2 | MIK 
 beat full MIK dur=1.6 cast=MIK | MIK pose wind_up_r @0.0 | MIK pose throw_up_r @0.4 | prop bouquet 63,5,-6 0 0.6 to=51,7,-12 tm=0.4 dur=0.8 arc=3 spin=300 | snd random/bow @0.4 -6
 beat medium SISV dur=2.0 cast=SISV | set SISV at=50,-12,-90,3 pose=float_hover face=surprise | SISV hold bouquet | SISV pose hold_item_forward @0.3 | SISV face joy @0.9 | fx hearts SISV @1.0 dur=0.9 rate=2
 beat close SISV cast=SISV | SISV hold bouquet | SISV face joy @0.0 | SISV face anger @1.2 | SISV: Flowers? For me? ...Wait. Come BACK!
-beat wide JJ dur=2.2 cast=JJ,MIK | JJ walk 40,2 run @0.0 dur=2.0 | MIK walk 43,3 run @0.1 dur=2.0
+beat point JJ dur=2.2 cast=JJ,MIK eye=33,4.5,6 look=52,2.8,-2 fov=52 noauto | JJ walk 40,2 run @0.0 dur=2.0 | MIK walk 43,4.5 run @0.1 dur=2.0
 beat medium MIK cast=MIK,JJ | set JJ at=30,0,90 pose=stand_worried | set MIK at=33,2,90 pose=stand_worried | MIK face smug @0.1 | MIK: Girls love flowers. Even vampire ones!
 accept slide MIK 5 замах и бросок букета, ноги на месте
 accept ground SISV 2 сестра-вампир летит
@@ -120,7 +120,7 @@ beat medium JJ dur=1.8 cast=JJ | JJ walk 20,8 run @0.0 dur=0.5 | JJ lift 2.5 @0.
 beat close JJ cast=JJ | set JJ at=20,6,180 pose=hold_up_trophy | JJ hold glow scale=0.25 | JJ face joy @0.1 | fx flash JJ @0.1 color=255,240,170 | JJ: Vampires hate light! Stay in the circle!
 beat wide VAMP1 dur=2.2 cast=VAMP1,VAMP4,VAMP5 | VAMP1 pose flinch_cover @0.2 | VAMP4 pose flinch_cover @0.3 | VAMP5 pose flinch_cover @0.4 | VAMP1 walk 8,1 @0.6 dur=0.8 | VAMP4 walk 10,7 @0.7 dur=0.8 | fx smoke VAMP1 @0.3 | snd random/fizz @0.3 -5
 beat medium MIK cast=MIK,JJ | JJ hold glow scale=0.25 | MIK face laugh @0.1 | MIK pose point_laugh @0.2 | MIK: Ha! You can't catch us! Bleh!
-beat medium SISV dur=2.2 cast=SISV | SISV pose float_hover @0.0 | SISV walk 50,9 @0.0 dur=0.8 | SISV pose hand_to_mouth @1.0 | snd random/fizz @1.4 -3 | light blocky-dark
+beat point SISV dur=2.2 cast=SISV eye=57,7,11 look=49,7.2,8.5 fov=48 noauto | SISV pose float_hover @0.0 | SISV walk 50,9 @0.0 dur=0.8 | SISV turn -60 @0.85 | SISV pose hand_to_mouth @1.0 | snd random/fizz @1.4 -3 | light blocky-dark
 beat wide VAMP4 dur=2.0 cast=VAMP4,VAMP5 | light blocky-dark | VAMP4 walk -9,9 run @0.0 dur=0.6 | VAMP4 pose reach_window @0.7 | VAMP5 walk 50,-9 run @0.0 dur=0.6 | VAMP5 pose reach_window @0.8 | snd random/fizz @0.9 -4 | snd random/fizz @1.2 -4
 beat close JJ cast=JJ | light blocky-dark | JJ hold glow scale=0.25 | JJ face fear @0.1 | fx sparkles JJ @0.3 color=255,240,170 | JJ: They're blowing out the lamps! The stone is fading!
 beat face MIK cast=MIK | light blocky-dark | MIK face fear @0.1 | MIK: Run for the dark! ...Wait. That's worse.

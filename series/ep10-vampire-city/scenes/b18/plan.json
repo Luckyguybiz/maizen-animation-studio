@@ -351,7 +351,7 @@
    }
   },
   {
-   "dur": 1.2666666666666666,
+   "dur": 2.7666666666666666,
    "at": [
     0,
     0,
@@ -373,59 +373,27 @@
        "face": "smug"
       },
       {
-       "t": 0.18,
-       "lift": 0.14,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
        "t": 0.2,
        "pose": "shrug",
        "dur": 0.35,
        "ease": "smooth"
-      },
-      {
-       "t": 0.58,
-       "lift": 0.14,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": 0.94,
-       "lift": 0.315,
-       "dur": 0.3,
-       "ease": "linear"
-      },
-      {
-       "t": 1.3,
-       "lift": 0.14,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": 1.66,
-       "lift": 0.14,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": 2.13,
-       "lift": 0.315,
-       "dur": 0.3,
-       "ease": "linear"
       }
      ]
     }
    },
    "cam": {
     "on": "MIKV",
-    "rig": "close",
-    "auto": false,
-    "az": -40,
-    "dist": 0.9,
-    "whip_deg": 10,
-    "whip_dur": 0.22,
-    "whip_dir": "left"
+    "eye": [
+     -41.8,
+     3.6,
+     -27.6
+    ],
+    "look": [
+     -38,
+     2.6,
+     -32.5
+    ],
+    "fov": 42
    },
    "props": [
     {
@@ -462,118 +430,6 @@
     "on": "MIKV",
     "who": []
    }
-  },
-  {
-   "dur": 1.5,
-   "at": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "actors": {
-    "MIKV": {
-     "place": [
-      -38,
-      -32.5,
-      85.236
-     ],
-     "pose": "sit_ground",
-     "face": "calm",
-     "act": [
-      {
-       "t": -1.167,
-       "face": "smug"
-      },
-      {
-       "t": -1.087,
-       "lift": 0.14,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": -1.067,
-       "pose": "shrug",
-       "dur": 0.35,
-       "ease": "smooth"
-      },
-      {
-       "t": -0.687,
-       "lift": 0.14,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": -0.327,
-       "lift": 0.315,
-       "dur": 0.3,
-       "ease": "linear"
-      },
-      {
-       "t": 0.033,
-       "lift": 0.14,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": 0.393,
-       "lift": 0.14,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": 0.863,
-       "lift": 0.315,
-       "dur": 0.3,
-       "ease": "linear"
-      }
-     ]
-    }
-   },
-   "cam": {
-    "on": "MIKV",
-    "rig": "face",
-    "auto": false,
-    "az": -14,
-    "dist": 1.1,
-    "aim": -0.45
-   },
-   "light": "blocky-moon",
-   "gaze": {
-    "on": "MIKV",
-    "who": []
-   },
-   "continued": true,
-   "props": [
-    {
-     "kind": "trap_box",
-     "at": [
-      -38.6,
-      0,
-      -28.6
-     ],
-     "yaw": 0,
-     "scale": 1
-    },
-    {
-     "kind": "jj_door_w",
-     "at": [
-      -44.75,
-      0,
-      -19.7656
-     ],
-     "yaw": 96
-    },
-    {
-     "kind": "jj_door_e",
-     "at": [
-      -40.25,
-      0,
-      -19.7656
-     ],
-     "yaw": -96
-    }
-   ]
   },
   {
    "dur": 1.6,
@@ -631,7 +487,7 @@
      "on": "MIKV",
      "t": 0.3,
      "tex": "oak_planks",
-     "seed": 655
+     "seed": 524
     },
     {
      "type": "land",
@@ -641,7 +497,7 @@
      "tex": "dirt",
      "key": "land",
      "auto": true,
-     "seed": 656
+     "seed": 525
     },
     {
      "type": "land",
@@ -651,7 +507,7 @@
      "tex": "dirt",
      "key": "land",
      "auto": true,
-     "seed": 657
+     "seed": 526
     }
    ],
    "props": [
@@ -876,7 +732,7 @@
       },
       {
        "t": 4.28,
-       "pose": "idle_relaxed",
+       "pose": "head_tilt_curious",
        "dur": 0.42,
        "ease": "smooth"
       }
@@ -887,8 +743,11 @@
     "on": "JJ",
     "rig": "close",
     "auto": false,
-    "az": 20,
-    "dist": 0.9
+    "az": -20,
+    "dist": 0.9,
+    "whip_deg": 10,
+    "whip_dur": 0.22,
+    "whip_dir": "left"
    },
    "fx": [
     {
@@ -898,7 +757,7 @@
      "count": 4,
      "key": "face joy",
      "auto": true,
-     "seed": 917
+     "seed": 786
     },
     {
      "type": "land",
@@ -908,7 +767,7 @@
      "tex": "dirt",
      "key": "land",
      "auto": true,
-     "seed": 918
+     "seed": 787
     },
     {
      "type": "land",
@@ -918,7 +777,7 @@
      "tex": "dirt",
      "key": "land",
      "auto": true,
-     "seed": 919
+     "seed": 788
     }
    ],
    "light": "blocky-moon",
@@ -1046,7 +905,7 @@
       },
       {
        "t": 3.113,
-       "pose": "idle_relaxed",
+       "pose": "head_tilt_curious",
        "dur": 0.42,
        "ease": "smooth"
       }
@@ -1057,7 +916,7 @@
     "on": "JJ",
     "rig": "face",
     "auto": false,
-    "az": -14,
+    "az": 14,
     "dist": 1.1,
     "aim": -0.45
    },
@@ -1077,7 +936,7 @@
      "count": 4,
      "key": "face joy",
      "auto": true,
-     "seed": 917
+     "seed": 786
     },
     {
      "type": "land",
@@ -1087,7 +946,7 @@
      "tex": "dirt",
      "key": "land",
      "auto": true,
-     "seed": 918
+     "seed": 787
     },
     {
      "type": "land",
@@ -1097,7 +956,7 @@
      "tex": "dirt",
      "key": "land",
      "auto": true,
-     "seed": 919
+     "seed": 788
     }
    ],
    "props": [
@@ -1218,7 +1077,7 @@
       },
       {
        "t": 1.18,
-       "pose": "idle_relaxed",
+       "pose": "head_tilt_curious",
        "dur": 0.42,
        "ease": "smooth"
       }
@@ -1229,7 +1088,7 @@
     "on": "JJ",
     "rig": "close",
     "auto": false,
-    "az": 20,
+    "az": -20,
     "dist": 0.9
    },
    "light": "blocky-moon",
@@ -1248,7 +1107,7 @@
      "count": 4,
      "key": "face joy",
      "auto": true,
-     "seed": 917
+     "seed": 786
     },
     {
      "type": "land",
@@ -1258,7 +1117,7 @@
      "tex": "dirt",
      "key": "land",
      "auto": true,
-     "seed": 918
+     "seed": 787
     },
     {
      "type": "land",
@@ -1268,7 +1127,7 @@
      "tex": "dirt",
      "key": "land",
      "auto": true,
-     "seed": 919
+     "seed": 788
     }
    ],
    "props": [
@@ -1342,10 +1201,7 @@
     "rig": "low",
     "auto": false,
     "az": 55,
-    "dist": 0.9,
-    "whip_deg": 10,
-    "whip_dur": 0.22,
-    "whip_dir": "right"
+    "dist": 0.9
    },
    "fx": [
     {
@@ -1358,7 +1214,7 @@
       30,
       40
      ],
-     "seed": 1310
+     "seed": 1179
     },
     {
      "type": "angry",
@@ -1366,7 +1222,7 @@
      "t": 0.05,
      "key": "face anger",
      "auto": true,
-     "seed": 1311
+     "seed": 1180
     },
     {
      "type": "land",
@@ -1376,7 +1232,7 @@
      "tex": "dirt",
      "key": "land",
      "auto": true,
-     "seed": 1312
+     "seed": 1181
     }
    ],
    "light": "blocky-moon",
@@ -1460,7 +1316,10 @@
     "rig": "high",
     "auto": false,
     "az": -55,
-    "dist": 1
+    "dist": 1,
+    "whip_deg": 10,
+    "whip_dur": 0.22,
+    "whip_dir": "right"
    },
    "light": "blocky-moon",
    "props": [
@@ -1555,43 +1414,51 @@
  "lens": "hold",
  "accept": [
   {
-   "gap": "slide JJ@5",
+   "gap": "slide MIKV@3",
+   "why": "Майки сидит на полу и пожимает плечами"
+  },
+  {
+   "gap": "slide JJ@4",
    "why": "Майки-вампир взлетает с JJ на руках"
+  },
+  {
+   "gap": "slide MIKV@4",
+   "why": "вампир взлетает"
+  },
+  {
+   "gap": "slide JJ@5",
+   "why": "полёт над городом"
   },
   {
    "gap": "slide MIKV@5",
-   "why": "вампир взлетает"
-  },
-  {
-   "gap": "slide JJ@6",
    "why": "полёт над городом"
   },
   {
-   "gap": "slide MIKV@6",
+   "gap": "slide JJ@10",
    "why": "полёт над городом"
   },
   {
-   "gap": "slide JJ@11",
+   "gap": "slide MIKV@10",
    "why": "полёт над городом"
   },
   {
-   "gap": "slide MIKV@11",
-   "why": "полёт над городом"
-  },
-  {
-   "gap": "ground JJ@5",
+   "gap": "ground JJ@4",
    "why": "Майки-вампир взлетает с JJ на руках"
   },
   {
-   "gap": "ground MIKV@5",
+   "gap": "ground MIKV@4",
    "why": "вампир взлетает"
   },
   {
-   "gap": "ground JJ@6",
+   "gap": "ground JJ@5",
    "why": "полёт над городом"
   },
   {
-   "gap": "ground MIKV@6",
+   "gap": "ground MIKV@5",
+   "why": "полёт над городом"
+  },
+  {
+   "gap": "ground JJ@6",
    "why": "полёт над городом"
   },
   {
@@ -1603,7 +1470,7 @@
    "why": "полёт над городом"
   },
   {
-   "gap": "ground JJ@9",
+   "gap": "ground MIKV@6",
    "why": "полёт над городом"
   },
   {
@@ -1615,19 +1482,15 @@
    "why": "полёт над городом"
   },
   {
-   "gap": "ground MIKV@9",
-   "why": "полёт над городом"
-  },
-  {
-   "gap": "ground SISV@10",
+   "gap": "ground SISV@9",
    "why": "сестра-вампир взлетает"
   },
   {
-   "gap": "ground JJ@11",
+   "gap": "ground JJ@10",
    "why": "полёт над городом"
   },
   {
-   "gap": "ground MIKV@11",
+   "gap": "ground MIKV@10",
    "why": "полёт над городом"
   },
   {
@@ -1642,14 +1505,12 @@
   }
  ],
  "_notes": [
-  "план 3: длинный план с репликой разрезан на 1.27 с вторым ракурсом close",
-  "план 7: длинный план с репликой разрезан на 1.17 с вторым ракурсом close",
-  "план 8: длинный план с репликой разрезан на 3.10 с вторым ракурсом medium"
+  "план 6: длинный план с репликой разрезан на 1.17 с вторым ракурсом close",
+  "план 7: длинный план с репликой разрезан на 3.10 с вторым ракурсом medium"
  ],
  "_beatOf": [
   0,
   1,
-  2,
   2,
   3,
   4,
