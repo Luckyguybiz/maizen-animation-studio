@@ -365,7 +365,8 @@ export function buildScene(sc, takes, opts = {}) {
   for (const [i, b0] of sc.beats.entries()) {
     // (a beat the script shoots by its own point lens keeps it: the fixer's lens tries are for the recipe lenses)
     const fx0 = { ...(fixes[i] ?? {}) };
-    if (b0.lens === 'point') { for (const k of ['lens', 'az', 'cut', 'amount', 'move']) delete fx0[k]; fx0.cut = false; }   // (one angle: the stager would split a long line into a recipe close-up)
+    // (a point beat keeps named cuts of the fix: a long line cut to the listener, the coordinator 02.12.2026)
+    if (b0.lens === 'point') { const named = Array.isArray(fx0.cut) ? fx0.cut : null; for (const k of ['lens', 'az', 'cut', 'amount', 'move']) delete fx0[k]; fx0.cut = named ?? false; }   // (one angle: the stager would split a long line into a recipe close-up)
     const { where, doors, wake, _try, lensFor, crowd, ...beat } = { ...b0, ...fx0 };
     // (a decision of the rules of faces taken for another lens than the beat has now is stale: the lens was changed since)
     if (lensFor !== undefined && lensFor !== beat.lens) delete beat.lensRule;

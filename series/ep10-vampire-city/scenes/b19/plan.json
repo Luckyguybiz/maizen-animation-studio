@@ -328,7 +328,7 @@
    ]
   },
   {
-   "dur": 4.266666666666667,
+   "dur": 2.2,
    "at": [
     0,
     0,
@@ -433,6 +433,112 @@
    ]
   },
   {
+   "dur": 2.066666666666667,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      1396.5,
+      52,
+      -56.31
+     ],
+     "pose": "look_right",
+     "face": "worry",
+     "act": [
+      {
+       "t": -2.1,
+       "face": "worry"
+      },
+      {
+       "t": -2.02,
+       "pose": "open_palms_explain",
+       "dur": 0.2
+      },
+      {
+       "t": -0.58,
+       "pose": "shrug",
+       "dur": 0.2
+      },
+      {
+       "t": 0.62,
+       "pose": "point_forward",
+       "dur": 0.2
+      },
+      {
+       "t": 0.86,
+       "pose": "cheer_arms_up",
+       "dur": 0.14,
+       "ease": "pop"
+      },
+      {
+       "t": 0.86,
+       "lift": 0.5,
+       "dur": 0.3,
+       "ease": "linear"
+      },
+      {
+       "t": 1.72,
+       "pose": "look_right",
+       "dur": 0.25
+      }
+     ]
+    },
+    "MIKV": {
+     "place": [
+      1392,
+      50,
+      -113.962
+     ],
+     "pose": "sit_dizzy",
+     "face": "dizzy"
+    }
+   },
+   "cam": {
+    "on": "MIKV",
+    "rig": "close",
+    "auto": false,
+    "az": -20,
+    "dist": 0.9
+   },
+   "light": "blocky-sunset",
+   "gaze": {
+    "on": "JJ",
+    "who": [
+     "MIKV"
+    ]
+   },
+   "continued": true,
+   "fx": [
+    {
+     "type": "land",
+     "on": "JJ",
+     "t": 1.16,
+     "power": 0.42,
+     "tex": "cobblestone",
+     "key": "land",
+     "auto": true,
+     "seed": 655
+    }
+   ],
+   "props": [
+    {
+     "kind": "chest",
+     "at": [
+      1392,
+      0,
+      42
+     ],
+     "yaw": 0,
+     "scale": 1
+    }
+   ]
+  },
+  {
    "dur": 2,
    "at": [
     0,
@@ -474,7 +580,7 @@
      "count": 4,
      "key": "face joy",
      "auto": true,
-     "seed": 786
+     "seed": 917
     }
    ],
    "props": [
@@ -637,7 +743,7 @@
      "t": 0.1,
      "key": "face anger",
      "auto": true,
-     "seed": 917
+     "seed": 1048
     },
     {
      "type": "land",
@@ -647,7 +753,7 @@
      "tex": "cobblestone",
      "key": "land",
      "auto": true,
-     "seed": 918
+     "seed": 1049
     }
    ],
    "light": "blocky-sunset",
@@ -715,7 +821,7 @@
     "on": "MIKV",
     "rig": "face",
     "auto": false,
-    "az": -14,
+    "az": 14,
     "dist": 1.1,
     "aim": -0.45
    },
@@ -728,7 +834,7 @@
      "t": -1.8,
      "key": "face anger",
      "auto": true,
-     "seed": 917
+     "seed": 1048
     },
     {
      "type": "land",
@@ -738,7 +844,7 @@
      "tex": "cobblestone",
      "key": "land",
      "auto": true,
-     "seed": 918
+     "seed": 1049
     }
    ],
    "props": [
@@ -830,7 +936,7 @@
      "up": 4.5,
      "key": "run",
      "auto": true,
-     "seed": 1179
+     "seed": 1310
     },
     {
      "type": "kick",
@@ -840,7 +946,7 @@
      "tex": "cobblestone",
      "key": "run",
      "auto": true,
-     "seed": 1180
+     "seed": 1311
     },
     {
      "type": "dust",
@@ -850,7 +956,7 @@
      "count": 3,
      "key": "brake",
      "auto": true,
-     "seed": 1181
+     "seed": 1312
     }
    ],
    "light": "blocky-sunset",
@@ -1105,7 +1211,7 @@
     "on": "JJ",
     "rig": "face",
     "auto": false,
-    "az": 8,
+    "az": -8,
     "dist": 0.9,
     "aim": -0.45
    },
@@ -1187,7 +1293,7 @@
     "on": "JJ",
     "rig": "close",
     "auto": false,
-    "az": -20,
+    "az": 20,
     "dist": 0.9
    },
    "light": "blocky-sunset",
@@ -1318,7 +1424,7 @@
    "why": "посадка: герои падают с неба"
   },
   {
-   "gap": "wall MIKV@6",
+   "gap": "wall MIKV@7",
    "why": "Майки открывает сундук руками"
   },
   {
@@ -1338,14 +1444,15 @@
  ],
  "_notes": [
   "план 2: длинный план с репликой разрезан на 1.53 с ракурсом medium",
-  "план 7: длинный план с репликой разрезан на 1.90 с ракурсом close",
-  "план 11: длинный план с репликой разрезан на 1.73 с ракурсом medium"
+  "план 8: длинный план с репликой разрезан на 1.90 с ракурсом close",
+  "план 12: длинный план с репликой разрезан на 1.73 с ракурсом medium"
  ],
  "_beatOf": [
   0,
   1,
   1,
   2,
+  3,
   3,
   4,
   5,

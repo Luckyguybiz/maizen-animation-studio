@@ -241,7 +241,7 @@
    "light": "blocky-sunset"
   },
   {
-   "dur": 4.266666666666667,
+   "dur": 1.9666666666666666,
    "at": [
     0,
     0,
@@ -359,6 +359,127 @@
    }
   },
   {
+   "dur": 2.3,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      -45.6,
+      -24,
+      20
+     ],
+     "pose": "stand_neutral",
+     "face": "fear",
+     "act": [
+      {
+       "t": -1.867,
+       "face": "smug"
+      },
+      {
+       "t": -1.767,
+       "pose": "point_up",
+       "dur": 0.35,
+       "ease": "smooth"
+      },
+      {
+       "t": 1.133,
+       "lift": 0.18,
+       "dur": 0.3,
+       "ease": "linear"
+      }
+     ]
+    },
+    "MIKV": {
+     "place": [
+      -46,
+      -30,
+      -176.186
+     ],
+     "pose": "stand_neutral",
+     "face": "calm",
+     "act": [
+      {
+       "t": 1.953,
+       "pose": "hands_on_hips",
+       "dur": 0.18,
+       "ease": "pop"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "MIKV",
+    "rig": "close",
+    "auto": false,
+    "az": -20,
+    "dist": 0.9,
+    "whip_deg": 10,
+    "whip_dur": 0.22,
+    "whip_dir": "left"
+   },
+   "light": "blocky-sunset",
+   "gaze": {
+    "on": "JJ",
+    "who": [
+     "MIKV"
+    ]
+   },
+   "continued": true,
+   "props": [
+    {
+     "kind": "chest",
+     "at": [
+      -42.5,
+      0,
+      -21.8
+     ],
+     "yaw": 0,
+     "scale": 1
+    },
+    {
+     "kind": "planks",
+     "at": [
+      -42.5,
+      1.4,
+      -21
+     ],
+     "yaw": 0,
+     "scale": 0.6
+    },
+    {
+     "kind": "planks",
+     "at": [
+      -42.5,
+      2.9,
+      -21
+     ],
+     "yaw": 0,
+     "scale": 0.6
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
    "dur": 2.2,
    "at": [
     0,
@@ -420,10 +541,7 @@
     "rig": "close",
     "auto": false,
     "az": -55,
-    "dist": 0.9,
-    "whip_deg": 10,
-    "whip_dur": 0.22,
-    "whip_dir": "left"
+    "dist": 0.9
    },
    "fx": [
     {
@@ -431,14 +549,14 @@
      "on": "MIKV",
      "t": 0.9,
      "tex": "oak_planks",
-     "seed": 524
+     "seed": 655
     },
     {
      "type": "dust",
      "on": "MIKV",
      "t": 1.4,
      "tex": "oak_planks",
-     "seed": 525
+     "seed": 656
     },
     {
      "type": "crumbs",
@@ -450,7 +568,7 @@
      "up": 5,
      "key": "dig",
      "auto": true,
-     "seed": 526
+     "seed": 657
     }
    ],
    "props": [
@@ -749,7 +867,7 @@
      "size": 1,
      "key": "face love",
      "auto": true,
-     "seed": 786
+     "seed": 917
     }
    ],
    "props": [
@@ -925,7 +1043,7 @@
      "act": [
       {
        "t": 2.9,
-       "pose": "head_tilt_curious",
+       "pose": "idle_relaxed",
        "dur": 0.18,
        "ease": "pop"
       }
@@ -946,7 +1064,7 @@
      "t": 0.1,
      "key": "face anger",
      "auto": true,
-     "seed": 917
+     "seed": 1048
     },
     {
      "type": "land",
@@ -956,7 +1074,7 @@
      "tex": "dirt",
      "key": "land",
      "auto": true,
-     "seed": 918
+     "seed": 1049
     }
    ],
    "props": [
@@ -1146,7 +1264,7 @@
      "type": "note",
      "on": "MIKV",
      "t": 0.4,
-     "seed": 1048
+     "seed": 1179
     }
    ],
    "props": [
@@ -1372,7 +1490,7 @@
      "up": 4.5,
      "key": "run",
      "auto": true,
-     "seed": 1179
+     "seed": 1310
     },
     {
      "type": "kick",
@@ -1382,7 +1500,7 @@
      "tex": "dirt",
      "key": "run",
      "auto": true,
-     "seed": 1180
+     "seed": 1311
     },
     {
      "type": "crumbs",
@@ -1394,7 +1512,7 @@
      "up": 4.5,
      "key": "run",
      "auto": true,
-     "seed": 1181
+     "seed": 1312
     },
     {
      "type": "kick",
@@ -1404,7 +1522,7 @@
      "tex": "dirt",
      "key": "run",
      "auto": true,
-     "seed": 1182
+     "seed": 1313
     },
     {
      "type": "dust",
@@ -1414,7 +1532,7 @@
      "count": 3,
      "key": "brake",
      "auto": true,
-     "seed": 1183
+     "seed": 1314
     },
     {
      "type": "dust",
@@ -1424,7 +1542,7 @@
      "count": 3,
      "key": "brake",
      "auto": true,
-     "seed": 1184
+     "seed": 1315
     }
    ],
    "props": [
@@ -1627,11 +1745,11 @@
    "why": "JJ толкает сундук руками"
   },
   {
-   "gap": "sight JJ@5",
+   "gap": "sight JJ@6",
    "why": "JJ на ходу отворачивается на один кадр"
   },
   {
-   "gap": "sight JJ@9",
+   "gap": "sight JJ@10",
    "why": "JJ на миг поворачивается к укрытию, лицо пропадает на 0,1 с"
   },
   {
@@ -1651,6 +1769,7 @@
  "_beatOf": [
   0,
   1,
+  2,
   2,
   3,
   4,

@@ -662,7 +662,7 @@
    ]
   },
   {
-   "dur": 4.6,
+   "dur": 2.1666666666666665,
    "at": [
     0,
     0,
@@ -774,6 +774,115 @@
    ]
   },
   {
+   "dur": 2.433333333333333,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      -42.5,
+      -32,
+      -90
+     ],
+     "pose": "hang_arms_up",
+     "face": "fear",
+     "act": [
+      {
+       "t": -1.867,
+       "face": "joy"
+      },
+      {
+       "t": 0.233,
+       "pose": "hang_arms_up",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
+     ],
+     "held": {
+      "by": "MIKV",
+      "grip": "lift"
+     }
+    },
+    "MIKV": {
+     "place": [
+      -100,
+      0,
+      -60.903,
+      30
+     ],
+     "pose": "lift_carry",
+     "face": "smug",
+     "act": [
+      {
+       "t": 0.633,
+       "pose": "lift_carry",
+       "dur": 0.35,
+       "ease": "smooth"
+      },
+      {
+       "t": 1.233,
+       "pose": "lift_carry",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "MIKV",
+    "rig": "close",
+    "auto": false,
+    "az": 20,
+    "dist": 0.9,
+    "whip_deg": 10,
+    "whip_dur": 0.22,
+    "whip_dir": "left"
+   },
+   "light": "blocky-sunset",
+   "gaze": {
+    "on": "JJ",
+    "who": [
+     "MIKV"
+    ]
+   },
+   "continued": true,
+   "fx": [
+    {
+     "type": "sparkles",
+     "on": "JJ",
+     "t": -1.867,
+     "count": 4,
+     "key": "face joy",
+     "auto": true,
+     "seed": 786
+    }
+   ],
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ],
+     "yaw": 96
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ],
+     "yaw": -96
+    }
+   ]
+  },
+  {
    "dur": 2.2,
    "at": [
     0,
@@ -823,10 +932,7 @@
     "rig": "low",
     "auto": false,
     "az": 55,
-    "dist": 0.9,
-    "whip_deg": 10,
-    "whip_dur": 0.22,
-    "whip_dir": "left"
+    "dist": 0.9
    },
    "fx": [
     {
@@ -839,7 +945,7 @@
       30,
       40
      ],
-     "seed": 917
+     "seed": 1048
     },
     {
      "type": "angry",
@@ -847,7 +953,7 @@
      "t": 0.05,
      "key": "face anger",
      "auto": true,
-     "seed": 918
+     "seed": 1049
     },
     {
      "type": "land",
@@ -857,7 +963,7 @@
      "tex": "dirt",
      "key": "land",
      "auto": true,
-     "seed": 919
+     "seed": 1050
     }
    ],
    "light": "blocky-sunset",
@@ -1044,11 +1150,11 @@
    "why": "полёт над городом"
   },
   {
-   "gap": "slide JJ@8",
+   "gap": "slide JJ@9",
    "why": "полёт над городом"
   },
   {
-   "gap": "slide MIKV@8",
+   "gap": "slide MIKV@9",
    "why": "полёт над городом"
   },
   {
@@ -1072,19 +1178,27 @@
    "why": "полёт над городом"
   },
   {
+   "gap": "ground JJ@7",
+   "why": "полёт над городом"
+  },
+  {
    "gap": "ground MIKV@6",
    "why": "полёт над городом"
   },
   {
-   "gap": "ground SISV@7",
-   "why": "сестра-вампир взлетает"
-  },
-  {
-   "gap": "ground JJ@8",
+   "gap": "ground MIKV@7",
    "why": "полёт над городом"
   },
   {
-   "gap": "ground MIKV@8",
+   "gap": "ground SISV@8",
+   "why": "сестра-вампир взлетает"
+  },
+  {
+   "gap": "ground JJ@9",
+   "why": "полёт над городом"
+  },
+  {
+   "gap": "ground MIKV@9",
    "why": "полёт над городом"
   },
   {
@@ -1104,6 +1218,7 @@
   2,
   3,
   4,
+  5,
   5,
   6,
   7

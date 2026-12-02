@@ -361,7 +361,7 @@
    ]
   },
   {
-   "dur": 3.7666666666666666,
+   "dur": 1.7333333333333334,
    "at": [
     0,
     0,
@@ -448,6 +448,96 @@
    }
   },
   {
+   "dur": 2.033333333333333,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      1397,
+      -180.5,
+      -101.31
+     ],
+     "pose": "stand_neutral",
+     "face": "calm",
+     "props": [
+      {
+       "kind": "torch",
+       "hand": "Right"
+      }
+     ],
+     "act": [
+      {
+       "t": -1.633,
+       "face": "worry"
+      },
+      {
+       "t": -1.633,
+       "turn": -40,
+       "dur": 0.2
+      },
+      {
+       "t": 0.047,
+       "lift": 0.1,
+       "dur": 0.3,
+       "ease": "linear"
+      }
+     ]
+    },
+    "MIK": {
+     "place": [
+      1402,
+      -179.5,
+      78.69
+     ],
+     "pose": "point_forward",
+     "face": "joy",
+     "act": [
+      {
+       "t": 1.717,
+       "pose": "head_tilt_curious",
+       "dur": 0.18,
+       "ease": "pop"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "MIK",
+    "rig": "close",
+    "auto": false,
+    "az": -20,
+    "dist": 0.9,
+    "whip_deg": 10,
+    "whip_dur": 0.22,
+    "whip_dir": "right"
+   },
+   "light": "blocky-golden",
+   "gaze": {
+    "on": "JJ",
+    "who": [
+     "MIK"
+    ]
+   },
+   "continued": true,
+   "props": [
+    {
+     "kind": "medallion",
+     "at": [
+      1400,
+      2.7,
+      -187.5
+     ],
+     "yaw": 0,
+     "scale": 0.6
+    }
+   ]
+  },
+  {
    "dur": 2,
    "at": [
     0,
@@ -505,10 +595,7 @@
     "rig": "medium",
     "auto": false,
     "az": -110,
-    "dist": 1,
-    "whip_deg": 10,
-    "whip_dur": 0.22,
-    "whip_dir": "right"
+    "dist": 1
    },
    "fx": [
     {
@@ -521,7 +608,7 @@
      "up": 4.5,
      "key": "run",
      "auto": true,
-     "seed": 786
+     "seed": 917
     },
     {
      "type": "kick",
@@ -531,7 +618,7 @@
      "tex": "stone",
      "key": "run",
      "auto": true,
-     "seed": 787
+     "seed": 918
     },
     {
      "type": "dust",
@@ -541,7 +628,7 @@
      "count": 3,
      "key": "brake",
      "auto": true,
-     "seed": 788
+     "seed": 919
     }
    ],
    "props": [
@@ -894,11 +981,11 @@
  "lens": "hold",
  "accept": [
   {
-   "gap": "wall MIK@6",
+   "gap": "wall MIK@7",
    "why": "Майки тянется к медальону на постаменте"
   },
   {
-   "gap": "wall MIK@7",
+   "gap": "wall MIK@8",
    "why": "Майки снимает медальон с постамента"
   }
  ],
@@ -916,6 +1003,7 @@
   1,
   2,
   2,
+  3,
   3,
   4,
   5,

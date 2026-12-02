@@ -772,7 +772,7 @@
    "light": "blocky-golden"
   },
   {
-   "dur": 4.126,
+   "dur": 1.4333333333333333,
    "at": [
     0,
     0,
@@ -810,16 +810,6 @@
        "lift": 0.1,
        "dur": 0.3,
        "ease": "linear"
-      },
-      {
-       "t": 3.32,
-       "turn": 30,
-       "dur": 0.45
-      },
-      {
-       "t": 4.07,
-       "turn": -30,
-       "dur": 0.45
       }
      ]
     },
@@ -868,6 +858,107 @@
      "MIKV"
     ]
    }
+  },
+  {
+   "dur": 2.692,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      1395.6,
+      -180.1,
+      -180
+     ],
+     "pose": "jolt_startle",
+     "face": "fear",
+     "props": [
+      {
+       "kind": "glow",
+       "hand": "Right",
+       "scale": 0.34
+      }
+     ],
+     "act": [
+      {
+       "t": -1.333,
+       "face": "surprise"
+      },
+      {
+       "t": -1.333,
+       "turn": 40,
+       "dur": 0.2
+      },
+      {
+       "t": -0.383,
+       "lift": 0.1,
+       "dur": 0.3,
+       "ease": "linear"
+      }
+     ]
+    },
+    "MIKV": {
+     "place": [
+      1401.5,
+      -182.9,
+      115.388
+     ],
+     "pose": "throw_up_r",
+     "face": "anger",
+     "act": [
+      {
+       "t": 1.197,
+       "pose": "idle_relaxed",
+       "dur": 0.18,
+       "ease": "pop"
+      },
+      {
+       "t": 1.88,
+       "turn": 30,
+       "dur": 0.45
+      },
+      {
+       "t": 2.63,
+       "turn": -30,
+       "dur": 0.45
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "MIKV",
+    "rig": "close",
+    "auto": false,
+    "az": 20,
+    "dist": 0.9,
+    "whip_deg": 10,
+    "whip_dur": 0.22,
+    "whip_dir": "right"
+   },
+   "light": "blocky-golden",
+   "gaze": {
+    "on": "JJ",
+    "who": [
+     "MIKV"
+    ]
+   },
+   "continued": true,
+   "props": [
+    {
+     "kind": "stone_slab",
+     "at": [
+      1414.5,
+      0,
+      -195
+     ],
+     "yaw": 120,
+     "scale": 0.6
+    }
+   ]
   }
  ],
  "lines": [
@@ -980,6 +1071,7 @@
   4,
   5,
   6,
+  7,
   7
  ],
  "shown": [

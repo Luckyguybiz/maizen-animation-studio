@@ -600,7 +600,7 @@
    ]
   },
   {
-   "dur": 3.6666666666666665,
+   "dur": 1.7333333333333334,
    "at": [
     0,
     0,
@@ -685,6 +685,93 @@
    ]
   },
   {
+   "dur": 1.9333333333333333,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "MIK": {
+     "place": [
+      -89,
+      -1.2,
+      -106.699
+     ],
+     "pose": "hide_peek",
+     "face": "worry",
+     "props": [
+      {
+       "kind": "medallion",
+       "hand": "Right"
+      }
+     ],
+     "act": [
+      {
+       "t": -1.633,
+       "face": "cry"
+      },
+      {
+       "t": -1.633,
+       "pose": "jolt_startle",
+       "dur": 0.35,
+       "ease": "smooth"
+      },
+      {
+       "t": -0.933,
+       "pose": "stand_worried",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "MIK",
+    "rig": "face",
+    "auto": false,
+    "az": -14,
+    "dist": 1.1,
+    "aim": -0.45
+   },
+   "light": "blocky-plain",
+   "gaze": {
+    "on": "MIK",
+    "who": []
+   },
+   "continued": true,
+   "fx": [
+    {
+     "type": "tears",
+     "on": "MIK",
+     "t": -1.633,
+     "dur": 0.9,
+     "key": "face cry",
+     "auto": true,
+     "seed": 917
+    }
+   ],
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
    "dur": 1.8,
    "at": [
     0,
@@ -719,7 +806,7 @@
     "on": "JJ",
     "rig": "close",
     "auto": false,
-    "az": -20,
+    "az": 20,
     "dist": 0.9,
     "whip_deg": 10,
     "whip_dur": 0.22,
@@ -784,7 +871,7 @@
     "on": "JJ",
     "rig": "face",
     "auto": false,
-    "az": 14,
+    "az": -14,
     "dist": 1.1,
     "aim": -0.45
    },
@@ -922,7 +1009,7 @@
    ]
   },
   {
-   "dur": 4.166,
+   "dur": 1.5666666666666667,
    "at": [
     0,
     0,
@@ -959,16 +1046,6 @@
        "t": 0.7,
        "pose": "hands_to_face",
        "dur": 0.3
-      },
-      {
-       "t": 3.35,
-       "turn": 30,
-       "dur": 0.45
-      },
-      {
-       "t": 4.1,
-       "turn": -30,
-       "dur": 0.45
       }
      ]
     }
@@ -989,7 +1066,7 @@
      "t": 0.1,
      "key": "face fear",
      "auto": true,
-     "seed": 1441
+     "seed": 1572
     }
    ],
    "light": "blocky-sunset",
@@ -997,6 +1074,100 @@
     "on": "MIK",
     "who": []
    },
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 2.599,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "MIK": {
+     "place": [
+      -89.5,
+      -2.6,
+      19.654
+     ],
+     "pose": "hands_to_face",
+     "face": "cry",
+     "props": [
+      {
+       "kind": "medallion",
+       "hand": "Right"
+      }
+     ],
+     "act": [
+      {
+       "t": -1.467,
+       "face": "fear"
+      },
+      {
+       "t": -1.467,
+       "pose": "jolt_startle",
+       "dur": 0.14,
+       "ease": "pop"
+      },
+      {
+       "t": -0.867,
+       "pose": "hands_to_face",
+       "dur": 0.3
+      },
+      {
+       "t": 1.78,
+       "turn": 30,
+       "dur": 0.45
+      },
+      {
+       "t": 2.53,
+       "turn": -30,
+       "dur": 0.45
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "MIK",
+    "rig": "close",
+    "auto": false,
+    "az": 20,
+    "dist": 0.9
+   },
+   "light": "blocky-sunset",
+   "gaze": {
+    "on": "MIK",
+    "who": []
+   },
+   "continued": true,
+   "fx": [
+    {
+     "type": "sweat",
+     "on": "MIK",
+     "t": -1.467,
+     "key": "face fear",
+     "auto": true,
+     "seed": 1572
+    }
+   ],
    "props": [
     {
      "kind": "jj_door_w",
@@ -1111,8 +1282,10 @@
  ],
  "_notes": [
   "план 3: длинный план с репликой разрезан на 1.73 с ракурсом medium",
-  "план 8: объектив close заменён на medium: поза cop_stop кидает руки к объективу",
-  "план 8: длинный план с репликой разрезан на 1.80 с ракурсом close"
+  "план 7: длинный план с репликой разрезан на 1.73 с ракурсом close",
+  "план 9: объектив close заменён на medium: поза cop_stop кидает руки к объективу",
+  "план 9: длинный план с репликой разрезан на 1.80 с ракурсом close",
+  "план 12: длинный план с репликой разрезан на 1.57 с ракурсом medium"
  ],
  "_beatOf": [
   0,
@@ -1122,9 +1295,11 @@
   3,
   4,
   5,
+  5,
   6,
   6,
   7,
+  8,
   8
  ],
  "shown": [

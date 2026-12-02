@@ -555,7 +555,7 @@
    ]
   },
   {
-   "dur": 4.7,
+   "dur": 1.4666666666666666,
    "at": [
     0,
     0,
@@ -611,7 +611,122 @@
    ]
   },
   {
-   "dur": 3.8666666666666667,
+   "dur": 1.7333333333333334,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "MIK": {
+     "place": [
+      1401.5,
+      -181.9,
+      -180
+     ],
+     "pose": "hand_to_mouth",
+     "face": "dizzy",
+     "act": [
+      {
+       "t": -1.467,
+       "pose": "hand_to_mouth",
+       "dur": 0.35,
+       "ease": "smooth"
+      },
+      {
+       "t": -0.667,
+       "face": "sad"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "MIK",
+    "rig": "close",
+    "auto": false,
+    "az": -20,
+    "dist": 0.9
+   },
+   "light": "blocky-pink",
+   "gaze": {
+    "on": "MIK",
+    "who": []
+   },
+   "continued": true,
+   "props": [
+    {
+     "kind": "medallion",
+     "at": [
+      1400,
+      2.7,
+      -187.5
+     ],
+     "yaw": 0,
+     "scale": 0.6
+    }
+   ]
+  },
+  {
+   "dur": 1.5,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "MIK": {
+     "place": [
+      1401.5,
+      -181.9,
+      -180
+     ],
+     "pose": "hand_to_mouth",
+     "face": "dizzy",
+     "act": [
+      {
+       "t": -3.2,
+       "pose": "hand_to_mouth",
+       "dur": 0.35,
+       "ease": "smooth"
+      },
+      {
+       "t": -2.4,
+       "face": "sad"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "MIK",
+    "rig": "face",
+    "auto": false,
+    "az": 14,
+    "dist": 1.1,
+    "aim": -0.45
+   },
+   "light": "blocky-pink",
+   "gaze": {
+    "on": "MIK",
+    "who": []
+   },
+   "continued": true,
+   "props": [
+    {
+     "kind": "medallion",
+     "at": [
+      1400,
+      2.7,
+      -187.5
+     ],
+     "yaw": 0,
+     "scale": 0.6
+    }
+   ]
+  },
+  {
+   "dur": 2.1,
    "at": [
     0,
     0,
@@ -667,7 +782,7 @@
      "act": [
       {
        "t": 3.52,
-       "pose": "head_tilt_curious",
+       "pose": "hands_on_hips",
        "dur": 0.18,
        "ease": "pop"
       }
@@ -688,7 +803,7 @@
      "t": 0.1,
      "key": "face anger",
      "auto": true,
-     "seed": 786
+     "seed": 1048
     },
     {
      "type": "land",
@@ -698,7 +813,7 @@
      "tex": "stone",
      "key": "land",
      "auto": true,
-     "seed": 787
+     "seed": 1049
     }
    ],
    "light": "blocky-pink",
@@ -708,6 +823,121 @@
      "JJ"
     ]
    },
+   "props": [
+    {
+     "kind": "medallion",
+     "at": [
+      1400,
+      2.7,
+      -187.5
+     ],
+     "yaw": 0,
+     "scale": 0.6
+    }
+   ]
+  },
+  {
+   "dur": 1.7666666666666666,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "SISL": {
+     "place": [
+      1399,
+      -176.7,
+      32.005
+     ],
+     "pose": "stand_worried",
+     "face": "surprise",
+     "act": [
+      {
+       "t": -2.1,
+       "walk": [
+        [
+         1398.5,
+         -179.1
+        ]
+       ],
+       "dur": 0.5
+      },
+      {
+       "t": -2,
+       "face": "anger"
+      },
+      {
+       "t": -1.9,
+       "pose": "hands_on_hips",
+       "dur": 0.35,
+       "ease": "smooth"
+      },
+      {
+       "t": 0.56,
+       "lift": 0.5,
+       "dur": 0.3,
+       "ease": "linear"
+      }
+     ]
+    },
+    "JJ": {
+     "place": [
+      1398,
+      -181.5,
+      -168.232
+     ],
+     "pose": "stand_worried",
+     "face": "worry",
+     "act": [
+      {
+       "t": 1.42,
+       "pose": "hands_on_hips",
+       "dur": 0.18,
+       "ease": "pop"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "rig": "medium",
+    "auto": false,
+    "az": 50,
+    "dist": 1,
+    "whip_deg": 10,
+    "whip_dur": 0.22,
+    "whip_dir": "left"
+   },
+   "light": "blocky-pink",
+   "gaze": {
+    "on": "SISL",
+    "who": [
+     "JJ"
+    ]
+   },
+   "continued": true,
+   "fx": [
+    {
+     "type": "angry",
+     "on": "SISL",
+     "t": -2,
+     "key": "face anger",
+     "auto": true,
+     "seed": 1048
+    },
+    {
+     "type": "land",
+     "on": "SISL",
+     "t": 0.86,
+     "power": 0.42,
+     "tex": "stone",
+     "key": "land",
+     "auto": true,
+     "seed": 1049
+    }
+   ],
    "props": [
     {
      "kind": "medallion",
@@ -791,11 +1021,8 @@
     "on": "JJ",
     "rig": "low",
     "auto": false,
-    "az": 16,
-    "dist": 0.9,
-    "whip_deg": 10,
-    "whip_dur": 0.22,
-    "whip_dir": "left"
+    "az": -16,
+    "dist": 0.9
    },
    "fx": [
     {
@@ -807,7 +1034,7 @@
       220,
       120
      ],
-     "seed": 917
+     "seed": 1310
     },
     {
      "type": "land",
@@ -817,7 +1044,7 @@
      "tex": "stone",
      "key": "land",
      "auto": true,
-     "seed": 918
+     "seed": 1311
     },
     {
      "type": "land",
@@ -827,7 +1054,7 @@
      "tex": "stone",
      "key": "land",
      "auto": true,
-     "seed": 919
+     "seed": 1312
     }
    ],
    "light": "blocky-golden",
@@ -879,7 +1106,7 @@
     "on": "JJ",
     "rig": "face",
     "auto": false,
-    "az": -14,
+    "az": 14,
     "dist": 1.1,
     "aim": -0.45
    },
@@ -891,7 +1118,7 @@
      "count": 4,
      "key": "face joy",
      "auto": true,
-     "seed": 1048
+     "seed": 1441
     }
    ],
    "light": "blocky-golden",
@@ -947,7 +1174,7 @@
     "on": "JJ",
     "rig": "close",
     "auto": false,
-    "az": 20,
+    "az": -20,
     "dist": 0.9
    },
    "light": "blocky-golden",
@@ -964,7 +1191,7 @@
      "count": 4,
      "key": "face joy",
      "auto": true,
-     "seed": 1048
+     "seed": 1441
     }
    ],
    "props": [
@@ -1025,7 +1252,7 @@
     "on": "JJ",
     "rig": "face",
     "auto": false,
-    "az": -14,
+    "az": 14,
     "dist": 1.1,
     "aim": -0.45
    },
@@ -1043,7 +1270,7 @@
      "count": 4,
      "key": "face joy",
      "auto": true,
-     "seed": 1048
+     "seed": 1441
     }
    ],
    "props": [
@@ -1153,8 +1380,10 @@
   }
  ],
  "_notes": [
-  "план 8: длинный план с репликой разрезан на 1.50 с ракурсом medium",
-  "план 9: длинный план с репликой разрезан на 2.87 с ракурсом close"
+  "план 5: длинный план с репликой разрезан на 1.47 с ракурсом medium",
+  "план 6: длинный план с репликой разрезан на 3.20 с ракурсом close",
+  "план 11: длинный план с репликой разрезан на 1.50 с ракурсом medium",
+  "план 12: длинный план с репликой разрезан на 2.87 с ракурсом close"
  ],
  "_beatOf": [
   0,
@@ -1162,6 +1391,9 @@
   2,
   3,
   4,
+  4,
+  4,
+  5,
   5,
   6,
   7,

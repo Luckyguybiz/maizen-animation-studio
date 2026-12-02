@@ -773,7 +773,7 @@
    "props": []
   },
   {
-   "dur": 5.379,
+   "dur": 1,
    "at": [
     0,
     0,
@@ -802,16 +802,6 @@
        "pose": "hold_up_trophy",
        "dur": 0.35,
        "ease": "smooth"
-      },
-      {
-       "t": 4.55,
-       "turn": 30,
-       "dur": 0.45
-      },
-      {
-       "t": 5.3,
-       "turn": -30,
-       "dur": 0.45
       }
      ]
     },
@@ -875,6 +865,198 @@
      "WITCH"
     ]
    },
+   "props": []
+  },
+  {
+   "dur": 1.9333333333333333,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      1098,
+      -166,
+      0
+     ],
+     "pose": "look_down",
+     "face": "joy",
+     "props": [
+      {
+       "kind": "glow",
+       "hand": "Right",
+       "scale": 0.34
+      }
+     ],
+     "act": [
+      {
+       "t": -0.9,
+       "pose": "hold_up_trophy",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
+     ]
+    },
+    "WITCH": {
+     "place": [
+      1099,
+      -171,
+      168.69
+     ],
+     "pose": "eat_bite",
+     "face": "joy",
+     "props": [
+      {
+       "kind": "cake",
+       "hand": "Right",
+       "scale": 0.4
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "WITCH",
+    "rig": "medium",
+    "auto": false,
+    "az": 50,
+    "dist": 1,
+    "whip_deg": 10,
+    "whip_dur": 0.22,
+    "whip_dir": "left"
+   },
+   "light": "blocky-plain",
+   "gaze": {
+    "on": "JJ",
+    "who": [
+     "WITCH"
+    ]
+   },
+   "continued": true,
+   "fx": [
+    {
+     "type": "flash",
+     "on": "JJ",
+     "t": -0.8,
+     "color": [
+      255,
+      240,
+      170
+     ],
+     "seed": 1572
+    },
+    {
+     "type": "eat",
+     "on": "WITCH",
+     "t": -0.85,
+     "tex": "cake_side",
+     "key": "eat",
+     "auto": true,
+     "seed": 1573
+    }
+   ],
+   "props": []
+  },
+  {
+   "dur": 2.446,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      1098,
+      -166,
+      0
+     ],
+     "pose": "look_down",
+     "face": "joy",
+     "props": [
+      {
+       "kind": "glow",
+       "hand": "Right",
+       "scale": 0.34
+      }
+     ],
+     "act": [
+      {
+       "t": -2.833,
+       "pose": "hold_up_trophy",
+       "dur": 0.35,
+       "ease": "smooth"
+      },
+      {
+       "t": 1.62,
+       "turn": 30,
+       "dur": 0.45
+      },
+      {
+       "t": 2.37,
+       "turn": -30,
+       "dur": 0.45
+      }
+     ]
+    },
+    "WITCH": {
+     "place": [
+      1099,
+      -171,
+      168.69
+     ],
+     "pose": "eat_bite",
+     "face": "joy",
+     "props": [
+      {
+       "kind": "cake",
+       "hand": "Right",
+       "scale": 0.4
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "rig": "face",
+    "auto": false,
+    "az": -14,
+    "dist": 1.1,
+    "aim": -0.45
+   },
+   "light": "blocky-plain",
+   "gaze": {
+    "on": "JJ",
+    "who": [
+     "WITCH"
+    ]
+   },
+   "continued": true,
+   "fx": [
+    {
+     "type": "flash",
+     "on": "JJ",
+     "t": -2.733,
+     "color": [
+      255,
+      240,
+      170
+     ],
+     "seed": 1572
+    },
+    {
+     "type": "eat",
+     "on": "WITCH",
+     "t": -2.783,
+     "tex": "cake_side",
+     "key": "eat",
+     "auto": true,
+     "seed": 1573
+    }
+   ],
    "props": []
   }
  ],
@@ -980,6 +1162,14 @@
    "why": "JJ поднимается с колен"
   },
   {
+   "gap": "slide JJ@13",
+   "why": "JJ поднимается с колен"
+  },
+  {
+   "gap": "slide JJ@14",
+   "why": "JJ поднимается с колен"
+  },
+  {
    "gap": "face art mikey_vampire",
    "why": "замечание к лицу sick (зелень на 79% кожи вместо 80%): родная улыбка Майки, лицо sick в серии не используется"
   }
@@ -1009,6 +1199,8 @@
   4,
   5,
   6,
+  7,
+  7,
   7
  ],
  "shown": [

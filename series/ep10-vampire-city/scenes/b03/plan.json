@@ -205,7 +205,7 @@
    "props": []
   },
   {
-   "dur": 3.566666666666667,
+   "dur": 1.4,
    "at": [
     0,
     0,
@@ -309,6 +309,114 @@
    "props": []
   },
   {
+   "dur": 2.1666666666666665,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      1397,
+      -198.5,
+      -9.462
+     ],
+     "pose": "look_up",
+     "face": "worry",
+     "props": [
+      {
+       "kind": "torch",
+       "hand": "Right"
+      }
+     ],
+     "act": [
+      {
+       "t": -1.1,
+       "face": "fear"
+      },
+      {
+       "t": -1,
+       "walk": [
+        [
+         1397,
+         -197.1
+        ]
+       ],
+       "dur": 0.3
+      },
+      {
+       "t": -1,
+       "pose": "recoil_back",
+       "dur": 0.35,
+       "ease": "smooth"
+      },
+      {
+       "t": 0.86,
+       "lift": 0.5,
+       "dur": 0.3,
+       "ease": "linear"
+      }
+     ]
+    },
+    "MIK": {
+     "place": [
+      1401,
+      -183.1,
+      14.56
+     ],
+     "pose": "duck_low",
+     "face": "fear",
+     "props": [
+      {
+       "kind": "medallion",
+       "hand": "Right"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "MIK",
+    "rig": "medium",
+    "auto": false,
+    "az": 50,
+    "dist": 1,
+    "whip_deg": 10,
+    "whip_dur": 0.22,
+    "whip_dir": "left"
+   },
+   "light": "blocky-golden",
+   "gaze": {
+    "on": "JJ",
+    "who": [
+     "MIK"
+    ]
+   },
+   "continued": true,
+   "fx": [
+    {
+     "type": "sweat",
+     "on": "JJ",
+     "t": -1.1,
+     "key": "face fear",
+     "auto": true,
+     "seed": 393
+    },
+    {
+     "type": "land",
+     "on": "JJ",
+     "t": 1.16,
+     "power": 0.42,
+     "tex": "stone",
+     "key": "land",
+     "auto": true,
+     "seed": 394
+    }
+   ],
+   "props": []
+  },
+  {
    "dur": 1.8,
    "at": [
     0,
@@ -381,16 +489,13 @@
     "rig": "close",
     "auto": false,
     "az": 85,
-    "dist": 0.9,
-    "whip_deg": 10,
-    "whip_dur": 0.22,
-    "whip_dir": "left"
+    "dist": 0.9
    },
    "light": "blocky-golden",
    "props": []
   },
   {
-   "dur": 3.8,
+   "dur": 2.2,
    "at": [
     0,
     0,
@@ -449,6 +554,69 @@
      "JJ"
     ]
    },
+   "props": []
+  },
+  {
+   "dur": 1.6,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      1397,
+      -197.1,
+      -163.836
+     ],
+     "pose": "recoil_back",
+     "face": "fear",
+     "props": [
+      {
+       "kind": "torch",
+       "hand": "Right"
+      }
+     ]
+    },
+    "MIK": {
+     "place": [
+      1401,
+      -183.3,
+      0
+     ],
+     "pose": "reach_table",
+     "face": "fear",
+     "props": [
+      {
+       "kind": "medallion",
+       "hand": "Right"
+      }
+     ],
+     "act": [
+      {
+       "t": -2.1,
+       "face": "worry"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "rig": "medium",
+    "auto": false,
+    "az": 50,
+    "dist": 1
+   },
+   "light": "blocky-golden",
+   "gaze": {
+    "on": "MIK",
+    "who": [
+     "JJ"
+    ]
+   },
+   "continued": true,
    "props": []
   },
   {
@@ -516,7 +684,10 @@
     "az": 125,
     "dist": 0.78,
     "shake": 0.6,
-    "shake_t": 0.6
+    "shake_t": 0.6,
+    "whip_deg": 10,
+    "whip_dur": 0.22,
+    "whip_dir": "right"
    },
    "fx": [
     {
@@ -524,7 +695,7 @@
      "on": "MIK",
      "t": 0.6,
      "tex": "stone",
-     "seed": 786
+     "seed": 1048
     }
    ],
    "props": [
@@ -549,7 +720,7 @@
    "light": "blocky-golden"
   },
   {
-   "dur": 4.266666666666667,
+   "dur": 2.2,
    "at": [
     0,
     0,
@@ -627,7 +798,7 @@
      "t": 0.1,
      "key": "face fear",
      "auto": true,
-     "seed": 917
+     "seed": 1179
     }
    ],
    "light": "blocky-golden",
@@ -637,6 +808,97 @@
      "JJ"
     ]
    },
+   "props": []
+  },
+  {
+   "dur": 2.066666666666667,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      1397,
+      -197.1,
+      -165.619
+     ],
+     "pose": "recoil_back",
+     "face": "fear",
+     "props": [
+      {
+       "kind": "torch",
+       "hand": "Right"
+      }
+     ]
+    },
+    "MIK": {
+     "place": [
+      1401,
+      -181.5,
+      -180
+     ],
+     "pose": "jolt_startle",
+     "face": "worry",
+     "props": [
+      {
+       "kind": "medallion",
+       "hand": "Right"
+      }
+     ],
+     "act": [
+      {
+       "t": -2.1,
+       "face": "fear"
+      },
+      {
+       "t": -2.1,
+       "pose": "jolt_startle",
+       "dur": 0.14,
+       "ease": "pop"
+      },
+      {
+       "t": -1.62,
+       "lift": -0.12,
+       "dur": 0.12,
+       "ease": "linear"
+      },
+      {
+       "t": -1.5,
+       "pose": "jolt_startle",
+       "dur": 0.14,
+       "ease": "pop"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "rig": "medium",
+    "auto": false,
+    "az": 50,
+    "dist": 1
+   },
+   "light": "blocky-golden",
+   "gaze": {
+    "on": "MIK",
+    "who": [
+     "JJ"
+    ]
+   },
+   "continued": true,
+   "fx": [
+    {
+     "type": "sweat",
+     "on": "MIK",
+     "t": -2.1,
+     "key": "face fear",
+     "auto": true,
+     "seed": 1179
+    }
+   ],
    "props": []
   },
   {
@@ -728,14 +990,14 @@
      "on": "JJ",
      "t": 0.2,
      "tex": "stone",
-     "seed": 1048
+     "seed": 1441
     },
     {
      "type": "dust",
      "on": "MIK",
      "t": 0.5,
      "tex": "stone",
-     "seed": 1049
+     "seed": 1442
     },
     {
      "type": "crumbs",
@@ -747,7 +1009,7 @@
      "up": 4.5,
      "key": "run",
      "auto": true,
-     "seed": 1050
+     "seed": 1443
     },
     {
      "type": "crumbs",
@@ -759,7 +1021,7 @@
      "up": 4.5,
      "key": "run",
      "auto": true,
-     "seed": 1051
+     "seed": 1444
     },
     {
      "type": "kick",
@@ -769,7 +1031,7 @@
      "tex": "stone",
      "key": "run",
      "auto": true,
-     "seed": 1052
+     "seed": 1445
     },
     {
      "type": "kick",
@@ -779,7 +1041,7 @@
      "tex": "stone",
      "key": "run",
      "auto": true,
-     "seed": 1053
+     "seed": 1446
     }
    ],
    "props": [
@@ -797,7 +1059,7 @@
    "light": "blocky-golden"
   },
   {
-   "dur": 5.095,
+   "dur": 1.4,
    "at": [
     0,
     0,
@@ -835,16 +1097,6 @@
        "lift": 0.5,
        "dur": 0.3,
        "ease": "linear"
-      },
-      {
-       "t": 4.28,
-       "turn": 30,
-       "dur": 0.45
-      },
-      {
-       "t": 5.03,
-       "turn": -30,
-       "dur": 0.45
       }
      ]
     },
@@ -882,7 +1134,7 @@
      "tex": "stone",
      "key": "land",
      "auto": true,
-     "seed": 1179
+     "seed": 1572
     }
    ],
    "light": "blocky-golden",
@@ -892,6 +1144,194 @@
      "MIK"
     ]
    },
+   "props": []
+  },
+  {
+   "dur": 1.1333333333333333,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      1398.8,
+      -171,
+      -163.091
+     ],
+     "pose": "recoil_back",
+     "face": "fear",
+     "props": [
+      {
+       "kind": "torch",
+       "hand": "Right"
+      }
+     ],
+     "act": [
+      {
+       "t": -1.4,
+       "pose": "look_back_run",
+       "dur": 0.35,
+       "ease": "smooth"
+      },
+      {
+       "t": -1.3,
+       "face": "fear"
+      },
+      {
+       "t": 1.18,
+       "lift": 0.5,
+       "dur": 0.3,
+       "ease": "linear"
+      }
+     ]
+    },
+    "MIK": {
+     "place": [
+      1401.2,
+      -170.5,
+      78.232
+     ],
+     "pose": "jolt_startle",
+     "face": "fear",
+     "props": [
+      {
+       "kind": "medallion",
+       "hand": "Right"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "MIK",
+    "rig": "medium",
+    "auto": false,
+    "az": 50,
+    "dist": 1,
+    "whip_deg": 10,
+    "whip_dur": 0.22,
+    "whip_dir": "left"
+   },
+   "light": "blocky-golden",
+   "gaze": {
+    "on": "JJ",
+    "who": [
+     "MIK"
+    ]
+   },
+   "continued": true,
+   "fx": [
+    {
+     "type": "land",
+     "on": "JJ",
+     "t": 1.48,
+     "power": 0.42,
+     "tex": "stone",
+     "key": "land",
+     "auto": true,
+     "seed": 1572
+    }
+   ],
+   "props": []
+  },
+  {
+   "dur": 2.562,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      1398.8,
+      -171,
+      -163.091
+     ],
+     "pose": "recoil_back",
+     "face": "fear",
+     "props": [
+      {
+       "kind": "torch",
+       "hand": "Right"
+      }
+     ],
+     "act": [
+      {
+       "t": -2.533,
+       "pose": "look_back_run",
+       "dur": 0.35,
+       "ease": "smooth"
+      },
+      {
+       "t": -2.433,
+       "face": "fear"
+      },
+      {
+       "t": 0.047,
+       "lift": 0.5,
+       "dur": 0.3,
+       "ease": "linear"
+      },
+      {
+       "t": 1.75,
+       "turn": 30,
+       "dur": 0.45
+      },
+      {
+       "t": 2.5,
+       "turn": -30,
+       "dur": 0.45
+      }
+     ]
+    },
+    "MIK": {
+     "place": [
+      1401.2,
+      -170.5,
+      78.232
+     ],
+     "pose": "jolt_startle",
+     "face": "fear",
+     "props": [
+      {
+       "kind": "medallion",
+       "hand": "Right"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "rig": "face",
+    "auto": false,
+    "az": -14,
+    "dist": 1.1,
+    "aim": -0.45
+   },
+   "light": "blocky-golden",
+   "gaze": {
+    "on": "JJ",
+    "who": [
+     "MIK"
+    ]
+   },
+   "continued": true,
+   "fx": [
+    {
+     "type": "land",
+     "on": "JJ",
+     "t": 0.347,
+     "power": 0.42,
+     "tex": "stone",
+     "key": "land",
+     "auto": true,
+     "seed": 1572
+    }
+   ],
    "props": []
   }
  ],
@@ -976,15 +1416,19 @@
    "why": "резкая смена позы: ступни сдвигаются на долю шага"
   },
   {
-   "gap": "wall MIK@4",
+   "gap": "wall MIK@5",
    "why": "Майки кладёт медальон на постамент"
   },
   {
-   "gap": "wall MIK@5",
+   "gap": "wall MIK@6",
    "why": "Майки у постамента"
   },
   {
-   "gap": "wall MIK@6",
+   "gap": "wall MIK@7",
+   "why": "Майки у постамента"
+  },
+  {
+   "gap": "wall MIK@8",
    "why": "плита падает у самых рук Майки"
   },
   {
@@ -1000,17 +1444,22 @@
  ],
  "_notes": [
   "план 3: объектив face заменён на medium: в плане действие тела",
-  "план 8: объектив face заменён на medium: в плане действие тела"
+  "план 11: объектив face заменён на medium: в плане действие тела"
  ],
  "_beatOf": [
   0,
   1,
   2,
+  2,
   3,
+  4,
   4,
   5,
   6,
+  6,
   7,
+  8,
+  8,
   8
  ],
  "shown": [

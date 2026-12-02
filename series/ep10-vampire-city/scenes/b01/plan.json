@@ -521,7 +521,7 @@
    ]
   },
   {
-   "dur": 4.65,
+   "dur": 1.9666666666666666,
    "at": [
     0,
     0,
@@ -564,16 +564,6 @@
        "pose": "look_over_shoulder",
        "dur": 0.35,
        "ease": "smooth"
-      },
-      {
-       "t": 3.85,
-       "turn": 30,
-       "dur": 0.45
-      },
-      {
-       "t": 4.6,
-       "turn": -30,
-       "dur": 0.45
       }
      ]
     }
@@ -603,6 +593,146 @@
     "on": "JJ",
     "who": []
    },
+   "props": [
+    {
+     "kind": "chest",
+     "at": [
+      -40.6,
+      0,
+      -21.8
+     ],
+     "yaw": 0,
+     "scale": 1
+    },
+    {
+     "kind": "planks",
+     "at": [
+      -42.5,
+      1.4,
+      -21
+     ],
+     "yaw": 0,
+     "scale": 0.6
+    },
+    {
+     "kind": "planks",
+     "at": [
+      -42.5,
+      2.9,
+      -21
+     ],
+     "yaw": 0,
+     "scale": 0.6
+    },
+    {
+     "kind": "pit_cover",
+     "at": [
+      -42.5,
+      -0.12,
+      -25.5
+     ],
+     "yaw": 0,
+     "scale": 1
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 2.683,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      -44.5,
+      -24.8,
+      45
+     ],
+     "pose": "duck_peek",
+     "face": "worry",
+     "act": [
+      {
+       "t": -1.967,
+       "face": "fear"
+      },
+      {
+       "t": -1.867,
+       "pose": "recoil_back",
+       "dur": 0.35,
+       "ease": "smooth"
+      },
+      {
+       "t": 0.053,
+       "lift": 0.1,
+       "dur": 0.3,
+       "ease": "linear"
+      },
+      {
+       "t": 1.133,
+       "turn": 60,
+       "dur": 0.35
+      },
+      {
+       "t": 1.233,
+       "pose": "look_over_shoulder",
+       "dur": 0.35,
+       "ease": "smooth"
+      },
+      {
+       "t": 1.88,
+       "turn": 30,
+       "dur": 0.45
+      },
+      {
+       "t": 2.63,
+       "turn": -30,
+       "dur": 0.45
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "rig": "close",
+    "auto": false,
+    "az": -20,
+    "dist": 0.9
+   },
+   "light": "blocky-moon",
+   "gaze": {
+    "on": "JJ",
+    "who": []
+   },
+   "continued": true,
+   "fx": [
+    {
+     "type": "sweat",
+     "on": "JJ",
+     "t": -1.967,
+     "key": "face fear",
+     "auto": true,
+     "seed": 655
+    }
+   ],
    "props": [
     {
      "kind": "chest",
@@ -746,11 +876,15 @@
    "t": 0
   }
  ],
+ "_notes": [
+  "план 5: длинный план с репликой разрезан на 1.97 с ракурсом medium"
+ ],
  "_beatOf": [
   0,
   1,
   2,
   3,
+  4,
   4
  ],
  "title": "Крючок: сестра за дверью"
