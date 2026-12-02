@@ -183,6 +183,16 @@
        "pose": "hold_item_forward",
        "dur": 0.35,
        "ease": "smooth"
+      },
+      {
+       "t": 0.1,
+       "walk": [
+        [
+         1398,
+         -179.9
+        ]
+       ],
+       "dur": 0.3
       }
      ]
     },
@@ -201,6 +211,16 @@
        "pose": "flinch_cover",
        "dur": 0.35,
        "ease": "smooth"
+      },
+      {
+       "t": 0.3,
+       "walk": [
+        [
+         1400,
+         -173.5
+        ]
+       ],
+       "dur": 0.4
       }
      ]
     }
@@ -254,8 +274,8 @@
     "JJ": {
      "place": [
       1398,
-      -181.5,
-      180
+      -179.9,
+      -180
      ],
      "pose": "hold_item_forward",
      "face": "fear",
@@ -313,8 +333,8 @@
     "JJ": {
      "place": [
       1398,
-      -181.5,
-      180
+      -179.9,
+      -180
      ],
      "pose": "hold_item_forward",
      "face": "fear",
@@ -372,8 +392,8 @@
     "JJ": {
      "place": [
       1398,
-      -181.5,
-      180
+      -179.9,
+      -180
      ],
      "pose": "hold_item_forward",
      "face": "fear",
@@ -451,6 +471,11 @@
        "ease": "smooth"
       },
       {
+       "t": 0.3,
+       "turn": 60,
+       "dur": 0.3
+      },
+      {
        "t": 1,
        "pose": "hand_on_chest",
        "dur": 0.35,
@@ -459,6 +484,11 @@
       {
        "t": 1,
        "face": "sad"
+      },
+      {
+       "t": 1.2,
+       "turn": -60,
+       "dur": 0.3
       }
      ]
     }
@@ -541,8 +571,8 @@
     "JJ": {
      "place": [
       1398,
-      -181.5,
-      180
+      -179.9,
+      -180
      ],
      "pose": "look_over_shoulder",
      "face": "fear",
@@ -607,8 +637,8 @@
     "JJ": {
      "place": [
       1398,
-      -181.5,
-      180
+      -179.9,
+      -180
      ],
      "pose": "look_over_shoulder",
      "face": "fear",
@@ -685,17 +715,21 @@
       {
        "t": 0.3,
        "face": "surprise"
+      },
+      {
+       "t": 0.3,
+       "lift": 1,
+       "dur": 0.4
       }
      ]
     }
    },
    "cam": {
     "on": "MIKV",
-    "rig": "face",
+    "rig": "close",
     "auto": false,
     "az": -55,
-    "dist": 0.9,
-    "aim": -0.45
+    "dist": 0.9
    },
    "fx": [
     {
@@ -705,6 +739,16 @@
      "icon": "exclaim",
      "dur": 0.8,
      "seed": 1310
+    },
+    {
+     "type": "land",
+     "on": "MIKV",
+     "t": 0.7,
+     "power": 0.83,
+     "tex": "stone",
+     "key": "land",
+     "auto": true,
+     "seed": 1311
     }
    ],
    "light": "blocky-golden",
@@ -739,10 +783,15 @@
        "face": "anger"
       },
       {
-       "t": 0.18,
-       "lift": 0.5,
-       "dur": 0.3,
-       "ease": "linear"
+       "t": 0.3,
+       "walk": [
+        [
+         1401.5,
+         -183.7
+        ]
+       ],
+       "dur": 0.25,
+       "gait": "run"
       },
       {
        "t": 0.4,
@@ -770,21 +819,29 @@
      "seed": 1441
     },
     {
-     "type": "land",
+     "type": "crumbs",
      "on": "MIKV",
-     "t": 0.48,
-     "power": 0.42,
+     "t": 0.35,
      "tex": "stone",
-     "key": "land",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
      "auto": true,
      "seed": 1442
+    },
+    {
+     "type": "dust",
+     "on": "MIKV",
+     "t": 0.55,
+     "tex": "stone",
+     "count": 3,
+     "key": "brake",
+     "auto": true,
+     "seed": 1443
     }
    ],
    "light": "blocky-golden",
-   "gaze": {
-    "on": "MIKV",
-    "who": []
-   },
    "props": []
   },
   {
@@ -799,7 +856,7 @@
     "MIKV": {
      "place": [
       1401.5,
-      -182.9,
+      -183.7,
       0
      ],
      "pose": "reach_table",
@@ -816,8 +873,8 @@
     "JJ": {
      "place": [
       1398,
-      -181.5,
-      180
+      -179.9,
+      -180
      ],
      "pose": "look_over_shoulder",
      "face": "anger",
@@ -832,8 +889,8 @@
     "SISV": {
      "place": [
       1400,
-      -175.5,
-      0,
+      -173.5,
+      -180,
       2
      ],
      "pose": "flinch_cover",
@@ -844,17 +901,27 @@
        "pose": "flinch_cover",
        "dur": 0.35,
        "ease": "smooth"
+      },
+      {
+       "t": 0.8,
+       "walk": [
+        [
+         1400,
+         -177.5
+        ]
+       ],
+       "dur": 0.5,
+       "gait": "run"
       }
      ]
     }
    },
    "cam": {
     "on": "MIKV",
-    "rig": "face",
+    "rig": "close",
     "auto": false,
     "az": 85,
     "dist": 0.9,
-    "aim": -0.45,
     "shake": 0.6,
     "shake_t": 0.2
    },
@@ -892,6 +959,28 @@
       40
      ],
      "seed": 1574
+    },
+    {
+     "type": "crumbs",
+     "on": "SISV",
+     "t": 0.85,
+     "tex": "stone",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 1575
+    },
+    {
+     "type": "kick",
+     "on": "SISV",
+     "t": 0.95,
+     "dur": 0.35,
+     "tex": "stone",
+     "key": "run",
+     "auto": true,
+     "seed": 1576
     }
    ],
    "props": [
@@ -960,8 +1049,8 @@
     "JJ": {
      "place": [
       1398,
-      -181.5,
-      -157.38
+      -179.9,
+      -143.13
      ],
      "pose": "look_over_shoulder",
      "face": "anger",
@@ -1112,7 +1201,9 @@
  "_notes": [
   "план 3: длинный план с репликой разрезан на 1.73 с вторым ракурсом medium",
   "план 4: длинный план с репликой разрезан на 3.50 с вторым ракурсом close",
-  "план 8: длинный план с репликой разрезан на 1.57 с вторым ракурсом medium"
+  "план 8: длинный план с репликой разрезан на 1.57 с вторым ракурсом medium",
+  "план 10: объектив face заменён на medium: в плане действие тела",
+  "план 12: объектив face заменён на medium: в плане действие тела"
  ],
  "_beatOf": [
   0,

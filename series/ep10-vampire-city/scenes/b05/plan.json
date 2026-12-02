@@ -62,7 +62,7 @@
  },
  "shots": [
   {
-   "dur": 2.4,
+   "dur": 2.2,
    "at": [
     0,
     0,
@@ -86,21 +86,36 @@
        "ease": "smooth"
       },
       {
-       "t": 0.7,
+       "t": 0.3,
+       "walk": [
+        [
+         1177.2,
+         178.5
+        ]
+       ],
+       "dur": 0.8
+      },
+      {
+       "t": 1.2,
        "pose": "point_up",
        "dur": 0.35,
        "ease": "smooth"
       },
       {
-       "t": 1.2,
-       "pose": "teacher_board",
-       "dur": 0.35,
-       "ease": "smooth"
+       "t": 1.5,
+       "walk": [
+        [
+         1175,
+         178.5
+        ]
+       ],
+       "dur": 0.6
       },
       {
        "t": 1.6,
-       "turn": 15,
-       "dur": 0.35
+       "pose": "teacher_board",
+       "dur": 0.35,
+       "ease": "smooth"
       }
      ]
     },
@@ -131,14 +146,14 @@
     "on": "TEACH",
     "rig": "wide",
     "auto": false,
-    "az": 165,
+    "az": 0,
     "dist": 0.78
    },
    "light": "blocky-plain",
    "props": []
   },
   {
-   "dur": 1.8,
+   "dur": 1,
    "at": [
     0,
     0,
@@ -148,7 +163,7 @@
    "actors": {
     "VAMP1": {
      "place": [
-      1159.5,
+      1160.2,
       183.5,
       -90
      ],
@@ -164,6 +179,18 @@
       {
        "t": 0.2,
        "face": "smug"
+      },
+      {
+       "t": 0.3,
+       "pose": "lean_in",
+       "dur": 0.35,
+       "ease": "smooth"
+      },
+      {
+       "t": 1.1,
+       "pose": "hide_peek",
+       "dur": 0.35,
+       "ease": "smooth"
       }
      ]
     },
@@ -180,10 +207,10 @@
    },
    "cam": {
     "on": "VAMP1",
-    "rig": "medium",
+    "rig": "close",
     "auto": false,
-    "az": 25,
-    "dist": 1,
+    "az": 0,
+    "dist": 0.9,
     "whip_deg": 10,
     "whip_dur": 0.22,
     "whip_dir": "left"
@@ -218,7 +245,7 @@
      "place": [
       1175,
       178.5,
-      15
+      90
      ],
      "pose": "teacher_board",
      "face": "calm",
@@ -233,7 +260,7 @@
     },
     "VAMP1": {
      "place": [
-      1159.5,
+      1160.2,
       183.5,
       -90
      ],
@@ -277,10 +304,10 @@
    },
    "cam": {
     "on": "TEACH",
-    "rig": "close",
+    "rig": "medium",
     "auto": false,
-    "az": -85,
-    "dist": 0.9
+    "az": 90,
+    "dist": 1
    },
    "fx": [
     {
@@ -482,35 +509,37 @@
    "actors": {
     "JJ": {
      "place": [
-      1189.5,
+      1192.5,
       193.75,
       90
      ],
-     "pose": "wave_hi",
+     "pose": "stand_smile",
      "face": "joy",
      "act": [
       {
-       "t": 0.18,
-       "pose": "hands_on_hips",
-       "dur": 0.2
+       "t": 0,
+       "walk": [
+        [
+         1189.5,
+         193.75
+        ]
+       ],
+       "dur": 0.4,
+       "gait": "run"
       },
       {
-       "t": 1.54,
-       "pose": "open_palms_explain",
-       "dur": 0.2
-      },
-      {
-       "t": 2.97,
+       "t": 0.5,
        "pose": "wave_hi",
-       "dur": 0.25
+       "dur": 0.35,
+       "ease": "smooth"
       }
      ]
     },
     "MIK": {
      "place": [
-      1187,
-      196.5,
-      -42.274
+      1192,
+      194.5,
+      90
      ],
      "pose": "stand_smile",
      "face": "joy",
@@ -518,6 +547,19 @@
       {
        "kind": "medallion",
        "hand": "Right"
+      }
+     ],
+     "act": [
+      {
+       "t": 0.1,
+       "walk": [
+        [
+         1187,
+         196.5
+        ]
+       ],
+       "dur": 0.5,
+       "gait": "run"
       }
      ]
     }
@@ -532,13 +574,73 @@
     "whip_dur": 0.22,
     "whip_dir": "left"
    },
+   "fx": [
+    {
+     "type": "crumbs",
+     "on": "JJ",
+     "t": 0.05,
+     "tex": "oak_planks",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 786
+    },
+    {
+     "type": "kick",
+     "on": "JJ",
+     "t": 0.15,
+     "dur": 0.25,
+     "tex": "oak_planks",
+     "key": "run",
+     "auto": true,
+     "seed": 787
+    },
+    {
+     "type": "crumbs",
+     "on": "MIK",
+     "t": 0.15,
+     "tex": "oak_planks",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 788
+    },
+    {
+     "type": "kick",
+     "on": "MIK",
+     "t": 0.25,
+     "dur": 0.35,
+     "tex": "oak_planks",
+     "key": "run",
+     "auto": true,
+     "seed": 789
+    },
+    {
+     "type": "dust",
+     "on": "JJ",
+     "t": 0.4,
+     "tex": "oak_planks",
+     "count": 3,
+     "key": "brake",
+     "auto": true,
+     "seed": 790
+    },
+    {
+     "type": "dust",
+     "on": "MIK",
+     "t": 0.6,
+     "tex": "oak_planks",
+     "count": 3,
+     "key": "brake",
+     "auto": true,
+     "seed": 791
+    }
+   ],
    "light": "blocky-plain",
-   "gaze": {
-    "on": "JJ",
-    "who": [
-     "MIK"
-    ]
-   },
    "props": []
   },
   {
@@ -557,7 +659,19 @@
       -90
      ],
      "pose": "vampire_hiss",
-     "face": "smug"
+     "face": "smug",
+     "act": [
+      {
+       "t": 0.5,
+       "walk": [
+        [
+         1173.5,
+         186.5
+        ]
+       ],
+       "dur": 0.4
+      }
+     ]
     },
     "VAMP1": {
      "place": [
@@ -566,7 +680,19 @@
       -90
      ],
      "pose": "vampire_hiss",
-     "face": "smug"
+     "face": "smug",
+     "act": [
+      {
+       "t": 0.4,
+       "walk": [
+        [
+         1173,
+         178.5
+        ]
+       ],
+       "dur": 0.4
+      }
+     ]
     },
     "VAMP3": {
      "place": [
@@ -609,7 +735,7 @@
    "props": []
   },
   {
-   "dur": 1.5666666666666667,
+   "dur": 3,
    "at": [
     0,
     0,
@@ -621,7 +747,7 @@
      "place": [
       1187,
       196.5,
-      -42.274
+      111.801
      ],
      "pose": "stand_smile",
      "face": "joy",
@@ -668,62 +794,6 @@
    "props": []
   },
   {
-   "dur": 1.4333333333333333,
-   "at": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "actors": {
-    "MIK": {
-     "place": [
-      1187,
-      196.5,
-      -42.274
-     ],
-     "pose": "stand_smile",
-     "face": "joy",
-     "props": [
-      {
-       "kind": "medallion",
-       "hand": "Right"
-      }
-     ],
-     "act": [
-      {
-       "t": -1.467,
-       "face": "fear"
-      }
-     ]
-    }
-   },
-   "cam": {
-    "on": "MIK",
-    "rig": "close",
-    "auto": false,
-    "az": 20,
-    "dist": 0.9
-   },
-   "light": "blocky-plain",
-   "gaze": {
-    "on": "MIK",
-    "who": []
-   },
-   "continued": true,
-   "fx": [
-    {
-     "type": "sweat",
-     "on": "MIK",
-     "t": -1.467,
-     "key": "face fear",
-     "auto": true,
-     "seed": 1048
-    }
-   ],
-   "props": []
-  },
-  {
    "dur": 1.5666666666666667,
    "at": [
     0,
@@ -750,6 +820,16 @@
        "pose": "scream_arms_up",
        "dur": 0.35,
        "ease": "smooth"
+      },
+      {
+       "t": 0.6,
+       "walk": [
+        [
+         1190.5,
+         193.75
+        ]
+       ],
+       "dur": 0.3
       },
       {
        "t": 1.62,
@@ -789,7 +869,7 @@
      "t": 0.1,
      "key": "face fear",
      "auto": true,
-     "seed": 1310
+     "seed": 1179
     },
     {
      "type": "land",
@@ -799,7 +879,7 @@
      "tex": "oak_planks",
      "key": "land",
      "auto": true,
-     "seed": 1311
+     "seed": 1180
     }
    ],
    "light": "blocky-plain",
@@ -840,6 +920,16 @@
        "ease": "smooth"
       },
       {
+       "t": -0.967,
+       "walk": [
+        [
+         1190.5,
+         193.75
+        ]
+       ],
+       "dur": 0.3
+      },
+      {
        "t": 0.053,
        "lift": 0.5,
        "dur": 0.3,
@@ -867,7 +957,7 @@
     "on": "JJ",
     "rig": "face",
     "auto": false,
-    "az": 14,
+    "az": -14,
     "dist": 1.1,
     "aim": -0.45
    },
@@ -886,7 +976,7 @@
      "t": -1.467,
      "key": "face fear",
      "auto": true,
-     "seed": 1310
+     "seed": 1179
     },
     {
      "type": "land",
@@ -896,7 +986,7 @@
      "tex": "oak_planks",
      "key": "land",
      "auto": true,
-     "seed": 1311
+     "seed": 1180
     }
    ],
    "props": []
@@ -912,9 +1002,9 @@
    "actors": {
     "JJ": {
      "place": [
-      1189.5,
+      1190.5,
       193.75,
-      90
+      -90
      ],
      "pose": "scream_arms_up",
      "face": "fear",
@@ -981,7 +1071,7 @@
      "on": "JJ",
      "t": 0.2,
      "tex": "oak_planks",
-     "seed": 1572
+     "seed": 1441
     },
     {
      "type": "crumbs",
@@ -993,7 +1083,7 @@
      "up": 4.5,
      "key": "run",
      "auto": true,
-     "seed": 1573
+     "seed": 1442
     },
     {
      "type": "kick",
@@ -1003,7 +1093,7 @@
      "tex": "oak_planks",
      "key": "run",
      "auto": true,
-     "seed": 1574
+     "seed": 1443
     },
     {
      "type": "crumbs",
@@ -1015,7 +1105,7 @@
      "up": 4.5,
      "key": "run",
      "auto": true,
-     "seed": 1575
+     "seed": 1444
     },
     {
      "type": "kick",
@@ -1025,7 +1115,7 @@
      "tex": "oak_planks",
      "key": "run",
      "auto": true,
-     "seed": 1576
+     "seed": 1445
     },
     {
      "type": "dust",
@@ -1035,7 +1125,7 @@
      "count": 3,
      "key": "brake",
      "auto": true,
-     "seed": 1577
+     "seed": 1446
     },
     {
      "type": "dust",
@@ -1045,7 +1135,7 @@
      "count": 3,
      "key": "brake",
      "auto": true,
-     "seed": 1578
+     "seed": 1447
     }
    ],
    "light": "blocky-plain",
@@ -1054,21 +1144,21 @@
  ],
  "lines": [
   {
-   "t": 10.38,
+   "t": 9.38,
    "who": "JJ",
    "text": "Sorry we're late! There's a vampire...",
    "voice": "E:/ai-voice/work/ep10/takes/5e014551de724bf9838f.wav",
    "sub": false
   },
   {
-   "t": 15.68,
+   "t": 14.68,
    "who": "MIK",
    "text": "...in the classroom. Three of them.",
    "voice": "E:/ai-voice/work/ep10/takes/53deea62f8da3324003e.wav",
    "sub": false
   },
   {
-   "t": 18.68,
+   "t": 17.68,
    "who": "JJ",
    "text": "Class dismissed! RUN!",
    "voice": "E:/ai-voice/work/ep10/takes/7a997c541f2cbd1e816a.wav",
@@ -1098,37 +1188,37 @@
     "gain": -12
    },
    {
-    "t": 2.5,
+    "t": 2.3,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/pling.ogg",
     "gain": -10
    },
    {
-    "t": 5.5,
+    "t": 4.5,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/random/pop.ogg",
     "gain": -6
    },
    {
-    "t": 6.3,
+    "t": 5.3,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/random/pop.ogg",
     "gain": -5
    },
    {
-    "t": 7.3,
+    "t": 6.3,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/bassattack.ogg",
     "gain": -6
    },
    {
-    "t": 8.6,
+    "t": 7.6,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/harp2.ogg",
     "gain": -10
    },
    {
-    "t": 13.6,
+    "t": 12.6,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/random/pop.ogg",
     "gain": -5
    },
    {
-    "t": 21.4,
+    "t": 20.4,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/harp2.ogg",
     "gain": -10
    }
@@ -1141,7 +1231,7 @@
    "why": "учитель пишет на доске спиной к классу"
   },
   {
-   "gap": "sight JJ@12",
+   "gap": "sight JJ@11",
    "why": "JJ выбегает за дверь класса"
   },
   {
@@ -1180,8 +1270,8 @@
   }
  ],
  "_notes": [
-  "план 8: длинный план с репликой разрезан на 1.57 с вторым ракурсом medium",
-  "план 10: длинный план с репликой разрезан на 1.57 с вторым ракурсом close"
+  "план 2: объектив close заменён на medium: в плане действие тела",
+  "план 9: длинный план с репликой разрезан на 1.57 с вторым ракурсом close"
  ],
  "_beatOf": [
   0,
@@ -1191,7 +1281,6 @@
   4,
   5,
   6,
-  7,
   7,
   8,
   8,

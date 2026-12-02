@@ -253,11 +253,19 @@
      "place": [
       -25,
       0,
-      90
+      -104.036
      ],
      "pose": "recoil_back",
      "face": "fear",
      "act": [
+      {
+       "t": 0,
+       "walk": [
+        -22.552,
+        0.612
+       ],
+       "dur": 0.45
+      },
       {
        "t": 0.1,
        "face": "joy"
@@ -267,6 +275,28 @@
        "pose": "hand_on_chest",
        "dur": 0.35,
        "ease": "smooth"
+      },
+      {
+       "t": 0.4,
+       "walk": [
+        [
+         -23.4,
+         0.6
+        ]
+       ],
+       "dur": 0.35,
+       "gait": "run"
+      },
+      {
+       "t": 0.5,
+       "pose": "hug",
+       "dur": 0.3,
+       "keep": 1.3
+      },
+      {
+       "t": 1.8,
+       "pose": "recoil_back",
+       "dur": 0.3
       },
       {
        "t": 1.94,
@@ -286,10 +316,15 @@
      "face": "anger",
      "act": [
       {
-       "t": 2.64,
-       "pose": "hands_on_hips",
-       "dur": 0.5,
-       "ease": "smooth"
+       "t": 0.5,
+       "pose": "hug",
+       "dur": 0.3,
+       "keep": 1.3
+      },
+      {
+       "t": 1.8,
+       "pose": "cop_stop",
+       "dur": 0.3
       }
      ]
     }
@@ -312,6 +347,28 @@
      "seed": 393
     },
     {
+     "type": "crumbs",
+     "on": "JJ",
+     "t": 0.45,
+     "tex": "dirt",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 394
+    },
+    {
+     "type": "dust",
+     "on": "JJ",
+     "t": 0.75,
+     "tex": "dirt",
+     "count": 3,
+     "key": "brake",
+     "auto": true,
+     "seed": 395
+    },
+    {
      "type": "land",
      "on": "JJ",
      "t": 2.24,
@@ -319,16 +376,10 @@
      "tex": "dirt",
      "key": "land",
      "auto": true,
-     "seed": 394
+     "seed": 396
     }
    ],
    "light": "blocky-moon",
-   "gaze": {
-    "on": "JJ",
-    "who": [
-     "MIKV"
-    ]
-   },
    "props": [
     {
      "kind": "jj_door_w",
@@ -503,9 +554,9 @@
     },
     "JJ": {
      "place": [
-      -25,
-      0,
-      90
+      -23.4,
+      0.6,
+      89.189
      ],
      "pose": "hug",
      "face": "joy",
@@ -573,9 +624,9 @@
    "actors": {
     "JJ": {
      "place": [
-      -25,
-      0,
-      90
+      -23.4,
+      0.6,
+      89.189
      ],
      "pose": "hug",
      "face": "joy",
@@ -594,7 +645,7 @@
      "place": [
       -22.2,
       0,
-      90
+      116.565
      ],
      "pose": "stand_neutral",
      "face": "anger",
@@ -681,9 +732,9 @@
     },
     "JJ": {
      "place": [
-      -25,
-      0,
-      90
+      -23.4,
+      0.6,
+      89.189
      ],
      "pose": "hug",
      "face": "surprise",
@@ -804,9 +855,9 @@
     },
     "JJ": {
      "place": [
-      -25,
-      0,
-      57.995
+      -23.4,
+      0.6,
+      58.941
      ],
      "pose": "hug",
      "face": "surprise",

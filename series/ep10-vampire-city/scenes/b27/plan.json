@@ -107,6 +107,11 @@
      "face": "calm",
      "act": [
       {
+       "t": 0.3,
+       "lift": 1,
+       "dur": 0.4
+      },
+      {
        "t": 0.4,
        "walk": [
         [
@@ -128,6 +133,12 @@
      "face": "calm",
      "act": [
       {
+       "t": 0.5,
+       "pose": "cheer_arms_up",
+       "dur": 0.35,
+       "ease": "smooth"
+      },
+      {
        "t": 0.6,
        "walk": [
         [
@@ -147,6 +158,18 @@
     "az": 0,
     "dist": 0.78
    },
+   "fx": [
+    {
+     "type": "land",
+     "on": "VIL",
+     "t": 0.7,
+     "power": 0.83,
+     "tex": "grass_block_top",
+     "key": "land",
+     "auto": true,
+     "seed": 131
+    }
+   ],
    "light": "blocky-golden",
    "props": []
   },
@@ -248,6 +271,16 @@
        "ease": "smooth"
       },
       {
+       "t": 0.2,
+       "walk": [
+        [
+         1401.5,
+         -67
+        ]
+       ],
+       "dur": 0.4
+      },
+      {
        "t": 1.62,
        "lift": 0.5,
        "dur": 0.3,
@@ -328,6 +361,16 @@
        "pose": "head_tilt_curious",
        "dur": 0.35,
        "ease": "smooth"
+      },
+      {
+       "t": -1.167,
+       "walk": [
+        [
+         1401.5,
+         -67
+        ]
+       ],
+       "dur": 0.4
       },
       {
        "t": 0.253,
@@ -414,6 +457,16 @@
        "ease": "smooth"
       },
       {
+       "t": 0.2,
+       "walk": [
+        [
+         1397,
+         -67.8
+        ]
+       ],
+       "dur": 0.3
+      },
+      {
        "t": 1.54,
        "lift": 0.5,
        "dur": 0.3,
@@ -453,10 +506,6 @@
     }
    ],
    "light": "blocky-golden",
-   "gaze": {
-    "on": "JJ",
-    "who": []
-   },
    "props": []
   },
   {
@@ -518,8 +567,8 @@
     "JJ": {
      "place": [
       1397,
-      -69,
-      180
+      -67.8,
+      -180
      ],
      "pose": "jolt_startle",
      "face": "fear",
@@ -534,14 +583,19 @@
        "t": 1,
        "turn": 120,
        "dur": 0.35
+      },
+      {
+       "t": 1,
+       "lift": 0.8,
+       "dur": 0.3
       }
      ]
     },
     "MIK": {
      "place": [
-      1401,
-      -68,
-      180
+      1401.5,
+      -67,
+      -153.435
      ],
      "pose": "head_tilt_curious",
      "face": "worry",
@@ -556,6 +610,11 @@
        "t": 1.1,
        "turn": -120,
        "dur": 0.35
+      },
+      {
+       "t": 1.1,
+       "lift": 0.8,
+       "dur": 0.3
       }
      ]
     },

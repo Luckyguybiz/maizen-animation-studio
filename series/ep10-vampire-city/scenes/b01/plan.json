@@ -309,6 +309,16 @@
      "face": "fear",
      "act": [
       {
+       "t": 0,
+       "walk": [
+        [
+         -44.5,
+         -24.8
+        ]
+       ],
+       "dur": 0.3
+      },
+      {
        "t": 0.2,
        "pose": "duck_peek",
        "dur": 0.35,
@@ -432,6 +442,8 @@
     "az": 28,
     "dist": 0.9,
     "aim": -0.45,
+    "shake": 0.3,
+    "shake_t": 0.6,
     "whip_deg": 10,
     "whip_dur": 0.22,
     "whip_dir": "right"
@@ -525,9 +537,9 @@
    "actors": {
     "JJ": {
      "place": [
-      -43.9,
-      -24.2,
-      180
+      -44.5,
+      -24.8,
+      45
      ],
      "pose": "duck_peek",
      "face": "worry",
@@ -547,6 +559,17 @@
        "lift": 0.1,
        "dur": 0.3,
        "ease": "linear"
+      },
+      {
+       "t": 3.1,
+       "turn": 60,
+       "dur": 0.35
+      },
+      {
+       "t": 3.2,
+       "pose": "look_over_shoulder",
+       "dur": 0.35,
+       "ease": "smooth"
       },
       {
        "t": 3.85,
@@ -695,6 +718,11 @@
     "t": 6.167,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/bass.ogg",
     "gain": -10
+   },
+   {
+    "t": 8.067,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/dig/wood2.ogg",
+    "gain": -4
    },
    {
     "t": 8.067,

@@ -221,8 +221,24 @@
        "face": "fear"
       },
       {
+       "t": 0.4,
+       "walk": [
+        [
+         1397,
+         -197.1
+        ]
+       ],
+       "dur": 0.3
+      },
+      {
+       "t": 0.4,
+       "pose": "recoil_back",
+       "dur": 0.35,
+       "ease": "smooth"
+      },
+      {
        "t": 2.26,
-       "lift": 0.1,
+       "lift": 0.5,
        "dur": 0.3,
        "ease": "linear"
       }
@@ -246,11 +262,10 @@
    },
    "cam": {
     "on": "JJ",
-    "rig": "face",
+    "rig": "close",
     "auto": false,
     "az": -55,
-    "dist": 0.9,
-    "aim": -0.45
+    "dist": 0.9
    },
    "fx": [
     {
@@ -260,6 +275,16 @@
      "key": "face fear",
      "auto": true,
      "seed": 393
+    },
+    {
+     "type": "land",
+     "on": "JJ",
+     "t": 2.56,
+     "power": 0.42,
+     "tex": "stone",
+     "key": "land",
+     "auto": true,
+     "seed": 394
     }
    ],
    "light": "blocky-golden",
@@ -283,10 +308,10 @@
     "JJ": {
      "place": [
       1397,
-      -198.5,
-      -9.462
+      -197.1,
+      -180
      ],
-     "pose": "look_up",
+     "pose": "recoil_back",
      "face": "fear",
      "props": [
       {
@@ -364,10 +389,10 @@
     "JJ": {
      "place": [
       1397,
-      -198.5,
-      -165.256
+      -197.1,
+      -163.836
      ],
-     "pose": "look_up",
+     "pose": "recoil_back",
      "face": "fear",
      "props": [
       {
@@ -426,10 +451,10 @@
     "JJ": {
      "place": [
       1397,
-      -198.5,
-      -165.256
+      -197.1,
+      -163.836
      ],
-     "pose": "look_up",
+     "pose": "recoil_back",
      "face": "fear",
      "props": [
       {
@@ -523,10 +548,10 @@
     "JJ": {
      "place": [
       1397,
-      -198.5,
-      -166.759
+      -197.1,
+      -165.619
      ],
-     "pose": "look_up",
+     "pose": "recoil_back",
      "face": "fear",
      "props": [
       {
@@ -602,10 +627,10 @@
     "JJ": {
      "place": [
       1397,
-      -198.5,
-      -166.759
+      -197.1,
+      -165.619
      ],
-     "pose": "look_up",
+     "pose": "recoil_back",
      "face": "fear",
      "props": [
       {
@@ -782,7 +807,7 @@
       -171,
       -163.091
      ],
-     "pose": "look_up",
+     "pose": "recoil_back",
      "face": "fear",
      "props": [
       {
@@ -968,6 +993,9 @@
    "id": "1",
    "t": 0
   }
+ ],
+ "_notes": [
+  "план 3: объектив face заменён на medium: в плане действие тела"
  ],
  "_beatOf": [
   0,

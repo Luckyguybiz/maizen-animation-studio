@@ -97,6 +97,11 @@
        "pose": "look_down",
        "dur": 0.35,
        "ease": "smooth"
+      },
+      {
+       "t": 1.2,
+       "turn": 40,
+       "dur": 0.35
       }
      ]
     }
@@ -147,6 +152,16 @@
      "face": "worry",
      "act": [
       {
+       "t": 0,
+       "walk": [
+        [
+         -93,
+         -7.2
+        ]
+       ],
+       "dur": 0.4
+      },
+      {
        "t": 0.3,
        "pose": "point_forward",
        "dur": 0.35,
@@ -174,6 +189,16 @@
        "pose": "hide_peek",
        "dur": 0.35,
        "ease": "smooth"
+      },
+      {
+       "t": 0.4,
+       "walk": [
+        [
+         -89,
+         -1.2
+        ]
+       ],
+       "dur": 0.3
       }
      ]
     }
@@ -182,7 +207,7 @@
     "on": "JJ",
     "rig": "close",
     "auto": false,
-    "az": 55,
+    "az": -55,
     "dist": 0.9,
     "whip_deg": 10,
     "whip_dur": 0.22,
@@ -229,9 +254,9 @@
    "actors": {
     "JJ": {
      "place": [
-      -94,
-      -7,
-      -90
+      -93,
+      -7.2,
+      -78.69
      ],
      "pose": "point_forward",
      "face": "worry",
@@ -312,9 +337,9 @@
    "actors": {
     "JJ": {
      "place": [
-      -94,
-      -7,
-      -90
+      -93,
+      -7.2,
+      -78.69
      ],
      "pose": "point_forward",
      "face": "worry",
@@ -424,7 +449,7 @@
      "place": [
       -81.5,
       -25,
-      180
+      220
      ],
      "pose": "look_down",
      "face": "calm",
@@ -508,6 +533,16 @@
        "pose": "vampire_hiss",
        "dur": 0.35,
        "ease": "smooth"
+      },
+      {
+       "t": 1,
+       "walk": [
+        [
+         -83,
+         -23.5
+        ]
+       ],
+       "dur": 0.4
       }
      ]
     }
@@ -561,9 +596,9 @@
    "actors": {
     "MIK": {
      "place": [
-      -90,
-      -1.5,
-      -90
+      -89,
+      -1.2,
+      -106.699
      ],
      "pose": "hide_peek",
      "face": "worry",
@@ -646,9 +681,9 @@
    "actors": {
     "JJ": {
      "place": [
-      -94,
-      -7,
-      -90
+      -93,
+      -7.2,
+      -78.69
      ],
      "pose": "point_forward",
      "face": "surprise",
@@ -711,9 +746,9 @@
    "actors": {
     "JJ": {
      "place": [
-      -94,
-      -7,
-      -90
+      -93,
+      -7.2,
+      -78.69
      ],
      "pose": "point_forward",
      "face": "surprise",
@@ -775,13 +810,23 @@
    "actors": {
     "JJ": {
      "place": [
-      -94,
-      -7,
-      -90
+      -93,
+      -7.2,
+      -78.69
      ],
      "pose": "cop_stop",
      "face": "worry",
      "act": [
+      {
+       "t": 0.2,
+       "walk": [
+        [
+         -94,
+         -7.8
+        ]
+       ],
+       "dur": 0.4
+      },
       {
        "t": 1,
        "pose": "look_up",
@@ -797,9 +842,9 @@
     },
     "MIK": {
      "place": [
-      -90,
-      -1.5,
-      -90
+      -89,
+      -1.2,
+      -106.699
      ],
      "pose": "stand_worried",
      "face": "cry",
@@ -811,8 +856,24 @@
      ],
      "act": [
       {
+       "t": 0.2,
+       "walk": [
+        [
+         -89.5,
+         -2.6
+        ]
+       ],
+       "dur": 0.5
+      },
+      {
        "t": 0.6,
        "pose": "look_up",
+       "dur": 0.35,
+       "ease": "smooth"
+      },
+      {
+       "t": 1.5,
+       "pose": "hands_to_face",
        "dur": 0.35,
        "ease": "smooth"
       }
@@ -823,7 +884,7 @@
     "on": "JJ",
     "rig": "wide",
     "auto": false,
-    "az": 55,
+    "az": 28,
     "dist": 0.78
    },
    "light": "blocky-sunset",
@@ -847,7 +908,7 @@
    ]
   },
   {
-   "dur": 1.5666666666666667,
+   "dur": 4.166,
    "at": [
     0,
     0,
@@ -857,11 +918,11 @@
    "actors": {
     "MIK": {
      "place": [
-      -90,
-      -1.5,
-      -90
+      -89.5,
+      -2.6,
+      19.654
      ],
-     "pose": "look_up",
+     "pose": "hands_to_face",
      "face": "cry",
      "props": [
       {
@@ -876,96 +937,17 @@
       },
       {
        "t": 0.18,
-       "lift": 0.1,
-       "dur": 0.3,
-       "ease": "linear"
-      }
-     ]
-    }
-   },
-   "cam": {
-    "on": "MIK",
-    "rig": "face",
-    "auto": false,
-    "az": 8,
-    "dist": 0.9,
-    "aim": -0.45
-   },
-   "fx": [
-    {
-     "type": "sweat",
-     "on": "MIK",
-     "t": 0.1,
-     "key": "face fear",
-     "auto": true,
-     "seed": 1441
-    }
-   ],
-   "light": "blocky-sunset",
-   "gaze": {
-    "on": "MIK",
-    "who": []
-   },
-   "props": [
-    {
-     "kind": "jj_door_w",
-     "at": [
-      -44.75,
-      0,
-      -19.7656
-     ]
-    },
-    {
-     "kind": "jj_door_e",
-     "at": [
-      -40.25,
-      0,
-      -19.7656
-     ]
-    }
-   ]
-  },
-  {
-   "dur": 2.599,
-   "at": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "actors": {
-    "MIK": {
-     "place": [
-      -90,
-      -1.5,
-      -90
-     ],
-     "pose": "look_up",
-     "face": "cry",
-     "props": [
-      {
-       "kind": "medallion",
-       "hand": "Right"
-      }
-     ],
-     "act": [
-      {
-       "t": -1.467,
-       "face": "fear"
-      },
-      {
-       "t": -1.387,
-       "lift": 0.1,
+       "lift": 0.5,
        "dur": 0.3,
        "ease": "linear"
       },
       {
-       "t": 1.78,
+       "t": 3.35,
        "turn": 30,
        "dur": 0.45
       },
       {
-       "t": 2.53,
+       "t": 4.1,
        "turn": -30,
        "dur": 0.45
       }
@@ -976,25 +958,34 @@
     "on": "MIK",
     "rig": "close",
     "auto": false,
-    "az": -20,
+    "az": -40,
     "dist": 0.9
    },
+   "fx": [
+    {
+     "type": "sweat",
+     "on": "MIK",
+     "t": 0.1,
+     "key": "face fear",
+     "auto": true,
+     "seed": 1441
+    },
+    {
+     "type": "land",
+     "on": "MIK",
+     "t": 0.48,
+     "power": 0.42,
+     "tex": "stone_bricks",
+     "key": "land",
+     "auto": true,
+     "seed": 1442
+    }
+   ],
    "light": "blocky-sunset",
    "gaze": {
     "on": "MIK",
     "who": []
    },
-   "continued": true,
-   "fx": [
-    {
-     "type": "sweat",
-     "on": "MIK",
-     "t": -1.467,
-     "key": "face fear",
-     "auto": true,
-     "seed": 1441
-    }
-   ],
    "props": [
     {
      "kind": "jj_door_w",
@@ -1110,8 +1101,7 @@
  "_notes": [
   "план 3: длинный план с репликой разрезан на 1.73 с вторым ракурсом medium",
   "план 8: объектив close заменён на medium: поза cop_stop кидает руки к объективу",
-  "план 8: длинный план с репликой разрезан на 1.80 с вторым ракурсом close",
-  "план 11: длинный план с репликой разрезан на 1.57 с вторым ракурсом medium"
+  "план 8: длинный план с репликой разрезан на 1.80 с вторым ракурсом close"
  ],
  "_beatOf": [
   0,
@@ -1124,7 +1114,6 @@
   6,
   6,
   7,
-  8,
   8
  ],
  "shown": [
