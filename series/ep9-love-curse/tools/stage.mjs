@@ -475,13 +475,24 @@ export function buildScene(sc, takes, opts = {}) {
       const who = beat.say.who, key = takeKey(SPEAKERS[who]?.voice, VOICE_MODEL.model, VOICE_MODEL.stability, VOICE_MODEL.similarity, beat.say.text);
       const len = takes?.[key]?.seconds ?? 0;
       const posOf = (id) => st.actors.get(id)?.place ?? standing[id]?.place;
+      const talkers = new Set(sc.beats.flatMap((x) => [x.say?.who, ...(x.more ?? []).map((m) => m.who)]).filter(Boolean));
       const me = posOf(who);
-      const others = me ? heroes.filter((id) => id !== who && standing[id] && !(beat.set && beat.set[id] === null)).map((id) => ({ id, p: posOf(id) })).filter((x) => x.p && Math.hypot(x.p[0] - me[0], x.p[1] - me[1]) < 14).sort((a, b) => Math.hypot(a.p[0] - me[0], a.p[1] - me[1]) - Math.hypot(b.p[0] - me[0], b.p[1] - me[1])) : [];
+      const others = me ? heroes.filter((id) => id !== who && standing[id] && !(beat.set && beat.set[id] === null)).map((id) => ({ id, p: posOf(id) })).filter((x) => x.p && Math.hypot(x.p[0] - me[0], x.p[1] - me[1]) < 14).sort((a, b) => (talkers.has(b.id) - talkers.has(a.id)) || Math.hypot(a.p[0] - me[0], a.p[1] - me[1]) - Math.hypot(b.p[0] - me[0], b.p[1] - me[1])) : [];
+      // (the listener of a talk is one who talks in the scene too, the nearest of them; a villager standing nearer is not)
       // (the hero already held the frame by the shots before: their time counts too, the beats of one hero in a row)
       let run = 0;
       for (let k = st.shots.length - 1; k >= 0 && st.shots[k].cam?.on === who; k--) run += st.shots[k].dur;
       if ((len > 3.6 || (run + len > 4.0 && len > 1.4)) && others.length) {
-        const ia = fixes._intercutAz ?? 60, ear = others[0].id, n = Math.max(2, Math.ceil(len / 1.8)), pattern = [{ on: ear, lens: 'close', az: ia }, { lens: 'full', az: -ia }, { on: who, lens: 'face', az: -ia }];
+        // (the lenses of the cut stand by where the two are, not by a side of a body's turn: the listener's face is seen
+        // from the speaker's side a little aside, the speaker's from the listener's, the full shot from aside of the
+        // line between them far enough for both whole; all on one side of that line. The coordinator, 02.12: a reaction
+        // shot from the back of the head is no reaction, a full shot that cuts a hero by the edge is no full shot)
+        const ear = others[0].id, L = others[0].p, n = Math.max(2, Math.ceil(len / 1.8)), side = fixes._intercutSide ?? 1;
+        const dx = me[0] - L[0], dz = me[1] - L[1], d = Math.hypot(dx, dz) || 1, ux = dx / d, uz = dz / d, px = -uz * side, pz = ux * side;
+        const shot = (A, B) => ({ lens: 'point', eye: [r3(A[0] + (B[0] - A[0]) / d * Math.min(2.8, d * 0.6) + px * 1.3), 4.4, r3(A[1] + (B[1] - A[1]) / d * Math.min(2.8, d * 0.6) + pz * 1.3)], look: [r3(A[0]), 4.0, r3(A[1])], fov: 40 });
+        const mid = [(me[0] + L[0]) / 2, (me[1] + L[1]) / 2], back = d * 1.1 + 6;
+        const full = { lens: 'point', eye: [r3(mid[0] + px * back), 4.6, r3(mid[1] + pz * back)], look: [r3(mid[0]), 2.6, r3(mid[1])], fov: 50 };
+        const pattern = [{ on: ear, ...shot(L, me) }, { on: who, ...full }, { on: who, ...shot(me, L) }];
         beat.cut = Array.from({ length: n - 1 }, (_, k) => pattern[k % pattern.length]);
         if (beat.cast && !beat.cast.includes(ear)) beat.cast = [...beat.cast, ear];
       }
