@@ -356,7 +356,7 @@ export function buildScene(sc, takes, opts = {}) {
     // the whole of episode 1)
     life: true, steps: { look: 'reference' }, flat_items: 'lens', gestures: Object.fromEntries(heroes.map((id) => [id, STYLE[id] ?? 'plain'])),
     // (a line longer than 2.0 s is cut by a second angle (2.0 s, not 2.6: the film's median shot was 2.0 s, the standard's 1.8)
-    rules: true, motion: 1, swing: 6, breath: 0.42, lineAt: 0.18, split: 2.0, listen: opts.listen ?? 'react',
+    rules: true, motion: 1, swing: 6, breath: 0.42, lineAt: 0.18, split: 2.0, listen: opts.listen ?? 'react', ...((opts.fixes ?? loadFixes(sc.id))._noIntercut ? { intercut: false } : {}),
   });
   const standing = {};
   const mob = {}, segsOf = [];
