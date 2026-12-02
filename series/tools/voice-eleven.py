@@ -83,7 +83,7 @@ def freeze_lenses(scenes=None):
         sys.exit(f'объективы одобренного плана не заморожены (stagekit.mjs --freeze-lens, код {r.returncode}): {(r.stderr or r.stdout or "")[-300:]}; дубли не тронуты')
 
 
-def open_gate(film, tool, approved=None, reroll=None, scenes=None):
+def open_gate(film, tool, approved=None, reroll=None, scenes=None, text_ok=None):
     """`scenes`: голоса только этих сцен, и ворота спрашивают одобрение каждой сцены (review.mjs gate --scene; решение
     владельца 26.11.2026: сцена это единица работы), а не всего фильма"""
     global GATE
@@ -96,7 +96,7 @@ def open_gate(film, tool, approved=None, reroll=None, scenes=None):
                 if r.returncode != 0:
                     return False, [(r.stderr or r.stdout or '').strip().splitlines()[0] if (r.stderr or r.stdout) else f'сцена {sc} не одобрена']
             return True, ['']
-    GATE = eleven_gate.Gate(film, tool, approved=approved, reroll=reroll, check_review=check)
+    GATE = eleven_gate.Gate(film, tool, approved=approved, reroll=reroll, check_review=check, text_ok=text_ok)
     return GATE
 
 
@@ -311,9 +311,11 @@ def main():
             sys.exit(f'нет {VOICE}/wanted.json: сначала постановка сцен эпизода (его tools/stage.mjs) пишет реплики без дубля')
     # --dry: what would be ordered (lines, letters, voices) and nothing else: no gate, no request
     dry = '--dry' in a
+    # --text-ok "слова владельца": текст «не речь» (ACHOO, Zzz, *ремарка*) всё же заказать; --approved его не снимает
+    text_ok = a[a.index('--text-ok') + 1] if '--text-ok' in a else None
     if not dry:
         open_gate(ep, 'voice-eleven', approved=a[a.index('--approved') + 1] if '--approved' in a else None,
-                  reroll=a[a.index('--reroll') + 1] if '--reroll' in a else None, scenes=scenes)
+                  reroll=a[a.index('--reroll') + 1] if '--reroll' in a else None, scenes=scenes, text_ok=text_ok)
     os.makedirs(TAKES, exist_ok=True)
     wanted = json.load(open(os.path.join(VOICE, 'wanted.json'), encoding='utf-8'))
     # the lines of the hand-made scenes 1-3 (extra.json, keyed «old-» for the Qwen takes): «el-» with the same hash
@@ -341,6 +343,20 @@ def main():
     if limit:
         todo = todo[:limit]
     skipped = sorted({w['voice'] for w in wanted if w['voice'] != 'villager' and not VOICES.get(w['voice'])})
+    # текст «не речь» (звук тела словом, ремарка; заметки #180, #184): та же проверка, что у ворот заказа и у ворот голосов
+    # студии (studio/not-speech.json), но до первого заказа и всем списком. 01.12.2026 ролику 9 ушли три «[sneezes]
+    # ACHOOO!»: заказ шёл этим скриптом напрямую, а слова на заказ снимали отказ ворот
+    misses = eleven_gate.text_misses(todo)
+    if misses:
+        head = f'{ep}: в тексте {len(misses)} реплик не речь (голос прочтёт это буквами):'
+        lines = [f'  {w.get("scene", "")} {w["voice"]} [{w["key"]}]: «{w["text"][:70]}» — {why}' for w, why in misses]
+        fix = 'Убери звук тела из текста реплики (слова рядом остаются речью) и поставь его звуком игры в это место; ремарку перенеси в постановку. Заказать как есть: --text-ok "слова владельца".'
+        if dry:
+            log(head + ' заказ откажет' + ('' if not text_ok else ' (есть --text-ok: закажется)'))
+            for x in lines:
+                log(x)
+        elif not text_ok:
+            sys.exit('\n'.join([head, *lines, fix, 'Ничего не заказано.']))
     if dry:
         by = {}
         for w in todo:

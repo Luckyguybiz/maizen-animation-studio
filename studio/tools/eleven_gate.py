@@ -16,7 +16,9 @@
 - кэш: тот же голос, модель, текст и настройки уже заказаны: ответ берётся с диска, запроса нет;
 - один дубль на реплику (`takesPerLine`): второй только с причиной (`reroll="почему"`);
 - текст реплики (список инженера 26.11.2026, п. 21): не речь — отказ (Zzz, ACHOO, храп, *ремарки в звёздочках*: голос
-  читает их буквами или хрипит); «...» и одно слово три раза подряд — предупреждение в журнале и выводе; «Hmm» — голос;
+  читает их буквами или хрипит); «...» и одно слово три раза подряд — предупреждение в журнале и выводе; «Hmm» — голос.
+  Слова на заказ (`approved`) этот отказ не снимают: это другое решение. Снимают только слова о самом тексте
+  (`text_ok="..."`). 01.12.2026 слова владельца «делай ещё 2 видоса» сняли его, и ролику 9 заказали три «ACHOOO!»;
 - не больше `charsPerOrder` букв за запуск и `charsPerDay` за сутки: больше только со словами владельца или
   координатора (`approved="..."`).
 
@@ -94,6 +96,17 @@ def text_check(text):
     return None, warns
 
 
+def text_misses(lines):
+    """Реплики, которым ворота откажут за текст, до первого заказа (весь список сразу, а не отказ посреди прохода):
+    lines — [{'key', 'text', ...}], ответ — [(реплика, причина)]"""
+    out = []
+    for w in lines:
+        bad, _ = text_check(str(w.get('text') or ''))
+        if bad:
+            out.append((w, bad))
+    return out
+
+
 def limits():
     cfg = json.load(open(os.path.join(STUDIO, 'budget.json'), encoding='utf-8'))['eleven']
     return cfg
@@ -133,11 +146,12 @@ def animation_approved(film):
 
 
 class Gate:
-    def __init__(self, film, tool, session=None, approved=None, reroll=None, check_review=None):
+    def __init__(self, film, tool, session=None, approved=None, reroll=None, check_review=None, text_ok=None):
         self.cfg = limits()
         self.film, self.tool = film, tool
         self.session = session or os.environ.get('MAIZEN_SESSION') or ''
         self.approved, self.reroll = (approved or '').strip(), (reroll or '').strip()
+        self.text_ok = (text_ok or '').strip()   # слова владельца о тексте «не речь» (не о заказе вообще)
         self.spent = 0   # букв за этот запуск
         self._review = check_review or animation_approved
         self._review_ok = None
@@ -189,8 +203,8 @@ class Gate:
                 return hit
             # текст реплики: не речь — отказ (со словами владельца или координатора можно); сомнительное — предупреждение
             bad, warns = text_check(text)
-            if bad and not self.approved:
-                self._refuse(f'в тексте не речь — {bad}; перепиши реплику словами (храп и чих — звуки игры, ремарки — в постановку), или нужны слова владельца (approved="...")', row)
+            if bad and not self.text_ok:
+                self._refuse(f'в тексте не речь — {bad}; перепиши реплику словами (храп и чих — звуки игры, ремарки — в постановку), или нужны слова владельца об этом тексте (text_ok="...", слова на заказ approved его не снимают)', row)
             if warns:
                 row['warn'] = warns
                 print(f'ElevenLabs, предупреждение ({key or h}): {"; ".join(warns)}: «{text[:60]}»', file=sys.stderr)
