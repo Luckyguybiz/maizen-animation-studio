@@ -119,7 +119,7 @@ put WITCH -3,-2,-90 reach_table calm
 put JJ off
 put MIKV off
 beat wide WITCH dur=2.4 cast=WITCH | WITCH pose reach_table @0.0 | fx smoke WITCH @0.3 | fx sparkles WITCH @0.6 color=90,220,90 | snd random/fizz @0.3 -8 | snd dig/wood1 @1.4 -4 | snd dig/wood2 @1.7 -4 | WITCH pose look_over_shoulder @1.8
-beat full JJ dur=2.0 cast=JJ,MIKV,WITCH | set JJ at=-2,9,0 pose=stand_worried face=worry | set MIKV at=2,9.5,0 pose=wave_hi face=joy | WITCH turn 90 @0.3 | WITCH pose head_tilt_curious @0.6 | snd block/wooden_door/open1 @0.0 -4 | snd mob/evocation_illager/celebrate @0.8 -8
+beat full JJ dur=2.0 cast=JJ,MIKV,WITCH | set JJ at=-2,12,0 pose=stand_worried face=worry | set MIKV at=2,12.5,0 pose=wave_hi face=joy | JJ walk -2,9 @0.1 dur=0.9 | MIKV walk 2,9.5 @0.2 dur=0.9 | WITCH turn 90 @0.3 | WITCH pose head_tilt_curious @0.6 | snd block/wooden_door/open1 @0.0 -4 | snd mob/evocation_illager/celebrate @0.8 -8
 beat medium JJ cast=JJ,WITCH | JJ face worry @0.1 | JJ pose kneel_beg @0.3 | JJ: We need another way into the Bat Cave. Please!
 beat medium WITCH dur=2.2 cast=WITCH | WITCH hold letter | WITCH walk -1,4 @0.0 dur=0.7 | WITCH pose hold_item_forward @0.8 | WITCH pose hand_behind @1.5 | WITCH face smug @1.5 | snd random/click @1.5 -6
 beat close MIKV cast=MIKV | MIKV hold cake scale=0.4 | MIKV face sad @0.1 | MIKV pose hold_item_forward @0.3 | MIKV: My last cake. It tastes like dust anyway.

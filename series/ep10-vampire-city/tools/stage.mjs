@@ -229,13 +229,15 @@ function propOf(tok0) {
   return pr;
 }
 
-/** A bat beats its wings (the owner, 02.12.2026: «мышь не летит без анимации»): the game's bat in two frames, wings
+/** (off) A bat beats its wings (the owner, 02.12.2026: «мышь не летит без анимации»): the game's bat in two frames, wings
  *  spread (bat) and up (bat_mail_up of the town), by turns every 0.12 s. A flying bat becomes segments of its flight
  *  (the arc as a rise of `arc` studs at the middle), each shown only in its own time (t0, t1); one that hangs flaps
  *  in place for 3 s and then rests spread. */
 const FLAP = 0.12;
+// (since the engine of 02.12.2026, 369b771d, a flying bat beats its wings by itself (bat_up/mid/down/rise of the library):
+// this pass stays off, kept for a library without those frames: BAT_FRAMES=1)
 function batFrames(pr) {
-  if (pr.kind !== 'bat') return [pr];
+  if (pr.kind !== 'bat' || !process.env.BAT_FRAMES) return [pr];
   const frame = (i) => (i % 2 ? 'bat_mail_up' : 'bat');
   const out = [];
   if (!pr.to) {
