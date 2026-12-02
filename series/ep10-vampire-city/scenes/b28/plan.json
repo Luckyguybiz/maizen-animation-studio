@@ -592,7 +592,7 @@
    ]
   },
   {
-   "dur": 3.1,
+   "dur": 1.6,
    "at": [
     0,
     0,
@@ -632,6 +632,11 @@
        "ease": "smooth"
       },
       {
+       "t": 1.6,
+       "turn": 30,
+       "dur": 0.3
+      },
+      {
        "t": 1.66,
        "lift": 0.5,
        "dur": 0.3,
@@ -646,7 +651,24 @@
       -90
      ],
      "pose": "sit_ground_sad",
-     "face": "sad"
+     "face": "sad",
+     "act": [
+      {
+       "t": 1.5,
+       "face": "fear"
+      },
+      {
+       "t": 1.5,
+       "pose": "jolt_startle",
+       "dur": 0.14,
+       "ease": "pop"
+      },
+      {
+       "t": 2.1,
+       "pose": "sit_ground_sad",
+       "dur": 0.3
+      }
+     ]
     }
    },
    "cam": {
@@ -658,6 +680,14 @@
    },
    "fx": [
     {
+     "type": "sweat",
+     "on": "JJ",
+     "t": 1.5,
+     "key": "face fear",
+     "auto": true,
+     "seed": 917
+    },
+    {
      "type": "land",
      "on": "MIK",
      "t": 1.96,
@@ -665,7 +695,7 @@
      "tex": "stone_bricks",
      "key": "land",
      "auto": true,
-     "seed": 917
+     "seed": 918
     }
    ],
    "light": "blocky-plain",
@@ -675,6 +705,160 @@
      "JJ"
     ]
    },
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 1.5,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "MIK": {
+     "place": [
+      -108.5,
+      15,
+      180
+     ],
+     "pose": "hold_item_forward",
+     "face": "love",
+     "props": [
+      {
+       "kind": "ring",
+       "hand": "Right"
+      }
+     ],
+     "act": [
+      {
+       "t": -1.6,
+       "pose": "hold_item_forward",
+       "dur": 0.35,
+       "ease": "smooth"
+      },
+      {
+       "t": -1.5,
+       "face": "smug"
+      },
+      {
+       "t": -0.2,
+       "pose": "hold_up_trophy",
+       "dur": 0.35,
+       "ease": "smooth"
+      },
+      {
+       "t": 0,
+       "turn": 30,
+       "dur": 0.3
+      },
+      {
+       "t": 0.06,
+       "lift": 0.5,
+       "dur": 0.3,
+       "ease": "linear"
+      }
+     ]
+    },
+    "JJ": {
+     "place": [
+      -112,
+      15,
+      -90
+     ],
+     "pose": "sit_ground_sad",
+     "face": "sad",
+     "act": [
+      {
+       "t": -0.1,
+       "face": "fear"
+      },
+      {
+       "t": -0.1,
+       "pose": "jolt_startle",
+       "dur": 0.14,
+       "ease": "pop"
+      },
+      {
+       "t": 0.5,
+       "pose": "sit_ground_sad",
+       "dur": 0.3
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "eye": [
+     -111.2,
+     4.4,
+     18.2
+    ],
+    "look": [
+     -112,
+     4,
+     15
+    ],
+    "fov": 40,
+    "talk": 7,
+    "alt": {
+     "eye": [
+      -111.2,
+      4.4,
+      11.8
+     ],
+     "look": [
+      -112,
+      4,
+      15
+     ]
+    }
+   },
+   "light": "blocky-plain",
+   "gaze": {
+    "on": "MIK",
+    "who": [
+     "JJ"
+    ]
+   },
+   "continued": true,
+   "fx": [
+    {
+     "type": "sweat",
+     "on": "JJ",
+     "t": -0.1,
+     "key": "face fear",
+     "auto": true,
+     "seed": 917
+    },
+    {
+     "type": "land",
+     "on": "MIK",
+     "t": 0.36,
+     "power": 0.42,
+     "tex": "stone_bricks",
+     "key": "land",
+     "auto": true,
+     "seed": 918
+    }
+   ],
    "props": [
     {
      "kind": "jj_door_w",
@@ -710,7 +894,7 @@
       -90
      ],
      "pose": "sit_ground_sad",
-     "face": "sad",
+     "face": "fear",
      "act": [
       {
        "t": 0.5,
@@ -724,7 +908,7 @@
      "place": [
       -108.5,
       15,
-      180
+      210
      ],
      "pose": "hold_up_trophy",
      "face": "smug",
@@ -738,6 +922,12 @@
       {
        "t": 0.6,
        "pose": "sit_jolt",
+       "dur": 0.35,
+       "ease": "smooth"
+      },
+      {
+       "t": 1.6,
+       "pose": "look_up",
        "dur": 0.35,
        "ease": "smooth"
       }
@@ -755,6 +945,12 @@
       {
        "t": 0.5,
        "pose": "jolt_startle",
+       "dur": 0.35,
+       "ease": "smooth"
+      },
+      {
+       "t": 1.5,
+       "pose": "hands_on_hips",
        "dur": 0.35,
        "ease": "smooth"
       }
@@ -776,7 +972,7 @@
      "on": "JJ",
      "t": 0.5,
      "tex": "stone_bricks",
-     "seed": 1048
+     "seed": 1179
     }
    ],
    "light": "blocky-plain",
@@ -815,7 +1011,7 @@
       -90
      ],
      "pose": "sit_jolt",
-     "face": "sad",
+     "face": "fear",
      "act": [
       {
        "t": 0,
@@ -844,7 +1040,7 @@
     "on": "JJ",
     "rig": "face",
     "auto": false,
-    "az": 8,
+    "az": -8,
     "dist": 0.9,
     "aim": -0.45,
     "punch": 0.3,
@@ -857,7 +1053,7 @@
      "t": 0,
      "key": "face anger",
      "auto": true,
-     "seed": 1179
+     "seed": 1310
     }
    ],
    "light": "blocky-plain",
@@ -962,8 +1158,16 @@
  "lens": "hold",
  "accept": [
   {
-   "gap": "slide MIK@8",
+   "gap": "slide MIK@9",
    "why": "Майки вздрагивает сидя от толчка"
+  },
+  {
+   "gap": "slide JJ@7",
+   "why": "JJ сидит на земле и вздрагивает от слов Майки"
+  },
+  {
+   "gap": "slide JJ@8",
+   "why": "JJ сидит на земле и вздрагивает от слов Майки"
   }
  ],
  "_steps": [
@@ -973,7 +1177,8 @@
   }
  ],
  "_notes": [
-  "план 2: длинный план с репликой разрезан на 2.20 с ракурсом medium"
+  "план 2: длинный план с репликой разрезан на 2.20 с ракурсом medium",
+  "план 7: разговор MIK 2.5 с разрезан на 2 планов: слушатель JJ, общий план, говорящий"
  ],
  "_beatOf": [
   0,
@@ -982,6 +1187,7 @@
   2,
   3,
   4,
+  5,
   5,
   6,
   7

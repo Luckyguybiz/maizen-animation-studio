@@ -33,7 +33,7 @@ put PAT 0,9,0 dizzy_sway dizzy
 put DOC -7.5,1,-90 stand_neutral calm
 put VAMP5 off
 put VAMP6 off
-beat wide JJ dur=2.4 cast=JJ,MIK,PAT,DOC | JJ walk 2,-3 @0.0 dur=1.2 | MIK walk 10,-3 @0.0 dur=1.2 | PAT walk 6,-3 @0.0 dur=1.2 | DOC turn 180 @0.6 | DOC pose jolt_startle @0.7 | snd block/wooden_door/open1 @0.0 -4
+beat point JJ dur=2.4 cast=JJ,MIK,PAT,DOC eye=9,6.5,-8 look=1,3,4 fov=60 noauto | JJ walk 2,-3 @0.0 dur=1.2 | MIK walk 10,-3 @0.0 dur=1.2 | PAT walk 6,-3 @0.0 dur=1.2 | DOC turn 180 @0.6 | DOC pose jolt_startle @0.7 | snd block/wooden_door/open1 @0.0 -4 | DOC walk -5.5,2 @1.3 dur=0.6
 beat close JJ cast=JJ | JJ face fear @0.1 | JJ pose point_side_happy @0.2 | JJ: Doctor! He's been bitten! Fix him!
 beat medium DOC dur=2.2 cast=DOC,PAT | set PAT at=6.25,-10,180,2.5 pose=lie_back face=dizzy | DOC hold potion | DOC walk 3.4,-9.5 @0.0 dur=1.0 | DOC pose lean_in @1.1 | DOC pose head_tilt_curious @1.7 | snd mob/villager/idle1 @1.2 -6
 beat close MIK cast=MIK | MIK hold medallion | MIK face smug @0.1 | MIK pose proud_chest_out @0.2 | MIK: See? Doctors fix everything.

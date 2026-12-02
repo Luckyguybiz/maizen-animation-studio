@@ -150,7 +150,7 @@ async function fixScene(sc) {
       ...gaps.filter((g) => LENS_GAPS.has(g.kind)),
       ...norms.filter((n) => LENS_NORMS.has(n.kind)),
       // (the near-lens checks of the engine, 01.12: a lens in a block or a prop, a body at the lens, a crowd at the lens)
-      ...warns.filter((w) => w.kind === 'screen' || w.kind === 'lens' || w.kind === 'crowd'),
+      ...warns.filter((w) => w.kind === 'screen' || w.kind === 'lens' || w.kind === 'crowd' || w.kind === 'block' || w.kind === 'edge'),
     ];
     if (!lensFaults.length && !changed) break;
 
