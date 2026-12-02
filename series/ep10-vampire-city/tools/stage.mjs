@@ -316,6 +316,9 @@ function clause(b, c, where) {
       case 'grow': addAct(b, who, { t, grow: Number(more[0]) }); continue;
       case 'snore': addAct(b, who, { t, do: 'snore', ...(o.lying ? { lying: true } : {}) }); continue;
       case 'eyes': addAct(b, who, { t, eyes: more[0] }); continue;
+      // JJ held MIKV under_arms: JJ is carried by MIKV for the whole beat (the engine's carry, `held: { by, grip }` on the
+      // held hero's shot; grips arms, under_arms, back, hand)
+      case 'held': { (b.held ??= {})[who] = { by: more[0], grip: more[1] ?? 'arms' }; continue; }
       // (a block in a fist is at least 0.82 studs, as an item in the game's hand: the standard's rule `held`)
       case 'hold': { const h = { kind: more[0], hand: o.hand ?? 'Right', ...(o.scale !== undefined ? { scale: Math.max(o.scale, more[0] === 'cake' ? o.scale : 0.34) } : {}) }; b.set ??= {}; b.set[who] = { ...(b.set[who] ?? {}), props: [h] }; continue; }
       case 'drop': { b.set ??= {}; b.set[who] = { ...(b.set[who] ?? {}), props: [] }; continue; }
@@ -455,6 +458,12 @@ export function buildScene(sc, takes, opts = {}) {
       const m = (sh.props ?? []).find((x) => x.kind === bp.kind && x.at.every((v, j) => Math.abs(v - bp.at[j]) < 1e-6));
       if (m) { if (bp.t0 !== undefined) m.t0 = bp.t0; if (bp.t1 !== undefined) m.t1 = bp.t1; }
     }
+  }
+  // the carried heroes of a beat on every shot of it
+  for (let k = 0; k < plan.shots.length; k++) {
+    const held = sc.beats[beatOf[k]]?.held;
+    if (!held) continue;
+    for (const [id, h] of Object.entries(held)) if (plan.shots[k].actors?.[id]) plan.shots[k].actors[id].held = h;
   }
   plan._beatOf = beatOf;
   // a tag of a beat is timed by the script's seconds; a take shorter than the script guessed would lay the next tag

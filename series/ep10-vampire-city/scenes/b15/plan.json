@@ -549,7 +549,7 @@
       },
       {
        "t": 0.5,
-       "pose": "power_spread",
+       "pose": "stand_neutral",
        "dur": 0.35,
        "ease": "smooth"
       },
@@ -571,16 +571,12 @@
       0,
       90
      ],
-     "pose": "hand_on_chest",
+     "pose": "hug",
      "face": "joy",
-     "act": [
-      {
-       "t": 0.7,
-       "pose": "jolt_startle",
-       "dur": 0.35,
-       "ease": "smooth"
-      }
-     ]
+     "held": {
+      "by": "MIKV",
+      "grip": "back"
+     }
     }
    },
    "cam": {
@@ -638,17 +634,12 @@
       0,
       90
      ],
-     "pose": "jolt_startle",
+     "pose": "hug",
      "face": "joy",
      "act": [
       {
        "t": 0,
        "face": "surprise"
-      },
-      {
-       "t": 0.18,
-       "pose": "open_palms_explain",
-       "dur": 0.2
       },
       {
        "t": 0.62,
@@ -658,8 +649,9 @@
       },
       {
        "t": 1.14,
-       "pose": "shrug",
-       "dur": 0.2
+       "lift": 0.12,
+       "dur": 0.25,
+       "ease": "linear"
       },
       {
        "t": 1.46,
@@ -668,9 +660,10 @@
        "ease": "linear"
       },
       {
-       "t": 1.66,
-       "pose": "point_forward",
-       "dur": 0.2
+       "t": 1.78,
+       "lift": 0.12,
+       "dur": 0.25,
+       "ease": "linear"
       },
       {
        "t": 2.1,
@@ -680,21 +673,15 @@
       },
       {
        "t": 2.34,
-       "pose": "cheer_arms_up",
-       "dur": 0.16
-      },
-      {
-       "t": 2.34,
        "lift": 0.5,
        "dur": 0.3,
        "ease": "linear"
-      },
-      {
-       "t": 3.24,
-       "pose": "jolt_startle",
-       "dur": 0.25
       }
-     ]
+     ],
+     "held": {
+      "by": "MIKV",
+      "grip": "back"
+     }
     },
     "MIKV": {
      "place": [
@@ -702,20 +689,20 @@
       0,
       90
      ],
-     "pose": "power_spread",
+     "pose": "stand_neutral",
      "face": "anger",
      "act": [
+      {
+       "t": 0,
+       "pose": "stand_neutral",
+       "dur": 0.35,
+       "ease": "smooth"
+      },
       {
        "t": 3.19,
        "lift": 0.16799999999999998,
        "dur": 0.28,
        "ease": "linear"
-      },
-      {
-       "t": 3.24,
-       "pose": "head_tilt_curious",
-       "dur": 0.5,
-       "ease": "smooth"
       }
      ]
     }
@@ -801,25 +788,16 @@
     },
     "JJ": {
      "place": [
-      -24.4,
-      -1.9,
+      -25,
+      0,
       90
      ],
-     "pose": "stand_worried",
+     "pose": "hug",
      "face": "surprise",
-     "act": [
-      {
-       "t": 0,
-       "walk": [
-        [
-         -42.4,
-         -12.2
-        ]
-       ],
-       "dur": 2.2,
-       "gait": "run"
-      }
-     ]
+     "held": {
+      "by": "MIKV",
+      "grip": "back"
+     }
     }
    },
    "cam": {
@@ -857,56 +835,24 @@
      "seed": 919
     },
     {
-     "type": "crumbs",
-     "on": "JJ",
-     "t": 0.05,
+     "type": "kick",
+     "on": "MIKV",
+     "t": 0.15,
+     "dur": 2.05,
      "tex": "dirt",
-     "count": 5,
-     "speed": 2.6,
-     "up": 4.5,
      "key": "run",
      "auto": true,
      "seed": 920
     },
     {
-     "type": "kick",
+     "type": "dust",
      "on": "MIKV",
-     "t": 0.15,
-     "dur": 2.05,
+     "t": 2.2,
      "tex": "dirt",
-     "key": "run",
+     "count": 3,
+     "key": "brake",
      "auto": true,
      "seed": 921
-    },
-    {
-     "type": "kick",
-     "on": "JJ",
-     "t": 0.15,
-     "dur": 2.05,
-     "tex": "dirt",
-     "key": "run",
-     "auto": true,
-     "seed": 922
-    },
-    {
-     "type": "dust",
-     "on": "MIKV",
-     "t": 2.2,
-     "tex": "dirt",
-     "count": 3,
-     "key": "brake",
-     "auto": true,
-     "seed": 923
-    },
-    {
-     "type": "dust",
-     "on": "JJ",
-     "t": 2.2,
-     "tex": "dirt",
-     "count": 3,
-     "key": "brake",
-     "auto": true,
-     "seed": 924
     }
    ],
    "light": "blocky-moon",
@@ -944,7 +890,7 @@
       -10,
       180
      ],
-     "pose": "proud_chest_out",
+     "pose": "stand_neutral",
      "face": "anger",
      "act": [
       {
@@ -965,24 +911,22 @@
     },
     "JJ": {
      "place": [
-      -43,
-      -10.4,
-      -101.31
+      -25,
+      0,
+      57.995
      ],
-     "pose": "stand_smile",
+     "pose": "hug",
      "face": "surprise",
      "act": [
       {
        "t": 3.9,
        "face": "joy"
-      },
-      {
-       "t": 3.9,
-       "pose": "cheer_arms_up",
-       "dur": 0.35,
-       "ease": "smooth"
       }
-     ]
+     ],
+     "held": {
+      "by": "MIKV",
+      "grip": "back"
+     }
     }
    },
    "cam": {

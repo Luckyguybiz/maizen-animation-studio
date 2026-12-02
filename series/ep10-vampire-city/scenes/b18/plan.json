@@ -453,7 +453,7 @@
       -32,
       0
      ],
-     "pose": "stand_smile",
+     "pose": "hold_item_forward",
      "face": "smug",
      "act": [
       {
@@ -465,30 +465,16 @@
     },
     "JJ": {
      "place": [
-      -42.5,
-      -32,
-      -90
+      -40.5,
+      -32.5,
+      -98.13
      ],
      "pose": "scared_hands_up",
      "face": "fear",
-     "act": [
-      {
-       "t": 0,
-       "pose": "hold_out_r",
-       "dur": 0.3,
-       "keep": 1.9000000000000001
-      },
-      {
-       "t": 0.3,
-       "lift": 0.8,
-       "dur": 0.6
-      },
-      {
-       "t": 1.6,
-       "pose": "scared_hands_up",
-       "dur": 0.3
-      }
-     ]
+     "held": {
+      "by": "MIKV",
+      "grip": "under_arms"
+     }
     }
    },
    "cam": {
@@ -506,16 +492,6 @@
      "t": 0.3,
      "tex": "oak_planks",
      "seed": 524
-    },
-    {
-     "type": "land",
-     "on": "JJ",
-     "t": 0.9,
-     "power": 0.67,
-     "tex": "dirt",
-     "key": "land",
-     "auto": true,
-     "seed": 525
     }
    ],
    "props": [
@@ -576,7 +552,7 @@
       90,
       30
      ],
-     "pose": "stand_smile",
+     "pose": "hold_item_forward",
      "face": "smug",
      "act": [
       {
@@ -593,36 +569,16 @@
     },
     "JJ": {
      "place": [
-      -50,
-      -10,
-      -180,
-      30
+      -40.5,
+      -32.5,
+      -98.13
      ],
-     "pose": "float_hover",
+     "pose": "scared_hands_up",
      "face": "fear",
-     "act": [
-      {
-       "t": 0,
-       "walk": [
-        [
-         -100,
-         -2.7
-        ]
-       ],
-       "dur": 2.6
-      },
-      {
-       "t": 0,
-       "pose": "hold_out_r",
-       "dur": 0.3,
-       "keep": 2.9
-      },
-      {
-       "t": 2.6,
-       "pose": "float_hover",
-       "dur": 0.3
-      }
-     ]
+     "held": {
+      "by": "MIKV",
+      "grip": "under_arms"
+     }
     }
    },
    "cam": {
@@ -672,39 +628,31 @@
    "actors": {
     "JJ": {
      "place": [
-      -100,
-      -2,
-      -180,
-      30
+      -40.5,
+      -32.5,
+      -98.13
      ],
-     "pose": "float_hover",
+     "pose": "scared_hands_up",
      "face": "fear",
      "act": [
       {
-       "t": 0,
-       "pose": "hold_out_r",
-       "dur": 0.3,
-       "keep": 3.3
-      },
-      {
        "t": 0.3,
        "face": "joy"
-      },
-      {
-       "t": 3,
-       "pose": "float_hover",
-       "dur": 0.3
       }
-     ]
+     ],
+     "held": {
+      "by": "MIKV",
+      "grip": "under_arms"
+     }
     },
     "MIKV": {
      "place": [
       -100,
       0,
-      90,
+      -61.356,
       30
      ],
-     "pose": "stand_smile",
+     "pose": "hold_item_forward",
      "face": "smug"
     }
    },
@@ -734,6 +682,12 @@
     }
    ],
    "light": "blocky-moon",
+   "gaze": {
+    "on": "JJ",
+    "who": [
+     "MIKV"
+    ]
+   },
    "props": [
     {
      "kind": "jj_door_w",
@@ -880,7 +834,7 @@
       90,
       34
      ],
-     "pose": "stand_smile",
+     "pose": "hold_item_forward",
      "face": "smug",
      "act": [
       {
@@ -897,36 +851,16 @@
     },
     "JJ": {
      "place": [
-      -140,
-      8,
-      -180,
-      34
+      -40.5,
+      -32.5,
+      -98.13
      ],
-     "pose": "float_hover",
+     "pose": "scared_hands_up",
      "face": "joy",
-     "act": [
-      {
-       "t": 0,
-       "walk": [
-        [
-         -200,
-         37.3
-        ]
-       ],
-       "dur": 2.4
-      },
-      {
-       "t": 0,
-       "pose": "hold_out_r",
-       "dur": 0.3,
-       "keep": 2.6999999999999997
-      },
-      {
-       "t": 2.4,
-       "pose": "float_hover",
-       "dur": 0.3
-      }
-     ]
+     "held": {
+      "by": "MIKV",
+      "grip": "under_arms"
+     }
     }
    },
    "cam": {
