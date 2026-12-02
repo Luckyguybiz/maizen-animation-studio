@@ -43,7 +43,8 @@ export const SPEAKERS = {
 export const VOICE_MODEL = { model: 'eleven_v4', stability: 0.5, similarity: 0.75 };
 // the sister keeps her Qwen voice (the owner's pick of 24.11.2026: «sister_current_qwen»): her wanted lines name the
 // key of her Qwen take (qwen), voice-eleven.py puts that take under the new key
-const STYLE = { JJ: 'fidgety', MIK: 'calm', MIKV: 'calm', SISL: 'calm', SISV: 'commanding' };
+// the owner, 02.12.2026: «персонажи некоторые балуются»: plain manners (fewer poses, fewer hops) for everyone
+const STYLE = { JJ: 'plain', MIK: 'plain', MIKV: 'plain', SISL: 'plain', SISV: 'plain' };
 const SND = path.join(SERIES, 'sounds').replace(/\\/g, '/');
 // the folder of the voice takes: E:/ai-voice/work on the Windows PC, STUDIO_VOICE_DIR on another machine (as film.py)
 const VOICE_ROOT = (process.env.STUDIO_VOICE_DIR || 'E:/ai-voice/work').replace(/\\/g, '/').replace(/\/$/, '');
@@ -154,7 +155,7 @@ export function parseScript(text, file) {
     if (tok[0] === 'cast') { sc.cast = tok.slice(1); continue; }
     if (tok[0] === 'put' && tok[2] === 'off') { sc.put[tok[1]] = 'off'; continue; }
     if (tok[0] === 'put') { const [, id, at, pose, face] = tok; const p = vec(at); sc.put[id] = { place: [p[0], p[1], p[2] ?? 0, ...(p[3] !== undefined ? [p[3]] : [])], pose: pose ?? 'stand_neutral', face: face ?? 'calm' }; continue; }
-    if (tok[0] === 'prop') { sc.props.push(propOf(tok.slice(1))); continue; }
+    if (tok[0] === 'prop') { sc.props.push(...batFrames(propOf(tok.slice(1)))); continue; }
     // accept KIND ID BEAT(1-based) why...: a gap that is meant, named by the beat (its first shot); ID `-` for a gap of
     // the shot itself (empty)
     if (tok[0] === 'accept') { (sc.accept ??= []).push({ kind: tok[1].replace(/_/g, ' '), who: tok[2], beat: Number(tok[3]) - 1, why: tok.slice(4).join(' ') }); continue; }
@@ -228,6 +229,33 @@ function propOf(tok0) {
   return pr;
 }
 
+/** A bat beats its wings (the owner, 02.12.2026: «мышь не летит без анимации»): the game's bat in two frames, wings
+ *  spread (bat) and up (bat_mail_up of the town), by turns every 0.12 s. A flying bat becomes segments of its flight
+ *  (the arc as a rise of `arc` studs at the middle), each shown only in its own time (t0, t1); one that hangs flaps
+ *  in place for 3 s and then rests spread. */
+const FLAP = 0.12;
+function batFrames(pr) {
+  if (pr.kind !== 'bat') return [pr];
+  const frame = (i) => (i % 2 ? 'bat_mail_up' : 'bat');
+  const out = [];
+  if (!pr.to) {
+    const n = Math.round(3 / FLAP);
+    for (let i = 0; i < n; i++) out.push({ ...pr, kind: frame(i), ...(i ? { t0: +(i * FLAP).toFixed(3) } : {}), t1: +((i + 1) * FLAP).toFixed(3) });
+    out.push({ ...pr, t0: +(n * FLAP).toFixed(3) });
+    return out;
+  }
+  const tm = pr.tm ?? 0, dur = pr.dur ?? 1, arc = pr.arc ?? 0, n = Math.max(2, Math.round(dur / FLAP));
+  const at = (k) => [0, 1, 2].map((j) => pr.at[j] + (pr.to[j] - pr.at[j]) * k + (j === 1 ? arc * 4 * k * (1 - k) : 0));
+  const base = { kind: 'bat', ...(pr.yaw !== undefined ? { yaw: pr.yaw } : {}), ...(pr.scale !== undefined ? { scale: pr.scale } : {}) };
+  out.push({ ...base, at: at(0), t1: +tm.toFixed(3) });
+  for (let i = 0; i < n; i++) {
+    const t0 = tm + (dur * i) / n, t1 = tm + (dur * (i + 1)) / n;
+    out.push({ ...base, kind: frame(i), at: at(i / n).map((v) => +v.toFixed(3)), to: at((i + 1) / n).map((v) => +v.toFixed(3)), tm: +t0.toFixed(3), dur: +(t1 - t0).toFixed(3), ease: 'linear', t0: +t0.toFixed(3), t1: +t1.toFixed(3) });
+  }
+  out.push({ ...base, at: pr.to, t0: +(tm + dur).toFixed(3) });
+  return out;
+}
+
 /** the length of a take (a PCM wav: its data chunk over the byte rate), null without one */
 function wavSeconds(f) {
   try {
@@ -264,7 +292,7 @@ function clause(b, c, where) {
       case 'touch': { const tt = { kind: w1, who: more[0], to: more[1], at: t, ...o }; b.touch = [...(Array.isArray(b.touch) ? b.touch : b.touch ? [b.touch] : []), tt]; continue; }
       case 'tag': { (b.tag ??= []).push([Number(w1), Number(more[0]), more.slice(1).join(' ')]); continue; }
       case 'light': { b.light = w1; continue; }
-      case 'prop': { (b.props ??= []).push(propOf(tok.filter((x) => !x.startsWith('@')).slice(1))); continue; }
+      case 'prop': { (b.props ??= []).push(...batFrames(propOf(tok.filter((x) => !x.startsWith('@')).slice(1)))); continue; }
     }
     // an action of an actor
     const who = w0, verb = w1;

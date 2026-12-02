@@ -51,45 +51,45 @@
    "actors": {
     "JJ": {
      "place": [
-      120,
-      0,
-      90,
-      2.4
+      124.5,
+      -1.5,
+      90
      ],
-     "pose": "sit_ground",
+     "pose": "push_hands",
      "face": "fear",
      "act": [
       {
        "t": 0.1,
        "walk": [
         [
-         100,
-         0
+         106.5,
+         -1.5
         ]
        ],
-       "dur": 2.4
+       "dur": 2.4,
+       "gait": "run"
       }
      ]
     },
     "MIK": {
      "place": [
-      122.5,
-      0,
-      90,
-      2.4
+      124.5,
+      1.5,
+      90
      ],
-     "pose": "sit_ground",
+     "pose": "push_hands",
      "face": "fear",
      "act": [
       {
        "t": 0.1,
        "walk": [
         [
-         102.5,
-         0
+         106.5,
+         1.5
         ]
        ],
-       "dur": 2.4
+       "dur": 2.4,
+       "gait": "run"
       }
      ]
     }
@@ -103,6 +103,52 @@
     "shake": 0.2,
     "shake_t": 0.3
    },
+   "fx": [
+    {
+     "type": "crumbs",
+     "on": "JJ",
+     "t": 0.15,
+     "tex": "dirt",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 131
+    },
+    {
+     "type": "crumbs",
+     "on": "MIK",
+     "t": 0.15,
+     "tex": "dirt",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 132
+    },
+    {
+     "type": "kick",
+     "on": "JJ",
+     "t": 0.25,
+     "dur": 2.25,
+     "tex": "dirt",
+     "key": "run",
+     "auto": true,
+     "seed": 133
+    },
+    {
+     "type": "kick",
+     "on": "MIK",
+     "t": 0.25,
+     "dur": 2.25,
+     "tex": "dirt",
+     "key": "run",
+     "auto": true,
+     "seed": 134
+    }
+   ],
    "props": [
     {
      "kind": "hospital_bed",
@@ -114,7 +160,7 @@
      "yaw": 90,
      "scale": 1,
      "to": [
-      101,
+      103,
       0,
       0
      ],
@@ -161,63 +207,53 @@
    "actors": {
     "MIK": {
      "place": [
-      102.5,
-      0,
-      90,
-      2.4
+      106.5,
+      1.5,
+      90
      ],
-     "pose": "sit_scared",
+     "pose": "push_hands",
      "face": "fear",
      "act": [
       {
        "t": 0,
+       "walk": [
+        [
+         102.5,
+         1.5
+        ]
+       ],
+       "dur": 2.6,
+       "gait": "run"
+      },
+      {
+       "t": 0,
        "face": "fear"
-      },
-      {
-       "t": 1.12,
-       "lift": 0.1,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": 1.43,
-       "lift": 0.1,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": 1.68,
-       "lift": 0.1,
-       "dur": 0.3,
-       "ease": "linear"
-      },
-      {
-       "t": 2.04,
-       "lift": 0.1,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": 2.24,
-       "lift": 0.1,
-       "dur": 0.25,
-       "ease": "linear"
       }
      ]
     },
     "JJ": {
      "place": [
-      100,
-      0,
-      -90,
-      2.4
+      106.5,
+      -1.5,
+      90
      ],
-     "pose": "sit_scared",
+     "pose": "push_hands",
      "face": "fear",
      "act": [
       {
+       "t": 0,
+       "walk": [
+        [
+         102.5,
+         -1.5
+        ]
+       ],
+       "dur": 2.6,
+       "gait": "run"
+      },
+      {
        "t": 3.02,
-       "lift": 0.22399999999999998,
+       "lift": 0.16799999999999998,
        "dur": 0.28,
        "ease": "linear"
       }
@@ -226,25 +262,97 @@
    },
    "cam": {
     "on": "MIK",
-    "rig": "face",
+    "rig": "close",
     "auto": false,
     "az": 55,
     "dist": 0.9,
-    "aim": -0.45,
     "whip_deg": 10,
     "whip_dur": 0.22,
     "whip_dir": "left"
    },
+   "fx": [
+    {
+     "type": "crumbs",
+     "on": "MIK",
+     "t": 0.05,
+     "tex": "dirt",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 262
+    },
+    {
+     "type": "crumbs",
+     "on": "JJ",
+     "t": 0.05,
+     "tex": "dirt",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 263
+    },
+    {
+     "type": "kick",
+     "on": "MIK",
+     "t": 0.15,
+     "dur": 2.45,
+     "tex": "dirt",
+     "key": "run",
+     "auto": true,
+     "seed": 264
+    },
+    {
+     "type": "kick",
+     "on": "JJ",
+     "t": 0.15,
+     "dur": 2.45,
+     "tex": "dirt",
+     "key": "run",
+     "auto": true,
+     "seed": 265
+    },
+    {
+     "type": "dust",
+     "on": "MIK",
+     "t": 2.6,
+     "tex": "dirt",
+     "count": 3,
+     "key": "brake",
+     "auto": true,
+     "seed": 266
+    },
+    {
+     "type": "dust",
+     "on": "JJ",
+     "t": 2.6,
+     "tex": "dirt",
+     "count": 3,
+     "key": "brake",
+     "auto": true,
+     "seed": 267
+    }
+   ],
    "props": [
     {
      "kind": "hospital_bed",
      "at": [
-      101,
+      103,
       0,
       0
      ],
      "yaw": 90,
-     "scale": 1
+     "scale": 1,
+     "to": [
+      99,
+      0,
+      0
+     ],
+     "tm": 0,
+     "dur": 2.6
     },
     {
      "kind": "hospital_bed",
@@ -273,13 +381,7 @@
      ]
     }
    ],
-   "light": "blocky-moon",
-   "gaze": {
-    "on": "MIK",
-    "who": [
-     "JJ"
-    ]
-   }
+   "light": "blocky-moon"
   },
   {
    "dur": 2,
@@ -293,7 +395,7 @@
     "VAMP1": {
      "place": [
       92,
-      -2.4,
+      -1,
       -90
      ],
      "pose": "vamp_creep",
@@ -316,7 +418,7 @@
     "VAMP4": {
      "place": [
       88,
-      2.4,
+      2,
       -90
      ],
      "pose": "vamp_creep",
@@ -385,34 +487,11 @@
    "actors": {
     "JJ": {
      "place": [
-      100,
-      0,
-      90,
-      2.4
-     ],
-     "pose": "sit_scared",
-     "face": "fear",
-     "act": [
-      {
-       "t": 0,
-       "walk": [
-        [
-         83,
-         0
-        ]
-       ],
-       "dur": 2
-      }
-     ]
-    },
-    "MIK": {
-     "place": [
       102.5,
-      0,
-      90,
-      2.4
+      -1.5,
+      90
      ],
-     "pose": "sit_scared",
+     "pose": "push_hands",
      "face": "fear",
      "act": [
       {
@@ -420,17 +499,40 @@
        "walk": [
         [
          85.5,
-         0
+         -1.5
         ]
        ],
-       "dur": 2
+       "dur": 2,
+       "gait": "run"
+      }
+     ]
+    },
+    "MIK": {
+     "place": [
+      102.5,
+      1.5,
+      90
+     ],
+     "pose": "push_hands",
+     "face": "fear",
+     "act": [
+      {
+       "t": 0,
+       "walk": [
+        [
+         85.5,
+         1.5
+        ]
+       ],
+       "dur": 2,
+       "gait": "run"
       }
      ]
     },
     "VAMP1": {
      "place": [
       92,
-      -2.4,
+      -1,
       -90
      ],
      "pose": "jolt_startle",
@@ -441,23 +543,43 @@
        "pose": "flung_back",
        "dur": 0.35,
        "ease": "smooth"
+      },
+      {
+       "t": 0.8,
+       "walk": [
+        [
+         93,
+         -9
+        ]
+       ],
+       "dur": 0.5
       }
      ]
     },
     "VAMP4": {
      "place": [
       88,
-      2.4,
+      2,
       -90
      ],
      "pose": "jolt_startle",
      "face": "smug",
      "act": [
       {
-       "t": 1.1,
+       "t": 1.2,
        "pose": "flung_back",
        "dur": 0.35,
        "ease": "smooth"
+      },
+      {
+       "t": 1.2,
+       "walk": [
+        [
+         89,
+         10
+        ]
+       ],
+       "dur": 0.5
       }
      ]
     }
@@ -466,7 +588,7 @@
     "on": "JJ",
     "rig": "wide",
     "auto": false,
-    "az": 55,
+    "az": -55,
     "dist": 0.78,
     "shake": 0.4,
     "shake_t": 0.8,
@@ -484,22 +606,86 @@
     {
      "type": "crit",
      "on": "VAMP4",
-     "t": 1.1,
+     "t": 1.2,
      "seed": 525
+    },
+    {
+     "type": "crumbs",
+     "on": "JJ",
+     "t": 0.05,
+     "tex": "dirt",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 526
+    },
+    {
+     "type": "crumbs",
+     "on": "MIK",
+     "t": 0.05,
+     "tex": "dirt",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 527
+    },
+    {
+     "type": "kick",
+     "on": "JJ",
+     "t": 0.15,
+     "dur": 1.85,
+     "tex": "dirt",
+     "key": "run",
+     "auto": true,
+     "seed": 528
+    },
+    {
+     "type": "kick",
+     "on": "MIK",
+     "t": 0.15,
+     "dur": 1.85,
+     "tex": "dirt",
+     "key": "run",
+     "auto": true,
+     "seed": 529
+    },
+    {
+     "type": "dust",
+     "on": "JJ",
+     "t": 2,
+     "tex": "dirt",
+     "count": 3,
+     "key": "brake",
+     "auto": true,
+     "seed": 530
+    },
+    {
+     "type": "dust",
+     "on": "MIK",
+     "t": 2,
+     "tex": "dirt",
+     "count": 3,
+     "key": "brake",
+     "auto": true,
+     "seed": 531
     }
    ],
    "props": [
     {
      "kind": "hospital_bed",
      "at": [
-      101,
+      99,
       0,
       0
      ],
      "yaw": 90,
      "scale": 1,
      "to": [
-      84,
+      82,
       0,
       0
      ],
@@ -546,64 +732,73 @@
    "actors": {
     "JJ": {
      "place": [
-      83,
-      0,
-      90,
-      2.4
+      85.5,
+      -1.5,
+      90
      ],
-     "pose": "sit_scared",
+     "pose": "push_hands",
      "face": "fear",
      "act": [
       {
        "t": 0,
+       "walk": [
+        [
+         82.5,
+         -1.5
+        ]
+       ],
+       "dur": 2.6,
+       "gait": "run"
+      },
+      {
+       "t": 0,
        "face": "fear"
-      },
-      {
-       "t": 0.18,
-       "lift": 0.16,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": 0.94,
-       "lift": 0.18,
-       "dur": 0.3,
-       "ease": "linear"
-      },
-      {
-       "t": 1.3,
-       "lift": 0.16,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": 1.78,
-       "lift": 0.18,
-       "dur": 0.3,
-       "ease": "linear"
-      },
-      {
-       "t": 2.18,
-       "lift": 0.18,
-       "dur": 0.3,
-       "ease": "linear"
       }
      ]
     }
    },
    "cam": {
     "on": "JJ",
-    "rig": "face",
+    "rig": "close",
     "auto": false,
-    "az": 14,
-    "dist": 1.1,
-    "aim": -0.45
+    "az": 20,
+    "dist": 0.9
    },
+   "fx": [
+    {
+     "type": "crumbs",
+     "on": "JJ",
+     "t": 0.05,
+     "tex": "dirt",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 655
+    },
+    {
+     "type": "kick",
+     "on": "JJ",
+     "t": 0.15,
+     "dur": 2.45,
+     "tex": "dirt",
+     "key": "run",
+     "auto": true,
+     "seed": 656
+    },
+    {
+     "type": "dust",
+     "on": "JJ",
+     "t": 2.6,
+     "tex": "dirt",
+     "count": 3,
+     "key": "brake",
+     "auto": true,
+     "seed": 657
+    }
+   ],
    "light": "blocky-moon",
-   "gaze": {
-    "on": "JJ",
-    "who": []
-   },
    "props": [
     {
      "kind": "hospital_bed",
@@ -644,64 +839,75 @@
    "actors": {
     "JJ": {
      "place": [
-      83,
-      0,
-      90,
-      2.4
+      85.5,
+      -1.5,
+      90
      ],
-     "pose": "sit_scared",
+     "pose": "push_hands",
      "face": "fear",
      "act": [
       {
        "t": -1.733,
+       "walk": [
+        [
+         82.5,
+         -1.5
+        ]
+       ],
+       "dur": 2.6,
+       "gait": "run"
+      },
+      {
+       "t": -1.733,
        "face": "fear"
-      },
-      {
-       "t": -1.553,
-       "lift": 0.16,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": -0.793,
-       "lift": 0.18,
-       "dur": 0.3,
-       "ease": "linear"
-      },
-      {
-       "t": -0.433,
-       "lift": 0.16,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": 0.047,
-       "lift": 0.18,
-       "dur": 0.3,
-       "ease": "linear"
-      },
-      {
-       "t": 0.447,
-       "lift": 0.18,
-       "dur": 0.3,
-       "ease": "linear"
       }
      ]
     }
    },
    "cam": {
     "on": "JJ",
-    "rig": "close",
+    "rig": "face",
     "auto": false,
-    "az": -20,
-    "dist": 0.9
+    "az": -14,
+    "dist": 1.1,
+    "aim": -0.45
    },
    "light": "blocky-moon",
-   "gaze": {
-    "on": "JJ",
-    "who": []
-   },
    "continued": true,
+   "fx": [
+    {
+     "type": "crumbs",
+     "on": "JJ",
+     "t": -1.683,
+     "tex": "dirt",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 655
+    },
+    {
+     "type": "kick",
+     "on": "JJ",
+     "t": -1.583,
+     "dur": 2.45,
+     "tex": "dirt",
+     "key": "run",
+     "auto": true,
+     "seed": 656
+    },
+    {
+     "type": "dust",
+     "on": "JJ",
+     "t": 0.867,
+     "tex": "dirt",
+     "count": 3,
+     "key": "brake",
+     "auto": true,
+     "seed": 657
+    }
+   ],
    "props": [
     {
      "kind": "hospital_bed",
@@ -742,26 +948,26 @@
    "actors": {
     "JJ": {
      "place": [
-      83,
-      0,
-      90,
-      2.4
+      82.5,
+      -1.5,
+      90
      ],
-     "pose": "sit_scared",
+     "pose": "push_hands",
      "face": "fear",
      "act": [
       {
        "t": 0,
        "walk": [
         [
-         67,
-         0
+         70,
+         -1.5
         ]
        ],
-       "dur": 1.5
+       "dur": 1.1,
+       "gait": "run"
       },
       {
-       "t": 1.5,
+       "t": 1.2,
        "pose": "jolt_startle",
        "dur": 0.35,
        "ease": "smooth"
@@ -770,26 +976,26 @@
     },
     "MIK": {
      "place": [
-      85.5,
-      0,
-      90,
-      2.4
+      82.5,
+      1.5,
+      90
      ],
-     "pose": "sit_scared",
+     "pose": "push_hands",
      "face": "fear",
      "act": [
       {
        "t": 0,
        "walk": [
         [
-         69.5,
-         0
+         70,
+         1.5
         ]
        ],
-       "dur": 1.5
+       "dur": 1.1,
+       "gait": "run"
       },
       {
-       "t": 1.5,
+       "t": 1.25,
        "pose": "jolt_startle",
        "dur": 0.35,
        "ease": "smooth"
@@ -810,28 +1016,92 @@
     {
      "type": "dust",
      "on": "JJ",
-     "t": 1.6,
+     "t": 1.5,
      "tex": "dirt_path_top",
      "seed": 917
+    },
+    {
+     "type": "crumbs",
+     "on": "JJ",
+     "t": 0.05,
+     "tex": "dirt",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 918
+    },
+    {
+     "type": "crumbs",
+     "on": "MIK",
+     "t": 0.05,
+     "tex": "dirt",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 919
+    },
+    {
+     "type": "kick",
+     "on": "JJ",
+     "t": 0.15,
+     "dur": 0.95,
+     "tex": "dirt",
+     "key": "run",
+     "auto": true,
+     "seed": 920
+    },
+    {
+     "type": "kick",
+     "on": "MIK",
+     "t": 0.15,
+     "dur": 0.95,
+     "tex": "dirt",
+     "key": "run",
+     "auto": true,
+     "seed": 921
+    },
+    {
+     "type": "dust",
+     "on": "JJ",
+     "t": 1.1,
+     "tex": "dirt",
+     "count": 3,
+     "key": "brake",
+     "auto": true,
+     "seed": 922
+    },
+    {
+     "type": "dust",
+     "on": "MIK",
+     "t": 1.1,
+     "tex": "dirt",
+     "count": 3,
+     "key": "brake",
+     "auto": true,
+     "seed": 923
     }
    ],
    "props": [
     {
      "kind": "hospital_bed",
      "at": [
-      84,
+      79,
       0,
       0
      ],
      "yaw": 90,
      "scale": 1,
      "to": [
-      68,
+      64,
       0,
-      0
+      1
      ],
      "tm": 0,
-     "dur": 1.5
+     "dur": 1.1
     },
     {
      "kind": "hospital_bed",
@@ -873,17 +1143,13 @@
    "actors": {
     "MIK": {
      "place": [
-      58.5,
-      -3.5,
+      66,
+      2,
       90
      ],
      "pose": "sit_dizzy",
      "face": "dizzy",
      "act": [
-      {
-       "t": 0.7,
-       "face": "dizzy"
-      },
       {
        "t": 0.7,
        "turn": 20,
@@ -958,8 +1224,8 @@
    "actors": {
     "JJ": {
      "place": [
-      62,
-      3,
+      67,
+      -2.5,
       0
      ],
      "pose": "look_up",
@@ -967,7 +1233,7 @@
      "act": [
       {
        "t": 0.18,
-       "pose": "point_forward",
+       "pose": "open_palms_explain",
        "dur": 0.2
       },
       {
@@ -978,7 +1244,7 @@
       },
       {
        "t": 1.38,
-       "pose": "open_palms_explain",
+       "pose": "shrug",
        "dur": 0.2
       },
       {
@@ -989,7 +1255,7 @@
       },
       {
        "t": 1.98,
-       "pose": "fist_pump",
+       "pose": "cheer_arms_up",
        "dur": 0.16
       },
       {
@@ -1062,8 +1328,8 @@
    "actors": {
     "JJ": {
      "place": [
-      62,
-      3,
+      67,
+      -2.5,
       0
      ],
      "pose": "look_up",
@@ -1071,7 +1337,7 @@
      "act": [
       {
        "t": -1.52,
-       "pose": "point_forward",
+       "pose": "open_palms_explain",
        "dur": 0.2
       },
       {
@@ -1082,7 +1348,7 @@
       },
       {
        "t": -0.32,
-       "pose": "open_palms_explain",
+       "pose": "shrug",
        "dur": 0.2
       },
       {
@@ -1093,7 +1359,7 @@
       },
       {
        "t": 0.28,
-       "pose": "fist_pump",
+       "pose": "cheer_arms_up",
        "dur": 0.16
       },
       {
@@ -1209,12 +1475,12 @@
     "gain": -4
    },
    {
-    "t": 9.1,
+    "t": 9.2,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/damage/hit3.ogg",
     "gain": -4
    },
    {
-    "t": 14.933,
+    "t": 14.433,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/random/anvil_land.ogg",
     "gain": -3
    },
@@ -1236,36 +1502,60 @@
    "why": "поза на месте (sit_dizzy)"
   },
   {
-   "gap": "slide JJ@1",
-   "why": "герой сидит на койке, которая катится"
-  },
-  {
-   "gap": "slide MIK@1",
-   "why": "герой сидит на койке, которая катится"
-  },
-  {
-   "gap": "slide JJ@4",
-   "why": "герой сидит на койке, которая катится"
-  },
-  {
-   "gap": "slide MIK@4",
-   "why": "герой сидит на койке, которая катится"
-  },
-  {
    "gap": "slide VAMP1@4",
-   "why": "койка сбивает вампира"
+   "why": "койка сбивает вампира, его отбрасывает в сторону"
   },
   {
    "gap": "slide VAMP4@4",
+   "why": "койка сбивает вампира, его отбрасывает в сторону"
+  },
+  {
+   "gap": "wall JJ@1",
+   "why": "держится за спинку койки и толкает её"
+  },
+  {
+   "gap": "wall MIK@1",
+   "why": "держится за спинку койки и толкает её"
+  },
+  {
+   "gap": "wall JJ@2",
+   "why": "держится за спинку койки и толкает её"
+  },
+  {
+   "gap": "wall MIK@2",
+   "why": "держится за спинку койки и толкает её"
+  },
+  {
+   "gap": "wall JJ@4",
+   "why": "держится за спинку койки и толкает её"
+  },
+  {
+   "gap": "wall MIK@4",
+   "why": "держится за спинку койки и толкает её"
+  },
+  {
+   "gap": "wall JJ@5",
+   "why": "держится за спинку койки и толкает её"
+  },
+  {
+   "gap": "wall JJ@6",
+   "why": "держится за спинку койки и толкает её"
+  },
+  {
+   "gap": "wall JJ@7",
+   "why": "держится за спинку койки и толкает её"
+  },
+  {
+   "gap": "wall MIK@7",
+   "why": "держится за спинку койки и толкает её"
+  },
+  {
+   "gap": "wall VAMP1@4",
    "why": "койка сбивает вампира"
   },
   {
-   "gap": "slide JJ@7",
-   "why": "герой сидит на койке, которая катится"
-  },
-  {
-   "gap": "slide MIK@7",
-   "why": "герой сидит на койке, которая катится"
+   "gap": "wall VAMP4@4",
+   "why": "койка сбивает вампира"
   }
  ],
  "_steps": [
@@ -1275,7 +1565,8 @@
   }
  ],
  "_notes": [
-  "план 5: длинный план с репликой разрезан на 1.73 с вторым ракурсом medium",
+  "план 2: объектив close заменён на medium: в плане действие тела",
+  "план 5: длинный план с репликой разрезан на 1.73 с вторым ракурсом close",
   "план 9: длинный план с репликой разрезан на 1.70 с вторым ракурсом medium"
  ],
  "_beatOf": [

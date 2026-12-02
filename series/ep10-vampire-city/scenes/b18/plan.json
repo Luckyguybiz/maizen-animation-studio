@@ -453,7 +453,7 @@
       -32,
       0
      ],
-     "pose": "hold_high",
+     "pose": "stand_smile",
      "face": "smug",
      "act": [
       {
@@ -465,18 +465,28 @@
     },
     "JJ": {
      "place": [
-      -40.5,
+      -42.5,
       -32,
-      0,
-      5.6
+      -90
      ],
-     "pose": "sit_scared",
+     "pose": "scared_hands_up",
      "face": "fear",
      "act": [
+      {
+       "t": 0,
+       "pose": "hold_out_r",
+       "dur": 0.3,
+       "keep": 1.9000000000000001
+      },
       {
        "t": 0.3,
        "lift": 0.8,
        "dur": 0.6
+      },
+      {
+       "t": 1.6,
+       "pose": "scared_hands_up",
+       "dur": 0.3
       }
      ]
     }
@@ -485,7 +495,7 @@
     "on": "MIKV",
     "rig": "face",
     "auto": false,
-    "az": 0,
+    "az": -55,
     "dist": 1.1,
     "aim": -0.45
    },
@@ -566,7 +576,7 @@
       90,
       30
      ],
-     "pose": "hold_high",
+     "pose": "stand_smile",
      "face": "smug",
      "act": [
       {
@@ -584,11 +594,11 @@
     "JJ": {
      "place": [
       -50,
-      -8,
-      90,
-      35.6
+      -10,
+      -180,
+      30
      ],
-     "pose": "sit_scared",
+     "pose": "float_hover",
      "face": "fear",
      "act": [
       {
@@ -596,10 +606,21 @@
        "walk": [
         [
          -100,
-         0
+         -2.7
         ]
        ],
        "dur": 2.6
+      },
+      {
+       "t": 0,
+       "pose": "hold_out_r",
+       "dur": 0.3,
+       "keep": 2.9
+      },
+      {
+       "t": 2.6,
+       "pose": "float_hover",
+       "dur": 0.3
       }
      ]
     }
@@ -652,16 +673,27 @@
     "JJ": {
      "place": [
       -100,
-      0,
-      90,
-      35.6
+      -2,
+      -180,
+      30
      ],
-     "pose": "sit_scared",
+     "pose": "float_hover",
      "face": "fear",
      "act": [
       {
+       "t": 0,
+       "pose": "hold_out_r",
+       "dur": 0.3,
+       "keep": 3.3
+      },
+      {
        "t": 0.3,
        "face": "joy"
+      },
+      {
+       "t": 3,
+       "pose": "float_hover",
+       "dur": 0.3
       }
      ]
     },
@@ -672,7 +704,7 @@
       90,
       30
      ],
-     "pose": "hold_high",
+     "pose": "stand_smile",
      "face": "smug"
     }
    },
@@ -680,13 +712,13 @@
     "on": "JJ",
     "eye": [
      -110,
-     34.6,
-     2
+     33.5,
+     1
     ],
     "look": [
      -100,
-     34.6,
-     0
+     32.6,
+     -1
     ],
     "fov": 50
    },
@@ -702,12 +734,6 @@
     }
    ],
    "light": "blocky-moon",
-   "gaze": {
-    "on": "JJ",
-    "who": [
-     "MIKV"
-    ]
-   },
    "props": [
     {
      "kind": "jj_door_w",
@@ -854,7 +880,7 @@
       90,
       34
      ],
-     "pose": "hold_high",
+     "pose": "stand_smile",
      "face": "smug",
      "act": [
       {
@@ -872,11 +898,11 @@
     "JJ": {
      "place": [
       -140,
-      10,
-      90,
-      39.6
+      8,
+      -180,
+      34
      ],
-     "pose": "sit_scared",
+     "pose": "float_hover",
      "face": "joy",
      "act": [
       {
@@ -884,10 +910,21 @@
        "walk": [
         [
          -200,
-         40
+         37.3
         ]
        ],
        "dur": 2.4
+      },
+      {
+       "t": 0,
+       "pose": "hold_out_r",
+       "dur": 0.3,
+       "keep": 2.6999999999999997
+      },
+      {
+       "t": 2.4,
+       "pose": "float_hover",
+       "dur": 0.3
       }
      ]
     }
@@ -994,7 +1031,7 @@
   },
   {
    "gap": "slide JJ@4",
-   "why": "Майки-вампир взлетает с JJ над головой"
+   "why": "Майки-вампир взлетает, JJ держится за него"
   },
   {
    "gap": "slide MIKV@4",
@@ -1018,7 +1055,7 @@
   },
   {
    "gap": "ground JJ@4",
-   "why": "Майки-вампир взлетает с JJ над головой"
+   "why": "Майки-вампир взлетает, JJ держится за него"
   },
   {
    "gap": "ground MIKV@4",

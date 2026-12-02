@@ -129,7 +129,7 @@
     "az": 28,
     "dist": 0.78
    },
-   "light": "blocky-dark",
+   "light": "blocky-moon",
    "props": [
     {
      "kind": "jj_door_w",
@@ -179,37 +179,37 @@
       },
       {
        "t": 0.54,
-       "lift": 0.315,
+       "lift": 0.35,
        "dur": 0.3,
        "ease": "linear"
       },
       {
        "t": 1.06,
-       "lift": 0.14,
+       "lift": 0.12,
        "dur": 0.25,
        "ease": "linear"
       },
       {
        "t": 1.98,
-       "lift": 0.315,
+       "lift": 0.35,
        "dur": 0.3,
        "ease": "linear"
       },
       {
        "t": 2.3,
-       "lift": 0.14,
+       "lift": 0.12,
        "dur": 0.25,
        "ease": "linear"
       },
       {
        "t": 2.82,
-       "lift": 0.14,
+       "lift": 0.12,
        "dur": 0.25,
        "ease": "linear"
       },
       {
        "t": 3.14,
-       "lift": 0.45,
+       "lift": 0.5,
        "dur": 0.3,
        "ease": "linear"
       }
@@ -234,9 +234,19 @@
      "key": "face anger",
      "auto": true,
      "seed": 262
+    },
+    {
+     "type": "land",
+     "on": "MIKV",
+     "t": 3.44,
+     "power": 0.42,
+     "tex": "dirt",
+     "key": "land",
+     "auto": true,
+     "seed": 263
     }
    ],
-   "light": "blocky-dark",
+   "light": "blocky-moon",
    "gaze": {
     "on": "MIKV",
     "who": []
@@ -290,25 +300,25 @@
       },
       {
        "t": 0.78,
-       "lift": 0.42,
+       "lift": 0.35,
        "dur": 0.3,
        "ease": "linear"
       },
       {
        "t": 1.14,
-       "lift": 0.16,
+       "lift": 0.12,
        "dur": 0.25,
        "ease": "linear"
       },
       {
        "t": 1.46,
-       "lift": 0.16,
+       "lift": 0.12,
        "dur": 0.25,
        "ease": "linear"
       },
       {
        "t": 1.94,
-       "lift": 0.6,
+       "lift": 0.5,
        "dur": 0.3,
        "ease": "linear"
       }
@@ -325,14 +335,14 @@
      "act": [
       {
        "t": 2.59,
-       "lift": 0.196,
+       "lift": 0.16799999999999998,
        "dur": 0.28,
        "ease": "linear"
       },
       {
        "t": 2.64,
-       "pose": "idle_relaxed",
-       "dur": 0.42,
+       "pose": "hands_on_hips",
+       "dur": 0.5,
        "ease": "smooth"
       }
      ]
@@ -359,14 +369,14 @@
      "type": "land",
      "on": "JJ",
      "t": 2.24,
-     "power": 0.5,
+     "power": 0.42,
      "tex": "dirt",
      "key": "land",
      "auto": true,
      "seed": 394
     }
    ],
-   "light": "blocky-dark",
+   "light": "blocky-moon",
    "gaze": {
     "on": "JJ",
     "who": [
@@ -489,7 +499,7 @@
      "seed": 524
     }
    ],
-   "light": "blocky-dark",
+   "light": "blocky-moon",
    "props": [
     {
      "kind": "jj_door_w",
@@ -531,7 +541,7 @@
        "t": 0,
        "walk": [
         [
-         -23.5,
+         -22.2,
          0
         ]
        ],
@@ -539,7 +549,7 @@
       },
       {
        "t": 0.5,
-       "pose": "hold_high",
+       "pose": "power_spread",
        "dur": 0.35,
        "ease": "smooth"
       },
@@ -557,20 +567,27 @@
     },
     "JJ": {
      "place": [
-      -23.5,
+      -25,
       0,
-      -90,
-      5.6
+      90
      ],
-     "pose": "sit_scared",
-     "face": "surprise"
+     "pose": "hand_on_chest",
+     "face": "joy",
+     "act": [
+      {
+       "t": 0.7,
+       "pose": "jolt_startle",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
+     ]
     }
    },
    "cam": {
     "on": "MIKV",
     "rig": "medium",
     "auto": false,
-    "az": 25,
+    "az": -110,
     "dist": 1
    },
    "fx": [
@@ -586,7 +603,7 @@
      "seed": 655
     }
    ],
-   "light": "blocky-dark",
+   "light": "blocky-moon",
    "props": [
     {
      "kind": "jj_door_w",
@@ -617,33 +634,87 @@
    "actors": {
     "JJ": {
      "place": [
-      -23.5,
+      -25,
       0,
-      -90,
-      5.6
+      90
      ],
-     "pose": "sit_scared",
-     "face": "surprise",
+     "pose": "jolt_startle",
+     "face": "joy",
      "act": [
       {
        "t": 0,
        "face": "surprise"
+      },
+      {
+       "t": 0.18,
+       "pose": "open_palms_explain",
+       "dur": 0.2
+      },
+      {
+       "t": 0.62,
+       "lift": 0.35,
+       "dur": 0.3,
+       "ease": "linear"
+      },
+      {
+       "t": 1.14,
+       "pose": "shrug",
+       "dur": 0.2
+      },
+      {
+       "t": 1.46,
+       "lift": 0.12,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 1.66,
+       "pose": "point_forward",
+       "dur": 0.2
+      },
+      {
+       "t": 2.1,
+       "lift": 0.12,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 2.34,
+       "pose": "cheer_arms_up",
+       "dur": 0.16
+      },
+      {
+       "t": 2.34,
+       "lift": 0.5,
+       "dur": 0.3,
+       "ease": "linear"
+      },
+      {
+       "t": 3.24,
+       "pose": "jolt_startle",
+       "dur": 0.25
       }
      ]
     },
     "MIKV": {
      "place": [
-      -23.5,
+      -22.2,
       0,
-      68.199
+      90
      ],
-     "pose": "hold_high",
+     "pose": "power_spread",
      "face": "anger",
      "act": [
       {
-       "t": 0,
-       "pose": "hold_high",
-       "dur": 0.35,
+       "t": 3.19,
+       "lift": 0.16799999999999998,
+       "dur": 0.28,
+       "ease": "linear"
+      },
+      {
+       "t": 3.24,
+       "pose": "head_tilt_curious",
+       "dur": 0.5,
        "ease": "smooth"
       }
      ]
@@ -651,19 +722,27 @@
    },
    "cam": {
     "on": "JJ",
-    "eye": [
-     -14.5,
-     5.2,
-     2.5
-    ],
-    "look": [
-     -23.5,
-     5.8,
-     0
-    ],
-    "fov": 52
+    "rig": "close",
+    "auto": false,
+    "az": -55,
+    "dist": 0.9,
+    "whip_deg": 10,
+    "whip_dur": 0.22,
+    "whip_dir": "left"
    },
-   "light": "blocky-dark",
+   "fx": [
+    {
+     "type": "land",
+     "on": "JJ",
+     "t": 2.64,
+     "power": 0.42,
+     "tex": "dirt",
+     "key": "land",
+     "auto": true,
+     "seed": 786
+    }
+   ],
+   "light": "blocky-moon",
    "gaze": {
     "on": "JJ",
     "who": [
@@ -700,19 +779,13 @@
    "actors": {
     "MIKV": {
      "place": [
-      -23.5,
+      -22.6,
       0,
       90
      ],
-     "pose": "hold_high",
+     "pose": "stand_neutral",
      "face": "anger",
      "act": [
-      {
-       "t": 0,
-       "pose": "hold_high",
-       "dur": 0.35,
-       "ease": "smooth"
-      },
       {
        "t": 0,
        "walk": [
@@ -728,20 +801,19 @@
     },
     "JJ": {
      "place": [
-      -23.5,
-      0,
-      90,
-      5.6
+      -24.4,
+      -1.9,
+      90
      ],
-     "pose": "sit_scared",
+     "pose": "stand_worried",
      "face": "surprise",
      "act": [
       {
        "t": 0,
        "walk": [
         [
-         -41,
-         -10
+         -42.4,
+         -12.2
         ]
        ],
        "dur": 2.2,
@@ -755,10 +827,7 @@
     "rig": "close",
     "auto": false,
     "az": 110,
-    "dist": 0.9,
-    "whip_deg": 10,
-    "whip_dur": 0.22,
-    "whip_dir": "left"
+    "dist": 0.9
    },
    "fx": [
     {
@@ -840,7 +909,7 @@
      "seed": 924
     }
    ],
-   "light": "blocky-dark",
+   "light": "blocky-moon",
    "props": [
     {
      "kind": "jj_door_w",
@@ -875,7 +944,7 @@
       -10,
       180
      ],
-     "pose": "hold_high",
+     "pose": "proud_chest_out",
      "face": "anger",
      "act": [
       {
@@ -896,12 +965,11 @@
     },
     "JJ": {
      "place": [
-      -41,
-      -10,
-      180,
-      5.6
+      -43,
+      -10.4,
+      -101.31
      ],
-     "pose": "sit_scared",
+     "pose": "stand_smile",
      "face": "surprise",
      "act": [
       {
@@ -942,7 +1010,7 @@
      "seed": 1048
     }
    ],
-   "light": "blocky-dark",
+   "light": "blocky-moon",
    "gaze": {
     "on": "MIKV",
     "who": [
@@ -1022,7 +1090,7 @@
     "gain": -8
    },
    {
-    "t": 17.4,
+    "t": 17.5,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/harp2.ogg",
     "gain": -10
    },
@@ -1035,30 +1103,6 @@
  },
  "lens": "hold",
  "accept": [
-  {
-   "gap": "slide JJ@5",
-   "why": "Майки-вампир поднимает JJ над головой"
-  },
-  {
-   "gap": "slide JJ@7",
-   "why": "Майки несёт JJ над головой бегом"
-  },
-  {
-   "gap": "ground JJ@5",
-   "why": "Майки-вампир держит JJ на руках"
-  },
-  {
-   "gap": "ground JJ@6",
-   "why": "Майки-вампир держит JJ на руках"
-  },
-  {
-   "gap": "ground JJ@7",
-   "why": "Майки-вампир несёт JJ на руках"
-  },
-  {
-   "gap": "ground JJ@8",
-   "why": "Майки-вампир держит JJ на руках"
-  },
   {
    "gap": "face art mikey_vampire",
    "why": "замечание к лицу sick (зелень на 79% кожи вместо 80%): родная улыбка Майки, лицо sick в серии не используется"

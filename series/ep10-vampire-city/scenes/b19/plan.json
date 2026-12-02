@@ -42,7 +42,7 @@
       -90,
       8
      ],
-     "pose": "float_hover",
+     "pose": "stand_worried",
      "face": "calm",
      "act": [
       {
@@ -71,13 +71,19 @@
     "JJ": {
      "place": [
       1386,
-      50,
-      -90,
-      13.6
+      48,
+      -180,
+      8
      ],
-     "pose": "sit_scared",
+     "pose": "float_hover",
      "face": "fear",
      "act": [
+      {
+       "t": 0,
+       "pose": "hold_out_r",
+       "dur": 0.3,
+       "keep": 1.2
+      },
       {
        "t": 0.1,
        "lift": -8,
@@ -88,10 +94,15 @@
        "walk": [
         [
          1392,
-         50
+         47.8
         ]
        ],
        "dur": 0.9
+      },
+      {
+       "t": 0.9,
+       "pose": "float_hover",
+       "dur": 0.3
       },
       {
        "t": 1,
@@ -127,7 +138,7 @@
      "seed": 132
     }
    ],
-   "light": "blocky-dark",
+   "light": "blocky-moon",
    "props": [
     {
      "kind": "chest",
@@ -161,31 +172,31 @@
      "act": [
       {
        "t": 0.18,
-       "lift": 0.14,
+       "lift": 0.12,
        "dur": 0.25,
        "ease": "linear"
       },
       {
        "t": 0.58,
-       "lift": 0.14,
+       "lift": 0.12,
        "dur": 0.25,
        "ease": "linear"
       },
       {
        "t": 0.98,
-       "lift": 0.14,
+       "lift": 0.12,
        "dur": 0.25,
        "ease": "linear"
       },
       {
        "t": 1.38,
-       "lift": 0.14,
+       "lift": 0.12,
        "dur": 0.25,
        "ease": "linear"
       },
       {
        "t": 1.78,
-       "lift": 0.14,
+       "lift": 0.12,
        "dur": 0.25,
        "ease": "linear"
       }
@@ -218,7 +229,7 @@
      "seed": 263
     }
    ],
-   "light": "blocky-dark",
+   "light": "blocky-moon",
    "gaze": {
     "on": "MIKV",
     "who": []
@@ -256,31 +267,31 @@
      "act": [
       {
        "t": -1.353,
-       "lift": 0.14,
+       "lift": 0.12,
        "dur": 0.25,
        "ease": "linear"
       },
       {
        "t": -0.953,
-       "lift": 0.14,
+       "lift": 0.12,
        "dur": 0.25,
        "ease": "linear"
       },
       {
        "t": -0.553,
-       "lift": 0.14,
+       "lift": 0.12,
        "dur": 0.25,
        "ease": "linear"
       },
       {
        "t": -0.153,
-       "lift": 0.14,
+       "lift": 0.12,
        "dur": 0.25,
        "ease": "linear"
       },
       {
        "t": 0.247,
-       "lift": 0.14,
+       "lift": 0.12,
        "dur": 0.25,
        "ease": "linear"
       }
@@ -294,7 +305,7 @@
     "az": 20,
     "dist": 0.9
    },
-   "light": "blocky-dark",
+   "light": "blocky-moon",
    "gaze": {
     "on": "MIKV",
     "who": []
@@ -374,7 +385,7 @@
     "whip_dur": 0.22,
     "whip_dir": "left"
    },
-   "light": "blocky-dark",
+   "light": "blocky-moon",
    "props": [
     {
      "kind": "chest",
@@ -412,55 +423,61 @@
       },
       {
        "t": 0.18,
-       "pose": "point_forward",
+       "pose": "open_palms_explain",
        "dur": 0.2
       },
       {
        "t": 0.5,
-       "lift": 0.16,
+       "lift": 0.12,
        "dur": 0.25,
        "ease": "linear"
       },
       {
        "t": 0.94,
-       "pose": "open_palms_explain",
+       "pose": "shrug",
        "dur": 0.2
       },
       {
        "t": 1.34,
-       "lift": 0.16,
+       "lift": 0.12,
        "dur": 0.25,
        "ease": "linear"
       },
       {
        "t": 1.62,
-       "pose": "scared_hands_up",
+       "pose": "point_forward",
        "dur": 0.2
       },
       {
        "t": 2.1,
-       "pose": "hand_on_chest",
+       "lift": 0.12,
+       "dur": 0.25,
+       "ease": "linear"
+      },
+      {
+       "t": 2.26,
+       "pose": "hands_on_hips",
        "dur": 0.2
       },
       {
-       "t": 2.5,
-       "lift": 0.16,
+       "t": 2.66,
+       "lift": 0.12,
        "dur": 0.25,
        "ease": "linear"
       },
       {
        "t": 2.82,
-       "pose": "shrug",
+       "pose": "open_palms_explain",
        "dur": 0.2
       },
       {
        "t": 3.06,
-       "pose": "scared_hands_up",
+       "pose": "cheer_arms_up",
        "dur": 0.16
       },
       {
        "t": 3.06,
-       "lift": 0.6,
+       "lift": 0.5,
        "dur": 0.3,
        "ease": "linear"
       },
@@ -482,7 +499,7 @@
      "act": [
       {
        "t": 3.87,
-       "lift": 0.196,
+       "lift": 0.16799999999999998,
        "dur": 0.28,
        "ease": "linear"
       }
@@ -501,14 +518,14 @@
      "type": "land",
      "on": "JJ",
      "t": 3.36,
-     "power": 0.5,
+     "power": 0.42,
      "tex": "cobblestone",
      "key": "land",
      "auto": true,
      "seed": 655
     }
    ],
-   "light": "blocky-dark",
+   "light": "blocky-moon",
    "gaze": {
     "on": "JJ",
     "who": [
@@ -586,57 +603,550 @@
     },
     {
      "kind": "bat",
+     "yaw": 0,
+     "scale": 0.063,
      "at": [
       1392,
       2,
       42
      ],
+     "t1": 1.025,
+     "t0": 0.9
+    },
+    {
+     "kind": "bat",
      "yaw": 0,
      "scale": 0.063,
+     "at": [
+      1392,
+      2,
+      42
+     ],
+     "to": [
+      1390.5,
+      4.313,
+      43.5
+     ],
+     "tm": 0.7,
+     "dur": 0.125,
+     "ease": "linear",
+     "t0": 0.7,
+     "t1": 0.825
+    },
+    {
+     "kind": "bat_mail_up",
+     "yaw": 0,
+     "scale": 0.063,
+     "at": [
+      1390.5,
+      4.313,
+      43.5
+     ],
+     "to": [
+      1389,
+      6.25,
+      45
+     ],
+     "tm": 0.825,
+     "dur": 0.125,
+     "ease": "linear",
+     "t0": 0.825,
+     "t1": 0.95
+    },
+    {
+     "kind": "bat",
+     "yaw": 0,
+     "scale": 0.063,
+     "at": [
+      1389,
+      6.25,
+      45
+     ],
+     "to": [
+      1387.5,
+      7.813,
+      46.5
+     ],
+     "tm": 0.95,
+     "dur": 0.125,
+     "ease": "linear",
+     "t0": 0.95,
+     "t1": 1.075
+    },
+    {
+     "kind": "bat_mail_up",
+     "yaw": 0,
+     "scale": 0.063,
+     "at": [
+      1387.5,
+      7.813,
+      46.5
+     ],
+     "to": [
+      1386,
+      9,
+      48
+     ],
+     "tm": 1.075,
+     "dur": 0.125,
+     "ease": "linear",
+     "t0": 1.075,
+     "t1": 1.2
+    },
+    {
+     "kind": "bat",
+     "yaw": 0,
+     "scale": 0.063,
+     "at": [
+      1386,
+      9,
+      48
+     ],
+     "to": [
+      1384.5,
+      9.813,
+      49.5
+     ],
+     "tm": 1.2,
+     "dur": 0.125,
+     "ease": "linear",
+     "t0": 1.2,
+     "t1": 1.325
+    },
+    {
+     "kind": "bat_mail_up",
+     "yaw": 0,
+     "scale": 0.063,
+     "at": [
+      1384.5,
+      9.813,
+      49.5
+     ],
+     "to": [
+      1383,
+      10.25,
+      51
+     ],
+     "tm": 1.325,
+     "dur": 0.125,
+     "ease": "linear",
+     "t0": 1.325,
+     "t1": 1.45
+    },
+    {
+     "kind": "bat",
+     "yaw": 0,
+     "scale": 0.063,
+     "at": [
+      1383,
+      10.25,
+      51
+     ],
+     "to": [
+      1381.5,
+      10.313,
+      52.5
+     ],
+     "tm": 1.45,
+     "dur": 0.125,
+     "ease": "linear",
+     "t0": 1.45,
+     "t1": 1.575
+    },
+    {
+     "kind": "bat_mail_up",
+     "yaw": 0,
+     "scale": 0.063,
+     "at": [
+      1381.5,
+      10.313,
+      52.5
+     ],
      "to": [
       1380,
       10,
       54
      ],
-     "tm": 0.7,
-     "dur": 1,
-     "arc": 3
+     "tm": 1.575,
+     "dur": 0.125,
+     "ease": "linear",
+     "t0": 1.575,
+     "t1": 1.7
     },
     {
      "kind": "bat",
+     "yaw": 0,
+     "scale": 0.063,
+     "at": [
+      1380,
+      10,
+      54
+     ],
+     "t0": 1.7
+    },
+    {
+     "kind": "bat",
+     "yaw": 0,
+     "scale": 0.063,
      "at": [
       1392,
       2,
       42
      ],
+     "t1": 0.8
+    },
+    {
+     "kind": "bat",
      "yaw": 0,
      "scale": 0.063,
+     "at": [
+      1392,
+      2,
+      42
+     ],
+     "to": [
+      1393.75,
+      4.875,
+      43.25
+     ],
+     "tm": 0.8,
+     "dur": 0.125,
+     "ease": "linear",
+     "t0": 0.8,
+     "t1": 0.925
+    },
+    {
+     "kind": "bat_mail_up",
+     "yaw": 0,
+     "scale": 0.063,
+     "at": [
+      1393.75,
+      4.875,
+      43.25
+     ],
+     "to": [
+      1395.5,
+      7.25,
+      44.5
+     ],
+     "tm": 0.925,
+     "dur": 0.125,
+     "ease": "linear",
+     "t0": 0.925,
+     "t1": 1.05
+    },
+    {
+     "kind": "bat",
+     "yaw": 0,
+     "scale": 0.063,
+     "at": [
+      1395.5,
+      7.25,
+      44.5
+     ],
+     "to": [
+      1397.25,
+      9.125,
+      45.75
+     ],
+     "tm": 1.05,
+     "dur": 0.125,
+     "ease": "linear",
+     "t0": 1.05,
+     "t1": 1.175
+    },
+    {
+     "kind": "bat_mail_up",
+     "yaw": 0,
+     "scale": 0.063,
+     "at": [
+      1397.25,
+      9.125,
+      45.75
+     ],
+     "to": [
+      1399,
+      10.5,
+      47
+     ],
+     "tm": 1.175,
+     "dur": 0.125,
+     "ease": "linear",
+     "t0": 1.175,
+     "t1": 1.3
+    },
+    {
+     "kind": "bat",
+     "yaw": 0,
+     "scale": 0.063,
+     "at": [
+      1399,
+      10.5,
+      47
+     ],
+     "to": [
+      1400.75,
+      11.375,
+      48.25
+     ],
+     "tm": 1.3,
+     "dur": 0.125,
+     "ease": "linear",
+     "t0": 1.3,
+     "t1": 1.425
+    },
+    {
+     "kind": "bat_mail_up",
+     "yaw": 0,
+     "scale": 0.063,
+     "at": [
+      1400.75,
+      11.375,
+      48.25
+     ],
+     "to": [
+      1402.5,
+      11.75,
+      49.5
+     ],
+     "tm": 1.425,
+     "dur": 0.125,
+     "ease": "linear",
+     "t0": 1.425,
+     "t1": 1.55
+    },
+    {
+     "kind": "bat",
+     "yaw": 0,
+     "scale": 0.063,
+     "at": [
+      1402.5,
+      11.75,
+      49.5
+     ],
+     "to": [
+      1404.25,
+      11.625,
+      50.75
+     ],
+     "tm": 1.55,
+     "dur": 0.125,
+     "ease": "linear",
+     "t0": 1.55,
+     "t1": 1.675
+    },
+    {
+     "kind": "bat_mail_up",
+     "yaw": 0,
+     "scale": 0.063,
+     "at": [
+      1404.25,
+      11.625,
+      50.75
+     ],
      "to": [
       1406,
       11,
       52
      ],
-     "tm": 0.8,
-     "dur": 1,
-     "arc": 4
+     "tm": 1.675,
+     "dur": 0.125,
+     "ease": "linear",
+     "t0": 1.675,
+     "t1": 1.8
     },
     {
      "kind": "bat",
+     "yaw": 0,
+     "scale": 0.063,
+     "at": [
+      1406,
+      11,
+      52
+     ],
+     "t0": 1.8
+    },
+    {
+     "kind": "bat",
+     "yaw": 0,
+     "scale": 0.063,
      "at": [
       1392,
       2,
       42
      ],
+     "t1": 0.9
+    },
+    {
+     "kind": "bat",
      "yaw": 0,
      "scale": 0.063,
+     "at": [
+      1392,
+      2,
+      42
+     ],
+     "to": [
+      1392.25,
+      5.438,
+      44.25
+     ],
+     "tm": 0.9,
+     "dur": 0.125,
+     "ease": "linear",
+     "t0": 0.9,
+     "t1": 1.025
+    },
+    {
+     "kind": "bat_mail_up",
+     "yaw": 0,
+     "scale": 0.063,
+     "at": [
+      1392.25,
+      5.438,
+      44.25
+     ],
+     "to": [
+      1392.5,
+      8.25,
+      46.5
+     ],
+     "tm": 1.025,
+     "dur": 0.125,
+     "ease": "linear",
+     "t0": 1.025,
+     "t1": 1.15
+    },
+    {
+     "kind": "bat",
+     "yaw": 0,
+     "scale": 0.063,
+     "at": [
+      1392.5,
+      8.25,
+      46.5
+     ],
+     "to": [
+      1392.75,
+      10.438,
+      48.75
+     ],
+     "tm": 1.15,
+     "dur": 0.125,
+     "ease": "linear",
+     "t0": 1.15,
+     "t1": 1.275
+    },
+    {
+     "kind": "bat_mail_up",
+     "yaw": 0,
+     "scale": 0.063,
+     "at": [
+      1392.75,
+      10.438,
+      48.75
+     ],
+     "to": [
+      1393,
+      12,
+      51
+     ],
+     "tm": 1.275,
+     "dur": 0.125,
+     "ease": "linear",
+     "t0": 1.275,
+     "t1": 1.4
+    },
+    {
+     "kind": "bat",
+     "yaw": 0,
+     "scale": 0.063,
+     "at": [
+      1393,
+      12,
+      51
+     ],
+     "to": [
+      1393.25,
+      12.938,
+      53.25
+     ],
+     "tm": 1.4,
+     "dur": 0.125,
+     "ease": "linear",
+     "t0": 1.4,
+     "t1": 1.525
+    },
+    {
+     "kind": "bat_mail_up",
+     "yaw": 0,
+     "scale": 0.063,
+     "at": [
+      1393.25,
+      12.938,
+      53.25
+     ],
+     "to": [
+      1393.5,
+      13.25,
+      55.5
+     ],
+     "tm": 1.525,
+     "dur": 0.125,
+     "ease": "linear",
+     "t0": 1.525,
+     "t1": 1.65
+    },
+    {
+     "kind": "bat",
+     "yaw": 0,
+     "scale": 0.063,
+     "at": [
+      1393.5,
+      13.25,
+      55.5
+     ],
+     "to": [
+      1393.75,
+      12.938,
+      57.75
+     ],
+     "tm": 1.65,
+     "dur": 0.125,
+     "ease": "linear",
+     "t0": 1.65,
+     "t1": 1.775
+    },
+    {
+     "kind": "bat_mail_up",
+     "yaw": 0,
+     "scale": 0.063,
+     "at": [
+      1393.75,
+      12.938,
+      57.75
+     ],
      "to": [
       1394,
       12,
       60
      ],
-     "tm": 0.9,
-     "dur": 1,
-     "arc": 5
+     "tm": 1.775,
+     "dur": 0.125,
+     "ease": "linear",
+     "t0": 1.775,
+     "t1": 1.9
+    },
+    {
+     "kind": "bat",
+     "yaw": 0,
+     "scale": 0.063,
+     "at": [
+      1394,
+      12,
+      60
+     ],
+     "t0": 1.9
     },
     {
      "kind": "chest",
@@ -649,7 +1159,7 @@
      "scale": 1
     }
    ],
-   "light": "blocky-dark"
+   "light": "blocky-moon"
   },
   {
    "dur": 1.9,
@@ -675,7 +1185,7 @@
       },
       {
        "t": 0.18,
-       "lift": 0.14,
+       "lift": 0.12,
        "dur": 0.25,
        "ease": "linear"
       },
@@ -687,37 +1197,37 @@
       },
       {
        "t": 0.66,
-       "lift": 0.14,
+       "lift": 0.12,
        "dur": 0.25,
        "ease": "linear"
       },
       {
        "t": 0.9,
-       "lift": 0.45,
+       "lift": 0.5,
        "dur": 0.3,
        "ease": "linear"
       },
       {
        "t": 1.3,
-       "lift": 0.14,
+       "lift": 0.12,
        "dur": 0.25,
        "ease": "linear"
       },
       {
        "t": 1.7,
-       "lift": 0.14,
+       "lift": 0.12,
        "dur": 0.25,
        "ease": "linear"
       },
       {
        "t": 2.1,
-       "lift": 0.14,
+       "lift": 0.12,
        "dur": 0.25,
        "ease": "linear"
       },
       {
        "t": 2.42,
-       "lift": 0.14,
+       "lift": 0.12,
        "dur": 0.25,
        "ease": "linear"
       }
@@ -739,9 +1249,19 @@
      "key": "face anger",
      "auto": true,
      "seed": 917
+    },
+    {
+     "type": "land",
+     "on": "MIKV",
+     "t": 1.2,
+     "power": 0.42,
+     "tex": "cobblestone",
+     "key": "land",
+     "auto": true,
+     "seed": 918
     }
    ],
-   "light": "blocky-dark",
+   "light": "blocky-moon",
    "gaze": {
     "on": "MIKV",
     "who": []
@@ -783,7 +1303,7 @@
       },
       {
        "t": -1.72,
-       "lift": 0.14,
+       "lift": 0.12,
        "dur": 0.25,
        "ease": "linear"
       },
@@ -795,37 +1315,37 @@
       },
       {
        "t": -1.24,
-       "lift": 0.14,
+       "lift": 0.12,
        "dur": 0.25,
        "ease": "linear"
       },
       {
        "t": -1,
-       "lift": 0.45,
+       "lift": 0.5,
        "dur": 0.3,
        "ease": "linear"
       },
       {
        "t": -0.6,
-       "lift": 0.14,
+       "lift": 0.12,
        "dur": 0.25,
        "ease": "linear"
       },
       {
        "t": -0.2,
-       "lift": 0.14,
+       "lift": 0.12,
        "dur": 0.25,
        "ease": "linear"
       },
       {
        "t": 0.2,
-       "lift": 0.14,
+       "lift": 0.12,
        "dur": 0.25,
        "ease": "linear"
       },
       {
        "t": 0.52,
-       "lift": 0.14,
+       "lift": 0.12,
        "dur": 0.25,
        "ease": "linear"
       }
@@ -840,7 +1360,7 @@
     "dist": 1.1,
     "aim": -0.45
    },
-   "light": "blocky-dark",
+   "light": "blocky-moon",
    "gaze": {
     "on": "MIKV",
     "who": []
@@ -854,6 +1374,16 @@
      "key": "face anger",
      "auto": true,
      "seed": 917
+    },
+    {
+     "type": "land",
+     "on": "MIKV",
+     "t": -0.7,
+     "power": 0.42,
+     "tex": "cobblestone",
+     "key": "land",
+     "auto": true,
+     "seed": 918
     }
    ],
    "props": [
@@ -968,7 +1498,7 @@
      "seed": 1181
     }
    ],
-   "light": "blocky-dark",
+   "light": "blocky-moon",
    "props": [
     {
      "kind": "chest",
@@ -1178,7 +1708,7 @@
      "scale": 1
     }
    ],
-   "light": "blocky-dark"
+   "light": "blocky-moon"
   },
   {
    "dur": 1.7333333333333334,
@@ -1265,7 +1795,7 @@
      "scale": 1
     }
    ],
-   "light": "blocky-dark",
+   "light": "blocky-moon",
    "gaze": {
     "on": "JJ",
     "who": []
@@ -1343,7 +1873,7 @@
     "az": -20,
     "dist": 0.9
    },
-   "light": "blocky-dark",
+   "light": "blocky-moon",
    "gaze": {
     "on": "JJ",
     "who": []
