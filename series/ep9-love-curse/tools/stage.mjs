@@ -482,7 +482,7 @@ export function buildScene(sc, takes, opts = {}) {
       // (the hero already held the frame by the shots before: their time counts too, the beats of one hero in a row)
       let run = 0;
       for (let k = st.shots.length - 1; k >= 0 && st.shots[k].cam?.on === who; k--) run += st.shots[k].dur;
-      if ((len > 3.6 || (run + len > 4.0 && len > 1.4)) && others.length) {
+      if (others.length) {
         // (the lenses of the cut stand by where the two are, not by a side of a body's turn: the listener's face is seen
         // from the speaker's side a little aside, the speaker's from the listener's, the full shot from aside of the
         // line between them far enough for both whole; all on one side of that line. The coordinator, 02.12: a reaction
@@ -490,11 +490,17 @@ export function buildScene(sc, takes, opts = {}) {
         const ear = others[0].id, L = others[0].p, n = Math.max(2, Math.ceil(len / 1.8)), side = fixes._intercutSide ?? 1;
         const dx = me[0] - L[0], dz = me[1] - L[1], d = Math.hypot(dx, dz) || 1, ux = dx / d, uz = dz / d, px = -uz * side, pz = ux * side;
         const shot = (A, B) => ({ lens: 'point', eye: [r3(A[0] + (B[0] - A[0]) / d * Math.min(2.8, d * 0.6) + px * 1.3), 4.4, r3(A[1] + (B[1] - A[1]) / d * Math.min(2.8, d * 0.6) + pz * 1.3)], look: [r3(A[0]), 4.0, r3(A[1])], fov: 40 });
-        const mid = [(me[0] + L[0]) / 2, (me[1] + L[1]) / 2], back = d * 1.1 + 6;
-        const full = { lens: 'point', eye: [r3(mid[0] + px * back), 4.6, r3(mid[1] + pz * back)], look: [r3(mid[0]), 2.6, r3(mid[1])], fov: 50 };
+        // (the full shot near enough for both from the knees: the coordinator on c21, «герои мелкие в пустой комнате»)
+        const mid = [(me[0] + L[0]) / 2, (me[1] + L[1]) / 2], back = d * 0.8 + 3.5;
+        const full = { lens: 'point', eye: [r3(mid[0] + px * back), 4.4, r3(mid[1] + pz * back)], look: [r3(mid[0]), 2.8, r3(mid[1])], fov: 55 };
         const pattern = [{ on: ear, ...shot(L, me) }, { on: who, ...full }, { on: who, ...shot(me, L) }];
-        beat.cut = Array.from({ length: n - 1 }, (_, k) => pattern[k % pattern.length]);
-        if (beat.cast && !beat.cast.includes(ear)) beat.cast = [...beat.cast, ear];
+        // (a talk beat on a face, close or medium lens is shot from the partner's side, its own lens too: the recipe's side
+        // is reckoned from the body, and a hero turned to the partner by the head showed the back of the head, c21)
+        if (/^(face|close|medium)$/.test(beat.lens) && !fixes[i]?.eye && !(fixes._keepLens ?? []).includes(i + 1)) Object.assign(beat, shot(me, L), { auto: false });
+        if (len > 3.6 || (run + len > 4.0 && len > 1.4)) {
+          beat.cut = Array.from({ length: n - 1 }, (_, k) => pattern[k % pattern.length]);
+          if (beat.cast && !beat.cast.includes(ear)) beat.cast = [...beat.cast, ear];
+        }
       }
     }
     const before = st.shots.length;
