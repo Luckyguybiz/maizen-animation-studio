@@ -439,7 +439,7 @@
    }
   },
   {
-   "dur": 1,
+   "dur": 1.6,
    "at": [
     0,
     0,
@@ -458,7 +458,7 @@
      "act": [
       {
        "t": 0.3,
-       "lift": 0.18,
+       "lift": 0.8,
        "dur": 0.6
       }
      ]
@@ -488,11 +488,17 @@
    },
    "cam": {
     "on": "MIKV",
-    "rig": "face",
-    "auto": false,
-    "az": -55,
-    "dist": 1.1,
-    "aim": -0.45
+    "eye": [
+     -41.5,
+     4,
+     -27
+    ],
+    "look": [
+     -41.5,
+     3,
+     -32
+    ],
+    "fov": 60
    },
    "fx": [
     {
@@ -501,6 +507,16 @@
      "t": 0.3,
      "tex": "oak_planks",
      "seed": 524
+    },
+    {
+     "type": "land",
+     "on": "MIKV",
+     "t": 0.9,
+     "power": 0.67,
+     "tex": "dirt",
+     "key": "land",
+     "auto": true,
+     "seed": 525
     }
    ],
    "props": [
@@ -668,16 +684,16 @@
    "cam": {
     "on": "JJ",
     "eye": [
-     -110,
-     33.5,
-     1
+     -114,
+     33,
+     5
     ],
     "look": [
      -100,
-     32.6,
-     -1
+     31.5,
+     -1.5
     ],
-    "fov": 50
+    "fov": 55
    },
    "fx": [
     {
@@ -925,7 +941,7 @@
    "sub": false
   },
   {
-   "t": 11.547,
+   "t": 12.147,
    "who": "JJ",
    "text": "We're FLYING! Mikey, we're actually FLYING!",
    "voice": "E:/ai-voice/work/ep10/takes/45adc82377bbf90a1201.wav",
@@ -950,17 +966,17 @@
     "gain": -3
    },
    {
-    "t": 8.967,
+    "t": 9.567,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/flute.ogg",
     "gain": -6
    },
    {
-    "t": 16.167,
+    "t": 16.767,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/harp2.ogg",
     "gain": -10
    },
    {
-    "t": 18.567,
+    "t": 19.167,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/harp.ogg",
     "gain": -8
    }
