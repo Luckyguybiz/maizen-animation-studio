@@ -312,6 +312,15 @@ function clause(b, c, where) {
       case 'face': addAct(b, who, { t, face: more[0] }); continue;
       case 'turn': addAct(b, who, { t, turn: Number(more[0]), dur: o.dur ?? 0.35 }); continue;
       case 'lift': addAct(b, who, { t, lift: Number(more[0]), ...(o.dur !== undefined ? { dur: o.dur } : {}) }); continue;
+      // SISV fly 60,-5,8 56,-5,0 @0.2 dur=1.6 ease=out [flail=true]: the engine's flight (cf328dde, studio/MOTION.md):
+      // along the way at its height (blocks over the ground... studs), no steps; the last height 0 lands
+      case 'fly': {
+        const pts = more.filter((x) => /,/.test(x)).map(vec);
+        addAct(b, who, { t, fly: pts, dur: o.dur ?? 1.2, ...(o.ease ? { ease: o.ease } : {}), ...(o.flail ? { flail: true } : {}) });
+        continue;
+      }
+      // MIK enter -8,0 @0 dur=0.9: runs in from the frame's edge by dx,dz and brakes (a31bdf8d)
+      case 'enter': addAct(b, who, { t, enter: vec(more[0]), gait: o.gait ?? 'run', dur: o.dur ?? 0.9 }); continue;
       case 'move': addAct(b, who, { t, move: vec(more[0]), dur: o.dur ?? 0.4 }); continue;
       case 'wave': addAct(b, who, { t, cycle: 'wave', cdur: o.dur ?? 1.2 }); continue;
       case 'shake': addAct(b, who, { t, cycle: 'shake', cdur: o.dur ?? 1.0 }); continue;
@@ -435,7 +444,7 @@ export function buildScene(sc, takes, opts = {}) {
     for (let k = before; k < st.shots.length; k++) { beatOf[k] = i; doorsOf[k] = doorState; }
     if (doorState && typeof doorState === 'object') doorState = 'open';
   }
-  const plan = st.plan({ cues: [], sources: { game: SND, voice: `${VOICE_ROOT}/ep10` } }, []);
+  const plan = st.plan({ cues: [], sources: { game: SND, voice: VOICE_ROOT } }, []);
   // the cuts livelier (the owner, #20: «рывок камеры, наезд или облёт на склейке»): where the hero of the frame changes,
   // every other such cut comes in with a short whip of the lens (10 degrees settling in 0.22 s, by turns from the left
   // and the right); a face that turns to surprise or fear in a medium or wider shot gets a quick push in at that moment

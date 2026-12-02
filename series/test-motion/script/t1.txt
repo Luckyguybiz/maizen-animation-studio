@@ -1,52 +1,70 @@
 # The one-minute motion test (the owner, 02.12.2026: «Сначала тест 1 минуты»; the brief:
 # studio/night/2026-12-02-motion-test.md). Our own content: JJ's vampire sister dives on the heroes in the evening
-# yard between the pink house and the garden, carries JJ off under the arms, Mikey chases, falls, throws flowers,
-# JJ drops into the hay, a short talk in close shots, a second dive, a chase, the sister flies off.
+# yard between the pink house and the garden, carries JJ off, Mikey chases, falls, throws flowers, JJ drops onto the
+# hay stack, a short talk in close shots, a second dive, a chase, the sister flies off.
 # The voices are video 10's ready takes (no new ElevenLabs orders). The town of episode 1, studs; yaw 0 north (-z),
 # 90 west, -90 east, 180 south. The yard: x 45..85, z -15..12 free; the pink house's front at z -20.
+# The engine of cc5493b4 (studio/MOTION.md): a flight is `fly` (no steps in the air), a fall `fly ... flail=true`,
+# a run into the frame `enter`; one gesture a line (the engine's), no extra poses.
+# The carry: on cc5493b4 a holder in `fly` gets the flight's arms (out to the sides when slow) and the grip has 1.6-2
+# studs of air (check carry, all 10 shots; told to the engineer). Till that is fixed the holder goes by `move` + `lift`
+# (no steps, so no airstep) in lift_carry, JJ held by `lift` (hang_arms_up): 1 carry left of 10. The brief's «под
+# мышки» (under_arms) left 7 of 10 with 0.4 studs of air in lift_carry, 10 of 10 in carry_front.
+# The hay: `hay` 2x2 blocks one high at 75.5,8; `hay_stack` 2x2 with two cells on top (5 studs) at 81,5; JJ lands on
+# the top cell at 79.75,3.75.
 # Every beat moves: no 3 s without an action or a line.
 
 === m01 | Тест движения: пике и сено | light=blocky-sunset
 cast JJ MIK SISV
 put JJ 50,-5,-90 stand_smile joy
 put MIK 47.5,-1.5,-90 stand_smile joy
-put SISV 34,-14,-90,22 float_hover smug
+put SISV 30,-16,-90,24 float_hover smug
 prop hay_stack 81,0,5 0 1
-prop hay 77,0,7 0 1
+prop hay 75.5,0,8 0 1
 
-# 1. the evening yard: the heroes walk (the place)
-beat wide JJ dur=2.4 cast=JJ,MIK | JJ walk 58,-5 @0.0 dur=2.2 | MIK walk 55.5,-1.5 @0.1 dur=2.2 | snd step/grass1 @0.3 -10 | snd step/grass3 @1.1 -10
-# 2. the dive: the sister comes down out of the sky behind JJ
-beat point SISV dur=2.0 cast=SISV,JJ eye=66,2.2,5 look=52,9,-8 fov=60 noauto | SISV walk 56.6,-5.2 @0.0 dur=1.6 | SISV lift -22 @0.0 dur=1.6 | fx spell SISV @0.2 dur=1.4 color=200,30,40 | snd mob/bat/takeoff @0.1 -4 | JJ pose look_up @1.2
-# 3. the grab under the arms and the take-off
-beat full JJ dur=2.0 cast=JJ,SISV | JJ held SISV under_arms | SISV pose lift_carry @0.0 | set JJ pose=hang_arms_up face=fear | SISV lift 7 @0.3 dur=1.2 | SISV walk 64,-3 @0.3 dur=1.6 | snd mob/bat/takeoff @0.3 -3 | cam shake=0.3 shake_t=0.3
-beat close JJ cast=JJ,SISV | JJ held SISV under_arms | set SISV at=64,-3,-90,7 pose=lift_carry | set JJ pose=hang_arms_up | JJ face fear @0.0 | JJ: My own sister wants to EAT me!
-# 4. Mikey runs after, looks back, trips, falls, gets up
-beat wide MIK dur=3.2 cast=MIK,JJ,SISV | JJ held SISV under_arms | set SISV at=64,-3,-90,7 pose=lift_carry | SISV walk 76,1 @0.0 dur=3.0 | MIK walk 66,-2 run @0.0 dur=1.2 | MIK pose look_back_run @0.7 | MIK pose fall_forward @1.3 | MIK walk 67.5,-2 @1.3 dur=0.3 | fx dust MIK @1.6 tex=grass_block_top | snd damage/fallsmall @1.6 -4 | MIK pose stand_worried @2.3 | MIK walk 72,-1.5 run @2.5 dur=0.7
-# 5. the throw: the bouquet flies up to her
-beat full MIK dur=1.6 cast=MIK | set MIK at=72,-1.5,-90 pose=stand_worried | MIK pose wind_up_r @0.0 | MIK pose throw_up_r @0.4 | MIK walk 72.6,-1.3 @0.4 dur=0.3 | prop bouquet 72.6,4.5,-1.3 0 0.6 to=76.5,11,1 tm=0.45 dur=0.8 arc=3 spin=300 | snd random/bow @0.4 -6
-# 6. she catches the flowers and lets JJ go
-beat medium SISV cast=SISV,JJ | JJ held SISV under_arms | set SISV at=76,1,-90,7 pose=lift_carry | SISV hold bouquet | SISV face joy @0.1 | SISV face anger @1.6 | SISV: Flowers? For me? ...Wait. Come BACK!
-# 7. JJ falls, flailing, into the hay
-beat full JJ dur=1.8 cast=JJ | set JJ at=80.5,5,180,9.5 pose=scream_arms_up face=fear | JJ lift -7 @0.1 dur=0.6 | JJ pose sit_dizzy @0.7 | fx dust JJ @0.7 tex=hay_block_top | snd damage/fallsmall @0.7 -3 | cam shake=0.3 shake_t=0.7
-# 8. Mikey runs into the frame and brakes; the talk in close shots
-beat medium MIK cast=MIK,JJ | set MIK at=70,-1,-90 pose=stand_worried | MIK walk 77,2 run @0.0 dur=0.6 | MIK: Landing... needs practice.
-beat close JJ cast=JJ | set JJ at=80.5,5,180,2.5 pose=sit_dizzy face=joy | JJ face joy @0.2 | JJ: Okay. THAT was awesome.
-beat face SISV cast=SISV | set SISV at=76,1,180,9 pose=float_hover face=smug | SISV hold bouquet | SISV: Little brother... you look DELICIOUS.
-beat close MIK cast=MIK | set MIK at=77,2,-90 pose=stand_smile | MIK face smug @0.1 | MIK: Girls love flowers. Even vampire ones!
-# 9. the second dive: they jump off and run
-beat point SISV dur=2.0 cast=SISV,JJ,MIK eye=70,3,12 look=78,5,2 fov=58 noauto | set SISV at=76,1,180,9 pose=float_hover | SISV walk 79,4 @0.2 dur=0.8 | SISV lift -5 @0.2 dur=0.8 | JJ pose jolt_startle @0.3 | JJ walk 76,9 run @0.6 dur=0.6 | MIK walk 74,9 run @0.6 dur=0.6 | snd mob/bat/takeoff @0.2 -3
-beat wide JJ dur=2.6 cast=JJ,MIK | set JJ at=76,9,90 pose=run_scared | set MIK at=74,9,90 pose=run_scared | JJ walk 56,8 run @0.0 dur=2.4 | MIK walk 54,8.5 run @0.1 dur=2.4 | MIK pose look_back_run @1.0
-# 10. the sister swoops over them and flies off out of the frame
-beat point SISV dur=2.2 cast=SISV,JJ,MIK eye=44,2.5,2 look=60,6,6 fov=60 noauto | set SISV at=72,6,90,8 pose=float_hover | SISV walk 38,4 @0.0 dur=1.4 | SISV lift 14 @0.6 dur=1.2 | set JJ at=56,8,90 pose=duck_low | set MIK at=54,8.5,90 pose=duck_low | snd mob/bat/takeoff @0.4 -3
-# 11. they run into the frame and stop, out of breath
-beat point JJ dur=2.2 cast=JJ,MIK eye=40,3.4,9 look=50,2.6,7 fov=55 noauto | set JJ at=56,8,90 pose=stand_worried | set MIK at=54,8.5,90 pose=stand_worried | JJ walk 46,7 run @0.0 dur=0.8 | MIK walk 44.5,8.5 run @0.1 dur=0.8 | JJ pose look_up @1.2 | MIK pose look_up @1.3
-accept ground SISV 2 вампирша пикирует с неба
-accept ground SISV 3 вампирша взлетает с JJ
-accept ground SISV 4 вампирша держит JJ в воздухе
-accept ground SISV 5 вампирша летит с JJ
-accept ground SISV 7 вампирша летит с букетом
-accept ground SISV 10 вампирша висит в воздухе
-accept ground SISV 13 вампирша пикирует снова
-accept ground SISV 15 вампирша улетает
-accept ground JJ 8 JJ падает в сено
+# 1. the evening yard: the heroes walk (the place); a shadow crosses the sky
+beat point JJ dur=2.2 cast=JJ,MIK eye=60.5,3,-3 look=55,3.2,-3.5 fov=42 noauto nocut | JJ walk 57,-5 @0.0 dur=2.1 | MIK walk 54.5,-1.5 @0.1 dur=2.1 | snd step/grass1 @0.3 -10 | snd step/grass3 @1.1 -10 | JJ pose look_up @1.5
+beat medium JJ cast=JJ,MIK | set JJ at=57,-5,-90 pose=look_up | set MIK at=54.5,-1.5,-90 | MIK walk 55.5,-2.5 @0.2 dur=0.6 | JJ: Hey! What was THAT?!
+# 2. the sister circles high over the yard
+beat point SISV dur=1.6 cast=SISV eye=44,6,-8 look=41,13,-13 fov=50 noauto nocut | SISV fly 32,-22,21 41,-13,13 48,-15,20 @0.0 dur=1.6 ease=linear | snd mob/bat/takeoff @0.4 -8
+# 3. the dive: down out of the sky over JJ
+beat point SISV dur=1.6 cast=SISV,JJ,MIK eye=63,3,0 look=56,9,-7 fov=55 noauto nocut | set SISV at=48,-15,-90,20 pose=float_hover | set JJ at=57,-5,-90 pose=look_up face=fear | set MIK at=55.5,-2.5,-90 pose=look_up face=fear | SISV fly 48,-15,20 57.3,-5,6 @0.0 dur=1.4 ease=out | fx spell SISV @0.1 dur=1.2 color=200,30,40 | snd mob/bat/takeoff @0.1 -4
+# 4. the grab and the take-off
+beat point JJ dur=1.8 cast=JJ,SISV,MIK eye=61,5,5 look=60.5,10,-4 fov=60 noauto nocut | set SISV at=57.3,-5,-90,6 pose=lift_carry | JJ held SISV lift | set JJ pose=hang_arms_up face=fear | set MIK at=55.5,-2.5,-90 pose=scared_hands_up face=fear | SISV move 6.7,2 @0.1 dur=1.6 | SISV lift 3.5 @0.1 dur=1.6 | snd mob/bat/takeoff @0.1 -3 | cam shake=0.3 shake_t=0.2
+beat point JJ cast=JJ,SISV,MIK eye=70,12,4 look=65.5,12,-2.5 fov=50 noauto nocut | set MIK at=55.5,-2.5,-90 pose=stand_worried face=fear | MIK walk 58,-2 run @0.4 dur=0.7 | set SISV at=64,-3,-90,9.5 pose=lift_carry | JJ held SISV lift | set JJ pose=hang_arms_up | JJ face fear @0.0 | SISV move 3,1 @0.0 dur=2.6 | SISV lift 0.5 @0.0 dur=2.6 | JJ: My own sister wants to EAT me!
+# 5. over the garden: from below, the sister with JJ hanging
+beat point SISV dur=1.6 cast=SISV,JJ eye=70.5,8,7 look=70.5,12,-1.5 fov=55 noauto nocut | set SISV at=67,-2,-90,10 pose=lift_carry | JJ held SISV lift | set JJ pose=hang_arms_up | SISV move 7,1.4 @0.0 dur=1.5 | SISV lift 0.7 @0.0 dur=1.5 | snd mob/bat/takeoff @0.6 -9
+# 6. Mikey runs after, trips, falls, gets up
+beat point MIK dur=3.2 cast=MIK,JJ,SISV eye=63,2.8,2.8 look=63.5,3.2,-2 fov=55 noauto nocut | set SISV at=74,-0.6,-90,10.7 pose=lift_carry | JJ held SISV lift | set JJ pose=hang_arms_up | set MIK at=54,-2,-90 | SISV move 2,0.4 @0.0 dur=3.0 | SISV lift 1 @0.0 dur=3.0 | MIK walk 64,-2 run @0.0 dur=1.2 | MIK pose fall_forward @1.25 | fx dust MIK @1.5 tex=grass_block_top | snd damage/fallsmall @1.5 -4 | MIK pose stand_worried @2.3 | MIK walk 71,-1.5 run @2.5 dur=0.7
+# 7. the throw: the bouquet flies up to her
+beat point MIK dur=1.6 cast=MIK eye=73.8,3.2,1.5 look=71,4.2,-1.5 fov=45 noauto nocut | set MIK at=71,-1.5,-90 pose=stand_worried | MIK pose wind_up_r @0.0 | MIK pose throw_up_r @0.4 | prop bouquet 71.8,4.5,-0.8 0 0.6 to=76.4,13.5,-0.2 tm=0.45 dur=0.8 arc=3 spin=300 t0=0.42 | snd random/bow @0.4 -6
+# 8. she catches the flowers and lets JJ go
+beat point SISV cast=SISV,JJ eye=76,14,6 look=76.8,13.5,-0.3 fov=52 noauto nocut | set SISV at=76,-0.2,-90,11.7 pose=lift_carry | JJ held SISV lift | set JJ pose=hang_arms_up | SISV hold bouquet | SISV move 0.4,0.3 @0.0 dur=3.4 | SISV lift 0.4 @0.0 dur=3.4 | SISV face joy @0.1 | SISV face anger @1.6 | SISV: Flowers? For me? ...Wait. Come BACK!
+# 9. JJ falls, flailing, onto the hay stack; she rises
+beat point JJ dur=1.8 cast=JJ,SISV eye=84,7,8 look=79,8,2 fov=50 noauto nocut | set JJ at=77.7,0.1,180,11.5 pose=stand_worried face=fear | set SISV at=76.4,0.1,180,12.1 pose=float_hover | SISV hold bouquet | JJ fly 77.7,0.1,11.5 79.75,3.75,5.65 @0.05 dur=0.8 ease=in flail=true | JJ pose sit_dizzy @0.9 | SISV fly 76.4,0.1,12.1 76,-2,13 @0.0 dur=1.2 | fx dust JJ @0.85 tex=hay_block_top | snd damage/fallsmall @0.85 -3 | cam shake=0.3 shake_t=0.85
+# 10. Mikey runs into the frame and brakes; the talk in close shots
+beat point MIK cast=MIK,JJ eye=79.5,3.5,-2 look=74,3.5,1.5 fov=50 noauto nocut | set JJ at=79.75,3.75,180,5.4 pose=sit_dizzy | set MIK at=76,1.5,-90 pose=stand_worried | MIK enter -7,-0.5 @0.0 dur=0.8 | MIK: Landing... needs practice.
+beat close JJ cast=JJ | set JJ at=79.75,3.75,180,5.4 pose=sit_dizzy face=joy | JJ face joy @0.2 | JJ: Okay. THAT was awesome.
+beat face SISV cast=SISV | set SISV at=76,-2,-135,13 pose=float_hover face=smug | SISV hold bouquet | SISV fly 76,-2,13 76.6,-1.6,13.5 @0.0 dur=3.4 ease=linear | SISV: Little brother... you look DELICIOUS.
+beat close MIK cast=MIK | set MIK at=76,1.5,-90 pose=stand_smile | MIK face smug @0.1 | MIK: Girls love flowers. Even vampire ones!
+# 11. the second dive: JJ jumps off the stack, they run
+beat point SISV dur=1.8 cast=SISV,JJ,MIK eye=84.5,3.6,-3.5 look=79,5,2 fov=50 noauto | set SISV at=76.6,-1.6,-135,13.5 pose=float_hover | set JJ at=79.75,3.75,180,5 pose=stand_worried face=fear | set MIK at=76,1.5,-90 pose=stand_worried | SISV fly 76.6,-1.6,13.5 78.5,2,7.5 79.5,3.6,6.5 @0.2 dur=0.9 ease=out | JJ fly 79.75,3.75,5 79.75,1.8,6.2 78.5,-1.5,0 @0.35 dur=0.55 ease=linear | MIK walk 72,1.5 run @0.5 dur=0.7 | snd mob/bat/takeoff @0.2 -3 | MIK: New plan. RUN!
+beat point JJ dur=2.6 cast=JJ,MIK,SISV eye=61,3,-4.5 look=72,3,0 fov=50 noauto nocut | set JJ at=78.5,-1.5,90 pose=run_scared face=fear | set MIK at=72,1.5,90 pose=run_scared face=fear | set SISV at=79.5,3.6,90,6.5 pose=float_hover | JJ walk 56,-1 run @0.0 dur=2.4 | MIK walk 54,1.5 run @0.1 dur=2.4 | SISV fly 79.5,3.6,6.5 64,1,5 @0.0 dur=2.6 ease=linear
+# 12. the sister swoops over them and flies off out of the frame
+beat point SISV dur=2.2 cast=SISV,JJ,MIK eye=51.5,3,-5.5 look=57,5,0 fov=55 noauto nocut | set SISV at=64,1,90,5 pose=float_hover | set JJ at=56,-1,90 pose=stand_worried | set MIK at=54,1.5,90 pose=stand_worried | SISV fly 64,1,5 56,0.7,6.5 38,-3,16 @0.0 dur=1.7 ease=linear | JJ pose crouch_hide @0.3 | MIK pose cower @0.35 | snd mob/bat/takeoff @0.4 -3
+# 13. they run into the frame and brake, look up
+beat point JJ dur=2.2 cast=JJ,MIK eye=47,3,7 look=47.5,3,0.5 fov=50 noauto nocut | set JJ at=46,-1,90 pose=stand_worried | set MIK at=44.5,3,90 pose=stand_worried | JJ enter 10,0 @0.0 dur=0.9 | MIK enter 9.5,0 @0.15 dur=0.9 | JJ pose look_up @1.3 | MIK pose look_up @1.4
+# 14. far away, she flies off into the sunset; Mikey drops on his back
+beat point SISV dur=1.2 cast=SISV eye=44,3,3 look=37,12,-4 fov=55 noauto nocut | set SISV at=38,-3,90,16 pose=float_hover | SISV fly 38,-3,16 22,-12,26 @0.0 dur=1.2 ease=in | snd mob/bat/takeoff @0.2 -10
+beat full MIK dur=1.8 cast=MIK,JJ | set JJ at=46,-1,90 pose=look_up | set MIK at=44.5,3,90 pose=look_up | MIK pose fall_back @0.4 | fx dust MIK @0.8 tex=grass_block_top | snd damage/fallsmall @0.8 -6 | JJ pose look_down @1.0
+accept slide MIK 21 Майки падает на спину
+accept slide MIK 8 Майки падает на бегу
+accept ground SISV 5 вампирша несёт JJ в воздухе
+accept ground SISV 6 вампирша несёт JJ в воздухе
+accept ground SISV 7 вампирша несёт JJ в воздухе
+accept ground SISV 8 вампирша несёт JJ в воздухе
+accept ground SISV 10 вампирша несёт JJ в воздухе
+accept ground JJ 12 JJ сидит на стоге сена
+accept ground JJ 13 JJ сидит на стоге сена
+accept ground JJ 16 JJ сидит на стоге сена
+accept slide JJ 16 JJ спрыгивает со стога
