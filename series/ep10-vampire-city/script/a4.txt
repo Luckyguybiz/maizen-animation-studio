@@ -36,7 +36,7 @@ put JJ 2,-1,-90 run_scared fear
 put MIKV 0,1.5,-90 run_scared calm
 put VAMP1 -8,0,-90 vamp_creep smug
 put VAMP4 -11,2,-90 vamp_creep smug
-beat point JJ dur=2.4 cast=JJ,MIKV eye=34,4,0.5 look=12,2.6,0 fov=50 noauto | JJ hold glow scale=0.3 | JJ walk 30,-1 run @0.0 dur=2.2 | MIKV walk 28,1.5 run @0.1 dur=2.2 | snd step/stone3 @0.3 -8 | snd step/stone5 @0.9 -8
+beat point JJ dur=2.4 cast=JJ,MIKV eye=31,3.4,1.25 look=12,2.8,1.25 fov=52 noauto | JJ hold glow scale=0.3 | JJ walk 30,-1 run @0.0 dur=2.2 | MIKV walk 28,1.5 run @0.1 dur=2.2 | snd step/stone3 @0.3 -8 | snd step/stone5 @0.9 -8
 beat point JJ cast=JJ,MIKV eye=35,3.6,-1 look=30,3.3,-1 fov=45 noauto | set JJ at=30,-1,-90 pose=stand_worried | set MIKV at=28,1.5,-90 pose=stand_worried | JJ hold letter | JJ face worry @0.1 | JJ: The map says straight, then DOWN!
 beat low VAMP1 dur=2.2 cast=VAMP1,VAMP4 | prop red_eyes -20,5,-2 90 1 | prop red_eyes -24,6,2 90 1 | prop bat -10,4.6,0 90 0.7 to=24,4.2,-1 tm=0.2 dur=1.6 arc=0.3 | prop bat -12,5,1.5 90 0.7 to=22,4.6,1.5 tm=0.5 dur=1.6 arc=0.3 | VAMP1 walk 6,0 run @0.0 dur=2.0 | VAMP4 walk 3,2 run @0.0 dur=2.0 | snd mob/bat/takeoff @0.2 -3
 beat medium MIKV cast=MIKV | MIKV face fear @0.1 | MIKV pose look_back_run @0.0 | MIKV: They're right behind us! ALL of them!
