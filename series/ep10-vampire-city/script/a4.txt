@@ -6,7 +6,7 @@
 #   set=cave_hall   as in act 1; the slab lies on the pedestal at (0,4,0); the way in is the south door (0,18);
 #   set=cave_mouth  as in act 1, at sunrise.
 
-=== b22 | Зелёный дым ведьмы | light=blocky-moon set=witch_out ground=grass_block_top
+=== b22 | Зелёный дым ведьмы | light=blocky-sunset set=witch_out ground=grass_block_top
 cast JJ MIKV SISV VAMP1 VAMP4 VAMP5
 put JJ 0,-4,180 sneak fear
 put MIKV 1.2,-3.6,180 sneak calm
@@ -29,7 +29,7 @@ accept ground SISV 9 сестра-вампир висит в воздухе
 accept ground SISV 10 сестра-вампир летит
 accept ground SISV 1 сестра-вампир висит в воздухе
 
-=== b23 | Старая шахта: чёрный ход | light=blocky-cave set=mine ground=stone
+=== b23 | Старая шахта: чёрный ход | light=blocky-golden set=mine ground=stone
 cast JJ MIKV VAMP1 VAMP4
 put JJ 2,-1,-90 run_scared fear
 put MIKV 0,1.5,-90 run_scared calm
@@ -44,7 +44,7 @@ beat full JJ dur=2.0 cast=JJ,VAMP1 | set JJ at=66,-1,90 pose=hold_item_forward |
 beat close JJ cast=JJ | JJ hold glow scale=0.3 | JJ face joy @0.1 | JJ: The lantern holds them! Keep going!
 beat wide JJ dur=2.2 cast=JJ,MIKV | JJ hold glow scale=0.3 | set JJ at=66,-1,-90 pose=run_scared | JJ walk 89,0 run @0.0 dur=2.0 | MIKV walk 87,1 run @0.0 dur=2.0 | fx flash JJ @1.8 color=220,40,40
 
-=== b24 | Зал пещеры: плита | light=blocky-cave set=cave_hall ground=stone
+=== b24 | Зал пещеры: плита | light=blocky-golden set=cave_hall ground=stone
 cast JJ MIKV
 put JJ -1.2,17.5,0 run_scared fear
 put MIKV 1.2,19,0 run_scared calm
@@ -62,7 +62,7 @@ accept wall MIKV 7 Майки-вампир поднимает плиту
 accept wall MIKV 5 Майки-вампир у плиты
 accept slide MIKV 4 Майки разминается перед плитой
 
-=== b25 | Зал пещеры: сила или торт | light=blocky-cave set=cave_hall ground=stone
+=== b25 | Зал пещеры: сила или торт | light=blocky-golden set=cave_hall ground=stone
 cast JJ MIKV SISV VAMP1 VAMP4
 put JJ -2,6,180 stand_worried fear
 put MIKV 1.5,4.6,0 stand_neutral calm

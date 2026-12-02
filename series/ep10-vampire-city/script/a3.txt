@@ -23,7 +23,7 @@ beat medium JJ cast=JJ,MIKV | MIKV pose stand_neutral @0.0 | JJ held MIKV back |
 beat wide MIKV dur=2.4 cast=MIKV,JJ | set MIKV at=-22.6,0,90 pose=stand_neutral | JJ held MIKV back | set JJ pose=hug | MIKV walk -41,-10 run @0.0 dur=2.2 | fx dust MIKV @0.2 tex=dirt_path_top | fx dust MIKV @1.0 tex=dirt_path_top
 beat point MIKV cast=MIKV,JJ eye=-40,5.2,-1 look=-41,5.6,-10 fov=52 noauto | set MIKV at=-41,-10,180 pose=stand_neutral | JJ held MIKV back | set JJ pose=hug | MIKV face smug @0.1 | JJ face joy @3.9 | snd random/levelup @4.0 -12 | MIKV: Vampire power! Next stop... your house!
 
-=== b16 | Дом JJ: баррикада и ловушки | light=blocky-moon set=barricade doors=closed
+=== b16 | Дом JJ: баррикада и ловушки | light=blocky-sunset set=barricade doors=closed
 cast JJ MIKV
 put JJ -49.6,-22,-90 push_hands fear
 put MIKV -46,-30,180 stand_neutral calm
@@ -40,7 +40,7 @@ accept wall JJ 1 JJ толкает сундук руками
 accept sight JJ 5 JJ на ходу отворачивается на один кадр
 accept sight JJ 9 JJ на миг поворачивается к укрытию, лицо пропадает на 0,1 с
 
-=== b17 | Ловушки срабатывают | light=blocky-moon set=barricade doors=closed
+=== b17 | Ловушки срабатывают | light=blocky-sunset set=barricade doors=closed
 cast JJ MIKV VAMP4 VAMP2 SISV
 put JJ -45.5,-35.5,180 crouch_hide fear
 put MIKV -40.5,-35.5,180 crouch_hide calm
@@ -61,7 +61,7 @@ accept wall VAMP4 2 вампир проваливается в яму под к�
 accept wall VAMP2 4 ловушка накрыла вампира
 accept slide VAMP4 2 вампир поскользнулся на ковре над ямой
 
-=== b18 | Полёт над крышами | light=blocky-moon set=barricade doors=open
+=== b18 | Полёт над крышами | light=blocky-sunset set=barricade doors=open
 cast JJ MIKV SISV VAMP1 VAMP5
 put JJ -44,-33,180 stand_worried fear
 put MIKV -38,-32.5,180 sit_ground calm
@@ -71,7 +71,7 @@ put VAMP5 -42.5,-13,0 vamp_creep smug
 beat point SISV dur=2.2 cast=SISV,VAMP1,VAMP5 eye=-44,6,-35.5 look=-42.5,3,-22 fov=55 noauto | prop chest -47,0,-23 40 1 | prop planks -39.2,0,-24 90 0.6 | prop trap_box -48.5,0,-27 0 1 | prop trap_box -38.6,0,-28.6 0 1 | SISV walk -42.5,-25 @0.0 dur=1.8 | VAMP1 walk -42.5,-22 @0.2 dur=1.8 | VAMP5 walk -42.5,-18.5 @0.3 dur=1.8 | fx spell SISV @0.2 dur=1.8 color=200,30,40
 beat point JJ cast=JJ,MIKV eye=-46.5,4.2,-33.6 look=-39.2,3,-32.4 fov=52 noauto | prop trap_box -48.5,0,-27 0 1 | prop trap_box -38.6,0,-28.6 0 1 | JJ walk -40.5,-32.5 run @0.0 dur=0.4 | JJ pose pull_back @0.5 | JJ face fear @0.1 | JJ: Mikey! Can you FLY?!
 beat point MIKV cast=MIKV eye=-43.6,3.4,-32.5 look=-38,2.6,-32.5 fov=42 noauto | set MIKV at=-38,-32.5,90 pose=sit_ground | prop trap_box -38.6,0,-28.6 0 1 | MIKV face smug @0.1 | MIKV pose shrug @0.2 | MIKV: I don't know! Let's find out!
-beat full MIKV dur=1.6 cast=MIKV,JJ | prop trap_box -48.5,0,-27 0 1 | prop trap_box -38.6,0,-28.6 0 1 | set MIKV at=-40.5,-32,0 pose=float_hover | set JJ at=-42.5,-32,0 pose=scared_hands_up face=fear | touch touch JJ MIKV @0.2 dur=1.4 | MIKV lift 0.8 @0.3 dur=0.6 | fx dust MIKV @0.3 tex=oak_planks | snd mob/bat/takeoff @0.3 -3
+beat full MIKV dur=1.6 cast=MIKV,JJ | prop trap_box -48.5,0,-27 0 1 | prop trap_box -38.6,0,-28.6 0 1 | set MIKV at=-40.5,-32,0 pose=stand_smile | set JJ at=-42.5,-32,0 pose=scared_hands_up face=fear | touch touch JJ MIKV @0.2 dur=1.4 | MIKV lift 0.8 @0.3 dur=0.6 | fx dust MIKV @0.3 tex=oak_planks | snd mob/bat/takeoff @0.3 -3
 beat point MIKV dur=2.6 cast=MIKV,JJ eye=-112,40,14 look=-76,32,-4 fov=50 noauto | set MIKV at=-50,-8,90,30 pose=hold_out_r | JJ held MIKV hand | set JJ pose=wave_hi face=fear | MIKV walk -100,0 @0.0 dur=2.6 | snd note/flute @0.2 -6
 beat point JJ cast=JJ,MIKV eye=-110,33.5,1 look=-100,32.6,-1 fov=50 noauto | set MIKV at=-100,0,90,30 pose=hold_out_r | JJ held MIKV hand | set JJ pose=wave_hi | JJ face joy @0.3 | JJ: We're FLYING! Mikey, we're actually FLYING!
 beat low SISV dur=2.2 cast=SISV,VAMP1 | set SISV at=-44,-8,90 pose=float_hover face=anger | set VAMP1 at=-40,-6,90 pose=look_up face=smug | SISV lift 6 @0.4 dur=1.2 | SISV walk -56,-6 @0.4 dur=1.6 | fx spell SISV @0.4 dur=1.6 color=200,30,40
@@ -93,7 +93,7 @@ accept ground SISV 7 сестра-вампир взлетает
 accept ground JJ 8 полёт над городом
 accept ground MIKV 8 полёт над городом
 
-=== b19 | Заброшенный квартал | light=blocky-moon set=ghost_town ground=cobblestone
+=== b19 | Заброшенный квартал | light=blocky-sunset set=ghost_town ground=cobblestone
 cast JJ MIKV
 put MIKV -14,0,-90,8 stand_worried calm
 put JJ -14,0,-90,8 sit_scared fear
@@ -113,7 +113,7 @@ accept ground JJ 1 посадка: герои падают с неба
 accept ground MIKV 1 посадка: герои падают с неба
 accept wall MIKV 5 Майки открывает сундук руками
 
-=== b20 | Хижина ведьмы: карта за торт | light=blocky-night-hall set=witch_in ground=oak_planks
+=== b20 | Хижина ведьмы: карта за торт | light=blocky-golden set=witch_in ground=oak_planks
 cast JJ MIKV WITCH
 put WITCH -3,-2,-90 reach_table calm
 put JJ off
@@ -130,7 +130,7 @@ accept slide JJ 3 JJ встаёт на колени
 accept slide JJ 7 JJ поднимается с колен
 accept slide JJ 8 JJ поднимается с колен
 
-=== b21 | Хижина: красные глаза в окнах | light=blocky-night-hall set=witch_in ground=oak_planks
+=== b21 | Хижина: красные глаза в окнах | light=blocky-golden set=witch_in ground=oak_planks
 cast JJ MIKV WITCH VAMP1 VAMP4 VAMP5 SISV
 put JJ -2,6,0 hold_up_trophy joy
 put MIKV 2,6,0 stand_smile joy
