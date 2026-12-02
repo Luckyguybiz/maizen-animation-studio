@@ -41,7 +41,8 @@ export const SPEAKERS = {
 export const VOICE_MODEL = { model: 'eleven_v4', stability: 0.5, similarity: 0.75 };
 // the sister keeps her Qwen voice (the owner's pick of 24.11.2026: «sister_current_qwen»): her wanted lines name the
 // key of her Qwen take (qwen), voice-eleven.py puts that take under the new key
-const STYLE = { JJ: 'fidgety', MIK: 'calm', MIKC: 'floating', SIS: 'commanding', COP: 'commanding', VIL: 'calm', VIL2: 'calm', VIL3: 'calm', VIL4: 'calm', VIL5: 'calm', MINER: 'calm', FARM: 'calm', WITCH: 'plain' };
+// (plain gestures for everyone: the owner on video 10, 02.12, «персонажи балуются», fidgeting without a reason)
+const STYLE = {};
 const SND = path.join(SERIES, 'sounds').replace(/\\/g, '/');
 // the folder of the voice takes: E:/ai-voice/work on the Windows PC, STUDIO_VOICE_DIR on another machine (as film.py)
 const VOICE_ROOT = (process.env.STUDIO_VOICE_DIR || 'E:/ai-voice/work').replace(/\\/g, '/').replace(/\/$/, '');
@@ -373,7 +374,9 @@ export function buildScene(sc, takes, opts = {}) {
   const onSquare = xs.length && xs.every((x) => x > -150 && x < -66);
   const ground = sc.ground ?? (onSquare ? 'stone_bricks' : null);
   // (ambient=petals: the game's petals in the air of every shot of the scene)
-  st.scene([0, 0, 0, 0], standing, sc.light, { ...(ground ? { ground } : {}), ...(sc.ambient ? { ambient: { fx: { type: sc.ambient, rate: 7 } } } : {}) });
+  // (a fix may light the scene another way: { _light: 'blocky-plain' }: the owner on video 10, 02.12, «слишком тёмные
+  // сцены»; the wood and the witch's hut under golden light came out at a third of the day scenes' brightness)
+  st.scene([0, 0, 0, 0], standing, (opts.fixes ?? loadFixes(sc.id))._light ?? sc.light, { ...(ground ? { ground } : {}), ...(sc.ambient ? { ambient: { fx: { type: sc.ambient, rate: 7 } } } : {}) });
   st.step('1');
   const fixes = opts.fixes ?? loadFixes(sc.id), beatOf = [], doorsOf = [];
   let doorState = sc.doors;
