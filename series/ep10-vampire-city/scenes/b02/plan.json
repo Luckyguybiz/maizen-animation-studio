@@ -377,6 +377,11 @@
        "face": "worry"
       },
       {
+       "t": 0.1,
+       "turn": -40,
+       "dur": 0.2
+      },
+      {
        "t": 1.78,
        "lift": 0.1,
        "dur": 0.3,
@@ -443,7 +448,7 @@
      "place": [
       1397,
       -180.5,
-      -101.31
+      -141.31
      ],
      "pose": "stand_neutral",
      "face": "worry",
@@ -471,10 +476,11 @@
          -183.2
         ]
        ],
-       "dur": 0.8
+       "dur": 0.5,
+       "gait": "run"
       },
       {
-       "t": 0.9,
+       "t": 0.6,
        "pose": "reach_table",
        "dur": 0.35,
        "ease": "smooth"
@@ -492,6 +498,40 @@
     "whip_dur": 0.22,
     "whip_dir": "right"
    },
+   "fx": [
+    {
+     "type": "crumbs",
+     "on": "MIK",
+     "t": 0.05,
+     "tex": "stone",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 786
+    },
+    {
+     "type": "kick",
+     "on": "MIK",
+     "t": 0.15,
+     "dur": 0.35,
+     "tex": "stone",
+     "key": "run",
+     "auto": true,
+     "seed": 787
+    },
+    {
+     "type": "dust",
+     "on": "MIK",
+     "t": 0.5,
+     "tex": "stone",
+     "count": 3,
+     "key": "brake",
+     "auto": true,
+     "seed": 788
+    }
+   ],
    "props": [
     {
      "kind": "medallion",

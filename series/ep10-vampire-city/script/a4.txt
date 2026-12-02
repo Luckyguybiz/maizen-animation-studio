@@ -50,12 +50,12 @@ put JJ -1.2,17.5,0 run_scared fear
 put MIKV 1.2,19,0 run_scared calm
 beat wide JJ dur=2.2 | prop stone_slab 1.5,2.6,1.5 0 0.6 | JJ hold glow scale=0.3 | JJ walk -1.2,14 -3.4,4.6 run @0.0 dur=1.5 | MIKV walk 1.2,14 3.6,6.5 run @0.1 dur=1.5 | MIKV pose stand_neutral @1.7 | JJ pose stand_worried @1.6 | snd step/stone2 @0.3 -8
 beat full JJ dur=2.2 | prop stone_slab 1.5,2.6,1.5 0 0.6 | JJ pose push_hands @0.1 | JJ shake @0.4 dur=1.4 | fx sweat JJ @0.6 | snd dig/stone1 @0.5 -6 | snd dig/stone3 @1.2 -6
-beat medium JJ | prop stone_slab 1.5,2.6,1.5 0 0.6 | JJ face fear @0.1 | JJ pose sad_slump @0.3 | JJ: The slab! It won't MOVE!
+beat medium JJ | prop stone_slab 1.5,2.6,1.5 0 0.6 | JJ face fear @0.1 | JJ pose sad_slump @0.3 | JJ walk -4.4,6.4 @0.3 dur=0.4 | JJ: The slab! It won't MOVE!
 beat medium MIKV dur=1.8 | prop stone_slab 1.5,2.6,1.5 0 0.6 | MIKV pose fist_pump @0.2 | MIKV walk 1.5,4.6 @0.7 dur=0.9 | MIKV face smug @0.2 | snd note/snare @0.2 -10
 beat close MIKV | prop stone_slab 1.5,2.6,1.5 0 0.6 | MIKV face smug @0.0 | MIKV pose proud_chest_out @0.2 | MIKV: Step aside. Vampire coming through.
 beat low MIKV dur=2.0 | prop stone_slab 1.5,2.6,1.5 0 0.6 | MIKV pose push_hands @0.1 | MIKV face anger @0.2 | fx sparkles MIKV @0.4 color=220,40,40 | fx sweat MIKV @0.9 | snd dig/stone2 @0.6 -4 | cam shake=0.3 shake_t=0.6
-beat wide MIKV dur=2.6 | MIKV pose hold_high @0.2 | prop stone_slab 1.5,2.6,1.5 0 0.6 to=1.5,11,2.5 tm=0.2 dur=0.6 | prop stone_slab 1.5,11,2.5 0 0.6 to=14.5,0,-7.5 tm=1.2 dur=0.7 arc=4 spin=120 | MIKV pose throw_up_r @1.2 | snd random/explode1 @1.9 -6 | fx dust JJ @1.9 tex=stone | cam shake=0.6 shake_t=1.9 | JJ pose jolt_startle @1.9
-beat face JJ | prop stone_slab 14.5,0,-7.5 120 0.6 | JJ face surprise @0.1 | JJ: Okay. THAT was awesome.
+beat wide MIKV dur=2.6 | MIKV pose hold_high @0.2 | prop stone_slab 1.5,2.6,1.5 0 0.6 to=1.5,11,2.5 tm=0.2 dur=0.6 | prop stone_slab 1.5,11,2.5 0 0.6 to=14.5,0,-7.5 tm=1.2 dur=0.7 arc=4 spin=120 | MIKV pose throw_up_r @1.2 | snd random/explode1 @1.9 -6 | fx dust JJ @1.9 tex=stone | cam shake=0.6 shake_t=1.9 | JJ pose jolt_startle @1.9 | JJ walk -4.4,7.4 @1.3 dur=0.3
+beat face JJ | prop stone_slab 14.5,0,-7.5 120 0.6 | JJ face surprise @0.1 | JJ turn 40 @0.1 dur=0.2 | JJ: Okay. THAT was awesome.
 accept wall JJ 2 JJ толкает плиту руками
 accept wall MIKV 6 Майки-вампир толкает плиту
 accept wall MIKV 7 Майки-вампир поднимает плиту
@@ -75,7 +75,7 @@ beat close JJ cast=JJ | JJ face fear @0.1 | JJ pose look_over_shoulder @0.2 | JJ
 beat medium MIKV dur=2.0 cast=MIKV | MIKV hold medallion | MIKV pose hold_item_forward @0.1 | MIKV pose hand_on_chest @1.0 | MIKV face sad @1.0 | fx emote MIKV @1.1 icon=question dur=0.7 | MIKV turn 60 @0.3 dur=0.3 | MIKV turn -60 @1.2 dur=0.3
 beat close MIKV cast=MIKV | MIKV hold medallion | MIKV face sad @0.0 | MIKV: But... no more flying. No more super strength.
 beat face JJ cast=JJ | JJ face anger @0.1 | JJ: And cake tastes like dust. FOREVER.
-beat face MIKV dur=1.6 cast=MIKV | MIKV hold medallion | MIKV face surprise @0.3 | fx emote MIKV @0.4 icon=exclaim dur=0.8 | snd note/pling @0.4 -6 | MIKV lift 1 @0.3 dur=0.4
+beat face MIKV dur=1.6 cast=MIKV | MIKV hold medallion | MIKV face surprise @0.3 | fx emote MIKV @0.4 icon=exclaim dur=0.8 | snd note/pling @0.4 -6 | MIKV turn 70 @0.3 dur=0.2
 beat medium MIKV cast=MIKV | MIKV hold medallion | MIKV pose reach_table @0.4 | MIKV face anger @0.0 | MIKV walk 1.5,3.8 run @0.3 dur=0.25 | MIKV: CAKE!
 beat wide MIKV dur=2.4 cast=MIKV,JJ,SISV | prop medallion 0,2.7,0 0 0.6 | MIKV drop | MIKV pose reach_table @0.0 | fx flash MIKV @0.2 color=255,255,255 | fx flash JJ @0.4 color=220,40,40 | fx runes MIKV @0.3 dur=1.6 color=220,40,40 | snd random/orb @0.2 -2 | snd random/levelup @0.6 -5 | cam shake=0.6 shake_t=0.2 | SISV pose flinch_cover @0.3 | SISV walk 0,10 run @0.8 dur=0.5
 beat medium SISV cast=SISV,JJ | set SISV at=-0.5,9.6,0 pose=bite_lunge face=smug | SISV face surprise @0.6 | SISV: Gotcha, little... huh?
@@ -100,8 +100,8 @@ put VIL off
 prop medallion 0,2.7,0 0 0.6
 beat wide SISV dur=2.4 cast=SISV,VAMP1,VAMP4 | prop bat -4,7,10 0 0.7 to=-14,8,-8 tm=0.2 dur=1.4 arc=1 | prop bat 6,7.5,12 0 0.7 to=14,8,-10 tm=0.4 dur=1.4 arc=1 | prop bat 0,8,6 0 0.7 to=2,9,-14 tm=0.6 dur=1.4 arc=1 | snd mob/bat/takeoff @0.2 -4 | fx sparkles SISV @0.5 color=255,255,255 | SISV pose dizzy_sway @0.8 | VAMP1 pose dizzy_sway @1.0 | VAMP4 pose dizzy_sway @1.2 | SISV pose flung_back @0.8 | SISV walk -0.5,11.6 @0.8 dur=0.4 | VAMP1 pose flung_back @0.9 | VAMP1 walk -5.5,15 @0.9 dur=0.4 | VAMP4 pose flung_back @1.0 | VAMP4 walk 5.5,15 @1.0 dur=0.4
 beat full SISL dur=2.2 cast=SISL | set SISV off | set SISL at=-0.5,11.6,0 pose=dizzy_sway face=dizzy | fx poof SISL @0.1 | snd random/pop @0.1 -5 | SISL pose stand_worried @1.2 | SISL face surprise @1.2 | SISL walk -1,10.8 @1.2 dur=0.4
-beat medium MINER dur=2.0 cast=MINER,VIL | set VAMP1 off | set VAMP4 off | set MINER at=-5.5,15,-90 pose=dizzy_sway face=dizzy | set VIL at=5.5,15,90 pose=dizzy_sway face=dizzy | fx poof MINER @0.1 | fx poof VIL @0.3 | MINER pose shrug @1.2 | VIL pose head_tilt_curious @1.3 | snd random/pop @0.1 -5 | snd mob/villager/idle2 @1.2 -6 | MINER lift 1 @0.6 dur=0.4 | VIL walk 4.6,14.4 @1.3 dur=0.4
-beat full MIK dur=2.0 cast=MIK | set MIKV off | set MIK at=1.5,4.6,180 pose=dizzy_sway face=dizzy | fx poof MIK @0.1 | snd random/pop @0.1 -5 | MIK pose hand_to_mouth @1.1 | MIK lift 1.2 @0.5 dur=0.4 | MIK pose look_down @0.8
+beat medium MINER dur=2.0 cast=MINER,VIL | set VAMP1 off | set VAMP4 off | set MINER at=-5.5,15,-90 pose=dizzy_sway face=dizzy | set VIL at=5.5,15,90 pose=dizzy_sway face=dizzy | fx poof MINER @0.1 | fx poof VIL @0.3 | MINER pose shrug @1.2 | VIL pose head_tilt_curious @1.3 | snd random/pop @0.1 -5 | snd mob/villager/idle2 @1.2 -6 | MINER walk -6.3,14.4 @0.6 dur=0.4 | VIL walk 4.6,14.4 @1.3 dur=0.4
+beat full MIK dur=2.0 cast=MIK | set MIKV off | set MIK at=1.5,4.6,180 pose=dizzy_sway face=dizzy | fx poof MIK @0.1 | snd random/pop @0.1 -5 | MIK pose hand_to_mouth @1.1 | MIK walk 1.5,5.6 @0.5 dur=0.4 | MIK pose look_down @0.8
 beat close MIK cast=MIK | MIK pose hand_to_mouth @0.0 | MIK face sad @0.8 | MIK: My fangs! Gone! ...I kind of miss them.
 beat medium SISL cast=SISL,JJ | SISL face anger @0.1 | SISL pose hands_on_hips @0.2 | SISL walk -1.5,8.4 @0.0 dur=0.5 | SISL: JJ. Why am I standing in a CAVE?
 beat low JJ dur=2.2 cast=JJ,MIK | light blocky-golden | fx sparkles JJ @0.3 color=255,220,120 | JJ pose look_up @0.3 | MIK pose look_up @0.5 | snd note/harp @0.3 -6 | snd note/icechime @0.9 -8 | JJ pose cheer_arms_up @1.0 | JJ lift 1 @1.0 dur=0.4 | MIK pose cheer_arms_up @1.1 | MIK lift 1 @1.1 dur=0.4
@@ -122,7 +122,7 @@ beat medium TEACH dur=2.0 cast=TEACH,JJ,MIK | TEACH turn 180 @0.2 | TEACH pose p
 beat medium MIK cast=MIK,TEACH | MIK face worry @0.1 | MIK pose head_tilt_curious @0.2 | MIK walk 1.5,8 @0.2 dur=0.4 | MIK: Why is he pointing at the SCHOOL?
 beat face JJ cast=JJ | JJ face fear @0.1 | JJ pose jolt_startle @0.2 | JJ walk -3,7.2 @0.2 dur=0.3 | JJ: No way. We STILL have class?!
 beat medium TEACH dur=1.8 cast=TEACH | TEACH pose arms_crossed @0.1 | TEACH walk -10,30 @0.7 dur=1.1 | snd mob/villager/idle1 @0.2 -4
-beat wide JJ dur=2.2 cast=JJ,MIK,SISL | SISL walk 1,3 @0.0 dur=0.8 | SISL pose hands_on_hips @0.9 | JJ pose flinch @1.0 | MIK pose flinch @1.1 | JJ turn 120 @1.0 | MIK turn -120 @1.1 | JJ lift 0.8 @1.0 dur=0.3 | MIK lift 0.8 @1.1 dur=0.3
+beat wide JJ dur=2.2 cast=JJ,MIK,SISL | SISL walk 1,3 @0.0 dur=0.8 | SISL pose hands_on_hips @0.9 | JJ pose flinch @1.0 | MIK pose flinch @1.1 | JJ turn 120 @1.0 | MIK turn -120 @1.1 | JJ walk -3.6,7.6 @1.0 dur=0.3 | MIK walk 0.5,8.2 @1.1 dur=0.3
 beat close SISL cast=SISL | SISL face anger @0.1 | SISL pose point_forward @0.3 | SISL: You two. Home. We need to talk.
 
 === b28 | Утро: «я взял ещё это» | light=blocky-plain
