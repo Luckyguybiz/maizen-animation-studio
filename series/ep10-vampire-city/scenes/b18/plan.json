@@ -122,10 +122,17 @@
    },
    "cam": {
     "on": "SISV",
-    "rig": "wide",
-    "auto": false,
-    "az": 0,
-    "dist": 0.78
+    "eye": [
+     -44,
+     6,
+     -35.5
+    ],
+    "look": [
+     -42.5,
+     3,
+     -22
+    ],
+    "fov": 55
    },
    "fx": [
     {
@@ -363,7 +370,7 @@
      "place": [
       -38,
       -32.5,
-      85.236
+      90
      ],
      "pose": "sit_ground",
      "face": "calm",
@@ -384,9 +391,9 @@
    "cam": {
     "on": "MIKV",
     "eye": [
-     -41.8,
-     3.6,
-     -27.6
+     -43.6,
+     3.4,
+     -32.5
     ],
     "look": [
      -38,
@@ -432,7 +439,7 @@
    }
   },
   {
-   "dur": 1.6,
+   "dur": 1,
    "at": [
     0,
     0,
@@ -446,12 +453,12 @@
       -32,
       0
      ],
-     "pose": "carry_front",
+     "pose": "hold_high",
      "face": "smug",
      "act": [
       {
        "t": 0.3,
-       "lift": 1.5,
+       "lift": 0.18,
        "dur": 0.6
       }
      ]
@@ -459,16 +466,16 @@
     "JJ": {
      "place": [
       -40.5,
-      -34.3,
+      -32,
       0,
-      2.5
+      5.6
      ],
      "pose": "sit_scared",
      "face": "fear",
      "act": [
       {
        "t": 0.3,
-       "lift": 1.5,
+       "lift": 0.8,
        "dur": 0.6
       }
      ]
@@ -476,10 +483,11 @@
    },
    "cam": {
     "on": "MIKV",
-    "rig": "medium",
+    "rig": "face",
     "auto": false,
-    "az": 85,
-    "dist": 1
+    "az": 0,
+    "dist": 1.1,
+    "aim": -0.45
    },
    "fx": [
     {
@@ -491,23 +499,13 @@
     },
     {
      "type": "land",
-     "on": "MIKV",
+     "on": "JJ",
      "t": 0.9,
-     "power": 1.25,
+     "power": 0.67,
      "tex": "dirt",
      "key": "land",
      "auto": true,
      "seed": 525
-    },
-    {
-     "type": "land",
-     "on": "JJ",
-     "t": 0.9,
-     "power": 1.25,
-     "tex": "dirt",
-     "key": "land",
-     "auto": true,
-     "seed": 526
     }
    ],
    "props": [
@@ -568,7 +566,7 @@
       90,
       30
      ],
-     "pose": "float_hover",
+     "pose": "hold_high",
      "face": "smug",
      "act": [
       {
@@ -585,10 +583,10 @@
     },
     "JJ": {
      "place": [
-      -52.8,
+      -50,
       -8,
       90,
-      31.6
+      35.6
      ],
      "pose": "sit_scared",
      "face": "fear",
@@ -597,7 +595,7 @@
        "t": 0,
        "walk": [
         [
-         -102.8,
+         -100,
          0
         ]
        ],
@@ -608,10 +606,17 @@
    },
    "cam": {
     "on": "MIKV",
-    "rig": "high",
-    "auto": false,
-    "az": -55,
-    "dist": 1
+    "eye": [
+     -112,
+     40,
+     14
+    ],
+    "look": [
+     -76,
+     32,
+     -4
+    ],
+    "fov": 50
    },
    "light": "blocky-moon",
    "props": [
@@ -646,10 +651,10 @@
    "actors": {
     "JJ": {
      "place": [
-      -102.2,
+      -100,
       0,
       90,
-      31.6
+      35.6
      ],
      "pose": "sit_scared",
      "face": "fear",
@@ -721,7 +726,7 @@
       90,
       30
      ],
-     "pose": "float_hover",
+     "pose": "hold_high",
      "face": "smug",
      "act": [
       {
@@ -729,12 +734,6 @@
        "lift": 0.196,
        "dur": 0.28,
        "ease": "linear"
-      },
-      {
-       "t": 4.28,
-       "pose": "head_tilt_curious",
-       "dur": 0.42,
-       "ease": "smooth"
       }
      ]
     }
@@ -819,10 +818,10 @@
    "actors": {
     "JJ": {
      "place": [
-      -102.2,
+      -100,
       0,
       90,
-      31.6
+      35.6
      ],
      "pose": "sit_scared",
      "face": "fear",
@@ -894,7 +893,7 @@
       90,
       30
      ],
-     "pose": "float_hover",
+     "pose": "hold_high",
      "face": "smug",
      "act": [
       {
@@ -902,12 +901,6 @@
        "lift": 0.196,
        "dur": 0.28,
        "ease": "linear"
-      },
-      {
-       "t": 3.113,
-       "pose": "head_tilt_curious",
-       "dur": 0.42,
-       "ease": "smooth"
       }
      ]
     }
@@ -991,10 +984,10 @@
    "actors": {
     "JJ": {
      "place": [
-      -102.2,
+      -100,
       0,
       90,
-      31.6
+      35.6
      ],
      "pose": "sit_scared",
      "face": "fear",
@@ -1066,7 +1059,7 @@
       90,
       30
      ],
-     "pose": "float_hover",
+     "pose": "hold_high",
      "face": "smug",
      "act": [
       {
@@ -1074,12 +1067,6 @@
        "lift": 0.196,
        "dur": 0.28,
        "ease": "linear"
-      },
-      {
-       "t": 1.18,
-       "pose": "head_tilt_curious",
-       "dur": 0.42,
-       "ease": "smooth"
       }
      ]
     }
@@ -1273,7 +1260,7 @@
       90,
       34
      ],
-     "pose": "float_hover",
+     "pose": "hold_high",
      "face": "smug",
      "act": [
       {
@@ -1290,10 +1277,10 @@
     },
     "JJ": {
      "place": [
-      -142.2,
+      -140,
       10,
       90,
-      35.6
+      39.6
      ],
      "pose": "sit_scared",
      "face": "joy",
@@ -1302,7 +1289,7 @@
        "t": 0,
        "walk": [
         [
-         -202.2,
+         -200,
          40
         ]
        ],
@@ -1313,13 +1300,17 @@
    },
    "cam": {
     "on": "MIKV",
-    "rig": "high",
-    "auto": false,
-    "az": -55,
-    "dist": 1,
-    "whip_deg": 10,
-    "whip_dur": 0.22,
-    "whip_dir": "right"
+    "eye": [
+     -216,
+     44,
+     56
+    ],
+    "look": [
+     -172,
+     36,
+     26
+    ],
+    "fov": 50
    },
    "light": "blocky-moon",
    "props": [
@@ -1360,7 +1351,7 @@
    "sub": false
   },
   {
-   "t": 12.147,
+   "t": 11.547,
    "who": "JJ",
    "text": "We're FLYING! Mikey, we're actually FLYING!",
    "voice": "E:/ai-voice/work/ep10/takes/45adc82377bbf90a1201.wav",
@@ -1385,27 +1376,17 @@
     "gain": -3
    },
    {
-    "t": 8.667,
-    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/damage/fallsmall.ogg",
-    "gain": -8
-   },
-   {
-    "t": 8.667,
-    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/damage/fallsmall.ogg",
-    "gain": -8
-   },
-   {
-    "t": 9.567,
+    "t": 8.967,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/flute.ogg",
     "gain": -6
    },
    {
-    "t": 16.767,
+    "t": 16.167,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/harp2.ogg",
     "gain": -10
    },
    {
-    "t": 19.167,
+    "t": 18.567,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/harp.ogg",
     "gain": -8
    }
@@ -1419,7 +1400,7 @@
   },
   {
    "gap": "slide JJ@4",
-   "why": "Майки-вампир взлетает с JJ на руках"
+   "why": "Майки-вампир взлетает с JJ над головой"
   },
   {
    "gap": "slide MIKV@4",
@@ -1443,7 +1424,7 @@
   },
   {
    "gap": "ground JJ@4",
-   "why": "Майки-вампир взлетает с JJ на руках"
+   "why": "Майки-вампир взлетает с JJ над головой"
   },
   {
    "gap": "ground MIKV@4",
