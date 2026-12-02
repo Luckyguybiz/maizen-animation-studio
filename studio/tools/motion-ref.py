@@ -128,6 +128,9 @@ def summarize(name, path, src_fps, t0, out):
     if cur:
         shots.append(cur); starts.append(at)
     S, bursts, holds, rises, peaks, moving_e, cam_speeds = [], [], [], [], [], [], []
+    # the bodies against the frame on every frame, the camera's own move taken out (the coordinator, 2 Dec 2026: a lens
+    # that rides beside a runner left the runner out of the measures «camera standing», and a cut chase showed no gain)
+    all_e, moving_all = [], []
     for s, at in zip(shots, starts):
         if len(s) < FPS * 0.5:
             continue
@@ -150,6 +153,8 @@ def summarize(name, path, src_fps, t0, out):
                 holds.append(n / FPS)
             i += n
         moving_e += list(e[still & mv])
+        all_e += list(e)
+        moving_all += list(e[mv])
         cam_speeds += list(cam[~still])
         S.append({'t0': round(t0 + (at + 1) / FPS, 2), 'p90': round(float(np.percentile(e[still], 90)), 3) if still.any() else None, 'len': len(s) / FPS, 'still': float(still.mean()), 'move': float(mv[still].mean()) if still.any() else None,
                   'energy': float(e[still].mean()) if still.any() else None,
@@ -167,6 +172,8 @@ def summarize(name, path, src_fps, t0, out):
         'stillShots': round(float(np.mean([(s['move'] or 0) < 0.1 for s in S])), 3) if S else None,
         'energy': wavg('energy', 'still'),                                  # camera standing: how much moves on average (%W/s)
         'energyMoving': pct(moving_e, 50), 'energyMovingP90': pct(moving_e, 90),
+        'energyAll': round(float(np.mean(all_e)), 3) if all_e else None,           # every frame: how much moves against the frame
+        'energyAllP90': pct(moving_all, 90),                                       # every frame: the fastest moves against the frame
         'burstsPerSec': wavg('bursts', 'still'),                            # how often a motion starts
         'burstMedian': pct(bursts, 50), 'burstP90': pct(bursts, 90),        # how long one motion lasts
         'holdMedian': pct(holds, 50), 'holdP90': pct(holds, 90),            # how long the bodies keep still between motions
@@ -180,7 +187,8 @@ KEYS = [('sourceFps', 'кадров в секунду у ролика'), ('cutsP
         ('cameraShare', 'доля времени, когда движется камера'), ('cameraSpeed', 'скорость камеры, медиана %W/с'),
         ('moveShare', 'камера стоит: доля времени, когда тело движется'), ('stillShots', 'доля планов почти без движения тел'),
         ('energy', 'камера стоит: движение в среднем, %W/с'), ('energyMoving', 'скорость тела в движении, медиана %W/с'),
-        ('energyMovingP90', 'скорость тела в движении, p90 %W/с'), ('burstsPerSec', 'движений в секунду'),
+        ('energyMovingP90', 'скорость тела в движении, p90 %W/с'), ('energyAll', 'все кадры: движение тел против кадра, %W/с'),
+        ('energyAllP90', 'все кадры: самые быстрые движения против кадра, p90 %W/с'), ('burstsPerSec', 'движений в секунду'),
         ('burstMedian', 'одно движение, медиана, с'), ('burstP90', 'одно движение, p90, с'), ('holdMedian', 'пауза, медиана, с'),
         ('holdP90', 'пауза, p90, с'), ('riseMedian', 'от начала движения до пика, с'), ('peakToMean', 'резкость: пик к среднему')]
 
@@ -195,6 +203,8 @@ CHECK = [
     ('energy', 'сколько движутся тела в среднем', '%W/с'),
     ('energyMoving', 'скорость тела в движении, медиана', '%W/с'),
     ('energyMovingP90', 'самые быстрые движения тел (p90)', '%W/с'),
+    ('energyAll', 'все кадры: движение тел против кадра', '%W/с'),
+    ('energyAllP90', 'все кадры: самые быстрые движения против кадра (p90)', '%W/с'),
     ('holdMedian', 'пауза между движениями', 'с'),
     ('holdP90', 'длинные паузы (p90)', 'с'),
     ('sourceFps', 'кадров в секунду', 'к/с'),
