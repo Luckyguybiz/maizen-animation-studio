@@ -28,7 +28,11 @@
    "color": "#c88cff"
   }
  },
- "life": true,
+ "life": {
+  "breath": 0,
+  "sway": 0,
+  "look": 0
+ },
  "steps": {
   "look": {
    "walk": {
@@ -41,8 +45,7 @@
     "lean": 24,
     "elbow": 45,
     "dip": 0,
-    "brake": 18,
-    "lookBack": 70
+    "brake": 18
    }
   }
  },
@@ -113,7 +116,7 @@
     ],
     "fov": 45
    },
-   "light": "blocky-day",
+   "light": "blocky-noon",
    "props": [
     {
      "kind": "hay_stack",
@@ -169,20 +172,7 @@
       -90
      ],
      "pose": "look_up",
-     "face": "fear",
-     "act": [
-      {
-       "t": 0.05,
-       "pose": "jolt_startle",
-       "dur": 0.14,
-       "ease": "pop"
-      },
-      {
-       "t": 0.65,
-       "pose": "look_up",
-       "dur": 0.3
-      }
-     ]
+     "face": "fear"
     },
     "MIK": {
      "place": [
@@ -191,20 +181,7 @@
       -35.538
      ],
      "pose": "look_up",
-     "face": "fear",
-     "act": [
-      {
-       "t": 0.05,
-       "pose": "jolt_startle",
-       "dur": 0.14,
-       "ease": "pop"
-      },
-      {
-       "t": 0.65,
-       "pose": "look_up",
-       "dur": 0.3
-      }
-     ]
+     "face": "fear"
     }
    },
    "cam": {
@@ -239,7 +216,7 @@
      "seed": 263
     }
    ],
-   "light": "blocky-day",
+   "light": "blocky-noon",
    "gaze": {
     "on": "JJ",
     "who": [
@@ -343,7 +320,7 @@
     ],
     "fov": 55
    },
-   "light": "blocky-day",
+   "light": "blocky-noon",
    "props": [
     {
      "kind": "hay_stack",
@@ -459,7 +436,7 @@
     ],
     "fov": 48
    },
-   "light": "blocky-day",
+   "light": "blocky-noon",
    "props": [
     {
      "kind": "hay_stack",
@@ -576,7 +553,7 @@
     "shake": 0.3,
     "shake_t": 0.2
    },
-   "light": "blocky-day",
+   "light": "blocky-noon",
    "props": [
     {
      "kind": "hay_stack",
@@ -682,7 +659,7 @@
     ],
     "fov": 50
    },
-   "light": "blocky-day",
+   "light": "blocky-noon",
    "gaze": {
     "on": "JJ",
     "who": [
@@ -794,7 +771,7 @@
     ],
     "fov": 55
    },
-   "light": "blocky-day",
+   "light": "blocky-noon",
    "props": [
     {
      "kind": "hay_stack",
@@ -977,7 +954,7 @@
      "seed": 1052
     }
    ],
-   "light": "blocky-day",
+   "light": "blocky-noon",
    "props": [
     {
      "kind": "hay_stack",
@@ -1122,7 +1099,7 @@
      ]
     }
    ],
-   "light": "blocky-day"
+   "light": "blocky-noon"
   },
   {
    "dur": 4.133333333333334,
@@ -1193,7 +1170,7 @@
      "seed": 1310
     }
    ],
-   "light": "blocky-day",
+   "light": "blocky-noon",
    "gaze": {
     "on": "SISV",
     "who": [
@@ -1307,20 +1284,7 @@
       -90
      ],
      "pose": "stand_worried",
-     "face": "fear",
-     "act": [
-      {
-       "t": 0.05,
-       "pose": "jolt_startle",
-       "dur": 0.14,
-       "ease": "pop"
-      },
-      {
-       "t": 0.65,
-       "pose": "stand_worried",
-       "dur": 0.3
-      }
-     ]
+     "face": "fear"
     }
    },
    "cam": {
@@ -1356,7 +1320,7 @@
      "seed": 1442
     }
    ],
-   "light": "blocky-day",
+   "light": "blocky-noon",
    "props": [
     {
      "kind": "hay_stack",
@@ -1450,7 +1414,7 @@
     ],
     "fov": 50
    },
-   "light": "blocky-day",
+   "light": "blocky-noon",
    "gaze": {
     "on": "MIK",
     "who": [
@@ -1550,7 +1514,7 @@
      "seed": 1703
     }
    ],
-   "light": "blocky-day",
+   "light": "blocky-noon",
    "gaze": {
     "on": "JJ",
     "who": [
@@ -1646,7 +1610,7 @@
     ],
     "fov": 42
    },
-   "light": "blocky-day",
+   "light": "blocky-noon",
    "gaze": {
     "on": "SISV",
     "who": [
@@ -1735,7 +1699,7 @@
     ],
     "fov": 45
    },
-   "light": "blocky-day",
+   "light": "blocky-noon",
    "gaze": {
     "on": "MIK",
     "who": [
@@ -1842,20 +1806,7 @@
       -121
      ],
      "pose": "stand_worried",
-     "face": "fear",
-     "act": [
-      {
-       "t": 0.05,
-       "pose": "jolt_startle",
-       "dur": 0.14,
-       "ease": "pop"
-      },
-      {
-       "t": 0.65,
-       "pose": "stand_worried",
-       "dur": 0.3
-      }
-     ]
+     "face": "fear"
     }
    },
    "cam": {
@@ -1891,7 +1842,7 @@
      "seed": 2097
     }
    ],
-   "light": "blocky-day",
+   "light": "blocky-noon",
    "gaze": {
     "on": "MIK",
     "who": [
@@ -2105,7 +2056,7 @@
      "seed": 2232
     }
    ],
-   "light": "blocky-day",
+   "light": "blocky-noon",
    "props": [
     {
      "kind": "hay_stack",
@@ -2227,7 +2178,7 @@
     ],
     "fov": 62
    },
-   "light": "blocky-day",
+   "light": "blocky-noon",
    "props": [
     {
      "kind": "hay_stack",
@@ -2331,7 +2282,7 @@
     ],
     "fov": 50
    },
-   "light": "blocky-day",
+   "light": "blocky-noon",
    "props": [
     {
      "kind": "hay_stack",
@@ -2430,7 +2381,7 @@
     ],
     "fov": 55
    },
-   "light": "blocky-day",
+   "light": "blocky-noon",
    "props": [
     {
      "kind": "hay_stack",
@@ -2525,7 +2476,7 @@
      "seed": 2751
     }
    ],
-   "light": "blocky-day",
+   "light": "blocky-noon",
    "props": [
     {
      "kind": "hay_stack",
