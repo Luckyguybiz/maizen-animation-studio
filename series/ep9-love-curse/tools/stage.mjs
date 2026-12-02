@@ -13,6 +13,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SERIES = path.resolve(HERE, '..', '..');
@@ -44,6 +45,7 @@ const STYLE = { JJ: 'fidgety', MIK: 'calm', MIKC: 'floating', SIS: 'commanding',
 const SND = path.join(SERIES, 'sounds').replace(/\\/g, '/');
 // the folder of the voice takes: E:/ai-voice/work on the Windows PC, STUDIO_VOICE_DIR on another machine (as film.py)
 const VOICE_ROOT = (process.env.STUDIO_VOICE_DIR || 'E:/ai-voice/work').replace(/\\/g, '/').replace(/\/$/, '');
+// (the game's sounds of the series only: the engine's check `sound` takes nothing else; the panda sneeze is there too)
 const sound = (name) => { const f = `${SND}/${name}.ogg`; return fs.existsSync(f) ? f : null; };
 
 // JJ's front door: two leaves, props of the town (make-town.py, scenekit.py)
@@ -526,6 +528,23 @@ export function buildScene(sc, takes, opts = {}) {
   for (const a of fixes._accept ?? []) { const shots = acceptShots(a, beatOf), gap = a.gap.replace(/@\d+$/, ''); if (!shots) plan.accept.push({ gap: a.gap, why: a.why }); else for (const n of shots) plan.accept.push({ gap: `${gap}@${n}`, why: a.why }); }
   for (const a of sc.accept ?? []) beatOf.forEach((b, k) => { if (b === a.beat) plan.accept.push({ gap: a.who === '-' ? `${a.kind}@${k + 1}` : `${a.kind} ${a.who}@${k + 1}`, why: a.why }); });
   for (const l of plan.lines ?? []) l.sub = false;
+  // a sneeze is the game's sound, never a voice (the manager on the beach, #184: «звук чихания не реалистичен»): a take that
+  // opens with a sneeze word plays from the words after it (a cut in the take's own pause, by its alignment), and the
+  // game's panda sneeze sounds at the line's start; a line that is a sneeze alone is cut from the beat by the fixes (say null)
+  const SNEEZE = sound('mob/panda/sneeze');
+  for (const l of plan.lines ?? []) {
+    const m = /^\s*(?:\[[^\]]*\]\s*)?(a+c+h+o+!+)\s+(.+)$/i.exec(l.text);
+    if (!m || !l.voice || !takes) continue;
+    const tk = Object.values(takes).find((x) => x.file === l.voice), al = tk?.alignment;
+    if (!al) continue;
+    const s = al.characters.join(''), i = s.indexOf(m[2]), j = s.indexOf(m[1]);
+    if (i < 0 || j < 0) continue;
+    const cut = Math.round(((al.ends[j + m[1].length - 1] + al.starts[i]) / 2) * 1000) / 1000;
+    const out = l.voice.replace(/\.wav$/, '-nosneeze.wav');
+    if (!fs.existsSync(out)) execFileSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', '-i', l.voice, '-ss', String(cut), '-c:a', 'pcm_s16le', out]);
+    if (SNEEZE) plan.audio.cues.push({ t: l.t, file: SNEEZE, gain: -4 });
+    Object.assign(l, { t: Math.round((l.t + cut) * 1000) / 1000, voice: out, text: m[2] });
+  }
   // a sleeper flat on its back: the head bent a little forward onto the pillow, the eyes shut, a snore that lifts the chin
   for (const s of plan.shots) for (const [id, a] of Object.entries(s.actors)) {
     if (a.pose !== 'sleep_back') continue;
