@@ -468,6 +468,24 @@ export function buildScene(sc, takes, opts = {}) {
       } else { beat.lens = 'wide'; beat.cut = false; }
       if (!(beat.dur >= 2.2)) beat.dur = 2.2;
     }
+    // a talk cut like the references' (the coordinator, 02.12, on c04: «Майки один средним планом 12 с почти одинаковых
+    // кадров»): in a scene that asks (_intercut), a line held by one speaker longer than 3.6 s is cut about every 1.8 s
+    // to the nearest listener (a reaction), to a full shot with both and back to the speaker
+    if (fixes._intercut && beat.say && !beat.cut && beat.lens !== 'point' && !(fixes[i]?.cut === false)) {
+      const who = beat.say.who, key = takeKey(SPEAKERS[who]?.voice, VOICE_MODEL.model, VOICE_MODEL.stability, VOICE_MODEL.similarity, beat.say.text);
+      const len = takes?.[key]?.seconds ?? 0;
+      const posOf = (id) => st.actors.get(id)?.place ?? standing[id]?.place;
+      const me = posOf(who);
+      const others = me ? heroes.filter((id) => id !== who && standing[id] && !(beat.set && beat.set[id] === null)).map((id) => ({ id, p: posOf(id) })).filter((x) => x.p && Math.hypot(x.p[0] - me[0], x.p[1] - me[1]) < 14).sort((a, b) => Math.hypot(a.p[0] - me[0], a.p[1] - me[1]) - Math.hypot(b.p[0] - me[0], b.p[1] - me[1])) : [];
+      // (the hero already held the frame by the shots before: their time counts too, the beats of one hero in a row)
+      let run = 0;
+      for (let k = st.shots.length - 1; k >= 0 && st.shots[k].cam?.on === who; k--) run += st.shots[k].dur;
+      if ((len > 3.6 || (run + len > 4.0 && len > 1.4)) && others.length) {
+        const ia = fixes._intercutAz ?? 60, ear = others[0].id, n = Math.max(2, Math.ceil(len / 1.8)), pattern = [{ on: ear, lens: 'close', az: ia }, { lens: 'full', az: -ia }, { on: who, lens: 'face', az: -ia }];
+        beat.cut = Array.from({ length: n - 1 }, (_, k) => pattern[k % pattern.length]);
+        if (beat.cast && !beat.cast.includes(ear)) beat.cast = [...beat.cast, ear];
+      }
+    }
     const before = st.shots.length;
     try { st.beat(beat); } catch (e) { throw new Error(`${where}: ${e.message}`); }
     for (let k = before; k < st.shots.length; k++) { beatOf[k] = i; doorsOf[k] = doorState; }
