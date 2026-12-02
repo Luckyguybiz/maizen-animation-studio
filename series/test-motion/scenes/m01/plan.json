@@ -696,16 +696,20 @@
      "act": [
       {
        "t": 0.1,
-       "move": [
-        6.7,
-        2
+       "fly": [
+        [
+         57.3,
+         -5,
+         6
+        ],
+        [
+         64,
+         -3,
+         9.5
+        ]
        ],
-       "dur": 1.6
-      },
-      {
-       "t": 0.1,
-       "lift": 3.5,
-       "dur": 1.6
+       "dur": 1.6,
+       "ease": "in"
       }
      ]
     },
@@ -735,18 +739,6 @@
     "shake": 0.3,
     "shake_t": 0.2
    },
-   "fx": [
-    {
-     "type": "land",
-     "on": "SISV",
-     "t": 1.7,
-     "power": 2.92,
-     "tex": "dirt",
-     "key": "land",
-     "auto": true,
-     "seed": 786
-    }
-   ],
    "light": "blocky-sunset",
    "props": [
     {
@@ -819,7 +811,7 @@
      "place": [
       64,
       -3,
-      -90,
+      74.055,
       9.5
      ],
      "pose": "lift_carry",
@@ -827,16 +819,20 @@
      "act": [
       {
        "t": 0,
-       "move": [
-        3,
-        1
+       "fly": [
+        [
+         64,
+         -3,
+         9.5
+        ],
+        [
+         67,
+         -2,
+         10
+        ]
        ],
-       "dur": 2.6
-      },
-      {
-       "t": 0,
-       "lift": 0.5,
-       "dur": 2.6
+       "dur": 2.6,
+       "ease": "linear"
       }
      ]
     },
@@ -879,16 +875,6 @@
    },
    "fx": [
     {
-     "type": "drag",
-     "on": "SISV",
-     "t": 0,
-     "dur": 2.6,
-     "tex": "dirt",
-     "key": "drag",
-     "auto": true,
-     "seed": 917
-    },
-    {
      "type": "crumbs",
      "on": "MIK",
      "t": 0.45,
@@ -898,7 +884,7 @@
      "up": 4.5,
      "key": "run",
      "auto": true,
-     "seed": 918
+     "seed": 917
     },
     {
      "type": "kick",
@@ -908,7 +894,7 @@
      "tex": "dirt",
      "key": "run",
      "auto": true,
-     "seed": 919
+     "seed": 918
     },
     {
      "type": "dust",
@@ -918,20 +904,16 @@
      "count": 3,
      "key": "brake",
      "auto": true,
-     "seed": 920
-    },
-    {
-     "type": "land",
-     "on": "SISV",
-     "t": 2.6,
-     "power": 0.42,
-     "tex": "dirt",
-     "key": "land",
-     "auto": true,
-     "seed": 921
+     "seed": 919
     }
    ],
    "light": "blocky-sunset",
+   "gaze": {
+    "on": "JJ",
+    "who": [
+     "SISV"
+    ]
+   },
    "props": [
     {
      "kind": "hay_stack",
@@ -992,16 +974,20 @@
      "act": [
       {
        "t": 0,
-       "move": [
-        7,
-        1.4
+       "fly": [
+        [
+         67,
+         -2,
+         10
+        ],
+        [
+         74,
+         -0.6,
+         10.7
+        ]
        ],
-       "dur": 1.5
-      },
-      {
-       "t": 0,
-       "lift": 0.7,
-       "dur": 1.5
+       "dur": 1.5,
+       "ease": "linear"
       }
      ]
     },
@@ -1033,28 +1019,6 @@
     ],
     "fov": 55
    },
-   "fx": [
-    {
-     "type": "drag",
-     "on": "SISV",
-     "t": 0,
-     "dur": 1.5,
-     "tex": "dirt",
-     "key": "drag",
-     "auto": true,
-     "seed": 1048
-    },
-    {
-     "type": "land",
-     "on": "SISV",
-     "t": 1.5,
-     "power": 0.58,
-     "tex": "dirt",
-     "key": "land",
-     "auto": true,
-     "seed": 1049
-    }
-   ],
    "light": "blocky-sunset",
    "props": [
     {
@@ -1174,16 +1138,20 @@
      "act": [
       {
        "t": 0,
-       "move": [
-        2,
-        0.4
+       "fly": [
+        [
+         74,
+         -0.6,
+         10.7
+        ],
+        [
+         76,
+         -0.2,
+         11.7
+        ]
        ],
-       "dur": 3
-      },
-      {
-       "t": 0,
-       "lift": 1,
-       "dur": 3
+       "dur": 3,
+       "ease": "linear"
       }
      ]
     }
@@ -1263,16 +1231,6 @@
      "key": "run",
      "auto": true,
      "seed": 1184
-    },
-    {
-     "type": "land",
-     "on": "SISV",
-     "t": 3,
-     "power": 0.83,
-     "tex": "dirt",
-     "key": "land",
-     "auto": true,
-     "seed": 1185
     }
    ],
    "light": "blocky-sunset",
@@ -1449,16 +1407,20 @@
      "act": [
       {
        "t": 0,
-       "move": [
-        0.4,
-        0.3
+       "fly": [
+        [
+         76,
+         -0.2,
+         11.7
+        ],
+        [
+         76.4,
+         0.1,
+         12.1
+        ]
        ],
-       "dur": 3.4
-      },
-      {
-       "t": 0,
-       "lift": 0.4,
-       "dur": 3.4
+       "dur": 3.4,
+       "ease": "linear"
       },
       {
        "t": 0.1,
@@ -3365,11 +3327,6 @@
     "t": 7.8,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/mob/bat/takeoff.ogg",
     "gain": -3
-   },
-   {
-    "t": 9.4,
-    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/damage/fallsmall.ogg",
-    "gain": -8
    },
    {
     "t": 13.2,
