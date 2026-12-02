@@ -23,8 +23,14 @@ from common import HERE, LIB, load_engine
 load_engine()
 from blender_engine.render_setup import reset_scene, MaterialLibrary
 from blender_engine.sancho_cast import SanchoHero, to_blender
-from blender_engine.sancho_world import load_zone, load_clouds, noon
+from blender_engine.sancho_world import load_zone, load_clouds, noon, outdoor, load_hills
 from blender_engine.anim import look_quat, anim_hide
+
+# the look measured against the reference (light-ref.py --check: brightness 123, saturation 0.55, dark 0.4%)
+for _k, _v in {
+    'SKY': '2.4', 'EXPO': '-0.5', 'LIFT': '0.03', 'SAT': '1.15', 'HAZE': '0.5', 'ZONE_FILL': '0.06',
+}.items():
+    os.environ.setdefault(_k, _v)
 
 argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 OUT = argv[0] if argv else os.path.join(HERE, 'probe')
@@ -39,10 +45,15 @@ scene.frame_start, scene.frame_end = 1, END
 if hasattr(scene.render, 'use_motion_blur'):
     scene.render.use_motion_blur = True
     scene.render.motion_blur_shutter = 0.5
-scene.view_settings.exposure = -0.55         # the reference's noon band (light-ref.py: brightness 103-126, saturation 0.46-0.57)
+scene.view_settings.exposure = float(os.environ['EXPO'])         # the reference's noon band (light-ref.py: brightness 103-126, saturation 0.46-0.57)
 noon(scene)
-load_zone(os.path.join(HERE, 'yard.npz'), os.path.join(HERE, 'atlas.png'))
-load_clouds(os.path.join(LIB, 'zones', 'town.json'), (-200, 300, -250, 200))
+TOWN = os.path.join(HERE, 'cache', 'town.npz')       # crop_world.py ../lib town cache/town.npz --box -400,400,-400,400
+load_zone(TOWN, os.path.join(HERE, 'atlas.png'), fill=float(os.environ.get('ZONE_FILL', '0.06')))
+load_clouds(os.path.join(LIB, 'zones', 'town.json'), (-900, 900, -900, 900))
+if not os.environ.get("NOHILLS"):
+    load_hills((0.0, 0.0))
+outdoor(scene, haze=float(os.environ.get('HAZE', '0.5')), sky_light=float(os.environ.get('SKY', '1.0')),
+        lift=float(os.environ.get('LIFT', '0')), sat=float(os.environ.get('SAT', '1.0')))
 mats = MaterialLibrary('ligabka-clean')
 
 jj = SanchoHero('JJ', LIB, 'jj', mats, faces=['calm', 'fear'], face='calm')
