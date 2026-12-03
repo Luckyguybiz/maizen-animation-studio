@@ -207,6 +207,13 @@
       {
        "t": 0.9,
        "grow": 0.4
+      },
+      {
+       "t": 1.8,
+       "pose": "stand_smile",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "превратился_и_опустил_руки"
       }
      ]
     },
@@ -285,7 +292,7 @@
       -29,
       -68.199
      ],
-     "pose": "power_spread",
+     "pose": "stand_smile",
      "face": "smug",
      "act": [
       {
@@ -361,7 +368,7 @@
       -29,
       -68.199
      ],
-     "pose": "power_spread",
+     "pose": "stand_smile",
      "face": "smug",
      "act": [
       {
@@ -459,7 +466,15 @@
       -68.199
      ],
      "pose": "hands_up_small",
-     "face": "surprise"
+     "face": "surprise",
+     "act": [
+      {
+       "t": 0.1,
+       "pose": "stand_smile",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
+     ]
     },
     "MIK": {
      "place": [
@@ -528,7 +543,7 @@
       -29,
       -68.199
      ],
-     "pose": "hands_up_small",
+     "pose": "stand_smile",
      "face": "surprise",
      "act": [
       {
@@ -632,7 +647,15 @@
       -68.199
      ],
      "pose": "angry_fists",
-     "face": "anger"
+     "face": "anger",
+     "act": [
+      {
+       "t": 1.2,
+       "pose": "stand_smile",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
+     ]
     },
     "MIK": {
      "place": [
@@ -694,7 +717,7 @@
       -29,
       -68.199
      ],
-     "pose": "angry_fists",
+     "pose": "stand_smile",
      "face": "anger",
      "act": [
       {
@@ -790,7 +813,7 @@
       -14.5,
       0
      ],
-     "pose": "angry_fists",
+     "pose": "stand_smile",
      "face": "anger",
      "act": [
       {
@@ -981,7 +1004,15 @@
       -5.194
      ],
      "pose": "push_hands",
-     "face": "fear"
+     "face": "fear",
+     "act": [
+      {
+       "t": 0.1,
+       "pose": "stand_smile",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
+     ]
     },
     "MIK": {
      "place": [
@@ -1050,7 +1081,15 @@
       -5.194
      ],
      "pose": "push_hands",
-     "face": "fear"
+     "face": "fear",
+     "act": [
+      {
+       "t": -0.9,
+       "pose": "stand_smile",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
+     ]
     },
     "MIK": {
      "place": [
@@ -1120,7 +1159,7 @@
       -14.5,
       -5.194
      ],
-     "pose": "push_hands",
+     "pose": "stand_smile",
      "face": "fear",
      "act": [
       {
@@ -1226,6 +1265,12 @@
        ],
        "dur": 0.6,
        "gait": "run"
+      },
+      {
+       "t": 0.9,
+       "pose": "stand_smile",
+       "dur": 0.35,
+       "ease": "smooth"
       },
       {
        "t": 1.2,
@@ -1549,6 +1594,14 @@
    "why": "14%: JJ сидит оглушённый после падения и стоит крошечным (по роли), дышит и моргает; темп режет монтаж"
   },
   {
+   "gap": "posehold JJV@5",
+   "why": "крошечный JJ разводит руками на своей реплике «I'm just TINY»"
+  },
+  {
+   "gap": "posehold JJV@10",
+   "why": "JJ упирается в невидимую стену у двери на «Ow! My nose!»"
+  },
+  {
    "gap": "gaze JJV@15",
    "why": "JJ вбегает в комнату и смотрит на дверь, не на Майки"
   },
@@ -1605,6 +1658,8 @@
  ],
  "_notes": [
   "план 4: разговор JJV 2.7 с разрезан на 2 планов: слушатель MIK, общий план, говорящий",
+  "план 6: поза hands_up_small у JJV держится 3.1 с и дальше (с 11.3 с): верни позу после действия (pose rest) или poseBack в опциях стейджера",
+  "план 11: поза push_hands у JJV держится 5.9 с и дальше (с 28.8 с): верни позу после действия (pose rest) или poseBack в опциях стейджера",
   "план 12: длинный план с репликой разрезан на 1.00 с ракурсом close"
  ],
  "_beatOf": [

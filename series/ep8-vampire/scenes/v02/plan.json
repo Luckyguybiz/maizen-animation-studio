@@ -546,6 +546,14 @@
        "hand": "Right",
        "scale": 0.4
       }
+     ],
+     "act": [
+      {
+       "t": 0.1,
+       "pose": "stand_neutral",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
      ]
     }
    },
@@ -608,7 +616,7 @@
       -31,
       100.305
      ],
-     "pose": "hands_up_small",
+     "pose": "stand_neutral",
      "face": "fear",
      "props": [
       {
@@ -718,6 +726,12 @@
       {
        "t": 0.1,
        "face": "fear"
+      },
+      {
+       "t": 1.2,
+       "pose": "stand_neutral",
+       "dur": 0.35,
+       "ease": "smooth"
       }
      ]
     }
@@ -803,6 +817,12 @@
       {
        "t": -1.633,
        "face": "fear"
+      },
+      {
+       "t": -0.533,
+       "pose": "stand_neutral",
+       "dur": 0.35,
+       "ease": "smooth"
       }
      ]
     }
@@ -891,7 +911,7 @@
       -31,
       100.305
      ],
-     "pose": "jolt_startle",
+     "pose": "stand_neutral",
      "face": "fear",
      "props": [
       {
@@ -991,7 +1011,7 @@
       -31,
       100.305
      ],
-     "pose": "jolt_startle",
+     "pose": "stand_neutral",
      "face": "fear",
      "props": [
       {
@@ -1083,7 +1103,7 @@
       -31,
       100.305
      ],
-     "pose": "jolt_startle",
+     "pose": "stand_neutral",
      "face": "fear",
      "props": [
       {
@@ -1189,7 +1209,7 @@
       -31,
       100.305
      ],
-     "pose": "jolt_startle",
+     "pose": "stand_neutral",
      "face": "fear",
      "props": [
       {
@@ -1273,7 +1293,7 @@
       -31,
       100.305
      ],
-     "pose": "jolt_startle",
+     "pose": "stand_neutral",
      "face": "fear",
      "props": [
       {
@@ -1383,7 +1403,7 @@
       -31,
       100.305
      ],
-     "pose": "jolt_startle",
+     "pose": "stand_neutral",
      "face": "worry",
      "props": [
       {
@@ -1466,7 +1486,7 @@
       -31,
       100.305
      ],
-     "pose": "jolt_startle",
+     "pose": "stand_neutral",
      "face": "worry",
      "props": [
       {
@@ -1636,6 +1656,10 @@
  "lens": "hold",
  "accept": [
   {
+   "gap": "posehold MIK@5",
+   "why": "Майки поднял руки в испуге, пока вампир рядом"
+  },
+  {
    "gap": "lens@7",
    "why": "летучая мышь с посылкой пролетает у самого объектива, один кадр"
   },
@@ -1657,6 +1681,7 @@
  "_notes": [
   "план 2: разговор JJ 2.8 с разрезан на 2 планов: слушатель MIK, общий план, говорящий",
   "план 4: разговор MIK 3.1 с разрезан на 2 планов: слушатель JJ, общий план, говорящий",
+  "план 6: поза hands_up_small у MIK держится 3.5 с и дальше (с 6.5 с): верни позу после действия (pose rest) или poseBack в опциях стейджера",
   "план 8: длинный план с репликой разрезан на 1.73 с ракурсом medium",
   "план 11: разговор JJ 3.5 с разрезан на 2 планов: слушатель MIK, общий план, говорящий",
   "план 13: разговор MIK 2.9 с разрезан на 2 планов: слушатель JJ, общий план, говорящий",

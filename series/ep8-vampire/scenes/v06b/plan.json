@@ -674,6 +674,12 @@
      "face": "anger",
      "act": [
       {
+       "t": 0.1,
+       "pose": "eat_bite",
+       "dur": 0.35,
+       "ease": "smooth"
+      },
+      {
        "t": 0.5,
        "pose": "look_up",
        "dur": 0.35,
@@ -706,13 +712,22 @@
    },
    "fx": [
     {
+     "type": "eat",
+     "on": "MIKV",
+     "t": 0.2,
+     "tex": "cake_side",
+     "key": "eat",
+     "auto": true,
+     "seed": 1048
+    },
+    {
      "type": "sparkles",
      "on": "MIKV",
      "t": 0.6,
      "count": 4,
      "key": "face joy",
      "auto": true,
-     "seed": 1048
+     "seed": 1049
     }
    ],
    "light": "blocky-moon",
@@ -837,6 +852,11 @@
     "t": 18.783,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/random/eat1.ogg",
     "gain": -9
+   },
+   {
+    "t": 23.1,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/random/eat1.ogg",
+    "gain": -9
    }
   ]
  },
@@ -845,6 +865,10 @@
   {
    "gap": "still MIKV",
    "why": "12% при норме 10%: Майки стоит с тортом и слушает JJ, дышит и моргает; темп сцены режет монтаж"
+  },
+  {
+   "gap": "posehold MIKV@7",
+   "why": "Майки злится на реплике «CURE! NOW!»"
   },
   {
    "gap": "pause@8",
@@ -862,7 +886,8 @@
   }
  ],
  "_notes": [
-  "план 7: объектив close заменён на medium: лиц уже 3 из 6, больше доли стандарта"
+  "план 7: объектив close заменён на medium: лиц уже 3 из 6, больше доли стандарта",
+  "план 8: поза angry_fists у MIKV держится 4.1 с и дальше (с 18.8 с): верни позу после действия (pose rest) или poseBack в опциях стейджера"
  ],
  "_beatOf": [
   0,

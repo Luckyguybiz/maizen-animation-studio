@@ -273,7 +273,15 @@
       -172.875
      ],
      "pose": "push_hands",
-     "face": "surprise"
+     "face": "surprise",
+     "act": [
+      {
+       "t": 0.1,
+       "pose": "stand_worried",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
+     ]
     },
     "MIKV": {
      "place": [
@@ -412,7 +420,7 @@
       -18,
       -120.466
      ],
-     "pose": "push_hands",
+     "pose": "stand_worried",
      "face": "surprise"
     },
     "MIKV": {
@@ -422,7 +430,15 @@
       -135
      ],
      "pose": "push_hands",
-     "face": "joy"
+     "face": "joy",
+     "act": [
+      {
+       "t": 1.1,
+       "pose": "stand_neutral",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
+     ]
     },
     "SISL": {
      "place": [
@@ -493,7 +509,7 @@
       -18,
       -90
      ],
-     "pose": "push_hands",
+     "pose": "stand_worried",
      "face": "surprise"
     },
     "MIKV": {
@@ -502,7 +518,7 @@
       -18,
       -135
      ],
-     "pose": "push_hands",
+     "pose": "stand_neutral",
      "face": "joy",
      "act": [
       {
@@ -581,7 +597,7 @@
       -18,
       -90
      ],
-     "pose": "push_hands",
+     "pose": "stand_worried",
      "face": "surprise"
     },
     "MIKV": {
@@ -590,7 +606,7 @@
       -18,
       -135
      ],
-     "pose": "push_hands",
+     "pose": "stand_neutral",
      "face": "joy",
      "act": [
       {
@@ -669,7 +685,7 @@
       -18,
       23.199
      ],
-     "pose": "push_hands",
+     "pose": "stand_worried",
      "face": "surprise"
     },
     "MIKV": {
@@ -678,7 +694,7 @@
       -18,
       42.879
      ],
-     "pose": "push_hands",
+     "pose": "stand_neutral",
      "face": "smug"
     },
     "SISL": {
@@ -764,7 +780,7 @@
       -18,
       23.199
      ],
-     "pose": "push_hands",
+     "pose": "stand_worried",
      "face": "surprise"
     },
     "MIKV": {
@@ -773,7 +789,7 @@
       -18,
       42.879
      ],
-     "pose": "push_hands",
+     "pose": "stand_neutral",
      "face": "smug"
     },
     "SISL": {
@@ -861,7 +877,7 @@
       -18,
       23.199
      ],
-     "pose": "push_hands",
+     "pose": "stand_worried",
      "face": "surprise",
      "act": [
       {
@@ -886,7 +902,7 @@
       -18,
       90
      ],
-     "pose": "push_hands",
+     "pose": "stand_neutral",
      "face": "smug"
     },
     "SISL": {
@@ -969,7 +985,7 @@
       -18,
       23.199
      ],
-     "pose": "push_hands",
+     "pose": "stand_worried",
      "face": "surprise",
      "act": [
       {
@@ -994,7 +1010,7 @@
       -18,
       90
      ],
-     "pose": "push_hands",
+     "pose": "stand_neutral",
      "face": "smug"
     },
     "SISL": {
@@ -1079,7 +1095,7 @@
       -24.5,
       -12.995
      ],
-     "pose": "push_hands",
+     "pose": "stand_worried",
      "face": "joy",
      "props": [
       {
@@ -1103,7 +1119,7 @@
       -18,
       17.103
      ],
-     "pose": "push_hands",
+     "pose": "stand_neutral",
      "face": "smug"
     },
     "SISL": {
@@ -1212,7 +1228,7 @@
       -18,
       42.879
      ],
-     "pose": "push_hands",
+     "pose": "stand_neutral",
      "face": "smug"
     },
     "SISL": {
@@ -1311,7 +1327,7 @@
       -18,
       42.879
      ],
-     "pose": "push_hands",
+     "pose": "stand_neutral",
      "face": "smug",
      "act": [
       {
@@ -1494,6 +1510,10 @@
  "lens": "hold",
  "accept": [
   {
+   "gap": "posehold JJV@1",
+   "why": "JJ упирается в стену света на «Ow!»"
+  },
+  {
    "gap": "gaze JJV@3",
    "why": "JJ трёт ушибленный нос после невидимой стены"
   },
@@ -1533,6 +1553,7 @@
   }
  ],
  "_notes": [
+  "план 2: поза push_hands у JJV держится 5.3 с и дальше (с 1.1 с): верни позу после действия (pose rest) или poseBack в опциях стейджера",
   "план 5: длинный план с репликой разрезан на 2.37 с ракурсом medium",
   "план 7: длинный план с репликой разрезан на 1.30 с ракурсом close",
   "план 9: объектив close заменён на medium: в плане действие тела",

@@ -471,6 +471,14 @@
        "hand": "Right",
        "scale": 0.34
       }
+     ],
+     "act": [
+      {
+       "t": 0.133,
+       "pose": "rest",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
      ]
     },
     "MIKV": {
@@ -554,7 +562,6 @@
       16.5,
       -90
      ],
-     "pose": "hold_up_trophy",
      "face": "anger",
      "props": [
       {
@@ -674,19 +681,12 @@
       16.5,
       -90
      ],
-     "pose": "hold_up_trophy",
      "face": "anger",
      "props": [
       {
        "kind": "glow",
        "hand": "Right",
        "scale": 0.34
-      }
-     ],
-     "act": [
-      {
-       "t": 0.2,
-       "face": "smug"
       }
      ]
     },
@@ -697,7 +697,15 @@
       136.736
      ],
      "pose": "scared_hands_up",
-     "face": "love"
+     "face": "love",
+     "act": [
+      {
+       "t": 0.6,
+       "pose": "stand_worried",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
+     ]
     },
     "JJV": {
      "place": [
@@ -706,7 +714,15 @@
       -90
      ],
      "pose": "scared_hands_up",
-     "face": "fear"
+     "face": "fear",
+     "act": [
+      {
+       "t": 0.65,
+       "pose": "flinch",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
+     ]
     }
    },
    "cam": {
@@ -758,8 +774,7 @@
       16.5,
       90
      ],
-     "pose": "hold_up_trophy",
-     "face": "smug",
+     "face": "anger",
      "props": [
       {
        "kind": "glow",
@@ -774,7 +789,7 @@
       8,
       125.311
      ],
-     "pose": "scared_hands_up",
+     "pose": "stand_worried",
      "face": "love"
     },
     "JJV": {
@@ -783,7 +798,7 @@
       16.5,
       -90
      ],
-     "pose": "scared_hands_up",
+     "pose": "flinch",
      "face": "fear",
      "act": [
       {
@@ -852,8 +867,7 @@
       16.5,
       90
      ],
-     "pose": "hold_up_trophy",
-     "face": "smug",
+     "face": "anger",
      "props": [
       {
        "kind": "letter",
@@ -876,7 +890,7 @@
       8,
       136.736
      ],
-     "pose": "scared_hands_up",
+     "pose": "stand_worried",
      "face": "love"
     },
     "JJV": {
@@ -885,7 +899,7 @@
       16.5,
       -90
      ],
-     "pose": "scared_hands_up",
+     "pose": "flinch",
      "face": "sad"
     }
    },
@@ -939,7 +953,7 @@
       -43.264
      ],
      "pose": "hold_item_forward",
-     "face": "smug",
+     "face": "anger",
      "props": [
       {
        "kind": "letter",
@@ -954,7 +968,7 @@
       8,
       136.736
      ],
-     "pose": "scared_hands_up",
+     "pose": "stand_worried",
      "face": "love",
      "act": [
       {
@@ -969,7 +983,7 @@
       16.5,
       -54.689
      ],
-     "pose": "scared_hands_up",
+     "pose": "flinch",
      "face": "sad"
     }
    },
@@ -1024,7 +1038,7 @@
       -43.264
      ],
      "pose": "hold_item_forward",
-     "face": "smug",
+     "face": "anger",
      "props": [
       {
        "kind": "letter",
@@ -1051,7 +1065,7 @@
       8,
       136.736
      ],
-     "pose": "scared_hands_up",
+     "pose": "stand_worried",
      "face": "sad"
     },
     "JJV": {
@@ -1060,7 +1074,7 @@
       16.5,
       -90
      ],
-     "pose": "scared_hands_up",
+     "pose": "flinch",
      "face": "sad"
     }
    },
@@ -1136,7 +1150,7 @@
       8,
       136.736
      ],
-     "pose": "scared_hands_up",
+     "pose": "stand_worried",
      "face": "sad"
     },
     "JJV": {
@@ -1145,7 +1159,7 @@
       16.5,
       -90
      ],
-     "pose": "scared_hands_up",
+     "pose": "flinch",
      "face": "sad"
     }
    },
@@ -1220,7 +1234,7 @@
       8,
       136.736
      ],
-     "pose": "scared_hands_up",
+     "pose": "stand_worried",
      "face": "sad"
     },
     "JJV": {
@@ -1229,7 +1243,7 @@
       16.5,
       -90
      ],
-     "pose": "scared_hands_up",
+     "pose": "flinch",
      "face": "sad"
     }
    },
@@ -1386,6 +1400,14 @@
  },
  "lens": "hold",
  "accept": [
+  {
+   "gap": "posehold MIKV@5",
+   "why": "свет жжёт: Майки закрывается руками на «The LIGHT!» (2.5 с)"
+  },
+  {
+   "gap": "posehold JJV@5",
+   "why": "свет жжёт: JJ закрывается руками на «It burns my eyes!» (2.5 с)"
+  },
   {
    "gap": "slide MIKV@1",
    "why": "JJ отталкивает Майки от сестры: ступни едут вместе с телом"

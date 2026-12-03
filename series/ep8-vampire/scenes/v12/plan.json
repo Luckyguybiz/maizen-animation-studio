@@ -259,6 +259,14 @@
        "hand": "Right",
        "scale": 0.34
       }
+     ],
+     "act": [
+      {
+       "t": 0.1,
+       "pose": "stand_worried",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
      ]
     },
     "SISL": {
@@ -364,6 +372,14 @@
        "hand": "Right",
        "scale": 0.34
       }
+     ],
+     "act": [
+      {
+       "t": -1.167,
+       "pose": "stand_worried",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
      ]
     },
     "SISL": {
@@ -444,7 +460,7 @@
       16.5,
       116.565
      ],
-     "pose": "angry_fists",
+     "pose": "stand_worried",
      "face": "anger",
      "props": [
       {
@@ -463,6 +479,12 @@
      "pose": "throw_up_r",
      "face": "worry",
      "act": [
+      {
+       "t": 0.267,
+       "pose": "hold_item_forward",
+       "dur": 0.35,
+       "ease": "smooth"
+      },
       {
        "t": 0.3,
        "pose": "look_up",
@@ -557,7 +579,7 @@
       16.5,
       116.565
      ],
-     "pose": "angry_fists",
+     "pose": "stand_worried",
      "face": "anger",
      "act": [
       {
@@ -678,6 +700,14 @@
        "hand": "Right",
        "scale": 0.34
       }
+     ],
+     "act": [
+      {
+       "t": 0.7,
+       "pose": "stand_worried",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
      ]
     },
     "SISL": {
@@ -766,7 +796,15 @@
       -90
      ],
      "pose": "throw_up_r",
-     "face": "sad"
+     "face": "sad",
+     "act": [
+      {
+       "t": 0.7,
+       "pose": "stand_worried",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
+     ]
     },
     "MIKV": {
      "place": [
@@ -774,7 +812,7 @@
       16.5,
       90
      ],
-     "pose": "throw_up_r",
+     "pose": "stand_worried",
      "face": "anger",
      "act": [
       {
@@ -863,7 +901,15 @@
       -90
      ],
      "pose": "throw_up_r",
-     "face": "sad"
+     "face": "sad",
+     "act": [
+      {
+       "t": -0.367,
+       "pose": "stand_worried",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
+     ]
     },
     "MIKV": {
      "place": [
@@ -871,7 +917,7 @@
       16.5,
       90
      ],
-     "pose": "throw_up_r",
+     "pose": "stand_worried",
      "face": "anger",
      "act": [
       {
@@ -953,7 +999,7 @@
       16.5,
       -90
      ],
-     "pose": "throw_up_r",
+     "pose": "stand_worried",
      "face": "sad",
      "act": [
       {
@@ -988,6 +1034,12 @@
        ],
        "dur": 0.6,
        "gait": "run"
+      },
+      {
+       "t": 0.5,
+       "pose": "stand_worried",
+       "dur": 0.35,
+       "ease": "smooth"
       }
      ]
     },
@@ -1004,7 +1056,7 @@
    "cam": {
     "on": "JJV",
     "eye": [
-     -106,
+     -120,
      6.5,
      31
     ],
@@ -1165,7 +1217,7 @@
       16.5,
       -90
      ],
-     "pose": "throw_up_r",
+     "pose": "stand_worried",
      "face": "sad"
     }
    },
@@ -1245,7 +1297,7 @@
       16.5,
       -90
      ],
-     "pose": "throw_up_r",
+     "pose": "stand_worried",
      "face": "sad"
     }
    },
@@ -1317,7 +1369,7 @@
       16.5,
       -90
      ],
-     "pose": "throw_up_r",
+     "pose": "stand_worried",
      "face": "sad"
     },
     "SISL": {
@@ -1406,7 +1458,7 @@
       16.5,
       -90
      ],
-     "pose": "throw_up_r",
+     "pose": "stand_worried",
      "face": "sad"
     },
     "SISL": {
@@ -1515,7 +1567,7 @@
       16.5,
       -90
      ],
-     "pose": "throw_up_r",
+     "pose": "stand_worried",
      "face": "sad",
      "act": [
       {
@@ -1740,6 +1792,10 @@
  "lens": "hold",
  "accept": [
   {
+   "gap": "posehold MIKV@2",
+   "why": "Майки злится на своей длинной реплике"
+  },
+  {
    "gap": "wall MIK@13",
    "why": "Майки садится у бортика: ноги в 0.3 стада от плиты"
   },
@@ -1787,6 +1843,7 @@
   }
  ],
  "_notes": [
+  "план 3: поза angry_fists у MIKV держится 4.1 с и дальше (с 3.6 с): верни позу после действия (pose rest) или poseBack в опциях стейджера",
   "план 3: длинный план с репликой разрезан на 1.27 с ракурсом close",
   "план 8: длинный план с репликой разрезан на 1.07 с ракурсом close",
   "план 11: длинный план с репликой разрезан на 1.33 с ракурсом medium",

@@ -399,7 +399,15 @@
       84.289
      ],
      "pose": "scared_hands_up",
-     "face": "fear"
+     "face": "fear",
+     "act": [
+      {
+       "t": 0.1,
+       "pose": "stand_worried",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
+     ]
     },
     "MIKV": {
      "place": [
@@ -493,7 +501,15 @@
       84.289
      ],
      "pose": "scared_hands_up",
-     "face": "fear"
+     "face": "fear",
+     "act": [
+      {
+       "t": -1.233,
+       "pose": "stand_worried",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
+     ]
     },
     "MIKV": {
      "place": [
@@ -582,7 +598,7 @@
       -7,
       -104.036
      ],
-     "pose": "scared_hands_up",
+     "pose": "stand_worried",
      "face": "fear"
     },
     "MIKV": {
@@ -605,7 +621,7 @@
     "on": "MIKV",
     "rig": "face",
     "auto": false,
-    "az": -30,
+    "az": 30,
     "dist": 1.1,
     "aim": -0.45
    },
@@ -689,7 +705,7 @@
       -7,
       -104.036
      ],
-     "pose": "scared_hands_up",
+     "pose": "stand_worried",
      "face": "fear",
      "act": [
       {
@@ -792,7 +808,7 @@
       -7,
       -116.565
      ],
-     "pose": "scared_hands_up",
+     "pose": "stand_worried",
      "face": "closed"
     },
     "MIKV": {
@@ -883,7 +899,7 @@
       -7,
       -116.565
      ],
-     "pose": "scared_hands_up",
+     "pose": "stand_worried",
      "face": "closed"
     },
     "MIKV": {
@@ -1025,7 +1041,7 @@
       -7,
       -116.565
      ],
-     "pose": "scared_hands_up",
+     "pose": "stand_worried",
      "face": "closed",
      "act": [
       {
@@ -1110,7 +1126,7 @@
       -7,
       153.435
      ],
-     "pose": "scared_hands_up",
+     "pose": "stand_worried",
      "face": "closed"
     },
     "MIKV": {
@@ -1218,7 +1234,7 @@
       -7,
       84.289
      ],
-     "pose": "scared_hands_up",
+     "pose": "stand_worried",
      "face": "closed"
     },
     "MIKV": {
@@ -1355,6 +1371,10 @@
  "lens": "hold",
  "accept": [
   {
+   "gap": "posehold JJV@3",
+   "why": "JJ в испуге поднял руки на реплике сестры"
+  },
+  {
    "gap": "slide MIKV@9",
    "why": "Майки бежит с закрытыми глазами и падает на скамейку"
   },
@@ -1383,6 +1403,7 @@
  ],
  "_notes": [
   "план 2: длинный план с репликой разрезан на 2.27 с ракурсом close",
+  "план 4: поза scared_hands_up у JJV держится 3.7 с и дальше (с 2.3 с): верни позу после действия (pose rest) или poseBack в опциях стейджера",
   "план 4: длинный план с репликой разрезан на 1.33 с ракурсом close",
   "план 11: объектив close заменён на medium: лиц уже 5 из 10, больше доли стандарта"
  ],

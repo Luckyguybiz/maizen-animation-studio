@@ -350,6 +350,12 @@
      ],
      "act": [
       {
+       "t": 0.1,
+       "pose": "stand_neutral",
+       "dur": 0.35,
+       "ease": "smooth"
+      },
+      {
        "t": 0.2,
        "face": "love"
       }
@@ -434,7 +440,7 @@
       -1,
       -116.565
      ],
-     "pose": "hold_up_trophy",
+     "pose": "stand_neutral",
      "face": "love",
      "props": [
       {
@@ -635,7 +641,15 @@
       63.435
      ],
      "pose": "angry_fists",
-     "face": "anger"
+     "face": "anger",
+     "act": [
+      {
+       "t": 0.1,
+       "pose": "dizzy_sway",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
+     ]
     },
     "MIKV": {
      "place": [
@@ -736,7 +750,7 @@
       1,
       63.435
      ],
-     "pose": "angry_fists",
+     "pose": "dizzy_sway",
      "face": "anger",
      "act": [
       {
@@ -835,7 +849,15 @@
       -116.565
      ],
      "pose": "angry_fists",
-     "face": "anger"
+     "face": "anger",
+     "act": [
+      {
+       "t": 0.1,
+       "pose": "dizzy_sway",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
+     ]
     },
     "MIKV": {
      "place": [
@@ -957,7 +979,7 @@
       1,
       -116.565
      ],
-     "pose": "angry_fists",
+     "pose": "dizzy_sway",
      "face": "anger",
      "act": [
       {
@@ -1028,6 +1050,12 @@
        ],
        "dur": 1.2,
        "gait": "run"
+      },
+      {
+       "t": 0.1,
+       "pose": "stand_worried",
+       "dur": 0.35,
+       "ease": "smooth"
       },
       {
        "t": 2.62,
@@ -1182,7 +1210,7 @@
       1,
       -116.565
      ],
-     "pose": "angry_fists",
+     "pose": "dizzy_sway",
      "face": "anger",
      "act": [
       {
@@ -1253,6 +1281,12 @@
        ],
        "dur": 1.2,
        "gait": "run"
+      },
+      {
+       "t": -0.9,
+       "pose": "stand_worried",
+       "dur": 0.35,
+       "ease": "smooth"
       },
       {
        "t": 1.62,
@@ -1528,6 +1562,10 @@
  "lens": "hold",
  "accept": [
   {
+   "gap": "posehold MIKV@3",
+   "why": "Майки показывает найденный цветок на своей реплике"
+  },
+  {
    "gap": "face art mikey_vampire",
    "why": "замечание к лицу sick (зелень на 79% кожи вместо 80%): родная улыбка Майки, лицо sick в серии не используется"
   }
@@ -1539,6 +1577,7 @@
   }
  ],
  "_notes": [
+  "план 4: поза hold_up_trophy у MIKV держится 3.7 с и дальше (с 5.5 с): верни позу после действия (pose rest) или poseBack в опциях стейджера",
   "план 6: объектив close заменён на medium: поза angry_fists кидает руки к объективу",
   "план 10: разговор SISL 1.7 с разрезан на 2 планов: слушатель JJV, общий план, говорящий"
  ],

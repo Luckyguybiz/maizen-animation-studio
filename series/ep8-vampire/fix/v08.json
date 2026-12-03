@@ -29,7 +29,17 @@
   "fov": 60
  },
  "4": {
-  "cut": false
+  "cut": false,
+  "acts": {
+   "MIKV": [
+    {
+     "t": 0.6,
+     "pose": "stand_worried",
+     "dur": 0.35,
+     "ease": "smooth"
+    }
+   ]
+  }
  },
  "5": {
   "_try": 0,
@@ -52,5 +62,15 @@
  },
  "9": {
   "az": 100
- }
+ },
+ "_accept": [
+  {
+   "gap": "posehold MIKV@5",
+   "why": "свет жжёт: Майки закрывается руками на «The LIGHT!» (2.5 с)"
+  },
+  {
+   "gap": "posehold JJV@5",
+   "why": "свет жжёт: JJ закрывается руками на «It burns my eyes!» (2.5 с)"
+  }
+ ]
 }
