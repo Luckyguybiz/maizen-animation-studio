@@ -139,7 +139,7 @@ def rock(cx, cz, r, h, block='stone'):
 def jungle_tree(x, z, h=None):
     """a tall trunk of jungle log and a wide, flat crown of leaves with a lower tuft (the game's jungle tree, small)"""
     h = h or R.randint(7, 10)
-    fill(x, 1, z, x, h, z, 'spruce_log')   # (jungle_log: the engine's blocky-mesh.ts has no jungle wood yet, WOODS)
+    fill(x, 1, z, x, h, z, 'jungle_log')   # (the engine's jungle wood, a4e3acac; it was spruce before)
     for y, r in ((h - 1, 3), (h, 3), (h + 1, 2), (h + 2, 1)):
         for dx in range(-r, r + 1):
             for dz in range(-r, r + 1):
@@ -147,16 +147,20 @@ def jungle_tree(x, z, h=None):
                     continue
                 if dx == 0 and dz == 0 and y <= h:
                     continue
-                put(x + dx, y, z + dz, 'oak_leaves')
+                put(x + dx, y, z + dz, 'jungle_leaves')
     mid = h // 2 + 1
     for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-        put(x + dx, mid, z + dz, 'oak_leaves')
+        put(x + dx, mid, z + dz, 'jungle_leaves')
 
 
 def bamboo(x, z, h=None):
-    """a stalk of bamboo: sugar cane three to five high"""
+    """a stalk of bamboo three to five high, the game's thin stalk with its leaves on the top two (it was sugar cane
+    before the engine had bamboo, a4e3acac; the leafy top passes, the bare stalk is solid)"""
     h = h or R.randint(3, 5)
-    fill(x, 1, z, x, h, z, 'sugar_cane')
+    if h > 2:
+        fill(x, 1, z, x, h - 2, z, 'bamboo')
+    put(x, h - 1, z, 'bamboo[leaves=small]')
+    put(x, h, z, 'bamboo[leaves=large]')
 
 
 WAYS = script_ways()
@@ -232,7 +236,7 @@ for x in range(-16, -10):                                   # the still pool, so
 keep(-16, -12, -7, -4)
 for x in range(-8, -3):                                     # the melon patch: rows of tilled earth, melons along its edges
     for z in range(-11, -7):
-        put(x, 0, z, 'coarse_dirt' if (z % 2) else 'dirt')   # (no farmland in the engine's blocks)
+        put(x, 0, z, 'farmland[moisture=7]' if (z % 2) else 'farmland')   # (the engine's farmland, a4e3acac)
 for x, z in ((-8, -12), (-6, -12), (-4, -12), (-9, -10), (-3, -10)):
     if not any(a[0] - 1 <= x <= a[2] + 1 and a[1] - 1 <= z <= a[3] + 1 for a in AVOID[:WAYS_N]):   # not on a panda's way (s13, s17)
         put(x, 1, z, 'melon')
@@ -264,7 +268,7 @@ for _ in range(260):
 for _ in range(60):
     x, z = R.randint(-85, 65), R.randint(-68, 34)
     if free(x, z, 1):
-        fill(x, 1, z, x + R.randint(0, 1), 1, z + R.randint(0, 1), 'oak_leaves')   # a bush
+        fill(x, 1, z, x + R.randint(0, 1), 1, z + R.randint(0, 1), 'jungle_leaves')   # a bush
 for cx, cz, r, h in ((14, -26, 3, 4), (-34, -20, 3, 3), (20, 8, 4, 5), (-40, 18, 3, 4)):
     if free(cx, cz, r):
         rock(cx, cz, r, h)
