@@ -316,10 +316,17 @@
    },
    "cam": {
     "on": "MIKP",
-    "rig": "close",
-    "auto": false,
-    "az": 40,
-    "dist": 0.9
+    "eye": [
+     118,
+     4.5,
+     14
+    ],
+    "look": [
+     110,
+     2.5,
+     8
+    ],
+    "fov": 60
    },
    "light": "blocky-plain",
    "gaze": {
@@ -655,7 +662,7 @@
     "on": "JJP",
     "rig": "close",
     "auto": false,
-    "az": 85,
+    "az": 150,
     "dist": 0.9
    },
    "light": "blocky-plain",
@@ -732,6 +739,13 @@
       }
      ],
      "act": [
+      {
+       "t": 0.1,
+       "pose": "stand_smile",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "опускает_зелье"
+      },
       {
        "t": 0.2,
        "face": "joy"
@@ -851,6 +865,13 @@
       }
      ],
      "act": [
+      {
+       "t": -1.233,
+       "pose": "stand_smile",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "опускает_зелье"
+      },
       {
        "t": -1.133,
        "face": "joy"
@@ -992,6 +1013,13 @@
      ],
      "act": [
       {
+       "t": -2.6,
+       "pose": "stand_smile",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "опускает_зелье"
+      },
+      {
        "t": -2.5,
        "face": "joy"
       }
@@ -1108,7 +1136,7 @@
    ]
   },
   {
-   "dur": 1.4666666666666666,
+   "dur": 2.8666666666666667,
    "at": [
     0,
     0,
@@ -1122,7 +1150,7 @@
       12.6,
       73.179
      ],
-     "pose": "hold_up_trophy",
+     "pose": "stand_smile",
      "face": "joy",
      "props": [
       {
@@ -1159,10 +1187,17 @@
    },
    "cam": {
     "on": "MIKP",
-    "rig": "close",
-    "auto": false,
-    "az": -20,
-    "dist": 0.9
+    "eye": [
+     119,
+     4.5,
+     -11
+    ],
+    "look": [
+     114,
+     2.5,
+     2
+    ],
+    "fov": 60
    },
    "fx": [
     {
@@ -1226,126 +1261,6 @@
    ]
   },
   {
-   "dur": 1.4,
-   "at": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "actors": {
-    "JJP": {
-     "place": [
-      120.6,
-      12.6,
-      73.179
-     ],
-     "pose": "hold_up_trophy",
-     "face": "joy",
-     "props": [
-      {
-       "kind": "potion",
-       "hand": "Right"
-      }
-     ]
-    },
-    "MIKP": {
-     "place": [
-      112,
-      10,
-      -106.821
-     ],
-     "pose": "stand_smile",
-     "face": "surprise",
-     "act": [
-      {
-       "t": -1.367,
-       "walk": [
-        [
-         117,
-         -5
-        ]
-       ],
-       "dur": 0.6
-      },
-      {
-       "t": -1.267,
-       "face": "joy"
-      }
-     ]
-    }
-   },
-   "cam": {
-    "on": "MIKP",
-    "rig": "face",
-    "auto": false,
-    "az": 14,
-    "dist": 1.1,
-    "aim": -0.45
-   },
-   "light": "blocky-plain",
-   "gaze": {
-    "on": "MIKP",
-    "who": [
-     "JJP"
-    ]
-   },
-   "continued": true,
-   "fx": [
-    {
-     "type": "sparkles",
-     "on": "MIKP",
-     "t": -1.267,
-     "count": 4,
-     "key": "face joy",
-     "auto": true,
-     "seed": 1310
-    }
-   ],
-   "props": [
-    {
-     "kind": "warden_desk",
-     "at": [
-      126.5,
-      0,
-      -2
-     ],
-     "yaw": -90,
-     "scale": 0.75
-    },
-    {
-     "kind": "book_pedestal",
-     "at": [
-      124,
-      0,
-      14
-     ],
-     "yaw": 0,
-     "scale": 0.65
-    },
-    {
-     "kind": "alarm_lamp",
-     "at": [
-      104,
-      0,
-      -24
-     ],
-     "yaw": 0,
-     "scale": 0.75
-    },
-    {
-     "kind": "alarm_lamp",
-     "at": [
-      104,
-      0,
-      24
-     ],
-     "yaw": 0,
-     "scale": 0.75
-    }
-   ]
-  },
-  {
    "dur": 1.8666666666666667,
    "at": [
     0,
@@ -1360,7 +1275,7 @@
       12.6,
       73.179
      ],
-     "pose": "hold_up_trophy",
+     "pose": "stand_smile",
      "face": "joy",
      "props": [
       {
@@ -1389,7 +1304,7 @@
     "on": "JJP",
     "rig": "face",
     "auto": false,
-    "az": -8,
+    "az": 8,
     "dist": 0.9,
     "aim": -0.45
    },
@@ -1400,7 +1315,7 @@
      "t": 0.1,
      "key": "face fear",
      "auto": true,
-     "seed": 1572
+     "seed": 1441
     }
    ],
    "light": "blocky-plain",
@@ -1468,7 +1383,7 @@
       12.6,
       11.56
      ],
-     "pose": "hold_up_trophy",
+     "pose": "stand_smile",
      "face": "fear",
      "props": [
       {
@@ -1504,7 +1419,7 @@
     "on": "MIKP",
     "rig": "close",
     "auto": false,
-    "az": 20,
+    "az": -20,
     "dist": 0.9
    },
    "light": "blocky-plain",
@@ -1572,7 +1487,7 @@
       12.6,
       11.56
      ],
-     "pose": "hold_up_trophy",
+     "pose": "stand_smile",
      "face": "fear",
      "props": [
       {
@@ -1608,7 +1523,7 @@
     "on": "MIKP",
     "rig": "face",
     "auto": false,
-    "az": -14,
+    "az": 14,
     "dist": 1.1,
     "aim": -0.45
    },
@@ -1678,7 +1593,7 @@
       12.6,
       11.56
      ],
-     "pose": "hold_up_trophy",
+     "pose": "stand_smile",
      "face": "fear",
      "props": [
       {
@@ -1712,7 +1627,7 @@
     "on": "JJP",
     "rig": "face",
     "auto": false,
-    "az": 14,
+    "az": -14,
     "dist": 1.1,
     "aim": -0.45
    },
@@ -1721,7 +1636,7 @@
      "type": "sweat",
      "on": "JJP",
      "t": 0.3,
-     "seed": 1965
+     "seed": 1834
     }
    ],
    "light": "blocky-plain",
@@ -1789,7 +1704,7 @@
       12.6,
       11.56
      ],
-     "pose": "hold_up_trophy",
+     "pose": "stand_smile",
      "face": "fear",
      "props": [
       {
@@ -1823,7 +1738,7 @@
     "on": "JJP",
     "rig": "close",
     "auto": false,
-    "az": -20,
+    "az": 20,
     "dist": 0.9
    },
    "light": "blocky-plain",
@@ -1839,7 +1754,7 @@
      "type": "sweat",
      "on": "JJP",
      "t": -1.2,
-     "seed": 1965
+     "seed": 1834
     }
    ],
    "props": [
@@ -1978,11 +1893,11 @@
  "lens": "hold",
  "accept": [
   {
-   "gap": "pause@15",
+   "gap": "pause@14",
    "why": "воздух в конце сцены: шаги за дверью, пауза для музыки между сценами"
   },
   {
-   "gap": "pause@16",
+   "gap": "pause@15",
    "why": "воздух в конце сцены: шаги за дверью, пауза для музыки между сценами"
   },
   {
@@ -2000,10 +1915,8 @@
   "план 1: длинный план с репликой разрезан на 1.23 с ракурсом full",
   "план 4: длинный план с репликой разрезан на 1.70 с ракурсом medium",
   "план 7: разговор JJP 3.7 с разрезан на 3 планов: слушатель MIKP, общий план, говорящий",
-  "план 10: объектив close заменён на medium: в плане действие тела",
-  "план 10: длинный план с репликой разрезан на 1.47 с ракурсом close",
-  "план 13: длинный план с репликой разрезан на 2.07 с ракурсом close",
-  "план 15: длинный план с репликой разрезан на 1.50 с ракурсом medium"
+  "план 12: длинный план с репликой разрезан на 2.07 с ракурсом close",
+  "план 14: длинный план с репликой разрезан на 1.50 с ракурсом medium"
  ],
  "_beatOf": [
   0,
@@ -2015,7 +1928,6 @@
   4,
   4,
   4,
-  5,
   5,
   6,
   7,
