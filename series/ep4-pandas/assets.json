@@ -1,0 +1,626 @@
+{
+ "schema": "maizen-assets/1",
+ "film": "ep4-pandas",
+ "_doc": "Лист фильма: герои, костюмы, предметы, мобы и места, подготовленные до анимации (studio/README.md, «Лист героев и реквизита»). Правит аниматор; собрать заново из планов: node studio/tools/assets.mjs collect --film ep4-pandas. В плане сцены можно использовать только то, что есть в листе.",
+ "updated": "2026-12-03T22:13:39.730Z",
+ "by": "Аниматор: тюрьма",
+ "heroes": [
+  {
+   "role": "jj_baby",
+   "outfit": 1,
+   "hero": "Baby JJ",
+   "costume": "",
+   "ids": [
+    "BJJ"
+   ],
+   "plans": 22,
+   "card": null
+  },
+  {
+   "role": "jj_dad",
+   "outfit": 1,
+   "hero": "JJ Dad",
+   "costume": "",
+   "ids": [
+    "DAD"
+   ],
+   "plans": 10,
+   "card": null
+  },
+  {
+   "role": "jj_sister_baby",
+   "outfit": 1,
+   "hero": "Baby JJ Sister",
+   "costume": "",
+   "ids": [
+    "BSIS"
+   ],
+   "plans": 10,
+   "card": null
+  },
+  {
+   "role": "jj_sister_baby_dark",
+   "outfit": 1,
+   "hero": "Baby Dark JJ Sister",
+   "costume": "",
+   "ids": [
+    "BSISD"
+   ],
+   "plans": 16,
+   "card": null
+  },
+  {
+   "role": "jj_sister_baby_panda",
+   "outfit": 1,
+   "hero": "Baby JJ Sister (panda paint)",
+   "costume": "",
+   "ids": [
+    "BSISP"
+   ],
+   "plans": 1,
+   "card": null
+  },
+  {
+   "role": "mikey_baby",
+   "outfit": 1,
+   "hero": "Baby Mikey",
+   "costume": "",
+   "ids": [
+    "BMK"
+   ],
+   "plans": 30,
+   "card": null
+  },
+  {
+   "role": "mikey_baby_bonnet",
+   "outfit": 1,
+   "hero": "Baby Mikey (bonnet and dress)",
+   "costume": "",
+   "ids": [
+    "BMKP"
+   ],
+   "plans": 4,
+   "card": null
+  },
+  {
+   "role": "mikey_baby_mud",
+   "outfit": 1,
+   "hero": "Baby Mikey (panda mud)",
+   "costume": "",
+   "ids": [
+    "BMKM"
+   ],
+   "plans": 1,
+   "card": null
+  },
+  {
+   "role": "villager",
+   "outfit": 1,
+   "hero": "Villager",
+   "costume": "",
+   "ids": [
+    "CAM",
+    "VIL2"
+   ],
+   "plans": 41,
+   "card": null
+  },
+  {
+   "role": "villager_vendor",
+   "outfit": 1,
+   "hero": "Ice-cream seller",
+   "costume": "",
+   "ids": [
+    "VIL"
+   ],
+   "plans": 2,
+   "card": null
+  }
+ ],
+ "items": [
+  {
+   "kind": "ball",
+   "what": "своя модель",
+   "source": "model",
+   "use": [
+    "hand",
+    "scene"
+   ],
+   "plans": 2,
+   "first": {
+    "plan": "s10",
+    "shot": 2,
+    "who": "BJJ",
+    "t": 0.5
+   },
+   "card": null
+  },
+  {
+   "kind": "bamboo",
+   "what": "предмет игры bamboo",
+   "source": "game",
+   "item": "bamboo",
+   "use": [
+    "hand",
+    "scene"
+   ],
+   "plans": 4,
+   "first": {
+    "plan": "s04",
+    "shot": 16,
+    "t": 0.15
+   },
+   "card": null
+  },
+  {
+   "kind": "bamboo_fence",
+   "what": "своя модель",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "plans": 1,
+   "first": {
+    "plan": "s24",
+    "shot": 1,
+    "t": 0.5
+   },
+   "card": null
+  },
+  {
+   "kind": "birdcage",
+   "what": "своя модель",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "plans": 5,
+   "first": {
+    "plan": "s01",
+    "shot": 1,
+    "t": 0.5
+   },
+   "card": null
+  },
+  {
+   "kind": "blanket",
+   "what": "своя модель",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "plans": 1,
+   "first": {
+    "plan": "s10",
+    "shot": 1,
+    "t": 0.5
+   },
+   "card": null
+  },
+  {
+   "kind": "bonnet",
+   "what": "своя модель",
+   "source": "model",
+   "use": [
+    "hand"
+   ],
+   "plans": 1,
+   "first": {
+    "plan": "s19",
+    "shot": 3,
+    "who": "BSISD",
+    "t": 0.5
+   },
+   "card": null
+  },
+  {
+   "kind": "box_trap",
+   "what": "своя модель",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "plans": 1,
+   "first": {
+    "plan": "s14",
+    "shot": 1,
+    "t": 0.5
+   },
+   "card": null
+  },
+  {
+   "kind": "butterfly_net",
+   "what": "своя модель",
+   "source": "model",
+   "use": [
+    "hand"
+   ],
+   "plans": 3,
+   "first": {
+    "plan": "s13",
+    "shot": 1,
+    "who": "BSIS",
+    "t": 0.5
+   },
+   "card": null
+  },
+  {
+   "kind": "cake",
+   "what": "предмет игры cake",
+   "source": "game",
+   "item": "cake",
+   "use": [
+    "scene"
+   ],
+   "plans": 3,
+   "first": {
+    "plan": "s14",
+    "shot": 1,
+    "t": 0.5
+   },
+   "card": null
+  },
+  {
+   "kind": "cart",
+   "what": "своя модель",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "plans": 5,
+   "first": {
+    "plan": "s01",
+    "shot": 1,
+    "t": 0.5
+   },
+   "card": null
+  },
+  {
+   "kind": "doll",
+   "what": "своя модель",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "plans": 2,
+   "first": {
+    "plan": "s21",
+    "shot": 1,
+    "t": 0.5
+   },
+   "card": null
+  },
+  {
+   "kind": "driftwood_log",
+   "what": "своя модель",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "plans": 1,
+   "first": {
+    "plan": "s38",
+    "shot": 1,
+    "t": 0.5
+   },
+   "card": null
+  },
+  {
+   "kind": "fishbowl_empty",
+   "what": "своя модель",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "plans": 2,
+   "first": {
+    "plan": "s09",
+    "shot": 1,
+    "t": 0.5
+   },
+   "card": null
+  },
+  {
+   "kind": "fishing_rod",
+   "what": "предмет игры fishing_rod",
+   "source": "game",
+   "item": "fishing_rod",
+   "use": [
+    "hand"
+   ],
+   "plans": 1,
+   "first": {
+    "plan": "s16",
+    "shot": 4,
+    "who": "BSISD",
+    "t": 0.5
+   },
+   "card": null
+  },
+  {
+   "kind": "key",
+   "what": "своя модель",
+   "source": "model",
+   "use": [
+    "hand"
+   ],
+   "plans": 1,
+   "first": {
+    "plan": "s19",
+    "shot": 9,
+    "who": "BSISD",
+    "t": 0.5
+   },
+   "card": null
+  },
+  {
+   "kind": "melon_bonnet",
+   "what": "своя модель",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "plans": 2,
+   "first": {
+    "plan": "s22",
+    "shot": 22,
+    "t": 0.5
+   },
+   "card": null
+  },
+  {
+   "kind": "melon_slice",
+   "what": "предмет игры melon_slice",
+   "source": "game",
+   "item": "melon_slice",
+   "use": [
+    "hand",
+    "scene"
+   ],
+   "plans": 2,
+   "first": {
+    "plan": "s11",
+    "shot": 18,
+    "who": "BJJ",
+    "t": 0.5
+   },
+   "card": null
+  },
+  {
+   "kind": "mikey_river_house",
+   "what": "своя модель",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "plans": 1,
+   "first": {
+    "plan": "s45",
+    "shot": 1,
+    "t": 0.5
+   },
+   "card": null
+  },
+  {
+   "kind": "mikey_shell",
+   "what": "своя модель",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "plans": 5,
+   "first": {
+    "plan": "s05",
+    "shot": 9,
+    "t": 0.1
+   },
+   "card": null
+  },
+  {
+   "kind": "raindrop",
+   "what": "своя модель",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "plans": 1,
+   "first": {
+    "plan": "s06",
+    "shot": 19,
+    "t": 0.48
+   },
+   "card": null
+  },
+  {
+   "kind": "rope_bridge_broken",
+   "what": "своя модель",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "plans": 16,
+   "first": {
+    "plan": "s29",
+    "shot": 12,
+    "t": 0.5
+   },
+   "card": null
+  },
+  {
+   "kind": "rope_bridge_whole",
+   "what": "своя модель",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "plans": 19,
+   "first": {
+    "plan": "s01",
+    "shot": 1,
+    "t": 0.5
+   },
+   "card": null
+  },
+  {
+   "kind": "seagrass",
+   "what": "своя модель",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "plans": 1,
+   "first": {
+    "plan": "s42",
+    "shot": 6,
+    "t": 0.5
+   },
+   "card": null
+  },
+  {
+   "kind": "tea_table",
+   "what": "своя модель",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "plans": 4,
+   "first": {
+    "plan": "s21",
+    "shot": 1,
+    "t": 0.5
+   },
+   "card": null
+  },
+  {
+   "kind": "teacup",
+   "what": "своя модель",
+   "source": "model",
+   "use": [
+    "hand"
+   ],
+   "plans": 2,
+   "first": {
+    "plan": "s21",
+    "shot": 2,
+    "who": "BSISD",
+    "t": 0.5
+   },
+   "card": null
+  },
+  {
+   "kind": "toy_cake",
+   "what": "своя модель",
+   "source": "model",
+   "use": [
+    "hand"
+   ],
+   "plans": 1,
+   "first": {
+    "plan": "s21",
+    "shot": 11,
+    "who": "BMKP",
+    "t": 0.5
+   },
+   "card": null
+  },
+  {
+   "kind": "wheelbarrow",
+   "what": "своя модель",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "plans": 1,
+   "first": {
+    "plan": "s33",
+    "shot": 10,
+    "t": 0.5
+   },
+   "card": null
+  }
+ ],
+ "mobs": [
+  {
+   "kind": "panda",
+   "what": "моб",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "frames": [
+    "panda_baby_lie",
+    "panda_baby_roll",
+    "panda_baby_sit",
+    "panda_baby_stand",
+    "panda_baby_step1",
+    "panda_baby_step2",
+    "panda_brown_stand",
+    "panda_brown_step1",
+    "panda_brown_step2",
+    "panda_eat",
+    "panda_lie",
+    "panda_sit",
+    "panda_stand",
+    "panda_stand_tall",
+    "panda_step1",
+    "panda_step2"
+   ],
+   "plans": 20,
+   "first": {
+    "plan": "s01",
+    "shot": 1,
+    "t": 0.1
+   },
+   "card": null
+  },
+  {
+   "kind": "parrot",
+   "what": "моб",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "frames": [
+    "parrot_bonnet_flap",
+    "parrot_bonnet_perch",
+    "parrot_red_flap",
+    "parrot_red_fly",
+    "parrot_red_perch",
+    "parrot_red_sleep"
+   ],
+   "plans": 19,
+   "first": {
+    "plan": "s02",
+    "shot": 1,
+    "t": 0.5
+   },
+   "card": null
+  },
+  {
+   "kind": "turtle",
+   "what": "моб",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "frames": [
+    "turtle_baby",
+    "turtle_egg",
+    "turtle_eggs",
+    "turtle_look_down",
+    "turtle_nest_empty",
+    "turtle_stand",
+    "turtle_step1",
+    "turtle_step2"
+   ],
+   "plans": 13,
+   "first": {
+    "plan": "s02",
+    "shot": 1,
+    "t": 0.5
+   },
+   "card": null
+  }
+ ],
+ "places": []
+}

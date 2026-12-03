@@ -1,0 +1,2367 @@
+{
+ "id": "ep4-s10",
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "cast": {
+  "DAD": {
+   "role": "jj_dad",
+   "outfit": 1
+  },
+  "BJJ": {
+   "role": "jj_baby",
+   "outfit": 1,
+   "scale": 0.6
+  },
+  "BSIS": {
+   "role": "jj_sister_baby",
+   "outfit": 1,
+   "scale": 0.6
+  },
+  "BMK": {
+   "role": "mikey_baby",
+   "outfit": 1,
+   "scale": 0.6
+  },
+  "BSISD": {
+   "role": "jj_sister_baby_dark",
+   "outfit": 1,
+   "scale": 0.6
+  },
+  "CAM": {
+   "role": "villager",
+   "outfit": 1
+  }
+ },
+ "speakers": {
+  "DAD": {
+   "color": "#ffaa00"
+  },
+  "BJJ": {
+   "color": "#55ffff"
+  },
+  "BSIS": {
+   "color": "#ff55ff"
+  },
+  "BMK": {
+   "color": "#55ff55"
+  },
+  "BSISD": {
+   "color": "#ff55ff"
+  },
+  "CAM": {
+   "color": "#ffffff"
+  }
+ },
+ "life": {
+  "breath": 0,
+  "sway": 0,
+  "look": 0
+ },
+ "steps": {
+  "look": {
+   "walk": {
+    "arms": 34,
+    "lean": 0,
+    "elbow": 0
+   },
+   "run": {
+    "arms": 70,
+    "lean": 24,
+    "elbow": 45,
+    "dip": 0,
+    "brake": 18
+   }
+  }
+ },
+ "shots": [
+  {
+   "dur": 2.6,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "DAD": {
+     "place": [
+      -62,
+      2,
+      180
+     ],
+     "pose": "sit_ground",
+     "face": "joy"
+    },
+    "BJJ": {
+     "place": [
+      -58,
+      -2,
+      135
+     ],
+     "pose": "stand_smile",
+     "face": "joy"
+    },
+    "BSIS": {
+     "place": [
+      -64,
+      -4,
+      -161.565
+     ],
+     "pose": "stand_neutral",
+     "face": "anger"
+    },
+    "CAM": {
+     "place": [
+      0,
+      0,
+      0,
+      -60
+     ],
+     "pose": "stand_neutral",
+     "face": "calm"
+    }
+   },
+   "cam": {
+    "on": "DAD",
+    "eye": [
+     -53.125,
+     5.7,
+     21.032
+    ],
+    "look": [
+     -62,
+     1.2,
+     2
+    ],
+    "fov": 50
+   },
+   "light": "blocky-plain",
+   "gaze": {
+    "on": "DAD",
+    "who": [
+     "BJJ",
+     "BSIS"
+    ]
+   },
+   "props": [
+    {
+     "kind": "blanket",
+     "at": [
+      -62,
+      0.05,
+      3
+     ],
+     "yaw": 0,
+     "scale": 0.2
+    },
+    {
+     "kind": "cart",
+     "at": [
+      -72,
+      0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 0.1
+    },
+    {
+     "kind": "mikey_shell",
+     "at": [
+      -24,
+      0,
+      -6
+     ],
+     "yaw": 0,
+     "scale": 0.17
+    },
+    {
+     "kind": "rope_bridge_whole",
+     "at": [
+      0,
+      0.1,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1
+    }
+   ]
+  },
+  {
+   "dur": 1.3,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "DAD": {
+     "place": [
+      -62,
+      2,
+      -45
+     ],
+     "pose": "sit_ground",
+     "face": "joy"
+    },
+    "BJJ": {
+     "place": [
+      -58,
+      -2,
+      135
+     ],
+     "pose": "stand_smile",
+     "face": "joy",
+     "props": [
+      {
+       "kind": "ball",
+       "hand": "Right",
+       "scale": 0.08
+      }
+     ],
+     "act": [
+      {
+       "t": 0.1,
+       "face": "joy"
+      },
+      {
+       "t": 0.5,
+       "pose": "throw_up_r",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "бросает_мяч"
+      },
+      {
+       "t": 1.3,
+       "pose": "stand_neutral",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "мяч_брошен"
+      }
+     ]
+    },
+    "BSIS": {
+     "place": [
+      -64,
+      -4,
+      -108.435
+     ],
+     "pose": "stand_neutral",
+     "face": "anger"
+    },
+    "CAM": {
+     "place": [
+      0,
+      0,
+      0,
+      -60
+     ],
+     "pose": "stand_neutral",
+     "face": "calm"
+    }
+   },
+   "cam": {
+    "on": "BJJ",
+    "rig": "close",
+    "auto": false,
+    "az": -20,
+    "dist": 0.9
+   },
+   "light": "blocky-plain",
+   "gaze": {
+    "on": "BJJ",
+    "who": [
+     "DAD",
+     "BSIS"
+    ]
+   },
+   "props": [
+    {
+     "kind": "blanket",
+     "at": [
+      -62,
+      0.05,
+      3
+     ],
+     "yaw": 0,
+     "scale": 0.2
+    },
+    {
+     "kind": "cart",
+     "at": [
+      -72,
+      0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 0.1
+    },
+    {
+     "kind": "mikey_shell",
+     "at": [
+      -24,
+      0,
+      -6
+     ],
+     "yaw": 0,
+     "scale": 0.17
+    },
+    {
+     "kind": "rope_bridge_whole",
+     "at": [
+      0,
+      0.1,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1
+    }
+   ]
+  },
+  {
+   "dur": 1.1,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "DAD": {
+     "place": [
+      -62,
+      2,
+      -45
+     ],
+     "pose": "sit_ground",
+     "face": "joy"
+    },
+    "BJJ": {
+     "place": [
+      -58,
+      -2,
+      135
+     ],
+     "pose": "stand_smile",
+     "face": "joy",
+     "props": [
+      {
+       "kind": "ball",
+       "hand": "Right",
+       "scale": 0.08
+      }
+     ],
+     "act": [
+      {
+       "t": -1.2,
+       "face": "joy"
+      },
+      {
+       "t": -0.8,
+       "pose": "throw_up_r",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "бросает_мяч"
+      },
+      {
+       "t": 0,
+       "pose": "stand_neutral",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "мяч_брошен"
+      }
+     ]
+    },
+    "BSIS": {
+     "place": [
+      -64,
+      -4,
+      -108.435
+     ],
+     "pose": "stand_neutral",
+     "face": "anger"
+    },
+    "CAM": {
+     "place": [
+      0,
+      0,
+      0,
+      -60
+     ],
+     "pose": "stand_neutral",
+     "face": "calm"
+    }
+   },
+   "cam": {
+    "on": "BJJ",
+    "rig": "face",
+    "auto": false,
+    "az": 14,
+    "dist": 1.1,
+    "aim": -0.45
+   },
+   "light": "blocky-plain",
+   "gaze": {
+    "on": "BJJ",
+    "who": [
+     "DAD",
+     "BSIS"
+    ]
+   },
+   "continued": true,
+   "props": [
+    {
+     "kind": "blanket",
+     "at": [
+      -62,
+      0.05,
+      3
+     ],
+     "yaw": 0,
+     "scale": 0.2
+    },
+    {
+     "kind": "cart",
+     "at": [
+      -72,
+      0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 0.1
+    },
+    {
+     "kind": "mikey_shell",
+     "at": [
+      -24,
+      0,
+      -6
+     ],
+     "yaw": 0,
+     "scale": 0.17
+    },
+    {
+     "kind": "rope_bridge_whole",
+     "at": [
+      0,
+      0.1,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1
+    }
+   ]
+  },
+  {
+   "dur": 1.4666666666666666,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "DAD": {
+     "place": [
+      -62,
+      2,
+      -45
+     ],
+     "pose": "sit_ground",
+     "face": "joy"
+    },
+    "BJJ": {
+     "place": [
+      -58,
+      -2,
+      135
+     ],
+     "pose": "stand_smile",
+     "face": "joy",
+     "props": [
+      {
+       "kind": "ball",
+       "hand": "Right",
+       "scale": 0.08
+      }
+     ],
+     "act": [
+      {
+       "t": -2.3,
+       "face": "joy"
+      },
+      {
+       "t": -1.9,
+       "pose": "throw_up_r",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "бросает_мяч"
+      },
+      {
+       "t": -1.1,
+       "pose": "stand_neutral",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "мяч_брошен"
+      }
+     ]
+    },
+    "BSIS": {
+     "place": [
+      -64,
+      -4,
+      -108.435
+     ],
+     "pose": "stand_neutral",
+     "face": "anger"
+    },
+    "CAM": {
+     "place": [
+      0,
+      0,
+      0,
+      -60
+     ],
+     "pose": "stand_neutral",
+     "face": "calm"
+    }
+   },
+   "cam": {
+    "on": "BJJ",
+    "rig": "close",
+    "auto": false,
+    "az": -20,
+    "dist": 0.9
+   },
+   "light": "blocky-plain",
+   "gaze": {
+    "on": "BJJ",
+    "who": [
+     "DAD",
+     "BSIS"
+    ]
+   },
+   "continued": true,
+   "props": [
+    {
+     "kind": "blanket",
+     "at": [
+      -62,
+      0.05,
+      3
+     ],
+     "yaw": 0,
+     "scale": 0.2
+    },
+    {
+     "kind": "cart",
+     "at": [
+      -72,
+      0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 0.1
+    },
+    {
+     "kind": "mikey_shell",
+     "at": [
+      -24,
+      0,
+      -6
+     ],
+     "yaw": 0,
+     "scale": 0.17
+    },
+    {
+     "kind": "rope_bridge_whole",
+     "at": [
+      0,
+      0.1,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1
+    }
+   ]
+  },
+  {
+   "dur": 1.3,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "DAD": {
+     "place": [
+      -62,
+      2,
+      18.435
+     ],
+     "pose": "sit_ground",
+     "face": "joy"
+    },
+    "BJJ": {
+     "place": [
+      -58,
+      -2,
+      71.565
+     ],
+     "pose": "stand_neutral",
+     "face": "joy",
+     "props": [
+      {
+       "kind": "ball",
+       "hand": "Right",
+       "scale": 0.08
+      }
+     ]
+    },
+    "BSIS": {
+     "place": [
+      -64,
+      -4,
+      -108.435
+     ],
+     "pose": "stand_neutral",
+     "face": "anger",
+     "act": [
+      {
+       "t": 0.1,
+       "face": "anger"
+      }
+     ]
+    },
+    "CAM": {
+     "place": [
+      0,
+      0,
+      0,
+      -60
+     ],
+     "pose": "stand_neutral",
+     "face": "calm"
+    }
+   },
+   "cam": {
+    "on": "BSIS",
+    "rig": "close",
+    "auto": false,
+    "az": 20,
+    "dist": 0.9
+   },
+   "light": "blocky-plain",
+   "gaze": {
+    "on": "BSIS",
+    "who": [
+     "DAD",
+     "BJJ"
+    ]
+   },
+   "props": [
+    {
+     "kind": "blanket",
+     "at": [
+      -62,
+      0.05,
+      3
+     ],
+     "yaw": 0,
+     "scale": 0.2
+    },
+    {
+     "kind": "cart",
+     "at": [
+      -72,
+      0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 0.1
+    },
+    {
+     "kind": "mikey_shell",
+     "at": [
+      -24,
+      0,
+      -6
+     ],
+     "yaw": 0,
+     "scale": 0.17
+    },
+    {
+     "kind": "rope_bridge_whole",
+     "at": [
+      0,
+      0.1,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1
+    }
+   ]
+  },
+  {
+   "dur": 1.5,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "DAD": {
+     "place": [
+      -62,
+      2,
+      18.435
+     ],
+     "pose": "sit_ground",
+     "face": "joy"
+    },
+    "BJJ": {
+     "place": [
+      -58,
+      -2,
+      71.565
+     ],
+     "pose": "stand_neutral",
+     "face": "joy",
+     "props": [
+      {
+       "kind": "ball",
+       "hand": "Right",
+       "scale": 0.08
+      }
+     ]
+    },
+    "BSIS": {
+     "place": [
+      -64,
+      -4,
+      -108.435
+     ],
+     "pose": "stand_neutral",
+     "face": "anger",
+     "act": [
+      {
+       "t": -1.2,
+       "face": "anger"
+      }
+     ]
+    },
+    "CAM": {
+     "place": [
+      0,
+      0,
+      0,
+      -60
+     ],
+     "pose": "stand_neutral",
+     "face": "calm"
+    }
+   },
+   "cam": {
+    "on": "DAD",
+    "eye": [
+     -61.652,
+     4.4,
+     -1.067
+    ],
+    "look": [
+     -62,
+     4,
+     2
+    ],
+    "fov": 40,
+    "talk": 5,
+    "alt": {
+     "eye": [
+      -64.119,
+      4.4,
+      -0.245
+     ],
+     "look": [
+      -62,
+      4,
+      2
+     ]
+    }
+   },
+   "light": "blocky-plain",
+   "gaze": {
+    "on": "BSIS",
+    "who": [
+     "DAD",
+     "BJJ"
+    ]
+   },
+   "continued": true,
+   "props": [
+    {
+     "kind": "blanket",
+     "at": [
+      -62,
+      0.05,
+      3
+     ],
+     "yaw": 0,
+     "scale": 0.2
+    },
+    {
+     "kind": "cart",
+     "at": [
+      -72,
+      0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 0.1
+    },
+    {
+     "kind": "mikey_shell",
+     "at": [
+      -24,
+      0,
+      -6
+     ],
+     "yaw": 0,
+     "scale": 0.17
+    },
+    {
+     "kind": "rope_bridge_whole",
+     "at": [
+      0,
+      0.1,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1
+    }
+   ]
+  },
+  {
+   "dur": 1.9333333333333333,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "DAD": {
+     "place": [
+      -62,
+      2,
+      18.435
+     ],
+     "pose": "sit_ground",
+     "face": "joy"
+    },
+    "BJJ": {
+     "place": [
+      -58,
+      -2,
+      71.565
+     ],
+     "pose": "stand_neutral",
+     "face": "joy",
+     "props": [
+      {
+       "kind": "ball",
+       "hand": "Right",
+       "scale": 0.08
+      }
+     ]
+    },
+    "BSIS": {
+     "place": [
+      -64,
+      -4,
+      -108.435
+     ],
+     "pose": "stand_neutral",
+     "face": "anger",
+     "act": [
+      {
+       "t": -2.7,
+       "face": "anger"
+      }
+     ]
+    },
+    "CAM": {
+     "place": [
+      0,
+      0,
+      0,
+      -60
+     ],
+     "pose": "stand_neutral",
+     "face": "calm"
+    }
+   },
+   "cam": {
+    "on": "BSIS",
+    "eye": [
+     -50.708,
+     4.6,
+     -5.097
+    ],
+    "look": [
+     -63,
+     2.6,
+     -1
+    ],
+    "fov": 50,
+    "talk": 5,
+    "alt": {
+     "eye": [
+      -75.292,
+      4.6,
+      3.097
+     ],
+     "look": [
+      -63,
+      2.6,
+      -1
+     ]
+    }
+   },
+   "light": "blocky-plain",
+   "gaze": {
+    "on": "BSIS",
+    "who": [
+     "DAD",
+     "BJJ"
+    ]
+   },
+   "continued": true,
+   "props": [
+    {
+     "kind": "blanket",
+     "at": [
+      -62,
+      0.05,
+      3
+     ],
+     "yaw": 0,
+     "scale": 0.2
+    },
+    {
+     "kind": "cart",
+     "at": [
+      -72,
+      0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 0.1
+    },
+    {
+     "kind": "mikey_shell",
+     "at": [
+      -24,
+      0,
+      -6
+     ],
+     "yaw": 0,
+     "scale": 0.17
+    },
+    {
+     "kind": "rope_bridge_whole",
+     "at": [
+      0,
+      0.1,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1
+    }
+   ]
+  },
+  {
+   "dur": 2.4,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BSIS": {
+     "place": [
+      -64,
+      -4,
+      -108.435
+     ],
+     "pose": "stand_neutral",
+     "face": "anger",
+     "act": [
+      {
+       "t": 0.8,
+       "face": "surprise"
+      },
+      {
+       "t": 0.8,
+       "pose": "jolt_startle",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "мимо_катится_шар"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BSIS",
+    "rig": "wide",
+    "auto": false,
+    "az": -28,
+    "dist": 0.78
+   },
+   "fx": [
+    {
+     "type": "emote",
+     "on": "BSIS",
+     "t": 0.9,
+     "icon": "exclaim",
+     "dur": 1,
+     "seed": 1048
+    }
+   ],
+   "light": "blocky-plain",
+   "props": [
+    {
+     "kind": "blanket",
+     "at": [
+      -62,
+      0.05,
+      3
+     ],
+     "yaw": 0,
+     "scale": 0.2
+    },
+    {
+     "kind": "cart",
+     "at": [
+      -72,
+      0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 0.1
+    },
+    {
+     "kind": "mikey_shell",
+     "at": [
+      -24,
+      0,
+      -6
+     ],
+     "yaw": 0,
+     "scale": 0.17,
+     "t1": 0.1
+    },
+    {
+     "kind": "mikey_shell",
+     "at": [
+      -24,
+      0,
+      -6
+     ],
+     "yaw": 123.69,
+     "scale": 0.17,
+     "to": [
+      -25,
+      0,
+      -5.333
+     ],
+     "tm": 0.1,
+     "dur": 0.183,
+     "t0": 0.1,
+     "t1": 0.283
+    },
+    {
+     "kind": "mikey_shell",
+     "at": [
+      -25,
+      0,
+      -5.333
+     ],
+     "yaw": 123.69,
+     "scale": 0.17,
+     "to": [
+      -26,
+      0,
+      -4.667
+     ],
+     "tm": 0.283,
+     "dur": 0.183,
+     "t0": 0.283,
+     "t1": 0.467
+    },
+    {
+     "kind": "mikey_shell",
+     "at": [
+      -26,
+      0,
+      -4.667
+     ],
+     "yaw": 123.69,
+     "scale": 0.17,
+     "to": [
+      -27,
+      0,
+      -4
+     ],
+     "tm": 0.467,
+     "dur": 0.183,
+     "t0": 0.467,
+     "t1": 0.65
+    },
+    {
+     "kind": "mikey_shell",
+     "at": [
+      -27,
+      0,
+      -4
+     ],
+     "yaw": 123.69,
+     "scale": 0.17,
+     "to": [
+      -28,
+      0,
+      -3.333
+     ],
+     "tm": 0.65,
+     "dur": 0.183,
+     "t0": 0.65,
+     "t1": 0.833
+    },
+    {
+     "kind": "mikey_shell",
+     "at": [
+      -28,
+      0,
+      -3.333
+     ],
+     "yaw": 123.69,
+     "scale": 0.17,
+     "to": [
+      -29,
+      0,
+      -2.667
+     ],
+     "tm": 0.833,
+     "dur": 0.183,
+     "t0": 0.833,
+     "t1": 1.017
+    },
+    {
+     "kind": "mikey_shell",
+     "at": [
+      -29,
+      0,
+      -2.667
+     ],
+     "yaw": 123.69,
+     "scale": 0.17,
+     "to": [
+      -30,
+      0,
+      -2
+     ],
+     "tm": 1.017,
+     "dur": 0.183,
+     "t0": 1.017,
+     "t1": 1.2
+    },
+    {
+     "kind": "mikey_shell",
+     "at": [
+      -30,
+      0,
+      -2
+     ],
+     "yaw": -146.31,
+     "scale": 0.17,
+     "to": [
+      -29.333,
+      0,
+      -1
+     ],
+     "tm": 1.2,
+     "dur": 0.183,
+     "t0": 1.2,
+     "t1": 1.383
+    },
+    {
+     "kind": "mikey_shell",
+     "at": [
+      -29.333,
+      0,
+      -1
+     ],
+     "yaw": -146.31,
+     "scale": 0.17,
+     "to": [
+      -28.667,
+      0,
+      0
+     ],
+     "tm": 1.383,
+     "dur": 0.183,
+     "t0": 1.383,
+     "t1": 1.567
+    },
+    {
+     "kind": "mikey_shell",
+     "at": [
+      -28.667,
+      0,
+      0
+     ],
+     "yaw": -146.31,
+     "scale": 0.17,
+     "to": [
+      -28,
+      0,
+      1
+     ],
+     "tm": 1.567,
+     "dur": 0.183,
+     "t0": 1.567,
+     "t1": 1.75
+    },
+    {
+     "kind": "mikey_shell",
+     "at": [
+      -28,
+      0,
+      1
+     ],
+     "yaw": -146.31,
+     "scale": 0.17,
+     "to": [
+      -27.333,
+      0,
+      2
+     ],
+     "tm": 1.75,
+     "dur": 0.183,
+     "t0": 1.75,
+     "t1": 1.933
+    },
+    {
+     "kind": "mikey_shell",
+     "at": [
+      -27.333,
+      0,
+      2
+     ],
+     "yaw": -146.31,
+     "scale": 0.17,
+     "to": [
+      -26.667,
+      0,
+      3
+     ],
+     "tm": 1.933,
+     "dur": 0.183,
+     "t0": 1.933,
+     "t1": 2.117
+    },
+    {
+     "kind": "mikey_shell",
+     "at": [
+      -26.667,
+      0,
+      3
+     ],
+     "yaw": -146.31,
+     "scale": 0.17,
+     "to": [
+      -26,
+      0,
+      4
+     ],
+     "tm": 2.117,
+     "dur": 0.183,
+     "t0": 2.117,
+     "t1": 2.3
+    },
+    {
+     "kind": "mikey_shell",
+     "at": [
+      -26,
+      0,
+      4
+     ],
+     "yaw": -146.31,
+     "scale": 0.17,
+     "to": [
+      -26,
+      0,
+      4
+     ],
+     "tm": 2.3,
+     "dur": 0.1,
+     "spin": 49.091,
+     "t0": 2.3
+    },
+    {
+     "kind": "rope_bridge_whole",
+     "at": [
+      0,
+      0.1,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1
+    }
+   ]
+  },
+  {
+   "dur": 1.8666666666666667,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "DAD": {
+     "place": [
+      -62,
+      2,
+      18.435
+     ],
+     "pose": "sit_ground",
+     "face": "joy"
+    },
+    "BJJ": {
+     "place": [
+      -58,
+      -2,
+      71.565
+     ],
+     "pose": "stand_neutral",
+     "face": "joy",
+     "props": [
+      {
+       "kind": "ball",
+       "hand": "Right",
+       "scale": 0.08
+      }
+     ]
+    },
+    "BSIS": {
+     "place": [
+      -64,
+      -4,
+      -108.435
+     ],
+     "pose": "jolt_startle",
+     "face": "surprise",
+     "act": [
+      {
+       "t": 0.2,
+       "face": "joy"
+      },
+      {
+       "t": 0.9,
+       "pose": "stand_neutral",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
+     ]
+    },
+    "CAM": {
+     "place": [
+      0,
+      0,
+      0,
+      -60
+     ],
+     "pose": "stand_neutral",
+     "face": "calm"
+    }
+   },
+   "cam": {
+    "on": "BSIS",
+    "rig": "face",
+    "auto": false,
+    "az": 8,
+    "dist": 0.9,
+    "aim": -0.45
+   },
+   "fx": [
+    {
+     "type": "sparkles",
+     "on": "BSIS",
+     "t": 0.2,
+     "count": 4,
+     "key": "face joy",
+     "auto": true,
+     "seed": 1179
+    }
+   ],
+   "light": "blocky-plain",
+   "gaze": {
+    "on": "BSIS",
+    "who": [
+     "DAD",
+     "BJJ"
+    ]
+   },
+   "props": [
+    {
+     "kind": "blanket",
+     "at": [
+      -62,
+      0.05,
+      3
+     ],
+     "yaw": 0,
+     "scale": 0.2
+    },
+    {
+     "kind": "cart",
+     "at": [
+      -72,
+      0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 0.1
+    },
+    {
+     "kind": "mikey_shell",
+     "at": [
+      -26,
+      0,
+      4
+     ],
+     "yaw": 933.69,
+     "scale": 0.17
+    },
+    {
+     "kind": "rope_bridge_whole",
+     "at": [
+      0,
+      0.1,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1
+    }
+   ]
+  },
+  {
+   "dur": 1.9666666666666666,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "DAD": {
+     "place": [
+      -62,
+      2,
+      18.435
+     ],
+     "pose": "sit_ground",
+     "face": "joy"
+    },
+    "BJJ": {
+     "place": [
+      -58,
+      -2,
+      71.565
+     ],
+     "pose": "stand_neutral",
+     "face": "joy",
+     "props": [
+      {
+       "kind": "ball",
+       "hand": "Right",
+       "scale": 0.08
+      }
+     ]
+    },
+    "BSIS": {
+     "place": [
+      -64,
+      -4,
+      -108.435
+     ],
+     "pose": "jolt_startle",
+     "face": "surprise",
+     "act": [
+      {
+       "t": -1.667,
+       "face": "joy"
+      },
+      {
+       "t": -0.967,
+       "pose": "stand_neutral",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
+     ]
+    },
+    "CAM": {
+     "place": [
+      0,
+      0,
+      0,
+      -60
+     ],
+     "pose": "stand_neutral",
+     "face": "calm"
+    }
+   },
+   "cam": {
+    "on": "DAD",
+    "eye": [
+     -61.652,
+     4.4,
+     -1.067
+    ],
+    "look": [
+     -62,
+     4,
+     2
+    ],
+    "fov": 40,
+    "talk": 9,
+    "alt": {
+     "eye": [
+      -64.119,
+      4.4,
+      -0.245
+     ],
+     "look": [
+      -62,
+      4,
+      2
+     ]
+    }
+   },
+   "light": "blocky-plain",
+   "gaze": {
+    "on": "BSIS",
+    "who": [
+     "DAD",
+     "BJJ"
+    ]
+   },
+   "continued": true,
+   "fx": [
+    {
+     "type": "sparkles",
+     "on": "BSIS",
+     "t": -1.667,
+     "count": 4,
+     "key": "face joy",
+     "auto": true,
+     "seed": 1179
+    }
+   ],
+   "props": [
+    {
+     "kind": "blanket",
+     "at": [
+      -62,
+      0.05,
+      3
+     ],
+     "yaw": 0,
+     "scale": 0.2
+    },
+    {
+     "kind": "cart",
+     "at": [
+      -72,
+      0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 0.1
+    },
+    {
+     "kind": "mikey_shell",
+     "at": [
+      -26,
+      0,
+      4
+     ],
+     "yaw": 933.69,
+     "scale": 0.17
+    },
+    {
+     "kind": "rope_bridge_whole",
+     "at": [
+      0,
+      0.1,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1
+    }
+   ]
+  },
+  {
+   "dur": 1.7,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "DAD": {
+     "place": [
+      -62,
+      2,
+      18.435
+     ],
+     "pose": "sit_ground",
+     "face": "joy"
+    },
+    "BJJ": {
+     "place": [
+      -58,
+      -2,
+      71.565
+     ],
+     "pose": "stand_neutral",
+     "face": "joy",
+     "props": [
+      {
+       "kind": "ball",
+       "hand": "Right",
+       "scale": 0.08
+      }
+     ]
+    },
+    "BSIS": {
+     "place": [
+      -64,
+      -4,
+      -108.435
+     ],
+     "pose": "stand_neutral",
+     "face": "joy",
+     "act": [
+      {
+       "t": 0.3,
+       "face": "smug"
+      }
+     ]
+    },
+    "CAM": {
+     "place": [
+      0,
+      0,
+      0,
+      -60
+     ],
+     "pose": "stand_neutral",
+     "face": "calm"
+    }
+   },
+   "cam": {
+    "on": "BSIS",
+    "rig": "close",
+    "auto": false,
+    "az": 30,
+    "dist": 0.9
+   },
+   "light": "blocky-plain",
+   "gaze": {
+    "on": "BSIS",
+    "who": [
+     "DAD",
+     "BJJ"
+    ]
+   },
+   "props": [
+    {
+     "kind": "blanket",
+     "at": [
+      -62,
+      0.05,
+      3
+     ],
+     "yaw": 0,
+     "scale": 0.2
+    },
+    {
+     "kind": "cart",
+     "at": [
+      -72,
+      0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 0.1
+    },
+    {
+     "kind": "mikey_shell",
+     "at": [
+      -26,
+      0,
+      4
+     ],
+     "yaw": 0,
+     "scale": 0.17
+    },
+    {
+     "kind": "rope_bridge_whole",
+     "at": [
+      0,
+      0.1,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1
+    }
+   ]
+  },
+  {
+   "dur": 1.4333333333333333,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "DAD": {
+     "place": [
+      -62,
+      2,
+      18.435
+     ],
+     "pose": "sit_ground",
+     "face": "joy"
+    },
+    "BJJ": {
+     "place": [
+      -58,
+      -2,
+      71.565
+     ],
+     "pose": "stand_neutral",
+     "face": "joy",
+     "props": [
+      {
+       "kind": "ball",
+       "hand": "Right",
+       "scale": 0.08
+      }
+     ]
+    },
+    "BSIS": {
+     "place": [
+      -64,
+      -4,
+      -108.435
+     ],
+     "pose": "stand_neutral",
+     "face": "joy",
+     "act": [
+      {
+       "t": -1.4,
+       "face": "smug"
+      }
+     ]
+    },
+    "CAM": {
+     "place": [
+      0,
+      0,
+      0,
+      -60
+     ],
+     "pose": "stand_neutral",
+     "face": "calm"
+    }
+   },
+   "cam": {
+    "on": "DAD",
+    "eye": [
+     -61.652,
+     4.4,
+     -1.067
+    ],
+    "look": [
+     -62,
+     4,
+     2
+    ],
+    "fov": 40,
+    "talk": 11,
+    "alt": {
+     "eye": [
+      -64.119,
+      4.4,
+      -0.245
+     ],
+     "look": [
+      -62,
+      4,
+      2
+     ]
+    }
+   },
+   "light": "blocky-plain",
+   "gaze": {
+    "on": "BSIS",
+    "who": [
+     "DAD",
+     "BJJ"
+    ]
+   },
+   "continued": true,
+   "props": [
+    {
+     "kind": "blanket",
+     "at": [
+      -62,
+      0.05,
+      3
+     ],
+     "yaw": 0,
+     "scale": 0.2
+    },
+    {
+     "kind": "cart",
+     "at": [
+      -72,
+      0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 0.1
+    },
+    {
+     "kind": "mikey_shell",
+     "at": [
+      -26,
+      0,
+      4
+     ],
+     "yaw": 0,
+     "scale": 0.17
+    },
+    {
+     "kind": "rope_bridge_whole",
+     "at": [
+      0,
+      0.1,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1
+    }
+   ]
+  },
+  {
+   "dur": 1.5333333333333334,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "DAD": {
+     "place": [
+      -62,
+      2,
+      18.435
+     ],
+     "pose": "sit_ground",
+     "face": "joy"
+    },
+    "BJJ": {
+     "place": [
+      -58,
+      -2,
+      71.565
+     ],
+     "pose": "stand_neutral",
+     "face": "joy",
+     "props": [
+      {
+       "kind": "ball",
+       "hand": "Right",
+       "scale": 0.08
+      }
+     ]
+    },
+    "BSIS": {
+     "place": [
+      -64,
+      -4,
+      -108.435
+     ],
+     "pose": "stand_neutral",
+     "face": "joy",
+     "act": [
+      {
+       "t": -2.833,
+       "face": "smug"
+      }
+     ]
+    },
+    "CAM": {
+     "place": [
+      0,
+      0,
+      0,
+      -60
+     ],
+     "pose": "stand_neutral",
+     "face": "calm"
+    }
+   },
+   "cam": {
+    "on": "BSIS",
+    "eye": [
+     -50.708,
+     4.6,
+     -5.097
+    ],
+    "look": [
+     -63,
+     2.6,
+     -1
+    ],
+    "fov": 50,
+    "talk": 11,
+    "alt": {
+     "eye": [
+      -75.292,
+      4.6,
+      3.097
+     ],
+     "look": [
+      -63,
+      2.6,
+      -1
+     ]
+    }
+   },
+   "light": "blocky-plain",
+   "gaze": {
+    "on": "BSIS",
+    "who": [
+     "DAD",
+     "BJJ"
+    ]
+   },
+   "continued": true,
+   "props": [
+    {
+     "kind": "blanket",
+     "at": [
+      -62,
+      0.05,
+      3
+     ],
+     "yaw": 0,
+     "scale": 0.2
+    },
+    {
+     "kind": "cart",
+     "at": [
+      -72,
+      0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 0.1
+    },
+    {
+     "kind": "mikey_shell",
+     "at": [
+      -26,
+      0,
+      4
+     ],
+     "yaw": 0,
+     "scale": 0.17
+    },
+    {
+     "kind": "rope_bridge_whole",
+     "at": [
+      0,
+      0.1,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1
+    }
+   ]
+  },
+  {
+   "dur": 1,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BSISD": {
+     "place": [
+      -64,
+      -4,
+      -90
+     ],
+     "face": "smug"
+    }
+   },
+   "cam": {
+    "on": "BSISD",
+    "rig": "face",
+    "auto": false,
+    "az": -8,
+    "dist": 0.9,
+    "aim": -0.45
+   },
+   "fx": [
+    {
+     "type": "flash",
+     "on": "BSISD",
+     "t": 0.2,
+     "color": [
+      255,
+      60,
+      60
+     ],
+     "seed": 1834
+    },
+    {
+     "type": "spell",
+     "on": "BSISD",
+     "t": 0.2,
+     "dur": 1.6,
+     "color": [
+      255,
+      40,
+      40
+     ],
+     "seed": 1835
+    }
+   ],
+   "light": "blocky-plain",
+   "props": [
+    {
+     "kind": "blanket",
+     "at": [
+      -62,
+      0.05,
+      3
+     ],
+     "yaw": 0,
+     "scale": 0.2
+    },
+    {
+     "kind": "cart",
+     "at": [
+      -72,
+      0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 0.1
+    },
+    {
+     "kind": "rope_bridge_whole",
+     "at": [
+      0,
+      0.1,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1
+    }
+   ]
+  },
+  {
+   "dur": 2.1666666666666665,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BSISD": {
+     "place": [
+      -64,
+      -4,
+      -90
+     ],
+     "face": "smug",
+     "act": [
+      {
+       "t": 1.047,
+       "pose": "idle_relaxed",
+       "dur": 0.45,
+       "ease": "smooth"
+      },
+      {
+       "t": 1.767,
+       "pose": "stand_neutral",
+       "dur": 0.45,
+       "ease": "smooth"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BSISD",
+    "rig": "close",
+    "auto": false,
+    "az": 20,
+    "dist": 0.9
+   },
+   "light": "blocky-plain",
+   "continued": true,
+   "fx": [
+    {
+     "type": "flash",
+     "on": "BSISD",
+     "t": -0.8,
+     "color": [
+      255,
+      60,
+      60
+     ],
+     "seed": 1834
+    },
+    {
+     "type": "spell",
+     "on": "BSISD",
+     "t": -0.8,
+     "dur": 1.6,
+     "color": [
+      255,
+      40,
+      40
+     ],
+     "seed": 1835
+    }
+   ],
+   "props": [
+    {
+     "kind": "blanket",
+     "at": [
+      -62,
+      0.05,
+      3
+     ],
+     "yaw": 0,
+     "scale": 0.2
+    },
+    {
+     "kind": "cart",
+     "at": [
+      -72,
+      0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 0.1
+    },
+    {
+     "kind": "rope_bridge_whole",
+     "at": [
+      0,
+      0.1,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1
+    }
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "t": 0.18,
+   "who": "DAD",
+   "text": "Fresh air! Sandwiches! No red eyes! A perfect day!",
+   "sub": false
+  },
+  {
+   "t": 3.6,
+   "who": "BJJ",
+   "text": "Sis, catch! Come on, play with me!",
+   "sub": false
+  },
+  {
+   "t": 6.647,
+   "who": "BSIS",
+   "text": "Balls are boring. Sandwiches are boring. Everything is boring.",
+   "sub": false
+  },
+  {
+   "t": 11.38,
+   "who": "BMK",
+   "text": "Wheee!",
+   "sub": false
+  },
+  {
+   "t": 13.78,
+   "who": "BSIS",
+   "text": "What is THAT? It's round. It's green. It rolls!",
+   "sub": false
+  },
+  {
+   "t": 17.613,
+   "who": "BSIS",
+   "text": "A green panda. The only one in the world. And nobody has one.",
+   "sub": false
+  },
+  {
+   "t": 22.28,
+   "who": "BSISD",
+   "text": "I... WANT... IT.",
+   "sub": false
+  }
+ ],
+ "captions": [],
+ "audio": {
+  "sources": {
+   "game": "E:\\Манйкрафт Анимации Майзен\\series\\sounds",
+   "voice": "C:\\Users\\LUCKY\\ai-voice\\work\\ep4-pandas"
+  },
+  "cues": [
+   {
+    "t": 0.2,
+    "file": "E:\\Манйкрафт Анимации Майзен\\series\\sounds\\note\\flute.ogg",
+    "gain": -10
+   },
+   {
+    "t": 23.3,
+    "file": "E:\\Манйкрафт Анимации Майзен\\series\\sounds\\note\\bassattack.ogg",
+    "gain": -3
+   }
+  ],
+  "music": {
+   "file": "E:\\Манйкрафт Анимации Майзен\\series\\sounds\\music-km\\Sneaky Snitch.mp3",
+   "gain": -9,
+   "fadeIn": 0.6,
+   "fadeOut": 1.2
+  }
+ },
+ "lens": "hold",
+ "accept": [
+  {
+   "gap": "wall mikey_shell@8",
+   "why": "часть тела задевает блок рядом: влезает на дерево, сидит у стены, в бочке"
+  },
+  {
+   "gap": "ground CAM@1",
+   "why": "держатель объектива под землёй, его не видно"
+  },
+  {
+   "gap": "ground CAM@2",
+   "why": "держатель объектива под землёй, его не видно"
+  },
+  {
+   "gap": "ground CAM@3",
+   "why": "держатель объектива под землёй, его не видно"
+  },
+  {
+   "gap": "ground CAM@4",
+   "why": "держатель объектива под землёй, его не видно"
+  },
+  {
+   "gap": "ground CAM@5",
+   "why": "держатель объектива под землёй, его не видно"
+  },
+  {
+   "gap": "ground CAM@6",
+   "why": "держатель объектива под землёй, его не видно"
+  },
+  {
+   "gap": "ground CAM@7",
+   "why": "держатель объектива под землёй, его не видно"
+  },
+  {
+   "gap": "ground CAM@8",
+   "why": "держатель объектива под землёй, его не видно"
+  },
+  {
+   "gap": "ground CAM@9",
+   "why": "держатель объектива под землёй, его не видно"
+  },
+  {
+   "gap": "ground CAM@10",
+   "why": "держатель объектива под землёй, его не видно"
+  },
+  {
+   "gap": "ground CAM@11",
+   "why": "держатель объектива под землёй, его не видно"
+  },
+  {
+   "gap": "ground CAM@12",
+   "why": "держатель объектива под землёй, его не видно"
+  },
+  {
+   "gap": "ground CAM@13",
+   "why": "держатель объектива под землёй, его не видно"
+  },
+  {
+   "gap": "ground CAM@14",
+   "why": "держатель объектива под землёй, его не видно"
+  },
+  {
+   "gap": "ground CAM@15",
+   "why": "держатель объектива под землёй, его не видно"
+  }
+ ],
+ "_steps": [
+  {
+   "id": "1",
+   "t": 0
+  }
+ ],
+ "_notes": [
+  "план 2: длинный план с репликой разрезан на 1.30 с ракурсом close",
+  "план 3: длинный план с репликой разрезан на 2.40 с ракурсом medium",
+  "план 5: разговор BSIS 4.1 с разрезан на 3 планов: слушатель DAD, общий план, говорящий",
+  "план 9: разговор BSIS 3.2 с разрезан на 2 планов: слушатель DAD, общий план, говорящий",
+  "план 11: разговор BSIS 4.1 с разрезан на 3 планов: слушатель DAD, общий план, говорящий",
+  "план 14: длинный план с репликой разрезан на 1.00 с ракурсом medium"
+ ],
+ "title": "Обрыв: пикник и «зелёная панда»",
+ "_beatOf": [
+  0,
+  1,
+  1,
+  1,
+  2,
+  2,
+  2,
+  3,
+  4,
+  4,
+  5,
+  5,
+  5,
+  6,
+  6
+ ]
+}
