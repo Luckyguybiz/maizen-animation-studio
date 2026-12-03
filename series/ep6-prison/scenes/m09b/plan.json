@@ -58,7 +58,7 @@
  },
  "shots": [
   {
-   "dur": 0.6,
+   "dur": 2.2,
    "at": [
     0,
     0,
@@ -132,8 +132,7 @@
     "rig": "wide",
     "auto": false,
     "az": 28,
-    "dist": 0.78,
-    "action": true
+    "dist": 0.78
    },
    "fx": [
     {
@@ -261,622 +260,7 @@
    ]
   },
   {
-   "dur": 0.5,
-   "at": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "actors": {
-    "JJP": {
-     "place": [
-      16,
-      4,
-      -90
-     ],
-     "pose": "run_scared",
-     "face": "fear",
-     "act": [
-      {
-       "t": -0.5,
-       "walk": [
-        [
-         30,
-         4
-        ]
-       ],
-       "gait": "run"
-      }
-     ]
-    },
-    "MIKP": {
-     "place": [
-      12,
-      8,
-      -45
-     ],
-     "pose": "run_scared",
-     "face": "fear",
-     "act": [
-      {
-       "t": -0.5,
-       "walk": [
-        [
-         28,
-         9
-        ]
-       ],
-       "gait": "run"
-      }
-     ]
-    },
-    "GRD": {
-     "place": [
-      42,
-      2,
-      94.399
-     ],
-     "pose": "stand_neutral",
-     "face": "anger"
-    },
-    "GRD2": {
-     "place": [
-      42,
-      10,
-      77.005
-     ],
-     "pose": "stand_neutral",
-     "face": "anger"
-    }
-   },
-   "cam": {
-    "on": "JJP",
-    "rig": "medium",
-    "auto": false,
-    "az": -158,
-    "dist": 0.8,
-    "track": true,
-    "action": true
-   },
-   "light": "blocky-plain",
-   "gaze": {
-    "on": "JJP",
-    "who": [
-     "MIKP",
-     "GRD",
-     "GRD2"
-    ]
-   },
-   "continued": true,
-   "fx": [
-    {
-     "type": "dust",
-     "on": "JJP",
-     "t": -0.3,
-     "tex": "stone_bricks",
-     "seed": 131
-    },
-    {
-     "type": "crumbs",
-     "on": "JJP",
-     "t": -0.45,
-     "tex": "stone_bricks",
-     "count": 5,
-     "speed": 2.6,
-     "up": 4.5,
-     "key": "run",
-     "auto": true,
-     "seed": 132
-    },
-    {
-     "type": "crumbs",
-     "on": "MIKP",
-     "t": -0.45,
-     "tex": "stone_bricks",
-     "count": 5,
-     "speed": 2.6,
-     "up": 4.5,
-     "key": "run",
-     "auto": true,
-     "seed": 133
-    },
-    {
-     "type": "kick",
-     "on": "JJP",
-     "t": -0.35,
-     "dur": 1.95,
-     "tex": "stone_bricks",
-     "key": "run",
-     "auto": true,
-     "seed": 134
-    },
-    {
-     "type": "kick",
-     "on": "MIKP",
-     "t": -0.35,
-     "dur": 1.95,
-     "tex": "stone_bricks",
-     "key": "run",
-     "auto": true,
-     "seed": 135
-    }
-   ],
-   "props": [
-    {
-     "kind": "prison_bench",
-     "at": [
-      5,
-      0,
-      -27
-     ],
-     "yaw": 90,
-     "scale": 0.55
-    },
-    {
-     "kind": "prison_bench",
-     "at": [
-      54,
-      0,
-      -27
-     ],
-     "yaw": 90,
-     "scale": 0.55
-    },
-    {
-     "kind": "alarm_lamp",
-     "at": [
-      6.5,
-      0,
-      14
-     ],
-     "yaw": 0,
-     "scale": 0.75
-    },
-    {
-     "kind": "alarm_lamp",
-     "at": [
-      53.5,
-      0,
-      14
-     ],
-     "yaw": 0,
-     "scale": 0.75
-    },
-    {
-     "kind": "cell_door",
-     "at": [
-      12.875,
-      0,
-      -13.75
-     ],
-     "scale": 1,
-     "yaw": 0
-    },
-    {
-     "kind": "cell_door",
-     "at": [
-      42.875,
-      0,
-      -13.75
-     ],
-     "scale": 1,
-     "yaw": 0
-    }
-   ]
-  },
-  {
-   "dur": 0.5,
-   "at": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "actors": {
-    "JJP": {
-     "place": [
-      16,
-      4,
-      -90
-     ],
-     "pose": "run_scared",
-     "face": "fear",
-     "act": [
-      {
-       "t": -1,
-       "walk": [
-        [
-         30,
-         4
-        ]
-       ],
-       "gait": "run"
-      }
-     ]
-    },
-    "MIKP": {
-     "place": [
-      12,
-      8,
-      -45
-     ],
-     "pose": "run_scared",
-     "face": "fear",
-     "act": [
-      {
-       "t": -1,
-       "walk": [
-        [
-         28,
-         9
-        ]
-       ],
-       "gait": "run"
-      }
-     ]
-    },
-    "GRD": {
-     "place": [
-      42,
-      2,
-      94.399
-     ],
-     "pose": "stand_neutral",
-     "face": "anger"
-    },
-    "GRD2": {
-     "place": [
-      42,
-      10,
-      77.005
-     ],
-     "pose": "stand_neutral",
-     "face": "anger"
-    }
-   },
-   "cam": {
-    "on": "JJP",
-    "rig": "medium",
-    "auto": false,
-    "az": 80,
-    "dist": 0.8,
-    "track": true,
-    "action": true
-   },
-   "light": "blocky-plain",
-   "gaze": {
-    "on": "JJP",
-    "who": [
-     "MIKP",
-     "GRD",
-     "GRD2"
-    ]
-   },
-   "continued": true,
-   "fx": [
-    {
-     "type": "dust",
-     "on": "JJP",
-     "t": -0.8,
-     "tex": "stone_bricks",
-     "seed": 131
-    },
-    {
-     "type": "crumbs",
-     "on": "JJP",
-     "t": -0.95,
-     "tex": "stone_bricks",
-     "count": 5,
-     "speed": 2.6,
-     "up": 4.5,
-     "key": "run",
-     "auto": true,
-     "seed": 132
-    },
-    {
-     "type": "crumbs",
-     "on": "MIKP",
-     "t": -0.95,
-     "tex": "stone_bricks",
-     "count": 5,
-     "speed": 2.6,
-     "up": 4.5,
-     "key": "run",
-     "auto": true,
-     "seed": 133
-    },
-    {
-     "type": "kick",
-     "on": "JJP",
-     "t": -0.85,
-     "dur": 1.95,
-     "tex": "stone_bricks",
-     "key": "run",
-     "auto": true,
-     "seed": 134
-    },
-    {
-     "type": "kick",
-     "on": "MIKP",
-     "t": -0.85,
-     "dur": 1.95,
-     "tex": "stone_bricks",
-     "key": "run",
-     "auto": true,
-     "seed": 135
-    }
-   ],
-   "props": [
-    {
-     "kind": "prison_bench",
-     "at": [
-      5,
-      0,
-      -27
-     ],
-     "yaw": 90,
-     "scale": 0.55
-    },
-    {
-     "kind": "prison_bench",
-     "at": [
-      54,
-      0,
-      -27
-     ],
-     "yaw": 90,
-     "scale": 0.55
-    },
-    {
-     "kind": "alarm_lamp",
-     "at": [
-      6.5,
-      0,
-      14
-     ],
-     "yaw": 0,
-     "scale": 0.75
-    },
-    {
-     "kind": "alarm_lamp",
-     "at": [
-      53.5,
-      0,
-      14
-     ],
-     "yaw": 0,
-     "scale": 0.75
-    },
-    {
-     "kind": "cell_door",
-     "at": [
-      12.875,
-      0,
-      -13.75
-     ],
-     "scale": 1,
-     "yaw": 0
-    },
-    {
-     "kind": "cell_door",
-     "at": [
-      42.875,
-      0,
-      -13.75
-     ],
-     "scale": 1,
-     "yaw": 0
-    }
-   ]
-  },
-  {
-   "dur": 0.6,
-   "at": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "actors": {
-    "JJP": {
-     "place": [
-      16,
-      4,
-      -90
-     ],
-     "pose": "run_scared",
-     "face": "fear",
-     "act": [
-      {
-       "t": -1.5,
-       "walk": [
-        [
-         30,
-         4
-        ]
-       ],
-       "gait": "run"
-      }
-     ]
-    },
-    "MIKP": {
-     "place": [
-      12,
-      8,
-      -45
-     ],
-     "pose": "run_scared",
-     "face": "fear",
-     "act": [
-      {
-       "t": -1.5,
-       "walk": [
-        [
-         28,
-         9
-        ]
-       ],
-       "gait": "run"
-      }
-     ]
-    },
-    "GRD": {
-     "place": [
-      42,
-      2,
-      94.399
-     ],
-     "pose": "stand_neutral",
-     "face": "anger"
-    },
-    "GRD2": {
-     "place": [
-      42,
-      10,
-      77.005
-     ],
-     "pose": "stand_neutral",
-     "face": "anger"
-    }
-   },
-   "cam": {
-    "on": "JJP",
-    "rig": "medium",
-    "auto": false,
-    "az": -24,
-    "dist": 0.8,
-    "track": true,
-    "action": true
-   },
-   "light": "blocky-plain",
-   "gaze": {
-    "on": "JJP",
-    "who": [
-     "MIKP",
-     "GRD",
-     "GRD2"
-    ]
-   },
-   "continued": true,
-   "fx": [
-    {
-     "type": "dust",
-     "on": "JJP",
-     "t": -1.3,
-     "tex": "stone_bricks",
-     "seed": 131
-    },
-    {
-     "type": "crumbs",
-     "on": "JJP",
-     "t": -1.45,
-     "tex": "stone_bricks",
-     "count": 5,
-     "speed": 2.6,
-     "up": 4.5,
-     "key": "run",
-     "auto": true,
-     "seed": 132
-    },
-    {
-     "type": "crumbs",
-     "on": "MIKP",
-     "t": -1.45,
-     "tex": "stone_bricks",
-     "count": 5,
-     "speed": 2.6,
-     "up": 4.5,
-     "key": "run",
-     "auto": true,
-     "seed": 133
-    },
-    {
-     "type": "kick",
-     "on": "JJP",
-     "t": -1.35,
-     "dur": 1.95,
-     "tex": "stone_bricks",
-     "key": "run",
-     "auto": true,
-     "seed": 134
-    },
-    {
-     "type": "kick",
-     "on": "MIKP",
-     "t": -1.35,
-     "dur": 1.95,
-     "tex": "stone_bricks",
-     "key": "run",
-     "auto": true,
-     "seed": 135
-    }
-   ],
-   "props": [
-    {
-     "kind": "prison_bench",
-     "at": [
-      5,
-      0,
-      -27
-     ],
-     "yaw": 90,
-     "scale": 0.55
-    },
-    {
-     "kind": "prison_bench",
-     "at": [
-      54,
-      0,
-      -27
-     ],
-     "yaw": 90,
-     "scale": 0.55
-    },
-    {
-     "kind": "alarm_lamp",
-     "at": [
-      6.5,
-      0,
-      14
-     ],
-     "yaw": 0,
-     "scale": 0.75
-    },
-    {
-     "kind": "alarm_lamp",
-     "at": [
-      53.5,
-      0,
-      14
-     ],
-     "yaw": 0,
-     "scale": 0.75
-    },
-    {
-     "kind": "cell_door",
-     "at": [
-      12.875,
-      0,
-      -13.75
-     ],
-     "scale": 1,
-     "yaw": 0
-    },
-    {
-     "kind": "cell_door",
-     "at": [
-      42.875,
-      0,
-      -13.75
-     ],
-     "scale": 1,
-     "yaw": 0
-    }
-   ]
-  },
-  {
-   "dur": 1.8,
+   "dur": 5.1,
    "at": [
     0,
     0,
@@ -951,10 +335,17 @@
    },
    "cam": {
     "on": "MIKP",
-    "rig": "close",
-    "auto": false,
-    "az": 55,
-    "dist": 0.9
+    "eye": [
+     47,
+     6,
+     16
+    ],
+    "look": [
+     33,
+     3,
+     5
+    ],
+    "fov": 60
    },
    "fx": [
     {
@@ -964,7 +355,7 @@
      "count": 4,
      "key": "face joy",
      "auto": true,
-     "seed": 655
+     "seed": 262
     },
     {
      "type": "crumbs",
@@ -976,7 +367,7 @@
      "up": 4.5,
      "key": "run",
      "auto": true,
-     "seed": 656
+     "seed": 263
     },
     {
      "type": "crumbs",
@@ -988,7 +379,7 @@
      "up": 4.5,
      "key": "run",
      "auto": true,
-     "seed": 657
+     "seed": 264
     },
     {
      "type": "kick",
@@ -998,7 +389,7 @@
      "tex": "stone_bricks",
      "key": "run",
      "auto": true,
-     "seed": 658
+     "seed": 265
     },
     {
      "type": "kick",
@@ -1008,7 +399,7 @@
      "tex": "stone_bricks",
      "key": "run",
      "auto": true,
-     "seed": 659
+     "seed": 266
     }
    ],
    "light": "blocky-plain",
@@ -1083,463 +474,7 @@
    ]
   },
   {
-   "dur": 1.5666666666666667,
-   "at": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "actors": {
-    "JJP": {
-     "place": [
-      30,
-      4,
-      -90
-     ],
-     "pose": "run_scared",
-     "face": "fear",
-     "act": [
-      {
-       "t": -1.4,
-       "walk": [
-        [
-         38,
-         -1
-        ]
-       ],
-       "gait": "run"
-      }
-     ]
-    },
-    "MIKP": {
-     "place": [
-      28,
-      9,
-      -93.576
-     ],
-     "pose": "run_scared",
-     "face": "fear",
-     "act": [
-      {
-       "t": -1.6,
-       "face": "joy"
-      },
-      {
-       "t": -1.4,
-       "walk": [
-        [
-         38,
-         11
-        ]
-       ],
-       "gait": "run"
-      }
-     ]
-    },
-    "GRD": {
-     "place": [
-      42,
-      2,
-      116.565
-     ],
-     "pose": "stand_neutral",
-     "face": "anger"
-    },
-    "GRD2": {
-     "place": [
-      42,
-      10,
-      85.914
-     ],
-     "pose": "stand_neutral",
-     "face": "anger"
-    }
-   },
-   "cam": {
-    "on": "JJP",
-    "eye": [
-     27.753,
-     4.4,
-     6.117
-    ],
-    "look": [
-     30,
-     4,
-     4
-    ],
-    "fov": 40,
-    "talk": 5,
-    "alt": {
-     "eye": [
-      30.167,
-      4.4,
-      7.083
-     ],
-     "look": [
-      30,
-      4,
-      4
-     ]
-    }
-   },
-   "light": "blocky-plain",
-   "gaze": {
-    "on": "MIKP",
-    "who": [
-     "GRD",
-     "GRD2"
-    ]
-   },
-   "continued": true,
-   "fx": [
-    {
-     "type": "sparkles",
-     "on": "MIKP",
-     "t": -1.6,
-     "count": 4,
-     "key": "face joy",
-     "auto": true,
-     "seed": 655
-    },
-    {
-     "type": "crumbs",
-     "on": "JJP",
-     "t": -1.35,
-     "tex": "stone_bricks",
-     "count": 5,
-     "speed": 2.6,
-     "up": 4.5,
-     "key": "run",
-     "auto": true,
-     "seed": 656
-    },
-    {
-     "type": "crumbs",
-     "on": "MIKP",
-     "t": -1.35,
-     "tex": "stone_bricks",
-     "count": 5,
-     "speed": 2.6,
-     "up": 4.5,
-     "key": "run",
-     "auto": true,
-     "seed": 657
-    },
-    {
-     "type": "kick",
-     "on": "JJP",
-     "t": -1.25,
-     "dur": 4.55,
-     "tex": "stone_bricks",
-     "key": "run",
-     "auto": true,
-     "seed": 658
-    },
-    {
-     "type": "kick",
-     "on": "MIKP",
-     "t": -1.25,
-     "dur": 4.55,
-     "tex": "stone_bricks",
-     "key": "run",
-     "auto": true,
-     "seed": 659
-    }
-   ],
-   "props": [
-    {
-     "kind": "prison_bench",
-     "at": [
-      5,
-      0,
-      -27
-     ],
-     "yaw": 90,
-     "scale": 0.55
-    },
-    {
-     "kind": "prison_bench",
-     "at": [
-      54,
-      0,
-      -27
-     ],
-     "yaw": 90,
-     "scale": 0.55
-    },
-    {
-     "kind": "alarm_lamp",
-     "at": [
-      6.5,
-      0,
-      14
-     ],
-     "yaw": 0,
-     "scale": 0.75
-    },
-    {
-     "kind": "alarm_lamp",
-     "at": [
-      53.5,
-      0,
-      14
-     ],
-     "yaw": 0,
-     "scale": 0.75
-    },
-    {
-     "kind": "cell_door",
-     "at": [
-      12.875,
-      0,
-      -13.75
-     ],
-     "scale": 1,
-     "yaw": 0
-    },
-    {
-     "kind": "cell_door",
-     "at": [
-      42.875,
-      0,
-      -13.75
-     ],
-     "scale": 1,
-     "yaw": 0
-    }
-   ]
-  },
-  {
-   "dur": 1.7333333333333334,
-   "at": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "actors": {
-    "JJP": {
-     "place": [
-      30,
-      4,
-      -90
-     ],
-     "pose": "run_scared",
-     "face": "fear",
-     "act": [
-      {
-       "t": -2.967,
-       "walk": [
-        [
-         38,
-         -1
-        ]
-       ],
-       "gait": "run"
-      }
-     ]
-    },
-    "MIKP": {
-     "place": [
-      28,
-      9,
-      -93.576
-     ],
-     "pose": "run_scared",
-     "face": "fear",
-     "act": [
-      {
-       "t": -3.167,
-       "face": "joy"
-      },
-      {
-       "t": -2.967,
-       "walk": [
-        [
-         38,
-         11
-        ]
-       ],
-       "gait": "run"
-      }
-     ]
-    },
-    "GRD": {
-     "place": [
-      42,
-      2,
-      116.565
-     ],
-     "pose": "stand_neutral",
-     "face": "anger"
-    },
-    "GRD2": {
-     "place": [
-      42,
-      10,
-      85.914
-     ],
-     "pose": "stand_neutral",
-     "face": "anger"
-    }
-   },
-   "cam": {
-    "on": "MIKP",
-    "eye": [
-     17.929,
-     4.6,
-     2.072
-    ],
-    "look": [
-     29,
-     2.6,
-     6.5
-    ],
-    "fov": 50,
-    "talk": 5,
-    "alt": {
-     "eye": [
-      40.071,
-      4.6,
-      10.928
-     ],
-     "look": [
-      29,
-      2.6,
-      6.5
-     ]
-    }
-   },
-   "light": "blocky-plain",
-   "gaze": {
-    "on": "MIKP",
-    "who": [
-     "GRD",
-     "GRD2"
-    ]
-   },
-   "continued": true,
-   "fx": [
-    {
-     "type": "sparkles",
-     "on": "MIKP",
-     "t": -3.167,
-     "count": 4,
-     "key": "face joy",
-     "auto": true,
-     "seed": 655
-    },
-    {
-     "type": "crumbs",
-     "on": "JJP",
-     "t": -2.917,
-     "tex": "stone_bricks",
-     "count": 5,
-     "speed": 2.6,
-     "up": 4.5,
-     "key": "run",
-     "auto": true,
-     "seed": 656
-    },
-    {
-     "type": "crumbs",
-     "on": "MIKP",
-     "t": -2.917,
-     "tex": "stone_bricks",
-     "count": 5,
-     "speed": 2.6,
-     "up": 4.5,
-     "key": "run",
-     "auto": true,
-     "seed": 657
-    },
-    {
-     "type": "kick",
-     "on": "JJP",
-     "t": -2.817,
-     "dur": 4.55,
-     "tex": "stone_bricks",
-     "key": "run",
-     "auto": true,
-     "seed": 658
-    },
-    {
-     "type": "kick",
-     "on": "MIKP",
-     "t": -2.817,
-     "dur": 4.55,
-     "tex": "stone_bricks",
-     "key": "run",
-     "auto": true,
-     "seed": 659
-    }
-   ],
-   "props": [
-    {
-     "kind": "prison_bench",
-     "at": [
-      5,
-      0,
-      -27
-     ],
-     "yaw": 90,
-     "scale": 0.55
-    },
-    {
-     "kind": "prison_bench",
-     "at": [
-      54,
-      0,
-      -27
-     ],
-     "yaw": 90,
-     "scale": 0.55
-    },
-    {
-     "kind": "alarm_lamp",
-     "at": [
-      6.5,
-      0,
-      14
-     ],
-     "yaw": 0,
-     "scale": 0.75
-    },
-    {
-     "kind": "alarm_lamp",
-     "at": [
-      53.5,
-      0,
-      14
-     ],
-     "yaw": 0,
-     "scale": 0.75
-    },
-    {
-     "kind": "cell_door",
-     "at": [
-      12.875,
-      0,
-      -13.75
-     ],
-     "scale": 1,
-     "yaw": 0
-    },
-    {
-     "kind": "cell_door",
-     "at": [
-      42.875,
-      0,
-      -13.75
-     ],
-     "scale": 1,
-     "yaw": 0
-    }
-   ]
-  },
-  {
-   "dur": 0.6,
+   "dur": 2.2,
    "at": [
     0,
     0,
@@ -1629,15 +564,14 @@
     "az": -35,
     "dist": 0.78,
     "shake": 0.4,
-    "shake_t": 0.9,
-    "action": true
+    "shake_t": 0.9
    },
    "fx": [
     {
      "type": "crit",
      "on": "GRD",
      "t": 0.9,
-     "seed": 1048
+     "seed": 393
     },
     {
      "type": "crumbs",
@@ -1649,7 +583,7 @@
      "up": 4.5,
      "key": "run",
      "auto": true,
-     "seed": 1049
+     "seed": 394
     },
     {
      "type": "crumbs",
@@ -1661,7 +595,7 @@
      "up": 4.5,
      "key": "run",
      "auto": true,
-     "seed": 1050
+     "seed": 395
     },
     {
      "type": "kick",
@@ -1671,7 +605,7 @@
      "tex": "stone_bricks",
      "key": "run",
      "auto": true,
-     "seed": 1051
+     "seed": 396
     },
     {
      "type": "kick",
@@ -1681,7 +615,7 @@
      "tex": "stone_bricks",
      "key": "run",
      "auto": true,
-     "seed": 1052
+     "seed": 397
     }
    ],
    "light": "blocky-plain",
@@ -1757,661 +691,7 @@
    ]
   },
   {
-   "dur": 0.5,
-   "at": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "actors": {
-    "JJP": {
-     "place": [
-      38,
-      -1,
-      -126.87
-     ],
-     "pose": "run_scared",
-     "face": "fear"
-    },
-    "MIKP": {
-     "place": [
-      38,
-      11,
-      -23.962
-     ],
-     "pose": "run_scared",
-     "face": "joy"
-    },
-    "GRD": {
-     "place": [
-      42,
-      2,
-      116.565
-     ],
-     "pose": "stand_neutral",
-     "face": "anger",
-     "act": [
-      {
-       "t": -0.5,
-       "walk": [
-        [
-         32,
-         4.8
-        ]
-       ],
-       "gait": "run"
-      },
-      {
-       "t": 0.3,
-       "pose": "fall_back",
-       "dur": 0.35,
-       "ease": "smooth",
-       "why": "сталкиваются"
-      }
-     ]
-    },
-    "GRD2": {
-     "place": [
-      42,
-      10,
-      0
-     ],
-     "pose": "stand_neutral",
-     "face": "anger",
-     "act": [
-      {
-       "t": -0.5,
-       "walk": [
-        [
-         32,
-         7.2
-        ]
-       ],
-       "gait": "run"
-      },
-      {
-       "t": 0.3,
-       "pose": "fall_back",
-       "dur": 0.35,
-       "ease": "smooth",
-       "why": "сталкиваются"
-      }
-     ]
-    }
-   },
-   "cam": {
-    "on": "GRD",
-    "rig": "medium",
-    "auto": false,
-    "az": 158,
-    "dist": 0.8,
-    "track": true,
-    "action": true
-   },
-   "light": "blocky-plain",
-   "gaze": {
-    "on": "GRD",
-    "who": [
-     "JJP",
-     "MIKP",
-     "GRD2"
-    ]
-   },
-   "continued": true,
-   "fx": [
-    {
-     "type": "crit",
-     "on": "GRD",
-     "t": 0.3,
-     "seed": 1048
-    },
-    {
-     "type": "crumbs",
-     "on": "GRD",
-     "t": -0.45,
-     "tex": "stone_bricks",
-     "count": 5,
-     "speed": 2.6,
-     "up": 4.5,
-     "key": "run",
-     "auto": true,
-     "seed": 1049
-    },
-    {
-     "type": "crumbs",
-     "on": "GRD2",
-     "t": -0.45,
-     "tex": "stone_bricks",
-     "count": 5,
-     "speed": 2.6,
-     "up": 4.5,
-     "key": "run",
-     "auto": true,
-     "seed": 1050
-    },
-    {
-     "type": "kick",
-     "on": "GRD",
-     "t": -0.35,
-     "dur": 1.95,
-     "tex": "stone_bricks",
-     "key": "run",
-     "auto": true,
-     "seed": 1051
-    },
-    {
-     "type": "kick",
-     "on": "GRD2",
-     "t": -0.35,
-     "dur": 1.95,
-     "tex": "stone_bricks",
-     "key": "run",
-     "auto": true,
-     "seed": 1052
-    }
-   ],
-   "props": [
-    {
-     "kind": "prison_bench",
-     "at": [
-      5,
-      0,
-      -27
-     ],
-     "yaw": 90,
-     "scale": 0.55
-    },
-    {
-     "kind": "prison_bench",
-     "at": [
-      54,
-      0,
-      -27
-     ],
-     "yaw": 90,
-     "scale": 0.55
-    },
-    {
-     "kind": "alarm_lamp",
-     "at": [
-      6.5,
-      0,
-      14
-     ],
-     "yaw": 0,
-     "scale": 0.75
-    },
-    {
-     "kind": "alarm_lamp",
-     "at": [
-      53.5,
-      0,
-      14
-     ],
-     "yaw": 0,
-     "scale": 0.75
-    },
-    {
-     "kind": "cell_door",
-     "at": [
-      12.875,
-      0,
-      -13.75
-     ],
-     "scale": 1,
-     "yaw": 0
-    },
-    {
-     "kind": "cell_door",
-     "at": [
-      42.875,
-      0,
-      -13.75
-     ],
-     "scale": 1,
-     "yaw": 0
-    }
-   ]
-  },
-  {
-   "dur": 0.5,
-   "at": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "actors": {
-    "JJP": {
-     "place": [
-      38,
-      -1,
-      -126.87
-     ],
-     "pose": "run_scared",
-     "face": "fear"
-    },
-    "MIKP": {
-     "place": [
-      38,
-      11,
-      -23.962
-     ],
-     "pose": "run_scared",
-     "face": "joy"
-    },
-    "GRD": {
-     "place": [
-      42,
-      2,
-      116.565
-     ],
-     "pose": "stand_neutral",
-     "face": "anger",
-     "act": [
-      {
-       "t": -1,
-       "walk": [
-        [
-         32,
-         4.8
-        ]
-       ],
-       "gait": "run"
-      },
-      {
-       "t": -0.2,
-       "pose": "fall_back",
-       "dur": 0.35,
-       "ease": "smooth",
-       "why": "сталкиваются"
-      }
-     ]
-    },
-    "GRD2": {
-     "place": [
-      42,
-      10,
-      0
-     ],
-     "pose": "stand_neutral",
-     "face": "anger",
-     "act": [
-      {
-       "t": -1,
-       "walk": [
-        [
-         32,
-         7.2
-        ]
-       ],
-       "gait": "run"
-      },
-      {
-       "t": -0.2,
-       "pose": "fall_back",
-       "dur": 0.35,
-       "ease": "smooth",
-       "why": "сталкиваются"
-      }
-     ]
-    }
-   },
-   "cam": {
-    "on": "GRD",
-    "rig": "medium",
-    "auto": false,
-    "az": -80,
-    "dist": 0.8,
-    "track": true,
-    "action": true
-   },
-   "light": "blocky-plain",
-   "gaze": {
-    "on": "GRD",
-    "who": [
-     "JJP",
-     "MIKP",
-     "GRD2"
-    ]
-   },
-   "continued": true,
-   "fx": [
-    {
-     "type": "crit",
-     "on": "GRD",
-     "t": -0.2,
-     "seed": 1048
-    },
-    {
-     "type": "crumbs",
-     "on": "GRD",
-     "t": -0.95,
-     "tex": "stone_bricks",
-     "count": 5,
-     "speed": 2.6,
-     "up": 4.5,
-     "key": "run",
-     "auto": true,
-     "seed": 1049
-    },
-    {
-     "type": "crumbs",
-     "on": "GRD2",
-     "t": -0.95,
-     "tex": "stone_bricks",
-     "count": 5,
-     "speed": 2.6,
-     "up": 4.5,
-     "key": "run",
-     "auto": true,
-     "seed": 1050
-    },
-    {
-     "type": "kick",
-     "on": "GRD",
-     "t": -0.85,
-     "dur": 1.95,
-     "tex": "stone_bricks",
-     "key": "run",
-     "auto": true,
-     "seed": 1051
-    },
-    {
-     "type": "kick",
-     "on": "GRD2",
-     "t": -0.85,
-     "dur": 1.95,
-     "tex": "stone_bricks",
-     "key": "run",
-     "auto": true,
-     "seed": 1052
-    }
-   ],
-   "props": [
-    {
-     "kind": "prison_bench",
-     "at": [
-      5,
-      0,
-      -27
-     ],
-     "yaw": 90,
-     "scale": 0.55
-    },
-    {
-     "kind": "prison_bench",
-     "at": [
-      54,
-      0,
-      -27
-     ],
-     "yaw": 90,
-     "scale": 0.55
-    },
-    {
-     "kind": "alarm_lamp",
-     "at": [
-      6.5,
-      0,
-      14
-     ],
-     "yaw": 0,
-     "scale": 0.75
-    },
-    {
-     "kind": "alarm_lamp",
-     "at": [
-      53.5,
-      0,
-      14
-     ],
-     "yaw": 0,
-     "scale": 0.75
-    },
-    {
-     "kind": "cell_door",
-     "at": [
-      12.875,
-      0,
-      -13.75
-     ],
-     "scale": 1,
-     "yaw": 0
-    },
-    {
-     "kind": "cell_door",
-     "at": [
-      42.875,
-      0,
-      -13.75
-     ],
-     "scale": 1,
-     "yaw": 0
-    }
-   ]
-  },
-  {
-   "dur": 0.6,
-   "at": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "actors": {
-    "JJP": {
-     "place": [
-      38,
-      -1,
-      -126.87
-     ],
-     "pose": "run_scared",
-     "face": "fear"
-    },
-    "MIKP": {
-     "place": [
-      38,
-      11,
-      -23.962
-     ],
-     "pose": "run_scared",
-     "face": "joy"
-    },
-    "GRD": {
-     "place": [
-      42,
-      2,
-      116.565
-     ],
-     "pose": "stand_neutral",
-     "face": "anger",
-     "act": [
-      {
-       "t": -1.5,
-       "walk": [
-        [
-         32,
-         4.8
-        ]
-       ],
-       "gait": "run"
-      },
-      {
-       "t": -0.7,
-       "pose": "fall_back",
-       "dur": 0.35,
-       "ease": "smooth",
-       "why": "сталкиваются"
-      }
-     ]
-    },
-    "GRD2": {
-     "place": [
-      42,
-      10,
-      0
-     ],
-     "pose": "stand_neutral",
-     "face": "anger",
-     "act": [
-      {
-       "t": -1.5,
-       "walk": [
-        [
-         32,
-         7.2
-        ]
-       ],
-       "gait": "run"
-      },
-      {
-       "t": -0.7,
-       "pose": "fall_back",
-       "dur": 0.35,
-       "ease": "smooth",
-       "why": "сталкиваются"
-      }
-     ]
-    }
-   },
-   "cam": {
-    "on": "GRD",
-    "rig": "medium",
-    "auto": false,
-    "az": 24,
-    "dist": 0.8,
-    "track": true,
-    "action": true
-   },
-   "light": "blocky-plain",
-   "gaze": {
-    "on": "GRD",
-    "who": [
-     "JJP",
-     "MIKP",
-     "GRD2"
-    ]
-   },
-   "continued": true,
-   "fx": [
-    {
-     "type": "crit",
-     "on": "GRD",
-     "t": -0.7,
-     "seed": 1048
-    },
-    {
-     "type": "crumbs",
-     "on": "GRD",
-     "t": -1.45,
-     "tex": "stone_bricks",
-     "count": 5,
-     "speed": 2.6,
-     "up": 4.5,
-     "key": "run",
-     "auto": true,
-     "seed": 1049
-    },
-    {
-     "type": "crumbs",
-     "on": "GRD2",
-     "t": -1.45,
-     "tex": "stone_bricks",
-     "count": 5,
-     "speed": 2.6,
-     "up": 4.5,
-     "key": "run",
-     "auto": true,
-     "seed": 1050
-    },
-    {
-     "type": "kick",
-     "on": "GRD",
-     "t": -1.35,
-     "dur": 1.95,
-     "tex": "stone_bricks",
-     "key": "run",
-     "auto": true,
-     "seed": 1051
-    },
-    {
-     "type": "kick",
-     "on": "GRD2",
-     "t": -1.35,
-     "dur": 1.95,
-     "tex": "stone_bricks",
-     "key": "run",
-     "auto": true,
-     "seed": 1052
-    }
-   ],
-   "props": [
-    {
-     "kind": "prison_bench",
-     "at": [
-      5,
-      0,
-      -27
-     ],
-     "yaw": 90,
-     "scale": 0.55
-    },
-    {
-     "kind": "prison_bench",
-     "at": [
-      54,
-      0,
-      -27
-     ],
-     "yaw": 90,
-     "scale": 0.55
-    },
-    {
-     "kind": "alarm_lamp",
-     "at": [
-      6.5,
-      0,
-      14
-     ],
-     "yaw": 0,
-     "scale": 0.75
-    },
-    {
-     "kind": "alarm_lamp",
-     "at": [
-      53.5,
-      0,
-      14
-     ],
-     "yaw": 0,
-     "scale": 0.75
-    },
-    {
-     "kind": "cell_door",
-     "at": [
-      12.875,
-      0,
-      -13.75
-     ],
-     "scale": 1,
-     "yaw": 0
-    },
-    {
-     "kind": "cell_door",
-     "at": [
-      42.875,
-      0,
-      -13.75
-     ],
-     "scale": 1,
-     "yaw": 0
-    }
-   ]
-  },
-  {
-   "dur": 1.0666666666666667,
+   "dur": 2.933333333333333,
    "at": [
     0,
     0,
@@ -2471,11 +751,10 @@
    },
    "cam": {
     "on": "GRD",
-    "rig": "face",
+    "rig": "medium",
     "auto": false,
     "az": 25,
-    "dist": 1.1,
-    "aim": -0.45
+    "dist": 1
    },
    "fx": [
     {
@@ -2483,7 +762,7 @@
      "on": "GRD",
      "t": 0.2,
      "dur": 1.4,
-     "seed": 1572
+     "seed": 524
     },
     {
      "type": "dizzy",
@@ -2492,7 +771,7 @@
      "dur": 1.4,
      "key": "face dizzy",
      "auto": true,
-     "seed": 1573
+     "seed": 525
     }
    ],
    "light": "blocky-plain",
@@ -2504,183 +783,6 @@
      "GRD2"
     ]
    },
-   "props": [
-    {
-     "kind": "prison_bench",
-     "at": [
-      5,
-      0,
-      -27
-     ],
-     "yaw": 90,
-     "scale": 0.55
-    },
-    {
-     "kind": "prison_bench",
-     "at": [
-      54,
-      0,
-      -27
-     ],
-     "yaw": 90,
-     "scale": 0.55
-    },
-    {
-     "kind": "alarm_lamp",
-     "at": [
-      6.5,
-      0,
-      14
-     ],
-     "yaw": 0,
-     "scale": 0.75
-    },
-    {
-     "kind": "alarm_lamp",
-     "at": [
-      53.5,
-      0,
-      14
-     ],
-     "yaw": 0,
-     "scale": 0.75
-    },
-    {
-     "kind": "cell_door",
-     "at": [
-      12.875,
-      0,
-      -13.75
-     ],
-     "scale": 1,
-     "yaw": 0
-    },
-    {
-     "kind": "cell_door",
-     "at": [
-      42.875,
-      0,
-      -13.75
-     ],
-     "scale": 1,
-     "yaw": 0
-    }
-   ]
-  },
-  {
-   "dur": 1.8666666666666667,
-   "at": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "actors": {
-    "JJP": {
-     "place": [
-      38,
-      -1,
-      134.029
-     ],
-     "pose": "run_scared",
-     "face": "fear"
-    },
-    "MIKP": {
-     "place": [
-      38,
-      11,
-      44.061
-     ],
-     "pose": "run_scared",
-     "face": "joy"
-    },
-    "GRD": {
-     "place": [
-      32,
-      4.8,
-      105.642
-     ],
-     "pose": "fall_back",
-     "face": "anger",
-     "act": [
-      {
-       "t": -0.967,
-       "face": "dizzy"
-      },
-      {
-       "t": -0.867,
-       "pose": "recoil_back",
-       "dur": 0.35,
-       "ease": "smooth",
-       "why": "пошатывается"
-      }
-     ]
-    },
-    "GRD2": {
-     "place": [
-      32,
-      7.2,
-      0
-     ],
-     "pose": "fall_back",
-     "face": "anger"
-    }
-   },
-   "cam": {
-    "on": "GRD2",
-    "eye": [
-     35.2,
-     4.4,
-     6.6
-    ],
-    "look": [
-     32,
-     4,
-     7.2
-    ],
-    "fov": 40,
-    "talk": 12,
-    "alt": {
-     "eye": [
-      28.8,
-      4.4,
-      6.6
-     ],
-     "look": [
-      32,
-      4,
-      7.2
-     ]
-    }
-   },
-   "light": "blocky-plain",
-   "gaze": {
-    "on": "GRD",
-    "who": [
-     "JJP",
-     "MIKP",
-     "GRD2"
-    ]
-   },
-   "continued": true,
-   "fx": [
-    {
-     "type": "dizzy",
-     "on": "GRD",
-     "t": -0.867,
-     "dur": 1.4,
-     "seed": 1572
-    },
-    {
-     "type": "dizzy",
-     "on": "GRD",
-     "t": -0.967,
-     "dur": 1.4,
-     "key": "face dizzy",
-     "auto": true,
-     "seed": 1573
-    }
-   ],
    "props": [
     {
      "kind": "prison_bench",
@@ -2825,10 +927,17 @@
    },
    "cam": {
     "on": "JJP",
-    "rig": "medium",
-    "auto": false,
-    "az": 55,
-    "dist": 1
+    "eye": [
+     62,
+     4.6,
+     2
+    ],
+    "look": [
+     46,
+     3,
+     5
+    ],
+    "fov": 55
    },
    "fx": [
     {
@@ -2841,7 +950,7 @@
      "up": 4.5,
      "key": "run",
      "auto": true,
-     "seed": 1834
+     "seed": 655
     },
     {
      "type": "crumbs",
@@ -2853,7 +962,7 @@
      "up": 4.5,
      "key": "run",
      "auto": true,
-     "seed": 1835
+     "seed": 656
     },
     {
      "type": "kick",
@@ -2863,7 +972,7 @@
      "tex": "stone_bricks",
      "key": "run",
      "auto": true,
-     "seed": 1836
+     "seed": 657
     },
     {
      "type": "kick",
@@ -2873,7 +982,7 @@
      "tex": "stone_bricks",
      "key": "run",
      "auto": true,
-     "seed": 1837
+     "seed": 658
     }
    ],
    "light": "blocky-plain",
@@ -3025,47 +1134,19 @@
  "lens": "hold",
  "accept": [
   {
-   "gap": "slide GRD@8",
+   "gap": "slide GRD@3",
    "why": "охранники сталкиваются лбами и падают назад"
   },
   {
-   "gap": "slide GRD@9",
+   "gap": "slide GRD2@3",
    "why": "охранники сталкиваются лбами и падают назад"
   },
   {
-   "gap": "slide GRD@10",
-   "why": "охранники сталкиваются лбами и падают назад"
-  },
-  {
-   "gap": "slide GRD@11",
-   "why": "охранники сталкиваются лбами и падают назад"
-  },
-  {
-   "gap": "slide GRD2@8",
-   "why": "охранники сталкиваются лбами и падают назад"
-  },
-  {
-   "gap": "slide GRD2@9",
-   "why": "охранники сталкиваются лбами и падают назад"
-  },
-  {
-   "gap": "slide GRD2@10",
-   "why": "охранники сталкиваются лбами и падают назад"
-  },
-  {
-   "gap": "slide GRD2@11",
-   "why": "охранники сталкиваются лбами и падают назад"
-  },
-  {
-   "gap": "slide GRD@12",
+   "gap": "slide GRD@4",
    "why": "пошатывается после столкновения"
   },
   {
-   "gap": "slide GRD@13",
-   "why": "пошатывается после столкновения"
-  },
-  {
-   "gap": "pause@14",
+   "gap": "pause@5",
    "why": "воздух в конце сцены: пауза для музыки между сценами (оглядки сняты)"
   },
   {
@@ -3079,29 +1160,10 @@
    "t": 0
   }
  ],
- "_notes": [
-  "план 1: бег разрезан на 0.60 с ракурсом behind",
-  "план 2: бег разрезан на 1.10 с ракурсом side",
-  "план 3: бег разрезан на 1.60 с ракурсом full",
-  "план 5: разговор MIKP 4.0 с разрезан на 3 планов: слушатель JJP, общий план, говорящий",
-  "план 8: бег разрезан на 0.60 с ракурсом behind",
-  "план 9: бег разрезан на 1.10 с ракурсом side",
-  "план 10: бег разрезан на 1.60 с ракурсом full",
-  "план 12: разговор GRD 2.6 с разрезан на 2 планов: слушатель GRD2, общий план, говорящий"
- ],
  "_beatOf": [
   0,
-  0,
-  0,
-  0,
-  1,
-  1,
   1,
   2,
-  2,
-  2,
-  2,
-  3,
   3,
   4
  ],
