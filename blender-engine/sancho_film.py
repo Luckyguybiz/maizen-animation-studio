@@ -297,9 +297,11 @@ def atlas_mesh(name, d, atlas, fill, material=None):
     return me
 
 
-def seen_share(png, uvs, indices):
+def seen_share(png, uvs, indices, box=False):
     """the share of a mesh's triangles whose middle falls on a pixel you can see (alpha over a half) of its picture: a prop
-    whose picture is all air there is drawn and not seen (03.12, video 9 c02: the potion took the atlas)"""
+    whose picture is all air there is drawn and not seen (03.12, video 9 c02: the potion took the atlas).
+    `box`: a triangle counts when any pixel of its uv box is seen. For a block of the atlas: bars, a grate, a cross of a
+    flower are air between their pixels by design (04.12, video 6: the cell door was 0.67 by the middles, 1.0 by boxes)"""
     img = bpy.data.images.load(png, check_existing=True)
     w, h = img.size
     if not w or not h or not uvs:
@@ -307,7 +309,17 @@ def seen_share(png, uvs, indices):
     px = np.empty(w * h * 4, np.float32)
     img.pixels.foreach_get(px)
     A = px.reshape(h, w, 4)[:, :, 3]
-    UV = np.asarray(uvs, np.float64).reshape(-1, 2)[np.asarray(indices, np.int64).reshape(-1, 3)].mean(axis=1)
+    T = np.asarray(uvs, np.float64).reshape(-1, 2)[np.asarray(indices, np.int64).reshape(-1, 3)]
+    if box:
+        D = (A[::-1] > 0.5).astype(np.int64)                              # rows top down, as the uvs count them
+        S = np.zeros((h + 1, w + 1), np.int64)
+        S[1:, 1:] = D.cumsum(0).cumsum(1)
+        x0 = np.clip(np.floor(T[:, :, 0].min(1) * w + 1e-6).astype(int), 0, w - 1)
+        x1 = np.clip(np.ceil(T[:, :, 0].max(1) * w - 1e-6).astype(int), x0 + 1, w)
+        y0 = np.clip(np.floor(T[:, :, 1].min(1) * h + 1e-6).astype(int), 0, h - 1)
+        y1 = np.clip(np.ceil(T[:, :, 1].max(1) * h - 1e-6).astype(int), y0 + 1, h)
+        return float(((S[y1, x1] - S[y0, x1] - S[y1, x0] + S[y0, x0]) > 0).mean())
+    UV = T.mean(axis=1)
     x = np.clip((UV[:, 0] * w).astype(int), 0, w - 1)
     y = np.clip(((1.0 - UV[:, 1]) * h).astype(int), 0, h - 1)          # rows of the file top down, Blender's bottom up
     return float((A[y, x] > 0.5).mean())
@@ -344,7 +356,7 @@ class Props:
             d = json.load(fh)
         own = self.picture(name)
         mat = skin_material(own, True) if own else None
-        share = seen_share(own or self.atlas, d.get('uvs') or [], d.get('indices') or [])
+        share = seen_share(own or self.atlas, d.get('uvs') or [], d.get('indices') or [], box=not own)
         # (an item of the game is pressed out of its opaque pixels: all its uvs fall on a pixel seen; on the atlas the
         # potion's fell on 38%. Glass and leaves of a block prop may stay under: a warning, read it with the sheet)
         if share < 0.8:
