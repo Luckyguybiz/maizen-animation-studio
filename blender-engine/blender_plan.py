@@ -46,6 +46,17 @@ def main(a):
                     '--lib', lib, '--cache-plan', '--dump-states', states, '--size', size],
                    cwd=SANCHO, check=True, stdout=subprocess.DEVNULL)
     t1 = time.time()
+    # the room over the crown (headroom.py, 3 Dec 2026): the frames whose crown the lens cuts, before Blender turns
+    # the look up and after; a sheet shows the same counts
+    sys.path.insert(0, ENGINE)
+    import headroom
+    S = headroom.read_states(states)
+    n0, c0, s0, p0 = headroom.count(S)
+    turned = headroom.fix(S)
+    n1, c1, s1, _ = headroom.count(S)
+    print('HEADROOM', json.dumps({'close_frames': n0, 'cut': c0, 'short': s0, 'cut_after': c1, 'short_after': s1,
+                                  'passes': p0, 'turned_deg': turned}, ensure_ascii=False))
+    del S
     # 2. the bodies (kept while the characters of the library stay as they are)
     chars = sorted(glob.glob(os.path.join(lib, 'characters', '*.json')))
     stamp = str(sum(int(os.stat(f).st_mtime) + os.stat(f).st_size for f in chars))

@@ -63,8 +63,9 @@ def main(a):
         r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, encoding='utf-8', errors='replace')
         times = next((l[6:] for l in r.stdout.splitlines() if l.startswith('TIMES ')), '{}')
         scene = next((l[6:] for l in r.stdout.splitlines() if l.startswith('SCENE ')), '{}')
+        room = next((l[9:] for l in r.stdout.splitlines() if l.startswith('HEADROOM ')), '{}')
         rec = {'scene': name, 'ok': r.returncode == 0, 'wall_s': round(time.time() - t0, 1), 'at': time.strftime('%Y-%m-%d %H:%M:%S'),
-               'times': json.loads(times), 'scene_info': json.loads(scene)}
+               'times': json.loads(times), 'scene_info': json.loads(scene), 'headroom': json.loads(room)}
         if r.returncode != 0:
             rec['error'] = (r.stdout + r.stderr)[-1500:]
         log.write(json.dumps(rec, ensure_ascii=False) + '\n')
