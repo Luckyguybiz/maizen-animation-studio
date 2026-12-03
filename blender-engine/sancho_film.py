@@ -656,6 +656,7 @@ def build(states_dir, bodies_json, lib, cache, fill=0.06, margin=None, frames=No
     # scene of video 10): the look of a shot turned up by one angle, before the frames are picked
     turned = {}
     from . import headroom
+    headroom.use_lib(lib)                           # what the heroes wear on their heads (video 6 m13: a cap)
     lens_body = headroom.lens_in_body(S)            # the lens inside a body or at it (video 9 c07): told in SCENE
     if os.environ.get('HEADROOM', '1') != '0':
         turned = headroom.fix(S)

@@ -50,6 +50,7 @@ def main(a):
     # the look up and after; a sheet shows the same counts
     sys.path.insert(0, ENGINE)
     import headroom
+    headroom.use_lib(lib)                   # what the heroes wear on their heads: a cap, a crown (video 6 m13)
     S = headroom.read_states(states)
     # the lens inside a body or at it (video 9 c07, 3 Dec 2026): told before Blender draws a frame
     print('LENSBODY', json.dumps(headroom.lens_in_body(S), ensure_ascii=False))

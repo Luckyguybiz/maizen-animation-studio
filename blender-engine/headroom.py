@@ -7,7 +7,9 @@ same camera, cuts the same crown. Here:
   - the hero of a frame is the visible actor whose head is nearest the camera's target (the actor the lens is set on);
   - a frame counts when the hero is big on the screen (sancho's rule: the head a twelfth of the height or the torso a
     sixth) and the head is between the side edges;
-  - the crown is the top of the head box with its second layer (half 4.5 px of 8);
+  - the crown is the top of the head box with its second layer (half 4.5 px of 8), or of what the hero wears on the
+    head: the boxes of its character on the Head (`extras`: a cap, a crown, ears) and its hat shell (`skin.hat`), read
+    from the library (`use_lib`; video 6 m13, 4 Dec 2026: the sister's guard cap reached 6.7 px and was cut);
   - `fix` turns the camera of every shot up by one angle (what all but BRIEF frames of the shot need), so the crown
     stays MARGIN of the frame height under the top edge; one angle a shot, so a moving lens does not shake. The turn
     is about the camera's own side axis (the look rises, the camera stays where it is), at most MAX_UP of the fovY.
@@ -52,13 +54,65 @@ def _project(cam, p):
     return (v[0] / (-v[2] * t * ASPECT), v[1] / (-v[2] * t))
 
 
-def _box(cam, cf, half):
+# the box of the head with what a character wears on it: character id -> (low, high) corners in skin px about the
+# head's middle; the plain head when the library is not given or the character wears nothing over it
+HEADS = {}
+
+
+def _turned(v, rot):
+    """a point turned x then y then z by degrees (sancho_bodies placed, player.ts)"""
+    x, y, z = v
+    rx, ry, rz = (math.radians(a) for a in (list(rot or []) + [0, 0, 0])[:3])
+    y, z = y * math.cos(rx) - z * math.sin(rx), y * math.sin(rx) + z * math.cos(rx)
+    x, z = x * math.cos(ry) + z * math.sin(ry), -x * math.sin(ry) + z * math.cos(ry)
+    x, y = x * math.cos(rz) - y * math.sin(rz), x * math.sin(rz) + y * math.cos(rz)
+    return x, y, z
+
+
+def head_span(ch):
+    """(low, high) of a character's head with the boxes it wears on it and its hat shell, skin px about the middle"""
+    lo, hi = [-4.5] * 3, [4.5] * 3
+    for e in ch.get('extras') or []:
+        if e.get('attach') != 'Head':
+            continue
+        size, off, k = (list(e.get('size') or []) + [0, 0, 0])[:3], (list(e.get('offset') or []) + [0, 0, 0])[:3], float(e.get('scale') or 1)
+        for sx in (-1, 1):
+            for sy in (-1, 1):
+                for sz in (-1, 1):
+                    p = _turned((sx * size[0] / 2 * k, sy * size[1] / 2 * k, sz * size[2] / 2 * k), e.get('rot'))
+                    for i in range(3):
+                        lo[i], hi[i] = min(lo[i], p[i] + off[i]), max(hi[i], p[i] + off[i])
+    hat = (ch.get('skin') or {}).get('hat') if isinstance(ch.get('skin'), dict) else None
+    if hat and hat.get('cells'):
+        t = float(hat.get('thick', 1))
+        hi[1] = max(hi[1], 4 + t) if any(c >= 8 for c in hat['cells'][1::5]) else hi[1]
+    return lo, hi
+
+
+def use_lib(lib):
+    """read what the characters of a library wear on their heads (HEADS); a library read before is not read again.
+    HEADROOM_HATS=0: the plain head, as before 4 Dec 2026"""
+    if not lib or HEADS.get('') == lib or os.environ.get('HEADROOM_HATS', '1') == '0':
+        return
+    HEADS.clear()
+    HEADS[''] = lib
+    for f in glob.glob(os.path.join(lib, 'characters', '*.json')):
+        try:
+            with open(f, encoding='utf-8') as fh:
+                span = head_span(json.load(fh))
+        except (OSError, ValueError, TypeError):
+            continue
+        if span != ([-4.5] * 3, [4.5] * 3):
+            HEADS[os.path.basename(f)[:-5]] = span
+
+
+def _box(cam, cf, half, lo=None, hi=None):
     R = _rot(cf)
     pts = []
     for sx in (-1, 1):
         for sy in (-1, 1):
             for sz in (-1, 1):
-                o = (sx * half[0], sy * half[1], sz * half[2])
+                o = (sx * half[0], sy * half[1], sz * half[2]) if lo is None else tuple((hi if s > 0 else lo)[i] for i, s in enumerate((sx, sy, sz)))
                 p = [cf[i] + sum(R[i][j] * o[j] for j in range(3)) for i in range(3)]
                 q = _project(cam, p)
                 if q is None:
@@ -96,9 +150,11 @@ def crown(s):
     x0, x1, y0, y1 = head
     if x1 <= -1 or x0 >= 1:
         return None
+    span = HEADS.get(a.get('character'))
+    worn = _box(s['camera'], a['parts']['Head'], None, *[[v * SKIN_PX * k for v in side] for side in span]) if span else None
     torso = _box(s['camera'], a['parts']['Torso'], tuple(v * k for v in TORSO_HALF)) if 'Torso' in a['parts'] else None
     big = (y1 - y0) >= 2 / 12 or (torso is not None and torso[3] - torso[2] >= 2 / 6)
-    return (y1, y1 - y0) if big else None
+    return (max(y1, worn[3]) if worn else y1, y1 - y0) if big else None
 
 
 def _pitch(cf, ang):
@@ -279,6 +335,7 @@ def main(a):
                         '--lib', os.path.join(film, 'lib'), '--cache-plan', '--dump-states', d, '--size', '1280x720'],
                        cwd=os.path.join(root, 'sancho-engine'), check=True, stdout=subprocess.DEVNULL,
                        stderr=subprocess.DEVNULL)
+        use_lib(os.path.join(film, 'lib'))
         r = report(name, read_states(d))
         tot = [x + y for x, y in zip(tot, r)]
     n, c0, s0, c1, s1, p0 = tot
