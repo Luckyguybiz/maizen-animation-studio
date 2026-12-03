@@ -59,6 +59,9 @@ def main(a):
     n1, c1, s1, _ = headroom.count(S)
     print('HEADROOM', json.dumps({'close_frames': n0, 'cut': c0, 'short': s0, 'cut_after': c1, 'short_after': s1,
                                   'passes': p0, 'turned_deg': turned}, ensure_ascii=False))
+    # what hides the hero after the turn (video 3 s44, 4 Dec 2026: a wolf of cells over two thirds of the frame, Dad's
+    # crown cut beside the baby): told, not changed
+    print('FOREGROUND', json.dumps({'front': headroom.foreground(S), 'others_cut': headroom.others_cut(S)}, ensure_ascii=False))
     del S
     # 2. the bodies (kept while the characters of the library stay as they are)
     chars = sorted(glob.glob(os.path.join(lib, 'characters', '*.json')))

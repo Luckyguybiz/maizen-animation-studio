@@ -96,6 +96,12 @@ def use_lib(lib):
         return
     HEADS.clear()
     HEADS[''] = lib
+    MOBS.clear()
+    try:
+        with open(os.path.join(os.path.dirname(os.path.abspath(lib)), 'assets.json'), encoding='utf-8') as fh:
+            MOBS.update(str(m.get('kind')) for m in json.load(fh).get('mobs') or [] if m.get('kind'))
+    except (OSError, ValueError, TypeError, AttributeError):
+        pass
     for f in glob.glob(os.path.join(lib, 'characters', '*.json')):
         try:
             with open(f, encoding='utf-8') as fh:
@@ -242,10 +248,103 @@ NEAR = 0.3 * 2.5                   # studs: 0.3 of a block (a block is 2.5 studs
 NEAR_FRAMES = 3                    # a run shorter than this (0.1 s) is a cut through, not seen
 
 
+def _gap_in(c, cf, half, lo=None, hi=None):
+    """the gap in studs from point c to a box about cf (half sizes, or corners lo/hi in its frame); under 0 inside"""
+    R = _rot(cf)
+    d = [c[i] - cf[i] for i in range(3)]
+    loc = [sum(R[i][j] * d[i] for i in range(3)) for j in range(3)]
+    if lo is not None:
+        mid = [(lo[j] + hi[j]) / 2 for j in range(3)]
+        half = [(hi[j] - lo[j]) / 2 for j in range(3)]
+        loc = [loc[j] - mid[j] for j in range(3)]
+    out = [max(0.0, abs(loc[j]) - half[j]) for j in range(3)]
+    return math.sqrt(sum(v * v for v in out)) if any(out) else -min(half[j] - abs(loc[j]) for j in range(3))
+
+
+# ---------------------------------------------------------------- the things of the place (the creatures of cells)
+# (the coordinator, 4 Dec 2026, video 3 s44 plan 10: the white wolf LUNA stood between the lens and the hero and took
+# two thirds of the frame; the wolves, the pandas of video 4 and the golem of video 5 are props of cells, not actors,
+# and the lens and foreground checks looked at actors only)
+PROPBOX = {}
+# the creatures of the film (its assets.json `mobs`: a kind and the props of its frames, wolf_pale_sit, wolf_pale_sit_open);
+# the other things of the place (a door, planks, a grate the lens looks through) are the engine's `block` and not told
+# here (HEADROOM_THINGS=all: every thing of the place)
+MOBS = set()
+
+
+def is_mob(name):
+    return os.environ.get('HEADROOM_THINGS') == 'all' or any(name == k or name.startswith(k + '_') for k in MOBS)
+
+
+def prop_box(asset):
+    """(low, high) corners of a prop of the library in its own frame, studs at scale 1; None when it is not known"""
+    name = str(asset or '')
+    name = name[3:] if name.startswith('wh:') else name
+    if not name or not HEADS.get(''):
+        return None
+    if name in PROPBOX:
+        return PROPBOX[name]
+    lib, box = HEADS[''], None
+    try:
+        with open(os.path.join(lib, 'props', f'{name}.json'), encoding='utf-8') as fh:
+            parts = json.load(fh).get('parts') or []
+        lo, hi = [1e9] * 3, [-1e9] * 3
+        for p in parts:
+            m = p.get('mesh') or {}
+            pl, ph = [-v / 2 for v in p.get('size') or [0, 0, 0]], [v / 2 for v in p.get('size') or [0, 0, 0]]
+            mf = os.path.join(lib, 'meshes', str(m.get('id', '')).replace('/', '_') + '.json') if m.get('id') else None
+            if mf and os.path.exists(mf):
+                with open(mf, encoding='utf-8') as fh:
+                    pos = json.load(fh).get('positions') or []
+                if pos:
+                    k, off = list(m.get('scale') or [1, 1, 1]), list(m.get('offset') or [0, 0, 0])
+                    pl = [min(pos[j::3]) * k[j] + off[j] for j in range(3)]
+                    ph = [max(pos[j::3]) * k[j] + off[j] for j in range(3)]
+            cf = p.get('cf') or [0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1]
+            R = _rot(cf)
+            for sx in (pl[0], ph[0]):
+                for sy in (pl[1], ph[1]):
+                    for sz in (pl[2], ph[2]):
+                        o = (sx, sy, sz)
+                        q = [cf[i] + sum(R[i][j] * o[j] for j in range(3)) for i in range(3)]
+                        lo, hi = [min(lo[i], q[i]) for i in range(3)], [max(hi[i], q[i]) for i in range(3)]
+        box = (lo, hi) if lo[0] < hi[0] else None
+    except (OSError, ValueError, TypeError):
+        box = None
+    PROPBOX[name] = box
+    return box
+
+
+def things(s):
+    """the visible creatures of the place in a frame with their boxes: [(id, name, cf, lo, hi)] (studs, scaled); not
+    the things in a hand"""
+    out = []
+    for p in s.get('props') or []:
+        if not p.get('visible') or p.get('attachTo') or not p.get('cf'):
+            continue
+        name = str(p.get('asset', ''))[3:] if str(p.get('asset', '')).startswith('wh:') else str(p.get('asset', ''))
+        if not is_mob(name):
+            continue
+        b = prop_box(p.get('asset'))
+        if not b:
+            continue
+        k = float(p.get('scale') or 1)
+        out.append((p['id'], name, p['cf'], [v * k for v in b[0]], [v * k for v in b[1]]))
+    return out
+
+
 def lens_gap(s):
-    """(the nearest gap in studs between the lens and a part of a visible body, who) for one frame; under 0 inside"""
+    """(the nearest gap in studs between the lens and a part of a visible body or a thing of the place, who) for one
+    frame; under 0 inside"""
     c = s['camera']['cf'][:3]
     best, who = 1e9, ''
+    for pid, name, cf, lo, hi in things(s):
+        # (a thing as big as the place, a bridge, a house of cells: the lens may stand under or beside it)
+        if max(hi[j] - lo[j] for j in range(3)) > 12 * 2.5:
+            continue
+        g = _gap_in(c, cf, None, lo, hi)
+        if g < best:
+            best, who = g, name
     for a in s['actors']:
         if not a.get('visible') or not a.get('parts'):
             continue
@@ -290,6 +389,135 @@ def lens_in_body(S):
     return out
 
 
+# ---------------------------------------------------------------- the foreground over the hero
+FRONT_SHARE = 1 / 3                # of the frame: a thing nearer the lens than the hero covers it
+FRONT_FRAMES = 9                   # 0.3 s at 30
+AT_LENS = 2.5                      # studs (a block): a thing this near the lens is seen big at the edge of the frame
+AT_LENS_SHARE = 0.15               # of the frame, for a thing at the lens (video 3 s44 plan 7: the wolf's side, 23%)
+
+
+def _share(b):
+    """the share of the frame a projected box (x0, x1, y0, y1) covers"""
+    if b is None:
+        return 0.0
+    w = max(0.0, min(1.0, b[1]) - max(-1.0, b[0]))
+    h = max(0.0, min(1.0, b[3]) - max(-1.0, b[2]))
+    return w * h / 4
+
+
+def _dist(c, p):
+    return math.sqrt(sum((c[i] - p[i]) ** 2 for i in range(3)))
+
+
+def _box_clip(cam, cf, lo, hi, near=0.05):
+    """the projected box (x0, x1, y0, y1) of a box about cf with corners lo/hi, cut by the plane `near` studs before
+    the lens (a thing beside or around the lens is seen only by what is in front of it); None when all is behind"""
+    c, Rc = cam['cf'][:3], _rot(cam['cf'])
+    R = _rot(cf)
+    t = math.tan(math.radians(float(cam.get('fovY', 50))) / 2)
+    corners = {}
+    for ix, sx in enumerate((lo[0], hi[0])):
+        for iy, sy in enumerate((lo[1], hi[1])):
+            for iz, sz in enumerate((lo[2], hi[2])):
+                p = [cf[i] + R[i][0] * sx + R[i][1] * sy + R[i][2] * sz for i in range(3)]
+                d = (p[0] - c[0], p[1] - c[1], p[2] - c[2])
+                corners[(ix, iy, iz)] = [sum(Rc[i][j] * d[i] for i in range(3)) for j in range(3)]
+    pts = [v for v in corners.values() if v[2] <= -near]
+    for a in corners:
+        for k in range(3):
+            if a[k] == 0:
+                b = tuple(1 if j == k else a[j] for j in range(3))
+                p, q = corners[a], corners[b]
+                if (p[2] + near) * (q[2] + near) < 0:
+                    f = (-near - p[2]) / (q[2] - p[2])
+                    pts.append([p[j] + (q[j] - p[j]) * f for j in range(3)])
+    if not pts:
+        return None
+    xy = [(v[0] / (-v[2] * t * ASPECT), v[1] / (-v[2] * t)) for v in pts]
+    return min(x for x, _ in xy), max(x for x, _ in xy), min(y for _, y in xy), max(y for _, y in xy)
+
+
+def front(s):
+    """(share, who) of the biggest thing that hides the frame: nearer the lens than the hero's head (its nearest
+    point) and FRONT_SHARE of the frame or more, or within AT_LENS of the lens and AT_LENS_SHARE or more; a body of
+    another actor or a thing of the place (a creature of cells); (0, '') when none"""
+    me = hero(s)
+    if me is None:
+        return 0.0, ''
+    cam = s['camera']
+    c = cam['cf'][:3]
+    far = _dist(c, me['parts']['Head'][:3])
+    best = (0.0, '')
+    for pid, name, cf, lo, hi in things(s):
+        if max(hi[j] - lo[j] for j in range(3)) > 12 * 2.5:
+            continue
+        g = _gap_in(c, cf, None, lo, hi)
+        if g >= far:
+            continue
+        sh = 1.0 if g < 0 else _share(_box_clip(cam, cf, lo, hi))
+        if (sh >= FRONT_SHARE or (g < AT_LENS and sh >= AT_LENS_SHARE)) and sh > best[0]:
+            best = (sh, name)
+    for a in s['actors']:
+        if a is me or not a.get('visible') or not a.get('parts') or a.get('id') == 'CAM':
+            continue
+        k = float(a.get('scale') or 1)
+        boxes = []
+        for part, cf in a['parts'].items():
+            px = PART_PX.get(part)
+            if px and _dist(c, cf[:3]) < far:
+                boxes.append(_box(cam, cf, [v / 2 * SKIN_PX * k for v in px]))
+        boxes = [b for b in boxes if b]
+        if not boxes:
+            continue
+        b = (min(x[0] for x in boxes), max(x[1] for x in boxes), min(x[2] for x in boxes), max(x[3] for x in boxes))
+        sh = _share(b)
+        if sh >= FRONT_SHARE and sh > best[0]:
+            best = (sh, a['id'])
+    return best
+
+
+def foreground(S):
+    """runs of frames where a thing nearer the lens than the hero covers FRONT_SHARE of the frame and more:
+    [{shot, frame, frames, seconds, who, share}] (runs of FRONT_FRAMES frames and more)"""
+    runs, cur = [], None
+    fps = S[0].get('fps', 30) if S else 30
+    for i, s in enumerate(S):
+        sh, who = front(s)
+        if sh > 0 and cur and cur['shot'] == s.get('shot') and cur['end'] == i - 1 and cur['who'] == who:
+            cur['end'] = i
+            cur['share'] = max(cur['share'], sh)
+        elif sh > 0:
+            cur = {'shot': s.get('shot'), 'start': i, 'end': i, 'who': who, 'share': sh}
+            runs.append(cur)
+    return [{'shot': r['shot'], 'frame': r['start'] + 1, 'frames': r['end'] - r['start'] + 1,
+             'seconds': round((r['end'] - r['start'] + 1) / fps, 2), 'who': r['who'], 'share': round(r['share'], 2)}
+            for r in runs if r['end'] - r['start'] + 1 >= FRONT_FRAMES]
+
+
+def others_cut(S):
+    """the heads of the actors who are not the hero, big on the screen and cut by the top edge (video 3 s44 plan 7:
+    Dad beside the baby lost his crown; `fix` turns the lens for the hero only): [{shot, who, frames, seconds}] with
+    more than BRIEF frames a shot"""
+    cnt = {}
+    fps = S[0].get('fps', 30) if S else 30
+    for s in S:
+        me = hero(s)
+        for a in s['actors']:
+            if a is me or not a.get('visible') or 'Head' not in (a.get('parts') or {}) or a.get('id') == 'CAM':
+                continue
+            k = float(a.get('scale') or 1)
+            b = _box(s['camera'], a['parts']['Head'], (HEAD_HALF * k,) * 3)
+            if b is None or b[1] <= -1 or b[0] >= 1 or b[2] >= 1:
+                continue
+            span = HEADS.get(a.get('character'))
+            worn = _box(s['camera'], a['parts']['Head'], None, *[[v * SKIN_PX * k for v in side] for side in span]) if span else None
+            top = max(b[3], worn[3]) if worn else b[3]
+            if b[3] - b[2] >= 2 / 12 and top > 1:
+                key = (s.get('shot'), a['id'])
+                cnt[key] = cnt.get(key, 0) + 1
+    return [{'shot': k[0], 'who': k[1], 'frames': n, 'seconds': round(n / fps, 2)} for k, n in cnt.items() if n > BRIEF]
+
+
 def read_states(d):
     def key(f):
         m = re.match(r'shot-(\d+)(.*)\.jsonl$', os.path.basename(f))
@@ -308,11 +536,15 @@ def report(name, S):
     turned = fix(S)
     n1, c1, s1, _ = count(S)
     lb = lens_in_body(S)
+    fg = foreground(S)
+    oc = others_cut(S)
     pct = lambda a, b: f'{100 * a / max(b, 1):.0f}%'
     print(f'{name}: крупных кадров {n0}; срезано {c0} ({pct(c0, n0)}) -> {c1} ({pct(c1, n1)}); '
           f'без запаса 5% {s0} ({pct(s0, n0)}) -> {s1} ({pct(s1, n1)}); пролёт над объективом {p0}; планы подняты: '
           + (', '.join(f'{k}: {v}°' for k, v in turned.items()) or 'нет')
-          + ('; ОБЪЕКТИВ В ТЕЛЕ: ' + ', '.join(f"план {r['shot']} кадр {r['frame']} {r['seconds']} с ({r['who']})" for r in lb) if lb else ''))
+          + ('; ОБЪЕКТИВ В ТЕЛЕ: ' + ', '.join(f"план {r['shot']} кадр {r['frame']} {r['seconds']} с ({r['who']})" for r in lb) if lb else '')
+          + ('; ПЕРЕДНИЙ ПЛАН: ' + ', '.join(f"план {r['shot']} кадр {r['frame']} {r['seconds']} с ({r['who']} {round(100 * r['share'])}% кадра)" for r in fg) if fg else '')
+          + ('; СРЕЗАНА ГОЛОВА НЕ ГЕРОЯ: ' + ', '.join(f"план {r['shot']} {r['who']} {r['seconds']} с" for r in oc) if oc else ''))
     return n0, c0, s0, c1, s1, p0
 
 
