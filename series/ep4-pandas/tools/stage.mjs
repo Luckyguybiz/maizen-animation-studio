@@ -534,7 +534,13 @@ export function buildScene(sc, takes = {}, fixes = loadFixes(sc.id)) {
     if (sc.put[id] && sc.put[id] !== 'off') standing[id] = sc.put[id];
   }
   // the camera's stand-in: far under the ground, never seen; it holds the lens of a shot that has only creatures
-  standing.CAM = { place: [0, 0, 0, -60], pose: 'stand_neutral', face: 'calm' };
+  // (under the scene's own place: at the world's 0 it stood 1000 studs from a town scene, and the check's rays to it
+  // across the whole world took half an hour a shot, s24, s44)
+  const spots = Object.values(sc.put).filter((p) => p && p !== 'off' && Array.isArray(p.place)).map((p) => p.place);
+  const camX = spots.length ? spots.reduce((s, p) => s + p[0], 0) / spots.length : 0, camZ = spots.length ? spots.reduce((s, p) => s + p[1], 0) / spots.length : 0;
+  // (the jungle's scenes keep it at the world's 0, as their lenses on it were picked: only a town scene moves it)
+  const inTown = camX > TOWN_DX / 2;
+  standing.CAM = { place: inTown ? [Math.round(camX), Math.round(camZ), 0, -60] : [0, 0, 0, -60], pose: 'stand_neutral', face: 'calm' };
   const mob = {};
   for (const id of mobsHere) {
     const p = sc.put[id];

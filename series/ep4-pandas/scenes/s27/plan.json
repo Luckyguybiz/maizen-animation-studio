@@ -1,0 +1,1526 @@
+{
+ "id": "ep4-s27",
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "cast": {
+  "BJJ": {
+   "role": "jj_baby",
+   "outfit": 1,
+   "scale": 0.6
+  },
+  "BMK": {
+   "role": "mikey_baby",
+   "outfit": 1,
+   "scale": 0.6
+  },
+  "BSISD": {
+   "role": "jj_sister_baby_dark",
+   "outfit": 1,
+   "scale": 0.6
+  },
+  "CAM": {
+   "role": "villager",
+   "outfit": 1
+  }
+ },
+ "speakers": {
+  "BJJ": {
+   "color": "#55ffff"
+  },
+  "BMK": {
+   "color": "#55ff55"
+  },
+  "BSISD": {
+   "color": "#ff55ff"
+  },
+  "CAM": {
+   "color": "#ffffff"
+  }
+ },
+ "life": {
+  "breath": 0,
+  "sway": 0,
+  "look": 0
+ },
+ "steps": {
+  "look": {
+   "walk": {
+    "arms": 34,
+    "lean": 0,
+    "elbow": 0
+   },
+   "run": {
+    "arms": 70,
+    "lean": 24,
+    "elbow": 45,
+    "dip": 0,
+    "brake": 18
+   }
+  }
+ },
+ "shots": [
+  {
+   "dur": 2.4,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BJJ": {
+     "place": [
+      900,
+      -2,
+      90
+     ],
+     "pose": "run_scared",
+     "face": "fear",
+     "act": [
+      {
+       "t": 0,
+       "walk": [
+        [
+         894,
+         0
+        ]
+       ],
+       "dur": 0.8,
+       "gait": "run"
+      }
+     ]
+    },
+    "BMK": {
+     "place": [
+      900,
+      -2,
+      90,
+      5
+     ],
+     "pose": "sit_ground",
+     "face": "fear",
+     "act": [
+      {
+       "t": 0,
+       "move": [
+        -6,
+        2
+       ],
+       "dur": 0.8000000000000002,
+       "ease": "linear"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BJJ",
+    "eye": [
+     905.728,
+     23.203,
+     9.524
+    ],
+    "look": [
+     885.055,
+     3.291,
+     2
+    ],
+    "fov": 50
+   },
+   "fx": [
+    {
+     "type": "drag",
+     "on": "BMK",
+     "t": 0,
+     "dur": 0.8,
+     "tex": "stone_bricks",
+     "key": "drag",
+     "auto": true,
+     "seed": 131
+    },
+    {
+     "type": "crumbs",
+     "on": "BJJ",
+     "t": 0.05,
+     "tex": "stone_bricks",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 132
+    },
+    {
+     "type": "kick",
+     "on": "BJJ",
+     "t": 0.15,
+     "dur": 0.65,
+     "tex": "stone_bricks",
+     "key": "run",
+     "auto": true,
+     "seed": 133
+    },
+    {
+     "type": "dust",
+     "on": "BJJ",
+     "t": 0.8,
+     "tex": "stone_bricks",
+     "count": 3,
+     "key": "brake",
+     "auto": true,
+     "seed": 134
+    }
+   ],
+   "light": "blocky-plain",
+   "props": [
+    {
+     "kind": "panda_stand",
+     "at": [
+      884,
+      0,
+      2
+     ],
+     "yaw": -90,
+     "scale": 0.0625,
+     "t1": 0.6
+    },
+    {
+     "kind": "panda_step1",
+     "at": [
+      884,
+      0,
+      2
+     ],
+     "yaw": -75.964,
+     "scale": 0.0625,
+     "to": [
+      884.667,
+      0,
+      1.833
+     ],
+     "tm": 0.6,
+     "dur": 0.196,
+     "t0": 0.6,
+     "t1": 0.796
+    },
+    {
+     "kind": "panda_step2",
+     "at": [
+      884.667,
+      0,
+      1.833
+     ],
+     "yaw": -75.964,
+     "scale": 0.0625,
+     "to": [
+      885.333,
+      0,
+      1.667
+     ],
+     "tm": 0.796,
+     "dur": 0.196,
+     "t0": 0.796,
+     "t1": 0.993
+    },
+    {
+     "kind": "panda_step1",
+     "at": [
+      885.333,
+      0,
+      1.667
+     ],
+     "yaw": -75.964,
+     "scale": 0.0625,
+     "to": [
+      886,
+      0,
+      1.5
+     ],
+     "tm": 0.993,
+     "dur": 0.196,
+     "t0": 0.993,
+     "t1": 1.189
+    },
+    {
+     "kind": "panda_step2",
+     "at": [
+      886,
+      0,
+      1.5
+     ],
+     "yaw": -75.964,
+     "scale": 0.0625,
+     "to": [
+      886.667,
+      0,
+      1.333
+     ],
+     "tm": 1.189,
+     "dur": 0.196,
+     "t0": 1.189,
+     "t1": 1.385
+    },
+    {
+     "kind": "panda_step1",
+     "at": [
+      886.667,
+      0,
+      1.333
+     ],
+     "yaw": -75.964,
+     "scale": 0.0625,
+     "to": [
+      887.333,
+      0,
+      1.167
+     ],
+     "tm": 1.385,
+     "dur": 0.196,
+     "t0": 1.385,
+     "t1": 1.582
+    },
+    {
+     "kind": "panda_step2",
+     "at": [
+      887.333,
+      0,
+      1.167
+     ],
+     "yaw": -75.964,
+     "scale": 0.0625,
+     "to": [
+      888,
+      0,
+      1
+     ],
+     "tm": 1.582,
+     "dur": 0.196,
+     "t0": 1.582,
+     "t1": 1.778
+    },
+    {
+     "kind": "panda_stand",
+     "at": [
+      888,
+      0,
+      1
+     ],
+     "yaw": -75.964,
+     "scale": 0.0625,
+     "t0": 1.778
+    },
+    {
+     "kind": "parrot_red_fly",
+     "at": [
+      888,
+      7,
+      -4
+     ],
+     "yaw": -90,
+     "scale": 0.03125
+    }
+   ]
+  },
+  {
+   "dur": 1.5,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BMK": {
+     "place": [
+      894,
+      0,
+      90,
+      5
+     ],
+     "pose": "sit_ground",
+     "face": "fear",
+     "act": [
+      {
+       "t": 0.1,
+       "face": "joy"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BMK",
+    "rig": "face",
+    "auto": false,
+    "az": -8,
+    "dist": 0.9,
+    "aim": -0.45
+   },
+   "fx": [
+    {
+     "type": "sparkles",
+     "on": "BMK",
+     "t": 0.3,
+     "seed": 262
+    },
+    {
+     "type": "sparkles",
+     "on": "BMK",
+     "t": 0.1,
+     "count": 4,
+     "key": "face joy",
+     "auto": true,
+     "seed": 263
+    }
+   ],
+   "light": "blocky-plain",
+   "props": []
+  },
+  {
+   "dur": 1.2666666666666666,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BMK": {
+     "place": [
+      894,
+      0,
+      90,
+      5
+     ],
+     "pose": "sit_ground",
+     "face": "fear",
+     "act": [
+      {
+       "t": -1.4,
+       "face": "joy"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BMK",
+    "rig": "close",
+    "auto": false,
+    "az": 20,
+    "dist": 0.9
+   },
+   "light": "blocky-plain",
+   "continued": true,
+   "fx": [
+    {
+     "type": "sparkles",
+     "on": "BMK",
+     "t": -1.2,
+     "seed": 262
+    },
+    {
+     "type": "sparkles",
+     "on": "BMK",
+     "t": -1.4,
+     "count": 4,
+     "key": "face joy",
+     "auto": true,
+     "seed": 263
+    }
+   ],
+   "props": []
+  },
+  {
+   "dur": 1.3,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BMK": {
+     "place": [
+      894,
+      0,
+      90,
+      5
+     ],
+     "pose": "sit_ground",
+     "face": "fear",
+     "act": [
+      {
+       "t": -2.667,
+       "face": "joy"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BMK",
+    "rig": "face",
+    "auto": false,
+    "az": -14,
+    "dist": 1.1,
+    "aim": -0.45
+   },
+   "light": "blocky-plain",
+   "continued": true,
+   "fx": [
+    {
+     "type": "sparkles",
+     "on": "BMK",
+     "t": -2.467,
+     "seed": 262
+    },
+    {
+     "type": "sparkles",
+     "on": "BMK",
+     "t": -2.667,
+     "count": 4,
+     "key": "face joy",
+     "auto": true,
+     "seed": 263
+    }
+   ],
+   "props": []
+  },
+  {
+   "dur": 1.6333333333333333,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BMK": {
+     "place": [
+      891,
+      1,
+      90
+     ],
+     "pose": "hug",
+     "face": "joy"
+    }
+   },
+   "cam": {
+    "on": "BMK",
+    "eye": [
+     894.415,
+     5.906,
+     -4.469
+    ],
+    "look": [
+     889.023,
+     3.291,
+     0.744
+    ],
+    "fov": 44
+   },
+   "fx": [
+    {
+     "type": "hearts",
+     "on": "BMK",
+     "t": 0.6,
+     "dur": 1.6,
+     "rate": 2,
+     "at": [
+      888,
+      3.797,
+      1
+     ],
+     "seed": 655
+    }
+   ],
+   "light": "blocky-plain",
+   "props": [
+    {
+     "kind": "panda_stand",
+     "at": [
+      888,
+      0,
+      1
+     ],
+     "yaw": -75.964,
+     "scale": 0.0625,
+     "t1": 0.2
+    },
+    {
+     "kind": "panda_sit",
+     "at": [
+      888,
+      0,
+      1
+     ],
+     "yaw": -75.964,
+     "scale": 0.0625,
+     "t0": 0.2,
+     "t1": 0.5
+    },
+    {
+     "kind": "panda_sit",
+     "at": [
+      888,
+      0,
+      1
+     ],
+     "yaw": -75.964,
+     "scale": 0.0625,
+     "to": [
+      888.8,
+      0,
+      1
+     ],
+     "tm": 0.5,
+     "dur": 0.25,
+     "t0": 0.5,
+     "t1": 0.75
+    },
+    {
+     "kind": "panda_sit",
+     "at": [
+      888.8,
+      0,
+      1
+     ],
+     "yaw": -75.964,
+     "scale": 0.0625,
+     "t0": 0.75,
+     "t1": 0.8
+    },
+    {
+     "kind": "panda_sit",
+     "at": [
+      888.8,
+      0,
+      1
+     ],
+     "yaw": -75.964,
+     "scale": 0.0625,
+     "to": [
+      888,
+      0,
+      1
+     ],
+     "tm": 0.8,
+     "dur": 0.3,
+     "t0": 0.8,
+     "t1": 1.1
+    },
+    {
+     "kind": "panda_sit",
+     "at": [
+      888,
+      0,
+      1
+     ],
+     "yaw": -75.964,
+     "scale": 0.0625,
+     "t0": 1.1
+    }
+   ]
+  },
+  {
+   "dur": 3.8333333333333335,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BMK": {
+     "place": [
+      891,
+      1,
+      90
+     ],
+     "pose": "hug",
+     "face": "joy",
+     "act": [
+      {
+       "t": 0.1,
+       "face": "cry"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BMK",
+    "eye": [
+     891,
+     2.96,
+     3.66
+    ],
+    "look": [
+     891,
+     2.61,
+     1
+    ],
+    "fov": 40
+   },
+   "fx": [
+    {
+     "type": "tears",
+     "on": "BMK",
+     "t": 0.2,
+     "dur": 1.6,
+     "seed": 786
+    },
+    {
+     "type": "tears",
+     "on": "BMK",
+     "t": 0.1,
+     "dur": 0.9,
+     "key": "face cry",
+     "auto": true,
+     "seed": 787
+    }
+   ],
+   "light": "blocky-plain",
+   "props": [
+    {
+     "kind": "panda_sit",
+     "at": [
+      888,
+      0,
+      1
+     ],
+     "yaw": -75.964,
+     "scale": 0.0625
+    }
+   ]
+  },
+  {
+   "dur": 2.8666666666666667,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BSISD": {
+     "place": [
+      916,
+      -2,
+      90
+     ],
+     "pose": "stand_neutral",
+     "face": "anger",
+     "act": [
+      {
+       "t": 0.1,
+       "walk": [
+        [
+         904,
+         -1
+        ]
+       ]
+      },
+      {
+       "t": 0.2,
+       "face": "anger"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BSISD",
+    "rig": "low",
+    "auto": false,
+    "az": -30,
+    "dist": 0.9
+   },
+   "fx": [
+    {
+     "type": "spell",
+     "on": "BSISD",
+     "t": 0.4,
+     "dur": 1.6,
+     "color": [
+      255,
+      40,
+      40
+     ],
+     "seed": 917
+    }
+   ],
+   "light": "blocky-plain",
+   "props": []
+  },
+  {
+   "dur": 1.4333333333333333,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BSISD": {
+     "place": [
+      904,
+      -1,
+      94.764
+     ],
+     "pose": "stand_neutral",
+     "face": "anger"
+    }
+   },
+   "cam": {
+    "on": "BSISD",
+    "eye": [
+     894.415,
+     5.906,
+     -4.469
+    ],
+    "look": [
+     889.023,
+     3.291,
+     0.744
+    ],
+    "fov": 44,
+    "shake": 0.4,
+    "shake_t": 0.3
+   },
+   "light": "blocky-plain",
+   "props": [
+    {
+     "kind": "panda_sit",
+     "at": [
+      888,
+      0,
+      1
+     ],
+     "yaw": -75.964,
+     "scale": 0.0625,
+     "t1": 0.2
+    },
+    {
+     "kind": "panda_stand_tall",
+     "at": [
+      888,
+      0,
+      1
+     ],
+     "yaw": -75.964,
+     "scale": 0.0625,
+     "t0": 0.2
+    }
+   ]
+  },
+  {
+   "dur": 1.6333333333333333,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BSISD": {
+     "place": [
+      904,
+      -1,
+      94.764
+     ],
+     "pose": "stand_neutral",
+     "face": "anger",
+     "act": [
+      {
+       "t": 0.2,
+       "pose": "cast_hearts",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "колдует"
+      },
+      {
+       "t": 1.3,
+       "pose": "stand_neutral",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "заклинание_брошено"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BSISD",
+    "rig": "close",
+    "auto": false,
+    "az": 20,
+    "dist": 0.9
+   },
+   "fx": [
+    {
+     "type": "runes",
+     "on": "BSISD",
+     "t": 0.2,
+     "dur": 1,
+     "hand": "Right",
+     "color": [
+      255,
+      40,
+      40
+     ],
+     "seed": 1179
+    }
+   ],
+   "light": "blocky-plain",
+   "props": []
+  },
+  {
+   "dur": 1.7666666666666666,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BSISD": {
+     "place": [
+      904,
+      -1,
+      94.764
+     ],
+     "pose": "stand_neutral",
+     "face": "anger",
+     "act": [
+      {
+       "t": -1.433,
+       "pose": "cast_hearts",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "колдует"
+      },
+      {
+       "t": -0.333,
+       "pose": "stand_neutral",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "заклинание_брошено"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BSISD",
+    "rig": "face",
+    "auto": false,
+    "az": -14,
+    "dist": 1.1,
+    "aim": -0.45
+   },
+   "light": "blocky-plain",
+   "continued": true,
+   "fx": [
+    {
+     "type": "runes",
+     "on": "BSISD",
+     "t": -1.433,
+     "dur": 1,
+     "hand": "Right",
+     "color": [
+      255,
+      40,
+      40
+     ],
+     "seed": 1179
+    }
+   ],
+   "props": []
+  },
+  {
+   "dur": 3.1666666666666665,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "CAM": {
+     "place": [
+      895,
+      0,
+      0,
+      -60
+     ],
+     "pose": "stand_neutral",
+     "face": "calm"
+    }
+   },
+   "cam": {
+    "on": "CAM",
+    "eye": [
+     892.882,
+     5.906,
+     -5.687
+    ],
+    "look": [
+     889.023,
+     3.291,
+     0.744
+    ],
+    "fov": 44
+   },
+   "light": "blocky-plain",
+   "props": [
+    {
+     "kind": "panda_stand_tall",
+     "at": [
+      888,
+      0,
+      1
+     ],
+     "yaw": -75.964,
+     "scale": 0.0625,
+     "t1": 0.2
+    },
+    {
+     "kind": "panda_sit",
+     "at": [
+      888,
+      0,
+      1
+     ],
+     "yaw": -75.964,
+     "scale": 0.0625,
+     "t0": 0.2
+    }
+   ]
+  },
+  {
+   "dur": 2.4,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BSISD": {
+     "place": [
+      904,
+      -1,
+      94.764
+     ],
+     "pose": "stand_neutral",
+     "face": "anger",
+     "act": [
+      {
+       "t": 0.3,
+       "walk": [
+        [
+         914,
+         -1
+        ]
+       ],
+       "dur": 0.5
+      },
+      {
+       "t": 0.4,
+       "pose": "fall_back",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "падает_от_чиха"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BSISD",
+    "eye": [
+     904.406,
+     18.984,
+     5.145
+    ],
+    "look": [
+     889.023,
+     3.291,
+     0.744
+    ],
+    "fov": 50,
+    "shake": 0.7,
+    "shake_t": 0.2
+   },
+   "fx": [
+    {
+     "type": "sweep",
+     "on": "BSISD",
+     "t": 0.2,
+     "at": [
+      888,
+      3.797,
+      1
+     ],
+     "seed": 1572
+    },
+    {
+     "type": "poof",
+     "on": "BSISD",
+     "t": 0.6,
+     "seed": 1573
+    },
+    {
+     "tex": "stone_bricks",
+     "type": "land",
+     "on": "BSISD",
+     "t": 0.9,
+     "seed": 1574
+    }
+   ],
+   "light": "blocky-plain",
+   "props": [
+    {
+     "kind": "panda_sit",
+     "at": [
+      888,
+      0,
+      1
+     ],
+     "yaw": -75.964,
+     "scale": 0.0625
+    }
+   ]
+  },
+  {
+   "dur": 1.4,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BSISD": {
+     "place": [
+      914,
+      -1,
+      -90
+     ],
+     "pose": "sit_dizzy",
+     "face": "anger",
+     "act": [
+      {
+       "t": 0.1,
+       "face": "dizzy"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BSISD",
+    "rig": "face",
+    "auto": false,
+    "az": 14,
+    "dist": 1.1,
+    "aim": -0.45
+   },
+   "fx": [
+    {
+     "type": "dizzy",
+     "on": "BSISD",
+     "t": 0.2,
+     "dur": 1.4,
+     "seed": 1703
+    },
+    {
+     "type": "smoke",
+     "on": "BSISD",
+     "t": 0.2,
+     "seed": 1704
+    },
+    {
+     "type": "dizzy",
+     "on": "BSISD",
+     "t": 0.1,
+     "dur": 1.4,
+     "key": "face dizzy",
+     "auto": true,
+     "seed": 1705
+    }
+   ],
+   "light": "blocky-plain",
+   "props": []
+  },
+  {
+   "dur": 1.3333333333333333,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BSISD": {
+     "place": [
+      914,
+      -1,
+      -90
+     ],
+     "pose": "sit_dizzy",
+     "face": "anger",
+     "act": [
+      {
+       "t": -1.3,
+       "face": "dizzy"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BSISD",
+    "rig": "close",
+    "auto": false,
+    "az": -20,
+    "dist": 0.9
+   },
+   "light": "blocky-plain",
+   "continued": true,
+   "fx": [
+    {
+     "type": "dizzy",
+     "on": "BSISD",
+     "t": -1.2,
+     "dur": 1.4,
+     "seed": 1703
+    },
+    {
+     "type": "smoke",
+     "on": "BSISD",
+     "t": -1.2,
+     "seed": 1704
+    },
+    {
+     "type": "dizzy",
+     "on": "BSISD",
+     "t": -1.3,
+     "dur": 1.4,
+     "key": "face dizzy",
+     "auto": true,
+     "seed": 1705
+    }
+   ],
+   "props": []
+  },
+  {
+   "dur": 2.466666666666667,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BSISD": {
+     "place": [
+      914,
+      -1,
+      -90
+     ],
+     "pose": "sit_dizzy",
+     "face": "anger",
+     "act": [
+      {
+       "t": -2.633,
+       "face": "dizzy"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BSISD",
+    "rig": "face",
+    "auto": false,
+    "az": 14,
+    "dist": 1.1,
+    "aim": -0.45
+   },
+   "light": "blocky-plain",
+   "continued": true,
+   "fx": [
+    {
+     "type": "dizzy",
+     "on": "BSISD",
+     "t": -2.533,
+     "dur": 1.4,
+     "seed": 1703
+    },
+    {
+     "type": "smoke",
+     "on": "BSISD",
+     "t": -2.533,
+     "seed": 1704
+    },
+    {
+     "type": "dizzy",
+     "on": "BSISD",
+     "t": -2.633,
+     "dur": 1.4,
+     "key": "face dizzy",
+     "auto": true,
+     "seed": 1705
+    }
+   ],
+   "props": []
+  }
+ ],
+ "lines": [
+  {
+   "t": 0.18,
+   "who": "KIWI",
+   "text": "There! Egg! On the small human's head!",
+   "sub": false
+  },
+  {
+   "t": 2.88,
+   "who": "BMK",
+   "text": "MAMA! You came! All the way to the pink place!",
+   "sub": false
+  },
+  {
+   "t": 8.28,
+   "who": "BMK",
+   "text": "They put a bonnet on me, Mama. And fed me wood.",
+   "sub": false
+  },
+  {
+   "t": 12.113,
+   "who": "BSISD",
+   "text": "How sweet. Now give. Him. Back.",
+   "sub": false
+  },
+  {
+   "t": 16.413,
+   "who": "BSISD",
+   "text": "I'm not scared of you this time, fluffy!",
+   "sub": false
+  },
+  {
+   "t": 20.633,
+   "who": "KIWI",
+   "text": "Uh-oh. Everybody DOWN!",
+   "sub": false
+  },
+  {
+   "t": 25.38,
+   "who": "BSISD",
+   "text": "My hair. My spell. It sneezed my spell back at me!",
+   "sub": false
+  }
+ ],
+ "captions": [],
+ "audio": {
+  "sources": {
+   "game": "E:\\Манйкрафт Анимации Майзен\\series\\sounds",
+   "voice": "C:\\Users\\LUCKY\\ai-voice\\work\\ep4-pandas"
+  },
+  "cues": [
+   {
+    "t": 0.8,
+    "file": "E:\\Манйкрафт Анимации Майзен\\series\\sounds\\note\\harp.ogg",
+    "gain": -8
+   },
+   {
+    "t": 16.533,
+    "file": "E:\\Манйкрафт Анимации Майзен\\series\\sounds\\mob\\evocation_illager\\cast1.ogg",
+    "gain": -6
+   }
+  ],
+  "music": {
+   "file": "E:\\Манйкрафт Анимации Майзен\\series\\sounds\\music-km\\Hyperfun.mp3",
+   "gain": -9,
+   "fadeIn": 0.6,
+   "fadeOut": 1.2
+  }
+ },
+ "lens": "hold",
+ "accept": [
+  {
+   "gap": "slide BSISD@12",
+   "why": "резкая смена позы или шаг на месте: ступни сдвигаются на долю шага"
+  },
+  {
+   "gap": "ground BJJ@1",
+   "why": "герой нарочно над землёй или на воде"
+  },
+  {
+   "gap": "wall BJJ@1",
+   "why": "часть тела задевает блок рядом: влезает на дерево, сидит у стены, в бочке"
+  },
+  {
+   "gap": "sight BJJ@1",
+   "why": "исправитель перебрал 15 ракурсов, чище не нашёл"
+  },
+  {
+   "gap": "wall BSISD@7",
+   "why": "часть тела задевает блок рядом: влезает на дерево, сидит у стены, в бочке"
+  },
+  {
+   "gap": "wall BSISD@12",
+   "why": "часть тела задевает блок рядом: влезает на дерево, сидит у стены, в бочке"
+  },
+  {
+   "gap": "ground BSISD@7",
+   "why": "герой нарочно над землёй или на воде"
+  },
+  {
+   "gap": "ground BSISD@12",
+   "why": "герой нарочно над землёй или на воде"
+  },
+  {
+   "gap": "sight BSISD@7",
+   "why": "исправитель перебрал 15 ракурсов, чище не нашёл"
+  },
+  {
+   "gap": "wall panda_step1@1",
+   "why": "часть тела задевает блок рядом: влезает на дерево, сидит у стены, в бочке"
+  },
+  {
+   "gap": "wall panda_step2@1",
+   "why": "часть тела задевает блок рядом: влезает на дерево, сидит у стены, в бочке"
+  },
+  {
+   "gap": "wall BMK@5",
+   "why": "часть тела задевает блок рядом: влезает на дерево, сидит у стены, в бочке"
+  },
+  {
+   "gap": "wall panda_sit@5",
+   "why": "часть тела задевает блок рядом: влезает на дерево, сидит у стены, в бочке"
+  },
+  {
+   "gap": "pause@15",
+   "why": "оставлено после исправителя, видно в кадре"
+  },
+  {
+   "gap": "touchair BMK@5",
+   "why": "обнимает маму-панду: панда моб игры, не тело героя"
+  },
+  {
+   "gap": "touchair BMK@6",
+   "why": "обнимает маму-панду: панда моб игры, не тело героя"
+  },
+  {
+   "gap": "ground BMK@1",
+   "why": "герой нарочно над землёй: в корзине на руках, верхом, в руках, на тележке"
+  },
+  {
+   "gap": "ground BMK@2",
+   "why": "герой нарочно над землёй: в корзине на руках, верхом, в руках, на тележке"
+  },
+  {
+   "gap": "ground BMK@3",
+   "why": "герой нарочно над землёй: в корзине на руках, верхом, в руках, на тележке"
+  },
+  {
+   "gap": "ground BMK@4",
+   "why": "герой нарочно над землёй: в корзине на руках, верхом, в руках, на тележке"
+  },
+  {
+   "gap": "ground CAM@1",
+   "why": "держатель объектива под землёй, его не видно"
+  },
+  {
+   "gap": "ground CAM@2",
+   "why": "держатель объектива под землёй, его не видно"
+  },
+  {
+   "gap": "ground CAM@3",
+   "why": "держатель объектива под землёй, его не видно"
+  },
+  {
+   "gap": "ground CAM@4",
+   "why": "держатель объектива под землёй, его не видно"
+  },
+  {
+   "gap": "ground CAM@5",
+   "why": "держатель объектива под землёй, его не видно"
+  },
+  {
+   "gap": "ground CAM@6",
+   "why": "держатель объектива под землёй, его не видно"
+  },
+  {
+   "gap": "ground CAM@7",
+   "why": "держатель объектива под землёй, его не видно"
+  },
+  {
+   "gap": "ground CAM@8",
+   "why": "держатель объектива под землёй, его не видно"
+  },
+  {
+   "gap": "ground CAM@9",
+   "why": "держатель объектива под землёй, его не видно"
+  },
+  {
+   "gap": "ground CAM@10",
+   "why": "держатель объектива под землёй, его не видно"
+  },
+  {
+   "gap": "ground CAM@11",
+   "why": "держатель объектива под землёй, его не видно"
+  },
+  {
+   "gap": "ground CAM@12",
+   "why": "держатель объектива под землёй, его не видно"
+  },
+  {
+   "gap": "ground CAM@13",
+   "why": "держатель объектива под землёй, его не видно"
+  },
+  {
+   "gap": "ground CAM@14",
+   "why": "держатель объектива под землёй, его не видно"
+  },
+  {
+   "gap": "ground CAM@15",
+   "why": "держатель объектива под землёй, его не видно"
+  },
+  {
+   "gap": "fore CAM@11",
+   "why": "мера стандарта до подставного героя под землёй, не до зверя плана: в кадре его нет"
+  },
+  {
+   "gap": "veil CAM@11",
+   "why": "мера стандарта до подставного героя под землёй, не до зверя плана: в кадре его нет"
+  },
+  {
+   "gap": "hand CAM@11",
+   "why": "мера стандарта до подставного героя под землёй, не до зверя плана: в кадре его нет"
+  }
+ ],
+ "_steps": [
+  {
+   "id": "1",
+   "t": 0
+  }
+ ],
+ "_notes": [
+  "план 2: длинный план с репликой разрезан на 1.50 с ракурсом medium",
+  "план 3: длинный план с репликой разрезан на 2.77 с ракурсом close",
+  "план 9: длинный план с репликой разрезан на 1.63 с ракурсом close",
+  "план 13: длинный план с репликой разрезан на 1.40 с ракурсом medium",
+  "план 14: длинный план с репликой разрезан на 2.73 с ракурсом close"
+ ],
+ "title": "Фонтан: мама нашлась",
+ "_beatOf": [
+  0,
+  1,
+  1,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  6,
+  7,
+  8,
+  9,
+  9,
+  9
+ ]
+}

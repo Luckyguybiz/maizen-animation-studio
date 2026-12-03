@@ -1,0 +1,1924 @@
+{
+ "id": "ep4-s33",
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "cast": {
+  "DAD": {
+   "role": "jj_dad",
+   "outfit": 1
+  },
+  "BJJ": {
+   "role": "jj_baby",
+   "outfit": 1,
+   "scale": 0.6
+  },
+  "CAM": {
+   "role": "villager",
+   "outfit": 1
+  }
+ },
+ "speakers": {
+  "DAD": {
+   "color": "#ffaa00"
+  },
+  "BJJ": {
+   "color": "#55ffff"
+  },
+  "CAM": {
+   "color": "#ffffff"
+  }
+ },
+ "life": {
+  "breath": 0,
+  "sway": 0,
+  "look": 0
+ },
+ "steps": {
+  "look": {
+   "walk": {
+    "arms": 34,
+    "lean": 0,
+    "elbow": 0
+   },
+   "run": {
+    "arms": 70,
+    "lean": 24,
+    "elbow": 45,
+    "dip": 0,
+    "brake": 18
+   }
+  }
+ },
+ "shots": [
+  {
+   "dur": 2.4,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "DAD": {
+     "place": [
+      -50,
+      20,
+      180
+     ],
+     "pose": "run_scared",
+     "face": "fear",
+     "act": [
+      {
+       "t": 0,
+       "walk": [
+        [
+         -50,
+         34
+        ]
+       ],
+       "gait": "run"
+      }
+     ]
+    },
+    "BJJ": {
+     "place": [
+      -52,
+      24,
+      180
+     ],
+     "pose": "run_scared",
+     "face": "fear",
+     "act": [
+      {
+       "t": 0.1,
+       "walk": [
+        [
+         -52,
+         38
+        ]
+       ],
+       "gait": "run"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "DAD",
+    "eye": [
+     -41.125,
+     7.7,
+     46.032
+    ],
+    "look": [
+     -50,
+     3.2,
+     27
+    ],
+    "fov": 50
+   },
+   "fx": [
+    {
+     "type": "dust",
+     "on": "DAD",
+     "t": 0.3,
+     "tex": "dirt",
+     "seed": 131
+    },
+    {
+     "type": "crumbs",
+     "on": "DAD",
+     "t": 0.05,
+     "tex": "grass_block_top",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 132
+    },
+    {
+     "type": "kick",
+     "on": "DAD",
+     "t": 0.15,
+     "dur": 2.25,
+     "tex": "grass_block_top",
+     "key": "run",
+     "auto": true,
+     "seed": 133
+    },
+    {
+     "type": "crumbs",
+     "on": "BJJ",
+     "t": 0.15,
+     "tex": "grass_block_top",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 134
+    },
+    {
+     "type": "kick",
+     "on": "BJJ",
+     "t": 0.25,
+     "dur": 2.15,
+     "tex": "grass_block_top",
+     "key": "run",
+     "auto": true,
+     "seed": 135
+    }
+   ],
+   "light": "blocky-sunset",
+   "props": [
+    {
+     "kind": "panda_stand",
+     "at": [
+      -50,
+      0,
+      8
+     ],
+     "yaw": 180,
+     "scale": 0.0625,
+     "t1": 0.2
+    },
+    {
+     "kind": "panda_step1",
+     "at": [
+      -50,
+      0,
+      8
+     ],
+     "yaw": -180,
+     "scale": 0.0625,
+     "to": [
+      -50,
+      0,
+      8.667
+     ],
+     "tm": 0.2,
+     "dur": 0.19,
+     "t0": 0.2,
+     "t1": 0.39
+    },
+    {
+     "kind": "panda_step2",
+     "at": [
+      -50,
+      0,
+      8.667
+     ],
+     "yaw": -180,
+     "scale": 0.0625,
+     "to": [
+      -50,
+      0,
+      9.333
+     ],
+     "tm": 0.39,
+     "dur": 0.19,
+     "t0": 0.39,
+     "t1": 0.581
+    },
+    {
+     "kind": "panda_step1",
+     "at": [
+      -50,
+      0,
+      9.333
+     ],
+     "yaw": -180,
+     "scale": 0.0625,
+     "to": [
+      -50,
+      0,
+      10
+     ],
+     "tm": 0.581,
+     "dur": 0.19,
+     "t0": 0.581,
+     "t1": 0.771
+    },
+    {
+     "kind": "panda_step2",
+     "at": [
+      -50,
+      0,
+      10
+     ],
+     "yaw": -180,
+     "scale": 0.0625,
+     "to": [
+      -50,
+      0,
+      10.667
+     ],
+     "tm": 0.771,
+     "dur": 0.19,
+     "t0": 0.771,
+     "t1": 0.962
+    },
+    {
+     "kind": "panda_step1",
+     "at": [
+      -50,
+      0,
+      10.667
+     ],
+     "yaw": -180,
+     "scale": 0.0625,
+     "to": [
+      -50,
+      0,
+      11.333
+     ],
+     "tm": 0.962,
+     "dur": 0.19,
+     "t0": 0.962,
+     "t1": 1.152
+    },
+    {
+     "kind": "panda_step2",
+     "at": [
+      -50,
+      0,
+      11.333
+     ],
+     "yaw": -180,
+     "scale": 0.0625,
+     "to": [
+      -50,
+      0,
+      12
+     ],
+     "tm": 1.152,
+     "dur": 0.19,
+     "t0": 1.152,
+     "t1": 1.343
+    },
+    {
+     "kind": "panda_step1",
+     "at": [
+      -50,
+      0,
+      12
+     ],
+     "yaw": -180,
+     "scale": 0.0625,
+     "to": [
+      -50,
+      0,
+      12.667
+     ],
+     "tm": 1.343,
+     "dur": 0.19,
+     "t0": 1.343,
+     "t1": 1.533
+    },
+    {
+     "kind": "panda_step2",
+     "at": [
+      -50,
+      0,
+      12.667
+     ],
+     "yaw": -180,
+     "scale": 0.0625,
+     "to": [
+      -50,
+      0,
+      13.333
+     ],
+     "tm": 1.533,
+     "dur": 0.19,
+     "t0": 1.533,
+     "t1": 1.724
+    },
+    {
+     "kind": "panda_step1",
+     "at": [
+      -50,
+      0,
+      13.333
+     ],
+     "yaw": -180,
+     "scale": 0.0625,
+     "to": [
+      -50,
+      0,
+      14
+     ],
+     "tm": 1.724,
+     "dur": 0.19,
+     "t0": 1.724,
+     "t1": 1.914
+    },
+    {
+     "kind": "panda_stand",
+     "at": [
+      -50,
+      0,
+      14
+     ],
+     "yaw": -180,
+     "scale": 0.0625,
+     "t0": 1.914
+    },
+    {
+     "kind": "rope_bridge_broken",
+     "at": [
+      0,
+      0.1,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1
+    }
+   ]
+  },
+  {
+   "dur": 1.8333333333333333,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BJJ": {
+     "place": [
+      -52,
+      38,
+      -180
+     ],
+     "pose": "run_scared",
+     "face": "fear",
+     "act": [
+      {
+       "t": 0.1,
+       "turn": 180,
+       "dur": 0.3
+      },
+      {
+       "t": 0.2,
+       "pose": "point_forward",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "показывает_на_отставшую_панду"
+      },
+      {
+       "t": 0.2,
+       "face": "worry"
+      },
+      {
+       "t": 1.2,
+       "pose": "stand_neutral",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "показал"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BJJ",
+    "rig": "face",
+    "auto": false,
+    "az": -14,
+    "dist": 1.1,
+    "aim": -0.45
+   },
+   "light": "blocky-sunset",
+   "props": [
+    {
+     "kind": "rope_bridge_broken",
+     "at": [
+      0,
+      0.1,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1
+    }
+   ]
+  },
+  {
+   "dur": 1.5333333333333334,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BJJ": {
+     "place": [
+      -52,
+      38,
+      -180
+     ],
+     "pose": "run_scared",
+     "face": "fear",
+     "act": [
+      {
+       "t": -1.733,
+       "turn": 180,
+       "dur": 0.3
+      },
+      {
+       "t": -1.633,
+       "pose": "point_forward",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "показывает_на_отставшую_панду"
+      },
+      {
+       "t": -1.633,
+       "face": "worry"
+      },
+      {
+       "t": -0.633,
+       "pose": "stand_neutral",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "показал"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BJJ",
+    "rig": "close",
+    "auto": false,
+    "az": 20,
+    "dist": 0.9
+   },
+   "light": "blocky-sunset",
+   "continued": true,
+   "props": [
+    {
+     "kind": "rope_bridge_broken",
+     "at": [
+      0,
+      0.1,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1
+    }
+   ]
+  },
+  {
+   "dur": 1.6333333333333333,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "CAM": {
+     "place": [
+      0,
+      0,
+      0,
+      -60
+     ],
+     "pose": "stand_neutral",
+     "face": "calm"
+    }
+   },
+   "cam": {
+    "on": "CAM",
+    "eye": [
+     -47.435,
+     5.906,
+     22.102
+    ],
+    "look": [
+     -50,
+     3.291,
+     15.055
+    ],
+    "fov": 44
+   },
+   "fx": [
+    {
+     "type": "sweat",
+     "on": "CAM",
+     "t": 0.5,
+     "at": [
+      -50,
+      3.797,
+      14
+     ],
+     "seed": 524
+    }
+   ],
+   "light": "blocky-sunset",
+   "props": [
+    {
+     "kind": "panda_stand",
+     "at": [
+      -50,
+      0,
+      14
+     ],
+     "yaw": -180,
+     "scale": 0.0625,
+     "t1": 0.3
+    },
+    {
+     "kind": "panda_sit",
+     "at": [
+      -50,
+      0,
+      14
+     ],
+     "yaw": -180,
+     "scale": 0.0625,
+     "t0": 0.3
+    },
+    {
+     "kind": "rope_bridge_broken",
+     "at": [
+      0,
+      0.1,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1
+    }
+   ]
+  },
+  {
+   "dur": 1.4333333333333333,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "DAD": {
+     "place": [
+      -50,
+      34,
+      -180
+     ],
+     "pose": "run_scared",
+     "face": "fear",
+     "act": [
+      {
+       "t": 0.2,
+       "face": "worry"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "DAD",
+    "rig": "face",
+    "auto": false,
+    "az": 8,
+    "dist": 0.9,
+    "aim": -0.45
+   },
+   "light": "blocky-sunset",
+   "props": [
+    {
+     "kind": "rope_bridge_broken",
+     "at": [
+      0,
+      0.1,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1
+    }
+   ]
+  },
+  {
+   "dur": 1.8,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "DAD": {
+     "place": [
+      -50,
+      34,
+      -180
+     ],
+     "pose": "run_scared",
+     "face": "fear",
+     "act": [
+      {
+       "t": -1.233,
+       "face": "worry"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "DAD",
+    "rig": "close",
+    "auto": false,
+    "az": -20,
+    "dist": 0.9
+   },
+   "light": "blocky-sunset",
+   "continued": true,
+   "props": [
+    {
+     "kind": "rope_bridge_broken",
+     "at": [
+      0,
+      0.1,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1
+    }
+   ]
+  },
+  {
+   "dur": 1.5666666666666667,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "DAD": {
+     "place": [
+      -50,
+      34,
+      -180
+     ],
+     "pose": "run_scared",
+     "face": "fear",
+     "act": [
+      {
+       "t": -3.033,
+       "face": "worry"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "DAD",
+    "rig": "face",
+    "auto": false,
+    "az": 14,
+    "dist": 1.1,
+    "aim": -0.45
+   },
+   "light": "blocky-sunset",
+   "continued": true,
+   "props": [
+    {
+     "kind": "rope_bridge_broken",
+     "at": [
+      0,
+      0.1,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1
+    }
+   ]
+  },
+  {
+   "dur": 1.7,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "DAD": {
+     "place": [
+      -50,
+      34,
+      -180
+     ],
+     "pose": "run_scared",
+     "face": "worry",
+     "act": [
+      {
+       "t": 0.2,
+       "face": "joy"
+      },
+      {
+       "t": 0.4,
+       "pose": "point_side_happy",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "показывает_тачку"
+      },
+      {
+       "t": 1.4,
+       "pose": "stand_neutral",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "показал"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "DAD",
+    "rig": "close",
+    "auto": false,
+    "az": 30,
+    "dist": 0.9
+   },
+   "fx": [
+    {
+     "type": "emote",
+     "on": "DAD",
+     "t": 0.2,
+     "icon": "idea",
+     "dur": 1,
+     "seed": 1048
+    },
+    {
+     "type": "sparkles",
+     "on": "DAD",
+     "t": 0.2,
+     "count": 4,
+     "key": "face joy",
+     "auto": true,
+     "seed": 1049
+    }
+   ],
+   "light": "blocky-sunset",
+   "props": [
+    {
+     "kind": "rope_bridge_broken",
+     "at": [
+      0,
+      0.1,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1
+    }
+   ]
+  },
+  {
+   "dur": 1.7,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "DAD": {
+     "place": [
+      -50,
+      34,
+      -180
+     ],
+     "pose": "run_scared",
+     "face": "worry",
+     "act": [
+      {
+       "t": -1.5,
+       "face": "joy"
+      },
+      {
+       "t": -1.3,
+       "pose": "point_side_happy",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "показывает_тачку"
+      },
+      {
+       "t": -0.3,
+       "pose": "stand_neutral",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "показал"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "DAD",
+    "rig": "face",
+    "auto": false,
+    "az": 14,
+    "dist": 1.1,
+    "aim": -0.45
+   },
+   "light": "blocky-sunset",
+   "continued": true,
+   "fx": [
+    {
+     "type": "emote",
+     "on": "DAD",
+     "t": -1.5,
+     "icon": "idea",
+     "dur": 1,
+     "seed": 1048
+    },
+    {
+     "type": "sparkles",
+     "on": "DAD",
+     "t": -1.5,
+     "count": 4,
+     "key": "face joy",
+     "auto": true,
+     "seed": 1049
+    }
+   ],
+   "props": [
+    {
+     "kind": "rope_bridge_broken",
+     "at": [
+      0,
+      0.1,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1
+    }
+   ]
+  },
+  {
+   "dur": 2.6,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "DAD": {
+     "place": [
+      -50,
+      34,
+      -180
+     ],
+     "pose": "stand_neutral",
+     "face": "joy",
+     "act": [
+      {
+       "t": 0.6,
+       "walk": [
+        [
+         -50,
+         40
+        ]
+       ],
+       "dur": 2,
+       "gait": "run"
+      }
+     ]
+    },
+    "BJJ": {
+     "place": [
+      -52,
+      38,
+      0
+     ],
+     "pose": "stand_neutral",
+     "face": "worry",
+     "act": [
+      {
+       "t": 0.6,
+       "walk": [
+        [
+         -52,
+         41
+        ]
+       ],
+       "dur": 2,
+       "gait": "run"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "DAD",
+    "rig": "wide",
+    "auto": false,
+    "az": 30,
+    "dist": 0.78
+   },
+   "fx": [
+    {
+     "type": "crumbs",
+     "on": "DAD",
+     "t": 0.65,
+     "tex": "grass_block_top",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 1310
+    },
+    {
+     "type": "crumbs",
+     "on": "BJJ",
+     "t": 0.65,
+     "tex": "grass_block_top",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 1311
+    },
+    {
+     "type": "kick",
+     "on": "DAD",
+     "t": 0.75,
+     "dur": 1.85,
+     "tex": "grass_block_top",
+     "key": "run",
+     "auto": true,
+     "seed": 1312
+    },
+    {
+     "type": "kick",
+     "on": "BJJ",
+     "t": 0.75,
+     "dur": 1.85,
+     "tex": "grass_block_top",
+     "key": "run",
+     "auto": true,
+     "seed": 1313
+    }
+   ],
+   "props": [
+    {
+     "kind": "wheelbarrow",
+     "at": [
+      -50,
+      0,
+      16
+     ],
+     "yaw": 0,
+     "scale": 0.2,
+     "to": [
+      -50,
+      0,
+      44
+     ],
+     "tm": 0.6,
+     "dur": 2,
+     "ease": "linear"
+    },
+    {
+     "kind": "panda_sit",
+     "at": [
+      -50,
+      2,
+      16
+     ],
+     "yaw": 180,
+     "scale": 0.0625,
+     "t1": 0.6
+    },
+    {
+     "kind": "panda_sit",
+     "at": [
+      -50,
+      2,
+      16
+     ],
+     "yaw": -180,
+     "scale": 0.0625,
+     "to": [
+      -50,
+      2,
+      18.8
+     ],
+     "tm": 0.6,
+     "dur": 0.2,
+     "t0": 0.6,
+     "t1": 0.8
+    },
+    {
+     "kind": "panda_sit",
+     "at": [
+      -50,
+      2,
+      18.8
+     ],
+     "yaw": -180,
+     "scale": 0.0625,
+     "to": [
+      -50,
+      2,
+      21.6
+     ],
+     "tm": 0.8,
+     "dur": 0.2,
+     "t0": 0.8,
+     "t1": 1
+    },
+    {
+     "kind": "panda_sit",
+     "at": [
+      -50,
+      2,
+      21.6
+     ],
+     "yaw": -180,
+     "scale": 0.0625,
+     "to": [
+      -50,
+      2,
+      24.4
+     ],
+     "tm": 1,
+     "dur": 0.2,
+     "t0": 1,
+     "t1": 1.2
+    },
+    {
+     "kind": "panda_sit",
+     "at": [
+      -50,
+      2,
+      24.4
+     ],
+     "yaw": -180,
+     "scale": 0.0625,
+     "to": [
+      -50,
+      2,
+      27.2
+     ],
+     "tm": 1.2,
+     "dur": 0.2,
+     "t0": 1.2,
+     "t1": 1.4
+    },
+    {
+     "kind": "panda_sit",
+     "at": [
+      -50,
+      2,
+      27.2
+     ],
+     "yaw": -180,
+     "scale": 0.0625,
+     "to": [
+      -50,
+      2,
+      30
+     ],
+     "tm": 1.4,
+     "dur": 0.2,
+     "t0": 1.4,
+     "t1": 1.6
+    },
+    {
+     "kind": "panda_sit",
+     "at": [
+      -50,
+      2,
+      30
+     ],
+     "yaw": -180,
+     "scale": 0.0625,
+     "to": [
+      -50,
+      2,
+      32.8
+     ],
+     "tm": 1.6,
+     "dur": 0.2,
+     "t0": 1.6,
+     "t1": 1.8
+    },
+    {
+     "kind": "panda_sit",
+     "at": [
+      -50,
+      2,
+      32.8
+     ],
+     "yaw": -180,
+     "scale": 0.0625,
+     "to": [
+      -50,
+      2,
+      35.6
+     ],
+     "tm": 1.8,
+     "dur": 0.2,
+     "t0": 1.8,
+     "t1": 2
+    },
+    {
+     "kind": "panda_sit",
+     "at": [
+      -50,
+      2,
+      35.6
+     ],
+     "yaw": -180,
+     "scale": 0.0625,
+     "to": [
+      -50,
+      2,
+      38.4
+     ],
+     "tm": 2,
+     "dur": 0.2,
+     "t0": 2,
+     "t1": 2.2
+    },
+    {
+     "kind": "panda_sit",
+     "at": [
+      -50,
+      2,
+      38.4
+     ],
+     "yaw": -180,
+     "scale": 0.0625,
+     "to": [
+      -50,
+      2,
+      41.2
+     ],
+     "tm": 2.2,
+     "dur": 0.2,
+     "t0": 2.2,
+     "t1": 2.4
+    },
+    {
+     "kind": "panda_sit",
+     "at": [
+      -50,
+      2,
+      41.2
+     ],
+     "yaw": -180,
+     "scale": 0.0625,
+     "to": [
+      -50,
+      2,
+      44
+     ],
+     "tm": 2.4,
+     "dur": 0.2,
+     "t0": 2.4
+    },
+    {
+     "kind": "rope_bridge_broken",
+     "at": [
+      0,
+      0.1,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1
+    }
+   ],
+   "light": "blocky-sunset"
+  },
+  {
+   "dur": 1.4,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "CAM": {
+     "place": [
+      0,
+      0,
+      0,
+      -60
+     ],
+     "pose": "stand_neutral",
+     "face": "calm"
+    }
+   },
+   "cam": {
+    "on": "CAM",
+    "eye": [
+     -47.435,
+     7.906,
+     52.102
+    ],
+    "look": [
+     -50,
+     5.291,
+     45.055
+    ],
+    "fov": 44
+   },
+   "fx": [
+    {
+     "type": "eat",
+     "on": "CAM",
+     "t": 0.4,
+     "at": [
+      -50,
+      5.797,
+      44
+     ],
+     "seed": 1441
+    }
+   ],
+   "light": "blocky-sunset",
+   "props": [
+    {
+     "kind": "panda_sit",
+     "at": [
+      -50,
+      2,
+      44
+     ],
+     "yaw": -180,
+     "scale": 0.0625,
+     "t1": 0.2
+    },
+    {
+     "kind": "panda_eat",
+     "at": [
+      -50,
+      2,
+      44
+     ],
+     "yaw": -180,
+     "scale": 0.0625,
+     "t0": 0.2
+    },
+    {
+     "kind": "bamboo",
+     "at": [
+      -50,
+      4.32,
+      46.109
+     ],
+     "yaw": -180,
+     "scale": 0.32,
+     "t1": 0.2
+    },
+    {
+     "kind": "bamboo",
+     "at": [
+      -50,
+      4.32,
+      46.109
+     ],
+     "yaw": -180,
+     "scale": 0.32,
+     "t0": 0.2
+    },
+    {
+     "kind": "rope_bridge_broken",
+     "at": [
+      0,
+      0.1,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1
+    }
+   ]
+  },
+  {
+   "dur": 1.5,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BJJ": {
+     "place": [
+      -52,
+      41,
+      -180
+     ],
+     "pose": "stand_neutral",
+     "face": "worry",
+     "act": [
+      {
+       "t": 0.2,
+       "face": "smug"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BJJ",
+    "rig": "face",
+    "auto": false,
+    "az": -8,
+    "dist": 0.9,
+    "aim": -0.45
+   },
+   "fx": [
+    {
+     "type": "sweat",
+     "on": "BJJ",
+     "t": 0.4,
+     "seed": 1572
+    }
+   ],
+   "light": "blocky-sunset",
+   "props": [
+    {
+     "kind": "rope_bridge_broken",
+     "at": [
+      0,
+      0.1,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1
+    }
+   ]
+  },
+  {
+   "dur": 1.2,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BJJ": {
+     "place": [
+      -52,
+      41,
+      -180
+     ],
+     "pose": "stand_neutral",
+     "face": "worry",
+     "act": [
+      {
+       "t": -1.3,
+       "face": "smug"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BJJ",
+    "rig": "close",
+    "auto": false,
+    "az": 20,
+    "dist": 0.9
+   },
+   "light": "blocky-sunset",
+   "continued": true,
+   "fx": [
+    {
+     "type": "sweat",
+     "on": "BJJ",
+     "t": -1.1,
+     "seed": 1572
+    }
+   ],
+   "props": [
+    {
+     "kind": "rope_bridge_broken",
+     "at": [
+      0,
+      0.1,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1
+    }
+   ]
+  },
+  {
+   "dur": 1.7333333333333334,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "CAM": {
+     "place": [
+      0,
+      0,
+      0,
+      -60
+     ],
+     "pose": "stand_neutral",
+     "face": "calm"
+    }
+   },
+   "cam": {
+    "on": "CAM",
+    "eye": [
+     -48.565,
+     8.625,
+     22.484
+    ],
+    "look": [
+     -46,
+     7.463,
+     29.531
+    ],
+    "fov": 44
+   },
+   "fx": [
+    {
+     "type": "sparkles",
+     "on": "CAM",
+     "t": 0.4,
+     "at": [
+      -46,
+      7.688,
+      30
+     ],
+     "seed": 1834
+    }
+   ],
+   "light": "blocky-sunset",
+   "props": [
+    {
+     "kind": "parrot_red_fly",
+     "at": [
+      -46,
+      6,
+      30
+     ],
+     "yaw": 0,
+     "scale": 0.03125,
+     "t1": 0.2
+    },
+    {
+     "kind": "parrot_red_flap",
+     "at": [
+      -46,
+      6,
+      30
+     ],
+     "yaw": 0,
+     "scale": 0.03125,
+     "t0": 0.2
+    },
+    {
+     "kind": "rope_bridge_broken",
+     "at": [
+      0,
+      0.1,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1
+    }
+   ]
+  },
+  {
+   "dur": 1.3666666666666667,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "CAM": {
+     "place": [
+      0,
+      0,
+      0,
+      -60
+     ],
+     "pose": "stand_neutral",
+     "face": "calm"
+    }
+   },
+   "cam": {
+    "on": "CAM",
+    "eye": [
+     -53.5,
+     8.625,
+     29.531
+    ],
+    "look": [
+     -46,
+     7.463,
+     29.531
+    ],
+    "fov": 44
+   },
+   "light": "blocky-sunset",
+   "continued": true,
+   "fx": [
+    {
+     "type": "sparkles",
+     "on": "CAM",
+     "t": -1.333,
+     "at": [
+      -46,
+      7.688,
+      30
+     ],
+     "seed": 1834
+    }
+   ],
+   "props": [
+    {
+     "kind": "parrot_red_flap",
+     "at": [
+      -46,
+      6,
+      30
+     ],
+     "yaw": 0,
+     "scale": 0.03125
+    },
+    {
+     "kind": "rope_bridge_broken",
+     "at": [
+      0,
+      0.1,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1
+    }
+   ]
+  },
+  {
+   "dur": 2.9,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "CAM": {
+     "place": [
+      0,
+      0,
+      0,
+      -60
+     ],
+     "pose": "stand_neutral",
+     "face": "calm"
+    }
+   },
+   "cam": {
+    "on": "CAM",
+    "eye": [
+     -40.255,
+     8.625,
+     24.71
+    ],
+    "look": [
+     -46,
+     7.463,
+     29.531
+    ],
+    "fov": 44
+   },
+   "light": "blocky-sunset",
+   "continued": true,
+   "fx": [
+    {
+     "type": "sparkles",
+     "on": "CAM",
+     "t": -2.7,
+     "at": [
+      -46,
+      7.688,
+      30
+     ],
+     "seed": 1834
+    }
+   ],
+   "props": [
+    {
+     "kind": "parrot_red_flap",
+     "at": [
+      -46,
+      6,
+      30
+     ],
+     "yaw": 0,
+     "scale": 0.03125
+    },
+    {
+     "kind": "rope_bridge_broken",
+     "at": [
+      0,
+      0.1,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1
+    }
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "t": 0.18,
+   "who": "DAD",
+   "text": "Follow the river! They went this way!",
+   "sub": false
+  },
+  {
+   "t": 2.82,
+   "who": "BJJ",
+   "text": "Dad, wait! Mama Bear can't keep up!",
+   "sub": false
+  },
+  {
+   "t": 7.58,
+   "who": "DAD",
+   "text": "We can't leave her. She's a mother. She runs on love and bamboo.",
+   "sub": false
+  },
+  {
+   "t": 12.38,
+   "who": "DAD",
+   "text": "The melon wheelbarrow! JJ, help me push!",
+   "sub": false
+  },
+  {
+   "t": 15.78,
+   "who": "DAD",
+   "text": "One, two, PUSH! How much bamboo do you EAT?!",
+   "sub": false
+  },
+  {
+   "t": 19.78,
+   "who": "BJJ",
+   "text": "She's eating right now, Dad.",
+   "sub": false
+  },
+  {
+   "t": 22.48,
+   "who": "KIWI",
+   "text": "Humans! Bear! This way! They went down the waterfall! Both alive! Both wet!",
+   "sub": false
+  }
+ ],
+ "captions": [],
+ "audio": {
+  "sources": {
+   "game": "E:\\Манйкрафт Анимации Майзен\\series\\sounds",
+   "voice": "C:\\Users\\LUCKY\\ai-voice\\work\\ep4-pandas"
+  },
+  "cues": [],
+  "music": {
+   "file": "E:\\Манйкрафт Анимации Майзен\\series\\sounds\\music-km\\Carefree.mp3",
+   "gain": -9,
+   "fadeIn": 0.6,
+   "fadeOut": 1.2
+  }
+ },
+ "lens": "hold",
+ "accept": [
+  {
+   "gap": "slide BJJ@2",
+   "why": "резкая смена позы или шаг на месте: ступни сдвигаются на долю шага"
+  },
+  {
+   "gap": "slide DAD@8",
+   "why": "резкая смена позы или шаг на месте: ступни сдвигаются на долю шага"
+  },
+  {
+   "gap": "slide DAD@10",
+   "why": "резкая смена позы или шаг на месте: ступни сдвигаются на долю шага"
+  },
+  {
+   "gap": "slide BJJ@10",
+   "why": "резкая смена позы или шаг на месте: ступни сдвигаются на долю шага"
+  },
+  {
+   "gap": "wall DAD@10",
+   "why": "часть тела задевает блок рядом: влезает на дерево, сидит у стены, в бочке"
+  },
+  {
+   "gap": "wall BJJ@10",
+   "why": "часть тела задевает блок рядом: влезает на дерево, сидит у стены, в бочке"
+  },
+  {
+   "gap": "pause@16",
+   "why": "оставлено после исправителя, видно в кадре"
+  },
+  {
+   "gap": "ground CAM@1",
+   "why": "держатель объектива под землёй, его не видно"
+  },
+  {
+   "gap": "ground CAM@2",
+   "why": "держатель объектива под землёй, его не видно"
+  },
+  {
+   "gap": "ground CAM@3",
+   "why": "держатель объектива под землёй, его не видно"
+  },
+  {
+   "gap": "ground CAM@4",
+   "why": "держатель объектива под землёй, его не видно"
+  },
+  {
+   "gap": "ground CAM@5",
+   "why": "держатель объектива под землёй, его не видно"
+  },
+  {
+   "gap": "ground CAM@6",
+   "why": "держатель объектива под землёй, его не видно"
+  },
+  {
+   "gap": "ground CAM@7",
+   "why": "держатель объектива под землёй, его не видно"
+  },
+  {
+   "gap": "ground CAM@8",
+   "why": "держатель объектива под землёй, его не видно"
+  },
+  {
+   "gap": "ground CAM@9",
+   "why": "держатель объектива под землёй, его не видно"
+  },
+  {
+   "gap": "ground CAM@10",
+   "why": "держатель объектива под землёй, его не видно"
+  },
+  {
+   "gap": "ground CAM@11",
+   "why": "держатель объектива под землёй, его не видно"
+  },
+  {
+   "gap": "ground CAM@12",
+   "why": "держатель объектива под землёй, его не видно"
+  },
+  {
+   "gap": "ground CAM@13",
+   "why": "держатель объектива под землёй, его не видно"
+  },
+  {
+   "gap": "ground CAM@14",
+   "why": "держатель объектива под землёй, его не видно"
+  },
+  {
+   "gap": "ground CAM@15",
+   "why": "держатель объектива под землёй, его не видно"
+  },
+  {
+   "gap": "ground CAM@16",
+   "why": "держатель объектива под землёй, его не видно"
+  },
+  {
+   "gap": "fore CAM@4",
+   "why": "мера стандарта до подставного героя под землёй, не до зверя плана: в кадре его нет"
+  },
+  {
+   "gap": "veil CAM@4",
+   "why": "мера стандарта до подставного героя под землёй, не до зверя плана: в кадре его нет"
+  },
+  {
+   "gap": "hand CAM@4",
+   "why": "мера стандарта до подставного героя под землёй, не до зверя плана: в кадре его нет"
+  },
+  {
+   "gap": "fore CAM@11",
+   "why": "мера стандарта до подставного героя под землёй, не до зверя плана: в кадре его нет"
+  },
+  {
+   "gap": "veil CAM@11",
+   "why": "мера стандарта до подставного героя под землёй, не до зверя плана: в кадре его нет"
+  },
+  {
+   "gap": "hand CAM@11",
+   "why": "мера стандарта до подставного героя под землёй, не до зверя плана: в кадре его нет"
+  },
+  {
+   "gap": "fore CAM@14",
+   "why": "мера стандарта до подставного героя под землёй, не до зверя плана: в кадре его нет"
+  },
+  {
+   "gap": "veil CAM@14",
+   "why": "мера стандарта до подставного героя под землёй, не до зверя плана: в кадре его нет"
+  },
+  {
+   "gap": "hand CAM@14",
+   "why": "мера стандарта до подставного героя под землёй, не до зверя плана: в кадре его нет"
+  },
+  {
+   "gap": "fore CAM@15",
+   "why": "мера стандарта до подставного героя под землёй, не до зверя плана: в кадре его нет"
+  },
+  {
+   "gap": "veil CAM@15",
+   "why": "мера стандарта до подставного героя под землёй, не до зверя плана: в кадре его нет"
+  },
+  {
+   "gap": "hand CAM@15",
+   "why": "мера стандарта до подставного героя под землёй, не до зверя плана: в кадре его нет"
+  },
+  {
+   "gap": "fore CAM@16",
+   "why": "мера стандарта до подставного героя под землёй, не до зверя плана: в кадре его нет"
+  },
+  {
+   "gap": "veil CAM@16",
+   "why": "мера стандарта до подставного героя под землёй, не до зверя плана: в кадре его нет"
+  },
+  {
+   "gap": "hand CAM@16",
+   "why": "мера стандарта до подставного героя под землёй, не до зверя плана: в кадре его нет"
+  }
+ ],
+ "_steps": [
+  {
+   "id": "1",
+   "t": 0
+  }
+ ],
+ "_notes": [
+  "план 2: длинный план с репликой разрезан на 1.83 с ракурсом medium",
+  "план 5: длинный план с репликой разрезан на 1.43 с ракурсом medium",
+  "план 6: длинный план с репликой разрезан на 3.23 с ракурсом close",
+  "план 8: длинный план с репликой разрезан на 1.70 с ракурсом close",
+  "план 12: длинный план с репликой разрезан на 1.50 с ракурсом medium"
+ ],
+ "title": "Папа, JJ и панда в тачке",
+ "_beatOf": [
+  0,
+  1,
+  1,
+  2,
+  3,
+  3,
+  3,
+  4,
+  4,
+  5,
+  6,
+  7,
+  7,
+  8,
+  8,
+  8
+ ]
+}

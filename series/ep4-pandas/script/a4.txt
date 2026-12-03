@@ -24,7 +24,7 @@ put BSISD -40,40,180,-3 tread_a cry
 put BMK -39,36,180,-2 run_scared anger
 put KIWI -36,50,0,6 parrot_fly
 beat wide BMK dur=2.2 | BMK walk -40,39 run @0.0 dur=1.2 | touch push BMK BSISD @1.3 | BSISD lift 1 @1.4 | BMK@0.2: Grab my backpack! Both hands! | fx splash BMK @0.4 | snd liquid/swim2 @0.2 -5
-beat close BSISD | BSISD pose hug @0.2 why=хватается_за_рюкзак | BSISD: [coughs] You... came back for me? After the bonnet? | BSISD face surprise @0.3
+beat close BSISD | BSISD pose hug @0.2 why=хватается_за_рюкзак | BSISD: [coughs] You... came back for me? After the bonnet? | BSISD face surprise @0.3 | BSISD pose sad_slump @2.6 why=отпускает_рюкзак
 beat face BMK | BMK: Talk later! Kick your feet! Pretend it's a tantrum! | BMK face anger @0.2 | fx splash BMK @0.4
 beat medium BSISD | BSISD: Tantrums I can do! | BSISD face anger @0.2 | fx splash BSISD @0.3 | fx splash BSISD @0.9 | snd liquid/swim1 @0.3 -5
 beat close KIWI | KIWI: Egg! Egg! Kiwi has good news and bad news! | KIWI pose parrot_flap @0.1 why=по_действию | KIWI walk -37,46 @0.2
@@ -54,10 +54,10 @@ put BJJ -52,24,180 run_scared fear
 put PAN -50,8,180 panda_stand
 put KIWI -46,30,0,6 parrot_fly
 beat wide DAD cast=DAD,BJJ,PAN dur=2.4 | DAD walk -50,34 run @0.0 | BJJ walk -52,38 run @0.1 | PAN walk -50,14 @0.2 | DAD@0.2: Follow the river! They went this way! | fx dust DAD @0.3 tex=dirt
-beat close BJJ cast=BJJ | BJJ: Dad, wait! Mama Bear can't keep up! | BJJ pose point_forward @0.2 why=показывает_на_отставшую_панду | BJJ face worry @0.2 | BJJ turn 180 @0.1 dur=0.3
+beat close BJJ cast=BJJ | BJJ: Dad, wait! Mama Bear can't keep up! | BJJ pose point_forward @0.2 why=показывает_на_отставшую_панду | BJJ face worry @0.2 | BJJ turn 180 @0.1 dur=0.3 | BJJ pose stand_neutral @1.2 why=показал
 beat medium PAN cast=PAN | PAN pose panda_sit @0.3 why=по_действию | PAN: Hrr... hrr... | snd mob/panda/pant1 @0.3 -4 | fx sweat PAN @0.5
 beat face DAD cast=DAD | DAD: We can't leave her. She's a mother. She runs on love and bamboo. | DAD face worry @0.2
-beat medium DAD cast=DAD az=30 | DAD face joy @0.2 | DAD: The melon wheelbarrow! JJ, help me push! | fx emote DAD @0.2 icon=idea dur=1.0 | DAD pose point_side_happy @0.4 why=показывает_тачку
+beat medium DAD cast=DAD az=30 | DAD face joy @0.2 | DAD: The melon wheelbarrow! JJ, help me push! | fx emote DAD @0.2 icon=idea dur=1.0 | DAD pose point_side_happy @0.4 why=показывает_тачку | DAD pose stand_neutral @1.4 why=показал
 beat wide DAD cast=DAD,BJJ,PAN dur=2.6 | prop wheelbarrow -50,0,16 0 1 to=-50,0,44 tm=0.6 dur=2.0 | set PAN at=-50,16,180,2 pose=panda_sit | PAN walk -50,44 @0.6 dur=2.0 | DAD walk -50,40 run @0.6 dur=2.0 | BJJ walk -52,41 run @0.6 dur=2.0 | DAD@0.3: [groans] One, two, PUSH! How much bamboo do you EAT?!
 beat medium PAN cast=PAN | PAN pose panda_eat @0.2 why=ест | PAN hold bamboo scale=0.6 | PAN: Mmmrr. | snd mob/panda/eat1 @0.3 -5 | fx eat PAN @0.4
 beat face BJJ cast=BJJ | BJJ: She's eating right now, Dad. | BJJ face smug @0.2 | fx sweat BJJ @0.4
@@ -71,7 +71,7 @@ put TUR 3,111,90 turtle_stand
 put KIWI -10,106,90,5 parrot_perch
 prop turtle_nest_empty 0,0.2,110 0 1
 beat wide BMK dur=2.6 | BMK walk -12,106 @0.2 | BSIS walk -16,105 @0.3 | BMK@0.4: So much water. And it goes on forever. What is this place? | snd liquid/water @0.0 -8 | snd note/harp2 @0.4 -10
-beat close BSIS | BSIS: It's the sea. Mikey, look. Somebody is sitting there. | BSIS pose point_forward @0.3 why=показывает_черепаху | BSIS face surprise @0.3
+beat close BSIS | BSIS: It's the sea. Mikey, look. Somebody is sitting there. | BSIS pose point_forward @0.3 why=показывает_черепаху | BSIS face surprise @0.3 | BSIS pose stand_neutral @0.95 why=показала
 beat medium TUR cast=TUR | TUR pose turtle_look_down @0.3 why=по_действию | BMK@0.4: [whispers] She's big. And green. And she has... | snd mob/turtle/shamble1 @0.2 -8
 beat face BMK | BMK face surprise @0.1 | BMK: [gasps] A backpack. Just like mine. | fx emote BMK @0.2 icon=exclaim dur=1.0
 beat medium KIWI | KIWI: [whispers] Egg. Kiwi has something to say. Kiwi should have said it three days ago. | KIWI pose parrot_perch @0.1 why=по_действию | fx sweat KIWI @0.4
@@ -101,7 +101,7 @@ cast PAN BJJ DAD BMK TUR
 put PAN -30,102,-90 panda_stand
 put BJJ -34,104,-90 stand_neutral joy
 put DAD -38,103,-90 stand_neutral worry
-put BMK -3,109,-90 hug love
+put BMK -3,109,-90 stand_smile love
 put TUR 0,110,90 turtle_stand
 beat wide PAN cast=PAN,BJJ,DAD dur=2.4 | PAN walk -24,103 @0.2 | BJJ@0.3: There they are! Mikey's okay! And Sis! | snd note/harp @0.4 -10
 beat medium PAN cast=PAN | PAN: Hrrmm? | snd mob/panda/idle2 @0.3 -5 | fx emote PAN @0.5 icon=question dur=1.0
@@ -132,7 +132,7 @@ beat wide BMK dur=2.6 | PAN walk -24,102 @0.2 | TUR walk -18,105 @0.2 | BMK pose
 === s38 | Обрыв: волна | light=blocky-moon ground=sand
 cast BMK CUB KIWI PAN TUR BSIS
 put CUB 10,124,180 panda_stand
-put BMK -22,102,-90 hug joy
+put BMK -22,102,-90 stand_smile joy
 put PAN -24,102,-90 panda_sit
 put TUR -18,105,90 turtle_stand
 put KIWI 4,118,90,6 parrot_fly
@@ -142,7 +142,7 @@ beat wide CUB cast=CUB,KIWI dur=2.4 | CUB walk 10,127 @0.2 | CUB pose panda_roll
 beat medium KIWI cast=KIWI | KIWI: Wave! Big wave! Not again! NOT AGAIN! | KIWI pose parrot_flap @0.1 why=по_действию | fx angry KIWI @0.3 | snd liquid/water @0.2 -2 | cam shake=0.4 shake_t=0.6
 beat wide CUB cast=CUB dur=2.2 | prop driftwood_log 10,0,127 90 1 to=14,-1,140 tm=0.3 dur=1.8 | CUB walk 14,140 @0.3 dur=1.8 | CUB: Mrrraa! Mrrraa! | snd mob/panda/worried1 @0.3 -3 | fx splash CUB @0.3 | fx splash CUB @1.2
 beat face PAN cast=PAN | PAN pose panda_stand_tall @0.1 why=по_действию | PAN: MRRRAA! | snd mob/panda/aggressive1 @0.1 -3 | PAN walk -10,112 run @0.6
-beat medium BSIS cast=BSIS,BMK | BSIS: The baby panda! He's on the log! Pandas can't swim! | BSIS pose point_forward @0.2 why=показывает_бревно | BSIS face fear @0.1
+beat medium BSIS cast=BSIS,BMK | BSIS: The baby panda! He's on the log! Pandas can't swim! | BSIS pose point_forward @0.2 why=показывает_бревно | BSIS face fear @0.1 | BSIS pose stand_neutral @1.0 why=показала
 beat close BMK cast=BMK | BMK: But turtles can. | BMK face anger @0.2 | cam punch=0.2 punch_t=0.6
 beat side BMK cast=BMK dur=2.2 | BMK walk 0,122 6,130 run @0.0 | BMK@0.2: Hold on, little brother! Big brother is coming! | fx dust BMK @0.2 tex=sand | fx splash BMK @1.6 | snd liquid/swim2 @1.6 -4
 beat wide BMK cast=BMK,CUB dur=2.4 | set BMK at=8,134,180,-2 | BMK walk 13,139 run @0.0 dur=1.4 | BMK@0.3: Got your paw! I've got you! | fx splash BMK @0.4 | cam shake=0.6 shake_t=1.6 | snd liquid/splash @1.8 0 | fx flash BMK @1.9 color=255,255,255

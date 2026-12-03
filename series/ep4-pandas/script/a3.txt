@@ -83,7 +83,7 @@ beat wide PAN cast=PAN,CUB,KIWI dur=2.6 | PAN walk -92,-6 @0.2 | CUB walk -90,-1
 
 === s25 | Ярость: «где принцесса?!» | light=blocky-pink ground=quartz_block_top
 cast BSISD
-put BSISD 56,-32,-90 hug love
+put BSISD 56,-32,-90 sit_ground love
 prop melon_bonnet 53,0,-33 0 1
 prop tea_table 55,0,-33 0 1
 beat medium BSISD | BSISD: Story time, Princess. Once upon a time there was a girl with the best pet in the... | BSISD face joy @0.2
@@ -105,10 +105,10 @@ beat wide BJJ cast=BJJ,BMK,BSISD dur=2.2 | BJJ walk -54,0 run @0.0 | BMK walk -5
 beat medium BSISD cast=BSISD | BSISD hold butterfly_net scale=0.7 | BSISD: Give back my pet, you little thief! | BSISD face anger @0.1 | fx sparkles BSISD @0.3 color=255,60,60
 beat medium BJJ cast=BJJ,BMK | BJJ walk -62,2 run @0.0 | BMK walk -62,2 run @0.0 | BJJ: He's not a pet! He's got a name! It's Mikey! | BJJ face anger @0.2
 beat low BSISD cast=BSISD,VIL2 | BSISD hold butterfly_net scale=0.7 | BSISD walk -64,3 run @0.0 dur=0.8 | BSISD pose punch_r @0.8 why=машет_сачком | BSISD: Got you! | VIL2 pose flinch @0.9 why=сачок_на_голову | snd random/bow @0.8 -5
-beat close VIL2 cast=VIL2 | VIL2 hold butterfly_net scale=0.7 hand=Head | VIL2 face surprise @0.1 | VIL2: Hmm? Hmm-hmm? | snd mob/villager/idle2 @0.2 -6
+beat close VIL2 cast=VIL2 | VIL2 hold butterfly_net scale=0.7 | VIL2 face surprise @0.1 | VIL2: Hmm? Hmm-hmm? | snd mob/villager/idle2 @0.2 -6
 beat wide BJJ cast=BJJ,BMK,VIL dur=2.2 | BJJ walk -78,-10 -90,-6 run @0.0 | BMK walk -78,-10 -90,-6 run @0.0 | BMK@0.3: Left! Left! No, the bird says left is never left! | VIL@1.2: Hmm?! | fx dust BJJ @0.4 tex=stone_bricks
 beat medium BSISD cast=BSISD | BSISD pose cast_hearts @0.2 why=колдует | BSISD: Fine. No net. | fx runes BSISD @0.2 dur=1.0 hand=Right color=255,40,40 | fx heart_shot BSISD @0.6 to=-88,3,-8 count=4 gap=0.1 flight=0.6 color=255,40,40 | snd mob/evocation_illager/cast2 @0.3 -6
-beat wide BJJ cast=BJJ,BMK dur=2.0 | BJJ walk -100,-2 run @0.0 | BMK walk -100,-2 run @0.0 | fx flash BJJ @0.6 color=255,60,60 at=-92,2,-6 | snd random/explode1 @0.6 -8 | BJJ@0.7: She's throwing sparks now?! | cam shake=0.3 shake_t=0.6
+beat wide BJJ cast=BJJ,BMK dur=2.0 | BJJ walk -97,-8.5 run @0.0 | BMK walk -97,-8.5 run @0.0 | fx flash BJJ @0.6 color=255,60,60 at=-92,2,-6 | snd random/explode1 @0.6 -8 | BJJ@0.7: She's throwing sparks now?! | cam shake=0.3 shake_t=0.6
 
 === s27 | Фонтан: мама нашлась | light=blocky-plain ground=stone_bricks
 cast BJJ BMK PAN BSISD KIWI CUB
@@ -124,7 +124,7 @@ beat medium PAN cast=PAN,BMK | set BMK at=-109,1,90 pose=hug | PAN pose panda_si
 beat close BMK cast=BMK,PAN | BMK: [crying] They put a bonnet on me, Mama. And fed me wood. | BMK face cry @0.1 | fx tears BMK @0.2 dur=1.6
 beat low BSISD cast=BSISD | BSISD walk -96,-1 @0.1 | BSISD: How sweet. Now give. Him. Back. | BSISD face anger @0.2 | fx spell BSISD @0.4 dur=1.6 color=255,40,40
 beat medium PAN cast=PAN,BSISD | PAN pose panda_stand_tall @0.2 why=по_действию | PAN: MRRRAAA! | snd mob/panda/aggressive2 @0.2 -2 | cam shake=0.4 shake_t=0.3
-beat medium BSISD cast=BSISD | BSISD pose cast_hearts @0.2 why=колдует | BSISD: I'm not scared of you this time, fluffy! | fx runes BSISD @0.2 dur=1.0 hand=Right color=255,40,40 | snd mob/evocation_illager/cast1 @0.3 -6
+beat medium BSISD cast=BSISD | BSISD pose cast_hearts @0.2 why=колдует | BSISD: I'm not scared of you this time, fluffy! | fx runes BSISD @0.2 dur=1.0 hand=Right color=255,40,40 | snd mob/evocation_illager/cast1 @0.3 -6 | BSISD pose stand_neutral @1.3 why=заклинание_брошено
 beat face PAN cast=PAN | PAN: A... a... | PAN pose panda_sit @0.2 why=по_действию | snd mob/panda/pre_sneeze @0.2 -4 | KIWI@1.0: Uh-oh. Everybody DOWN!
 beat wide PAN cast=PAN,BSISD dur=2.4 | PAN: ACHOO! | snd mob/panda/sneeze1 @0.2 0 | fx sweep PAN @0.2 | cam shake=0.7 shake_t=0.2 | BSISD walk -86,-1 @0.3 dur=0.5 | BSISD pose fall_back @0.4 why=падает_от_чиха | fx poof BSISD @0.6 | fx land BSISD @0.9
 beat close BSISD cast=BSISD | set BSISD pose=sit_dizzy | BSISD: My hair. My spell. It sneezed my spell back at me! | BSISD face dizzy @0.1 | fx dizzy BSISD @0.2 dur=1.4 | fx smoke BSISD @0.2
