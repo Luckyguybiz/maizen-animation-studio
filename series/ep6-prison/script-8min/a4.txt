@@ -3,7 +3,7 @@
 === m13 | Отвлекающий манёвр (из s22-s23) | light=blocky-plain set=vault_open ground=stone_bricks
 cast JJP MIKP SISP GRD
 put JJP 114,12,90 stand_worried worry
-put MIKP 115,-6,180 crouch_hide smug
+put MIKP 115,-6,180 hide_peek smug
 put SISP 108,3,-90 hands_on_hips smug
 put GRD 104,-5,-90 stand_neutral calm
 prop potion 110,0.4,5 0 0.4
@@ -11,7 +11,7 @@ beat close JJP | JJP face worry @0.1 | JJP: Okay, you win! Just tell me one thin
 beat close SISP | SISP face love @0.2 | SISP: Anything, sweetie!
 beat medium JJP | JJP face worry @0.2 | JJP: If I stay... can I keep the pink bed?
 beat face JJP | JJP face smug @0.2 | JJP: How is your police hat SO shiny?!
-beat close MIKP | MIKP pose crouch_hide @0.1 | MIKP face smug @0.2 | MIKP: [whispers] Keep her talking, JJ!
+beat close MIKP | MIKP pose hide_peek @0.1 | MIKP face smug @0.2 | MIKP: [whispers] Keep her talking, JJ!
 beat medium SISP | SISP face laugh @0.2 | SISP pose hands_on_hips @0.3 | SISP: [laughs] Pink glitter! Every morning! | fx sparkles SISP @0.4 color=255,140,220
 beat close SISP | SISP face love @0.2 | SISP pose hands_on_hips @0.2 | SISP: You can even watch me polish it! | fx hearts SISP @0.4 dur=1.2 rate=2
 beat low MIKP dur=2.0 | MIKP pose sneak @0.1 | MIKP walk 110.5,4 @0.2 dur=0.9 | MIKP hold potion | MIKP@1.3: [whispers] Yoink.
