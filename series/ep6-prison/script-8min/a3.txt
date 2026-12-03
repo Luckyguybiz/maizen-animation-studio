@@ -50,8 +50,10 @@ beat full JJP | JJP walk 117,10 @0.1 dur=0.8 | JJP hold potion | JJP pose hold_u
 beat medium JJP | JJP hold potion | JJP pose stand_smile @0.1 why=опускает_зелье | JJP face joy @0.2 | JJP: Splash this on her Dark Spellbook, and the curse breaks! | fx sparkles JJP @0.4 color=255,140,220
 beat close MIKP | MIKP walk 117,-5 @0.1 dur=0.6 | MIKP face joy @0.2 | MIKP: Ooh! A big red button!
 beat face JJP | JJP face fear @0.1 | JJP: Mikey, DON'T...
-beat medium MIKP | MIKP pose push_hands @0.1 why=жмёт_кнопку | snd random/wood_click @0.2 -3 | MIKP: Attention, prison! Officer Sister has a SILLY HAT! | MIKP face laugh @0.3
+beat medium MIKP | set MIKP at=121.5,-2.5,-90 | MIKP pose push_hands @0.1 why=жмёт_кнопку | snd random/wood_click @0.2 -3 | MIKP: Attention, prison! Officer Sister has a SILLY HAT! | MIKP face laugh @0.3
 beat close JJP | JJP face worry @0.2 | JJP: You just told everyone where we are. | fx sweat JJP @0.3 | snd step/stone2 @1.4 -6 | snd step/stone3 @1.8 -6
+accept touchair MIKP 8 жмёт красную кнопку на столе надзирателя: стол это предмет, руки у его края
+accept posehold MIKP 8 держит кнопку громкоговорителя, пока говорит в него
 accept pause - 9 воздух в конце сцены: шаги за дверью, пауза для музыки между сценами
 
 === m11b | Штаб: куда прятаться? (новая) | light=blocky-plain set=vault_open ground=stone_bricks
