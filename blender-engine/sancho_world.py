@@ -12,12 +12,37 @@ import numpy as np
 from .sancho_cast import STUD
 
 
+GLOW_FROM = None     # (pictures of glowing blocks, pictures of the rest): set by sancho_film for a library
+
+
+def _colours(paths, bright=False):
+    out = set()
+    for f in paths:
+        im = bpy.data.images.load(f, check_existing=True)
+        w, h = im.size
+        px = np.asarray(im.pixels[:], np.float32).reshape(-1, 4)
+        px = px[px[:, 3] > 0.5]
+        if bright:
+            px = px[(px[:, 0] + px[:, 1] + px[:, 2]) / 3 > 0.55]
+        c = np.round(px[:, :3] * 255).astype(np.int64)
+        out |= set(((c[:, 0] << 16) | (c[:, 1] << 8) | c[:, 2]).tolist())
+    return out
+
+
 def _glow_mask(img):
     """the lit pixels of the atlas (a lantern's, a torch's, glowstone's warm yellow): they glow a little"""
     w, h = img.size
     px = np.asarray(img.pixels[:], np.float32).reshape(h, w, 4)
     r, g, b, a = px[..., 0], px[..., 1], px[..., 2], px[..., 3]
-    m = ((r > 0.85) & (g > 0.5) & (b < 0.45) & (r - b > 0.5) & (a > 0.5)).astype(np.float32)
+    m = ((r > 0.85) & (g > 0.5) & (b < 0.45) & (r - b > 0.5) & (a > 0.5))
+    if GLOW_FROM:
+        # by the colours of the glowing blocks themselves (their crumbs in the library: a lantern, glowstone), less
+        # the colours other blocks share (the yellow wool of an awning went glowing at night with the warm rule)
+        glow, other = (_colours(GLOW_FROM[0], bright=True), _colours(GLOW_FROM[1]))
+        keep = np.array(sorted(glow - other), np.int64)
+        code = (np.round(px[..., 0] * 255).astype(np.int64) << 16) | (np.round(px[..., 1] * 255).astype(np.int64) << 8) | np.round(px[..., 2] * 255).astype(np.int64)
+        m = np.isin(code, keep) & (a > 0.5) if keep.size else np.zeros_like(m)
+    m = m.astype(np.float32)
     out = np.stack([m, m, m, np.ones_like(m)], axis=-1)
     gimg = bpy.data.images.new('AtlasGlow', w, h, alpha=False)
     gimg.pixels.foreach_set(out.ravel())

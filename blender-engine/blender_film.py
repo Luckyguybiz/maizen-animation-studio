@@ -1,0 +1,73 @@
+"""All the scenes of a film drawn by Blender in the order of the film, one GPU ticket a scene (other work of the queue
+goes between them). A scene whose video is newer than its plan is skipped unless --redo.
+
+  python blender-engine/blender_film.py series/ep10-vampire-city --session "Инженер студии" [--scenes b01,b05-b07] [--redo]
+      [--samples 4] [--fast 1]
+
+Out: <film>/film-blender/<scene>.mp4 and <scene>.jpg (a sheet of 24 frames); no sound (the coordinator lays the sound
+of the scene's sancho video under it, the lengths are the same). A log line a scene: seconds and seconds a frame.
+"""
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+
+ENGINE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(ENGINE)
+
+
+def scenes_of(film):
+    lst = os.path.join(film, 'scenes', 'film-list.txt')
+    if os.path.exists(lst):
+        names = re.findall(r'scenes/([^/]+)/[^/]+\.mp4', open(lst, encoding='utf-8').read())
+        if names:
+            return names
+    return sorted(d for d in os.listdir(os.path.join(film, 'scenes')) if os.path.exists(os.path.join(film, 'scenes', d, 'plan.json')))
+
+
+def pick(names, spec):
+    if not spec:
+        return names
+    out = []
+    for part in spec.split(','):
+        if '-' in part:
+            a, b = part.split('-')
+            out += [n for n in names if a <= n <= b]
+        else:
+            out.append(part)
+    return [n for n in names if n in out]
+
+
+def main(a):
+    film = os.path.abspath(a[0])
+    opt = lambda k, d=None: a[a.index(k) + 1] if k in a else d
+    session = opt('--session', 'Инженер студии')
+    out_dir = os.path.join(film, 'film-blender')
+    os.makedirs(out_dir, exist_ok=True)
+    log = open(os.path.join(out_dir, 'render-log.jsonl'), 'a', encoding='utf-8')
+    for name in pick(scenes_of(film), opt('--scenes')):
+        plan = os.path.join(film, 'scenes', name, 'plan.json')
+        out = os.path.join(out_dir, f'{name}.mp4')
+        if '--redo' not in a and os.path.exists(out) and os.path.getmtime(out) > os.path.getmtime(plan):
+            print(name, 'готово раньше, план не новее: пропуск')
+            continue
+        t0 = time.time()
+        cmd = ['node', os.path.join(ROOT, 'studio', 'bin', 'gpu.mjs'), 'run', '--session', session, '--label', f'blender {name}', '--',
+               sys.executable, os.path.join(ENGINE, 'blender_plan.py'), plan, '--lib', os.path.join(film, 'lib'),
+               '--samples', opt('--samples', '4'), '--fast', opt('--fast', '1'), '--out', out, '--sheet', os.path.join(out_dir, f'{name}.jpg')]
+        r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, encoding='utf-8', errors='replace')
+        times = next((l[6:] for l in r.stdout.splitlines() if l.startswith('TIMES ')), '{}')
+        scene = next((l[6:] for l in r.stdout.splitlines() if l.startswith('SCENE ')), '{}')
+        rec = {'scene': name, 'ok': r.returncode == 0, 'wall_s': round(time.time() - t0, 1), 'at': time.strftime('%Y-%m-%d %H:%M:%S'),
+               'times': json.loads(times), 'scene_info': json.loads(scene)}
+        if r.returncode != 0:
+            rec['error'] = (r.stdout + r.stderr)[-1500:]
+        log.write(json.dumps(rec, ensure_ascii=False) + '\n')
+        log.flush()
+        print(name, 'готово' if r.returncode == 0 else 'ОШИБКА', json.dumps(rec['times']))
+
+
+if __name__ == '__main__':
+    main(sys.argv[1:])

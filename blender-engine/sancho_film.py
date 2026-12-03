@@ -1,0 +1,647 @@
+"""A sancho plan drawn by Blender: the engine stages, Blender paints (the coordinator, 3 Dec 2026: ep10 whole in
+Blender, «план sancho остаётся языком постановки, Blender — рисовальщик»).
+
+The engine's own renderer tells every frame as data (render-blocky.ts --cache-plan --dump-states DIR: the camera,
+every actor's root, parts and bends, the face with its mouth, the props and the light; the same states it draws).
+This module plays those states back in Blender on the bodies of sancho_bodies.ts (the skins boxed as the engine boxes
+them, the halves of the limbs turning at the elbow and the knee), in the world of the zone (the library's mesh, its
+clouds, hills to the horizon) under the noon of sample.png or a bright night.
+
+What is carried: the cut and the camera of every frame (place, turn, fovY), the actors (visible or not, every part,
+the bends), the face of the frame (the emotion, the mouth m1/m2 of the takes, the blink, the sign `!`), the props of
+the library (placed, scaled, held in a hand), the zone, the day or the night of the light. Not carried (yet): the fx
+of the engine (dust, poof, hearts), labels, the words of the captions, the beam of the sun.
+"""
+import glob
+import json
+import math
+import os
+
+import bpy
+import numpy as np
+from mathutils import Matrix, Vector
+
+from .sancho_cast import STUD, _img
+from .sancho_world import _atlas_material, load_clouds, load_hills, noon, outdoor
+
+C3 = Matrix(((1, 0, 0), (0, 0, -1), (0, 1, 0)))     # sancho (x east, y up, z south) -> Blender (x, -z, y)
+PARTS = ('Head', 'Torso', 'Right Arm', 'Left Arm', 'Right Leg', 'Left Leg')
+LIMBS = ('Right Arm', 'Left Arm', 'Right Leg', 'Left Leg')
+
+
+# ---------------------------------------------------------------- states
+def read_states(d):
+    """the frames of all the shot files in the order of the shots; a state's `frame` counts from the start of its shot
+    (render-blocky keeps a shot's key when an edit before it moves it), so the film's frame is laid here"""
+    import re
+    def key(f):
+        m = re.match(r'shot-(\d+)(.*)\.jsonl$', os.path.basename(f))
+        return (int(m.group(1)), m.group(2)) if m else (1 << 30, os.path.basename(f))
+    frames = []
+    for f in sorted(glob.glob(os.path.join(d, 'shot-*.jsonl')), key=key):
+        with open(f, encoding='utf-8') as fh:
+            part = [json.loads(l) for l in fh if l.strip()]
+        part.sort(key=lambda s: s['frame'])
+        frames += part
+    for i, s in enumerate(frames):
+        s['frame'] = i
+    return frames
+
+
+def cf_matrix(cf, k=1.0, camera=False):
+    """a CFrame (x, y, z, R row by row) as a Blender world matrix; a camera keeps its own axes (it looks along -Z)"""
+    R = Matrix((cf[3:6], cf[6:9], cf[9:12]))
+    rot = C3 @ R if camera else C3 @ R @ C3.transposed()
+    M = rot.to_4x4()
+    M.translation = C3 @ Vector(cf[:3]) / STUD
+    if k != 1.0:
+        M = M @ Matrix.Scale(k, 4)
+    return M
+
+
+def rot_x(deg):
+    a = math.radians(deg)
+    return Matrix(((1, 0, 0), (0, math.cos(a), -math.sin(a)), (0, math.sin(a), math.cos(a))))
+
+
+def cf_mul(cf, R3):
+    R = Matrix((cf[3:6], cf[6:9], cf[9:12])) @ R3
+    return list(cf[:3]) + [R[i][j] for i in range(3) for j in range(3)]
+
+
+# ---------------------------------------------------------------- materials
+_MATS = {}
+
+
+def skin_material(png, clip, fill=None):
+    """a picture of a body: crisp pixels, matte, a faint fill so the shade side is never black; `clip`: holes where alpha
+    is under a half (the second layer, the face)"""
+    key = (png, clip)
+    if key in _MATS:
+        return _MATS[key]
+    fill = float(os.environ.get('PAL_CHAR_FILL', '0.18')) if fill is None else fill
+    mat = bpy.data.materials.new(os.path.basename(png))
+    mat.use_nodes = True
+    nt = mat.node_tree
+    b = nt.nodes['Principled BSDF']
+    b.inputs['Roughness'].default_value = 1.0
+    if 'Specular IOR Level' in b.inputs:
+        b.inputs['Specular IOR Level'].default_value = 0.0
+    tex = nt.nodes.new('ShaderNodeTexImage')
+    tex.image = bpy.data.images.load(png, check_existing=True) if os.path.exists(png) else None
+    tex.interpolation = 'Closest'
+    tex.extension = 'CLIP' if clip else 'REPEAT'
+    nt.links.new(tex.outputs['Color'], b.inputs['Base Color'])
+    if 'Emission Color' in b.inputs:
+        nt.links.new(tex.outputs['Color'], b.inputs['Emission Color'])
+        b.inputs['Emission Strength'].default_value = fill
+    if clip:
+        gt = nt.nodes.new('ShaderNodeMath')
+        gt.operation = 'GREATER_THAN'
+        gt.inputs[1].default_value = 0.5
+        nt.links.new(tex.outputs['Alpha'], gt.inputs[0])
+        nt.links.new(gt.outputs['Value'], b.inputs['Alpha'])
+        if hasattr(mat, 'surface_render_method'):
+            mat.surface_render_method = 'DITHERED'
+    _MATS[key] = mat
+    return mat
+
+
+def box_mesh(name, pieces):
+    """one mesh of sancho BoxMeshes (studs, the part's frame, uv v down): [(BoxMesh, material)]"""
+    V, F, UV, MI, mats = [], [], [], [], []
+    for m, mat in pieces:
+        if mat not in mats:
+            mats.append(mat)
+        mi = mats.index(mat)
+        base = len(V)
+        P = m['positions']
+        for i in range(0, len(P), 3):
+            V.append(tuple(C3 @ Vector(P[i:i + 3]) / STUD))
+        I = m['indices']
+        uv = m['uvs']
+        for t in range(0, len(I), 3):
+            tri = I[t:t + 3]
+            F.append(tuple(base + j for j in tri))
+            UV += [(uv[2 * j], 1.0 - uv[2 * j + 1]) for j in tri]
+            MI.append(mi)
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(V, [], F)
+    lay = me.uv_layers.new(name='UVMap')
+    lay.data.foreach_set('uv', np.asarray(UV, np.float32).ravel())
+    for mat in mats:
+        me.materials.append(mat)
+    me.polygons.foreach_set('material_index', MI)
+    me.update()
+    return me
+
+
+def new_object(name, me, parent=None):
+    o = bpy.data.objects.new(name, me)
+    bpy.context.scene.collection.objects.link(o)
+    if parent is not None:
+        o.parent = parent
+    return o
+
+
+# ---------------------------------------------------------------- keys
+class Track:
+    """the world matrix of an object frame by frame, written as fcurves in one go (keyframe_insert per frame is slow)"""
+
+    def __init__(self, obj):
+        self.obj = obj
+        obj.rotation_mode = 'QUATERNION'
+        self.f, self.loc, self.rot, self.scl = [], [], [], []
+        self.vis = []
+
+    def put(self, frame, M, visible=True):
+        loc, q, s = M.decompose()
+        if self.rot:
+            q.make_compatible(self.rot[-1])
+        self.f.append(frame)
+        self.loc.append(tuple(loc))
+        self.rot.append(q)
+        self.scl.append(tuple(s))
+        self.vis.append(visible)
+
+    def write(self):
+        o = self.obj
+        if not self.f:
+            return
+        if self.f[0] > 1:                            # an object born late is hidden before its first frame
+            self.f.insert(0, 1)
+            self.loc.insert(0, self.loc[0]); self.rot.insert(0, self.rot[0]); self.scl.insert(0, self.scl[0])
+            self.vis.insert(0, False)
+        o.animation_data_create()
+        act = o.animation_data.action or bpy.data.actions.new(o.name + 'Action')
+        o.animation_data.action = act
+        F = np.asarray(self.f, np.float32)
+        for path, data, n in (('location', self.loc, 3), ('rotation_quaternion', [tuple(q) for q in self.rot], 4), ('scale', self.scl, 3)):
+            A = np.asarray(data, np.float32)
+            for i in range(n):
+                fc = _fcurve(o, act, path, i)
+                fc.keyframe_points.add(len(F))
+                fc.keyframe_points.foreach_set('co', np.stack([F, A[:, i]], axis=1).ravel())
+                fc.keyframe_points.foreach_set('interpolation', np.full(len(F), 1, np.int32))  # LINEAR
+                fc.update()
+        vis_keys(o, self.f, self.vis)
+
+
+def _fcurve(o, act, path, i):
+    if hasattr(act, 'fcurve_ensure_for_datablock'):           # Blender 4.4+: slotted actions
+        return act.fcurve_ensure_for_datablock(o, path, index=i)
+    return act.fcurves.new(path, index=i)
+
+
+def vis_keys(o, frames, vis):
+    """hide_render (and the viewport) keyed where the visibility changes"""
+    last = None
+    for f, v in zip(frames, vis):
+        if v != last:
+            o.hide_render = not v
+            o.hide_viewport = not v
+            o.keyframe_insert('hide_render', frame=f)
+            o.keyframe_insert('hide_viewport', frame=f)
+            last = v
+
+
+# ---------------------------------------------------------------- bodies
+class Body:
+    """one actor of the plan on the boxes of its character (sancho_bodies.ts)"""
+
+    def __init__(self, aid, asset, lib):
+        self.id, self.a, self.lib = aid, asset, lib
+        skin = _img(lib, asset['skin'])
+        base, over = skin_material(skin, False), skin_material(skin, True)
+        self.obj, self.fore = {}, {}
+        for p in PARTS:
+            g = asset['parts'][p]
+            pieces = [(g['base'], base), (g['over'], over)]
+            pieces += [(e['mesh'], skin_material(_img(lib, e['image']), True)) for e in asset['extras'] if e['attach'] == p]
+            self.obj[p] = new_object(f'{aid}.{p}', box_mesh(f'{aid}.{p}', pieces))
+            if p in LIMBS:
+                self.fore[p] = new_object(f'{aid}.{p}.fore', box_mesh(f'{aid}.{p}.fore', [(g['fore'], base), (g['foreOver'], over)]))
+        self.track = {p: Track(o) for p, o in self.obj.items()}
+        self.track.update({('fore', p): Track(o) for p, o in self.fore.items()})
+        self.faces = {}            # image path -> plane on the head
+        self.face_of = []          # (frame, image path or None, sticker path or None)
+
+    def face_image(self, face, eyes):
+        """player.ts setFace: lids over a half show the blink of the face (with the mouth of the moment)"""
+        faces = self.a['faces']
+        head, _, mouth = face.partition('.m') if '.m' in face else (face, '', '')
+        blink = f'{head}.blink' + (f'.m{mouth}' if mouth else '')
+        name = blink if (eyes or 0) >= 0.5 and blink in faces else face
+        own = faces.get(name)
+        fid = own or faces.get(self.a['defaultFace'])
+        st = faces.get(f'{name}!') if own else None
+        return (_img(self.lib, fid) if fid else None), (_img(self.lib, st) if st else None)
+
+    def plane(self, png, sticker=False):
+        key = (png, sticker)
+        if key not in self.faces:
+            me = box_mesh(f'{self.id}.face', [(self.a['sticker' if sticker else 'face'], skin_material(png, True))])
+            o = new_object(f'{self.id}.face', me, parent=self.obj['Head'])
+            o.matrix_parent_inverse = Matrix.Identity(4)
+            o.visible_shadow = False
+            self.faces[key] = o
+        return self.faces[key]
+
+    def put(self, frame, s):
+        vis = bool(s.get('visible')) and bool(s.get('parts'))
+        k = float(s.get('scale', 1.0))
+        parts = s.get('parts') or {}
+        bend = s.get('bend') or {}
+        for p in PARTS:
+            cf = parts.get(p)
+            M = cf_matrix(cf, k) if cf else Matrix.Translation((0, 0, -500))
+            self.track[p].put(frame, M, vis)
+            if p in LIMBS:
+                b = float(bend.get(p, 0.0))
+                turn = -1.0 if p.endswith('Leg') else 1.0
+                Mf = cf_matrix(cf_mul(cf, rot_x(turn * b)), k) if cf else M
+                self.track[('fore', p)].put(frame, Mf, vis)
+        img, st = self.face_image(s.get('face', 'calm'), s.get('eyes', 0)) if vis else (None, None)
+        self.face_of.append((frame, img, st))
+
+    def write(self):
+        for t in self.track.values():
+            t.write()
+        frames = [f for f, _, _ in self.face_of]
+        for img in {i for _, i, _ in self.face_of if i}:
+            vis_keys(self.plane(img), frames, [i == img for _, i, _ in self.face_of])
+        for st in {s for _, _, s in self.face_of if s}:
+            vis_keys(self.plane(st, sticker=True), frames, [s == st for _, _, s in self.face_of])
+
+
+# ---------------------------------------------------------------- props
+def atlas_mesh(name, d, atlas, fill):
+    """a mesh of the library (meshes/blocky_*.json: positions, uvs of the atlas, colors, indices, light)"""
+    P = np.asarray(d['positions'], np.float64).reshape(-1, 3)
+    I = np.asarray(d['indices'], np.int64).reshape(-1, 3)
+    V = np.stack([P[:, 0], -P[:, 2], P[:, 1]], axis=1) / STUD
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(V.tolist(), [], I.tolist())
+    uv = me.uv_layers.new(name='UVMap')
+    UV = np.asarray(d['uvs'], np.float32).reshape(-1, 2)[I.ravel()]
+    UV[:, 1] = 1.0 - UV[:, 1]
+    uv.data.foreach_set('uv', UV.ravel())
+    Cc = np.asarray(d.get('colors') or [1.0] * P.size, np.float32).reshape(-1, 3)[I.ravel()]
+    col = me.color_attributes.new('tint', 'FLOAT_COLOR', 'CORNER')
+    col.data.foreach_set('color', np.concatenate([Cc, np.ones((Cc.shape[0], 1), np.float32)], axis=1).ravel())
+    ao = me.color_attributes.new('ao', 'FLOAT_COLOR', 'CORNER')
+    ao.data.foreach_set('color', np.ones(Cc.shape[0] * 4, np.float32))
+    me.materials.append(_atlas_material(atlas, fill=fill))
+    me.update()
+    return me
+
+
+class Props:
+    def __init__(self, lib, atlas, fill):
+        self.lib, self.atlas, self.fill = lib, atlas, fill
+        self.track = {}
+        self.missing = set()
+
+    def obj(self, pid, asset):
+        if pid in self.track:
+            return self.track[pid]
+        name = asset.split(':', 1)[-1]
+        f = os.path.join(self.lib, 'meshes', f'blocky_prop-{name}.json')
+        if not os.path.exists(f):
+            self.missing.add(asset)
+            self.track[pid] = None
+            return None
+        with open(f, encoding='utf-8') as fh:
+            d = json.load(fh)
+        o = new_object(f'prop.{pid}', atlas_mesh(f'prop.{name}', d, self.atlas, self.fill))
+        self.track[pid] = Track(o)
+        return self.track[pid]
+
+    def put(self, frame, s, actors):
+        for p in s.get('props', []):
+            t = self.obj(p['id'], p.get('asset', ''))
+            if t is None:
+                continue
+            k = float(p.get('scale') or 1.0)
+            at = p.get('attachTo')
+            if at:
+                a = actors.get(at['actor'])
+                part = (a or {}).get('parts', {}).get(at['part'])
+                if not part:
+                    t.put(frame, Matrix.Translation((0, 0, -500)), False)
+                    continue
+                M = cf_matrix(part) @ cf_matrix(at['grip'])
+                if k != 1.0:
+                    M = M @ Matrix.Scale(k, 4)
+            else:
+                M = cf_matrix(p['cf'], k)
+            t.put(frame, M, bool(p.get('visible', True)))
+        # a prop of other frames that this one does not name is hidden
+        named = {p['id'] for p in s.get('props', [])}
+        for pid, t in self.track.items():
+            if t is not None and pid not in named:
+                t.put(frame, Matrix.Translation((0, 0, -500)), False)
+
+    def write(self):
+        for t in self.track.values():
+            if t is not None:
+                t.write()
+
+
+# ---------------------------------------------------------------- effects
+_UNIT = None
+
+
+def unit_cube():
+    global _UNIT
+    if _UNIT is None:
+        _UNIT = bpy.data.meshes.new('fxbox')
+        v = [(x, y, z) for x in (-.5, .5) for y in (-.5, .5) for z in (-.5, .5)]
+        f = [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]
+        _UNIT.from_pydata(v, [], f)
+        uv = _UNIT.uv_layers.new(name='UVMap')
+        uv.data.foreach_set('uv', [c for _ in f for c in (0, 0, 1, 0, 1, 1, 0, 1)])
+        _UNIT.update()
+    return _UNIT
+
+
+def color_material(rgb, alpha):
+    key = ('rgb', tuple(rgb), round(alpha, 2))
+    if key in _MATS:
+        return _MATS[key]
+    mat = bpy.data.materials.new('fx')
+    mat.use_nodes = True
+    b = mat.node_tree.nodes['Principled BSDF']
+    c = tuple((v / 255) ** 2.2 for v in rgb) + (1.0,)
+    b.inputs['Base Color'].default_value = c
+    if 'Emission Color' in b.inputs:
+        b.inputs['Emission Color'].default_value = c
+        b.inputs['Emission Strength'].default_value = 0.3
+    b.inputs['Alpha'].default_value = alpha
+    if hasattr(mat, 'surface_render_method'):
+        mat.surface_render_method = 'DITHERED'
+    _MATS[key] = mat
+    return mat
+
+
+class Effects:
+    """the engine's effects as it lays them out (dust, sparks, poof, hearts: boxes, crumbs of a block's picture): a pool
+    of boxes per effect and instance, each keyed every frame and hidden where the effect has fewer pieces"""
+
+    def __init__(self, lib):
+        self.lib = lib
+        self.track = {}
+
+    def obj(self, key, inst):
+        if key not in self.track:
+            dec = (inst.get('decals') or [None])[0]
+            if dec and dec.get('image'):
+                mat = skin_material(_img(self.lib, dec['image']), True, fill=0.3)
+            else:
+                mat = color_material(inst.get('color', (255, 255, 255)), 1.0 - float(inst.get('transparency', 0)))
+            me = unit_cube().copy()
+            me.materials.append(mat)
+            o = new_object(f'fx.{key[0]}.{key[1]}', me)
+            o.visible_shadow = False
+            self.track[key] = Track(o)
+        return self.track[key]
+
+    def put(self, frame, s):
+        seen = set()
+        for fx in s.get('fx', []):
+            for i, inst in enumerate(fx.get('instances') or []):
+                if not inst.get('decals') and float(inst.get('transparency', 0)) >= 0.99:
+                    continue
+                key = (fx.get('id', fx.get('kind')), i)
+                t = self.obj(key, inst)
+                sx, sy, sz = inst.get('size', (1, 1, 1))
+                M = cf_matrix(inst['cf']) @ Matrix.Diagonal((max(sx, 1e-3) / STUD, max(sz, 1e-3) / STUD, max(sy, 1e-3) / STUD, 1.0))
+                t.put(frame, M, True)
+                seen.add(key)
+        for key, t in self.track.items():
+            if key not in seen:
+                t.put(frame, Matrix.Translation((0, 0, -500)), False)
+
+    def write(self):
+        for t in self.track.values():
+            t.write()
+
+
+# ---------------------------------------------------------------- camera
+def camera_track(scene, width, height):
+    d = bpy.data.cameras.new('Cam')
+    d.sensor_fit = 'VERTICAL'
+    d.clip_start = 0.05
+    d.clip_end = float(os.environ.get('CLIP_END', '600'))
+    c = bpy.data.objects.new('Cam', d)
+    scene.collection.objects.link(c)
+    scene.camera = c
+    return c, Track(c)
+
+
+def fov_keys(cam, frames, fovs):
+    last = None
+    for f, v in zip(frames, fovs):
+        if v != last:
+            cam.data.angle_y = math.radians(v)
+            cam.data.keyframe_insert('lens', frame=f)
+            last = v
+    if cam.data.animation_data and cam.data.animation_data.action:
+        for fc in cam.data.animation_data.action.fcurves:
+            for kp in fc.keyframe_points:
+                kp.interpolation = 'CONSTANT'
+
+
+# ---------------------------------------------------------------- the world and the light
+def zone_of(lib, frames):
+    """the zone of the library whose bounds hold most of the camera's places"""
+    idx = json.load(open(os.path.join(lib, 'zones', 'index.json'), encoding='utf-8'))
+    best, n = idx[0], -1
+    for z in idx:
+        lo, hi = z['bounds']['min'], z['bounds']['max']
+        c = sum(1 for s in frames if lo[0] <= s['camera']['cf'][0] <= hi[0] and lo[2] <= s['camera']['cf'][2] <= hi[2])
+        if c > n:
+            best, n = z, c
+    return best
+
+
+def zone_npz(lib, zone, cache):
+    """the whole zone mesh of the library as an npz (made once and kept by the mesh file's size and time)"""
+    src = os.path.join(lib, 'meshes', f'blocky_zone-{zone}.json')
+    st = os.stat(src)
+    out = os.path.join(cache, f'zone-{zone}-{st.st_size}-{int(st.st_mtime)}.npz')
+    if os.path.exists(out):
+        return out
+    os.makedirs(cache, exist_ok=True)
+    m = json.load(open(src, encoding='utf-8'))
+    P = np.asarray(m['positions'], np.float32).reshape(-1, 3)
+    N = np.asarray(m['normals'], np.float32).reshape(-1, 3)
+    if 'light' in m:
+        L = np.asarray(m['light'], np.float32).reshape(-1, 3)
+        face = np.where(N[:, 1] > 0.5, 1.0, np.where(N[:, 1] < -0.5, 0.5, np.where(np.abs(N[:, 0]) > 0.5, 0.6, 0.8)))
+        AO = np.clip(L[:, 0] / face, 0.0, 1.0).astype(np.float32)
+    else:
+        AO = np.ones(P.shape[0], np.float32)
+    tmp = out[:-4] + f'.{os.getpid()}.tmp.npz'          # two runs at once: the second never reads a half-written file
+    np.savez(tmp, positions=P, uvs=np.asarray(m['uvs'], np.float32).reshape(-1, 2),
+             colors=np.asarray(m['colors'], np.float32).reshape(-1, 3), ao=AO,
+             indices=np.asarray(m['indices'], np.int32).reshape(-1, 3))
+    os.replace(tmp, out)
+    return out
+
+
+def load_world(npz, atlas, box, fill):
+    """the zone's triangles whose centres are inside box (x0, x1, z0, z1 studs) as one mesh"""
+    d = np.load(npz)
+    P, I = d['positions'], d['indices'].astype(np.int64)
+    c = P[I].mean(axis=1)
+    x0, x1, z0, z1 = box
+    I = I[(c[:, 0] >= x0) & (c[:, 0] <= x1) & (c[:, 2] >= z0) & (c[:, 2] <= z1)]
+    used = np.unique(I)
+    remap = np.full(P.shape[0], -1, np.int64)
+    remap[used] = np.arange(used.size)
+    I = remap[I]
+    Pu = P[used].astype(np.float64)
+    V = np.stack([Pu[:, 0], -Pu[:, 2], Pu[:, 1]], axis=1) / STUD
+    me = bpy.data.meshes.new('World')
+    me.vertices.add(V.shape[0])
+    me.vertices.foreach_set('co', V.astype(np.float32).ravel())
+    me.loops.add(I.size)
+    me.loops.foreach_set('vertex_index', I.ravel().astype(np.int32))
+    me.polygons.add(I.shape[0])
+    me.polygons.foreach_set('loop_start', (np.arange(I.shape[0]) * 3).astype(np.int32))
+    me.polygons.foreach_set('loop_total', np.full(I.shape[0], 3, np.int32))
+    me.update(calc_edges=True)
+    ri = I.ravel()
+    UV = d['uvs'][used][ri].astype(np.float32)
+    UV[:, 1] = 1.0 - UV[:, 1]
+    me.uv_layers.new(name='UVMap').data.foreach_set('uv', UV.ravel())
+    Cc = d['colors'][used][ri]
+    me.color_attributes.new('tint', 'FLOAT_COLOR', 'CORNER').data.foreach_set(
+        'color', np.concatenate([Cc, np.ones((Cc.shape[0], 1), np.float32)], axis=1).ravel())
+    A = d['ao'][used][ri]
+    me.color_attributes.new('ao', 'FLOAT_COLOR', 'CORNER').data.foreach_set(
+        'color', np.stack([A, A, A, np.ones_like(A)], axis=1).ravel())
+    me.materials.append(_atlas_material(atlas, fill=fill))
+    o = bpy.data.objects.new('World', me)
+    bpy.context.scene.collection.objects.link(o)
+    return o, I.shape[0]
+
+
+def is_night(light):
+    t = float(light.get('clockTime', 14))
+    return t < 6.0 or t >= 19.0 or 'moon' in str(light.get('preset', '')) or 'night' in str(light.get('preset', ''))
+
+
+def night(scene, moon_energy=2.2):
+    """a bright night (the owner: night only by the story and not darker than video 8): a deep blue sky with a lighter
+    horizon, a cold moon from high up, warm lanterns"""
+    sun = noon(scene, sun_energy=moon_energy)
+    sun.data.color = (0.86, 0.9, 1.0)
+    nt = scene.world.node_tree
+    ramp = next(n for n in nt.nodes if n.bl_idname == 'ShaderNodeValToRGB')
+    srgb = lambda c: tuple(((v / 255) ** 2.2) for v in c) + (1.0,)
+    ramp.color_ramp.elements[0].color = srgb((52, 74, 140))
+    ramp.color_ramp.elements[1].color = srgb((20, 32, 78))
+    return sun
+
+
+def light_scene(scene, light):
+    env = os.environ.get
+    if is_night(light):
+        night(scene, float(env('MOON', '2.2')))
+        outdoor(scene, haze=float(env('HAZE', '0.35')), haze_rgb=(40, 56, 104), sky_light=float(env('NSKY', '1.6')),
+                lift=float(env('LIFT', '0.04')), sat=float(env('SAT', '1.1')), sky_tint=(176, 186, 222))
+        scene.view_settings.exposure = float(env('NEXPO', '0.0'))
+    else:
+        noon(scene)
+        outdoor(scene, haze=float(env('HAZE', '0.5')), sky_light=float(env('SKY', '2.4')),
+                lift=float(env('LIFT', '0.03')), sat=float(env('SAT', '1.15')))
+        scene.view_settings.exposure = float(env('EXPO', '-0.5'))
+
+
+def fast(scene, level):
+    """the price of a frame: 0 the look of sample.png, 1 no traced reflections, 2 also simple shadows and no GI"""
+    ee = scene.eevee
+    if level >= 1:
+        for k, v in (('use_raytracing', False),):
+            if hasattr(ee, k):
+                setattr(ee, k, v)
+    if level >= 2:
+        for k, v in (('use_fast_gi', False), ('shadow_ray_count', 1), ('shadow_step_count', 2), ('shadow_resolution_scale', 0.5)):
+            if hasattr(ee, k):
+                setattr(ee, k, v)
+
+
+# ---------------------------------------------------------------- the whole scene
+def build(states_dir, bodies_json, lib, cache, fill=0.06, margin=None, frames=None):
+    from .render_setup import reset_scene
+    S = read_states(states_dir)
+    if frames:
+        S = [s for s in S if s['frame'] in frames]
+    if not S:
+        raise SystemExit('no states in ' + states_dir)
+    W = int(os.environ.get('WIDTH', '1280'))
+    H = int(os.environ.get('HEIGHT', '720'))
+    scene = reset_scene(fps=S[0].get('fps', 30), width=W, height=H, samples=int(os.environ.get('SAMPLES', '4')))
+    light_scene(scene, S[len(S) // 2]['light'])
+    fast(scene, int(os.environ.get('FAST', '0')))
+    atlas = os.path.join(lib, 'images', 'blocky_atlas.png')
+    from . import sancho_world
+    crumbs = glob.glob(os.path.join(lib, 'images', 'blocky_crumb_*_0.png'))
+    lit = ('lantern', 'glowstone', 'torch', 'sea_lantern', 'shroomlight', 'lamp', 'campfire', 'fire')
+    is_lit = lambda f: any(k in os.path.basename(f)[len('blocky_crumb_'):] for k in lit)
+    sancho_world.GLOW_FROM = ([f for f in crumbs if is_lit(f)], [f for f in crumbs if not is_lit(f)])
+    z = zone_of(lib, S)
+    cx = [s['camera']['cf'][0] for s in S]
+    cz = [s['camera']['cf'][2] for s in S]
+    m = float(margin if margin is not None else os.environ.get('MARGIN', '200'))
+    lo, hi = z['bounds']['min'], z['bounds']['max']
+    box = (max(lo[0], min(cx) - m), min(hi[0], max(cx) + m), max(lo[2], min(cz) - m), min(hi[2], max(cz) + m))
+    _, tris = load_world(zone_npz(lib, z['id'], cache), atlas, box, fill)
+    zc = z.get('center', [0, 0, 0])
+    load_clouds(os.path.join(lib, 'zones', f"{z['id']}.json"), (lo[0] - 300, hi[0] + 300, lo[2] - 300, hi[2] + 300))
+    if os.environ.get('NOHILLS') != '1':
+        r = max(hi[0] - lo[0], hi[2] - lo[2]) / 2 / STUD
+        load_hills((zc[0] / STUD, -zc[2] / STUD), r0=r + 2.0, r1=r + 370.0)
+    bodies = json.load(open(bodies_json, encoding='utf-8'))
+    actors, props, fx = {}, Props(lib, atlas, fill), Effects(lib)
+    cam, ct = camera_track(scene, W, H)
+    fovs, fr = [], []
+    for s in S:
+        f = s['frame'] + 1
+        fr.append(f)
+        ct.put(f, cf_matrix(s['camera']['cf'], camera=True))
+        fovs.append(float(s['camera'].get('fovY', 50)))
+        by = {}
+        for a in s['actors']:
+            by[a['id']] = a
+            if a['id'] not in actors:
+                ch = bodies.get(a['character'])
+                if ch is None:
+                    print('NO BODY', a['character'])
+                    actors[a['id']] = None
+                    continue
+                actors[a['id']] = Body(a['id'], ch, lib)
+                for g in fr[:-1]:                     # absent in the frames before its first
+                    actors[a['id']].put(g, {'visible': False})
+            if actors[a['id']] is not None:
+                actors[a['id']].put(f, a)
+        for aid, b in actors.items():
+            if b is not None and aid not in by:
+                b.put(f, {'visible': False})
+        props.put(f, s, by)
+        fx.put(f, s)
+    ct.write()
+    fov_keys(cam, fr, fovs)
+    for b in actors.values():
+        if b is not None:
+            b.write()
+    props.write()
+    fx.write()
+    scene.frame_start, scene.frame_end = fr[0], fr[-1]
+    info = {'zone': z['id'], 'tris': int(tris), 'frames': len(S), 'actors': [k for k, v in actors.items() if v],
+            'props_missing': sorted(props.missing), 'night': is_night(S[len(S) // 2]['light']),
+            'fx_boxes': len(fx.track), 'labels_skipped': sum(len(s.get('labels', [])) for s in S)}
+    print('SCENE', json.dumps(info, ensure_ascii=False))
+    return scene, fr

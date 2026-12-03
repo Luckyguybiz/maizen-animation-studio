@@ -1,0 +1,110 @@
+"""A sancho plan drawn by Blender, in one command (run it through the GPU queue):
+
+  node studio/bin/gpu.mjs run --session "..." --label "blender b01" -- \\
+    python blender-engine/blender_plan.py series/ep10-vampire-city/scenes/b01/plan.json --lib series/ep10-vampire-city/lib \\
+      [--out series/ep10-vampire-city/scenes/b01/b01-blender.mp4] [--frames 1-120 | --every 15] [--sheet sheet.jpg]
+      [--samples 4] [--fast 1] [--size 1280x720] [--keep: leave the frames]
+
+1. the engine tells every frame as data (render-blocky.ts --cache-plan --dump-states, a second or two);
+2. the bodies of the library are boxed as the engine boxes them (sancho_bodies.ts, kept by the library's characters);
+3. Blender plays the states back in the zone of the library under the noon or a bright night (sancho_film.py) and
+   draws the frames; 4. ffmpeg joins them (no sound: the sound of a scene is its sancho video's, the lengths are the same).
+The frames go to E:/maizen-tmp/blender/<plan id> unless BLENDER_WORK says another folder.
+"""
+import glob
+import json
+import os
+import shutil
+import subprocess
+import sys
+import time
+
+ENGINE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(ENGINE)
+SANCHO = os.path.join(ROOT, 'sancho-engine')
+BLENDER = os.environ.get('BLENDER_EXE', r'D:\Codex-Video-Production\tools\blender-4.5.9-windows-x64\blender.exe')
+WORK = os.environ.get('BLENDER_WORK', 'E:/maizen-tmp/blender')
+
+
+def opt(a, k, d=None):
+    return a[a.index(k) + 1] if k in a else d
+
+
+def main(a):
+    plan = os.path.abspath(a[0])
+    lib = os.path.abspath(opt(a, '--lib'))
+    pid = json.load(open(plan, encoding='utf-8'))['id']
+    # a folder of this run alone: two runs of one plan (a sheet of the animator, a video of the film) never share frames
+    work = os.path.join(WORK, pid, time.strftime('%H%M%S') + f'-{os.getpid()}')
+    states, frames = os.path.join(work, 'states'), os.path.join(work, 'frames')
+    for d in (states, frames):
+        os.makedirs(d, exist_ok=True)
+    t0 = time.time()
+    # 1. the states
+    size = opt(a, '--size', '1280x720')
+    subprocess.run(['node', '--no-warnings', 'packages/backends/own/tools/render-blocky.ts', plan, os.path.join(work, 'none.mp4'),
+                    '--lib', lib, '--cache-plan', '--dump-states', states, '--size', size],
+                   cwd=SANCHO, check=True, stdout=subprocess.DEVNULL)
+    t1 = time.time()
+    # 2. the bodies (kept while the characters of the library stay as they are)
+    chars = sorted(glob.glob(os.path.join(lib, 'characters', '*.json')))
+    stamp = str(sum(int(os.stat(f).st_mtime) + os.stat(f).st_size for f in chars))
+    bodies = os.path.join(WORK, f'bodies-{os.path.basename(os.path.dirname(lib))}-{stamp}.json')
+    if not os.path.exists(bodies):
+        subprocess.run(['node', '--no-warnings', os.path.join(ENGINE, 'sancho_bodies.ts'), lib, bodies], check=True)
+    # 3. Blender
+    w, h = size.split('x')
+    env = dict(os.environ, WIDTH=w, HEIGHT=h, SAMPLES=opt(a, '--samples', os.environ.get('SAMPLES', '4')),
+               FAST=opt(a, '--fast', os.environ.get('FAST', '1')))
+    sel = []
+    if '--frames' in a:
+        x, y = opt(a, '--frames').split('-')
+        sel = ['--frames', f'{x}-{y}']
+    elif '--every' in a:
+        sel = ['--every', opt(a, '--every')]
+    cmd = [BLENDER, '-b', '--factory-startup', '-P', os.path.join(ENGINE, 'film_blender.py'), '--',
+           states, bodies, lib, os.path.join(WORK, 'cache'), frames] + sel
+    r = subprocess.run(cmd, env=env, capture_output=True, text=True, encoding='utf-8', errors='replace')
+    log = os.path.join(work, 'blender.log')
+    open(log, 'w', encoding='utf-8').write(r.stdout + r.stderr)
+    for line in (r.stdout + r.stderr).splitlines():
+        if line.startswith(('SCENE', 'TIMING', 'Traceback', 'Error', 'NO BODY')) or 'Error' in line[:40]:
+            print(line)
+    if r.returncode != 0:
+        sys.exit(f'blender failed ({r.returncode}), see {log}')
+    t2 = time.time()
+    n = len(glob.glob(os.path.join(frames, 'f_*.png')))
+    # 4. the video or the sheet
+    out = opt(a, '--out')
+    if out and not sel:
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', '30', '-start_number', '1', '-i', os.path.join(frames, 'f_%04d.png'),
+                        '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', '-preset', 'medium', out], check=True)
+        print('written', out)
+    sheet = opt(a, '--sheet')
+    if sheet:
+        make_sheet(sorted(glob.glob(os.path.join(frames, 'f_*.png'))), sheet)
+        print('sheet', sheet)
+    if '--keep' not in a:                    # the frames are in the video and the sheet now (a scene is ~150 MB of PNG)
+        shutil.rmtree(frames, ignore_errors=True)
+        shutil.rmtree(states, ignore_errors=True)
+    print('TIMES', json.dumps({'states_s': round(t1 - t0, 1), 'blender_s': round(t2 - t1, 1), 'frames': n,
+                               's_per_frame': round((t2 - t1) / max(n, 1), 2)}))
+
+
+def make_sheet(files, out, cols=4, tile=480):
+    from PIL import Image, ImageDraw
+    if len(files) > 24:
+        step = len(files) / 24
+        files = [files[int(i * step)] for i in range(24)]
+    th = tile * 9 // 16
+    rows = (len(files) + cols - 1) // cols
+    S = Image.new('RGB', (cols * tile, rows * th), 'black')
+    for i, f in enumerate(files):
+        im = Image.open(f).convert('RGB').resize((tile, th))
+        ImageDraw.Draw(im).text((6, 4), os.path.basename(f), fill=(255, 255, 0))
+        S.paste(im, ((i % cols) * tile, (i // cols) * th))
+    S.save(out, quality=85)
+
+
+if __name__ == '__main__':
+    main(sys.argv[1:])
