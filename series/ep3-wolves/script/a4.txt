@@ -13,11 +13,11 @@ put DAD 85,-60,-90,10 sit_ground worry
 put ALPHA 90,-58,90 wolf_lie
 put W2 88,-64,90 wolf_lie
 beat wide BMK cast=BMK dur=2.6 | BMK walk 99,-24 @0.0 dur=2.6 | BMK@0.2: I'm running! I'm running so fast! The trees are flying by! | fx sweat BMK @0.4 | snd note/banjo @0.2 -10
-beat medium BMK cast=BMK | BMK: [panting] One tree. I passed one tree. New record. | BMK face dizzy @0.3 | BMK pose sad_slump @0.6
-beat medium BMK cast=BMK | BMK: No stopping, Mikey! JJ is in a box! Roll! | BMK face anger @0.2 | BMK pose fist_pump @0.4
+beat medium BMK cast=BMK | BMK: [panting] One tree. I passed one tree. New record. | BMK face dizzy @0.3 | BMK pose sad_slump @0.6 why=грустит
+beat medium BMK cast=BMK | BMK: No stopping, Mikey! JJ is in a box! Roll! | BMK face anger @0.2
 beat wide BMK cast=BMKS dur=2.2 | set BMK off | set BMKS at=99,-24,0 | BMKS walk 92,-52 @0.1 dur=2.0 | BMKS turn 1080 @0.1 dur=2.0 | BMK@0.3: Wheee! Why didn't I do this before?! | fx dust BMKS @0.3 tex=dirt
-beat medium DAD cast=DAD | DAD: Morning already? I sat in a tree all night. My legs are asleep. | DAD face dizzy @0.2 | DAD pose sad_slump @0.4
-beat close ALPHA cast=ALPHA,W2 | ALPHA pose wolf_stand @0.2 | ALPHA: Grrr? | snd mob/wolf/growl1 @0.2 -7 | fx emote ALPHA @0.4 icon=exclaim dur=1.0
+beat medium DAD cast=DAD | DAD: Morning already? I sat in a tree all night. My legs are asleep. | DAD face dizzy @0.2 | DAD pose sad_slump @0.4 why=грустит
+beat close ALPHA cast=ALPHA,W2 | ALPHA pose wolf_stand @0.2 why=по_действию | ALPHA: Grrr? | snd mob/wolf/growl1 @0.2 -7 | fx emote ALPHA @0.4 icon=exclaim dur=1.0
 beat wide BMKS cast=BMKS,ALPHA,DAD dur=2.2 | BMKS walk 88,-58 @0.0 dur=0.9 | touch push BMKS ALPHA @0.9 | fx land BMKS @0.9 | snd random/pop @0.9 -5 | BMK@1.1: Ow. Sorry, mister wolf!
 beat face BMK cast=BMK | set BMKS off | set BMK at=88,-57,0 pose=sit_dizzy | BMK: Everybody stop being enemies! I have NEWS! | BMK face dizzy @0.1 | BMK face anger @1.0 | fx dizzy BMK @0.1 dur=1.0
 
@@ -27,15 +27,15 @@ put BMK 88,-57,0 stand_neutral worry
 put DAD 85,-60,-90,10 sit_ground surprise
 put ALPHA 91,-58,90 wolf_stand
 put W2 88,-64,90 wolf_sit
-beat close BMK cast=BMK | BMK: You! Tree man! Are you looking for a baby with big red headphones? | BMK pose point_up @0.3 | BMK face joy @0.2
-beat face DAD cast=DAD | DAD: [gasps] YES! That's my JJ! Where is he?! Is he okay?! | DAD face joy @0.1 | DAD pose jolt_startle @0.1 | fx sparkles DAD @0.3
-beat medium BMK cast=BMK,ALPHA | BMK: The hunters have him. In a cage. With the mama wolf and the pup. | BMK pose open_palms_explain @0.3 | BMK face sad @0.3
-beat medium DAD cast=DAD | DAD: The wolves... didn't hurt him? | DAD face surprise @0.2 | DAD pose head_tilt_curious @0.3
-beat medium BMK cast=BMK | BMK: Hurt him? They gave him a coat with ears! He's their baby too! | BMK pose cheer_arms_up @0.3 | BMK face joy @0.2
+beat close BMK cast=BMK | BMK: You! Tree man! Are you looking for a baby with big red headphones? | BMK face joy @0.2
+beat face DAD cast=DAD | DAD: [gasps] YES! That's my JJ! Where is he?! Is he okay?! | DAD face joy @0.1 | DAD pose jolt_startle @0.1 why=пугается | fx sparkles DAD @0.3
+beat medium BMK cast=BMK,ALPHA | BMK: The hunters have him. In a cage. With the mama wolf and the pup. | BMK face sad @0.3
+beat medium DAD cast=DAD | DAD: The wolves... didn't hurt him? | DAD face surprise @0.2
+beat medium BMK cast=BMK | BMK: Hurt him? They gave him a coat with ears! He's their baby too! | BMK face joy @0.2
 beat wide DAD dur=2.6 | DAD lift -10 @0.3 dur=1.0 | DAD@0.3: Then we want the same thing, big fellow. | set DAD pose=stand_worried | ALPHA walk 89,-59 @1.4 | snd step/grass1 @1.3 -8
-beat close DAD cast=DAD,ALPHA | set DAD at=85,-59,-90 | DAD hold baby_shoe scale=0.35 | DAD pose hold_item_forward @0.3 | DAD: This is his. You know this smell. Don't you? | DAD face worry @0.2
-beat face ALPHA cast=ALPHA | ALPHA pose wolf_beg @0.4 | ALPHA: Hrrr... woof. | snd mob/wolf/whine2 @0.3 -6 | fx hearts ALPHA @0.9 dur=1.2 rate=1
-beat medium BMK cast=BMK | BMK: He wagged his tail! That means yes. Or dinner. Let's say yes! | BMK face laugh @0.2 | BMK pose fist_pump @0.4
+beat close DAD cast=DAD,ALPHA | set DAD at=85,-59,-90 | DAD hold baby_shoe scale=0.35 | DAD pose hold_item_forward @0.3 why=показывает_предмет | DAD: This is his. You know this smell. Don't you? | DAD face worry @0.2
+beat face ALPHA cast=ALPHA | ALPHA pose wolf_beg @0.4 why=по_действию | ALPHA: Hrrr... woof. | snd mob/wolf/whine2 @0.3 -6 | fx hearts ALPHA @0.9 dur=1.2 rate=1
+beat medium BMK cast=BMK | BMK: He wagged his tail! That means yes. Or dinner. Let's say yes! | BMK face laugh @0.2
 
 === s34 | Станция: клетки на поезд | light=blocky-sunset ground=stone
 cast BOSS PIL PIL2 BJJW LUNA PUP
@@ -46,15 +46,15 @@ put BJJW 136,15,180,2 sit_ground_sad sad
 put LUNA 130,15,180,2 wolf_lie
 put PUP 124,15,180,2 wolf_lie
 prop train 136,0,15 90 1
-beat wide BOSS cast=BOSS,PIL,PIL2 dur=2.6 | BOSS: Three cages, three carts! Faster! The circus doesn't wait! | BOSS pose angry_shout_point @0.3 | snd minecart/base @0.0 -10 | snd note/bass @0.4 -8
-beat close PIL cast=PIL,BJJW | PIL: Here, little one. A blanket. Don't tell the Boss. | PIL pose hold_item_forward @0.3 | PIL face sad @0.2
-beat medium BJJW cast=BJJW | BJJW: I don't want a blanket. I want Mama wolf. And my Dada. | BJJW face sad @0.2 | BJJW pose sad_slump @0.3
+beat wide BOSS cast=BOSS,PIL,PIL2 dur=2.6 | BOSS: Three cages, three carts! Faster! The circus doesn't wait! | snd minecart/base @0.0 -10 | snd note/bass @0.4 -8
+beat close PIL cast=PIL,BJJW | PIL: Here, little one. A blanket. Don't tell the Boss. | PIL pose hold_item_forward @0.3 why=показывает_предмет | PIL face sad @0.2
+beat medium BJJW cast=BJJW | BJJW: I don't want a blanket. I want Mama wolf. And my Dada. | BJJW face sad @0.2 | BJJW pose sad_slump @0.3 why=грустит
 beat medium PUP cast=PUP | PUP: Arf... arf... | snd mob/wolf/whine1 @0.2 -5 | fx tears PUP @0.3 dur=1.6
-beat medium BJJW cast=BJJW,PUP | BJJW: Don't cry, Biscuit. Dada says brave boys count to three. | BJJW pose open_palms_explain @0.3 | BJJW face worry @0.2
+beat medium BJJW cast=BJJW,PUP | BJJW: Don't cry, Biscuit. Dada says brave boys count to three. | BJJW face worry @0.2
 beat face BJJW cast=BJJW | BJJW: One... two... seven. See? I feel braver already. | BJJW face joy @1.0
-beat close LUNA cast=LUNA | LUNA pose wolf_sit @0.2 | LUNA: Hmmm-woof. | snd mob/wolf/whine2 @0.3 -6 | fx hearts LUNA @0.6 dur=1.2 rate=1
-beat medium BJJW cast=BJJW | BJJW face surprise @0.3 | BJJW: Hm? The pin on my door... it's wiggly. Like my tooth! | BJJW pose point_forward @0.5 | fx emote BJJW @0.4 icon=idea dur=1.0
-beat wide BOSS cast=BOSS,PIL,PIL2 dur=2.4 | BOSS walk 148,17 @0.2 | BOSS: All aboard! Next stop: a mountain of emeralds! | BOSS pose cheer_arms_up @1.0 | snd random/levelup @1.2 -10
+beat close LUNA cast=LUNA | LUNA pose wolf_sit @0.2 why=по_действию | LUNA: Hmmm-woof. | snd mob/wolf/whine2 @0.3 -6 | fx hearts LUNA @0.6 dur=1.2 rate=1
+beat medium BJJW cast=BJJW | BJJW face surprise @0.3 | BJJW: Hm? The pin on my door... it's wiggly. Like my tooth! | fx emote BJJW @0.4 icon=idea dur=1.0
+beat wide BOSS cast=BOSS,PIL,PIL2 dur=2.4 | BOSS walk 148,17 @0.2 | BOSS: All aboard! Next stop: a mountain of emeralds! | snd random/levelup @1.2 -10
 
 === s35 | Поезд уходит: «Dada!» | light=blocky-sunset ground=stone
 cast DAD BJJW BOSS ALPHA
@@ -64,14 +64,14 @@ put BJJW 136,15,180,2 sit_ground sad
 put BOSS 148,15,90,2 hands_hips smug
 prop train 136,0,15 90 1
 beat wide BOSS cast=BOSS,BJJW dur=2.4 | prop train 136,0,15 90 1 to=120,0,15 tm=0.6 dur=1.8 ease=in | BOSS walk 132,15 @0.6 dur=1.8 | BJJW walk 120,15 @0.6 dur=1.8 | BOSS@0.2: GO! | snd minecart/base @0.6 -3 | cam shake=0.3 shake_t=0.6
-beat medium DAD cast=DAD,ALPHA | DAD walk 124,24 run @0.0 | ALPHA walk 122,28 run @0.1 | DAD: [shouts] JJ! JJ, it's Daddy! | DAD pose reach_window @0.4 | DAD face fear @0.1
+beat medium DAD cast=DAD,ALPHA | DAD walk 124,24 run @0.0 | ALPHA walk 122,28 run @0.1 | DAD: [shouts] JJ! JJ, it's Daddy! | DAD pose reach_window @0.4 why=тянется | DAD face fear @0.1
 beat face BJJW cast=BJJW | BJJW face surprise @0.1 | BJJW: [gasps] ...Dada? | fx emote BJJW @0.2 icon=exclaim dur=1.0
-beat close DAD cast=DAD | DAD: I'm here, son! I'm right here! | DAD face cry @0.2 | fx tears DAD @0.3 dur=1.6 | DAD pose reach_window @0.2
-beat medium BJJW cast=BJJW | BJJW: [screams] DADA! You found me! You found me! | BJJW face joy @0.1 | BJJW pose reach_window @0.2 | fx tears BJJW @0.3 dur=1.6
-beat side DAD cast=DAD,BJJW dur=2.4 | prop train 120,0,15 90 1 to=96,0,15 tm=0.0 dur=2.4 | BJJW walk 96,15 @0.0 dur=2.4 | DAD walk 108,22 run @0.0 dur=2.4 | DAD@0.2: Give me your hand! Reach! | BJJW pose reach_window @0.0 | DAD pose reach_window @0.0
-beat wide DAD cast=DAD,BJJW dur=2.2 | prop train 96,0,15 90 1 to=60,0,15 tm=0.0 dur=2.2 | BJJW walk 60,15 @0.0 dur=2.2 | DAD walk 104,22 run @0.0 dur=0.8 | DAD pose fall_forward @0.8 | BJJW@0.6: DADAAA! | fx land DAD @1.0 | snd damage/fallsmall @1.0 -5
+beat close DAD cast=DAD | DAD: I'm here, son! I'm right here! | DAD face cry @0.2 | fx tears DAD @0.3 dur=1.6 | DAD pose reach_window @0.2 why=тянется
+beat medium BJJW cast=BJJW | BJJW: [screams] DADA! You found me! You found me! | BJJW face joy @0.1 | BJJW pose reach_window @0.2 why=тянется | fx tears BJJW @0.3 dur=1.6
+beat side DAD cast=DAD,BJJW dur=2.4 | prop train 120,0,15 90 1 to=96,0,15 tm=0.0 dur=2.4 | BJJW walk 96,15 @0.0 dur=2.4 | DAD walk 108,22 run @0.0 dur=2.4 | DAD@0.2: Give me your hand! Reach! | BJJW pose reach_window @0.0 why=тянется | DAD pose reach_window @0.0 why=тянется
+beat wide DAD cast=DAD,BJJW dur=2.2 | prop train 96,0,15 90 1 to=60,0,15 tm=0.0 dur=2.2 | BJJW walk 60,15 @0.0 dur=2.2 | DAD walk 104,22 run @0.0 dur=0.8 | DAD pose fall_forward @0.8 why=падает | BJJW@0.6: DADAAA! | fx land DAD @1.0 | snd damage/fallsmall @1.0 -5
 beat close DAD cast=DAD | set DAD pose=sit_ground_sad | DAD: [crying] No... not again. Not AGAIN! | DAD face cry @0.1 | fx tears DAD @0.2 dur=2.0 | snd note/bass @0.4 -6
-beat medium BOSS cast=BOSS | BOSS: [laughs] Bye-bye, daddy! Buy a ticket to the circus! | BOSS pose wave_hi @0.3 | BOSS face laugh @0.2 | fx sweep BOSS @0.2
+beat medium BOSS cast=BOSS | BOSS: [laughs] Bye-bye, daddy! Buy a ticket to the circus! | BOSS pose wave_hi @0.3 why=машет_на_прощание | BOSS face laugh @0.2 | fx sweep BOSS @0.2
 accept hang DAD 9 папа упал на перрон и плачет: тело у земли, живут лицо и слёзы
 
 === s36 | Вагонетка и рычаг | light=blocky-sunset ground=stone
@@ -83,13 +83,13 @@ put W2 114,18,90 wolf_stand
 prop minecart 110,0,15 90 1
 beat wide DAD cast=DAD,BMK,ALPHA dur=2.4 | set DAD at=110,15,90,1.5 pose=sit_ground | set BMK at=109,15,90,2.5 | prop minecart 110,0,15 90 1 to=104,0,15 tm=1.2 dur=1.2 ease=in | DAD: One more cart! A dad doesn't give up! Wolves, PUSH! | ALPHA walk 110,16 @0.2 | touch push ALPHA DAD @1.0 | snd minecart/base @1.2 -5
 beat side DAD cast=DAD,BMK,ALPHA | prop minecart 104,0,15 90 1 to=70,0,15 tm=0.0 dur=2.6 | DAD walk 70,15 @0.0 dur=2.6 | BMK walk 69,15 @0.0 dur=2.6 | ALPHA walk 74,19 run @0.0 dur=2.6 | DAD: Faster! I can see their smoke! | fx sweep DAD @0.2
-beat close BMK cast=BMK | BMK: Tree man! A lever! The track splits! Left or right?! | BMK face fear @0.1 | BMK pose point_forward @0.2 | fx sweat BMK @0.3
+beat close BMK cast=BMK | BMK: Tree man! A lever! The track splits! Left or right?! | BMK face fear @0.1 | fx sweat BMK @0.3
 beat face DAD cast=DAD | DAD: LEFT! No, wait, right! I mean... the one with the train! | DAD face fear @0.2 | fx sweat DAD @0.3
-beat medium BMK cast=BMK | BMK: I'm a turtle! I only know SLOW! I pick... this one! | BMK pose pull_back @0.9 | snd random/wood_click @1.0 -4
+beat medium BMK cast=BMK | BMK: I'm a turtle! I only know SLOW! I pick... this one! | BMK pose pull_back @0.9 why=тянет | snd random/wood_click @1.0 -4
 beat wide DAD cast=DAD,BMK dur=2.4 | prop minecart 100,0,15 180 1 to=100,0,42 tm=0.0 dur=1.4 | DAD walk 100,42 @0.0 dur=1.4 | BMK walk 100,43 @0.0 dur=1.4 | DAD@0.2: WRONG WAY! | fx poof DAD @1.4 | fx dust DAD @1.5 tex=hay_block_side | snd dig/grass1 @1.4 -4
 beat medium DAD cast=DAD,BMK | set DAD at=100,45,0 pose=sit_dizzy | set BMK at=102,44,0 pose=sit_dizzy | DAD: Hay. We drove into hay. | DAD face dizzy @0.1 | fx dizzy DAD @0.2 dur=1.4 | BMK@1.2: Soft hay, though.
-beat medium ALPHA cast=ALPHA,W2 | ALPHA walk 98,40 @0.1 | ALPHA: Woof! Woof! | snd mob/wolf/bark2 @0.3 -4 | ALPHA pose wolf_lie @1.0
-beat wide DAD cast=DAD,ALPHA,BMK dur=2.6 | DAD: He wants me to... ride him? Oh boy. Hold on, turtle! | set DAD at=98,40,90,3 pose=sit_ground | set BMK at=98,40,90,5.5 | ALPHA pose wolf_stand @0.9 | ALPHA walk 80,18 run @1.2 | DAD walk 80,18 run @1.2 | BMK walk 80,18 run @1.2 | BMK@1.6: Wolf taxi! Told you!
+beat medium ALPHA cast=ALPHA,W2 | ALPHA walk 98,40 @0.1 | ALPHA: Woof! Woof! | snd mob/wolf/bark2 @0.3 -4 | ALPHA pose wolf_lie @1.0 why=по_действию
+beat wide DAD cast=DAD,ALPHA,BMK dur=2.6 | DAD: He wants me to... ride him? Oh boy. Hold on, turtle! | set DAD at=98,40,90,3 pose=sit_ground | set BMK at=98,40,90,5.5 | ALPHA pose wolf_stand @0.9 why=по_действию | ALPHA walk 80,18 run @1.2 | DAD walk 80,18 run @1.2 | BMK walk 80,18 run @1.2 | BMK@1.6: Wolf taxi! Told you!
 
 === s37 | Вой: стая на поезде | light=blocky-sunset ground=stone
 cast BJJW LUNA BOSS PIL PIL2 ALPHA
@@ -101,15 +101,15 @@ put PIL2 48,15,-90,2 stand_neutral calm
 put ALPHA 80,22,90 wolf_stand
 prop train 60,0,15 90 1
 beat medium BJJW cast=BJJW,LUNA | BJJW: Dada found me, Mama wolf. And the train took me away again. | BJJW face sad @0.2 | fx tears BJJW @0.4 dur=1.6 | fx sweep BJJW @0.0
-beat close LUNA cast=LUNA | LUNA pose wolf_howl @0.4 | LUNA: Awooo... | snd mob/wolf/howl2 @0.4 -5
+beat close LUNA cast=LUNA | LUNA pose wolf_howl @0.4 why=по_действию | LUNA: Awooo... | snd mob/wolf/howl2 @0.4 -5
 beat face BJJW cast=BJJW | BJJW face surprise @0.3 | BJJW: The howl! The pack hears a howl from far, far away! | BJJW face joy @1.0 | fx emote BJJW @0.4 icon=idea dur=1.0
-beat wide BJJW cast=BJJW,LUNA,PIL dur=2.8 | BJJW@0.2: [shouts] AWOOOOOOO! | BJJW pose scream_arms_up @0.2 | cam shake=0.6 shake_t=0.3 | fx sweep BJJW @0.3 | snd mob/wolf/howl1 @0.3 0 | LUNA pose wolf_howl @0.8 | PIL pose flinch @0.5
-beat close BOSS cast=BOSS | BOSS: Make that boy be quiet! He's scaring the engine! | BOSS face anger @0.1 | BOSS pose angry_fists @0.2 | fx angry BOSS @0.4
-beat wide ALPHA cast=ALPHA dur=2.2 | ALPHA walk 62,20 run @0.0 dur=1.4 | ALPHA pose wolf_howl @1.5 | ALPHA: AWOOOO! | snd mob/wolf/howl1 @0.2 -2 | snd mob/wolf/howl2 @0.9 -3 | fx dust ALPHA @0.3 tex=dirt
-beat face PIL2 cast=PIL2 | PIL2: Boss? Boss! The hill is full of wolves! And one has a man on it! | PIL2 face fear @0.1 | PIL2 pose point_side_happy @0.2 | fx sweat PIL2 @0.3
-beat low ALPHA cast=ALPHA,PIL2 | set ALPHA at=50,15,-90,2 pose=wolf_snarl | fx land ALPHA @0.1 | ALPHA: GRRR! | snd mob/wolf/growl2 @0.2 -2 | PIL2 pose scared_hands_up @0.4 | cam shake=0.4 shake_t=0.1
+beat wide BJJW cast=BJJW,LUNA,PIL dur=2.8 | BJJW@0.2: [shouts] AWOOOOOOO! | cam shake=0.6 shake_t=0.3 | fx sweep BJJW @0.3 | snd mob/wolf/howl1 @0.3 0 | LUNA pose wolf_howl @0.8 why=по_действию | PIL pose flinch @0.5 why=пугается
+beat close BOSS cast=BOSS | BOSS: Make that boy be quiet! He's scaring the engine! | BOSS face anger @0.1 | fx angry BOSS @0.4
+beat wide ALPHA cast=ALPHA dur=2.2 | ALPHA walk 62,20 run @0.0 dur=1.4 | ALPHA pose wolf_howl @1.5 why=по_действию | ALPHA: AWOOOO! | snd mob/wolf/howl1 @0.2 -2 | snd mob/wolf/howl2 @0.9 -3 | fx dust ALPHA @0.3 tex=dirt
+beat face PIL2 cast=PIL2 | PIL2: Boss? Boss! The hill is full of wolves! And one has a man on it! | PIL2 face fear @0.1 | fx sweat PIL2 @0.3
+beat low ALPHA cast=ALPHA,PIL2 | set ALPHA at=50,15,-90,2 pose=wolf_snarl | fx land ALPHA @0.1 | ALPHA: GRRR! | snd mob/wolf/growl2 @0.2 -2 | PIL2 pose scared_hands_up @0.4 why=пугается | cam shake=0.4 shake_t=0.1
 beat wide PIL2 cast=PIL2,ALPHA dur=2.2 | touch push ALPHA PIL2 @0.3 | PIL2 walk 44,24 run @0.4 dur=0.6 | PIL2 lift -2 @0.5 | PIL2@0.5: Whoaaa! | fx poof PIL2 @1.0 | fx dust PIL2 @1.0 tex=hay_block_side | snd dig/grass1 @1.0 -4
-beat medium BJJW cast=BJJW | BJJW: [laughs] Grumpy! You came! You came for us! | BJJW face joy @0.1 | BJJW pose cheer_arms_up @0.2 | fx hearts BJJW @0.4 dur=1.2 rate=2
+beat medium BJJW cast=BJJW | BJJW: [laughs] Grumpy! You came! You came for us! | BJJW face joy @0.1 | fx hearts BJJW @0.4 dur=1.2 rate=2
 
 === s38 | Клетки открыты; главарь отцепляет вагон | light=blocky-sunset ground=stone
 cast BJJW LUNA PUP BOSS PIL DAD
@@ -120,15 +120,15 @@ put BOSS 72,15,90,2 stand_neutral anger
 put PIL 66,15,90,2 stand_neutral fear
 put DAD 78,22,90 run_scared anger
 prop train 60,0,15 90 1
-beat close BJJW cast=BJJW | BJJW: The wiggly pin! Come out, come out... like a tooth! | BJJW pose pull_back @0.3 | BJJW face anger @0.2 | snd random/wood_click @1.4 -4 | fx sparkles BJJW @1.5
-beat medium BJJW cast=BJJW,LUNA | BJJW walk 57,15 @0.1 | BJJW: I'm out! Now you, Mama wolf! | BJJW pose pull_back @0.9 | snd block/iron_door/open1 @1.6 -4
-beat wide LUNA cast=LUNA,PUP,BJJW dur=2.2 | LUNA walk 56,17 @0.2 | PUP walk 50,17 @0.4 | LUNA: Woof! Woof! | snd mob/wolf/bark1 @0.2 -4 | PUP@0.8: Arf! | BJJW pose cheer_arms_up @0.6
+beat close BJJW cast=BJJW | BJJW: The wiggly pin! Come out, come out... like a tooth! | BJJW pose pull_back @0.3 why=тянет | BJJW face anger @0.2 | snd random/wood_click @1.4 -4 | fx sparkles BJJW @1.5
+beat medium BJJW cast=BJJW,LUNA | BJJW walk 57,15 @0.1 | BJJW: I'm out! Now you, Mama wolf! | BJJW pose pull_back @0.9 why=тянет | snd block/iron_door/open1 @1.6 -4
+beat wide LUNA cast=LUNA,PUP,BJJW dur=2.2 | LUNA walk 56,17 @0.2 | PUP walk 50,17 @0.4 | LUNA: Woof! Woof! | snd mob/wolf/bark1 @0.2 -4 | PUP@0.8: Arf!
 beat face BOSS cast=BOSS | BOSS: The wolves can go. But my thousand emeralds stays with ME! | BOSS face anger @0.2 | fx angry BOSS @0.4
-beat medium BOSS cast=BOSS,BJJW | BOSS walk 62,15 run @0.0 dur=0.6 | touch push BOSS BJJW @0.7 | BJJW lift 3 @0.8 | BJJW@0.9: Hey! Put me down! | BOSS pose carry_front @0.8 | cam shake=0.3 shake_t=0.7
+beat medium BOSS cast=BOSS,BJJW | BOSS walk 62,15 run @0.0 dur=0.6 | touch push BOSS BJJW @0.7 | BJJW lift 3 @0.8 | BJJW@0.9: Hey! Put me down! | BOSS pose carry_front @0.8 why=несёт | cam shake=0.3 shake_t=0.7
 beat wide BOSS cast=BOSS,BJJW,PIL dur=2.4 | BOSS walk 72,15 run @0.0 dur=1.0 | BJJW walk 72,15 run @0.0 dur=1.0 | BOSS: Sorry, boys! This cart is for one! | snd block/iron_door/close1 @1.4 -3 | fx sparkles BOSS @1.4 color=255,200,80
-beat close PIL cast=PIL | PIL: He unhooked us! Boss! We're slowing down! BOSS! | PIL face cry @0.2 | PIL pose reach_window @0.3
-beat wide DAD cast=DAD,PIL dur=2.2 | DAD lift 4 @0.2 dur=0.5 | DAD walk 66,15 @0.2 dur=0.6 | fx land DAD @0.8 | DAD@0.2: Hup! | PIL@1.0: A dad! On the train! | PIL pose jolt_startle @0.9 | snd damage/fallsmall @0.8 -6
-beat face BJJW cast=BJJW | BJJW: Dada! The bridge! The bridge has a hole in it! | BJJW face fear @0.1 | BJJW pose point_forward @0.2 | cam punch=0.25 punch_t=0.5
+beat close PIL cast=PIL | PIL: He unhooked us! Boss! We're slowing down! BOSS! | PIL face cry @0.2 | PIL pose reach_window @0.3 why=тянется
+beat wide DAD cast=DAD,PIL dur=2.2 | DAD lift 4 @0.2 dur=0.5 | DAD walk 66,15 @0.2 dur=0.6 | fx land DAD @0.8 | DAD@0.2: Hup! | PIL@1.0: A dad! On the train! | PIL pose jolt_startle @0.9 why=пугается | snd damage/fallsmall @0.8 -6
+beat face BJJW cast=BJJW | BJJW: Dada! The bridge! The bridge has a hole in it! | BJJW face fear @0.1 | cam punch=0.25 punch_t=0.5
 
 === s39 | Сломанный мост | light=blocky-sunset ground=stone
 cast DAD BOSS BJJW LUNA
@@ -137,12 +137,12 @@ put BJJW 40,15,90,5 scared_hands_up fear
 put DAD 48,15,90,2 stand_neutral anger
 put LUNA 54,17,90 wolf_stand
 prop minecart 40,0,15 90 1
-beat medium DAD cast=DAD,BOSS | DAD: Give me my son. NOW. | DAD pose cop_stop @0.2 | DAD face anger @0.1 | fx sweep DAD @0.0
+beat medium DAD cast=DAD,BOSS | DAD: Give me my son. NOW. | DAD pose cop_stop @0.2 why=останавливает | DAD face anger @0.1 | fx sweep DAD @0.0
 beat medium BOSS cast=BOSS,BJJW | BOSS: One more step, daddy, and... and... I'll be very rude to you! | BOSS face anger @0.2 | BOSS face worry @1.2
 beat face BJJW cast=BJJW | BJJW: Dada, he smells like old soup! | BJJW face anger @0.2 | fx angry BJJW @0.3
-beat wide LUNA cast=LUNA,BOSS,BJJW dur=2.2 | LUNA walk 43,15 run @0.0 dur=0.7 | LUNA lift 2 @0.4 | touch push LUNA BOSS @0.8 | LUNA: GRRR! | snd mob/wolf/growl2 @0.3 -3 | BOSS pose flinch @0.9 | BOSS@1.0: My robe! Let go of my robe!
-beat low BJJW cast=BJJW | BJJW lift 5 @0.1 dur=0.6 | BJJW pose scream_arms_up @0.1 | BJJW: [screams] I'm flying AGAIN! | fx sweep BJJW @0.2 | cam shake=0.4 shake_t=0.2
-beat close DAD cast=DAD,BJJW | DAD pose hug @0.3 | set BJJW at=47,15,-90,3 pose=hug | DAD: GOT YOU! I've got you! I've got you... | DAD face cry @0.4 | fx hearts DAD @0.6 dur=1.4 rate=2 | snd random/levelup @0.5 -8
+beat wide LUNA cast=LUNA,BOSS,BJJW dur=2.2 | LUNA walk 43,15 run @0.0 dur=0.7 | LUNA lift 2 @0.4 | touch push LUNA BOSS @0.8 | LUNA: GRRR! | snd mob/wolf/growl2 @0.3 -3 | BOSS pose flinch @0.9 why=пугается | BOSS@1.0: My robe! Let go of my robe!
+beat low BJJW cast=BJJW | BJJW lift 5 @0.1 dur=0.6 | BJJW: [screams] I'm flying AGAIN! | fx sweep BJJW @0.2 | cam shake=0.4 shake_t=0.2
+beat close DAD cast=DAD,BJJW | DAD pose hug @0.3 why=обнимает | set BJJW at=47,15,-90,3 pose=hug | DAD: GOT YOU! I've got you! I've got you... | DAD face cry @0.4 | fx hearts DAD @0.6 dur=1.4 rate=2 | snd random/levelup @0.5 -8
 beat face BJJW cast=BJJW | BJJW: [whispers] Dada. You smell like Dada. | BJJW face love @0.2 | fx tears BJJW @0.4 dur=1.4
 beat wide DAD cast=DAD,BJJW,LUNA dur=2.2 | DAD: Hold tight! We jump on three! One, two... | DAD walk 44,22 run @0.9 dur=0.8 | DAD lift 3 @0.9 dur=0.4 | BJJW walk 43,22 run @0.9 dur=0.8 | LUNA walk 46,24 run @0.9 dur=0.8 | BJJW@1.2: SEVEN!
 beat side BOSS cast=BOSS | prop minecart 40,0,15 90 1 to=10,-6,15 tm=0.0 dur=1.6 ease=in | BOSS walk 10,15 @0.0 dur=1.6 | BOSS lift -6 @1.0 dur=0.6 | BOSS: Where are the rails?! WHO TOOK THE RAILS?! | fx splash BOSS @1.7 | snd liquid/splash @1.7 -3
@@ -154,13 +154,13 @@ put DAD 44,24,180 hug joy
 put BJJW 43,24,0,3 hug joy
 put LUNA 48,27,90 wolf_lie
 put PUP 54,22,90 wolf_stand
-beat wide DAD dur=2.4 | set BJJW at=42,26,-90 pose=stand_smile | DAD@0.2: We did it, JJ! We're on the ground! Everybody's safe! | DAD pose cheer_arms_up @0.3 | snd note/harp @0.3 -10
-beat close BJJW | BJJW: Mama wolf! Did you see? I counted to seven and we jumped! | BJJW face joy @0.1 | BJJW pose cheer_arms_up @0.3
-beat medium LUNA | LUNA: Hrrr... | snd mob/wolf/whine1 @0.2 -5 | LUNA pose wolf_lie @0.0 | fx sweat LUNA @0.4
+beat wide DAD dur=2.4 | set BJJW at=42,26,-90 pose=stand_smile | DAD@0.2: We did it, JJ! We're on the ground! Everybody's safe! | snd note/harp @0.3 -10
+beat close BJJW | BJJW: Mama wolf! Did you see? I counted to seven and we jumped! | BJJW face joy @0.1
+beat medium LUNA | LUNA: Hrrr... | snd mob/wolf/whine1 @0.2 -5 | LUNA pose wolf_lie @0.0 why=по_действию | fx sweat LUNA @0.4
 beat face BJJW | BJJW face surprise @0.2 | BJJW: Mama wolf? Why don't you get up? | BJJW face worry @1.0
-beat medium DAD | DAD walk 46,26 @0.1 | DAD pose look_down @0.9 | DAD: Her paw. She hurt it when she jumped for you. | DAD face worry @0.3
+beat medium DAD | DAD walk 46,26 @0.1 | DAD pose look_down @0.9 why=смотрит_вниз | DAD: Her paw. She hurt it when she jumped for you. | DAD face worry @0.3
 beat face BJJW | BJJW: [crying] Mama wolf, wake up! Please! I'll never steal a cake again! | BJJW face cry @0.1 | fx tears BJJW @0.2 dur=2.2
 beat medium LUNA | LUNA: Hmmm... | snd mob/wolf/whine2 @0.3 -7 | fx tears LUNA @0.5 dur=1.2
-beat medium DAD az=25 | DAD: She needs a doctor, JJ. And the village is far. | DAD face sad @0.2 | DAD pose sad_slump @0.4
-beat face BJJW | BJJW: Then carry her, Dada! She carried me! | BJJW face anger @0.2 | BJJW pose angry_shout_point @0.3 | cam punch=0.25 punch_t=0.6 | snd note/bassattack @1.6 -4
+beat medium DAD az=25 | DAD: She needs a doctor, JJ. And the village is far. | DAD face sad @0.2 | DAD pose sad_slump @0.4 why=грустит
+beat face BJJW | BJJW: Then carry her, Dada! She carried me! | BJJW face anger @0.2 | cam punch=0.25 punch_t=0.6 | snd note/bassattack @1.6 -4
 accept hang LUNA 3 раненая волчица лежит и не встаёт: так задумано, живёт голос
