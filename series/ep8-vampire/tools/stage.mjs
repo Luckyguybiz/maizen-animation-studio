@@ -279,6 +279,8 @@ export function buildScene(sc, takes, opts = {}) {
     // 04.12.2026 (engine ac9f510a): a pose of an action (hands up, a trophy, a point, a fright, cheer) goes back by
     // itself after 2.5 s (v08, v10b held one to 29-31 s); a pose that needs longer for a reason is accepted in fix
     poseBack: 2.5,
+    // 04.12.2026 (engine d5577703): the film's pose library, so poseBack knows a pose of an action by its arms too
+    lib: path.join(EP, 'lib'),
   });
   const standing = {};
   for (const id of sc.cast) {

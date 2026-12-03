@@ -182,6 +182,14 @@
        "hand": "Right",
        "scale": 0.34
       }
+     ],
+     "act": [
+      {
+       "t": 0.5,
+       "pose": "stand_neutral",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
      ]
     },
     "JJV": {
@@ -282,6 +290,14 @@
        "hand": "Right",
        "scale": 0.34
       }
+     ],
+     "act": [
+      {
+       "t": -1.767,
+       "pose": "stand_neutral",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
      ]
     },
     "JJV": {
@@ -376,7 +392,7 @@
       -8,
       -95.711
      ],
-     "pose": "hold_item_forward",
+     "pose": "stand_neutral",
      "face": "calm",
      "props": [
       {
@@ -478,7 +494,7 @@
       -8,
       -95.711
      ],
-     "pose": "hold_item_forward",
+     "pose": "stand_neutral",
      "face": "calm",
      "props": [
       {
@@ -582,7 +598,7 @@
       -8,
       -98.13
      ],
-     "pose": "hold_item_forward",
+     "pose": "stand_neutral",
      "face": "anger",
      "props": [
       {
@@ -677,7 +693,7 @@
       -8,
       -98.13
      ],
-     "pose": "hold_item_forward",
+     "pose": "stand_neutral",
      "face": "anger",
      "props": [
       {
@@ -792,7 +808,7 @@
       -8,
       -99.462
      ],
-     "pose": "hold_item_forward",
+     "pose": "stand_neutral",
      "face": "anger",
      "props": [
       {
@@ -883,7 +899,7 @@
       -8,
       -99.462
      ],
-     "pose": "hold_item_forward",
+     "pose": "stand_neutral",
      "face": "anger",
      "props": [
       {
@@ -1025,7 +1041,7 @@
       -8,
       -95.711
      ],
-     "pose": "hold_item_forward",
+     "pose": "stand_neutral",
      "face": "anger",
      "props": [
       {
@@ -1057,7 +1073,15 @@
       -26.565
      ],
      "pose": "fall_forward",
-     "face": "closed"
+     "face": "closed",
+     "act": [
+      {
+       "t": 1.1,
+       "pose": "shrug",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
+     ]
     }
    },
    "cam": {
@@ -1110,7 +1134,7 @@
       -8,
       -115.201
      ],
-     "pose": "hold_item_forward",
+     "pose": "stand_neutral",
      "face": "anger",
      "props": [
       {
@@ -1212,7 +1236,7 @@
       -8,
       -115.201
      ],
-     "pose": "hold_item_forward",
+     "pose": "stand_neutral",
      "face": "anger",
      "props": [
       {
@@ -1373,6 +1397,10 @@
   {
    "gap": "posehold JJV@3",
    "why": "JJ в испуге поднял руки на реплике сестры"
+  },
+  {
+   "gap": "slide MIKV@10",
+   "why": "поза возвращается сама (poseBack 2.5 с): ступни сдвигаются на долю шага"
   },
   {
    "gap": "slide MIKV@9",
