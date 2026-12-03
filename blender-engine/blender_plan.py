@@ -85,7 +85,13 @@ def run(a, plan, lib, work):
                                   'passes': p0, 'turned_deg': turned}, ensure_ascii=False))
     # what hides the hero after the turn (video 3 s44, 4 Dec 2026: a wolf of cells over two thirds of the frame, Dad's
     # crown cut beside the baby): told, not changed
-    print('FOREGROUND', json.dumps({'front': headroom.foreground(S), 'others_cut': headroom.others_cut(S)}, ensure_ascii=False))
+    # (the blocks of the world at the lens, 4 Dec 2026: told only; a fault of this check never stops a render)
+    try:
+        world = headroom.world_front(S)
+    except Exception as e:  # noqa: BLE001
+        world = [{'error': str(e)[:200]}]
+    print('FOREGROUND', json.dumps({'front': headroom.foreground(S), 'others_cut': headroom.others_cut(S),
+                                    'world': world}, ensure_ascii=False))
     del S
     # 2. the bodies (kept while the characters of the library stay as they are)
     chars = sorted(glob.glob(os.path.join(lib, 'characters', '*.json')))

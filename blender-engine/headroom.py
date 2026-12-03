@@ -97,6 +97,8 @@ def head_span(ch):
 def use_lib(lib):
     """read what the characters of a library wear on their heads (HEADS); a library read before is not read again.
     HEADROOM_HATS=0: the plain head, as before 4 Dec 2026"""
+    if lib:
+        world_of(os.path.abspath(lib))     # the world's blocks for `wall` (4 Dec 2026)
     if not lib or HEADS.get('') == lib or os.environ.get('HEADROOM_HATS', '1') == '0':
         return
     HEADS.clear()
@@ -341,15 +343,15 @@ def prop_box(asset):
     return box
 
 
-def things(s):
+def things(s, every=False):
     """the visible creatures of the place in a frame with their boxes: [(id, name, cf, lo, hi)] (studs, scaled); not
-    the things in a hand"""
+    the things in a hand. every=True: every thing of the place (a door, a gate, a chest) too"""
     out = []
     for p in s.get('props') or []:
         if not p.get('visible') or p.get('attachTo') or not p.get('cf'):
             continue
         name = str(p.get('asset', ''))[3:] if str(p.get('asset', '')).startswith('wh:') else str(p.get('asset', ''))
-        if not is_mob(name):
+        if not every and not is_mob(name):
             continue
         b = prop_box(p.get('asset'))
         if not b:
@@ -420,6 +422,22 @@ FRONT_SHARE = 1 / 3                # of the frame: a thing nearer the lens than 
 FRONT_FRAMES = 9                   # 0.3 s at 30
 AT_LENS = 2.5                      # studs (a block): a thing this near the lens is seen big at the edge of the frame
 AT_LENS_SHARE = 0.15               # of the frame, for a thing at the lens (video 3 s44 plan 7: the wolf's side, 23%)
+# a thing of the place that is not a creature (a cell door, a laser gate, bars, glass) counts only this near the lens:
+# a grate a block away is looked through, one at the lens is a few huge flat pixels over the frame (video 6 m07 frames
+# 393-426: the cell door 0.28 studs from the lens; m10 frames 397-434: the lens inside the laser gate; not: a chest
+# 1.21 studs off in video 10 b01, the laser gate 1.75 off in m10 plan 13)
+THING_AT_LENS = 1.0
+# and only a flat thing (a door, a gate, a grate, a slab: its least side a block or less and a fifth of its largest or
+# less): inside a big one the lens stands by design (a train car, a pond, a mushroom house, a bridge in video 3); and
+# standing (its thin side across, not up): a floor under the lens (the deck of a rope bridge the heroes stand on,
+# video 4 s14, s29) is looked down at, as the tops of the world's blocks
+FLAT_SIDE, FLAT_SHARE = 2.5, 0.2
+
+
+def flat(lo, hi):
+    side = [hi[j] - lo[j] for j in range(3)]
+    thin = min(range(3), key=lambda j: side[j])
+    return thin != 1 and side[thin] <= FLAT_SIDE and side[thin] <= FLAT_SHARE * max(side)
 
 
 def _share(b):
@@ -474,14 +492,15 @@ def front(s):
     c = cam['cf'][:3]
     far = _dist(c, me['parts']['Head'][:3])
     best = (0.0, '')
-    for pid, name, cf, lo, hi in things(s):
-        if max(hi[j] - lo[j] for j in range(3)) > 12 * 2.5:
+    for pid, name, cf, lo, hi in things(s, every=True):
+        mob = is_mob(name)
+        if mob and max(hi[j] - lo[j] for j in range(3)) > 12 * 2.5:
             continue
         g = _gap_in(c, cf, None, lo, hi)
-        if g >= far:
+        if g >= far or (not mob and (g >= THING_AT_LENS or not flat(lo, hi))):
             continue
         sh = 1.0 if g < 0 else _share(_box_clip(cam, cf, lo, hi))
-        if (sh >= FRONT_SHARE or (g < AT_LENS and sh >= AT_LENS_SHARE)) and sh > best[0]:
+        if ((mob and sh >= FRONT_SHARE) or (g < AT_LENS and sh >= AT_LENS_SHARE)) and sh > best[0]:
             best = (sh, name)
     for a in s['actors']:
         if a is me or not a.get('visible') or not a.get('parts') or a.get('id') == 'CAM':
@@ -518,6 +537,110 @@ def foreground(S):
     return [{'shot': r['shot'], 'frame': r['start'] + 1, 'frames': r['end'] - r['start'] + 1,
              'seconds': round((r['end'] - r['start'] + 1) / fps, 2), 'who': r['who'], 'share': round(r['share'], 2)}
             for r in runs if r['end'] - r['start'] + 1 >= FRONT_FRAMES]
+
+
+# The blocks of the world at the lens (the coordinator, 4 Dec 2026, the Blender sheets of video 6: m07 frames 393-426
+# two thirds of the frame flat grey faces, the lens inside a column or a wall; m10 frames 397-434 a red column over a
+# third of the frame in front). `lens_in_body` and `foreground` count bodies and creatures, not the world. The world
+# is the library's solid boxes (zones/<zone>.solid.json, what stops the sight: walls, columns, leaves, doors; glass,
+# bars and fences let it through), the same the engine's checks read. Told, not changed.
+WALL_SHARE = 1 / 3                 # of the frame: a wall or a column nearer the lens than WALL_NEAR of the way to the hero
+WALL_NEAR = 0.5                    # of the way from the lens to the hero's head
+WALL_RAYS = (16, 9)                # rays through the frame
+STOPS_SIGHT = 2
+WORLD = {'lib': None, 'lo': None, 'hi': None, 'sight': None}
+
+
+def world_of(lib):
+    """the boxes of the world (lo, hi: arrays of corners in studs; WORLD['sight']: which stop the sight, the others
+    are glass, bars, fences), read once a library"""
+    if WORLD['lib'] == lib:
+        return WORLD['lo'], WORLD['hi']
+    import numpy as np
+    lo, hi, sight = [], [], []
+    try:
+        with open(os.path.join(lib, 'zones', 'index.json'), encoding='utf-8') as fh:
+            chunks = [z['chunk'] for z in json.load(fh)]
+        for ch in chunks:
+            with open(os.path.join(lib, 'zones', f'{ch}.solid.json'), encoding='utf-8') as fh:
+                z = json.load(fh)
+            o, k = z['origin'], z['block']
+            for b in z['boxes']:
+                lo.append((o[0] + b[0] * k, o[1] + b[1] * k, o[2] + b[2] * k))
+                hi.append((o[0] + b[3] * k, o[1] + b[4] * k, o[2] + b[5] * k))
+                sight.append(bool(b[6] & STOPS_SIGHT))
+    except (OSError, ValueError, KeyError, TypeError):
+        lo, hi, sight = [], [], []
+    WORLD.update(lib=lib, lo=np.array(lo, dtype=float).reshape(-1, 3), hi=np.array(hi, dtype=float).reshape(-1, 3),
+                 sight=np.array(sight, dtype=bool))
+    return WORLD['lo'], WORLD['hi']
+
+
+def wall(s):
+    """(share, inside) of a frame: the share of the frame whose sight stops on a side of a block (a wall, a column)
+    nearer the lens than WALL_NEAR of the way to the hero's head, or on glass, bars, a fence nearer than THING_AT_LENS;
+    and whether the lens is inside a block. The tops of blocks (the ground before the hero) do not count. (0, False)
+    without a library world"""
+    lo, hi, sightful = WORLD['lo'], WORLD['hi'], WORLD['sight']
+    me = hero(s)
+    if lo is None or not len(lo) or me is None:
+        return 0.0, False
+    import numpy as np
+    cam = s['camera']
+    c = np.array(cam['cf'][:3], dtype=float)
+    k = float(me.get('scale') or 1)
+    lim = WALL_NEAR * max(0.0, _dist(cam['cf'][:3], me['parts']['Head'][:3]) - HEAD_HALF * k)
+    inside = bool(np.any(np.all((lo + 0.05 < c) & (c < hi - 0.05), axis=1)))
+    # the boxes within reach of the rays
+    gap = np.linalg.norm(np.maximum(np.maximum(lo - c, c - hi), 0), axis=1)
+    reach = np.where(sightful, lim, min(lim, THING_AT_LENS))
+    near = gap < reach
+    if not near.any():
+        return (1.0 if inside else 0.0), inside
+    L, H, Rch = lo[near], hi[near], reach[near]
+    R = _rot(cam['cf'])
+    right = np.array([R[0][0], R[1][0], R[2][0]]); up = np.array([R[0][1], R[1][1], R[2][1]]); back = np.array([R[0][2], R[1][2], R[2][2]])
+    t = math.tan(math.radians(float(cam.get('fovY', 50))) / 2)
+    nx, ny = WALL_RAYS
+    xs, ys = (np.arange(nx) + 0.5) / nx * 2 - 1, (np.arange(ny) + 0.5) / ny * 2 - 1
+    X, Y = np.meshgrid(xs, ys)
+    D = -back[None, :] + (X.reshape(-1, 1) * t * ASPECT) * right[None, :] + (Y.reshape(-1, 1) * t) * up[None, :]
+    D /= np.linalg.norm(D, axis=1, keepdims=True)
+    with np.errstate(divide='ignore', invalid='ignore'):
+        inv = np.where(np.abs(D) > 1e-12, 1.0 / D, 1e12)
+    t1 = (L[None, :, :] - c) * inv[:, None, :]
+    t2 = (H[None, :, :] - c) * inv[:, None, :]
+    tn, tf = np.minimum(t1, t2), np.maximum(t1, t2)
+    t_in, t_out, axis = tn.max(axis=2), tf.min(axis=2), tn.argmax(axis=2)
+    hit = (t_out >= np.maximum(t_in, 0)) & (t_in < Rch[None, :])
+    dist = np.where(hit, np.maximum(t_in, 0), np.inf)
+    first = dist.argmin(axis=1)
+    rows = np.arange(len(D))
+    d0, a0 = dist[rows, first], axis[rows, first]
+    # (the side of a block: entered across x or z; a ray that starts inside a block is stopped at once)
+    stopped = np.isfinite(d0) & ((a0 != 1) | (d0 <= 0))
+    return float(stopped.mean()), inside
+
+
+def world_front(S):
+    """runs of frames where the lens is inside a block of the world (NEAR_FRAMES and more) or a side of a block nearer
+    than WALL_NEAR of the way to the hero covers WALL_SHARE of the frame (FRONT_FRAMES and more):
+    [{shot, frame, frames, seconds, share, inside}]"""
+    runs, cur = [], None
+    fps = S[0].get('fps', 30) if S else 30
+    for i, s in enumerate(S):
+        sh, inside = wall(s)
+        bad = inside or sh >= WALL_SHARE
+        if bad and cur and cur['shot'] == s.get('shot') and cur['end'] == i - 1:
+            cur['end'] = i
+            cur['share'] = max(cur['share'], sh)
+            cur['inside'] = cur['inside'] or inside
+        elif bad:
+            cur = {'shot': s.get('shot'), 'start': i, 'end': i, 'share': sh, 'inside': inside}
+            runs.append(cur)
+    return [{'shot': r['shot'], 'frame': r['start'] + 1, 'frames': r['end'] - r['start'] + 1,
+             'seconds': round((r['end'] - r['start'] + 1) / fps, 2), 'share': round(r['share'], 2), 'inside': r['inside']}
+            for r in runs if r['end'] - r['start'] + 1 >= (NEAR_FRAMES if r['inside'] else FRONT_FRAMES)]
 
 
 def others_cut(S):
@@ -564,20 +687,27 @@ def report(name, S):
     lb = lens_in_body(S)
     fg = foreground(S)
     oc = others_cut(S)
+    wf = world_front(S)
     pct = lambda a, b: f'{100 * a / max(b, 1):.0f}%'
+    # each kind of defect on its own line, 'БРАК <scene> ...': a filter on the totals line no longer hides one (video 4,
+    # 4 Dec 2026: the defects were printed after the totals on one line, a `grep -v` of that line passed the film as clean)
     print(f'{name}: крупных кадров {n0}; срезано {c0} ({pct(c0, n0)}) -> {c1} ({pct(c1, n1)}); '
           f'без запаса 5% {s0} ({pct(s0, n0)}) -> {s1} ({pct(s1, n1)}); пролёт над объективом {p0}; планы подняты: '
-          + (', '.join(f'{k}: {v}°' for k, v in turned.items()) or 'нет')
-          + ('; ОБЪЕКТИВ В ТЕЛЕ: ' + ', '.join(f"план {r['shot']} кадр {r['frame']} {r['seconds']} с ({r['who']})" for r in lb) if lb else '')
-          + ('; ПЕРЕДНИЙ ПЛАН: ' + ', '.join(f"план {r['shot']} кадр {r['frame']} {r['seconds']} с ({r['who']} {round(100 * r['share'])}% кадра)" for r in fg) if fg else '')
-          + ('; СРЕЗАНА ГОЛОВА НЕ ГЕРОЯ: ' + ', '.join(f"план {r['shot']} {r['who']} {r['seconds']} с" for r in oc) if oc else ''))
-    return n0, c0, s0, c1, s1, p0
+          + (', '.join(f'{k}: {v}°' for k, v in turned.items()) or 'нет'))
+    bad = [(kind, text) for kind, text in (
+        ('ОБЪЕКТИВ В ТЕЛЕ', ', '.join(f"план {r['shot']} кадр {r['frame']} {r['seconds']} с ({r['who']})" for r in lb)),
+        ('ПЕРЕДНИЙ ПЛАН', ', '.join(f"план {r['shot']} кадр {r['frame']} {r['seconds']} с ({r['who']} {round(100 * r['share'])}% кадра)" for r in fg)),
+        ('СРЕЗАНА ГОЛОВА НЕ ГЕРОЯ', ', '.join(f"план {r['shot']} {r['who']} {r['seconds']} с" for r in oc)),
+        ('БЛОК МИРА У ОБЪЕКТИВА', ', '.join(f"план {r['shot']} кадр {r['frame']} {r['seconds']} с (" + ('объектив в блоке' if r['inside'] else f"{round(100 * r['share'])}% кадра") + ')' for r in wf)),
+    ) if text]
+    for kind, text in bad:
+        print(f'  БРАК {name} {kind}: {text}')
+    return n0, c0, s0, c1, s1, p0, len(bad)
 
 
 def main(a):
     if '--film' not in a:
-        report(os.path.basename(a[0].rstrip('/\\')), read_states(a[0]))
-        return
+        return 3 if report(os.path.basename(a[0].rstrip('/\\')), read_states(a[0]))[6] else 0
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     film = os.path.abspath(a[a.index('--film') + 1])
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -589,7 +719,7 @@ def main(a):
     import tmpwork
     tmpwork.sweep(work)
     tmpwork.need_room([work], 'проверка headroom')
-    tot = [0] * 6
+    tot, bad = [0] * 6, []
     for name in names:
         d = os.path.join(work, f'{os.path.basename(film)}-{name}-{os.getpid()}')
         os.makedirs(d, exist_ok=True)
@@ -603,12 +733,17 @@ def main(a):
             r = report(name, read_states(d))
         finally:
             tmpwork.remove(d)
-        tot = [x + y for x, y in zip(tot, r)]
+        tot = [x + y for x, y in zip(tot, r[:6])]
+        if r[6]:
+            bad.append(name)
     n, c0, s0, c1, s1, p0 = tot
     print(f'ВСЕГО: крупных кадров {n}; срезано {c0} ({100 * c0 / max(n, 1):.0f}%) -> {c1} ({100 * c1 / max(n, 1):.0f}%); '
           f'без запаса {s0} ({100 * s0 / max(n, 1):.0f}%) -> {s1} ({100 * s1 / max(n, 1):.0f}%); '
           f'пролёт над объективом (не правится) {p0}')
+    # the verdict last, and the exit code 3 when a scene has a defect (a run in a script stops on it)
+    print(f'БРАК: {len(bad)} сцен ({", ".join(bad)})' if bad else 'БРАК: нет')
+    return 3 if bad else 0
 
 
 if __name__ == '__main__':
-    main(sys.argv[1:])
+    sys.exit(main(sys.argv[1:]))
