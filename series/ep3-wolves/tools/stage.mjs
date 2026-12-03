@@ -24,7 +24,9 @@ const ENGINE = process.env.MAIZEN_ENGINE ? path.resolve(process.env.MAIZEN_ENGIN
 const { Stage, takeKey } = await import(pathToFileURL(path.join(ENGINE, 'packages/backends/own/src/stager.ts')).href);
 
 // the sizes of the video's models and their frames, from wolf_props.py
-const PROPS_INFO = JSON.parse(execFileSync(process.env.PYTHON || 'python3', ['-c', `
+// (the python: $PYTHON first, then python on Windows, where python3 is the Store's stub (code 9009), python3 elsewhere)
+const PYTHON = process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3');
+const PROPS_INFO = JSON.parse(execFileSync(PYTHON, ['-c', `
 import sys, json; sys.dont_write_bytecode = True; sys.path.insert(0, ${JSON.stringify(HERE)})
 import wolf_props as w
 print(json.dumps({'scale': w.SCALE, 'pup': w.PUP_SCALE, 'kinds': sorted(w.PROPS)}))`], { encoding: 'utf8', windowsHide: true }));
