@@ -11,14 +11,14 @@ put BMK 98,-26,-90 stand_neutral calm
 put PUP 94,-23,-90 wolf_sit
 prop cage_trap 104,0,-24 0 1
 prop steak 104,0.3,-24 0 1
-beat wide BJJW dur=2.4 | BJJW@0.2: Mikey, look! Somebody forgot their lunch in a box! | BJJW pose point_forward @0.3 | snd note/harp2 @0.2 -10
-beat medium BJJW | BJJW: Dada says: never take food from strangers. | BJJW pose open_palms_explain @0.3 | BJJW face worry @0.2
+beat wide BJJW dur=2.4 | BJJW@0.2: Mikey, look! Somebody forgot their lunch in a box! | snd note/harp2 @0.2 -10
+beat medium BJJW | BJJW: Dada says: never take food from strangers. | BJJW face worry @0.2
 beat face BMK | BMK: There are no strangers here. Only a steak. Steaks are friends. | BMK face smug @0.2
-beat medium BMK az=-30 | BMK: Free food is NEVER a trap. Watch and learn. | BMK walk 103,-24 @0.4 | BMK pose proud_chest_out @0.2
-beat wide BMK dur=2.2 | set BMK at=104,-24,-90 | BMK@0.2: See? Nothing happ... | snd block/iron_door/close1 @0.8 -3 | cam shake=0.4 shake_t=0.8 | BJJW pose jolt_startle @0.9 | fx dust BMK @0.8 tex=dirt
-beat medium BJJW | BJJW: [gasps] MIKEY! It IS a trap! | BJJW face fear @0.1 | BJJW pose scared_hands_up @0.2
-beat medium BMK | BMK walk 100.5,-24 @0.3 | BMK: Is it? I'm very small. I just walk between the bars. | BMK face smug @0.3 | BMK pose shrug @1.4
-beat wide PUP dur=2.4 | PUP walk 104,-24 run @0.2 dur=0.9 | PUP: Arf! Arf! | snd mob/wolf/bark3 @0.2 -6 | BJJW@0.5: Biscuit, NO! Not you! | BJJW pose reach_window @0.5
+beat medium BMK az=-30 | BMK: Free food is NEVER a trap. Watch and learn. | BMK walk 103,-24 @0.4
+beat wide BMK dur=2.2 | set BMK at=104,-24,-90 | BMK@0.2: See? Nothing happ... | snd block/iron_door/close1 @0.8 -3 | cam shake=0.4 shake_t=0.8 | BJJW pose jolt_startle @0.9 why=клетка_захлопнулась | fx dust BMK @0.8 tex=dirt
+beat medium BJJW | BJJW: [gasps] MIKEY! It IS a trap! | BJJW face fear @0.1 | BJJW pose scared_hands_up @0.2 why=пугается
+beat medium BMK | BMK walk 100.5,-24 @0.3 | BMK: Is it? I'm very small. I just walk between the bars. | BMK face smug @0.3
+beat wide PUP dur=2.4 | PUP walk 104,-24 run @0.2 dur=0.9 | PUP: Arf! Arf! | snd mob/wolf/bark3 @0.2 -6 | BJJW@0.5: Biscuit, NO! Not you! | BJJW pose reach_window @0.5 why=тянется_к_щенку
 
 === s22 | Ловушка захлопнулась | light=blocky-plain ground=grass_block_top
 cast BJJW BMK PUP LUNA BOSS PIL PIL2
@@ -31,15 +31,15 @@ put PIL 100,-10,180 hide_peek calm
 put PIL2 104,-38,0 hide_peek calm
 prop cage_trap 104,0,-24 0 1
 beat close PUP cast=PUP | PUP: Arf? Arf?! | snd mob/wolf/whine1 @0.2 -5 | snd block/iron_door/close1 @0.0 -4 | fx emote PUP @0.3 icon=exclaim dur=1.0
-beat medium BJJW cast=BJJW,BMK | BJJW: He's too big for the bars! Mikey, pull! | BJJW walk 101,-22 @0.2 | BJJW pose pull_back @0.9 | BMK pose pull_back @1.0
+beat medium BJJW cast=BJJW,BMK | BJJW: He's too big for the bars! Mikey, pull! | BJJW walk 101,-22 @0.2 | BJJW pose pull_back @0.9 why=тянет | BMK pose pull_back @1.0 why=тянет
 beat wide LUNA cast=LUNA,PUP,BJJW dur=2.2 | LUNA walk 107,-25 run @0.1 | LUNA: Woof! Woof! | snd mob/wolf/bark1 @0.2 -4 | prop net 107,12,-25 0 1 to=107,1,-25 tm=1.0 dur=0.5
-beat face BJJW cast=BJJW | BJJW: Mama wolf! Above you! | BJJW face fear @0.1 | BJJW pose point_up @0.2
-beat low LUNA cast=LUNA | prop net 107,1,-25 0 1 | LUNA pose wolf_lie @0.2 | LUNA: Hrrr! Grrr! | snd mob/wolf/growl2 @0.2 -4 | fx dust LUNA @0.2 tex=dirt
-beat wide BOSS cast=BOSS,PIL,PIL2 dur=2.4 | BOSS walk 106,-16 @0.1 | PIL walk 100,-15 @0.2 | PIL2 walk 104,-33 @0.2 | BOSS: [laughs] Two wolves before breakfast! | BOSS pose cheer_arms_up @0.9
-beat medium BJJW cast=BJJW,BMK | BJJW: Let them go! They're my family! | BJJW pose angry_shout_point @0.2 | BJJW face anger @0.1 | fx angry BJJW @0.4
+beat face BJJW cast=BJJW | BJJW: Mama wolf! Above you! | BJJW face fear @0.1 | BJJW pose point_up @0.2 why=показывает_сеть
+beat low LUNA cast=LUNA | prop net 107,1,-25 0 1 | LUNA pose wolf_lie @0.2 why=сеть_прижала | LUNA: Hrrr! Grrr! | snd mob/wolf/growl2 @0.2 -4 | fx dust LUNA @0.2 tex=dirt
+beat wide BOSS cast=BOSS,PIL,PIL2 dur=2.4 | BOSS walk 106,-16 @0.1 | PIL walk 100,-15 @0.2 | PIL2 walk 104,-33 @0.2 | BOSS: [laughs] Two wolves before breakfast!
+beat medium BJJW cast=BJJW,BMK | BJJW: Let them go! They're my family! | BJJW face anger @0.1 | fx angry BJJW @0.4
 beat face BOSS cast=BOSS | BOSS: And there's the wolf boy. A thousand emeralds on two little legs! | BOSS face smug @0.2 | fx sparkles BOSS @0.6 color=80,220,120
 beat close BMK cast=BMK | BMK: JJ. I think the steak WAS a stranger. | BMK face fear @0.2 | fx sweat BMK @0.3
-beat wide BOSS cast=BOSS,PIL,BJJW,BMK dur=2.2 | BOSS: GRAB HIM! | BOSS pose angry_shout_point @0.1 | PIL walk 99,-19 run @0.3 | BJJW walk 94,-14 run @0.4 | BMK walk 96,-20 run @0.5 | cam shake=0.3 shake_t=0.2
+beat wide BOSS cast=BOSS,PIL,BJJW,BMK dur=2.2 | BOSS: GRAB HIM! | PIL walk 99,-19 run @0.3 | BJJW walk 94,-14 run @0.4 | BMK walk 96,-20 run @0.5 | cam shake=0.3 shake_t=0.2
 
 === s23 | Погоня: панцирь и бревно | light=blocky-plain ground=grass_block_top
 cast BJJW BMK PIL PIL2 BMKS
@@ -51,11 +51,11 @@ prop hollow_log 90,0,-8 90 1
 beat wide BJJW dur=2.2 | BJJW walk 96,-11 run @0.0 | BMK walk 100,-15 run @0.1 | BJJW@0.2: Run, Mikey, run! | PIL walk 104,-13 run @0.2 | fx dust BJJW @0.3 tex=dirt
 beat medium BMK | BMK: I AM running! This is my top speed! | BMK face fear @0.1 | fx sweat BMK @0.2
 beat face BMK | BMK: Plan B. I become the floor. | BMK face smug @0.3 | fx emote BMK @0.3 icon=idea dur=1.0
-beat low PIL cast=PIL,BMKS | set BMK off | set BMKS at=100,-14.5,0 | PIL walk 99,-14 run @0.0 dur=0.5 | PIL pose fall_back @0.5 | PIL@0.5: Whoa-oa-oa! | fx land PIL @0.9 | snd damage/fallsmall @0.9 -4 | BMKS turn 720 @0.5 dur=1.2
+beat low PIL cast=PIL,BMKS | set BMK off | set BMKS at=100,-14.5,0 | PIL walk 99,-14 run @0.0 dur=0.5 | PIL pose fall_back @0.5 why=падает | PIL@0.5: Whoa-oa-oa! | fx land PIL @0.9 | snd damage/fallsmall @0.9 -4 | BMKS turn 720 @0.5 dur=1.2
 beat wide BJJW cast=BJJW,PIL2 dur=2.2 | BJJW walk 95,-8 run @0.0 dur=1.0 | BJJW@0.2: The log! I fit in the log! | set BJJW pose=sneak | PIL2 walk 99,-9 run @0.2
-beat medium PIL2 cast=PIL2 | PIL2 walk 96,-8 run @0.0 dur=0.6 | PIL2 pose fall_forward @0.6 | PIL2: I see your feet, wolf boy! I'm coming in! | snd random/wood_click @0.9 -4
+beat medium PIL2 cast=PIL2 | PIL2 walk 96,-8 run @0.0 dur=0.6 | PIL2 pose fall_forward @0.6 why=падает | PIL2: I see your feet, wolf boy! I'm coming in! | snd random/wood_click @0.9 -4
 beat close PIL2 cast=PIL2 | PIL2: ...Boss? Boss! I'm stuck! My helmet is stuck! | PIL2 face fear @0.2 | fx sweat PIL2 @0.3 | cam shake=0.2 shake_t=0.3
-beat wide BJJW cast=BJJW,BMK dur=2.2 | set BJJW at=84,-8,90 pose=stand_neutral | set BMK at=86,-12,90 | BJJW@0.2: [laughs] Bye-bye, helmet man! | BJJW pose wave_hi @0.2 | BMK@1.2: Nice log! | BMK face laugh @1.0
+beat wide BJJW cast=BJJW,BMK dur=2.2 | set BJJW at=84,-8,90 pose=stand_neutral | set BMK at=86,-12,90 | BJJW@0.2: [laughs] Bye-bye, helmet man! | BJJW pose wave_hi @0.2 why=машет_на_прощание | BMK@1.2: Nice log! | BMK face laugh @1.0
 accept hang PIL2 9 разбойник застрял в бревне по пояс: тело держит бревно, живут лицо и голос
 
 === s24 | Телега увозит волчицу | light=blocky-sunset ground=dirt_path_top
@@ -66,15 +66,15 @@ put PUP 115,4,180,2 wolf_lie
 put BJJW 96,-12,-90 stand_worried fear
 put BMK 98,-15,-90 stand_neutral fear
 prop cage_cart 113,0,5 0 1
-beat wide BOSS cast=BOSS,LUNA,PUP dur=2.6 | BOSS: Two wolves in the cart. The boy we catch tomorrow. Move it! | BOSS pose point_side_happy @0.4 | snd note/bass @0.4 -6
+beat wide BOSS cast=BOSS,LUNA,PUP dur=2.6 | BOSS: Two wolves in the cart. The boy we catch tomorrow. Move it! | snd note/bass @0.4 -6
 beat close PUP cast=PUP,LUNA | PUP: Arf... arf... | snd mob/wolf/whine1 @0.2 -5 | LUNA: Hmmm. | fx tears PUP @0.4 dur=1.6
-beat medium BJJW cast=BJJW,BMK | BJJW: They're taking them! Mikey, they're taking Mama wolf! | BJJW pose point_forward @0.2 | BJJW face cry @0.2
+beat medium BJJW cast=BJJW,BMK | BJJW: They're taking them! Mikey, they're taking Mama wolf! | BJJW face cry @0.2
 beat wide BOSS cast=BOSS,LUNA,PUP dur=2.4 | prop cage_cart 113,0,5 0 1 to=113,0,30 tm=0.2 dur=2.2 | LUNA walk 112,29 @0.2 dur=2.2 | PUP walk 115,29 @0.2 dur=2.2 | BOSS walk 110,24 @0.3 | BOSS@0.3: [laughs] Circus, here we come! | snd minecart/base @0.2 -8
-beat side BJJW cast=BJJW | BJJW walk 106,-4 110,6 run @0.0 | BJJW: Mama wolf! Biscuit! Wait for me! | BJJW pose run_scared @0.0 | fx dust BJJW @0.3 tex=dirt
-beat wide BJJW cast=BJJW dur=2.0 | BJJW walk 112,12 run @0.0 dur=0.8 | BJJW pose fall_forward @0.8 | BJJW@0.9: Oof! | fx land BJJW @1.1 | snd damage/fallsmall @1.0 -5
-beat medium LUNA cast=LUNA | LUNA pose wolf_howl @0.3 | LUNA: Awooo... | snd mob/wolf/howl2 @0.3 -5 | fx tears LUNA @0.6 dur=1.4
+beat side BJJW cast=BJJW | BJJW walk 106,-4 110,6 run @0.0 | BJJW: Mama wolf! Biscuit! Wait for me! | BJJW pose run_scared @0.0 why=бежит | fx dust BJJW @0.3 tex=dirt
+beat wide BJJW cast=BJJW dur=2.0 | BJJW walk 112,12 run @0.0 dur=0.8 | BJJW pose fall_forward @0.8 why=падает | BJJW@0.9: Oof! | fx land BJJW @1.1 | snd damage/fallsmall @1.0 -5
+beat medium LUNA cast=LUNA | LUNA pose wolf_howl @0.3 why=по_действию | LUNA: Awooo... | snd mob/wolf/howl2 @0.3 -5 | fx tears LUNA @0.6 dur=1.4
 beat face BJJW cast=BJJW | set BJJW pose=sit_ground_sad | BJJW: [crying] Come back... please come back... | BJJW face cry @0.1 | fx tears BJJW @0.2 dur=2.2
-beat medium BMK cast=BMK,BJJW | BMK walk 110,10 @0.1 | BMK: JJ... I'm sorry. It's my fault. Me and my steak. | BMK face sad @0.3 | BMK pose sad_slump @0.9
+beat medium BMK cast=BMK,BJJW | BMK walk 110,10 @0.1 | BMK: JJ... I'm sorry. It's my fault. Me and my steak. | BMK face sad @0.3 | BMK pose sad_slump @0.9 why=винит_себя
 accept hang BJJW 8 малыш упал и плачет сидя: тело у земли, живут лицо и слёзы
 
 === s25 | Вожак отворачивается | light=blocky-moon ground=grass_block_top
