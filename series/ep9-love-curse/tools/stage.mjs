@@ -489,14 +489,17 @@ export function buildScene(sc, takes, opts = {}) {
         // shot from the back of the head is no reaction, a full shot that cuts a hero by the edge is no full shot)
         const ear = others[0].id, L = others[0].p, n = Math.max(2, Math.ceil(len / 1.8)), side = fixes._intercutSide ?? 1;
         const dx = me[0] - L[0], dz = me[1] - L[1], d = Math.hypot(dx, dz) || 1, ux = dx / d, uz = dz / d, px = -uz * side, pz = ux * side;
-        const shot = (A, B) => ({ lens: 'point', eye: [r3(A[0] + (B[0] - A[0]) / d * Math.min(2.8, d * 0.6) + px * 1.3), 4.4, r3(A[1] + (B[1] - A[1]) / d * Math.min(2.8, d * 0.6) + pz * 1.3)], look: [r3(A[0]), 4.0, r3(A[1])], fov: 40 });
+        // (the head of a hero sitting, kneeling or crouching is lower: the lens aimed at a standing head cut it off at
+        // the bottom, c29 in Blender, 03.12)
+        const low = (id) => (/^(sit|kneel|crouch|duck)/.test(beat.set?.[id]?.pose ?? st.actors.get(id)?.pose ?? '') ? 1.8 : 0);
+        const shot = (A, B, id) => ({ lens: 'point', eye: [r3(A[0] + (B[0] - A[0]) / d * Math.min(2.8, d * 0.6) + px * 1.3), 4.4 - low(id), r3(A[1] + (B[1] - A[1]) / d * Math.min(2.8, d * 0.6) + pz * 1.3)], look: [r3(A[0]), 4.0 - low(id), r3(A[1])], fov: 40 });
         // (the full shot near enough for both from the knees: the coordinator on c21, «герои мелкие в пустой комнате»)
         const mid = [(me[0] + L[0]) / 2, (me[1] + L[1]) / 2], back = d * 0.8 + 3.5;
         const full = { lens: 'point', eye: [r3(mid[0] + px * back), 4.4, r3(mid[1] + pz * back)], look: [r3(mid[0]), 2.8, r3(mid[1])], fov: 55 };
-        const pattern = [{ on: ear, ...shot(L, me) }, { on: who, ...full }, { on: who, ...shot(me, L) }];
+        const pattern = [{ on: ear, ...shot(L, me, ear) }, { on: who, ...full }, { on: who, ...shot(me, L, who) }];
         // (a talk beat on a face, close or medium lens is shot from the partner's side, its own lens too: the recipe's side
         // is reckoned from the body, and a hero turned to the partner by the head showed the back of the head, c21)
-        if (/^(face|close|medium)$/.test(beat.lens) && !fixes[i]?.eye && !(fixes._keepLens ?? []).includes(i + 1)) Object.assign(beat, shot(me, L), { auto: false });
+        if (/^(face|close|medium)$/.test(beat.lens) && !fixes[i]?.eye && !(fixes._keepLens ?? []).includes(i + 1)) Object.assign(beat, shot(me, L, who), { auto: false });
         if (len > 3.6 || (run + len > 4.0 && len > 1.4)) {
           beat.cut = Array.from({ length: n - 1 }, (_, k) => pattern[k % pattern.length]);
           if (beat.cast && !beat.cast.includes(ear)) beat.cast = [...beat.cast, ear];
