@@ -40,6 +40,7 @@ import { createResources } from './lib/resources.mjs';
 import { makePidIndex, buildLanes } from './lib/sessions.mjs';
 import { deadlinesForLanes } from './lib/deadlines.mjs';
 import { queueState, readTickets, writeConfig, removeTicket, ensureGpuDirs, TICKETS, estimate, readHistory } from './lib/gpuq.mjs';
+import { slotCeiling } from './lib/gpuhealth.mjs';
 import { machineConfig, heavyOutsideAsync, limitTreeAsync } from './lib/machine.mjs';
 import { productionState, publishState, episodeDirs } from './lib/production.mjs';
 import { modelsState } from './lib/models.mjs';
@@ -1917,17 +1918,20 @@ async function governor() {
     const [w, c] = String(out).trim().split('\n')[0].split(',').map((x) => Number(x));
     res(Number.isFinite(w) && Number.isFinite(c) ? { w, c } : null);
   }));
-  const hot = cpu > GOV.maxCpu || (gpu && (gpu.w > GOV.maxW || gpu.c > GOV.maxC));
+  // (03.12.2026: молчание nvidia-smi регулятор считал покоем и поднял места до 3 во время ночного рендера, когда
+  // видеокарта уже падала. Теперь молчание — «видеокарты нет»; ночью и после сбоев в журнале System потолок 1, lib/gpuhealth.mjs)
+  const cap = await slotCeiling(gpu, GOV.max);
+  const hot = !gpu || cpu > GOV.maxCpu || (gpu.w > GOV.maxW || gpu.c > GOV.maxC);
   govCalm = hot ? 0 : govCalm + 1;
   let cur;
   try { cur = queueState({ clean: false }).slots; } catch { return; }
-  // за пределом — на одно место меньше (до одного); спокойно три замера подряд — на одно больше (до GOV.max)
-  const want = hot ? Math.max(1, cur - 1) : govCalm >= GOV.calm ? Math.min(GOV.max, cur + 1) : null;
-  govLast = { at: new Date().toISOString(), cpu: Math.round(cpu * 100), w: gpu?.w ?? null, c: gpu?.c ?? null, want };
+  // выше потолка — сразу до потолка; за пределом — на одно место меньше (до одного); спокойно три замера подряд — на одно больше (до потолка)
+  const want = cur > cap.max ? cap.max : hot ? Math.max(1, cur - 1) : govCalm >= GOV.calm ? Math.min(cap.max, cur + 1) : null;
+  govLast = { at: new Date().toISOString(), cpu: Math.round(cpu * 100), w: gpu?.w ?? null, c: gpu?.c ?? null, want, max: cap.max, cap: cap.why || null };
   if (want == null || cur === want) return;
   if (!hot) govCalm = 0;   // следующее место — снова после трёх спокойных замеров
   writeConfig({ slots: want });
-  const why = hot ? `процессор ${Math.round(cpu * 100)}%${gpu ? `, видеокарта ${gpu.w} Вт, ${gpu.c}°C` : ''} — за пределом (70%, 120 Вт, 75°C)` : `спокойно ${GOV.calm} замера подряд: процессор ${Math.round(cpu * 100)}%${gpu ? `, видеокарта ${gpu.w} Вт, ${gpu.c}°C` : ''}`;
+  const why = cap.why && want <= cap.max && cur > want ? cap.why : hot ? `процессор ${Math.round(cpu * 100)}%${gpu ? `, видеокарта ${gpu.w} Вт, ${gpu.c}°C` : ''} — за пределом (70%, 120 Вт, 75°C)` : `спокойно ${GOV.calm} замера подряд: процессор ${Math.round(cpu * 100)}%${gpu ? `, видеокарта ${gpu.w} Вт, ${gpu.c}°C` : ''}`;
   log(`регулятор очереди: мест ${cur} -> ${want} (${why})`);
   sendEvent({ stage: 'machine', status: hot ? 'progress' : 'done', message: `очередь видеокарты: мест ${want} (${why})`, session: 'Студия: регулятор очереди', source: 'agent' }).catch(() => {});
 }
