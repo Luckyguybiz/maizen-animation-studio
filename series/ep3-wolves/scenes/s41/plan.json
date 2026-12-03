@@ -51,9 +51,26 @@
    "color": "#ffffff"
   }
  },
- "life": true,
+ "life": {
+  "breath": 0,
+  "sway": 0,
+  "look": 0
+ },
  "steps": {
-  "look": "reference"
+  "look": {
+   "walk": {
+    "arms": 34,
+    "lean": 0,
+    "elbow": 0
+   },
+   "run": {
+    "arms": 70,
+    "lean": 24,
+    "elbow": 45,
+    "dip": 0,
+    "brake": 18
+   }
+  }
  },
  "shots": [
   {
@@ -145,10 +162,7 @@
      3.2,
      15
     ],
-    "fov": 60.474,
-    "push": 0.18,
-    "orbit": 9,
-    "ease": "smooth"
+    "fov": 60.474
    },
    "light": "blocky-moon",
    "props": [
@@ -383,31 +397,8 @@
        "t": 0.1,
        "pose": "jolt_startle",
        "dur": 0.35,
-       "ease": "smooth"
-      },
-      {
-       "t": 0.52,
-       "lift": 0.45,
-       "dur": 0.3,
-       "ease": "linear"
-      },
-      {
-       "t": 1.15,
-       "lift": 0.315,
-       "dur": 0.3,
-       "ease": "linear"
-      },
-      {
-       "t": 1.56,
-       "lift": 0.315,
-       "dur": 0.3,
-       "ease": "linear"
-      },
-      {
-       "t": 1.94,
-       "lift": 0.14,
-       "dur": 0.42,
-       "ease": "linear"
+       "ease": "smooth",
+       "why": "пугается"
       }
      ]
     },
@@ -418,33 +409,7 @@
       -150.945
      ],
      "pose": "stand_neutral",
-     "face": "calm",
-     "act": [
-      {
-       "t": 0.13,
-       "pose": "head_tilt_curious",
-       "dur": 0.42,
-       "ease": "smooth"
-      },
-      {
-       "t": 0.83,
-       "pose": "stand_neutral",
-       "dur": 0.42,
-       "ease": "smooth"
-      },
-      {
-       "t": 1.53,
-       "pose": "hands_on_hips",
-       "dur": 0.42,
-       "ease": "smooth"
-      },
-      {
-       "t": 1.87,
-       "lift": 0.196,
-       "dur": 0.28,
-       "ease": "linear"
-      }
-     ]
+     "face": "calm"
     }
    },
    "cam": {
@@ -452,9 +417,7 @@
     "rig": "close",
     "auto": false,
     "az": 60,
-    "dist": 0.9,
-    "orbit": -24,
-    "push": 0.05
+    "dist": 0.9
    },
    "fx": [
     {
@@ -520,31 +483,8 @@
        "t": -0.867,
        "pose": "jolt_startle",
        "dur": 0.35,
-       "ease": "smooth"
-      },
-      {
-       "t": -0.447,
-       "lift": 0.45,
-       "dur": 0.3,
-       "ease": "linear"
-      },
-      {
-       "t": 0.183,
-       "lift": 0.315,
-       "dur": 0.3,
-       "ease": "linear"
-      },
-      {
-       "t": 0.593,
-       "lift": 0.315,
-       "dur": 0.3,
-       "ease": "linear"
-      },
-      {
-       "t": 0.973,
-       "lift": 0.14,
-       "dur": 0.42,
-       "ease": "linear"
+       "ease": "smooth",
+       "why": "пугается"
       }
      ]
     },
@@ -555,44 +495,16 @@
       -150.945
      ],
      "pose": "stand_neutral",
-     "face": "calm",
-     "act": [
-      {
-       "t": -0.837,
-       "pose": "head_tilt_curious",
-       "dur": 0.42,
-       "ease": "smooth"
-      },
-      {
-       "t": -0.137,
-       "pose": "stand_neutral",
-       "dur": 0.42,
-       "ease": "smooth"
-      },
-      {
-       "t": 0.563,
-       "pose": "hands_on_hips",
-       "dur": 0.42,
-       "ease": "smooth"
-      },
-      {
-       "t": 0.903,
-       "lift": 0.196,
-       "dur": 0.28,
-       "ease": "linear"
-      }
-     ]
+     "face": "calm"
     }
    },
    "cam": {
     "on": "VIL",
-    "rig": "medium",
+    "rig": "face",
     "auto": false,
-    "az": 24,
-    "dist": 1,
-    "push": 0.24,
-    "orbit": 9,
-    "ease": "smooth"
+    "az": 14,
+    "dist": 1.1,
+    "aim": -0.45
    },
    "light": "blocky-moon",
    "gaze": {
@@ -634,7 +546,7 @@
    ]
   },
   {
-   "dur": 0.9666666666666667,
+   "dur": 0.6,
    "at": [
     0,
     0,
@@ -673,28 +585,11 @@
      "face": "fear",
      "act": [
       {
-       "t": 0.13,
-       "lift": 0.14,
-       "dur": 0.42,
-       "ease": "linear"
-      },
-      {
        "t": 0.2,
        "pose": "scared_hands_up",
        "dur": 0.35,
-       "ease": "smooth"
-      },
-      {
-       "t": 0.83,
-       "lift": 0.14,
-       "dur": 0.42,
-       "ease": "linear"
-      },
-      {
-       "t": 1.53,
-       "lift": 0.14,
-       "dur": 0.42,
-       "ease": "linear"
+       "ease": "smooth",
+       "why": "пугается"
       }
      ]
     }
@@ -705,9 +600,7 @@
     "auto": false,
     "az": 60,
     "dist": 0.78,
-    "push": 0.30000000000000004,
-    "orbit": -9,
-    "ease": "smooth"
+    "action": true
    },
    "fx": [
     {
@@ -779,43 +672,7 @@
      ],
      "yaw": 90,
      "scale": 0.071875,
-     "t0": 0.52,
-     "t1": 0.72
-    },
-    {
-     "kind": "wolf_black_stand",
-     "at": [
-      -30,
-      0,
-      14
-     ],
-     "yaw": 90,
-     "scale": 0.071875,
-     "t0": 0.72,
-     "t1": 0.84
-    },
-    {
-     "kind": "wolf_black_stand_open",
-     "at": [
-      -30,
-      0,
-      14
-     ],
-     "yaw": 90,
-     "scale": 0.071875,
-     "t0": 0.84,
-     "t1": 0.9
-    },
-    {
-     "kind": "wolf_black_stand",
-     "at": [
-      -30,
-      0,
-      14
-     ],
-     "yaw": 90,
-     "scale": 0.071875,
-     "t0": 0.9
+     "t0": 0.52
     },
     {
      "kind": "bridge_broken",
@@ -830,7 +687,7 @@
    ]
   },
   {
-   "dur": 1.0333333333333334,
+   "dur": 0.5,
    "at": [
     0,
     0,
@@ -848,7 +705,7 @@
      "face": "calm",
      "act": [
       {
-       "t": -0.867,
+       "t": -0.5,
        "walk": [
         [
          -60,
@@ -869,28 +726,11 @@
      "face": "fear",
      "act": [
       {
-       "t": -0.837,
-       "lift": 0.14,
-       "dur": 0.42,
-       "ease": "linear"
-      },
-      {
-       "t": -0.767,
+       "t": -0.4,
        "pose": "scared_hands_up",
        "dur": 0.35,
-       "ease": "smooth"
-      },
-      {
-       "t": -0.137,
-       "lift": 0.14,
-       "dur": 0.42,
-       "ease": "linear"
-      },
-      {
-       "t": 0.563,
-       "lift": 0.14,
-       "dur": 0.42,
-       "ease": "linear"
+       "ease": "smooth",
+       "why": "пугается"
       }
      ]
     }
@@ -899,11 +739,10 @@
     "on": "VIL2",
     "rig": "medium",
     "auto": false,
-    "az": 24,
-    "dist": 1,
-    "push": 0.24,
-    "orbit": 9,
-    "ease": "smooth"
+    "az": 158,
+    "dist": 0.8,
+    "track": true,
+    "action": true
    },
    "light": "blocky-moon",
    "continued": true,
@@ -911,7 +750,7 @@
     {
      "type": "crumbs",
      "on": "VIL2",
-     "t": -0.817,
+     "t": -0.45,
      "tex": "dirt_path_top",
      "count": 5,
      "speed": 2.6,
@@ -923,7 +762,257 @@
     {
      "type": "kick",
      "on": "VIL2",
-     "t": -0.717,
+     "t": -0.35,
+     "dur": 1.75,
+     "tex": "dirt_path_top",
+     "key": "run",
+     "auto": true,
+     "seed": 525
+    }
+   ],
+   "props": [
+    {
+     "kind": "wolf_black_stand_open",
+     "at": [
+      -30,
+      0,
+      14
+     ],
+     "yaw": 90,
+     "scale": 0.071875,
+     "t1": 0.12
+    },
+    {
+     "kind": "wolf_black_stand",
+     "at": [
+      -30,
+      0,
+      14
+     ],
+     "yaw": 90,
+     "scale": 0.071875,
+     "t0": 0.12,
+     "t1": 0.24
+    },
+    {
+     "kind": "wolf_black_stand_open",
+     "at": [
+      -30,
+      0,
+      14
+     ],
+     "yaw": 90,
+     "scale": 0.071875,
+     "t0": 0.24,
+     "t1": 0.3
+    },
+    {
+     "kind": "wolf_black_stand",
+     "at": [
+      -30,
+      0,
+      14
+     ],
+     "yaw": 90,
+     "scale": 0.071875,
+     "t0": 0.3
+    },
+    {
+     "kind": "bridge_broken",
+     "at": [
+      7.5,
+      0,
+      15
+     ],
+     "yaw": 0,
+     "scale": 1
+    }
+   ]
+  },
+  {
+   "dur": 0.5,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "VIL2": {
+     "place": [
+      -50,
+      12,
+      -150.945
+     ],
+     "pose": "run_scared",
+     "face": "calm",
+     "act": [
+      {
+       "t": -1,
+       "walk": [
+        [
+         -60,
+         6
+        ]
+       ],
+       "gait": "run"
+      }
+     ]
+    },
+    "VIL": {
+     "place": [
+      -45,
+      21,
+      0
+     ],
+     "pose": "jolt_startle",
+     "face": "fear",
+     "act": [
+      {
+       "t": -0.9,
+       "pose": "scared_hands_up",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "пугается"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "VIL2",
+    "rig": "medium",
+    "auto": false,
+    "az": -80,
+    "dist": 0.8,
+    "track": true,
+    "action": true
+   },
+   "light": "blocky-moon",
+   "continued": true,
+   "fx": [
+    {
+     "type": "crumbs",
+     "on": "VIL2",
+     "t": -0.95,
+     "tex": "dirt_path_top",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 524
+    },
+    {
+     "type": "kick",
+     "on": "VIL2",
+     "t": -0.85,
+     "dur": 1.75,
+     "tex": "dirt_path_top",
+     "key": "run",
+     "auto": true,
+     "seed": 525
+    }
+   ],
+   "props": [
+    {
+     "kind": "wolf_black_stand",
+     "at": [
+      -30,
+      0,
+      14
+     ],
+     "yaw": 90,
+     "scale": 0.071875
+    },
+    {
+     "kind": "bridge_broken",
+     "at": [
+      7.5,
+      0,
+      15
+     ],
+     "yaw": 0,
+     "scale": 1
+    }
+   ]
+  },
+  {
+   "dur": 0.4,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "VIL2": {
+     "place": [
+      -50,
+      12,
+      -150.945
+     ],
+     "pose": "run_scared",
+     "face": "calm",
+     "act": [
+      {
+       "t": -1.5,
+       "walk": [
+        [
+         -60,
+         6
+        ]
+       ],
+       "gait": "run"
+      }
+     ]
+    },
+    "VIL": {
+     "place": [
+      -45,
+      21,
+      0
+     ],
+     "pose": "jolt_startle",
+     "face": "fear",
+     "act": [
+      {
+       "t": -1.4,
+       "pose": "scared_hands_up",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "пугается"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "VIL2",
+    "rig": "medium",
+    "auto": false,
+    "az": 24,
+    "dist": 0.8,
+    "track": true,
+    "action": true
+   },
+   "light": "blocky-moon",
+   "continued": true,
+   "fx": [
+    {
+     "type": "crumbs",
+     "on": "VIL2",
+     "t": -1.45,
+     "tex": "dirt_path_top",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 524
+    },
+    {
+     "type": "kick",
+     "on": "VIL2",
+     "t": -1.35,
      "dur": 1.75,
      "tex": "dirt_path_top",
      "key": "run",
@@ -980,68 +1069,8 @@
      ],
      "act": [
       {
-       "t": 0.18,
-       "lift": 0.12,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
        "t": 0.2,
        "face": "anger"
-      },
-      {
-       "t": 0.66,
-       "lift": 0.35,
-       "dur": 0.3,
-       "ease": "linear"
-      },
-      {
-       "t": 1.06,
-       "lift": 0.12,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": 1.44,
-       "lift": 0.12,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": 1.77,
-       "lift": 0.12,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": 2.3,
-       "lift": 0.12,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": 2.69,
-       "lift": 0.12,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": 3.03,
-       "lift": 0.12,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": 3.58,
-       "lift": 0.35,
-       "dur": 0.3,
-       "ease": "linear"
-      },
-      {
-       "t": 3.94,
-       "lift": 0.12,
-       "dur": 0.5,
-       "ease": "linear"
       }
      ]
     }
@@ -1051,9 +1080,7 @@
     "rig": "close",
     "auto": false,
     "az": 60,
-    "dist": 0.9,
-    "orbit": -24,
-    "push": 0.05
+    "dist": 0.9
    },
    "fx": [
     {
@@ -1062,7 +1089,7 @@
      "t": 0.2,
      "key": "face anger",
      "auto": true,
-     "seed": 786
+     "seed": 1048
     }
    ],
    "light": "blocky-moon",
@@ -1109,12 +1136,6 @@
       {
        "t": 0.6,
        "face": "cry"
-      },
-      {
-       "t": 0.9,
-       "pose": "open_palms_explain",
-       "dur": 0.35,
-       "ease": "smooth"
       }
      ]
     },
@@ -1128,58 +1149,27 @@
      "face": "fear",
      "act": [
       {
-       "t": 0.18,
-       "pose": "arms_crossed",
-       "dur": 0.42,
+       "t": 0.1,
+       "pose": "stand_neutral",
+       "dur": 0.35,
        "ease": "smooth"
-      },
-      {
-       "t": 0.88,
-       "pose": "scared_hands_up",
-       "dur": 0.42,
-       "ease": "smooth"
-      },
-      {
-       "t": 1.58,
-       "pose": "idle_relaxed",
-       "dur": 0.42,
-       "ease": "smooth"
-      },
-      {
-       "t": 2.28,
-       "pose": "scared_hands_up",
-       "dur": 0.42,
-       "ease": "smooth"
-      },
-      {
-       "t": 2.98,
-       "pose": "arms_crossed",
-       "dur": 0.42,
-       "ease": "smooth"
-      },
-      {
-       "t": 3.68,
-       "pose": "scared_hands_up",
-       "dur": 0.42,
-       "ease": "smooth"
-      },
-      {
-       "t": 3.93,
-       "lift": 0.196,
-       "dur": 0.28,
-       "ease": "linear"
       }
      ]
     }
    },
    "cam": {
     "on": "BJJW",
-    "rig": "close",
-    "auto": false,
-    "az": -60,
-    "dist": 0.9,
-    "orbit": 24,
-    "push": 0.05
+    "eye": [
+     -38.03,
+     3,
+     15.25
+    ],
+    "look": [
+     -35,
+     2.3,
+     17
+    ],
+    "fov": 42
    },
    "fx": [
     {
@@ -1189,7 +1179,7 @@
      "dur": 0.9,
      "key": "face cry",
      "auto": true,
-     "seed": 917
+     "seed": 1179
     }
    ],
    "light": "blocky-moon",
@@ -1221,7 +1211,7 @@
       21,
       0
      ],
-     "pose": "scared_hands_up",
+     "pose": "stand_neutral",
      "face": "fear",
      "props": [
       {
@@ -1232,34 +1222,11 @@
      ],
      "act": [
       {
-       "t": 0.18,
-       "lift": 0.14,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
        "t": 0.3,
        "pose": "hold_item_forward",
        "dur": 0.35,
-       "ease": "smooth"
-      },
-      {
-       "t": 0.58,
-       "lift": 0.14,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": 1.1,
-       "lift": 0.315,
-       "dur": 0.3,
-       "ease": "linear"
-      },
-      {
-       "t": 1.48,
-       "lift": 0.14,
-       "dur": 0.42,
-       "ease": "linear"
+       "ease": "smooth",
+       "why": "показывает_предмет"
       }
      ]
     },
@@ -1269,34 +1236,8 @@
       19,
       135
      ],
-     "pose": "open_palms_explain",
-     "face": "cry",
-     "act": [
-      {
-       "t": 0.23,
-       "pose": "head_tilt_curious",
-       "dur": 0.33,
-       "ease": "smooth"
-      },
-      {
-       "t": 0.78,
-       "pose": "open_palms_explain",
-       "dur": 0.33,
-       "ease": "smooth"
-      },
-      {
-       "t": 1.33,
-       "pose": "hands_on_hips",
-       "dur": 0.33,
-       "ease": "smooth"
-      },
-      {
-       "t": 1.41,
-       "lift": 0.22399999999999998,
-       "dur": 0.28,
-       "ease": "linear"
-      }
-     ]
+     "pose": "stand_worried",
+     "face": "cry"
     }
    },
    "cam": {
@@ -1304,9 +1245,7 @@
     "rig": "close",
     "auto": false,
     "az": 60,
-    "dist": 0.9,
-    "orbit": -24,
-    "push": 0.05
+    "dist": 0.9
    },
    "fx": [
     {
@@ -1318,7 +1257,7 @@
       100,
       140
      ],
-     "seed": 1048
+     "seed": 1310
     }
    ],
    "light": "blocky-moon",
@@ -1356,7 +1295,7 @@
       21,
       0
      ],
-     "pose": "scared_hands_up",
+     "pose": "stand_neutral",
      "face": "fear",
      "props": [
       {
@@ -1367,34 +1306,11 @@
      ],
      "act": [
       {
-       "t": -0.72,
-       "lift": 0.14,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
        "t": -0.6,
        "pose": "hold_item_forward",
        "dur": 0.35,
-       "ease": "smooth"
-      },
-      {
-       "t": -0.32,
-       "lift": 0.14,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": 0.2,
-       "lift": 0.315,
-       "dur": 0.3,
-       "ease": "linear"
-      },
-      {
-       "t": 0.58,
-       "lift": 0.14,
-       "dur": 0.42,
-       "ease": "linear"
+       "ease": "smooth",
+       "why": "показывает_предмет"
       }
      ]
     },
@@ -1404,34 +1320,8 @@
       19,
       135
      ],
-     "pose": "open_palms_explain",
-     "face": "cry",
-     "act": [
-      {
-       "t": -0.67,
-       "pose": "head_tilt_curious",
-       "dur": 0.33,
-       "ease": "smooth"
-      },
-      {
-       "t": -0.12,
-       "pose": "open_palms_explain",
-       "dur": 0.33,
-       "ease": "smooth"
-      },
-      {
-       "t": 0.43,
-       "pose": "hands_on_hips",
-       "dur": 0.33,
-       "ease": "smooth"
-      },
-      {
-       "t": 0.51,
-       "lift": 0.22399999999999998,
-       "dur": 0.28,
-       "ease": "linear"
-      }
-     ]
+     "pose": "stand_worried",
+     "face": "cry"
     }
    },
    "cam": {
@@ -1439,11 +1329,8 @@
     "rig": "face",
     "auto": false,
     "az": 14,
-    "dist": 1.3,
-    "aim": -0.45,
-    "push": 0.18,
-    "orbit": 9,
-    "ease": "smooth"
+    "dist": 1.1,
+    "aim": -0.45
    },
    "light": "blocky-moon",
    "gaze": {
@@ -1463,7 +1350,7 @@
       100,
       140
      ],
-     "seed": 1048
+     "seed": 1310
     }
    ],
    "props": [
@@ -1494,12 +1381,12 @@
       19,
       135
      ],
-     "pose": "open_palms_explain",
+     "pose": "stand_worried",
      "face": "cry",
      "props": [
       {
        "kind": "potion",
-       "hand": "Left",
+       "hand": "Right",
        "scale": 0.4
       }
      ],
@@ -1507,72 +1394,6 @@
       {
        "t": 0.1,
        "face": "joy"
-      },
-      {
-       "t": 0.18,
-       "lift": 0.16,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": 0.3,
-       "pose": "cheer_arms_up",
-       "dur": 0.35,
-       "ease": "smooth"
-      },
-      {
-       "t": 0.88,
-       "lift": 0.18,
-       "dur": 0.3,
-       "ease": "linear"
-      },
-      {
-       "t": 1.28,
-       "lift": 0.16,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": 1.68,
-       "lift": 0.16,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": 2.08,
-       "lift": 0.16,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": 2.55,
-       "lift": 0.18,
-       "dur": 0.3,
-       "ease": "linear"
-      },
-      {
-       "t": 2.95,
-       "lift": 0.16,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": 3.26,
-       "lift": 0.16,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": 3.87,
-       "lift": 0.18,
-       "dur": 0.3,
-       "ease": "linear"
-      },
-      {
-       "t": 4.3,
-       "lift": 0.16,
-       "dur": 0.33,
-       "ease": "linear"
       }
      ]
     }
@@ -1582,11 +1403,8 @@
     "rig": "face",
     "auto": false,
     "az": -14,
-    "dist": 1.3,
-    "aim": -0.45,
-    "push": 0.18,
-    "orbit": -9,
-    "ease": "smooth"
+    "dist": 1.1,
+    "aim": -0.45
    },
    "fx": [
     {
@@ -1596,7 +1414,7 @@
      "count": 4,
      "key": "face joy",
      "auto": true,
-     "seed": 1310
+     "seed": 1572
     }
    ],
    "light": "blocky-moon",
@@ -1628,12 +1446,12 @@
       19,
       135
      ],
-     "pose": "open_palms_explain",
+     "pose": "stand_worried",
      "face": "cry",
      "props": [
       {
        "kind": "potion",
-       "hand": "Left",
+       "hand": "Right",
        "scale": 0.4
       }
      ],
@@ -1641,72 +1459,6 @@
       {
        "t": -1.4,
        "face": "joy"
-      },
-      {
-       "t": -1.32,
-       "lift": 0.16,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": -1.2,
-       "pose": "cheer_arms_up",
-       "dur": 0.35,
-       "ease": "smooth"
-      },
-      {
-       "t": -0.62,
-       "lift": 0.18,
-       "dur": 0.3,
-       "ease": "linear"
-      },
-      {
-       "t": -0.22,
-       "lift": 0.16,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": 0.18,
-       "lift": 0.16,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": 0.58,
-       "lift": 0.16,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": 1.05,
-       "lift": 0.18,
-       "dur": 0.3,
-       "ease": "linear"
-      },
-      {
-       "t": 1.45,
-       "lift": 0.16,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": 1.76,
-       "lift": 0.16,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": 2.37,
-       "lift": 0.18,
-       "dur": 0.3,
-       "ease": "linear"
-      },
-      {
-       "t": 2.8,
-       "lift": 0.16,
-       "dur": 0.33,
-       "ease": "linear"
       }
      ]
     }
@@ -1716,9 +1468,7 @@
     "rig": "close",
     "auto": false,
     "az": 20,
-    "dist": 0.9,
-    "orbit": 24,
-    "push": 0.05
+    "dist": 0.9
    },
    "light": "blocky-moon",
    "continued": true,
@@ -1730,7 +1480,7 @@
      "count": 4,
      "key": "face joy",
      "auto": true,
-     "seed": 1310
+     "seed": 1572
     }
    ],
    "props": [
@@ -1761,12 +1511,12 @@
       19,
       135
      ],
-     "pose": "open_palms_explain",
+     "pose": "stand_worried",
      "face": "cry",
      "props": [
       {
        "kind": "potion",
-       "hand": "Left",
+       "hand": "Right",
        "scale": 0.4
       }
      ],
@@ -1774,72 +1524,6 @@
       {
        "t": -3.1,
        "face": "joy"
-      },
-      {
-       "t": -3.02,
-       "lift": 0.16,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": -2.9,
-       "pose": "cheer_arms_up",
-       "dur": 0.35,
-       "ease": "smooth"
-      },
-      {
-       "t": -2.32,
-       "lift": 0.18,
-       "dur": 0.3,
-       "ease": "linear"
-      },
-      {
-       "t": -1.92,
-       "lift": 0.16,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": -1.52,
-       "lift": 0.16,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": -1.12,
-       "lift": 0.16,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": -0.65,
-       "lift": 0.18,
-       "dur": 0.3,
-       "ease": "linear"
-      },
-      {
-       "t": -0.25,
-       "lift": 0.16,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": 0.06,
-       "lift": 0.16,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
-       "t": 0.67,
-       "lift": 0.18,
-       "dur": 0.3,
-       "ease": "linear"
-      },
-      {
-       "t": 1.1,
-       "lift": 0.16,
-       "dur": 0.33,
-       "ease": "linear"
       }
      ]
     }
@@ -1849,11 +1533,8 @@
     "rig": "face",
     "auto": false,
     "az": -14,
-    "dist": 1.3,
-    "aim": -0.45,
-    "push": 0.18,
-    "orbit": -9,
-    "ease": "smooth"
+    "dist": 1.1,
+    "aim": -0.45
    },
    "light": "blocky-moon",
    "continued": true,
@@ -1865,7 +1546,7 @@
      "count": 4,
      "key": "face joy",
      "auto": true,
-     "seed": 1310
+     "seed": 1572
     }
    ],
    "props": [
@@ -1907,26 +1588,21 @@
      ],
      "act": [
       {
-       "t": 0.23,
-       "lift": 0.14,
-       "dur": 0.42,
-       "ease": "linear"
+       "t": 0.1,
+       "pose": "stand_neutral",
+       "dur": 0.35,
+       "ease": "smooth"
       },
       {
        "t": 1,
        "face": "fear"
       },
       {
-       "t": 1.2,
-       "lift": 0.14,
-       "dur": 0.25,
-       "ease": "linear"
-      },
-      {
        "t": 1.4,
        "pose": "fall_back",
        "dur": 0.35,
-       "ease": "smooth"
+       "ease": "smooth",
+       "why": "падает"
       }
      ]
     }
@@ -1936,10 +1612,7 @@
     "rig": "wide",
     "auto": false,
     "az": 28,
-    "dist": 0.78,
-    "push": 0.30000000000000004,
-    "orbit": 9,
-    "ease": "smooth"
+    "dist": 0.78
    },
    "fx": [
     {
@@ -1947,7 +1620,7 @@
      "on": "VIL",
      "t": 1.6,
      "dur": 0.8,
-     "seed": 1703
+     "seed": 1965
     }
    ],
    "light": "blocky-moon",
@@ -2350,41 +2023,29 @@
  "captions": [],
  "audio": {
   "sources": {
-   "game": "/Users/lucky/maizen/series/sounds",
-   "voice": "/Users/lucky/ai-voice/work/ep3-wolves",
-   "catalogs": [
-    "/Users/lucky/maizen-game/sounds/catalog.json"
-   ]
+   "game": "E:\\Манйкрафт Анимации Майзен\\series\\sounds",
+   "voice": "C:\\Users\\LUCKY\\ai-voice\\work\\ep3-wolves"
   },
   "cues": [
    {
-    "t": 2.8,
-    "file": "/Users/lucky/maizen-game/sounds/mob/villager/hit1.ogg",
-    "gain": -6
-   },
-   {
-    "t": 5.467,
-    "file": "/Users/lucky/maizen-game/sounds/mob/wolf/big/bark1.ogg",
-    "gain": -6
-   },
-   {
     "t": 15.733,
-    "file": "/Users/lucky/maizen/series/sounds/mob/villager/idle2.ogg",
+    "file": "E:\\Манйкрафт Анимации Майзен\\series\\sounds\\mob\\villager\\idle2.ogg",
     "gain": -6
    },
    {
     "t": 23.633,
-    "file": "/Users/lucky/maizen/series/sounds/damage/fallsmall.ogg",
+    "file": "E:\\Манйкрафт Анимации Майзен\\series\\sounds\\damage\\fallsmall.ogg",
     "gain": -6
    }
   ],
   "music": {
-   "file": "/Users/lucky/maizen/series/sounds/music-km/Heartbreaking.mp3",
+   "file": "E:\\Манйкрафт Анимации Майзен\\series\\sounds\\music-km\\Heartbreaking.mp3",
    "gain": -9,
    "fadeIn": 0.6,
    "fadeOut": 1.2
   }
  },
+ "lens": "hold",
  "accept": [
   {
    "gap": "slide VIL@18",
@@ -2393,6 +2054,14 @@
   {
    "gap": "slide VIL@13",
    "why": "скользит нарочно: плывёт в корзине, едет верхом или на тележке, его тащат"
+  },
+  {
+   "gap": "slide VIL@15",
+   "why": "резкая смена позы или шаг на месте: ступни сдвигаются на долю шага"
+  },
+  {
+   "gap": "pause@15",
+   "why": "оставлено после исправителя, видно в кадре"
   },
   {
    "gap": "ground CAM@1",
@@ -2445,6 +2114,14 @@
   {
    "gap": "ground CAM@13",
    "why": "держатель объектива под землёй, его не видно"
+  },
+  {
+   "gap": "ground CAM@14",
+   "why": "держатель объектива под землёй, его не видно"
+  },
+  {
+   "gap": "ground CAM@15",
+   "why": "держатель объектива под землёй, его не видно"
   }
  ],
  "_steps": [
@@ -2454,18 +2131,23 @@
   }
  ],
  "_notes": [
-  "план 2: длинный план с репликой разрезан на 0.97 с вторым ракурсом full",
-  "план 4: длинный план с репликой разрезан на 0.97 с вторым ракурсом full",
-  "план 7: объектив close заменён на medium: в плане действие тела",
-  "план 8: длинный план с репликой разрезан на 0.90 с вторым ракурсом close",
-  "план 10: длинный план с репликой разрезан на 1.50 с вторым ракурсом medium",
-  "план 11: длинный план с репликой разрезан на 3.20 с вторым ракурсом close"
+  "план 2: длинный план с репликой разрезан на 0.97 с ракурсом close",
+  "план 4: бег разрезан на 0.60 с ракурсом behind",
+  "план 5: бег разрезан на 1.10 с ракурсом side",
+  "план 6: бег разрезан на 1.60 с ракурсом full",
+  "план 8: поза scared_hands_up у VIL держится 6.1 с и дальше (с 5.1 с), через реплики DAD: верни позу после действия (pose rest) или poseBack в опциях стейджера",
+  "план 10: длинный план с репликой разрезан на 0.90 с ракурсом close",
+  "план 12: длинный план с репликой разрезан на 1.50 с ракурсом medium",
+  "план 13: длинный план с репликой разрезан на 3.20 с ракурсом close",
+  "план 12: поза hold_item_forward у VIL держится 6.2 с и дальше (с 15.7 с), через реплики BJJW: верни позу после действия (pose rest) или poseBack в опциях стейджера"
  ],
  "title": "Дорога в деревню: стая идёт следом",
  "_beatOf": [
   0,
   1,
   1,
+  2,
+  2,
   2,
   2,
   3,
