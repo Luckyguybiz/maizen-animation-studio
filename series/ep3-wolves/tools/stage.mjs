@@ -577,6 +577,10 @@ export function buildScene(sc, takes = {}, fixes = loadFixes(sc.id)) {
     // the first beat of a scene shows the place: a wide shot, 2 s at least, one angle (the standard's establishing: 40
     // scenes opened on a near lens)
     if (i === 0) { beat.lens = isMob(beat.on) ? 'est' : 'wide'; beat.cut = false; delete beat.az; if (beat.dur !== undefined && beat.dur < 2) beat.dur = 2; beat._est = true; }
+    // (the fixer's side of the opening shot: `est_az`, read only here; its `az` is not, the opening keeps the stager's
+    // own side as before. A wolf stood between the lens and the baby in the den's opening, 39% of the frame, s09, s11)
+    if (i === 0 && fix.est_az !== undefined) beat.az = fix.est_az;
+    delete beat.est_az;
     // a hero the beat itself takes off (BMK hides in his shell): the shot is on the first of its cast still there
     if (beat.set && beat.set[beat.on] === null) {
       const next = (beat.cast ?? []).find((x) => x !== beat.on && beat.set[x] !== null);
