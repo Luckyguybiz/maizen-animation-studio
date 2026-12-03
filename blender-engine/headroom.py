@@ -584,17 +584,25 @@ def main(a):
     from blender_film import scenes_of, pick
     names = pick(scenes_of(film), a[a.index('--scenes') + 1] if '--scenes' in a else None)
     work = os.environ.get('HEADROOM_WORK', 'E:/maizen-tmp/headroom')
+    # (the states of a scene are removed after its count, after an error too: 926 folders, 5.8 GB, were left here and
+    # the disk E: came to 0 bytes in the night of 4 Dec 2026; tmpwork.py) and a check needs its room before it starts
+    import tmpwork
+    tmpwork.sweep(work)
+    tmpwork.need_room([work], 'проверка headroom')
     tot = [0] * 6
     for name in names:
         d = os.path.join(work, f'{os.path.basename(film)}-{name}-{os.getpid()}')
         os.makedirs(d, exist_ok=True)
-        subprocess.run(['node', '--no-warnings', 'packages/backends/own/tools/render-blocky.ts',
-                        os.path.join(film, 'scenes', name, 'plan.json'), os.path.join(d, 'none.mp4'),
-                        '--lib', os.path.join(film, 'lib'), '--cache-plan', '--dump-states', d, '--size', '1280x720'],
-                       cwd=os.path.join(root, 'sancho-engine'), check=True, stdout=subprocess.DEVNULL,
-                       stderr=subprocess.DEVNULL)
-        use_lib(os.path.join(film, 'lib'))
-        r = report(name, read_states(d))
+        try:
+            subprocess.run(['node', '--no-warnings', 'packages/backends/own/tools/render-blocky.ts',
+                            os.path.join(film, 'scenes', name, 'plan.json'), os.path.join(d, 'none.mp4'),
+                            '--lib', os.path.join(film, 'lib'), '--cache-plan', '--dump-states', d, '--size', '1280x720'],
+                           cwd=os.path.join(root, 'sancho-engine'), check=True, stdout=subprocess.DEVNULL,
+                           stderr=subprocess.DEVNULL)
+            use_lib(os.path.join(film, 'lib'))
+            r = report(name, read_states(d))
+        finally:
+            tmpwork.remove(d)
         tot = [x + y for x, y in zip(tot, r)]
     n, c0, s0, c1, s1, p0 = tot
     print(f'ВСЕГО: крупных кадров {n}; срезано {c0} ({100 * c0 / max(n, 1):.0f}%) -> {c1} ({100 * c1 / max(n, 1):.0f}%); '

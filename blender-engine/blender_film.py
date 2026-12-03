@@ -61,6 +61,14 @@ def main(a):
                sys.executable, os.path.join(ENGINE, 'blender_plan.py'), plan, '--lib', os.path.join(film, 'lib'),
                '--samples', opt('--samples', '4'), '--fast', opt('--fast', '1'), '--out', out, '--sheet', os.path.join(out_dir, f'{name}.jpg')]
         r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, encoding='utf-8', errors='replace')
+        # (the disk is full: blender_plan did not start the scene, tmpwork.NO_ROOM; the next ones would fail the same
+        # way, so the film stops here with the reason, and a run after the room is freed takes it from this scene)
+        if r.returncode == 28 and 'МАЛО МЕСТА' in r.stderr + r.stdout:
+            msg = next((l for l in (r.stderr + r.stdout).splitlines() if 'МАЛО МЕСТА' in l), 'МАЛО МЕСТА')
+            log.write(json.dumps({'scene': name, 'ok': False, 'at': time.strftime('%Y-%m-%d %H:%M:%S'), 'error': msg}, ensure_ascii=False) + '\n')
+            log.flush()
+            print(name, 'ОСТАНОВЛЕН:', msg)
+            sys.exit(28)
         times = next((l[6:] for l in r.stdout.splitlines() if l.startswith('TIMES ')), '{}')
         scene = next((l[6:] for l in r.stdout.splitlines() if l.startswith('SCENE ')), '{}')
         room = next((l[9:] for l in r.stdout.splitlines() if l.startswith('HEADROOM ')), '{}')

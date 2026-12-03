@@ -19,6 +19,9 @@ import subprocess
 import sys
 import time
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import tmpwork  # noqa: E402
+
 ENGINE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(ENGINE)
 SANCHO = os.path.join(ROOT, 'sancho-engine')
@@ -34,8 +37,29 @@ def main(a):
     plan = os.path.abspath(a[0])
     lib = os.path.abspath(opt(a, '--lib'))
     pid = json.load(open(plan, encoding='utf-8'))['id']
+    # (the disk E: full at 03:26 of 4 Dec 2026 felled video 6 m13 in the middle: tmpwork.py) what runs of this plan
+    # killed from outside left, then the room, then this run's folder, removed after success and after an error
+    tmpwork.sweep(os.path.join(WORK, pid))
+    tmpwork.need_room([WORK, opt(a, '--out'), opt(a, '--sheet')], f'рендер {pid}')
     # a folder of this run alone: two runs of one plan (a sheet of the animator, a video of the film) never share frames
     work = os.path.join(WORK, pid, time.strftime('%H%M%S') + f'-{os.getpid()}')
+    ok = False
+    try:
+        run(a, plan, lib, work)
+        ok = True
+    finally:
+        if '--keep' not in a:
+            # (after an error the log of Blender stays, a few KB, for the reason; the frames and states go)
+            tmpwork.remove(work) if ok else tmpwork.remove(os.path.join(work, 'frames'), os.path.join(work, 'states'),
+                                                           os.path.join(work, 'none.mp4'))
+            for d in (work, os.path.dirname(work)):  # (and the folders left empty: a run with no log, a plan with no run)
+                try:
+                    os.rmdir(d)
+                except OSError:
+                    pass
+
+
+def run(a, plan, lib, work):
     states, frames = os.path.join(work, 'states'), os.path.join(work, 'frames')
     for d in (states, frames):
         os.makedirs(d, exist_ok=True)
