@@ -415,7 +415,8 @@ export function buildScene(sc, takes, opts = {}) {
     const was = last?.dur ?? 0;
     if (last) last.dur = Math.round((last.dur + Math.max(0, lineEnd + 1.6 - ends)) * 1000) / 1000;
     const hero = last?.cam?.on, ha = hero && last.actors?.[hero];
-    if (ha && last.dur - was > 1) (ha.act ??= []).push({ t: Math.round((was + 0.35) * 100) / 100, turn: 30, dur: 0.45 }, { t: Math.round((was + 1.1) * 100) / 100, turn: -30, dur: 0.45 });
+    // (the look round off by default: the owner 03.12, motion only by the beat; as video 10's stage)
+    if (process.env.MAIZEN_LOOKROUND === '1' && ha && last.dur - was > 1) (ha.act ??= []).push({ t: Math.round((was + 0.35) * 100) / 100, turn: 30, dur: 0.45 }, { t: Math.round((was + 1.1) * 100) / 100, turn: -30, dur: 0.45 });
   }
   // the face of vampire Mikey: as the prison accepted Mikey's costumes (the sick face is not used in the series)
   if (Object.values(plan.cast ?? {}).some((c) => c.role === 'mikey_vampire')) plan.accept.push({ gap: 'face art mikey_vampire', why: 'замечание к лицу sick (зелень на 79% кожи вместо 80%): родная улыбка Майки, лицо sick в серии не используется' });

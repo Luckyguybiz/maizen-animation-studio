@@ -3,38 +3,39 @@
 
 === v05 | Погоня и прятки за прилавком | light=blocky-moon
 cast MIK JJV VIL
-put MIK -60,0,-90 run_scared fear
+put MIK -60,0,-90 stand_worried fear
 put JJV -48,0,-90 vamp_creep smug
 put VIL -81.5,-25,180 sad_slump closed
-beat wide MIK dur=2.0 | MIK walk -72,-6 run @0.0 dur=1.2 | JJV walk -60,-2 @0.3 dur=1.4 | JJV lift 0.5 @0.3 | MIK@0.2: Help! My best friend wants to EAT me! | fx dust MIK @0.3 tex=stone_bricks
-beat close JJV | JJV face anger @0.1 | JJV pose angry_fists @0.2 | JJV: No, JJ! Bad vampire! BAD! | fx angry JJV @0.4
-beat medium JJV | JJV face love @0.2 | JJV pose vamp_creep @0.3 | JJV: ...Just one tiny nibble, Mikey!
+beat wide MIK dur=2.0 | MIK walk -72,-6 run @0.0 dur=1.2 | JJV walk -60,-2 @0.3 dur=1.4 | MIK@0.2: Help! My best friend wants to EAT me! | fx dust MIK @0.3 tex=stone_bricks
+beat close JJV | JJV face anger @0.1 | JJV pose angry_fists @0.2 why=по_действию | JJV: No, JJ! Bad vampire! BAD! | fx angry JJV @0.4
+beat medium JJV | JJV face love @0.2 | JJV pose vamp_creep @0.3 why=крадётся_к_жертве | JJV: ...Just one tiny nibble, Mikey!
 accept slide MIK 4 бег с разворотом через плечо: ступни скользят на бегу
 accept gaze VIL 10 житель спит за прилавком, глаза закрыты
-beat side MIK dur=2.0 | MIK walk -74,-16 run @0.0 dur=1.0 | MIK pose look_over_shoulder @1.1 | fx dust MIK @0.3 tex=stone_bricks | MIK@0.4: Nope! Nope! Nope!
+beat side MIK dur=2.0 | MIK walk -74,-16 run @0.0 dur=1.0 | fx dust MIK @0.3 tex=stone_bricks | MIK@0.4: Nope! Nope! Nope!
 beat low MIK dur=1.8 | set MIK at=-76.5,-25.5,180 pose=sit_scared face=fear | MIK@0.2: [whispers] The stall! Hide! | fx sweat MIK @0.4 | snd step/stone1 @0.1 -8
 beat wide VIL dur=1.8 | VIL snore @0.2 | VIL face closed @0.1 | snd note/bass @0.5 -12 | MIK@0.6: [whispers] Shh, mister. Keep sleeping.
-beat full JJV | JJV walk -78,-17 @0.1 dur=1.0 | JJV pose look_left @1.1 | JJV: Sniff, sniff... I smell turtle!
+beat full JJV | JJV walk -78,-17 @0.1 dur=1.0 | JJV: Sniff, sniff... I smell turtle!
 beat face MIK | MIK face fear @0.1 | MIK: [whispers] I don't smell like turtle. I smell like CAKE. | fx sweat MIK @0.2
-beat close JJV | JJV face smug @0.2 | JJV turn 180 @0.4 | JJV: [laughs] Even better!
-beat wide MIK dur=2.0 | set MIK pose=run_scared | MIK walk -70,-24 -70,-10 run @0.1 dur=1.5 | JJV walk -73,-15 @0.4 dur=1.2 | JJV lift 0.5 @0.4 | MIK@0.2: [screams] Gotta go!
+beat close JJV | JJV face smug @0.2 | JJV: [laughs] Even better!
+beat wide MIK dur=2.0 | set MIK pose=run_scared | MIK walk -70,-24 -70,-10 run @0.1 dur=1.5 | JJV walk -73,-15 @0.4 dur=1.2 | MIK@0.2: [screams] Gotta go!
+accept pause - 10 воздух в конце сцены: пауза для музыки между сценами (оглядки сняты)
 
 === v05b | Житель не боится вампиров | light=blocky-moon
 cast JJV VIL2
 put JJV -60,-2,-90 vamp_creep smug
 put VIL2 -71,0,90 stand_smile joy
-beat wide JJV dur=2.2 | JJV walk -65,0 @0.1 dur=1.2 | JJV lift 0.5 @0.2 | VIL2 walk -69,0 @0.3 dur=0.8 | VIL2: Hmm? | snd mob/villager/idle1 @0.4 -8 | JJV@0.9: [gasps] A villager. He smells like... bread!
-beat low JJV | JJV pose vamp_creep @0.1 | JJV face smug @0.1 | JJV: I am Count JJ! Fear me! | fx spell JJV @0.3 dur=1.0 color=200,30,40
-beat close VIL2 | VIL2 face joy @0.2 | VIL2 pose head_tilt_curious @0.3 | VIL2: Hmm-hmm! | snd mob/villager/idle2 @0.3 -6
-beat medium VIL2 | VIL2 walk -67.3,-0.3 @0.1 dur=0.5 | VIL2 pose reach_window @0.6 | touch push VIL2 JJV @0.8 | VIL2: Hmm. | fx hearts VIL2 @0.8 dur=1.0 rate=2 | snd mob/villager/idle3 @0.6 -6
+beat wide JJV dur=2.2 | JJV walk -65,0 @0.1 dur=1.2 | VIL2 walk -69,0 @0.3 dur=0.8 | VIL2: Hmm? | snd mob/villager/idle1 @0.4 -8 | JJV@0.9: [gasps] A villager. He smells like... bread!
+beat low JJV | JJV pose vamp_creep @0.1 why=крадётся_к_жертве | JJV face smug @0.1 | JJV: I am Count JJ! Fear me! | fx spell JJV @0.3 dur=1.0 color=200,30,40
+beat close VIL2 | VIL2 face joy @0.2 | VIL2: Hmm-hmm! | snd mob/villager/idle2 @0.3 -6
+beat medium VIL2 | VIL2 walk -67.3,-0.3 @0.1 dur=0.5 | VIL2 pose reach_window @0.6 why=по_действию | touch push VIL2 JJV @0.8 | VIL2: Hmm. | fx hearts VIL2 @0.8 dur=1.0 rate=2 | snd mob/villager/idle3 @0.6 -6
 accept slide JJV 4 житель поправляет воротник (толчок): ступни сдвигаются
 accept slide VIL2 4 житель тянется к воротнику
 beat close JJV | JJV face surprise @0.1 | JJV: He's fixing my collar?! You're supposed to SCREAM!
-beat medium VIL2 | VIL2 pose stand_smile @0.2 | touch push VIL2 JJV @0.5 | VIL2: Hmm-hmm. | VIL2 pose wave_hi @1.0 | snd mob/villager/idle1 @0.4 -6
+beat medium VIL2 | VIL2 pose stand_smile @0.2 why=по_действию | touch push VIL2 JJV @0.5 | VIL2: Hmm-hmm. | snd mob/villager/idle1 @0.4 -6
 accept slide JJV 6 житель гладит по голове (толчок)
 beat face JJV | JJV face sad @0.2 | JJV: He patted my head. I'm the worst vampire ever. | fx sweat JJV @0.4
 accept gaze VIL2 8 житель машет вслед убегающему JJ
-beat wide JJV dur=2.0 | JJV pose angry_fists @0.2 | JJV@0.2: Mikey won't laugh at me! | JJV walk -77,-8 run @0.7 dur=1.0 | VIL2 wave @0.4 dur=1.4 | fx dust JJV @0.9 tex=stone_bricks
+beat wide JJV dur=2.0 | JJV pose angry_fists @0.2 why=по_действию | JJV@0.2: Mikey won't laugh at me! | JJV walk -77,-8 run @0.7 dur=1.0 | VIL2 wave @0.4 dur=1.4 | fx dust JJV @0.9 tex=stone_bricks
 
 === v06 | Укус у фонтана | light=blocky-moon
 cast MIK JJV MIKV
@@ -42,31 +43,33 @@ put MIK -108,16.5,180 carry_front fear
 put JJV -116,16.5,90 vamp_creep smug
 put MIKV off
 beat wide MIK dur=2.0 | MIK walk -108,16.5 run @0.0 dur=0.5 | MIK hold cake scale=0.4 | MIK@0.2: The fountain! Vampires hate water! Right?!
-beat close MIK | MIK hold cake scale=0.4 | MIK pose hold_item_forward @0.2 | MIK: Back! I have a cake and I'm not afraid to use it!
-beat low JJV | JJV lift 0.6 @0.2 | JJV: Mikey... hold still. It won't hurt! | fx spell JJV @0.2 dur=1.4 color=200,30,40
+beat close MIK | MIK hold cake scale=0.4 | MIK pose hold_item_forward @0.2 why=показывает_предмет | MIK: Back! I have a cake and I'm not afraid to use it!
+beat low JJV | JJV: Mikey... hold still. It won't hurt! | fx spell JJV @0.2 dur=1.4 color=200,30,40
 beat wide JJV dur=2.0 | JJV walk -110,16.5 run @0.0 dur=0.6 | touch push JJV MIK @0.7 | fx crit MIK @0.8 | MIK@0.8: [screams] OW! My arm! | fx flash MIK @1.2 color=255,255,255 | cam shake=0.5 shake_t=0.8
 accept slide MIK 4 укус-толчок: Майки отбрасывает, ступни едут вместе с телом
 accept gaze JJV 4 JJ-вампир на бегу смотрит на добычу
 accept gaze JJV 5 JJ в ужасе от сделанного, взгляд на свои руки
-beat face JJV | JJV face fear @0.2 | JJV pose scared_hands_up @0.3 | JJV: Oh no. What did I DO?! | fx sweat JJV @0.4
-beat close MIK | MIK face dizzy @0.1 | MIK pose dizzy_sway @0.2 | fx spell MIK @0.4 dur=1.2 color=200,30,40 | MIK: JJ... I feel funny... | snd note/bass @0.5 -8
-beat full MIKV cast=MIKV | set MIK off | set MIKV at=-108,16.5,180 pose=dizzy_sway face=dizzy | fx poof MIKV @0.1 | fx spell MIKV @0.2 dur=1.2 color=200,30,40 | MIKV@0.6: Whoa... I feel... SPOOKY. | snd random/pop @0.1 -6
-beat close MIKV | MIKV face joy @0.4 | MIKV pose proud_chest_out @0.5 | MIKV: Look at me! I have FANGS! | fx sparkles MIKV @0.6 color=200,30,40
-beat medium JJV | JJV walk -111.8,16.5 @0.1 dur=0.5 | JJV face sad @0.2 | JJV pose sad_slump @0.7 | JJV: Mikey, I'm so sorry... | fx tears JJV @0.5 dur=1.2
-beat close MIKV | MIKV face smug @0.2 | MIKV pose vamp_creep @0.3 | MIKV: Sorry? This is AWESOME! Bleh!
+beat face JJV | JJV face fear @0.2 | JJV: Oh no. What did I DO?! | fx sweat JJV @0.4
+beat close MIK | MIK face dizzy @0.1 | MIK pose dizzy_sway @0.2 why=кружится_голова | fx spell MIK @0.4 dur=1.2 color=200,30,40 | MIK: JJ... I feel funny... | snd note/bass @0.5 -8
+beat full MIKV cast=MIKV | set MIK off | set JJV at=-111.2,16.5,-90 pose=stand_worried | set MIKV at=-108,16.5,180 pose=dizzy_sway face=dizzy | fx poof MIKV @0.1 | fx spell MIKV @0.2 dur=1.2 color=200,30,40 | MIKV@0.6: Whoa... I feel... SPOOKY. | snd random/pop @0.1 -6
+beat close MIKV | MIKV face joy @0.4 | MIKV: Look at me! I have FANGS! | fx sparkles MIKV @0.6 color=200,30,40
+beat medium JJV | JJV face sad @0.2 | JJV pose sad_slump @0.7 why=горюет | JJV: Mikey, I'm so sorry... | fx tears JJV @0.5 dur=1.2
+beat close MIKV | MIKV face smug @0.2 | MIKV: Sorry? This is AWESOME! Bleh!
+accept pause - 10 воздух в конце сцены: пауза для музыки между сценами (оглядки сняты)
 
 === v06b | Торт на вкус как пыль | light=blocky-moon
 cast MIKV JJV
 put MIKV -108,16.5,180 proud_chest_out joy
 put JJV -112,16.5,90 sad_slump sad
-beat medium MIKV | MIKV hold cake scale=0.4 | MIKV pose carry_front @0.3 | MIKV lift 0.3 @1.2 dur=0.4 | MIKV: Fangs AND cake. Best night ever!
-beat close MIKV | MIKV hold cake scale=0.4 | MIKV pose eat_bite @0.2 | fx eat MIKV @0.3 | snd random/eat1 @0.3 -6 | MIKV face surprise @0.9 | MIKV@1.0: ...Huh?
-beat face MIKV | MIKV face cry @0.2 | MIKV pose scared_hands_up @0.3 | MIKV: [gasps] DUST! My cake tastes like DUST! | fx tears MIKV @0.4 dur=1.4
-beat close JJV | JJV face sad @0.2 | JJV pose shrug @0.3 | JJV: Vampires can't taste cake, Mikey.
-beat medium MIKV | MIKV drop | MIKV pose scream_arms_up @0.1 | MIKV: [screams] No cake?! EVER?! | cam shake=0.4 shake_t=0.3 | fx sweat MIKV @0.3
-beat close JJV | JJV face worry @0.2 | JJV pose open_palms_explain @0.3 | JJV: Not if the sun comes up. We need a cure!
-beat face MIKV | MIKV face anger @0.1 | MIKV pose angry_fists @0.2 | MIKV: Then why are we standing here?! CURE! NOW! | fx angry MIKV @0.4
-beat medium MIKV | MIKV face joy @0.6 | MIKV pose look_up @0.5 | MIKV: ...Okay. ONE little flight first.
+beat medium MIKV | MIKV hold cake scale=0.4 | MIKV pose carry_front @0.3 why=по_действию | MIKV: Fangs AND cake. Best night ever!
+beat close MIKV | MIKV hold cake scale=0.4 | MIKV pose eat_bite @0.2 why=ест | fx eat MIKV @0.3 | snd random/eat1 @0.3 -6 | MIKV face surprise @0.9 | MIKV@1.0: ...Huh?
+beat face MIKV | MIKV face cry @0.2 | MIKV: [gasps] DUST! My cake tastes like DUST! | fx tears MIKV @0.4 dur=1.4
+beat close JJV | JJV face sad @0.2 | JJV: Vampires can't taste cake, Mikey.
+beat medium MIKV | MIKV drop | MIKV: [screams] No cake?! EVER?! | cam shake=0.4 shake_t=0.3 | fx sweat MIKV @0.3
+beat close JJV | JJV face worry @0.2 | JJV: Not if the sun comes up. We need a cure!
+beat face MIKV | MIKV face anger @0.1 | MIKV pose angry_fists @0.2 why=по_действию | MIKV: Then why are we standing here?! CURE! NOW! | fx angry MIKV @0.4
+beat medium MIKV | MIKV face joy @0.6 | MIKV pose look_up @0.5 why=смотрит_вверх | MIKV: ...Okay. ONE little flight first.
+accept pause - 8 воздух в конце сцены: пауза для музыки между сценами (оглядки сняты)
 
 === v07 | Обрыв акта 2: вампир Майки и сестра | light=blocky-moon
 cast MIKV JJV VIL2 SISL
@@ -77,16 +80,17 @@ put SISL off
 accept veil MIKV 6 облёт вокруг крутящегося в воздухе Майки: доли секунды за краем фонтана
 accept empty_black - 6 миг облёта у края фонтана
 accept lens - 6 облёт касается края фонтана
-beat wide MIKV dur=2.2 | MIKV lift 1.5 @0.2 dur=0.8 | MIKV pose cheer_arms_up @0.3 | MIKV@0.3: I can FLY! Kind of! A little! | fx sparkles MIKV @0.6
+beat wide MIKV dur=2.2 | MIKV lift 1.5 @0.2 dur=0.8 | MIKV@0.3: I can FLY! Kind of! A little! | fx sparkles MIKV @0.6
 beat medium VIL2 | VIL2 walk -100,16.5 @0.1 dur=0.8 | VIL2 face surprise @0.8 | VIL2: Hmm? | snd mob/villager/idle1 @0.3 -8
-beat low MIKV | MIKV walk -103,16.5 @0.0 dur=0.4 | MIKV pose scream_arms_up @0.5 | MIKV: BOO! | cam punch=0.25 punch_t=0.5
-beat wide VIL2 dur=1.8 | VIL2 walk -86,18 run @0.1 dur=1.0 | VIL2@0.2: Hmm! Hmm! Hmm! | fx dust VIL2 @0.3 tex=stone_bricks | MIKV pose laugh_bend @0.5
-beat close JJV | JJV face anger @0.2 | JJV pose angry_fists @0.3 | JJV: Mikey! The cure! Sunrise! FOCUS!
+beat low MIKV | MIKV walk -103,16.5 @0.0 dur=0.4 | MIKV pose scream_arms_up @0.5 why=пугает_жителя | MIKV: BOO!
+beat wide VIL2 dur=1.8 | VIL2 walk -86,18 run @0.1 dur=1.0 | VIL2@0.2: Hmm! Hmm! Hmm! | fx dust VIL2 @0.3 tex=stone_bricks | MIKV pose laugh_bend @0.5 why=по_действию
+beat close JJV | JJV face anger @0.2 | JJV pose angry_fists @0.3 why=по_действию | JJV: Mikey! The cure! Sunrise! FOCUS!
 accept lens - 6 один кадр облёта: объектив касается края блока фонтана
 accept sight MIKV 6 один кадр облёта у фонтана
-beat medium MIKV | MIKV lift 0.8 @0.2 | MIKV turn 360 @0.3 dur=1.0 | MIKV: Relax! Look, I can spin in the air! | fx sparkles MIKV @0.6
+beat medium MIKV | MIKV lift 0.8 @0.2 | MIKV turn 360 @0.3 dur=1.0 why=кружится_в_воздухе | MIKV: Relax! Look, I can spin in the air! | fx sparkles MIKV @0.6
 beat close MIKV | MIKV face joy @0.2 | MIKV: Right, right! Cure first. Cake after!
 beat full SISL cast=SISL,MIKV,JJV,VIL2 | set SISL at=-90,17.5,90 pose=stand_worried face=surprise | SISL walk -100,17.5 @0.1 dur=0.8 | SISL: JJ? Mikey? Why are you in capes at two in the morning?!
 beat face MIKV | MIKV face love @0.2 | fx spell MIKV @0.3 dur=1.0 color=200,30,40 | MIKV: JJ... your sister smells like... CUPCAKES. | snd note/bass @0.5 -6
 accept gaze MIKV 10 Майки-вампир бросается к сестре и смотрит на неё, не на JJ
-beat wide MIKV dur=2.0 | MIKV walk -103.5,16.5 run @0.1 dur=0.6 | MIKV pose vamp_creep @0.2 | SISL pose scared_hands_up @0.3 | SISL@0.4: [screams] JJ! | JJV@0.9: Mikey, NO! | fx flash MIKV @1.2 color=200,30,40 | snd note/bassattack @1.2 -3 | fx land JJV @2.0
+beat wide MIKV dur=2.0 | MIKV walk -103.5,16.5 run @0.1 dur=0.6 | MIKV pose vamp_creep @0.2 why=крадётся_к_жертве | SISL pose cower @0.3 why=сжимается_от_страха | SISL@0.4: [screams] JJ! | JJV@0.9: Mikey, NO! | fx flash MIKV @1.2 color=200,30,40 | snd note/bassattack @1.2 -3 | fx land JJV @2.0
+accept pause - 10 воздух в конце сцены: пауза для музыки между сценами (оглядки сняты)
