@@ -275,8 +275,9 @@ class Body:
 
 
 # ---------------------------------------------------------------- props
-def atlas_mesh(name, d, atlas, fill):
-    """a mesh of the library (meshes/blocky_*.json: positions, uvs of the atlas, colors, indices, light)"""
+def atlas_mesh(name, d, atlas, fill, material=None):
+    """a mesh of the library (meshes/blocky_*.json: positions, uvs of the atlas, colors, indices, light); `material`
+    in place of the atlas's for a mesh with a picture of its own (an item of the game, a creature)"""
     P = np.asarray(d['positions'], np.float64).reshape(-1, 3)
     I = np.asarray(d['indices'], np.int64).reshape(-1, 3)
     V = np.stack([P[:, 0], -P[:, 2], P[:, 1]], axis=1) / STUD
@@ -291,9 +292,25 @@ def atlas_mesh(name, d, atlas, fill):
     col.data.foreach_set('color', np.concatenate([Cc, np.ones((Cc.shape[0], 1), np.float32)], axis=1).ravel())
     ao = me.color_attributes.new('ao', 'FLOAT_COLOR', 'CORNER')
     ao.data.foreach_set('color', np.ones(Cc.shape[0] * 4, np.float32))
-    me.materials.append(_atlas_material(atlas, fill=fill))
+    me.materials.append(material or _atlas_material(atlas, fill=fill))
     me.update()
     return me
+
+
+def seen_share(png, uvs, indices):
+    """the share of a mesh's triangles whose middle falls on a pixel you can see (alpha over a half) of its picture: a prop
+    whose picture is all air there is drawn and not seen (03.12, video 9 c02: the potion took the atlas)"""
+    img = bpy.data.images.load(png, check_existing=True)
+    w, h = img.size
+    if not w or not h or not uvs:
+        return 0.0
+    px = np.empty(w * h * 4, np.float32)
+    img.pixels.foreach_get(px)
+    A = px.reshape(h, w, 4)[:, :, 3]
+    UV = np.asarray(uvs, np.float64).reshape(-1, 2)[np.asarray(indices, np.int64).reshape(-1, 3)].mean(axis=1)
+    x = np.clip((UV[:, 0] * w).astype(int), 0, w - 1)
+    y = np.clip(((1.0 - UV[:, 1]) * h).astype(int), 0, h - 1)          # rows of the file top down, Blender's bottom up
+    return float((A[y, x] > 0.5).mean())
 
 
 class Props:
@@ -301,6 +318,18 @@ class Props:
         self.lib, self.atlas, self.fill = lib, atlas, fill
         self.track = {}
         self.missing = set()
+        self.blank = {}                           # a prop whose picture is mostly air where its uvs fall: name -> share seen
+
+    def picture(self, name):
+        """the picture of a prop: its own (props/<name>.json textureId: an item of the game, a creature) or the atlas"""
+        f = os.path.join(self.lib, 'props', f'{name}.json')
+        try:
+            with open(f, encoding='utf-8') as fh:
+                tex = (json.load(fh).get('parts') or [{}])[0].get('textureId')
+        except (OSError, ValueError):
+            tex = None
+        png = _img(self.lib, tex) if tex else None
+        return png if png and os.path.exists(png) and os.path.abspath(png) != os.path.abspath(self.atlas) else None
 
     def obj(self, pid, asset):
         if pid in self.track:
@@ -313,7 +342,14 @@ class Props:
             return None
         with open(f, encoding='utf-8') as fh:
             d = json.load(fh)
-        o = new_object(f'prop.{pid}', atlas_mesh(f'prop.{name}', d, self.atlas, self.fill))
+        own = self.picture(name)
+        mat = skin_material(own, True) if own else None
+        share = seen_share(own or self.atlas, d.get('uvs') or [], d.get('indices') or [])
+        # (an item of the game is pressed out of its opaque pixels: all its uvs fall on a pixel seen; on the atlas the
+        # potion's fell on 38%. Glass and leaves of a block prop may stay under: a warning, read it with the sheet)
+        if share < 0.8:
+            self.blank[name] = round(share, 2)
+        o = new_object(f'prop.{pid}', atlas_mesh(f'prop.{name}', d, self.atlas, self.fill, material=mat))
         self.track[pid] = Track(o)
         return self.track[pid]
 
@@ -674,7 +710,7 @@ def build(states_dir, bodies_json, lib, cache, fill=0.06, margin=None, frames=No
     fx.write()
     scene.frame_start, scene.frame_end = fr[0], fr[-1]
     info = {'zone': z['id'], 'tris': int(tris), 'frames': len(S), 'actors': [k for k, v in actors.items() if v],
-            'props_missing': sorted(props.missing), 'night': is_night(S[len(S) // 2]['light']),
+            'props_missing': sorted(props.missing), 'props_blank': props.blank, 'night': is_night(S[len(S) // 2]['light']),
             'fx_boxes': len(fx.track), 'labels_skipped': sum(len(s.get('labels', [])) for s in S),
             'headroom_deg': turned}
     print('SCENE', json.dumps(info, ensure_ascii=False))
