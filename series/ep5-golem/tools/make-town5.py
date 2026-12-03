@@ -193,6 +193,8 @@ PROPS = {
     'bell_post': prop([[0, y, 0, 'dark_oak_fence'] for y in range(0, 4)] + [[0, 4, 0, 'dark_oak_planks'], [1, 4, 0, 'dark_oak_planks'], [1, 3, 0, 'gold_block']], [0.5, 0.0, 0.5]),
     # the elder's door (taken off its frame in act 5; no iron door in the engine: a spruce one)
     'iron_door': prop([[0, 0, 0, 'spruce_door[half=lower,facing=south,hinge=left]'], [0, 1, 0, 'spruce_door[half=upper,facing=south,hinge=left]']], [0.5, 0.0, 0.09375]),
+    # the haystack the golem swings a pillager into (40, 8): hay blocks, two high
+    'haystack': prop(box(0, 0, 0, 2, 1, 2, 'hay_block[axis=y]'), [1.5, 0.0, 1.5]),
     # the sign of JJ's and Papa Iron's house
     'house_sign': prop([[0, 0, 0, 'oak_fence'], [2, 0, 0, 'oak_fence']] + [[x, 1, 0, 'oak_planks'] for x in range(0, 3)], [1.5, 0.0, 0.5]),
     # things in the hands (the game's items)
