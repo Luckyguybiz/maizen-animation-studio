@@ -17,6 +17,7 @@ beat close BJJ | BJJ: A bone? For breakfast? Where's the porridge? | BJJ face su
 beat medium PUP | PUP walk 114,-55.5 @0.1 | PUP pose wolf_lie @0.8 why=по_действию | PUP: Arf! Arf! | snd mob/wolf/bark3 @0.2 -7 | fx eat PUP @1.0
 beat medium BJJ az=30 | BJJ hold bone scale=0.5 | BJJ pose eat_bite @0.3 why=кусает_кость | BJJ: OW! My tooth! My only good tooth! | BJJ face cry @0.6 | fx crit BJJ @0.6 | snd damage/hit1 @0.6 -8
 beat full BJJ | BJJ: I miss the bad rule. Porridge first, cookie after. | BJJ pose sad_slump @0.3 why=скучает | BJJ face sad @0.2 | fx tears BJJ @0.6 dur=1.4
+accept slide BJJ 2 сидит на земле: смена позы сидя (грустит)
 
 === s12 | Лунная скала: урок воя | light=blocky-sunset ground=stone
 cast BJJ ALPHA PUP LUNA
@@ -33,6 +34,11 @@ beat medium BJJ az=-25 | BJJ: Too quiet? Okay. I do it like Dada calls me for di
 beat wide BJJ dur=2.8 | BJJ@0.2: [shouts] AWOOOOOO! | BJJ pose scream_arms_up @0.2 why=воет | cam shake=0.6 shake_t=0.3 | fx sweep BJJ @0.4 | snd mob/wolf/howl1 @0.3 0 | ALPHA pose wolf_lie @0.9 why=по_действию | PUP pose wolf_lie @0.9 why=по_действию
 beat close ALPHA | ALPHA: Hrrr... | ALPHA pose wolf_lie @0.0 why=по_действию | fx dizzy ALPHA @0.2 dur=1.4 | snd mob/wolf/whine2 @0.2 -6
 beat face BJJ | BJJ: [laughs] I'm the loudest wolf in the world! | BJJ face laugh @0.1 | fx sparkles BJJ @0.3
+accept pause - 9 воздух в конце сцены: пауза для музыки между сценами
+accept pause - 1 вожак воет: вой звучит всю паузу, малыш слушает
+accept pause - 7 малыш воет во всё горло: вой звучит, волки ложатся и закрывают уши
+accept slide BJJ 7 сидит на земле и воет во всё горло
+accept slide BJJ 8 сидит на земле и воет во всё горло
 
 === s13 | Луг: охота на курицу | light=blocky-plain ground=grass_block_top
 cast BJJ PUP LUNA CHK
@@ -49,6 +55,8 @@ beat medium BJJ | set BJJ pose=sit_ground | BJJ: Why is lunch looking at me like
 beat wide BJJ dur=2.4 | CHK walk 47,-56 run @0.1 | touch push CHK BJJ @0.9 | BJJ@1.0: Ow! Ow! It bites! | BJJ pose flinch @0.9 why=курица_клюёт | snd damage/hit1 @0.9 -8 | snd damage/hit2 @1.4 -8
 beat side BJJ | BJJ walk 60,-62 70,-50 run @0.0 | CHK walk 56,-60 66,-51 run @0.2 | BJJ: [screams] The food is angry! THE FOOD IS ANGRY! | BJJ pose run_scared @0.0 why=убегает | fx dust BJJ @0.3 tex=dirt
 beat wide BJJ dur=2.2 | BJJ walk 72,-40 70,-28 run @0.0 | CHK walk 70,-44 @0.2 | BJJ@0.2: Help! I'm being hunted by lunch! | fx dust BJJ @0.4 tex=dirt
+accept pause - 9 воздух в конце сцены: пауза для музыки между сценами
+accept wall BJJ 8 курица гонится вплотную за малышом
 
 === s14 | Пруд: малыш Майки | light=blocky-plain ground=grass_block_top
 cast BJJ BMK
@@ -66,6 +74,18 @@ beat medium BMK | BMK: Wolves don't wear headphones. | BMK face smug @0.2
 beat face BJJ | BJJ: This wolf does. | BJJ face smug @0.1 | fx sparkles BJJ @0.3
 beat medium BMK | BMK: I'm Mikey. I live here. Alone. Just me and my rock, Rocky. | BMK face sad @1.4
 beat wide BJJ dur=2.4 | BJJ: Come with me! My pack has lots of fluffy pillows! | BMK lift 0.4 @1.2 | BMK@1.4: A pack?! | BMK face joy @1.2
+accept pause - 11 воздух в конце сцены: пауза для музыки между сценами
+accept wall BMK 2 Майки сидит на кувшинке в пруду
+accept wall BMK 3 Майки сидит на кувшинке в пруду
+accept wall BMK 4 Майки сидит на кувшинке в пруду
+accept wall BMK 5 Майки сидит на кувшинке в пруду
+accept wall BMK 6 Майки сидит на кувшинке в пруду
+accept wall BMK 7 Майки сидит на кувшинке в пруду
+accept wall BMK 8 Майки сидит на кувшинке в пруду
+accept wall BMK 9 Майки сидит на кувшинке в пруду
+accept wall BMK 10 Майки сидит на кувшинке в пруду
+accept wall BMK 11 Майки сидит на кувшинке в пруду
+accept slide BJJ 2 падает у пруда и садится
 
 === s15 | Майки хочет в стаю | light=blocky-plain ground=grass_block_top
 cast BJJ BMK ALPHA PUP BMKS
@@ -77,25 +97,27 @@ beat wide BJJ dur=2.4 | BJJ: Everybody! This is Mikey. He's a wolf too. A green 
 beat close ALPHA | ALPHA: Grrr? | snd mob/wolf/growl1 @0.1 -7 | ALPHA walk 115,-33 @0.4
 beat medium BJJ | BJJ: It's the test! Quick, do the howl! | BJJ face joy @0.1
 beat close BMK | BMK: The howl. Right. Easy. [squeaks] Awoo? | BMK face worry @0.9 | snd note/flute @1.4 -8
-beat medium BJJ az=-30 | BJJ: He has a cold! Mikey, do the fetch! Wolves love fetch! | BJJ hold stick scale=0.5 | BJJ pose throw_up_r @0.8 why=бросает_палку
+beat medium BJJ az=-30 | BJJ: He has a cold! Mikey, do the fetch! Wolves love fetch! | BJJ hold stick scale=0.5 | BJJ pose throw_up_r @0.8 why=бросает_палку | BJJ pose stand_smile @1.9 why=палка_брошена
 beat wide BMK dur=2.6 | BMK walk 117,-26 @0.3 dur=2.2 | BMK: I'm fetching! Look at me go! I'm so fast! | BMK pose run_scared @0.2 why=бежит_за_палкой | snd note/banjo @0.3 -10
 beat face ALPHA | ALPHA: GRRR! | ALPHA pose wolf_snarl @0.1 why=по_действию | snd mob/wolf/growl2 @0.1 -4 | cam punch=0.2 punch_t=0.3
 beat full BMK cast=BMKS,PUP | set BMK off | set BMKS at=117,-26,0 | BMK@0.1: Nope! Nobody's home! | fx poof BMKS @0.1 | snd random/pop @0.1 -5
 beat wide PUP dur=2.4 | PUP walk 118,-27 @0.1 | touch push PUP BMKS @0.7 | BMKS walk 123,-22 @0.8 dur=1.2 | BMK@0.9: Hey! I'm not a ball! | PUP: Arf! Arf! | snd mob/wolf/bark3 @0.2 -6
 beat medium BJJ | BJJ: [laughs] He likes you! You're his favourite ball! | BJJ face laugh @0.1
 beat medium BMKS cast=BMKS,PUP | PUP pose wolf_lie @0.2 why=по_действию | BMK: ...Okay. Maybe I'm a little bit a ball. | fx hearts PUP @0.4 dur=1.4 rate=1.5
+accept pause - 11 воздух в конце сцены: пауза для музыки между сценами
 
 === s16 | Деревня: папа и рисунок | light=blocky-plain ground=dirt_path_top
 cast DAD VIL VIL2
-put DAD -52,15,-90 hold_item_forward worry
+put DAD -52,15,-90 stand_worried worry
 put VIL -45,21,0 stand_smile calm
 put VIL2 -40,13,90 stand_neutral calm
-beat wide DAD dur=2.4 | DAD hold drawing scale=0.5 | DAD walk -47,16 @0.2 | DAD: Excuse me! Have you seen my son? I drew him! | snd mob/villager/idle1 @1.6 -8
+beat wide DAD dur=2.4 | DAD hold drawing scale=0.5 | DAD walk -47,16 @0.2 | DAD pose hold_item_forward @1.3 why=показывает_рисунок | DAD: Excuse me! Have you seen my son? I drew him! | snd mob/villager/idle1 @1.6 -8
 beat close VIL | VIL: Hmm? Hmm-hmm? | VIL face surprise @0.3 | snd mob/villager/idle2 @0.2 -6
-beat medium DAD | DAD hold drawing scale=0.5 | DAD: No, it's not a potato! It's a baby. With headphones! | DAD face anger @0.2 | fx angry DAD @0.4
+beat medium DAD | DAD hold drawing scale=0.5 | DAD: No, it's not a potato! It's a baby. With headphones! | DAD pose hold_item_forward @0.2 why=показывает_рисунок | DAD face anger @0.2 | DAD pose stand_worried @2.2 why=опускает_рисунок | fx angry DAD @0.4
 beat medium DAD az=30 | DAD: Think, Daddy, think. What does JJ love most in the world? | DAD walk -49,17 @1.0
 beat close DAD | DAD face joy @0.2 | DAD: COOKIES! I'll leave a cookie trail, all the way home! | fx emote DAD @0.2 icon=idea dur=1.2 | snd note/pling @0.2 -5
 beat wide DAD dur=2.4 | DAD: I'll take all of them! Every cookie you have! | DAD pose show_money_r @0.3 why=платит | VIL@1.2: Hmm-hmm! | fx sparkles VIL @1.0 color=80,220,120
+accept pause - 6 воздух в конце сцены: пауза для музыки между сценами
 
 === s17 | Тропа из печенья | light=blocky-plain ground=grass_block_top
 cast DAD BMK BMKS
@@ -114,6 +136,7 @@ beat face BMK | BMK: Best. Day. Of my life. | BMK face love @0.1 | fx hearts BMK
 beat full DAD | DAD turn 180 @0.3 dur=0.5 | DAD face surprise @0.9 | DAD: Hm? Where did my cookies go? | fx emote DAD @1.0 icon=question dur=1.2
 beat close BMK cast=BMKS | set BMK off | set BMKS at=21,66,0 | BMK@0.2: [whispers] I'm a rock. A rock full of cookies. | fx sweat BMKS @0.3
 beat medium DAD | DAD: Strange forest. Even the rocks look fat here. | DAD face worry @0.2 | DAD turn 180 @1.6 dur=0.5
+accept pause - 10 воздух в конце сцены: пауза для музыки между сценами
 
 === s18 | Пикник: охота на торт | light=blocky-plain ground=grass_block_top
 cast BJJ LUNA VIL VIL2
@@ -149,6 +172,7 @@ beat full BJJ cast=BJJW | set BJJ off | set BJJW at=115,-33,0 pose=stand_smile f
 beat close BJJW | BJJW: Look, Mikey... I mean, look, everybody! I have ears! | BJJW face joy @0.1
 beat wide ALPHA dur=2.6 | ALPHA pose wolf_howl @0.2 why=по_действию | ALPHA: Awooooo! | snd mob/wolf/howl1 @0.2 -3 | LUNA pose wolf_howl @0.6 why=по_действию | PUP pose wolf_howl @0.8 why=по_действию | BJJW@1.2: AWOOO! | BJJW pose scream_arms_up @1.1 why=воет_со_стаей
 beat face BJJW | BJJW: I'm in the pack. I'm really in the pack! | BJJW face joy @0.1 | fx hearts BJJW @0.3 dur=1.4 rate=2
+accept pause - 11 воздух в конце сцены: пауза для музыки между сценами
 
 === s19b | Одна луна на двоих | light=blocky-moon ground=stone
 cast BJJW LUNA DAD
@@ -164,6 +188,7 @@ beat wide DAD cast=DAD dur=2.4 | DAD hold baby_shoe scale=0.35 | DAD@0.3: One, t
 beat close DAD | DAD hold baby_shoe scale=0.35 | DAD: ...seven, ten. That's how you count them, right, son? | DAD face sad @0.2 | fx tears DAD @0.8 dur=1.6
 beat face DAD | DAD: [whispers] Good night, little one. Wherever you are. | DAD face closed @1.4
 beat wide DAD dur=2.2 | DAD pose jolt_startle @0.9 why=слышит_вой | snd mob/wolf/howl1 @0.5 -5 | DAD@1.0: That howl... it sounded so small.
+accept posehold BJJW 4 считает звёзды
 
 === s20 | Обрыв: ловушки и «мальчик-волк» | light=blocky-moon ground=grass_block_top
 cast BOSS PIL PIL2 BJJW
@@ -173,7 +198,7 @@ put PIL2 100,-28,90 carry_front calm
 put BJJW 150,-70,180,7.5 stand_smile joy
 prop cage_trap 104,0,-24 0 1
 beat wide BOSS dur=2.6 | BOSS: Quiet, you turnips! The den is right behind those trees. | snd note/bass @0.3 -8
-beat medium PIL2 | PIL2 hold steak scale=0.45 | PIL2: One juicy steak in the cage, Boss. No wolf can say no! | PIL2 pose hold_item_forward @0.3 why=показывает_стейк | PIL2 face smug @0.3
+beat medium PIL2 | PIL2 hold steak scale=0.45 | PIL2: One juicy steak in the cage, Boss. No wolf can say no! | PIL2 pose hold_item_forward @0.3 why=показывает_стейк | PIL2 face smug @0.3 | PIL2 pose carry_front @2.3 why=держит_стейк
 beat medium PIL az=30 | PIL face surprise @0.2 | PIL: Boss. BOSS. Look at the rock. What is THAT? | fx emote PIL @0.3 icon=exclaim dur=1.0
 beat wide BJJW cast=BJJW dur=2.4 | BJJW pose scream_arms_up @0.3 why=воет_на_скале | BJJW@0.3: AWOOOO! | snd mob/wolf/howl2 @0.3 -4 | fx sparkles BJJW @0.6 color=255,255,220
 beat close PIL2 | PIL2: A wolf with... headphones? | fx emote PIL2 @0.3 icon=question dur=1.0
