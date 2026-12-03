@@ -367,8 +367,10 @@ export function buildScene(sc, takes, opts = {}) {
   // the cuts livelier (the owner, #20: «рывок камеры, наезд или облёт на склейке»): where the hero of the frame changes,
   // every other such cut comes in with a short whip of the lens (10 degrees settling in 0.22 s, by turns from the left
   // and the right); a face that turns to surprise or fear in a medium or wider shot gets a quick push in at that moment
+  // (off since 03.12.2026, the owner on the Takuto reference: a static lens and a cut, no whip and no push on a face;
+  // MAIZEN_WHIP=1 brings the old cuts back; as video 10's stage)
   let heroWas = null, whips = 0;
-  for (const s of plan.shots) {
+  if (process.env.MAIZEN_WHIP === '1') for (const s of plan.shots) {
     const c = s.cam ?? {}, hero = c.on ?? null, rigged = c.rig !== undefined;
     if (rigged && heroWas !== null && hero !== heroWas && whips++ % 2 === 0) Object.assign(c, { whip_deg: 10, whip_dur: 0.22, whip_dir: whips % 4 === 1 ? 'left' : 'right' });
     heroWas = hero;
