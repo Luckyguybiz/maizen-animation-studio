@@ -494,6 +494,12 @@
      "face": "anger",
      "act": [
       {
+       "t": 0.1,
+       "pose": "cower",
+       "dur": 0.35,
+       "ease": "smooth"
+      },
+      {
        "t": 0.2,
        "pose": "angry_fists",
        "dur": 0.35,
@@ -632,7 +638,7 @@
       -18,
       126.87
      ],
-     "pose": "angry_fists",
+     "pose": "cower",
      "face": "anger"
     },
     "SISP": {
@@ -754,7 +760,7 @@
       -18,
       126.87
      ],
-     "pose": "angry_fists",
+     "pose": "cower",
      "face": "anger"
     },
     "SISP": {
@@ -876,7 +882,7 @@
       -18,
       126.87
      ],
-     "pose": "angry_fists",
+     "pose": "cower",
      "face": "anger"
     },
     "SISP": {
@@ -918,7 +924,7 @@
     "on": "SISP",
     "rig": "close",
     "auto": false,
-    "az": 40,
+    "az": -40,
     "dist": 0.9
    },
    "fx": [
@@ -1029,7 +1035,7 @@
       -18,
       135
      ],
-     "pose": "angry_fists",
+     "pose": "cower",
      "face": "anger"
     },
     "SISP": {
@@ -1056,6 +1062,12 @@
         ]
        ],
        "dur": 1.4
+      },
+      {
+       "t": 1.5,
+       "pose": "evil_rub_hands",
+       "dur": 0.35,
+       "ease": "smooth"
       }
      ]
     }
@@ -1162,7 +1174,7 @@
       -18,
       135
      ],
-     "pose": "angry_fists",
+     "pose": "cower",
      "face": "anger",
      "props": [
       {
@@ -1190,7 +1202,7 @@
       4,
       -36.027
      ],
-     "pose": "hold_up_trophy",
+     "pose": "evil_rub_hands",
      "face": "laugh",
      "props": [
       {
@@ -1347,7 +1359,7 @@
       4,
       28.301
      ],
-     "pose": "hold_up_trophy",
+     "pose": "evil_rub_hands",
      "face": "laugh",
      "props": [
       {
@@ -1511,7 +1523,7 @@
       4,
       28.301
      ],
-     "pose": "hold_up_trophy",
+     "pose": "evil_rub_hands",
      "face": "laugh",
      "props": [
       {
@@ -1668,7 +1680,7 @@
       4,
       -36.027
      ],
-     "pose": "hold_up_trophy",
+     "pose": "evil_rub_hands",
      "face": "laugh",
      "props": [
       {
@@ -1680,11 +1692,10 @@
    },
    "cam": {
     "on": "MIKP",
-    "rig": "face",
+    "rig": "close",
     "auto": false,
     "az": -14,
-    "dist": 1.1,
-    "aim": -0.45,
+    "dist": 0.9,
     "whip_deg": 10,
     "whip_dur": 0.18,
     "whip_dir": "left"
@@ -1847,7 +1858,7 @@
       4,
       -36.027
      ],
-     "pose": "hold_up_trophy",
+     "pose": "evil_rub_hands",
      "face": "laugh",
      "props": [
       {
@@ -1859,10 +1870,11 @@
    },
    "cam": {
     "on": "MIKP",
-    "rig": "close",
+    "rig": "face",
     "auto": false,
-    "az": 20,
-    "dist": 0.9
+    "az": 14,
+    "dist": 1.1,
+    "aim": -0.45
    },
    "light": "blocky-plain",
    "gaze": {
@@ -2081,9 +2093,10 @@
  ],
  "_notes": [
   "план 2: длинный план с репликой разрезан на 2.10 с ракурсом medium",
+  "план 4: поза angry_fists у MIKP держится 4.0 с и дальше (с 2.5 с): верни позу после действия (pose rest) или poseBack в опциях стейджера",
   "план 5: длинный план с репликой разрезан на 1.17 с ракурсом medium",
   "план 10: длинный план с репликой разрезан на 1.80 с ракурсом medium",
-  "план 12: длинный план с репликой разрезан на 1.47 с ракурсом medium"
+  "план 12: длинный план с репликой разрезан на 1.47 с ракурсом close"
  ],
  "_beatOf": [
   0,

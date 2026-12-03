@@ -536,11 +536,10 @@
    },
    "cam": {
     "on": "MIKP",
-    "rig": "face",
+    "rig": "close",
     "auto": false,
     "az": -14,
-    "dist": 1.1,
-    "aim": -0.45
+    "dist": 0.9
    },
    "fx": [
     {
@@ -1015,7 +1014,7 @@
    ]
   },
   {
-   "dur": 1.3666666666666667,
+   "dur": 2.566666666666667,
    "at": [
     0,
     0,
@@ -1160,170 +1159,6 @@
    ]
   },
   {
-   "dur": 1.2,
-   "at": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "actors": {
-    "JJP": {
-     "place": [
-      32,
-      44,
-      14.036
-     ],
-     "pose": "stand_worried",
-     "face": "worry"
-    },
-    "MIKP": {
-     "place": [
-      38,
-      47,
-      45
-     ],
-     "pose": "fall_forward",
-     "face": "fear"
-    },
-    "GRD2": {
-     "place": [
-      40,
-      44,
-      66.038
-     ],
-     "pose": "jolt_startle",
-     "face": "anger"
-    },
-    "SISP": {
-     "place": [
-      31,
-      40,
-      -165.964
-     ],
-     "pose": "evil_rub_hands",
-     "face": "anger",
-     "props": [
-      {
-       "kind": "spellbook",
-       "hand": "Right"
-      }
-     ],
-     "act": [
-      {
-       "t": -1.167,
-       "pose": "hold_item_forward",
-       "dur": 0.35,
-       "ease": "smooth",
-       "why": "показывает_предмет"
-      }
-     ]
-    }
-   },
-   "cam": {
-    "on": "GRD2",
-    "eye": [
-     37.969,
-     4.4,
-     41.675
-    ],
-    "look": [
-     40,
-     4,
-     44
-    ],
-    "fov": 40,
-    "talk": 8,
-    "alt": {
-     "eye": [
-      36.913,
-      4.4,
-      44.051
-     ],
-     "look": [
-      40,
-      4,
-      44
-     ]
-    }
-   },
-   "light": "blocky-plain",
-   "gaze": {
-    "on": "SISP",
-    "who": [
-     "JJP",
-     "MIKP",
-     "GRD2"
-    ]
-   },
-   "continued": true,
-   "fx": [
-    {
-     "type": "flash",
-     "on": "SISP",
-     "t": -0.767,
-     "color": [
-      255,
-      40,
-      60
-     ],
-     "seed": 1048
-    }
-   ],
-   "props": [
-    {
-     "kind": "cake_set",
-     "at": [
-      51,
-      2.5,
-      42
-     ],
-     "yaw": 0,
-     "scale": 0.85
-    },
-    {
-     "kind": "cake_set",
-     "at": [
-      51,
-      2.5,
-      48
-     ],
-     "yaw": 0,
-     "scale": 0.85
-    },
-    {
-     "kind": "tunnel_hole",
-     "at": [
-      16,
-      0,
-      60
-     ],
-     "yaw": 0,
-     "scale": 0.65
-    },
-    {
-     "kind": "crate",
-     "at": [
-      43,
-      0,
-      58
-     ],
-     "yaw": 0,
-     "scale": 0.65
-    },
-    {
-     "kind": "alarm_lamp",
-     "at": [
-      46,
-      0,
-      30
-     ],
-     "yaw": 0,
-     "scale": 0.75
-    }
-   ]
-  },
-  {
    "dur": 4.533,
    "at": [
     0,
@@ -1347,7 +1182,7 @@
       },
       {
        "t": 2.42,
-       "lift": 0.1,
+       "lift": 0.14,
        "dur": 0.45
       },
       {
@@ -1398,11 +1233,10 @@
    },
    "cam": {
     "on": "JJP",
-    "rig": "face",
+    "rig": "close",
     "auto": false,
     "az": -40,
-    "dist": 0.9,
-    "aim": -0.45
+    "dist": 0.9
    },
    "fx": [
     {
@@ -1411,7 +1245,7 @@
      "t": 0.1,
      "key": "face fear",
      "auto": true,
-     "seed": 1310
+     "seed": 1179
     }
    ],
    "light": "blocky-plain",
@@ -1602,8 +1436,8 @@
  ],
  "_notes": [
   "план 2: объектив close заменён на medium: поза jolt_startle кидает руки к объективу",
-  "план 5: длинный план с репликой разрезан на 0.93 с ракурсом medium",
-  "план 8: разговор SISP 2.2 с разрезан на 2 планов: слушатель GRD2, общий план, говорящий"
+  "план 3: поза jolt_startle у GRD2 держится 3.4 с и дальше (с 2.2 с): верни позу после действия (pose rest) или poseBack в опциях стейджера",
+  "план 5: длинный план с репликой разрезан на 0.93 с ракурсом medium"
  ],
  "_beatOf": [
   0,
@@ -1613,7 +1447,6 @@
   4,
   4,
   5,
-  6,
   6,
   7
  ],
