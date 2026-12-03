@@ -1,16 +1,44 @@
 {
  "0": {},
  "1": {
-  "dur": 1.6
+  "dur": 1.6,
+  "acts": {
+   "MIKP": [
+    {
+     "t": 0.0,
+     "pose": "fall_forward",
+     "dur": 0.1
+    }
+   ]
+  }
  },
  "2": {
   "lens": "full",
   "az": -40,
-  "_try": 99
+  "_try": 99,
+  "acts": {
+   "MIKP": [
+    {
+     "t": 0.0,
+     "pose": "fall_forward",
+     "dur": 0.1
+    }
+   ]
+  }
  },
  "4": {
   "_try": 0,
-  "az": 55
+  "az": 20,
+  "acts": {
+   "MIKP": [
+    {
+     "t": 0.1,
+     "pose": "stand_worried",
+     "dur": 0.35,
+     "ease": "smooth"
+    }
+   ]
+  }
  },
  "5": {
   "_try": 1,
@@ -40,10 +68,27 @@
   {
    "gap": "slide MIKP@4",
    "why": "Майки вскакивает после падения (scared_hands_up): шаг на месте"
+  },
+  {
+   "gap": "posehold MIKP@1",
+   "why": "Майки упал с ящиком и лежит на полу до «Sorry, crate...», потом встаёт"
+  },
+  {
+   "gap": "slide MIKP@5",
+   "why": "Майки встаёт с пола после падения: ступни идут при подъёме"
   }
  ],
  "3": {
   "lens": "medium",
-  "az": -14
+  "az": -14,
+  "acts": {
+   "MIKP": [
+    {
+     "t": 0.0,
+     "pose": "fall_forward",
+     "dur": 0.1
+    }
+   ]
+  }
  }
 }

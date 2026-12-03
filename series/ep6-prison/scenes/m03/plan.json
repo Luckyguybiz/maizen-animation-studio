@@ -200,7 +200,7 @@
      "act": [
       {
        "t": 1.2,
-       "pose": "cower",
+       "pose": "rest",
        "dur": 0.35,
        "ease": "smooth"
       }
@@ -227,10 +227,7 @@
     "rig": "medium",
     "auto": false,
     "az": -55,
-    "dist": 1,
-    "whip_deg": 10,
-    "whip_dur": 0.18,
-    "whip_dir": "left"
+    "dist": 1
    },
    "fx": [
     {
@@ -332,7 +329,7 @@
      "act": [
       {
        "t": -0.767,
-       "pose": "cower",
+       "pose": "rest",
        "dur": 0.35,
        "ease": "smooth"
       }
@@ -457,7 +454,6 @@
       -20,
       -180
      ],
-     "pose": "cower",
      "face": "anger",
      "act": [
       {
@@ -489,7 +485,7 @@
     "on": "JJP",
     "rig": "close",
     "auto": false,
-    "az": -20,
+    "az": -55,
     "dist": 0.9
    },
    "fx": [
@@ -587,7 +583,6 @@
       -20,
       -180
      ],
-     "pose": "cower",
      "face": "anger",
      "act": [
       {
@@ -719,7 +714,6 @@
       -22,
       -56.31
      ],
-     "pose": "cower",
      "face": "surprise",
      "act": [
       {
@@ -863,7 +857,7 @@
       },
       {
        "t": 1.3,
-       "pose": "cower",
+       "pose": "rest",
        "dur": 0.35,
        "ease": "smooth"
       }
@@ -1005,7 +999,7 @@
       },
       {
        "t": 0.133,
-       "pose": "cower",
+       "pose": "rest",
        "dur": 0.35,
        "ease": "smooth"
       }
@@ -1150,7 +1144,6 @@
       -18,
       -180
      ],
-     "pose": "cower",
      "face": "anger"
     },
     "SISP": {
@@ -1278,7 +1271,6 @@
       -18,
       -180
      ],
-     "pose": "cower",
      "face": "anger"
     },
     "SISP": {
@@ -1416,7 +1408,6 @@
       -18,
       -180
      ],
-     "pose": "cower",
      "face": "anger"
     },
     "SISP": {
@@ -1574,7 +1565,6 @@
       -18,
       -180
      ],
-     "pose": "cower",
      "face": "anger"
     },
     "SISP": {
@@ -1593,6 +1583,12 @@
      ],
      "act": [
       {
+       "t": 0.1,
+       "pose": "laugh_bend",
+       "dur": 0.35,
+       "ease": "smooth"
+      },
+      {
        "t": 0.4,
        "walk": [
         [
@@ -1609,10 +1605,7 @@
     "rig": "close",
     "auto": false,
     "az": 130,
-    "dist": 0.9,
-    "whip_deg": 10,
-    "whip_dur": 0.18,
-    "whip_dir": "right"
+    "dist": 0.9
    },
    "light": "blocky-plain",
    "gaze": {
@@ -1699,7 +1692,6 @@
       -18,
       -180
      ],
-     "pose": "cower",
      "face": "anger"
     },
     "SISP": {
@@ -1717,6 +1709,12 @@
       }
      ],
      "act": [
+      {
+       "t": -1.433,
+       "pose": "laugh_bend",
+       "dur": 0.35,
+       "ease": "smooth"
+      },
       {
        "t": -1.133,
        "walk": [
@@ -1823,7 +1821,6 @@
       -18,
       -180
      ],
-     "pose": "cower",
      "face": "anger",
      "act": [
       {
@@ -1841,16 +1838,6 @@
        "t": 2.95,
        "lift": 0.14,
        "dur": 0.45
-      },
-      {
-       "t": 2.82,
-       "turn": 30,
-       "dur": 0.45
-      },
-      {
-       "t": 3.57,
-       "turn": -30,
-       "dur": 0.45
       }
      ]
     },
@@ -1860,7 +1847,7 @@
       -5,
       37.569
      ],
-     "pose": "hold_item_forward",
+     "pose": "laugh_bend",
      "face": "smug",
      "props": [
       {
@@ -2083,6 +2070,10 @@
   {
    "gap": "slide JJP@14",
    "why": "поза действия возвращается сама (poseBack 2.5 с): ступни сдвигаются на долю шага при смене позы"
+  },
+  {
+   "gap": "posehold SISP@11",
+   "why": "сестра показывает вещь на своей реплике"
   }
  ],
  "_steps": [
@@ -2096,6 +2087,7 @@
   "план 4: длинный план с репликой разрезан на 1.47 с ракурсом close",
   "план 7: разговор JJP 1.8 с разрезан на 2 планов: слушатель SISP, общий план, говорящий",
   "план 10: разговор SISP 3.4 с разрезан на 2 планов: слушатель JJP, общий план, говорящий",
+  "план 12: поза hold_item_forward у SISP держится 4.0 с и дальше (с 15.8 с): верни позу после действия (pose rest) или poseBack в опциях стейджера",
   "план 12: длинный план с репликой разрезан на 1.53 с ракурсом close"
  ],
  "_beatOf": [

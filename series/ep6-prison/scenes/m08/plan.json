@@ -264,10 +264,7 @@
     "auto": false,
     "az": -28,
     "dist": 0.78,
-    "back": true,
-    "whip_deg": 10,
-    "whip_dur": 0.18,
-    "whip_dir": "left"
+    "back": true
    },
    "light": "blocky-plain",
    "gaze": {
@@ -614,6 +611,14 @@
        "kind": "letter",
        "hand": "Right"
       }
+     ],
+     "act": [
+      {
+       "t": 0.1,
+       "pose": "sneak",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
      ]
     },
     "MIKP": {
@@ -647,10 +652,7 @@
     "auto": false,
     "az": 14,
     "dist": 1.1,
-    "aim": -0.45,
-    "whip_deg": 10,
-    "whip_dur": 0.18,
-    "whip_dir": "right"
+    "aim": -0.45
    },
    "fx": [
     {
@@ -744,6 +746,14 @@
       {
        "kind": "letter",
        "hand": "Right"
+      }
+     ],
+     "act": [
+      {
+       "t": -1.567,
+       "pose": "sneak",
+       "dur": 0.35,
+       "ease": "smooth"
       }
      ]
     },
@@ -866,7 +876,7 @@
       48,
       135
      ],
-     "pose": "hold_item_forward",
+     "pose": "sneak",
      "face": "calm",
      "props": [
       {
@@ -1001,7 +1011,7 @@
       48,
       135
      ],
-     "pose": "hold_item_forward",
+     "pose": "sneak",
      "face": "calm",
      "props": [
       {
@@ -1156,7 +1166,7 @@
       48,
       135
      ],
-     "pose": "hold_item_forward",
+     "pose": "sneak",
      "face": "calm",
      "props": [
       {
@@ -1293,7 +1303,7 @@
       48,
       135
      ],
-     "pose": "hold_item_forward",
+     "pose": "sneak",
      "face": "calm",
      "props": [
       {
@@ -1432,7 +1442,7 @@
       48,
       135
      ],
-     "pose": "hold_item_forward",
+     "pose": "sneak",
      "face": "calm",
      "props": [
       {
@@ -1479,10 +1489,7 @@
     "auto": false,
     "az": 55,
     "dist": 1.1,
-    "aim": -0.45,
-    "whip_deg": 10,
-    "whip_dur": 0.18,
-    "whip_dir": "left"
+    "aim": -0.45
    },
    "fx": [
     {
@@ -1570,7 +1577,7 @@
       48,
       135
      ],
-     "pose": "hold_item_forward",
+     "pose": "sneak",
      "face": "anger",
      "props": [
       {
@@ -1703,7 +1710,7 @@
       48,
       153.435
      ],
-     "pose": "hold_item_forward",
+     "pose": "sneak",
      "face": "anger",
      "props": [
       {
@@ -1748,16 +1755,6 @@
       {
        "t": 2.55,
        "lift": 0.14,
-       "dur": 0.45
-      },
-      {
-       "t": 2.15,
-       "turn": 30,
-       "dur": 0.45
-      },
-      {
-       "t": 2.9,
-       "turn": -30,
        "dur": 0.45
       }
      ]
@@ -1936,6 +1933,14 @@
    "why": "резкая смена позы: ступни сдвигаются на долю шага"
   },
   {
+   "gap": "posehold JJP@4",
+   "why": "JJ показывает карту на своей реплике"
+  },
+  {
+   "gap": "slide JJP@5",
+   "why": "поза возвращается сама (poseBack 2.5 с): ступни сдвигаются на долю шага"
+  },
+  {
    "gap": "face art mikey_prisoner",
    "why": "замечание к лицу sick (зелень на 79% кожи вместо 80%): родная улыбка Майки, лицо sick в серии не используется"
   }
@@ -1948,6 +1953,7 @@
  ],
  "_notes": [
   "план 3: длинный план с репликой разрезан на 2.10 с ракурсом close",
+  "план 5: поза hold_item_forward у JJP держится 4.4 с и дальше (с 4.6 с): верни позу после действия (pose rest) или poseBack в опциях стейджера",
   "план 5: длинный план с репликой разрезан на 1.67 с ракурсом medium",
   "план 7: разговор MIKP 1.8 с разрезан на 2 планов: слушатель JJP, общий план, говорящий",
   "план 9: длинный план с репликой разрезан на 1.50 с ракурсом close"

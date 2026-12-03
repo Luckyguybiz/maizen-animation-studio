@@ -360,6 +360,14 @@
        "kind": "pickaxe",
        "hand": "Right"
       }
+     ],
+     "act": [
+      {
+       "t": 0.1,
+       "pose": "stand_worried",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
      ]
     },
     "MIKP": {
@@ -405,10 +413,7 @@
     "rig": "close",
     "auto": false,
     "az": -45,
-    "dist": 0.9,
-    "whip_deg": 10,
-    "whip_dur": 0.18,
-    "whip_dir": "left"
+    "dist": 0.9
    },
    "fx": [
     {
@@ -504,7 +509,7 @@
       -15.6,
       -41.987
      ],
-     "pose": "reach_window",
+     "pose": "stand_worried",
      "face": "calm",
      "props": [
       {
@@ -642,7 +647,7 @@
       -15.6,
       -41.987
      ],
-     "pose": "reach_window",
+     "pose": "stand_worried",
      "face": "calm",
      "props": [
       {
@@ -684,10 +689,7 @@
     "rig": "low",
     "auto": false,
     "az": 55,
-    "dist": 0.9,
-    "whip_deg": 10,
-    "whip_dur": 0.18,
-    "whip_dir": "right"
+    "dist": 0.9
    },
    "fx": [
     {
@@ -946,7 +948,7 @@
       },
       {
        "t": 0.2,
-       "pose": "reach_window",
+       "pose": "stand_worried",
        "dur": 0.35,
        "ease": "smooth"
       }
@@ -976,10 +978,7 @@
     "rig": "close",
     "auto": false,
     "az": 20,
-    "dist": 0.9,
-    "whip_deg": 10,
-    "whip_dur": 0.18,
-    "whip_dir": "left"
+    "dist": 0.9
    },
    "fx": [
     {
@@ -1078,7 +1077,7 @@
       -15.6,
       -41.987
      ],
-     "pose": "reach_window",
+     "pose": "stand_worried",
      "face": "joy",
      "props": [
       {
@@ -1216,7 +1215,7 @@
       -15.6,
       -41.987
      ],
-     "pose": "reach_window",
+     "pose": "stand_worried",
      "face": "joy",
      "props": [
       {
@@ -1258,10 +1257,7 @@
     "rig": "close",
     "auto": false,
     "az": 55,
-    "dist": 0.9,
-    "whip_deg": 10,
-    "whip_dur": 0.18,
-    "whip_dir": "right"
+    "dist": 0.9
    },
    "light": "blocky-plain",
    "gaze": {
@@ -1381,16 +1377,6 @@
       {
        "t": 3.08,
        "lift": 0.14,
-       "dur": 0.45
-      },
-      {
-       "t": 2.75,
-       "turn": 30,
-       "dur": 0.45
-      },
-      {
-       "t": 3.5,
-       "turn": -30,
        "dur": 0.45
       }
      ]
@@ -1666,6 +1652,10 @@
    "why": "охранник спит у стены: тишина сна, без движения"
   },
   {
+   "gap": "posehold JJP@2",
+   "why": "JJ тянется киркой через решётку к ключу, пока Майки говорит"
+  },
+  {
    "gap": "face art mikey_prisoner",
    "why": "замечание к лицу sick (зелень на 79% кожи вместо 80%): родная улыбка Майки, лицо sick в серии не используется"
   }
@@ -1677,6 +1667,7 @@
   }
  ],
  "_notes": [
+  "план 3: поза reach_window у JJP держится 4.6 с и дальше (с 2.5 с): верни позу после действия (pose rest) или poseBack в опциях стейджера",
   "план 3: объектив close заменён на medium: поза hands_up_small кидает руки к объективу"
  ],
  "_beatOf": [

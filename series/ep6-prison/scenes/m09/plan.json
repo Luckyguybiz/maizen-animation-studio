@@ -225,7 +225,14 @@
       -69.444
      ],
      "pose": "fall_forward",
-     "face": "joy"
+     "face": "joy",
+     "act": [
+      {
+       "t": 0,
+       "pose": "fall_forward",
+       "dur": 0.1
+      }
+     ]
     },
     "GRD2": {
      "place": [
@@ -234,20 +241,7 @@
       111.801
      ],
      "pose": "sad_slump",
-     "face": "closed",
-     "act": [
-      {
-       "t": 0.1,
-       "eyes": "open"
-      },
-      {
-       "t": 0.2,
-       "pose": "jolt_startle",
-       "dur": 0.35,
-       "ease": "smooth",
-       "why": "пугается"
-      }
-     ]
+     "face": "closed"
     },
     "SISP": {
      "place": [
@@ -261,13 +255,11 @@
    },
    "cam": {
     "on": "GRD2",
-    "rig": "close",
+    "rig": "face",
     "auto": false,
-    "az": -20,
-    "dist": 0.9,
-    "whip_deg": 10,
-    "whip_dur": 0.18,
-    "whip_dir": "left"
+    "az": -14,
+    "dist": 1.1,
+    "aim": -0.45
    },
    "fx": [
     {
@@ -366,7 +358,14 @@
       -69.444
      ],
      "pose": "fall_forward",
-     "face": "joy"
+     "face": "joy",
+     "act": [
+      {
+       "t": 0,
+       "pose": "fall_forward",
+       "dur": 0.1
+      }
+     ]
     },
     "GRD2": {
      "place": [
@@ -374,30 +373,8 @@
       44,
       111.801
      ],
-     "pose": "jolt_startle",
-     "face": "closed",
-     "act": [
-      {
-       "t": 0.2,
-       "face": "anger"
-      },
-      {
-       "t": 0.4,
-       "walk": [
-        [
-         40,
-         44
-        ]
-       ],
-       "dur": 0.8
-      },
-      {
-       "t": 1.1,
-       "pose": "sad_slump",
-       "dur": 0.35,
-       "ease": "smooth"
-      }
-     ]
+     "pose": "sad_slump",
+     "face": "closed"
     },
     "SISP": {
      "place": [
@@ -416,16 +393,6 @@
     "az": -40,
     "dist": 1
    },
-   "fx": [
-    {
-     "type": "angry",
-     "on": "GRD2",
-     "t": 0.2,
-     "key": "face anger",
-     "auto": true,
-     "seed": 393
-    }
-   ],
    "light": "blocky-plain",
    "gaze": {
     "on": "GRD2",
@@ -516,19 +483,20 @@
      "face": "joy",
      "act": [
       {
-       "t": 0.1,
-       "face": "fear"
+       "t": 0,
+       "pose": "fall_forward",
+       "dur": 0.1
       }
      ]
     },
     "GRD2": {
      "place": [
-      40,
+      46,
       44,
-      146.31
+      110.556
      ],
      "pose": "sad_slump",
-     "face": "anger"
+     "face": "closed"
     },
     "SISP": {
      "place": [
@@ -547,16 +515,6 @@
     "az": -14,
     "dist": 0.9
    },
-   "fx": [
-    {
-     "type": "sweat",
-     "on": "MIKP",
-     "t": 0.1,
-     "key": "face fear",
-     "auto": true,
-     "seed": 524
-    }
-   ],
    "light": "blocky-plain",
    "gaze": {
     "on": "MIKP",
@@ -644,16 +602,24 @@
       22.834
      ],
      "pose": "fall_forward",
-     "face": "fear"
+     "face": "joy",
+     "act": [
+      {
+       "t": 0.1,
+       "pose": "stand_worried",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
+     ]
     },
     "GRD2": {
      "place": [
-      40,
+      46,
       44,
-      32.005
+      45
      ],
      "pose": "sad_slump",
-     "face": "anger"
+     "face": "closed"
     },
     "SISP": {
      "place": [
@@ -662,30 +628,15 @@
       -157.166
      ],
      "pose": "evil_rub_hands",
-     "face": "anger",
-     "act": [
-      {
-       "t": 0.1,
-       "walk": [
-        [
-         30,
-         36
-        ]
-       ],
-       "dur": 0.7
-      }
-     ]
+     "face": "anger"
     }
    },
    "cam": {
     "on": "SISP",
     "rig": "medium",
     "auto": false,
-    "az": 55,
-    "dist": 1,
-    "whip_deg": 10,
-    "whip_dur": 0.18,
-    "whip_dir": "right"
+    "az": 20,
+    "dist": 1
    },
    "fx": [
     {
@@ -782,16 +733,24 @@
       22.834
      ],
      "pose": "fall_forward",
-     "face": "fear"
+     "face": "joy",
+     "act": [
+      {
+       "t": -0.833,
+       "pose": "stand_worried",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
+     ]
     },
     "GRD2": {
      "place": [
-      40,
+      46,
       44,
-      32.005
+      45
      ],
      "pose": "sad_slump",
-     "face": "anger"
+     "face": "closed"
     },
     "SISP": {
      "place": [
@@ -800,19 +759,7 @@
       -157.166
      ],
      "pose": "evil_rub_hands",
-     "face": "anger",
-     "act": [
-      {
-       "t": -0.833,
-       "walk": [
-        [
-         30,
-         36
-        ]
-       ],
-       "dur": 0.7
-      }
-     ]
+     "face": "anger"
     }
    },
    "cam": {
@@ -917,23 +864,23 @@
       47,
       22.834
      ],
-     "pose": "fall_forward",
-     "face": "fear"
+     "pose": "stand_worried",
+     "face": "joy"
     },
     "GRD2": {
      "place": [
-      40,
+      46,
       44,
-      146.31
+      110.556
      ],
      "pose": "sad_slump",
-     "face": "anger"
+     "face": "closed"
     },
     "SISP": {
      "place": [
       30,
-      36,
-      -180
+      28,
+      -157.166
      ],
      "pose": "evil_rub_hands",
      "face": "anger",
@@ -1043,23 +990,23 @@
       47,
       45
      ],
-     "pose": "fall_forward",
-     "face": "fear"
+     "pose": "stand_worried",
+     "face": "joy"
     },
     "GRD2": {
      "place": [
-      40,
+      46,
       44,
-      66.038
+      75.069
      ],
      "pose": "sad_slump",
-     "face": "anger"
+     "face": "closed"
     },
     "SISP": {
      "place": [
       31,
       40,
-      -165.964
+      -175.236
      ],
      "pose": "evil_rub_hands",
      "face": "anger",
@@ -1190,16 +1137,6 @@
        "t": 2.42,
        "lift": 0.14,
        "dur": 0.45
-      },
-      {
-       "t": 3.38,
-       "turn": 30,
-       "dur": 0.45
-      },
-      {
-       "t": 4.13,
-       "turn": -30,
-       "dur": 0.45
       }
      ]
     },
@@ -1209,17 +1146,17 @@
       47,
       63.435
      ],
-     "pose": "fall_forward",
-     "face": "fear"
+     "pose": "stand_worried",
+     "face": "joy"
     },
     "GRD2": {
      "place": [
-      40,
+      46,
       44,
       90
      ],
      "pose": "sad_slump",
-     "face": "anger"
+     "face": "closed"
     },
     "SISP": {
      "place": [
@@ -1233,6 +1170,14 @@
       {
        "kind": "spellbook",
        "hand": "Right"
+      }
+     ],
+     "act": [
+      {
+       "t": 0.133,
+       "pose": "evil_rub_hands",
+       "dur": 0.35,
+       "ease": "smooth"
       }
      ]
     }
@@ -1422,12 +1367,24 @@
  "lens": "hold",
  "accept": [
   {
+   "gap": "pause@9",
+   "why": "воздух в конце сцены: пауза для музыки между сценами (оглядки сняты)"
+  },
+  {
    "gap": "slide MIKP@1",
    "why": "Майки спотыкается и падает вперёд с ящиком (fall_forward): ступни едут в падении"
   },
   {
    "gap": "slide MIKP@4",
    "why": "Майки вскакивает после падения (scared_hands_up): шаг на месте"
+  },
+  {
+   "gap": "posehold MIKP@1",
+   "why": "Майки упал с ящиком и лежит на полу до «Sorry, crate...», потом встаёт"
+  },
+  {
+   "gap": "slide MIKP@5",
+   "why": "Майки встаёт с пола после падения: ступни идут при подъёме"
   },
   {
    "gap": "face art mikey_prisoner",
@@ -1441,7 +1398,7 @@
   }
  ],
  "_notes": [
-  "план 2: объектив close заменён на medium: поза jolt_startle кидает руки к объективу",
+  "план 2: поза fall_forward у MIKP держится 4.9 с и дальше (с 0.7 с), через реплики GRD2: верни позу после действия (pose rest) или poseBack в опциях стейджера",
   "план 5: длинный план с репликой разрезан на 0.93 с ракурсом medium"
  ],
  "_beatOf": [

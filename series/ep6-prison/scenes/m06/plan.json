@@ -229,10 +229,7 @@
     "rig": "medium",
     "auto": false,
     "az": -55,
-    "dist": 1,
-    "whip_deg": 10,
-    "whip_dur": 0.18,
-    "whip_dir": "left"
+    "dist": 1
    },
    "fx": [
     {
@@ -495,7 +492,7 @@
      "act": [
       {
        "t": 0.1,
-       "pose": "cower",
+       "pose": "rest",
        "dur": 0.35,
        "ease": "smooth"
       },
@@ -638,7 +635,6 @@
       -18,
       126.87
      ],
-     "pose": "cower",
      "face": "anger"
     },
     "SISP": {
@@ -760,7 +756,6 @@
       -18,
       126.87
      ],
-     "pose": "cower",
      "face": "anger"
     },
     "SISP": {
@@ -882,7 +877,6 @@
       -18,
       126.87
      ],
-     "pose": "cower",
      "face": "anger"
     },
     "SISP": {
@@ -1035,7 +1029,6 @@
       -18,
       135
      ],
-     "pose": "cower",
      "face": "anger"
     },
     "SISP": {
@@ -1174,7 +1167,6 @@
       -18,
       135
      ],
-     "pose": "cower",
      "face": "anger",
      "props": [
       {
@@ -1217,10 +1209,7 @@
     "rig": "close",
     "auto": false,
     "az": -40,
-    "dist": 0.9,
-    "whip_deg": 10,
-    "whip_dur": 0.18,
-    "whip_dir": "right"
+    "dist": 0.9
    },
    "fx": [
     {
@@ -1651,6 +1640,14 @@
        "kind": "pickaxe",
        "hand": "Right"
       }
+     ],
+     "act": [
+      {
+       "t": 0.1,
+       "pose": "stand_worried",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
      ]
     },
     "MIKP": {
@@ -1695,10 +1692,7 @@
     "rig": "close",
     "auto": false,
     "az": -14,
-    "dist": 0.9,
-    "whip_deg": 10,
-    "whip_dur": 0.18,
-    "whip_dir": "left"
+    "dist": 0.9
    },
    "fx": [
     {
@@ -1819,6 +1813,14 @@
        "kind": "pickaxe",
        "hand": "Right"
       }
+     ],
+     "act": [
+      {
+       "t": -1.367,
+       "pose": "stand_worried",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
      ]
     },
     "MIKP": {
@@ -1839,16 +1841,6 @@
       {
        "t": -1.367,
        "face": "joy"
-      },
-      {
-       "t": 1.98,
-       "turn": 30,
-       "dur": 0.45
-      },
-      {
-       "t": 2.73,
-       "turn": -30,
-       "dur": 0.45
       }
      ]
     },
@@ -2077,6 +2069,14 @@
  "lens": "hold",
  "accept": [
   {
+   "gap": "pause@12",
+   "why": "воздух в конце сцены: пауза для музыки между сценами (оглядки сняты)"
+  },
+  {
+   "gap": "pause@13",
+   "why": "воздух в конце сцены: пауза для музыки между сценами (оглядки сняты)"
+  },
+  {
    "gap": "slide MIKP@2",
    "why": "резкая смена позы: ступни сдвигаются на долю шага"
   },
@@ -2087,6 +2087,10 @@
   {
    "gap": "posehold MIKP@3",
    "why": "Майки злится на двух репликах подряд (ковёр и шляпа)"
+  },
+  {
+   "gap": "posehold JJP@11",
+   "why": "JJ показывает кирку на «she didn't see THIS!»"
   },
   {
    "gap": "face art mikey_prisoner",
@@ -2104,6 +2108,7 @@
   "план 4: поза angry_fists у MIKP держится 4.0 с и дальше (с 2.5 с): верни позу после действия (pose rest) или poseBack в опциях стейджера",
   "план 5: длинный план с репликой разрезан на 1.17 с ракурсом medium",
   "план 10: длинный план с репликой разрезан на 1.80 с ракурсом medium",
+  "план 12: поза hold_item_forward у JJP держится 3.5 с и дальше (с 18.5 с): верни позу после действия (pose rest) или poseBack в опциях стейджера",
   "план 12: длинный план с репликой разрезан на 1.47 с ракурсом close"
  ],
  "_beatOf": [

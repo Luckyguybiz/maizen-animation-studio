@@ -657,10 +657,7 @@
     "auto": false,
     "az": 14,
     "dist": 1.1,
-    "aim": -0.45,
-    "whip_deg": 10,
-    "whip_dur": 0.18,
-    "whip_dir": "left"
+    "aim": -0.45
    },
    "fx": [
     {
@@ -757,6 +754,14 @@
       {
        "kind": "pickaxe",
        "hand": "Right"
+      }
+     ],
+     "act": [
+      {
+       "t": 0.7,
+       "pose": "wind_up_r",
+       "dur": 0.35,
+       "ease": "smooth"
       }
      ]
     },
@@ -900,7 +905,7 @@
       -22,
       180
      ],
-     "pose": "punch_r",
+     "pose": "wind_up_r",
      "face": "smug",
      "props": [
       {
@@ -1030,7 +1035,7 @@
       -20,
       -9.462
      ],
-     "pose": "punch_r",
+     "pose": "wind_up_r",
      "face": "surprise",
      "props": [
       {
@@ -1067,10 +1072,7 @@
     "rig": "close",
     "auto": false,
     "az": -20,
-    "dist": 0.9,
-    "whip_deg": 10,
-    "whip_dur": 0.18,
-    "whip_dir": "right"
+    "dist": 0.9
    },
    "fx": [
     {
@@ -1173,7 +1175,7 @@
       -20,
       -9.462
      ],
-     "pose": "punch_r",
+     "pose": "wind_up_r",
      "face": "surprise",
      "props": [
       {
@@ -1298,7 +1300,7 @@
       -20,
       -9.462
      ],
-     "pose": "punch_r",
+     "pose": "wind_up_r",
      "face": "surprise",
      "props": [
       {
@@ -1310,16 +1312,6 @@
       {
        "t": -1.6,
        "face": "worry"
-      },
-      {
-       "t": 1.38,
-       "turn": 30,
-       "dur": 0.45
-      },
-      {
-       "t": 2.13,
-       "turn": -30,
-       "dur": 0.45
       }
      ]
     },
@@ -1502,6 +1494,14 @@
   {
    "gap": "slide MIKP@6",
    "why": "падает на спину от проломленной стены"
+  },
+  {
+   "gap": "pause@9",
+   "why": "воздух в конце сцены: пауза для музыки между сценами (оглядки сняты)"
+  },
+  {
+   "gap": "pause@10",
+   "why": "воздух в конце сцены: пауза для музыки между сценами (оглядки сняты)"
   },
   {
    "gap": "posehold MIKP@8",

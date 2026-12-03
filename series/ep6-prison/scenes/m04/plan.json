@@ -360,6 +360,14 @@
        "hand": "Right",
        "scale": 0.42
       }
+     ],
+     "act": [
+      {
+       "t": 0.1,
+       "pose": "stand_smile",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
      ]
     },
     "GRD2": {
@@ -388,10 +396,7 @@
     "rig": "wide",
     "auto": false,
     "az": 28,
-    "dist": 0.78,
-    "whip_deg": 10,
-    "whip_dur": 0.18,
-    "whip_dir": "left"
+    "dist": 0.78
    },
    "light": "blocky-plain",
    "gaze": {
@@ -417,7 +422,7 @@
       6,
       -56.31
      ],
-     "pose": "hold_item_forward",
+     "pose": "stand_smile",
      "face": "worry",
      "props": [
       {
@@ -495,7 +500,7 @@
       6,
       -56.31
      ],
-     "pose": "hold_item_forward",
+     "pose": "stand_smile",
      "face": "worry",
      "props": [
       {
@@ -578,7 +583,7 @@
      "act": [
       {
        "t": 0.667,
-       "pose": "hold_item_forward",
+       "pose": "stand_smile",
        "dur": 0.35,
        "ease": "smooth"
       }
@@ -612,10 +617,7 @@
     "auto": false,
     "az": -28,
     "dist": 0.78,
-    "action": true,
-    "whip_deg": 10,
-    "whip_dur": 0.18,
-    "whip_dir": "right"
+    "action": true
    },
    "fx": [
     {
@@ -676,7 +678,7 @@
      "act": [
       {
        "t": -0.033,
-       "pose": "hold_item_forward",
+       "pose": "stand_smile",
        "dur": 0.35,
        "ease": "smooth"
       }
@@ -773,7 +775,7 @@
      "act": [
       {
        "t": -0.533,
-       "pose": "hold_item_forward",
+       "pose": "stand_smile",
        "dur": 0.35,
        "ease": "smooth"
       }
@@ -859,7 +861,7 @@
       6,
       -135
      ],
-     "pose": "hold_item_forward",
+     "pose": "stand_smile",
      "face": "worry",
      "props": [
       {
@@ -932,7 +934,7 @@
       6,
       -135
      ],
-     "pose": "hold_item_forward",
+     "pose": "stand_smile",
      "face": "worry",
      "props": [
       {
@@ -1201,10 +1203,7 @@
     "rig": "close",
     "auto": false,
     "az": -20,
-    "dist": 0.9,
-    "whip_deg": 10,
-    "whip_dur": 0.18,
-    "whip_dir": "left"
+    "dist": 0.9
    },
    "fx": [
     {
@@ -1629,16 +1628,6 @@
        "t": 3.12,
        "lift": 0.14,
        "dur": 0.45
-      },
-      {
-       "t": 2.55,
-       "turn": 30,
-       "dur": 0.45
-      },
-      {
-       "t": 3.3,
-       "turn": -30,
-       "dur": 0.45
       }
      ]
     }
@@ -1842,6 +1831,14 @@
    "why": "Майки бежит к двери: ступни на бегу"
   },
   {
+   "gap": "posehold MIK@3",
+   "why": "Майки показывает печенье на реплике"
+  },
+  {
+   "gap": "posehold MIK@4",
+   "why": "Майки показывает печенье охраннику на двух репликах"
+  },
+  {
    "gap": "face art mikey_guard",
    "why": "замечание к лицу sick (зелень на 79% кожи вместо 80%): родная улыбка Майки, лицо sick в серии не используется"
   }
@@ -1855,6 +1852,7 @@
  "_notes": [
   "план 2: длинный план с репликой разрезан на 2.43 с ракурсом close",
   "план 3: длинный план с репликой разрезан на 3.97 с ракурсом medium",
+  "план 5: поза hold_item_forward у MIK держится 5.7 с и дальше (с 2.4 с): верни позу после действия (pose rest) или poseBack в опциях стейджера",
   "план 6: длинный план с репликой разрезан на 1.30 с ракурсом close",
   "план 8: бег разрезан на 0.70 с ракурсом behind",
   "план 9: бег разрезан на 1.20 с ракурсом side",
