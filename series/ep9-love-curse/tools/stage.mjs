@@ -11,6 +11,7 @@
 //                                                            series/ep9-love-curse/scenes/film-list.txt (the film of parts)
 //                                                            series/ep9-love-curse/voice/wanted.json (all scenes only)
 import fs from 'node:fs';
+import { withFix } from '../../tools/fixmerge.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
@@ -384,7 +385,7 @@ export function buildScene(sc, takes, opts = {}) {
     // (a beat the script shoots by its own point lens keeps it: the fixer's lens tries are for the recipe lenses)
     const fx0 = { ...(fixes[i] ?? {}) };
     if (b0.lens === 'point') { for (const k of ['lens', 'az', 'cut', 'amount', 'move']) delete fx0[k]; fx0.cut = false; }   // (one angle: the stager would split a long line into a recipe close-up)
-    const { where, doors, wake, _try, lensFor, crowd, ...beat } = { ...b0, ...fx0 };
+    const { where, doors, wake, _try, lensFor, crowd, ...beat } = withFix(b0, fx0, (t) => console.warn(`${sc.id} такт ${i}: ${t}`));
     // (a decision of the rules of faces taken for another lens than the beat has now is stale: the lens was changed since)
     if (lensFor !== undefined && lensFor !== beat.lens) delete beat.lensRule;
     // the chickens: their acts become segments of props, their effects stand at their heads, a beat of chickens alone is

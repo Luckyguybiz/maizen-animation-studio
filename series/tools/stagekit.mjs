@@ -29,6 +29,7 @@
 //   fx kind A @t [k=v ..]    snd name @t [gain]    set A pose=P face=F at=x,z,yaw    cam shake=0.4 shake_t=0.3
 //   gaze A | gaze x,y,z    touch push A B @t    tag t0 t1 text    light preset    prop kind x,y,z [yaw] [scale]
 import fs from 'node:fs';
+import { withFix } from './fixmerge.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -303,7 +304,7 @@ export function buildScene(sc, takes, opts = {}) {
   const fixes = opts.fixes ?? loadFixes(sc.id), beatOf = [], doorsOf = [];
   let doorState = sc.doors;
   for (const [i, b0] of sc.beats.entries()) {
-    const { where, doors, wake, _try, lensFor, ...beat } = { ...b0, ...(fixes[i] ?? {}) };
+    const { where, doors, wake, _try, lensFor, ...beat } = withFix(b0, fixes[i], (t) => console.warn(`${sc.id} такт ${i}: ${t}`));
     // (a decision of the rules of faces taken for another lens than the beat has now is stale: the lens was changed since)
     if (lensFor !== undefined && lensFor !== beat.lens) delete beat.lensRule;
     // a hero that would stand idle in the shot (the check `idle`) bobs once, then shifts its weight (fix.mjs)

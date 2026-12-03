@@ -1,6 +1,7 @@
 // Builds ep6-prison scenes from series/ep6-prison/script/*.txt using sancho-engine's Stage.
 //   node series/ep6-prison/tools/stage.mjs [s01,s02]
 import fs from 'node:fs';
+import { withFix } from '../../tools/fixmerge.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -307,7 +308,7 @@ export function buildScene(sc, takes, fixesOverride = null) {
   let doorState = sc.doors;
   for (const [i, b0] of sc.beats.entries()) {
     const fx = fixes[i] ?? {};
-    const { where, doors, _try, wake, crowd, ...beat } = { ...b0, ...fx };
+    const { where, doors, _try, wake, crowd, ...beat } = withFix(b0, fx, (t) => console.warn(`${sc.id} такт ${i}: ${t}`));
     if (doors) doorState = doors;
     if (wake) {
       beat.acts = structuredClone(beat.acts ?? {});
