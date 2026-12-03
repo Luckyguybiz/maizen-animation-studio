@@ -293,6 +293,8 @@ export function buildScene(sc, takes, fixesOverride = null) {
     rules: true, motion: 0.70, swing: 0, breath: 0.22, lineAt: 0.10, split: 2.30,
     // 04.12.2026 (engine ac9f510a): a pose of an action (hands up, trophy, throw, cast) goes back by itself after 2.5 s
     poseBack: 2.5,
+    // 04.12.2026 (engine d5577703): the film's pose library, so poseBack knows a pose of an action by its arms too
+    lib: path.join(EP, 'lib'),
   });
   const standing = {};
   for (const id of sc.cast) {

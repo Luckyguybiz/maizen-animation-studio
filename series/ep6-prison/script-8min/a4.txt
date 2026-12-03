@@ -50,7 +50,7 @@ beat full SISP | SISP hold spellbook | SISP pose cast_hearts @0.2 | fx heart_sho
 beat close MIKP | MIKP pose flinch @0.1 | MIKP face fear @0.1 | MIKP: Missed my bow by an inch!
 beat wide JJP dur=2.0 | JJP walk 19,-88 run @0.0 dur=0.8 | MIKP walk 24,-88 run @0.1 dur=0.8 | JJP pose reach_window @1.0 | JJP@0.5: Locked! Of course it's locked!
 beat wide GRD dur=2.0 | GRD walk 20,-76 run @0.1 dur=0.8 | GRD pose fall_forward @0.9 | fx land GRD @1.1 | snd damage/fallsmall @1.1 -6 | GRD@0.9: Hmm?! | fx dust GRD @1.1 tex=stone_bricks
-beat medium JJP | JJP walk 19,-88 @0.0 dur=0.4 | JJP hold key | JJP pose reach_window @0.5 | snd random/wood_click @0.8 -4 | JJP: The Master Key!
+beat medium JJP | set GRD pose=lying_face_down | JJP walk 19,-88 @0.0 dur=0.4 | JJP hold key | JJP pose reach_window @0.5 | snd random/wood_click @0.8 -4 | JJP: The Master Key!
 beat wide JJP dur=2.0 | doors open @0.2 | JJP pose stand_neutral @0.6 why=опускает_руку_с_ключом |snd block/iron_door/open1 @0.2 -4 | JJP@0.3: Gate is OPEN! Go, Mikey!
 beat close MIKP | MIKP face worry @0.2 | MIKP: What about YOU?!
 beat wide MIKP dur=2.0 | MIKP walk 22,-96 run @0.2 dur=1.0 | SISP walk 20,-80 run @0.1 dur=1.4 | SISP@0.6: Not so fast! | fx dust MIKP @0.5 tex=stone_bricks
@@ -58,6 +58,8 @@ beat medium JJP | JJP face anger @0.2 | JJP: Go! I've got the potion. This ends 
 accept slide MIKP 3 отшатывается от сердец
 accept slide JJP 4 добегает до ворот
 accept slide GRD 5 охранник бросается к воротам и падает
+accept slide JJP 5 поза действия у замка возвращается сама (poseBack 2.5 с) и снова тянется к замку: ступни встают на место
+accept slide JJP 6 поза действия у замка возвращается сама (poseBack 2.5 с) и снова тянется к замку: ступни встают на место
 accept pause - 10 воздух в конце сцены: пауза для музыки между сценами (оглядки сняты)
 
 === m15 | Зелье в книгу (из s26-s27) | light=blocky-golden set=yard_open ground=stone_bricks
