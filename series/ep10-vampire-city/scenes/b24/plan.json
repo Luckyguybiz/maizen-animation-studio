@@ -21,7 +21,11 @@
    "color": "#9be15d"
   }
  },
- "life": true,
+ "life": {
+  "breath": 0,
+  "sway": 0,
+  "look": 0
+ },
  "steps": {
   "look": {
    "walk": {
@@ -33,7 +37,8 @@
     "arms": 70,
     "lean": 24,
     "elbow": 45,
-    "dip": 0
+    "dip": 0,
+    "brake": 18
    }
   }
  },
@@ -53,7 +58,7 @@
       -170,
       0
      ],
-     "pose": "run_scared",
+     "pose": "stand_worried",
      "face": "fear",
      "props": [
       {
@@ -82,7 +87,8 @@
        "t": 1.6,
        "pose": "stand_worried",
        "dur": 0.35,
-       "ease": "smooth"
+       "ease": "smooth",
+       "why": "стоит_в_тревоге"
       }
      ]
     },
@@ -92,7 +98,7 @@
       -168.5,
       0
      ],
-     "pose": "run_scared",
+     "pose": "stand_worried",
      "face": "calm",
      "act": [
       {
@@ -114,7 +120,8 @@
        "t": 1.7,
        "pose": "stand_neutral",
        "dur": 0.35,
-       "ease": "smooth"
+       "ease": "smooth",
+       "why": "встаёт"
       }
      ]
     }
@@ -123,7 +130,7 @@
     "on": "JJ",
     "rig": "wide",
     "auto": false,
-    "az": 40,
+    "az": 55,
     "dist": 0.78
    },
    "fx": [
@@ -235,7 +242,8 @@
        "t": 0.1,
        "pose": "push_hands",
        "dur": 0.35,
-       "ease": "smooth"
+       "ease": "smooth",
+       "why": "толкает"
       },
       {
        "t": 0.4,
@@ -258,7 +266,7 @@
     "on": "JJ",
     "rig": "medium",
     "auto": false,
-    "az": 55,
+    "az": 28,
     "dist": 1
    },
    "fx": [
@@ -284,7 +292,7 @@
    "light": "blocky-golden"
   },
   {
-   "dur": 3,
+   "dur": 1.5,
    "at": [
     0,
     0,
@@ -316,7 +324,8 @@
        "t": 0.3,
        "pose": "sad_slump",
        "dur": 0.35,
-       "ease": "smooth"
+       "ease": "smooth",
+       "why": "горюет"
       },
       {
        "t": 0.3,
@@ -327,12 +336,6 @@
         ]
        ],
        "dur": 0.4
-      },
-      {
-       "t": 1.86,
-       "lift": 0.5,
-       "dur": 0.3,
-       "ease": "linear"
       }
      ]
     },
@@ -343,36 +346,16 @@
       74.814
      ],
      "pose": "stand_neutral",
-     "face": "calm",
-     "act": [
-      {
-       "t": 2.65,
-       "pose": "hands_on_hips",
-       "dur": 0.18,
-       "ease": "pop"
-      }
-     ]
+     "face": "calm"
     }
    },
    "cam": {
     "on": "JJ",
     "rig": "close",
     "auto": false,
-    "az": 55,
+    "az": 180,
     "dist": 0.9
    },
-   "fx": [
-    {
-     "type": "land",
-     "on": "JJ",
-     "t": 2.16,
-     "power": 0.42,
-     "tex": "stone",
-     "key": "land",
-     "auto": true,
-     "seed": 393
-    }
-   ],
    "props": [
     {
      "kind": "stone_slab",
@@ -392,6 +375,93 @@
      "MIKV"
     ]
    }
+  },
+  {
+   "dur": 1.5,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      1396.6,
+      -182.9,
+      13.173
+     ],
+     "pose": "push_hands",
+     "face": "fear",
+     "props": [
+      {
+       "kind": "glow",
+       "hand": "Right",
+       "scale": 0.34
+      }
+     ],
+     "act": [
+      {
+       "t": -1.4,
+       "face": "fear"
+      },
+      {
+       "t": -1.2,
+       "pose": "sad_slump",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "горюет"
+      },
+      {
+       "t": -1.2,
+       "walk": [
+        [
+         1395.6,
+         -181.1
+        ]
+       ],
+       "dur": 0.4
+      }
+     ]
+    },
+    "MIKV": {
+     "place": [
+      1403.6,
+      -181,
+      74.814
+     ],
+     "pose": "stand_neutral",
+     "face": "calm"
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "rig": "face",
+    "auto": false,
+    "az": -14,
+    "dist": 1.1,
+    "aim": -0.45
+   },
+   "light": "blocky-golden",
+   "gaze": {
+    "on": "JJ",
+    "who": [
+     "MIKV"
+    ]
+   },
+   "continued": true,
+   "props": [
+    {
+     "kind": "stone_slab",
+     "at": [
+      1401.5,
+      2.6,
+      -186
+     ],
+     "yaw": 0,
+     "scale": 0.6
+    }
+   ]
   },
   {
    "dur": 1,
@@ -431,7 +501,8 @@
        "t": 0.2,
        "pose": "fist_pump",
        "dur": 0.35,
-       "ease": "smooth"
+       "ease": "smooth",
+       "why": "по_действию"
       },
       {
        "t": 0.2,
@@ -454,11 +525,8 @@
     "on": "MIKV",
     "rig": "close",
     "auto": false,
-    "az": 15,
-    "dist": 0.9,
-    "whip_deg": 10,
-    "whip_dur": 0.22,
-    "whip_dir": "left"
+    "az": 20,
+    "dist": 0.9
    },
    "props": [
     {
@@ -475,7 +543,7 @@
    "light": "blocky-golden"
   },
   {
-   "dur": 3.5,
+   "dur": 1.9666666666666666,
    "at": [
     0,
     0,
@@ -511,12 +579,6 @@
       {
        "t": 0,
        "face": "smug"
-      },
-      {
-       "t": 0.2,
-       "pose": "proud_chest_out",
-       "dur": 0.35,
-       "ease": "smooth"
       }
      ]
     }
@@ -525,7 +587,7 @@
     "on": "MIKV",
     "rig": "face",
     "auto": false,
-    "az": 28,
+    "az": -14,
     "dist": 1.1,
     "aim": -0.45
    },
@@ -548,6 +610,75 @@
      "JJ"
     ]
    }
+  },
+  {
+   "dur": 1.5333333333333334,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      1395.6,
+      -181.1,
+      -73.034
+     ],
+     "pose": "sad_slump",
+     "face": "fear",
+     "props": [
+      {
+       "kind": "glow",
+       "hand": "Right",
+       "scale": 0.34
+      }
+     ]
+    },
+    "MIKV": {
+     "place": [
+      1401.5,
+      -182.9,
+      47.862
+     ],
+     "pose": "fist_pump",
+     "face": "smug",
+     "act": [
+      {
+       "t": -1.967,
+       "face": "smug"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "MIKV",
+    "rig": "close",
+    "auto": false,
+    "az": 20,
+    "dist": 0.9
+   },
+   "light": "blocky-golden",
+   "gaze": {
+    "on": "MIKV",
+    "who": [
+     "JJ"
+    ]
+   },
+   "continued": true,
+   "props": [
+    {
+     "kind": "stone_slab",
+     "at": [
+      1401.5,
+      2.6,
+      -186
+     ],
+     "yaw": 0,
+     "scale": 0.6
+    }
+   ]
   },
   {
    "dur": 2,
@@ -580,14 +711,15 @@
       -182.9,
       47.862
      ],
-     "pose": "proud_chest_out",
+     "pose": "fist_pump",
      "face": "smug",
      "act": [
       {
        "t": 0.1,
        "pose": "push_hands",
        "dur": 0.35,
-       "ease": "smooth"
+       "ease": "smooth",
+       "why": "толкает"
       },
       {
        "t": 0.2,
@@ -598,10 +730,10 @@
    },
    "cam": {
     "on": "MIKV",
-    "rig": "medium",
+    "rig": "close",
     "auto": false,
-    "az": -110,
-    "dist": 1,
+    "az": -40,
+    "dist": 0.9,
     "shake": 0.3,
     "shake_t": 0.6
    },
@@ -615,13 +747,13 @@
       40,
       40
      ],
-     "seed": 786
+     "seed": 1048
     },
     {
      "type": "sweat",
      "on": "MIKV",
      "t": 0.9,
-     "seed": 787
+     "seed": 1049
     },
     {
      "type": "angry",
@@ -629,7 +761,7 @@
      "t": 0.2,
      "key": "face anger",
      "auto": true,
-     "seed": 788
+     "seed": 1050
     }
    ],
    "props": [
@@ -685,7 +817,8 @@
        "t": 1.9,
        "pose": "jolt_startle",
        "dur": 0.35,
-       "ease": "smooth"
+       "ease": "smooth",
+       "why": "пугается"
       }
      ]
     },
@@ -702,13 +835,15 @@
        "t": 0.2,
        "pose": "hold_high",
        "dur": 0.35,
-       "ease": "smooth"
+       "ease": "smooth",
+       "why": "поднимает_плиту"
       },
       {
        "t": 1.2,
        "pose": "throw_up_r",
        "dur": 0.35,
-       "ease": "smooth"
+       "ease": "smooth",
+       "why": "бросает"
       }
      ]
     }
@@ -717,7 +852,7 @@
     "on": "MIKV",
     "rig": "close",
     "auto": false,
-    "az": 85,
+    "az": 40,
     "dist": 0.9,
     "shake": 0.6,
     "shake_t": 1.9
@@ -728,7 +863,7 @@
      "on": "JJ",
      "t": 1.9,
      "tex": "stone",
-     "seed": 917
+     "seed": 1179
     }
    ],
    "props": [
@@ -799,17 +934,6 @@
       {
        "t": 0.1,
        "face": "surprise"
-      },
-      {
-       "t": 0.1,
-       "turn": 40,
-       "dur": 0.2
-      },
-      {
-       "t": 1.05,
-       "lift": 0.1,
-       "dur": 0.3,
-       "ease": "linear"
       }
      ]
     },
@@ -820,15 +944,7 @@
       115.388
      ],
      "pose": "throw_up_r",
-     "face": "anger",
-     "act": [
-      {
-       "t": 2.63,
-       "pose": "idle_relaxed",
-       "dur": 0.18,
-       "ease": "pop"
-      }
-     ]
+     "face": "anger"
     }
    },
    "cam": {
@@ -887,17 +1003,6 @@
       {
        "t": -1.333,
        "face": "surprise"
-      },
-      {
-       "t": -1.333,
-       "turn": 40,
-       "dur": 0.2
-      },
-      {
-       "t": -0.383,
-       "lift": 0.1,
-       "dur": 0.3,
-       "ease": "linear"
       }
      ]
     },
@@ -908,25 +1013,7 @@
       115.388
      ],
      "pose": "throw_up_r",
-     "face": "anger",
-     "act": [
-      {
-       "t": 1.197,
-       "pose": "idle_relaxed",
-       "dur": 0.18,
-       "ease": "pop"
-      },
-      {
-       "t": 1.88,
-       "turn": 30,
-       "dur": 0.45
-      },
-      {
-       "t": 2.63,
-       "turn": -30,
-       "dur": 0.45
-      }
-     ]
+     "face": "anger"
     }
    },
    "cam": {
@@ -934,10 +1021,7 @@
     "rig": "close",
     "auto": false,
     "az": 20,
-    "dist": 0.9,
-    "whip_deg": 10,
-    "whip_dur": 0.22,
-    "whip_dir": "right"
+    "dist": 0.9
    },
    "light": "blocky-golden",
    "gaze": {
@@ -1030,24 +1114,40 @@
    "why": "резкая смена позы: ступни сдвигаются на долю шага"
   },
   {
+   "gap": "wall MIKV@5",
+   "why": "Майки упирается руками в плиту и сдвигает её"
+  },
+  {
    "gap": "wall JJ@2",
    "why": "JJ толкает плиту руками"
   },
   {
-   "gap": "wall MIKV@6",
+   "gap": "wall MIKV@8",
    "why": "Майки-вампир толкает плиту"
   },
   {
-   "gap": "wall MIKV@7",
+   "gap": "wall MIKV@9",
    "why": "Майки-вампир поднимает плиту"
   },
   {
-   "gap": "wall MIKV@5",
+   "gap": "wall MIKV@6",
    "why": "Майки-вампир у плиты"
   },
   {
-   "gap": "slide MIKV@4",
+   "gap": "wall MIKV@7",
+   "why": "Майки-вампир у плиты"
+  },
+  {
+   "gap": "slide MIKV@5",
    "why": "Майки разминается перед плитой"
+  },
+  {
+   "gap": "pause@10",
+   "why": "конец сцены: герой стоит после последней реплики (владелец 03.12: без оглядок)"
+  },
+  {
+   "gap": "pause@11",
+   "why": "конец сцены: герой стоит после последней реплики (владелец 03.12: без оглядок)"
   },
   {
    "gap": "face art mikey_vampire",
@@ -1061,13 +1161,16 @@
   }
  ],
  "_notes": [
-  "план 4: объектив close заменён на medium: в плане действие тела"
+  "план 3: длинный план с репликой разрезан на 1.50 с ракурсом close",
+  "план 6: длинный план с репликой разрезан на 1.97 с ракурсом medium"
  ],
  "_beatOf": [
   0,
   1,
   2,
+  2,
   3,
+  4,
   4,
   5,
   6,
