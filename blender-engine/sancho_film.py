@@ -604,6 +604,12 @@ def fast(scene, level):
 def build(states_dir, bodies_json, lib, cache, fill=0.06, margin=None, frames=None):
     from .render_setup import reset_scene
     S = read_states(states_dir)
+    # the room over the hero's crown on close lenses (the coordinator, 3 Dec 2026: the crowns were cut in every
+    # scene of video 10): the look of a shot turned up by one angle, before the frames are picked
+    turned = {}
+    if os.environ.get('HEADROOM', '1') != '0':
+        from . import headroom
+        turned = headroom.fix(S)
     if frames:
         S = [s for s in S if s['frame'] in frames]
     if not S:
@@ -669,6 +675,7 @@ def build(states_dir, bodies_json, lib, cache, fill=0.06, margin=None, frames=No
     scene.frame_start, scene.frame_end = fr[0], fr[-1]
     info = {'zone': z['id'], 'tris': int(tris), 'frames': len(S), 'actors': [k for k, v in actors.items() if v],
             'props_missing': sorted(props.missing), 'night': is_night(S[len(S) // 2]['light']),
-            'fx_boxes': len(fx.track), 'labels_skipped': sum(len(s.get('labels', [])) for s in S)}
+            'fx_boxes': len(fx.track), 'labels_skipped': sum(len(s.get('labels', [])) for s in S),
+            'headroom_deg': turned}
     print('SCENE', json.dumps(info, ensure_ascii=False))
     return scene, fr
