@@ -51,6 +51,8 @@ def main(a):
     sys.path.insert(0, ENGINE)
     import headroom
     S = headroom.read_states(states)
+    # the lens inside a body or at it (video 9 c07, 3 Dec 2026): told before Blender draws a frame
+    print('LENSBODY', json.dumps(headroom.lens_in_body(S), ensure_ascii=False))
     n0, c0, s0, p0 = headroom.count(S)
     turned = headroom.fix(S)
     n1, c1, s1, _ = headroom.count(S)

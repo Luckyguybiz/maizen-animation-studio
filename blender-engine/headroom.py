@@ -15,6 +15,9 @@ same camera, cuts the same crown. Here:
   python blender-engine/headroom.py <states dir> [--fix]           the frames cut and short of room, before (and after)
   python blender-engine/headroom.py --film series/ep10-vampire-city [--scenes b01-b14]   every scene: dumps the states
                                                                     (render-blocky --dump-states, no GPU) and counts
+
+`lens_in_body`: the frames whose lens is inside a body or within 0.3 of a block of a part of it (runs of 3 frames and
+more), told by the same report as «ОБЪЕКТИВ В ТЕЛЕ», by blender_plan as LENSBODY and in Blender's SCENE line.
 """
 import glob
 import json
@@ -174,6 +177,63 @@ def fix(S):
     return turned
 
 
+# ---------------------------------------------------------------- the lens in a body
+# (the coordinator, 3 Dec 2026, video 9 c07: a villager walked up to the lens and for 1.5 s the frame was all his
+# blocks; sancho's `lens` rule counts only an arm or a leg before the lens, on trial, and the sheet did not name it)
+PART_PX = {'Head': (8, 8, 8), 'Torso': (8, 12, 4), 'Right Arm': (4, 12, 4), 'Left Arm': (4, 12, 4),
+           'Right Leg': (4, 12, 4), 'Left Leg': (4, 12, 4)}
+NEAR = 0.3 * 2.5                   # studs: 0.3 of a block (a block is 2.5 studs) from the box of a part, or inside it
+NEAR_FRAMES = 3                    # a run shorter than this (0.1 s) is a cut through, not seen
+
+
+def lens_gap(s):
+    """(the nearest gap in studs between the lens and a part of a visible body, who) for one frame; under 0 inside"""
+    c = s['camera']['cf'][:3]
+    best, who = 1e9, ''
+    for a in s['actors']:
+        if not a.get('visible') or not a.get('parts'):
+            continue
+        k = float(a.get('scale') or 1)
+        for part, cf in a['parts'].items():
+            px = PART_PX.get(part)
+            if not px:
+                continue
+            over = 0.5 if part == 'Head' else 0.25
+            half = [(v / 2 + over) * SKIN_PX * k for v in px]
+            R = _rot(cf)
+            d = [c[i] - cf[i] for i in range(3)]
+            loc = [sum(R[i][j] * d[i] for i in range(3)) for j in range(3)]
+            out = [max(0.0, abs(loc[j]) - half[j]) for j in range(3)]
+            gap = math.sqrt(sum(v * v for v in out)) if any(out) else -min(half[j] - abs(loc[j]) for j in range(3))
+            if gap < best:
+                best, who = gap, f"{a['id']} {part}"
+    return best, who
+
+
+def lens_in_body(S):
+    """runs of frames whose lens is inside a body or nearer NEAR to it: [{shot, frame (1-based in the scene), frames,
+    seconds, who, gap}] (runs of NEAR_FRAMES frames and more)"""
+    runs, cur = [], None
+    fps = S[0].get('fps', 30) if S else 30
+    for i, s in enumerate(S):
+        g, who = lens_gap(s)
+        hit = g < NEAR
+        if hit and cur and cur['shot'] == s.get('shot') and cur['end'] == i - 1:
+            cur['end'] = i
+            if g < cur['gap']:
+                cur['gap'], cur['who'] = g, who
+        elif hit:
+            cur = {'shot': s.get('shot'), 'start': i, 'end': i, 'gap': g, 'who': who}
+            runs.append(cur)
+    out = []
+    for r in runs:
+        n = r['end'] - r['start'] + 1
+        if n >= NEAR_FRAMES:
+            out.append({'shot': r['shot'], 'frame': r['start'] + 1, 'frames': n, 'seconds': round(n / fps, 2),
+                        'who': r['who'], 'gap': round(r['gap'], 2)})
+    return out
+
+
 def read_states(d):
     def key(f):
         m = re.match(r'shot-(\d+)(.*)\.jsonl$', os.path.basename(f))
@@ -191,10 +251,12 @@ def report(name, S):
     n0, c0, s0, p0 = count(S)
     turned = fix(S)
     n1, c1, s1, _ = count(S)
+    lb = lens_in_body(S)
     pct = lambda a, b: f'{100 * a / max(b, 1):.0f}%'
     print(f'{name}: крупных кадров {n0}; срезано {c0} ({pct(c0, n0)}) -> {c1} ({pct(c1, n1)}); '
           f'без запаса 5% {s0} ({pct(s0, n0)}) -> {s1} ({pct(s1, n1)}); пролёт над объективом {p0}; планы подняты: '
-          + (', '.join(f'{k}: {v}°' for k, v in turned.items()) or 'нет'))
+          + (', '.join(f'{k}: {v}°' for k, v in turned.items()) or 'нет')
+          + ('; ОБЪЕКТИВ В ТЕЛЕ: ' + ', '.join(f"план {r['shot']} кадр {r['frame']} {r['seconds']} с ({r['who']})" for r in lb) if lb else ''))
     return n0, c0, s0, c1, s1, p0
 
 

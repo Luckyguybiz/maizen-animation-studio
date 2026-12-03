@@ -643,8 +643,9 @@ def build(states_dir, bodies_json, lib, cache, fill=0.06, margin=None, frames=No
     # the room over the hero's crown on close lenses (the coordinator, 3 Dec 2026: the crowns were cut in every
     # scene of video 10): the look of a shot turned up by one angle, before the frames are picked
     turned = {}
+    from . import headroom
+    lens_body = headroom.lens_in_body(S)            # the lens inside a body or at it (video 9 c07): told in SCENE
     if os.environ.get('HEADROOM', '1') != '0':
-        from . import headroom
         turned = headroom.fix(S)
     if frames:
         S = [s for s in S if s['frame'] in frames]
@@ -712,6 +713,6 @@ def build(states_dir, bodies_json, lib, cache, fill=0.06, margin=None, frames=No
     info = {'zone': z['id'], 'tris': int(tris), 'frames': len(S), 'actors': [k for k, v in actors.items() if v],
             'props_missing': sorted(props.missing), 'props_blank': props.blank, 'night': is_night(S[len(S) // 2]['light']),
             'fx_boxes': len(fx.track), 'labels_skipped': sum(len(s.get('labels', [])) for s in S),
-            'headroom_deg': turned}
+            'headroom_deg': turned, 'lens_in_body': lens_body}
     print('SCENE', json.dumps(info, ensure_ascii=False))
     return scene, fr
