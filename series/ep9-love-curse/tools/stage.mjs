@@ -515,8 +515,10 @@ export function buildScene(sc, takes, opts = {}) {
   // the cuts livelier (the owner, #20: «рывок камеры, наезд или облёт на склейке»): where the hero of the frame changes,
   // every other such cut comes in with a short whip of the lens (10 degrees settling in 0.22 s, by turns from the left
   // and the right); a face that turns to surprise or fear in a medium or wider shot gets a quick push in at that moment
+  // (off since 03.12.2026, the owner on the Takuto reference: a static lens and a cut, no whip and no push on a face;
+  // MAIZEN_WHIP=1 brings the old cuts back; as videos 8 and 10)
   let heroWas = null, whips = 0;
-  for (const s of plan.shots) {
+  if (process.env.MAIZEN_WHIP === '1') for (const s of plan.shots) {
     const c = s.cam ?? {}, hero = c.on ?? null, rigged = c.rig !== undefined;
     if (rigged && heroWas !== null && hero !== heroWas && whips++ % 2 === 0) Object.assign(c, { whip_deg: 10, whip_dur: 0.22, whip_dir: whips % 4 === 1 ? 'left' : 'right' });
     heroWas = hero;
@@ -602,7 +604,8 @@ export function buildScene(sc, takes, opts = {}) {
     const was = last?.dur ?? 0;
     if (last) last.dur = Math.round((last.dur + Math.max(0, lineEnd + 1.6 - ends)) * 1000) / 1000;
     const hero = last?.cam?.on, ha = hero && last.actors?.[hero];
-    if (ha && last.dur - was > 1) (ha.act ??= []).push({ t: Math.round((was + 0.35) * 100) / 100, turn: 30, dur: 0.45 }, { t: Math.round((was + 1.1) * 100) / 100, turn: -30, dur: 0.45 });
+    // (the look round off by default: the owner 03.12, motion only by the beat; MAIZEN_LOOKROUND=1 brings it back)
+    if (process.env.MAIZEN_LOOKROUND === '1' && ha && last.dur - was > 1) (ha.act ??= []).push({ t: Math.round((was + 0.35) * 100) / 100, turn: 30, dur: 0.45 }, { t: Math.round((was + 1.1) * 100) / 100, turn: -30, dur: 0.45 });
   }
   // a film of parts: the town was shown by the scenes before (the engineer, 01.12: the field takes the false establishing off)
   if (sc.id !== 'c01') plan.shown = ['town'];

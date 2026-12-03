@@ -73,6 +73,7 @@ beat close SIS cast=SIS | SIS face smug @0.1 | SIS: Nobody's home. Great plan, J
 beat wide WITCH dur=2.2 cast=WITCH,SIS,JJ | set WITCH at=2,22,0 pose=stand_neutral face=calm | WITCH hold spyglass | fx poof WITCH @0.2 | fx smoke WITCH @0.2 | SIS pose jolt_startle @0.5 why=пугается | SIS turn 180 @0.5 why=поворачивается_на_звук | JJ turn 180 @0.8 why=поворачивается_на_звук | JJ pose jolt_startle @0.8 why=пугается | snd mob/evocation_illager/celebrate @0.3 -6
 beat medium WITCH dur=2.0 cast=WITCH,JJ | WITCH hold spyglass | WITCH walk 0,2 @0.0 dur=1.0 | WITCH pose hold_item_forward @1.1 why=показывает_предмет | WITCH pose head_tilt_curious @1.6 why=по_действию | JJ pose stand_worried @0.3 why=стоит_в_тревоге | fx emote WITCH @1.5 icon=question dur=0.5
 beat face JJ cast=JJ | JJ face worry @0.1 | JJ pose hand_behind @0.2 why=прячет_руку | JJ: Um. Hi? I have a little love problem.
+accept pause - 8 воздух в конце сцены: пауза для музыки между сценами (оглядки сняты)
 
 === c20 | Хижина: рецепт | light=blocky-golden set=witch_in ground=oak_planks aura=JJ
 cast JJ SIS WITCH
@@ -88,6 +89,7 @@ beat close JJ cast=JJ | JJ hold spellbook | JJ pose look_down @0.1 why=смот�
 beat face JJ cast=JJ | JJ hold spellbook | JJ face surprise @0.3 | JJ: ...from the one who cast the curse.
 beat medium SIS dur=1.6 cast=SIS,WITCH | SIS face surprise @0.3 | WITCH pose point_right @0.4 why=по_действию | fx emote SIS @0.5 icon=question dur=0.8
 beat close SIS cast=SIS | SIS face worry @0.1 | SIS: What? Why is everyone looking at ME?
+accept pause - 9 воздух в конце сцены: пауза для музыки между сценами (оглядки сняты)
 
 === c21 | Хижина: тёмные не плачут | light=blocky-golden set=witch_in ground=oak_planks aura=JJ
 cast JJ SIS WITCH
