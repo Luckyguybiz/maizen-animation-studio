@@ -14,6 +14,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { withFix } from '../../tools/fixmerge.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const EP = path.resolve(HERE, '..');
@@ -513,8 +514,12 @@ export function buildScene(sc, takes = {}, fixes = loadFixes(sc.id)) {
     voice: VOICE_MODEL, take: (k) => takes[k] ?? null, sound,
     // (a hero asleep in bed has no gestures of its own: it rose to point and explain in its sleep, s48)
     life: true, steps: { look: 'reference' }, gestures: Object.fromEntries(castIds.filter((id) => sc.put[id]?.pose !== 'sleep_back').map((id) => [id, STYLE[id] ?? 'plain'])),
-    // (more camera motion: the standard's change of the frame was under 10 in 39 scenes of 48)
-    rules: true, motion: 1.5, swing: 9, breath: 0.42, lineAt: 0.18, split: 1.7, listen: LISTEN,
+    // (04.12.2026, the coordinator's word for the Blender pass, as videos 6, 8, 9, 10: the lens stands, no sway; it was
+    // motion 1.5, swing 9 for the standard's change of the frame)
+    rules: true, motion: 1, swing: 0, breath: 0.42, lineAt: 0.18, split: 1.7, listen: LISTEN,
+    // 04.12.2026 (engine ac9f510a, d5577703): a pose of an action, of the arms too, goes back by itself after 2.5 s;
+    // the film's pose library tells which
+    poseBack: 2.5, lib: path.join(EP, 'lib'),
   });
   const standing = {};
   for (const id of humans) {
@@ -550,7 +555,11 @@ export function buildScene(sc, takes = {}, fixes = loadFixes(sc.id)) {
   const beatOf = [], segsOf = [], mobLinesOf = [], notes = [], scenePropsOf = [], panEndOf = [];
   for (const [i, b0] of sc.beats.entries()) {
     const fix = fixes[i] ?? {};
-    const { where, missing, _try, ...beat0 } = { ...b0, ...fix };
+    // (a fix merges hero by hero: its acts and set leave the other heroes of the beat as the script has them, 04.12.2026)
+    const { where, missing, _try, ...beat0 } = withFix(b0, fix, (t) => console.warn(`${sc.id} такт ${i}: ${t}`));
+    // (no push and no punch of the lens by default, the owner on the Takuto reference 03.12.2026: the lens stands and the
+    // shot cuts; the shake of a blow stays. MAIZEN_WHIP=1 brings them back, as the stages of videos 6, 8, 9, 10)
+    if (process.env.MAIZEN_WHIP !== '1' && beat0.cam) { const { push, punch, punch_t, ...cam } = beat0.cam; beat0.cam = cam; }
     const beat = JSON.parse(JSON.stringify(beat0));
     // two riders the script sets on one spot, the second higher (Dad on the wolf, Mikey 2.5 studs over him: Mikey sat on
     // Dad's face, s36): the second sits behind the first on the same seat, and goes his ways with the same offset
