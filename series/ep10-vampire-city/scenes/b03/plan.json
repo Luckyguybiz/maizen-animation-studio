@@ -21,7 +21,11 @@
    "color": "#9be15d"
   }
  },
- "life": true,
+ "life": {
+  "breath": 0,
+  "sway": 0,
+  "look": 0
+ },
  "steps": {
   "look": {
    "walk": {
@@ -33,7 +37,8 @@
     "arms": 70,
     "lean": 24,
     "elbow": 45,
-    "dip": 0
+    "dip": 0,
+    "brake": 18
    }
   }
  },
@@ -66,7 +71,8 @@
        "t": 0.2,
        "pose": "stand_worried",
        "dur": 0.35,
-       "ease": "smooth"
+       "ease": "smooth",
+       "why": "встаёт"
       },
       {
        "t": 0.4,
@@ -104,7 +110,7 @@
     "on": "JJ",
     "rig": "wide",
     "auto": false,
-    "az": -85,
+    "az": 40,
     "dist": 0.78
    },
    "fx": [
@@ -136,7 +142,7 @@
    "props": []
   },
   {
-   "dur": 2.566666666666667,
+   "dur": 1.2333333333333334,
    "at": [
     0,
     0,
@@ -163,7 +169,8 @@
        "t": 0.1,
        "pose": "look_up",
        "dur": 0.35,
-       "ease": "smooth"
+       "ease": "smooth",
+       "why": "смотрит_вверх_по_сюжету"
       },
       {
        "t": 0.1,
@@ -189,11 +196,10 @@
    },
    "cam": {
     "on": "JJ",
-    "rig": "face",
+    "rig": "low",
     "auto": false,
-    "az": -55,
-    "dist": 1.1,
-    "aim": -0.45
+    "az": 55,
+    "dist": 0.9
    },
    "light": "blocky-golden",
    "gaze": {
@@ -202,6 +208,76 @@
      "MIK"
     ]
    },
+   "props": []
+  },
+  {
+   "dur": 1.3333333333333333,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      1397,
+      -198.5,
+      -9.462
+     ],
+     "pose": "stand_worried",
+     "face": "fear",
+     "props": [
+      {
+       "kind": "torch",
+       "hand": "Right"
+      }
+     ],
+     "act": [
+      {
+       "t": -1.133,
+       "pose": "look_up",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "смотрит_вверх_по_сюжету"
+      },
+      {
+       "t": -1.133,
+       "face": "worry"
+      }
+     ]
+    },
+    "MIK": {
+     "place": [
+      1401,
+      -183.1,
+      14.56
+     ],
+     "pose": "duck_low",
+     "face": "fear",
+     "props": [
+      {
+       "kind": "medallion",
+       "hand": "Right"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "rig": "close",
+    "auto": false,
+    "az": 20,
+    "dist": 0.9
+   },
+   "light": "blocky-golden",
+   "gaze": {
+    "on": "JJ",
+    "who": [
+     "MIK"
+    ]
+   },
+   "continued": true,
    "props": []
   },
   {
@@ -231,28 +307,6 @@
       {
        "t": 0.3,
        "face": "fear"
-      },
-      {
-       "t": 0.4,
-       "walk": [
-        [
-         1397,
-         -197.1
-        ]
-       ],
-       "dur": 0.3
-      },
-      {
-       "t": 0.4,
-       "pose": "recoil_back",
-       "dur": 0.35,
-       "ease": "smooth"
-      },
-      {
-       "t": 2.26,
-       "lift": 0.5,
-       "dur": 0.3,
-       "ease": "linear"
       }
      ]
     },
@@ -274,10 +328,11 @@
    },
    "cam": {
     "on": "JJ",
-    "rig": "close",
+    "rig": "face",
     "auto": false,
-    "az": -55,
-    "dist": 0.9
+    "az": -8,
+    "dist": 0.9,
+    "aim": -0.45
    },
    "fx": [
     {
@@ -286,17 +341,7 @@
      "t": 0.3,
      "key": "face fear",
      "auto": true,
-     "seed": 393
-    },
-    {
-     "type": "land",
-     "on": "JJ",
-     "t": 2.56,
-     "power": 0.42,
-     "tex": "stone",
-     "key": "land",
-     "auto": true,
-     "seed": 394
+     "seed": 524
     }
    ],
    "light": "blocky-golden",
@@ -335,28 +380,6 @@
       {
        "t": -1.1,
        "face": "fear"
-      },
-      {
-       "t": -1,
-       "walk": [
-        [
-         1397,
-         -197.1
-        ]
-       ],
-       "dur": 0.3
-      },
-      {
-       "t": -1,
-       "pose": "recoil_back",
-       "dur": 0.35,
-       "ease": "smooth"
-      },
-      {
-       "t": 0.86,
-       "lift": 0.5,
-       "dur": 0.3,
-       "ease": "linear"
       }
      ]
     },
@@ -381,10 +404,7 @@
     "rig": "medium",
     "auto": false,
     "az": 50,
-    "dist": 1,
-    "whip_deg": 10,
-    "whip_dur": 0.22,
-    "whip_dir": "left"
+    "dist": 1
    },
    "light": "blocky-golden",
    "gaze": {
@@ -401,17 +421,7 @@
      "t": -1.1,
      "key": "face fear",
      "auto": true,
-     "seed": 393
-    },
-    {
-     "type": "land",
-     "on": "JJ",
-     "t": 1.16,
-     "power": 0.42,
-     "tex": "stone",
-     "key": "land",
-     "auto": true,
-     "seed": 394
+     "seed": 524
     }
    ],
    "props": []
@@ -428,10 +438,10 @@
     "JJ": {
      "place": [
       1397,
-      -197.1,
-      -180
+      -198.5,
+      -9.462
      ],
-     "pose": "recoil_back",
+     "pose": "look_up",
      "face": "fear",
      "props": [
       {
@@ -463,7 +473,8 @@
        "t": 0.3,
        "pose": "sneak",
        "dur": 0.35,
-       "ease": "smooth"
+       "ease": "smooth",
+       "why": "крадётся"
       },
       {
        "t": 0.4,
@@ -479,17 +490,18 @@
        "t": 1.3,
        "pose": "reach_table",
        "dur": 0.35,
-       "ease": "smooth"
+       "ease": "smooth",
+       "why": "берёт_или_кладёт"
       }
      ]
     }
    },
    "cam": {
     "on": "MIK",
-    "rig": "close",
+    "rig": "high",
     "auto": false,
-    "az": 85,
-    "dist": 0.9
+    "az": -20,
+    "dist": 1
    },
    "light": "blocky-golden",
    "props": []
@@ -506,10 +518,10 @@
     "JJ": {
      "place": [
       1397,
-      -197.1,
-      -163.836
+      -198.5,
+      -165.256
      ],
-     "pose": "recoil_back",
+     "pose": "look_up",
      "face": "fear",
      "props": [
       {
@@ -542,10 +554,11 @@
    },
    "cam": {
     "on": "MIK",
-    "rig": "medium",
+    "rig": "face",
     "auto": false,
-    "az": 85,
-    "dist": 1
+    "az": 14,
+    "dist": 1.1,
+    "aim": -0.45
    },
    "light": "blocky-golden",
    "gaze": {
@@ -568,10 +581,10 @@
     "JJ": {
      "place": [
       1397,
-      -197.1,
-      -163.836
+      -198.5,
+      -165.256
      ],
-     "pose": "recoil_back",
+     "pose": "look_up",
      "face": "fear",
      "props": [
       {
@@ -631,10 +644,10 @@
     "JJ": {
      "place": [
       1397,
-      -197.1,
-      -163.836
+      -198.5,
+      -165.256
      ],
-     "pose": "recoil_back",
+     "pose": "look_up",
      "face": "fear",
      "props": [
       {
@@ -662,7 +675,8 @@
        "t": 0.6,
        "pose": "jolt_startle",
        "dur": 0.35,
-       "ease": "smooth"
+       "ease": "smooth",
+       "why": "вздрагивает_от_удара"
       },
       {
        "t": 0.7,
@@ -679,15 +693,12 @@
    },
    "cam": {
     "on": "MIK",
-    "rig": "wide",
+    "rig": "close",
     "auto": false,
-    "az": 125,
-    "dist": 0.78,
+    "az": 85,
+    "dist": 0.9,
     "shake": 0.6,
-    "shake_t": 0.6,
-    "whip_deg": 10,
-    "whip_dur": 0.22,
-    "whip_dir": "right"
+    "shake_t": 0.6
    },
    "fx": [
     {
@@ -695,7 +706,7 @@
      "on": "MIK",
      "t": 0.6,
      "tex": "stone",
-     "seed": 1048
+     "seed": 1179
     }
    ],
    "props": [
@@ -731,10 +742,10 @@
     "JJ": {
      "place": [
       1397,
-      -197.1,
-      -165.619
+      -198.5,
+      -166.759
      ],
-     "pose": "recoil_back",
+     "pose": "look_up",
      "face": "fear",
      "props": [
       {
@@ -761,24 +772,6 @@
       {
        "t": 0.1,
        "face": "fear"
-      },
-      {
-       "t": 0.1,
-       "pose": "jolt_startle",
-       "dur": 0.14,
-       "ease": "pop"
-      },
-      {
-       "t": 0.58,
-       "lift": -0.12,
-       "dur": 0.12,
-       "ease": "linear"
-      },
-      {
-       "t": 0.7,
-       "pose": "jolt_startle",
-       "dur": 0.14,
-       "ease": "pop"
       }
      ]
     }
@@ -787,7 +780,7 @@
     "on": "MIK",
     "rig": "face",
     "auto": false,
-    "az": 8,
+    "az": -8,
     "dist": 0.9,
     "aim": -0.45
    },
@@ -798,7 +791,7 @@
      "t": 0.1,
      "key": "face fear",
      "auto": true,
-     "seed": 1179
+     "seed": 1310
     }
    ],
    "light": "blocky-golden",
@@ -822,10 +815,10 @@
     "JJ": {
      "place": [
       1397,
-      -197.1,
-      -165.619
+      -198.5,
+      -166.759
      ],
-     "pose": "recoil_back",
+     "pose": "look_up",
      "face": "fear",
      "props": [
       {
@@ -852,24 +845,6 @@
       {
        "t": -2.1,
        "face": "fear"
-      },
-      {
-       "t": -2.1,
-       "pose": "jolt_startle",
-       "dur": 0.14,
-       "ease": "pop"
-      },
-      {
-       "t": -1.62,
-       "lift": -0.12,
-       "dur": 0.12,
-       "ease": "linear"
-      },
-      {
-       "t": -1.5,
-       "pose": "jolt_startle",
-       "dur": 0.14,
-       "ease": "pop"
       }
      ]
     }
@@ -896,7 +871,7 @@
      "t": -2.1,
      "key": "face fear",
      "auto": true,
-     "seed": 1179
+     "seed": 1310
     }
    ],
    "props": []
@@ -913,10 +888,10 @@
     "JJ": {
      "place": [
       1397,
-      -197.1,
-      -165.619
+      -198.5,
+      -166.759
      ],
-     "pose": "recoil_back",
+     "pose": "look_up",
      "face": "fear",
      "props": [
       {
@@ -926,7 +901,7 @@
      ],
      "act": [
       {
-       "t": 0.5,
+       "t": 0.15,
        "walk": [
         [
          1395,
@@ -962,7 +937,7 @@
      ],
      "act": [
       {
-       "t": 0.4,
+       "t": 0.1,
        "walk": [
         [
          1401.2,
@@ -977,71 +952,78 @@
    },
    "cam": {
     "on": "JJ",
-    "rig": "close",
-    "auto": false,
-    "az": -110,
-    "dist": 0.9,
+    "eye": [
+     1407,
+     4,
+     -172
+    ],
+    "look": [
+     1398,
+     3,
+     -185.5
+    ],
+    "fov": 62,
     "shake": 0.7,
-    "shake_t": 0.2
+    "shake_t": 0.1
    },
    "fx": [
     {
      "type": "dust",
      "on": "JJ",
-     "t": 0.2,
+     "t": 0.1,
      "tex": "stone",
-     "seed": 1441
+     "seed": 1572
     },
     {
      "type": "dust",
      "on": "MIK",
-     "t": 0.5,
+     "t": 0.2,
      "tex": "stone",
-     "seed": 1442
+     "seed": 1573
     },
     {
      "type": "crumbs",
      "on": "MIK",
-     "t": 0.45,
+     "t": 0.15,
      "tex": "stone",
      "count": 5,
      "speed": 2.6,
      "up": 4.5,
      "key": "run",
      "auto": true,
-     "seed": 1443
+     "seed": 1574
     },
     {
      "type": "crumbs",
      "on": "JJ",
-     "t": 0.55,
+     "t": 0.2,
      "tex": "stone",
      "count": 5,
      "speed": 2.6,
      "up": 4.5,
      "key": "run",
      "auto": true,
-     "seed": 1444
+     "seed": 1575
     },
     {
      "type": "kick",
      "on": "MIK",
-     "t": 0.55,
+     "t": 0.25,
      "dur": 1.45,
      "tex": "stone",
      "key": "run",
      "auto": true,
-     "seed": 1445
+     "seed": 1576
     },
     {
      "type": "kick",
      "on": "JJ",
-     "t": 0.65,
+     "t": 0.3,
      "dur": 1.55,
      "tex": "stone",
      "key": "run",
      "auto": true,
-     "seed": 1446
+     "seed": 1577
     }
    ],
    "props": [
@@ -1059,7 +1041,7 @@
    "light": "blocky-golden"
   },
   {
-   "dur": 5.095,
+   "dur": 1.9666666666666666,
    "at": [
     0,
     0,
@@ -1073,7 +1055,7 @@
       -171,
       -163.091
      ],
-     "pose": "recoil_back",
+     "pose": "look_up",
      "face": "fear",
      "props": [
       {
@@ -1083,30 +1065,8 @@
      ],
      "act": [
       {
-       "t": 0,
-       "pose": "look_back_run",
-       "dur": 0.35,
-       "ease": "smooth"
-      },
-      {
        "t": 0.1,
        "face": "fear"
-      },
-      {
-       "t": 2.58,
-       "lift": 0.5,
-       "dur": 0.3,
-       "ease": "linear"
-      },
-      {
-       "t": 4.28,
-       "turn": 30,
-       "dur": 0.45
-      },
-      {
-       "t": 5.03,
-       "turn": -30,
-       "dur": 0.45
       }
      ]
     },
@@ -1128,25 +1088,12 @@
    },
    "cam": {
     "on": "JJ",
-    "rig": "wide",
+    "rig": "face",
     "auto": false,
-    "az": -165,
-    "dist": 0.78,
-    "punch": 0.18,
-    "punch_t": 0.1
+    "az": 14,
+    "dist": 1.1,
+    "aim": -0.45
    },
-   "fx": [
-    {
-     "type": "land",
-     "on": "JJ",
-     "t": 2.88,
-     "power": 0.42,
-     "tex": "stone",
-     "key": "land",
-     "auto": true,
-     "seed": 1572
-    }
-   ],
    "light": "blocky-golden",
    "gaze": {
     "on": "JJ",
@@ -1154,6 +1101,89 @@
      "MIK"
     ]
    },
+   "props": []
+  },
+  {
+   "dur": 3.128,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      1398.8,
+      -171,
+      -163.091
+     ],
+     "pose": "look_up",
+     "face": "fear",
+     "props": [
+      {
+       "kind": "torch",
+       "hand": "Right"
+      }
+     ],
+     "act": [
+      {
+       "t": -1.867,
+       "face": "fear"
+      }
+     ]
+    },
+    "MIK": {
+     "place": [
+      1401.2,
+      -170.5,
+      78.232
+     ],
+     "pose": "jolt_startle",
+     "face": "fear",
+     "props": [
+      {
+       "kind": "medallion",
+       "hand": "Right"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "MIK",
+    "eye": [
+     1401.253,
+     4.4,
+     -173.758
+    ],
+    "look": [
+     1401.2,
+     4,
+     -170.5
+    ],
+    "fov": 40,
+    "talk": 13,
+    "alt": {
+     "eye": [
+      1399.947,
+      4.4,
+      -167.492
+     ],
+     "look": [
+      1401.2,
+      4,
+      -170.5
+     ]
+    }
+   },
+   "light": "blocky-golden",
+   "gaze": {
+    "on": "JJ",
+    "who": [
+     "MIK"
+    ]
+   },
+   "continued": true,
    "props": []
   }
  ],
@@ -1217,7 +1247,7 @@
     "gain": -2
    },
    {
-    "t": 20.6,
+    "t": 20.5,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/random/explode1.ogg",
     "gain": -8
    }
@@ -1238,12 +1268,8 @@
    "why": "резкая смена позы: ступни сдвигаются на долю шага"
   },
   {
-   "gap": "wall MIK@5",
-   "why": "Майки кладёт медальон на постамент"
-  },
-  {
    "gap": "wall MIK@6",
-   "why": "Майки у постамента"
+   "why": "Майки кладёт медальон на постамент"
   },
   {
    "gap": "wall MIK@7",
@@ -1251,11 +1277,23 @@
   },
   {
    "gap": "wall MIK@8",
+   "why": "Майки у постамента"
+  },
+  {
+   "gap": "wall MIK@9",
    "why": "плита падает у самых рук Майки"
   },
   {
    "gap": "wall JJ@1",
    "why": "нога на неровном полу пещеры"
+  },
+  {
+   "gap": "pause@13",
+   "why": "конец сцены: герой стоит после последней реплики (владелец 03.12: без оглядок)"
+  },
+  {
+   "gap": "pause@14",
+   "why": "конец сцены: герой стоит после последней реплики (владелец 03.12: без оглядок)"
   }
  ],
  "_steps": [
@@ -1265,11 +1303,12 @@
   }
  ],
  "_notes": [
-  "план 3: объектив face заменён на medium: в плане действие тела",
-  "план 11: объектив face заменён на medium: в плане действие тела"
+  "план 2: длинный план с репликой разрезан на 1.23 с ракурсом medium",
+  "план 13: разговор JJ 3.3 с разрезан на 2 планов: слушатель MIK, общий план, говорящий"
  ],
  "_beatOf": [
   0,
+  1,
   1,
   2,
   2,
@@ -1280,6 +1319,7 @@
   6,
   6,
   7,
+  8,
   8
  ],
  "shown": [

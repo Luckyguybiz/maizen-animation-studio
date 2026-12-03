@@ -309,7 +309,7 @@ function clause(b, c, where) {
       // 0.22 s easing out, arms flew up in two frames; the script's poses blend as the stager's own gestures do)
       case 'pose': addAct(b, who, { t, pose: more[0], dur: 0.35, ease: 'smooth', ...o }); continue;
       case 'face': addAct(b, who, { t, face: more[0] }); continue;
-      case 'turn': addAct(b, who, { t, turn: Number(more[0]), dur: o.dur ?? 0.35 }); continue;
+      case 'turn': addAct(b, who, { t, turn: Number(more[0]), dur: o.dur ?? 0.35, ...(o.why ? { why: o.why } : {}) }); continue;
       case 'lift': addAct(b, who, { t, lift: Number(more[0]), ...(o.dur !== undefined ? { dur: o.dur } : {}) }); continue;
       case 'move': addAct(b, who, { t, move: vec(more[0]), dur: o.dur ?? 0.4 }); continue;
       case 'wave': addAct(b, who, { t, cycle: 'wave', cdur: o.dur ?? 1.2 }); continue;
@@ -438,8 +438,10 @@ export function buildScene(sc, takes, opts = {}) {
   // the cuts livelier (the owner, #20: «рывок камеры, наезд или облёт на склейке»): where the hero of the frame changes,
   // every other such cut comes in with a short whip of the lens (10 degrees settling in 0.22 s, by turns from the left
   // and the right); a face that turns to surprise or fear in a medium or wider shot gets a quick push in at that moment
+  // (off since 03.12.2026, the owner on the Takuto reference: a static lens and a cut, no whip and no push on a face;
+  // MAIZEN_WHIP=1 brings the old cuts back)
   let heroWas = null, whips = 0;
-  for (const s of plan.shots) {
+  if (process.env.MAIZEN_WHIP === '1') for (const s of plan.shots) {
     const c = s.cam ?? {}, hero = c.on ?? null, rigged = c.rig !== undefined;
     if (rigged && heroWas !== null && hero !== heroWas && whips++ % 2 === 0) Object.assign(c, { whip_deg: 10, whip_dur: 0.22, whip_dir: whips % 4 === 1 ? 'left' : 'right' });
     heroWas = hero;
@@ -492,7 +494,8 @@ export function buildScene(sc, takes, opts = {}) {
     const was = last?.dur ?? 0;
     if (last) last.dur = Math.round((last.dur + Math.max(0, lineEnd + 1.6 - ends)) * 1000) / 1000;
     const hero = last?.cam?.on, ha = hero && last.actors?.[hero];
-    if (ha && last.dur - was > 1) (ha.act ??= []).push({ t: Math.round((was + 0.35) * 100) / 100, turn: 30, dur: 0.45 }, { t: Math.round((was + 1.1) * 100) / 100, turn: -30, dur: 0.45 });
+    // (the look round is off since 03.12.2026: the owner on the Takuto reference, no look-arounds; the hero stands)
+    if (process.env.MAIZEN_LOOKROUND === '1' && ha && last.dur - was > 1) (ha.act ??= []).push({ t: Math.round((was + 0.35) * 100) / 100, turn: 30, dur: 0.45 }, { t: Math.round((was + 1.1) * 100) / 100, turn: -30, dur: 0.45 });
   }
   // the face of vampire Mikey: as the prison accepted Mikey's costumes (the sick face is not used in the series)
   if (Object.values(plan.cast ?? {}).some((c) => c.role === 'mikey_vampire')) plan.accept.push({ gap: 'face art mikey_vampire', why: 'замечание к лицу sick (зелень на 79% кожи вместо 80%): родная улыбка Майки, лицо sick в серии не используется' });

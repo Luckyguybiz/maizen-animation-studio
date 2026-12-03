@@ -35,7 +35,11 @@
    "color": "#d8b48c"
   }
  },
- "life": true,
+ "life": {
+  "breath": 0,
+  "sway": 0,
+  "look": 0
+ },
  "steps": {
   "look": {
    "walk": {
@@ -47,7 +51,8 @@
     "arms": 70,
     "lean": 24,
     "elbow": 45,
-    "dip": 0
+    "dip": 0,
+    "brake": 18
    }
   }
  },
@@ -412,16 +417,11 @@
      "face": "smug",
      "act": [
       {
-       "t": 0.2,
-       "pose": "vampire_hiss",
-       "dur": 0.35,
-       "ease": "smooth"
-      },
-      {
-       "t": 1.3,
+       "t": 1.1,
        "pose": "jolt_startle",
        "dur": 0.35,
-       "ease": "smooth"
+       "ease": "smooth",
+       "why": "вздрагивает_от_удара"
       }
      ]
     },
@@ -435,16 +435,11 @@
      "face": "smug",
      "act": [
       {
-       "t": 0.4,
-       "pose": "vampire_hiss",
-       "dur": 0.35,
-       "ease": "smooth"
-      },
-      {
-       "t": 1.4,
+       "t": 1.2,
        "pose": "jolt_startle",
        "dur": 0.35,
-       "ease": "smooth"
+       "ease": "smooth",
+       "why": "вздрагивает_от_удара"
       }
      ]
     }
@@ -454,10 +449,7 @@
     "rig": "low",
     "auto": false,
     "az": 16,
-    "dist": 0.9,
-    "whip_deg": 10,
-    "whip_dur": 0.22,
-    "whip_dir": "left"
+    "dist": 0.9
    },
    "light": "blocky-moon",
    "props": [
@@ -555,7 +547,8 @@
        "t": 0.8,
        "pose": "flung_back",
        "dur": 0.35,
-       "ease": "smooth"
+       "ease": "smooth",
+       "why": "отброшен"
       },
       {
        "t": 0.8,
@@ -582,7 +575,8 @@
        "t": 1.2,
        "pose": "flung_back",
        "dur": 0.35,
-       "ease": "smooth"
+       "ease": "smooth",
+       "why": "отброшен"
       },
       {
        "t": 1.2,
@@ -1429,7 +1423,8 @@
        "t": 1.2,
        "pose": "jolt_startle",
        "dur": 0.35,
-       "ease": "smooth"
+       "ease": "smooth",
+       "why": "вздрагивает_от_удара"
       }
      ]
     },
@@ -1457,7 +1452,8 @@
        "t": 1.25,
        "pose": "jolt_startle",
        "dur": 0.35,
-       "ease": "smooth"
+       "ease": "smooth",
+       "why": "вздрагивает_от_удара"
       }
      ]
     }
@@ -1614,22 +1610,15 @@
       90
      ],
      "pose": "sit_dizzy",
-     "face": "dizzy",
-     "act": [
-      {
-       "t": 0.7,
-       "turn": 20,
-       "dur": 0.35
-      }
-     ]
+     "face": "dizzy"
     }
    },
    "cam": {
     "on": "MIK",
-    "rig": "close",
+    "rig": "high",
     "auto": false,
     "az": -20,
-    "dist": 0.9
+    "dist": 1
    },
    "fx": [
     {
@@ -1694,37 +1683,8 @@
       -2.5,
       0
      ],
-     "pose": "look_up",
-     "face": "fear",
-     "act": [
-      {
-       "t": 0.18,
-       "pose": "open_palms_explain",
-       "dur": 0.2
-      },
-      {
-       "t": 1.38,
-       "pose": "shrug",
-       "dur": 0.2
-      },
-      {
-       "t": 1.98,
-       "pose": "cheer_arms_up",
-       "dur": 0.14,
-       "ease": "pop"
-      },
-      {
-       "t": 1.98,
-       "lift": 0.1,
-       "dur": 0.3,
-       "ease": "linear"
-      },
-      {
-       "t": 2.74,
-       "pose": "look_up",
-       "dur": 0.25
-      }
-     ]
+     "pose": "stand_worried",
+     "face": "fear"
     }
    },
    "cam": {
@@ -1733,10 +1693,7 @@
     "auto": false,
     "az": 8,
     "dist": 0.9,
-    "aim": -0.45,
-    "whip_deg": 10,
-    "whip_dur": 0.22,
-    "whip_dir": "right"
+    "aim": -0.45
    },
    "light": "blocky-moon",
    "gaze": {
@@ -1787,47 +1744,8 @@
       -2.5,
       0
      ],
-     "pose": "look_up",
-     "face": "fear",
-     "act": [
-      {
-       "t": -1.52,
-       "pose": "open_palms_explain",
-       "dur": 0.2
-      },
-      {
-       "t": -0.32,
-       "pose": "shrug",
-       "dur": 0.2
-      },
-      {
-       "t": 0.28,
-       "pose": "cheer_arms_up",
-       "dur": 0.14,
-       "ease": "pop"
-      },
-      {
-       "t": 0.28,
-       "lift": 0.1,
-       "dur": 0.3,
-       "ease": "linear"
-      },
-      {
-       "t": 1.04,
-       "pose": "look_up",
-       "dur": 0.25
-      },
-      {
-       "t": 1.72,
-       "turn": 30,
-       "dur": 0.45
-      },
-      {
-       "t": 2.47,
-       "turn": -30,
-       "dur": 0.45
-      }
-     ]
+     "pose": "stand_worried",
+     "face": "fear"
     }
    },
    "cam": {
@@ -2016,6 +1934,18 @@
   {
    "gap": "wall VAMP4@4",
    "why": "койка сбивает вампира"
+  },
+  {
+   "gap": "pause@3",
+   "why": "вампиры стоят на дороге, койка едет на них"
+  },
+  {
+   "gap": "pause@13",
+   "why": "конец сцены: герой стоит после последней реплики (владелец 03.12: без оглядок)"
+  },
+  {
+   "gap": "pause@14",
+   "why": "конец сцены: герой стоит после последней реплики (владелец 03.12: без оглядок)"
   }
  ],
  "_steps": [

@@ -42,7 +42,11 @@
    "color": "#d8b48c"
   }
  },
- "life": true,
+ "life": {
+  "breath": 0,
+  "sway": 0,
+  "look": 0
+ },
  "steps": {
   "look": {
    "walk": {
@@ -54,7 +58,8 @@
     "arms": 70,
     "lean": 24,
     "elbow": 45,
-    "dip": 0
+    "dip": 0,
+    "brake": 18
    }
   }
  },
@@ -81,12 +86,8 @@
        "t": 0.1,
        "pose": "push_hands",
        "dur": 0.35,
-       "ease": "smooth"
-      },
-      {
-       "t": 0.7,
-       "turn": 180,
-       "dur": 0.35
+       "ease": "smooth",
+       "why": "держит_дверь"
       }
      ]
     },
@@ -113,19 +114,27 @@
        "t": 1.1,
        "pose": "reach_window",
        "dur": 0.35,
-       "ease": "smooth"
+       "ease": "smooth",
+       "why": "тянется_к_окну_или_лампе"
       }
      ]
     }
    },
    "cam": {
     "on": "JJ",
-    "rig": "wide",
-    "auto": false,
-    "az": -85,
-    "dist": 0.78
+    "eye": [
+     1255,
+     3.5,
+     199.5
+    ],
+    "look": [
+     1250,
+     2.6,
+     189.5
+    ],
+    "fov": 55
    },
-   "light": "blocky-plain",
+   "light": "blocky-day",
    "props": []
   },
   {
@@ -160,7 +169,8 @@
        "t": 0.9,
        "pose": "stuff_back",
        "dur": 0.35,
-       "ease": "smooth"
+       "ease": "smooth",
+       "why": "прячет_ключ"
       }
      ]
     }
@@ -169,13 +179,10 @@
     "on": "MIK",
     "rig": "close",
     "auto": false,
-    "az": -40,
-    "dist": 0.9,
-    "whip_deg": 10,
-    "whip_dur": 0.22,
-    "whip_dir": "left"
+    "az": 40,
+    "dist": 0.9
    },
-   "light": "blocky-plain",
+   "light": "blocky-day",
    "gaze": {
     "on": "MIK",
     "who": []
@@ -214,7 +221,8 @@
        "t": -0.5,
        "pose": "stuff_back",
        "dur": 0.35,
-       "ease": "smooth"
+       "ease": "smooth",
+       "why": "прячет_ключ"
       }
      ]
     }
@@ -227,7 +235,7 @@
     "dist": 1.1,
     "aim": -0.45
    },
-   "light": "blocky-plain",
+   "light": "blocky-day",
    "gaze": {
     "on": "MIK",
     "who": []
@@ -267,7 +275,8 @@
        "t": -1.933,
        "pose": "stuff_back",
        "dur": 0.35,
-       "ease": "smooth"
+       "ease": "smooth",
+       "why": "прячет_ключ"
       }
      ]
     }
@@ -279,7 +288,7 @@
     "az": -20,
     "dist": 0.9
    },
-   "light": "blocky-plain",
+   "light": "blocky-day",
    "gaze": {
     "on": "MIK",
     "who": []
@@ -300,7 +309,7 @@
      "place": [
       1248,
       190.5,
-      180
+      0
      ],
      "pose": "push_hands",
      "face": "fear",
@@ -331,7 +340,7 @@
      "seed": 655
     }
    ],
-   "light": "blocky-plain",
+   "light": "blocky-day",
    "gaze": {
     "on": "JJ",
     "who": []
@@ -370,22 +379,20 @@
        "t": 0.2,
        "pose": "proud_chest_out",
        "dur": 0.35,
-       "ease": "smooth"
+       "ease": "smooth",
+       "why": "гордится"
       }
      ]
     }
    },
    "cam": {
     "on": "MIK",
-    "rig": "close",
+    "rig": "low",
     "auto": false,
-    "az": 40,
-    "dist": 0.9,
-    "whip_deg": 10,
-    "whip_dur": 0.22,
-    "whip_dir": "right"
+    "az": -16,
+    "dist": 0.9
    },
-   "light": "blocky-plain",
+   "light": "blocky-day",
    "props": []
   },
   {
@@ -401,7 +408,7 @@
      "place": [
       1248,
       190.5,
-      180
+      0
      ],
      "pose": "push_hands",
      "face": "joy",
@@ -410,7 +417,8 @@
        "t": 0.5,
        "pose": "flung_back",
        "dur": 0.35,
-       "ease": "smooth"
+       "ease": "smooth",
+       "why": "отброшен"
       },
       {
        "t": 0.5,
@@ -443,7 +451,8 @@
        "t": 0.5,
        "pose": "flung_back",
        "dur": 0.35,
-       "ease": "smooth"
+       "ease": "smooth",
+       "why": "отброшен"
       },
       {
        "t": 0.5,
@@ -460,10 +469,17 @@
    },
    "cam": {
     "on": "JJ",
-    "rig": "medium",
-    "auto": false,
-    "az": 25,
-    "dist": 1,
+    "eye": [
+     1253,
+     2.5,
+     215.5
+    ],
+    "look": [
+     1250,
+     2.6,
+     191.5
+    ],
+    "fov": 50,
     "shake": 0.7,
     "shake_t": 0.4
    },
@@ -497,7 +513,7 @@
      "arc": 4
     }
    ],
-   "light": "blocky-plain"
+   "light": "blocky-day"
   },
   {
    "dur": 2.2,
@@ -594,7 +610,7 @@
      "seed": 1048
     }
    ],
-   "light": "blocky-plain",
+   "light": "blocky-day",
    "props": []
   },
   {
@@ -619,37 +635,16 @@
        "kind": "key",
        "hand": "Right"
       }
-     ],
-     "act": [
-      {
-       "t": 0.05,
-       "pose": "jolt_startle",
-       "dur": 0.14,
-       "ease": "pop"
-      },
-      {
-       "t": 0.65,
-       "pose": "sit_ground",
-       "dur": 0.3
-      },
-      {
-       "t": 0.81,
-       "lift": 0.5,
-       "dur": 0.3,
-       "ease": "linear"
-      }
      ]
     }
    },
    "cam": {
     "on": "MIK",
-    "rig": "medium",
+    "rig": "face",
     "auto": false,
-    "az": 25,
-    "dist": 1,
-    "whip_deg": 10,
-    "whip_dur": 0.22,
-    "whip_dir": "left"
+    "az": 8,
+    "dist": 0.9,
+    "aim": -0.45
    },
    "fx": [
     {
@@ -659,19 +654,9 @@
      "key": "face fear",
      "auto": true,
      "seed": 1179
-    },
-    {
-     "type": "land",
-     "on": "MIK",
-     "t": 1.11,
-     "power": 0.42,
-     "tex": "stone_bricks",
-     "key": "land",
-     "auto": true,
-     "seed": 1180
     }
    ],
-   "light": "blocky-plain",
+   "light": "blocky-day",
    "gaze": {
     "on": "MIK",
     "who": []
@@ -700,25 +685,6 @@
        "kind": "key",
        "hand": "Right"
       }
-     ],
-     "act": [
-      {
-       "t": -1.017,
-       "pose": "jolt_startle",
-       "dur": 0.14,
-       "ease": "pop"
-      },
-      {
-       "t": -0.417,
-       "pose": "sit_ground",
-       "dur": 0.3
-      },
-      {
-       "t": -0.257,
-       "lift": 0.5,
-       "dur": 0.3,
-       "ease": "linear"
-      }
      ]
     }
    },
@@ -729,7 +695,7 @@
     "az": -20,
     "dist": 0.9
    },
-   "light": "blocky-plain",
+   "light": "blocky-day",
    "gaze": {
     "on": "MIK",
     "who": []
@@ -743,22 +709,12 @@
      "key": "face fear",
      "auto": true,
      "seed": 1179
-    },
-    {
-     "type": "land",
-     "on": "MIK",
-     "t": 0.043,
-     "power": 0.42,
-     "tex": "stone_bricks",
-     "key": "land",
-     "auto": true,
-     "seed": 1180
     }
    ],
    "props": []
   },
   {
-   "dur": 0.8,
+   "dur": 2.2,
    "at": [
     0,
     0,
@@ -777,9 +733,10 @@
      "act": [
       {
        "t": 0.2,
-       "pose": "run_scared",
+       "pose": "stand_worried",
        "dur": 0.35,
-       "ease": "smooth"
+       "ease": "smooth",
+       "why": "встаёт_бежать"
       },
       {
        "t": 0.3,
@@ -811,9 +768,10 @@
      "act": [
       {
        "t": 0.3,
-       "pose": "run_scared",
+       "pose": "stand_worried",
        "dur": 0.35,
-       "ease": "smooth"
+       "ease": "smooth",
+       "why": "встаёт_бежать"
       },
       {
        "t": 0.4,
@@ -831,11 +789,17 @@
    },
    "cam": {
     "on": "JJ",
-    "rig": "close",
-    "auto": false,
-    "az": 40,
-    "dist": 0.9,
-    "action": true
+    "eye": [
+     1251,
+     3,
+     223.5
+    ],
+    "look": [
+     1250,
+     2.6,
+     203.5
+    ],
+    "fov": 55
    },
    "fx": [
     {
@@ -903,460 +867,7 @@
      "seed": 1446
     }
    ],
-   "light": "blocky-plain",
-   "props": []
-  },
-  {
-   "dur": 0.5,
-   "at": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "actors": {
-    "JJ": {
-     "place": [
-      1245,
-      197.5,
-      0
-     ],
-     "pose": "sit_ground",
-     "face": "joy",
-     "act": [
-      {
-       "t": -0.6,
-       "pose": "run_scared",
-       "dur": 0.35,
-       "ease": "smooth"
-      },
-      {
-       "t": -0.5,
-       "walk": [
-        [
-         1242,
-         212.5
-        ]
-       ],
-       "dur": 1.6,
-       "gait": "run"
-      }
-     ]
-    },
-    "MIK": {
-     "place": [
-      1255,
-      198.5,
-      0
-     ],
-     "pose": "sit_ground",
-     "face": "fear",
-     "props": [
-      {
-       "kind": "key",
-       "hand": "Right"
-      }
-     ],
-     "act": [
-      {
-       "t": -0.5,
-       "pose": "run_scared",
-       "dur": 0.35,
-       "ease": "smooth"
-      },
-      {
-       "t": -0.4,
-       "walk": [
-        [
-         1256,
-         212.5
-        ]
-       ],
-       "dur": 1.6,
-       "gait": "run"
-      }
-     ]
-    }
-   },
-   "cam": {
-    "on": "JJ",
-    "rig": "medium",
-    "auto": false,
-    "az": -158,
-    "dist": 0.8,
-    "track": true,
-    "action": true
-   },
-   "light": "blocky-plain",
-   "continued": true,
-   "fx": [
-    {
-     "type": "crumbs",
-     "on": "JJ",
-     "t": -0.45,
-     "tex": "stone_bricks",
-     "count": 5,
-     "speed": 2.6,
-     "up": 4.5,
-     "key": "run",
-     "auto": true,
-     "seed": 1441
-    },
-    {
-     "type": "kick",
-     "on": "JJ",
-     "t": -0.35,
-     "dur": 1.45,
-     "tex": "stone_bricks",
-     "key": "run",
-     "auto": true,
-     "seed": 1442
-    },
-    {
-     "type": "crumbs",
-     "on": "MIK",
-     "t": -0.35,
-     "tex": "stone_bricks",
-     "count": 5,
-     "speed": 2.6,
-     "up": 4.5,
-     "key": "run",
-     "auto": true,
-     "seed": 1443
-    },
-    {
-     "type": "kick",
-     "on": "MIK",
-     "t": -0.25,
-     "dur": 1.45,
-     "tex": "stone_bricks",
-     "key": "run",
-     "auto": true,
-     "seed": 1444
-    },
-    {
-     "type": "dust",
-     "on": "JJ",
-     "t": 1.1,
-     "tex": "stone_bricks",
-     "count": 3,
-     "key": "brake",
-     "auto": true,
-     "seed": 1445
-    },
-    {
-     "type": "dust",
-     "on": "MIK",
-     "t": 1.2,
-     "tex": "stone_bricks",
-     "count": 3,
-     "key": "brake",
-     "auto": true,
-     "seed": 1446
-    }
-   ],
-   "props": []
-  },
-  {
-   "dur": 0.5,
-   "at": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "actors": {
-    "JJ": {
-     "place": [
-      1245,
-      197.5,
-      0
-     ],
-     "pose": "sit_ground",
-     "face": "joy",
-     "act": [
-      {
-       "t": -1.1,
-       "pose": "run_scared",
-       "dur": 0.35,
-       "ease": "smooth"
-      },
-      {
-       "t": -1,
-       "walk": [
-        [
-         1242,
-         212.5
-        ]
-       ],
-       "dur": 1.6,
-       "gait": "run"
-      }
-     ]
-    },
-    "MIK": {
-     "place": [
-      1255,
-      198.5,
-      0
-     ],
-     "pose": "sit_ground",
-     "face": "fear",
-     "props": [
-      {
-       "kind": "key",
-       "hand": "Right"
-      }
-     ],
-     "act": [
-      {
-       "t": -1,
-       "pose": "run_scared",
-       "dur": 0.35,
-       "ease": "smooth"
-      },
-      {
-       "t": -0.9,
-       "walk": [
-        [
-         1256,
-         212.5
-        ]
-       ],
-       "dur": 1.6,
-       "gait": "run"
-      }
-     ]
-    }
-   },
-   "cam": {
-    "on": "JJ",
-    "rig": "medium",
-    "auto": false,
-    "az": 80,
-    "dist": 0.8,
-    "track": true,
-    "action": true
-   },
-   "light": "blocky-plain",
-   "continued": true,
-   "fx": [
-    {
-     "type": "crumbs",
-     "on": "JJ",
-     "t": -0.95,
-     "tex": "stone_bricks",
-     "count": 5,
-     "speed": 2.6,
-     "up": 4.5,
-     "key": "run",
-     "auto": true,
-     "seed": 1441
-    },
-    {
-     "type": "kick",
-     "on": "JJ",
-     "t": -0.85,
-     "dur": 1.45,
-     "tex": "stone_bricks",
-     "key": "run",
-     "auto": true,
-     "seed": 1442
-    },
-    {
-     "type": "crumbs",
-     "on": "MIK",
-     "t": -0.85,
-     "tex": "stone_bricks",
-     "count": 5,
-     "speed": 2.6,
-     "up": 4.5,
-     "key": "run",
-     "auto": true,
-     "seed": 1443
-    },
-    {
-     "type": "kick",
-     "on": "MIK",
-     "t": -0.75,
-     "dur": 1.45,
-     "tex": "stone_bricks",
-     "key": "run",
-     "auto": true,
-     "seed": 1444
-    },
-    {
-     "type": "dust",
-     "on": "JJ",
-     "t": 0.6,
-     "tex": "stone_bricks",
-     "count": 3,
-     "key": "brake",
-     "auto": true,
-     "seed": 1445
-    },
-    {
-     "type": "dust",
-     "on": "MIK",
-     "t": 0.7,
-     "tex": "stone_bricks",
-     "count": 3,
-     "key": "brake",
-     "auto": true,
-     "seed": 1446
-    }
-   ],
-   "props": []
-  },
-  {
-   "dur": 0.4,
-   "at": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "actors": {
-    "JJ": {
-     "place": [
-      1245,
-      197.5,
-      0
-     ],
-     "pose": "sit_ground",
-     "face": "joy",
-     "act": [
-      {
-       "t": -1.6,
-       "pose": "run_scared",
-       "dur": 0.35,
-       "ease": "smooth"
-      },
-      {
-       "t": -1.5,
-       "walk": [
-        [
-         1242,
-         212.5
-        ]
-       ],
-       "dur": 1.6,
-       "gait": "run"
-      }
-     ]
-    },
-    "MIK": {
-     "place": [
-      1255,
-      198.5,
-      0
-     ],
-     "pose": "sit_ground",
-     "face": "fear",
-     "props": [
-      {
-       "kind": "key",
-       "hand": "Right"
-      }
-     ],
-     "act": [
-      {
-       "t": -1.5,
-       "pose": "run_scared",
-       "dur": 0.35,
-       "ease": "smooth"
-      },
-      {
-       "t": -1.4,
-       "walk": [
-        [
-         1256,
-         212.5
-        ]
-       ],
-       "dur": 1.6,
-       "gait": "run"
-      }
-     ]
-    }
-   },
-   "cam": {
-    "on": "JJ",
-    "rig": "medium",
-    "auto": false,
-    "az": -24,
-    "dist": 0.8,
-    "track": true,
-    "action": true
-   },
-   "light": "blocky-plain",
-   "continued": true,
-   "fx": [
-    {
-     "type": "crumbs",
-     "on": "JJ",
-     "t": -1.45,
-     "tex": "stone_bricks",
-     "count": 5,
-     "speed": 2.6,
-     "up": 4.5,
-     "key": "run",
-     "auto": true,
-     "seed": 1441
-    },
-    {
-     "type": "kick",
-     "on": "JJ",
-     "t": -1.35,
-     "dur": 1.45,
-     "tex": "stone_bricks",
-     "key": "run",
-     "auto": true,
-     "seed": 1442
-    },
-    {
-     "type": "crumbs",
-     "on": "MIK",
-     "t": -1.35,
-     "tex": "stone_bricks",
-     "count": 5,
-     "speed": 2.6,
-     "up": 4.5,
-     "key": "run",
-     "auto": true,
-     "seed": 1443
-    },
-    {
-     "type": "kick",
-     "on": "MIK",
-     "t": -1.25,
-     "dur": 1.45,
-     "tex": "stone_bricks",
-     "key": "run",
-     "auto": true,
-     "seed": 1444
-    },
-    {
-     "type": "dust",
-     "on": "JJ",
-     "t": 0.1,
-     "tex": "stone_bricks",
-     "count": 3,
-     "key": "brake",
-     "auto": true,
-     "seed": 1445
-    },
-    {
-     "type": "dust",
-     "on": "MIK",
-     "t": 0.2,
-     "tex": "stone_bricks",
-     "count": 3,
-     "key": "brake",
-     "auto": true,
-     "seed": 1446
-    }
-   ],
+   "light": "blocky-day",
    "props": []
   }
  ],
@@ -1445,31 +956,7 @@
    "why": "JJ вскакивает с земли"
   },
   {
-   "gap": "wall JJ@12",
-   "why": "JJ вскакивает с земли"
-  },
-  {
-   "gap": "wall JJ@13",
-   "why": "JJ вскакивает с земли"
-  },
-  {
-   "gap": "wall JJ@14",
-   "why": "JJ вскакивает с земли"
-  },
-  {
    "gap": "wall MIK@11",
-   "why": "Майки вскакивает с земли"
-  },
-  {
-   "gap": "wall MIK@12",
-   "why": "Майки вскакивает с земли"
-  },
-  {
-   "gap": "wall MIK@13",
-   "why": "Майки вскакивает с земли"
-  },
-  {
-   "gap": "wall MIK@14",
    "why": "Майки вскакивает с земли"
   },
   {
@@ -1479,6 +966,14 @@
   {
    "gap": "slide MIK@10",
    "why": "Майки сидит на земле после удара двери"
+  },
+  {
+   "gap": "pause@7",
+   "why": "герои лежат после удара двери"
+  },
+  {
+   "gap": "ground JJ@11",
+   "why": "JJ встаёт с земли и бежит"
   }
  ],
  "_steps": [
@@ -1490,10 +985,7 @@
  "_notes": [
   "план 2: длинный план с репликой разрезан на 1.40 с ракурсом close",
   "план 3: длинный план с репликой разрезан на 2.83 с ракурсом medium",
-  "план 9: длинный план с репликой разрезан на 1.07 с ракурсом medium",
-  "план 11: бег разрезан на 0.80 с ракурсом behind",
-  "план 12: бег разрезан на 1.30 с ракурсом side",
-  "план 13: бег разрезан на 1.80 с ракурсом full"
+  "план 9: длинный план с репликой разрезан на 1.07 с ракурсом medium"
  ],
  "_beatOf": [
   0,
@@ -1506,9 +998,6 @@
   5,
   6,
   6,
-  7,
-  7,
-  7,
   7
  ],
  "shown": [

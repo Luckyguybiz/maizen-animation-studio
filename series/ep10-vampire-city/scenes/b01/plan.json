@@ -28,7 +28,11 @@
    "color": "#c88cff"
   }
  },
- "life": true,
+ "life": {
+  "breath": 0,
+  "sway": 0,
+  "look": 0
+ },
  "steps": {
   "look": {
    "walk": {
@@ -40,7 +44,8 @@
     "arms": 70,
     "lean": 24,
     "elbow": 45,
-    "dip": 0
+    "dip": 0,
+    "brake": 18
    }
   }
  },
@@ -67,19 +72,22 @@
        "t": 0.1,
        "pose": "punch_r",
        "dur": 0.35,
-       "ease": "smooth"
+       "ease": "smooth",
+       "why": "забивает_дверь"
       },
       {
        "t": 0.5,
        "pose": "wind_up_r",
        "dur": 0.35,
-       "ease": "smooth"
+       "ease": "smooth",
+       "why": "замах_удара"
       },
       {
        "t": 0.8,
        "pose": "punch_r",
        "dur": 0.35,
-       "ease": "smooth"
+       "ease": "smooth",
+       "why": "забивает_дверь"
       }
      ]
     },
@@ -89,16 +97,8 @@
       -29,
       0
      ],
-     "pose": "scared_hands_up",
-     "face": "fear",
-     "act": [
-      {
-       "t": 1.4,
-       "pose": "cower",
-       "dur": 0.35,
-       "ease": "smooth"
-      }
-     ]
+     "pose": "cower",
+     "face": "fear"
     }
    },
    "cam": {
@@ -180,7 +180,7 @@
    ]
   },
   {
-   "dur": 3.966666666666667,
+   "dur": 2.3,
    "at": [
     0,
     0,
@@ -200,12 +200,6 @@
       {
        "t": 0,
        "face": "calm"
-      },
-      {
-       "t": 0.1,
-       "pose": "hand_behind",
-       "dur": 0.35,
-       "ease": "smooth"
       }
      ]
     }
@@ -215,16 +209,110 @@
     "rig": "medium",
     "auto": false,
     "az": 85,
-    "dist": 1,
-    "whip_deg": 10,
-    "whip_dur": 0.22,
-    "whip_dir": "left"
+    "dist": 1
    },
    "light": "blocky-moon",
    "gaze": {
     "on": "SISV",
     "who": []
    },
+   "props": [
+    {
+     "kind": "chest",
+     "at": [
+      -40.6,
+      0,
+      -21.8
+     ],
+     "yaw": 0,
+     "scale": 1
+    },
+    {
+     "kind": "planks",
+     "at": [
+      -42.5,
+      1.4,
+      -21
+     ],
+     "yaw": 0,
+     "scale": 0.6
+    },
+    {
+     "kind": "planks",
+     "at": [
+      -42.5,
+      2.9,
+      -21
+     ],
+     "yaw": 0,
+     "scale": 0.6
+    },
+    {
+     "kind": "pit_cover",
+     "at": [
+      -42.5,
+      -0.12,
+      -25.5
+     ],
+     "yaw": 0,
+     "scale": 1
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 1.6666666666666667,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "SISV": {
+     "place": [
+      -42.5,
+      -14,
+      0
+     ],
+     "pose": "stand_smile",
+     "face": "calm",
+     "act": [
+      {
+       "t": -2.3,
+       "face": "calm"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "SISV",
+    "rig": "close",
+    "auto": false,
+    "az": 20,
+    "dist": 0.9
+   },
+   "light": "blocky-moon",
+   "gaze": {
+    "on": "SISV",
+    "who": []
+   },
+   "continued": true,
    "props": [
     {
      "kind": "chest",
@@ -303,20 +391,11 @@
      "face": "fear",
      "act": [
       {
-       "t": 0,
-       "walk": [
-        [
-         -44.5,
-         -24.8
-        ]
-       ],
-       "dur": 0.3
-      },
-      {
        "t": 0.2,
        "pose": "duck_peek",
        "dur": 0.35,
-       "ease": "smooth"
+       "ease": "smooth",
+       "why": "смотрит_в_щель"
       },
       {
        "t": 0.2,
@@ -329,7 +408,7 @@
     "on": "JJ",
     "rig": "close",
     "auto": false,
-    "az": 85,
+    "az": 160,
     "dist": 0.9
    },
    "light": "blocky-moon",
@@ -407,7 +486,7 @@
       -14,
       0
      ],
-     "pose": "hand_behind",
+     "pose": "stand_smile",
      "face": "calm",
      "act": [
       {
@@ -418,29 +497,20 @@
        "t": 0.5,
        "pose": "vampire_hiss",
        "dur": 0.35,
-       "ease": "smooth"
-      },
-      {
-       "t": 1.94,
-       "lift": 0.1,
-       "dur": 0.3,
-       "ease": "linear"
+       "ease": "smooth",
+       "why": "шипит_после_укуса"
       }
      ]
     }
    },
    "cam": {
     "on": "SISV",
-    "rig": "face",
+    "rig": "worm",
     "auto": false,
-    "az": 28,
-    "dist": 0.9,
-    "aim": -0.45,
+    "az": 10,
+    "dist": 1,
     "shake": 0.3,
-    "shake_t": 0.6,
-    "whip_deg": 10,
-    "whip_dur": 0.22,
-    "whip_dir": "right"
+    "shake_t": 0.6
    },
    "fx": [
     {
@@ -453,7 +523,7 @@
       30,
       40
      ],
-     "seed": 524
+     "seed": 655
     }
    ],
    "light": "blocky-moon",
@@ -521,7 +591,7 @@
    ]
   },
   {
-   "dur": 1.9666666666666666,
+   "dur": 4.65,
    "at": [
     0,
     0,
@@ -531,9 +601,9 @@
    "actors": {
     "JJ": {
      "place": [
-      -44.5,
-      -24.8,
-      45
+      -43.9,
+      -24.2,
+      180
      ],
      "pose": "duck_peek",
      "face": "worry",
@@ -546,24 +616,8 @@
        "t": 0.1,
        "pose": "recoil_back",
        "dur": 0.35,
-       "ease": "smooth"
-      },
-      {
-       "t": 2.02,
-       "lift": 0.1,
-       "dur": 0.3,
-       "ease": "linear"
-      },
-      {
-       "t": 3.1,
-       "turn": 60,
-       "dur": 0.35
-      },
-      {
-       "t": 3.2,
-       "pose": "look_over_shoulder",
-       "dur": 0.35,
-       "ease": "smooth"
+       "ease": "smooth",
+       "why": "отшатывается_от_испуга"
       }
      ]
     }
@@ -572,11 +626,9 @@
     "on": "JJ",
     "rig": "face",
     "auto": false,
-    "az": 8,
+    "az": -8,
     "dist": 0.9,
-    "aim": -0.45,
-    "punch": 0.25,
-    "punch_t": 0.3
+    "aim": -0.45
    },
    "fx": [
     {
@@ -585,7 +637,7 @@
      "t": 0,
      "key": "face fear",
      "auto": true,
-     "seed": 655
+     "seed": 786
     }
    ],
    "light": "blocky-moon",
@@ -593,146 +645,6 @@
     "on": "JJ",
     "who": []
    },
-   "props": [
-    {
-     "kind": "chest",
-     "at": [
-      -40.6,
-      0,
-      -21.8
-     ],
-     "yaw": 0,
-     "scale": 1
-    },
-    {
-     "kind": "planks",
-     "at": [
-      -42.5,
-      1.4,
-      -21
-     ],
-     "yaw": 0,
-     "scale": 0.6
-    },
-    {
-     "kind": "planks",
-     "at": [
-      -42.5,
-      2.9,
-      -21
-     ],
-     "yaw": 0,
-     "scale": 0.6
-    },
-    {
-     "kind": "pit_cover",
-     "at": [
-      -42.5,
-      -0.12,
-      -25.5
-     ],
-     "yaw": 0,
-     "scale": 1
-    },
-    {
-     "kind": "jj_door_w",
-     "at": [
-      -44.75,
-      0,
-      -19.7656
-     ]
-    },
-    {
-     "kind": "jj_door_e",
-     "at": [
-      -40.25,
-      0,
-      -19.7656
-     ]
-    }
-   ]
-  },
-  {
-   "dur": 2.683,
-   "at": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "actors": {
-    "JJ": {
-     "place": [
-      -44.5,
-      -24.8,
-      45
-     ],
-     "pose": "duck_peek",
-     "face": "worry",
-     "act": [
-      {
-       "t": -1.967,
-       "face": "fear"
-      },
-      {
-       "t": -1.867,
-       "pose": "recoil_back",
-       "dur": 0.35,
-       "ease": "smooth"
-      },
-      {
-       "t": 0.053,
-       "lift": 0.1,
-       "dur": 0.3,
-       "ease": "linear"
-      },
-      {
-       "t": 1.133,
-       "turn": 60,
-       "dur": 0.35
-      },
-      {
-       "t": 1.233,
-       "pose": "look_over_shoulder",
-       "dur": 0.35,
-       "ease": "smooth"
-      },
-      {
-       "t": 1.88,
-       "turn": 30,
-       "dur": 0.45
-      },
-      {
-       "t": 2.63,
-       "turn": -30,
-       "dur": 0.45
-      }
-     ]
-    }
-   },
-   "cam": {
-    "on": "JJ",
-    "rig": "close",
-    "auto": false,
-    "az": -20,
-    "dist": 0.9
-   },
-   "light": "blocky-moon",
-   "gaze": {
-    "on": "JJ",
-    "who": []
-   },
-   "continued": true,
-   "fx": [
-    {
-     "type": "sweat",
-     "on": "JJ",
-     "t": -1.967,
-     "key": "face fear",
-     "auto": true,
-     "seed": 655
-    }
-   ],
    "props": [
     {
      "kind": "chest",
@@ -868,6 +780,10 @@
   {
    "gap": "slide JJ@3",
    "why": "резкая смена позы: ступни сдвигаются на долю шага"
+  },
+  {
+   "gap": "pause@6",
+   "why": "конец сцены: герой стоит после последней реплики (владелец 03.12: без оглядок)"
   }
  ],
  "_steps": [
@@ -877,14 +793,14 @@
   }
  ],
  "_notes": [
-  "план 5: длинный план с репликой разрезан на 1.97 с ракурсом medium"
+  "план 2: длинный план с репликой разрезан на 2.30 с ракурсом medium"
  ],
  "_beatOf": [
   0,
   1,
+  1,
   2,
   3,
-  4,
   4
  ],
  "title": "Крючок: сестра за дверью"
