@@ -731,6 +731,10 @@ def main(a):
                            stderr=subprocess.DEVNULL)
             use_lib(os.path.join(film, 'lib'))
             r = report(name, read_states(d))
+        except subprocess.CalledProcessError as e:
+            # one scene the engine cannot read (a plan saved halfway, video 10 b19, 4 Dec 2026) no longer ends the run
+            print(f'{name}:\n  БРАК {name} ОШИБКА: движок не прочёл план (код {e.returncode}); прогони сцену ещё раз')
+            r = [0] * 6 + [1]
         finally:
             tmpwork.remove(d)
         tot = [x + y for x, y in zip(tot, r[:6])]
