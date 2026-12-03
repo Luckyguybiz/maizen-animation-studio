@@ -11,9 +11,10 @@ accept slide GRD2 3 охранники сталкиваются лбами и п
 accept slide GRD 4 пошатывается после столкновения
 beat wide JJP dur=2.2 | gaze JJP | JJP walk 30,4 run @0.1 | MIKP walk 28,9 run @0.1 | JJP@0.15: Guards straight ahead! Split up on three! | fx dust JJP @0.3 tex=stone_bricks | snd step/stone1 @0.2 -7
 beat medium MIKP az=35 | MIKP: One, two, THREE! Go left, go right! | MIKP walk 38,11 run @0.4 | JJP walk 38,-1 run @0.4 | MIKP face joy @0.2
-beat wide GRD az=-35 dur=2.2 | gaze GRD | GRD walk 32,4.8 run @0.1 | GRD2 walk 32,7.2 run @0.1 | GRD@0.15: Hmmm! | GRD2@0.8: HMMM! | GRD pose fall_back @0.9 | GRD2 pose fall_back @0.9 | fx crit GRD @0.9 | snd damage/hit3 @0.9 -4 | cam shake=0.4 shake_t=0.9
-beat close GRD az=25 | GRD face dizzy @0.1 | GRD pose recoil_back @0.2 | fx dizzy GRD @0.2 dur=1.4 | GRD: Hmm... hmm-hmm... | snd mob/villager/idle1 @0.2 -6
+beat wide GRD az=-35 dur=2.2 | gaze GRD | GRD walk 32,4.8 run @0.1 | GRD2 walk 32,7.2 run @0.1 | GRD@0.15: Hmmm! | GRD2@0.8: HMMM! | GRD pose fall_back @0.9 why=сталкиваются | GRD2 pose fall_back @0.9 why=сталкиваются | fx crit GRD @0.9 | snd damage/hit3 @0.9 -4 | cam shake=0.4 shake_t=0.9
+beat close GRD az=25 | GRD face dizzy @0.1 | GRD pose recoil_back @0.2 why=пошатывается | fx dizzy GRD @0.2 dur=1.4 | GRD: Hmm... hmm-hmm... | snd mob/villager/idle1 @0.2 -6
 beat full JJP dur=2.0 | gaze JJP | JJP walk 52,4 run @0.1 | MIKP walk 50,7 run @0.1 | JJP@0.15: [laughs] Nice dodge, Mikey! Straight to the Laser Vault! | JJP face laugh @0.2 | snd note/pling @0.3 -7
+accept pause - 5 воздух в конце сцены: пауза для музыки между сценами (оглядки сняты)
 
 === m10 | Лазеры и рычаг (из s15-s17) | light=blocky-plain set=vault_lasers ground=stone_bricks
 cast JJP MIKP GRD
@@ -21,16 +22,18 @@ put JJP 70,-2,-90 run_scared fear
 put MIKP 70,3,-90 run_scared fear
 put GRD 50,0,-90 stand_neutral anger
 beat wide JJP dur=2.2 | JJP walk 78,-2 run @0.1 dur=1.0 | MIKP walk 78,3 run @0.15 dur=1.0 | GRD walk 62,0 run @0.3 dur=1.4 | GRD@0.5: Hmm! Hmm! | fx dust JJP @0.4 tex=stone_bricks
-beat medium JJP | JJP pose cop_stop @0.1 | JJP face fear @0.1 | JJP: STOP! Red lasers! | fx emote JJP @0.2 icon=exclaim dur=0.8 | snd note/bass @0.2 -6
+beat medium JJP | JJP face fear @0.1 | JJP: STOP! Red lasers! | fx emote JJP @0.2 icon=exclaim dur=0.8 | snd note/bass @0.2 -6
 beat close JJP | JJP face fear @0.1 | JJP: One touch and the alarm drops a cage on us! | fx sweat JJP @0.4
-beat close MIKP | MIKP face surprise @0.1 | MIKP pose point_up @0.4 | MIKP: Look! A big lever! | fx emote MIKP @0.5 icon=idea dur=1.0 | snd note/pling @0.5 -6
-beat close JJP | JJP face worry @0.2 | JJP pose point_up @0.3 | JJP: Too high! Climb on my shoulders! | fx sweat JJP @0.4
-beat full MIKP | MIKP walk 80,6 @0.1 dur=0.6 | MIKP pose pull_back @0.8 | snd random/wood_click @1.0 -3 | MIKP@0.9: Hrrrngh!
+beat close MIKP | MIKP face surprise @0.1 | MIKP: Look! A big lever! | fx emote MIKP @0.5 icon=idea dur=1.0 | snd note/pling @0.5 -6
+beat close JJP | JJP face worry @0.2 | JJP: Too high! Climb on my shoulders! | fx sweat JJP @0.4
+beat full MIKP | MIKP walk 80,6 @0.1 dur=0.6 | MIKP pose pull_back @0.8 why=тянет | snd random/wood_click @1.0 -3 | MIKP@0.9: Hrrrngh!
 beat wide JJP dur=2.0 | JJP face surprise @0.3 | JJP@0.4: Lasers OFF! | fx sparkles JJP @0.4 | snd random/fizz @0.2 -6
-beat medium GRD | GRD walk 74,0 run @0.0 dur=0.6 | GRD pose jolt_startle @0.7 | GRD: Hmm?! | snd mob/villager/hit1 @0.7 -6
-beat close MIKP | MIKP pose pull_back @0.2 | snd random/wood_click @0.3 -3 | MIKP: [laughs] And lasers ON! Bye, guard! | fx flash GRD @0.4 color=255,40,60
-beat wide GRD dur=2.0 | GRD pose scared_hands_up @0.2 | GRD face fear @0.2 | GRD: Hmm?! Hmm-hmm! | fx flash GRD @0.4 color=255,40,60 | snd mob/villager/hit1 @0.4 -6
+beat medium GRD | GRD walk 74,0 run @0.0 dur=0.6 | GRD pose jolt_startle @0.7 why=пугается | GRD: Hmm?! | snd mob/villager/hit1 @0.7 -6
+beat close MIKP | MIKP pose pull_back @0.2 why=тянет | snd random/wood_click @0.3 -3 | MIKP: [laughs] And lasers ON! Bye, guard! | fx flash GRD @0.4 color=255,40,60
+beat wide GRD dur=2.0 | GRD pose scared_hands_up @0.2 why=пугается | GRD face fear @0.2 | GRD: Hmm?! Hmm-hmm! | fx flash GRD @0.4 color=255,40,60 | snd mob/villager/hit1 @0.4 -6
 beat wide JJP dur=2.0 | JJP walk 100,0 run @0.1 dur=1.2 | MIKP walk 100,4 run @0.2 dur=1.2 | JJP@0.2: To her Control Room!
+accept slide MIKP 6 подбегает к рычагу
+accept pause - 11 воздух в конце сцены: пауза для музыки между сценами (оглядки сняты)
 
 === m11 | Розовый штаб и громкоговоритель (из s18-s19) | light=blocky-plain set=vault_open ground=stone_bricks
 cast JJP MIKP
@@ -38,40 +41,43 @@ put JJP 105,-2,-90 stand_worried surprise
 put MIKP 105,4,-90 stand_smile joy
 prop potion 118,3.2,12 0 0.4
 beat wide JJP dur=2.4 | JJP walk 112,-2 @0.2 dur=1.2 | MIKP walk 112,4 @0.3 dur=1.2 | JJP@0.3: Even PINKER than my cell!
-beat wide MIKP dur=2.0 | MIKP walk 112,10 @0.1 dur=0.8 | MIKP pose look_left @1.0 | MIKP face surprise @0.2 | MIKP@0.5: Heart pillows? A pink throne?!
-beat close JJP | JJP pose point_forward @0.2 | JJP: The Master Key and the Cure Potion! | fx sparkles JJP @0.3 color=255,140,220
-beat full JJP | JJP walk 117,10 @0.1 dur=0.8 | JJP hold potion | JJP pose hold_up_trophy @1.0 | snd random/levelup @1.0 -8 | JJP@1.0: Got them!
+beat wide MIKP dur=2.0 | MIKP walk 112,10 @0.1 dur=0.8 | MIKP face surprise @0.2 | MIKP@0.5: Heart pillows? A pink throne?!
+beat close JJP | JJP: The Master Key and the Cure Potion! | fx sparkles JJP @0.3 color=255,140,220
+beat full JJP | JJP walk 117,10 @0.1 dur=0.8 | JJP hold potion | JJP pose hold_up_trophy @1.0 why=поднимает_вещь | snd random/levelup @1.0 -8 | JJP@1.0: Got them!
 beat medium JJP | JJP hold potion | JJP face joy @0.2 | JJP: Splash this on her Dark Spellbook, and the curse breaks! | fx sparkles JJP @0.4 color=255,140,220
-beat close MIKP | MIKP walk 117,-5 @0.1 dur=0.6 | MIKP pose point_forward @0.7 | MIKP face joy @0.2 | MIKP: Ooh! A big red button!
-beat face JJP | JJP face fear @0.1 | JJP: Mikey, DON'T... | cam punch=0.2 punch_t=0.3
-beat medium MIKP | MIKP pose push_hands @0.1 | snd random/wood_click @0.2 -3 | MIKP: Attention, prison! Officer Sister has a SILLY HAT! | MIKP face laugh @0.3
+beat close MIKP | MIKP walk 117,-5 @0.1 dur=0.6 | MIKP face joy @0.2 | MIKP: Ooh! A big red button!
+beat face JJP | JJP face fear @0.1 | JJP: Mikey, DON'T...
+beat medium MIKP | MIKP pose push_hands @0.1 why=жмёт_кнопку | snd random/wood_click @0.2 -3 | MIKP: Attention, prison! Officer Sister has a SILLY HAT! | MIKP face laugh @0.3
 beat close JJP | JJP face worry @0.2 | JJP: You just told everyone where we are. | fx sweat JJP @0.3 | snd step/stone2 @1.4 -6 | snd step/stone3 @1.8 -6
+accept pause - 9 воздух в конце сцены: шаги за дверью, пауза для музыки между сценами
 
 === m11b | Штаб: куда прятаться? (новая) | light=blocky-plain set=vault_open ground=stone_bricks
 cast JJP MIKP
 put JJP 117,10,90 stand_worried fear
 put MIKP 117,-5,90 stand_worried fear
-beat wide JJP dur=2.0 | JJP hold potion | JJP pose look_left @0.3 | MIKP pose scared_hands_up @0.4 | snd step/stone2 @0.2 -4 | snd step/stone3 @0.7 -4 | snd step/stone2 @1.2 -4 | MIKP@0.5: [whispers] Footsteps! LOTS of footsteps!
+beat wide JJP dur=2.0 | JJP hold potion | snd step/stone2 @0.2 -4 | snd step/stone3 @0.7 -4 | snd step/stone2 @1.2 -4 | MIKP@0.5: [whispers] Footsteps! LOTS of footsteps!
 beat close JJP | JJP hold potion | JJP face fear @0.1 | JJP: [whispers] Hide! Hide anywhere!
-beat medium MIKP | MIKP walk 119,-8 @0.1 dur=0.5 | MIKP pose crouch_hide @0.6 | MIKP: [whispers] Behind her desk! ...My shell sticks out. | fx sweat MIKP @1.0
-beat close JJP | JJP hold potion | JJP pose hand_behind @0.2 | JJP face worry @0.2 | JJP: [whispers] I'll keep the potion behind my back!
+beat medium MIKP | MIKP walk 119,-8 @0.1 dur=0.5 | MIKP pose crouch_hide @0.6 why=прячется | MIKP: [whispers] Behind her desk! ...My shell sticks out. | fx sweat MIKP @1.0
+beat close JJP | JJP hold potion | JJP pose hand_behind @0.2 why=прячет_зелье | JJP face worry @0.2 | JJP: [whispers] I'll keep the potion behind my back!
 beat close MIKP | set MIKP pose=stand_neutral | MIKP face smug @0.2 | MIKP: [whispers] New plan. We say we're the cleaners. | fx emote MIKP @0.3 icon=idea dur=0.8
 beat face JJP | JJP face worry @0.1 | JJP: [whispers] In prison stripes?!
-beat medium MIKP | MIKP pose shrug @0.2 | MIKP face smug @0.2 | MIKP: [whispers] Very clean prisoners.
+beat medium MIKP | MIKP pose shrug @0.2 why=по_действию | MIKP face smug @0.2 | MIKP: [whispers] Very clean prisoners.
 beat wide JJP dur=2.0 | JJP hold potion | JJP walk 114,12 @0.1 dur=0.6 | MIKP walk 115,-4 @0.1 dur=0.6 | snd block/iron_door/open1 @1.2 -2 | cam shake=0.3 shake_t=1.2 | JJP@1.3: [gasps] The door!
 
 === m12 | Обрыв акта 3: зелье выбито (из s20-s21) | light=blocky-plain set=vault_open ground=stone_bricks
 cast JJP MIKP SISP GRD
 put JJP 114,12,90 stand_worried fear
-put MIKP 115,-4,90 scared_hands_up fear
+put MIKP 115,-4,90 cower fear
 put SISP 103,0,-90 evil_rub_hands anger
 put GRD 103,-6,-90 stand_neutral anger
-beat full SISP | SISP walk 108,1 run @0.05 dur=0.7 | SISP: [screams] WHO called my hat SILLY?! | SISP pose angry_shout_point @0.8 | fx angry SISP @0.8 | cam shake=0.4 shake_t=0.8
-beat close MIKP | MIKP face fear @0.1 | MIKP pose point_forward @0.3 | MIKP: It was JJ! ...No, ME! | fx sweat MIKP @0.3
-beat medium MIKP | MIKP hold cake scale=0.38 | MIKP pose throw_up_r @0.3 | MIKP: Emergency distraction cake! | snd random/bow @0.4 -6
-beat close SISP | SISP pose cop_stop @0.1 | SISP face smug @0.2 | SISP: Nice try! | prop cake 112,3,0 0 0.38 to=104,0.4,-3 tm=0.1 dur=0.5 arc=1.5 | snd random/pop @0.6 -8
-beat close JJP | JJP hold potion | JJP pose hand_behind @0.2 | JJP face fear @0.2 | JJP: [whispers] Hide the potion, hide the potion... | fx sweat JJP @0.4
-beat low SISP dur=1.8 | SISP hold spellbook | SISP pose cast_hearts @0.2 | fx heart_shot SISP @0.4 to=JJP count=5 gap=0.1 flight=0.5 | snd mob/evocation_illager/cast2 @0.3 -6
-beat wide JJP dur=2.0 | JJP pose flinch @0.3 | JJP drop | prop potion 114,3,12 0 0.4 to=110,0.4,5 tm=0.4 dur=0.6 arc=1.2 | snd random/pop @0.9 -6 | JJP@0.4: The potion!
-beat medium SISP | SISP pose hands_on_hips @0.2 | SISP face smug @0.2 | GRD walk 106,-4 @0.3 dur=0.6 | SISP: [laughs] Back to the Pink Cell. FOREVER!
-beat face JJP | JJP face fear @0.1 | JJP: [whispers] Mikey... one last trick? | cam punch=0.25 punch_t=0.6 | snd note/bassattack @0.8 -3
+beat full SISP | SISP walk 108,1 run @0.05 dur=0.7 | SISP: [screams] WHO called my hat SILLY?! | fx angry SISP @0.8 | cam shake=0.4 shake_t=0.8
+beat close MIKP | MIKP face fear @0.1 | MIKP: It was JJ! ...No, ME! | fx sweat MIKP @0.3
+beat medium MIKP | MIKP hold cake scale=0.38 | MIKP pose throw_up_r @0.3 why=бросает | MIKP: Emergency distraction cake! | snd random/bow @0.4 -6
+beat close SISP dur=1.6 | SISP pose cop_stop @0.1 why=отбивает_торт | SISP face smug @0.2 | SISP: Nice try! | prop cake 112,3,0 0 0.38 to=104,0.4,-3 tm=0.1 dur=0.5 arc=1.5 | snd random/pop @0.6 -8
+beat close JJP | JJP hold potion | JJP pose hand_behind @0.2 why=прячет_зелье | JJP face fear @0.2 | JJP: [whispers] Hide the potion, hide the potion... | fx sweat JJP @0.4
+beat low SISP dur=1.8 | SISP hold spellbook | SISP pose cast_hearts @0.2 why=по_действию | fx heart_shot SISP @0.4 to=JJP count=5 gap=0.1 flight=0.5 | snd mob/evocation_illager/cast2 @0.3 -6
+beat wide JJP dur=2.0 | JJP pose flinch @0.3 why=пугается | JJP drop | prop potion 114,3,12 0 0.4 to=110,0.4,5 tm=0.4 dur=0.6 arc=1.2 | snd random/pop @0.9 -6 | JJP@0.4: The potion!
+beat medium SISP | SISP pose hands_on_hips @0.2 why=по_действию | SISP face smug @0.2 | GRD walk 106,-4 @0.3 dur=0.6 | SISP: [laughs] Back to the Pink Cell. FOREVER!
+beat face JJP | JJP face fear @0.1 | JJP: [whispers] Mikey... one last trick? | snd note/bassattack @0.8 -3
+accept slide MIKP 3 бросает торт с размаха
+accept pause - 9 воздух в конце сцены: обрыв акта, пауза для музыки
