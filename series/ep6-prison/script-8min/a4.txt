@@ -35,6 +35,8 @@ beat wide GRD2 dur=2.0 | GRD2 hold cookie | GRD2 walk 26,7 @0.2 dur=0.6 | JJP wa
 beat full SISP cast=SISP,GRD2 | set SISP at=50,0,90 pose=evil_rub_hands face=anger | SISP walk 34,0 run @0.1 dur=0.8 | SISP: [shouts] Which way did they go?!
 beat medium GRD2 | GRD2 hold cookie | GRD2 pose point_side_happy @0.3 | GRD2 turn 90 @0.2 | GRD2: Hmm-hmm. | snd mob/villager/idle3 @0.3 -6
 beat wide SISP cast=SISP,GRD2 dur=2.2 | SISP walk 44,10 run @0.1 dur=1.0 | SISP@0.2: Thank you! ...Wait. That's the kitchen! | GRD2 pose eat_bite @0.8 | fx eat GRD2 @0.9 | snd random/eat1 @0.9 -6
+accept slide MIKP 4 из бега опускается в позу с печеньем на месте
+accept pause - 10 воздух в конце сцены: пауза для музыки между сценами (оглядки сняты)
 
 === m14 | Двор и ворота (из s24-s25) | light=blocky-golden set=yard ground=stone_bricks
 cast JJP MIKP SISP GRD
@@ -52,6 +54,10 @@ beat wide JJP dur=2.0 | doors open @0.2 | snd block/iron_door/open1 @0.2 -4 | JJ
 beat close MIKP | MIKP face worry @0.2 | MIKP: What about YOU?!
 beat wide MIKP dur=2.0 | MIKP walk 22,-96 run @0.2 dur=1.0 | SISP walk 20,-80 run @0.1 dur=1.4 | SISP@0.6: Not so fast! | fx dust MIKP @0.5 tex=stone_bricks
 beat medium JJP | JJP face anger @0.2 | JJP: Go! I've got the potion. This ends NOW.
+accept slide MIKP 3 отшатывается от сердец
+accept slide JJP 4 добегает до ворот
+accept slide GRD 5 охранник бросается к воротам и падает
+accept pause - 10 воздух в конце сцены: пауза для музыки между сценами (оглядки сняты)
 
 === m15 | Зелье в книгу (из s26-s27) | light=blocky-golden set=yard_open ground=stone_bricks
 cast JJP MIKP SISP SISL
@@ -85,6 +91,7 @@ beat medium GRD2 | GRD2 hold cake scale=0.38 | GRD2 pose hold_item_forward @0.2 
 beat close MIKP | GRD2 drop | MIKP hold cake scale=0.38 | MIKP face joy @0.2 | MIKP: A whole cake for one cookie? BEST deal ever! | fx hearts MIKP @0.4 dur=1.2 rate=2
 beat medium SISL | SISL face joy @0.2 | SISL: The Pink Prison is CLOSED! Everybody go home! | fx sparkles SISL @0.5 color=255,140,220
 beat close JJP | JJP face worry @0.2 | JJP: Great. Can I take off the stripes now?
+accept pause - 8 воздух в конце сцены: пауза для музыки между сценами (оглядки сняты)
 
 === m16 | Финал: офицер Майки (из s28) | light=blocky-plain ground=stone_bricks
 cast JJ MIK SISL

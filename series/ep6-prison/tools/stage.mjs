@@ -374,9 +374,11 @@ export function buildScene(sc, takes, fixesOverride = null) {
   for (const [k, s] of plan.shots.entries()) {
     const c = s.cam ?? {}, hero = c.on ?? null, rigged = c.rig !== undefined;
     // Ligabka/Takuto camera discipline: mostly clean steady framing; snappy whip-pan cuts on alternating speaker switches + shock punches
-    if (rigged && heroWas !== null && hero !== heroWas && whips++ % 2 === 0) Object.assign(c, { whip_deg: 10, whip_dur: 0.18, whip_dir: whips % 4 === 1 ? 'left' : 'right' });
+    // MAIZEN_NOWHIP=1 (03.12.2026, the owner on the Takuto reference): a static lens and a cut, no whip and no push on a face
+    const nowhip = process.env.MAIZEN_NOWHIP === '1';
+    if (!nowhip && rigged && heroWas !== null && hero !== heroWas && whips++ % 2 === 0) Object.assign(c, { whip_deg: 10, whip_dur: 0.18, whip_dir: whips % 4 === 1 ? 'left' : 'right' });
     heroWas = hero;
-    if (rigged && c.rig !== 'face' && c.rig !== 'close' && !c.punch) {
+    if (!nowhip && rigged && c.rig !== 'face' && c.rig !== 'close' && !c.punch) {
       const fright = Object.entries(s.actors ?? {}).filter(([id]) => id === hero).flatMap(([, a]) => a.act ?? []).find((x) => (x.face === 'surprise' || x.face === 'fear') && (x.t ?? 0) >= 0.1 && (x.t ?? 0) <= s.dur - 0.5);
       if (fright) Object.assign(c, { punch: 0.18, punch_t: fright.t });
     }
@@ -422,7 +424,8 @@ export function buildScene(sc, takes, fixesOverride = null) {
     if (last && sc.id !== 'm01') last.dur = Math.round((last.dur + Math.max(1.5, lineEnd + 2.3 - ends)) * 1000) / 1000;   // m01 is s01 word for word
     // the air is not a still frame (the standard's «pause» and «idle»): the hero of the shot looks round and back
     const hero = last?.cam?.on, ha = hero && last.actors?.[hero];
-    if (ha && last.dur - was > 1) (ha.act ??= []).push({ t: Math.round((was + 0.35) * 100) / 100, turn: 30, dur: 0.45 }, { t: Math.round((was + 1.1) * 100) / 100, turn: -30, dur: 0.45 });
+    // MAIZEN_NOLOOKROUND=1 (03.12.2026, the owner: no look-rounds; the air is accepted as a pause in the script)
+    if (process.env.MAIZEN_NOLOOKROUND !== '1' && ha && last.dur - was > 1) (ha.act ??= []).push({ t: Math.round((was + 0.35) * 100) / 100, turn: 30, dur: 0.45 }, { t: Math.round((was + 1.1) * 100) / 100, turn: -30, dur: 0.45 });
     // the faces of Mikey's costumes: as the long film accepted them (film.py FILM_ACCEPT)
     for (const role of ['mikey_guard', 'mikey_prisoner']) if (Object.values(plan.cast ?? {}).some((c) => c.role === role)) plan.accept.push({ gap: `face art ${role}`, why: 'замечание к лицу sick (зелень на 79% кожи вместо 80%): родная улыбка Майки, лицо sick в серии не используется' });
   }
