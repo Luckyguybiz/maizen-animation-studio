@@ -304,27 +304,33 @@
     "PAT": {
      "place": [
       1343.75,
-      177.5,
+      179.1,
       180,
       2.5
      ],
-     "pose": "lie_back",
-     "face": "dizzy"
+     "pose": "sleep_back",
+     "face": "dizzy",
+     "neck": [
+      30,
+      0,
+      0
+     ],
+     "eyes": "closed"
     }
    },
    "cam": {
     "on": "DOC",
     "eye": [
-     1333.5,
-     6.5,
-     191.5
+     1337.5,
+     5.5,
+     186.5
     ],
     "look": [
-     1341.5,
+     1342.5,
      2.5,
-     179.5
+     178.5
     ],
-    "fov": 55
+    "fov": 50
    },
    "light": "blocky-plain",
    "props": []
@@ -433,11 +439,11 @@
     "PAT": {
      "place": [
       1343.75,
-      177.5,
+      179.1,
       180,
       2.5
      ],
-     "pose": "lie_back",
+     "pose": "sleep_back",
      "face": "dizzy",
      "act": [
       {
@@ -454,7 +460,13 @@
        "ease": "smooth",
        "why": "кусает"
       }
-     ]
+     ],
+     "neck": [
+      30,
+      0,
+      0
+     ],
+     "eyes": "closed"
     },
     "DOC": {
      "place": [
@@ -486,7 +498,8 @@
     "rig": "low",
     "auto": false,
     "az": 16,
-    "dist": 0.9
+    "dist": 0.9,
+    "back": true
    },
    "fx": [
     {
@@ -812,10 +825,17 @@
    },
    "cam": {
     "on": "VAMP5",
-    "rig": "close",
-    "auto": false,
-    "az": -55,
-    "dist": 0.9
+    "eye": [
+     1341.5,
+     4,
+     196.5
+    ],
+    "look": [
+     1342.5,
+     3,
+     183.5
+    ],
+    "fov": 55
    },
    "light": "blocky-plain",
    "props": []
@@ -1023,6 +1043,10 @@
   {
    "gap": "slide PAT@7",
    "why": "укушенный бросается с койки"
+  },
+  {
+   "gap": "ground PAT@7",
+   "why": "укушенный рывком садится на койке: таз на миг в матрасе (0.4 с)"
   },
   {
    "gap": "slide VAMP6@8",
