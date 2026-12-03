@@ -57,6 +57,11 @@ def _project(cam, p):
 # the box of the head with what a character wears on it: character id -> (low, high) corners in skin px about the
 # head's middle; the plain head when the library is not given or the character wears nothing over it
 HEADS = {}
+# the films whose lens is turned up for the crowns of all the big heads in the frame, not only the hero's (the
+# coordinator, 4 Dec 2026: Dad beside the baby lost his crown in 7 scenes of video 3; videos 4 and 5 have the same
+# pairs). Videos 6-10 keep the hero's crown only: they were drawn or are being drawn. HEADROOM_ALL=1 or 0 overrides.
+ALL_HEADS_FILMS = {'ep3-wolves', 'ep4-pandas', 'ep5-golem'}
+ALL = [False]
 
 
 def _turned(v, rot):
@@ -96,6 +101,7 @@ def use_lib(lib):
         return
     HEADS.clear()
     HEADS[''] = lib
+    ALL[0] = os.path.basename(os.path.dirname(os.path.abspath(lib))) in ALL_HEADS_FILMS
     MOBS.clear()
     try:
         with open(os.path.join(os.path.dirname(os.path.abspath(lib)), 'assets.json'), encoding='utf-8') as fh:
@@ -144,17 +150,37 @@ def hero(s):
     return best
 
 
+def all_heads():
+    """the lens is turned for every big head of the frame (ALL_HEADS_FILMS, HEADROOM_ALL)"""
+    env = os.environ.get('HEADROOM_ALL')
+    return env == '1' if env in ('0', '1') else ALL[0]
+
+
 def crown(s):
-    """(the top of the hero's head in -1..1, its height) when the frame counts, else None"""
+    """(the top of the hero's head in -1..1, its height) when the frame counts, else None; in a film of
+    ALL_HEADS_FILMS the highest of the big heads of all the visible actors whose head is not wholly over the frame"""
     a = hero(s)
-    if a is None:
-        return None
+    c = _crown_of(s, a) if a is not None else None
+    if not all_heads():
+        return c
+    for b in s['actors']:
+        if b is a or not b.get('visible') or 'Head' not in (b.get('parts') or {}) or b.get('id') == 'CAM':
+            continue
+        cb = _crown_of(s, b, whole_over=False)
+        if cb is not None and (c is None or cb[0] > c[0]):
+            c = cb
+    return c
+
+
+def _crown_of(s, a, whole_over=True):
+    """(top, height) of one actor's head when it is big on the screen and between the side edges; a head wholly
+    over the top edge (a body framed from the waist down) counts only for the hero"""
     k = float(a.get('scale') or 1)
     head = _box(s['camera'], a['parts']['Head'], (HEAD_HALF * k,) * 3)
     if head is None:
         return None
     x0, x1, y0, y1 = head
-    if x1 <= -1 or x0 >= 1:
+    if x1 <= -1 or x0 >= 1 or (not whole_over and y0 >= 1):
         return None
     span = HEADS.get(a.get('character'))
     worn = _box(s['camera'], a['parts']['Head'], None, *[[v * SKIN_PX * k for v in side] for side in span]) if span else None
