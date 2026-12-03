@@ -15,6 +15,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { withFix } from '../../tools/fixmerge.mjs';
+import { takeFromPlace } from '../../tools/takefromplace.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const EP = path.resolve(HERE, '..');
@@ -983,6 +984,9 @@ export function buildScene(sc, takes = {}, fixes = loadFixes(sc.id)) {
     }
     s.props = [...kept, ...(scenePropsOf[i] ?? sc.props), ...add];
   });
+  // a thing held that lay in the place is taken from it when the hero reaches it, and is gone from the place after
+  // (series/tools/takefromplace.mjs, engineer 69b2f871: the cake of s18, the bone of s11 were drawn twice, 04.12.2026)
+  takeFromPlace(plan, { note: (x) => { (plan._notes ??= []).push(x); console.warn(`${sc.id} ${x}`); } });
   // a pan ends with the way it follows and the lens then holds (the hunter rode 1.6 s of a 4.2 s shot to the broken
   // bridge, and the even pan of the whole shot left him out of the frame for most of it, s39)
   plan.shots.forEach((s, k) => {
