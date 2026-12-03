@@ -747,7 +747,15 @@
       -90
      ],
      "pose": "jolt_startle",
-     "face": "surprise"
+     "face": "surprise",
+     "act": [
+      {
+       "t": 0.1,
+       "pose": "laugh_bend",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
+     ]
     },
     "MIK": {
      "place": [
@@ -840,7 +848,15 @@
       -90
      ],
      "pose": "jolt_startle",
-     "face": "surprise"
+     "face": "surprise",
+     "act": [
+      {
+       "t": -1.7,
+       "pose": "laugh_bend",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
+     ]
     },
     "MIK": {
      "place": [
@@ -931,7 +947,7 @@
       0,
       147.995
      ],
-     "pose": "jolt_startle",
+     "pose": "laugh_bend",
      "face": "surprise"
     },
     "MIK": {
@@ -1004,7 +1020,7 @@
       0,
       147.995
      ],
-     "pose": "jolt_startle",
+     "pose": "laugh_bend",
      "face": "surprise",
      "props": [
       {
@@ -2397,6 +2413,14 @@
        "kind": "spellbook",
        "hand": "Right"
       }
+     ],
+     "act": [
+      {
+       "t": 0.9,
+       "pose": "hold_item_forward",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
      ]
     }
    },
@@ -2497,6 +2521,14 @@
        "kind": "spellbook",
        "hand": "Right"
       }
+     ],
+     "act": [
+      {
+       "t": -0.5,
+       "pose": "hold_item_forward",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
      ]
     }
    },
@@ -2589,7 +2621,7 @@
       -1,
       81.469
      ],
-     "pose": "cast_hearts",
+     "pose": "hold_item_forward",
      "face": "smug",
      "props": [
       {
@@ -2797,7 +2829,12 @@
   ]
  },
  "lens": "hold",
- "accept": [],
+ "accept": [
+  {
+   "gap": "posehold SISP@24",
+   "why": "конец сцены: сестра держит пойманный трофей на последней реплике"
+  }
+ ],
  "_steps": [
   {
    "id": "1",
@@ -2810,14 +2847,12 @@
   "план 7: объектив close заменён на medium: поза jolt_startle кидает руки к объективу",
   "план 7: длинный план с репликой разрезан на 1.50 с ракурсом close",
   "план 9: длинный план с репликой разрезан на 1.80 с ракурсом close",
-  "план 9: поза jolt_startle у JJ держится 6.8 с и дальше (с 10.6 с), через реплики SISP: верни позу после действия (pose rest) или poseBack в опциях стейджера",
   "план 14: бег разрезан на 0.60 с ракурсом behind",
   "план 15: бег разрезан на 1.10 с ракурсом side",
   "план 16: бег разрезан на 1.60 с ракурсом full",
   "план 18: бег разрезан на 0.50 с ракурсом behind",
   "план 19: бег разрезан на 1.00 с ракурсом side",
-  "план 22: длинный план с репликой разрезан на 1.40 с ракурсом close",
-  "план 22: поза cast_hearts у SISP держится 4.6 с и дальше (с 30.9 с), через реплики JJ: верни позу после действия (pose rest) или poseBack в опциях стейджера"
+  "план 22: длинный план с репликой разрезан на 1.40 с ракурсом close"
  ],
  "_beatOf": [
   0,
