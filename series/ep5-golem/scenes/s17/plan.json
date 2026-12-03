@@ -1,0 +1,763 @@
+{
+ "id": "ep5-s17",
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "cast": {
+  "GOL": {
+   "role": "iron_golem_old",
+   "outfit": 1,
+   "scale": 1.45
+  },
+  "BJJ": {
+   "role": "jj_baby",
+   "outfit": 1,
+   "scale": 0.6
+  }
+ },
+ "speakers": {
+  "GOL": {
+   "color": "#aaaaaa"
+  },
+  "BJJ": {
+   "color": "#55ffff"
+  }
+ },
+ "life": {
+  "breath": 0,
+  "sway": 0,
+  "look": 0
+ },
+ "steps": {
+  "look": {
+   "walk": {
+    "arms": 34,
+    "lean": 0,
+    "elbow": 0
+   },
+   "run": {
+    "arms": 70,
+    "lean": 24,
+    "elbow": 45,
+    "dip": 0,
+    "brake": 18
+   }
+  }
+ },
+ "shots": [
+  {
+   "dur": 2.8,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "GOL": {
+     "place": [
+      108,
+      -8,
+      -90
+     ],
+     "pose": "stand_neutral",
+     "face": "calm",
+     "act": [
+      {
+       "t": 0.4,
+       "pose": "look_down",
+       "dur": 1.2,
+       "ease": "smooth"
+      }
+     ]
+    },
+    "BJJ": {
+     "place": [
+      112,
+      -8,
+      90,
+      2
+     ],
+     "pose": "sleep_back",
+     "face": "calm",
+     "act": [
+      {
+       "t": 0,
+       "do": "snore",
+       "lying": true
+      }
+     ],
+     "neck": [
+      30,
+      0,
+      0
+     ],
+     "eyes": "closed"
+    }
+   },
+   "cam": {
+    "on": "GOL",
+    "rig": "wide",
+    "auto": false,
+    "az": -55,
+    "dist": 0.78,
+    "back": true
+   },
+   "fx": [
+    {
+     "type": "smoke",
+     "on": "GOL",
+     "t": 1.2,
+     "seed": 131
+    }
+   ],
+   "light": "blocky-moon",
+   "gaze": {
+    "on": "BJJ",
+    "who": [
+     "GOL"
+    ]
+   },
+   "props": [
+    {
+     "kind": "cauldron",
+     "at": [
+      112,
+      0,
+      -8
+     ],
+     "yaw": 0,
+     "scale": 1
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 2.533333333333333,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "GOL": {
+     "place": [
+      108,
+      -8,
+      -90
+     ],
+     "pose": "look_down",
+     "face": "calm",
+     "act": [
+      {
+       "t": 0.4,
+       "turn": -40,
+       "dur": 0.8
+      }
+     ]
+    },
+    "BJJ": {
+     "place": [
+      112,
+      -8,
+      90,
+      2
+     ],
+     "pose": "sleep_back",
+     "face": "calm",
+     "neck": [
+      30,
+      0,
+      0
+     ],
+     "eyes": "closed"
+    }
+   },
+   "cam": {
+    "on": "GOL",
+    "rig": "medium",
+    "auto": false,
+    "az": -85,
+    "dist": 1,
+    "back": true
+   },
+   "fx": [
+    {
+     "type": "note",
+     "on": "BJJ",
+     "t": 1.2,
+     "seed": 262
+    }
+   ],
+   "light": "blocky-moon",
+   "gaze": {
+    "on": "BJJ",
+    "who": [
+     "GOL"
+    ]
+   },
+   "props": [
+    {
+     "kind": "cauldron",
+     "at": [
+      112,
+      0,
+      -8
+     ],
+     "yaw": 0,
+     "scale": 1
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 2,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "GOL": {
+     "place": [
+      108,
+      -8,
+      -63.435
+     ],
+     "pose": "look_down",
+     "face": "calm",
+     "act": [
+      {
+       "t": 0,
+       "pose": "carry_front",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "несёт"
+      }
+     ]
+    },
+    "BJJ": {
+     "place": [
+      112,
+      -10,
+      90,
+      6
+     ],
+     "pose": "sleep_back",
+     "face": "calm",
+     "held": {
+      "by": "GOL",
+      "grip": "arms"
+     },
+     "neck": [
+      30,
+      0,
+      0
+     ],
+     "eyes": "closed"
+    }
+   },
+   "cam": {
+    "on": "GOL",
+    "rig": "medium",
+    "auto": false,
+    "az": -85,
+    "dist": 1,
+    "back": true
+   },
+   "light": "blocky-moon",
+   "gaze": {
+    "on": "BJJ",
+    "who": [
+     "GOL"
+    ]
+   },
+   "props": [
+    {
+     "kind": "cauldron",
+     "at": [
+      112,
+      0,
+      -8
+     ],
+     "yaw": 0,
+     "scale": 1
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 2.8,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "GOL": {
+     "place": [
+      74,
+      -14,
+      26.565
+     ],
+     "pose": "carry_front",
+     "face": "calm",
+     "act": [
+      {
+       "t": 0.3,
+       "pose": "kneel_beg",
+       "dur": 1.2,
+       "ease": "smooth"
+      }
+     ]
+    },
+    "BJJ": {
+     "place": [
+      72,
+      -18,
+      180
+     ],
+     "pose": "sleep_back",
+     "face": "calm",
+     "neck": [
+      30,
+      0,
+      0
+     ],
+     "eyes": "closed"
+    }
+   },
+   "cam": {
+    "on": "GOL",
+    "rig": "close",
+    "auto": false,
+    "az": -40,
+    "dist": 0.9,
+    "back": true
+   },
+   "props": [
+    {
+     "kind": "basket",
+     "at": [
+      72,
+      0,
+      -18
+     ],
+     "yaw": 0,
+     "scale": 0.25
+    },
+    {
+     "kind": "cauldron",
+     "at": [
+      112,
+      0,
+      -8
+     ],
+     "yaw": 0,
+     "scale": 1
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ],
+   "light": "blocky-moon",
+   "gaze": {
+    "on": "BJJ",
+    "who": [
+     "GOL"
+    ]
+   }
+  },
+  {
+   "dur": 2.2333333333333334,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "GOL": {
+     "place": [
+      74,
+      -14,
+      26.565
+     ],
+     "pose": "kneel_beg",
+     "face": "calm",
+     "act": [
+      {
+       "t": 0.3,
+       "pose": "hold_out_r",
+       "dur": 1,
+       "ease": "smooth"
+      }
+     ]
+    },
+    "BJJ": {
+     "place": [
+      72,
+      -18,
+      180
+     ],
+     "pose": "sleep_back",
+     "face": "calm",
+     "neck": [
+      30,
+      0,
+      0
+     ],
+     "eyes": "closed"
+    }
+   },
+   "cam": {
+    "on": "GOL",
+    "rig": "face",
+    "auto": false,
+    "az": 55,
+    "dist": 1.1,
+    "aim": -0.45,
+    "back": true
+   },
+   "props": [
+    {
+     "kind": "basket",
+     "at": [
+      72,
+      0,
+      -18
+     ],
+     "yaw": 0,
+     "scale": 0.25
+    },
+    {
+     "kind": "poppy",
+     "at": [
+      73,
+      0.3,
+      -17
+     ],
+     "yaw": 0,
+     "scale": 0.6
+    },
+    {
+     "kind": "cauldron",
+     "at": [
+      112,
+      0,
+      -8
+     ],
+     "yaw": 0,
+     "scale": 1
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ],
+   "light": "blocky-moon",
+   "gaze": {
+    "on": "BJJ",
+    "who": [
+     "GOL"
+    ]
+   }
+  },
+  {
+   "dur": 3,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "GOL": {
+     "place": [
+      74,
+      -14,
+      26.565
+     ],
+     "pose": "hold_out_r",
+     "face": "calm",
+     "act": [
+      {
+       "t": 0.2,
+       "pose": "stand_neutral",
+       "dur": 0.8,
+       "ease": "smooth"
+      },
+      {
+       "t": 1,
+       "walk": [
+        [
+         86,
+         1
+        ],
+        [
+         92,
+         2.5
+        ]
+       ],
+       "dur": 2
+      }
+     ]
+    },
+    "BJJ": {
+     "place": [
+      72,
+      -18,
+      180
+     ],
+     "pose": "sleep_back",
+     "face": "calm",
+     "neck": [
+      30,
+      0,
+      0
+     ],
+     "eyes": "closed"
+    }
+   },
+   "cam": {
+    "on": "GOL",
+    "rig": "medium",
+    "auto": false,
+    "az": 85,
+    "dist": 1
+   },
+   "light": "blocky-moon",
+   "props": [
+    {
+     "kind": "cauldron",
+     "at": [
+      112,
+      0,
+      -8
+     ],
+     "yaw": 0,
+     "scale": 1
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "t": 0.15,
+   "who": "BJJ",
+   "text": "Stomp. Stomp. Squeak...",
+   "sub": false
+  },
+  {
+   "t": 2.95,
+   "who": "BJJ",
+   "text": "Papa is... not a bucket...",
+   "sub": false
+  },
+  {
+   "t": 5.483,
+   "who": "BJJ",
+   "text": "Up... again?",
+   "sub": false
+  },
+  {
+   "t": 7.483,
+   "who": "BJJ",
+   "text": "Warm hands...",
+   "sub": false
+  },
+  {
+   "t": 10.283,
+   "who": "BJJ",
+   "text": "...my favourite song.",
+   "sub": false
+  },
+  {
+   "t": 12.517,
+   "who": "BJJ",
+   "text": "Papa...?",
+   "sub": false
+  }
+ ],
+ "captions": [],
+ "audio": {
+  "sources": {
+   "game": "E:/Манйкрафт Анимации Майзен/series/sounds",
+   "voice": "E:/ai-voice/work/ep5"
+  },
+  "cues": [
+   {
+    "t": 0.4,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/harp.ogg",
+    "gain": -12
+   },
+   {
+    "t": 3.3,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/random/door_open.ogg",
+    "gain": -8
+   },
+   {
+    "t": 7.733,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/random/door_open.ogg",
+    "gain": -8
+   },
+   {
+    "t": 10.733,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/harp2.ogg",
+    "gain": -10
+   },
+   {
+    "t": 13.567,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/bass.ogg",
+    "gain": -8
+   },
+   {
+    "t": 13.867,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/random/door_open.ogg",
+    "gain": -6
+   }
+  ]
+ },
+ "lens": "hold",
+ "accept": [
+  {
+   "gap": "wall BJJ",
+   "why": "малыш спит в корзине у двери"
+  },
+  {
+   "gap": "hang BJJ@1",
+   "why": "малыш спит в котле: лежащее тело не жестикулирует, он говорит во сне"
+  },
+  {
+   "gap": "hang BJJ@2",
+   "why": "малыш спит в котле: лежащее тело не жестикулирует, он говорит во сне"
+  },
+  {
+   "gap": "hang BJJ@4",
+   "why": "малыш спит в корзине у двери старосты: лежащее тело не жестикулирует"
+  },
+  {
+   "gap": "hang BJJ@5",
+   "why": "малыш спит в корзине у двери старосты: лежащее тело не жестикулирует"
+  },
+  {
+   "gap": "wall BJJ@1",
+   "why": "малыш спит в котле"
+  },
+  {
+   "gap": "wall BJJ@2",
+   "why": "малыш спит в котле"
+  },
+  {
+   "gap": "slide GOL@5",
+   "why": "голем опускается на колено: ступни сдвигаются"
+  }
+ ],
+ "_steps": [
+  {
+   "id": "1",
+   "t": 0
+  }
+ ],
+ "_beatOf": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "shown": [
+  "town"
+ ],
+ "title": "Ночь: голем уходит"
+}

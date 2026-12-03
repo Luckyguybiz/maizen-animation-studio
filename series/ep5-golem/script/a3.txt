@@ -9,29 +9,30 @@ cast GOL2 ELD VIL BJJ BMK
 put GOL2 60,-6,180 golem_stand
 put ELD 64,-2,90 stand_neutral joy
 put VIL 56,-2,-90 stand_neutral joy
-put BJJ 88,-2,90 stand_neutral sad
-put BMK 86,1,90 stand_neutral calm
-beat wide GOL2 cast=GOL2,ELD,VIL dur=2.6 | fx poof GOL2 @0.3 | fx sparkles GOL2 @0.4 color=255,255,255 | snd random/levelup @0.4 -6 | ELD pose cheer_arms_up @0.8 | VIL pose cheer_arms_up @0.9 | ELD: Hmm! Hmm-hmm! | BMK@1.6: The pumpkin is on. The new one is alive.
-beat medium BJJ cast=BJJ,BMK | BJJ: He's so shiny. No cracks. No squeak. | BJJ face sad @0.2 | BJJ pose sad_slump @0.3
+put BJJ 88,0.5,90 stand_neutral sad
+put BMK 86,3.5,90 stand_neutral calm
+beat wide GOL2 cast=GOL2,ELD,VIL dur=2.6 | fx poof GOL2 @0.3 | fx sparkles GOL2 @0.4 color=255,255,255 | snd random/levelup @0.4 -6 | ELD: Hmm! Hmm-hmm! | BMK@1.6: The pumpkin is on. The new one is alive.
+beat medium BJJ cast=BJJ,BMK | BJJ: He's so shiny. No cracks. No squeak. | BJJ face sad @0.2 | BJJ pose sad_slump @0.3 why=грустит
 beat medium GOL2 cast=GOL2 | GOL2 walk 60,-12 @0.3 dur=1.4 | snd mob/irongolem/walk1 @0.4 -5 | snd mob/irongolem/walk2 @1.0 -5 | BMK@0.6: JJ. Is he walking... backwards?
-beat face BMK cast=BMK | BMK: They put the head on the wrong way! He thinks his back is his front! | BMK face laugh @0.2 | BMK pose point_laugh @0.3
-beat wide GOL2 cast=GOL2,ELD dur=2.2 | GOL2 walk 60,-15 @0.0 dur=0.8 | snd mob/irongolem/hit1 @0.8 -3 | cam shake=0.4 shake_t=0.8 | fx dust GOL2 @0.8 tex=stone_bricks | ELD pose jolt_startle @0.9 | ELD@1.0: Hmm?! | BJJ@1.4: He hit the board.
-beat medium VIL cast=VIL,ELD | VIL pose shrug @0.2 | ELD pose cheer_arms_up @0.6 | VIL: Hmm-hmm? | ELD@0.8: Hmm! Hmm! | snd mob/villager/idle2 @0.2 -6 | BMK@1.4: And they clap. Of course they clap.
+beat face BMK cast=BMK | BMK: They put the head on the wrong way! He thinks his back is his front! | BMK face laugh @0.2
+beat wide GOL2 cast=GOL2,ELD dur=2.2 | GOL2 walk 60,-15 @0.0 dur=0.8 | snd mob/irongolem/hit1 @0.8 -3 | cam shake=0.4 shake_t=0.8 | fx dust GOL2 @0.8 tex=stone_bricks | ELD pose stand_neutral @2.0 why=приходит_в_себя | ELD pose jolt_startle @0.9 why=пугается | ELD@1.0: Hmm?! | BJJ@1.4: He hit the board.
+beat medium VIL cast=VIL,ELD | VIL: Hmm-hmm? | ELD@0.8: Hmm! Hmm! | snd mob/villager/idle2 @0.2 -6 | BMK@1.4: And they clap. Of course they clap.
 beat face BJJ cast=BJJ | BJJ: Let them keep the shiny one. I want mine. Come on, Mikey. | BJJ face anger @0.2 | BJJ turn 180 @1.0 dur=0.4
+accept pause - 7 воздух в конце сцены: пауза для музыки между сценами
 
 === s20 | Лес: по следам | light=blocky-plain ground=grass_block_top
 cast BJJ BMK
 put BJJ 130,0,-90 stand_neutral calm
 put BMK 130,0,-90,4 sit_ground worry
-prop basket_backpack 130,3,1 0 1
-beat wide BJJ dur=2.6 | BJJ walk 142,0 @0.2 | BMK walk 142,0 @0.2 | BJJ@0.3: Big footprints. Very big. One deep, one deeper. That's the squeaky knee! | BJJ pose point_forward @0.4 | snd note/flute @0.3 -10
-beat medium BJJ | BJJ: Don't be scared, Mikey. Papa Iron says... well, he says nothing. But he MEANS: be brave. | BJJ pose proud_chest_out @0.4 | BJJ face smug @0.3
-beat face BMK | BMK: You understand what he means? He doesn't even have a mouth. | BMK face surprise @0.2
-beat close BJJ | BJJ: You don't need a mouth to say things. He held me all night. That's a whole sentence. | BJJ face joy @0.3 | BJJ pose hand_on_chest @0.4
-beat wide BJJ dur=2.2 | BJJ pose jolt_startle @0.6 | BMK pose scared_hands_up @0.7 | snd random/door_open @0.5 -4 | BJJ@0.8: [gasps] A squeak! Papa?! | fx emote BJJ @0.7 icon=exclaim dur=1.0
-beat medium BMK | prop old_sign 146,0,-4 0 1 | BMK: It's a sign. A rusty sign, in the wind. It says "Danger. Pillagers." | BMK pose point_forward @0.3 | BMK face fear @0.9
-beat face BJJ | BJJ: What's a pillager? | BJJ pose head_tilt_curious @0.2 | fx emote BJJ @0.3 icon=question dur=1.0
-beat close BMK | BMK: A grey man with a bad haircut who takes things. Walk faster. | BMK face fear @0.1 | fx sweat BMK @0.3
+beat wide BJJ dur=2.6 | BJJ walk 142,0 @0.2 | BJJ@0.3: Big footprints. Very big. One deep, one deeper. That's the squeaky knee! | snd note/flute @0.3 -10 | BMK held BJJ back
+beat medium BJJ | BJJ: Don't be scared, Mikey. Papa Iron says... well, he says nothing. But he MEANS: be brave. | BJJ face smug @0.3 | BMK held BJJ back
+beat face BMK | BMK: You understand what he means? He doesn't even have a mouth. | BMK face surprise @0.2 | BMK held BJJ back
+beat close BJJ | BJJ: You don't need a mouth to say things. He held me all night. That's a whole sentence. | BJJ face joy @0.3 | BMK held BJJ back
+beat wide BJJ dur=2.2 | BJJ pose jolt_startle @0.6 why=пугается | BMK pose scared_hands_up @0.7 why=пугается | snd random/door_open @0.5 -4 | BJJ@0.8: [gasps] A squeak! Papa?! | fx emote BJJ @0.7 icon=exclaim dur=1.0 | BMK held BJJ back
+beat medium BMK | prop old_sign 146,0,-4 0 1 | BMK: It's a sign. A rusty sign, in the wind. It says "Danger. Pillagers." | BMK face fear @0.9 | BMK held BJJ back
+beat face BJJ | BJJ: What's a pillager? | fx emote BJJ @0.3 icon=question dur=1.0 | BMK held BJJ back
+beat close BMK | BMK: A grey man with a bad haircut who takes things. Walk faster. | BMK face fear @0.1 | fx sweat BMK @0.3 | BMK held BJJ back
+accept pause - 8 воздух в конце сцены: пауза для музыки между сценами
 
 === s21 | Маковое поле: «мне всё равно, что ты в трещинах» | light=blocky-sunset ground=grass_block_top
 cast GOL BJJ BMK
@@ -39,15 +40,17 @@ put GOL 220,-30,180 golem_sit
 put BJJ 208,-22,-90 stand_neutral calm
 put BMK 208,-22,-90,4 sit_ground calm
 prop poppy_field 220,0,-30 0 1
-beat wide GOL dur=2.8 | GOL hold poppy scale=0.6 | GOL pose golem_offer_poppy @0.6 dur=1.2 | BJJ walk 213,-25 @0.3 | BMK walk 213,-25 @0.3 | BJJ@0.5: Poppies. A whole field. And in the middle... PAPA IRON! | snd note/harp @0.4 -10
-beat medium BJJ | BJJ walk 218,-28 run @0.0 dur=0.8 | BJJ pose punch_r @1.0 | snd mob/irongolem/hit2 @1.1 -10 | BJJ: You left me! At a DOOR! Bad papa! Bad! | BJJ face cry @0.2 | fx angry BJJ @1.0
-beat medium BJJ | BJJ pose hug @0.3 | BJJ: [crying] I woke up and there was no squeak. Don't ever do that again. | BJJ face cry @0.1 | fx tears BJJ @0.2 dur=2.0
-beat low GOL | GOL pose golem_stand @0.3 dur=1.0 | GOL turn 180 @1.2 dur=0.8 | snd random/door_open @0.5 -4 | BMK@1.0: He's turning away, JJ. He's pointing at the village. He wants you to go back.
-beat medium GOL | GOL pose golem_look_arm @0.3 dur=1.0 | snd mob/irongolem/damage1 @0.9 -6 | fx smoke GOL @1.0 | BMK@1.2: He's showing you the crack. The one from the cart.
-beat close BJJ | BJJ: I don't care about cracks! Mikey has a crack in his shell and he's the best turtle I know! | BJJ face anger @0.2 | BJJ pose point_side_happy @0.6
-beat face BMK | BMK: It's a beauty mark. But thank you. | BMK face smug @0.3
-beat medium BJJ az=25 | BJJ: A new golem can stand at a gate. But only you are my papa. Cracks and squeak and all. | BJJ face joy @0.4 | BJJ pose hand_on_chest @0.5
-beat wide GOL dur=2.8 | GOL turn 180 @0.3 dur=0.8 | GOL pose golem_kneel @1.2 dur=1.0 | fx hearts GOL @1.6 dur=1.4 rate=1 | fx sparkles GOL @1.4 color=255,60,40 | BJJ@1.6: That's a yes. Mikey, that's a yes! | snd note/harp2 @1.4 -8
+beat wide GOL dur=2.8 | GOL hold poppy scale=0.6 | GOL pose golem_offer_poppy @0.6 dur=1.2 | BJJ walk 213,-25 @0.3 | BJJ@0.5: Poppies. A whole field. And in the middle... PAPA IRON! | snd note/harp @0.4 -10 | BMK held BJJ back
+beat medium BJJ | BJJ walk 218,-28 run @0.0 dur=0.8 | BJJ pose punch_r @1.0 why=бьёт | BJJ pose stand_neutral @2.0 why=опускает_руку | snd mob/irongolem/hit2 @1.1 -10 | BJJ: You left me! At a DOOR! Bad papa! Bad! | BJJ face cry @0.2 | fx angry BJJ @1.0 | BMK held BJJ back
+beat medium BJJ | BJJ pose hug @0.3 why=обнимает | BJJ: [crying] I woke up and there was no squeak. Don't ever do that again. | BJJ face cry @0.1 | fx tears BJJ @0.2 dur=2.0 | BMK held BJJ back
+beat low GOL | GOL pose golem_stand @0.3 dur=1.0 | GOL turn 180 @1.2 dur=0.8 | snd random/door_open @0.5 -4 | BMK@1.0: He's turning away, JJ. He's pointing at the village. He wants you to go back. | BMK held BJJ back
+beat medium GOL | GOL pose golem_look_arm @0.3 dur=1.0 | snd mob/irongolem/damage1 @0.9 -6 | fx smoke GOL @1.0 | BMK@1.2: He's showing you the crack. The one from the cart. | BMK held BJJ back
+beat close BJJ | BJJ: I don't care about cracks! Mikey has a crack in his shell and he's the best turtle I know! | BJJ face anger @0.2 | BMK held BJJ back
+beat face BMK | BMK: It's a beauty mark. But thank you. | BMK face smug @0.3 | BMK held BJJ back
+beat medium BJJ az=25 | BJJ: A new golem can stand at a gate. But only you are my papa. Cracks and squeak and all. | BJJ face joy @0.4 | BMK held BJJ back
+beat wide GOL dur=2.8 | GOL turn 180 @0.3 dur=0.8 | GOL pose golem_kneel @1.2 dur=1.0 | fx hearts GOL @1.6 dur=1.4 rate=1 | fx sparkles GOL @1.4 color=255,60,40 | BJJ@1.6: That's a yes. Mikey, that's a yes! | snd note/harp2 @1.4 -8 | BMK held BJJ back
+accept pause - 9 воздух в конце сцены: пауза для музыки между сценами
+accept slide GOL 9 голем разворачивается и встаёт на колено
 
 === s22 | Засада: сеть | light=blocky-sunset ground=grass_block_top
 cast GOL BJJ BMK BOSS PIL PIL2
@@ -57,31 +60,32 @@ put BMK 216,-24,0 stand_neutral joy
 put BOSS 232,-18,90 hide_peek smug
 put PIL 206,-18,-90 hide_peek calm
 put PIL2 220,-12,0 hide_peek calm
-beat medium BOSS cast=BOSS | BOSS: [whispers] How sweet. A family picnic. Net, boys. NOW! | BOSS face smug @0.2 | BOSS pose point_forward @0.9 | snd note/bass @0.4 -6
-beat wide BJJ cast=BJJ,BMK,GOL dur=2.2 | prop net 217,14,-25 0 1 to=217,1,-25 tm=0.3 dur=0.5 | snd random/bow @0.3 -4 | BJJ pose jolt_startle @0.8 | BMK pose scared_hands_up @0.8 | BJJ@0.9: Hey! The sky fell on us! | fx dust BJJ @0.8 tex=dirt
-beat close BMK cast=BMK | prop net 217,1,-25 0 1 | BMK: Grey men! Bad haircuts! JJ, those are the pillagers! | BMK face fear @0.1 | BMK pose point_forward @0.2
+beat medium BOSS cast=BOSS | BOSS: [whispers] How sweet. A family picnic. Net, boys. NOW! | BOSS face smug @0.2 | snd note/bass @0.4 -6
+beat wide BJJ cast=BJJ,BMK,GOL dur=2.2 | prop net 217,14,-25 0 1 to=217,1,-25 tm=0.3 dur=0.5 | snd random/bow @0.3 -4 | BJJ pose jolt_startle @0.8 why=пугается | BMK pose scared_hands_up @0.8 why=пугается | BJJ@0.9: Hey! The sky fell on us! | fx dust BJJ @0.8 tex=dirt
+beat close BMK cast=BMK | prop net 217,1,-25 0 1 | BMK: Grey men! Bad haircuts! JJ, those are the pillagers! | BMK face fear @0.1
 beat low GOL cast=GOL | GOL pose golem_stand @0.2 dur=1.0 | snd random/door_open @0.3 -3 | snd mob/irongolem/walk1 @0.8 -4 | GOL walk 219,-28 @1.0 dur=1.2 | BOSS@0.6: Too slow, old tin can!
-beat wide PIL cast=PIL,PIL2,BJJ,BMK dur=2.2 | PIL walk 214,-23 run @0.0 | PIL2 walk 219,-21 run @0.1 | PIL pose carry_front @0.9 | set BJJ at=213,-22,90,3 | set BMK at=213,-21,90,3 | PIL@1.0: Got the baby! And a green lunchbox! | BMK@1.6: I'm a TURTLE!
-beat face BJJ cast=BJJ | BJJ: [screams] Papa! PAPA! Use the good arm! | BJJ face fear @0.1 | BJJ pose reach_window @0.2
+beat wide PIL cast=PIL,PIL2,BJJ,BMK dur=2.2 | PIL walk 214,-23 run @0.0 | PIL2 walk 219,-21 run @0.1 | PIL pose carry_front @0.0 why=несёт | set BJJ at=213,-22,90,3 | set BMK at=213,-21,90,3 | PIL@1.0: Got the baby! And a green lunchbox! | BMK@1.6: I'm a TURTLE! | BJJ held PIL back | BMK held PIL2 back
+beat face BJJ cast=BJJ,PIL | BJJ: [screams] Papa! PAPA! Use the good arm! | BJJ face fear @0.1 | BJJ pose reach_window @0.2 why=тянется | PIL pose carry_front @0.0 why=несёт | BJJ held PIL back
 beat medium GOL cast=GOL,BOSS | GOL pose golem_arms_up @0.2 dur=0.6 | snd mob/irongolem/damage2 @0.7 -2 | fx crit GOL @0.7 | GOL pose golem_kneel @0.9 dur=0.8 | cam shake=0.4 shake_t=0.7 | BOSS@1.2: [laughs] Look at it! Scrap metal!
-beat wide GOL cast=GOL dur=2.8 | GOL pose golem_kneel | BJJ@0.3: Papaaa! | snd note/bass @0.6 -6 | prop poppy 221,3,-29 0 0.6 to=221,0.2,-28 tm=0.8 dur=1.0 | snd mob/irongolem/damage1 @1.6 -8
+beat wide GOL cast=GOL dur=2.8 | GOL pose golem_kneel why=встаёт_на_колено | BJJ@0.3: Papaaa! | snd note/bass @0.6 -6 | prop poppy 221,3,-29 0 0.6 to=221,0.2,-28 tm=0.8 dur=1.0 | snd mob/irongolem/damage1 @1.6 -8
 accept hang GOL 9 голем на коленях в маках после неудачи: так задумано, звучит крик малыша издалека
+accept slide GOL 4 голем падает на колено от удара
 
 === s23 | Аванпост: план главаря | light=blocky-moon ground=dirt_path_top
 cast BOSS PIL PIL2 BJJ BMK
-put BOSS 294,0,-90 hands_hips smug
+put BOSS 294,0,-90 stand_neutral smug
 put PIL 296,8,0 stand_neutral calm
 put PIL2 304,6,90 stand_neutral calm
 put BJJ 300,2,90,3 sit_ground anger
 put BMK 302,-2,90 sit_ground calm
 prop high_chair 300,0,2 0 1
 prop campfire 296,0,4 0 1
-beat wide BOSS cast=BOSS,PIL,PIL2,BJJ dur=2.6 | BOSS: Listen up! The golem comes for the baby. The golem falls in our pit. | BOSS pose point_forward @0.4 | BOSS pose point_side_happy @1.6 | snd block/fire/fire @0.0 -12
-beat medium BOSS cast=BOSS | BOSS: No golem, no guard. And tonight the moon is dark. We take EVERYTHING! | BOSS face joy @0.2 | BOSS pose show_money_r @0.6 | fx sparkles BOSS @0.8 color=80,220,120
-beat medium PIL cast=PIL | PIL: Boss, they built a new golem this morning. I saw it. Very shiny. | PIL pose open_palms_explain @0.3 | PIL face worry @0.2
+beat wide BOSS cast=BOSS,PIL,PIL2,BJJ dur=2.6 | BOSS: Listen up! The golem comes for the baby. The golem falls in our pit. | snd block/fire/fire @0.0 -12
+beat medium BOSS cast=BOSS | BOSS: No golem, no guard. And tonight the moon is dark. We take EVERYTHING! | BOSS face joy @0.2 | BOSS pose show_money_r @0.6 why=показывает_деньги | fx sparkles BOSS @0.8 color=80,220,120
+beat medium PIL cast=PIL | PIL: Boss, they built a new golem this morning. I saw it. Very shiny. | PIL face worry @0.2
 beat face BOSS cast=BOSS | BOSS face fear @0.2 | BOSS: A new one?! Is it dangerous? | fx sweat BOSS @0.3
-beat close PIL cast=PIL | PIL: It walked backwards into a wall. Then it saluted a scarecrow. | PIL pose shrug @0.3
-beat medium BJJ cast=BJJ,BMK | BJJ: Mikey, they're going to rob the village. Even the mean ones. | BJJ face worry @0.2 | BJJ pose look_left @0.3
+beat close PIL cast=PIL | PIL: It walked backwards into a wall. Then it saluted a scarecrow.
+beat medium BJJ cast=BJJ,BMK | BJJ: Mikey, they're going to rob the village. Even the mean ones. | BJJ face worry @0.2 | BJJ pose look_left @0.3 why=смотрит_туда
 beat close BMK cast=BMK | BMK: Even the bucket guy. And my bucket is IN the village. This is personal. | BMK face anger @0.3 | fx angry BMK @0.5
 beat face BJJ cast=BJJ | BJJ: We have to get out. And if we can't get out... we make them WANT us out. | BJJ face smug @0.6 | fx emote BJJ @0.7 icon=idea dur=1.0 | snd note/pling @0.7 -6
 
@@ -89,19 +93,19 @@ beat face BJJ cast=BJJ | BJJ: We have to get out. And if we can't get out... we 
 cast BJJ BMK BOSS PIL PIL2
 put BJJ 300,2,90,3 sit_ground calm
 put BMK 302,-2,90 stand_neutral smug
-put BOSS 294,0,-90 hands_hips smug
+put BOSS 294,0,-90 stand_neutral smug
 put PIL 296,8,0 stand_neutral calm
 put PIL2 304,6,90 stand_neutral calm
 prop high_chair 300,0,2 0 1
 beat medium BJJ cast=BJJ | BJJ: [whispers] Watch this. One... two... | BJJ face smug @0.2 | BJJ face closed @0.9
-beat wide BJJ cast=BJJ,BOSS,PIL,PIL2 dur=2.8 | BJJ@0.2: [screams] WAAAAAAH! | BJJ pose scream_arms_up @0.2 | BJJ face cry @0.2 | cam shake=0.7 shake_t=0.3 | fx sweep BJJ @0.3 | BOSS pose flinch @0.5 | PIL pose flinch @0.6 | PIL2 pose scared_hands_up @0.6 | fx tears BJJ @0.3 dur=2.4
+beat wide BJJ cast=BJJ,BOSS,PIL,PIL2 dur=2.8 | BJJ@0.2: [screams] WAAAAAAH! | BJJ face cry @0.2 | cam shake=0.7 shake_t=0.3 | fx sweep BJJ @0.3 | BOSS pose flinch @0.5 why=пугается | PIL pose flinch @0.6 why=пугается | PIL2 pose scared_hands_up @0.6 why=пугается | fx tears BJJ @0.3 dur=2.4
 beat face BOSS cast=BOSS | BOSS: My helmet is ringing! Make it stop! MAKE IT STOP! | BOSS face fear @0.1 | fx dizzy BOSS @0.2 dur=1.4
-beat medium PIL cast=PIL,PIL2 | PIL: How, Boss?! It doesn't have a button! | PIL face fear @0.1 | PIL pose scared_hands_up @0.2 | PIL2@1.2: Try the green lunchbox! Maybe it's the remote!
-beat close BMK cast=BMK | BMK: I'm not a lunchbox. I'm his lawyer. And my client has demands. | BMK pose proud_hands_hips @0.3 | BMK face smug @0.2
-beat medium BMK cast=BMK az=25 | BMK: Number one: cookies. Number two: a bedtime story. Number three: a pony. | BMK pose point_up @0.3 | BMK face smug @0.3
-beat close PIL2 cast=PIL2 | PIL2: Boss, we don't have a pony. | PIL2 pose shrug @0.2 | PIL2 face worry @0.2
+beat medium PIL cast=PIL,PIL2 | PIL: How, Boss?! It doesn't have a button! | PIL face fear @0.1 | PIL pose scared_hands_up @0.2 why=пугается | PIL2@1.2: Try the green lunchbox! Maybe it's the remote!
+beat close BMK cast=BMK | BMK: I'm not a lunchbox. I'm his lawyer. And my client has demands. | BMK face smug @0.2
+beat medium BMK cast=BMK az=25 | BMK: Number one: cookies. Number two: a bedtime story. Number three: a pony. | BMK face smug @0.3
+beat close PIL2 cast=PIL2 | PIL2: Boss, we don't have a pony. | PIL2 face worry @0.2
 beat face BMK cast=BMK | BMK: My client is flexible. Something big, grey and grumpy will do. | BMK face laugh @0.3 | gaze BOSS
-beat wide BJJ cast=BJJ,BOSS dur=2.2 | BJJ@0.2: [screams] WAAAH! PONYYY! | BJJ pose scream_arms_up @0.2 | cam shake=0.5 shake_t=0.3 | BOSS pose scared_hands_up @0.5 | BOSS@1.0: Okay! OKAY! I'm the pony!
+beat wide BJJ cast=BJJ,BOSS dur=2.2 | BJJ@0.2: [screams] WAAAH! PONYYY! | cam shake=0.5 shake_t=0.3 | BOSS pose scared_hands_up @0.5 why=пугается | BOSS@1.0: Okay! OKAY! I'm the pony!
 
 === s25 | Пони, колыбельная и самый медленный вор | light=blocky-moon ground=dirt_path_top
 cast BJJ BOSS PIL BMK PIL2
@@ -111,13 +115,13 @@ put PIL 302,6,180 stand_neutral worry
 put BMK 304,-3,-90 sneak calm
 put PIL2 310,-4,180 sit_ground closed
 prop key_ring 308,5,-6 0 0.5
-beat wide BOSS cast=BOSS,BJJ dur=2.6 | BOSS walk 290,-4 @0.2 dur=2.2 | BJJ walk 290,-4 @0.2 dur=2.2 | BJJ@0.3: Giddy-up, pony! Faster! Say "neigh"! | BJJ pose cheer_arms_up @0.3 | snd note/banjo @0.2 -8
+beat wide BOSS cast=BOSS,BJJ dur=2.6 | BOSS walk 290,-4 @0.2 dur=2.2 | BJJ walk 290,-4 @0.2 dur=2.2 | BJJ@0.3: Giddy-up, pony! Faster! Say "neigh"! | snd note/banjo @0.2 -8
 beat face BOSS cast=BOSS | BOSS: ...Neigh. | BOSS face anger @0.2 | fx angry BOSS @0.4 | fx sweat BOSS @0.6
 beat medium BMK cast=BMK | BMK: [whispers] While the pony's busy, the lawyer gets the key. It's right there. Ten steps. | BMK face smug @0.2 | BMK walk 304.5,-3.2 @0.6 dur=2.0
-beat medium PIL cast=PIL,BJJ | PIL: Story time, little one! Once there was a pillager who stole a cow. The end. | PIL pose open_palms_explain @0.3 | PIL face joy @0.3
-beat face BJJ cast=BJJ | BJJ: Bad story. No song. My papa finds me a song EVERY night. | BJJ face anger @0.2 | BJJ pose arms_crossed @0.3
+beat medium PIL cast=PIL,BJJ | PIL: Story time, little one! Once there was a pillager who stole a cow. The end. | PIL face joy @0.3
+beat face BJJ cast=BJJ | BJJ: Bad story. No song. My papa finds me a song EVERY night. | BJJ face anger @0.2
 beat close PIL cast=PIL | PIL: [sings] Hush, little baby, don't say a word... Boss stole a chicken and a mockingbird... | PIL face closed @0.4 | fx note PIL @0.5 | fx note PIL @1.4 | snd note/didgeridoo @0.4 -8
-beat face BJJ cast=BJJ | BJJ: [laughs] Again! The chicken part! | BJJ face laugh @0.1 | BJJ pose cheer_arms_up @0.2
+beat face BJJ cast=BJJ | BJJ: [laughs] Again! The chicken part! | BJJ face laugh @0.1
 beat close BOSS cast=BOSS | BOSS: My knees. My back. My dignity. Boys, when is that golem coming?! | BOSS face cry @0.2 | fx tears BOSS @0.4 dur=1.4
 beat wide BMK cast=BMK,PIL2 dur=2.4 | BMK walk 307.5,-5.5 @0.0 dur=2.2 | PIL2 snore @0.0 | BMK@0.4: [whispers] Step nine. Don't wake up, sleepy. Don't wake up... | snd note/bass @0.6 -12
 
@@ -127,9 +131,9 @@ put GOL 120,0,-90 golem_stand
 put ELD 88,2,-90 stand_neutral calm
 put VIL 86,-3,-90 stand_neutral calm
 beat wide GOL cast=GOL dur=2.8 | GOL walk 132,0 @0.2 dur=2.6 | fx rain GOL @0.0 dur=2.8 | snd ambient/weather/rain1 @0.0 -6 | snd mob/irongolem/walk1 @0.3 -4 | snd random/door_open @0.9 -3 | snd mob/irongolem/walk2 @1.5 -4 | VIL@0.6: Hmm? Hmm-hmm?
-beat medium ELD cast=ELD,VIL | ELD pose point_forward @0.3 | ELD: Hmm. Hmm-hmm. | ELD face worry @0.3 | VIL pose head_tilt_curious @0.6 | snd mob/villager/idle3 @0.3 -6 | fx rain ELD @0.0 dur=2.0
+beat medium ELD cast=ELD,VIL | ELD: Hmm. Hmm-hmm. | ELD face worry @0.3 | snd mob/villager/idle3 @0.3 -6 | fx rain ELD @0.0 dur=2.0
 beat low GOL cast=GOL | GOL walk 140,0 @0.0 dur=2.2 | fx rain GOL @0.0 dur=2.2 | snd random/door_open @0.3 -2 | snd random/door_open @1.2 -2 | fx smoke GOL @0.6 | VIL@0.8: Hmm...
-beat medium VIL cast=VIL,ELD | VIL pose hand_on_chest @0.3 | VIL face sad @0.2 | VIL: Hmm-hmm? Hmm? | ELD pose look_down @0.9 | snd mob/villager/idle1 @0.3 -6
+beat medium VIL cast=VIL,ELD | VIL face sad @0.2 | VIL: Hmm-hmm? Hmm? | ELD pose look_down @0.9 why=смотрит_вниз | snd mob/villager/idle1 @0.3 -6
 beat wide ELD cast=ELD,VIL dur=2.4 | ELD turn 180 @0.4 dur=0.5 | ELD walk 84,2 @1.0 | snd block/iron_door/close1 @1.6 -3 | ELD@0.5: Hmm. | VIL@1.9: Hmm...? | fx rain ELD @0.0 dur=2.4
 beat wide GOL cast=GOL dur=2.8 | GOL walk 160,0 @0.0 dur=2.8 | fx rain GOL @0.0 dur=2.8 | snd mob/irongolem/walk1 @0.2 -5 | snd random/door_open @0.8 -3 | snd mob/irongolem/walk2 @1.4 -5 | snd random/door_open @2.0 -3 | VIL@1.0: Hmm! | snd note/bass @0.4 -8
 
@@ -137,16 +141,16 @@ beat wide GOL cast=GOL dur=2.8 | GOL walk 160,0 @0.0 dur=2.8 | fx rain GOL @0.0 
 cast GOL BJJ BOSS PIL BMK
 put GOL 262,6,-90 golem_stand
 put BJJ 300,2,90,3 sit_ground joy
-put BOSS 290,2,90 hands_hips smug
+put BOSS 290,2,90 stand_neutral smug
 put PIL 294,8,90 stand_neutral calm
 put BMK 307.5,-5.5,-90 sneak calm
 prop high_chair 300,0,2 0 1
 prop pit_cover 276,0,6 0 1
 beat wide GOL cast=GOL dur=2.6 | GOL walk 268,6 @0.2 dur=2.2 | snd mob/irongolem/walk1 @0.3 -4 | snd random/door_open @0.9 -3 | snd mob/irongolem/walk2 @1.5 -4 | PIL@0.6: Boss! I hear a squeak! He's here!
-beat close BJJ cast=BJJ | BJJ face joy @0.1 | BJJ: PAPA! You came! I knew it! I KNEW that squeak! | BJJ pose cheer_arms_up @0.2 | fx hearts BJJ @0.4 dur=1.2 rate=2
-beat medium BJJ cast=BJJ | BJJ face fear @0.2 | BJJ: The leaves... the pit! PAPA, STOP! It's a trap! Go around! | BJJ pose cop_stop @0.3 | cam punch=0.2 punch_t=0.4
+beat close BJJ cast=BJJ | BJJ face joy @0.1 | BJJ: PAPA! You came! I knew it! I KNEW that squeak! | fx hearts BJJ @0.4 dur=1.2 rate=2
+beat medium BJJ cast=BJJ | BJJ face fear @0.2 | BJJ: The leaves... the pit! PAPA, STOP! It's a trap! Go around! | BJJ pose cop_stop @0.3 why=останавливает
 beat low GOL cast=GOL | GOL walk 274,6 @0.0 dur=1.4 | snd random/door_open @0.3 -3 | snd random/door_open @0.9 -3 | BJJ@0.4: He can't hear me! The rain is too loud!
 beat wide GOL cast=GOL dur=2.4 | GOL walk 276,6 @0.0 dur=0.5 | GOL lift -12 @0.5 dur=0.7 | snd random/break @0.5 -2 | snd mob/irongolem/hit1 @1.3 -1 | cam shake=0.8 shake_t=1.3 | fx dust GOL @1.3 tex=dirt | BOSS@1.6: [laughs] YES!
 beat face BJJ cast=BJJ | BJJ: [screams] PAPAAA! | BJJ face cry @0.1 | fx tears BJJ @0.2 dur=1.6
-beat close BOSS cast=BOSS | BOSS: One golem in a hole. One village with no guard. Blow the horn! | BOSS face laugh @0.2 | BOSS pose cheer_arms_up @0.6
-beat wide PIL cast=PIL,BOSS dur=2.8 | PIL hold horn scale=0.6 | PIL pose hold_up_trophy @0.3 | snd event/raid/raidhorn1 @0.5 -1 | cam shake=0.4 shake_t=0.6 | BOSS@1.6: Tonight... we RAID! | cam punch=0.25 punch_t=2.0 | snd note/bassattack @2.0 -3
+beat close BOSS cast=BOSS | BOSS: One golem in a hole. One village with no guard. Blow the horn! | BOSS face laugh @0.2
+beat wide PIL cast=PIL,BOSS dur=2.8 | PIL hold horn scale=0.6 | PIL pose hold_up_trophy @0.3 why=поднимает_вещь | snd event/raid/raidhorn1 @0.5 -1 | cam shake=0.4 shake_t=0.6 | BOSS@1.6: Tonight... we RAID! | snd note/bassattack @2.0 -3

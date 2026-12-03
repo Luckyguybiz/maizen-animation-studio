@@ -253,6 +253,15 @@ function clause(b, c, where) {
       case 'turn': addAct(b, who, { t, turn: Number(more[0]), dur: o.dur ?? 0.35 }); continue;
       case 'lift': addAct(b, who, { t, lift: Number(more[0]), ...(o.dur !== undefined ? { dur: o.dur } : {}) }); continue;
       case 'move': addAct(b, who, { t, move: vec(more[0]), dur: o.dur ?? 0.4 }); continue;
+      // BJJ fly 60,-5,8 56,-5,0 @0.2 dur=1.6: the engine's flight along the way at its height, no steps (test-motion)
+      case 'fly': {
+        const pts = more.filter((x) => /,/.test(x)).map(vec);
+        addAct(b, who, { t, fly: pts, dur: o.dur ?? 1.2, ...(o.ease ? { ease: o.ease } : {}) });
+        continue;
+      }
+      // BJJ held GOL arms: JJ is carried by the golem for the whole beat (the engine's carry, `held: { by, grip }` on the
+      // held hero's shot; grips arms, under_arms, back, hand, lift: sancho-engine/packages/backends/own/src/carry.ts)
+      case 'held': { (b.held ??= {})[who] = { by: more[0], grip: more[1] ?? 'arms' }; continue; }
       case 'wave': addAct(b, who, { t, cycle: 'wave', cdur: o.dur ?? 1.2 }); continue;
       case 'shake': addAct(b, who, { t, cycle: 'shake', cdur: o.dur ?? 1.0 }); continue;
       case 'tip': addAct(b, who, { t, tip: Number(more[0]), dur: o.dur ?? 0.3 }); continue;
@@ -424,6 +433,12 @@ export function buildScene(sc, takes, opts = {}) {
       const m = (sh.props ?? []).find((x) => x.kind === bp.kind && x.at.every((v, j) => Math.abs(v - bp.at[j]) < 1e-6));
       if (m) { if (bp.t0 !== undefined) m.t0 = bp.t0; if (bp.t1 !== undefined) m.t1 = bp.t1; }
     }
+  }
+  // the carried heroes of a beat on every shot of it
+  for (let k = 0; k < plan.shots.length; k++) {
+    const held = sc.beats[beatOf[k]]?.held;
+    if (!held) continue;
+    for (const [id, h] of Object.entries(held)) if (plan.shots[k].actors?.[id]) plan.shots[k].actors[id].held = h;
   }
   // rain: drops of light blue glass falling round the hero of the effect, shot by shot over the effect's time
   {

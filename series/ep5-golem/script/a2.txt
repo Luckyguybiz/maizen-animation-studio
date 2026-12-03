@@ -12,16 +12,18 @@ put GOL 108,2,-90 golem_stand
 put BJJ 112,3,90,2 sit_ground joy
 put BMK 114,6,90 stand_neutral calm
 prop cauldron 112,0,3 0 1
-beat wide GOL dur=2.6 | GOL hold water_bucket scale=0.6 | GOL pose golem_arms_up @0.3 | fx splash BJJ @1.2 | snd liquid/splash @1.2 -5 | BJJ@1.3: [giggles] Bath time! Cold! Cold! I love it!
-beat medium BJJ | BJJ: Papa, you're so good at baths. Now it's YOUR turn! | BJJ face joy @0.1 | BJJ pose point_forward @0.5
-beat low BJJ | BJJ hold water_bucket scale=0.5 | BJJ pose throw_up_r @0.3 | fx splash GOL @0.7 | snd liquid/splash @0.7 -4 | BJJ: Splash! Clean papa! | BJJ face laugh @0.2
+beat wide GOL dur=2.6 | GOL hold water_bucket scale=0.6 | GOL pose golem_arms_up @0.3 why=бросает | fx splash BJJ @1.2 | snd liquid/splash @1.2 -5 | BJJ@1.3: [giggles] Bath time! Cold! Cold! I love it!
+beat medium BJJ | BJJ: Papa, you're so good at baths. Now it's YOUR turn! | BJJ face joy @0.1
+beat low BJJ | BJJ hold water_bucket scale=0.5 | BJJ pose throw_up_r @0.3 why=бросает | fx splash GOL @0.7 | snd liquid/splash @0.7 -4 | BJJ: Splash! Clean papa! | BJJ face laugh @0.2
 beat wide GOL dur=2.4 | GOL pose golem_arms_up @0.2 dur=0.4 | snd random/door_open @0.5 -3 | snd random/anvil_land @1.2 -8 | cam shake=0.2 shake_t=1.2 | BJJ@1.4: Papa? Why did you stop?
 beat face BMK | BMK: Congratulations. You rusted your dad. | BMK face dizzy @0.2 | fx sweat BMK @0.3
-beat medium BMK az=30 | BMK: Relax. We push him into the sun. He dries. Probably. Push! | BMK pose push_hands @0.6 | BMK face anger @0.4
+beat medium BMK az=30 | BMK: Relax. We push him into the sun. He dries. Probably. Push! | BMK pose push_hands @0.6 why=толкает | BMK face anger @0.4 | BMK pose stand_neutral @2.2 why=отпускает
 beat wide GOL dur=2.6 | GOL walk 104,6 @0.3 dur=2.0 | BMK walk 107,5 @0.3 dur=2.0 | BJJ@0.4: [groans] He's so heavy! | fx sparkles GOL @2.0 color=255,220,120 | snd step/stone1 @0.6 -8
 beat close GOL | GOL pose golem_stand @0.3 dur=0.8 | snd random/door_open @0.3 -3 | BJJ@0.6: He moved! But... what's that sound? | fx emote GOL @0.5 icon=exclaim dur=0.8
 beat medium BMK | GOL walk 102,6 @0.2 dur=1.0 | snd random/door_open @0.3 -3 | snd random/door_open @0.9 -3 | BMK: His knee. It squeaks now. Forever. You gave your dad a squeaky knee. | BMK face laugh @0.4
 beat face BJJ | BJJ: I like it! Now I always hear where my papa is! | BJJ face joy @0.2 | fx hearts BJJ @0.4 dur=1.2 rate=2
+accept pause - 10 воздух в конце сцены: пауза для музыки между сценами
+accept wall BJJ 9 малыш сидит в котле
 
 === s11 | Урок ходьбы: парад | light=blocky-plain ground=stone_bricks
 cast GOL BJJ BMK VIL2
@@ -30,13 +32,14 @@ put BJJ 76,1,90 stand_neutral joy
 put BMK 73,2,90 stand_neutral calm
 put VIL2 56,8,0 stand_neutral calm
 beat wide GOL dur=2.6 | GOL walk 70,0 @0.2 | snd mob/irongolem/walk1 @0.3 -5 | snd random/door_open @0.8 -5 | snd mob/irongolem/walk2 @1.3 -5 | BJJ@0.3: Lesson one: walking! Papa walks, I copy. Easy!
-beat medium BJJ | BJJ pose power_spread @0.2 | BJJ walk 70,1 @0.4 dur=2.0 | BJJ: Arms out. Legs stiff. Stomp. Stomp. Squeak! | BJJ face smug @0.2 | snd step/stone1 @0.6 -6 | snd step/stone1 @1.2 -6
-beat close BMK | BMK: You don't have to say "squeak", JJ. | BMK face worry @0.2 | BMK pose shrug @0.3
+beat medium BJJ | BJJ walk 73,2.5 @0.4 dur=2.0 | BJJ: Arms out. Legs stiff. Stomp. Stomp. Squeak! | BJJ face smug @0.2 | snd step/stone1 @0.6 -6 | snd step/stone1 @1.2 -6
+beat close BMK | BMK: You don't have to say "squeak", JJ. | BMK face worry @0.2
 beat face BJJ | BJJ: Yes, I do. Papa does it. It's part of the walk. Squeak! | BJJ face anger @0.2
-beat medium BMK az=-25 | BMK: ...Fine. When in the parade, do as the parade does. | BMK pose power_spread @0.5 | BMK walk 68,2 @0.8 | BMK face smug @0.5
+beat medium BMK az=-25 | BMK: ...Fine. When in the parade, do as the parade does. | BMK walk 76,3.5 @0.8 | BMK face smug @0.5
 beat wide GOL dur=2.8 | GOL walk 58,0 @0.0 dur=2.8 | BJJ walk 62,1 @0.0 dur=2.8 | BMK walk 65,2 @0.0 dur=2.8 | BJJ@0.2: Stomp! | BMK@0.8: Stomp! | BJJ@1.4: SQUEAK! | snd mob/irongolem/walk1 @0.2 -5 | snd random/door_open @1.4 -4 | snd note/banjo @0.2 -10
-beat medium VIL2 | VIL2 face surprise @0.2 | VIL2 pose head_tilt_curious @0.3 | VIL2: Hmm...? | fx emote VIL2 @0.4 icon=question dur=1.0 | snd mob/villager/idle2 @0.3 -6
-beat medium VIL2 | VIL2 pose power_spread @0.8 | VIL2 walk 54,6 @1.0 | VIL2 face joy @0.8 | VIL2: Hmm! Hmm! | snd mob/villager/idle1 @0.8 -6 | BMK@1.6: It's spreading. The whole town will squeak by lunch.
+beat medium VIL2 | VIL2 face surprise @0.2 | VIL2: Hmm...? | fx emote VIL2 @0.4 icon=question dur=1.0 | snd mob/villager/idle2 @0.3 -6
+beat medium VIL2 | VIL2 walk 54,6 @1.0 | VIL2 face joy @0.8 | VIL2: Hmm! Hmm! | snd mob/villager/idle1 @0.8 -6 | BMK@1.6: It's spreading. The whole town will squeak by lunch.
+accept pause - 8 воздух в конце сцены: пауза для музыки между сценами
 
 === s12 | Колыбельная | light=blocky-moon ground=stone
 cast GOL BJJ BMK
@@ -44,33 +47,39 @@ put GOL 108,-8,-90 golem_stand
 put BJJ 112,-8,90,2 sit_ground worry
 put BMK 110,-5,0 stand_neutral calm
 prop cauldron 112,0,-8 0 1
-prop anvil 108,0,-10 0 1
-prop jukebox 114,0,-12 0 1
-beat wide BJJ dur=2.4 | BJJ@0.3: Papa, I can't sleep. The letter said I like songs. Sing me one? | BJJ pose hands_up_small @0.3 | snd note/harp @0.3 -12
+prop anvil 105,0,-12.5 0 1
+prop jukebox 114.5,0,-9.5 0 1
+beat wide BJJ dur=2.4 | BJJ@0.3: Papa, I can't sleep. The letter said I like songs. Sing me one? | snd note/harp @0.3 -12
 beat close BMK | BMK: He can't sing, JJ. He can't even say "hmm". | BMK face sad @0.2
-beat low GOL | GOL pose golem_arms_up @0.2 dur=0.5 | snd random/anvil_land @0.7 -2 | cam shake=0.5 shake_t=0.7 | snd random/anvil_land @1.4 -2 | BJJ@0.9: [screams] TOO LOUD! | BJJ pose flinch @0.7
+beat low GOL | GOL pose golem_arms_up @0.2 dur=0.5 | snd random/anvil_land @0.7 -2 | cam shake=0.5 shake_t=0.7 | snd random/anvil_land @1.4 -2 | BJJ@0.9: [screams] TOO LOUD! | BJJ pose flinch @0.7 why=пугается
 beat medium BJJ | BJJ: Softer, Papa. Like this. [whispers] Tap. Tap. Tap. | BJJ hold rattle scale=0.4 | snd note/bell @1.2 -10 | snd note/bell @1.7 -10 | BJJ face calm @0.3
-beat low GOL | GOL walk 112,-11 @0.2 dur=1.2 | snd random/door_open @0.4 -6 | GOL pose golem_offer_poppy @1.4 | BMK@1.0: What's he doing at the old music box?
-beat wide GOL dur=2.8 | fx note GOL @0.4 at=114,3,-12 | fx note GOL @1.2 at=114,3,-12 | snd note/harp2 @0.4 -6 | snd note/harp @1.0 -6 | snd note/harp2 @1.6 -6 | BJJ@1.2: [gasps] A song! A real one! He found me a song!
+beat low GOL | GOL walk 110,-10.4 @0.2 dur=1.2 | snd random/door_open @0.4 -6 | GOL pose golem_offer_poppy @1.4 why=дарит_мак | BMK@1.0: What's he doing at the old music box?
+beat wide GOL dur=2.8 | fx note GOL @0.4 at=114.5,3,-9.5 | fx note GOL @1.2 at=114.5,3,-9.5 | snd note/harp2 @0.4 -6 | snd note/harp @1.0 -6 | snd note/harp2 @1.6 -6 | BJJ@1.2: [gasps] A song! A real one! He found me a song!
 beat close BJJ | BJJ: [yawns] It's my favourite song. I just heard it. But it's my favourite. | BJJ face closed @1.8
-beat medium GOL | GOL pose golem_hold @0.3 dur=1.2 | set BJJ at=112,-10,90,6 pose=sleep_back | BJJ snore @1.4 | BMK@0.6: [whispers] He's holding him. In one hand. Like an egg.
-beat face BMK | BMK: [whispers] Big guy. You can put him down now. ...You're not going to move till morning, are you? | BMK face joy @1.6
+beat medium GOL | GOL pose carry_front @0.0 why=несёт | set BJJ at=112,-10,90,6 pose=sleep_back | BJJ snore @1.4 | BJJ held GOL arms | BMK@0.6: [whispers] He's holding him. In one hand. Like an egg.
+beat face BMK | BMK: [whispers] Big guy. You can put him down now. ...You're not going to move till morning, are you? | BMK face joy @1.6 | GOL pose carry_front @0.0 why=несёт | BJJ held GOL arms
 accept hang GOL 9 голем всю ночь держит спящего малыша на ладони и не шевелится: так задумано, говорит Майки
 accept hang BJJ 9 малыш спит на ладони голема: лежащее тело не жестикулирует
+accept pause - 9 воздух в конце сцены: пауза для музыки между сценами
 
 === s13 | Качели: «ещё!» | light=blocky-plain ground=grass_block_top
 cast GOL BJJ BMK
 put GOL 104,6,180 golem_hold
 put BJJ 104,7,180,6 sit_ground joy
 put BMK 110,8,90 stand_neutral calm
-beat medium BJJ | BJJ: Papa Iron, the other kids have swings. I have you. Swing me! | BJJ pose cheer_arms_up @0.3 | BJJ face joy @0.1
+beat medium BJJ | BJJ: Papa Iron, the other kids have swings. I have you. Swing me! | BJJ face joy @0.1 | GOL pose carry_front @0.0 why=несёт | BJJ held GOL arms
 beat wide GOL dur=2.4 | GOL pose golem_arms_up @0.4 dur=0.3 | BJJ lift 22 @0.5 dur=0.9 | BJJ@0.6: WHEEEEE! | snd mob/irongolem/attack1 @0.4 -4 | fx sweep BJJ @0.5 | cam shake=0.3 shake_t=0.5
-beat face BMK | BMK: That's not a swing. That's a catapult! He threw a baby at the sky! | BMK face fear @0.1 | BMK pose scared_hands_up @0.2
-beat high BJJ dur=2.0 | set BJJ at=104,7,180,26 pose=cheer_arms_up | BJJ@0.2: I can see my basket from here! Hi, clouds! | BJJ face laugh @0.1 | fx sparkles BJJ @0.4
+beat face BMK | BMK: That's not a swing. That's a catapult! He threw a baby at the sky! | BMK face fear @0.1 | BMK pose scared_hands_up @0.2 why=пугается | BMK pose stand_worried @2.2 why=приходит_в_себя
+beat high BJJ dur=2.0 | set BJJ at=104,7,180,26 pose=stand_neutral | BJJ@0.2: I can see my basket from here! Hi, clouds! | BJJ face laugh @0.1 | fx sparkles BJJ @0.4
 beat low GOL | GOL pose golem_hold @0.3 dur=0.6 | BJJ lift -20 @0.2 dur=0.8 | set BJJ pose=sit_ground | fx land BJJ @1.0 | snd random/pop @1.0 -6 | BMK@1.2: Caught him. One hand. Okay, that was cool.
-beat medium BMK az=25 | BMK: My turn! I'm small. I'm round. I was BUILT for flying! | BMK walk 106,7 @0.2 | BMK pose cheer_arms_up @0.9 | BMK face joy @0.3
+beat medium BMK az=25 | BMK: My turn! I'm small. I'm round. I was BUILT for flying! | BMK walk 106,7 @0.2 | BMK face joy @0.3 | GOL pose carry_front @0.0 why=несёт | BJJ held GOL arms
 beat wide GOL cast=GOL,BMK dur=2.4 | GOL pose golem_arms_up @0.4 dur=0.3 | BMK lift 30 @0.5 dur=1.0 | BMK@0.6: Yahooooo... | snd mob/irongolem/attack1 @0.4 -4 | fx sweep BMK @0.5 | BJJ@1.6: He's not coming down.
-beat wide BMK cast=BMK dur=2.2 | set BMK at=70,-18,180,14 pose=sit_dizzy | fx land BMK @0.2 | snd random/pop @0.2 -5 | BMK@0.5: I'm on the elder's roof! I'm fine! Tell my bucket I love it! | fx dizzy BMK @0.3 dur=1.4
+beat wide BMK cast=BMK dur=2.2 | set BMK at=70,-18,180,17.5 pose=sit_dizzy | fx land BMK @0.2 | snd random/pop @0.2 -5 | BMK@0.5: I'm on the elder's roof! I'm fine! Tell my bucket I love it! | fx dizzy BMK @0.3 dur=1.4
+accept ground BJJ 2 голем подбросил малыша в небо: полёт
+accept ground BJJ 4 малыш в небе выше облаков
+accept ground BJJ 5 малыш падает в ладонь голема
+accept ground BMK 7 черепаху подбросили в небо: полёт
+accept pause - 8 воздух в конце сцены: пауза для музыки между сценами
 
 === s14 | Новый голем и «вёдра» | light=blocky-plain ground=stone_bricks
 cast BJJ BMK ELD VIL
@@ -81,13 +90,14 @@ put BMK 74,4,90 stand_neutral calm
 prop golem_plan_board 60,0,-14 0 1
 prop iron_block 60,0,-6 0 1
 prop iron_block 60,2.5,-6 0 1
-beat wide ELD cast=ELD,VIL dur=2.6 | VIL walk 61.5,-5 @0.2 | VIL hold iron_block scale=0.6 | ELD pose point_forward @0.4 | ELD: Hmm! Hmm-hmm! | snd mob/villager/idle1 @0.4 -6 | snd random/anvil_land @1.8 -8
-beat medium BJJ cast=BJJ | BJJ: Mikey, what are they building? A tower? A slide? | BJJ pose point_forward @0.2 | BJJ face joy @0.2
-beat medium BMK cast=BMK | BMK: The new golem. Two blocks done. Two more and a pumpkin, and he wakes up. | BMK face sad @0.3 | BMK pose open_palms_explain @0.3
-beat medium BJJ cast=BJJ,BMK | BJJ: Then what happens to Papa Iron when the new one comes? | BJJ face worry @0.3 | BJJ pose head_tilt_curious @0.3
+beat wide ELD cast=ELD,VIL dur=2.6 | VIL walk 63.5,-5 @0.2 | VIL hold iron_block scale=0.6 | VIL pose look_down @1.6 why=кладёт_блок | ELD: Hmm! Hmm-hmm! | snd mob/villager/idle1 @0.4 -6 | snd random/anvil_land @1.8 -8
+beat medium BJJ cast=BJJ | BJJ: Mikey, what are they building? A tower? A slide? | BJJ face joy @0.2
+beat medium BMK cast=BMK | BMK: The new golem. Two blocks done. Two more and a pumpkin, and he wakes up. | BMK face sad @0.3
+beat medium BJJ cast=BJJ,BMK | BJJ: Then what happens to Papa Iron when the new one comes? | BJJ face worry @0.3
 beat face BMK cast=BMK | BMK: They take the old one apart. Iron is iron. They'll make... buckets. | BMK face sad @0.2 | fx sweat BMK @0.6
-beat close BJJ cast=BJJ | BJJ: BUCKETS?! My papa is not a BUCKET! | BJJ face anger @0.1 | BJJ pose scream_arms_up @0.2 | cam shake=0.3 shake_t=0.3 | fx angry BJJ @0.4
-beat face BJJ cast=BJJ | BJJ: We show them. We show them Papa Iron is the best golem EVER. Today! | BJJ face anger @0.1 | BJJ pose fist_pump @0.4 | snd note/pling @0.6 -6
+beat close BJJ cast=BJJ | BJJ: BUCKETS?! My papa is not a BUCKET! | BJJ face anger @0.1 | cam shake=0.3 shake_t=0.3 | fx angry BJJ @0.4
+beat face BJJ cast=BJJ | BJJ: We show them. We show them Papa Iron is the best golem EVER. Today! | BJJ face anger @0.1 | snd note/pling @0.6 -6
+accept pause - 7 воздух в конце сцены: пауза для музыки между сценами
 
 === s15 | Тренировка героя: зомби Майки | light=blocky-plain ground=stone_bricks
 cast GOL BJJ BMK ELD
@@ -95,33 +105,37 @@ put GOL 76,0,90 golem_stand
 put BJJ 72,-4,90 stand_neutral joy
 put BMK 60,2,-90 stand_neutral calm
 put ELD 60,-10,180 stand_neutral calm
-beat medium BJJ | BJJ: [shouts] Help! Help! Villagers, look! A terrible zombie attacks the village! | BJJ pose scared_hands_up @0.3 | BJJ face smug @0.2
-beat wide BMK cast=BMK,GOL dur=2.6 | BMK pose vamp_creep @0.2 | BMK walk 66,2 @0.3 dur=2.2 | BMK: Grrr. I am a zombie. I'm green. I want brains. Also cake. | BMK face calm @0.2 | snd note/didgeridoo @0.3 -8
-beat face BJJ | BJJ: [whispers] Now, Papa! Stop the zombie! Be scary! Be a hero! | BJJ pose point_forward @0.2 | BJJ face joy @0.2
+beat medium BJJ | BJJ: [shouts] Help! Help! Villagers, look! A terrible zombie attacks the village! | BJJ pose scared_hands_up @0.3 why=пугается | BJJ face smug @0.2
+beat wide BMK cast=BMK,GOL dur=2.6 | BMK pose vamp_creep @0.2 why=крадётся | BMK walk 66,2 @0.3 dur=2.2 | BMK: Grrr. I am a zombie. I'm green. I want brains. Also cake. | BMK face calm @0.2 | snd note/didgeridoo @0.3 -8
+beat face BJJ | BJJ: [whispers] Now, Papa! Stop the zombie! Be scary! Be a hero! | BJJ face joy @0.2
 beat low GOL cast=GOL,BMK | GOL walk 70,1 @0.2 dur=1.4 | snd mob/irongolem/walk1 @0.3 -5 | snd random/door_open @0.9 -4 | BMK@1.2: Grrr! Oh no! The mighty golem! I'm so scared!
-beat medium GOL cast=GOL,BMK | GOL pose golem_offer_poppy @0.3 dur=1.0 | GOL hold poppy scale=0.6 | touch push GOL BMK @1.2 | BMK@1.4: ...He's patting my head. | fx hearts GOL @1.4 dur=1.2 rate=1
+beat medium BMK cast=GOL,BMK | GOL pose golem_offer_poppy @0.3 dur=1.0 | GOL hold poppy scale=0.6 | touch push GOL BMK @1.2 | BMK@1.4: ...He's patting my head. | fx hearts GOL @1.4 dur=1.2 rate=1
 beat close BMK cast=BMK | BMK hold poppy scale=0.5 | BMK: And he gave me a flower. JJ, your dad is the worst zombie hunter in the world. | BMK face love @0.3
-beat medium ELD cast=ELD | ELD pose shrug @0.2 | ELD turn 180 @0.9 | ELD: Hmm-hmm. | ELD face smug @0.3 | snd mob/villager/no1 @0.3 -6 | BJJ@1.4: No, wait! Purple grandpa, that was a warm-up!
+beat medium ELD cast=ELD | ELD turn 180 @0.9 | ELD: Hmm-hmm. | ELD face smug @0.3 | snd mob/villager/no1 @0.3 -6 | BJJ@1.4: No, wait! Purple grandpa, that was a warm-up!
+accept pause - 7 воздух в конце сцены: пауза для музыки между сценами
+accept slide BMK 5 резкая смена позы: ступни сдвигаются на долю шага
+accept hang BJJ 3 шепчет папе: лицо крупно, жест не нужен
 
 === s16 | Телега и трещина | light=blocky-sunset ground=stone_bricks
 cast GOL BJJ BMK VIL ELD
 put GOL -86,0,90 golem_stand
-put BJJ -82,3,90 sad_slump sad
-put BMK -106,12,180,2.5 sit_ground calm
+put BJJ -79,3,90 sad_slump sad
+put BMK -106,12,180,3.75 sit_ground calm
 put VIL -64,0,90 carry_front calm
 put ELD -96,-12,180 stand_neutral calm
 prop melon_cart -60,0,0 90 1
-prop bucket -106,2.5,12 0 1
-beat wide VIL cast=VIL dur=2.2 | prop melon_cart -60,0,0 90 1 to=-76,0,1 tm=0.6 dur=1.6 ease=in | VIL pose jolt_startle @0.6 | VIL: Hmm?! HMM! | snd minecart/base @0.6 -4 | snd mob/villager/hit1 @0.7 -5 | VIL walk -64,2 @0.8
+prop bucket -106,3.75,12 0 1
+beat wide VIL cast=VIL dur=2.2 | prop melon_cart -60,0,0 90 1 to=-76,0,-1 tm=0.6 dur=1.6 ease=in | VIL pose jolt_startle @0.6 why=пугается | VIL: Hmm?! HMM! | snd minecart/base @0.6 -4 | snd mob/villager/hit1 @0.7 -5 | VIL walk -64,2 @0.8
 beat medium BMK cast=BMK | BMK: [yawns] Nice evening. Nice bucket. Nothing ever happens at the foun... | BMK face closed @0.2 | BMK face fear @1.6 | fx emote BMK @1.6 icon=exclaim dur=0.8
-beat face BJJ cast=BJJ | BJJ: The melon cart! It's rolling! MIKEY! It's rolling at your bucket! | BJJ face fear @0.1 | BJJ pose point_forward @0.2 | cam punch=0.2 punch_t=0.4
-beat low GOL cast=GOL | GOL walk -92,2 @0.0 dur=0.9 | snd mob/irongolem/walk1 @0.1 -4 | snd random/door_open @0.3 -3 | snd random/door_open @0.7 -3 | BJJ@0.4: Papa, GO!
-beat wide GOL cast=GOL,BMK dur=2.4 | prop melon_cart -78,0,1 90 1 to=-94,0,4 tm=0.0 dur=0.8 | GOL pose golem_shield_arm @0.6 | snd mob/irongolem/hit1 @0.8 -1 | cam shake=0.7 shake_t=0.8 | fx dust GOL @0.8 tex=stone_bricks | fx crumbs GOL @0.9 tex=melon_side | BMK@1.2: [screams] ...Oh. I'm alive.
+beat face BJJ cast=BJJ | BJJ: The melon cart! It's rolling! MIKEY! It's rolling at your bucket! | BJJ face fear @0.1
+beat low GOL cast=GOL | GOL walk -90.5,2 @0.0 dur=0.9 | snd mob/irongolem/walk1 @0.1 -4 | snd random/door_open @0.3 -3 | snd random/door_open @0.7 -3 | BJJ@0.4: Papa, GO!
+beat wide GOL cast=GOL,BMK dur=2.4 | prop melon_cart -78,0,-1 90 1 to=-88,0,-0.5 tm=0.0 dur=0.8 | GOL pose golem_shield_arm @0.6 why=закрывает_рукой | snd mob/irongolem/hit1 @0.8 -1 | cam shake=0.7 shake_t=0.8 | fx dust GOL @0.8 tex=stone_bricks | fx crumbs GOL @0.9 tex=melon_side | BMK@1.2: [screams] ...Oh. I'm alive.
 beat close GOL cast=GOL | snd mob/irongolem/damage2 @0.3 -3 | fx crit GOL @0.3 | fx smoke GOL @0.5 | BJJ@0.6: Papa! You stopped it! With ONE hand! Did you hear that crack? | GOL pose golem_stand @1.2 dur=1.0
 beat face BMK cast=BMK | BMK: He saved my bucket. He saved ME. I take back the zombie thing. | BMK face cry @0.2 | fx tears BMK @0.3 dur=1.4
-beat medium ELD cast=ELD,VIL | ELD walk -94,-6 @0.1 | ELD pose angry_shout_point @0.8 | ELD: HMM! Hmm-hmm-hmm! | snd mob/villager/no2 @0.8 -4 | fx angry ELD @0.9 | VIL pose point_forward @1.0
-beat close BJJ cast=BJJ | BJJ: No! He didn't break the cart! He STOPPED the cart! Tell them, Mikey! | BJJ face cry @0.2 | BJJ pose open_palms_explain @0.3
+beat medium ELD cast=ELD,VIL | ELD walk -94.5,-8.5 @0.1 | ELD: HMM! Hmm-hmm-hmm! | snd mob/villager/no2 @0.8 -4 | fx angry ELD @0.9
+beat close BJJ cast=BJJ | BJJ: No! He didn't break the cart! He STOPPED the cart! Tell them, Mikey! | BJJ face cry @0.2
 beat face BMK cast=BMK | BMK: They only see smashed melons, JJ. And an old golem standing in them. | BMK face sad @0.2
+accept pause - 10 воздух в конце сцены: пауза для музыки между сценами
 
 === s17 | Ночь: голем уходит | light=blocky-moon ground=stone
 cast GOL BJJ
@@ -130,28 +144,33 @@ put BJJ 112,-8,90,2 sleep_back calm
 prop cauldron 112,0,-8 0 1
 beat wide GOL dur=2.8 | GOL pose golem_look_arm @0.4 dur=1.2 | snd mob/irongolem/damage1 @1.0 -8 | fx smoke GOL @1.2 | BJJ snore @0.0 | BJJ@1.6: [whispers] Stomp. Stomp. Squeak... | snd note/harp @0.4 -12
 beat medium GOL | GOL turn -40 @0.4 dur=0.8 | snd random/door_open @0.5 -8 | BJJ@1.0: [whispers] Papa is... not a bucket... | fx note BJJ @1.2
-beat low GOL | GOL pose golem_hold @0.3 dur=1.2 | set BJJ at=112,-10,90,6 | snd mob/irongolem/walk1 @0.4 -8 | BJJ@1.4: [yawns] Up... again?
+beat low GOL | GOL pose carry_front @0.0 why=несёт | set BJJ at=112,-10,90,6 | snd mob/irongolem/walk1 @0.4 -8 | BJJ@1.4: [yawns] Up... again? | BJJ held GOL arms
 beat wide GOL dur=2.8 | set GOL at=74,-14,0 | set BJJ at=72,-18,180 | prop basket 72,0,-18 0 1 | GOL pose golem_kneel @0.3 dur=1.2 | snd random/door_open @0.4 -8 | BJJ@1.6: [whispers] Warm hands...
 beat close GOL | prop basket 72,0,-18 0 1 | prop poppy 73,0.3,-17 0 0.6 | GOL pose golem_offer_poppy @0.3 dur=1.0 | snd note/harp2 @0.6 -10 | BJJ@1.2: [whispers] ...my favourite song.
-beat wide GOL dur=3.0 | GOL pose golem_stand @0.2 dur=0.8 | GOL walk 86,-4 90,0 @1.0 dur=2.0 | snd mob/irongolem/walk1 @1.0 -6 | snd random/door_open @1.5 -6 | snd mob/irongolem/walk2 @2.0 -6 | BJJ@1.2: [whispers] Papa...? | snd note/bass @1.2 -8
+beat wide GOL dur=3.0 | GOL pose golem_stand @0.2 dur=0.8 | GOL walk 86,1 92,2.5 @1.0 dur=2.0 | snd mob/irongolem/walk1 @1.0 -6 | snd random/door_open @1.5 -6 | snd mob/irongolem/walk2 @2.0 -6 | BJJ@1.2: [whispers] Papa...? | snd note/bass @1.2 -8
 accept hang BJJ 1 малыш спит в котле: лежащее тело не жестикулирует, он говорит во сне
 accept hang BJJ 2 малыш спит в котле: лежащее тело не жестикулирует, он говорит во сне
 accept hang BJJ 4 малыш спит в корзине у двери старосты: лежащее тело не жестикулирует
 accept hang BJJ 5 малыш спит в корзине у двери старосты: лежащее тело не жестикулирует
+accept wall BJJ 1 малыш спит в котле
+accept wall BJJ 2 малыш спит в котле
+accept slide GOL 5 голем опускается на колено: ступни сдвигаются
 
 === s18 | Обрыв: следы за ворота | light=blocky-plain ground=stone_bricks
 cast BJJ BMK PIL BOSS
 put BJJ 72,-18,180 sleep_back calm
 put BMK 76,-12,90 stand_neutral calm
 put PIL 140,-60,90,10 stand_neutral calm
-put BOSS 146,-58,90,10 hands_hips smug
+put BOSS 146,-58,90,10 stand_neutral smug
 prop basket 72,0,-18 0 1
 prop poppy 73,0.3,-17 0 0.6
-beat wide BJJ cast=BJJ dur=2.4 | BJJ eyes open @0.4 | set BJJ pose=sit_ground | BJJ@0.6: [yawns] Good morning, Papa. ...Why am I at the purple door? | BJJ pose look_left @1.0 | snd note/harp @0.3 -10
+beat wide BJJ cast=BJJ dur=2.4 | BJJ eyes open @0.4 | set BJJ pose=sit_ground | BJJ@0.6: [yawns] Good morning, Papa. ...Why am I at the purple door? | BJJ pose look_left @1.0 why=смотрит_туда | snd note/harp @0.3 -10
 beat close BJJ cast=BJJ | BJJ hold poppy scale=0.5 | BJJ: A flower. He only gives a flower for hello. Or for... | BJJ face surprise @0.3 | BJJ face fear @1.6
 beat face BJJ cast=BJJ | BJJ: [screams] PAPA IRON! | BJJ face cry @0.1 | cam shake=0.3 shake_t=0.2 | fx tears BJJ @0.3 dur=1.4
-beat medium BMK cast=BMK,BJJ | BMK walk 74,-15 @0.1 | BMK: JJ! I saw him. He went out the gate before sunrise. He didn't look back. | BMK face sad @0.3 | BMK pose point_side_happy @1.0
+beat medium BMK cast=BMK,BJJ | BMK walk 74,-15 @0.1 | BMK: JJ! I saw him. He went out the gate before sunrise. He didn't look back. | BMK face sad @0.3
 beat face BMK cast=BMK | BMK: No. He left you at the best door in town. He thinks you're better off without a broken dad. | BMK face sad @0.2
-beat medium BJJ cast=BJJ | set BJJ pose=stand_neutral | BJJ: Then he's wrong! And he's lost! And I'm going to bring him home! | BJJ face anger @0.2 | BJJ pose fist_pump @0.5 | fx angry BJJ @0.6
-beat wide BJJ cast=BJJ,BMK dur=2.6 | BJJ walk 86,-4 90,0 run @0.2 | BMK walk 84,-2 88,2 @0.5 | BMK@0.4: Outside the walls? Alone? ...Wait for me! I'll bring my bucket! | fx dust BJJ @0.4 tex=stone_bricks
-beat face BOSS cast=BOSS,PIL | PIL hold spyglass scale=0.5 | BOSS: [laughs] The golem walks off, and the baby follows him out of the walls. Grab the baby, boys. He's our bait! | BOSS face laugh @0.2 | BOSS pose evil_rub_hands @0.3 | cam punch=0.25 punch_t=1.8 | snd note/bassattack @1.8 -3
+beat medium BJJ cast=BJJ | set BJJ pose=stand_neutral | BJJ: Then he's wrong! And he's lost! And I'm going to bring him home! | BJJ face anger @0.2 | fx angry BJJ @0.6
+beat wide BJJ cast=BJJ,BMK dur=2.6 | BJJ walk 86,1 92,2.5 run @0.2 | BMK walk 84,1 89,4 @0.5 | BMK@0.4: Outside the walls? Alone? ...Wait for me! I'll bring my bucket! | fx dust BJJ @0.4 tex=stone_bricks
+beat face BOSS cast=BOSS,PIL | PIL hold spyglass scale=0.5 | BOSS: [laughs] The golem walks off, and the baby follows him out of the walls. Grab the baby, boys. He's our bait! | BOSS face laugh @0.2 | snd note/bassattack @1.8 -3
+accept pause - 8 воздух в конце сцены: пауза для музыки между сценами
+accept lost BJJ 7 малыш выбегает за ворота из кадра

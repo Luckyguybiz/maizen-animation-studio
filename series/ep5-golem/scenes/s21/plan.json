@@ -1,0 +1,1268 @@
+{
+ "id": "ep5-s21",
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "cast": {
+  "GOL": {
+   "role": "iron_golem_old",
+   "outfit": 1,
+   "scale": 1.45
+  },
+  "BJJ": {
+   "role": "jj_baby",
+   "outfit": 1,
+   "scale": 0.6
+  },
+  "BMK": {
+   "role": "mikey_baby",
+   "outfit": 1,
+   "scale": 0.6
+  }
+ },
+ "speakers": {
+  "GOL": {
+   "color": "#aaaaaa"
+  },
+  "BJJ": {
+   "color": "#55ffff"
+  },
+  "BMK": {
+   "color": "#55ff55"
+  }
+ },
+ "life": {
+  "breath": 0,
+  "sway": 0,
+  "look": 0
+ },
+ "steps": {
+  "look": {
+   "walk": {
+    "arms": 34,
+    "lean": 0,
+    "elbow": 0
+   },
+   "run": {
+    "arms": 70,
+    "lean": 24,
+    "elbow": 45,
+    "dip": 0,
+    "brake": 18
+   }
+  }
+ },
+ "shots": [
+  {
+   "dur": 2.8,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "GOL": {
+     "place": [
+      220,
+      -30,
+      123.69
+     ],
+     "pose": "sit_ground",
+     "face": "calm",
+     "props": [
+      {
+       "kind": "poppy",
+       "hand": "Right",
+       "scale": 0.6
+      }
+     ],
+     "act": [
+      {
+       "t": 0.6,
+       "pose": "hold_out_r",
+       "dur": 1.2,
+       "ease": "smooth"
+      }
+     ]
+    },
+    "BJJ": {
+     "place": [
+      208,
+      -22,
+      -90
+     ],
+     "pose": "stand_neutral",
+     "face": "calm",
+     "act": [
+      {
+       "t": 0.3,
+       "walk": [
+        [
+         213,
+         -25
+        ]
+       ]
+      }
+     ]
+    },
+    "BMK": {
+     "place": [
+      208,
+      -22,
+      -90,
+      4
+     ],
+     "pose": "sit_ground",
+     "face": "calm",
+     "held": {
+      "by": "BJJ",
+      "grip": "back"
+     }
+    }
+   },
+   "cam": {
+    "on": "GOL",
+    "rig": "wide",
+    "auto": false,
+    "az": 28,
+    "dist": 0.78,
+    "back": true
+   },
+   "light": "blocky-sunset",
+   "gaze": {
+    "on": "BJJ",
+    "who": [
+     "GOL",
+     "BMK"
+    ]
+   },
+   "props": [
+    {
+     "kind": "poppy_field",
+     "at": [
+      220,
+      0,
+      -30
+     ],
+     "yaw": 0,
+     "scale": 1
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 4.2,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "GOL": {
+     "place": [
+      220,
+      -30,
+      125.538
+     ],
+     "pose": "hold_out_r",
+     "face": "calm",
+     "props": [
+      {
+       "kind": "poppy",
+       "hand": "Right",
+       "scale": 0.6
+      }
+     ],
+     "act": [
+      {
+       "t": 0.3,
+       "pose": "sit_ground",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
+     ]
+    },
+    "BJJ": {
+     "place": [
+      213,
+      -25,
+      -59.036
+     ],
+     "pose": "stand_neutral",
+     "face": "calm",
+     "act": [
+      {
+       "t": 0,
+       "walk": [
+        [
+         218,
+         -28
+        ]
+       ],
+       "dur": 0.8,
+       "gait": "run"
+      },
+      {
+       "t": 0.2,
+       "face": "cry"
+      },
+      {
+       "t": 1,
+       "pose": "punch_r",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "бьёт"
+      },
+      {
+       "t": 2,
+       "pose": "stand_neutral",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "опускает_руку"
+      }
+     ]
+    },
+    "BMK": {
+     "place": [
+      208,
+      -22,
+      -59.036,
+      4
+     ],
+     "pose": "sit_ground",
+     "face": "calm",
+     "held": {
+      "by": "BJJ",
+      "grip": "back"
+     }
+    }
+   },
+   "cam": {
+    "on": "BJJ",
+    "rig": "medium",
+    "auto": false,
+    "az": 85,
+    "dist": 1
+   },
+   "fx": [
+    {
+     "type": "angry",
+     "on": "BJJ",
+     "t": 1,
+     "seed": 262
+    },
+    {
+     "type": "crumbs",
+     "on": "BJJ",
+     "t": 0.05,
+     "tex": "grass_block_top",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 263
+    },
+    {
+     "type": "kick",
+     "on": "BJJ",
+     "t": 0.15,
+     "dur": 0.65,
+     "tex": "grass_block_top",
+     "key": "run",
+     "auto": true,
+     "seed": 264
+    },
+    {
+     "type": "tears",
+     "on": "BJJ",
+     "t": 0.2,
+     "dur": 0.9,
+     "key": "face cry",
+     "auto": true,
+     "seed": 265
+    },
+    {
+     "type": "dust",
+     "on": "BJJ",
+     "t": 0.8,
+     "tex": "grass_block_top",
+     "count": 3,
+     "key": "brake",
+     "auto": true,
+     "seed": 266
+    }
+   ],
+   "light": "blocky-sunset",
+   "gaze": {
+    "on": "BJJ",
+    "who": [
+     "GOL",
+     "BMK"
+    ]
+   },
+   "props": [
+    {
+     "kind": "poppy_field",
+     "at": [
+      220,
+      0,
+      -30
+     ],
+     "yaw": 0,
+     "scale": 1
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 4.6,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "GOL": {
+     "place": [
+      220,
+      -30,
+      135
+     ],
+     "pose": "sit_ground",
+     "face": "calm",
+     "props": [
+      {
+       "kind": "poppy",
+       "hand": "Right",
+       "scale": 0.6
+      }
+     ]
+    },
+    "BJJ": {
+     "place": [
+      218,
+      -28,
+      -59.036
+     ],
+     "pose": "stand_neutral",
+     "face": "cry",
+     "act": [
+      {
+       "t": 0.1,
+       "face": "cry"
+      },
+      {
+       "t": 0.3,
+       "pose": "hug",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "обнимает"
+      }
+     ]
+    },
+    "BMK": {
+     "place": [
+      208,
+      -22,
+      -59.036,
+      4
+     ],
+     "pose": "sit_ground",
+     "face": "calm",
+     "held": {
+      "by": "BJJ",
+      "grip": "back"
+     }
+    }
+   },
+   "cam": {
+    "on": "BJJ",
+    "rig": "close",
+    "auto": false,
+    "az": -85,
+    "dist": 0.9
+   },
+   "fx": [
+    {
+     "type": "tears",
+     "on": "BJJ",
+     "t": 0.2,
+     "dur": 2,
+     "seed": 393
+    }
+   ],
+   "light": "blocky-sunset",
+   "gaze": {
+    "on": "BJJ",
+    "who": [
+     "GOL",
+     "BMK"
+    ]
+   },
+   "props": [
+    {
+     "kind": "poppy_field",
+     "at": [
+      220,
+      0,
+      -30
+     ],
+     "yaw": 0,
+     "scale": 1
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 4.8,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "GOL": {
+     "place": [
+      220,
+      -30,
+      123.69
+     ],
+     "pose": "sit_ground",
+     "face": "calm",
+     "props": [
+      {
+       "kind": "poppy",
+       "hand": "Right",
+       "scale": 0.6
+      }
+     ],
+     "act": [
+      {
+       "t": 0.3,
+       "pose": "stand_neutral",
+       "dur": 1,
+       "ease": "smooth"
+      },
+      {
+       "t": 1.2,
+       "turn": 180,
+       "dur": 0.8
+      }
+     ]
+    },
+    "BJJ": {
+     "place": [
+      218,
+      -28,
+      120.964
+     ],
+     "pose": "hug",
+     "face": "cry"
+    },
+    "BMK": {
+     "place": [
+      208,
+      -22,
+      -59.036,
+      4
+     ],
+     "pose": "sit_ground",
+     "face": "calm",
+     "held": {
+      "by": "BJJ",
+      "grip": "back"
+     }
+    }
+   },
+   "cam": {
+    "on": "GOL",
+    "eye": [
+     215.97,
+     3.01,
+     -25.5
+    ],
+    "look": [
+     218,
+     2.61,
+     -28
+    ],
+    "fov": 46,
+    "back": true
+   },
+   "light": "blocky-sunset",
+   "gaze": {
+    "on": "BMK",
+    "who": [
+     "GOL",
+     "BJJ"
+    ]
+   },
+   "props": [
+    {
+     "kind": "poppy_field",
+     "at": [
+      220,
+      0,
+      -30
+     ],
+     "yaw": 0,
+     "scale": 1
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 4,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "GOL": {
+     "place": [
+      220,
+      -30,
+      123.69
+     ],
+     "pose": "stand_neutral",
+     "face": "calm",
+     "props": [
+      {
+       "kind": "poppy",
+       "hand": "Right",
+       "scale": 0.6
+      }
+     ],
+     "act": [
+      {
+       "t": 0.3,
+       "pose": "look_down",
+       "dur": 1,
+       "ease": "smooth"
+      }
+     ]
+    },
+    "BJJ": {
+     "place": [
+      218,
+      -28,
+      120.964
+     ],
+     "pose": "hug",
+     "face": "cry"
+    },
+    "BMK": {
+     "place": [
+      208,
+      -22,
+      -59.036,
+      4
+     ],
+     "pose": "sit_ground",
+     "face": "calm",
+     "held": {
+      "by": "BJJ",
+      "grip": "back"
+     }
+    }
+   },
+   "cam": {
+    "on": "GOL",
+    "eye": [
+     215.97,
+     3.01,
+     -25.5
+    ],
+    "look": [
+     218,
+     2.61,
+     -28
+    ],
+    "fov": 46,
+    "back": true
+   },
+   "fx": [
+    {
+     "type": "smoke",
+     "on": "GOL",
+     "t": 1,
+     "seed": 655
+    }
+   ],
+   "light": "blocky-sunset",
+   "gaze": {
+    "on": "BMK",
+    "who": [
+     "GOL",
+     "BJJ"
+    ]
+   },
+   "props": [
+    {
+     "kind": "poppy_field",
+     "at": [
+      220,
+      0,
+      -30
+     ],
+     "yaw": 0,
+     "scale": 1
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 4.8,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "GOL": {
+     "place": [
+      220,
+      -30,
+      135
+     ],
+     "pose": "look_down",
+     "face": "calm",
+     "props": [
+      {
+       "kind": "poppy",
+       "hand": "Right",
+       "scale": 0.6
+      }
+     ]
+    },
+    "BJJ": {
+     "place": [
+      218,
+      -28,
+      120.964
+     ],
+     "pose": "hug",
+     "face": "cry",
+     "act": [
+      {
+       "t": 0.2,
+       "face": "anger"
+      }
+     ]
+    },
+    "BMK": {
+     "place": [
+      208,
+      -22,
+      -59.036,
+      4
+     ],
+     "pose": "sit_ground",
+     "face": "calm",
+     "held": {
+      "by": "BJJ",
+      "grip": "back"
+     }
+    }
+   },
+   "cam": {
+    "on": "BJJ",
+    "rig": "face",
+    "auto": false,
+    "az": -14,
+    "dist": 1.1,
+    "aim": -0.45
+   },
+   "fx": [
+    {
+     "type": "angry",
+     "on": "BJJ",
+     "t": 0.2,
+     "key": "face anger",
+     "auto": true,
+     "seed": 786
+    }
+   ],
+   "light": "blocky-sunset",
+   "gaze": {
+    "on": "BJJ",
+    "who": [
+     "GOL",
+     "BMK"
+    ]
+   },
+   "props": [
+    {
+     "kind": "poppy_field",
+     "at": [
+      220,
+      0,
+      -30
+     ],
+     "yaw": 0,
+     "scale": 1
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 3.066666666666667,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "GOL": {
+     "place": [
+      220,
+      -30,
+      123.69
+     ],
+     "pose": "look_down",
+     "face": "calm",
+     "props": [
+      {
+       "kind": "poppy",
+       "hand": "Right",
+       "scale": 0.6
+      }
+     ]
+    },
+    "BJJ": {
+     "place": [
+      218,
+      -28,
+      120.964
+     ],
+     "pose": "hug",
+     "face": "anger"
+    },
+    "BMK": {
+     "place": [
+      208,
+      -22,
+      -59.036,
+      4
+     ],
+     "pose": "sit_ground",
+     "face": "calm",
+     "act": [
+      {
+       "t": 0.3,
+       "face": "smug"
+      }
+     ],
+     "held": {
+      "by": "BJJ",
+      "grip": "back"
+     }
+    }
+   },
+   "cam": {
+    "on": "BMK",
+    "rig": "medium",
+    "auto": false,
+    "az": -55,
+    "dist": 1
+   },
+   "light": "blocky-sunset",
+   "gaze": {
+    "on": "BMK",
+    "who": [
+     "GOL",
+     "BJJ"
+    ]
+   },
+   "props": [
+    {
+     "kind": "poppy_field",
+     "at": [
+      220,
+      0,
+      -30
+     ],
+     "yaw": 0,
+     "scale": 1
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 4.8,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "GOL": {
+     "place": [
+      220,
+      -30,
+      135
+     ],
+     "pose": "look_down",
+     "face": "calm",
+     "props": [
+      {
+       "kind": "poppy",
+       "hand": "Right",
+       "scale": 0.6
+      }
+     ]
+    },
+    "BJJ": {
+     "place": [
+      218,
+      -28,
+      120.964
+     ],
+     "pose": "hug",
+     "face": "anger",
+     "act": [
+      {
+       "t": 0.4,
+       "face": "joy"
+      }
+     ]
+    },
+    "BMK": {
+     "place": [
+      208,
+      -22,
+      -59.036,
+      4
+     ],
+     "pose": "sit_ground",
+     "face": "smug",
+     "held": {
+      "by": "BJJ",
+      "grip": "back"
+     }
+    }
+   },
+   "cam": {
+    "on": "BJJ",
+    "rig": "close",
+    "auto": false,
+    "az": -55,
+    "dist": 0.9
+   },
+   "fx": [
+    {
+     "type": "sparkles",
+     "on": "BJJ",
+     "t": 0.4,
+     "count": 4,
+     "key": "face joy",
+     "auto": true,
+     "seed": 1048
+    }
+   ],
+   "light": "blocky-sunset",
+   "gaze": {
+    "on": "BJJ",
+    "who": [
+     "GOL",
+     "BMK"
+    ]
+   },
+   "props": [
+    {
+     "kind": "poppy_field",
+     "at": [
+      220,
+      0,
+      -30
+     ],
+     "yaw": 0,
+     "scale": 1
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 4.343,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "GOL": {
+     "place": [
+      220,
+      -30,
+      135
+     ],
+     "pose": "look_down",
+     "face": "calm",
+     "props": [
+      {
+       "kind": "poppy",
+       "hand": "Right",
+       "scale": 0.6
+      }
+     ],
+     "act": [
+      {
+       "t": 0.3,
+       "turn": 180,
+       "dur": 0.8
+      },
+      {
+       "t": 1.2,
+       "pose": "kneel_beg",
+       "dur": 1,
+       "ease": "smooth"
+      }
+     ]
+    },
+    "BJJ": {
+     "place": [
+      218,
+      -28,
+      120.964
+     ],
+     "pose": "hug",
+     "face": "joy"
+    },
+    "BMK": {
+     "place": [
+      208,
+      -22,
+      -59.036,
+      4
+     ],
+     "pose": "sit_ground",
+     "face": "smug",
+     "held": {
+      "by": "BJJ",
+      "grip": "back"
+     }
+    }
+   },
+   "cam": {
+    "on": "GOL",
+    "rig": "wide",
+    "auto": false,
+    "az": 28,
+    "dist": 0.78,
+    "back": true
+   },
+   "fx": [
+    {
+     "type": "hearts",
+     "on": "GOL",
+     "t": 1.6,
+     "dur": 1.4,
+     "rate": 1,
+     "seed": 1179
+    },
+    {
+     "type": "sparkles",
+     "on": "GOL",
+     "t": 1.4,
+     "color": [
+      255,
+      60,
+      40
+     ],
+     "seed": 1180
+    }
+   ],
+   "light": "blocky-sunset",
+   "gaze": {
+    "on": "BJJ",
+    "who": [
+     "GOL",
+     "BMK"
+    ]
+   },
+   "props": [
+    {
+     "kind": "poppy_field",
+     "at": [
+      220,
+      0,
+      -30
+     ],
+     "yaw": 0,
+     "scale": 1
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "t": 0.15,
+   "who": "BJJ",
+   "text": "Poppies. A whole field. And in the middle... PAPA IRON!",
+   "sub": false
+  },
+  {
+   "t": 3.87,
+   "who": "BJJ",
+   "text": "You left me! At a DOOR! Bad papa! Bad!",
+   "sub": false
+  },
+  {
+   "t": 7.18,
+   "who": "BJJ",
+   "text": "I woke up and there was no squeak. Don't ever do that again.",
+   "sub": false
+  },
+  {
+   "t": 11.75,
+   "who": "BMK",
+   "text": "He's turning away, JJ. He's pointing at the village. He wants you to go back.",
+   "sub": false
+  },
+  {
+   "t": 16.55,
+   "who": "BMK",
+   "text": "He's showing you the crack. The one from the cart.",
+   "sub": false
+  },
+  {
+   "t": 20.58,
+   "who": "BJJ",
+   "text": "I don't care about cracks! Mikey has a crack in his shell and he's the best turtle I know!",
+   "sub": false
+  },
+  {
+   "t": 25.38,
+   "who": "BMK",
+   "text": "It's a beauty mark. But thank you.",
+   "sub": false
+  },
+  {
+   "t": 28.447,
+   "who": "BJJ",
+   "text": "A new golem can stand at a gate. But only you are my papa. Cracks and squeak and all.",
+   "sub": false
+  },
+  {
+   "t": 33.217,
+   "who": "BJJ",
+   "text": "That's a yes. Mikey, that's a yes!",
+   "sub": false
+  }
+ ],
+ "captions": [],
+ "audio": {
+  "sources": {
+   "game": "E:/Манйкрафт Анимации Майзен/series/sounds",
+   "voice": "E:/ai-voice/work/ep5"
+  },
+  "cues": [
+   {
+    "t": 0.4,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/harp.ogg",
+    "gain": -10
+   },
+   {
+    "t": 12.1,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/random/door_open.ogg",
+    "gain": -4
+   },
+   {
+    "t": 34.467,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/harp2.ogg",
+    "gain": -8
+   }
+  ]
+ },
+ "lens": "hold",
+ "accept": [
+  {
+   "gap": "wall GOL",
+   "why": "маки: цветы, сквозь них ходят"
+  },
+  {
+   "gap": "wall BJJ",
+   "why": "маки: цветы, сквозь них ходят"
+  },
+  {
+   "gap": "wall BMK",
+   "why": "маки: цветы, сквозь них ходят"
+  },
+  {
+   "gap": "pause@9",
+   "why": "воздух в конце сцены: пауза для музыки между сценами"
+  },
+  {
+   "gap": "slide GOL@9",
+   "why": "голем разворачивается и встаёт на колено"
+  }
+ ],
+ "_steps": [
+  {
+   "id": "1",
+   "t": 0
+  }
+ ],
+ "_beatOf": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8
+ ],
+ "shown": [
+  "town"
+ ],
+ "title": "Маковое поле: «мне всё равно, что ты в трещинах»"
+}

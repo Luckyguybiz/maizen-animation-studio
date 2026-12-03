@@ -1,0 +1,941 @@
+{
+ "id": "ep5-s19",
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "cast": {
+  "GOL2": {
+   "role": "iron_golem_new",
+   "outfit": 1,
+   "scale": 1.45
+  },
+  "ELD": {
+   "role": "villager_elder",
+   "outfit": 1
+  },
+  "VIL": {
+   "role": "villager_vendor",
+   "outfit": 1
+  },
+  "BJJ": {
+   "role": "jj_baby",
+   "outfit": 1,
+   "scale": 0.6
+  },
+  "BMK": {
+   "role": "mikey_baby",
+   "outfit": 1,
+   "scale": 0.6
+  }
+ },
+ "speakers": {
+  "GOL2": {
+   "color": "#aaaaaa"
+  },
+  "ELD": {
+   "color": "#ffff55"
+  },
+  "VIL": {
+   "color": "#ffff55"
+  },
+  "BJJ": {
+   "color": "#55ffff"
+  },
+  "BMK": {
+   "color": "#55ff55"
+  }
+ },
+ "life": {
+  "breath": 0,
+  "sway": 0,
+  "look": 0
+ },
+ "steps": {
+  "look": {
+   "walk": {
+    "arms": 34,
+    "lean": 0,
+    "elbow": 0
+   },
+   "run": {
+    "arms": 70,
+    "lean": 24,
+    "elbow": 45,
+    "dip": 0,
+    "brake": 18
+   }
+  }
+ },
+ "shots": [
+  {
+   "dur": 2.6,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "GOL2": {
+     "place": [
+      60,
+      -6,
+      -135
+     ],
+     "pose": "stand_neutral",
+     "face": "calm"
+    },
+    "ELD": {
+     "place": [
+      64,
+      -2,
+      90
+     ],
+     "pose": "stand_neutral",
+     "face": "joy"
+    },
+    "VIL": {
+     "place": [
+      56,
+      -2,
+      -90
+     ],
+     "pose": "stand_neutral",
+     "face": "joy"
+    }
+   },
+   "cam": {
+    "on": "GOL2",
+    "rig": "wide",
+    "auto": false,
+    "az": 55,
+    "dist": 0.78,
+    "back": true
+   },
+   "fx": [
+    {
+     "type": "poof",
+     "on": "GOL2",
+     "t": 0.3,
+     "seed": 131
+    },
+    {
+     "type": "sparkles",
+     "on": "GOL2",
+     "t": 0.4,
+     "color": [
+      255,
+      255,
+      255
+     ],
+     "seed": 132
+    }
+   ],
+   "light": "blocky-plain",
+   "gaze": {
+    "on": "ELD",
+    "who": [
+     "GOL2",
+     "VIL"
+    ]
+   },
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 4.8,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BJJ": {
+     "place": [
+      88,
+      0.5,
+      90
+     ],
+     "pose": "stand_neutral",
+     "face": "sad",
+     "act": [
+      {
+       "t": 0.2,
+       "face": "sad"
+      },
+      {
+       "t": 0.3,
+       "pose": "sad_slump",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "грустит"
+      }
+     ]
+    },
+    "BMK": {
+     "place": [
+      86,
+      3.5,
+      -33.69
+     ],
+     "pose": "stand_neutral",
+     "face": "calm"
+    }
+   },
+   "cam": {
+    "on": "BJJ",
+    "rig": "close",
+    "auto": false,
+    "az": -40,
+    "dist": 0.9
+   },
+   "light": "blocky-plain",
+   "gaze": {
+    "on": "BJJ",
+    "who": [
+     "BMK"
+    ]
+   },
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 2.8333333333333335,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "GOL2": {
+     "place": [
+      60,
+      -6,
+      -135
+     ],
+     "pose": "stand_neutral",
+     "face": "calm",
+     "act": [
+      {
+       "t": 0.3,
+       "walk": [
+        [
+         60,
+         -12
+        ]
+       ],
+       "dur": 1.4
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "GOL2",
+    "rig": "close",
+    "auto": false,
+    "az": 20,
+    "dist": 0.9
+   },
+   "light": "blocky-plain",
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 1.6666666666666667,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BMK": {
+     "place": [
+      86,
+      3.5,
+      -33.69
+     ],
+     "pose": "stand_neutral",
+     "face": "calm",
+     "act": [
+      {
+       "t": 0.2,
+       "face": "laugh"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BMK",
+    "rig": "face",
+    "auto": false,
+    "az": -8,
+    "dist": 0.9,
+    "aim": -0.45
+   },
+   "light": "blocky-plain",
+   "gaze": {
+    "on": "BMK",
+    "who": []
+   },
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 1.5,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BMK": {
+     "place": [
+      86,
+      3.5,
+      -33.69
+     ],
+     "pose": "stand_neutral",
+     "face": "calm",
+     "act": [
+      {
+       "t": -1.467,
+       "face": "laugh"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BMK",
+    "rig": "close",
+    "auto": false,
+    "az": 20,
+    "dist": 0.9
+   },
+   "light": "blocky-plain",
+   "gaze": {
+    "on": "BMK",
+    "who": []
+   },
+   "continued": true,
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 1.6333333333333333,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BMK": {
+     "place": [
+      86,
+      3.5,
+      -33.69
+     ],
+     "pose": "stand_neutral",
+     "face": "calm",
+     "act": [
+      {
+       "t": -2.967,
+       "face": "laugh"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BMK",
+    "rig": "face",
+    "auto": false,
+    "az": -14,
+    "dist": 1.1,
+    "aim": -0.45
+   },
+   "light": "blocky-plain",
+   "gaze": {
+    "on": "BMK",
+    "who": []
+   },
+   "continued": true,
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 2.2,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "GOL2": {
+     "place": [
+      60,
+      -12,
+      0
+     ],
+     "pose": "stand_neutral",
+     "face": "calm",
+     "act": [
+      {
+       "t": 0,
+       "walk": [
+        [
+         60,
+         -15
+        ]
+       ],
+       "dur": 0.8
+      }
+     ]
+    },
+    "ELD": {
+     "place": [
+      64,
+      -2,
+      90
+     ],
+     "pose": "stand_neutral",
+     "face": "joy",
+     "act": [
+      {
+       "t": 0.9,
+       "pose": "jolt_startle",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "пугается"
+      },
+      {
+       "t": 2,
+       "pose": "stand_neutral",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "приходит_в_себя"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "GOL2",
+    "rig": "medium",
+    "auto": false,
+    "az": 85,
+    "dist": 1,
+    "shake": 0.4,
+    "shake_t": 0.8
+   },
+   "fx": [
+    {
+     "type": "dust",
+     "on": "GOL2",
+     "t": 0.8,
+     "tex": "stone_bricks",
+     "seed": 917
+    }
+   ],
+   "light": "blocky-plain",
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 1.3333333333333333,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "VIL": {
+     "place": [
+      56,
+      -2,
+      -90
+     ],
+     "pose": "stand_neutral",
+     "face": "joy"
+    },
+    "ELD": {
+     "place": [
+      64,
+      -2,
+      90
+     ],
+     "pose": "stand_neutral",
+     "face": "joy"
+    }
+   },
+   "cam": {
+    "on": "VIL",
+    "rig": "close",
+    "auto": false,
+    "az": -20,
+    "dist": 0.9
+   },
+   "light": "blocky-plain",
+   "gaze": {
+    "on": "VIL",
+    "who": [
+     "ELD"
+    ]
+   },
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 1.7666666666666666,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "VIL": {
+     "place": [
+      56,
+      -2,
+      -90
+     ],
+     "pose": "stand_neutral",
+     "face": "joy"
+    },
+    "ELD": {
+     "place": [
+      64,
+      -2,
+      90
+     ],
+     "pose": "stand_neutral",
+     "face": "joy"
+    }
+   },
+   "cam": {
+    "on": "VIL",
+    "rig": "face",
+    "auto": false,
+    "az": 14,
+    "dist": 1.1,
+    "aim": -0.45
+   },
+   "light": "blocky-plain",
+   "gaze": {
+    "on": "VIL",
+    "who": [
+     "ELD"
+    ]
+   },
+   "continued": true,
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 1.2333333333333334,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "VIL": {
+     "place": [
+      56,
+      -2,
+      -90
+     ],
+     "pose": "stand_neutral",
+     "face": "joy"
+    },
+    "ELD": {
+     "place": [
+      64,
+      -2,
+      90
+     ],
+     "pose": "stand_neutral",
+     "face": "joy"
+    }
+   },
+   "cam": {
+    "on": "VIL",
+    "rig": "close",
+    "auto": false,
+    "az": -20,
+    "dist": 0.9
+   },
+   "light": "blocky-plain",
+   "gaze": {
+    "on": "VIL",
+    "who": [
+     "ELD"
+    ]
+   },
+   "continued": true,
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 6.225,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BJJ": {
+     "place": [
+      88,
+      0.5,
+      90
+     ],
+     "pose": "sad_slump",
+     "face": "sad",
+     "act": [
+      {
+       "t": 0.2,
+       "face": "anger"
+      },
+      {
+       "t": 1,
+       "turn": 180,
+       "dur": 0.4
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BJJ",
+    "rig": "face",
+    "auto": false,
+    "az": 55,
+    "dist": 0.9,
+    "aim": -0.45
+   },
+   "fx": [
+    {
+     "type": "angry",
+     "on": "BJJ",
+     "t": 0.2,
+     "key": "face anger",
+     "auto": true,
+     "seed": 1441
+    }
+   ],
+   "light": "blocky-plain",
+   "gaze": {
+    "on": "BJJ",
+    "who": []
+   },
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "t": 0.18,
+   "who": "ELD",
+   "text": "Hmm! Hmm-hmm!",
+   "sub": false
+  },
+  {
+   "t": 1.6,
+   "who": "BMK",
+   "text": "The pumpkin is on. The new one is alive.",
+   "sub": false
+  },
+  {
+   "t": 4.42,
+   "who": "BJJ",
+   "text": "He's so shiny. No cracks. No squeak.",
+   "sub": false
+  },
+  {
+   "t": 7.55,
+   "who": "BMK",
+   "text": "JJ. Is he walking... backwards?",
+   "sub": false
+  },
+  {
+   "t": 10.413,
+   "who": "BMK",
+   "text": "They put the head on the wrong way! He thinks his back is his front!",
+   "sub": false
+  },
+  {
+   "t": 15.183,
+   "who": "ELD",
+   "text": "Hmm?!",
+   "sub": false
+  },
+  {
+   "t": 16.433,
+   "who": "BJJ",
+   "text": "He hit the board.",
+   "sub": false
+  },
+  {
+   "t": 17.873,
+   "who": "VIL",
+   "text": "Hmm-hmm?",
+   "sub": false
+  },
+  {
+   "t": 18.033,
+   "who": "ELD",
+   "text": "Hmm! Hmm!",
+   "sub": false
+  },
+  {
+   "t": 18.633,
+   "who": "BMK",
+   "text": "And they clap. Of course they clap.",
+   "sub": false
+  },
+  {
+   "t": 21.747,
+   "who": "BJJ",
+   "text": "Let them keep the shiny one. I want mine. Come on, Mikey.",
+   "sub": false
+  }
+ ],
+ "captions": [],
+ "audio": {
+  "sources": {
+   "game": "E:/Манйкрафт Анимации Майзен/series/sounds",
+   "voice": "E:/ai-voice/work/ep5"
+  },
+  "cues": [
+   {
+    "t": 0.4,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/random/levelup.ogg",
+    "gain": -6
+   },
+   {
+    "t": 17.433,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/mob/villager/idle2.ogg",
+    "gain": -6
+   }
+  ]
+ },
+ "lens": "hold",
+ "accept": [
+  {
+   "gap": "pause@11",
+   "why": "воздух в конце сцены: пауза для музыки между сценами"
+  }
+ ],
+ "_steps": [
+  {
+   "id": "1",
+   "t": 0
+  }
+ ],
+ "_notes": [
+  "план 4: длинный план с репликой разрезан на 1.67 с ракурсом medium",
+  "план 5: длинный план с репликой разрезан на 3.17 с ракурсом close",
+  "план 8: длинный план с репликой разрезан на 1.33 с ракурсом close",
+  "план 9: длинный план с репликой разрезан на 3.10 с ракурсом medium"
+ ],
+ "_beatOf": [
+  0,
+  1,
+  2,
+  3,
+  3,
+  3,
+  4,
+  5,
+  5,
+  5,
+  6
+ ],
+ "shown": [
+  "town"
+ ],
+ "title": "Новый голем: голова задом наперёд"
+}

@@ -1,0 +1,1297 @@
+{
+ "id": "ep5-s22",
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "cast": {
+  "GOL": {
+   "role": "iron_golem_old",
+   "outfit": 1,
+   "scale": 1.45
+  },
+  "BJJ": {
+   "role": "jj_baby",
+   "outfit": 1,
+   "scale": 0.6
+  },
+  "BMK": {
+   "role": "mikey_baby",
+   "outfit": 1,
+   "scale": 0.6
+  },
+  "BOSS": {
+   "role": "pillager_boss",
+   "outfit": 1
+  },
+  "PIL": {
+   "role": "pillager_plain",
+   "outfit": 1
+  },
+  "PIL2": {
+   "role": "pillager",
+   "outfit": 1
+  }
+ },
+ "speakers": {
+  "GOL": {
+   "color": "#aaaaaa"
+  },
+  "BJJ": {
+   "color": "#55ffff"
+  },
+  "BMK": {
+   "color": "#55ff55"
+  },
+  "BOSS": {
+   "color": "#ff5555"
+  },
+  "PIL": {
+   "color": "#aaaaaa"
+  },
+  "PIL2": {
+   "color": "#aaaaaa"
+  }
+ },
+ "life": {
+  "breath": 0,
+  "sway": 0,
+  "look": 0
+ },
+ "steps": {
+  "look": {
+   "walk": {
+    "arms": 34,
+    "lean": 0,
+    "elbow": 0
+   },
+   "run": {
+    "arms": 70,
+    "lean": 24,
+    "elbow": 45,
+    "dip": 0,
+    "brake": 18
+   }
+  }
+ },
+ "shots": [
+  {
+   "dur": 2.2,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BOSS": {
+     "place": [
+      232,
+      -18,
+      90
+     ],
+     "pose": "hide_peek",
+     "face": "smug",
+     "act": [
+      {
+       "t": 0.2,
+       "face": "smug"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BOSS",
+    "rig": "wide",
+    "auto": false,
+    "az": 55,
+    "dist": 0.78
+   },
+   "light": "blocky-sunset",
+   "gaze": {
+    "on": "BOSS",
+    "who": []
+   },
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 2.2,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BJJ": {
+     "place": [
+      218,
+      -26,
+      0
+     ],
+     "pose": "stand_smile",
+     "face": "joy",
+     "act": [
+      {
+       "t": 0.8,
+       "pose": "jolt_startle",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "пугается"
+      }
+     ]
+    },
+    "BMK": {
+     "place": [
+      216,
+      -24,
+      -45
+     ],
+     "pose": "stand_neutral",
+     "face": "joy",
+     "act": [
+      {
+       "t": 0.8,
+       "pose": "scared_hands_up",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "пугается"
+      }
+     ]
+    },
+    "GOL": {
+     "place": [
+      220,
+      -30,
+      153.435
+     ],
+     "pose": "kneel_beg",
+     "face": "calm"
+    }
+   },
+   "cam": {
+    "on": "BJJ",
+    "rig": "wide",
+    "auto": false,
+    "az": -55,
+    "dist": 0.78
+   },
+   "fx": [
+    {
+     "type": "dust",
+     "on": "BJJ",
+     "t": 0.8,
+     "tex": "dirt",
+     "seed": 262
+    }
+   ],
+   "props": [
+    {
+     "kind": "net",
+     "at": [
+      217,
+      14,
+      -25
+     ],
+     "yaw": 0,
+     "scale": 0.3,
+     "to": [
+      217,
+      1,
+      -25
+     ],
+     "tm": 0.3,
+     "dur": 0.5
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ],
+   "light": "blocky-sunset",
+   "gaze": {
+    "on": "BJJ",
+    "who": [
+     "BMK",
+     "GOL"
+    ]
+   }
+  },
+  {
+   "dur": 1.0666666666666667,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BMK": {
+     "place": [
+      216,
+      -24,
+      -45
+     ],
+     "pose": "scared_hands_up",
+     "face": "joy",
+     "act": [
+      {
+       "t": 0.1,
+       "face": "fear"
+      },
+      {
+       "t": 1.1,
+       "pose": "stand_neutral",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BMK",
+    "rig": "face",
+    "auto": false,
+    "az": 14,
+    "dist": 1.1,
+    "aim": -0.45
+   },
+   "fx": [
+    {
+     "type": "sweat",
+     "on": "BMK",
+     "t": 0.1,
+     "key": "face fear",
+     "auto": true,
+     "seed": 393
+    }
+   ],
+   "props": [
+    {
+     "kind": "net",
+     "at": [
+      217,
+      1,
+      -25
+     ],
+     "yaw": 0,
+     "scale": 0.3
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ],
+   "light": "blocky-sunset",
+   "gaze": {
+    "on": "BMK",
+    "who": []
+   }
+  },
+  {
+   "dur": 1.6,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BMK": {
+     "place": [
+      216,
+      -24,
+      -45
+     ],
+     "pose": "scared_hands_up",
+     "face": "joy",
+     "act": [
+      {
+       "t": -0.967,
+       "face": "fear"
+      },
+      {
+       "t": 0.033,
+       "pose": "stand_neutral",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BMK",
+    "rig": "close",
+    "auto": false,
+    "az": -20,
+    "dist": 0.9
+   },
+   "light": "blocky-sunset",
+   "gaze": {
+    "on": "BMK",
+    "who": []
+   },
+   "continued": true,
+   "fx": [
+    {
+     "type": "sweat",
+     "on": "BMK",
+     "t": -0.967,
+     "key": "face fear",
+     "auto": true,
+     "seed": 393
+    }
+   ],
+   "props": [
+    {
+     "kind": "net",
+     "at": [
+      217,
+      1,
+      -25
+     ],
+     "yaw": 0,
+     "scale": 0.3
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 1.4666666666666666,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BMK": {
+     "place": [
+      216,
+      -24,
+      -45
+     ],
+     "pose": "scared_hands_up",
+     "face": "joy",
+     "act": [
+      {
+       "t": -2.567,
+       "face": "fear"
+      },
+      {
+       "t": -1.567,
+       "pose": "stand_neutral",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BMK",
+    "rig": "face",
+    "auto": false,
+    "az": 14,
+    "dist": 1.1,
+    "aim": -0.45
+   },
+   "light": "blocky-sunset",
+   "gaze": {
+    "on": "BMK",
+    "who": []
+   },
+   "continued": true,
+   "fx": [
+    {
+     "type": "sweat",
+     "on": "BMK",
+     "t": -2.567,
+     "key": "face fear",
+     "auto": true,
+     "seed": 393
+    }
+   ],
+   "props": [
+    {
+     "kind": "net",
+     "at": [
+      217,
+      1,
+      -25
+     ],
+     "yaw": 0,
+     "scale": 0.3
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 1.1333333333333333,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "GOL": {
+     "place": [
+      220,
+      -30,
+      153.435
+     ],
+     "pose": "kneel_beg",
+     "face": "calm",
+     "act": [
+      {
+       "t": 0.2,
+       "pose": "stand_neutral",
+       "dur": 1,
+       "ease": "smooth"
+      },
+      {
+       "t": 1,
+       "walk": [
+        [
+         219,
+         -28
+        ]
+       ],
+       "dur": 1.2
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "GOL",
+    "rig": "low",
+    "auto": false,
+    "az": -16,
+    "dist": 0.9
+   },
+   "light": "blocky-sunset",
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 1.1666666666666667,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "GOL": {
+     "place": [
+      220,
+      -30,
+      153.435
+     ],
+     "pose": "kneel_beg",
+     "face": "calm",
+     "act": [
+      {
+       "t": -0.933,
+       "pose": "stand_neutral",
+       "dur": 1,
+       "ease": "smooth"
+      },
+      {
+       "t": -0.133,
+       "walk": [
+        [
+         219,
+         -28
+        ]
+       ],
+       "dur": 1.2
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "GOL",
+    "rig": "close",
+    "auto": false,
+    "az": 20,
+    "dist": 0.9
+   },
+   "light": "blocky-sunset",
+   "continued": true,
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 2.2,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "PIL": {
+     "place": [
+      206,
+      -18,
+      -90
+     ],
+     "pose": "hide_peek",
+     "face": "calm",
+     "act": [
+      {
+       "t": 0,
+       "walk": [
+        [
+         214,
+         -23
+        ]
+       ],
+       "gait": "run"
+      },
+      {
+       "t": 0,
+       "pose": "carry_front",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "несёт"
+      }
+     ]
+    },
+    "PIL2": {
+     "place": [
+      220,
+      -12,
+      0
+     ],
+     "pose": "hide_peek",
+     "face": "calm",
+     "act": [
+      {
+       "t": 0.1,
+       "walk": [
+        [
+         219,
+         -21
+        ]
+       ],
+       "gait": "run"
+      }
+     ]
+    },
+    "BJJ": {
+     "place": [
+      213,
+      -22,
+      119.745,
+      3
+     ],
+     "pose": "jolt_startle",
+     "face": "joy",
+     "act": [
+      {
+       "t": 0.1,
+       "pose": "stand_smile",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
+     ],
+     "held": {
+      "by": "PIL",
+      "grip": "back"
+     }
+    },
+    "BMK": {
+     "place": [
+      213,
+      -21,
+      113.199,
+      3
+     ],
+     "pose": "stand_neutral",
+     "face": "fear",
+     "held": {
+      "by": "PIL2",
+      "grip": "back"
+     }
+    }
+   },
+   "cam": {
+    "on": "PIL",
+    "rig": "wide",
+    "auto": false,
+    "az": -28,
+    "dist": 0.78
+   },
+   "fx": [
+    {
+     "type": "crumbs",
+     "on": "PIL",
+     "t": 0.05,
+     "tex": "grass_block_top",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 1048
+    },
+    {
+     "type": "kick",
+     "on": "PIL",
+     "t": 0.15,
+     "dur": 2.05,
+     "tex": "grass_block_top",
+     "key": "run",
+     "auto": true,
+     "seed": 1049
+    },
+    {
+     "type": "crumbs",
+     "on": "PIL2",
+     "t": 0.15,
+     "tex": "grass_block_top",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 1050
+    },
+    {
+     "type": "kick",
+     "on": "PIL2",
+     "t": 0.25,
+     "dur": 1.95,
+     "tex": "grass_block_top",
+     "key": "run",
+     "auto": true,
+     "seed": 1051
+    }
+   ],
+   "light": "blocky-sunset",
+   "gaze": {
+    "on": "PIL",
+    "who": [
+     "BJJ",
+     "BMK"
+    ]
+   },
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 3.1666666666666665,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BJJ": {
+     "place": [
+      213,
+      -22,
+      119.745,
+      3
+     ],
+     "pose": "stand_smile",
+     "face": "joy",
+     "act": [
+      {
+       "t": 0.1,
+       "face": "fear"
+      },
+      {
+       "t": 0.2,
+       "pose": "reach_window",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "тянется"
+      }
+     ],
+     "held": {
+      "by": "PIL",
+      "grip": "back"
+     }
+    },
+    "PIL": {
+     "place": [
+      214,
+      -23,
+      135
+     ],
+     "pose": "carry_front",
+     "face": "calm",
+     "act": [
+      {
+       "t": 0,
+       "pose": "carry_front",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "несёт"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BJJ",
+    "eye": [
+     216.4,
+     4.18,
+     -18.72
+    ],
+    "look": [
+     214.64,
+     3.78,
+     -23.64
+    ],
+    "fov": 46
+   },
+   "fx": [
+    {
+     "type": "sweat",
+     "on": "BJJ",
+     "t": 0.1,
+     "key": "face fear",
+     "auto": true,
+     "seed": 1179
+    }
+   ],
+   "light": "blocky-sunset",
+   "gaze": {
+    "on": "BJJ",
+    "who": [
+     "PIL"
+    ]
+   },
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 1.4333333333333333,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "GOL": {
+     "place": [
+      219,
+      -28,
+      -127.569
+     ],
+     "pose": "stand_neutral",
+     "face": "calm",
+     "act": [
+      {
+       "t": 0.2,
+       "pose": "arms_up",
+       "dur": 0.6,
+       "ease": "smooth"
+      },
+      {
+       "t": 0.9,
+       "pose": "kneel_beg",
+       "dur": 0.8,
+       "ease": "smooth"
+      }
+     ]
+    },
+    "BOSS": {
+     "place": [
+      232,
+      -18,
+      90
+     ],
+     "pose": "hide_peek",
+     "face": "smug"
+    }
+   },
+   "cam": {
+    "on": "GOL",
+    "rig": "medium",
+    "auto": false,
+    "az": -85,
+    "dist": 1,
+    "shake": 0.4,
+    "shake_t": 0.7,
+    "back": true
+   },
+   "fx": [
+    {
+     "type": "crit",
+     "on": "GOL",
+     "t": 0.7,
+     "seed": 1310
+    }
+   ],
+   "light": "blocky-sunset",
+   "gaze": {
+    "on": "BOSS",
+    "who": [
+     "GOL"
+    ]
+   },
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 1,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "GOL": {
+     "place": [
+      219,
+      -28,
+      -127.569
+     ],
+     "pose": "stand_neutral",
+     "face": "calm",
+     "act": [
+      {
+       "t": -1.233,
+       "pose": "arms_up",
+       "dur": 0.6,
+       "ease": "smooth"
+      },
+      {
+       "t": -0.533,
+       "pose": "kneel_beg",
+       "dur": 0.8,
+       "ease": "smooth"
+      }
+     ]
+    },
+    "BOSS": {
+     "place": [
+      232,
+      -18,
+      90
+     ],
+     "pose": "hide_peek",
+     "face": "smug"
+    }
+   },
+   "cam": {
+    "on": "BOSS",
+    "rig": "close",
+    "auto": false,
+    "az": 20,
+    "dist": 0.9
+   },
+   "light": "blocky-sunset",
+   "gaze": {
+    "on": "BOSS",
+    "who": [
+     "GOL"
+    ]
+   },
+   "continued": true,
+   "fx": [
+    {
+     "type": "crit",
+     "on": "GOL",
+     "t": -0.733,
+     "seed": 1310
+    }
+   ],
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 2.8,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "GOL": {
+     "place": [
+      219,
+      -28,
+      135
+     ],
+     "pose": "kneel_beg",
+     "face": "calm",
+     "act": [
+      {
+       "t": 0,
+       "pose": "kneel_beg",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "встаёт_на_колено"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "GOL",
+    "rig": "wide",
+    "auto": false,
+    "az": -28,
+    "dist": 0.78,
+    "back": true
+   },
+   "props": [
+    {
+     "kind": "poppy",
+     "at": [
+      221,
+      3,
+      -29
+     ],
+     "yaw": 0,
+     "scale": 0.6,
+     "to": [
+      221,
+      0.2,
+      -28
+     ],
+     "tm": 0.8,
+     "dur": 1
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ],
+   "light": "blocky-sunset",
+   "gaze": {
+    "on": "BJJ",
+    "who": [
+     "GOL"
+    ]
+   }
+  }
+ ],
+ "lines": [
+  {
+   "t": 0.18,
+   "who": "BOSS",
+   "text": "How sweet. A family picnic. Net, boys. NOW!",
+   "sub": false
+  },
+  {
+   "t": 2.35,
+   "who": "BJJ",
+   "text": "Hey! The sky fell on us!",
+   "sub": false
+  },
+  {
+   "t": 4.58,
+   "who": "BMK",
+   "text": "Grey men! Bad haircuts! JJ, those are the pillagers!",
+   "sub": false
+  },
+  {
+   "t": 8.683,
+   "who": "BOSS",
+   "text": "Too slow, old tin can!",
+   "sub": false
+  },
+  {
+   "t": 10.983,
+   "who": "PIL",
+   "text": "Got the baby! And a green lunchbox!",
+   "sub": false
+  },
+  {
+   "t": 12.433,
+   "who": "BMK",
+   "text": "I'm a TURTLE!",
+   "sub": false
+  },
+  {
+   "t": 13.633,
+   "who": "BJJ",
+   "text": "Papa! PAPA! Use the good arm!",
+   "sub": false
+  },
+  {
+   "t": 16.35,
+   "who": "BOSS",
+   "text": "Look at it! Scrap metal!",
+   "sub": false
+  },
+  {
+   "t": 18.783,
+   "who": "BJJ",
+   "text": "Papaaa!",
+   "sub": false
+  }
+ ],
+ "captions": [],
+ "audio": {
+  "sources": {
+   "game": "E:/Манйкрафт Анимации Майзен/series/sounds",
+   "voice": "E:/ai-voice/work/ep5"
+  },
+  "cues": [
+   {
+    "t": 0.4,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/bass.ogg",
+    "gain": -6
+   },
+   {
+    "t": 2.5,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/random/bow.ogg",
+    "gain": -4
+   },
+   {
+    "t": 8.833,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/random/door_open.ogg",
+    "gain": -3
+   },
+   {
+    "t": 19.233,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/bass.ogg",
+    "gain": -6
+   }
+  ]
+ },
+ "lens": "hold",
+ "accept": [
+  {
+   "gap": "wall BJJ",
+   "why": "сеть падает на малышей"
+  },
+  {
+   "gap": "wall BMK",
+   "why": "сеть падает на малышей"
+  },
+  {
+   "gap": "wall poppy",
+   "why": "мак падает на землю"
+  },
+  {
+   "gap": "slide GOL@6",
+   "why": "голем падает на колено от удара"
+  },
+  {
+   "gap": "slide GOL@7",
+   "why": "голем падает на колено от удара"
+  }
+ ],
+ "_steps": [
+  {
+   "id": "1",
+   "t": 0
+  }
+ ],
+ "_notes": [
+  "план 3: длинный план с репликой разрезан на 1.07 с ракурсом medium",
+  "план 4: длинный план с репликой разрезан на 2.67 с ракурсом close",
+  "план 3: поза jolt_startle у BJJ держится 5.5 с и дальше (с 3.0 с), через реплики BMK: верни позу после действия (pose rest) или poseBack в опциях стейджера",
+  "план 6: длинный план с репликой разрезан на 1.13 с ракурсом medium",
+  "план 10: длинный план с репликой разрезан на 1.43 с ракурсом medium",
+  "план 10: поза reach_window у BJJ держится 5.4 с и дальше (с 13.2 с), через реплики BOSS: верни позу после действия (pose rest) или poseBack в опциях стейджера"
+ ],
+ "_beatOf": [
+  0,
+  1,
+  2,
+  2,
+  2,
+  3,
+  3,
+  4,
+  5,
+  6,
+  6,
+  7
+ ],
+ "shown": [
+  "town"
+ ],
+ "title": "Засада: сеть"
+}

@@ -1,0 +1,654 @@
+{
+ "id": "ep5-s01",
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "cast": {
+  "BJJ": {
+   "role": "jj_baby",
+   "outfit": 1,
+   "scale": 0.6
+  },
+  "GOLX": {
+   "role": "iron_golem_broken",
+   "outfit": 1,
+   "scale": 1.45
+  },
+  "BOSS": {
+   "role": "pillager_boss",
+   "outfit": 1
+  }
+ },
+ "speakers": {
+  "BJJ": {
+   "color": "#55ffff"
+  },
+  "GOLX": {
+   "color": "#aaaaaa"
+  },
+  "BOSS": {
+   "color": "#ff5555"
+  }
+ },
+ "life": {
+  "breath": 0,
+  "sway": 0,
+  "look": 0
+ },
+ "steps": {
+  "look": {
+   "walk": {
+    "arms": 34,
+    "lean": 0,
+    "elbow": 0
+   },
+   "run": {
+    "arms": 70,
+    "lean": 24,
+    "elbow": 45,
+    "dip": 0,
+    "brake": 18
+   }
+  }
+ },
+ "shots": [
+  {
+   "dur": 2.2,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BJJ": {
+     "place": [
+      -63,
+      1,
+      -90
+     ],
+     "pose": "stand_worried",
+     "face": "cry"
+    },
+    "GOLX": {
+     "place": [
+      -60,
+      0,
+      108.435
+     ],
+     "pose": "kneel_beg",
+     "face": "calm"
+    },
+    "BOSS": {
+     "place": [
+      -40,
+      0,
+      92.49
+     ],
+     "pose": "stand_neutral",
+     "face": "anger"
+    }
+   },
+   "cam": {
+    "on": "GOLX",
+    "rig": "wide",
+    "auto": false,
+    "az": -55,
+    "dist": 0.78,
+    "shake": 0.6,
+    "shake_t": 0.3,
+    "back": true
+   },
+   "fx": [
+    {
+     "type": "flash",
+     "on": "GOLX",
+     "t": 0.3,
+     "color": [
+      255,
+      180,
+      80
+     ],
+     "seed": 131
+    },
+    {
+     "type": "smoke",
+     "on": "GOLX",
+     "t": 0.4,
+     "seed": 132
+    }
+   ],
+   "light": "blocky-moon",
+   "gaze": {
+    "on": "BJJ",
+    "who": [
+     "GOLX",
+     "BOSS"
+    ]
+   },
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 2.4,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BJJ": {
+     "place": [
+      -63,
+      1,
+      -90
+     ],
+     "pose": "stand_worried",
+     "face": "cry",
+     "act": [
+      {
+       "t": 0.1,
+       "face": "cry"
+      }
+     ]
+    },
+    "GOLX": {
+     "place": [
+      -60,
+      0,
+      108.435
+     ],
+     "pose": "kneel_beg",
+     "face": "calm"
+    },
+    "BOSS": {
+     "place": [
+      -40,
+      0,
+      92.49
+     ],
+     "pose": "stand_neutral",
+     "face": "anger"
+    }
+   },
+   "cam": {
+    "on": "BJJ",
+    "eye": [
+     -61.71,
+     3.01,
+     2.08
+    ],
+    "look": [
+     -63,
+     2.61,
+     1
+    ],
+    "fov": 34
+   },
+   "fx": [
+    {
+     "type": "tears",
+     "on": "BJJ",
+     "t": 0.2,
+     "dur": 1.8,
+     "seed": 262
+    }
+   ],
+   "light": "blocky-moon",
+   "gaze": {
+    "on": "BJJ",
+    "who": [
+     "GOLX",
+     "BOSS"
+    ]
+   },
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 1.3333333333333333,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BJJ": {
+     "place": [
+      -63,
+      1,
+      -87.51
+     ],
+     "pose": "stand_worried",
+     "face": "cry"
+    },
+    "GOLX": {
+     "place": [
+      -60,
+      0,
+      -90
+     ],
+     "pose": "kneel_beg",
+     "face": "calm"
+    },
+    "BOSS": {
+     "place": [
+      -40,
+      0,
+      92.49
+     ],
+     "pose": "stand_neutral",
+     "face": "anger",
+     "act": [
+      {
+       "t": 0.1,
+       "face": "anger"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BOSS",
+    "rig": "face",
+    "auto": false,
+    "az": 14,
+    "dist": 1.1,
+    "aim": -0.45
+   },
+   "light": "blocky-moon",
+   "gaze": {
+    "on": "BOSS",
+    "who": [
+     "BJJ",
+     "GOLX"
+    ]
+   },
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 1.5333333333333334,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BJJ": {
+     "place": [
+      -63,
+      1,
+      -87.51
+     ],
+     "pose": "stand_worried",
+     "face": "cry"
+    },
+    "GOLX": {
+     "place": [
+      -60,
+      0,
+      -90
+     ],
+     "pose": "kneel_beg",
+     "face": "calm"
+    },
+    "BOSS": {
+     "place": [
+      -40,
+      0,
+      92.49
+     ],
+     "pose": "stand_neutral",
+     "face": "anger",
+     "act": [
+      {
+       "t": -1.233,
+       "face": "anger"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BOSS",
+    "rig": "close",
+    "auto": false,
+    "az": -20,
+    "dist": 0.9
+   },
+   "light": "blocky-moon",
+   "gaze": {
+    "on": "BOSS",
+    "who": [
+     "BJJ",
+     "GOLX"
+    ]
+   },
+   "continued": true,
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 2.3,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BJJ": {
+     "place": [
+      -63,
+      1,
+      -87.51
+     ],
+     "pose": "stand_worried",
+     "face": "cry"
+    },
+    "GOLX": {
+     "place": [
+      -60,
+      0,
+      108.435
+     ],
+     "pose": "kneel_beg",
+     "face": "calm",
+     "act": [
+      {
+       "t": 0.3,
+       "pose": "lying_face_down",
+       "dur": 1.2,
+       "ease": "smooth"
+      }
+     ]
+    },
+    "BOSS": {
+     "place": [
+      -40,
+      0,
+      92.49
+     ],
+     "pose": "stand_neutral",
+     "face": "anger"
+    }
+   },
+   "cam": {
+    "on": "GOLX",
+    "rig": "low",
+    "auto": false,
+    "az": -28,
+    "dist": 0.9,
+    "back": true
+   },
+   "props": [
+    {
+     "kind": "poppy",
+     "at": [
+      -61,
+      3,
+      2
+     ],
+     "yaw": 0,
+     "scale": 0.6,
+     "to": [
+      -62,
+      0.2,
+      3
+     ],
+     "tm": 0.6,
+     "dur": 0.8
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ],
+   "light": "blocky-moon",
+   "gaze": {
+    "on": "BJJ",
+    "who": [
+     "GOLX",
+     "BOSS"
+    ]
+   }
+  },
+  {
+   "dur": 2.7,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BJJ": {
+     "place": [
+      -63,
+      1,
+      -87.51
+     ],
+     "pose": "stand_worried",
+     "face": "cry"
+    },
+    "GOLX": {
+     "place": [
+      -60,
+      0,
+      108.435
+     ],
+     "pose": "lying_face_down",
+     "face": "calm"
+    },
+    "BOSS": {
+     "place": [
+      -40,
+      0,
+      92.49
+     ],
+     "pose": "stand_neutral",
+     "face": "anger"
+    }
+   },
+   "cam": {
+    "on": "BJJ",
+    "rig": "wide",
+    "auto": false,
+    "az": -28,
+    "dist": 0.78
+   },
+   "fx": [
+    {
+     "type": "flash",
+     "on": "BJJ",
+     "t": 1.6,
+     "color": [
+      255,
+      255,
+      255
+     ],
+     "seed": 786
+    }
+   ],
+   "light": "blocky-moon",
+   "gaze": {
+    "on": "BJJ",
+    "who": [
+     "GOLX",
+     "BOSS"
+    ]
+   },
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "t": 0.15,
+   "who": "BJJ",
+   "text": "Papa Iron!",
+   "sub": false
+  },
+  {
+   "t": 2.38,
+   "who": "BJJ",
+   "text": "Get up! Please, get up!",
+   "sub": false
+  },
+  {
+   "t": 4.78,
+   "who": "BOSS",
+   "text": "One more! Finish the rusty one!",
+   "sub": false
+  },
+  {
+   "t": 7.617,
+   "who": "BJJ",
+   "text": "Why won't you get up?!",
+   "sub": false
+  },
+  {
+   "t": 9.867,
+   "who": "BJJ",
+   "text": "PAPAAA!",
+   "sub": false
+  }
+ ],
+ "captions": [],
+ "audio": {
+  "sources": {
+   "game": "E:/Манйкрафт Анимации Майзен/series/sounds",
+   "voice": "E:/ai-voice/work/ep5"
+  },
+  "cues": [
+   {
+    "t": 10.767,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/bassattack.ogg",
+    "gain": -3
+   }
+  ]
+ },
+ "lens": "hold",
+ "accept": [
+  {
+   "gap": "wall GOLX@5",
+   "why": "голем падает на мостовую: ноги задевают её край"
+  },
+  {
+   "gap": "wall poppy@5",
+   "why": "мак падает из руки на мостовую"
+  }
+ ],
+ "_steps": [
+  {
+   "id": "1",
+   "t": 0
+  }
+ ],
+ "_notes": [
+  "план 3: длинный план с репликой разрезан на 1.33 с ракурсом medium"
+ ],
+ "_beatOf": [
+  0,
+  1,
+  2,
+  2,
+  3,
+  4
+ ],
+ "title": "Крючок: «папа Железный, вставай!»"
+}

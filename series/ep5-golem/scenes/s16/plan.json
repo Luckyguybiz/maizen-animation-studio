@@ -1,0 +1,2057 @@
+{
+ "id": "ep5-s16",
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "cast": {
+  "GOL": {
+   "role": "iron_golem_old",
+   "outfit": 1,
+   "scale": 1.45
+  },
+  "BJJ": {
+   "role": "jj_baby",
+   "outfit": 1,
+   "scale": 0.6
+  },
+  "BMK": {
+   "role": "mikey_baby",
+   "outfit": 1,
+   "scale": 0.6
+  },
+  "VIL": {
+   "role": "villager_vendor",
+   "outfit": 1
+  },
+  "ELD": {
+   "role": "villager_elder",
+   "outfit": 1
+  }
+ },
+ "speakers": {
+  "GOL": {
+   "color": "#aaaaaa"
+  },
+  "BJJ": {
+   "color": "#55ffff"
+  },
+  "BMK": {
+   "color": "#55ff55"
+  },
+  "VIL": {
+   "color": "#ffff55"
+  },
+  "ELD": {
+   "color": "#ffff55"
+  }
+ },
+ "life": {
+  "breath": 0,
+  "sway": 0,
+  "look": 0
+ },
+ "steps": {
+  "look": {
+   "walk": {
+    "arms": 34,
+    "lean": 0,
+    "elbow": 0
+   },
+   "run": {
+    "arms": 70,
+    "lean": 24,
+    "elbow": 45,
+    "dip": 0,
+    "brake": 18
+   }
+  }
+ },
+ "shots": [
+  {
+   "dur": 2.2,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "VIL": {
+     "place": [
+      -64,
+      0,
+      90
+     ],
+     "pose": "carry_front",
+     "face": "calm",
+     "act": [
+      {
+       "t": 0.6,
+       "pose": "jolt_startle",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "пугается"
+      },
+      {
+       "t": 0.8,
+       "walk": [
+        [
+         -64,
+         2
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "VIL",
+    "rig": "wide",
+    "auto": false,
+    "az": -55,
+    "dist": 0.78
+   },
+   "props": [
+    {
+     "kind": "melon_cart",
+     "at": [
+      -60,
+      0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 0.8,
+     "to": [
+      -76,
+      0,
+      -1
+     ],
+     "tm": 0.6,
+     "dur": 1.6,
+     "ease": "in"
+    },
+    {
+     "kind": "melon_cart",
+     "at": [
+      -60,
+      0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 0.8
+    },
+    {
+     "kind": "bucket",
+     "at": [
+      -106,
+      3.75,
+      12
+     ],
+     "yaw": 0,
+     "scale": 0.5
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ],
+   "light": "blocky-sunset"
+  },
+  {
+   "dur": 1.3666666666666667,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BMK": {
+     "place": [
+      -106,
+      12,
+      180,
+      3.75
+     ],
+     "pose": "sit_ground",
+     "face": "calm",
+     "act": [
+      {
+       "t": 0.2,
+       "face": "closed"
+      },
+      {
+       "t": 1.6,
+       "face": "fear"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BMK",
+    "rig": "close",
+    "auto": false,
+    "az": -20,
+    "dist": 0.9
+   },
+   "fx": [
+    {
+     "type": "emote",
+     "on": "BMK",
+     "t": 1.6,
+     "icon": "exclaim",
+     "dur": 0.8,
+     "seed": 262
+    },
+    {
+     "type": "sweat",
+     "on": "BMK",
+     "t": 1.6,
+     "key": "face fear",
+     "auto": true,
+     "seed": 263
+    }
+   ],
+   "light": "blocky-sunset",
+   "gaze": {
+    "on": "BMK",
+    "who": []
+   },
+   "props": [
+    {
+     "kind": "melon_cart",
+     "at": [
+      -60,
+      0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 0.8
+    },
+    {
+     "kind": "bucket",
+     "at": [
+      -106,
+      3.75,
+      12
+     ],
+     "yaw": 0,
+     "scale": 0.5
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 1.9,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BMK": {
+     "place": [
+      -106,
+      12,
+      180,
+      3.75
+     ],
+     "pose": "sit_ground",
+     "face": "calm",
+     "act": [
+      {
+       "t": -1.167,
+       "face": "closed"
+      },
+      {
+       "t": 0.233,
+       "face": "fear"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BMK",
+    "rig": "face",
+    "auto": false,
+    "az": 14,
+    "dist": 1.1,
+    "aim": -0.45
+   },
+   "light": "blocky-sunset",
+   "gaze": {
+    "on": "BMK",
+    "who": []
+   },
+   "continued": true,
+   "fx": [
+    {
+     "type": "emote",
+     "on": "BMK",
+     "t": 0.233,
+     "icon": "exclaim",
+     "dur": 0.8,
+     "seed": 262
+    },
+    {
+     "type": "sweat",
+     "on": "BMK",
+     "t": 0.233,
+     "key": "face fear",
+     "auto": true,
+     "seed": 263
+    }
+   ],
+   "props": [
+    {
+     "kind": "melon_cart",
+     "at": [
+      -60,
+      0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 0.8
+    },
+    {
+     "kind": "bucket",
+     "at": [
+      -106,
+      3.75,
+      12
+     ],
+     "yaw": 0,
+     "scale": 0.5
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 1.4666666666666666,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BMK": {
+     "place": [
+      -106,
+      12,
+      180,
+      3.75
+     ],
+     "pose": "sit_ground",
+     "face": "calm",
+     "act": [
+      {
+       "t": -3.067,
+       "face": "closed"
+      },
+      {
+       "t": -1.667,
+       "face": "fear"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BMK",
+    "rig": "close",
+    "auto": false,
+    "az": -20,
+    "dist": 0.9
+   },
+   "light": "blocky-sunset",
+   "gaze": {
+    "on": "BMK",
+    "who": []
+   },
+   "continued": true,
+   "fx": [
+    {
+     "type": "emote",
+     "on": "BMK",
+     "t": -1.667,
+     "icon": "exclaim",
+     "dur": 0.8,
+     "seed": 262
+    },
+    {
+     "type": "sweat",
+     "on": "BMK",
+     "t": -1.667,
+     "key": "face fear",
+     "auto": true,
+     "seed": 263
+    }
+   ],
+   "props": [
+    {
+     "kind": "melon_cart",
+     "at": [
+      -60,
+      0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 0.8
+    },
+    {
+     "kind": "bucket",
+     "at": [
+      -106,
+      3.75,
+      12
+     ],
+     "yaw": 0,
+     "scale": 0.5
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 4.8,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BJJ": {
+     "place": [
+      -79,
+      3,
+      90
+     ],
+     "pose": "sad_slump",
+     "face": "sad",
+     "act": [
+      {
+       "t": 0.1,
+       "face": "fear"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BJJ",
+    "rig": "face",
+    "auto": false,
+    "az": -55,
+    "dist": 0.9,
+    "aim": -0.45
+   },
+   "fx": [
+    {
+     "type": "sweat",
+     "on": "BJJ",
+     "t": 0.1,
+     "key": "face fear",
+     "auto": true,
+     "seed": 655
+    }
+   ],
+   "light": "blocky-sunset",
+   "gaze": {
+    "on": "BJJ",
+    "who": []
+   },
+   "props": [
+    {
+     "kind": "melon_cart",
+     "at": [
+      -60,
+      0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 0.8
+    },
+    {
+     "kind": "bucket",
+     "at": [
+      -106,
+      3.75,
+      12
+     ],
+     "yaw": 0,
+     "scale": 0.5
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 1.8,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "GOL": {
+     "place": [
+      -86,
+      0,
+      90
+     ],
+     "pose": "stand_neutral",
+     "face": "calm",
+     "act": [
+      {
+       "t": 0,
+       "walk": [
+        [
+         -90.5,
+         2
+        ]
+       ],
+       "dur": 0.9
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "GOL",
+    "rig": "low",
+    "auto": false,
+    "az": -16,
+    "dist": 0.9
+   },
+   "light": "blocky-sunset",
+   "props": [
+    {
+     "kind": "melon_cart",
+     "at": [
+      -60,
+      0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 0.8
+    },
+    {
+     "kind": "bucket",
+     "at": [
+      -106,
+      3.75,
+      12
+     ],
+     "yaw": 0,
+     "scale": 0.5
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 0.9666666666666667,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "GOL": {
+     "place": [
+      -90.5,
+      2,
+      122.829
+     ],
+     "pose": "stand_neutral",
+     "face": "calm",
+     "act": [
+      {
+       "t": 0.6,
+       "pose": "umbrella_up",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "закрывает_рукой"
+      }
+     ]
+    },
+    "BMK": {
+     "place": [
+      -106,
+      12,
+      180,
+      3.75
+     ],
+     "pose": "sit_ground",
+     "face": "fear"
+    }
+   },
+   "cam": {
+    "on": "GOL",
+    "rig": "medium",
+    "auto": false,
+    "az": 85,
+    "dist": 1,
+    "shake": 0.7,
+    "shake_t": 0.8,
+    "back": true
+   },
+   "fx": [
+    {
+     "type": "dust",
+     "on": "GOL",
+     "t": 0.8,
+     "tex": "stone_bricks",
+     "seed": 917
+    },
+    {
+     "type": "crumbs",
+     "on": "GOL",
+     "t": 0.9,
+     "tex": "melon_side",
+     "seed": 918
+    }
+   ],
+   "props": [
+    {
+     "kind": "melon_cart",
+     "at": [
+      -78,
+      0,
+      -1
+     ],
+     "yaw": 90,
+     "scale": 0.8,
+     "to": [
+      -88,
+      0,
+      -0.5
+     ],
+     "tm": 0,
+     "dur": 0.8
+    },
+    {
+     "kind": "melon_cart",
+     "at": [
+      -60,
+      0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 0.8
+    },
+    {
+     "kind": "bucket",
+     "at": [
+      -106,
+      3.75,
+      12
+     ],
+     "yaw": 0,
+     "scale": 0.5
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ],
+   "light": "blocky-sunset",
+   "gaze": {
+    "on": "BMK",
+    "who": [
+     "GOL"
+    ]
+   }
+  },
+  {
+   "dur": 1.4333333333333333,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "GOL": {
+     "place": [
+      -90.5,
+      2,
+      122.829
+     ],
+     "pose": "stand_neutral",
+     "face": "calm",
+     "act": [
+      {
+       "t": -0.367,
+       "pose": "umbrella_up",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "закрывает_рукой"
+      }
+     ]
+    },
+    "BMK": {
+     "place": [
+      -106,
+      12,
+      180,
+      3.75
+     ],
+     "pose": "sit_ground",
+     "face": "fear"
+    }
+   },
+   "cam": {
+    "on": "BMK",
+    "rig": "close",
+    "auto": false,
+    "az": -20,
+    "dist": 0.9
+   },
+   "light": "blocky-sunset",
+   "gaze": {
+    "on": "BMK",
+    "who": [
+     "GOL"
+    ]
+   },
+   "continued": true,
+   "fx": [
+    {
+     "type": "dust",
+     "on": "GOL",
+     "t": -0.167,
+     "tex": "stone_bricks",
+     "seed": 917
+    },
+    {
+     "type": "crumbs",
+     "on": "GOL",
+     "t": -0.067,
+     "tex": "melon_side",
+     "seed": 918
+    }
+   ],
+   "props": [
+    {
+     "kind": "melon_cart",
+     "at": [
+      -88,
+      0,
+      -0.5
+     ],
+     "yaw": 90,
+     "scale": 0.8
+    },
+    {
+     "kind": "melon_cart",
+     "at": [
+      -60,
+      0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 0.8
+    },
+    {
+     "kind": "bucket",
+     "at": [
+      -106,
+      3.75,
+      12
+     ],
+     "yaw": 0,
+     "scale": 0.5
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 1.5333333333333334,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "GOL": {
+     "place": [
+      -90.5,
+      2,
+      -94.97
+     ],
+     "pose": "umbrella_up",
+     "face": "calm",
+     "act": [
+      {
+       "t": 1.2,
+       "pose": "stand_neutral",
+       "dur": 1,
+       "ease": "smooth"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "GOL",
+    "rig": "face",
+    "auto": false,
+    "az": 14,
+    "dist": 1.1,
+    "aim": -0.45,
+    "back": true
+   },
+   "fx": [
+    {
+     "type": "crit",
+     "on": "GOL",
+     "t": 0.3,
+     "seed": 1179
+    },
+    {
+     "type": "smoke",
+     "on": "GOL",
+     "t": 0.5,
+     "seed": 1180
+    }
+   ],
+   "light": "blocky-sunset",
+   "gaze": {
+    "on": "BJJ",
+    "who": [
+     "GOL"
+    ]
+   },
+   "props": [
+    {
+     "kind": "melon_cart",
+     "at": [
+      -60,
+      0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 0.8
+    },
+    {
+     "kind": "bucket",
+     "at": [
+      -106,
+      3.75,
+      12
+     ],
+     "yaw": 0,
+     "scale": 0.5
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 1.5,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "GOL": {
+     "place": [
+      -90.5,
+      2,
+      -94.97
+     ],
+     "pose": "umbrella_up",
+     "face": "calm",
+     "act": [
+      {
+       "t": -0.333,
+       "pose": "stand_neutral",
+       "dur": 1,
+       "ease": "smooth"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "GOL",
+    "rig": "close",
+    "auto": false,
+    "az": -20,
+    "dist": 0.9
+   },
+   "light": "blocky-sunset",
+   "gaze": {
+    "on": "BJJ",
+    "who": [
+     "GOL"
+    ]
+   },
+   "continued": true,
+   "fx": [
+    {
+     "type": "crit",
+     "on": "GOL",
+     "t": -1.233,
+     "seed": 1179
+    },
+    {
+     "type": "smoke",
+     "on": "GOL",
+     "t": -1.033,
+     "seed": 1180
+    }
+   ],
+   "props": [
+    {
+     "kind": "melon_cart",
+     "at": [
+      -60,
+      0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 0.8
+    },
+    {
+     "kind": "bucket",
+     "at": [
+      -106,
+      3.75,
+      12
+     ],
+     "yaw": 0,
+     "scale": 0.5
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 1.6,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "GOL": {
+     "place": [
+      -90.5,
+      2,
+      -94.97
+     ],
+     "pose": "umbrella_up",
+     "face": "calm",
+     "act": [
+      {
+       "t": -1.833,
+       "pose": "stand_neutral",
+       "dur": 1,
+       "ease": "smooth"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "GOL",
+    "rig": "face",
+    "auto": false,
+    "az": 14,
+    "dist": 1.1,
+    "aim": -0.45
+   },
+   "light": "blocky-sunset",
+   "gaze": {
+    "on": "BJJ",
+    "who": [
+     "GOL"
+    ]
+   },
+   "continued": true,
+   "fx": [
+    {
+     "type": "crit",
+     "on": "GOL",
+     "t": -2.733,
+     "seed": 1179
+    },
+    {
+     "type": "smoke",
+     "on": "GOL",
+     "t": -2.533,
+     "seed": 1180
+    }
+   ],
+   "props": [
+    {
+     "kind": "melon_cart",
+     "at": [
+      -60,
+      0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 0.8
+    },
+    {
+     "kind": "bucket",
+     "at": [
+      -106,
+      3.75,
+      12
+     ],
+     "yaw": 0,
+     "scale": 0.5
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 1.6333333333333333,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BMK": {
+     "place": [
+      -106,
+      12,
+      180,
+      3.75
+     ],
+     "pose": "sit_ground",
+     "face": "fear",
+     "act": [
+      {
+       "t": 0.2,
+       "face": "cry"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BMK",
+    "rig": "face",
+    "auto": false,
+    "az": -8,
+    "dist": 0.9,
+    "aim": -0.45
+   },
+   "fx": [
+    {
+     "type": "tears",
+     "on": "BMK",
+     "t": 0.3,
+     "dur": 1.4,
+     "seed": 1572
+    },
+    {
+     "type": "tears",
+     "on": "BMK",
+     "t": 0.2,
+     "dur": 0.9,
+     "key": "face cry",
+     "auto": true,
+     "seed": 1573
+    }
+   ],
+   "light": "blocky-sunset",
+   "gaze": {
+    "on": "BMK",
+    "who": []
+   },
+   "props": [
+    {
+     "kind": "melon_cart",
+     "at": [
+      -60,
+      0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 0.8
+    },
+    {
+     "kind": "bucket",
+     "at": [
+      -106,
+      3.75,
+      12
+     ],
+     "yaw": 0,
+     "scale": 0.5
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 1.4333333333333333,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BMK": {
+     "place": [
+      -106,
+      12,
+      180,
+      3.75
+     ],
+     "pose": "sit_ground",
+     "face": "fear",
+     "act": [
+      {
+       "t": -1.433,
+       "face": "cry"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BMK",
+    "rig": "close",
+    "auto": false,
+    "az": 20,
+    "dist": 0.9
+   },
+   "light": "blocky-sunset",
+   "gaze": {
+    "on": "BMK",
+    "who": []
+   },
+   "continued": true,
+   "fx": [
+    {
+     "type": "tears",
+     "on": "BMK",
+     "t": -1.333,
+     "dur": 1.4,
+     "seed": 1572
+    },
+    {
+     "type": "tears",
+     "on": "BMK",
+     "t": -1.433,
+     "dur": 0.9,
+     "key": "face cry",
+     "auto": true,
+     "seed": 1573
+    }
+   ],
+   "props": [
+    {
+     "kind": "melon_cart",
+     "at": [
+      -60,
+      0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 0.8
+    },
+    {
+     "kind": "bucket",
+     "at": [
+      -106,
+      3.75,
+      12
+     ],
+     "yaw": 0,
+     "scale": 0.5
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 1.6666666666666667,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BMK": {
+     "place": [
+      -106,
+      12,
+      180,
+      3.75
+     ],
+     "pose": "sit_ground",
+     "face": "fear",
+     "act": [
+      {
+       "t": -2.866,
+       "face": "cry"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BMK",
+    "rig": "face",
+    "auto": false,
+    "az": -14,
+    "dist": 1.1,
+    "aim": -0.45
+   },
+   "light": "blocky-sunset",
+   "gaze": {
+    "on": "BMK",
+    "who": []
+   },
+   "continued": true,
+   "fx": [
+    {
+     "type": "tears",
+     "on": "BMK",
+     "t": -2.766,
+     "dur": 1.4,
+     "seed": 1572
+    },
+    {
+     "type": "tears",
+     "on": "BMK",
+     "t": -2.866,
+     "dur": 0.9,
+     "key": "face cry",
+     "auto": true,
+     "seed": 1573
+    }
+   ],
+   "props": [
+    {
+     "kind": "melon_cart",
+     "at": [
+      -60,
+      0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 0.8
+    },
+    {
+     "kind": "bucket",
+     "at": [
+      -106,
+      3.75,
+      12
+     ],
+     "yaw": 0,
+     "scale": 0.5
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 2.033333333333333,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "ELD": {
+     "place": [
+      -96,
+      -12,
+      180
+     ],
+     "pose": "stand_neutral",
+     "face": "calm",
+     "act": [
+      {
+       "t": 0.1,
+       "walk": [
+        [
+         -94.5,
+         -8.5
+        ]
+       ]
+      }
+     ]
+    },
+    "VIL": {
+     "place": [
+      -64,
+      2,
+      66.371
+     ],
+     "pose": "jolt_startle",
+     "face": "calm",
+     "act": [
+      {
+       "t": 0.1,
+       "pose": "carry_front",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "ELD",
+    "eye": [
+     -92,
+     4.85,
+     -0.77
+    ],
+    "look": [
+     -95,
+     4.45,
+     -9
+    ],
+    "fov": 46
+   },
+   "fx": [
+    {
+     "type": "angry",
+     "on": "ELD",
+     "t": 0.9,
+     "seed": 1965
+    }
+   ],
+   "light": "blocky-sunset",
+   "gaze": {
+    "on": "ELD",
+    "who": [
+     "VIL"
+    ]
+   },
+   "props": [
+    {
+     "kind": "melon_cart",
+     "at": [
+      -60,
+      0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 0.8
+    },
+    {
+     "kind": "bucket",
+     "at": [
+      -106,
+      3.75,
+      12
+     ],
+     "yaw": 0,
+     "scale": 0.5
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 4.8,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BJJ": {
+     "place": [
+      -79,
+      3,
+      90
+     ],
+     "pose": "sad_slump",
+     "face": "fear",
+     "act": [
+      {
+       "t": 0.2,
+       "face": "cry"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BJJ",
+    "rig": "face",
+    "auto": false,
+    "az": -55,
+    "dist": 1.1,
+    "aim": -0.45
+   },
+   "fx": [
+    {
+     "type": "tears",
+     "on": "BJJ",
+     "t": 0.2,
+     "dur": 0.9,
+     "key": "face cry",
+     "auto": true,
+     "seed": 2096
+    }
+   ],
+   "light": "blocky-sunset",
+   "gaze": {
+    "on": "BJJ",
+    "who": []
+   },
+   "props": [
+    {
+     "kind": "melon_cart",
+     "at": [
+      -60,
+      0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 0.8
+    },
+    {
+     "kind": "bucket",
+     "at": [
+      -106,
+      3.75,
+      12
+     ],
+     "yaw": 0,
+     "scale": 0.5
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 1.4666666666666666,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BMK": {
+     "place": [
+      -106,
+      12,
+      180,
+      3.75
+     ],
+     "pose": "sit_ground",
+     "face": "cry",
+     "act": [
+      {
+       "t": 0.2,
+       "face": "sad"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BMK",
+    "rig": "face",
+    "auto": false,
+    "az": 8,
+    "dist": 0.9,
+    "aim": -0.45
+   },
+   "light": "blocky-sunset",
+   "gaze": {
+    "on": "BMK",
+    "who": []
+   },
+   "props": [
+    {
+     "kind": "melon_cart",
+     "at": [
+      -60,
+      0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 0.8
+    },
+    {
+     "kind": "bucket",
+     "at": [
+      -106,
+      3.75,
+      12
+     ],
+     "yaw": 0,
+     "scale": 0.5
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 1.7666666666666666,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BMK": {
+     "place": [
+      -106,
+      12,
+      180,
+      3.75
+     ],
+     "pose": "sit_ground",
+     "face": "cry",
+     "act": [
+      {
+       "t": -1.267,
+       "face": "sad"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BMK",
+    "rig": "close",
+    "auto": false,
+    "az": -20,
+    "dist": 0.9
+   },
+   "light": "blocky-sunset",
+   "gaze": {
+    "on": "BMK",
+    "who": []
+   },
+   "continued": true,
+   "props": [
+    {
+     "kind": "melon_cart",
+     "at": [
+      -60,
+      0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 0.8
+    },
+    {
+     "kind": "bucket",
+     "at": [
+      -106,
+      3.75,
+      12
+     ],
+     "yaw": 0,
+     "scale": 0.5
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 3.361,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BMK": {
+     "place": [
+      -106,
+      12,
+      180,
+      3.75
+     ],
+     "pose": "sit_ground",
+     "face": "cry",
+     "act": [
+      {
+       "t": -3.034,
+       "face": "sad"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BMK",
+    "rig": "face",
+    "auto": false,
+    "az": 14,
+    "dist": 1.1,
+    "aim": -0.45
+   },
+   "light": "blocky-sunset",
+   "gaze": {
+    "on": "BMK",
+    "who": []
+   },
+   "continued": true,
+   "props": [
+    {
+     "kind": "melon_cart",
+     "at": [
+      -60,
+      0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 0.8
+    },
+    {
+     "kind": "bucket",
+     "at": [
+      -106,
+      3.75,
+      12
+     ],
+     "yaw": 0,
+     "scale": 0.5
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "t": 0.18,
+   "who": "VIL",
+   "text": "Hmm?! HMM!",
+   "sub": false
+  },
+  {
+   "t": 2.38,
+   "who": "BMK",
+   "text": "Nice evening. Nice bucket. Nothing ever happens at the foun...",
+   "sub": false
+  },
+  {
+   "t": 7.113,
+   "who": "BJJ",
+   "text": "The melon cart! It's rolling! MIKEY! It's rolling at your bucket!",
+   "sub": false
+  },
+  {
+   "t": 11.883,
+   "who": "BJJ",
+   "text": "Papa, GO!",
+   "sub": false
+  },
+  {
+   "t": 13.683,
+   "who": "BMK",
+   "text": "...Oh. I'm alive.",
+   "sub": false
+  },
+  {
+   "t": 16.083,
+   "who": "BJJ",
+   "text": "Papa! You stopped it! With ONE hand! Did you hear that crack?",
+   "sub": false
+  },
+  {
+   "t": 20.747,
+   "who": "BMK",
+   "text": "He saved my bucket. He saved ME. I take back the zombie thing.",
+   "sub": false
+  },
+  {
+   "t": 25.48,
+   "who": "ELD",
+   "text": "HMM! Hmm-hmm-hmm!",
+   "sub": false
+  },
+  {
+   "t": 27.513,
+   "who": "BJJ",
+   "text": "No! He didn't break the cart! He STOPPED the cart! Tell them, Mikey!",
+   "sub": false
+  },
+  {
+   "t": 32.313,
+   "who": "BMK",
+   "text": "They only see smashed melons, JJ. And an old golem standing in them.",
+   "sub": false
+  }
+ ],
+ "captions": [],
+ "audio": {
+  "sources": {
+   "game": "E:/Манйкрафт Анимации Майзен/series/sounds",
+   "voice": "E:/ai-voice/work/ep5"
+  },
+  "cues": [
+   {
+    "t": 0.6,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/minecart/base.ogg",
+    "gain": -4
+   },
+   {
+    "t": 12.033,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/random/door_open.ogg",
+    "gain": -3
+   },
+   {
+    "t": 12.433,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/random/door_open.ogg",
+    "gain": -3
+   }
+  ]
+ },
+ "lens": "hold",
+ "accept": [
+  {
+   "gap": "ground BMK",
+   "why": "черепаха сидит в ведре на краю колодца"
+  },
+  {
+   "gap": "wall BMK",
+   "why": "черепаха сидит в ведре на краю колодца"
+  },
+  {
+   "gap": "wall VIL",
+   "why": "житель толкает тележку с дынями"
+  },
+  {
+   "gap": "wall GOL",
+   "why": "голем руками останавливает тележку"
+  },
+  {
+   "gap": "pause@17",
+   "why": "воздух в конце сцены: пауза для музыки между сценами"
+  },
+  {
+   "gap": "pause@18",
+   "why": "воздух в конце сцены: пауза для музыки между сценами"
+  },
+  {
+   "gap": "pause@19",
+   "why": "воздух в конце сцены: пауза для музыки между сценами"
+  }
+ ],
+ "_steps": [
+  {
+   "id": "1",
+   "t": 0
+  }
+ ],
+ "_notes": [
+  "план 2: длинный план с репликой разрезан на 1.37 с ракурсом close",
+  "план 3: длинный план с репликой разрезан на 3.27 с ракурсом medium",
+  "план 2: поза jolt_startle у VIL держится 6.3 с и дальше (с 0.6 с), через реплики BMK: верни позу после действия (pose rest) или poseBack в опциях стейджера",
+  "план 7: длинный план с репликой разрезан на 0.97 с ракурсом medium",
+  "план 9: длинный план с репликой разрезан на 1.53 с ракурсом medium",
+  "план 10: длинный план с репликой разрезан на 3.03 с ракурсом close",
+  "план 12: длинный план с репликой разрезан на 1.63 с ракурсом medium",
+  "план 13: длинный план с репликой разрезан на 3.07 с ракурсом close",
+  "план 17: длинный план с репликой разрезан на 1.47 с ракурсом medium",
+  "план 18: длинный план с репликой разрезан на 3.23 с ракурсом close"
+ ],
+ "_beatOf": [
+  0,
+  1,
+  1,
+  1,
+  2,
+  3,
+  4,
+  4,
+  5,
+  5,
+  5,
+  6,
+  6,
+  6,
+  7,
+  8,
+  9,
+  9,
+  9
+ ],
+ "shown": [
+  "town"
+ ],
+ "title": "Телега и трещина"
+}

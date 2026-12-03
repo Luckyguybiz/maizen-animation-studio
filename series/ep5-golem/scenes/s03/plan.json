@@ -1,0 +1,1311 @@
+{
+ "id": "ep5-s03",
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "cast": {
+  "BJJ": {
+   "role": "jj_baby",
+   "outfit": 1,
+   "scale": 0.6
+  },
+  "VIL": {
+   "role": "villager_vendor",
+   "outfit": 1
+  },
+  "VIL2": {
+   "role": "villager",
+   "outfit": 1
+  },
+  "ELD": {
+   "role": "villager_elder",
+   "outfit": 1
+  },
+  "BMK": {
+   "role": "mikey_baby",
+   "outfit": 1,
+   "scale": 0.6
+  }
+ },
+ "speakers": {
+  "BJJ": {
+   "color": "#55ffff"
+  },
+  "VIL": {
+   "color": "#ffff55"
+  },
+  "VIL2": {
+   "color": "#ffff55"
+  },
+  "ELD": {
+   "color": "#ffff55"
+  },
+  "BMK": {
+   "color": "#55ff55"
+  }
+ },
+ "life": {
+  "breath": 0,
+  "sway": 0,
+  "look": 0
+ },
+ "steps": {
+  "look": {
+   "walk": {
+    "arms": 34,
+    "lean": 0,
+    "elbow": 0
+   },
+   "run": {
+    "arms": 70,
+    "lean": 24,
+    "elbow": 45,
+    "dip": 0,
+    "brake": 18
+   }
+  }
+ },
+ "shots": [
+  {
+   "dur": 2.2,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "VIL": {
+     "place": [
+      -78,
+      -17,
+      180
+     ],
+     "pose": "carry_front",
+     "face": "worry",
+     "act": [
+      {
+       "t": 0.2,
+       "face": "worry"
+      }
+     ]
+    },
+    "BJJ": {
+     "place": [
+      -78,
+      -17,
+      180,
+      3
+     ],
+     "pose": "sit_ground",
+     "face": "joy"
+    }
+   },
+   "cam": {
+    "on": "VIL",
+    "rig": "wide",
+    "auto": false,
+    "az": -55,
+    "dist": 0.78
+   },
+   "light": "blocky-plain",
+   "gaze": {
+    "on": "VIL",
+    "who": [
+     "BJJ"
+    ]
+   },
+   "props": [
+    {
+     "kind": "basket",
+     "at": [
+      -78,
+      3,
+      -17
+     ],
+     "yaw": 0,
+     "scale": 0.25
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 2.2,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "VIL": {
+     "place": [
+      -78,
+      -17,
+      180
+     ],
+     "pose": "carry_front",
+     "face": "worry"
+    },
+    "VIL2": {
+     "place": [
+      -72,
+      -12,
+      50.194
+     ],
+     "pose": "stand_neutral",
+     "face": "calm",
+     "act": [
+      {
+       "t": 0.8,
+       "pose": "carry_front",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "несёт"
+      },
+      {
+       "t": 0.8,
+       "face": "fear"
+      }
+     ]
+    },
+    "BJJ": {
+     "place": [
+      -78,
+      -17,
+      180,
+      3
+     ],
+     "pose": "sit_ground",
+     "face": "joy",
+     "act": [
+      {
+       "t": 0.2,
+       "fly": [
+        [
+         -75,
+         -14.5,
+         6
+        ],
+        [
+         -72,
+         -12,
+         3
+        ]
+       ],
+       "dur": 0.6
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "VIL",
+    "rig": "medium",
+    "auto": false,
+    "az": -55,
+    "dist": 1,
+    "back": true
+   },
+   "fx": [
+    {
+     "type": "sweat",
+     "on": "VIL2",
+     "t": 0.8,
+     "key": "face fear",
+     "auto": true,
+     "seed": 262
+    }
+   ],
+   "props": [
+    {
+     "kind": "basket",
+     "at": [
+      -78,
+      3,
+      -17
+     ],
+     "yaw": 0,
+     "scale": 0.25,
+     "to": [
+      -72,
+      3,
+      -12
+     ],
+     "tm": 0.2,
+     "dur": 0.6,
+     "arc": 3
+    },
+    {
+     "kind": "basket",
+     "at": [
+      -78,
+      3,
+      -17
+     ],
+     "yaw": 0,
+     "scale": 0.25
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ],
+   "light": "blocky-plain",
+   "gaze": {
+    "on": "BJJ",
+    "who": [
+     "VIL",
+     "VIL2"
+    ]
+   }
+  },
+  {
+   "dur": 2.2,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "VIL2": {
+     "place": [
+      -72,
+      -12,
+      -123.69
+     ],
+     "pose": "carry_front",
+     "face": "fear"
+    },
+    "ELD": {
+     "place": [
+      -66,
+      -8,
+      90
+     ],
+     "pose": "stand_neutral",
+     "face": "calm",
+     "act": [
+      {
+       "t": 0.8,
+       "pose": "carry_front",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "несёт"
+      }
+     ]
+    },
+    "BJJ": {
+     "place": [
+      -78,
+      -17,
+      -126.87,
+      3
+     ],
+     "pose": "sit_ground",
+     "face": "joy",
+     "act": [
+      {
+       "t": 0.2,
+       "fly": [
+        [
+         -68,
+         -9.5,
+         6
+        ],
+        [
+         -64,
+         -7,
+         0.4
+        ]
+       ],
+       "dur": 0.6
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "VIL2",
+    "rig": "medium",
+    "auto": false,
+    "az": -55,
+    "dist": 1,
+    "back": true
+   },
+   "props": [
+    {
+     "kind": "basket",
+     "at": [
+      -72,
+      3,
+      -12
+     ],
+     "yaw": 0,
+     "scale": 0.25,
+     "to": [
+      -64,
+      0,
+      -7
+     ],
+     "tm": 0.2,
+     "dur": 0.6,
+     "arc": 3
+    },
+    {
+     "kind": "basket",
+     "at": [
+      -78,
+      3,
+      -17
+     ],
+     "yaw": 0,
+     "scale": 0.25
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ],
+   "light": "blocky-plain",
+   "gaze": {
+    "on": "ELD",
+    "who": [
+     "VIL2",
+     "BJJ"
+    ]
+   }
+  },
+  {
+   "dur": 1.2333333333333334,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BMK": {
+     "place": [
+      -84,
+      -10,
+      -90
+     ],
+     "pose": "stand_neutral",
+     "face": "calm",
+     "act": [
+      {
+       "t": 0.2,
+       "face": "sad"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BMK",
+    "rig": "face",
+    "auto": false,
+    "az": -8,
+    "dist": 0.9,
+    "aim": -0.45
+   },
+   "light": "blocky-plain",
+   "gaze": {
+    "on": "BMK",
+    "who": []
+   },
+   "props": [
+    {
+     "kind": "basket",
+     "at": [
+      -78,
+      3,
+      -17
+     ],
+     "yaw": 0,
+     "scale": 0.25
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 1.6333333333333333,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BMK": {
+     "place": [
+      -84,
+      -10,
+      -90
+     ],
+     "pose": "stand_neutral",
+     "face": "calm",
+     "act": [
+      {
+       "t": -1.033,
+       "face": "sad"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BMK",
+    "rig": "close",
+    "auto": false,
+    "az": 20,
+    "dist": 0.9
+   },
+   "light": "blocky-plain",
+   "gaze": {
+    "on": "BMK",
+    "who": []
+   },
+   "continued": true,
+   "props": [
+    {
+     "kind": "basket",
+     "at": [
+      -78,
+      3,
+      -17
+     ],
+     "yaw": 0,
+     "scale": 0.25
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 1.4333333333333333,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BMK": {
+     "place": [
+      -84,
+      -10,
+      -90
+     ],
+     "pose": "stand_neutral",
+     "face": "calm",
+     "act": [
+      {
+       "t": -2.666,
+       "face": "sad"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BMK",
+    "rig": "face",
+    "auto": false,
+    "az": -14,
+    "dist": 1.1,
+    "aim": -0.45
+   },
+   "light": "blocky-plain",
+   "gaze": {
+    "on": "BMK",
+    "who": []
+   },
+   "continued": true,
+   "props": [
+    {
+     "kind": "basket",
+     "at": [
+      -78,
+      3,
+      -17
+     ],
+     "yaw": 0,
+     "scale": 0.25
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 2,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "VIL": {
+     "place": [
+      -78,
+      -17,
+      180
+     ],
+     "pose": "carry_front",
+     "face": "worry",
+     "act": [
+      {
+       "t": 0.1,
+       "walk": [
+        [
+         -79.5,
+         -19.5
+        ]
+       ],
+       "gait": "run"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "VIL",
+    "rig": "medium",
+    "auto": false,
+    "az": -55,
+    "dist": 1,
+    "shake": 0.2,
+    "shake_t": 0.9
+   },
+   "fx": [
+    {
+     "type": "crumbs",
+     "on": "VIL",
+     "t": 0.15,
+     "tex": "stone_bricks",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 917
+    },
+    {
+     "type": "kick",
+     "on": "VIL",
+     "t": 0.25,
+     "dur": 1.75,
+     "tex": "stone_bricks",
+     "key": "run",
+     "auto": true,
+     "seed": 918
+    }
+   ],
+   "light": "blocky-plain",
+   "props": [
+    {
+     "kind": "basket",
+     "at": [
+      -78,
+      3,
+      -17
+     ],
+     "yaw": 0,
+     "scale": 0.25
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 0.6,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "VIL2": {
+     "place": [
+      -72,
+      -12,
+      -123.69
+     ],
+     "pose": "carry_front",
+     "face": "fear",
+     "act": [
+      {
+       "t": 0.1,
+       "walk": [
+        [
+         -60,
+         -20
+        ]
+       ],
+       "gait": "run"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "VIL2",
+    "rig": "low",
+    "auto": false,
+    "az": -16,
+    "dist": 0.9,
+    "shake": 0.2,
+    "shake_t": 0.9,
+    "action": true
+   },
+   "fx": [
+    {
+     "type": "crumbs",
+     "on": "VIL2",
+     "t": 0.15,
+     "tex": "stone_bricks",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 1048
+    },
+    {
+     "type": "kick",
+     "on": "VIL2",
+     "t": 0.25,
+     "dur": 1.55,
+     "tex": "stone_bricks",
+     "key": "run",
+     "auto": true,
+     "seed": 1049
+    }
+   ],
+   "light": "blocky-plain",
+   "props": [
+    {
+     "kind": "basket",
+     "at": [
+      -78,
+      3,
+      -17
+     ],
+     "yaw": 0,
+     "scale": 0.25
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 0.5,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "VIL2": {
+     "place": [
+      -72,
+      -12,
+      -123.69
+     ],
+     "pose": "carry_front",
+     "face": "fear",
+     "act": [
+      {
+       "t": -0.5,
+       "walk": [
+        [
+         -60,
+         -20
+        ]
+       ],
+       "gait": "run"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "VIL2",
+    "rig": "medium",
+    "auto": false,
+    "az": 158,
+    "dist": 0.8,
+    "track": true,
+    "action": true
+   },
+   "light": "blocky-plain",
+   "continued": true,
+   "fx": [
+    {
+     "type": "crumbs",
+     "on": "VIL2",
+     "t": -0.45,
+     "tex": "stone_bricks",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 1048
+    },
+    {
+     "type": "kick",
+     "on": "VIL2",
+     "t": -0.35,
+     "dur": 1.55,
+     "tex": "stone_bricks",
+     "key": "run",
+     "auto": true,
+     "seed": 1049
+    }
+   ],
+   "props": [
+    {
+     "kind": "basket",
+     "at": [
+      -78,
+      3,
+      -17
+     ],
+     "yaw": 0,
+     "scale": 0.25
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 0.7,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "VIL2": {
+     "place": [
+      -72,
+      -12,
+      -123.69
+     ],
+     "pose": "carry_front",
+     "face": "fear",
+     "act": [
+      {
+       "t": -1,
+       "walk": [
+        [
+         -60,
+         -20
+        ]
+       ],
+       "gait": "run"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "VIL2",
+    "rig": "medium",
+    "auto": false,
+    "az": -80,
+    "dist": 0.8,
+    "track": true,
+    "action": true
+   },
+   "light": "blocky-plain",
+   "continued": true,
+   "fx": [
+    {
+     "type": "crumbs",
+     "on": "VIL2",
+     "t": -0.95,
+     "tex": "stone_bricks",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 1048
+    },
+    {
+     "type": "kick",
+     "on": "VIL2",
+     "t": -0.85,
+     "dur": 1.55,
+     "tex": "stone_bricks",
+     "key": "run",
+     "auto": true,
+     "seed": 1049
+    }
+   ],
+   "props": [
+    {
+     "kind": "basket",
+     "at": [
+      -78,
+      3,
+      -17
+     ],
+     "yaw": 0,
+     "scale": 0.25
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 1.0333333333333334,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BJJ": {
+     "place": [
+      -78,
+      -17,
+      -126.87,
+      3
+     ],
+     "pose": "sit_ground",
+     "face": "joy",
+     "act": [
+      {
+       "t": 0.3,
+       "face": "cry"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BJJ",
+    "rig": "face",
+    "auto": false,
+    "az": 8,
+    "dist": 0.9,
+    "aim": -0.45
+   },
+   "fx": [
+    {
+     "type": "tears",
+     "on": "BJJ",
+     "t": 0.5,
+     "dur": 1.6,
+     "seed": 1441
+    },
+    {
+     "type": "tears",
+     "on": "BJJ",
+     "t": 0.3,
+     "dur": 0.9,
+     "key": "face cry",
+     "auto": true,
+     "seed": 1442
+    }
+   ],
+   "light": "blocky-plain",
+   "gaze": {
+    "on": "BJJ",
+    "who": []
+   },
+   "props": [
+    {
+     "kind": "basket",
+     "at": [
+      -78,
+      3,
+      -17
+     ],
+     "yaw": 0,
+     "scale": 0.25
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 2.228,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BJJ": {
+     "place": [
+      -78,
+      -17,
+      -126.87,
+      3
+     ],
+     "pose": "sit_ground",
+     "face": "joy",
+     "act": [
+      {
+       "t": -0.733,
+       "face": "cry"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BJJ",
+    "rig": "close",
+    "auto": false,
+    "az": -20,
+    "dist": 0.9
+   },
+   "light": "blocky-plain",
+   "gaze": {
+    "on": "BJJ",
+    "who": []
+   },
+   "continued": true,
+   "fx": [
+    {
+     "type": "tears",
+     "on": "BJJ",
+     "t": -0.533,
+     "dur": 1.6,
+     "seed": 1441
+    },
+    {
+     "type": "tears",
+     "on": "BJJ",
+     "t": -0.733,
+     "dur": 0.9,
+     "key": "face cry",
+     "auto": true,
+     "seed": 1442
+    }
+   ],
+   "props": [
+    {
+     "kind": "basket",
+     "at": [
+      -78,
+      3,
+      -17
+     ],
+     "yaw": 0,
+     "scale": 0.25
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "t": 0.18,
+   "who": "VIL",
+   "text": "Hmm-hmm. Hmm!",
+   "sub": false
+  },
+  {
+   "t": 0.8,
+   "who": "BJJ",
+   "text": "Hi! You smell like bread! Are you my new dad?",
+   "sub": false,
+   "stop": 1.55
+  },
+  {
+   "t": 2.35,
+   "who": "BJJ",
+   "text": "Wheee!",
+   "sub": false
+  },
+  {
+   "t": 4.55,
+   "who": "ELD",
+   "text": "Hmm...",
+   "sub": false
+  },
+  {
+   "t": 5.8,
+   "who": "BJJ",
+   "text": "Hi, purple grandpa!",
+   "sub": false
+  },
+  {
+   "t": 7.36,
+   "who": "BMK",
+   "text": "They're passing him around like a hot potato.",
+   "sub": false
+  },
+  {
+   "t": 11.05,
+   "who": "BMK",
+   "text": "Door one.",
+   "sub": false
+  },
+  {
+   "t": 13.05,
+   "who": "BMK",
+   "text": "Door two.",
+   "sub": false
+  },
+  {
+   "t": 14.88,
+   "who": "BJJ",
+   "text": "Nobody? Not even one?",
+   "sub": false
+  }
+ ],
+ "captions": [],
+ "audio": {
+  "sources": {
+   "game": "E:/Манйкрафт Анимации Майзен/series/sounds",
+   "voice": "E:/ai-voice/work/ep5"
+  },
+  "cues": [
+   {
+    "t": 2.4,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/random/bow.ogg",
+    "gain": -8
+   },
+   {
+    "t": 11.8,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/block/wooden_door/close1.ogg",
+    "gain": -3
+   },
+   {
+    "t": 13.8,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/block/wooden_door/close1.ogg",
+    "gain": -3
+   },
+   {
+    "t": 15.2,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/bass.ogg",
+    "gain": -8
+   }
+  ]
+ },
+ "lens": "hold",
+ "accept": [
+  {
+   "gap": "wall VIL",
+   "why": "корзину с малышом передают из рук в руки"
+  },
+  {
+   "gap": "wall VIL2",
+   "why": "корзину с малышом передают из рук в руки"
+  },
+  {
+   "gap": "wall ELD",
+   "why": "корзину с малышом передают из рук в руки"
+  },
+  {
+   "gap": "wall BJJ",
+   "why": "корзину с малышом передают из рук в руки"
+  },
+  {
+   "gap": "ground BJJ",
+   "why": "малыш сидит в корзине на земле"
+  }
+ ],
+ "_steps": [
+  {
+   "id": "1",
+   "t": 0
+  }
+ ],
+ "_notes": [
+  "план 4: длинный план с репликой разрезан на 1.23 с ракурсом medium",
+  "план 5: длинный план с репликой разрезан на 2.87 с ракурсом close",
+  "план 8: бег разрезан на 0.60 с ракурсом behind",
+  "план 9: бег разрезан на 1.10 с ракурсом side",
+  "план 11: длинный план с репликой разрезан на 1.03 с ракурсом medium"
+ ],
+ "_beatOf": [
+  0,
+  1,
+  2,
+  3,
+  3,
+  3,
+  4,
+  5,
+  5,
+  5,
+  6,
+  6
+ ],
+ "shown": [
+  "town"
+ ],
+ "title": "Горячая картошка"
+}
