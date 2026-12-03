@@ -546,18 +546,45 @@ def night(scene, moon_energy=2.2):
     return sun
 
 
+def _aim_sun(sun, d):
+    """the sun light shines from the preset's sunDirection (sancho: toward the sun, y up)"""
+    v = (C3 @ Vector(d)).normalized()
+    sun.rotation_euler = v.to_track_quat('Z', 'Y').to_euler()
+
+
+def _warm(light):
+    """the colour of the preset's sun: its tint, kept bright (golden, sunset, pink, late afternoon)"""
+    t = (light.get('colorCorrection') or [{}])[0].get('tint') or [255, 255, 255]
+    m = max(t)
+    return tuple(c / m for c in t)
+
+
 def light_scene(scene, light):
     env = os.environ.get
+    preset = str(light.get('preset', ''))
     if is_night(light):
-        night(scene, float(env('MOON', '2.2')))
+        sun = night(scene, float(env('MOON', '2.2')))
+        if light.get('sunDirection'):
+            _aim_sun(sun, light['sunDirection'])
         outdoor(scene, haze=float(env('HAZE', '0.35')), haze_rgb=(40, 56, 104), sky_light=float(env('NSKY', '1.6')),
-                lift=float(env('LIFT', '0.04')), sat=float(env('SAT', '1.1')), sky_tint=(176, 186, 222))
+                lift=float(env('LIFT', '0.04')), sat=float(env('NSAT', '1.35')), sky_tint=(176, 186, 222))
         scene.view_settings.exposure = float(env('NEXPO', '0.0'))
-    else:
-        noon(scene)
-        outdoor(scene, haze=float(env('HAZE', '0.5')), sky_light=float(env('SKY', '2.4')),
-                lift=float(env('LIFT', '0.03')), sat=float(env('SAT', '1.15')))
-        scene.view_settings.exposure = float(env('EXPO', '-0.5'))
+        return
+    sun = noon(scene)
+    warm = any(k in preset for k in ('golden', 'sunset', 'pink', 'late'))
+    if light.get('sunDirection') and warm:
+        # an evening: the sun low from the preset's side, its warm colour, a warm horizon; the sky stays blue above
+        _aim_sun(sun, light['sunDirection'])
+        sun.data.color = _warm(light)
+        sun.data.energy = 4.2 * float(light.get('brightness', 3)) / 3
+        ramp = next(n for n in scene.world.node_tree.nodes if n.bl_idname == 'ShaderNodeValToRGB')
+        srgb = lambda c: tuple(((v / 255) ** 2.2) for v in c) + (1.0,)
+        hz = {'golden': (250, 214, 168), 'sunset': (252, 188, 150), 'pink': (250, 190, 206), 'late': (214, 220, 240)}
+        ramp.color_ramp.elements[0].color = srgb(next(v for k, v in hz.items() if k in preset))
+    outdoor(scene, haze=float(env('HAZE', '0.5')), sky_light=float(env('SKY', '2.4')),
+            lift=float(env('LIFT', '0.03')), sat=float(env('SAT', '1.15')),
+            **({'haze_rgb': (236, 206, 186), 'sky_tint': (236, 222, 214)} if warm else {}))
+    scene.view_settings.exposure = float(env('EXPO', '-0.5'))
 
 
 def fast(scene, level):

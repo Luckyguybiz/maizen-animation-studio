@@ -54,7 +54,10 @@ def main(a):
             print(name, 'готово раньше, план не новее: пропуск')
             continue
         t0 = time.time()
-        cmd = ['node', os.path.join(ROOT, 'studio', 'bin', 'gpu.mjs'), 'run', '--session', session, '--label', f'blender {name}', '--',
+        # --stage render: the film is production (an engineer's ticket on the default stage 'gpu' is an experiment and
+        # waits until the queue has no production at all: 03.12 the light checks waited 45 min behind the sheets)
+        cmd = ['node', os.path.join(ROOT, 'studio', 'bin', 'gpu.mjs'), 'run', '--session', session, '--label', f'blender {name}',
+               '--stage', 'render', '--scene', f'{os.path.basename(film)}/{name}', '--',
                sys.executable, os.path.join(ENGINE, 'blender_plan.py'), plan, '--lib', os.path.join(film, 'lib'),
                '--samples', opt('--samples', '4'), '--fast', opt('--fast', '1'), '--out', out, '--sheet', os.path.join(out_dir, f'{name}.jpg')]
         r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, encoding='utf-8', errors='replace')
