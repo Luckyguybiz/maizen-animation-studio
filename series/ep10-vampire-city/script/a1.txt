@@ -127,16 +127,16 @@ put MIK 2,4,0 stand_worried fear
 put VAMP1 off
 put VAMP2 off
 put VAMP3 off
-beat point JJ dur=2.2 cast=JJ,MIK eye=-6,3.5,11 look=0,2.6,2 fov=55 noauto | JJ pose push_hands @0.1 why=держит_дверь | snd block/wooden_door/close1 @0.2 -2 | MIK walk 1,2 @0.5 dur=0.5 | MIK pose reach_window @1.1 why=тянется_к_окну_или_лампе | snd random/click @1.5 -4
-beat medium MIK cast=MIK | set MIK at=1.5,2.4,160 pose=stand_worried | MIK hold key | MIK face smug @0.2 | MIK pose stuff_back @0.9 why=прячет_ключ | MIK: Locked! And the key goes... in my shell.
-beat close JJ cast=JJ | set JJ at=-2,3,0 pose=stand_worried | JJ face joy @0.1 | JJ: Mikey, that's actually smart!
+beat point JJ dur=2.2 cast=JJ,MIK eye=-6,3.5,11 look=0,2.6,2 fov=55 noauto | JJ pose push_hands @0.1 why=держит_дверь | snd block/wooden_door/close1 @0.2 -2 | MIK walk 1,2 @0.5 dur=0.5 | MIK pose reach_window @1.1 why=тянется_к_окну_или_лампе | snd random/click @1.5 -4 | MIK pose stand_worried @1.6 why=запер_и_оборачивается | MIK turn 180 @1.6 why=запер_и_оборачивается
+beat point MIK cast=MIK eye=2.4,4.3,8 look=1.5,3.3,2.4 fov=42 noauto | set MIK at=1.5,2.4,160 pose=stand_worried | MIK hold key | MIK face smug @0.2 | MIK pose stuff_back @0.9 why=прячет_ключ | MIK: Locked! And the key goes... in my shell.
+beat point JJ cast=JJ eye=-2,4.3,8.5 look=-2,3.4,3 fov=40 noauto | set JJ at=-2,3,0 pose=stand_worried | JJ face joy @0.1 | JJ: Mikey, that's actually smart!
 beat low MIK dur=1.6 cast=MIK | MIK pose proud_chest_out @0.2 why=гордится | MIK face smug @0.1 | snd random/levelup @0.3 -10
-beat point JJ dur=2.4 cast=JJ,MIK eye=3,2.5,28 look=0,2.6,4 fov=50 noauto | prop school_door 0,0,-0.4 0 1 to=0,3,22 tm=0.4 dur=0.6 arc=4 spin=260 | snd random/explode1 @0.4 -4 | fx dust JJ @0.4 tex=oak_planks | cam shake=0.7 shake_t=0.4 | JJ pose flung_back @0.5 why=отброшен | MIK pose flung_back @0.5 why=отброшен | JJ walk -5,10 @0.5 dur=0.5 | MIK walk 5,11 @0.5 dur=0.5
+beat point JJ dur=2.4 cast=JJ,MIK eye=3,2.5,28 look=0,2.6,4 fov=50 noauto | prop school_door 0,0,-0.4 0 1 to=0,0.2,20 tm=0.4 dur=0.6 arc=4 spin=260 | snd random/explode1 @0.4 -4 | fx dust JJ @0.4 tex=oak_planks | cam shake=0.7 shake_t=0.4 | JJ pose flung_back @0.5 why=отброшен | MIK pose cower @0.5 why=закрывается_от_двери | JJ walk -5,10 @0.5 dur=0.5 | MIK walk 5,11 @0.5 dur=0.5
 accept slide JJ 5 дверь вылетает и отбрасывает героев: ступни едут вместе с телом
 accept slide MIK 5 дверь вылетает и отбрасывает героев
 beat point VAMP2 dur=2.2 cast=VAMP1,VAMP2,VAMP3 eye=1,4.5,16 look=0,2.8,2 fov=52 noauto | set VAMP2 at=0,0.2,180 pose=vamp_creep face=smug | set VAMP1 at=-2.3,2.6,180 pose=vamp_creep face=smug | set VAMP3 at=2.3,2.6,180 pose=vamp_creep face=smug | VAMP2 walk 0,4.5 @0.2 dur=1.6 | VAMP1 walk -3.5,2.5 @0.4 dur=1.4 | VAMP3 walk 3.5,2.5 @0.5 dur=1.4 | fx smoke VAMP2 @0.1 | snd mob/villager/idle2 @0.6 -4
 beat face MIK cast=MIK | set MIK at=5,11,0 pose=sit_ground face=fear | MIK: They don't USE keys.
-beat point JJ dur=2.2 cast=JJ,MIK eye=1,3,36 look=0,2.6,16 fov=55 noauto | set JJ at=-5,10,0 pose=sit_ground | JJ pose stand_worried @0.2 why=встаёт_бежать | MIK pose stand_worried @0.3 why=встаёт_бежать | JJ walk -8,25 run @0.3 dur=1.6 | MIK walk 6,25 run @0.4 dur=1.6
+beat point JJ dur=2.2 cast=JJ,MIK eye=1,4.5,36 look=0,2.6,16 fov=55 noauto | set JJ at=-5,10,0 pose=sit_ground | JJ pose stand_worried @0.2 why=встаёт_бежать | MIK pose stand_worried @0.3 why=встаёт_бежать | JJ walk -8,25 run @0.3 dur=1.6 | MIK walk 6,25 run @0.4 dur=1.6
 accept wall JJ 5 вылетевшая дверь сбивает JJ
 accept wall MIK 5 вылетевшая дверь сбивает Майки
 accept wall JJ 8 JJ вскакивает с земли

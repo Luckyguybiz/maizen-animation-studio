@@ -116,6 +116,19 @@
        "dur": 0.35,
        "ease": "smooth",
        "why": "тянется_к_окну_или_лампе"
+      },
+      {
+       "t": 1.6,
+       "pose": "stand_worried",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "запер_и_оборачивается"
+      },
+      {
+       "t": 1.6,
+       "turn": 180,
+       "dur": 0.35,
+       "why": "запер_и_оборачивается"
       }
      ]
     }
@@ -138,7 +151,7 @@
    "props": []
   },
   {
-   "dur": 1.4,
+   "dur": 4.3,
    "at": [
     0,
     0,
@@ -177,123 +190,23 @@
    },
    "cam": {
     "on": "MIK",
-    "rig": "close",
-    "auto": false,
-    "az": 40,
-    "dist": 0.9
+    "eye": [
+     1252.4,
+     4.3,
+     195.5
+    ],
+    "look": [
+     1251.5,
+     3.3,
+     189.9
+    ],
+    "fov": 42
    },
    "light": "blocky-day",
    "gaze": {
     "on": "MIK",
     "who": []
    },
-   "props": []
-  },
-  {
-   "dur": 1.4333333333333333,
-   "at": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "actors": {
-    "MIK": {
-     "place": [
-      1251.5,
-      189.9,
-      160
-     ],
-     "pose": "stand_worried",
-     "face": "fear",
-     "props": [
-      {
-       "kind": "key",
-       "hand": "Right"
-      }
-     ],
-     "act": [
-      {
-       "t": -1.2,
-       "face": "smug"
-      },
-      {
-       "t": -0.5,
-       "pose": "stuff_back",
-       "dur": 0.35,
-       "ease": "smooth",
-       "why": "прячет_ключ"
-      }
-     ]
-    }
-   },
-   "cam": {
-    "on": "MIK",
-    "rig": "face",
-    "auto": false,
-    "az": 14,
-    "dist": 1.1,
-    "aim": -0.45
-   },
-   "light": "blocky-day",
-   "gaze": {
-    "on": "MIK",
-    "who": []
-   },
-   "continued": true,
-   "props": []
-  },
-  {
-   "dur": 1.4666666666666666,
-   "at": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "actors": {
-    "MIK": {
-     "place": [
-      1251.5,
-      189.9,
-      160
-     ],
-     "pose": "stand_worried",
-     "face": "fear",
-     "props": [
-      {
-       "kind": "key",
-       "hand": "Right"
-      }
-     ],
-     "act": [
-      {
-       "t": -2.633,
-       "face": "smug"
-      },
-      {
-       "t": -1.933,
-       "pose": "stuff_back",
-       "dur": 0.35,
-       "ease": "smooth",
-       "why": "прячет_ключ"
-      }
-     ]
-    }
-   },
-   "cam": {
-    "on": "MIK",
-    "rig": "close",
-    "auto": false,
-    "az": -20,
-    "dist": 0.9
-   },
-   "light": "blocky-day",
-   "gaze": {
-    "on": "MIK",
-    "who": []
-   },
-   "continued": true,
    "props": []
   },
   {
@@ -323,11 +236,17 @@
    },
    "cam": {
     "on": "JJ",
-    "rig": "face",
-    "auto": false,
-    "az": 55,
-    "dist": 1.1,
-    "aim": -0.45
+    "eye": [
+     1248,
+     4.3,
+     196
+    ],
+    "look": [
+     1248,
+     3.4,
+     190.5
+    ],
+    "fov": 40
    },
    "fx": [
     {
@@ -337,7 +256,7 @@
      "count": 4,
      "key": "face joy",
      "auto": true,
-     "seed": 655
+     "seed": 393
     }
    ],
    "light": "blocky-day",
@@ -449,10 +368,10 @@
      "act": [
       {
        "t": 0.5,
-       "pose": "flung_back",
+       "pose": "cower",
        "dur": 0.35,
        "ease": "smooth",
-       "why": "отброшен"
+       "why": "закрывается_от_двери"
       },
       {
        "t": 0.5,
@@ -489,7 +408,7 @@
      "on": "JJ",
      "t": 0.4,
      "tex": "oak_planks",
-     "seed": 917
+     "seed": 655
     }
    ],
    "props": [
@@ -504,8 +423,8 @@
      "scale": 1,
      "to": [
       1250,
-      3,
-      209.5
+      0.2,
+      207.5
      ],
      "tm": 0.4,
      "dur": 0.6,
@@ -607,7 +526,7 @@
      "type": "smoke",
      "on": "VAMP2",
      "t": 0.1,
-     "seed": 1048
+     "seed": 786
     }
    ],
    "light": "blocky-day",
@@ -653,7 +572,7 @@
      "t": 0.05,
      "key": "face fear",
      "auto": true,
-     "seed": 1179
+     "seed": 917
     }
    ],
    "light": "blocky-day",
@@ -708,7 +627,7 @@
      "t": -1.017,
      "key": "face fear",
      "auto": true,
-     "seed": 1179
+     "seed": 917
     }
    ],
    "props": []
@@ -791,7 +710,7 @@
     "on": "JJ",
     "eye": [
      1251,
-     3,
+     4.5,
      223.5
     ],
     "look": [
@@ -812,7 +731,7 @@
      "up": 4.5,
      "key": "run",
      "auto": true,
-     "seed": 1441
+     "seed": 1179
     },
     {
      "type": "kick",
@@ -822,7 +741,7 @@
      "tex": "stone_bricks",
      "key": "run",
      "auto": true,
-     "seed": 1442
+     "seed": 1180
     },
     {
      "type": "crumbs",
@@ -834,7 +753,7 @@
      "up": 4.5,
      "key": "run",
      "auto": true,
-     "seed": 1443
+     "seed": 1181
     },
     {
      "type": "kick",
@@ -844,7 +763,7 @@
      "tex": "stone_bricks",
      "key": "run",
      "auto": true,
-     "seed": 1444
+     "seed": 1182
     },
     {
      "type": "dust",
@@ -854,7 +773,7 @@
      "count": 3,
      "key": "brake",
      "auto": true,
-     "seed": 1445
+     "seed": 1183
     },
     {
      "type": "dust",
@@ -864,7 +783,7 @@
      "count": 3,
      "key": "brake",
      "auto": true,
-     "seed": 1446
+     "seed": 1184
     }
    ],
    "light": "blocky-day",
@@ -936,43 +855,43 @@
  "lens": "hold",
  "accept": [
   {
-   "gap": "slide JJ@7",
+   "gap": "slide JJ@5",
    "why": "дверь вылетает и отбрасывает героев: ступни едут вместе с телом"
   },
   {
-   "gap": "slide MIK@7",
+   "gap": "slide MIK@5",
    "why": "дверь вылетает и отбрасывает героев"
   },
   {
-   "gap": "wall JJ@7",
+   "gap": "wall JJ@5",
    "why": "вылетевшая дверь сбивает JJ"
   },
   {
-   "gap": "wall MIK@7",
+   "gap": "wall MIK@5",
    "why": "вылетевшая дверь сбивает Майки"
   },
   {
-   "gap": "wall JJ@11",
+   "gap": "wall JJ@9",
    "why": "JJ вскакивает с земли"
   },
   {
-   "gap": "wall MIK@11",
+   "gap": "wall MIK@9",
    "why": "Майки вскакивает с земли"
   },
   {
-   "gap": "slide MIK@9",
+   "gap": "slide MIK@7",
    "why": "Майки сидит на земле после удара двери"
   },
   {
-   "gap": "slide MIK@10",
+   "gap": "slide MIK@8",
    "why": "Майки сидит на земле после удара двери"
   },
   {
-   "gap": "pause@7",
+   "gap": "pause@5",
    "why": "герои лежат после удара двери"
   },
   {
-   "gap": "ground JJ@11",
+   "gap": "ground JJ@9",
    "why": "JJ встаёт с земли и бежит"
   }
  ],
@@ -983,14 +902,10 @@
   }
  ],
  "_notes": [
-  "план 2: длинный план с репликой разрезан на 1.40 с ракурсом close",
-  "план 3: длинный план с репликой разрезан на 2.83 с ракурсом medium",
-  "план 9: длинный план с репликой разрезан на 1.07 с ракурсом medium"
+  "план 7: длинный план с репликой разрезан на 1.07 с ракурсом medium"
  ],
  "_beatOf": [
   0,
-  1,
-  1,
   1,
   2,
   3,
