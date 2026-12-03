@@ -1428,7 +1428,15 @@
       14.036
      ],
      "pose": "pull_back",
-     "face": "surprise"
+     "face": "surprise",
+     "act": [
+      {
+       "t": 1.4,
+       "pose": "run_scared",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
+     ]
     },
     "GRD": {
      "place": [
@@ -1540,7 +1548,7 @@
       6,
       71.565
      ],
-     "pose": "pull_back",
+     "pose": "run_scared",
      "face": "surprise"
     },
     "GRD": {
@@ -1699,7 +1707,7 @@
       6,
       71.565
      ],
-     "pose": "pull_back",
+     "pose": "run_scared",
      "face": "surprise",
      "act": [
       {
@@ -1718,7 +1726,15 @@
       -135
      ],
      "pose": "jolt_startle",
-     "face": "anger"
+     "face": "anger",
+     "act": [
+      {
+       "t": 1.3,
+       "pose": "stand_neutral",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
+     ]
     }
    },
    "cam": {
@@ -1827,7 +1843,15 @@
       45
      ],
      "pose": "pull_back",
-     "face": "surprise"
+     "face": "surprise",
+     "act": [
+      {
+       "t": 0.1,
+       "pose": "run_scared",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
+     ]
     },
     "GRD": {
      "place": [
@@ -1835,7 +1859,7 @@
       0,
       -135
      ],
-     "pose": "jolt_startle",
+     "pose": "stand_neutral",
      "face": "anger",
      "act": [
       {
@@ -1983,7 +2007,7 @@
       6,
       45
      ],
-     "pose": "pull_back",
+     "pose": "run_scared",
      "face": "surprise",
      "act": [
       {
@@ -2006,7 +2030,15 @@
       -63.435
      ],
      "pose": "scared_hands_up",
-     "face": "fear"
+     "face": "fear",
+     "act": [
+      {
+       "t": 0.7,
+       "pose": "stand_neutral",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
+     ]
     }
    },
    "cam": {
@@ -2260,6 +2292,18 @@
    "why": "подбегает к рычагу"
   },
   {
+   "gap": "slide MIKP@9",
+   "why": "поза действия возвращается сама (poseBack 2.5 с): ступни встают на место"
+  },
+  {
+   "gap": "slide MIKP@11",
+   "why": "поза действия возвращается сама (poseBack 2.5 с): ступни встают на место"
+  },
+  {
+   "gap": "slide MIKP@12",
+   "why": "поза действия возвращается сама (poseBack 2.5 с): ступни встают на место"
+  },
+  {
    "gap": "pause@13",
    "why": "воздух в конце сцены: пауза для музыки между сценами (оглядки сняты)"
   },
@@ -2284,7 +2328,8 @@
  ],
  "_notes": [
   "план 1: бег разрезан на 0.60 с ракурсом behind",
-  "план 2: бег разрезан на 1.10 с ракурсом side"
+  "план 2: бег разрезан на 1.10 с ракурсом side",
+  "план 12: поза pull_back у MIKP держится 4.0 с и дальше (с 19.0 с): верни позу после действия (pose rest) или poseBack в опциях стейджера"
  ],
  "_beatOf": [
   0,

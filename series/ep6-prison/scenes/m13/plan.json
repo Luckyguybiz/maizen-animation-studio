@@ -1807,7 +1807,15 @@
       68.199
      ],
      "pose": "throw_up_r",
-     "face": "smug"
+     "face": "smug",
+     "act": [
+      {
+       "t": 0.7,
+       "pose": "sneak",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
+     ]
     },
     "SISP": {
      "place": [
@@ -1958,7 +1966,7 @@
       4,
       68.199
      ],
-     "pose": "throw_up_r",
+     "pose": "sneak",
      "face": "smug",
      "act": [
       {
@@ -2181,7 +2189,7 @@
       4,
       68.199
      ],
-     "pose": "throw_up_r",
+     "pose": "sneak",
      "face": "smug",
      "act": [
       {
@@ -2406,7 +2414,7 @@
       4,
       68.199
      ],
-     "pose": "throw_up_r",
+     "pose": "sneak",
      "face": "smug",
      "act": [
       {
@@ -2679,6 +2687,10 @@
  },
  "lens": "hold",
  "accept": [
+  {
+   "gap": "slide MIKP@14",
+   "why": "поза действия возвращается сама (poseBack 2.5 с): ступни встают на место"
+  },
   {
    "gap": "slide MIKP@15",
    "why": "резкая смена позы: ступни сдвигаются на долю шага"

@@ -33,6 +33,9 @@ beat close MIKP | MIKP pose pull_back @0.2 why=тянет | snd random/wood_clic
 beat wide GRD dur=2.0 | GRD pose scared_hands_up @0.2 why=пугается | GRD face fear @0.2 | GRD: Hmm?! Hmm-hmm! | fx flash GRD @0.4 color=255,40,60 | snd mob/villager/hit1 @0.4 -6
 beat wide JJP dur=2.0 | JJP walk 100,0 run @0.1 dur=1.2 | MIKP walk 100,4 run @0.2 dur=1.2 | JJP@0.2: To her Control Room!
 accept slide MIKP 6 подбегает к рычагу
+accept slide MIKP 7 поза действия возвращается сама (poseBack 2.5 с): ступни встают на место
+accept slide MIKP 9 поза действия возвращается сама (poseBack 2.5 с): ступни встают на место
+accept slide MIKP 10 поза действия возвращается сама (poseBack 2.5 с): ступни встают на место
 accept pause - 11 воздух в конце сцены: пауза для музыки между сценами (оглядки сняты)
 
 === m11 | Розовый штаб и громкоговоритель (из s18-s19) | light=blocky-plain set=vault_open ground=stone_bricks
@@ -80,4 +83,5 @@ beat wide JJP dur=2.0 | JJP pose flinch @0.3 why=пугается | JJP drop | p
 beat medium SISP | SISP pose hands_on_hips @0.2 why=по_действию | SISP face smug @0.2 | GRD walk 106,-4 @0.3 dur=0.6 | SISP: [laughs] Back to the Pink Cell. FOREVER!
 beat face JJP | JJP face fear @0.1 | JJP: [whispers] Mikey... one last trick? | snd note/bassattack @0.8 -3
 accept slide MIKP 3 бросает торт с размаха
+accept slide MIKP 4 поза действия возвращается сама (poseBack 2.5 с): ступни встают на место
 accept pause - 9 воздух в конце сцены: обрыв акта, пауза для музыки
