@@ -218,7 +218,7 @@
    ]
   },
   {
-   "dur": 1.5666666666666667,
+   "dur": 3.3333333333333335,
    "at": [
     0,
     0,
@@ -294,126 +294,6 @@
      "GRD"
     ]
    },
-   "props": [
-    {
-     "kind": "warden_desk",
-     "at": [
-      126.5,
-      0,
-      -2
-     ],
-     "yaw": -90,
-     "scale": 0.75
-    },
-    {
-     "kind": "book_pedestal",
-     "at": [
-      124,
-      0,
-      14
-     ],
-     "yaw": 0,
-     "scale": 0.65
-    },
-    {
-     "kind": "alarm_lamp",
-     "at": [
-      104,
-      0,
-      -24
-     ],
-     "yaw": 0,
-     "scale": 0.75
-    },
-    {
-     "kind": "alarm_lamp",
-     "at": [
-      104,
-      0,
-      24
-     ],
-     "yaw": 0,
-     "scale": 0.75
-    }
-   ]
-  },
-  {
-   "dur": 1.7666666666666666,
-   "at": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "actors": {
-    "JJP": {
-     "place": [
-      114,
-      12,
-      -3.576
-     ],
-     "pose": "stand_worried",
-     "face": "fear"
-    },
-    "MIKP": {
-     "place": [
-      115,
-      -4,
-      108.435
-     ],
-     "pose": "cower",
-     "face": "fear",
-     "act": [
-      {
-       "t": -1.467,
-       "face": "fear"
-      }
-     ]
-    },
-    "SISP": {
-     "place": [
-      108,
-      1,
-      -54.462
-     ],
-     "pose": "evil_rub_hands",
-     "face": "anger"
-    },
-    "GRD": {
-     "place": [
-      105,
-      -6,
-      -101.31
-     ],
-     "pose": "stand_neutral",
-     "face": "anger"
-    }
-   },
-   "cam": {
-    "on": "MIKP",
-    "rig": "close",
-    "auto": false,
-    "az": 20,
-    "dist": 0.9
-   },
-   "light": "blocky-plain",
-   "gaze": {
-    "on": "MIKP",
-    "who": [
-     "JJP",
-     "SISP",
-     "GRD"
-    ]
-   },
-   "continued": true,
-   "fx": [
-    {
-     "type": "sweat",
-     "on": "MIKP",
-     "t": -1.267,
-     "seed": 262
-    }
-   ],
    "props": [
     {
      "kind": "warden_desk",
@@ -653,7 +533,7 @@
      1
     ],
     "fov": 40,
-    "talk": 4,
+    "talk": 3,
     "alt": {
      "eye": [
       109.523,
@@ -783,7 +663,7 @@
     "on": "SISP",
     "rig": "close",
     "auto": false,
-    "az": -20,
+    "az": 20,
     "dist": 0.9
    },
    "props": [
@@ -926,7 +806,7 @@
     "on": "JJP",
     "rig": "face",
     "auto": false,
-    "az": 14,
+    "az": -14,
     "dist": 1.1,
     "aim": -0.45
    },
@@ -935,7 +815,7 @@
      "type": "sweat",
      "on": "JJP",
      "t": 0.4,
-     "seed": 917
+     "seed": 786
     }
    ],
    "light": "blocky-plain",
@@ -1059,7 +939,7 @@
     "on": "JJP",
     "rig": "close",
     "auto": false,
-    "az": -20,
+    "az": 20,
     "dist": 0.9
    },
    "light": "blocky-plain",
@@ -1077,7 +957,7 @@
      "type": "sweat",
      "on": "JJP",
      "t": -1.1,
-     "seed": 917
+     "seed": 786
     }
    ],
    "props": [
@@ -1194,7 +1074,7 @@
     "on": "SISP",
     "rig": "low",
     "auto": false,
-    "az": 16,
+    "az": -16,
     "dist": 0.9
    },
    "fx": [
@@ -1206,7 +1086,7 @@
      "count": 5,
      "gap": 0.1,
      "flight": 0.5,
-     "seed": 1179
+     "seed": 1048
     }
    ],
    "light": "blocky-plain",
@@ -1473,7 +1353,7 @@
     "on": "SISP",
     "rig": "close",
     "auto": false,
-    "az": 20,
+    "az": -20,
     "dist": 0.9
    },
    "light": "blocky-plain",
@@ -1594,7 +1474,7 @@
     "on": "JJP",
     "rig": "face",
     "auto": false,
-    "az": -8,
+    "az": 8,
     "dist": 0.9,
     "aim": -0.45
    },
@@ -1717,7 +1597,7 @@
     "on": "JJP",
     "rig": "close",
     "auto": false,
-    "az": 20,
+    "az": -20,
     "dist": 0.9
    },
    "light": "blocky-plain",
@@ -1869,19 +1749,19 @@
  "lens": "hold",
  "accept": [
   {
+   "gap": "slide MIKP@3",
+   "why": "бросает торт с размаха"
+  },
+  {
    "gap": "slide MIKP@4",
    "why": "бросает торт с размаха"
   },
   {
-   "gap": "slide MIKP@5",
-   "why": "бросает торт с размаха"
-  },
-  {
-   "gap": "pause@12",
+   "gap": "pause@11",
    "why": "воздух в конце сцены: обрыв акта, пауза для музыки"
   },
   {
-   "gap": "pause@13",
+   "gap": "pause@12",
    "why": "воздух в конце сцены: обрыв акта, пауза для музыки"
   },
   {
@@ -1896,15 +1776,13 @@
   }
  ],
  "_notes": [
-  "план 2: длинный план с репликой разрезан на 1.57 с ракурсом medium",
-  "план 4: разговор MIKP 2.2 с разрезан на 2 планов: слушатель SISP, общий план, говорящий",
-  "план 6: объектив close заменён на medium: поза cop_stop кидает руки к объективу",
-  "план 7: длинный план с репликой разрезан на 1.50 с ракурсом medium",
-  "план 12: длинный план с репликой разрезан на 1.17 с ракурсом medium"
+  "план 3: разговор MIKP 2.2 с разрезан на 2 планов: слушатель SISP, общий план, говорящий",
+  "план 5: объектив close заменён на medium: поза cop_stop кидает руки к объективу",
+  "план 6: длинный план с репликой разрезан на 1.50 с ракурсом medium",
+  "план 11: длинный план с репликой разрезан на 1.17 с ракурсом medium"
  ],
  "_beatOf": [
   0,
-  1,
   1,
   2,
   2,
