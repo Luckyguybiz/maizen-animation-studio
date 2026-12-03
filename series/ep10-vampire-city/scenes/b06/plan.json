@@ -533,7 +533,7 @@
    "props": []
   },
   {
-   "dur": 1.0666666666666667,
+   "dur": 2.2666666666666666,
    "at": [
     0,
     0,
@@ -559,11 +559,17 @@
    },
    "cam": {
     "on": "MIK",
-    "rig": "face",
-    "auto": false,
-    "az": 8,
-    "dist": 0.9,
-    "aim": -0.45
+    "eye": [
+     1255.5,
+     3.4,
+     203.5
+    ],
+    "look": [
+     1255,
+     2.3,
+     198.5
+    ],
+    "fov": 40
    },
    "fx": [
     {
@@ -580,56 +586,6 @@
     "on": "MIK",
     "who": []
    },
-   "props": []
-  },
-  {
-   "dur": 1.2,
-   "at": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "actors": {
-    "MIK": {
-     "place": [
-      1255,
-      198.5,
-      0
-     ],
-     "pose": "sit_ground",
-     "face": "fear",
-     "props": [
-      {
-       "kind": "key",
-       "hand": "Right"
-      }
-     ]
-    }
-   },
-   "cam": {
-    "on": "MIK",
-    "rig": "close",
-    "auto": false,
-    "az": -20,
-    "dist": 0.9
-   },
-   "light": "blocky-day",
-   "gaze": {
-    "on": "MIK",
-    "who": []
-   },
-   "continued": true,
-   "fx": [
-    {
-     "type": "sweat",
-     "on": "MIK",
-     "t": -1.017,
-     "key": "face fear",
-     "auto": true,
-     "seed": 917
-    }
-   ],
    "props": []
   },
   {
@@ -731,7 +687,7 @@
      "up": 4.5,
      "key": "run",
      "auto": true,
-     "seed": 1179
+     "seed": 1048
     },
     {
      "type": "kick",
@@ -741,7 +697,7 @@
      "tex": "stone_bricks",
      "key": "run",
      "auto": true,
-     "seed": 1180
+     "seed": 1049
     },
     {
      "type": "crumbs",
@@ -753,7 +709,7 @@
      "up": 4.5,
      "key": "run",
      "auto": true,
-     "seed": 1181
+     "seed": 1050
     },
     {
      "type": "kick",
@@ -763,7 +719,7 @@
      "tex": "stone_bricks",
      "key": "run",
      "auto": true,
-     "seed": 1182
+     "seed": 1051
     },
     {
      "type": "dust",
@@ -773,7 +729,7 @@
      "count": 3,
      "key": "brake",
      "auto": true,
-     "seed": 1183
+     "seed": 1052
     },
     {
      "type": "dust",
@@ -783,7 +739,7 @@
      "count": 3,
      "key": "brake",
      "auto": true,
-     "seed": 1184
+     "seed": 1053
     }
    ],
    "light": "blocky-day",
@@ -871,11 +827,11 @@
    "why": "вылетевшая дверь сбивает Майки"
   },
   {
-   "gap": "wall JJ@9",
+   "gap": "wall JJ@8",
    "why": "JJ вскакивает с земли"
   },
   {
-   "gap": "wall MIK@9",
+   "gap": "wall MIK@8",
    "why": "Майки вскакивает с земли"
   },
   {
@@ -883,15 +839,11 @@
    "why": "Майки сидит на земле после удара двери"
   },
   {
-   "gap": "slide MIK@8",
-   "why": "Майки сидит на земле после удара двери"
-  },
-  {
    "gap": "pause@5",
    "why": "герои лежат после удара двери"
   },
   {
-   "gap": "ground JJ@9",
+   "gap": "ground JJ@8",
    "why": "JJ встаёт с земли и бежит"
   }
  ],
@@ -901,9 +853,6 @@
    "t": 0
   }
  ],
- "_notes": [
-  "план 7: длинный план с репликой разрезан на 1.07 с ракурсом medium"
- ],
  "_beatOf": [
   0,
   1,
@@ -911,7 +860,6 @@
   3,
   4,
   5,
-  6,
   6,
   7
  ],
