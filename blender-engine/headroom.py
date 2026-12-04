@@ -740,7 +740,10 @@ def main(a):
                             os.path.join(film, 'scenes', name, 'plan.json'), os.path.join(d, 'none.mp4'),
                             '--lib', os.path.join(film, 'lib'), '--cache-plan', '--dump-states', d, '--size', '1280x720'],
                            cwd=os.path.join(root, 'sancho-engine'), check=True, stdout=subprocess.DEVNULL,
-                           stderr=subprocess.DEVNULL)
+                           stderr=subprocess.DEVNULL,
+                           # (below the renders: the animators' checks ran beside a Blender render that crawled, the night
+                           # of 4 Dec 2026)
+                           creationflags=getattr(subprocess, 'BELOW_NORMAL_PRIORITY_CLASS', 0))
             use_lib(os.path.join(film, 'lib'))
             r = report(name, read_states(d))
         except subprocess.CalledProcessError as e:

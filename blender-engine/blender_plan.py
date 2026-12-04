@@ -56,7 +56,7 @@ def main(a):
     finally:
         if '--keep' not in a:
             # (after an error the log of Blender stays, a few KB, for the reason; the frames and states go)
-            tmpwork.remove(work) if ok else tmpwork.remove(os.path.join(work, 'frames'), os.path.join(work, 'states'),
+            tmpwork.remove(work) if ok else tmpwork.remove(os.path.join(work, 'frames'), os.path.join(work, 'frames-2'), os.path.join(work, 'states'),
                                                            os.path.join(work, 'none.mp4'))
             for d in (work, os.path.dirname(work)):  # (and the folders left empty: a run with no log, a plan with no run)
                 try:
@@ -129,9 +129,10 @@ def run(a, plan, lib, work):
         hung.append(len(glob.glob(os.path.join(frames, 'f_*.png'))))
         print('HUNG', json.dumps({'attempt': attempt, 'frames_done': hung[-1], 'after_s': HANG_S}), flush=True)
         # (the frame Blender was writing may be cut: it goes, and the next run draws the rest only)
-        done = sorted(glob.glob(os.path.join(frames, 'f_*.png')), key=os.path.getmtime)
-        if done:
-            os.remove(done[-1])
+        new = drop_cut(frames)
+        if new != frames:
+            cmd = [new if x == frames else x for x in cmd]
+            frames = new
         env = dict(env, KEEP_FRAMES='1')
     if hung and code == 'hung':
         sys.exit(f'blender висел дважды (кадров {hung}), see {log}')
@@ -154,6 +155,36 @@ def run(a, plan, lib, work):
         shutil.rmtree(states, ignore_errors=True)
     print('TIMES', json.dumps({'states_s': round(t1 - t0, 1), 'blender_s': round(t2 - t1, 1), 'frames': n,
                                's_per_frame': round((t2 - t1) / max(n, 1), 2)}))
+
+
+def drop_cut(frames, wait_s=30):
+    """remove the newest frame (the one a killed Blender was writing); the folder the next run draws into. The file
+    may stay locked a while after the kill (video 6 m07, 4 Dec 2026: WinError 32 on f_0306.png felled the scene): the
+    removal is tried for wait_s seconds; still locked, the drawn frames but that one are linked into a new folder"""
+    done = sorted(glob.glob(os.path.join(frames, 'f_*.png')), key=os.path.getmtime)
+    if not done:
+        return frames
+    t0 = time.time()
+    while True:
+        try:
+            os.remove(done[-1])
+            return frames
+        except FileNotFoundError:
+            return frames
+        except PermissionError:
+            if time.time() - t0 > wait_s:
+                break
+            time.sleep(1)
+    new = frames + '-2'
+    os.makedirs(new, exist_ok=True)
+    for f in done[:-1]:
+        dst = os.path.join(new, os.path.basename(f))
+        try:
+            os.link(f, dst)
+        except OSError:
+            shutil.copy2(f, dst)
+    print('CUT_LOCKED', json.dumps({'frame': os.path.basename(done[-1]), 'moved_to': new}), flush=True)
+    return new
 
 
 def watched(cmd, env, frames, log, attempt):
