@@ -16,6 +16,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { withFix } from '../../tools/fixmerge.mjs';
 import { takeFromPlace } from '../../tools/takefromplace.mjs';
+import { poseAfter } from '../../tools/actionpose.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const EP = path.resolve(HERE, '..');
@@ -599,7 +600,7 @@ export function buildScene(sc, takes = {}, fixes = loadFixes(sc.id)) {
     }
     // the humans' stands as the beat sets them (for the creatures' touches and looks)
     for (const [k, v] of Object.entries(beat.set ?? {})) if (!isMob(k) && v?.place) humanAt[k] = v.place;
-    for (const [k, v] of Object.entries(beat.set ?? {})) if (!isMob(k) && v?.pose) poseOf[k] = v.pose;
+    for (const [k, v] of Object.entries(beat.set ?? {})) if (!isMob(k) && v?.pose) poseOf[k] = poseAfter(poseOf[k], v.pose);
     for (const [k, v] of Object.entries(beat.set ?? {})) { if (isMob(k)) continue; if (v === null) onStage.delete(k); else if (v?.place) onStage.add(k); }
     // the creatures: their sets, their acts, their lines
     const segs = [], lines = [];
@@ -938,7 +939,7 @@ export function buildScene(sc, takes = {}, fixes = loadFixes(sc.id)) {
     for (const [who, acts] of Object.entries(beat.acts ?? {})) {
       if (isMob(who) || !humanAt[who]) continue;
       for (const x of acts) if (x.walk?.length) { const q = x.walk[x.walk.length - 1]; humanAt[who] = [q[0], q[1], humanAt[who][2], humanAt[who][3]]; }
-      const ps = acts.filter((x) => x.pose); if (ps.length) poseOf[who] = ps[ps.length - 1].pose;
+      const ps = acts.filter((x) => x.pose); if (ps.length) poseOf[who] = poseAfter(poseOf[who], ps[ps.length - 1].pose);
     }
     delete beat._near; delete beat._est;
     try { st.beat(beat); } catch (e) { throw new Error(`${where}: ${e.message}`); }
