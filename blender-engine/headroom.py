@@ -936,7 +936,12 @@ def main(a):
     # the disk E: came to 0 bytes in the night of 4 Dec 2026; tmpwork.py) and a check needs its room before it starts
     import tmpwork
     tmpwork.sweep(work)
-    tmpwork.need_room([work], 'проверка headroom')
+    # (a check stopped for room says so on the verdict's line, as a defect: a filter on «БРАК» saw nothing at all,
+    # video 5, 4 Dec 2026)
+    if tmpwork.free_gb(work) < tmpwork.MIN_FREE_GB:
+        print(f'БРАК: проверка не начата: МАЛО МЕСТА, на диске свободно {tmpwork.free_gb(work):.1f} ГБ, '
+              f'нужно не меньше {tmpwork.MIN_FREE_GB:g} ГБ', flush=True)
+        return tmpwork.NO_ROOM
     tot, bad = [0] * 6, []
     for name in names:
         d = os.path.join(work, f'{os.path.basename(film)}-{name}-{os.getpid()}')
@@ -971,4 +976,9 @@ def main(a):
 
 
 if __name__ == '__main__':
-    sys.exit(main(sys.argv[1:]))
+    try:
+        sys.exit(main(sys.argv[1:]))
+    except Exception as e:  # noqa: BLE001
+        # (a fall of the check itself prints its verdict too, then the trace)
+        print(f'БРАК: проверка упала: {type(e).__name__}: {e}', flush=True)
+        raise
