@@ -420,7 +420,7 @@
    ]
   },
   {
-   "dur": 0.6,
+   "dur": 1.8,
    "at": [
     0,
     0,
@@ -480,11 +480,17 @@
    },
    "cam": {
     "on": "VIL2",
-    "rig": "close",
-    "auto": false,
-    "az": 55,
-    "dist": 0.9,
-    "action": true
+    "eye": [
+     -105.23,
+     4.4,
+     21.82
+    ],
+    "look": [
+     -101.5,
+     3.9,
+     16.5
+    ],
+    "fov": 46
    },
    "fx": [
     {
@@ -535,280 +541,6 @@
      "JJV"
     ]
    },
-   "props": [
-    {
-     "kind": "jj_door_w",
-     "at": [
-      -44.75,
-      0,
-      -19.7656
-     ]
-    },
-    {
-     "kind": "jj_door_e",
-     "at": [
-      -40.25,
-      0,
-      -19.7656
-     ]
-    }
-   ]
-  },
-  {
-   "dur": 0.5,
-   "at": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "actors": {
-    "MIKV": {
-     "place": [
-      -103,
-      16.5,
-      -90
-     ],
-     "pose": "scream_arms_up",
-     "face": "joy",
-     "act": [
-      {
-       "t": -0.1,
-       "pose": "laugh_bend",
-       "dur": 0.35,
-       "ease": "smooth",
-       "why": "по_действию"
-      }
-     ]
-    },
-    "JJV": {
-     "place": [
-      -112,
-      16.5,
-      -90
-     ],
-     "pose": "stand_worried",
-     "face": "worry"
-    },
-    "VIL2": {
-     "place": [
-      -100,
-      16.5,
-      90
-     ],
-     "pose": "stand_neutral",
-     "face": "surprise",
-     "act": [
-      {
-       "t": -0.5,
-       "walk": [
-        [
-         -86,
-         18
-        ]
-       ],
-       "dur": 1,
-       "gait": "run"
-      }
-     ]
-    }
-   },
-   "cam": {
-    "on": "VIL2",
-    "rig": "medium",
-    "auto": false,
-    "az": -158,
-    "dist": 0.8,
-    "track": true,
-    "action": true
-   },
-   "light": "blocky-moon",
-   "gaze": {
-    "on": "VIL2",
-    "who": [
-     "MIKV",
-     "JJV"
-    ]
-   },
-   "continued": true,
-   "fx": [
-    {
-     "type": "dust",
-     "on": "VIL2",
-     "t": -0.3,
-     "tex": "stone_bricks",
-     "seed": 655
-    },
-    {
-     "type": "crumbs",
-     "on": "VIL2",
-     "t": -0.45,
-     "tex": "stone_bricks",
-     "count": 5,
-     "speed": 2.6,
-     "up": 4.5,
-     "key": "run",
-     "auto": true,
-     "seed": 656
-    },
-    {
-     "type": "kick",
-     "on": "VIL2",
-     "t": -0.35,
-     "dur": 0.85,
-     "tex": "stone_bricks",
-     "key": "run",
-     "auto": true,
-     "seed": 657
-    },
-    {
-     "type": "dust",
-     "on": "VIL2",
-     "t": 0.5,
-     "tex": "stone_bricks",
-     "count": 3,
-     "key": "brake",
-     "auto": true,
-     "seed": 658
-    }
-   ],
-   "props": [
-    {
-     "kind": "jj_door_w",
-     "at": [
-      -44.75,
-      0,
-      -19.7656
-     ]
-    },
-    {
-     "kind": "jj_door_e",
-     "at": [
-      -40.25,
-      0,
-      -19.7656
-     ]
-    }
-   ]
-  },
-  {
-   "dur": 0.7,
-   "at": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "actors": {
-    "MIKV": {
-     "place": [
-      -103,
-      16.5,
-      -90
-     ],
-     "pose": "scream_arms_up",
-     "face": "joy",
-     "act": [
-      {
-       "t": -0.6,
-       "pose": "laugh_bend",
-       "dur": 0.35,
-       "ease": "smooth",
-       "why": "по_действию"
-      }
-     ]
-    },
-    "JJV": {
-     "place": [
-      -112,
-      16.5,
-      -90
-     ],
-     "pose": "stand_worried",
-     "face": "worry"
-    },
-    "VIL2": {
-     "place": [
-      -100,
-      16.5,
-      90
-     ],
-     "pose": "stand_neutral",
-     "face": "surprise",
-     "act": [
-      {
-       "t": -1,
-       "walk": [
-        [
-         -86,
-         18
-        ]
-       ],
-       "dur": 1,
-       "gait": "run"
-      }
-     ]
-    }
-   },
-   "cam": {
-    "on": "VIL2",
-    "rig": "medium",
-    "auto": false,
-    "az": 80,
-    "dist": 0.8,
-    "track": true,
-    "action": true
-   },
-   "light": "blocky-moon",
-   "gaze": {
-    "on": "VIL2",
-    "who": [
-     "MIKV",
-     "JJV"
-    ]
-   },
-   "continued": true,
-   "fx": [
-    {
-     "type": "dust",
-     "on": "VIL2",
-     "t": -0.8,
-     "tex": "stone_bricks",
-     "seed": 655
-    },
-    {
-     "type": "crumbs",
-     "on": "VIL2",
-     "t": -0.95,
-     "tex": "stone_bricks",
-     "count": 5,
-     "speed": 2.6,
-     "up": 4.5,
-     "key": "run",
-     "auto": true,
-     "seed": 656
-    },
-    {
-     "type": "kick",
-     "on": "VIL2",
-     "t": -0.85,
-     "dur": 0.85,
-     "tex": "stone_bricks",
-     "key": "run",
-     "auto": true,
-     "seed": 657
-    },
-    {
-     "type": "dust",
-     "on": "VIL2",
-     "t": 0,
-     "tex": "stone_bricks",
-     "count": 3,
-     "key": "brake",
-     "auto": true,
-     "seed": 658
-    }
-   ],
    "props": [
     {
      "kind": "jj_door_w",
@@ -892,7 +624,7 @@
      "t": 0.2,
      "key": "face anger",
      "auto": true,
-     "seed": 1048
+     "seed": 786
     }
    ],
    "light": "blocky-moon",
@@ -985,7 +717,7 @@
      16.5
     ],
     "fov": 40,
-    "talk": 8,
+    "talk": 6,
     "alt": {
      "eye": [
       -105.8,
@@ -1015,7 +747,7 @@
      "t": -1,
      "key": "face anger",
      "auto": true,
-     "seed": 1048
+     "seed": 786
     }
    ],
    "props": [
@@ -1100,7 +832,7 @@
      16.5
     ],
     "fov": 50,
-    "talk": 8,
+    "talk": 6,
     "alt": {
      "eye": [
       -107.5,
@@ -1130,7 +862,7 @@
      "t": -3,
      "key": "face anger",
      "auto": true,
-     "seed": 1048
+     "seed": 786
     }
    ],
    "props": [
@@ -1221,7 +953,7 @@
      "type": "sparkles",
      "on": "MIKV",
      "t": 0.6,
-     "seed": 1441
+     "seed": 1179
     }
    ],
    "light": "blocky-moon",
@@ -1385,7 +1117,7 @@
      16.5
     ],
     "fov": 40,
-    "talk": 12,
+    "talk": 10,
     "alt": {
      "eye": [
       -109.2,
@@ -1487,10 +1219,17 @@
    },
    "cam": {
     "on": "SISL",
-    "rig": "medium",
-    "auto": false,
-    "az": 90,
-    "dist": 1
+    "eye": [
+     -104.96,
+     4.85,
+     21.13
+    ],
+    "look": [
+     -95,
+     4.45,
+     17.5
+    ],
+    "fov": 46
    },
    "light": "blocky-moon",
    "props": [
@@ -1583,7 +1322,7 @@
       30,
       40
      ],
-     "seed": 1965
+     "seed": 1703
     },
     {
      "type": "hearts",
@@ -1594,7 +1333,7 @@
      "size": 1,
      "key": "face love",
      "auto": true,
-     "seed": 1966
+     "seed": 1704
     }
    ],
    "light": "blocky-moon",
@@ -1690,7 +1429,7 @@
      17.5
     ],
     "fov": 40,
-    "talk": 15,
+    "talk": 13,
     "alt": {
      "eye": [
       -101.762,
@@ -1725,7 +1464,7 @@
       30,
       40
      ],
-     "seed": 1965
+     "seed": 1703
     },
     {
      "type": "hearts",
@@ -1736,7 +1475,7 @@
      "size": 1,
      "key": "face love",
      "auto": true,
-     "seed": 1966
+     "seed": 1704
     }
    ],
    "props": [
@@ -1823,7 +1562,7 @@
      17
     ],
     "fov": 50,
-    "talk": 15,
+    "talk": 13,
     "alt": {
      "eye": [
       -104.497,
@@ -1858,7 +1597,7 @@
       30,
       40
      ],
-     "seed": 1965
+     "seed": 1703
     },
     {
      "type": "hearts",
@@ -1869,7 +1608,7 @@
      "size": 1,
      "key": "face love",
      "auto": true,
-     "seed": 1966
+     "seed": 1704
     }
    ],
    "props": [
@@ -1983,14 +1722,14 @@
       30,
       40
      ],
-     "seed": 2358
+     "seed": 2096
     },
     {
      "tex": "stone_bricks",
      "type": "land",
      "on": "JJV",
      "t": 2,
-     "seed": 2359
+     "seed": 2097
     },
     {
      "type": "crumbs",
@@ -2002,7 +1741,7 @@
      "up": 4.5,
      "key": "run",
      "auto": true,
-     "seed": 2360
+     "seed": 2098
     },
     {
      "type": "kick",
@@ -2012,7 +1751,7 @@
      "tex": "stone_bricks",
      "key": "run",
      "auto": true,
-     "seed": 2361
+     "seed": 2099
     },
     {
      "type": "dust",
@@ -2022,7 +1761,7 @@
      "count": 3,
      "key": "brake",
      "auto": true,
-     "seed": 2362
+     "seed": 2100
     }
    ],
    "light": "blocky-moon",
@@ -2168,35 +1907,31 @@
    "why": "JJ злится на реплике"
   },
   {
-   "gap": "posehold SISL@18",
-   "why": "конец сцены: сестра в испуге на «JJ!» и «Mikey, NO!»"
-  },
-  {
-   "gap": "veil MIKV@11",
+   "gap": "veil MIKV@9",
    "why": "облёт вокруг крутящегося в воздухе Майки: доли секунды за краем фонтана"
   },
   {
-   "gap": "empty black@11",
+   "gap": "empty black@9",
    "why": "миг облёта у края фонтана"
   },
   {
-   "gap": "lens@11",
+   "gap": "lens@9",
    "why": "облёт касается края фонтана"
   },
   {
-   "gap": "lens@11",
+   "gap": "lens@9",
    "why": "один кадр облёта: объектив касается края блока фонтана"
   },
   {
-   "gap": "sight MIKV@11",
+   "gap": "sight MIKV@9",
    "why": "один кадр облёта у фонтана"
   },
   {
-   "gap": "gaze MIKV@18",
+   "gap": "gaze MIKV@16",
    "why": "Майки-вампир бросается к сестре и смотрит на неё, не на JJ"
   },
   {
-   "gap": "pause@18",
+   "gap": "pause@16",
    "why": "воздух в конце сцены: пауза для музыки между сценами (оглядки сняты)"
   },
   {
@@ -2212,20 +1947,16 @@
  ],
  "_notes": [
   "план 2: длинный план с репликой разрезан на 1.10 с ракурсом close",
-  "план 5: бег разрезан на 0.60 с ракурсом behind",
-  "план 6: бег разрезан на 1.10 с ракурсом side",
-  "план 8: разговор JJV 3.8 с разрезан на 3 планов: слушатель MIKV, общий план, говорящий",
-  "план 11: поза angry_fists у JJV держится 4.2 с и дальше (с 8.3 с): верни позу после действия (pose rest) или poseBack в опциях стейджера",
-  "план 12: разговор MIKV 3.5 с разрезан на 2 планов: слушатель JJV, общий план, говорящий",
-  "план 15: разговор MIKV 4.3 с разрезан на 3 планов: слушатель SISL, общий план, говорящий"
+  "план 6: разговор JJV 3.8 с разрезан на 3 планов: слушатель MIKV, общий план, говорящий",
+  "план 9: поза angry_fists у JJV держится 4.2 с и дальше (с 8.3 с): верни позу после действия (pose rest) или poseBack в опциях стейджера",
+  "план 10: разговор MIKV 3.5 с разрезан на 2 планов: слушатель JJV, общий план, говорящий",
+  "план 13: разговор MIKV 4.3 с разрезан на 3 планов: слушатель SISL, общий план, говорящий"
  ],
  "_beatOf": [
   0,
   1,
   1,
   2,
-  3,
-  3,
   3,
   4,
   4,
