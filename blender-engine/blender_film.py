@@ -92,14 +92,17 @@ def main(a):
         if r.returncode == 0:
             try:
                 import frame_scan
-                flat = frame_scan.scan(out)
+                flat = frame_scan.scan(out, plan=plan)
             except Exception as e:  # noqa: BLE001
                 flat = [{'error': str(e)[:200]}]
-            rec['frame_scan'] = flat
+            # (the runs inside a shot the plan accepts go apart: a list in frame_scan stays a defect)
+            rec['frame_scan'] = [f for f in flat if not f.get('why')]
+            if any(f.get('why') for f in flat):
+                rec['frame_scan_accepted'] = [f for f in flat if f.get('why')]
         log.write(json.dumps(rec, ensure_ascii=False) + '\n')
         log.flush()
         print(name, 'готово' if r.returncode == 0 else 'ОШИБКА', json.dumps(rec['times']))
-        if flat and 'error' not in flat[0]:
+        if flat and 'error' not in flat[0] and frame_scan.line(name, flat):
             print(frame_scan.line(name, flat))
 
 

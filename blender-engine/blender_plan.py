@@ -95,8 +95,19 @@ def run(a, plan, lib, work):
         world = headroom.world_front(S)
     except Exception as e:  # noqa: BLE001
         world = [{'error': str(e)[:200]}]
+    # (the hero's head hidden, the hero looking down, 4 Dec 2026: video 4 s14 the trap box, s18 the birdcage); the runs
+    # the plan accepts (`hidden DAD@3` in its accept) go apart, as accepted, not as defects
+    try:
+        headroom.use_plan(plan)
+        hidden, hidden_ok = headroom.split_accepted(headroom.hero_hidden(S), 'hidden')
+        down, down_ok = headroom.split_accepted(headroom.head_down(S), 'down')
+        absent, absent_ok = headroom.split_accepted(headroom.hero_absent(S), 'absent')
+    except Exception as e:  # noqa: BLE001
+        hidden, down, absent, hidden_ok, down_ok, absent_ok = [{'error': str(e)[:200]}], [], [], [], [], []
     print('FOREGROUND', json.dumps({'front': headroom.foreground(S), 'others_cut': headroom.others_cut(S),
-                                    'world': world}, ensure_ascii=False))
+                                    'world': world, 'hidden': hidden, 'down': down, 'absent': absent,
+                                    'accepted': hidden_ok + down_ok + absent_ok},
+                                   ensure_ascii=False))
     del S
     # 2. the bodies (kept while the characters of the library stay as they are)
     chars = sorted(glob.glob(os.path.join(lib, 'characters', '*.json')))

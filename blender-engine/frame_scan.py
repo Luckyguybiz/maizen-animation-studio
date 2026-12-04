@@ -14,6 +14,12 @@ import sys
 W, H = 160, 90
 FLAT_SHARE = 0.6                   # of the frame: one colour (24 levels a channel), or smooth and not sky nor grass
 FLAT_FRAMES = 5                    # a run shorter than this is a cut or a flash
+# (a noisy texture at the lens, the sand of the trap box's wall: no colour over 60%, and not smooth; video 4 s14 plan
+# 3, 3.6 s, 4 Dec 2026) after a blur of BLUR px, GAMUT_SHARE of the frame within GAMUT_TOL of its median colour.
+# Videos 3, 4, 5, 10: only s14 came over 0.9; a frame of grass came to 0.5
+BLUR = 4
+GAMUT_SHARE = 0.9
+GAMUT_TOL = 18
 
 
 def _runs(ix, minlen):
@@ -39,6 +45,9 @@ def flat_frames(mp4):
     out = []
     for i in range(len(fr)):
         f = fr[i].astype(np.int16)
+        if _one_gamut(fr[i]):
+            out.append(i)
+            continue
         grass = (f[..., 1] > f[..., 0] + 20) & (f[..., 1] > f[..., 2] + 20)   # the ground from above is smooth when small
         q = (f[~grass] // 24).reshape(-1, 3)
         if not len(q):
@@ -54,14 +63,59 @@ def flat_frames(mp4):
     return out
 
 
-def scan(mp4, fps=30):
-    """runs of frames one flat thing fills: [{frame (1-based), frames, seconds, at}]"""
-    return [{'frame': a + 1, 'frames': b - a + 1, 'seconds': round((b - a + 1) / fps, 2), 'at': round(a / fps, 2)}
-            for a, b in _runs(flat_frames(mp4), FLAT_FRAMES)]
+def _one_gamut(fr):
+    """the frame is one texture: after a box blur GAMUT_SHARE of it within GAMUT_TOL of its median colour, the median
+    not sky nor grass"""
+    import numpy as np
+    k = BLUR
+    c = np.cumsum(np.cumsum(np.pad(fr.astype(np.float64), ((k + 1, k), (k + 1, k), (0, 0)), mode='edge'), 0), 1)
+    f = (c[2 * k + 1:, 2 * k + 1:] - c[:-2 * k - 1, 2 * k + 1:] - c[2 * k + 1:, :-2 * k - 1] + c[:-2 * k - 1, :-2 * k - 1]) / (2 * k + 1) ** 2
+    m = np.median(f.reshape(-1, 3), axis=0)
+    if (m[2] > m[0] + 30 and m[2] > m[1]) or (m[1] > m[0] + 20 and m[1] > m[2] + 20):
+        return False
+    return float((np.abs(f - m).max(axis=2) < GAMUT_TOL).mean()) >= GAMUT_SHARE
+
+
+def _accepts(plan):
+    """[(start, end, why)] of the shots whose closed frame the plan accepts: `closed@N`, or the hero hidden in it
+    (`hidden DAD@N`, headroom.py): video 4 s14, Dad under the fallen box is the joke (the coordinator, 4 Dec 2026)"""
+    import json
+    import re
+    try:
+        with open(plan, encoding='utf-8') as fh:
+            p = json.load(fh)
+    except (OSError, ValueError, TypeError):
+        return []
+    t, spans = 0.0, []
+    for sh in p.get('shots') or []:
+        spans.append((t, t + float(sh.get('dur') or 0)))
+        t = spans[-1][1]
+    out = []
+    for x in p.get('accept') or []:
+        g = str((x or {}).get('gap') or '') if isinstance(x, dict) else ''
+        m = re.fullmatch(r'(?:closed|hidden \S+)@(\d+)', g)
+        if m and 0 < int(m.group(1)) <= len(spans):
+            out.append((*spans[int(m.group(1)) - 1], str(x.get('why') or 'принято планом')))
+    return out
+
+
+def scan(mp4, fps=30, plan=None):
+    """runs of frames one flat thing fills: [{frame (1-based), frames, seconds, at}]; a run inside a shot the plan
+    accepts (_accepts) carries its `why`"""
+    acc = _accepts(plan) if plan else []
+    out = []
+    for a, b in _runs(flat_frames(mp4), FLAT_FRAMES):
+        r = {'frame': a + 1, 'frames': b - a + 1, 'seconds': round((b - a + 1) / fps, 2), 'at': round(a / fps, 2)}
+        why = next((w for t0, t1, w in acc if t0 - 0.2 <= a / fps and b / fps <= t1 + 0.2), None)
+        out.append(dict(r, why=why) if why else r)
+    return out
 
 
 def line(name, runs):
-    return f'  БРАК {name} КАДР ЗАКРЫТ (видео): ' + ', '.join(f"кадры {r['frame']}-{r['frame'] + r['frames'] - 1} с {r['at']} с, {r['seconds']} с" for r in runs)
+    """the defect line of the runs not accepted, then a line of the accepted; empty when none"""
+    say = lambda rs: ', '.join(f"кадры {r['frame']}-{r['frame'] + r['frames'] - 1} с {r['at']} с, {r['seconds']} с" + (f": {r['why']}" if r.get('why') else '') for r in rs)
+    bad, ok = [r for r in runs if not r.get('why')], [r for r in runs if r.get('why')]
+    return chr(10).join(([f'  БРАК {name} КАДР ЗАКРЫТ (видео): ' + say(bad)] if bad else []) + ([f'  принят {name} КАДР ЗАКРЫТ (видео): ' + say(ok)] if ok else []))
 
 
 def main(a):
@@ -69,9 +123,9 @@ def main(a):
     names = a[1:] or sorted(f[:-4] for f in os.listdir(d) if f.endswith('.mp4') and '-blender' not in f)
     bad = 0
     for n in names:
-        runs = scan(os.path.join(d, n + '.mp4'))
+        runs = scan(os.path.join(d, n + '.mp4'), plan=os.path.join(os.path.dirname(os.path.abspath(d)), 'scenes', n, 'plan.json'))
         if runs:
-            bad += 1
+            bad += any(not r.get('why') for r in runs)
             print(line(n, runs))
     print(f'БРАК: {bad} сцен' if bad else 'БРАК: нет')
     return 3 if bad else 0

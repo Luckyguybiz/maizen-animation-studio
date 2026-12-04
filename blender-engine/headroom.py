@@ -602,15 +602,16 @@ def _clear_faces(png, uvs, I):
     return clear > SEE_THROUGH * (x1 - x0) * (y1 - y0)
 
 
-def prop_tris(asset):
-    """(triangles n x 3 x 3, normals n x 3) of a prop of the library in its own frame, studs at scale 1; None unknown"""
+def prop_tris(asset, clear=False):
+    """(triangles n x 3 x 3, normals n x 3) of a prop of the library in its own frame, studs at scale 1; None unknown.
+    clear: only the see-through faces (bars, a grid), left out otherwise"""
     import numpy as np
     name = str(asset or '')
     name = name[3:] if name.startswith('wh:') else name
     if not name or not HEADS.get(''):
         return None
-    if name in PROPTRIS:
-        return PROPTRIS[name]
+    if (name, clear) in PROPTRIS:
+        return PROPTRIS[(name, clear)]
     lib, out = HEADS[''], None
     try:
         with open(os.path.join(lib, 'props', f'{name}.json'), encoding='utf-8') as fh:
@@ -632,7 +633,8 @@ def prop_tris(asset):
             V = np.asarray(cf[:3], float) + V @ np.asarray(_rot(cf), float).T
             tex = p.get('textureId')
             png = os.path.join(lib, 'images', re.sub(r'[^\w.\-]', '_', tex) + '.png') if tex else None
-            I = I[~_clear_faces(png, d.get('uvs') or [], I)]
+            see = _clear_faces(png, d.get('uvs') or [], I)
+            I = I[see if clear else ~see]
             tris.append(V[I])
         if tris:
             T = np.concatenate(tris)
@@ -642,7 +644,7 @@ def prop_tris(asset):
             out = (T[keep], n[keep] / ln[keep])
     except (OSError, ValueError, TypeError, KeyError):
         out = None
-    PROPTRIS[name] = out
+    PROPTRIS[(name, clear)] = out
     return out
 
 
@@ -777,6 +779,185 @@ def wall(s, who=None):
     return float(stopped.mean()), inside
 
 
+HIDDEN_RAYS = 1 / 3                # of the hero's head hidden (the coordinator, 4 Dec 2026)
+HIDDEN_FRAMES = 15                 # 0.5 s at 30: a post that passes over the lens in a pan is shorter
+HIDDEN_SLACK = 1.0                 # studs before the head: a hat, a thing held at the face do not hide it
+HIDDEN_GRID = 5                    # rays a side, over the square of the head as the lens sees it
+BARS = 0.5                         # a see-through face (bars, a grid) hides this much of what is behind it
+
+
+def head_hidden(s):
+    """(the share of the hero's head hidden from the lens by a block of the world that stops the sight or by a thing of
+    the place, a see-through face (bars) counted BARS; the names of the things) when the hero's head is in the frame,
+    else None. Video 4 s14 plan 3, 4 Dec 2026: the trap box came down over Dad, and its wall, 2.4 studs from the lens,
+    filled the frame with sand for 3.6 s (`wall` counts only a wall nearer than half the way to the hero); s18: the
+    birdcage's gold frame and bars over the faces in four shots (its bars were left out as see-through)"""
+    import numpy as np
+    me = hero(dict(s, actors=[a for a in s['actors'] if a.get('id') != 'CAM']))
+    if me is None:
+        return None
+    cam, h = s['camera'], me['parts']['Head']
+    k = float(me.get('scale') or 1)
+    b = _box(cam, h, (HEAD_HALF * k,) * 3)
+    if b is None or b[1] <= -1 or b[0] >= 1 or b[3] <= -1 or b[2] >= 1:
+        return None
+    c = np.asarray(cam['cf'][:3], float)
+    hc = np.asarray(h[:3], float)
+    fwd = (hc - c) / max(np.linalg.norm(hc - c), 1e-9)
+    side = np.cross(fwd, [0.0, 1.0, 0.0])
+    side = side / np.linalg.norm(side) if np.linalg.norm(side) > 1e-6 else np.array([1.0, 0, 0])
+    up = np.cross(side, fwd)
+    g = (np.arange(HIDDEN_GRID) + 0.5) / HIDDEN_GRID * 2 - 1
+    r = 0.9 * HEAD_HALF * k
+    pts = np.array([hc + u * r * side + v * r * up for v in g for u in g])
+    V = pts - c
+    L = np.linalg.norm(V, axis=1)
+    D = V / L[:, None]
+    lim = L - HIDDEN_SLACK
+    if (lim <= 0).all():
+        return None
+    stop = np.zeros(len(D))
+    lo, hi, sight = WORLD['lo'], WORLD['hi'], WORLD['sight']
+    if lo is not None and len(lo):
+        gap = np.linalg.norm(np.maximum(np.maximum(lo - c, c - hi), 0), axis=1)
+        near = sight & (gap < lim.max())
+        Lo, Hi = lo[near], hi[near]
+        if len(Lo):
+            with np.errstate(divide='ignore', invalid='ignore'):
+                inv = np.where(np.abs(D) > 1e-12, 1.0 / D, 1e12)
+            t1 = (Lo[None] - c) * inv[:, None, :]
+            t2 = (Hi[None] - c) * inv[:, None, :]
+            tn, tf = np.minimum(t1, t2).max(axis=2), np.maximum(t1, t2).min(axis=2)
+            stop = np.maximum(stop, ((tf >= np.maximum(tn, 0)) & (np.maximum(tn, 0) < lim[:, None])).any(axis=1))
+    names = set()
+    for pid, name, cf, plo, phi in things(s, every=True):
+        if is_mob(name) or max(phi[j] - plo[j] for j in range(3)) < PROP_MIN or _gap_in(c, cf, None, plo, phi) >= lim.max():
+            continue
+        p = next(p for p in s['props'] if p.get('id') == pid)
+        for clear, weight in ((False, 1.0), (True, BARS)):
+            tr = prop_tris(p.get('asset'), clear)
+            if tr is None or not len(tr[0]):
+                continue
+            T = np.asarray(cf[:3], float) + (tr[0] * float(p.get('scale') or 1)) @ np.asarray(_rot(cf), float).T
+            hit = _rays_hit_tris(c, D, T, float(lim.max())).min(axis=1) < lim
+            if hit.any():
+                names.add(name)
+                stop = np.maximum(stop, hit * weight)
+    return float(stop.mean()), names
+
+
+PLAN = {'accept': {}, 'starts': [], 'steps': [], 'cams': []}
+
+
+def use_plan(path):
+    """the gaps the plan accepts (its `accept`, as render-blocky reads it: `hidden DAD@3`, `down BJJ`, `hidden DAD@step
+    2.4`, with a `why`): such a run is printed as accepted, not as a defect (the coordinator, 4 Dec 2026: Dad under the
+    fallen box in video 4 s14 is the joke)"""
+    PLAN.update(accept={}, starts=[], steps=[], cams=[])
+    try:
+        with open(path, encoding='utf-8') as fh:
+            p = json.load(fh)
+    except (OSError, ValueError):
+        return
+    PLAN['accept'] = {str(x.get('gap')): str(x.get('why') or '') for x in p.get('accept') or [] if isinstance(x, dict) and x.get('gap')}
+    t, starts = 0.0, []
+    for sh in p.get('shots') or []:
+        starts.append(t)
+        t += float(sh.get('dur') or 0)
+    PLAN['cams'] = [sh.get('cam') if isinstance(sh.get('cam'), dict) else {} for sh in p.get('shots') or []]
+    PLAN['starts'], PLAN['steps'] = starts, [(float(x.get('t', 0)), str(x.get('id'))) for x in p.get('_steps') or [] if isinstance(x, dict)]
+
+
+def accepted(gap, shot):
+    """the why of a gap the plan accepts whole, in its shot or in the step of the script of its shot; None"""
+    a = PLAN['accept']
+    try:
+        n = int(shot)
+    except (TypeError, ValueError):
+        n = 0
+    step = ''
+    if 0 < n <= len(PLAN['starts']):
+        for t, sid in PLAN['steps']:
+            if t <= PLAN['starts'][n - 1] + 1e-6:
+                step = sid
+    for k in (gap, f'{gap}@{n}', f'{gap}@step {step}' if step else None):
+        if k and k in a:
+            return a[k] or 'принято планом'
+    return None
+
+
+def split_accepted(rows, rule):
+    """(the runs that are defects, the runs the plan accepts with their why)"""
+    bad, ok = [], []
+    for r in rows:
+        why = accepted(f"{rule} {r['who']}", r['shot'])
+        (ok if why is not None else bad).append(dict(r, why=why) if why is not None else r)
+    return bad, ok
+
+
+ABSENT_SHARE = 0.001               # of the frame: the head out of it or a dot (video 4: the heads of the first shots of
+                                   # the place, s14 s15 s18 s23, are 0.14-0.29% of the frame and are there; gone is 0)
+ABSENT_S = 1.0                     # seconds in a row
+ABSENT_RIGS = {'wide'}             # the shots of the place: the hero may be small or away
+
+
+def hero_absent(S):
+    """runs where the hero the plan sets the lens on (`cam.on`, not the dummy CAM, not a wide shot) is not in the frame:
+    hidden, its head out of the frame, or under ABSENT_SHARE of it, for ABSENT_S and more (video 4 s22: JJ went off to
+    the left and an empty wall stayed 1.6 s; s19, s23; the coordinator, 4 Dec 2026): [{shot, who, frame, seconds}].
+    Needs use_plan"""
+    runs, cur = [], None
+    fps = S[0].get('fps', 30) if S else 30
+    for i, s in enumerate(S):
+        try:
+            cam = PLAN['cams'][int(s.get('shot')) - 1]
+        except (TypeError, ValueError, IndexError):
+            cam = {}
+        on = cam.get('on')
+        if not isinstance(on, str) or on == 'CAM' or cam.get('rig') in ABSENT_RIGS:
+            cur = None
+            continue
+        a = next((x for x in s['actors'] if x.get('id') == on), None)
+        h = (a or {}).get('parts', {}).get('Head') if a and a.get('visible') else None
+        b = _box(s['camera'], h, (HEAD_HALF * float(a.get('scale') or 1),) * 3) if h else None
+        if b is None:
+            share = 0.0
+        else:
+            w = max(0.0, min(b[1], 1) - max(b[0], -1))
+            ht = max(0.0, min(b[3], 1) - max(b[2], -1))
+            share = w * ht / 4
+        bad = share < ABSENT_SHARE
+        if bad and cur and cur['shot'] == s.get('shot') and cur['end'] == i - 1:
+            cur['end'] = i
+        elif bad:
+            cur = {'shot': s.get('shot'), 'who': on, 'start': i, 'end': i}
+            runs.append(cur)
+        else:
+            cur = None
+    return [{'shot': r['shot'], 'who': r['who'], 'frame': r['start'] + 1, 'seconds': round((r['end'] - r['start'] + 1) / fps, 2)}
+            for r in runs if (r['end'] - r['start'] + 1) / fps >= ABSENT_S]
+
+
+def hero_hidden(S):
+    """runs where the hero's head in the frame is hidden behind a block or a thing (HIDDEN_RAYS of its rays stopped)
+    for HIDDEN_FRAMES and more: [{shot, who, frame, frames, seconds, things}]"""
+    runs, cur = [], None
+    fps = S[0].get('fps', 30) if S else 30
+    for i, s in enumerate(S):
+        r = head_hidden(s)
+        bad = r is not None and r[0] >= HIDDEN_RAYS
+        who = hero(dict(s, actors=[a for a in s['actors'] if a.get('id') != 'CAM']))
+        if bad and cur and cur['shot'] == s.get('shot') and cur['end'] == i - 1:
+            cur['end'] = i
+            cur['things'] |= r[1]
+        elif bad:
+            cur = {'shot': s.get('shot'), 'who': who['id'], 'start': i, 'end': i, 'things': set(r[1])}
+            runs.append(cur)
+    return [{'shot': r['shot'], 'who': r['who'], 'frame': r['start'] + 1, 'frames': r['end'] - r['start'] + 1,
+             'seconds': round((r['end'] - r['start'] + 1) / fps, 2), 'things': sorted(r['things'])}
+            for r in runs if r['end'] - r['start'] + 1 >= HIDDEN_FRAMES]
+
+
 def world_front(S):
     """runs of frames where the lens is inside a block of the world (NEAR_FRAMES and more) or a side of a block nearer
     than WALL_NEAR of the way to the hero covers WALL_SHARE of the frame (FRONT_FRAMES and more):
@@ -868,6 +1049,23 @@ HEAD_DOWN = -30.0                  # degrees: the hero's look this far down show
 HEAD_DOWN_S = 1.0                  # seconds in a row in one shot
 
 
+LOOKS_AT = 25.0                    # degrees between the look and another's head: the hero looks at that one
+
+
+def _looks_at_someone(s, me):
+    """whether the look of `me` goes within LOOKS_AT of another visible head (not the dummy CAM)"""
+    h = me['parts']['Head']
+    look = (-h[5], -h[8], -h[11])
+    for a in s['actors']:
+        if a is me or not a.get('visible') or a.get('id') == 'CAM' or 'Head' not in (a.get('parts') or {}):
+            continue
+        v = [a['parts']['Head'][j] - h[j] for j in range(3)]
+        n = math.sqrt(sum(x * x for x in v))
+        if n > 1e-6 and sum(look[j] * v[j] for j in range(3)) / n >= math.cos(math.radians(LOOKS_AT)):
+            return True
+    return False
+
+
 def head_down(S):
     """runs where the hero of the shot looks down HEAD_DOWN and more for HEAD_DOWN_S and more, its head in the frame
     (video 4 s09: the speakers talked to a dummy CAM under the floor and looked 45 degrees down; video 5 s29: JJ to the
@@ -880,6 +1078,13 @@ def head_down(S):
         deg = math.degrees(math.asin(max(-1.0, min(1.0, -h[8])))) if h else 0.0
         b = _box(s['camera'], h, (HEAD_HALF * float(me.get('scale') or 1),) * 3) if h else None
         bad = deg <= HEAD_DOWN and b is not None and b[1] > -1 and b[0] < 1 and b[3] > -1 and b[2] < 1
+        # (a body lying down looks down with its whole torso, video 5's golems at -90; a hero looking down at a head
+        # within LOOKS_AT, the wolf pup of video 3 s39 at 24 degrees, is talking to it: only a look at nobody counts)
+        t = me['parts'].get('Torso') if bad else None
+        if bad and t is not None and t[7] < 0.7:
+            bad = False
+        if bad and _looks_at_someone(s, me):
+            bad = False
         if bad and cur and cur['shot'] == s.get('shot') and cur['who'] == me['id'] and cur['end'] == i - 1:
             cur['end'], cur['deg'] = i, min(cur['deg'], deg)
         elif bad:
@@ -935,7 +1140,9 @@ def report(name, S):
     oc = others_cut(S)
     wf = world_front(S)
     ff = fx_front(S)
-    hd = head_down(S)
+    hd, hd_ok = split_accepted(head_down(S), 'down')
+    hh, hh_ok = split_accepted(hero_hidden(S), 'hidden')
+    ha, ha_ok = split_accepted(hero_absent(S), 'absent')
     pct = lambda a, b: f'{100 * a / max(b, 1):.0f}%'
     # each kind of defect on its own line, 'БРАК <scene> ...': a filter on the totals line no longer hides one (video 4,
     # 4 Dec 2026: the defects were printed after the totals on one line, a `grep -v` of that line passed the film as clean)
@@ -946,12 +1153,17 @@ def report(name, S):
         ('ОБЪЕКТИВ В ТЕЛЕ', ', '.join(f"план {r['shot']} кадр {r['frame']} {r['seconds']} с ({r['who']})" for r in lb)),
         ('ПЕРЕДНИЙ ПЛАН', ', '.join(f"план {r['shot']} кадр {r['frame']} {r['seconds']} с ({r['who']} {round(100 * r['share'])}% кадра)" for r in fg)),
         ('СРЕЗАНА ГОЛОВА НЕ ГЕРОЯ', ', '.join(f"план {r['shot']} {r['who']} {r['seconds']} с" for r in oc)),
+        ('ГЕРОЯ НЕТ В КАДРЕ', ', '.join(f"план {r['shot']} кадр {r['frame']} {r['seconds']} с ({r['who']})" for r in ha)),
+        ('ГЕРОЙ ЗАКРЫТ', ', '.join(f"план {r['shot']} кадр {r['frame']} {r['seconds']} с ({r['who']}" + (f" за {'/'.join(r['things'])}" if r['things'] else ' за блоком') + ')' for r in hh)),
         ('ГЕРОЙ СМОТРИТ ВНИЗ', ', '.join(f"план {r['shot']} кадр {r['frame']} {r['seconds']} с ({r['who']} {r['deg']}°)" for r in hd)),
         ('ЭФФЕКТ У ОБЪЕКТИВА', ', '.join(f"план {r['shot']} кадр {r['frame']} {r['seconds']} с ({'/'.join(r['kinds'])} {round(100 * r['share'])}% кадра)" for r in ff)),
         ('БЛОК МИРА У ОБЪЕКТИВА', ', '.join(f"план {r['shot']} кадр {r['frame']} {r['seconds']} с (" + ('объектив в блоке' if r['inside'] else f"{round(100 * r['share'])}% кадра") + (f", предмет {'/'.join(r['things'])}" if r.get('things') else '') + ')' for r in wf)),
     ) if text]
     for kind, text in bad:
         print(f'  БРАК {name} {kind}: {text}')
+    for kind, rule, rows in (('ГЕРОЯ НЕТ В КАДРЕ', 'absent', ha_ok), ('ГЕРОЙ ЗАКРЫТ', 'hidden', hh_ok), ('ГЕРОЙ СМОТРИТ ВНИЗ', 'down', hd_ok)):
+        for r in rows:
+            print(f"  принят {name} {kind}: план {r['shot']} {r['seconds']} с ({rule} {r['who']}): {r['why']}")
     return n0, c0, s0, c1, s1, p0, len(bad)
 
 
@@ -988,6 +1200,7 @@ def main(a):
                            # of 4 Dec 2026)
                            creationflags=getattr(subprocess, 'BELOW_NORMAL_PRIORITY_CLASS', 0))
             use_lib(os.path.join(film, 'lib'))
+            use_plan(os.path.join(film, 'scenes', name, 'plan.json'))
             r = report(name, read_states(d))
         except subprocess.CalledProcessError as e:
             # one scene the engine cannot read (a plan saved halfway, video 10 b19, 4 Dec 2026) no longer ends the run
