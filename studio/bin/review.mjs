@@ -101,7 +101,7 @@ function tellMontage() {
 function tell(r) {
   if (!r) return `${ep}: нет ни плана фильма (render/film.json), ни списка частей (scenes/film-list.txt)`;
   if (r.kind === 'parts') {
-    const out = [`${ep}: анимация (сборка ${r.parts} частей): ${r.stateRu} (отпечаток ${r.print})`];
+    const out = [`${ep}: анимация (${r.blender ? `фильм Blender, ${r.parts} сцен` : `сборка ${r.parts} частей`}): ${r.stateRu} (отпечаток ${r.print})`];
     if (r.draft) out.push(`  сборка: ${r.draft.name}, ${new Date(r.draft.mtime).toLocaleString('ru-RU')}`);
     if (r.record) out.push(`  решение: ${r.record.status === 'approved' ? `одобрено ${byRu(r.record.by, true)}` : `нужны правки (${byRu(r.record.by)})`} ${new Date(r.record.time).toLocaleString('ru-RU')}${r.staleApproval ? ' (части изменились после одобрения: оно устарело)' : ''}`);
     return out.join('\n');
@@ -279,8 +279,15 @@ if (!cmd || a.help) {
     let r, viaServer = false;
     const what = a.what === 'montage' ? 'montage' : a.what === 'assets' ? 'assets' : 'animation';
     try { r = (await api('POST', '/api/review', { ep, action: 'approve', by: 'owner-chat', quote, what })).review; viaServer = true; }
-    catch (e) { if (e.http) { console.error(e.message); process.exitCode = 1; } else r = decide(ep, 'approve', { by: 'owner-chat', quote, what }); }
+    catch (e) {
+      // сервер студии на коде до фильмов Blender (04.12.2026) отвечает 409 «одобрять нечего»: если этот код одобрение
+      // принимает (фильм Blender), оно пишется в файл тем же decide; финал sancho оно не запускает (kind 'parts')
+      const bl = e.http && what === 'animation' ? filmReview(ep) : null;
+      if (bl?.blender && bl.draftFresh) { r = decide(ep, 'approve', { by: 'owner-chat', quote, what }); console.log('Сервер студии ещё на старом коде (до фильмов Blender): одобрение записано в файл напрямую.'); }
+      else if (e.http) { console.error(e.message); process.exitCode = 1; } else r = decide(ep, 'approve', { by: 'owner-chat', quote, what });
+    }
     if (r && (what === 'montage' || what === 'assets')) { console.log(`${ep}: ${r.stateRu}`); r = null; }
+    if (r && r.kind === 'parts' && r.blender) { console.log(tell(r)); console.log('Анимация одобрена (фильм Blender): финальный рендер sancho не запускается, голоса сами не заказываются. Ворота голосов (gate --for voices) теперь «можно», но заказывает голоса только тот, кому владелец дал слово на расход.'); r = null; }
     if (r && r.kind === 'parts') { console.log(tell(r)); console.log('Анимация одобрена: части уже в финальном размере, фильм можно монтировать.'); r = null; }
     if (r) console.log(tell(r));
     if (r && viaServer) console.log('Финальный рендер 4K сервер студии запускает сам сразу после одобрения: второй раз его запускать не надо.');

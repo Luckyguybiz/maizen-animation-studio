@@ -33,3 +33,23 @@ export const isPartsFilm = (film) => fs.existsSync(path.join(SERIES, film, 'scen
 export function partsFilms() {
   try { return fs.readdirSync(SERIES, { withFileTypes: true }).filter((d) => d.isDirectory() && /^(episode\d+|ep\d+-[\w-]+)$/i.test(d.name) && isPartsFilm(d.name)).map((d) => d.name); } catch { return []; }
 }
+
+/**
+ * Сборка фильма, нарисованного в Blender (blender-engine/blender_film.py): series/<фильм>/film-blender/<фильм>-blender-
+ * draft.<время>.mp4 или <фильм>-blender.<время>.mp4, самая новая по времени файла; копии для телефона (.tel, .phone) не
+ * в счёт. Нет такой: null. Координатор 04.12.2026: владелец одобрил в чате ролики 3 и 5, нарисованные в Blender, а
+ * студия знала только сборку частей film/<фильм>.mp4 и отвечала «одобрять нечего».
+ */
+export function blenderFilm(film) {
+  const dir = path.join(SERIES, film, 'film-blender');
+  const re = new RegExp(`^${film}-blender(?:-draft)?(?:\\.\\d{8}-\\d{6})?\\.mp4$`, 'i');   // имя папки фильма: [\w-]
+  let best = null, bestT = 0;
+  try {
+    for (const f of fs.readdirSync(dir)) {
+      if (!re.test(f)) continue;
+      const t = fs.statSync(path.join(dir, f)).mtimeMs;
+      if (t > bestT) { best = path.join(dir, f); bestT = t; }
+    }
+  } catch { /* папки нет */ }
+  return best;
+}

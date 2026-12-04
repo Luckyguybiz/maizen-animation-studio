@@ -36,7 +36,7 @@ import { loadSheet, sheetPrint, filmPaths } from './assets.mjs';
 import * as Sheets from './sheets.mjs';
 import * as Rer from './rerender.mjs';
 import { filmVideo } from './join.mjs';
-import { filmParts } from './filmparts.mjs';
+import { filmParts, blenderFilm } from './filmparts.mjs';
 export const REVIEW_FILE = path.join(DATA, 'review.json');
 /** папка фильма в series: episode1, ep2-beach */
 export const FILM_ID = /^(episode\d+|ep\d+-[\w-]+)$/i;
@@ -218,8 +218,15 @@ function partsReview(film) {
   const lines = parts.map((x) => { let h = '-'; try { h = sha(fs.readFileSync(x.plan)); } catch { /* плана нет */ } return `part ${x.name} ${h}`; });
   const print = sha(Buffer.from(lines.join('\n'), 'utf8')).slice(0, 12);
   // нынешний ролик сборки: каждая сборка пишет новый файл с версией в имени, карта сборки указывает на него (lib/join.mjs)
-  const draft = fileInfo(filmVideo(film));
-  const newer = draft ? parts.filter((x) => { const st = statSafe(x.video); return !st || st.mtimeMs > Date.parse(draft.mtime) + 2000; }).map((x) => x.name) : [];
+  // Фильм, нарисованный в Blender (film-blender/<фильм>-blender*.mp4, lib/filmparts.mjs), новее склейки частей: сборка
+  // это он. Он рисуется из планов сцен, поэтому устаревает, когда план сцены изменён после него (координатор
+  // 04.12.2026). Финальный рендер sancho такое одобрение не запускает (kind 'parts', server.mjs) и голоса само не заказывает.
+  const joined = fileInfo(filmVideo(film)), bl = fileInfo(blenderFilm(film));
+  const blender = !!bl && (!joined || Date.parse(bl.mtime) >= Date.parse(joined.mtime));
+  const draft = blender ? bl : joined;
+  const newer = !draft ? [] : blender
+    ? parts.filter((x) => { const st = statSafe(x.plan); return st && st.mtimeMs > Date.parse(draft.mtime) + 2000; }).map((x) => x.name)
+    : parts.filter((x) => { const st = statSafe(x.video); return !st || st.mtimeMs > Date.parse(draft.mtime) + 2000; }).map((x) => x.name);
   const draftFresh = !!draft && !newer.length;
   const rec = autoFit(film, loadReview()[film]?.film || null, print);
   const approved = holds(rec, print);
@@ -229,10 +236,10 @@ function partsReview(film) {
   else if (draftFresh) state = 'waiting';
   else if (draft) state = 'stale';
   else state = 'none';
-  const stateRu = state === 'stale' ? `сборка частей устарела: после неё перерисованы ${newer.slice(0, 6).join(', ')}${newer.length > 6 ? ` и ещё ${newer.length - 6}` : ''}; аниматору собрать заново`
+  const stateRu = state === 'stale' ? (blender ? `фильм Blender устарел: после него изменены планы ${newer.slice(0, 6).join(', ')}${newer.length > 6 ? ` и ещё ${newer.length - 6}` : ''}; нарисовать заново` : `сборка частей устарела: после неё перерисованы ${newer.slice(0, 6).join(', ')}${newer.length > 6 ? ` и ещё ${newer.length - 6}` : ''}; аниматору собрать заново`)
     : state === 'none' ? 'сборки частей ещё нет' : state === 'waiting' ? 'анимация ждёт решения' : state === 'approved' ? 'анимация одобрена' : REVIEW_RU[state];
   return {
-    ep: film, kind: 'parts', what: 'animation', print, state, stateRu, approved, draftFresh, stalled: false,
+    ep: film, kind: 'parts', blender, what: 'animation', print, state, stateRu, approved, draftFresh, stalled: false,
     draft: draft ? { ...draft, source: print } : null, pieces: [], parts: parts.length, newer,
     final: approved ? draft : null, partFiles: parts,
     record: rec, by: rec ? byRu(rec.by) : null, staleApproval: !!(rec && rec.status === 'approved' && !approved),
@@ -287,9 +294,11 @@ export function animationFinal(ep) {
   const since = Date.parse(r.record.fit?.time || r.record.time);
   if (r.kind === 'parts') {
     // части рисуются сразу в финальном размере: финал это части, нарисованные по нынешним (подогнанным) планам
-    const old = (r.partFiles || []).filter((x) => { const pv = statSafe(x.video), pp = statSafe(x.plan); return !pv || (pp && pv.mtimeMs < pp.mtimeMs - 2000); }).map((x) => x.name);
-    if (old.length) return { accepted: false, why: `анимация одобрена, дубли есть; части не перерисованы по нынешним планам: ${old.slice(0, 6).join(', ')}${old.length > 6 ? ` и ещё ${old.length - 6}` : ''}`, state: 'final' };
-    return { accepted: true, at: new Date(since).toISOString(), why: `анимация одобрена ${byRu(r.record.by, true)}, у всех реплик дубли, части нарисованы в финальном размере` };
+    // фильм Blender: финал это фильм Blender, нарисованный после подгонки по нынешним планам
+    const bv = r.blender && r.draft ? Date.parse(r.draft.mtime) : 0;
+    const old = (r.partFiles || []).filter((x) => { const pv = statSafe(x.video), pp = statSafe(x.plan); return r.blender ? (pp && pp.mtimeMs > bv + 2000) || bv < since : !pv || (pp && pv.mtimeMs < pp.mtimeMs - 2000); }).map((x) => x.name);
+    if (old.length) return { accepted: false, why: r.blender ? `анимация одобрена, дубли есть; фильм Blender не перерисован после подгонки по нынешним планам${bv >= since ? `: ${old.slice(0, 6).join(', ')}${old.length > 6 ? ` и ещё ${old.length - 6}` : ''}` : ''}` : `анимация одобрена, дубли есть; части не перерисованы по нынешним планам: ${old.slice(0, 6).join(', ')}${old.length > 6 ? ` и ещё ${old.length - 6}` : ''}`, state: 'final' };
+    return { accepted: true, at: new Date(since).toISOString(), why: `анимация одобрена ${byRu(r.record.by, true)}, у всех реплик дубли, ${r.blender ? 'фильм Blender нарисован по подогнанным планам' : 'части нарисованы в финальном размере'}` };
   }
   if (!r.final || Date.parse(r.final.mtime) < since) return { accepted: false, why: 'анимация одобрена, дубли есть, финальный рендер ещё не готов', state: 'final' };
   return { accepted: true, at: r.final.mtime, why: `анимация одобрена ${byRu(r.record.by, true)}, у всех реплик дубли, финальный рендер готов` };
