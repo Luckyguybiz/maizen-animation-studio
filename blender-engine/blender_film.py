@@ -2,10 +2,14 @@
 goes between them). A scene whose video is newer than its plan is skipped unless --redo.
 
   python blender-engine/blender_film.py series/ep10-vampire-city --session "Инженер студии" [--scenes b01,b05-b07] [--redo]
-      [--samples 4] [--fast 1]
+      [--samples 4] [--fast 1] [--sound]
+  python blender-engine/blender_film.py series/ep3-wolves --sound-only [--scenes s01-s05]
 
-Out: <film>/film-blender/<scene>.mp4 and <scene>.jpg (a sheet of 24 frames); no sound (the coordinator lays the sound
-of the scene's sancho video under it, the lengths are the same). A log line a scene: seconds and seconds a frame.
+Out: <film>/film-blender/<scene>.mp4 and <scene>.jpg (a sheet of 24 frames). No sound unless --sound: then the scene's
+sound is laid under the drawn picture by render-blocky --picture (the picture's stream copied, nothing drawn): the takes,
+the game's sounds and the music of the plan, mixed, mastered and kept in .cache/sound exactly as under the scene's sancho
+clip (the same file, 4 Dec 2026, video 10 b01), on the processor, a few seconds a scene. --sound-only lays it under the
+scenes already drawn and draws nothing. A log line a scene: seconds and seconds a frame.
 """
 import hashlib
 import json
@@ -42,6 +46,27 @@ def pick(names, spec):
     return [n for n in names if n in out]
 
 
+def lay_sound(film, name, plan, out):
+    """the plan's sound under the drawn picture of the scene (render-blocky --picture), the video replaced in place;
+    (ok, a word on it)"""
+    tmp = out[:-4] + '.sound.tmp.mp4'
+    cmd = ['node', '--no-warnings', os.path.join(ROOT, 'sancho-engine', 'packages', 'backends', 'own', 'tools', 'render-blocky.ts'),
+           plan, tmp, '--lib', os.path.join(film, 'lib'), '--picture', out]
+    try:
+        r = subprocess.run(cmd, cwd=os.path.join(ROOT, 'sancho-engine'), capture_output=True, text=True, encoding='utf-8',
+                           errors='replace', timeout=600)
+    except subprocess.TimeoutExpired:
+        r = None
+    if r is None or r.returncode != 0 or not os.path.exists(tmp) or os.path.getsize(tmp) == 0:
+        if os.path.exists(tmp):
+            os.remove(tmp)
+        why = 'висел 10 мин' if r is None else (r.stderr.strip().splitlines() or ['код %d' % r.returncode])[-1][:300]
+        return False, why
+    m = re.search(r'"sound":\s*"([^"]*)"', r.stdout)
+    os.replace(tmp, out)
+    return True, m.group(1) if m else ''
+
+
 def main(a):
     film = os.path.abspath(a[0])
     opt = lambda k, d=None: a[a.index(k) + 1] if k in a else d
@@ -52,6 +77,13 @@ def main(a):
     for name in pick(scenes_of(film), opt('--scenes')):
         plan = os.path.join(film, 'scenes', name, 'plan.json')
         out = os.path.join(out_dir, f'{name}.mp4')
+        if '--sound-only' in a:
+            if not os.path.exists(out):
+                print(name, 'не нарисована: звук класть не под что')
+                continue
+            ok, said = lay_sound(film, name, plan, out)
+            print(name, 'звук' if ok else 'звук НЕ ЛЁГ:', said)
+            continue
         if '--redo' not in a and os.path.exists(out) and os.path.getmtime(out) > os.path.getmtime(plan):
             print(name, 'готово раньше, план не новее: пропуск')
             continue
@@ -105,9 +137,15 @@ def main(a):
             rec['frame_scan'] = [f for f in flat if not f.get('why')]
             if any(f.get('why') for f in flat):
                 rec['frame_scan_accepted'] = [f for f in flat if f.get('why')]
+        # the scene's sound under the picture (--sound): render-blocky --picture, the same mix as the sancho clip's
+        if r.returncode == 0 and '--sound' in a:
+            ok, said = lay_sound(film, name, plan, out)
+            rec['sound'] = said if ok else None
+            if not ok:
+                rec['sound_error'] = said
         log.write(json.dumps(rec, ensure_ascii=False) + '\n')
         log.flush()
-        print(name, 'готово' if r.returncode == 0 else 'ОШИБКА', json.dumps(rec['times']))
+        print(name, 'готово' if r.returncode == 0 else 'ОШИБКА', json.dumps(rec['times']), *(['звук: ' + str(rec.get('sound') or 'НЕ ЛЁГ ' + rec.get('sound_error', ''))] if '--sound' in a and r.returncode == 0 else []))
         if flat and 'error' not in flat[0] and frame_scan.line(name, flat):
             print(frame_scan.line(name, flat))
 
