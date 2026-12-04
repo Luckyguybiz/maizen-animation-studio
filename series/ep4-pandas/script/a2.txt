@@ -131,10 +131,10 @@ prop birdcage -100,3,0 0 1
 beat medium BJJ cast=BJJ,BMK | BJJ face surprise @0.3 | BJJ: [whispers] Mikey?! What are you doing in Sis's toy? | fx emote BJJ @0.3 icon=exclaim dur=1.0
 beat face BMK cast=BMK | BMK: [whispers] I ate a melon and I flew. JJ, I want my mama. | BMK face cry @0.2 | fx tears BMK @0.3 dur=1.6
 beat medium BJJ cast=BJJ,BMK | BJJ: [whispers] Shh. I'll get you out. I promise. Friends, remember? | BJJ face anger @0.3
-beat close BSISD cast=BSISD | BSISD: JJ. Are you talking to my pet? | BSISD face anger @0.2 | BSISD turn 180 @0.1 dur=0.3
+beat close BSISD cast=BSISD | BSISD: JJ. Are you talking to my pet? | set BSISD at=-102,0,90,3 | BSISD face anger @0.2
 beat face BJJ cast=BJJ | BJJ: Me? No! I'm talking to... my ball. Good ball. Nice ball. | BJJ face fear @0.1 | fx sweat BJJ @0.3
 beat medium BSISD cast=BSISD,BMK | set BSISD at=-100,0,-90,5.5 pose=sit_ground | BSISD: Good. Because nobody touches my toys. | BSISD face smug @0.4 | snd random/wood_click @0.3 -6
-beat medium BMK cast=BMK | BMK: [whispers] She's sitting on my roof. JJ, she's sitting on my roof! | BMK face fear @0.1 | fx sweat BMK @0.2 | BMK pose look_up @1.5 why=смотрит_на_крышу
+beat medium BMK cast=BMK,BSISD | BMK: [whispers] She's sitting on my roof. JJ, she's sitting on my roof! | BMK face fear @0.1 | fx sweat BMK @0.2 | BMK pose look_up @1.5 why=смотрит_на_крышу
 
 === s19 | Обрыв: «принцесса Огурчик» под замком | light=blocky-pink ground=quartz_block_top
 cast BSISD BMK BMKP BJJ
