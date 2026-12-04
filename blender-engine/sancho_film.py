@@ -154,8 +154,9 @@ class Track:
         self.f, self.loc, self.rot, self.scl = [], [], [], []
         self.vis = []
         self.alpha = None                            # a half-seen prop: its share seen frame by frame (object colour)
+        self.rgb = None                              # an effect's piece: its tint frame by frame (object colour)
 
-    def put(self, frame, M, visible=True, alpha=1.0):
+    def put(self, frame, M, visible=True, alpha=1.0, rgb=(1.0, 1.0, 1.0)):
         loc, q, s = M.decompose()
         if self.rot:
             q.make_compatible(self.rot[-1])
@@ -166,6 +167,8 @@ class Track:
         self.vis.append(visible)
         if self.alpha is not None:
             self.alpha.append(alpha)
+        if self.rgb is not None:
+            self.rgb.append(tuple(rgb))
 
     def write(self):
         o = self.obj
@@ -184,6 +187,10 @@ class Track:
             if len(self.alpha) < len(F):                     # the hidden frame put in front of a late object
                 self.alpha.insert(0, 0.0)
             chans.append(('color', [(a,) for a in self.alpha], 1, 3))
+        if self.rgb is not None:
+            if len(self.rgb) < len(F):
+                self.rgb.insert(0, self.rgb[0])
+            chans.append(('color', self.rgb, 3, 0))
         for path, data, n, at in chans:
             A = np.asarray(data, np.float32)
             for i in range(n):
@@ -528,11 +535,64 @@ class Effects:
     def __init__(self, lib):
         self.lib = lib
         self.track = {}
+        # the pieces with a picture drawn as the engine draws them: the picture's alpha as it is, times the decal's
+        # (its transparency frame by frame), tinted by the decal's colour, glowing (the decals are not lit). Clipped at
+        # a half and white, the red flash of video 4 s16 (the sister's spell) and the white flash of lightning were
+        # a flat opaque square over the frame and the crumbs of video 3 s03 a tan block (4 Dec 2026). Films 6-10 keep
+        # their picture (GLASS_FROZEN)
+        film = os.path.basename(os.path.dirname(os.path.abspath(lib)))
+        self.glow = os.environ.get('SANCHO_FX_GLOW', '0' if film in GLASS_FROZEN else '1') == '1'
+        self.mats = {}
+
+    def glow_material(self, png):
+        if png not in self.mats:
+            mat = bpy.data.materials.new('fxglow.' + os.path.basename(png))
+            mat.use_nodes = True
+            nt = mat.node_tree
+            for n in list(nt.nodes):
+                if n.type != 'OUTPUT_MATERIAL':
+                    nt.nodes.remove(n)
+            out = next(n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL')
+            tex = nt.nodes.new('ShaderNodeTexImage')
+            tex.image = bpy.data.images.load(png, check_existing=True) if os.path.exists(png) else None
+            tex.interpolation = 'Closest'
+            tex.extension = 'CLIP'
+            info = nt.nodes.new('ShaderNodeObjectInfo')
+            tint = nt.nodes.new('ShaderNodeMix')
+            tint.data_type = 'RGBA'
+            tint.blend_type = 'MULTIPLY'
+            tint.inputs['Factor'].default_value = 1.0
+            nt.links.new(tex.outputs['Color'], tint.inputs[6])
+            nt.links.new(info.outputs['Color'], tint.inputs[7])
+            em = nt.nodes.new('ShaderNodeEmission')
+            nt.links.new(tint.outputs[2], em.inputs['Color'])
+            em.inputs['Strength'].default_value = 1.0
+            a = nt.nodes.new('ShaderNodeMath')
+            a.operation = 'MULTIPLY'
+            nt.links.new(tex.outputs['Alpha'], a.inputs[0])
+            nt.links.new(info.outputs['Alpha'], a.inputs[1])
+            tr = nt.nodes.new('ShaderNodeBsdfTransparent')
+            mix = nt.nodes.new('ShaderNodeMixShader')
+            nt.links.new(a.outputs[0], mix.inputs['Fac'])
+            nt.links.new(tr.outputs[0], mix.inputs[1])
+            nt.links.new(em.outputs[0], mix.inputs[2])
+            nt.links.new(mix.outputs[0], out.inputs['Surface'])
+            if hasattr(mat, 'surface_render_method'):
+                mat.surface_render_method = 'BLENDED'
+            if hasattr(mat, 'blend_method'):
+                mat.blend_method = 'BLEND'
+            mat.use_backface_culling = True
+            if hasattr(mat, 'show_transparent_back'):
+                mat.show_transparent_back = False
+            self.mats[png] = mat
+        return self.mats[png]
 
     def obj(self, key, inst):
         if key not in self.track:
             dec = (inst.get('decals') or [None])[0]
-            if dec and dec.get('image'):
+            if dec and dec.get('image') and self.glow:
+                mat = self.glow_material(_img(self.lib, dec['image']))
+            elif dec and dec.get('image'):
                 mat = skin_material(_img(self.lib, dec['image']), True, fill=0.3)
             else:
                 mat = color_material(inst.get('color', (255, 255, 255)), 1.0 - float(inst.get('transparency', 0)))
@@ -541,6 +601,8 @@ class Effects:
             o = new_object(f'fx.{key[0]}.{key[1]}', me)
             o.visible_shadow = False
             self.track[key] = Track(o)
+            if dec and dec.get('image') and self.glow:
+                self.track[key].alpha, self.track[key].rgb = [], []
         return self.track[key]
 
     def put(self, frame, s):
@@ -553,7 +615,12 @@ class Effects:
                 t = self.obj(key, inst)
                 sx, sy, sz = inst.get('size', (1, 1, 1))
                 M = cf_matrix(inst['cf']) @ Matrix.Diagonal((max(sx, 1e-3) / STUD, max(sz, 1e-3) / STUD, max(sy, 1e-3) / STUD, 1.0))
-                t.put(frame, M, True)
+                if t.alpha is not None:
+                    dec = (inst.get('decals') or [{}])[0]
+                    rgb = tuple((float(v) / 255) ** 2.2 for v in (dec.get('color') or inst.get('color') or (255, 255, 255))[:3])
+                    t.put(frame, M, True, max(0.0, 1.0 - float(dec.get('transparency') or 0)), rgb)
+                else:
+                    t.put(frame, M, True)
                 seen.add(key)
         for key, t in self.track.items():
             if key not in seen:

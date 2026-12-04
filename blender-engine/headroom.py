@@ -822,6 +822,10 @@ def fx_cover(s):
             if not inst.get('cf') or not inst.get('size'):
                 continue
             decs = inst.get('decals') or []
+            # (a flash over the frame is meant: the lightning, the sister's red spell in video 4 s16, 4 frames; the
+            # beach animator, 4 Dec 2026)
+            if any('particle/flash' in str(d.get('image', '')) for d in decs):
+                continue
             seen = max([1 - float(d.get('transparency') or 0) for d in decs] or [1 - float(inst.get('transparency') or 0)])
             if seen <= 0.05:
                 continue
