@@ -591,6 +591,10 @@ export function buildScene(sc, takes = {}, fixes = loadFixes(sc.id)) {
     // (the fixer's side of the opening shot: `est_az`, read only here, as in video 3)
     if (i === 0 && fix.est_az !== undefined) beat.az = fix.est_az;
     delete beat.est_az;
+    // a hero who falls in the beat (fall_back, fall_forward, lying_...) is shot whole: a near lens cut the fall at the
+    // knees or lost the body under the frame (video 3 s23, the bandit's fall, needed the fixer's 'full'). The fixer's
+    // own lens stays (04.12.2026, the coordinator's word)
+    if (!beat._est && fix.lens === undefined && /^(face|close|medium)$/.test(beat.lens ?? '') && Object.entries(beat.acts ?? {}).some(([k, xs]) => !isMob(k) && (xs ?? []).some((x) => /^(fall_|lying_)/.test(x.pose ?? '')))) beat.lens = 'full';
     // a hero the beat itself takes off (BMK hides in his shell): the shot is on the first of its cast still there
     if (beat.set && beat.set[beat.on] === null) {
       const next = (beat.cast ?? []).find((x) => x !== beat.on && beat.set[x] !== null);
