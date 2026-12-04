@@ -12,11 +12,11 @@ import { execFile, execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const FILE = path.join(path.dirname(path.dirname(fileURLToPath(import.meta.url))), 'machine.json');
-const DEFAULTS = { cpu: { share: 0.5, prefer: 'efficient', cores: null, priority: 'BelowNormal' }, outside: { percent: 8, everyMinutes: 10 }, models: { onlyWhenQueueEmpty: true, openai: false } };
+const DEFAULTS = { cpu: { share: 0.5, prefer: 'efficient', cores: null, priority: 'BelowNormal' }, outside: { percent: 8, everyMinutes: 10 }, models: { onlyWhenQueueEmpty: true, openai: false }, gpu: { maxSlots: 8 } };
 export function machineConfig() {
   let j = {};
   try { j = JSON.parse(fs.readFileSync(FILE, 'utf8')); } catch { /* файла нет или он испорчен: значения по умолчанию */ }
-  return { cpu: { ...DEFAULTS.cpu, ...(j.cpu || {}) }, outside: { ...DEFAULTS.outside, ...(j.outside || {}) }, models: { ...DEFAULTS.models, ...(j.models || {}) } };
+  return { cpu: { ...DEFAULTS.cpu, ...(j.cpu || {}) }, outside: { ...DEFAULTS.outside, ...(j.outside || {}) }, models: { ...DEFAULTS.models, ...(j.models || {}) }, gpu: { ...DEFAULTS.gpu, ...(j.gpu || {}) } };
 }
 /** номера логических процессоров для задач очереди */
 export function cpuCores(cfg = machineConfig()) {

@@ -7,6 +7,7 @@
 //  - ночью (STUDIO_GPU_NIGHT, по умолчанию 23-10) потолок 1 место: ночной рендер идёт один;
 //  - в журнале System за последние SICK_H часов есть nvlddmkm 153 или WHEA-Logger 17: потолок 1 место.
 import { execFile } from 'node:child_process';
+import { slotCap } from './gpuq.mjs';
 
 export const SICK_H = Math.max(1, Number(process.env.STUDIO_GPU_SICK_HOURS) || 6);
 const EVERY_MS = 5 * 60000;
@@ -41,6 +42,11 @@ export function gpuFaults() {
 
 /** потолок мест сейчас и почему: { max, why } (why пусто, когда потолок обычный) */
 export async function slotCeiling(gpu, normalMax) {
+  const cap = slotCap();
+  if (cap < normalMax) {
+    const r = await slotCeiling(gpu, cap);
+    return r.why ? r : { max: cap, why: `потолок мест ${cap} (studio/machine.json, gpu.maxSlots)` };
+  }
   if (!gpu) return { max: 1, why: 'nvidia-smi не отвечает: видеокарты нет' };
   const f = await gpuFaults();
   if (f.length) return { max: 1, why: `сбои видеокарты за ${SICK_H} ч: ${f.length} (последний ${f[0].what} в ${new Date(f[0].at).toLocaleTimeString('ru-RU')})` };

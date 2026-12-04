@@ -15,9 +15,14 @@ export const DEFAULT_CONFIG = { slots: 1, foreign: true };
 
 export function ensureGpuDirs() { fs.mkdirSync(TICKETS, { recursive: true }); }
 
+/** потолок мест из studio/machine.json (gpu.maxSlots), читается на каждом вызове: координатор 04.12.2026, регулятор
+ *  сервера ночью поднимал места до 3 против правила владельца «одна тяжёлая задача за раз» */
+export function slotCap() {
+  try { return Math.max(1, Math.min(8, Math.round(Number(machineConfig().gpu.maxSlots) || 8))); } catch { return 8; }
+}
 export function readConfig() {
   const c = { ...DEFAULT_CONFIG, ...(readJson(CONFIG, {}) || {}) };
-  c.slots = Math.max(1, Math.min(8, Math.round(Number(c.slots) || 1)));
+  c.slots = Math.max(1, Math.min(8, slotCap(), Math.round(Number(c.slots) || 1)));
   c.foreign = c.foreign !== false;
   return c;
 }
