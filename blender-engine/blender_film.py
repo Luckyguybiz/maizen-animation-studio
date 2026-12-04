@@ -75,11 +75,14 @@ def main(a):
         lens = next((l[9:] for l in r.stdout.splitlines() if l.startswith('LENSBODY ')), '[]')
         front = next((l[11:] for l in r.stdout.splitlines() if l.startswith('FOREGROUND ')), '{}')
         hung = [json.loads(l[5:]) for l in r.stdout.splitlines() if l.startswith('HUNG ')]
+        stuck = [json.loads(l[13:]) for l in r.stdout.splitlines() if l.startswith('STATES_STUCK ')]
         rec = {'scene': name, 'ok': r.returncode == 0, 'wall_s': round(time.time() - t0, 1), 'at': time.strftime('%Y-%m-%d %H:%M:%S'),
                'times': json.loads(times), 'scene_info': json.loads(scene), 'headroom': json.loads(room), 'lens_in_body': json.loads(lens), 'foreground': json.loads(front)}
         if hung:                     # Blender hung and was killed by blender_plan's watchman (причина «висел»)
             rec['hung'] = hung
             rec['reason'] = 'висел'
+        if stuck:                    # the engine's step of the states did not exit (blender_plan.dump_states)
+            rec['states_stuck'] = stuck
         if r.returncode != 0:
             rec['error'] = (r.stdout + r.stderr)[-1500:]
         log.write(json.dumps(rec, ensure_ascii=False) + '\n')

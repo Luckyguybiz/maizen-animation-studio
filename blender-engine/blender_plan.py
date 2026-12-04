@@ -72,9 +72,8 @@ def run(a, plan, lib, work):
     t0 = time.time()
     # 1. the states
     size = opt(a, '--size', '1280x720')
-    subprocess.run(['node', '--no-warnings', 'packages/backends/own/tools/render-blocky.ts', plan, os.path.join(work, 'none.mp4'),
-                    '--lib', lib, '--cache-plan', '--dump-states', states, '--size', size],
-                   cwd=SANCHO, check=True, stdout=subprocess.DEVNULL)
+    dump_states(['node', '--no-warnings', 'packages/backends/own/tools/render-blocky.ts', plan, os.path.join(work, 'none.mp4'),
+                 '--lib', lib, '--cache-plan', '--dump-states', states, '--size', size], plan, states)
     t1 = time.time()
     # the room over the crown (headroom.py, 3 Dec 2026): the frames whose crown the lens cuts, before Blender turns
     # the look up and after; a sheet shows the same counts
@@ -155,6 +154,53 @@ def run(a, plan, lib, work):
         shutil.rmtree(states, ignore_errors=True)
     print('TIMES', json.dumps({'states_s': round(t1 - t0, 1), 'blender_s': round(t2 - t1, 1), 'frames': n,
                                's_per_frame': round((t2 - t1) / max(n, 1), 2)}))
+
+
+# the step of the states (video 3 s28, 4 Dec 2026, 08:12: the 14 shot files were written in a second and the engine did
+# not exit for 6 minutes, 2 s of processor; the queue stood until the coordinator killed it; video 8 v06b and video 6
+# m04 waited 90-100 s there): the shots written and still for STATES_STILL_S, the engine gets STATES_GRACE_S more to
+# exit and is killed then (what it does after the states, the sound's key, is not used here); nothing whole in
+# STATES_MAX_S: killed and run once more
+STATES_STILL_S, STATES_GRACE_S, STATES_MAX_S = 5.0, 20.0, 300.0
+
+
+def kill_tree(p):
+    if os.name == 'nt':
+        subprocess.run(['taskkill', '/PID', str(p.pid), '/T', '/F'], capture_output=True)
+    p.kill()
+    p.wait()
+
+
+def dump_states(cmd, plan, states):
+    with open(plan, encoding='utf-8') as fh:
+        want = len(json.load(fh).get('shots') or [])
+    for attempt in (1, 2):
+        for f in glob.glob(os.path.join(states, 'shot-*.jsonl')):
+            os.remove(f)
+        p = subprocess.Popen(cmd, cwd=SANCHO, stdout=subprocess.DEVNULL)
+        t0, sig, still = time.time(), None, None
+        while p.poll() is None:
+            time.sleep(1)
+            files = glob.glob(os.path.join(states, 'shot-*.jsonl'))
+            now = (len(files), sum(os.path.getsize(f) for f in files))
+            if want and now[0] >= want:
+                if now != sig:
+                    sig, still = now, time.time()
+                elif time.time() - still > STATES_STILL_S + STATES_GRACE_S:
+                    kill_tree(p)
+                    print('STATES_STUCK', json.dumps({'attempt': attempt, 'shots': now[0], 'after_s': round(time.time() - t0, 1),
+                                                      'kept': True}), flush=True)
+                    return
+            if time.time() - t0 > STATES_MAX_S:
+                kill_tree(p)
+                print('STATES_STUCK', json.dumps({'attempt': attempt, 'shots': now[0], 'after_s': round(time.time() - t0, 1),
+                                                  'kept': False}), flush=True)
+                break
+        else:
+            if p.returncode == 0:
+                return
+            raise subprocess.CalledProcessError(p.returncode, cmd)
+    sys.exit('состояния движка не записались дважды (висел шаг состояний)')
 
 
 def drop_cut(frames, wait_s=30):
