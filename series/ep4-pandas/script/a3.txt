@@ -42,7 +42,7 @@ prop tea_table 55,0,-33 0 1
 beat medium BJJ cast=BJJ,BSISD | BJJ walk 51,-27 @0.1 | BJJ: Sis! Dad is giving out ice cream! Double scoop! In the kitchen! | BJJ face joy @0.2
 beat close BSISD cast=BSISD | BSISD: Nice try. Dad says ice cream is only for Sundays. | BSISD face smug @0.2
 beat face BJJ cast=BJJ | BJJ: He said... today is an extra Sunday? | BJJ face fear @0.2 | fx sweat BJJ @0.3
-beat medium BSISD cast=BSISD | BSISD: ...An extra Sunday?! Don't touch my pet. I'll be right back! | BSISD face joy @0.2 | set BSISD pose=stand_neutral | BSISD walk 50,-22 run @1.2
+beat medium BSISD cast=BSISD | BSISD: ...An extra Sunday?! Don't touch my pet. I'll be right back! | BSISD face joy @0.2 | set BSISD pose=stand_neutral | BSISD walk 50,-22 run @3.2
 beat wide BJJ cast=BJJ,BMKP dur=2.4 | BJJ walk 54.5,-30.6 run @0.1 | BJJ@0.2: [whispers] Plan B, quick! The key is on her pillow! | BJJ pose pull_back @1.0 why=открывает_клетку | snd block/iron_door/open1 @1.6 -5
 beat close BMKP cast=BMKP | BMKP: Free! JJ, you're the best friend a panda ever... wait. She'll see I'm gone! | BMKP face joy @0.1 | BMKP face fear @1.4
 beat medium BJJ cast=BJJ,BMK | set BMKP off | set BMK at=53,-31,-90 | prop melon_bonnet 53,0,-33 0 1 | BJJ: Not if Princess Pickle is still at the table. | BJJ pose point_forward @0.3 why=показывает_арбуз_в_чепчике | BJJ face smug @0.2 | fx poof BJJ @0.2 at=53,2,-33 | BJJ pose stand_neutral @1.0 why=показал
@@ -52,16 +52,16 @@ beat medium BSISD cast=BSISD | prop melon_bonnet 53,0,-33 0 1 | BSISD pose hug @
 === s23 | Новая шапка | light=blocky-plain ground=stone_bricks
 cast BJJ BMKS DAD BMK
 put BJJ 50,-17,180 sneak worry
-put BMKS 50,-17,180,5
+put BMKS 50,-17,180,3
 put DAD 44,-8,-90 stand_neutral calm
 put BMK off
 beat wide BJJ cast=BJJ,BMKS dur=2.4 | BJJ walk 50,-10 @0.2 | BMKS walk 50,-10 @0.2 | BJJ@0.3: [whispers] Stay in the backpack. Don't move. You're a hat. | snd note/bass @0.4 -12
-beat close BMKS cast=BMKS | BMK: [whispers] I've been a ball, a rock and a cupcake. I can be a hat. | fx sweat BMKS @0.3
-beat medium DAD cast=DAD,BJJ | DAD walk 47,-9 @0.1 | DAD: JJ! There you are. Nice... hat? | DAD face surprise @0.8
-beat face BJJ cast=BJJ | BJJ: Thanks, Dad. It's new. It's a... turtle-neck. For the head. | BJJ face fear @0.2 | fx sweat BJJ @0.3
+beat close BMKS cast=BMKS,BJJ | BMK: [whispers] I've been a ball, a rock and a cupcake. I can be a hat. | fx sweat BMKS @0.3
+beat medium DAD cast=DAD,BJJ,BMKS | DAD walk 47,-9 @0.1 | DAD: JJ! There you are. Nice... hat? | DAD face surprise @0.8
+beat face BJJ cast=BJJ,BMKS | BJJ: Thanks, Dad. It's new. It's a... turtle-neck. For the head. | BJJ face fear @0.2 | fx sweat BJJ @0.3
 beat medium DAD cast=DAD | DAD: Very green. One question, son. Hats don't sneeze. Do they? | DAD face worry @0.2 | fx emote DAD @0.3 icon=question dur=1.0
-beat medium BMKS cast=BMKS | BMK: Achoo! | fx poof BMKS @0.2 | snd mob/panda/sneeze2 @0.2 -5 | cam shake=0.2 shake_t=0.2
-beat medium BJJ cast=BJJ,DAD | BJJ: That was me! I sneezed with my hat! Bye, Dad! | BJJ walk 56,-4 run @0.8 | BMKS walk 56,-4 run @0.8 | BJJ face fear @0.1
+beat medium BMKS cast=BMKS,BJJ | BMK: Achoo! | fx poof BMKS @0.2 | snd mob/panda/sneeze2 @0.2 -5 | cam shake=0.2 shake_t=0.2
+beat medium BJJ cast=BJJ,DAD,BMKS | BJJ: That was me! I sneezed with my hat! Bye, Dad! | BJJ walk 56,-4 run @0.8 | BMKS walk 56,-4 run @0.8 | BJJ face fear @0.1
 beat wide DAD cast=DAD dur=2.2 | DAD@0.3: ...I need to sleep more. Or less. One of the two. | DAD face dizzy @0.3
 
 === s24 | Панды в городе | light=blocky-plain ground=stone_bricks
@@ -92,12 +92,12 @@ beat face BSISD | BSISD: This is... a MELON. A melon in a bonnet. | BSISD face a
 beat low BSISD | BSISD: JJ! | fx flash BSISD @0.2 color=255,60,60 | fx spell BSISD @0.2 dur=2.0 color=255,40,40 | cam shake=0.6 shake_t=0.2 | snd note/bassattack @0.2 -3
 beat wide BSISD dur=2.4 | BSISD@0.2: [screams] WHERE IS PRINCESS PICKLE?! | BSISD lift 1.5 @0.2 dur=0.6 | fx runes BSISD @0.2 dur=2.0 color=255,40,40 | cam shake=0.5 shake_t=0.4 | prop doll 55,0,-36 0 1 to=58,4,-38 tm=0.4 dur=0.6 spin=300
 beat close BSISD | BSISD hold butterfly_net scale=0.7 | BSISD: Nobody leaves me. Not Bubbles. Not a panda. NOBODY. | BSISD face anger @0.1 | BSISD face cry @1.2 | BSISD face anger @2.0
-beat wide BSISD dur=2.0 | BSISD walk 50,-21 run @0.1 | doors burst @0.9 | BSISD@0.2: I'm coming, JJ! | fx dust BSISD @0.4 tex=quartz_block_top | snd block/wooden_door/open1 @0.9 -3
+beat wide BSISD dur=2.0 | set BSISD pose=stand_neutral | BSISD walk 50,-21 run @0.1 | doors burst @0.9 | BSISD@0.2: I'm coming, JJ! | fx dust BSISD @0.4 tex=quartz_block_top | snd block/wooden_door/open1 @0.9 -3
 
 === s26 | Погоня через рынок | light=blocky-plain ground=stone_bricks
 cast BJJ BMK BSISD VIL VIL2
 put BJJ -40,0,90 run_scared fear
-put BMK -40,0,90,5 sit_ground fear
+put BMK -40,0,90,3 sit_ground fear
 put BSISD -24,-2,90 stand_neutral anger
 put VIL -80,-19,180 sit_dizzy dizzy
 put VIL2 -70,4,-90 stand_neutral fear
@@ -108,7 +108,7 @@ beat low BSISD cast=BSISD,VIL2 | BSISD hold butterfly_net scale=0.7 | BSISD walk
 beat close VIL2 cast=VIL2 | VIL2 hold butterfly_net scale=0.7 hand=Head | VIL2 face surprise @0.1 | VIL2: Hmm? Hmm-hmm? | snd mob/villager/idle2 @0.2 -6
 beat wide BJJ cast=BJJ,BMK,VIL dur=2.2 | BJJ walk -78,-10 -90,-6 run @0.0 | BMK walk -78,-10 -90,-6 run @0.0 | BMK@0.3: Left! Left! No, the bird says left is never left! | VIL@1.2: Hmm?! | fx dust BJJ @0.4 tex=stone_bricks
 beat medium BSISD cast=BSISD | BSISD pose cast_hearts @0.2 why=колдует | BSISD: Fine. No net. | fx runes BSISD @0.2 dur=1.0 hand=Right color=255,40,40 | fx heart_shot BSISD @0.6 to=-88,3,-8 count=4 gap=0.1 flight=0.6 color=255,40,40 | snd mob/evocation_illager/cast2 @0.3 -6
-beat wide BJJ cast=BJJ,BMK dur=2.0 | BJJ walk -97,-8.5 run @0.0 | BMK walk -97,-8.5 run @0.0 | fx flash BJJ @0.6 color=255,60,60 at=-92,2,-6 | snd random/explode1 @0.6 -8 | BJJ@0.7: She's throwing sparks now?! | cam shake=0.3 shake_t=0.6
+beat wide BJJ cast=BJJ,BMK dur=2.0 | BJJ walk -97,-8.5 run @0.0 | BMK walk -97,-8.5 run @0.0 | fx poof BJJ @0.6 at=-92,2,-6 | snd random/explode1 @0.6 -8 | BJJ@0.7: She's throwing sparks now?! | cam shake=0.3 shake_t=0.6
 
 === s27 | Фонтан: мама нашлась | light=blocky-plain ground=stone_bricks
 cast BJJ BMK PAN BSISD KIWI CUB

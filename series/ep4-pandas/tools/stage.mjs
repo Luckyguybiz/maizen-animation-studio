@@ -754,6 +754,14 @@ export function buildScene(sc, takes = {}, fixes = loadFixes(sc.id)) {
     // (not for a hero who goes away in the beat: the engine's lens follows him, this one stayed on the spot he left and
     // its second angle showed an empty path, s23)
     const goes = (beat.acts?.[beat.on] ?? []).some((x) => x.walk && x.walk.some((q) => humanAt[beat.on] && Math.hypot(q[0] - humanAt[beat.on][0], q[1] - humanAt[beat.on][1]) > 2));
+    // a hero who walks more than 2 studs in the beat is followed: a near or low lens that stood still saw him pass and
+    // held 1-2 s on the sky and his angry marks (s26 shot 11, s27 shot 7; the coordinator, 04.12.2026). The fixer's own
+    // lens, a lens the script places itself (cam az or dist: a full lens with track went into the wall, s30 shot 8), a track
+    // the script names and a wide or full lens (it holds the whole way) stay
+    if (goes && !beat._est && !isMob(beat.on) && fix.lens === undefined && beat.cam?.az === undefined && beat.cam?.dist === undefined && /^(low|face|close|medium)$/.test(beat.lens ?? '')) {
+      beat.lens = 'full';
+      if (beat.cam?.track === undefined) beat.cam = { ...(beat.cam ?? {}), track: true };
+    }
     let hp = !isMob(beat.on) && beat.on !== 'CAM' && beat.lens !== 'point' && !goes ? humanAt[beat.on] : null;
     // (the opening wide shot of a hero who walks: from the middle of his way, far enough to hold all of it)
     let estFar = 0;
@@ -999,21 +1007,43 @@ export function buildScene(sc, takes = {}, fixes = loadFixes(sc.id)) {
   plan.shots.forEach((s, k) => {
     const c = s.cam ?? {}, hero = s.actors?.[c.on];
     if (!hero || !Array.isArray(hero.place) || !inRoom([hero.place[0], hero.place[1]]) || c.on === 'CAM') return;
-    const lens = c.rig ?? 'medium', [dist0, fov] = ROOM_LENS[lens] ?? ROOM_LENS.medium;
+    // a hero who walks more than 2 studs in the shot: the room's lens stands still (no track inside the walls), so it
+    // looks at the middle of his way, wide enough to hold all of it, from the side of the way he faces (it looked at the
+    // spot he left: an empty pink wall for 4 s, s19 shot 5; the sister ran out of a close lens, s22 shot 7). A walk that
+    // starts in the last 0.8 s of the shot is his exit from it: the lens stays on him as he talks
+    const way = [[hero.place[0], hero.place[1]], ...(hero.act ?? []).filter((x) => Array.isArray(x.walk) && (x.t ?? 0) < s.dur - 0.8).flatMap((x) => x.walk)];
+    const xs = way.map((q) => q[0]), zs = way.map((q) => q[1]);
+    const span = Math.hypot(Math.max(...xs) - Math.min(...xs), Math.max(...zs) - Math.min(...zs));
+    const walks = span > 2;
+    const lens = walks && !/^(wide|top|high)$/.test(c.rig ?? '') ? 'wide' : c.rig ?? 'medium';
+    let [dist0, fov] = ROOM_LENS[lens] ?? ROOM_LENS.medium;
+    if (walks) dist0 = Math.max(dist0, (span / 2 + 1.5) / Math.tan(Math.atan(Math.tan((fov * R) / 2) * 16 / 9)));
     const role = plan.cast[c.on] ?? {}, k2 = role.scale ?? 1, h = hero.place[3] ?? 0;
     // (the head where it will be: a baby that sits at the cut and jumps up in the shot had his head over the frame, s02)
     const poses = [hero.pose, ...(hero.act ?? []).filter((x) => x.pose).map((x) => x.pose)];
     const headY = h + (poses.every((q) => /sit|sleep|lie/.test(q ?? '')) ? 2.6 : 4.6) * k2;
-    const look = [hero.place[0], headY - (lens === 'wide' || lens === 'full' ? 1.2 * k2 : 0.15), hero.place[1]];
-    const face = fwd(hero.place[2] ?? 0);
+    const mid = walks ? [(Math.max(...xs) + Math.min(...xs)) / 2, (Math.max(...zs) + Math.min(...zs)) / 2] : [hero.place[0], hero.place[1]];
+    const look = [mid[0], headY - (lens === 'wide' || lens === 'full' ? 1.2 * k2 : 0.15), mid[1]];
+    let face = fwd(hero.place[2] ?? 0);
+    if (walks) {
+      const end = way[way.length - 1], dx = end[0] - hero.place[0], dz = end[1] - hero.place[1], L = Math.hypot(dx, dz) || 1;
+      const n = [-dz / L, dx / L];
+      face = n[0] * face[0] + n[1] * face[1] >= 0 ? n : [-n[0], -n[1]];
+    }
     // what stands in the room besides the hero: the other heroes, the things of the shot (the bathtub hid JJ, s45)
     const others = [];
     // (a grown hero is two studs across the shoulders: at 0.9 the lens looked at JJ in the tub past Dad's chest, s45)
     for (const [id2, a2] of Object.entries(s.actors ?? {})) if (id2 !== c.on && id2 !== 'CAM' && Array.isArray(a2.place)) others.push([a2.place[0], a2.place[1], 1.3 * ((plan.cast[id2] ?? {}).scale ?? 1)]);
     const nHeroes = others.length;
-    for (const q of s.props ?? []) if (SCALE[q.kind] !== undefined && !/^rope_bridge|^raindrop/.test(q.kind)) others.push([q.at[0], q.at[2], 1.4]);
-    const clear = (eye) => others.every((o) => {
+    // (a low thing, the tea table and the doll: for an over-the-shoulder lens the fixer asked for (ots) it stands neither
+    // in the view nor in the lens's place, the lens at head height is over it: the lens went round it and showed the back
+    // of the sister's head over the tea, s21 shots 5 and 8. Not for the other lenses: the table took faces, s22, s44)
+    for (const q of s.props ?? []) if (SCALE[q.kind] !== undefined && !/^rope_bridge|^raindrop/.test(q.kind)) others.push([q.at[0], q.at[2], 1.4, /^(tea_table|doll)$/.test(q.kind)]);
+    // (loose: another hero may stand in the view, an over-the-shoulder lens the fixer asked for with ots)
+    const clear = (eye, loose = false) => others.every((o, i) => {
+      if (loose && o[3]) return true;
       if (Math.hypot(eye[0] - o[0], eye[2] - o[1]) < o[2] + 0.5) return false;
+      if (loose && i < nHeroes) return true;
       const vx = look[0] - eye[0], vz = look[2] - eye[2], L2 = vx * vx + vz * vz || 1;
       const k = Math.max(0, Math.min(1, ((o[0] - eye[0]) * vx + (o[1] - eye[2]) * vz) / L2));
       return k > 0.9 || Math.hypot(eye[0] + vx * k - o[0], eye[2] + vz * k - o[1]) > o[2];
@@ -1021,15 +1051,18 @@ export function buildScene(sc, takes = {}, fixes = loadFixes(sc.id)) {
     let best = null;
     // (the side the fixer chose for the beat first: the room's own order took no notice of it)
     const fixAz = fixes[beatOf[k]]?.az;
+    // (ots: the fixer's side even over another hero's shoulder: the panda sat between the sister and her front, and the
+    // room's lens went round to the back of her head, s21 shots 5 and 8; the coordinator, 04.12.2026: over the shoulder is fine)
+    const ots = fixAz !== undefined && fixes[beatOf[k]]?.ots === true;
     // (first with no other hero beside the lens in its view: Dad's shirt took a third of the frame of JJ in the tub, s45)
     for (let pass = 0; pass < 2 && !best; pass++)
     for (const side of [...(fixAz !== undefined ? [fixAz] : []), 20, -20, 40, -40, 60, -60, 0, 80, -80, 100, -100, 130, -130, 160]) {
       for (let d = dist0; d >= 1.6; d -= 0.4) {
         const ang = Math.atan2(face[0], face[1]) + side * R;
         const eye = [look[0] + Math.sin(ang) * d, Math.min(ROOM.y1, Math.max(ROOM.y0, look[1] + (lens === 'low' ? -1.2 : lens === 'high' ? 2 : 0.3))), look[2] + Math.cos(ang) * d];
-        if (eye[0] > ROOM.x0 && eye[0] < ROOM.x1 && eye[2] > ROOM.z0 && eye[2] < ROOM.z1 && clear(eye) && (pass > 0 || foreClear(eye, look, fov, others.slice(0, nHeroes)))) { best = { eye, d }; break; }
+        if (eye[0] > ROOM.x0 && eye[0] < ROOM.x1 && eye[2] > ROOM.z0 && eye[2] < ROOM.z1 && (ots && side === fixAz ? clear(eye, true) : clear(eye) && (pass > 0 || foreClear(eye, look, fov, others.slice(0, nHeroes))))) { best = { eye, d }; break; }
       }
-      if (best && best.d >= dist0 * 0.75) break;
+      if (best && (best.d >= dist0 * 0.75 || (ots && side === fixAz))) break;
     }
     if (!best) return;
     // a lens that had to come nearer than its size (a wall behind it) widens, so the frame holds as much of the hero
