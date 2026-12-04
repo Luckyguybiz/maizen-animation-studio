@@ -7,6 +7,7 @@ goes between them). A scene whose video is newer than its plan is skipped unless
 Out: <film>/film-blender/<scene>.mp4 and <scene>.jpg (a sheet of 24 frames); no sound (the coordinator lays the sound
 of the scene's sancho video under it, the lengths are the same). A log line a scene: seconds and seconds a frame.
 """
+import hashlib
 import json
 import os
 import re
@@ -55,6 +56,11 @@ def main(a):
             print(name, 'готово раньше, план не новее: пропуск')
             continue
         t0 = time.time()
+        # the plan the scene is drawn by, its sha256 into the log: the studio tells a plan changed after the film by its
+        # content, not by the time of its file (lib/review.mjs planChanged; the coordinator, 4 Dec 2026: 28 plans of video
+        # 4 touched to be drawn again with nothing changed)
+        with open(plan, 'rb') as fh:
+            plan_sha = hashlib.sha256(fh.read()).hexdigest()
         # --stage render: the film is production (an engineer's ticket on the default stage 'gpu' is an experiment and
         # waits until the queue has no production at all: 03.12 the light checks waited 45 min behind the sheets)
         cmd = ['node', os.path.join(ROOT, 'studio', 'bin', 'gpu.mjs'), 'run', '--session', session, '--label', f'blender {name}',
@@ -77,7 +83,7 @@ def main(a):
         front = next((l[11:] for l in r.stdout.splitlines() if l.startswith('FOREGROUND ')), '{}')
         hung = [json.loads(l[5:]) for l in r.stdout.splitlines() if l.startswith('HUNG ')]
         stuck = [json.loads(l[13:]) for l in r.stdout.splitlines() if l.startswith('STATES_STUCK ')]
-        rec = {'scene': name, 'ok': r.returncode == 0, 'wall_s': round(time.time() - t0, 1), 'at': time.strftime('%Y-%m-%d %H:%M:%S'),
+        rec = {'scene': name, 'ok': r.returncode == 0, 'wall_s': round(time.time() - t0, 1), 'at': time.strftime('%Y-%m-%d %H:%M:%S'), 'plan_sha': plan_sha,
                'times': json.loads(times), 'scene_info': json.loads(scene), 'headroom': json.loads(room), 'lens_in_body': json.loads(lens), 'foreground': json.loads(front)}
         if hung:                     # Blender hung and was killed by blender_plan's watchman (причина «висел»)
             rec['hung'] = hung

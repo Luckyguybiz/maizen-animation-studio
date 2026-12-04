@@ -225,7 +225,7 @@ function partsReview(film) {
   const blender = !!bl && (!joined || Date.parse(bl.mtime) >= Date.parse(joined.mtime));
   const draft = blender ? bl : joined;
   const newer = !draft ? [] : blender
-    ? parts.filter((x) => { const st = statSafe(x.plan); return st && st.mtimeMs > Date.parse(draft.mtime) + 2000; }).map((x) => x.name)
+    ? parts.filter((x) => planChanged(film, x, Date.parse(draft.mtime))).map((x) => x.name)
     : parts.filter((x) => { const st = statSafe(x.video); return !st || st.mtimeMs > Date.parse(draft.mtime) + 2000; }).map((x) => x.name);
   const draftFresh = !!draft && !newer.length;
   const rec = autoFit(film, loadReview()[film]?.film || null, print);
@@ -244,6 +244,36 @@ function partsReview(film) {
     final: approved ? draft : null, partFiles: parts,
     record: rec, by: rec ? byRu(rec.by) : null, staleApproval: !!(rec && rec.status === 'approved' && !approved),
   };
+}
+
+/**
+ * План сцены изменён после фильма Blender (время draftT): по содержимому, не по времени файла (координатор 04.12.2026:
+ * 28 планов ролика 4 тронуты ради перерисовки без правки). blender_film.py пишет в film-blender/render-log.jsonl хеш
+ * плана, по которому нарисована сцена (plan_sha); последняя удачная запись сцены до сборки с тем же хешем, что у плана
+ * сейчас: план не менялся. Сцены без такой записи (рендеры до 04.12.2026 18:00): по времени файла, как раньше.
+ */
+const blenderLogs = new Map();
+function blenderShas(film) {
+  const file = path.join(SERIES, film, 'film-blender', 'render-log.jsonl'), st = statSafe(file);
+  if (!st) return [];
+  const c = blenderLogs.get(file);
+  if (c && c.mtime === st.mtimeMs) return c.rows;
+  const rows = [];
+  try {
+    for (const l of fs.readFileSync(file, 'utf8').split('\n')) {
+      if (!l.includes('"plan_sha"')) continue;
+      try { const r = JSON.parse(l); if (r.ok && r.plan_sha) rows.push({ scene: r.scene, sha: r.plan_sha, at: Date.parse(String(r.at).replace(' ', 'T')) }); } catch { /* строка обрезана */ }
+    }
+  } catch { /* лог занят */ }
+  blenderLogs.set(file, { mtime: st.mtimeMs, rows });
+  return rows;
+}
+function planChanged(film, part, draftT) {
+  const st = statSafe(part.plan);
+  if (!st || st.mtimeMs <= draftT + 2000) return false;
+  const last = blenderShas(film).filter((r) => r.scene === part.name && r.at <= draftT + 2000).pop();
+  if (!last) return true;
+  try { return sha(fs.readFileSync(part.plan)) !== last.sha; } catch { return true; }
 }
 
 /** состояние проверки анимации фильма: что нарисовано, по какому плану, что решили и кто (владелец или менеджер) */
@@ -296,7 +326,7 @@ export function animationFinal(ep) {
     // части рисуются сразу в финальном размере: финал это части, нарисованные по нынешним (подогнанным) планам
     // фильм Blender: финал это фильм Blender, нарисованный после подгонки по нынешним планам
     const bv = r.blender && r.draft ? Date.parse(r.draft.mtime) : 0;
-    const old = (r.partFiles || []).filter((x) => { const pv = statSafe(x.video), pp = statSafe(x.plan); return r.blender ? (pp && pp.mtimeMs > bv + 2000) || bv < since : !pv || (pp && pv.mtimeMs < pp.mtimeMs - 2000); }).map((x) => x.name);
+    const old = (r.partFiles || []).filter((x) => { const pv = statSafe(x.video), pp = statSafe(x.plan); return r.blender ? planChanged(ep, x, bv) || bv < since : !pv || (pp && pv.mtimeMs < pp.mtimeMs - 2000); }).map((x) => x.name);
     if (old.length) return { accepted: false, why: r.blender ? `анимация одобрена, дубли есть; фильм Blender не перерисован после подгонки по нынешним планам${bv >= since ? `: ${old.slice(0, 6).join(', ')}${old.length > 6 ? ` и ещё ${old.length - 6}` : ''}` : ''}` : `анимация одобрена, дубли есть; части не перерисованы по нынешним планам: ${old.slice(0, 6).join(', ')}${old.length > 6 ? ` и ещё ${old.length - 6}` : ''}`, state: 'final' };
     return { accepted: true, at: new Date(since).toISOString(), why: `анимация одобрена ${byRu(r.record.by, true)}, у всех реплик дубли, ${r.blender ? 'фильм Blender нарисован по подогнанным планам' : 'части нарисованы в финальном размере'}` };
   }
