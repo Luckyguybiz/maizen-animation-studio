@@ -864,6 +864,31 @@ def fx_front(S):
             for r in runs if r['end'] - r['start'] + 1 >= FX_FRAMES]
 
 
+HEAD_DOWN = -30.0                  # degrees: the hero's look this far down shows the crown to the lens, not the face
+HEAD_DOWN_S = 1.0                  # seconds in a row in one shot
+
+
+def head_down(S):
+    """runs where the hero of the shot looks down HEAD_DOWN and more for HEAD_DOWN_S and more, its head in the frame
+    (video 4 s09: the speakers talked to a dummy CAM under the floor and looked 45 degrees down; video 5 s29: JJ to the
+    golem in a pit; 4 Dec 2026): [{shot, who, frame, seconds, deg}]"""
+    runs, cur = [], None
+    fps = S[0].get('fps', 30) if S else 30
+    for i, s in enumerate(S):
+        me = hero(s)
+        h = (me or {}).get('parts', {}).get('Head') if me else None
+        deg = math.degrees(math.asin(max(-1.0, min(1.0, -h[8])))) if h else 0.0
+        b = _box(s['camera'], h, (HEAD_HALF * float(me.get('scale') or 1),) * 3) if h else None
+        bad = deg <= HEAD_DOWN and b is not None and b[1] > -1 and b[0] < 1 and b[3] > -1 and b[2] < 1
+        if bad and cur and cur['shot'] == s.get('shot') and cur['who'] == me['id'] and cur['end'] == i - 1:
+            cur['end'], cur['deg'] = i, min(cur['deg'], deg)
+        elif bad:
+            cur = {'shot': s.get('shot'), 'who': me['id'], 'start': i, 'end': i, 'deg': deg}
+            runs.append(cur)
+    return [{'shot': r['shot'], 'who': r['who'], 'frame': r['start'] + 1, 'seconds': round((r['end'] - r['start'] + 1) / fps, 2),
+             'deg': round(r['deg'])} for r in runs if (r['end'] - r['start'] + 1) / fps >= HEAD_DOWN_S]
+
+
 def others_cut(S):
     """the heads of the actors who are not the hero, big on the screen and cut by the top edge (video 3 s44 plan 7:
     Dad beside the baby lost his crown; `fix` turns the lens for the hero only): [{shot, who, frames, seconds}] with
@@ -910,6 +935,7 @@ def report(name, S):
     oc = others_cut(S)
     wf = world_front(S)
     ff = fx_front(S)
+    hd = head_down(S)
     pct = lambda a, b: f'{100 * a / max(b, 1):.0f}%'
     # each kind of defect on its own line, 'БРАК <scene> ...': a filter on the totals line no longer hides one (video 4,
     # 4 Dec 2026: the defects were printed after the totals on one line, a `grep -v` of that line passed the film as clean)
@@ -920,6 +946,7 @@ def report(name, S):
         ('ОБЪЕКТИВ В ТЕЛЕ', ', '.join(f"план {r['shot']} кадр {r['frame']} {r['seconds']} с ({r['who']})" for r in lb)),
         ('ПЕРЕДНИЙ ПЛАН', ', '.join(f"план {r['shot']} кадр {r['frame']} {r['seconds']} с ({r['who']} {round(100 * r['share'])}% кадра)" for r in fg)),
         ('СРЕЗАНА ГОЛОВА НЕ ГЕРОЯ', ', '.join(f"план {r['shot']} {r['who']} {r['seconds']} с" for r in oc)),
+        ('ГЕРОЙ СМОТРИТ ВНИЗ', ', '.join(f"план {r['shot']} кадр {r['frame']} {r['seconds']} с ({r['who']} {r['deg']}°)" for r in hd)),
         ('ЭФФЕКТ У ОБЪЕКТИВА', ', '.join(f"план {r['shot']} кадр {r['frame']} {r['seconds']} с ({'/'.join(r['kinds'])} {round(100 * r['share'])}% кадра)" for r in ff)),
         ('БЛОК МИРА У ОБЪЕКТИВА', ', '.join(f"план {r['shot']} кадр {r['frame']} {r['seconds']} с (" + ('объектив в блоке' if r['inside'] else f"{round(100 * r['share'])}% кадра") + (f", предмет {'/'.join(r['things'])}" if r.get('things') else '') + ')' for r in wf)),
     ) if text]
