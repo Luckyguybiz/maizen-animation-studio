@@ -153,8 +153,9 @@ class Track:
         obj.rotation_mode = 'QUATERNION'
         self.f, self.loc, self.rot, self.scl = [], [], [], []
         self.vis = []
+        self.alpha = None                            # a half-seen prop: its share seen frame by frame (object colour)
 
-    def put(self, frame, M, visible=True):
+    def put(self, frame, M, visible=True, alpha=1.0):
         loc, q, s = M.decompose()
         if self.rot:
             q.make_compatible(self.rot[-1])
@@ -163,6 +164,8 @@ class Track:
         self.rot.append(q)
         self.scl.append(tuple(s))
         self.vis.append(visible)
+        if self.alpha is not None:
+            self.alpha.append(alpha)
 
     def write(self):
         o = self.obj
@@ -176,10 +179,15 @@ class Track:
         act = o.animation_data.action or bpy.data.actions.new(o.name + 'Action')
         o.animation_data.action = act
         F = np.asarray(self.f, np.float32)
-        for path, data, n in (('location', self.loc, 3), ('rotation_quaternion', [tuple(q) for q in self.rot], 4), ('scale', self.scl, 3)):
+        chans = [('location', self.loc, 3, 0), ('rotation_quaternion', [tuple(q) for q in self.rot], 4, 0), ('scale', self.scl, 3, 0)]
+        if self.alpha is not None:
+            if len(self.alpha) < len(F):                     # the hidden frame put in front of a late object
+                self.alpha.insert(0, 0.0)
+            chans.append(('color', [(a,) for a in self.alpha], 1, 3))
+        for path, data, n, at in chans:
             A = np.asarray(data, np.float32)
             for i in range(n):
-                fc = _fcurve(o, act, path, i)
+                fc = _fcurve(o, act, path, at + i)
                 fc.keyframe_points.add(len(F))
                 fc.keyframe_points.foreach_set('co', np.stack([F, A[:, i]], axis=1).ravel())
                 fc.keyframe_points.foreach_set('interpolation', np.full(len(F), 1, np.int32))  # LINEAR
@@ -330,6 +338,7 @@ def seen_share(png, uvs, indices, box=False):
 # the lens were blue lattice cubes over the frame (video 3 s25, 4 Dec 2026). The films 6-10 keep their picture.
 GLASS_FROZEN = {'ep6-prison', 'ep7-giant-obby', 'ep8-vampire', 'ep9-love-curse', 'ep10-vampire-city'}
 GLASS_SHARE = 0.6                  # of a prop's triangles whose uv box is mostly half-seen pixels
+AIR_NEAR, AIR_FAR = 5.0, 9.0       # studs: as the engine's particles.ts, a thing of the air is not drawn nearer the lens
 
 
 def glass_share(png, uvs, indices):
@@ -388,11 +397,13 @@ class Props:
             d = json.load(fh)
         own = self.picture(name)
         mat = skin_material(own, True) if own else None
+        glass = False
         if not own and self.glassy:
             g = glass_share(self.atlas, d.get('uvs') or [], d.get('indices') or [])
             if g >= GLASS_SHARE:
                 mat = self.glass_material()
                 self.glass[name] = round(g, 2)
+                glass = True
         share = seen_share(own or self.atlas, d.get('uvs') or [], d.get('indices') or [], box=not own)
         # (an item of the game is pressed out of its opaque pixels: all its uvs fall on a pixel seen; on the atlas the
         # potion's fell on 38%. Glass and leaves of a block prop may stay under: a warning, read it with the sheet)
@@ -400,6 +411,8 @@ class Props:
             self.blank[name] = round(share, 2)
         o = new_object(f'prop.{pid}', atlas_mesh(f'prop.{name}', d, self.atlas, self.fill, material=mat))
         self.track[pid] = Track(o)
+        if glass:
+            self.track[pid].alpha = []
         return self.track[pid]
 
     def glass_material(self):
@@ -409,7 +422,13 @@ class Props:
             mat.name = 'SanchoAtlasGlass'
             nt = mat.node_tree
             tex = next(n for n in nt.nodes if n.type == 'TEX_IMAGE' and n.image and n.image.colorspace_settings.name != 'Non-Color')
-            nt.links.new(tex.outputs['Alpha'], nt.nodes['Principled BSDF'].inputs['Alpha'])
+            # the texture's alpha times the object's (a drop near the lens fades out, as the engine's air does)
+            info = nt.nodes.new('ShaderNodeObjectInfo')
+            mul = nt.nodes.new('ShaderNodeMath')
+            mul.operation = 'MULTIPLY'
+            nt.links.new(tex.outputs['Alpha'], mul.inputs[0])
+            nt.links.new(info.outputs['Alpha'], mul.inputs[1])
+            nt.links.new(mul.outputs[0], nt.nodes['Principled BSDF'].inputs['Alpha'])
             if hasattr(mat, 'surface_render_method'):
                 mat.surface_render_method = 'BLENDED'
             if hasattr(mat, 'blend_method'):
@@ -424,9 +443,21 @@ class Props:
         return self.glass_mat
 
     def put(self, frame, s, actors):
+        eye = s['camera']['cf'][:3]
         for p in s.get('props', []):
             t = self.obj(p['id'], p.get('asset', ''))
             if t is None:
+                continue
+            if t.alpha is not None and not p.get('attachTo'):
+                # a half-seen prop of the air (a raindrop) is not drawn nearer the lens than AIR_NEAR studs and comes in
+                # to AIR_FAR, as the engine's particles (particles.ts): by the lens it filled the frame, a blue pillar
+                # 1.5 blocks tall beside Mikey (video 3 s25 27.4 s, 4 Dec 2026)
+                d = sum((a - b) ** 2 for a, b in zip(p['cf'][:3], eye)) ** 0.5
+                a = min(1.0, max(0.0, (d - AIR_NEAR) / (AIR_FAR - AIR_NEAR)))
+                if a <= 0.0:
+                    t.put(frame, Matrix.Translation((0, 0, -500)), False, 0.0)
+                    continue
+                t.put(frame, cf_matrix(p['cf'], float(p.get('scale') or 1.0)), bool(p.get('visible', True)), a)
                 continue
             k = float(p.get('scale') or 1.0)
             at = p.get('attachTo')
