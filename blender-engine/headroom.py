@@ -675,7 +675,8 @@ def props_front(s, c, D, lim):
             continue
         p = next(p for p in s['props'] if p.get('id') == pid)
         tr = prop_tris(p.get('asset'))
-        if tr is None:
+        # (a thing all of whose faces are see-through, a glass box, has no triangle left: video 4 s44, 4 Dec 2026)
+        if tr is None or not len(tr[0]):
             continue
         k = float(p.get('scale') or 1)
         R = np.asarray(_rot(cf), float)
