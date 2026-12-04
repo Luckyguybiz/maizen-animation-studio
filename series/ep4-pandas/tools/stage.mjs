@@ -541,7 +541,23 @@ export function buildScene(sc, takes = {}, fixes = loadFixes(sc.id)) {
   const camX = spots.length ? spots.reduce((s, p) => s + p[0], 0) / spots.length : 0, camZ = spots.length ? spots.reduce((s, p) => s + p[1], 0) / spots.length : 0;
   // (the jungle's scenes keep it at the world's 0, as their lenses on it were picked: only a town scene moves it)
   const inTown = camX > TOWN_DX / 2;
-  standing.CAM = { place: inTown ? [Math.round(camX), Math.round(camZ), 0, -60] : [0, 0, 0, -60], pose: 'stand_neutral', face: 'calm' };
+  let camAt = inTown ? [Math.round(camX), Math.round(camZ)] : [0, 0];
+  // (not under the heroes: the engine turns a speaker's head to the nearest one upright by the ground's plan, the
+  // height aside, and the stand-in 60 studs down was nearer than the one spoken to: the heads went down 45 degrees, the
+  // faces were tops of heads, s09 s19 s21 s25 s44, 04.12.2026. Within 15 studs of a spot or a walk it goes 30 studs
+  // past the farthest of them; a scene where it stood far keeps it where it was)
+  {
+    const pts = [...spots];
+    for (const b of sc.beats) {
+      for (const v of Object.values(b.set ?? {})) if (Array.isArray(v?.place)) pts.push(v.place);
+      for (const xs of Object.values(b.acts ?? {})) for (const x of xs ?? []) if (Array.isArray(x.walk)) pts.push(...x.walk);
+    }
+    if (pts.some((p) => Math.hypot(p[0] - camAt[0], p[1] - camAt[1]) < 15)) {
+      const r = Math.max(0, ...pts.map((p) => Math.hypot(p[0] - camX, p[1] - camZ)));
+      camAt = [Math.round(camX), Math.round(camZ - r - 30)];
+    }
+  }
+  standing.CAM = { place: [camAt[0], camAt[1], 0, -60], pose: 'stand_neutral', face: 'calm' };
   const mob = {};
   for (const id of mobsHere) {
     const p = sc.put[id];
