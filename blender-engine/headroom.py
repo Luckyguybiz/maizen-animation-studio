@@ -582,14 +582,19 @@ def wall(s):
     and whether the lens is inside a block. The tops of blocks (the ground before the hero) do not count. (0, False)
     without a library world"""
     lo, hi, sightful = WORLD['lo'], WORLD['hi'], WORLD['sight']
-    me = hero(s)
-    if lo is None or not len(lo) or me is None:
+    if lo is None or not len(lo):
         return 0.0, False
+    # (the dummy CAM of a shot with no people, `on=CAM`, stands at the origin: half the way to it took any background
+    # within ~50 studs for a wall, video 5, 4 Dec 2026; without a hero only a block right at the lens counts)
+    me = hero(dict(s, actors=[a for a in s['actors'] if a.get('id') != 'CAM']))
     import numpy as np
     cam = s['camera']
     c = np.array(cam['cf'][:3], dtype=float)
-    k = float(me.get('scale') or 1)
-    lim = WALL_NEAR * max(0.0, _dist(cam['cf'][:3], me['parts']['Head'][:3]) - HEAD_HALF * k)
+    if me is None:
+        lim = THING_AT_LENS
+    else:
+        k = float(me.get('scale') or 1)
+        lim = WALL_NEAR * max(0.0, _dist(cam['cf'][:3], me['parts']['Head'][:3]) - HEAD_HALF * k)
     inside = bool(np.any(np.all((lo + 0.05 < c) & (c < hi - 0.05), axis=1)))
     # the boxes within reach of the rays
     gap = np.linalg.norm(np.maximum(np.maximum(lo - c, c - hi), 0), axis=1)
