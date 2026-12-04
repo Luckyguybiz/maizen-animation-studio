@@ -54,6 +54,15 @@ VOICES = {
     # by the coordinator, 27.11.2026: every voice by ElevenLabs v4, one heroine has one voice in every film (before:
     # None, her local Qwen takes, the owner's pick of 24.11.2026)
     'sister': 'cgSgspJ2msm6clMCkdW9',
+    # the roles of videos 3-5 (the owner's word of 4 Dec 2026, «Да, заказать», the voices of videos 3 and 5): voices of
+    # the ElevenLabs voice library picked by the coordinator by their description (as video 2 picked its boss), no clone
+    # of a real person; one role has one voice in every film
+    'jj_baby': 'XjGYkUkzth8BPs29fmcV',          # Teddy Twinkle - Cute Cartoon Boy
+    'mikey_baby': 'loY1uopAz31XyhAEhNSa',       # VALF - Child, Young, Playful & Sarcastic
+    'jj_dad': 'LHi3adMlU7AICv8Yxpmm',           # Artspace - Engaging, Warm and Pleasant (male, middle-aged)
+    'pillager_boss': 'N2lVS1w4EtoT3dr4eOWO',    # Callum: husky trickster, the boss of video 2 (ep2-beach make-voices-11labs.py)
+    'pillager_kind': 'Bj9UqZbhQsanLzgalpEG',    # Austin Knox V3 - good ol' Texas boy, deep (the kind simpleton)
+    'pillager_sleepy': 'pqHfZKP75CvOlQylNhV4',  # Bill - Wise, Mature, Balanced (old, slow: the sleepy one)
 }
 
 
