@@ -558,6 +558,141 @@ STOPS_SIGHT = 2
 WORLD = {'lib': None, 'lo': None, 'hi': None, 'sight': None}
 
 
+# The things of the place at the lens (the coordinator, 4 Dec 2026: video 3 s04 frames 518-589 in Blender, a crate of the
+# broken bridge over more than half the frame, the check clean): `front` counts a thing that is not a creature only when
+# it is flat and within THING_AT_LENS, and the lens stood inside the bridge's box (20 x 12.5 x 7.5 studs) by design. A
+# thing of the place is now looked at as the world is: the rays of the frame against its triangles, its sides (not its
+# tops) nearer than WALL_NEAR of the way to the hero. Told, not changed.
+PROPTRIS = {}
+PROP_MIN = 1.0                     # studs: a thing smaller than this (a raindrop, a coin) does not hide the frame
+SEE_THROUGH = 0.5                  # a face whose picture is clear (alpha < 0.5) over this share is looked through:
+                                   # the bars of a birdcage, a grate, glass (video 4 s17: the cage's faces, 94% of the frame)
+ALPHA = {}
+
+
+def _alpha(png):
+    """the alpha of a picture, rows top down (as the uvs count them), or None"""
+    if png not in ALPHA:
+        try:
+            from PIL import Image
+            import numpy as np
+            with Image.open(png) as im:
+                ALPHA[png] = np.asarray(im.convert('RGBA'))[:, :, 3].astype(float) / 255
+        except Exception:  # noqa: BLE001
+            ALPHA[png] = None
+    return ALPHA[png]
+
+
+def _clear_faces(png, uvs, I):
+    """per triangle: whether its uv box is mostly clear pixels"""
+    import numpy as np
+    A = _alpha(png) if png else None
+    if A is None or not len(uvs):
+        return np.zeros(len(I), bool)
+    h, w = A.shape
+    D = (A < 0.5).astype(np.int64)
+    S = np.zeros((h + 1, w + 1), np.int64)
+    S[1:, 1:] = D.cumsum(0).cumsum(1)
+    T = np.asarray(uvs, float).reshape(-1, 2)[I]
+    x0 = np.clip(np.floor(T[:, :, 0].min(1) * w + 1e-6).astype(int), 0, w - 1)
+    x1 = np.clip(np.ceil(T[:, :, 0].max(1) * w - 1e-6).astype(int), x0 + 1, w)
+    y0 = np.clip(np.floor(T[:, :, 1].min(1) * h + 1e-6).astype(int), 0, h - 1)
+    y1 = np.clip(np.ceil(T[:, :, 1].max(1) * h - 1e-6).astype(int), y0 + 1, h)
+    clear = S[y1, x1] - S[y0, x1] - S[y1, x0] + S[y0, x0]
+    return clear > SEE_THROUGH * (x1 - x0) * (y1 - y0)
+
+
+def prop_tris(asset):
+    """(triangles n x 3 x 3, normals n x 3) of a prop of the library in its own frame, studs at scale 1; None unknown"""
+    import numpy as np
+    name = str(asset or '')
+    name = name[3:] if name.startswith('wh:') else name
+    if not name or not HEADS.get(''):
+        return None
+    if name in PROPTRIS:
+        return PROPTRIS[name]
+    lib, out = HEADS[''], None
+    try:
+        with open(os.path.join(lib, 'props', f'{name}.json'), encoding='utf-8') as fh:
+            parts = json.load(fh).get('parts') or []
+        tris = []
+        for p in parts:
+            m = p.get('mesh') or {}
+            mf = os.path.join(lib, 'meshes', str(m.get('id', '')).replace('/', '_') + '.json') if m.get('id') else None
+            if not mf or not os.path.exists(mf):
+                continue
+            with open(mf, encoding='utf-8') as fh:
+                d = json.load(fh)
+            V = np.asarray(d.get('positions') or [], float).reshape(-1, 3)
+            I = np.asarray(d.get('indices') or range(len(V)), np.int64).reshape(-1, 3)
+            if not len(V) or not len(I):
+                continue
+            V = V * np.asarray(m.get('scale') or [1, 1, 1], float) + np.asarray(m.get('offset') or [0, 0, 0], float)
+            cf = p.get('cf') or [0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1]
+            V = np.asarray(cf[:3], float) + V @ np.asarray(_rot(cf), float).T
+            tex = p.get('textureId')
+            png = os.path.join(lib, 'images', re.sub(r'[^\w.\-]', '_', tex) + '.png') if tex else None
+            I = I[~_clear_faces(png, d.get('uvs') or [], I)]
+            tris.append(V[I])
+        if tris:
+            T = np.concatenate(tris)
+            n = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0])
+            ln = np.linalg.norm(n, axis=1, keepdims=True)
+            keep = ln[:, 0] > 1e-12
+            out = (T[keep], n[keep] / ln[keep])
+    except (OSError, ValueError, TypeError, KeyError):
+        out = None
+    PROPTRIS[name] = out
+    return out
+
+
+def _rays_hit_tris(c, D, T, lim):
+    """the distance along each ray (from c, unit directions D) to the first triangle of T within lim; inf none"""
+    import numpy as np
+    e1, e2 = T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]
+    p = np.cross(D[:, None, :], e2[None, :, :])
+    det = np.einsum('tk,rtk->rt', e1, p)
+    ok = np.abs(det) > 1e-12
+    inv = np.where(ok, 1.0 / np.where(ok, det, 1.0), 0.0)
+    s = c[None, :] - T[:, 0]
+    u = np.einsum('tk,rtk->rt', s, p) * inv
+    q = np.cross(s, e1)
+    v = np.einsum('rk,tk->rt', D, q) * inv
+    d = np.einsum('tk,tk->t', e2, q)[None, :] * inv
+    hit = ok & (u >= 0) & (v >= 0) & (u + v <= 1) & (d > 0) & (d < lim)
+    return np.where(hit, d, np.inf)
+
+
+def props_front(s, c, D, lim):
+    """per ray of D: the distance to the first side (not a top) of a thing of the place nearer than lim, and the
+    names of the things hit"""
+    import numpy as np
+    best = np.full(len(D), np.inf)
+    side = np.zeros(len(D), bool)
+    names = set()
+    for pid, name, cf, lo, hi in things(s, every=True):
+        if is_mob(name) or max(hi[j] - lo[j] for j in range(3)) < PROP_MIN or _gap_in(c, cf, None, lo, hi) >= lim:
+            continue
+        p = next(p for p in s['props'] if p.get('id') == pid)
+        tr = prop_tris(p.get('asset'))
+        if tr is None:
+            continue
+        k = float(p.get('scale') or 1)
+        R = np.asarray(_rot(cf), float)
+        T = np.asarray(cf[:3], float) + (tr[0] * k) @ R.T
+        N = tr[1] @ R.T
+        H = _rays_hit_tris(np.asarray(c, float), D, T, lim)
+        first = H.argmin(axis=1)
+        d = H[np.arange(len(D)), first]
+        nearer = d < best
+        if nearer.any():
+            best = np.where(nearer, d, best)
+            side = np.where(nearer, np.abs(N[first, 1]) < 0.7, side)
+            if (nearer & (np.abs(N[first, 1]) < 0.7)).any():
+                names.add(name)
+    return best, side, names
+
+
 def world_of(lib):
     """the boxes of the world (lo, hi: arrays of corners in studs; WORLD['sight']: which stop the sight, the others
     are glass, bars, fences), read once a library"""
@@ -583,13 +718,13 @@ def world_of(lib):
     return WORLD['lo'], WORLD['hi']
 
 
-def wall(s):
+def wall(s, who=None):
     """(share, inside) of a frame: the share of the frame whose sight stops on a side of a block (a wall, a column)
     nearer the lens than WALL_NEAR of the way to the hero's head, or on glass, bars, a fence nearer than THING_AT_LENS;
     and whether the lens is inside a block. The tops of blocks (the ground before the hero) do not count. (0, False)
     without a library world"""
     lo, hi, sightful = WORLD['lo'], WORLD['hi'], WORLD['sight']
-    if lo is None or not len(lo):
+    if lo is None:
         return 0.0, False
     # (the dummy CAM of a shot with no people, `on=CAM`, stands at the origin: half the way to it took any background
     # within ~50 studs for a wall, video 5, 4 Dec 2026; without a hero only a block right at the lens counts)
@@ -602,13 +737,11 @@ def wall(s):
     else:
         k = float(me.get('scale') or 1)
         lim = WALL_NEAR * max(0.0, _dist(cam['cf'][:3], me['parts']['Head'][:3]) - HEAD_HALF * k)
-    inside = bool(np.any(np.all((lo + 0.05 < c) & (c < hi - 0.05), axis=1)))
+    inside = bool(len(lo)) and bool(np.any(np.all((lo + 0.05 < c) & (c < hi - 0.05), axis=1)))
     # the boxes within reach of the rays
-    gap = np.linalg.norm(np.maximum(np.maximum(lo - c, c - hi), 0), axis=1)
+    gap = np.linalg.norm(np.maximum(np.maximum(lo - c, c - hi), 0), axis=1) if len(lo) else np.zeros(0)
     reach = np.where(sightful, lim, min(lim, THING_AT_LENS))
     near = gap < reach
-    if not near.any():
-        return (1.0 if inside else 0.0), inside
     L, H, Rch = lo[near], hi[near], reach[near]
     R = _rot(cam['cf'])
     right = np.array([R[0][0], R[1][0], R[2][0]]); up = np.array([R[0][1], R[1][1], R[2][1]]); back = np.array([R[0][2], R[1][2], R[2][2]])
@@ -620,17 +753,26 @@ def wall(s):
     D /= np.linalg.norm(D, axis=1, keepdims=True)
     with np.errstate(divide='ignore', invalid='ignore'):
         inv = np.where(np.abs(D) > 1e-12, 1.0 / D, 1e12)
-    t1 = (L[None, :, :] - c) * inv[:, None, :]
-    t2 = (H[None, :, :] - c) * inv[:, None, :]
-    tn, tf = np.minimum(t1, t2), np.maximum(t1, t2)
-    t_in, t_out, axis = tn.max(axis=2), tf.min(axis=2), tn.argmax(axis=2)
-    hit = (t_out >= np.maximum(t_in, 0)) & (t_in < Rch[None, :])
-    dist = np.where(hit, np.maximum(t_in, 0), np.inf)
-    first = dist.argmin(axis=1)
     rows = np.arange(len(D))
-    d0, a0 = dist[rows, first], axis[rows, first]
-    # (the side of a block: entered across x or z; a ray that starts inside a block is stopped at once)
-    stopped = np.isfinite(d0) & ((a0 != 1) | (d0 <= 0))
+    if len(L):
+        t1 = (L[None, :, :] - c) * inv[:, None, :]
+        t2 = (H[None, :, :] - c) * inv[:, None, :]
+        tn, tf = np.minimum(t1, t2), np.maximum(t1, t2)
+        t_in, t_out, axis = tn.max(axis=2), tf.min(axis=2), tn.argmax(axis=2)
+        hit = (t_out >= np.maximum(t_in, 0)) & (t_in < Rch[None, :])
+        dist = np.where(hit, np.maximum(t_in, 0), np.inf)
+        first = dist.argmin(axis=1)
+        d0, a0 = dist[rows, first], axis[rows, first]
+        # (the side of a block: entered across x or z; a ray that starts inside a block is stopped at once)
+        stopped = np.isfinite(d0) & ((a0 != 1) | (d0 <= 0))
+    else:
+        d0, stopped = np.full(len(D), np.inf), np.zeros(len(D), bool)
+    # the things of the place (a crate, a barrel, a bridge's posts): their sides nearer than lim, before the world's
+    pd, pside, pnames = props_front(s, c, D, lim)
+    by_prop = pd < d0
+    stopped = np.where(by_prop, pside, stopped)
+    if who is not None and (by_prop & pside).any():
+        who.update(pnames)
     return float(stopped.mean()), inside
 
 
@@ -641,17 +783,20 @@ def world_front(S):
     runs, cur = [], None
     fps = S[0].get('fps', 30) if S else 30
     for i, s in enumerate(S):
-        sh, inside = wall(s)
+        who = set()
+        sh, inside = wall(s, who)
         bad = inside or sh >= WALL_SHARE
         if bad and cur and cur['shot'] == s.get('shot') and cur['end'] == i - 1:
             cur['end'] = i
             cur['share'] = max(cur['share'], sh)
             cur['inside'] = cur['inside'] or inside
+            cur['who'] |= who
         elif bad:
-            cur = {'shot': s.get('shot'), 'start': i, 'end': i, 'share': sh, 'inside': inside}
+            cur = {'shot': s.get('shot'), 'start': i, 'end': i, 'share': sh, 'inside': inside, 'who': who}
             runs.append(cur)
     return [{'shot': r['shot'], 'frame': r['start'] + 1, 'frames': r['end'] - r['start'] + 1,
-             'seconds': round((r['end'] - r['start'] + 1) / fps, 2), 'share': round(r['share'], 2), 'inside': r['inside']}
+             'seconds': round((r['end'] - r['start'] + 1) / fps, 2), 'share': round(r['share'], 2), 'inside': r['inside'],
+             'things': sorted(r['who'])}
             for r in runs if r['end'] - r['start'] + 1 >= (NEAR_FRAMES if r['inside'] else FRONT_FRAMES)]
 
 
@@ -710,7 +855,7 @@ def report(name, S):
         ('ОБЪЕКТИВ В ТЕЛЕ', ', '.join(f"план {r['shot']} кадр {r['frame']} {r['seconds']} с ({r['who']})" for r in lb)),
         ('ПЕРЕДНИЙ ПЛАН', ', '.join(f"план {r['shot']} кадр {r['frame']} {r['seconds']} с ({r['who']} {round(100 * r['share'])}% кадра)" for r in fg)),
         ('СРЕЗАНА ГОЛОВА НЕ ГЕРОЯ', ', '.join(f"план {r['shot']} {r['who']} {r['seconds']} с" for r in oc)),
-        ('БЛОК МИРА У ОБЪЕКТИВА', ', '.join(f"план {r['shot']} кадр {r['frame']} {r['seconds']} с (" + ('объектив в блоке' if r['inside'] else f"{round(100 * r['share'])}% кадра") + ')' for r in wf)),
+        ('БЛОК МИРА У ОБЪЕКТИВА', ', '.join(f"план {r['shot']} кадр {r['frame']} {r['seconds']} с (" + ('объектив в блоке' if r['inside'] else f"{round(100 * r['share'])}% кадра") + (f", предмет {'/'.join(r['things'])}" if r.get('things') else '') + ')' for r in wf)),
     ) if text]
     for kind, text in bad:
         print(f'  БРАК {name} {kind}: {text}')
