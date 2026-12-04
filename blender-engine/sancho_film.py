@@ -643,17 +643,33 @@ def camera_track(scene, width, height):
     return c, Track(c)
 
 
-def fov_keys(cam, frames, fovs):
+def fov_keys(cam, frames, fovs, hold=True):
+    """the angle of the lens keyed where it changes, held to the next change. (Blender 4.5: keyframe_insert puts the
+    lens's curve in the channelbag of a slot of a layered action, which `action.fcurves` does not list, so its keys
+    stayed BEZIER and the angle of a shot slid to the next shot's over the whole shot: video 4 s22 plan 1 from 62 to 34
+    degrees in 4.8 s, the doors grew and JJ went off the left edge, 4 Dec 2026.) hold: the keys of the lens made
+    CONSTANT wherever their curve lies; False for the films whose picture is kept (GLASS_FROZEN)"""
     last = None
     for f, v in zip(frames, fovs):
         if v != last:
             cam.data.angle_y = math.radians(v)
             cam.data.keyframe_insert('lens', frame=f)
             last = v
-    if cam.data.animation_data and cam.data.animation_data.action:
-        for fc in cam.data.animation_data.action.fcurves:
-            for kp in fc.keyframe_points:
-                kp.interpolation = 'CONSTANT'
+    act = cam.data.animation_data.action if cam.data.animation_data else None
+    if act is None:
+        return
+    curves = list(act.fcurves) if hold else []
+    for layer in (getattr(act, 'layers', None) or []) if hold else []:
+        for strip in layer.strips:
+            for bag in getattr(strip, 'channelbags', []):
+                curves += list(bag.fcurves)
+    if not hold:                                      # as before: only what the legacy list shows
+        curves = list(act.fcurves)
+    for fc in curves:
+        if hold and fc.data_path != 'lens':
+            continue
+        for kp in fc.keyframe_points:
+            kp.interpolation = 'CONSTANT'
 
 
 # ---------------------------------------------------------------- the world and the light
@@ -872,7 +888,8 @@ def build(states_dir, bodies_json, lib, cache, fill=0.06, margin=None, frames=No
         props.put(f, s, by)
         fx.put(f, s)
     ct.write()
-    fov_keys(cam, fr, fovs)
+    film = os.path.basename(os.path.dirname(os.path.abspath(lib)))
+    fov_keys(cam, fr, fovs, hold=os.environ.get('SANCHO_FOV_HOLD', '0' if film in GLASS_FROZEN else '1') == '1')
     for b in actors.values():
         if b is not None:
             b.write()
