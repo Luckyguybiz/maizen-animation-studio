@@ -427,6 +427,7 @@ AT_LENS_SHARE = 0.15               # of the frame, for a thing at the lens (vide
 # 393-426: the cell door 0.28 studs from the lens; m10 frames 397-434: the lens inside the laser gate; not: a chest
 # 1.21 studs off in video 10 b01, the laser gate 1.75 off in m10 plan 13)
 THING_AT_LENS = 1.0
+AIM_SLACK = 1.0                    # studs: a creature this near the lens's target is the one the shot is about
 # and only a flat thing (a door, a gate, a grate, a slab: its least side a block or less and a fifth of its largest or
 # less): inside a big one the lens stands by design (a train car, a pond, a mushroom house, a bridge in video 3); and
 # standing (its thin side across, not up): a floor under the lens (the deck of a rope bridge the heroes stand on,
@@ -492,9 +493,15 @@ def front(s):
     c = cam['cf'][:3]
     far = _dist(c, me['parts']['Head'][:3])
     best = (0.0, '')
+    tg = cam.get('target')
     for pid, name, cf, lo, hi in things(s, every=True):
         mob = is_mob(name)
         if mob and max(hi[j] - lo[j] for j in range(3)) > 12 * 2.5:
+            continue
+        # the creature the lens is aimed at is the hero of the shot (video 4, 4 Dec 2026: the panda PAN, the turtle TUR
+        # of a close or medium shot came out as their own foreground; their models are named by the pose, panda_sit,
+        # turtle_look_down, not by the actor)
+        if mob and tg is not None and _gap_in(tg, cf, None, lo, hi) < AIM_SLACK:
             continue
         g = _gap_in(c, cf, None, lo, hi)
         if g >= far or (not mob and (g >= THING_AT_LENS or not flat(lo, hi))):
