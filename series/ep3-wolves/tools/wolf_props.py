@@ -329,6 +329,7 @@ def _wolf(coat, frame):
     return [[x, y, z, b] for (x, y, z), b in sorted(c.items())]
 
 
+GAME_WOLF = {'pale': 'wolf', 'black': 'wolf_black', 'ashen': 'wolf_ashen'}   # the coats as the game's wolves
 WOLF_FRAMES = ('stand', 'step1', 'step2', 'sit', 'lie', 'howl', 'snarl', 'beg', 'stand_open', 'sit_open', 'lie_open')
 
 
@@ -382,9 +383,12 @@ PROPS = {
     'raindrop': {'cells': raindrop_cells()},
     'bridge_whole': {'cells': bridge_cells(), 'origin': [3, 1, 6.5]},
     'bridge_broken': {'cells': bridge_cells(broken=True), 'origin': [3, 1, 6.5]},
-    **{f'wolf_{coat}_{f}': {'cells': _wolf(coat, f)} for coat in COATS for f in WOLF_FRAMES},
-    **{f'chicken_{f}': {'cells': _chicken(f)} for f in ('stand', 'step1', 'step2', 'peck')},
-    'wolf_luna': {'cells': _wolf('pale', 'lie'), 'carry': 55},
+    # the wolves and the chicken are the game's own models (sancho-engine blocky-entity.ts, 26.3; owner 04.12.2026:
+    # animals of videos 3 and 4 as the villager and the bat); the names of the frames are kept, the cells above stay
+    # only as the old look
+    **{f'wolf_{coat}_{f}': {'entity': GAME_WOLF[coat], 'frame': f} for coat in COATS for f in WOLF_FRAMES},
+    **{f'chicken_{f}': {'entity': 'chicken', 'frame': f} for f in ('stand', 'step1', 'step2', 'peck')},
+    'wolf_luna': {'entity': 'wolf', 'frame': 'lie', 'carry': 55},
 
     'basket': {'cells': basket_cells()},
     'cage': {'cells': cage_cells()},
