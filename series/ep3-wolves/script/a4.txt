@@ -91,9 +91,9 @@ beat close BMK cast=BMK | BMK: Tree man! A lever! The track splits! Left or righ
 beat face DAD cast=DAD | DAD: LEFT! No, wait, right! I mean... the one with the train! | DAD face fear @0.2 | fx sweat DAD @0.3
 beat medium BMK cast=BMK | BMK: I'm a turtle! I only know SLOW! I pick... this one! | BMK pose pull_back @0.9 why=тянет | snd random/wood_click @1.0 -4
 beat wide DAD cast=DAD,BMK dur=2.4 | prop minecart 100,0,15 180 1 to=100,0,42 tm=0.0 dur=1.4 | DAD walk 100,42 @0.0 dur=1.4 | BMK walk 100,43 @0.0 dur=1.4 | DAD@0.2: WRONG WAY! | fx poof DAD @1.4 | fx dust DAD @1.5 tex=hay_block_side | snd dig/grass1 @1.4 -4
-beat medium DAD cast=DAD,BMK | set DAD at=100,45,0 pose=sit_dizzy | set BMK at=102,44,0 pose=sit_dizzy | DAD: Hay. We drove into hay. | DAD face dizzy @0.1 | fx dizzy DAD @0.2 dur=1.4 | BMK@1.2: Soft hay, though.
+beat medium DAD cast=DAD,BMK | set DAD at=100,45,0 pose=sit_dizzy | set BMK at=102,44,0 pose=sit_dizzy | DAD: Hay. We drove into hay. | DAD face dizzy @0.1 | fx dizzy DAD @0.2 dur=1.4 | BMK@2.6: Soft hay, though.
 beat medium ALPHA cast=ALPHA,W2 | ALPHA walk 98,40 @0.1 | ALPHA: Woof! Woof! | snd mob/wolf/bark2 @0.3 -4 | ALPHA pose wolf_lie @1.0 why=по_действию
-beat wide DAD cast=DAD,ALPHA,BMK dur=2.6 | DAD: He wants me to... ride him? Oh boy. Hold on, turtle! | set DAD at=98,40,90,3 pose=sit_ground | set BMK at=98,40,90,5.5 | ALPHA pose wolf_stand @0.9 why=по_действию | ALPHA walk 80,18 run @1.2 | DAD walk 80,18 run @1.2 | BMK walk 80,18 run @1.2 | BMK@1.6: Wolf taxi! Told you!
+beat wide DAD cast=DAD,ALPHA,BMK dur=7.8 | DAD: He wants me to... ride him? Oh boy. Hold on, turtle! | set DAD at=98,40,90,3 pose=sit_ground | set BMK at=98,40,90,5.5 | ALPHA pose wolf_stand @0.9 why=по_действию | ALPHA walk 80,18 run @1.2 | DAD walk 80,18 run @1.2 | BMK walk 80,18 run @1.2 | BMK@5.4: Wolf taxi! Told you!
 accept posehold BMK 5 тянет рычаг стрелки изо всех сил
 
 === s37 | Вой: стая на поезде | light=blocky-sunset ground=stone
@@ -151,7 +151,7 @@ beat wide LUNA cast=LUNA,BOSS,BJJW dur=2.2 | LUNA walk 43,15 run @0.0 dur=0.7 | 
 beat low BJJW cast=BJJW | BJJW lift 5 @0.1 dur=0.6 | BJJW: [screams] I'm flying AGAIN! | fx sweep BJJW @0.2 | cam shake=0.4 shake_t=0.2
 beat close DAD cast=DAD,BJJW | DAD pose hug @0.3 why=обнимает | set BJJW at=47,15,-90,3 pose=hug | DAD: GOT YOU! I've got you! I've got you... | DAD face cry @0.4 | fx hearts DAD @0.6 dur=1.4 rate=2 | snd random/levelup @0.5 -8
 beat face BJJW cast=BJJW,DAD | BJJW: [whispers] Dada. You smell like Dada. | BJJW face love @0.2 | fx tears BJJW @0.4 dur=1.4
-beat wide DAD cast=DAD,BJJW,LUNA dur=2.2 | DAD: Hold tight! We jump on three! One, two... | DAD walk 44,22 run @0.9 dur=0.8 | DAD lift 3 @0.9 dur=0.4 | BJJW walk 43,22 run @0.9 dur=0.8 | LUNA walk 46,24 run @0.9 dur=0.8 | BJJW@1.2: SEVEN!
+beat wide DAD cast=DAD,BJJW,LUNA dur=5.2 | DAD: Hold tight! We jump on three! One, two... | DAD walk 44,22 run @0.9 dur=0.8 | DAD lift 3 @0.9 dur=0.4 | BJJW walk 43,22 run @0.9 dur=0.8 | LUNA walk 46,24 run @0.9 dur=0.8 | BJJW@4.1: SEVEN!
 beat side BOSS cast=BOSS | prop minecart 40,0,15 90 1 to=10,-6,15 tm=0.0 dur=1.6 ease=in | BOSS walk 10,15 @0.0 dur=1.6 | BOSS lift -6 @1.0 dur=0.6 | BOSS: Where are the rails?! WHO TOOK THE RAILS?! | fx splash BOSS @1.7 | snd liquid/splash @1.7 -3
 beat medium BOSS cast=BOSS | set BOSS at=6,20,180 pose=scared_hands_up | BOSS: Help! I can't swim! I can't... oh. It's only to my knees. | BOSS face fear @0.1 | BOSS face dizzy @1.6 | fx splash BOSS @0.2
 accept posehold BJJW 2 босс держит малыша над вагонеткой, малыш поднял руки от страха до самого спасения

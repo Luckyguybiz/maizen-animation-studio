@@ -161,7 +161,7 @@
    ]
   },
   {
-   "dur": 5.433333333333334,
+   "dur": 6.533333333333333,
    "at": [
     0,
     0,
@@ -283,7 +283,7 @@
    ]
   },
   {
-   "dur": 1.2666666666666666,
+   "dur": 1.1666666666666667,
    "at": [
     0,
     0,
@@ -401,7 +401,7 @@
    ]
   },
   {
-   "dur": 1.2333333333333334,
+   "dur": 2.2333333333333334,
    "at": [
     0,
     0,
@@ -428,7 +428,146 @@
      "face": "calm",
      "act": [
       {
-       "t": -1.067,
+       "t": -0.967,
+       "face": "surprise"
+      }
+     ]
+    },
+    "PIL2": {
+     "place": [
+      100,
+      -28,
+      -180
+     ],
+     "pose": "carry_front",
+     "face": "smug",
+     "props": [
+      {
+       "kind": "steak",
+       "hand": "Right",
+       "scale": 0.45
+      }
+     ]
+    },
+    "BJJW": {
+     "place": [
+      150,
+      -70,
+      180,
+      7.5
+     ],
+     "pose": "stand_smile",
+     "face": "joy"
+    },
+    "CAM": {
+     "place": [
+      0,
+      0,
+      0,
+      -60
+     ],
+     "pose": "stand_neutral",
+     "face": "calm"
+    }
+   },
+   "cam": {
+    "on": "BOSS",
+    "eye": [
+     97.061,
+     4.4,
+     -21.101
+    ],
+    "look": [
+     96,
+     4,
+     -24
+    ],
+    "fov": 40,
+    "talk": 3,
+    "alt": {
+     "eye": [
+      98.899,
+      4.4,
+      -22.939
+     ],
+     "look": [
+      96,
+      4,
+      -24
+     ]
+    }
+   },
+   "light": "blocky-moon",
+   "gaze": {
+    "on": "PIL",
+    "who": [
+     "BOSS",
+     "PIL2"
+    ]
+   },
+   "continued": true,
+   "fx": [
+    {
+     "type": "emote",
+     "on": "PIL",
+     "t": -0.867,
+     "icon": "exclaim",
+     "dur": 1,
+     "seed": 393
+    }
+   ],
+   "props": [
+    {
+     "kind": "cage_trap",
+     "at": [
+      104,
+      0,
+      -24
+     ],
+     "yaw": 0,
+     "scale": 0.25
+    },
+    {
+     "kind": "bridge_broken",
+     "at": [
+      7.5,
+      0,
+      15
+     ],
+     "yaw": 0,
+     "scale": 1
+    }
+   ]
+  },
+  {
+   "dur": 1.4666666666666666,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BOSS": {
+     "place": [
+      96,
+      -24,
+      -135
+     ],
+     "pose": "hands_hips",
+     "face": "smug"
+    },
+    "PIL": {
+     "place": [
+      100,
+      -20,
+      0
+     ],
+     "pose": "stand_neutral",
+     "face": "calm",
+     "act": [
+      {
+       "t": -3.2,
        "face": "surprise"
       }
      ]
@@ -472,11 +611,30 @@
    },
    "cam": {
     "on": "PIL",
-    "rig": "face",
-    "auto": false,
-    "az": -14,
-    "dist": 1.1,
-    "aim": -0.45
+    "eye": [
+     89.357,
+     4.6,
+     -13.357
+    ],
+    "look": [
+     98,
+     2.6,
+     -22
+    ],
+    "fov": 50,
+    "talk": 3,
+    "alt": {
+     "eye": [
+      106.643,
+      4.6,
+      -30.643
+     ],
+     "look": [
+      98,
+      2.6,
+      -22
+     ]
+    }
    },
    "light": "blocky-moon",
    "gaze": {
@@ -491,7 +649,7 @@
     {
      "type": "emote",
      "on": "PIL",
-     "t": -0.967,
+     "t": -3.1,
      "icon": "exclaim",
      "dur": 1,
      "seed": 393
@@ -521,126 +679,7 @@
    ]
   },
   {
-   "dur": 1.1,
-   "at": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "actors": {
-    "BOSS": {
-     "place": [
-      96,
-      -24,
-      -135
-     ],
-     "pose": "hands_hips",
-     "face": "smug"
-    },
-    "PIL": {
-     "place": [
-      100,
-      -20,
-      0
-     ],
-     "pose": "stand_neutral",
-     "face": "calm",
-     "act": [
-      {
-       "t": -2.3,
-       "face": "surprise"
-      }
-     ]
-    },
-    "PIL2": {
-     "place": [
-      100,
-      -28,
-      -180
-     ],
-     "pose": "carry_front",
-     "face": "smug",
-     "props": [
-      {
-       "kind": "steak",
-       "hand": "Right",
-       "scale": 0.45
-      }
-     ]
-    },
-    "BJJW": {
-     "place": [
-      150,
-      -70,
-      180,
-      7.5
-     ],
-     "pose": "stand_smile",
-     "face": "joy"
-    },
-    "CAM": {
-     "place": [
-      0,
-      0,
-      0,
-      -60
-     ],
-     "pose": "stand_neutral",
-     "face": "calm"
-    }
-   },
-   "cam": {
-    "on": "PIL",
-    "rig": "close",
-    "auto": false,
-    "az": 20,
-    "dist": 0.9
-   },
-   "light": "blocky-moon",
-   "gaze": {
-    "on": "PIL",
-    "who": [
-     "BOSS",
-     "PIL2"
-    ]
-   },
-   "continued": true,
-   "fx": [
-    {
-     "type": "emote",
-     "on": "PIL",
-     "t": -2.2,
-     "icon": "exclaim",
-     "dur": 1,
-     "seed": 393
-    }
-   ],
-   "props": [
-    {
-     "kind": "cage_trap",
-     "at": [
-      104,
-      0,
-      -24
-     ],
-     "yaw": 0,
-     "scale": 0.25
-    },
-    {
-     "kind": "bridge_broken",
-     "at": [
-      7.5,
-      0,
-      15
-     ],
-     "yaw": 0,
-     "scale": 1
-    }
-   ]
-  },
-  {
-   "dur": 2.4,
+   "dur": 1.2,
    "at": [
     0,
     0,
@@ -713,7 +752,81 @@
    ]
   },
   {
-   "dur": 1.2333333333333334,
+   "dur": 1.2,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BJJW": {
+     "place": [
+      150,
+      -70,
+      180,
+      7.5
+     ],
+     "pose": "stand_smile",
+     "face": "joy",
+     "act": [
+      {
+       "t": -0.9,
+       "pose": "scream_arms_up",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "воет_на_скале"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BJJW",
+    "rig": "medium",
+    "auto": false,
+    "az": 24,
+    "dist": 1
+   },
+   "light": "blocky-moon",
+   "continued": true,
+   "fx": [
+    {
+     "type": "sparkles",
+     "on": "BJJW",
+     "t": -0.6,
+     "color": [
+      255,
+      255,
+      220
+     ],
+     "seed": 786
+    }
+   ],
+   "props": [
+    {
+     "kind": "cage_trap",
+     "at": [
+      104,
+      0,
+      -24
+     ],
+     "yaw": 0,
+     "scale": 0.25
+    },
+    {
+     "kind": "bridge_broken",
+     "at": [
+      7.5,
+      0,
+      15
+     ],
+     "yaw": 0,
+     "scale": 1
+    }
+   ]
+  },
+  {
+   "dur": 1.7333333333333334,
    "at": [
     0,
     0,
@@ -788,7 +901,7 @@
     "on": "PIL2",
     "rig": "face",
     "auto": false,
-    "az": 14,
+    "az": -14,
     "dist": 1.1,
     "aim": -0.45
    },
@@ -799,7 +912,7 @@
      "t": 0.3,
      "icon": "question",
      "dur": 1,
-     "seed": 917
+     "seed": 1048
     }
    ],
    "light": "blocky-moon",
@@ -834,7 +947,7 @@
    ]
   },
   {
-   "dur": 1.3333333333333333,
+   "dur": 1.3,
    "at": [
     0,
     0,
@@ -887,7 +1000,7 @@
      "face": "joy",
      "act": [
       {
-       "t": -0.833,
+       "t": -1.333,
        "pose": "stand_smile",
        "dur": 0.35,
        "ease": "smooth"
@@ -909,7 +1022,7 @@
     "on": "PIL2",
     "rig": "close",
     "auto": false,
-    "az": -20,
+    "az": 20,
     "dist": 0.9
    },
    "light": "blocky-moon",
@@ -925,10 +1038,10 @@
     {
      "type": "emote",
      "on": "PIL2",
-     "t": -0.933,
+     "t": -1.433,
      "icon": "question",
      "dur": 1,
-     "seed": 917
+     "seed": 1048
     }
    ],
    "props": [
@@ -955,7 +1068,7 @@
    ]
   },
   {
-   "dur": 1.6333333333333333,
+   "dur": 1.6666666666666667,
    "at": [
     0,
     0,
@@ -1064,7 +1177,7 @@
    ]
   },
   {
-   "dur": 1.2,
+   "dur": 1.7333333333333334,
    "at": [
     0,
     0,
@@ -1082,7 +1195,7 @@
      "face": "smug",
      "act": [
       {
-       "t": -1.533,
+       "t": -1.567,
        "face": "surprise"
       }
      ]
@@ -1146,7 +1259,7 @@
      -20
     ],
     "fov": 40,
-    "talk": 9,
+    "talk": 10,
     "alt": {
      "eye": [
       97.101,
@@ -1193,7 +1306,7 @@
    ]
   },
   {
-   "dur": 1.4666666666666666,
+   "dur": 1.6,
    "at": [
     0,
     0,
@@ -1211,7 +1324,7 @@
      "face": "smug",
      "act": [
       {
-       "t": -2.733,
+       "t": -3.3,
        "face": "surprise"
       }
      ]
@@ -1275,7 +1388,7 @@
      -22
     ],
     "fov": 50,
-    "talk": 9,
+    "talk": 10,
     "alt": {
      "eye": [
       89.357,
@@ -1322,7 +1435,7 @@
    ]
   },
   {
-   "dur": 3.6666666666666665,
+   "dur": 4.133333333333334,
    "at": [
     0,
     0,
@@ -1395,7 +1508,7 @@
     "on": "PIL",
     "rig": "face",
     "auto": false,
-    "az": -14,
+    "az": 14,
     "dist": 1.1,
     "aim": -0.45
    },
@@ -1407,7 +1520,7 @@
      "count": 4,
      "key": "face joy",
      "auto": true,
-     "seed": 1572
+     "seed": 1703
     }
    ],
    "light": "blocky-moon",
@@ -1442,7 +1555,7 @@
    ]
   },
   {
-   "dur": 4.8,
+   "dur": 6.933333333333334,
    "at": [
     0,
     0,
@@ -1528,7 +1641,7 @@
       220,
       120
      ],
-     "seed": 1703
+     "seed": 1834
     },
     {
      "type": "sparkles",
@@ -1537,7 +1650,7 @@
      "count": 4,
      "key": "face joy",
      "auto": true,
-     "seed": 1704
+     "seed": 1835
     }
    ],
    "light": "blocky-moon",
@@ -1572,7 +1685,7 @@
    ]
   },
   {
-   "dur": 5.6,
+   "dur": 6.966666666666667,
    "at": [
     0,
     0,
@@ -1594,13 +1707,13 @@
        "face": "laugh"
       },
       {
-       "t": 4.513,
+       "t": 5.88,
        "pose": "idle_relaxed",
        "dur": 0.45,
        "ease": "smooth"
       },
       {
-       "t": 5.233,
+       "t": 6.6,
        "pose": "hands_hips",
        "dur": 0.45,
        "ease": "smooth"
@@ -1617,13 +1730,13 @@
      "face": "joy",
      "act": [
       {
-       "t": 4.513,
+       "t": 5.88,
        "pose": "idle_relaxed",
        "dur": 0.45,
        "ease": "smooth"
       },
       {
-       "t": 5.233,
+       "t": 6.6,
        "pose": "stand_neutral",
        "dur": 0.45,
        "ease": "smooth"
@@ -1671,7 +1784,7 @@
     "on": "BOSS",
     "rig": "face",
     "auto": false,
-    "az": -8,
+    "az": 8,
     "dist": 0.9,
     "aim": -0.45,
     "shake": 0.4,
@@ -1714,54 +1827,63 @@
    "t": 0.18,
    "who": "BOSS",
    "text": "Quiet, you turnips! The den is right behind those trees.",
+   "voice": "E:/ai-voice/work/ep3/takes/4fa411c4e5b6def459c7.wav",
    "sub": false
   },
   {
-   "t": 3.96,
+   "t": 4.366,
    "who": "PIL2",
    "text": "One juicy steak in the cage, Boss. No wolf can say no!",
+   "voice": "E:/ai-voice/work/ep3/takes/dfafe4f0e6939a2fcd41.wav",
    "sub": false
   },
   {
-   "t": 8.213,
+   "t": 9.313,
    "who": "PIL",
    "text": "Boss. BOSS. Look at the rock. What is THAT?",
+   "voice": "E:/ai-voice/work/ep3/takes/811b5996a176fb67436c.wav",
    "sub": false
   },
   {
-   "t": 11.813,
+   "t": 14.18,
    "who": "BJJW",
    "text": "AWOOOO!",
+   "voice": "E:/ai-voice/work/ep3/takes/9bd8ba918b6847c234c3.wav",
    "sub": false
   },
   {
-   "t": 14.213,
+   "t": 16.58,
    "who": "PIL2",
    "text": "A wolf with... headphones?",
+   "voice": "E:/ai-voice/work/ep3/takes/d59cfe628dfb0d71b8e5.wav",
    "sub": false
   },
   {
-   "t": 16.78,
+   "t": 19.613,
    "who": "BOSS",
    "text": "That's no wolf. That's the BABY! He runs with the pack!",
+   "voice": "E:/ai-voice/work/ep3/takes/d103db8e4c4d0ff0651e.wav",
    "sub": false
   },
   {
-   "t": 21.08,
+   "t": 24.613,
    "who": "PIL",
    "text": "The lost baby! Boss, we should tell his dad!",
+   "voice": "E:/ai-voice/work/ep3/takes/2581948c16ff6646a0d7.wav",
    "sub": false
   },
   {
-   "t": 24.747,
+   "t": 28.747,
    "who": "BOSS",
    "text": "Tell his dad?! A real wolf boy! The circus will pay a THOUSAND emeralds!",
+   "voice": "E:/ai-voice/work/ep3/takes/e91db02f33def4d42f3d.wav",
    "sub": false
   },
   {
-   "t": 29.547,
+   "t": 35.68,
    "who": "BOSS",
    "text": "Tomorrow, boys, we catch them all. Wolves... and the boy!",
+   "voice": "E:/ai-voice/work/ep3/takes/3b8ab3716d83a37d84bd.wav",
    "sub": false
   }
  ],
@@ -1769,7 +1891,7 @@
  "audio": {
   "sources": {
    "game": "E:\\Манйкрафт Анимации Майзен\\series\\sounds",
-   "voice": "C:\\Users\\LUCKY\\ai-voice\\work\\ep3-wolves"
+   "voice": "E:/ai-voice/work/ep3"
   },
   "cues": [
    {
@@ -1778,7 +1900,7 @@
     "gain": -8
    },
    {
-    "t": 31.167,
+    "t": 37.3,
     "file": "E:\\Манйкрафт Анимации Майзен\\series\\sounds\\note\\bassattack.ogg",
     "gain": -3
    }
@@ -1792,10 +1914,6 @@
  },
  "lens": "hold",
  "accept": [
-  {
-   "gap": "pause@16",
-   "why": "оставлено после исправителя, видно в кадре"
-  },
   {
    "gap": "ground BJJW@1",
    "why": "герой нарочно над землёй: в корзине на руках, верхом, в руках, на тележке"
@@ -1853,6 +1971,10 @@
    "why": "герой нарочно над землёй: в корзине на руках, верхом, в руках, на тележке"
   },
   {
+   "gap": "ground BJJW@15",
+   "why": "герой нарочно над землёй: в корзине на руках, верхом, в руках, на тележке"
+  },
+  {
    "gap": "ground CAM@1",
    "why": "держатель объектива под землёй, его не видно"
   },
@@ -1907,6 +2029,10 @@
   {
    "gap": "ground CAM@14",
    "why": "держатель объектива под землёй, его не видно"
+  },
+  {
+   "gap": "ground CAM@15",
+   "why": "держатель объектива под землёй, его не видно"
   }
  ],
  "_steps": [
@@ -1916,10 +2042,10 @@
   }
  ],
  "_notes": [
-  "план 3: длинный план с репликой разрезан на 1.27 с ракурсом close",
-  "план 4: длинный план с репликой разрезан на 2.50 с ракурсом medium",
-  "план 7: длинный план с репликой разрезан на 1.23 с ракурсом medium",
-  "план 9: разговор BOSS 3.7 с разрезан на 3 планов: слушатель PIL, общий план, говорящий"
+  "план 3: разговор PIL 4.3 с разрезан на 3 планов: слушатель BOSS, общий план, говорящий",
+  "план 6: длинный план с репликой разрезан на 1.20 с ракурсом full",
+  "план 8: длинный план с репликой разрезан на 1.73 с ракурсом medium",
+  "план 10: разговор BOSS 4.4 с разрезан на 3 планов: слушатель PIL, общий план, говорящий"
  ],
  "title": "Обрыв: ловушки и «мальчик-волк»",
  "_beatOf": [
@@ -1928,6 +2054,7 @@
   2,
   2,
   2,
+  3,
   3,
   4,
   4,

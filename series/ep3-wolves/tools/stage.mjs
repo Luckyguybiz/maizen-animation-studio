@@ -949,7 +949,9 @@ export function buildScene(sc, takes = {}, fixes = loadFixes(sc.id)) {
   // the end of the scene breathes: 1.6 s after the last line's end (the standard's air at the end of an act: 48 scenes
   // ended on their last word), the last shot held longer; nothing comes after it
   const lastEnd = Math.max(0, ...[...(st.lastLine?.values() ?? [])].map((v) => v.end ?? 0));
-  const plan = st.plan({ cues: [], sources: { game: SND, voice: path.join(process.env.STUDIO_VOICE_DIR || path.join(process.env.HOME || '', 'ai-voice', 'work'), 'ep3-wolves'), ...(fs.existsSync(gameCatalog) ? { catalogs: [gameCatalog] } : {}) } }, []);
+  // the folder of the voice takes: E:/ai-voice/work/ep3 (the takes of takes.json; the check took the takes for strange
+  // sounds while it looked in ~/ai-voice/work/ep3-wolves), STUDIO_VOICE_DIR on another machine (as ep5)
+  const plan = st.plan({ cues: [], sources: { game: SND, voice: `${(process.env.STUDIO_VOICE_DIR || 'E:/ai-voice/work').split(String.fromCharCode(92)).join('/').replace(/\/$/, '')}/ep3`, ...(fs.existsSync(gameCatalog) ? { catalogs: [gameCatalog] } : {}) } }, []);
   {
     const total = plan.shots.reduce((a, s) => a + s.dur, 0), need = 1.6 - (total - lastEnd);   // (longer, the heroes who sit, ride or walk stood idle past the engine's 1.5 s and the scene was not drawn)
     if (lastEnd > 0 && need > 0) {

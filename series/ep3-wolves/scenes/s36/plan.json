@@ -264,7 +264,7 @@
    "light": "blocky-sunset"
   },
   {
-   "dur": 3.9,
+   "dur": 5,
    "at": [
     0,
     0,
@@ -332,7 +332,7 @@
     "push": 0,
     "orbit": 0,
     "ease": "linear",
-    "hold": 0.333
+    "hold": 0.48
    },
    "fx": [
     {
@@ -822,7 +822,7 @@
    "light": "blocky-sunset"
   },
   {
-   "dur": 1.4,
+   "dur": 1.2,
    "at": [
     0,
     0,
@@ -896,7 +896,7 @@
    ]
   },
   {
-   "dur": 1.5333333333333334,
+   "dur": 1.3666666666666667,
    "at": [
     0,
     0,
@@ -915,7 +915,7 @@
      "face": "worry",
      "act": [
       {
-       "t": -1.3,
+       "t": -1.1,
        "face": "fear"
       }
      ]
@@ -934,13 +934,13 @@
     {
      "type": "sweat",
      "on": "BMK",
-     "t": -1.1,
+     "t": -0.9,
      "seed": 393
     },
     {
      "type": "sweat",
      "on": "BMK",
-     "t": -1.3,
+     "t": -1.1,
      "key": "face fear",
      "auto": true,
      "seed": 394
@@ -970,7 +970,7 @@
    ]
   },
   {
-   "dur": 1.2,
+   "dur": 1.4333333333333333,
    "at": [
     0,
     0,
@@ -989,7 +989,7 @@
      "face": "worry",
      "act": [
       {
-       "t": -2.833,
+       "t": -2.467,
        "face": "fear"
       }
      ]
@@ -1009,16 +1009,222 @@
     {
      "type": "sweat",
      "on": "BMK",
-     "t": -2.633,
+     "t": -2.267,
      "seed": 393
     },
     {
      "type": "sweat",
      "on": "BMK",
-     "t": -2.833,
+     "t": -2.467,
      "key": "face fear",
      "auto": true,
      "seed": 394
+    }
+   ],
+   "props": [
+    {
+     "kind": "minecart",
+     "at": [
+      70,
+      0,
+      15
+     ],
+     "yaw": 90,
+     "scale": 0.4
+    },
+    {
+     "kind": "bridge_broken",
+     "at": [
+      7.5,
+      0,
+      15
+     ],
+     "yaw": 0,
+     "scale": 1
+    }
+   ]
+  },
+  {
+   "dur": 1.3666666666666667,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BMK": {
+     "place": [
+      69,
+      15,
+      90,
+      2.5
+     ],
+     "pose": "stand_neutral",
+     "face": "worry",
+     "act": [
+      {
+       "t": -3.9,
+       "face": "fear"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BMK",
+    "rig": "close",
+    "auto": false,
+    "az": -20,
+    "dist": 0.9
+   },
+   "light": "blocky-sunset",
+   "continued": true,
+   "props": [
+    {
+     "kind": "minecart",
+     "at": [
+      70,
+      0,
+      15
+     ],
+     "yaw": 90,
+     "scale": 0.4
+    },
+    {
+     "kind": "bridge_broken",
+     "at": [
+      7.5,
+      0,
+      15
+     ],
+     "yaw": 0,
+     "scale": 1
+    }
+   ]
+  },
+  {
+   "dur": 1.8,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "DAD": {
+     "place": [
+      70,
+      15,
+      90,
+      1.5
+     ],
+     "pose": "sit_ground",
+     "face": "anger",
+     "act": [
+      {
+       "t": 0.2,
+       "face": "fear"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "DAD",
+    "rig": "face",
+    "auto": false,
+    "az": 8,
+    "dist": 0.9,
+    "aim": -0.45
+   },
+   "fx": [
+    {
+     "type": "sweat",
+     "on": "DAD",
+     "t": 0.3,
+     "seed": 917
+    },
+    {
+     "type": "sweat",
+     "on": "DAD",
+     "t": 0.2,
+     "key": "face fear",
+     "auto": true,
+     "seed": 918
+    }
+   ],
+   "light": "blocky-sunset",
+   "props": [
+    {
+     "kind": "minecart",
+     "at": [
+      70,
+      0,
+      15
+     ],
+     "yaw": 90,
+     "scale": 0.4
+    },
+    {
+     "kind": "bridge_broken",
+     "at": [
+      7.5,
+      0,
+      15
+     ],
+     "yaw": 0,
+     "scale": 1
+    }
+   ]
+  },
+  {
+   "dur": 1.4,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "DAD": {
+     "place": [
+      70,
+      15,
+      90,
+      1.5
+     ],
+     "pose": "sit_ground",
+     "face": "anger",
+     "act": [
+      {
+       "t": -1.6,
+       "face": "fear"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "DAD",
+    "rig": "close",
+    "auto": false,
+    "az": -20,
+    "dist": 0.9
+   },
+   "light": "blocky-sunset",
+   "continued": true,
+   "fx": [
+    {
+     "type": "sweat",
+     "on": "DAD",
+     "t": -1.5,
+     "seed": 917
+    },
+    {
+     "type": "sweat",
+     "on": "DAD",
+     "t": -1.6,
+     "key": "face fear",
+     "auto": true,
+     "seed": 918
     }
    ],
    "props": [
@@ -1064,7 +1270,7 @@
      "face": "anger",
      "act": [
       {
-       "t": 0.2,
+       "t": -3,
        "face": "fear"
       }
      ]
@@ -1074,155 +1280,7 @@
     "on": "DAD",
     "rig": "face",
     "auto": false,
-    "az": -8,
-    "dist": 0.9,
-    "aim": -0.45
-   },
-   "fx": [
-    {
-     "type": "sweat",
-     "on": "DAD",
-     "t": 0.3,
-     "seed": 786
-    },
-    {
-     "type": "sweat",
-     "on": "DAD",
-     "t": 0.2,
-     "key": "face fear",
-     "auto": true,
-     "seed": 787
-    }
-   ],
-   "light": "blocky-sunset",
-   "props": [
-    {
-     "kind": "minecart",
-     "at": [
-      70,
-      0,
-      15
-     ],
-     "yaw": 90,
-     "scale": 0.4
-    },
-    {
-     "kind": "bridge_broken",
-     "at": [
-      7.5,
-      0,
-      15
-     ],
-     "yaw": 0,
-     "scale": 1
-    }
-   ]
-  },
-  {
-   "dur": 1.2,
-   "at": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "actors": {
-    "DAD": {
-     "place": [
-      70,
-      15,
-      90,
-      1.5
-     ],
-     "pose": "sit_ground",
-     "face": "anger",
-     "act": [
-      {
-       "t": -1.433,
-       "face": "fear"
-      }
-     ]
-    }
-   },
-   "cam": {
-    "on": "DAD",
-    "rig": "close",
-    "auto": false,
-    "az": 20,
-    "dist": 0.9
-   },
-   "light": "blocky-sunset",
-   "continued": true,
-   "fx": [
-    {
-     "type": "sweat",
-     "on": "DAD",
-     "t": -1.333,
-     "seed": 786
-    },
-    {
-     "type": "sweat",
-     "on": "DAD",
-     "t": -1.433,
-     "key": "face fear",
-     "auto": true,
-     "seed": 787
-    }
-   ],
-   "props": [
-    {
-     "kind": "minecart",
-     "at": [
-      70,
-      0,
-      15
-     ],
-     "yaw": 90,
-     "scale": 0.4
-    },
-    {
-     "kind": "bridge_broken",
-     "at": [
-      7.5,
-      0,
-      15
-     ],
-     "yaw": 0,
-     "scale": 1
-    }
-   ]
-  },
-  {
-   "dur": 1.5333333333333334,
-   "at": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "actors": {
-    "DAD": {
-     "place": [
-      70,
-      15,
-      90,
-      1.5
-     ],
-     "pose": "sit_ground",
-     "face": "anger",
-     "act": [
-      {
-       "t": -2.633,
-       "face": "fear"
-      }
-     ]
-    }
-   },
-   "cam": {
-    "on": "DAD",
-    "rig": "face",
-    "auto": false,
-    "az": -14,
+    "az": 14,
     "dist": 1.1,
     "aim": -0.45
    },
@@ -1232,16 +1290,16 @@
     {
      "type": "sweat",
      "on": "DAD",
-     "t": -2.533,
-     "seed": 786
+     "t": -2.9,
+     "seed": 917
     },
     {
      "type": "sweat",
      "on": "DAD",
-     "t": -2.633,
+     "t": -3,
      "key": "face fear",
      "auto": true,
-     "seed": 787
+     "seed": 918
     }
    ],
    "props": [
@@ -1268,7 +1326,7 @@
    ]
   },
   {
-   "dur": 4.066666666666666,
+   "dur": 6.1,
    "at": [
     0,
     0,
@@ -1409,14 +1467,14 @@
      "type": "poof",
      "on": "DAD",
      "t": 1.4,
-     "seed": 1310
+     "seed": 1441
     },
     {
      "type": "dust",
      "on": "DAD",
      "t": 1.5,
      "tex": "hay_block_side",
-     "seed": 1311
+     "seed": 1442
     },
     {
      "type": "drag",
@@ -1426,7 +1484,7 @@
      "tex": "stone",
      "key": "drag",
      "auto": true,
-     "seed": 1312
+     "seed": 1443
     },
     {
      "type": "drag",
@@ -1436,7 +1494,7 @@
      "tex": "stone",
      "key": "drag",
      "auto": true,
-     "seed": 1313
+     "seed": 1444
     }
    ],
    "props": [
@@ -1481,7 +1539,7 @@
    "light": "blocky-sunset"
   },
   {
-   "dur": 3.066666666666667,
+   "dur": 4.533333333333333,
    "at": [
     0,
     0,
@@ -1534,7 +1592,7 @@
      "on": "DAD",
      "t": 0.2,
      "dur": 1.4,
-     "seed": 1441
+     "seed": 1572
     },
     {
      "type": "dizzy",
@@ -1543,7 +1601,7 @@
      "dur": 1.4,
      "key": "face dizzy",
      "auto": true,
-     "seed": 1442
+     "seed": 1573
     }
    ],
    "light": "blocky-sunset",
@@ -1812,7 +1870,7 @@
    ]
   },
   {
-   "dur": 5.3,
+   "dur": 9.2,
    "at": [
     0,
     0,
@@ -1886,7 +1944,7 @@
      "tex": "stone",
      "key": "drag",
      "auto": true,
-     "seed": 1703
+     "seed": 1834
     },
     {
      "type": "drag",
@@ -1896,7 +1954,7 @@
      "tex": "stone",
      "key": "drag",
      "auto": true,
-     "seed": 1704
+     "seed": 1835
     }
    ],
    "light": "blocky-sunset",
@@ -2457,60 +2515,70 @@
    "t": 0.18,
    "who": "DAD",
    "text": "One more cart! A dad doesn't give up! Wolves, PUSH!",
+   "voice": "E:/ai-voice/work/ep3/takes/0c17de3df3fff0b4b09d.wav",
    "sub": false
   },
   {
-   "t": 3.66,
+   "t": 4.828,
    "who": "DAD",
    "text": "Faster! I can see their smoke!",
+   "voice": "E:/ai-voice/work/ep3/takes/ce95410ae70aa6982200.wav",
    "sub": false
   },
   {
-   "t": 6.48,
+   "t": 7.58,
    "who": "BMK",
    "text": "Tree man! A lever! The track splits! Left or right?!",
+   "voice": "E:/ai-voice/work/ep3/takes/7016d10fb76040504c95.wav",
    "sub": false
   },
   {
-   "t": 10.613,
+   "t": 12.947,
    "who": "DAD",
    "text": "LEFT! No, wait, right! I mean... the one with the train!",
+   "voice": "E:/ai-voice/work/ep3/takes/ccddfee3199f8276962c.wav",
    "sub": false
   },
   {
-   "t": 14.98,
+   "t": 17.78,
    "who": "BMK",
    "text": "I'm a turtle! I only know SLOW! I pick... this one!",
+   "voice": "E:/ai-voice/work/ep3/takes/7b3021d685df3dd55392.wav",
    "sub": false
   },
   {
-   "t": 19.047,
+   "t": 23.88,
    "who": "DAD",
    "text": "WRONG WAY!",
+   "voice": "E:/ai-voice/work/ep3/takes/2e01192d126f403cc0d7.wav",
    "sub": false
   },
   {
-   "t": 21.447,
+   "t": 26.28,
    "who": "DAD",
    "text": "Hay. We drove into hay.",
+   "voice": "E:/ai-voice/work/ep3/takes/e7ff3e3895f93265377e.wav",
    "sub": false
   },
   {
-   "t": 22.467,
+   "t": 28.7,
    "who": "BMK",
    "text": "Soft hay, though.",
+   "voice": "E:/ai-voice/work/ep3/takes/837a5445f5cc97470455.wav",
    "sub": false
   },
   {
-   "t": 26.047,
+   "t": 32.347,
    "who": "DAD",
    "text": "He wants me to... ride him? Oh boy. Hold on, turtle!",
+   "voice": "E:/ai-voice/work/ep3/takes/05578c4398f20e682c6b.wav",
    "sub": false
   },
   {
-   "t": 27.467,
+   "t": 37.567,
    "who": "BMK",
    "text": "Wolf taxi! Told you!",
+   "voice": "E:/ai-voice/work/ep3/takes/265da6470f9f651a0fa5.wav",
    "sub": false
   }
  ],
@@ -2518,7 +2586,7 @@
  "audio": {
   "sources": {
    "game": "E:\\Манйкрафт Анимации Майзен\\series\\sounds",
-   "voice": "C:\\Users\\LUCKY\\ai-voice\\work\\ep3-wolves"
+   "voice": "E:/ai-voice/work/ep3"
   },
   "cues": [
    {
@@ -2537,11 +2605,7 @@
  "lens": "hold",
  "accept": [
   {
-   "gap": "wall BMK@10",
-   "why": "часть тела задевает блок рядом: влезает на дерево, сидит у стены, в бочке"
-  },
-  {
-   "gap": "wall DAD@10",
+   "gap": "wall BMK@11",
    "why": "часть тела задевает блок рядом: влезает на дерево, сидит у стены, в бочке"
   },
   {
@@ -2553,15 +2617,15 @@
    "why": "часть тела задевает блок рядом: влезает на дерево, сидит у стены, в бочке"
   },
   {
+   "gap": "wall DAD@13",
+   "why": "часть тела задевает блок рядом: влезает на дерево, сидит у стены, в бочке"
+  },
+  {
    "gap": "wall DAD@1",
    "why": "часть тела задевает блок рядом: влезает на дерево, сидит у стены, в бочке"
   },
   {
    "gap": "wall DAD@2",
-   "why": "часть тела задевает блок рядом: влезает на дерево, сидит у стены, в бочке"
-  },
-  {
-   "gap": "wall DAD@6",
    "why": "часть тела задевает блок рядом: влезает на дерево, сидит у стены, в бочке"
   },
   {
@@ -2573,15 +2637,23 @@
    "why": "часть тела задевает блок рядом: влезает на дерево, сидит у стены, в бочке"
   },
   {
-   "gap": "wall minecart@10",
+   "gap": "wall DAD@9",
    "why": "часть тела задевает блок рядом: влезает на дерево, сидит у стены, в бочке"
   },
   {
-   "gap": "wall BMK@11",
+   "gap": "wall minecart@11",
    "why": "часть тела задевает блок рядом: влезает на дерево, сидит у стены, в бочке"
   },
   {
-   "gap": "posehold BMK@9",
+   "gap": "wall BMK@12",
+   "why": "часть тела задевает блок рядом: влезает на дерево, сидит у стены, в бочке"
+  },
+  {
+   "gap": "pause@14",
+   "why": "воздух в конце сцены после последнего дубля (подгонка по дублям, 04.12)"
+  },
+  {
+   "gap": "posehold BMK@10",
    "why": "тянет рычаг стрелки изо всех сил"
   },
   {
@@ -2613,7 +2685,7 @@
    "why": "герой нарочно над землёй: в корзине на руках, верхом, в руках, на тележке"
   },
   {
-   "gap": "ground DAD@6",
+   "gap": "ground BMK@6",
    "why": "герой нарочно над землёй: в корзине на руках, верхом, в руках, на тележке"
   },
   {
@@ -2625,11 +2697,7 @@
    "why": "герой нарочно над землёй: в корзине на руках, верхом, в руках, на тележке"
   },
   {
-   "gap": "ground BMK@9",
-   "why": "герой нарочно над землёй: в корзине на руках, верхом, в руках, на тележке"
-  },
-  {
-   "gap": "ground DAD@10",
+   "gap": "ground DAD@9",
    "why": "герой нарочно над землёй: в корзине на руках, верхом, в руках, на тележке"
   },
   {
@@ -2637,11 +2705,19 @@
    "why": "герой нарочно над землёй: в корзине на руках, верхом, в руках, на тележке"
   },
   {
-   "gap": "ground DAD@13",
+   "gap": "ground DAD@11",
    "why": "герой нарочно над землёй: в корзине на руках, верхом, в руках, на тележке"
   },
   {
-   "gap": "ground BMK@13",
+   "gap": "ground BMK@11",
+   "why": "герой нарочно над землёй: в корзине на руках, верхом, в руках, на тележке"
+  },
+  {
+   "gap": "ground DAD@14",
+   "why": "герой нарочно над землёй: в корзине на руках, верхом, в руках, на тележке"
+  },
+  {
+   "gap": "ground BMK@14",
    "why": "герой нарочно над землёй: в корзине на руках, верхом, в руках, на тележке"
   },
   {
@@ -2697,15 +2773,19 @@
    "why": "держатель объектива под землёй, его не видно"
   },
   {
-   "gap": "fore CAM@12",
+   "gap": "ground CAM@14",
+   "why": "держатель объектива под землёй, его не видно"
+  },
+  {
+   "gap": "fore CAM@13",
    "why": "мера стандарта до подставного героя под землёй, не до зверя плана: в кадре его нет"
   },
   {
-   "gap": "veil CAM@12",
+   "gap": "veil CAM@13",
    "why": "мера стандарта до подставного героя под землёй, не до зверя плана: в кадре его нет"
   },
   {
-   "gap": "hand CAM@12",
+   "gap": "hand CAM@13",
    "why": "мера стандарта до подставного героя под землёй, не до зверя плана: в кадре его нет"
   }
  ],
@@ -2716,16 +2796,18 @@
   }
  ],
  "_notes": [
-  "план 3: длинный план с репликой разрезан на 1.40 с ракурсом medium",
-  "план 4: длинный план с репликой разрезан на 2.93 с ракурсом close",
-  "план 6: длинный план с репликой разрезан на 1.63 с ракурсом medium",
-  "план 7: длинный план с репликой разрезан на 2.83 с ракурсом close",
-  "план 10: поза pull_back у BMK держится 3.2 с и дальше (с 15.7 с): верни позу после действия (pose rest) или poseBack в опциях стейджера"
+  "план 3: длинный план с репликой разрезан на 1.20 с ракурсом medium",
+  "план 4: длинный план с репликой разрезан на 2.57 с ракурсом close",
+  "план 5: длинный план с репликой разрезан на 4.00 с ракурсом medium",
+  "план 7: длинный план с репликой разрезан на 1.80 с ракурсом medium",
+  "план 8: длинный план с репликой разрезан на 3.20 с ракурсом close",
+  "план 11: поза pull_back у BMK держится 5.2 с и дальше (с 18.5 с): верни позу после действия (pose rest) или poseBack в опциях стейджера"
  ],
  "title": "Вагонетка и рычаг",
  "_beatOf": [
   0,
   1,
+  2,
   2,
   2,
   2,

@@ -65,7 +65,7 @@
  },
  "shots": [
   {
-   "dur": 4.133333333333334,
+   "dur": 5.2,
    "at": [
     0,
     0,
@@ -165,7 +165,7 @@
    ]
   },
   {
-   "dur": 4.5,
+   "dur": 5.033333333333333,
    "at": [
     0,
     0,
@@ -414,7 +414,7 @@
    ]
   },
   {
-   "dur": 1.2666666666666666,
+   "dur": 0.9333333333333333,
    "at": [
     0,
     0,
@@ -521,7 +521,7 @@
    ]
   },
   {
-   "dur": 1.1666666666666667,
+   "dur": 1.6666666666666667,
    "at": [
     0,
     0,
@@ -555,7 +555,7 @@
      "face": "smug",
      "act": [
       {
-       "t": -1.067,
+       "t": -0.733,
        "face": "smug"
       }
      ]
@@ -630,7 +630,7 @@
    ]
   },
   {
-   "dur": 1.2333333333333334,
+   "dur": 1.5333333333333334,
    "at": [
     0,
     0,
@@ -664,7 +664,7 @@
      "face": "smug",
      "act": [
       {
-       "t": -2.234,
+       "t": -2.4,
        "face": "smug"
       }
      ]
@@ -738,7 +738,116 @@
    ]
   },
   {
-   "dur": 4,
+   "dur": 1.1,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "DAD": {
+     "place": [
+      -90,
+      20,
+      113.199
+     ],
+     "pose": "stand_worried",
+     "face": "anger",
+     "props": [
+      {
+       "kind": "baby_shoe",
+       "hand": "Right",
+       "scale": 0.35
+      }
+     ]
+    },
+    "BOSS": {
+     "place": [
+      -70,
+      15,
+      85.236
+     ],
+     "pose": "hands_hips",
+     "face": "smug",
+     "act": [
+      {
+       "t": -3.933,
+       "face": "smug"
+      }
+     ]
+    },
+    "PIL": {
+     "place": [
+      -66,
+      12,
+      126.87
+     ],
+     "pose": "stand_neutral",
+     "face": "calm"
+    },
+    "PIL2": {
+     "place": [
+      -66,
+      19,
+      45
+     ],
+     "pose": "stand_neutral",
+     "face": "calm"
+    },
+    "CAM": {
+     "place": [
+      0,
+      0,
+      0,
+      -60
+     ],
+     "pose": "stand_neutral",
+     "face": "calm"
+    }
+   },
+   "cam": {
+    "on": "BOSS",
+    "rig": "face",
+    "auto": false,
+    "az": 14,
+    "dist": 1.1,
+    "aim": -0.45
+   },
+   "light": "blocky-plain",
+   "gaze": {
+    "on": "BOSS",
+    "who": [
+     "PIL",
+     "PIL2"
+    ]
+   },
+   "continued": true,
+   "props": [
+    {
+     "kind": "poster_lost",
+     "at": [
+      -71,
+      0,
+      6
+     ],
+     "yaw": 90,
+     "scale": 0.3
+    },
+    {
+     "kind": "bridge_broken",
+     "at": [
+      7.5,
+      0,
+      15
+     ],
+     "yaw": 0,
+     "scale": 1
+    }
+   ]
+  },
+  {
+   "dur": 4.633333333333334,
    "at": [
     0,
     0,
@@ -846,7 +955,7 @@
    ]
   },
   {
-   "dur": 3.966666666666667,
+   "dur": 4.533333333333333,
    "at": [
     0,
     0,
@@ -916,18 +1025,17 @@
    },
    "cam": {
     "on": "BOSS",
-    "rig": "face",
+    "rig": "close",
     "auto": false,
     "az": 60,
-    "dist": 0.9,
-    "aim": -0.45
+    "dist": 0.9
    },
    "fx": [
     {
      "type": "angry",
      "on": "BOSS",
      "t": 0.3,
-     "seed": 1048
+     "seed": 1179
     },
     {
      "type": "angry",
@@ -935,7 +1043,7 @@
      "t": 0.1,
      "key": "face anger",
      "auto": true,
-     "seed": 1049
+     "seed": 1180
     }
    ],
    "light": "blocky-plain",
@@ -970,7 +1078,7 @@
    ]
   },
   {
-   "dur": 3.6,
+   "dur": 3.8333333333333335,
    "at": [
     0,
     0,
@@ -1077,7 +1185,7 @@
    ]
   },
   {
-   "dur": 4.5,
+   "dur": 5.366666666666666,
    "at": [
     0,
     0,
@@ -1162,7 +1270,7 @@
       220,
       120
      ],
-     "seed": 1310
+     "seed": 1441
     },
     {
      "type": "sparkles",
@@ -1171,7 +1279,7 @@
      "count": 4,
      "key": "face joy",
      "auto": true,
-     "seed": 1311
+     "seed": 1442
     }
    ],
    "light": "blocky-plain",
@@ -1206,7 +1314,7 @@
    ]
   },
   {
-   "dur": 4.7,
+   "dur": 4.933333333333334,
    "at": [
     0,
     0,
@@ -1368,54 +1476,63 @@
    "t": 0.18,
    "who": "DAD",
    "text": "\"Lost: one baby. Big red headphones. Loves cookies.\"",
+   "voice": "E:/ai-voice/work/ep3/takes/0e4477830494f3699c01.wav",
    "sub": false
   },
   {
-   "t": 4.313,
+   "t": 5.38,
    "who": "DAD",
    "text": "I'll find you, JJ. Even if I must check every single tree.",
+   "voice": "E:/ai-voice/work/ep3/takes/131f0701dff884356449.wav",
    "sub": false
   },
   {
-   "t": 8.813,
+   "t": 10.413,
    "who": "DAD",
    "text": "Every. Single. Tree!",
+   "voice": "E:/ai-voice/work/ep3/takes/ec7a9eaddaf571914c92.wav",
    "sub": false
   },
   {
-   "t": 11.013,
+   "t": 12.807,
    "who": "BOSS",
    "text": "Well, well. Look at this, boys. A lost baby.",
+   "voice": "E:/ai-voice/work/ep3/takes/d9356d986d4cf26795b4.wav",
    "sub": false
   },
   {
-   "t": 14.68,
+   "t": 17.847,
    "who": "PIL",
    "text": "Aww. Poor little thing. Should we help look, Boss?",
+   "voice": "E:/ai-voice/work/ep3/takes/d951c7630183be8423e9.wav",
    "sub": false
   },
   {
-   "t": 18.68,
+   "t": 22.48,
    "who": "BOSS",
    "text": "Help?! We are HUNTERS, you turnip! We don't help!",
+   "voice": "E:/ai-voice/work/ep3/takes/4e81b10dacb58ba97fcc.wav",
    "sub": false
   },
   {
-   "t": 22.647,
+   "t": 27.013,
    "who": "PIL2",
    "text": "Boss, it says he's lost in the wolf forest.",
+   "voice": "E:/ai-voice/work/ep3/takes/0d3c26cc399c7ceb6564.wav",
    "sub": false
   },
   {
-   "t": 26.247,
+   "t": 30.847,
    "who": "BOSS",
    "text": "Wolves... The circus pays one hundred emeralds for a wolf!",
+   "voice": "E:/ai-voice/work/ep3/takes/2b573532a34071abea4a.wav",
    "sub": false
   },
   {
-   "t": 30.747,
+   "t": 36.213,
    "who": "BOSS",
    "text": "Pack the cages, boys. We're going hunting!",
+   "voice": "E:/ai-voice/work/ep3/takes/ef8a84672bb7f4a2bfee.wav",
    "sub": false
   }
  ],
@@ -1423,11 +1540,11 @@
  "audio": {
   "sources": {
    "game": "E:\\Манйкрафт Анимации Майзен\\series\\sounds",
-   "voice": "C:\\Users\\LUCKY\\ai-voice\\work\\ep3-wolves"
+   "voice": "E:/ai-voice/work/ep3"
   },
   "cues": [
    {
-    "t": 32.167,
+    "t": 37.633,
     "file": "E:\\Манйкрафт Анимации Майзен\\series\\sounds\\note\\bassattack.ogg",
     "gain": -4
    }
@@ -1441,6 +1558,10 @@
  },
  "lens": "hold",
  "accept": [
+  {
+   "gap": "pause@12",
+   "why": "воздух в конце сцены после последнего дубля (подгонка по дублям, 04.12)"
+  },
   {
    "gap": "ground CAM@1",
    "why": "держатель объектива под землёй, его не видно"
@@ -1484,6 +1605,10 @@
   {
    "gap": "ground CAM@11",
    "why": "держатель объектива под землёй, его не видно"
+  },
+  {
+   "gap": "ground CAM@12",
+   "why": "держатель объектива под землёй, его не видно"
   }
  ],
  "_steps": [
@@ -1493,14 +1618,17 @@
   }
  ],
  "_notes": [
-  "план 4: длинный план с репликой разрезан на 1.27 с ракурсом close",
-  "план 5: длинный план с репликой разрезан на 2.43 с ракурсом medium"
+  "план 4: длинный план с репликой разрезан на 0.93 с ракурсом close",
+  "план 5: длинный план с репликой разрезан на 2.60 с ракурсом medium",
+  "план 6: длинный план с репликой разрезан на 4.13 с ракурсом close",
+  "план 9: объектив face заменён на medium: лиц уже 4 из 8, больше доли стандарта"
  ],
  "title": "Утро: объявление и охотники",
  "_beatOf": [
   0,
   1,
   2,
+  3,
   3,
   3,
   3,

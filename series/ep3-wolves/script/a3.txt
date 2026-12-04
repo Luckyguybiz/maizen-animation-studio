@@ -55,7 +55,7 @@ beat low PIL cast=PIL,BMKS | set BMK off | set BMKS at=100,-14.5,0 | PIL walk 99
 beat wide BJJW cast=BJJW,PIL2 dur=2.2 | BJJW walk 95,-8 run @0.0 dur=1.0 | BJJW@0.2: The log! I fit in the log! | set BJJW pose=sneak | PIL2 walk 99,-9 run @0.2
 beat medium PIL2 cast=PIL2 | PIL2 walk 96,-8 run @0.0 dur=0.6 | PIL2 pose fall_forward @0.6 why=падает | PIL2: I see your feet, wolf boy! I'm coming in! | snd random/wood_click @0.9 -4
 beat close PIL2 cast=PIL2 | PIL2: ...Boss? Boss! I'm stuck! My helmet is stuck! | PIL2 face fear @0.2 | fx sweat PIL2 @0.3 | cam shake=0.2 shake_t=0.3
-beat wide BJJW cast=BJJW,BMK dur=2.2 | set BJJW at=84,-8,90 pose=stand_neutral | set BMK at=86,-12,90 | BJJW@0.2: [laughs] Bye-bye, helmet man! | BJJW pose wave_hi @0.2 why=машет_на_прощание | BMK@1.2: Nice log! | BMK face laugh @1.0
+beat wide BJJW cast=BJJW,BMK dur=3.6 | set BJJW at=84,-8,90 pose=stand_neutral | set BMK at=86,-12,90 | BJJW@0.2: [laughs] Bye-bye, helmet man! | BJJW pose wave_hi @0.2 why=машет_на_прощание | BMK@2.0: Nice log! | BMK face laugh @1.8
 accept hang PIL2 9 разбойник застрял в бревне по пояс: тело держит бревно, живут лицо и голос
 
 === s24 | Телега увозит волчицу | light=blocky-sunset ground=dirt_path_top
@@ -175,7 +175,7 @@ beat wide BOSS cast=BOSS,PIL dur=2.2 | BOSS walk 124,54 @0.1 | BOSS: What is all
 beat close PIL cast=PIL | PIL: It's a talking barrel, Boss. It said I'm heavy. | PIL face worry @0.2
 beat low BOSS cast=BOSS,BJJW | BOSS: A talking... Get UP, you turnip! | BOSS face surprise @0.2 | set PIL at=129,46,90 pose=stand_neutral | fx poof BJJW @0.9 | BJJW pose jolt_startle @1.0 why=пугается
 beat face BJJW cast=BJJW | BJJW: Um. Hello. I'm a barrel. Barrels don't have ears. | BJJW face fear @0.1 | fx sweat BJJW @0.3
-beat medium BOSS cast=BOSS,BJJW | BOSS: GOT YOU, wolf boy! | BOSS pose reach_window @0.1 why=тянется | touch push BOSS BJJW @0.4 | BJJW lift 3 @0.5 | BJJW@0.6: Let me go! Let me GO! | cam shake=0.4 shake_t=0.4
+beat medium BOSS cast=BOSS,BJJW | BOSS: GOT YOU, wolf boy! | BOSS pose reach_window @0.1 why=тянется | touch push BOSS BJJW @0.4 | BJJW lift 3 @0.5 | BJJW@2.0: Let me go! Let me GO! | cam shake=0.4 shake_t=0.4
 beat wide BOSS cast=BOSS,BJJW,LUNA dur=2.4 | BOSS walk 136,50 @0.1 | set BJJW at=137,50,90 | BOSS: In you go. Right next to your doggy mommy! | snd block/iron_door/close1 @1.6 -3 | cam shake=0.3 shake_t=1.6
 beat close BJJW cast=BJJW,LUNA | set BJJW at=140,52,90 pose=sit_ground_sad | BJJW: [crying] Mama wolf... I came to save you. I did it wrong. | BJJW face cry @0.1 | fx tears BJJW @0.2 dur=2.0
 beat medium BOSS cast=BOSS,PIL | BOSS: Forget tomorrow. We have them all! To the station, boys! | BOSS face laugh @0.3
