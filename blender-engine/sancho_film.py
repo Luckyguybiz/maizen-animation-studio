@@ -325,10 +325,42 @@ def seen_share(png, uvs, indices, box=False):
     return float((A[y, x] > 0.5).mean())
 
 
+# A prop of the atlas whose picture is see-through by halves (a raindrop: a blue tile of alpha 0.4 inside, 0.64 at the
+# rim) is drawn as the engine draws it, half-seen, not clipped at a half: clipped, only its rim stayed, and the drops by
+# the lens were blue lattice cubes over the frame (video 3 s25, 4 Dec 2026). The films 6-10 keep their picture.
+GLASS_FROZEN = {'ep6-prison', 'ep7-giant-obby', 'ep8-vampire', 'ep9-love-curse', 'ep10-vampire-city'}
+GLASS_SHARE = 0.6                  # of a prop's triangles whose uv box is mostly half-seen pixels
+
+
+def glass_share(png, uvs, indices):
+    """the share of a mesh's triangles whose uv box is mostly pixels of alpha between 0.15 and 0.85"""
+    img = bpy.data.images.load(png, check_existing=True)
+    w, h = img.size
+    if not w or not h or not uvs:
+        return 0.0
+    px = np.empty(w * h * 4, np.float32)
+    img.pixels.foreach_get(px)
+    A = px.reshape(h, w, 4)[::-1, :, 3]                                   # rows top down, as the uvs count them
+    D = ((A > 0.15) & (A < 0.85)).astype(np.int64)
+    S = np.zeros((h + 1, w + 1), np.int64)
+    S[1:, 1:] = D.cumsum(0).cumsum(1)
+    T = np.asarray(uvs, np.float64).reshape(-1, 2)[np.asarray(indices, np.int64).reshape(-1, 3)]
+    x0 = np.clip(np.floor(T[:, :, 0].min(1) * w + 1e-6).astype(int), 0, w - 1)
+    x1 = np.clip(np.ceil(T[:, :, 0].max(1) * w - 1e-6).astype(int), x0 + 1, w)
+    y0 = np.clip(np.floor(T[:, :, 1].min(1) * h + 1e-6).astype(int), 0, h - 1)
+    y1 = np.clip(np.ceil(T[:, :, 1].max(1) * h - 1e-6).astype(int), y0 + 1, h)
+    mid = S[y1, x1] - S[y0, x1] - S[y1, x0] + S[y0, x0]
+    return float((mid >= 0.5 * (x1 - x0) * (y1 - y0)).mean())
+
+
 class Props:
     def __init__(self, lib, atlas, fill):
         self.lib, self.atlas, self.fill = lib, atlas, fill
         self.track = {}
+        self.glass_mat = None
+        film = os.path.basename(os.path.dirname(os.path.abspath(lib)))
+        self.glassy = os.environ.get('SANCHO_GLASS_PROPS', '0' if film in GLASS_FROZEN else '1') == '1'
+        self.glass = {}                           # a prop drawn half-seen: name -> share of its triangles
         self.missing = set()
         self.blank = {}                           # a prop whose picture is mostly air where its uvs fall: name -> share seen
 
@@ -356,6 +388,11 @@ class Props:
             d = json.load(fh)
         own = self.picture(name)
         mat = skin_material(own, True) if own else None
+        if not own and self.glassy:
+            g = glass_share(self.atlas, d.get('uvs') or [], d.get('indices') or [])
+            if g >= GLASS_SHARE:
+                mat = self.glass_material()
+                self.glass[name] = round(g, 2)
         share = seen_share(own or self.atlas, d.get('uvs') or [], d.get('indices') or [], box=not own)
         # (an item of the game is pressed out of its opaque pixels: all its uvs fall on a pixel seen; on the atlas the
         # potion's fell on 38%. Glass and leaves of a block prop may stay under: a warning, read it with the sheet)
@@ -364,6 +401,27 @@ class Props:
         o = new_object(f'prop.{pid}', atlas_mesh(f'prop.{name}', d, self.atlas, self.fill, material=mat))
         self.track[pid] = Track(o)
         return self.track[pid]
+
+    def glass_material(self):
+        """the atlas's material with its alpha as it is (blended), not clipped at a half"""
+        if self.glass_mat is None:
+            mat = _atlas_material(self.atlas, fill=self.fill)
+            mat.name = 'SanchoAtlasGlass'
+            nt = mat.node_tree
+            tex = next(n for n in nt.nodes if n.type == 'TEX_IMAGE' and n.image and n.image.colorspace_settings.name != 'Non-Color')
+            nt.links.new(tex.outputs['Alpha'], nt.nodes['Principled BSDF'].inputs['Alpha'])
+            if hasattr(mat, 'surface_render_method'):
+                mat.surface_render_method = 'BLENDED'
+            if hasattr(mat, 'blend_method'):
+                mat.blend_method = 'BLEND'
+            # only the near faces: front and back over each other made a drop a solid blue bar
+            mat.use_backface_culling = True
+            if hasattr(mat, 'use_transparency_overlap'):
+                mat.use_transparency_overlap = False
+            if hasattr(mat, 'show_transparent_back'):
+                mat.show_transparent_back = False
+            self.glass_mat = mat
+        return self.glass_mat
 
     def put(self, frame, s, actors):
         for p in s.get('props', []):
@@ -724,7 +782,7 @@ def build(states_dir, bodies_json, lib, cache, fill=0.06, margin=None, frames=No
     fx.write()
     scene.frame_start, scene.frame_end = fr[0], fr[-1]
     info = {'zone': z['id'], 'tris': int(tris), 'frames': len(S), 'actors': [k for k, v in actors.items() if v],
-            'props_missing': sorted(props.missing), 'props_blank': props.blank, 'night': is_night(S[len(S) // 2]['light']),
+            'props_missing': sorted(props.missing), 'props_blank': props.blank, 'props_glass': props.glass, 'night': is_night(S[len(S) // 2]['light']),
             'fx_boxes': len(fx.track), 'labels_skipped': sum(len(s.get('labels', [])) for s in S),
             'headroom_deg': turned, 'lens_in_body': lens_body}
     print('SCENE', json.dumps(info, ensure_ascii=False))
