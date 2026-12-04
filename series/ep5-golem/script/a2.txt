@@ -67,13 +67,13 @@ cast GOL BJJ BMK
 put GOL 104,6,180 golem_hold
 put BJJ 104,7,180,6 sit_ground joy
 put BMK 110,8,90 stand_neutral calm
-beat medium BJJ | BJJ: Papa Iron, the other kids have swings. I have you. Swing me! | BJJ face joy @0.1 | GOL pose carry_front @0.0 why=несёт | BJJ held GOL arms
+beat medium BJJ dur=5.36 | BJJ: Papa Iron, the other kids have swings. I have you. Swing me! | BJJ face joy @0.1 | GOL pose carry_front @0.0 why=несёт | BJJ held GOL arms
 beat wide GOL dur=2.4 | GOL pose golem_arms_up @0.4 dur=0.3 | BJJ lift 22 @0.5 dur=0.9 | BJJ@0.6: WHEEEEE! | snd mob/irongolem/attack1 @0.4 -4 | fx sweep BJJ @0.5 | cam shake=0.3 shake_t=0.5
 beat face BMK | BMK: That's not a swing. That's a catapult! He threw a baby at the sky! | BMK face fear @0.1 | BMK pose scared_hands_up @0.2 why=пугается | BMK pose stand_worried @2.2 why=приходит_в_себя
-beat high BJJ dur=2.0 | set BJJ at=104,7,180,26 pose=stand_neutral | BJJ@0.2: I can see my basket from here! Hi, clouds! | BJJ face laugh @0.1 | fx sparkles BJJ @0.4
+beat high BJJ dur=3.4 | set BJJ at=104,7,180,26 pose=stand_neutral | BJJ@0.2: I can see my basket from here! Hi, clouds! | BJJ face laugh @0.1 | fx sparkles BJJ @0.4
 beat low GOL | GOL pose golem_hold @0.3 dur=0.6 | BJJ lift -20 @0.2 dur=0.8 | set BJJ pose=sit_ground | fx land BJJ @1.0 | snd random/pop @1.0 -6 | BMK@1.2: Caught him. One hand. Okay, that was cool.
 beat medium BMK az=25 | BMK: My turn! I'm small. I'm round. I was BUILT for flying! | BMK walk 106,7 @0.2 | BMK face joy @0.3 | GOL pose carry_front @0.0 why=несёт | BJJ held GOL arms
-beat wide GOL cast=GOL,BMK dur=2.4 | GOL pose golem_arms_up @0.4 dur=0.3 | BMK lift 30 @0.5 dur=1.0 | BMK@0.6: Yahooooo... | snd mob/irongolem/attack1 @0.4 -4 | fx sweep BMK @0.5 | BJJ@1.6: He's not coming down.
+beat wide GOL cast=GOL,BMK dur=3.22 | GOL pose golem_arms_up @0.4 dur=0.3 | BMK lift 30 @0.5 dur=1.0 | BMK@0.6: Yahooooo... | snd mob/irongolem/attack1 @0.4 -4 | fx sweep BMK @0.5 | BJJ@1.6: He's not coming down.
 beat wide BMK cast=BMK dur=2.2 | set BMK at=70,-18,180,17.5 pose=sit_dizzy | fx land BMK @0.2 | snd random/pop @0.2 -5 | BMK@0.5: I'm on the elder's roof! I'm fine! Tell my bucket I love it! | fx dizzy BMK @0.3 dur=1.4
 accept ground BJJ 2 голем подбросил малыша в небо: полёт
 accept ground BJJ 4 малыш в небе выше облаков
@@ -129,7 +129,7 @@ beat wide VIL cast=VIL dur=2.2 | prop melon_cart -60,0,0 90 1 to=-76,0,-1 tm=0.6
 beat medium BMK cast=BMK | BMK: [yawns] Nice evening. Nice bucket. Nothing ever happens at the foun... | BMK face closed @0.2 | BMK face fear @1.6 | fx emote BMK @1.6 icon=exclaim dur=0.8
 beat face BJJ cast=BJJ | BJJ: The melon cart! It's rolling! MIKEY! It's rolling at your bucket! | BJJ face fear @0.1
 beat low GOL cast=GOL | GOL walk -90.5,2 @0.0 dur=0.9 | snd mob/irongolem/walk1 @0.1 -4 | snd random/door_open @0.3 -3 | snd random/door_open @0.7 -3 | BJJ@0.4: Papa, GO!
-beat wide GOL cast=GOL,BMK dur=2.4 | prop melon_cart -78,0,-1 90 1 to=-88,0,-0.5 tm=0.0 dur=0.8 | GOL pose golem_shield_arm @0.6 why=закрывает_рукой | snd mob/irongolem/hit1 @0.8 -1 | cam shake=0.7 shake_t=0.8 | fx dust GOL @0.8 tex=stone_bricks | fx crumbs GOL @0.9 tex=melon_side | BMK@1.2: [screams] ...Oh. I'm alive.
+beat wide GOL cast=GOL,BMK dur=3.21 | prop melon_cart -78,0,-1 90 1 to=-88,0,-0.5 tm=0.0 dur=0.8 | GOL pose golem_shield_arm @0.6 why=закрывает_рукой | snd mob/irongolem/hit1 @0.8 -1 | cam shake=0.7 shake_t=0.8 | fx dust GOL @0.8 tex=stone_bricks | fx crumbs GOL @0.9 tex=melon_side | BMK@1.2: [screams] ...Oh. I'm alive.
 beat close GOL cast=GOL | snd mob/irongolem/damage2 @0.3 -3 | fx crit GOL @0.3 | fx smoke GOL @0.5 | BJJ@0.6: Papa! You stopped it! With ONE hand! Did you hear that crack? | GOL pose golem_stand @1.2 dur=1.0
 beat face BMK cast=BMK | BMK: He saved my bucket. He saved ME. I take back the zombie thing. | BMK face cry @0.2 | fx tears BMK @0.3 dur=1.4
 beat medium ELD cast=ELD,VIL | ELD walk -94.5,-8.5 @0.1 | ELD: HMM! Hmm-hmm-hmm! | snd mob/villager/no2 @0.8 -4 | fx angry ELD @0.9

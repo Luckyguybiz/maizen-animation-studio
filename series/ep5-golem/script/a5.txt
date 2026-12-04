@@ -28,14 +28,14 @@ put BMK -40,-14,0 stand_neutral calm
 put VIL2 -42.5,-19,180 stand_neutral calm
 put ELD 71.5,-19.5,180 stand_neutral sad
 put GOL2 60,-12,0 golem_stand
-beat wide VIL2 cast=VIL2,BJJ,BMK dur=2.4 | snd block/wooden_door/open1 @0.2 -4 | VIL2 hold iron_hoe scale=0.6 | VIL2 pose hold_item_forward @0.6 why=показывает_предмет | VIL2: Hmm! Hmm-hmm! | snd mob/villager/idle1 @0.6 -6 | BJJ@1.2: The hoe! And a shovel! Door two is OPEN!
+beat wide VIL2 cast=VIL2,BJJ,BMK dur=6.21 | snd block/wooden_door/open1 @0.2 -4 | VIL2 hold iron_hoe scale=0.6 | VIL2 pose hold_item_forward @0.6 why=показывает_предмет | VIL2: Hmm! Hmm-hmm! | snd mob/villager/idle1 @0.6 -6 | BJJ@1.95: The hoe! And a shovel! Door two is OPEN!
 beat close BMK cast=BMK | BMK: The smith is giving his anvil. I'll carry it. I'm strong. I'm a turtle. | BMK face smug @0.2
 beat low BMK cast=BMK | prop anvil -40,6,-14 0 1 to=-40,2.5,-14 tm=0.2 dur=0.4 | snd random/anvil_land @0.6 -2 | cam shake=0.4 shake_t=0.6 | BMK pose fall_forward @0.6 why=падает | BMK@0.9: [groans] I've got it. I have absolutely not got it.
-beat medium ELD cast=ELD,BJJ | set BJJ at=70,-14,0 | ELD pose look_down @0.3 why=смотрит_вниз | ELD: Hmm. Hmm-hmm... | ELD face cry @0.4 | snd mob/villager/idle3 @0.3 -6 | BMK@1.2: He says: I left you at the gate. I was wrong.
+beat medium ELD cast=ELD,BJJ dur=6.92 | set BJJ at=70,-14,0 | ELD pose look_down @0.3 why=смотрит_вниз | ELD: Hmm. Hmm-hmm... | ELD face cry @0.4 | snd mob/villager/idle3 @0.3 -6 | BMK@2.93: He says: I left you at the gate. I was wrong.
 beat wide ELD cast=ELD,BJJ dur=2.4 | ELD pose pull_back @0.3 why=тянет | prop iron_door 74,0,-21.5 0 1 to=74,0,-18.5 tm=0.8 dur=0.6 | snd block/iron_door/open1 @0.8 -3 | snd random/anvil_land @1.4 -6 | BJJ@1.5: Purple grandpa! That's your whole front door!
 beat face BJJ cast=BJJ | BJJ: Now your house has no door. Anybody can come in. | BJJ face joy @0.3
 beat close ELD cast=ELD | ELD: Hmm. | ELD face joy @0.4 | snd mob/villager/idle2 @0.3 -6 | BMK@0.9: He says: that's the idea.
-beat wide GOL2 cast=GOL2,BJJ,BMK dur=2.8 | set BMK at=66,-8,0 | GOL2 walk 60,-9 @0.2 dur=1.2 | snd mob/irongolem/walk1 @0.3 -5 | GOL2 pose golem_offer_poppy @1.4 dur=0.8 | GOL2 hold iron_block scale=0.6 | BMK@1.6: JJ. The shiny one. He's holding out... his own arm block.
+beat wide GOL2 cast=GOL2,BJJ,BMK dur=5.44 | set BMK at=66,-8,0 | GOL2 walk 60,-9 @0.2 dur=1.2 | snd mob/irongolem/walk1 @0.3 -5 | GOL2 pose golem_offer_poppy @1.4 dur=0.8 | GOL2 hold iron_block scale=0.6 | BMK@1.6: JJ. The shiny one. He's holding out... his own arm block.
 beat medium BMK cast=BMK,BJJ dur=2.4 | fx poof BMK @0.6 at=60,2,-9 | snd random/anvil_land @0.7 -3 | snd random/anvil_land @1.1 -4 | prop iron_block 60,0,-9 0 1 | prop pumpkin 62,0,-8 40 1 | set GOL2 off | BMK@1.4: He volunteered. Or he fell apart. Let's say volunteered.
 accept slide BMK 8 черепаха поворачивается к голему: ступни сдвигаются
 
@@ -90,7 +90,7 @@ beat low GOLR cast=GOLR | GOLR hold poppy scale=0.6 | GOLR pose golem_offer_popp
 beat face BJJ cast=BJJ | BJJ: [crying] A flower is for hello. Hello, Papa. Hello, hello, hello! | BJJ face cry @0.1 | BJJ face joy @1.4 | fx tears BJJ @0.2 dur=1.8
 beat medium GOLR cast=GOLR,BJJ | GOLR pose carry_front @0.0 why=несёт | set BJJ at=-60,1,-90,6 pose=hug | BJJ held GOLR arms | BJJ: Warm hands. The warmest hands in the whole world. | BJJ face love @0.3 | fx hearts BJJ @0.6 dur=1.6 rate=2
 beat close BMK cast=BMK | BMK: [crying] I'm not crying. Turtles leak. It's a known thing. | BMK face cry @0.1 | fx tears BMK @0.2 dur=1.8
-beat wide ELD cast=ELD,VIL,GOLR dur=2.6 | ELD: HMM! Hmm-hmm! | VIL@0.8: Hmm! Hmm! | snd mob/villager/yes1 @0.3 -4 | snd random/levelup @0.6 -6 | fx sparkles GOLR @0.8 color=255,220,120
+beat wide ELD cast=ELD,VIL,GOLR dur=4.23 | ELD: HMM! Hmm-hmm! | VIL@2.93: Hmm! Hmm! | snd mob/villager/yes1 @0.3 -4 | snd random/levelup @0.6 -6 | fx sparkles GOLR @2.93 color=255,220,120
 beat medium BJJ cast=BJJ,GOLR | GOLR pose carry_front @0.0 why=несёт | BJJ held GOLR arms | BJJ: Papa, listen. Stand up. Take a step. I need to check something. | BJJ face worry @0.3
 beat low GOLR cast=GOLR | set BJJ at=-63,1,-90 pose=stand_neutral | GOLR pose golem_stand @0.2 dur=0.8 | GOLR walk -56,0 @1.0 dur=1.0 | snd mob/irongolem/walk1 @1.0 -4 | snd random/door_open @1.4 -1 | BJJ@1.7: [laughs] The squeak! They left me the squeak!
 accept pause - 8 воздух в конце сцены: пауза для музыки между сценами
@@ -106,10 +106,10 @@ put ELD 2,-15,180 stand_neutral joy
 put VIL -2,-8,-90 carry_front joy
 put VIL2 -4,-12,-90 carry_front joy
 prop house_sign 3.75,3,-17 0 1
-beat wide ELD cast=ELD,GOLR,BJJ dur=2.6 | BJJ held GOLR arms | ELD: Hmm! Hmm-hmm! | snd mob/villager/yes1 @0.4 -5 | BJJ@1.0: A sign? On a house? Mikey, what does it say? | snd note/flute @0.3 -10
+beat wide ELD cast=ELD,GOLR,BJJ dur=6.18 | BJJ held GOLR arms | ELD: Hmm! Hmm-hmm! | snd mob/villager/yes1 @0.4 -5 | BJJ@1.95: A sign? On a house? Mikey, what does it say? | snd note/flute @0.3 -10
 beat close BMK cast=BMK | BMK: "The house of JJ and Papa Iron." Inside the walls. With a real roof. | BMK face joy @0.2
 beat face BJJ cast=BJJ,GOLR | BJJ held GOLR arms | BJJ: A roof! Papa! My first house had no roof. This one has a roof AND a papa! | BJJ face joy @0.1 | fx sparkles BJJ @0.4
-beat wide VIL cast=VIL,VIL2,ELD,BJJ,GOLR dur=2.6 | BJJ held GOLR arms | VIL pose reach_window @0.3 why=тянется | VIL pose stand_neutral @1.0 why=опускает_руки | VIL2 pose reach_window @0.4 why=тянется | VIL2 pose stand_neutral @1.1 why=опускает_руки | ELD pose reach_window @0.5 why=тянется | ELD pose stand_neutral @1.8 why=опускает_руки | VIL@0.3: Hmm! | ELD@0.7: Hmm-hmm! | BJJ@1.2: Now everybody wants to hold me? At the same time? | BJJ face surprise @1.0
+beat wide VIL cast=VIL,VIL2,ELD,BJJ,GOLR dur=5.88 | BJJ held GOLR arms | VIL pose reach_window @0.3 why=тянется | VIL pose stand_neutral @1.0 why=опускает_руки | VIL2 pose reach_window @0.4 why=тянется | VIL2 pose stand_neutral @1.1 why=опускает_руки | ELD pose reach_window @0.5 why=тянется | ELD pose stand_neutral @2.6 why=опускает_руки | VIL@0.3: Hmm! | ELD@0.7: Hmm-hmm! | BJJ@2: Now everybody wants to hold me? At the same time? | BJJ face surprise @1.0
 beat face BJJ cast=BJJ,GOLR | BJJ held GOLR arms | BJJ: Three weeks ago I was a hot potato. Now there's a line! | BJJ face laugh @0.2
 beat low GOLR cast=GOLR,BJJ,BMK | BJJ held GOLR arms | snd random/door_open @0.4 -3 | BMK@0.8: And the big guy says: one at a time. And he goes first. Forever.
 beat close BJJ cast=BJJ,GOLR | BJJ held GOLR arms | BJJ: Sorry, everybody. Papa Iron has the first turn. But you can all come for cake! | BJJ face love @0.2 | BJJ pose wave_hi @0.5 why=машет_на_прощание | BJJ pose sit_ground @2.0 why=садится | fx hearts BJJ @0.6 dur=1.2 rate=2
@@ -141,7 +141,7 @@ beat medium VIL cast=VIL,GOLR | VIL hold oil_bottle scale=0.4 | VIL walk 8,-12 @
 beat close BJJ cast=BJJ | BJJ: Oil? For his knee? To take away the squeak? | BJJ face surprise @0.2
 beat face BJJ cast=BJJ | BJJ: No, thank you, mister baker. Don't fix the squeak. | BJJ face joy @0.3 | BJJ pose cop_stop @0.4 why=останавливает | BJJ pose stand_neutral @2.0 why=опускает_руки
 beat medium BJJ cast=BJJ,GOLR | BJJ: I lost him once and there was no sound. The squeak is how I find my papa. | BJJ face love @0.4
-beat wide BMK cast=BMK dur=2.6 | BMK@0.3: New bucket. Bigger. With a pumpkin roof. From a golem who fell apart for a friend. | snd note/harp @0.3 -10
+beat wide BMK cast=BMK dur=6.73 | BMK@0.3: New bucket. Bigger. With a pumpkin roof. From a golem who fell apart for a friend. | snd note/harp @0.3 -10
 beat low GOLR cast=GOLR | GOLR walk 5,-12.5 @0.2 dur=1.0 | snd random/door_open @0.4 -5 | GOLR pose golem_offer_poppy @1.2 why=дарит_мак | GOLR pose carry_front @2.3 why=тянется_к_малышу | fx note GOLR @1.6 at=3.75,3,-16 | snd note/harp2 @1.6 -6 | snd note/harp @2.2 -6 | BJJ@1.8: [gasps] My song!
 beat medium GOLR cast=GOLR,BJJ | GOLR pose carry_front @0.0 why=несёт | set BJJ at=4,-14,180,6 pose=sit_ground | BJJ held GOLR arms | BJJ: [yawns] He finds me a song every night. That's a whole sentence too. | BJJ face closed @2.0 | fx note GOLR @0.6 at=3.75,3,-16
 beat wide GOLR cast=GOLR,BJJ dur=2.8 | GOLR pose carry_front @0.0 why=несёт | BJJ held GOLR arms | set BJJ pose=sleep_back | BJJ snore @0.8 | BJJ@0.3: [whispers] Good night, Papa Iron. | snd random/door_open @1.6 -6 | fx hearts GOLR @1.2 dur=1.4 rate=1 | snd note/harp2 @0.4 -8

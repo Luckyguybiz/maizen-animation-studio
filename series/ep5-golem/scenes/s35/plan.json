@@ -166,7 +166,7 @@
    ]
   },
   {
-   "dur": 4.033333333333333,
+   "dur": 5.6,
    "at": [
     0,
     0,
@@ -284,7 +284,7 @@
    ]
   },
   {
-   "dur": 4.8,
+   "dur": 6.7,
    "at": [
     0,
     0,
@@ -395,7 +395,7 @@
    ]
   },
   {
-   "dur": 3.566666666666667,
+   "dur": 4.933333333333334,
    "at": [
     0,
     0,
@@ -808,7 +808,7 @@
      "type": "kick",
      "on": "PIL",
      "t": 1.35,
-     "dur": 3.45,
+     "dur": 4.02,
      "tex": "stone_bricks",
      "key": "run",
      "auto": true,
@@ -967,7 +967,7 @@
      "type": "kick",
      "on": "PIL",
      "t": -0.35,
-     "dur": 3.45,
+     "dur": 4.02,
      "tex": "stone_bricks",
      "key": "run",
      "auto": true,
@@ -1117,7 +1117,7 @@
      "type": "kick",
      "on": "PIL",
      "t": -0.85,
-     "dur": 3.45,
+     "dur": 4.02,
      "tex": "stone_bricks",
      "key": "run",
      "auto": true,
@@ -1267,7 +1267,7 @@
      "type": "kick",
      "on": "PIL",
      "t": -1.35,
-     "dur": 3.45,
+     "dur": 4.02,
      "tex": "stone_bricks",
      "key": "run",
      "auto": true,
@@ -1417,7 +1417,7 @@
      "type": "kick",
      "on": "PIL",
      "t": -1.85,
-     "dur": 3.45,
+     "dur": 4.02,
      "tex": "stone_bricks",
      "key": "run",
      "auto": true,
@@ -1567,7 +1567,7 @@
      "type": "kick",
      "on": "PIL",
      "t": -2.35,
-     "dur": 3.45,
+     "dur": 4.02,
      "tex": "stone_bricks",
      "key": "run",
      "auto": true,
@@ -1604,7 +1604,7 @@
    ]
   },
   {
-   "dur": 0.6,
+   "dur": 0.5,
    "at": [
     0,
     0,
@@ -1717,7 +1717,7 @@
      "type": "kick",
      "on": "PIL",
      "t": -2.85,
-     "dur": 3.45,
+     "dur": 4.02,
      "tex": "stone_bricks",
      "key": "run",
      "auto": true,
@@ -1754,7 +1754,157 @@
    ]
   },
   {
-   "dur": 4.133333333333334,
+   "dur": 0.6666666666666666,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BOSS": {
+     "place": [
+      -111,
+      18,
+      -80.194,
+      12
+     ],
+     "pose": "sit_dizzy",
+     "face": "smug"
+    },
+    "BJJ": {
+     "place": [
+      -63,
+      1,
+      -95.194
+     ],
+     "pose": "stand_worried",
+     "face": "cry"
+    },
+    "GOLX": {
+     "place": [
+      -58.827,
+      0,
+      -97.9
+     ],
+     "pose": "arms_up",
+     "face": "calm",
+     "act": [
+      {
+       "t": -4.6,
+       "pose": "kneel_beg",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
+     ]
+    },
+    "PIL": {
+     "place": [
+      -30,
+      4,
+      84.806
+     ],
+     "pose": "stand_neutral",
+     "face": "fear",
+     "act": [
+      {
+       "t": -4.6,
+       "face": "fear"
+      },
+      {
+       "t": -3.5,
+       "walk": [
+        [
+         -10,
+         4
+        ]
+       ],
+       "gait": "run"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "PIL",
+    "rig": "medium",
+    "auto": false,
+    "az": -158,
+    "dist": 0.8,
+    "track": true,
+    "action": true
+   },
+   "light": "blocky-moon",
+   "gaze": {
+    "on": "PIL",
+    "who": [
+     "BOSS",
+     "BJJ",
+     "GOLX"
+    ]
+   },
+   "continued": true,
+   "fx": [
+    {
+     "type": "dust",
+     "on": "PIL",
+     "t": -3.4,
+     "tex": "stone_bricks",
+     "seed": 917
+    },
+    {
+     "type": "crumbs",
+     "on": "PIL",
+     "t": -3.45,
+     "tex": "stone_bricks",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 918
+    },
+    {
+     "type": "kick",
+     "on": "PIL",
+     "t": -3.35,
+     "dur": 4.02,
+     "tex": "stone_bricks",
+     "key": "run",
+     "auto": true,
+     "seed": 919
+    }
+   ],
+   "props": [
+    {
+     "kind": "bell_post",
+     "at": [
+      -111,
+      0,
+      18
+     ],
+     "yaw": 0,
+     "scale": 0.8
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 5.533333333333333,
    "at": [
     0,
     0,
@@ -1821,7 +1971,7 @@
      "count": 4,
      "key": "face joy",
      "auto": true,
-     "seed": 1834
+     "seed": 1965
     }
    ],
    "light": "blocky-moon",
@@ -1863,7 +2013,7 @@
    ]
   },
   {
-   "dur": 2.75,
+   "dur": 2.373,
    "at": [
     0,
     0,
@@ -1988,54 +2138,63 @@
    "t": 0.18,
    "who": "BOSS",
    "text": "Scrap metal. I said it in the field and I'll say it again.",
+   "voice": "E:/ai-voice/work/ep5/takes/5e48f73d206c6a415f5a.wav",
    "sub": false
   },
   {
-   "t": 4.08,
+   "t": 5.624,
    "who": "BJJ",
    "text": "Why won't you get up?!",
+   "voice": "E:/ai-voice/work/ep5/takes/743f58648899db7ac40c.wav",
    "sub": false
   },
   {
-   "t": 6.413,
+   "t": 7.98,
    "who": "BOSS",
    "text": "Because he's done, little one. And you're coming with us. The outpost needs a jester.",
+   "voice": "E:/ai-voice/work/ep5/takes/9af3bbbf126e75aaae66.wav",
    "sub": false
   },
   {
-   "t": 11.183,
+   "t": 14.65,
    "who": "BJJ",
    "text": "His eyes... one more time! Papa, the SWING!",
+   "voice": "E:/ai-voice/work/ep5/takes/98b938dd909c0da619a8.wav",
    "sub": false
   },
   {
-   "t": 14.75,
+   "t": 19.583,
    "who": "BOSS",
    "text": "NOOOOO!",
+   "voice": "E:/ai-voice/work/ep5/takes/883599042508480e4424.wav",
    "sub": false
   },
   {
-   "t": 16.75,
+   "t": 21.583,
    "who": "BOSS",
    "text": "...Dong.",
+   "voice": "E:/ai-voice/work/ep5/takes/d3a886a5dbf4e142d47d.wav",
    "sub": false
   },
   {
-   "t": 18.98,
+   "t": 23.813,
    "who": "PIL",
    "text": "The Boss is in the bell! Retreat! RETREAT! Somebody carry the Boss!",
+   "voice": "E:/ai-voice/work/ep5/takes/9f721c0659cbe94f2fa7.wav",
    "sub": false
   },
   {
-   "t": 23.78,
+   "t": 29.18,
    "who": "BJJ",
    "text": "You did it, Papa! You threw him in the bell! We WON!",
+   "voice": "E:/ai-voice/work/ep5/takes/b4ded88095aaa00cf179.wav",
    "sub": false
   },
   {
-   "t": 27.883,
+   "t": 34.683,
    "who": "BJJ",
    "text": "...Papa?",
+   "voice": "E:/ai-voice/work/ep5/takes/23518cff88ecf7355211.wav",
    "sub": false
   }
  ],
@@ -2096,6 +2255,10 @@
   {
    "gap": "slide GOLX@13",
    "why": "голем на колене поднимает руки: ступни сдвигаются"
+  },
+  {
+   "gap": "slide GOLX@14",
+   "why": "голем на колене поднимает руки: ступни сдвигаются"
   }
  ],
  "_steps": [
@@ -2105,13 +2268,15 @@
   }
  ],
  "_notes": [
-  "план 6: поза arms_up у GOLX держится 3.6 с и дальше (с 15.3 с), через реплики BOSS: верни позу после действия (pose rest) или poseBack в опциях стейджера",
+  "план 5: поза arms_up у GOLX держится 4.1 с и дальше (с 15.3 с): верни позу после действия (pose rest) или poseBack в опциях стейджера",
+  "план 6: поза arms_up у GOLX держится 3.6 с и дальше (с 20.1 с), через реплики BOSS: верни позу после действия (pose rest) или poseBack в опциях стейджера",
   "план 7: бег разрезан на 1.70 с ракурсом behind",
   "план 8: бег разрезан на 2.20 с ракурсом side",
   "план 9: бег разрезан на 2.70 с ракурсом full",
   "план 10: бег разрезан на 3.20 с ракурсом behind",
   "план 11: бег разрезан на 3.70 с ракурсом side",
-  "план 12: бег разрезан на 4.20 с ракурсом full"
+  "план 12: бег разрезан на 4.20 с ракурсом full",
+  "план 13: бег разрезан на 4.70 с ракурсом behind"
  ],
  "_beatOf": [
   0,
@@ -2120,6 +2285,7 @@
   3,
   4,
   5,
+  6,
   6,
   6,
   6,

@@ -52,7 +52,7 @@ put VIL2 -72,-12,90 stand_neutral calm
 put ELD -66,-8,90 stand_neutral calm
 put BMK -84,-10,-90 stand_neutral calm
 prop basket -78,3,-17 0 1
-beat medium VIL cast=VIL,BJJ | VIL: Hmm-hmm. Hmm! | VIL face worry @0.2 | BJJ@0.8: Hi! You smell like bread! Are you my new dad? | snd mob/villager/no1 @0.2 -6
+beat medium VIL cast=VIL,BJJ dur=7.01 | VIL: Hmm-hmm. Hmm! | VIL face worry @0.2 | BJJ@2.93: Hi! You smell like bread! Are you my new dad? | snd mob/villager/no1 @0.2 -6
 beat wide VIL cast=VIL,VIL2,BJJ dur=2.2 | prop basket -78,3,-17 0 1 to=-72,3,-12 tm=0.2 dur=0.6 arc=3 | BJJ fly -75,-14.5,6 -72,-12,3 @0.2 dur=0.6 | BJJ@0.3: Wheee! | VIL2 pose carry_front @0.8 why=несёт | VIL2 face fear @0.8 | snd random/bow @0.2 -8
 beat wide VIL2 cast=VIL2,ELD,BJJ dur=2.2 | prop basket -72,3,-12 0 1 to=-64,0,-7 tm=0.2 dur=0.6 arc=3 | BJJ fly -68,-9.5,6 -64,-7,0.4 @0.2 dur=0.6 | ELD pose carry_front @0.8 why=несёт | ELD@1.0: Hmm... | BJJ@1.4: Hi, purple grandpa!
 beat face BMK cast=BMK | BMK: They're passing him around like a hot potato. | BMK face sad @0.2
@@ -66,7 +66,7 @@ put ELD 92,2,-90 carry_front sad
 put BJJ 92,2,-90,3 sit_ground sad
 put BMK 86,4,-90 stand_neutral sad
 prop basket 92,3,2 0 1
-beat wide ELD dur=2.6 | ELD walk 94,3 @0.2 | BJJ fly 94,3,3 @0.2 dur=0.8 | prop basket 92,3,2 0 1 to=94,3,3 tm=0.2 dur=0.8 | ELD: Hmm... hmm-hmm. | snd mob/villager/idle3 @0.4 -6 | BMK@1.4: He's leaving him at the gate. For the next trader.
+beat wide ELD dur=5.38 | ELD walk 94,3 @0.2 | BJJ fly 94,3,3 @0.2 dur=0.8 | prop basket 92,3,2 0 1 to=94,3,3 tm=0.2 dur=0.8 | ELD: Hmm... hmm-hmm. | snd mob/villager/idle3 @0.4 -6 | BMK@1.95: He's leaving him at the gate. For the next trader.
 beat medium ELD | prop basket 95,0,4 0 1 | set BJJ at=95,4,90 | ELD pose look_down @0.3 why=смотрит_вниз | ELD: Hmm. | ELD face sad @0.3 | ELD walk 88,1 @1.2 | snd mob/villager/idle1 @0.3 -8
 beat low ELD cast=ELD | snd block/iron_door/close1 @0.6 -2 | cam shake=0.3 shake_t=0.6 | ELD walk 82,0 @0.0 | BMK@0.9: And that's the gate.
 beat wide BJJ cast=BJJ dur=2.4 | prop basket 95,0,4 0 1 | fx rain BJJ @0.3 dur=2.1 | snd ambient/weather/rain1 @0.3 -6 | BJJ@0.6: Oh. Now the sky is crying too. | BJJ pose look_up @0.5 why=смотрит_вверх
@@ -99,7 +99,7 @@ cast BJJ GOL BMK
 put GOL 98,8,180 golem_shield_arm
 put BJJ 98,9.5,180 sit_ground fear
 put BMK 92,3,-90 stand_worried fear
-beat wide GOL dur=2.6 | GOL pose golem_kneel @0.3 dur=1.4 | snd mob/irongolem/walk2 @0.4 -5 | cam shake=0.3 shake_t=1.4 | BJJ@0.6: He's bending down! Bucket turtle, he's VERY big!
+beat wide GOL dur=4.38 | GOL pose golem_kneel @0.3 dur=1.4 | snd mob/irongolem/walk2 @0.4 -5 | cam shake=0.3 shake_t=1.4 | BJJ@0.6: He's bending down! Bucket turtle, he's VERY big!
 beat medium GOL | GOL hold poppy scale=0.6 | GOL pose golem_offer_poppy @0.3 dur=1.0 | snd note/harp2 @0.6 -8 | BJJ@1.0: [gasps] A flower?
 beat face BJJ | BJJ face surprise @0.1 | BJJ: For me? Nobody gave me anything today. Except a goodbye. | BJJ face joy @1.6
 beat medium BMK | BMK: He gives flowers to the village kids. Well. He did. Before they stopped coming. | BMK face sad @0.3
@@ -142,8 +142,8 @@ beat medium BMK cast=BMK | BMK: That's a cauldron. He put a baby in a cooking po
 beat low GOL cast=GOL,BJJ | GOL hold iron_ingot scale=0.5 | GOL pose golem_offer_poppy @0.3 dur=0.9 | snd mob/irongolem/walk1 @0.3 -8 | BJJ@1.0: Shiny bread! Thank you!
 beat face BJJ cast=BJJ | BJJ hold iron_ingot scale=0.4 | BJJ pose eat_bite @0.2 why=ест | BJJ: OW! This bread is a rock! | BJJ face cry @0.6 | fx crit BJJ @0.6 | snd random/anvil_land @0.6 -10
 beat medium BMK cast=BMK | BMK: Golems eat iron, big guy. Babies eat bread. Soft. From the baker. | BMK face smug @0.2
-beat wide GOL cast=GOL,VIL dur=2.6 | set GOL at=-74,-14,90 | GOL walk -77,-16 @0.2 | GOL pose golem_offer_poppy @1.2 why=дарит_мак | VIL face fear @0.4 | VIL pose scared_hands_up @0.5 why=пугается | VIL: Hmm... hmm... | snd mob/irongolem/walk2 @0.3 -5 | BMK@1.4: He's shopping. Oh boy.
-beat close VIL cast=VIL | VIL hold iron_ingot scale=0.5 | VIL pose eat_bite @0.6 why=ест | VIL: Hmm? HMM! | VIL face cry @0.9 | fx crit VIL @0.9 | snd random/anvil_land @0.9 -10 | BMK@1.4: He paid. In iron. The baker bit it too.
+beat wide GOL cast=GOL,VIL dur=4.05 | set GOL at=-74,-14,90 | GOL walk -77,-16 @0.2 | GOL pose golem_offer_poppy @1.2 why=дарит_мак | VIL face fear @0.4 | VIL pose scared_hands_up @0.5 why=пугается | VIL: Hmm... hmm... | snd mob/irongolem/walk2 @0.3 -5 | BMK@1.4: He's shopping. Oh boy.
+beat close VIL cast=VIL dur=5.81 | VIL hold iron_ingot scale=0.5 | VIL pose eat_bite @0.6 why=ест | VIL@0.15: Hmm? HMM! | VIL face cry @0.9 | fx crit VIL @0.9 | snd random/anvil_land @0.9 -10 | BMK@1.75: He paid. In iron. The baker bit it too.
 beat medium BJJ cast=BJJ,GOL | set GOL at=106,-8,-90 | BJJ hold bread scale=0.45 | BJJ pose eat_bite @0.3 why=ест | fx eat BJJ @0.4 | BJJ: Soft bread! Best papa in the world! | BJJ face love @0.9 | fx hearts BJJ @1.0 dur=1.2 rate=2
 accept pause - 8 воздух в конце сцены: пауза для музыки между сценами
 

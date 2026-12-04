@@ -138,7 +138,7 @@
    ]
   },
   {
-   "dur": 1.7333333333333334,
+   "dur": 2.3666666666666667,
    "at": [
     0,
     0,
@@ -215,7 +215,7 @@
    ]
   },
   {
-   "dur": 1.9666666666666666,
+   "dur": 1.3,
    "at": [
     0,
     0,
@@ -233,7 +233,7 @@
      "face": "smug",
      "act": [
       {
-       "t": -1.633,
+       "t": -2.267,
        "face": "surprise"
       }
      ]
@@ -256,7 +256,7 @@
     {
      "type": "emote",
      "on": "BOSS",
-     "t": -1.533,
+     "t": -2.167,
      "icon": "exclaim",
      "dur": 1,
      "seed": 262
@@ -292,7 +292,7 @@
    ]
   },
   {
-   "dur": 1.6,
+   "dur": 1.7333333333333334,
    "at": [
     0,
     0,
@@ -300,34 +300,46 @@
     0
    ],
    "actors": {
-    "BJJ": {
+    "BOSS": {
      "place": [
-      96,
-      3,
-      90
+      70,
+      0,
+      -90
      ],
      "pose": "stand_neutral",
-     "face": "anger",
+     "face": "smug",
      "act": [
       {
-       "t": 0.1,
-       "face": "anger"
+       "t": -3.567,
+       "face": "surprise"
       }
      ]
     }
    },
    "cam": {
-    "on": "BJJ",
-    "rig": "close",
+    "on": "BOSS",
+    "rig": "face",
     "auto": false,
-    "az": -20,
-    "dist": 0.9
+    "az": -14,
+    "dist": 1.1,
+    "aim": -0.45
    },
    "light": "blocky-moon",
    "gaze": {
-    "on": "BJJ",
+    "on": "BOSS",
     "who": []
    },
+   "continued": true,
+   "fx": [
+    {
+     "type": "emote",
+     "on": "BOSS",
+     "t": -3.467,
+     "icon": "exclaim",
+     "dur": 1,
+     "seed": 262
+    }
+   ],
    "props": [
     {
      "kind": "haystack",
@@ -376,7 +388,73 @@
      "face": "anger",
      "act": [
       {
-       "t": -1.5,
+       "t": 0.1,
+       "face": "anger"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BJJ",
+    "rig": "close",
+    "auto": false,
+    "az": 20,
+    "dist": 0.9
+   },
+   "light": "blocky-moon",
+   "gaze": {
+    "on": "BJJ",
+    "who": []
+   },
+   "props": [
+    {
+     "kind": "haystack",
+     "at": [
+      40,
+      0,
+      8
+     ],
+     "yaw": 0,
+     "scale": 1
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 2.2333333333333334,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BJJ": {
+     "place": [
+      96,
+      3,
+      90
+     ],
+     "pose": "stand_neutral",
+     "face": "anger",
+     "act": [
+      {
+       "t": -1.367,
        "face": "anger"
       }
      ]
@@ -386,7 +464,7 @@
     "on": "BJJ",
     "rig": "face",
     "auto": false,
-    "az": 14,
+    "az": -14,
     "dist": 1.1,
     "aim": -0.45
    },
@@ -426,7 +504,7 @@
    ]
   },
   {
-   "dur": 1.7333333333333334,
+   "dur": 1.3666666666666667,
    "at": [
     0,
     0,
@@ -444,7 +522,7 @@
      "face": "anger",
      "act": [
       {
-       "t": -2.967,
+       "t": -3.6,
        "face": "anger"
       }
      ]
@@ -454,7 +532,7 @@
     "on": "BJJ",
     "rig": "close",
     "auto": false,
-    "az": -20,
+    "az": 20,
     "dist": 0.9
    },
    "light": "blocky-moon",
@@ -493,7 +571,75 @@
    ]
   },
   {
-   "dur": 4.3,
+   "dur": 1.7666666666666666,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BJJ": {
+     "place": [
+      96,
+      3,
+      90
+     ],
+     "pose": "stand_neutral",
+     "face": "anger",
+     "act": [
+      {
+       "t": -4.967,
+       "face": "anger"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BJJ",
+    "rig": "face",
+    "auto": false,
+    "az": -14,
+    "dist": 1.1,
+    "aim": -0.45
+   },
+   "light": "blocky-moon",
+   "gaze": {
+    "on": "BJJ",
+    "who": []
+   },
+   "continued": true,
+   "props": [
+    {
+     "kind": "haystack",
+     "at": [
+      40,
+      0,
+      8
+     ],
+     "yaw": 0,
+     "scale": 1
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 5.766666666666667,
    "at": [
     0,
     0,
@@ -563,17 +709,17 @@
      "up": 4.5,
      "key": "run",
      "auto": true,
-     "seed": 917
+     "seed": 1179
     },
     {
      "type": "kick",
      "on": "PIL",
      "t": 1.15,
-     "dur": 3.15,
+     "dur": 4.62,
      "tex": "stone_bricks",
      "key": "run",
      "auto": true,
-     "seed": 918
+     "seed": 1180
     }
    ],
    "light": "blocky-moon",
@@ -675,7 +821,7 @@
      "type": "sweep",
      "on": "PIL",
      "t": 0.7,
-     "seed": 1048
+     "seed": 1310
     },
     {
      "type": "crumbs",
@@ -687,7 +833,7 @@
      "up": 4.5,
      "key": "run",
      "auto": true,
-     "seed": 1049
+     "seed": 1311
     },
     {
      "type": "kick",
@@ -697,7 +843,7 @@
      "tex": "stone_bricks",
      "key": "run",
      "auto": true,
-     "seed": 1050
+     "seed": 1312
     },
     {
      "type": "dust",
@@ -707,7 +853,7 @@
      "count": 3,
      "key": "brake",
      "auto": true,
-     "seed": 1051
+     "seed": 1313
     },
     {
      "type": "land",
@@ -717,7 +863,7 @@
      "tex": "stone_bricks",
      "key": "land",
      "auto": true,
-     "seed": 1052
+     "seed": 1314
     }
    ],
    "light": "blocky-moon",
@@ -789,14 +935,14 @@
      "type": "poof",
      "on": "PIL",
      "t": 0.2,
-     "seed": 1179
+     "seed": 1441
     },
     {
      "type": "dust",
      "on": "PIL",
      "t": 0.2,
      "tex": "hay_block_side",
-     "seed": 1180
+     "seed": 1442
     }
    ],
    "light": "blocky-moon",
@@ -834,7 +980,7 @@
    ]
   },
   {
-   "dur": 1.6,
+   "dur": 1.7333333333333334,
    "at": [
     0,
     0,
@@ -874,7 +1020,7 @@
      "count": 4,
      "key": "face joy",
      "auto": true,
-     "seed": 1310
+     "seed": 1572
     }
    ],
    "light": "blocky-moon",
@@ -930,7 +1076,7 @@
      "face": "fear",
      "act": [
       {
-       "t": -1.5,
+       "t": -1.633,
        "face": "joy"
       }
      ]
@@ -953,11 +1099,11 @@
     {
      "type": "sparkles",
      "on": "BMK",
-     "t": -1.5,
+     "t": -1.633,
      "count": 4,
      "key": "face joy",
      "auto": true,
-     "seed": 1310
+     "seed": 1572
     }
    ],
    "props": [
@@ -990,7 +1136,7 @@
    ]
   },
   {
-   "dur": 1.4666666666666666,
+   "dur": 1.5333333333333334,
    "at": [
     0,
     0,
@@ -1008,7 +1154,7 @@
      "face": "fear",
      "act": [
       {
-       "t": -3.2,
+       "t": -3.333,
        "face": "joy"
       }
      ]
@@ -1032,11 +1178,11 @@
     {
      "type": "sparkles",
      "on": "BMK",
-     "t": -3.2,
+     "t": -3.333,
      "count": 4,
      "key": "face joy",
      "auto": true,
-     "seed": 1310
+     "seed": 1572
     }
    ],
    "props": [
@@ -1069,7 +1215,7 @@
    ]
   },
   {
-   "dur": 2.907,
+   "dur": 1.8333333333333333,
    "at": [
     0,
     0,
@@ -1087,7 +1233,142 @@
      "face": "fear",
      "act": [
       {
-       "t": -4.667,
+       "t": -4.866,
+       "face": "joy"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BMK",
+    "rig": "close",
+    "auto": false,
+    "az": 20,
+    "dist": 0.9
+   },
+   "light": "blocky-moon",
+   "gaze": {
+    "on": "BMK",
+    "who": []
+   },
+   "continued": true,
+   "props": [
+    {
+     "kind": "haystack",
+     "at": [
+      40,
+      0,
+      8
+     ],
+     "yaw": 0,
+     "scale": 1
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 2,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BMK": {
+     "place": [
+      96,
+      5,
+      90
+     ],
+     "pose": "stand_neutral",
+     "face": "fear",
+     "act": [
+      {
+       "t": -6.699,
+       "face": "joy"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BMK",
+    "rig": "face",
+    "auto": false,
+    "az": -14,
+    "dist": 1.1,
+    "aim": -0.45
+   },
+   "light": "blocky-moon",
+   "gaze": {
+    "on": "BMK",
+    "who": []
+   },
+   "continued": true,
+   "props": [
+    {
+     "kind": "haystack",
+     "at": [
+      40,
+      0,
+      8
+     ],
+     "yaw": 0,
+     "scale": 1
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 2.647,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BMK": {
+     "place": [
+      96,
+      5,
+      90
+     ],
+     "pose": "stand_neutral",
+     "face": "fear",
+     "act": [
+      {
+       "t": -8.699,
        "face": "joy"
       }
      ]
@@ -1141,42 +1422,49 @@
    "t": 0.15,
    "who": "BJJ",
    "text": "Hey! Grey men! You forgot somebody!",
+   "voice": "E:/ai-voice/work/ep5/takes/617567fca056fb9299a1.wav",
    "sub": false
   },
   {
-   "t": 2.78,
+   "t": 3.253,
    "who": "BOSS",
    "text": "That squeak... It can't be. It was in a HOLE!",
+   "voice": "E:/ai-voice/work/ep5/takes/364146bc0a04905fc9bb.wav",
    "sub": false
   },
   {
-   "t": 6.48,
+   "t": 8.18,
    "who": "BJJ",
    "text": "My papa climbs out of holes! Give back the bread! And the emeralds! And say sorry!",
+   "voice": "E:/ai-voice/work/ep5/takes/f939cfd93252a51e96b1.wav",
    "sub": false
   },
   {
-   "t": 11.28,
+   "t": 15.013,
    "who": "BOSS",
    "text": "The rusty one? With the broken arm? Boys, push it over!",
+   "voice": "E:/ai-voice/work/ep5/takes/66cc212a5db8a9b3d9fc.wav",
    "sub": false
   },
   {
-   "t": 15.55,
+   "t": 20.75,
    "who": "PIL",
    "text": "Whoaaaaa!",
+   "voice": "E:/ai-voice/work/ep5/takes/98126e6fc5f979052829.wav",
    "sub": false
   },
   {
-   "t": 17.95,
+   "t": 23.15,
    "who": "PIL",
    "text": "I'm okay! I'm in the hay! I can see my house from... no. I can see hay.",
+   "voice": "E:/ai-voice/work/ep5/takes/50a332166c5971d81630.wav",
    "sub": false
   },
   {
-   "t": 22.17,
+   "t": 29.853,
    "who": "BMK",
    "text": "The swing! JJ, he's doing the swing! That's OUR move!",
+   "voice": "E:/ai-voice/work/ep5/takes/bd3ed85fe6f6dfda0cbe.wav",
    "sub": false
   }
  ],
@@ -1201,19 +1489,27 @@
    "why": "разбойник летит от удара и сидит на стоге сена"
   },
   {
-   "gap": "pause@10",
-   "why": "воздух в конце сцены: пауза для музыки между сценами"
-  },
-  {
-   "gap": "pause@11",
-   "why": "воздух в конце сцены: пауза для музыки между сценами"
-  },
-  {
    "gap": "pause@12",
    "why": "воздух в конце сцены: пауза для музыки между сценами"
   },
   {
    "gap": "pause@13",
+   "why": "воздух в конце сцены: пауза для музыки между сценами"
+  },
+  {
+   "gap": "pause@14",
+   "why": "воздух в конце сцены: пауза для музыки между сценами"
+  },
+  {
+   "gap": "pause@15",
+   "why": "воздух в конце сцены: пауза для музыки между сценами"
+  },
+  {
+   "gap": "pause@16",
+   "why": "воздух в конце сцены: пауза для музыки между сценами"
+  },
+  {
+   "gap": "pause@17",
    "why": "воздух в конце сцены: пауза для музыки между сценами"
   }
  ],
@@ -1224,24 +1520,32 @@
   }
  ],
  "_notes": [
-  "план 2: длинный план с репликой разрезан на 1.73 с ракурсом medium",
-  "план 4: длинный план с репликой разрезан на 1.60 с ракурсом close",
-  "план 5: длинный план с репликой разрезан на 3.07 с ракурсом medium",
-  "план 9: поза arms_up у GOL держится 3.9 с и дальше (с 15.9 с), через реплики PIL: верни позу после действия (pose rest) или poseBack в опциях стейджера",
-  "план 10: длинный план с репликой разрезан на 1.60 с ракурсом medium",
-  "план 11: длинный план с репликой разрезан на 3.30 с ракурсом close",
-  "план 12: длинный план с репликой разрезан на 4.77 с ракурсом medium"
+  "план 2: длинный план с репликой разрезан на 2.37 с ракурсом medium",
+  "план 3: длинный план с репликой разрезан на 3.67 с ракурсом close",
+  "план 5: длинный план с репликой разрезан на 1.47 с ракурсом close",
+  "план 6: длинный план с репликой разрезан на 3.70 с ракурсом medium",
+  "план 7: длинный план с репликой разрезан на 5.07 с ракурсом close",
+  "план 11: поза arms_up у GOL держится 3.9 с и дальше (с 21.1 с), через реплики PIL: верни позу после действия (pose rest) или poseBack в опциях стейджера",
+  "план 12: длинный план с репликой разрезан на 1.73 с ракурсом medium",
+  "план 13: длинный план с репликой разрезан на 3.43 с ракурсом close",
+  "план 14: длинный план с репликой разрезан на 4.97 с ракурсом medium",
+  "план 15: длинный план с репликой разрезан на 6.80 с ракурсом close",
+  "план 16: длинный план с репликой разрезан на 8.80 с ракурсом medium"
  ],
  "_beatOf": [
   0,
   1,
   1,
+  1,
+  2,
   2,
   2,
   2,
   3,
   4,
   5,
+  6,
+  6,
   6,
   6,
   6,

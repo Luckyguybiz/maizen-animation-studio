@@ -161,7 +161,7 @@
    ]
   },
   {
-   "dur": 4,
+   "dur": 6.633333333333334,
    "at": [
     0,
     0,
@@ -271,7 +271,7 @@
    ]
   },
   {
-   "dur": 2.1666666666666665,
+   "dur": 3.2,
    "at": [
     0,
     0,
@@ -421,7 +421,7 @@
      ],
      "act": [
       {
-       "t": 0.633,
+       "t": 0.1,
        "pose": "sit_ground",
        "dur": 0.35,
        "ease": "smooth"
@@ -510,7 +510,7 @@
    ]
   },
   {
-   "dur": 3.2333333333333334,
+   "dur": 3.8666666666666667,
    "at": [
     0,
     0,
@@ -638,7 +638,7 @@
    ]
   },
   {
-   "dur": 1.3666666666666667,
+   "dur": 1.6,
    "at": [
     0,
     0,
@@ -764,7 +764,7 @@
    ]
   },
   {
-   "dur": 1.6,
+   "dur": 1.5666666666666667,
    "at": [
     0,
     0,
@@ -815,18 +815,18 @@
      "face": "dizzy",
      "act": [
       {
-       "t": -0.967,
+       "t": -1.2,
        "face": "anger"
       },
       {
-       "t": -0.767,
+       "t": -1,
        "pose": "push_hands",
        "dur": 0.35,
        "ease": "smooth",
        "why": "толкает"
       },
       {
-       "t": 0.833,
+       "t": 0.6,
        "pose": "stand_neutral",
        "dur": 0.35,
        "ease": "smooth",
@@ -875,7 +875,7 @@
     {
      "type": "angry",
      "on": "BMK",
-     "t": -0.967,
+     "t": -1.2,
      "key": "face anger",
      "auto": true,
      "seed": 786
@@ -911,7 +911,7 @@
    ]
   },
   {
-   "dur": 1.5333333333333334,
+   "dur": 2.1,
    "at": [
     0,
     0,
@@ -962,18 +962,18 @@
      "face": "dizzy",
      "act": [
       {
-       "t": -2.567,
+       "t": -2.767,
        "face": "anger"
       },
       {
-       "t": -2.367,
+       "t": -2.567,
        "pose": "push_hands",
        "dur": 0.35,
        "ease": "smooth",
        "why": "толкает"
       },
       {
-       "t": -0.767,
+       "t": -0.967,
        "pose": "stand_neutral",
        "dur": 0.35,
        "ease": "smooth",
@@ -1022,7 +1022,7 @@
     {
      "type": "angry",
      "on": "BMK",
-     "t": -2.567,
+     "t": -2.767,
      "key": "face anger",
      "auto": true,
      "seed": 786
@@ -1058,7 +1058,144 @@
    ]
   },
   {
-   "dur": 2.6,
+   "dur": 1.1666666666666667,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BJJ": {
+     "place": [
+      112,
+      3,
+      -146.31,
+      2
+     ],
+     "pose": "sit_ground",
+     "face": "laugh",
+     "props": [
+      {
+       "kind": "water_bucket",
+       "hand": "Right",
+       "scale": 0.5
+      }
+     ]
+    },
+    "GOL": {
+     "place": [
+      108,
+      2,
+      -123.69
+     ],
+     "pose": "stand_neutral",
+     "face": "calm",
+     "props": [
+      {
+       "kind": "water_bucket",
+       "hand": "Right",
+       "scale": 0.6
+      }
+     ]
+    },
+    "BMK": {
+     "place": [
+      114,
+      6,
+      33.69
+     ],
+     "pose": "stand_neutral",
+     "face": "dizzy",
+     "act": [
+      {
+       "t": -4.867,
+       "face": "anger"
+      },
+      {
+       "t": -4.667,
+       "pose": "push_hands",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "толкает"
+      },
+      {
+       "t": -3.067,
+       "pose": "stand_neutral",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "отпускает"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BMK",
+    "eye": [
+     110.894,
+     4.4,
+     7.109
+    ],
+    "look": [
+     114,
+     4,
+     6
+    ],
+    "fov": 40,
+    "talk": 6,
+    "alt": {
+     "eye": [
+      116.219,
+      4.4,
+      3.559
+     ],
+     "look": [
+      114,
+      4,
+      6
+     ]
+    }
+   },
+   "light": "blocky-plain",
+   "gaze": {
+    "on": "BMK",
+    "who": [
+     "BJJ",
+     "GOL"
+    ]
+   },
+   "continued": true,
+   "props": [
+    {
+     "kind": "cauldron",
+     "at": [
+      112,
+      0,
+      3
+     ],
+     "yaw": 0,
+     "scale": 1
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 1.4666666666666666,
    "at": [
     0,
     0,
@@ -1137,7 +1274,7 @@
     "on": "GOL",
     "rig": "wide",
     "auto": false,
-    "az": 28,
+    "az": -28,
     "dist": 0.78
    },
    "fx": [
@@ -1150,7 +1287,7 @@
       220,
       120
      ],
-     "seed": 1179
+     "seed": 1310
     }
    ],
    "light": "blocky-plain",
@@ -1184,7 +1321,134 @@
    ]
   },
   {
-   "dur": 1.7666666666666666,
+   "dur": 1.1333333333333333,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BJJ": {
+     "place": [
+      112,
+      3,
+      -146.31,
+      2
+     ],
+     "pose": "sit_ground",
+     "face": "laugh",
+     "props": [
+      {
+       "kind": "water_bucket",
+       "hand": "Right",
+       "scale": 0.5
+      }
+     ]
+    },
+    "GOL": {
+     "place": [
+      108,
+      2,
+      -123.69
+     ],
+     "pose": "stand_neutral",
+     "face": "calm",
+     "props": [
+      {
+       "kind": "water_bucket",
+       "hand": "Right",
+       "scale": 0.6
+      }
+     ],
+     "act": [
+      {
+       "t": -1.167,
+       "walk": [
+        [
+         104,
+         6
+        ]
+       ],
+       "dur": 2
+      }
+     ]
+    },
+    "BMK": {
+     "place": [
+      114,
+      6,
+      33.69
+     ],
+     "pose": "stand_neutral",
+     "face": "anger",
+     "act": [
+      {
+       "t": -1.167,
+       "walk": [
+        [
+         107,
+         5
+        ]
+       ],
+       "dur": 2
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BJJ",
+    "rig": "medium",
+    "auto": false,
+    "az": 24,
+    "dist": 1
+   },
+   "light": "blocky-plain",
+   "continued": true,
+   "fx": [
+    {
+     "type": "sparkles",
+     "on": "GOL",
+     "t": 0.533,
+     "color": [
+      255,
+      220,
+      120
+     ],
+     "seed": 1310
+    }
+   ],
+   "props": [
+    {
+     "kind": "cauldron",
+     "at": [
+      112,
+      0,
+      3
+     ],
+     "yaw": 0,
+     "scale": 1
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 4,
    "at": [
     0,
     0,
@@ -1259,7 +1523,7 @@
      "t": 0.5,
      "icon": "exclaim",
      "dur": 0.8,
-     "seed": 1310
+     "seed": 1572
     }
    ],
    "light": "blocky-plain",
@@ -1300,122 +1564,7 @@
    ]
   },
   {
-   "dur": 1.3333333333333333,
-   "at": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "actors": {
-    "BJJ": {
-     "place": [
-      112,
-      3,
-      -146.31,
-      2
-     ],
-     "pose": "sit_ground",
-     "face": "laugh",
-     "props": [
-      {
-       "kind": "water_bucket",
-       "hand": "Right",
-       "scale": 0.5
-      }
-     ]
-    },
-    "GOL": {
-     "place": [
-      104,
-      6,
-      -69.444
-     ],
-     "pose": "stand_neutral",
-     "face": "calm",
-     "props": [
-      {
-       "kind": "water_bucket",
-       "hand": "Right",
-       "scale": 0.6
-      }
-     ],
-     "act": [
-      {
-       "t": -1.467,
-       "pose": "stand_neutral",
-       "dur": 0.8,
-       "ease": "smooth"
-      }
-     ]
-    },
-    "BMK": {
-     "place": [
-      107,
-      5,
-      -68.199
-     ],
-     "pose": "stand_neutral",
-     "face": "anger"
-    }
-   },
-   "cam": {
-    "on": "BJJ",
-    "rig": "close",
-    "auto": false,
-    "az": 20,
-    "dist": 0.9
-   },
-   "light": "blocky-plain",
-   "gaze": {
-    "on": "BJJ",
-    "who": [
-     "GOL",
-     "BMK"
-    ]
-   },
-   "continued": true,
-   "fx": [
-    {
-     "type": "emote",
-     "on": "GOL",
-     "t": -1.267,
-     "icon": "exclaim",
-     "dur": 0.8,
-     "seed": 1310
-    }
-   ],
-   "props": [
-    {
-     "kind": "cauldron",
-     "at": [
-      112,
-      0,
-      3
-     ],
-     "yaw": 0,
-     "scale": 1
-    },
-    {
-     "kind": "jj_door_w",
-     "at": [
-      -44.75,
-      0,
-      -19.7656
-     ]
-    },
-    {
-     "kind": "jj_door_e",
-     "at": [
-      -40.25,
-      0,
-      -19.7656
-     ]
-    }
-   ]
-  },
-  {
-   "dur": 4.8,
+   "dur": 7.033333333333333,
    "at": [
     0,
     0,
@@ -1535,7 +1684,7 @@
    ]
   },
   {
-   "dur": 1.7333333333333334,
+   "dur": 5.65,
    "at": [
     0,
     0,
@@ -1596,7 +1745,7 @@
     "on": "BJJ",
     "rig": "face",
     "auto": false,
-    "az": 8,
+    "az": -8,
     "dist": 0.9,
     "aim": -0.45
    },
@@ -1607,7 +1756,7 @@
      "t": 0.4,
      "dur": 1.2,
      "rate": 2,
-     "seed": 1703
+     "seed": 1834
     }
    ],
    "light": "blocky-plain",
@@ -1618,119 +1767,6 @@
      "BMK"
     ]
    },
-   "props": [
-    {
-     "kind": "cauldron",
-     "at": [
-      112,
-      0,
-      3
-     ],
-     "yaw": 0,
-     "scale": 1
-    },
-    {
-     "kind": "jj_door_w",
-     "at": [
-      -44.75,
-      0,
-      -19.7656
-     ]
-    },
-    {
-     "kind": "jj_door_e",
-     "at": [
-      -40.25,
-      0,
-      -19.7656
-     ]
-    }
-   ]
-  },
-  {
-   "dur": 4.121,
-   "at": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "actors": {
-    "BJJ": {
-     "place": [
-      112,
-      3,
-      111.801,
-      2
-     ],
-     "pose": "sit_ground",
-     "face": "laugh",
-     "props": [
-      {
-       "kind": "water_bucket",
-       "hand": "Right",
-       "scale": 0.5
-      }
-     ],
-     "act": [
-      {
-       "t": -1.533,
-       "face": "joy"
-      }
-     ]
-    },
-    "GOL": {
-     "place": [
-      102,
-      6,
-      -73.301
-     ],
-     "pose": "stand_neutral",
-     "face": "calm",
-     "props": [
-      {
-       "kind": "water_bucket",
-       "hand": "Right",
-       "scale": 0.6
-      }
-     ]
-    },
-    "BMK": {
-     "place": [
-      107,
-      5,
-      -68.199
-     ],
-     "pose": "stand_neutral",
-     "face": "laugh"
-    }
-   },
-   "cam": {
-    "on": "BJJ",
-    "rig": "close",
-    "auto": false,
-    "az": -20,
-    "dist": 0.9
-   },
-   "light": "blocky-plain",
-   "gaze": {
-    "on": "BJJ",
-    "who": [
-     "GOL",
-     "BMK"
-    ]
-   },
-   "continued": true,
-   "fx": [
-    {
-     "type": "hearts",
-     "on": "BJJ",
-     "t": -1.333,
-     "dur": 1.2,
-     "rate": 2,
-     "seed": 1703
-    }
-   ],
    "props": [
     {
      "kind": "cauldron",
@@ -1766,60 +1802,71 @@
    "t": 0.15,
    "who": "BJJ",
    "text": "Bath time! Cold! Cold! I love it!",
+   "voice": "E:/ai-voice/work/ep5/takes/fb41b16186a2286f682d.wav",
    "sub": false
   },
   {
-   "t": 2.78,
+   "t": 4.814,
    "who": "BJJ",
    "text": "Papa, you're so good at baths. Now it's YOUR turn!",
+   "voice": "E:/ai-voice/work/ep5/takes/94c5375c0302aa578171.wav",
    "sub": false
   },
   {
-   "t": 6.78,
+   "t": 9.413,
    "who": "BJJ",
    "text": "Splash! Clean papa!",
+   "voice": "E:/ai-voice/work/ep5/takes/34e4c1b8166a4700e7da.wav",
    "sub": false
   },
   {
-   "t": 8.917,
+   "t": 12.583,
    "who": "BJJ",
    "text": "Papa? Why did you stop?",
+   "voice": "E:/ai-voice/work/ep5/takes/f1ba99102b17d96d818d.wav",
    "sub": false
   },
   {
-   "t": 11.347,
+   "t": 15.013,
    "who": "BMK",
    "text": "Congratulations. You rusted your dad.",
+   "voice": "E:/ai-voice/work/ep5/takes/50761ec732b6ef06dc15.wav",
    "sub": false
   },
   {
-   "t": 14.58,
+   "t": 18.88,
    "who": "BMK",
    "text": "Relax. We push him into the sun. He dries. Probably. Push!",
+   "voice": "E:/ai-voice/work/ep5/takes/48fe511939e8f76ca948.wav",
    "sub": false
   },
   {
-   "t": 19.05,
+   "t": 25.283,
    "who": "BJJ",
    "text": "He's so heavy!",
-   "sub": false
+   "voice": "E:/ai-voice/work/ep5/takes/427ca9786fd879cb74fd.wav",
+   "sub": false,
+   "stop": 2.6
   },
   {
-   "t": 21.65,
+   "t": 27.883,
    "who": "BJJ",
    "text": "He moved! But... what's that sound?",
+   "voice": "E:/ai-voice/work/ep5/takes/c30fa37f8db37b43612f.wav",
    "sub": false
   },
   {
-   "t": 24.78,
+   "t": 31.913,
    "who": "BMK",
    "text": "His knee. It squeaks now. Forever. You gave your dad a squeaky knee.",
+   "voice": "E:/ai-voice/work/ep5/takes/8a1e43634a5c7ea8c623.wav",
    "sub": false
   },
   {
-   "t": 29.58,
+   "t": 38.947,
    "who": "BJJ",
    "text": "I like it! Now I always hear where my papa is!",
+   "voice": "E:/ai-voice/work/ep5/takes/b157dc2e77bb832fce72.wav",
    "sub": false
   }
  ],
@@ -1836,37 +1883,37 @@
     "gain": -5
    },
    {
-    "t": 7.3,
+    "t": 9.933,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/liquid/splash.ogg",
     "gain": -4
    },
    {
-    "t": 9.267,
+    "t": 12.933,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/random/door_open.ogg",
     "gain": -3
    },
    {
-    "t": 9.967,
+    "t": 13.633,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/random/anvil_land.ogg",
     "gain": -8
    },
    {
-    "t": 19.5,
+    "t": 25.733,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/step/stone1.ogg",
     "gain": -8
    },
    {
-    "t": 21.8,
+    "t": 28.033,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/random/door_open.ogg",
     "gain": -3
    },
    {
-    "t": 24.9,
+    "t": 32.033,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/random/door_open.ogg",
     "gain": -3
    },
    {
-    "t": 25.5,
+    "t": 32.633,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/random/door_open.ogg",
     "gain": -3
    }
@@ -1879,15 +1926,11 @@
    "why": "малыш сидит в котле: ноги в стенке котла"
   },
   {
-   "gap": "pause@13",
-   "why": "воздух в конце сцены: пауза для музыки между сценами"
-  },
-  {
    "gap": "pause@14",
    "why": "воздух в конце сцены: пауза для музыки между сценами"
   },
   {
-   "gap": "wall BJJ@12",
+   "gap": "wall BJJ@13",
    "why": "малыш сидит в котле"
   }
  ],
@@ -1898,9 +1941,8 @@
   }
  ],
  "_notes": [
-  "план 6: разговор BMK 3.9 с разрезан на 3 планов: слушатель BJJ, общий план, говорящий",
-  "план 10: длинный план с репликой разрезан на 1.77 с ракурсом medium",
-  "план 13: длинный план с репликой разрезан на 1.73 с ракурсом medium"
+  "план 6: разговор BMK 5.8 с разрезан на 4 планов: слушатель BJJ, общий план, говорящий",
+  "план 10: длинный план с репликой разрезан на 1.47 с ракурсом full"
  ],
  "_beatOf": [
   0,
@@ -1911,11 +1953,11 @@
   5,
   5,
   5,
+  5,
+  6,
   6,
   7,
-  7,
   8,
-  9,
   9
  ],
  "shown": [

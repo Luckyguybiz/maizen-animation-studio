@@ -159,7 +159,7 @@
    ]
   },
   {
-   "dur": 5.533333333333333,
+   "dur": 7,
    "at": [
     0,
     0,
@@ -246,7 +246,7 @@
    ]
   },
   {
-   "dur": 2.6,
+   "dur": 1.1333333333333333,
    "at": [
     0,
     0,
@@ -369,7 +369,129 @@
    ]
   },
   {
-   "dur": 1.5666666666666667,
+   "dur": 1.4666666666666666,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "ELD": {
+     "place": [
+      -100,
+      22,
+      53.13
+     ],
+     "pose": "scared_hands_up",
+     "face": "fear",
+     "act": [
+      {
+       "t": -1.033,
+       "walk": [
+        [
+         -109,
+         17
+        ]
+       ],
+       "dur": 0.6
+      },
+      {
+       "t": -0.333,
+       "pose": "hold_up_trophy",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "поднимает_вещь"
+      }
+     ]
+    },
+    "BJJ": {
+     "place": [
+      -108,
+      16,
+      180
+     ],
+     "pose": "stand_neutral",
+     "face": "anger",
+     "act": [
+      {
+       "t": -0.233,
+       "lift": 5,
+       "dur": 0.4
+      },
+      {
+       "t": 0.267,
+       "pose": "punch_r",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "бьёт"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BJJ",
+    "rig": "medium",
+    "auto": false,
+    "az": -24,
+    "dist": 1
+   },
+   "light": "blocky-moon",
+   "continued": true,
+   "fx": [
+    {
+     "type": "flash",
+     "on": "BJJ",
+     "t": 0.367,
+     "color": [
+      255,
+      220,
+      120
+     ],
+     "seed": 393
+    },
+    {
+     "type": "land",
+     "on": "BJJ",
+     "t": 0.167,
+     "power": 3,
+     "tex": "stone_bricks",
+     "key": "land",
+     "auto": true,
+     "seed": 394
+    }
+   ],
+   "props": [
+    {
+     "kind": "bell_post",
+     "at": [
+      -111,
+      0,
+      18
+     ],
+     "yaw": 0,
+     "scale": 0.8
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 2.3,
    "at": [
     0,
     0,
@@ -404,7 +526,7 @@
     "on": "BMK",
     "rig": "close",
     "auto": false,
-    "az": -20,
+    "az": 20,
     "dist": 0.9
    },
    "light": "blocky-moon",
@@ -442,7 +564,7 @@
    ]
   },
   {
-   "dur": 1.5666666666666667,
+   "dur": 1.6,
    "at": [
     0,
     0,
@@ -460,11 +582,11 @@
      "face": "anger",
      "act": [
       {
-       "t": -1.367,
+       "t": -2.1,
        "face": "worry"
       },
       {
-       "t": -1.267,
+       "t": -2,
        "pose": "look_left",
        "dur": 0.35,
        "ease": "smooth",
@@ -477,7 +599,7 @@
     "on": "BMK",
     "rig": "face",
     "auto": false,
-    "az": 14,
+    "az": -14,
     "dist": 1.1,
     "aim": -0.45
    },
@@ -517,7 +639,7 @@
    ]
   },
   {
-   "dur": 1.6666666666666667,
+   "dur": 2,
    "at": [
     0,
     0,
@@ -535,11 +657,11 @@
      "face": "anger",
      "act": [
       {
-       "t": -2.934,
+       "t": -3.7,
        "face": "worry"
       },
       {
-       "t": -2.834,
+       "t": -3.6,
        "pose": "look_left",
        "dur": 0.35,
        "ease": "smooth",
@@ -552,7 +674,7 @@
     "on": "BMK",
     "rig": "close",
     "auto": false,
-    "az": -20,
+    "az": 20,
     "dist": 0.9
    },
    "light": "blocky-moon",
@@ -591,7 +713,7 @@
    ]
   },
   {
-   "dur": 1.5,
+   "dur": 1.6333333333333333,
    "at": [
     0,
     0,
@@ -619,7 +741,7 @@
     "on": "BMK",
     "rig": "face",
     "auto": false,
-    "az": 8,
+    "az": -8,
     "dist": 0.9,
     "aim": -0.45
    },
@@ -630,7 +752,7 @@
      "t": 0.3,
      "icon": "idea",
      "dur": 1,
-     "seed": 917
+     "seed": 1048
     }
    ],
    "light": "blocky-moon",
@@ -668,7 +790,7 @@
    ]
   },
   {
-   "dur": 1.7,
+   "dur": 1.8,
    "at": [
     0,
     0,
@@ -686,7 +808,7 @@
      "face": "worry",
      "act": [
       {
-       "t": -1.2,
+       "t": -1.333,
        "face": "smug"
       }
      ]
@@ -696,7 +818,7 @@
     "on": "BMK",
     "rig": "close",
     "auto": false,
-    "az": -20,
+    "az": 20,
     "dist": 0.9
    },
    "light": "blocky-moon",
@@ -709,10 +831,10 @@
     {
      "type": "emote",
      "on": "BMK",
-     "t": -1.2,
+     "t": -1.333,
      "icon": "idea",
      "dur": 1,
-     "seed": 917
+     "seed": 1048
     }
    ],
    "props": [
@@ -745,7 +867,7 @@
    ]
   },
   {
-   "dur": 1.5333333333333334,
+   "dur": 1.7666666666666666,
    "at": [
     0,
     0,
@@ -763,7 +885,7 @@
      "face": "worry",
      "act": [
       {
-       "t": -2.9,
+       "t": -3.133,
        "face": "smug"
       }
      ]
@@ -773,7 +895,7 @@
     "on": "BMK",
     "rig": "face",
     "auto": false,
-    "az": 14,
+    "az": -14,
     "dist": 1.1,
     "aim": -0.45
    },
@@ -787,10 +909,10 @@
     {
      "type": "emote",
      "on": "BMK",
-     "t": -2.9,
+     "t": -3.133,
      "icon": "idea",
      "dur": 1,
-     "seed": 917
+     "seed": 1048
     }
    ],
    "props": [
@@ -923,7 +1045,7 @@
     "on": "BMKS",
     "rig": "wide",
     "auto": false,
-    "az": -28,
+    "az": 28,
     "dist": 0.78
    },
    "fx": [
@@ -931,7 +1053,7 @@
      "type": "crit",
      "on": "BMKS",
      "t": 1,
-     "seed": 1310
+     "seed": 1441
     }
    ],
    "light": "blocky-moon",
@@ -965,7 +1087,7 @@
    ]
   },
   {
-   "dur": 1.9333333333333333,
+   "dur": 1.3333333333333333,
    "at": [
     0,
     0,
@@ -993,7 +1115,7 @@
     "on": "PIL2",
     "rig": "face",
     "auto": false,
-    "az": 14,
+    "az": -14,
     "dist": 1.1,
     "aim": -0.45
    },
@@ -1003,7 +1125,7 @@
      "on": "PIL2",
      "t": 0.2,
      "dur": 1.4,
-     "seed": 1441
+     "seed": 1572
     },
     {
      "type": "dizzy",
@@ -1012,7 +1134,7 @@
      "dur": 1.4,
      "key": "face dizzy",
      "auto": true,
-     "seed": 1442
+     "seed": 1573
     }
    ],
    "light": "blocky-moon",
@@ -1050,7 +1172,7 @@
    ]
   },
   {
-   "dur": 2.81,
+   "dur": 1.5,
    "at": [
     0,
     0,
@@ -1068,7 +1190,7 @@
      "face": "anger",
      "act": [
       {
-       "t": -1.833,
+       "t": -1.233,
        "face": "dizzy"
       }
      ]
@@ -1078,7 +1200,7 @@
     "on": "PIL2",
     "rig": "close",
     "auto": false,
-    "az": -20,
+    "az": 20,
     "dist": 0.9
    },
    "light": "blocky-moon",
@@ -1091,18 +1213,104 @@
     {
      "type": "dizzy",
      "on": "PIL2",
-     "t": -1.733,
+     "t": -1.133,
      "dur": 1.4,
-     "seed": 1441
+     "seed": 1572
     },
     {
      "type": "dizzy",
      "on": "PIL2",
-     "t": -1.833,
+     "t": -1.233,
      "dur": 1.4,
      "key": "face dizzy",
      "auto": true,
-     "seed": 1442
+     "seed": 1573
+    }
+   ],
+   "props": [
+    {
+     "kind": "bell_post",
+     "at": [
+      -111,
+      0,
+      18
+     ],
+     "yaw": 0,
+     "scale": 0.8
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 2.966,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "PIL2": {
+     "place": [
+      12.73,
+      -0.159,
+      -90
+     ],
+     "pose": "sit_dizzy",
+     "face": "anger",
+     "act": [
+      {
+       "t": -2.733,
+       "face": "dizzy"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "PIL2",
+    "rig": "face",
+    "auto": false,
+    "az": -14,
+    "dist": 1.1,
+    "aim": -0.45
+   },
+   "light": "blocky-moon",
+   "gaze": {
+    "on": "PIL2",
+    "who": []
+   },
+   "continued": true,
+   "fx": [
+    {
+     "type": "dizzy",
+     "on": "PIL2",
+     "t": -2.633,
+     "dur": 1.4,
+     "seed": 1572
+    },
+    {
+     "type": "dizzy",
+     "on": "PIL2",
+     "t": -2.733,
+     "dur": 1.4,
+     "key": "face dizzy",
+     "auto": true,
+     "seed": 1573
     }
    ],
    "props": [
@@ -1140,42 +1348,49 @@
    "t": 0.18,
    "who": "BJJ",
    "text": "The bell! Bells wake people up! Purple grandpa, lift me!",
+   "voice": "E:/ai-voice/work/ep5/takes/10db1a9acd9e73fab69e.wav",
    "sub": false
   },
   {
-   "t": 3.96,
+   "t": 4.94,
    "who": "BJJ",
    "text": "You passed me like a potato once. Now pass me UP!",
+   "voice": "E:/ai-voice/work/ep5/takes/8d05f73e28f2ad35588e.wav",
    "sub": false
   },
   {
-   "t": 7.883,
+   "t": 9.35,
    "who": "BJJ",
    "text": "WAKE UP! EVERYBODY!",
+   "voice": "E:/ai-voice/work/ep5/takes/2bc096c4a5237b62f12b.wav",
    "sub": false
   },
   {
-   "t": 10.513,
+   "t": 11.98,
    "who": "BMK",
    "text": "Two more coming down the street. And I have no arms worth talking about.",
+   "voice": "E:/ai-voice/work/ep5/takes/088967cc2a7bf56765f8.wav",
    "sub": false
   },
   {
-   "t": 15.313,
+   "t": 17.88,
    "who": "BMK",
    "text": "But I've been a ball my whole life. Time to be a BOWLING ball.",
+   "voice": "E:/ai-voice/work/ep5/takes/329e123b2b8311c5ed52.wav",
    "sub": false
   },
   {
-   "t": 20.017,
+   "t": 23.05,
    "who": "BMK",
    "text": "STRIKE!",
+   "voice": "E:/ai-voice/work/ep5/takes/3aebb31912dcad2e19e6.wav",
    "sub": false
   },
   {
-   "t": 22.447,
+   "t": 25.48,
    "who": "PIL2",
    "text": "The lunchbox hit me. Boss, the lunchbox FIGHTS.",
+   "voice": "E:/ai-voice/work/ep5/takes/2da204cc40f45cffe7ca.wav",
    "sub": false
   }
  ],
@@ -1187,12 +1402,12 @@
   },
   "cues": [
    {
-    "t": 20.867,
+    "t": 23.9,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/random/pop.ogg",
     "gain": -3
    },
    {
-    "t": 20.967,
+    "t": 24,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/damage/fallsmall.ogg",
     "gain": -4
    }
@@ -1201,19 +1416,23 @@
  "lens": "hold",
  "accept": [
   {
-   "gap": "pause@11",
-   "why": "воздух в конце сцены: пауза для музыки между сценами"
-  },
-  {
    "gap": "pause@12",
    "why": "воздух в конце сцены: пауза для музыки между сценами"
   },
   {
-   "gap": "slide PIL@10",
+   "gap": "pause@13",
+   "why": "воздух в конце сцены: пауза для музыки между сценами"
+  },
+  {
+   "gap": "pause@14",
+   "why": "воздух в конце сцены: пауза для музыки между сценами"
+  },
+  {
+   "gap": "slide PIL@11",
    "why": "шар сбивает разбойника: ступни сдвигаются при падении"
   },
   {
-   "gap": "slide PIL2@10",
+   "gap": "slide PIL2@11",
    "why": "шар сбивает разбойника: ступни сдвигаются при падении"
   }
  ],
@@ -1224,17 +1443,20 @@
   }
  ],
  "_notes": [
-  "план 4: длинный план с репликой разрезан на 1.57 с ракурсом close",
-  "план 5: длинный план с репликой разрезан на 3.13 с ракурсом medium",
-  "план 4: поза hold_up_trophy у ELD держится 6.6 с и дальше (с 8.5 с), через реплики BMK: верни позу после действия (pose rest) или poseBack в опциях стейджера",
-  "план 4: поза punch_r у BJJ держится 6.0 с и дальше (с 9.1 с), через реплики BMK: верни позу после действия (pose rest) или poseBack в опциях стейджера",
-  "план 7: длинный план с репликой разрезан на 1.50 с ракурсом medium",
-  "план 8: длинный план с репликой разрезан на 3.20 с ракурсом close",
-  "план 11: длинный план с репликой разрезан на 1.93 с ракурсом medium"
+  "план 3: длинный план с репликой разрезан на 1.13 с ракурсом full",
+  "план 5: длинный план с репликой разрезан на 2.30 с ракурсом close",
+  "план 6: длинный план с репликой разрезан на 3.90 с ракурсом medium",
+  "план 5: поза hold_up_trophy у ELD держится 7.7 с и дальше (с 10.0 с), через реплики BMK: верни позу после действия (pose rest) или poseBack в опциях стейджера",
+  "план 5: поза punch_r у BJJ держится 7.1 с и дальше (с 10.6 с), через реплики BMK: верни позу после действия (pose rest) или poseBack в опциях стейджера",
+  "план 8: длинный план с репликой разрезан на 1.63 с ракурсом medium",
+  "план 9: длинный план с репликой разрезан на 3.43 с ракурсом close",
+  "план 12: длинный план с репликой разрезан на 1.33 с ракурсом medium",
+  "план 13: длинный план с репликой разрезан на 2.83 с ракурсом close"
  ],
  "_beatOf": [
   0,
   1,
+  2,
   2,
   3,
   3,
@@ -1243,6 +1465,7 @@
   4,
   4,
   5,
+  6,
   6,
   6
  ],
