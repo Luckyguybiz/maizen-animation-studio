@@ -654,15 +654,19 @@ def key_cells():
     return c
 
 
+BABY_SCALE = 0.52 / 16          # the cubs: the panda's cells at about half the size (a standing cub 1.8 studs high)
 PROPS = {
     'mikey_shell': {'cells': shell_cells()},
-    **{f'panda_{f}': {'cells': _panda('panda', f), 'origin': PANDA_ORIGIN} for f in PANDA_FRAMES},
-    **{f'panda_baby_{f}': {'cells': _panda('panda', f), 'origin': PANDA_ORIGIN} for f in BABY_FRAMES},
-    **{f'panda_brown_{f}': {'cells': _panda('brown', f), 'origin': PANDA_ORIGIN} for f in BROWN_FRAMES},
-    **{f'turtle_{f}': {'cells': _turtle(f), 'origin': TURTLE_ORIGIN} for f in TURTLE_FRAMES},
-    'turtle_baby': {'cells': _turtle('stand'), 'origin': TURTLE_ORIGIN},
-    **{f'parrot_red_{f}': {'cells': _parrot(f), 'origin': PARROT_ORIGIN} for f in PARROT_FRAMES},
-    **{f'parrot_bonnet_{f}': {'cells': _parrot(f, bonnet=True), 'origin': PARROT_ORIGIN} for f in PARROT_FRAMES},
+    # the pandas, the turtles and Kiwi are the game's own models (sancho-engine blocky-entity.ts, 26.3; owner 04.12.2026:
+    # the animals as the villager and the bat); the names and the plans' scales are kept: `grow` draws the cubs (the
+    # game's baby panda, its own model), the hatchling and the parrot at the game's size at the scale the plans give
+    **{f'panda_{f}': {'entity': 'panda', 'frame': f} for f in PANDA_FRAMES},
+    **{f'panda_baby_{f}': {'entity': 'panda_baby', 'frame': f, 'grow': round(1 / 16 / BABY_SCALE, 4)} for f in BABY_FRAMES},
+    **{f'panda_brown_{f}': {'entity': 'panda_brown', 'frame': f, 'grow': round(1 / 16 / BABY_SCALE, 4)} for f in BROWN_FRAMES},
+    **{f'turtle_{f}': {'entity': 'turtle', 'frame': f} for f in TURTLE_FRAMES},
+    'turtle_baby': {'entity': 'turtle_baby', 'frame': 'stand', 'grow': round(1 / 0.3, 4)},
+    **{f'parrot_red_{f}': {'entity': 'parrot', 'frame': f, 'grow': 2} for f in PARROT_FRAMES},
+    **{f'parrot_bonnet_{f}': {'entity': 'parrot_bonnet', 'frame': f, 'grow': 2} for f in PARROT_FRAMES},
     'turtle_egg': {'cells': egg_cells()},
     'turtle_eggs': {'cells': eggs_cells()},
     'turtle_nest_empty': {'cells': nest_empty_cells()},
@@ -692,7 +696,6 @@ FRAMES = {'panda': PANDA_FRAMES, 'panda_baby': BABY_FRAMES, 'panda_brown': BROWN
           'turtle': TURTLE_FRAMES, 'parrot_red': PARROT_FRAMES, 'parrot_bonnet': PARROT_FRAMES}
 
 # the scale a plan draws each model at (a cell at scale 1 is 2.5 studs; a grown hero is 5 studs tall, a baby 3)
-BABY_SCALE = 0.52 / 16          # the cubs: the panda's cells at about half the size (a standing cub 1.8 studs high)
 SCALE = {
     'mikey_shell': 0.17,        # about 2.5 studs across (as in video 3)
     'turtle_baby': 0.3 / 16,    # a hatchling 0.9 studs across its shell
