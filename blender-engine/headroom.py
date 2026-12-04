@@ -800,6 +800,65 @@ def world_front(S):
             for r in runs if r['end'] - r['start'] + 1 >= (NEAR_FRAMES if r['inside'] else FRONT_FRAMES)]
 
 
+# The clouds of the effects at the lens (the beach animator, 4 Dec 2026, video 3 s12 frames 245-251: the poof of JJ's
+# sneeze 1.9 studs from a face lens filled the whole frame white for 0.2 s; neither --check nor this saw it). The
+# engine's effect pieces (fx instances: boxes and their decals) are laid on a grid of the frame, each by how seen it is;
+# a cell under them is hidden where they make it half seen or more. Told, not changed.
+FX_SHARE = 0.5                     # of the frame hidden by the effects
+FX_FRAMES = 3                      # 0.1 s at 30: a flash shorter than this is a spark
+FX_GRID = (32, 18)
+
+
+def fx_cover(s):
+    """(share of the frame hidden by the effects' pieces, the kinds that hide it)"""
+    import numpy as np
+    cam = s['camera']
+    nx, ny = FX_GRID
+    xs, ys = (np.arange(nx) + 0.5) / nx * 2 - 1, (np.arange(ny) + 0.5) / ny * 2 - 1
+    clear = np.ones((ny, nx))
+    kinds = set()
+    for e in s.get('fx') or []:
+        for inst in e.get('instances') or []:
+            if not inst.get('cf') or not inst.get('size'):
+                continue
+            decs = inst.get('decals') or []
+            seen = max([1 - float(d.get('transparency') or 0) for d in decs] or [1 - float(inst.get('transparency') or 0)])
+            if seen <= 0.05:
+                continue
+            half = [v / 2 for v in inst['size']]
+            b = _box_clip(cam, inst['cf'], [-v for v in half], half)
+            if b is None or b[1] <= -1 or b[0] >= 1 or b[3] <= -1 or b[2] >= 1:
+                continue
+            cx = (xs >= b[0]) & (xs <= b[1])
+            cy = (ys >= b[2]) & (ys <= b[3])
+            if not cx.any() or not cy.any():
+                continue
+            clear[np.ix_(cy, cx)] *= 1 - min(1.0, seen)
+            kinds.add(str(e.get('kind', '?')))
+    hid = clear <= 0.5
+    return float(hid.mean()), (kinds if hid.any() else set())
+
+
+def fx_front(S):
+    """runs of frames where the effects hide FX_SHARE of the frame and more (FX_FRAMES and more):
+    [{shot, frame, frames, seconds, share, kinds}]"""
+    runs, cur = [], None
+    fps = S[0].get('fps', 30) if S else 30
+    for i, s in enumerate(S):
+        sh, kinds = fx_cover(s)
+        bad = sh >= FX_SHARE
+        if bad and cur and cur['shot'] == s.get('shot') and cur['end'] == i - 1:
+            cur['end'] = i
+            cur['share'] = max(cur['share'], sh)
+            cur['kinds'] |= kinds
+        elif bad:
+            cur = {'shot': s.get('shot'), 'start': i, 'end': i, 'share': sh, 'kinds': set(kinds)}
+            runs.append(cur)
+    return [{'shot': r['shot'], 'frame': r['start'] + 1, 'frames': r['end'] - r['start'] + 1,
+             'seconds': round((r['end'] - r['start'] + 1) / fps, 2), 'share': round(r['share'], 2), 'kinds': sorted(r['kinds'])}
+            for r in runs if r['end'] - r['start'] + 1 >= FX_FRAMES]
+
+
 def others_cut(S):
     """the heads of the actors who are not the hero, big on the screen and cut by the top edge (video 3 s44 plan 7:
     Dad beside the baby lost his crown; `fix` turns the lens for the hero only): [{shot, who, frames, seconds}] with
@@ -845,6 +904,7 @@ def report(name, S):
     fg = foreground(S)
     oc = others_cut(S)
     wf = world_front(S)
+    ff = fx_front(S)
     pct = lambda a, b: f'{100 * a / max(b, 1):.0f}%'
     # each kind of defect on its own line, 'БРАК <scene> ...': a filter on the totals line no longer hides one (video 4,
     # 4 Dec 2026: the defects were printed after the totals on one line, a `grep -v` of that line passed the film as clean)
@@ -855,6 +915,7 @@ def report(name, S):
         ('ОБЪЕКТИВ В ТЕЛЕ', ', '.join(f"план {r['shot']} кадр {r['frame']} {r['seconds']} с ({r['who']})" for r in lb)),
         ('ПЕРЕДНИЙ ПЛАН', ', '.join(f"план {r['shot']} кадр {r['frame']} {r['seconds']} с ({r['who']} {round(100 * r['share'])}% кадра)" for r in fg)),
         ('СРЕЗАНА ГОЛОВА НЕ ГЕРОЯ', ', '.join(f"план {r['shot']} {r['who']} {r['seconds']} с" for r in oc)),
+        ('ЭФФЕКТ У ОБЪЕКТИВА', ', '.join(f"план {r['shot']} кадр {r['frame']} {r['seconds']} с ({'/'.join(r['kinds'])} {round(100 * r['share'])}% кадра)" for r in ff)),
         ('БЛОК МИРА У ОБЪЕКТИВА', ', '.join(f"план {r['shot']} кадр {r['frame']} {r['seconds']} с (" + ('объектив в блоке' if r['inside'] else f"{round(100 * r['share'])}% кадра") + (f", предмет {'/'.join(r['things'])}" if r.get('things') else '') + ')' for r in wf)),
     ) if text]
     for kind, text in bad:

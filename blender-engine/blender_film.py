@@ -16,6 +16,7 @@ import time
 
 ENGINE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(ENGINE)
+sys.path.insert(0, ENGINE)
 
 
 def scenes_of(film):
@@ -85,9 +86,21 @@ def main(a):
             rec['states_stuck'] = stuck
         if r.returncode != 0:
             rec['error'] = (r.stdout + r.stderr)[-1500:]
+        # the drawn video looked at (frame_scan.py): one flat thing over the frame, what the checks on the plan missed
+        # (video 3, 4 Dec 2026: s04, s12, s23, s45); told, not changed, outside the GPU ticket
+        flat = []
+        if r.returncode == 0:
+            try:
+                import frame_scan
+                flat = frame_scan.scan(out)
+            except Exception as e:  # noqa: BLE001
+                flat = [{'error': str(e)[:200]}]
+            rec['frame_scan'] = flat
         log.write(json.dumps(rec, ensure_ascii=False) + '\n')
         log.flush()
         print(name, 'готово' if r.returncode == 0 else 'ОШИБКА', json.dumps(rec['times']))
+        if flat and 'error' not in flat[0]:
+            print(frame_scan.line(name, flat))
 
 
 if __name__ == '__main__':
