@@ -27,6 +27,12 @@ ROOT = os.path.dirname(ENGINE)
 SANCHO = os.path.join(ROOT, 'sancho-engine')
 BLENDER = os.environ.get('BLENDER_EXE', r'D:\Codex-Video-Production\tools\blender-4.5.9-windows-x64\blender.exe')
 WORK = os.environ.get('BLENDER_WORK', 'E:/maizen-tmp/blender')
+# the watchman of a Blender that hangs (video 8 v03b, night of 4 Dec 2026: frames of 3.7 s instead of 0.3, then no
+# frame at all from frame 770 of 1365; 52 minutes of the queue were lost until the coordinator killed it by hand):
+# no new frame for HANG_S seconds (HANG_FIRST_S before the first one, the scene's build) -> Blender is killed and drawn
+# once more from the frame it stopped at (the frames drawn stay); a second hang fails the scene with the reason
+HANG_S = float(os.environ.get('BLENDER_HANG_S', '180'))
+HANG_FIRST_S = float(os.environ.get('BLENDER_HANG_FIRST_S', '900'))
 
 
 def opt(a, k, d=None):
@@ -111,14 +117,26 @@ def run(a, plan, lib, work):
         sel = ['--every', opt(a, '--every')]
     cmd = [BLENDER, '-b', '--factory-startup', '-P', os.path.join(ENGINE, 'film_blender.py'), '--',
            states, bodies, lib, os.path.join(WORK, 'cache'), frames] + sel
-    r = subprocess.run(cmd, env=env, capture_output=True, text=True, encoding='utf-8', errors='replace')
     log = os.path.join(work, 'blender.log')
-    open(log, 'w', encoding='utf-8').write(r.stdout + r.stderr)
-    for line in (r.stdout + r.stderr).splitlines():
-        if line.startswith(('SCENE', 'TIMING', 'Traceback', 'Error', 'NO BODY')) or 'Error' in line[:40]:
-            print(line)
-    if r.returncode != 0:
-        sys.exit(f'blender failed ({r.returncode}), see {log}')
+    hung = []
+    for attempt in (1, 2):
+        code, text = watched(cmd, env, frames, log, attempt)
+        for line in text.splitlines():
+            if line.startswith(('SCENE', 'TIMING', 'Traceback', 'Error', 'NO BODY')) or 'Error' in line[:40]:
+                print(line)
+        if code != 'hung':
+            break
+        hung.append(len(glob.glob(os.path.join(frames, 'f_*.png'))))
+        print('HUNG', json.dumps({'attempt': attempt, 'frames_done': hung[-1], 'after_s': HANG_S}), flush=True)
+        # (the frame Blender was writing may be cut: it goes, and the next run draws the rest only)
+        done = sorted(glob.glob(os.path.join(frames, 'f_*.png')), key=os.path.getmtime)
+        if done:
+            os.remove(done[-1])
+        env = dict(env, KEEP_FRAMES='1')
+    if hung and code == 'hung':
+        sys.exit(f'blender висел дважды (кадров {hung}), see {log}')
+    if code != 0:
+        sys.exit(f'blender failed ({code}), see {log}')
     t2 = time.time()
     n = len(glob.glob(os.path.join(frames, 'f_*.png')))
     # 4. the video or the sheet
@@ -136,6 +154,32 @@ def run(a, plan, lib, work):
         shutil.rmtree(states, ignore_errors=True)
     print('TIMES', json.dumps({'states_s': round(t1 - t0, 1), 'blender_s': round(t2 - t1, 1), 'frames': n,
                                's_per_frame': round((t2 - t1) / max(n, 1), 2)}))
+
+
+def watched(cmd, env, frames, log, attempt):
+    """run Blender with its output in the log; (exit code | 'hung', the output). 'hung': no new frame for HANG_S
+    seconds (HANG_FIRST_S before the first frame of this run), Blender and its children are killed"""
+    with open(log, 'a' if attempt > 1 else 'w', encoding='utf-8', errors='replace') as fh:
+        fh.write(f'--- run {attempt}\n')
+        fh.flush()
+        p = subprocess.Popen(cmd, env=env, stdout=fh, stderr=subprocess.STDOUT)
+        n0 = len(glob.glob(os.path.join(frames, 'f_*.png')))
+        seen, since = n0, time.time()
+        while p.poll() is None:
+            time.sleep(5)
+            n = len(glob.glob(os.path.join(frames, 'f_*.png')))
+            if n != seen:
+                seen, since = n, time.time()
+            elif time.time() - since > (HANG_S if seen > n0 else HANG_FIRST_S):
+                if os.name == 'nt':
+                    subprocess.run(['taskkill', '/PID', str(p.pid), '/T', '/F'], capture_output=True)
+                p.kill()
+                p.wait()
+                fh.write(f'--- killed: no new frame for {time.time() - since:.0f} s after frame {seen}\n')
+                break
+    with open(log, encoding='utf-8', errors='replace') as fh:
+        text = fh.read().split(f'--- run {attempt}\n')[-1]
+    return ('hung' if '--- killed:' in text else p.returncode), text
 
 
 def make_sheet(files, out, cols=4, tile=480):

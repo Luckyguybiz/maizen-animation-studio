@@ -163,17 +163,26 @@ export function queueState({ clean = true } = {}) {
   return { slots: cfg.slots, foreignCounts: cfg.foreign, used, free: Math.max(0, cfg.slots - used), running, waiting };
 }
 
-/** замок на раздачу мест: папка создаётся атомарно; забытый замок старше 15 с снимается */
-export async function withMutex(fn, timeoutMs = 20000) {
+/** замок на раздачу мест: папка создаётся атомарно; в ней pid хозяина. Замок мёртвого хозяина снимается сразу, забытый
+ *  замок старше 15 с тоже. Ждать замок можно до 2 минут (ночь 04.12.2026: после рендера, снятого руками, вместе с
+ *  которым сняли восемь ждущих задач, сцена v04 ролика 8 упала через 20 с с «замок очереди GPU занят слишком долго»:
+ *  замки снятых процессов стояли по 15 с один за другим; сама сверка очереди под замком занимает миллисекунды) */
+const MUTEX_OWNER = () => path.join(MUTEX, 'owner');
+function mutexOwnerDead() {
+  let pid = 0;
+  try { pid = Number(fs.readFileSync(MUTEX_OWNER(), 'utf8')); } catch { return false; }  // хозяин ещё не записался
+  return pid > 0 && pid !== process.pid && !alive(pid);
+}
+export async function withMutex(fn, timeoutMs = 120000) {
   ensureGpuDirs();
   const t0 = Date.now();
   for (;;) {
-    try { fs.mkdirSync(MUTEX); break; } catch (e) {
+    try { fs.mkdirSync(MUTEX); try { fs.writeFileSync(MUTEX_OWNER(), String(process.pid)); } catch { /* без записи: снимется по возрасту */ } break; } catch (e) {
       // (EPERM, EBUSY: в Windows папку в эту секунду удаляет прошлый хозяин замка; это «занято», а не ошибка:
       // 26.11.2026 билет в ожидании печатал «EPERM: operation not permitted, mkdir ...mutex»)
       if (!['EEXIST', 'EPERM', 'EBUSY', 'EACCES'].includes(e.code)) throw e;
       let stale = false;
-      try { stale = Date.now() - fs.statSync(MUTEX).mtimeMs > 15000; } catch { /* папки уже нет: следующий круг её создаст */ }
+      try { stale = Date.now() - fs.statSync(MUTEX).mtimeMs > 15000 || mutexOwnerDead(); } catch { /* папки уже нет: следующий круг её создаст */ }
       if (stale) { try { fs.rmSync(MUTEX, { recursive: true, force: true }); } catch { /* её снимает другой */ } }
       if (Date.now() - t0 > timeoutMs) throw new Error('замок очереди GPU занят слишком долго');
       await new Promise((r) => setTimeout(r, 40 + Math.random() * 60));

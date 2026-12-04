@@ -46,6 +46,8 @@ if step == 1:                                # one render job keeps the engine w
     scene.frame_start, scene.frame_end, scene.frame_step = fr[0], fr[-1], 1
     scene.render.filepath = os.path.join(out, 'f_####')
     scene.render.use_file_extension = True
+    # (a run after a hang, blender_plan.watched: the frames drawn before stay and are not drawn again)
+    scene.render.use_overwrite = os.environ.get('KEEP_FRAMES') != '1'
     bpy.ops.render.render(animation=True)
     n = len(fr)
 else:
