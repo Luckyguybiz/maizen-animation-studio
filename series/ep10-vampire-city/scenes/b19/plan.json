@@ -21,7 +21,11 @@
    "color": "#9be15d"
   }
  },
- "life": true,
+ "life": {
+  "breath": 0,
+  "sway": 0,
+  "look": 0
+ },
  "steps": {
   "look": {
    "walk": {
@@ -33,7 +37,8 @@
     "arms": 70,
     "lean": 24,
     "elbow": 45,
-    "dip": 0
+    "dip": 0,
+    "brake": 18
    }
   }
  },
@@ -61,22 +66,25 @@
        "t": 0,
        "pose": "lift_carry",
        "dur": 0.35,
-       "ease": "smooth"
+       "ease": "smooth",
+       "why": "несёт"
       },
       {
        "t": 0.1,
-       "lift": -11,
-       "dur": 0.8
-      },
-      {
-       "t": 0.1,
-       "walk": [
+       "fly": [
+        [
+         1386,
+         50,
+         11
+        ],
         [
          1392,
-         50
+         50,
+         0
         ]
        ],
-       "dur": 0.9
+       "dur": 2.25,
+       "ease": "out"
       }
      ]
     },
@@ -99,7 +107,7 @@
     "on": "MIKV",
     "rig": "wide",
     "auto": false,
-    "az": 28,
+    "az": 150,
     "dist": 0.78,
     "shake": 0.4,
     "shake_t": 0.9
@@ -280,12 +288,6 @@
      "act": [
       {
        "t": 0.3,
-       "pose": "look_left",
-       "dur": 0.35,
-       "ease": "smooth"
-      },
-      {
-       "t": 0.3,
        "walk": [
         [
          1396.5,
@@ -293,12 +295,6 @@
         ]
        ],
        "dur": 0.8
-      },
-      {
-       "t": 1.1,
-       "pose": "look_right",
-       "dur": 0.35,
-       "ease": "smooth"
       }
      ]
     }
@@ -308,10 +304,7 @@
     "rig": "close",
     "auto": false,
     "az": -20,
-    "dist": 0.9,
-    "whip_deg": 10,
-    "whip_dur": 0.22,
-    "whip_dir": "left"
+    "dist": 0.9
    },
    "light": "blocky-sunset",
    "props": [
@@ -342,44 +335,12 @@
       52,
       -56.31
      ],
-     "pose": "look_right",
+     "pose": "stand_worried",
      "face": "worry",
      "act": [
       {
        "t": 0.1,
        "face": "worry"
-      },
-      {
-       "t": 0.18,
-       "pose": "open_palms_explain",
-       "dur": 0.2
-      },
-      {
-       "t": 1.62,
-       "pose": "shrug",
-       "dur": 0.2
-      },
-      {
-       "t": 2.82,
-       "pose": "point_forward",
-       "dur": 0.2
-      },
-      {
-       "t": 3.06,
-       "pose": "cheer_arms_up",
-       "dur": 0.14,
-       "ease": "pop"
-      },
-      {
-       "t": 3.06,
-       "lift": 0.5,
-       "dur": 0.3,
-       "ease": "linear"
-      },
-      {
-       "t": 3.92,
-       "pose": "look_right",
-       "dur": 0.25
       }
      ]
     },
@@ -400,18 +361,6 @@
     "az": 20,
     "dist": 0.9
    },
-   "fx": [
-    {
-     "type": "land",
-     "on": "JJ",
-     "t": 3.36,
-     "power": 0.42,
-     "tex": "cobblestone",
-     "key": "land",
-     "auto": true,
-     "seed": 655
-    }
-   ],
    "light": "blocky-sunset",
    "gaze": {
     "on": "JJ",
@@ -447,44 +396,12 @@
       52,
       -56.31
      ],
-     "pose": "look_right",
+     "pose": "stand_worried",
      "face": "worry",
      "act": [
       {
        "t": -2.1,
        "face": "worry"
-      },
-      {
-       "t": -2.02,
-       "pose": "open_palms_explain",
-       "dur": 0.2
-      },
-      {
-       "t": -0.58,
-       "pose": "shrug",
-       "dur": 0.2
-      },
-      {
-       "t": 0.62,
-       "pose": "point_forward",
-       "dur": 0.2
-      },
-      {
-       "t": 0.86,
-       "pose": "cheer_arms_up",
-       "dur": 0.14,
-       "ease": "pop"
-      },
-      {
-       "t": 0.86,
-       "lift": 0.5,
-       "dur": 0.3,
-       "ease": "linear"
-      },
-      {
-       "t": 1.72,
-       "pose": "look_right",
-       "dur": 0.25
       }
      ]
     },
@@ -513,18 +430,6 @@
     ]
    },
    "continued": true,
-   "fx": [
-    {
-     "type": "land",
-     "on": "JJ",
-     "t": 1.16,
-     "power": 0.42,
-     "tex": "cobblestone",
-     "key": "land",
-     "auto": true,
-     "seed": 655
-    }
-   ],
    "props": [
     {
      "kind": "chest",
@@ -560,17 +465,18 @@
        "t": 0.8,
        "pose": "jolt_startle",
        "dur": 0.35,
-       "ease": "smooth"
+       "ease": "smooth",
+       "why": "пугается"
       }
      ]
     }
    },
    "cam": {
     "on": "MIKV",
-    "rig": "medium",
+    "rig": "close",
     "auto": false,
-    "az": 85,
-    "dist": 1
+    "az": 90,
+    "dist": 0.9
    },
    "fx": [
     {
@@ -713,18 +619,6 @@
       {
        "t": 0.1,
        "face": "anger"
-      },
-      {
-       "t": 0.2,
-       "pose": "open_palms_explain",
-       "dur": 0.35,
-       "ease": "smooth"
-      },
-      {
-       "t": 0.9,
-       "lift": 0.5,
-       "dur": 0.3,
-       "ease": "linear"
       }
      ]
     }
@@ -733,7 +627,7 @@
     "on": "MIKV",
     "rig": "close",
     "auto": false,
-    "az": 55,
+    "az": 180,
     "dist": 0.9
    },
    "fx": [
@@ -744,16 +638,6 @@
      "key": "face anger",
      "auto": true,
      "seed": 1048
-    },
-    {
-     "type": "land",
-     "on": "MIKV",
-     "t": 1.2,
-     "power": 0.42,
-     "tex": "cobblestone",
-     "key": "land",
-     "auto": true,
-     "seed": 1049
     }
    ],
    "light": "blocky-sunset",
@@ -801,18 +685,6 @@
       {
        "t": -1.8,
        "face": "anger"
-      },
-      {
-       "t": -1.7,
-       "pose": "open_palms_explain",
-       "dur": 0.35,
-       "ease": "smooth"
-      },
-      {
-       "t": -1,
-       "lift": 0.5,
-       "dur": 0.3,
-       "ease": "linear"
       }
      ]
     }
@@ -835,16 +707,6 @@
      "key": "face anger",
      "auto": true,
      "seed": 1048
-    },
-    {
-     "type": "land",
-     "on": "MIKV",
-     "t": -0.7,
-     "power": 0.42,
-     "tex": "cobblestone",
-     "key": "land",
-     "auto": true,
-     "seed": 1049
     }
    ],
    "props": [
@@ -875,7 +737,7 @@
       52,
       -56.31
      ],
-     "pose": "look_right",
+     "pose": "stand_worried",
      "face": "worry",
      "act": [
       {
@@ -893,7 +755,8 @@
        "t": 0.8,
        "pose": "hide_peek",
        "dur": 0.35,
-       "ease": "smooth"
+       "ease": "smooth",
+       "why": "прячется"
       }
      ]
     },
@@ -903,27 +766,16 @@
       47,
       -122.005
      ],
-     "pose": "open_palms_explain",
-     "face": "anger",
-     "act": [
-      {
-       "t": 0.6,
-       "pose": "look_right",
-       "dur": 0.35,
-       "ease": "smooth"
-      }
-     ]
+     "pose": "jolt_startle",
+     "face": "anger"
     }
    },
    "cam": {
     "on": "JJ",
-    "rig": "close",
+    "rig": "wide",
     "auto": false,
-    "az": -40,
-    "dist": 0.9,
-    "whip_deg": 10,
-    "whip_dur": 0.22,
-    "whip_dir": "right"
+    "az": 150,
+    "dist": 0.78
    },
    "fx": [
     {
@@ -1192,17 +1044,6 @@
       {
        "t": 0.1,
        "face": "surprise"
-      },
-      {
-       "t": 0.1,
-       "pose": "jolt_startle",
-       "dur": 0.14,
-       "ease": "pop"
-      },
-      {
-       "t": 0.7,
-       "pose": "hide_peek",
-       "dur": 0.3
       }
      ]
     }
@@ -1264,27 +1105,6 @@
       {
        "t": -1.633,
        "face": "surprise"
-      },
-      {
-       "t": -1.633,
-       "pose": "jolt_startle",
-       "dur": 0.14,
-       "ease": "pop"
-      },
-      {
-       "t": -1.033,
-       "pose": "hide_peek",
-       "dur": 0.3
-      },
-      {
-       "t": 1.52,
-       "turn": 30,
-       "dur": 0.45
-      },
-      {
-       "t": 2.27,
-       "turn": -30,
-       "dur": 0.45
       }
      ]
     }
@@ -1430,6 +1250,14 @@
   {
    "gap": "wall JJ@1",
    "why": "посадка: JJ касается земли ногами на один кадр"
+  },
+  {
+   "gap": "pause@12",
+   "why": "конец сцены: герой стоит после последней реплики (владелец 03.12: без оглядок)"
+  },
+  {
+   "gap": "pause@13",
+   "why": "конец сцены: герой стоит после последней реплики (владелец 03.12: без оглядок)"
   },
   {
    "gap": "face art mikey_vampire",

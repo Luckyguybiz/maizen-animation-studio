@@ -42,7 +42,11 @@
    "color": "#c88cff"
   }
  },
- "life": true,
+ "life": {
+  "breath": 0,
+  "sway": 0,
+  "look": 0
+ },
  "steps": {
   "look": {
    "walk": {
@@ -54,7 +58,8 @@
     "arms": 70,
     "lean": 24,
     "elbow": 45,
-    "dip": 0
+    "dip": 0,
+    "brake": 18
    }
   }
  },
@@ -332,7 +337,8 @@
        "t": 0.5,
        "pose": "pit_fall",
        "dur": 0.35,
-       "ease": "smooth"
+       "ease": "smooth",
+       "why": "по_действию"
       },
       {
        "t": 0.5,
@@ -346,7 +352,7 @@
     "on": "VAMP4",
     "rig": "close",
     "auto": false,
-    "az": 0,
+    "az": 40,
     "dist": 0.9,
     "shake": 0.3,
     "shake_t": 0.9
@@ -503,32 +509,17 @@
      "act": [
       {
        "t": 0.1,
-       "pose": "fist_pump",
-       "dur": 0.35,
-       "ease": "smooth"
-      },
-      {
-       "t": 0.1,
        "face": "joy"
-      },
-      {
-       "t": 1.68,
-       "lift": 0.5,
-       "dur": 0.3,
-       "ease": "linear"
       }
      ]
     }
    },
    "cam": {
     "on": "JJ",
-    "rig": "medium",
+    "rig": "close",
     "auto": false,
-    "az": 90,
-    "dist": 1,
-    "whip_deg": 10,
-    "whip_dur": 0.22,
-    "whip_dir": "left"
+    "az": 40,
+    "dist": 0.9
    },
    "fx": [
     {
@@ -539,16 +530,6 @@
      "key": "face joy",
      "auto": true,
      "seed": 393
-    },
-    {
-     "type": "land",
-     "on": "JJ",
-     "t": 1.98,
-     "power": 0.42,
-     "tex": "dirt",
-     "key": "land",
-     "auto": true,
-     "seed": 394
     }
    ],
    "props": [
@@ -669,13 +650,15 @@
        "t": 0.9,
        "pose": "head_tilt_curious",
        "dur": 0.35,
-       "ease": "smooth"
+       "ease": "smooth",
+       "why": "по_действию"
       },
       {
        "t": 1.2,
        "pose": "reach_table",
        "dur": 0.35,
-       "ease": "smooth"
+       "ease": "smooth",
+       "why": "берёт_или_кладёт"
       }
      ]
     }
@@ -683,16 +666,16 @@
    "cam": {
     "on": "VAMP2",
     "eye": [
-     -43.6,
-     5.4,
-     -25.8
+     -39,
+     5,
+     -33
     ],
     "look": [
-     -48.2,
-     3,
-     -25.4
+     -47.5,
+     2.6,
+     -25.5
     ],
-    "fov": 55
+    "fov": 58
    },
    "props": [
     {
@@ -823,7 +806,7 @@
    "light": "blocky-sunset"
   },
   {
-   "dur": 3.4,
+   "dur": 1.8,
    "at": [
     0,
     0,
@@ -837,7 +820,7 @@
       -35.5,
       180
      ],
-     "pose": "fist_pump",
+     "pose": "crouch_hide",
      "face": "joy",
      "act": [
       {
@@ -848,13 +831,8 @@
        "t": 0.2,
        "pose": "cheer_arms_up",
        "dur": 0.35,
-       "ease": "smooth"
-      },
-      {
-       "t": 1.86,
-       "lift": 0.5,
-       "dur": 0.3,
-       "ease": "linear"
+       "ease": "smooth",
+       "why": "радуется_рассвету"
       }
      ]
     }
@@ -863,21 +841,9 @@
     "on": "JJ",
     "rig": "close",
     "auto": false,
-    "az": 0,
+    "az": 40,
     "dist": 0.9
    },
-   "fx": [
-    {
-     "type": "land",
-     "on": "JJ",
-     "t": 2.16,
-     "power": 0.42,
-     "tex": "dirt",
-     "key": "land",
-     "auto": true,
-     "seed": 655
-    }
-   ],
    "props": [
     {
      "kind": "trap_box",
@@ -945,6 +911,113 @@
    }
   },
   {
+   "dur": 1.6,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      -45.5,
+      -35.5,
+      180
+     ],
+     "pose": "crouch_hide",
+     "face": "joy",
+     "act": [
+      {
+       "t": -1.7,
+       "face": "laugh"
+      },
+      {
+       "t": -1.6,
+       "pose": "cheer_arms_up",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "радуется_рассвету"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "rig": "face",
+    "auto": false,
+    "az": -14,
+    "dist": 1.1,
+    "aim": -0.45
+   },
+   "light": "blocky-sunset",
+   "gaze": {
+    "on": "JJ",
+    "who": []
+   },
+   "continued": true,
+   "props": [
+    {
+     "kind": "trap_box",
+     "at": [
+      -48.5,
+      0,
+      -27
+     ],
+     "yaw": 0,
+     "scale": 1
+    },
+    {
+     "kind": "trap_stick",
+     "at": [
+      -36.9,
+      0,
+      -28.5
+     ],
+     "yaw": 0,
+     "scale": 1
+    },
+    {
+     "kind": "trap_box",
+     "at": [
+      -37.8,
+      1.2,
+      -28.5
+     ],
+     "yaw": 0,
+     "scale": 1
+    },
+    {
+     "kind": "cake_set",
+     "at": [
+      -37.8,
+      0,
+      -28.5
+     ],
+     "yaw": 0,
+     "scale": 0.4
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ],
+     "yaw": 96
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ],
+     "yaw": -96
+    }
+   ]
+  },
+  {
    "dur": 2.2,
    "at": [
     0,
@@ -966,7 +1039,8 @@
        "t": 0,
        "pose": "sneak",
        "dur": 0.35,
-       "ease": "smooth"
+       "ease": "smooth",
+       "why": "крадётся"
       },
       {
        "t": 0.1,
@@ -981,13 +1055,15 @@
       {
        "t": 0.9,
        "turn": 180,
-       "dur": 0.35
+       "dur": 0.35,
+       "why": "поворачивается_на_звук"
       },
       {
        "t": 1,
        "pose": "eat_bite",
        "dur": 0.35,
-       "ease": "smooth"
+       "ease": "smooth",
+       "why": "ест"
       }
      ]
     }
@@ -1011,7 +1087,7 @@
      "type": "eat",
      "on": "MIKV",
      "t": 1.1,
-     "seed": 786
+     "seed": 917
     }
    ],
    "props": [
@@ -1123,7 +1199,7 @@
    "light": "blocky-sunset"
   },
   {
-   "dur": 3.566666666666667,
+   "dur": 1.8,
    "at": [
     0,
     0,
@@ -1143,18 +1219,6 @@
       {
        "t": 0.1,
        "face": "anger"
-      },
-      {
-       "t": 0.2,
-       "pose": "facepalm",
-       "dur": 0.35,
-       "ease": "smooth"
-      },
-      {
-       "t": 2.02,
-       "lift": 0.18,
-       "dur": 0.3,
-       "ease": "linear"
       }
      ]
     }
@@ -1163,12 +1227,9 @@
     "on": "JJ",
     "rig": "face",
     "auto": false,
-    "az": 0,
-    "dist": 1.1,
-    "aim": -0.45,
-    "whip_deg": 10,
-    "whip_dur": 0.22,
-    "whip_dir": "right"
+    "az": -8,
+    "dist": 0.9,
+    "aim": -0.45
    },
    "fx": [
     {
@@ -1177,7 +1238,7 @@
      "t": 0.1,
      "key": "face anger",
      "auto": true,
-     "seed": 917
+     "seed": 1048
     }
    ],
    "props": [
@@ -1227,6 +1288,95 @@
    }
   },
   {
+   "dur": 1.7666666666666666,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      -45.5,
+      -35.5,
+      180
+     ],
+     "pose": "cheer_arms_up",
+     "face": "laugh",
+     "act": [
+      {
+       "t": -1.7,
+       "face": "anger"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "rig": "close",
+    "auto": false,
+    "az": 20,
+    "dist": 0.9
+   },
+   "light": "blocky-sunset",
+   "gaze": {
+    "on": "JJ",
+    "who": []
+   },
+   "continued": true,
+   "fx": [
+    {
+     "type": "angry",
+     "on": "JJ",
+     "t": -1.7,
+     "key": "face anger",
+     "auto": true,
+     "seed": 1048
+    }
+   ],
+   "props": [
+    {
+     "kind": "trap_box",
+     "at": [
+      -48.5,
+      0,
+      -27
+     ],
+     "yaw": 0,
+     "scale": 1
+    },
+    {
+     "kind": "trap_box",
+     "at": [
+      -38.6,
+      0,
+      -28.6
+     ],
+     "yaw": 0,
+     "scale": 1
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ],
+     "yaw": 96
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ],
+     "yaw": -96
+    }
+   ]
+  },
+  {
    "dur": 3.8666666666666667,
    "at": [
     0,
@@ -1249,7 +1399,7 @@
     "on": "MIKV",
     "rig": "close",
     "auto": false,
-    "az": -85,
+    "az": -55,
     "dist": 0.9
    },
    "props": [
@@ -1320,7 +1470,8 @@
        "t": 1.3,
        "pose": "vampire_hiss",
        "dur": 0.35,
-       "ease": "smooth"
+       "ease": "smooth",
+       "why": "шипит"
       }
      ]
     }
@@ -1330,10 +1481,7 @@
     "rig": "close",
     "auto": false,
     "az": 0,
-    "dist": 0.9,
-    "whip_deg": 10,
-    "whip_dur": 0.22,
-    "whip_dir": "left"
+    "dist": 0.9
    },
    "fx": [
     {
@@ -1346,7 +1494,7 @@
       30,
       40
      ],
-     "seed": 1179
+     "seed": 1441
     }
    ],
    "props": [
@@ -1495,8 +1643,8 @@
   }
  ],
  "_notes": [
-  "план 2: объектив close заменён на medium: в плане действие тела",
-  "план 9: объектив close заменён на medium: в плане действие тела"
+  "план 5: длинный план с репликой разрезан на 1.80 с ракурсом close",
+  "план 8: длинный план с репликой разрезан на 1.80 с ракурсом medium"
  ],
  "_beatOf": [
   0,
@@ -1504,7 +1652,9 @@
   2,
   3,
   4,
+  4,
   5,
+  6,
   6,
   7,
   8

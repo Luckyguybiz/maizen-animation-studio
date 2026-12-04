@@ -70,7 +70,11 @@
    "color": "#d8b48c"
   }
  },
- "life": true,
+ "life": {
+  "breath": 0,
+  "sway": 0,
+  "look": 0
+ },
  "steps": {
   "look": {
    "walk": {
@@ -82,7 +86,8 @@
     "arms": 70,
     "lean": 24,
     "elbow": 45,
-    "dip": 0
+    "dip": 0,
+    "brake": 18
    }
   }
  },
@@ -109,13 +114,15 @@
        "t": 0.8,
        "pose": "dizzy_sway",
        "dur": 0.35,
-       "ease": "smooth"
+       "ease": "smooth",
+       "why": "кружится_голова"
       },
       {
        "t": 0.8,
        "pose": "flung_back",
        "dur": 0.35,
-       "ease": "smooth"
+       "ease": "smooth",
+       "why": "отброшена"
       },
       {
        "t": 0.8,
@@ -142,7 +149,8 @@
        "t": 0.9,
        "pose": "flung_back",
        "dur": 0.35,
-       "ease": "smooth"
+       "ease": "smooth",
+       "why": "отброшена"
       },
       {
        "t": 0.9,
@@ -158,7 +166,8 @@
        "t": 1,
        "pose": "dizzy_sway",
        "dur": 0.35,
-       "ease": "smooth"
+       "ease": "smooth",
+       "why": "кружится_голова"
       }
      ]
     },
@@ -175,7 +184,8 @@
        "t": 1,
        "pose": "flung_back",
        "dur": 0.35,
-       "ease": "smooth"
+       "ease": "smooth",
+       "why": "отброшена"
       },
       {
        "t": 1,
@@ -191,7 +201,8 @@
        "t": 1.2,
        "pose": "dizzy_sway",
        "dur": 0.35,
-       "ease": "smooth"
+       "ease": "smooth",
+       "why": "кружится_голова"
       }
      ]
     }
@@ -200,7 +211,7 @@
     "on": "SISV",
     "rig": "wide",
     "auto": false,
-    "az": 55,
+    "az": 0,
     "dist": 0.78
    },
    "fx": [
@@ -327,7 +338,8 @@
        "t": 1.2,
        "pose": "stand_worried",
        "dur": 0.35,
-       "ease": "smooth"
+       "ease": "smooth",
+       "why": "стоит_в_тревоге"
       },
       {
        "t": 1.2,
@@ -350,13 +362,8 @@
     "on": "SISL",
     "rig": "medium",
     "auto": false,
-    "az": -24,
-    "dist": 1,
-    "whip_deg": 10,
-    "whip_dur": 0.22,
-    "whip_dir": "left",
-    "punch": 0.18,
-    "punch_t": 1.2
+    "az": 55,
+    "dist": 1
    },
    "fx": [
     {
@@ -412,7 +419,8 @@
        "t": 1.2,
        "pose": "shrug",
        "dur": 0.35,
-       "ease": "smooth"
+       "ease": "smooth",
+       "why": "по_действию"
       }
      ]
     },
@@ -429,7 +437,8 @@
        "t": 1.3,
        "pose": "head_tilt_curious",
        "dur": 0.35,
-       "ease": "smooth"
+       "ease": "smooth",
+       "why": "по_действию"
       },
       {
        "t": 1.3,
@@ -448,7 +457,7 @@
     "on": "MINER",
     "rig": "close",
     "auto": false,
-    "az": 20,
+    "az": 0,
     "dist": 0.9
    },
    "fx": [
@@ -511,26 +520,25 @@
        "t": 0.8,
        "pose": "look_down",
        "dur": 0.35,
-       "ease": "smooth"
+       "ease": "smooth",
+       "why": "смотрит_в_руки"
       },
       {
        "t": 1.1,
        "pose": "hand_to_mouth",
        "dur": 0.35,
-       "ease": "smooth"
+       "ease": "smooth",
+       "why": "трогает_рот"
       }
      ]
     }
    },
    "cam": {
     "on": "MIK",
-    "rig": "medium",
+    "rig": "close",
     "auto": false,
-    "az": 85,
-    "dist": 1,
-    "whip_deg": 10,
-    "whip_dur": 0.22,
-    "whip_dir": "right"
+    "az": 40,
+    "dist": 0.9
    },
    "fx": [
     {
@@ -555,7 +563,7 @@
    ]
   },
   {
-   "dur": 1.4666666666666666,
+   "dur": 4.7,
    "at": [
     0,
     0,
@@ -576,7 +584,8 @@
        "t": 0,
        "pose": "hand_to_mouth",
        "dur": 0.35,
-       "ease": "smooth"
+       "ease": "smooth",
+       "why": "трогает_рот"
       },
       {
        "t": 0.8,
@@ -587,65 +596,9 @@
    },
    "cam": {
     "on": "MIK",
-    "rig": "medium",
-    "auto": false,
-    "az": 85,
-    "dist": 1
-   },
-   "light": "blocky-pink",
-   "gaze": {
-    "on": "MIK",
-    "who": []
-   },
-   "props": [
-    {
-     "kind": "medallion",
-     "at": [
-      1400,
-      2.7,
-      -187.5
-     ],
-     "yaw": 0,
-     "scale": 0.6
-    }
-   ]
-  },
-  {
-   "dur": 1.7333333333333334,
-   "at": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "actors": {
-    "MIK": {
-     "place": [
-      1401.5,
-      -181.9,
-      -180
-     ],
-     "pose": "hand_to_mouth",
-     "face": "dizzy",
-     "act": [
-      {
-       "t": -1.467,
-       "pose": "hand_to_mouth",
-       "dur": 0.35,
-       "ease": "smooth"
-      },
-      {
-       "t": -0.667,
-       "face": "sad"
-      }
-     ]
-    }
-   },
-   "cam": {
-    "on": "MIK",
     "rig": "close",
     "auto": false,
-    "az": -20,
+    "az": 40,
     "dist": 0.9
    },
    "light": "blocky-pink",
@@ -653,7 +606,6 @@
     "on": "MIK",
     "who": []
    },
-   "continued": true,
    "props": [
     {
      "kind": "medallion",
@@ -668,65 +620,7 @@
    ]
   },
   {
-   "dur": 1.5,
-   "at": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "actors": {
-    "MIK": {
-     "place": [
-      1401.5,
-      -181.9,
-      -180
-     ],
-     "pose": "hand_to_mouth",
-     "face": "dizzy",
-     "act": [
-      {
-       "t": -3.2,
-       "pose": "hand_to_mouth",
-       "dur": 0.35,
-       "ease": "smooth"
-      },
-      {
-       "t": -2.4,
-       "face": "sad"
-      }
-     ]
-    }
-   },
-   "cam": {
-    "on": "MIK",
-    "rig": "face",
-    "auto": false,
-    "az": 14,
-    "dist": 1.1,
-    "aim": -0.45
-   },
-   "light": "blocky-pink",
-   "gaze": {
-    "on": "MIK",
-    "who": []
-   },
-   "continued": true,
-   "props": [
-    {
-     "kind": "medallion",
-     "at": [
-      1400,
-      2.7,
-      -187.5
-     ],
-     "yaw": 0,
-     "scale": 0.6
-    }
-   ]
-  },
-  {
-   "dur": 2.1,
+   "dur": 3.8666666666666667,
    "at": [
     0,
     0,
@@ -756,18 +650,6 @@
       {
        "t": 0.1,
        "face": "anger"
-      },
-      {
-       "t": 0.2,
-       "pose": "hands_on_hips",
-       "dur": 0.35,
-       "ease": "smooth"
-      },
-      {
-       "t": 2.66,
-       "lift": 0.5,
-       "dur": 0.3,
-       "ease": "linear"
       }
      ]
     },
@@ -778,23 +660,22 @@
       -168.232
      ],
      "pose": "stand_worried",
-     "face": "worry",
-     "act": [
-      {
-       "t": 3.52,
-       "pose": "hands_on_hips",
-       "dur": 0.18,
-       "ease": "pop"
-      }
-     ]
+     "face": "worry"
     }
    },
    "cam": {
     "on": "SISL",
-    "rig": "close",
-    "auto": false,
-    "az": -110,
-    "dist": 0.9
+    "eye": [
+     1399.8,
+     6.8,
+     -182
+    ],
+    "look": [
+     1398.5,
+     3.9,
+     -179.1
+    ],
+    "fov": 45
    },
    "fx": [
     {
@@ -803,17 +684,7 @@
      "t": 0.1,
      "key": "face anger",
      "auto": true,
-     "seed": 1048
-    },
-    {
-     "type": "land",
-     "on": "SISL",
-     "t": 2.96,
-     "power": 0.42,
-     "tex": "stone",
-     "key": "land",
-     "auto": true,
-     "seed": 1049
+     "seed": 786
     }
    ],
    "light": "blocky-pink",
@@ -823,121 +694,6 @@
      "JJ"
     ]
    },
-   "props": [
-    {
-     "kind": "medallion",
-     "at": [
-      1400,
-      2.7,
-      -187.5
-     ],
-     "yaw": 0,
-     "scale": 0.6
-    }
-   ]
-  },
-  {
-   "dur": 1.7666666666666666,
-   "at": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "actors": {
-    "SISL": {
-     "place": [
-      1399,
-      -176.7,
-      32.005
-     ],
-     "pose": "stand_worried",
-     "face": "surprise",
-     "act": [
-      {
-       "t": -2.1,
-       "walk": [
-        [
-         1398.5,
-         -179.1
-        ]
-       ],
-       "dur": 0.5
-      },
-      {
-       "t": -2,
-       "face": "anger"
-      },
-      {
-       "t": -1.9,
-       "pose": "hands_on_hips",
-       "dur": 0.35,
-       "ease": "smooth"
-      },
-      {
-       "t": 0.56,
-       "lift": 0.5,
-       "dur": 0.3,
-       "ease": "linear"
-      }
-     ]
-    },
-    "JJ": {
-     "place": [
-      1398,
-      -181.5,
-      -168.232
-     ],
-     "pose": "stand_worried",
-     "face": "worry",
-     "act": [
-      {
-       "t": 1.42,
-       "pose": "hands_on_hips",
-       "dur": 0.18,
-       "ease": "pop"
-      }
-     ]
-    }
-   },
-   "cam": {
-    "on": "JJ",
-    "rig": "medium",
-    "auto": false,
-    "az": 50,
-    "dist": 1,
-    "whip_deg": 10,
-    "whip_dur": 0.22,
-    "whip_dir": "left"
-   },
-   "light": "blocky-pink",
-   "gaze": {
-    "on": "SISL",
-    "who": [
-     "JJ"
-    ]
-   },
-   "continued": true,
-   "fx": [
-    {
-     "type": "angry",
-     "on": "SISL",
-     "t": -2,
-     "key": "face anger",
-     "auto": true,
-     "seed": 1048
-    },
-    {
-     "type": "land",
-     "on": "SISL",
-     "t": 0.86,
-     "power": 0.42,
-     "tex": "stone",
-     "key": "land",
-     "auto": true,
-     "seed": 1049
-    }
-   ],
    "props": [
     {
      "kind": "medallion",
@@ -973,13 +729,15 @@
        "t": 0.3,
        "pose": "look_up",
        "dur": 0.35,
-       "ease": "smooth"
+       "ease": "smooth",
+       "why": "смотрит_вверх"
       },
       {
        "t": 1,
        "pose": "cheer_arms_up",
        "dur": 0.35,
-       "ease": "smooth"
+       "ease": "smooth",
+       "why": "радуется_рассвету"
       },
       {
        "t": 1,
@@ -1001,13 +759,15 @@
        "t": 0.5,
        "pose": "look_up",
        "dur": 0.35,
-       "ease": "smooth"
+       "ease": "smooth",
+       "why": "смотрит_вверх"
       },
       {
        "t": 1.1,
        "pose": "cheer_arms_up",
        "dur": 0.35,
-       "ease": "smooth"
+       "ease": "smooth",
+       "why": "радуется_рассвету"
       },
       {
        "t": 1.1,
@@ -1021,7 +781,7 @@
     "on": "JJ",
     "rig": "low",
     "auto": false,
-    "az": -16,
+    "az": 16,
     "dist": 0.9
    },
    "fx": [
@@ -1034,7 +794,7 @@
       220,
       120
      ],
-     "seed": 1310
+     "seed": 917
     },
     {
      "type": "land",
@@ -1044,7 +804,7 @@
      "tex": "stone",
      "key": "land",
      "auto": true,
-     "seed": 1311
+     "seed": 918
     },
     {
      "type": "land",
@@ -1054,7 +814,7 @@
      "tex": "stone",
      "key": "land",
      "auto": true,
-     "seed": 1312
+     "seed": 919
     }
    ],
    "light": "blocky-golden",
@@ -1097,7 +857,8 @@
        "t": 0.3,
        "pose": "sad_slump",
        "dur": 0.35,
-       "ease": "smooth"
+       "ease": "smooth",
+       "why": "горюет"
       }
      ]
     }
@@ -1106,7 +867,7 @@
     "on": "JJ",
     "rig": "face",
     "auto": false,
-    "az": 14,
+    "az": -14,
     "dist": 1.1,
     "aim": -0.45
    },
@@ -1118,7 +879,7 @@
      "count": 4,
      "key": "face joy",
      "auto": true,
-     "seed": 1441
+     "seed": 1048
     }
    ],
    "light": "blocky-golden",
@@ -1165,7 +926,8 @@
        "t": -1.2,
        "pose": "sad_slump",
        "dur": 0.35,
-       "ease": "smooth"
+       "ease": "smooth",
+       "why": "горюет"
       }
      ]
     }
@@ -1174,7 +936,7 @@
     "on": "JJ",
     "rig": "close",
     "auto": false,
-    "az": -20,
+    "az": 20,
     "dist": 0.9
    },
    "light": "blocky-golden",
@@ -1191,7 +953,7 @@
      "count": 4,
      "key": "face joy",
      "auto": true,
-     "seed": 1441
+     "seed": 1048
     }
    ],
    "props": [
@@ -1233,17 +995,8 @@
        "t": -2.567,
        "pose": "sad_slump",
        "dur": 0.35,
-       "ease": "smooth"
-      },
-      {
-       "t": 1.95,
-       "turn": 30,
-       "dur": 0.45
-      },
-      {
-       "t": 2.7,
-       "turn": -30,
-       "dur": 0.45
+       "ease": "smooth",
+       "why": "горюет"
       }
      ]
     }
@@ -1252,7 +1005,7 @@
     "on": "JJ",
     "rig": "face",
     "auto": false,
-    "az": 14,
+    "az": -14,
     "dist": 1.1,
     "aim": -0.45
    },
@@ -1270,7 +1023,7 @@
      "count": 4,
      "key": "face joy",
      "auto": true,
-     "seed": 1441
+     "seed": 1048
     }
    ],
    "props": [
@@ -1369,6 +1122,18 @@
    "why": "Майки у постамента с медальоном"
   },
   {
+   "gap": "pause@8",
+   "why": "конец сцены: герой стоит после последней реплики (владелец 03.12: без оглядок)"
+  },
+  {
+   "gap": "pause@9",
+   "why": "конец сцены: герой стоит после последней реплики (владелец 03.12: без оглядок)"
+  },
+  {
+   "gap": "pause@10",
+   "why": "конец сцены: герой стоит после последней реплики (владелец 03.12: без оглядок)"
+  },
+  {
    "gap": "face art mikey_vampire",
    "why": "замечание к лицу sick (зелень на 79% кожи вместо 80%): родная улыбка Майки, лицо sick в серии не используется"
   }
@@ -1380,10 +1145,8 @@
   }
  ],
  "_notes": [
-  "план 5: длинный план с репликой разрезан на 1.47 с ракурсом medium",
-  "план 6: длинный план с репликой разрезан на 3.20 с ракурсом close",
-  "план 11: длинный план с репликой разрезан на 1.50 с ракурсом medium",
-  "план 12: длинный план с репликой разрезан на 2.87 с ракурсом close"
+  "план 8: длинный план с репликой разрезан на 1.50 с ракурсом medium",
+  "план 9: длинный план с репликой разрезан на 2.87 с ракурсом close"
  ],
  "_beatOf": [
   0,
@@ -1391,9 +1154,6 @@
   2,
   3,
   4,
-  4,
-  4,
-  5,
   5,
   6,
   7,

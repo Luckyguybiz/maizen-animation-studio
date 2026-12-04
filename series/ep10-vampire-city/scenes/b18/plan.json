@@ -42,7 +42,11 @@
    "color": "#d8b48c"
   }
  },
- "life": true,
+ "life": {
+  "breath": 0,
+  "sway": 0,
+  "look": 0
+ },
  "steps": {
   "look": {
    "walk": {
@@ -54,7 +58,8 @@
     "arms": 70,
     "lean": 24,
     "elbow": 45,
-    "dip": 0
+    "dip": 0,
+    "brake": 18
    }
   }
  },
@@ -259,7 +264,8 @@
        "t": 0.5,
        "pose": "pull_back",
        "dur": 0.35,
-       "ease": "smooth"
+       "ease": "smooth",
+       "why": "тянет"
       }
      ]
     },
@@ -390,12 +396,6 @@
       {
        "t": 0.1,
        "face": "smug"
-      },
-      {
-       "t": 0.2,
-       "pose": "shrug",
-       "dur": 0.35,
-       "ease": "smooth"
       }
      ]
     }
@@ -576,13 +576,20 @@
      "act": [
       {
        "t": 0,
-       "walk": [
+       "fly": [
+        [
+         -50,
+         -8,
+         30
+        ],
         [
          -100,
-         0
+         0,
+         30
         ]
        ],
-       "dur": 2.6
+       "dur": 2.6,
+       "ease": "linear"
       }
      ]
     },
@@ -662,7 +669,8 @@
        "t": 2.4,
        "pose": "hang_arms_up",
        "dur": 0.35,
-       "ease": "smooth"
+       "ease": "smooth",
+       "why": "висит"
       }
      ],
      "held": {
@@ -684,13 +692,15 @@
        "t": 2.8,
        "pose": "lift_carry",
        "dur": 0.35,
-       "ease": "smooth"
+       "ease": "smooth",
+       "why": "несёт"
       },
       {
        "t": 3.4,
        "pose": "lift_carry",
        "dur": 0.35,
-       "ease": "smooth"
+       "ease": "smooth",
+       "why": "несёт"
       }
      ]
     }
@@ -774,7 +784,8 @@
        "t": 0.233,
        "pose": "hang_arms_up",
        "dur": 0.35,
-       "ease": "smooth"
+       "ease": "smooth",
+       "why": "висит"
       }
      ],
      "held": {
@@ -796,13 +807,15 @@
        "t": 0.633,
        "pose": "lift_carry",
        "dur": 0.35,
-       "ease": "smooth"
+       "ease": "smooth",
+       "why": "несёт"
       },
       {
        "t": 1.233,
        "pose": "lift_carry",
        "dur": 0.35,
-       "ease": "smooth"
+       "ease": "smooth",
+       "why": "несёт"
       }
      ]
     }
@@ -995,13 +1008,20 @@
      "act": [
       {
        "t": 0,
-       "walk": [
+       "fly": [
+        [
+         -140,
+         10,
+         34
+        ],
         [
          -200,
-         40
+         40,
+         34
         ]
        ],
-       "dur": 2.4
+       "dur": 2.4,
+       "ease": "linear"
       }
      ]
     },
