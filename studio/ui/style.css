@@ -875,3 +875,16 @@ pre.desc { white-space: pre-wrap; font-family: inherit; font-size: 13px; margin:
 .watch-decide .btn { font-size: 16px; padding: 9px 20px; }
 .watch-decide .btn.sure { border-color: var(--amber); color: #ffe2a8; }
 .watch-hint { font-size: 13px; }
+
+/* ---------------------------------------------------------------- вкладка «Стили / v2» */
+.sty-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 14px; }
+.sty-grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+.sty-card { display: flex; flex-direction: column; transition: border-color .15s; }
+.sty-card.sty-on { border-color: var(--green); box-shadow: 0 0 0 1px var(--green) inset; }
+.sty-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.sty-tiles { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; padding: 8px; background: var(--bg2); border: 1px solid var(--line); border-radius: 8px; }
+.sty-tiles img { width: 100%; aspect-ratio: 1; image-rendering: pixelated; border-radius: 4px; border: 1px solid var(--line2); display: block; }
+.sty-ep-list { display: flex; flex-direction: column; gap: 6px; }
+.sty-ep-row { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: 8px; background: var(--bg2); border: 1px solid var(--line); cursor: pointer; }
+.sty-ep-row:hover { border-color: var(--line2); }
+.sty-ep-row.on { border-color: var(--green); }

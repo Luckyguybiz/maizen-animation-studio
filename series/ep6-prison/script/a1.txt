@@ -1,0 +1,114 @@
+# Episode 6 «Dark JJ Sister Locked JJ in PRISON?! (Prison Escape)», Act 1: The Pink Prison.
+# Coordinates in studs (1 block = 2.5). Yaw: 0 north (-z), 180 south (+z), 90 west (-x), -90 east (+x).
+
+=== s01 | Крючок: захлопываем решётку розовой тюрьмы | light=blocky-v2 set=cellblock doors=open ground=stone_bricks
+cast JJP SISP
+put JJP 15.4,-21.2,180 scared_hands_up fear
+put SISP 20.6,-9.8,145 hands_on_hips smug
+# Beat 1 (2 shots: low-angle hallway door slam -> intimate wide-FOV close-up of upright JJ grabbing iron bars!)
+beat point SISP still eye=12.4,1.8,-4.2 look=17.2,3.3,-13.8 fov=60 | cam roll=-3 shake=0.55 shake_t=0.42 | doors slam @0.1 | JJP walk 15.4,-16.8 run @0.1 dur=0.48 | JJP reach 16.0,3.6,-15.0 @0.65 dur=2.2 hold=1.6 hand=Right | JJP reach 14.8,3.6,-15.0 @0.65 dur=2.2 hold=1.6 hand=Left | JJP@0.12: [screams] Mikey! HELP! My SISTER locked me in PRISON?! | fx flash JJP @0.12 color=255,40,40 | fx sweat JJP @1.45 | snd random/door_close @0.42 -2 | snd note/bassattack @0.12 -3 | cut @1.35 point JJP still eye=18.8,3.1,-15.1 look=15.4,3.8,-16.8 fov=62 roll=6 zoom=0.14
+# Beat 2 (1 shot: crisp detail insert from open hallway on Sister's smug face & upright hand turning key in the cell lock!)
+beat point SISP dur=1.8 nocut still eye=11.8,3.5,-8.2 look=17.2,3.6,-11.2 fov=52 | cam roll=0 | set JJP at=15.4,-16.8,180 pose=scared_hands_up face=fear | set SISP at=17.8,-11.0,65 pose=stand_smile | SISP hold key | SISP reach 16.4,2.5,-12.2 @0.25 dur=1.25 hold=0.55 hand=Right | SISP face smug @0.1 | SISP@0.10: Locked tight, JJ! | fx sparkles SISP @0.75 at=16.4,2.5,-12.2 color=255,220,80 | snd random/click @0.75 -2
+# Beat 3 (2 shots: worm-low villainous key toss -> elevated corner reveal of JJ spotting pink bed & heart wall!)
+beat point SISP still eye=14.6,1.6,-1.2 look=17.5,3.8,-7.5 fov=58 | cam roll=4 push=0.10 | set SISP at=17.5,-7.5,165 pose=stand_smile | SISP drop | prop key 17.5,3.0,-7.5 0 0.35 from=SISP into=SISP tm=0.25 dur=0.55 arc=1.4 spin=360 t1=1.45 | SISP pose throw_up_r @0.15 | SISP pose proud_chest_out @0.85 | SISP face love @0.2 | SISP@0.10: [laughs] You're NEVER escaping MY Love Prison! | fx hearts SISP @0.2 dur=1.3 rate=2.5 | JJP walk 16.5,-21.0 @1.2 dur=0.4 | JJP turn -105 @1.65 dur=0.40 | JJP pose jolt_startle @1.95 | JJP face surprise @1.75 | fx emote JJP @1.90 icon=exclaim dur=0.7 | snd random/pop @0.80 -5 | snd mob/evocation_illager/celebrate @0.25 -7 | snd note/bell @1.90 -5 | cut @1.55 point JJP still eye=23.8,5.5,-16.2 look=14.5,2.7,-23.5 fov=60 roll=-3
+# Beat 4 (2 shots: straight-on wide-FOV JJ pointing at pink cell -> menacing off-center low close-up on Sister listening!)
+beat point JJP still eye=20.4,3.4,-16.2 look=16.5,3.8,-21.0 fov=60 | cam roll=0 punch=0.16 punch_t=0.75 | set JJP at=16.5,-21.0,-145 pose=stand_worried | set SISP at=19.5,-6.5,20 pose=stand_smile face=love | SISP hold spellbook | SISP pose hold_item_forward @1.75 | JJP pose point_forward @0.15 | JJP face fear @0.1 | JJP@0.10: [gasps] Wait... why is my cell PINK?! With a pink BED?! | fx sweat JJP @0.25 | fx sparkles SISP @1.85 color=255,90,200 | snd note/banjo @0.3 -7 | cut @1.70 point SISP still eye=15.8,2.4,-11.0 look=19.5,3.9,-6.5 fov=56 roll=-4 zoom=0.12
+# Beat 5 (2 shots: low dynamic spellbook command -> extreme wide-FOV panic zoom on JJ as laser flash hits!)
+beat point SISP still eye=24.6,1.5,-0.5 look=19.8,3.8,-6.0 fov=62 | cam roll=6 push=0.12 punch=0.22 punch_t=0.85 shake=0.35 shake_t=0.85 | set SISP at=19.5,-6.5,-145 pose=stand_smile face=love | SISP hold spellbook | SISP pose hold_item_forward @0.1 | SISP walk 20.5,-5.2 @0.15 dur=0.6 | SISP@0.10: Lock the lasers! Dinner is at seven! | JJP face cry @1.35 | JJP pose scared_hands_up @1.35 | JJP lift 0.30 @1.45 | fx flash SISP @0.85 color=255,60,160 | fx flash JJP @1.40 color=255,60,160 | fx tears JJP @1.40 dur=1.2 | snd mob/evocation_illager/cast1 @0.80 -4 | snd note/bassattack @1.40 -4 | cut @1.35 point JJP still eye=19.4,3.4,-16.8 look=16.5,3.8,-21.0 fov=64 roll=-7 zoom=0.16 shake=0.35 shake_t=0.05
+# Beat 6 (1 shot: high CCTV corner angle looking down at JJ crying in his pink cell -> clean musical breath before flashback!)
+beat point JJP dur=1.6 nocut still eye=22.5,7.2,-16.0 look=16.5,2.8,-21.0 fov=64 | cam roll=3 shake=0.30 shake_t=0.15 | JJP face cry @0.05 | JJP pose scared_hands_up @0.05 | fx tears JJP @0.05 dur=1.4 | snd random/door_close @0.55 -4
+
+=== s02 | Часом ранее: мирная площадь, торт и арест | light=blocky-v2 ground=stone_bricks
+cast JJ MIK SISP
+put JJ -56,0,-90 stand_smile joy
+put MIK -58.5,4.0,-90 carry_front joy
+put SISP -32,0,90 stand_smile smug
+# Beat 1 (2 shots: close front-3/4 sunlit walking 2-shot -> clean eye-high close-up on Mikey & his giant 3D cake!)
+beat point JJ still eye=-42.5,2.5,6.5 look=-52.0,3.1,1.5 fov=58 | cam roll=0 pan=-0.10 | tag 0.1 1.5 ONE HOUR EARLIER | MIK hold cake scale=0.38 | JJ walk -50,0 @0.1 dur=1.2 | MIK walk -52.5,4.0 @0.12 dur=1.2 | JJ@0.10: Peaceful Saturday, zero trouble — right Mikey? | JJ pose cheer_arms_up @1.3 | MIK face love @1.6 | MIK pose carry_front @1.65 | fx hearts MIK @1.65 dur=1.4 rate=2.2 | snd note/harp @0.12 -10 | cut @1.60 point MIK still eye=-47.4,3.6,6.8 look=-52.5,3.4,4.0 fov=56 roll=3
+# Beat 2 (2 shots: depth 2-shot Mikey foreground & JJ background -> JJ laughing reaction before Sister bursts in!)
+beat point MIK still eye=-46.5,2.6,8.2 look=-52.0,3.2,3.0 fov=56 | cam roll=0 | MIK hold cake scale=0.38 | MIK pose carry_front @0.05 | MIK face love @0.1 | JJ face laugh @1.35 | JJ pose cheer_arms_up @1.40 | MIK@0.10: Zero trouble AND giant cake! Ten out of ten! | fx hearts MIK @0.2 dur=1.3 rate=2.2 | snd note/pling @0.15 -8 | cut @1.40 point JJ still eye=-45.4,3.5,-2.6 look=-50.0,3.7,0.0 fov=56 roll=3 push=0.10
+# Beat 3 (1 shot: ultra-low menacing Gatehouse charge — Sister grows HUGE straight toward lens!)
+beat point SISP dur=2.1 nocut still eye=-49.2,1.5,3.8 look=-40.5,3.3,0.0 fov=64 | cam roll=-6 push=0.14 shake=0.40 shake_t=0.20 | SISP walk -42,0 run @0.05 dur=0.95 | SISP hold letter | SISP pose hold_out_r @0.7 | SISP@0.10: [shouts] FREEZE! Nobody move! | fx flash SISP @0.18 color=255,80,180 | snd note/bassattack @0.15 -3
+# Beat 4 (1 shot: razor-sharp 0.9s Ligabka straight-on wide-FOV shock snap on JJ!)
+beat point JJ dur=0.9 nocut still eye=-45.0,3.6,0.4 look=-50.0,3.8,0.0 fov=64 | cam roll=7 punch=0.22 punch_t=0.15 | JJ face surprise @0.05 | JJ pose jolt_startle @0.08 | JJ lift 0.35 @0.08 | fx emote JJ @0.12 icon=question dur=0.7 | snd note/bell @0.1 -5
+# Beat 5 (2 shots: clean front-3/4 JJ questioning -> low-angle close-up on Sister smirking in police hat, letter clear of face!)
+beat point JJ still eye=-45.0,3.4,-3.8 look=-50.0,3.5,0.0 fov=54 | cam roll=0 | JJ pose open_palms_explain @0.15 | JJ face worry @0.1 | SISP pose hands_on_hips @1.4 | SISP face smug @1.4 | JJ@0.10: [gasps] Sister?! Why the POLICE hat?! | fx sweat JJ @0.25 | cut @1.40 point SISP still eye=-47.2,2.2,2.6 look=-42.0,3.7,0.0 fov=58 roll=4
+# Beat 6 (2 shots: wide-FOV side-3/4 warrant throw across plaza -> tight shock reaction on JJ!)
+beat point SISP still eye=-47.8,3.4,8.8 look=-46.0,3.1,0.0 fov=60 | cam roll=0 | SISP drop | prop letter -42,3.2,0 0 0.35 from=SISP into=JJ tm=0.35 dur=0.50 arc=1.5 spin=180 t1=1.25 | SISP pose throw_up_r @0.25 | SISP pose point_forward @0.90 | SISP face smug @0.15 | JJ face surprise @0.90 | JJ pose jolt_startle @1.25 | SISP@0.10: You're UNDER ARREST for running away! | snd random/bow @0.35 -5 | snd random/pop @0.85 -6 | cut @1.30 point JJ still eye=-45.6,3.6,3.2 look=-50.0,3.7,0.0 fov=56 roll=4
+# Beat 7 (2 shots: close straight-on JJ reading pink crayon warrant -> elevated comedic blink on Mikey looking at JJ!)
+beat point JJ still eye=-44.6,3.5,-2.8 look=-50.0,3.9,0.0 fov=58 | cam roll=0 | JJ hold letter | JJ pose hold_out_r @0.05 | JJ face surprise @0.15 | MIK face surprise @1.75 | fx sweat JJ @0.25 | fx emote MIK @1.85 icon=question dur=0.9 | JJ@0.10: Wait... "Stay with me forever" in pink crayon?! | snd note/banjo @0.35 -8 | cut @1.75 point MIK still eye=-47.6,5.2,1.2 look=-52.5,3.4,4.0 fov=56 roll=3
+# Beat 8 (1 shot: crisp deadpan straight-on close-up on Mikey with clean headroom & zero sleeve bleed!)
+beat point MIK dur=1.9 nocut still eye=-46.8,3.4,5.8 look=-52.5,3.7,4.0 fov=56 | cam roll=0 | MIK hold cake scale=0.38 | MIK pose carry_front @0.05 | MIK face surprise @0.05 | MIK@0.10: Running away is illegal?! | snd note/banjo @0.2 -8
+# Beat 9 (2 shots: worm-low menacing Sister raising Spellbook with clean hat headroom -> high-angle plaza standoff!)
+beat point SISP still eye=-47.4,1.3,2.7 look=-42.0,3.9,0.0 fov=64 | cam roll=6 zoom=0.14 | JJ drop | set JJ pose=stand_worried face=fear | SISP hold spellbook | SISP pose hold_item_forward @0.1 | SISP face love @0.15 | SISP@0.10: My Love Spellbook says YES! GRAB HIM! | fx hearts SISP @0.15 dur=1.4 rate=2.5 | fx sparkles SISP @0.25 color=255,90,200 | snd mob/evocation_illager/cast1 @0.25 -5 | cut @1.45 point SISP still eye=-47.2,6.8,12.2 look=-46.5,2.5,0.5 fov=60 roll=0
+
+=== s03 | Погоня на площади: торт всмятку и арест! | light=blocky-v2 ground=stone_bricks
+cast JJ MIK SISP GRD
+put JJ -56,-3,-90 stand_worried fear
+put MIK -49.2,3.0,-90 stand_smile smug
+put SISP -42,-1,90 evil_rub_hands smug
+put GRD -37,-4,90 stand_neutral calm
+accept slide MIK 4 отлетает назад от залпа сердечек на юг площади
+# Beat 1 (2 shots: floor-level prop insert setting cake on stone -> low heroic karate reveal over the cake!)
+beat point MIK dur=2.2 nocut still eye=-43.6,1.6,7.0 look=-48.4,2.5,3.6 fov=58 | cam roll=0 | SISP hold spellbook | prop cake -49.2,2.4,3.0 0 0.36 from=MIK to=-47.5,0.55,4.4 tm=0.50 dur=0.35 arc=0.22 t1=0.88 | prop cake_set -47.5,0,4.4 0 0.85 t0=0.88 | MIK reach -47.8,1.3,4.1 @0.12 dur=0.75 hold=0.20 hand=Right | MIK@0.10: Hold on, cake — safety first! | MIK pose proud_chest_out @1.12 | MIK face smug @0.15 | snd random/pop @0.88 -5 | cut @1.10 point MIK still eye=-43.2,1.6,6.4 look=-48.5,3.4,3.2 fov=62 roll=4
+# Beat 2 (1 shot: dynamic low side-3/4 karate punch with clean headroom, crit sparks & cake beside Mikey!)
+beat point MIK dur=2.1 nocut still eye=-42.6,2.3,-2.4 look=-47.5,3.3,1.8 fov=60 | cam roll=-4 punch=0.20 punch_t=0.55 shake=0.30 shake_t=0.55 | prop cake_set -47.5,0,4.4 0 0.85 | MIK walk -47.5,1.8 @0.05 dur=0.35 | MIK pose punch_r @0.55 | MIK face anger @0.1 | MIK@0.08: Back off! Mikey knows KARATE! | fx crit MIK @0.60 at=-46.2,2.7,1.8 | snd entity/player/attack/strong1 @0.60 -5
+# Beat 3 (1 shot: tight low-angle Sister unleashing pink Heart Blast!)
+beat point SISP dur=1.6 nocut still eye=-47.0,2.1,2.4 look=-42.0,3.6,-1.0 fov=60 | cam roll=4 zoom=0.14 | prop cake_set -47.5,0,4.4 0 0.85 | SISP hold spellbook | SISP pose cast_hearts @0.15 | SISP face smug @0.08 | SISP@0.08: Cute! Heart Blast! | fx heart_shot SISP @0.25 to=MIK count=5 gap=0.1 flight=0.55 | snd mob/evocation_illager/cast2 @0.20 -4
+# Beat 4 (2 shots: Mikey flung south + cake smashes -> floor-level gag shot past smashed cake at dizzy Mikey!)
+beat point MIK dur=2.2 nocut still eye=-44.5,3.4,11.8 look=-50.5,2.4,5.8 fov=58 | cam roll=-5 shake=0.55 shake_t=0.20 | prop cake -47.5,0.55,4.4 0 0.38 to=-53.2,0.55,8.2 tm=0.15 dur=0.55 arc=2.4 spin=360 t1=0.70 | prop cake_smashed -53.2,0,8.2 0 0.9 t0=0.70 | MIK pose flung_back @0.15 | MIK walk -52,6.0 run @0.15 dur=0.55 | MIK pose dizzy_sway @0.75 | MIK face dizzy @0.2 | MIK@0.10: Whoa! NOOO! MY CAKE!! | fx crumbs MIK @0.70 at=-53.2,0.5,8.2 tex=cake_top | fx dizzy MIK @0.65 dur=1.5 | snd damage/fallsmall @0.28 -4 | snd random/explode1 @0.70 -6 | cut @1.15 point MIK still eye=-55.8,1.4,10.6 look=-52.0,2.7,6.2 fov=60 roll=4
+# Beat 5 (2 shots: front-3/4 high-energy chase -> low opposite-side sprint angle, ZERO collision!)
+beat point JJ dur=2.1 nocut still eye=-69.5,3.2,3.8 look=-59.5,3.0,-2.6 fov=58 | cam roll=-3 push=0.14 | prop cake_smashed -53.2,0,8.2 0 0.9 | set MIK at=-52,6.0,-135 pose=dizzy_sway face=dizzy | JJ walk -66.5,-3 run @0.05 dur=1.95 | SISP walk -54,-1.5 run @0.1 dur=1.9 | GRD walk -50,-4 run @0.1 dur=1.9 | JJ@0.10: Run, Mikey, RUN! | JJ face fear @0.08 | snd step/stone1 @0.15 -7 | snd step/stone2 @0.6 -7 | snd step/stone3 @1.05 -7 | cut @1.10 point JJ still eye=-70.5,1.8,-6.2 look=-61.0,3.1,-2.5 fov=62 roll=4
+# Beat 6 (1 shot: worm-low Sister activating glowing Love Trap!)
+beat point SISP dur=2.1 nocut still eye=-61.0,1.2,2.2 look=-55.5,3.6,-1.5 fov=64 | cam roll=-6 punch=0.22 punch_t=0.45 shake=0.45 shake_t=0.45 | prop cake_smashed -53.2,0,8.2 0 0.9 | SISP hold spellbook | SISP pose hold_item_forward @0.1 | SISP walk -56,-1.5 @0.08 dur=0.5 | SISP@0.08: Gotcha! Love Trap, ACTIVATE! | fx spell SISP @0.22 dur=1.5 color=255,70,190 | snd mob/evocation_illager/cast1 @0.22 -4
+# Beat 7 (3 rapid dramatic cuts: low full-body feet/hearts trap -> extreme wide-FOV panic zoom -> comedic cutaway to dizzy Mikey!)
+beat point JJ still eye=-72.4,1.4,0.4 look=-66.5,2.9,-3.0 fov=62 | cam roll=4 shake=0.30 shake_t=0.15 | prop cake_smashed -53.2,0,8.2 0 0.9 | JJ pose jolt_startle @0.08 | JJ pose scared_hands_up @1.18 | JJ face fear @0.08 | JJ lift 0.25 @0.35 | JJ@0.10: [screams] Nooo! My feet are stuck! Mikey, save me! | fx sweat JJ @0.2 | fx hearts JJ @0.12 dur=2.4 rate=2.8 | fx dizzy MIK @2.3 dur=1.3 | snd note/bass @0.18 -5 | cut @1.15 point JJ still eye=-71.2,3.6,-2.4 look=-66.5,3.8,-3.0 fov=66 roll=-7 zoom=0.16 | cut @2.35 point MIK still eye=-57.2,2.4,2.6 look=-52.0,3.0,6.2 fov=58 roll=0
+# Beat 8 (2 shots: close front-3/4 tracking escort -> Gatehouse arch framing as JJ is marched inside!)
+beat point GRD dur=2.8 nocut still eye=-34.5,2.1,6.5 look=-42.5,3.1,0.2 fov=60 | cam roll=0 pan=0.14 | prop cake_smashed -53.2,0,8.2 0 0.9 | set GRD at=-48,-2,-90 pose=stand_neutral face=calm | set JJ at=-50,0.5,-90 pose=stand_worried face=fear | set SISP at=-45,2.5,-90 pose=stand_smile face=smug | GRD walk -36,-2 @0.08 dur=2.4 | JJ walk -38,0.5 @0.08 dur=2.4 | SISP walk -33,2.5 @0.12 dur=2.3 | GRD@0.10: Hmm! | snd mob/villager/idle2 @0.15 -6 | snd random/door_close @2.35 -3 | cut @1.35 point SISP still eye=-27.5,2.8,-4.5 look=-37.5,3.2,0.5 fov=60 roll=0
+
+=== s04 | Внутри розовой камеры JJ | light=blocky-plain set=cellblock ground=stone_bricks
+cast JJP SISP
+put JJP 16,-24,180 scared_hands_up fear
+put SISP 16,-5,0 hands_on_hips smug
+beat wide JJP dur=2.2 | JJP walk 16,-20 @0.2 | JJP@0.15: Hey! Let me out! And why am I wearing STRIPES?! | JJP pose angry_fists @0.9 | JJP face anger @0.3 | snd step/stone2 @0.3 -8
+beat medium JJP | JJP walk 19,-22 @0.2 | JJP pose look_left @0.8 | JJP face surprise @0.2 | JJP: Hold on... a pink rug? A giant pink heart on the wall?! | fx emote JJP @0.3 icon=question dur=1.2 | snd note/pling @0.4 -8
+beat close SISP az=135 | SISP: Do you like it? I decorated Cell Number One just for you! | SISP face love @0.2 | SISP pose cheer_arms_up @0.4 | fx hearts SISP @0.2 dur=2.0 rate=2.5
+beat medium JJP | JJP walk 16,-20 @0.15 | JJP: You can't keep me locked in here! Mikey will find me! | JJP pose point_forward @0.7 | JJP face anger @0.2 | fx angry JJP @0.4
+beat close SISP az=140 | SISP hold key | SISP: Mikey can't get past my guards, my bars, OR my lasers! | SISP pose hold_item_forward @0.3 | SISP face smug @0.2 | fx sparkles SISP @0.5 color=255,215,70
+beat medium SISP az=130 | SISP walk 26,-5 @0.4 | SISP: Rest up, JJ! Romantic prison dinner is at seven! | SISP pose wave_hi @0.2 | SISP face joy @0.2 | snd random/door_close @0.1 -4
+beat face JJP | JJP pose sad_slump @0.3 | JJP face worry @0.2 | JJP: Seven o'clock?! I HAVE to break out before dinner! | fx sweat JJP @0.4 | snd note/bass @0.3 -6
+
+=== s05 | Снаружи ворот: шпионский план Майки | light=blocky-plain ground=stone_bricks
+cast MIK GRD2
+put MIK -46,6,-90 stand_smile calm
+put GRD2 -30,-2,90 stand_neutral calm
+beat wide MIK dur=2.2 | MIK hold spyglass scale=0.42 | MIK walk -42,6 @0.2 | MIK pose proud_chest_out @0.9 | MIK: Don't worry, JJ! Secret Agent Mikey is on the job! | MIK face smug @0.2 | snd note/banjo @0.2 -8
+beat wide GRD2 dur=2.2 | GRD2 hold cookie | GRD2 walk -34,4 @0.2 | GRD2 pose head_tilt_curious @0.5 | GRD2 pose cheer_arms_up @1.4 | GRD2: Hmm... hmm-hmm! | GRD2 face joy @0.3 | snd mob/villager/idle1 @0.3 -6
+beat close MIK cast=MIK | MIK drop | MIK: Ooooh! A guard who loves cookies! I just had a GENIUS idea! | MIK face joy @0.3 | fx emote MIK @0.4 icon=idea dur=1.2 | snd note/pling @0.4 -6
+beat medium MIK | MIK hold cookie | MIK pose wind_up_r @0.15 | MIK pose throw_up_r @0.55 | prop cookie -40,3,6 0 0.4 to=-36,0.6,12 tm=0.55 dur=0.7 arc=2.5 | MIK: Hey, free giant cookie over THERE! | snd random/bow @0.55 -6
+beat wide GRD2 dur=2.2 | GRD2 walk -36,12 run @0.2 | GRD2 pose cheer_arms_up @0.8 | GRD2 lift 0.4 @0.9 | GRD2: HMMM! | fx sparkles GRD2 @0.9 | snd mob/villager/idle3 @0.3 -5
+beat close MIK cast=MIK | MIK pose evil_rub_hands @0.2 | MIK face laugh @0.2 | MIK: [laughs] He dropped his spare guard uniform! Time to go undercover! | snd random/levelup @0.6 -8
+
+=== s06 | Маскировка Майки: охранник-новичок | light=blocky-plain set=cellblock ground=stone_bricks
+cast MIKG GRD
+put MIKG 10,2,-90 proud_chest_out smug
+put GRD 26,2,90 stand_neutral calm
+beat full MIKG | MIKG walk 14,2 @0.15 | MIKG: Behold! Officer Totally-Not-Mikey! Not suspicious at ALL! | MIKG pose proud_chest_out @0.7 | MIKG face joy @0.2 | fx sparkles MIKG @0.4 color=120,210,255 | snd item/armor/equip_iron1 @0.2 -6
+beat wide MIKG dur=2.2 | MIKG walk 20,2 @0.1 | MIKG hold cake_pickaxe scale=0.26 | MIKG@0.15: Evening, fellow tall handsome guard! Just delivering prisoner cake! | snd step/stone3 @0.2 -8
+beat close GRD | GRD face surprise @0.2 | GRD pose head_tilt_curious @0.2 | GRD: Hmm? Hmm-hmm?! | fx emote GRD @0.3 icon=question dur=1.0 | snd mob/villager/idle2 @0.2 -6
+beat medium MIKG | MIKG hold cake_pickaxe scale=0.26 | MIKG: Oh, the pickaxe sticking out of the cake? That's... a fancy fork! | MIKG pose open_palms_explain @0.3 | MIKG face joy @0.2 | fx sweat MIKG @0.5
+beat medium GRD | GRD pose shrug @0.3 | GRD face calm @0.2 | GRD: Hmmm. | GRD walk 36,4 @0.8 | snd mob/villager/idle1 @0.3 -6
+beat close MIKG | MIKG hold cake_pickaxe scale=0.26 | MIKG face laugh @0.2 | MIKG lift 0.35 @0.3 | MIKG walk 24,2 @1.4 | MIKG: [laughs] I am a MASTER of disguise! Hang on, JJ! | snd note/pling @0.3 -7 | snd step/stone2 @1.6 -8 | snd step/stone3 @2.8 -7
+
+=== s07 | Обрыв акта 1: разоблачение у камеры! | light=blocky-plain set=cellblock ground=stone_bricks
+cast JJP MIKG SISP
+put JJP 16,-20,180 stand_worried worry
+put MIKG 16,-5,0 carry_box joy
+put SISP 34,-4,90 stand_neutral calm
+beat medium MIKG az=135 | MIKG hold cake_pickaxe scale=0.26 | MIKG walk 16,-7 @0.15 | MIKG: Psst! JJ! Look what Officer Mikey brought you! | MIKG pose hold_item_forward @0.6 | MIKG face joy @0.2
+beat face JJP | JJP face joy @0.2 | JJP pose cheer_arms_up @0.3 | JJP lift 0.35 @0.35 | JJP: Mikey?! A cake with a PICKAXE inside?! You're the best! | fx sparkles JJP @0.4 | snd note/harp2 @0.3 -7
+beat medium MIKG az=140 | MIKG drop | MIKG pose throw_up_r @0.2 | prop pickaxe 16,1.8,-10.5 0 0.4 to=16,1.2,-19 tm=0.25 dur=0.5 arc=1.2 t1=1.0 | MIKG: Catch the pickaxe! Hide it under the pink rug! | JJP pose crouch_hide @0.7 | snd random/pop @0.5 -6
+beat wide SISP dur=2.2 | SISP walk 22,-5 @0.1 | SISP face surprise @0.5 | SISP@0.15: Excuse me, Officer... | snd step/stone4 @0.2 -7 | snd note/bass @0.9 -5
+beat close MIKG az=35 | MIKG turn 180 @0.2 | MIKG face fear @0.3 | MIKG pose proud_chest_out @0.55 | MIKG: [whispers] Uh-oh. Yes ma'am! Totally normal guard reporting! | fx sweat MIKG @0.3
+beat face SISP | SISP face anger @0.2 | SISP pose angry_shout_point @0.3 | SISP pose angry_fists @1.8 | SISP: [shouts] Wait a second... WHY is my new guard GREEN?! | fx angry SISP @0.3 | cam punch=0.3 punch_t=0.3 | snd note/bassattack @0.2 -3
+beat wide SISP dur=2.0 | JJP pose scared_hands_up @0.2 | JJP face fear @0.2 | JJP@0.15: [screams] RUN, MIKEY! SHE KNOWS! | MIKG pose jolt_startle @0.2 | MIKG walk 12,-3 run @0.7 | fx flash SISP @1.3 color=255,40,80 | snd mob/evocation_illager/cast1 @1.2 -4

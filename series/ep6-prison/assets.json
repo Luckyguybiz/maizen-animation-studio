@@ -1,0 +1,557 @@
+{
+ "schema": "maizen-assets/1",
+ "film": "ep6-prison",
+ "_doc": "Лист фильма: герои, костюмы, предметы, мобы и места, подготовленные до анимации (studio/README.md, «Лист героев и реквизита»). Правит аниматор; собрать заново из планов: node studio/tools/assets.mjs collect --film ep6-prison. В плане сцены можно использовать только то, что есть в листе.",
+ "updated": "2026-11-28T13:18:01.366Z",
+ "by": "без имени",
+ "heroes": [
+  {
+   "role": "guard",
+   "outfit": 1,
+   "hero": "Охранник тюрьмы",
+   "costume": "житель в тёмно-синей форме и 3D-фуражке",
+   "ids": [
+    "GRD"
+   ],
+   "plans": 1,
+   "card": "assets/hero-guard-1.png"
+  },
+  {
+   "role": "guard_sleepy",
+   "outfit": 1,
+   "hero": "Сонный охранник",
+   "costume": "житель в голубой форме и фуражке с белой полосой",
+   "ids": [
+    "GRD2"
+   ],
+   "plans": 1,
+   "card": "assets/hero-guard_sleepy-1.png"
+  },
+  {
+   "role": "jj",
+   "outfit": 1,
+   "hero": "JJ",
+   "costume": "обычный костюм: красная кофта с капюшоном, наушники, розовые кеды",
+   "ids": [
+    "JJ"
+   ],
+   "plans": 1,
+   "card": "assets/hero-jj-1.png"
+  },
+  {
+   "role": "jj_prisoner",
+   "outfit": 1,
+   "hero": "JJ",
+   "costume": "тюремная полосатая роба с красной нашивкой и розовые кеды",
+   "ids": [
+    "JJP"
+   ],
+   "plans": 1,
+   "card": "assets/hero-jj_prisoner-1.png"
+  },
+  {
+   "role": "jj_sister",
+   "outfit": 1,
+   "hero": "Сестра JJ",
+   "costume": "добрая расколдованная: красная кофта, голубые глаза",
+   "ids": [
+    "SISL"
+   ],
+   "plans": 1,
+   "card": "assets/hero-jj_sister-1.png"
+  },
+  {
+   "role": "jj_sister_police",
+   "outfit": 1,
+   "hero": "Тёмная сестра JJ",
+   "costume": "начальник тюрьмы: тёмно-синий китель с красным сердцем и 3D-фуражка",
+   "ids": [
+    "SISP"
+   ],
+   "plans": 1,
+   "card": "assets/hero-jj_sister_police-1.png"
+  },
+  {
+   "role": "mikey",
+   "outfit": 1,
+   "hero": "Майки",
+   "costume": "обычный зелёный панцирь",
+   "ids": [
+    "MIK"
+   ],
+   "plans": 1,
+   "card": "assets/hero-mikey-1.png"
+  },
+  {
+   "role": "mikey_guard",
+   "outfit": 1,
+   "hero": "Майки",
+   "costume": "маскировка охранника: тёмно-синяя форма и 3D-фуражка с золотой звездой",
+   "ids": [
+    "MIKG"
+   ],
+   "plans": 1,
+   "card": "assets/hero-mikey_guard-1.png"
+  },
+  {
+   "role": "mikey_prisoner",
+   "outfit": 1,
+   "hero": "Майки",
+   "costume": "тюремная полосатая роба поверх панциря",
+   "ids": [
+    "MIKP"
+   ],
+   "plans": 1,
+   "card": "assets/hero-mikey_prisoner-1.png"
+  }
+ ],
+ "items": [
+  {
+   "kind": "alarm_lamp",
+   "what": "мигалка тюремной тревоги (своя 3D-модель)",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "plans": 1,
+   "first": {
+    "plan": "film",
+    "shot": 1,
+    "t": 0.5
+   },
+   "card": "assets/item-alarm_lamp.png",
+   "frame": "assets/frame-alarm_lamp.jpg",
+   "cardFrom": "frame"
+  },
+  {
+   "kind": "book_pedestal",
+   "what": "золотой постамент Книги Заклинаний (своя 3D-модель)",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "plans": 1,
+   "first": {
+    "plan": "film",
+    "shot": 152,
+    "t": 0.5
+   },
+   "card": "assets/item-book_pedestal.png",
+   "frame": "assets/frame-book_pedestal.jpg",
+   "cardFrom": "frame"
+  },
+  {
+   "kind": "bread",
+   "what": "тюремный хлеб (предмет игры bread)",
+   "source": "game",
+   "item": "bread",
+   "use": [
+    "hand"
+   ],
+   "plans": 1,
+   "first": {
+    "plan": "film",
+    "shot": 102,
+    "who": "MIKP",
+    "t": 0.5
+   },
+   "card": "assets/item-bread.png",
+   "frame": "assets/frame-bread.jpg",
+   "cardFrom": "texture"
+  },
+  {
+   "kind": "cake",
+   "what": "торт (предмет игры cake)",
+   "source": "game",
+   "item": "cake",
+   "use": [
+    "hand",
+    "scene"
+   ],
+   "plans": 1,
+   "first": {
+    "plan": "film",
+    "shot": 6,
+    "who": "MIK",
+    "t": 0.5
+   },
+   "card": "assets/item-cake.png",
+   "frame": "assets/frame-cake.jpg",
+   "cardFrom": "texture"
+  },
+  {
+   "kind": "cake_pickaxe",
+   "what": "торт с торчащей киркой (своя 3D-модель)",
+   "source": "model",
+   "use": [
+    "hand"
+   ],
+   "plans": 1,
+   "first": {
+    "plan": "film",
+    "shot": 62,
+    "who": "MIKG",
+    "t": 0.5
+   },
+   "card": "assets/item-cake_pickaxe.png",
+   "frame": "assets/frame-cake_pickaxe.jpg",
+   "cardFrom": "frame"
+  },
+  {
+   "kind": "cake_set",
+   "what": "торт на столе столовой (своя 3D-модель)",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "plans": 1,
+   "first": {
+    "plan": "film",
+    "shot": 123,
+    "t": 0.48
+   },
+   "card": "assets/item-cake_set.png",
+   "frame": "assets/frame-cake_set.jpg",
+   "cardFrom": "frame"
+  },
+  {
+   "kind": "cell_door",
+   "what": "железная решётчатая дверь камеры с золотым замком (своя 3D-модель)",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "plans": 1,
+   "first": {
+    "plan": "film",
+    "shot": 1,
+    "t": 0.5
+   },
+   "card": "assets/item-cell_door.png",
+   "frame": "assets/frame-cell_door.jpg",
+   "cardFrom": "frame"
+  },
+  {
+   "kind": "cookie",
+   "what": "печенье-приманка (предмет игры cookie)",
+   "source": "game",
+   "item": "cookie",
+   "use": [
+    "hand",
+    "scene"
+   ],
+   "plans": 1,
+   "first": {
+    "plan": "film",
+    "shot": 50,
+    "who": "GRD2",
+    "t": 0.5
+   },
+   "card": "assets/item-cookie.png",
+   "frame": "assets/frame-cookie.jpg",
+   "cardFrom": "texture"
+  },
+  {
+   "kind": "crate",
+   "what": "деревянный ящик (своя 3D-модель)",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "plans": 1,
+   "first": {
+    "plan": "film",
+    "shot": 114,
+    "t": 0.5
+   },
+   "card": "assets/item-crate.png",
+   "frame": "assets/frame-crate.jpg",
+   "cardFrom": "frame"
+  },
+  {
+   "kind": "escape_gate",
+   "what": "массивные железные ворота побега (своя 3D-модель)",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "plans": 1,
+   "first": {
+    "plan": "film",
+    "shot": 225,
+    "t": 0.5
+   },
+   "card": "assets/item-escape_gate.png",
+   "frame": "assets/frame-escape_gate.jpg",
+   "cardFrom": "frame"
+  },
+  {
+   "kind": "key",
+   "what": "Золотой Мастер-ключ тюрьмы (предмет игры trial_key)",
+   "source": "game",
+   "item": "trial_key",
+   "use": [
+    "hand"
+   ],
+   "plans": 1,
+   "first": {
+    "plan": "film",
+    "shot": 3,
+    "who": "SISP",
+    "t": 0.5
+   },
+   "card": "assets/item-key.png",
+   "frame": "assets/frame-key.jpg",
+   "cardFrom": "texture"
+  },
+  {
+   "kind": "laser_gate",
+   "what": "красный лазерный барьер коридора (своя 3D-модель)",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "plans": 1,
+   "first": {
+    "plan": "film",
+    "shot": 152,
+    "t": 0.5
+   },
+   "card": "assets/item-laser_gate.png",
+   "frame": "assets/frame-laser_gate.jpg",
+   "cardFrom": "frame"
+  },
+  {
+   "kind": "letter",
+   "what": "ордер на арест / карта штаба (предмет игры paper)",
+   "source": "game",
+   "item": "paper",
+   "use": [
+    "hand"
+   ],
+   "plans": 1,
+   "first": {
+    "plan": "film",
+    "shot": 12,
+    "who": "SISP",
+    "t": 0.5
+   },
+   "card": "assets/item-letter.png",
+   "frame": "assets/frame-letter.jpg",
+   "cardFrom": "texture"
+  },
+  {
+   "kind": "pickaxe",
+   "what": "железная кирка для побега (предмет игры iron_pickaxe)",
+   "source": "game",
+   "item": "iron_pickaxe",
+   "use": [
+    "hand",
+    "scene"
+   ],
+   "plans": 1,
+   "first": {
+    "plan": "film",
+    "shot": 73,
+    "t": 0.5
+   },
+   "card": "assets/item-pickaxe.png",
+   "frame": "assets/frame-pickaxe.jpg",
+   "cardFrom": "texture"
+  },
+  {
+   "kind": "potion",
+   "what": "Зелье Исцеления от Проклятия Любви (предмет игры potion)",
+   "source": "game",
+   "item": "potion",
+   "use": [
+    "hand",
+    "scene"
+   ],
+   "plans": 1,
+   "first": {
+    "plan": "film",
+    "shot": 173,
+    "who": "JJP",
+    "t": 0.5
+   },
+   "card": "assets/item-potion.png",
+   "frame": "assets/frame-potion.jpg",
+   "cardFrom": "texture"
+  },
+  {
+   "kind": "prison_bench",
+   "what": "тюремная койка с розовым одеялом (своя 3D-модель)",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "plans": 1,
+   "first": {
+    "plan": "film",
+    "shot": 1,
+    "t": 0.5
+   },
+   "card": "assets/item-prison_bench.png",
+   "frame": "assets/frame-prison_bench.jpg",
+   "cardFrom": "frame"
+  },
+  {
+   "kind": "spellbook",
+   "what": "Тёмная Книга Проклятия Любви (предмет игры book)",
+   "source": "game",
+   "item": "book",
+   "use": [
+    "hand"
+   ],
+   "plans": 1,
+   "first": {
+    "plan": "film",
+    "shot": 5,
+    "who": "SISP",
+    "t": 0.5
+   },
+   "card": "assets/item-spellbook.png",
+   "frame": "assets/frame-spellbook.jpg",
+   "cardFrom": "texture"
+  },
+  {
+   "kind": "spyglass",
+   "what": "золотая подзорная труба шпиона (своя 3D-модель)",
+   "source": "model",
+   "use": [
+    "hand"
+   ],
+   "plans": 1,
+   "first": {
+    "plan": "film",
+    "shot": 48,
+    "who": "MIK",
+    "t": 0.5
+   },
+   "card": "assets/item-spyglass.png",
+   "frame": "assets/frame-spyglass.jpg",
+   "cardFrom": "frame"
+  },
+  {
+   "kind": "torch",
+   "what": "факел для подземного тоннеля (предмет игры torch)",
+   "source": "game",
+   "item": "torch",
+   "use": [
+    "hand"
+   ],
+   "plans": 1,
+   "first": {
+    "plan": "film",
+    "shot": 114,
+    "who": "JJP",
+    "t": 0.5
+   },
+   "card": "assets/item-torch.png",
+   "frame": "assets/frame-torch.jpg",
+   "cardFrom": "texture"
+  },
+  {
+   "kind": "tunnel_hole",
+   "what": "прокопанный лаз в полу (своя 3D-модель)",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "plans": 1,
+   "first": {
+    "plan": "film",
+    "shot": 110,
+    "t": 1.85
+   },
+   "card": "assets/item-tunnel_hole.png",
+   "frame": "assets/frame-tunnel_hole.jpg",
+   "cardFrom": "frame"
+  },
+  {
+   "kind": "warden_desk",
+   "what": "розовый пульт управления надзирательницы с мониторами (своя 3D-модель)",
+   "source": "model",
+   "use": [
+    "scene"
+   ],
+   "plans": 1,
+   "first": {
+    "plan": "film",
+    "shot": 152,
+    "t": 0.5
+   },
+   "card": "assets/item-warden_desk.png",
+   "frame": "assets/frame-warden_desk.jpg",
+   "cardFrom": "frame"
+  }
+ ],
+ "mobs": [],
+ "places": [
+  {
+   "id": "town_plaza",
+   "title": "Городская площадь и башни Любовной тюрьмы (уютные домики, дорога, входные ворота с розовыми сердцами)",
+   "scenes": [
+    "s02",
+    "s03",
+    "s05",
+    "s28"
+   ]
+  },
+  {
+   "id": "cellblock",
+   "title": "Тюремный блок А: розовая камера JJ с сердцем на стене, камера Майки, треснувшая перегородка и коридор охраны",
+   "scenes": [
+    "s01",
+    "s04",
+    "s06",
+    "s07",
+    "s08",
+    "s09",
+    "s10",
+    "s11",
+    "s15"
+   ]
+  },
+  {
+   "id": "tunnel",
+   "title": "Подземный тоннель побега с деревянными балками и фонарями",
+   "scenes": [
+    "s12"
+   ]
+  },
+  {
+   "id": "cafeteria",
+   "title": "Тюремная столовая: прилавок с тортами, лаз в полу, обеденный стол и ящики",
+   "scenes": [
+    "s13",
+    "s14"
+   ]
+  },
+  {
+   "id": "laser_vault",
+   "title": "Лазерный коридор и Розовый штаб надзирательницы с пультом и постаментом",
+   "scenes": [
+    "s16",
+    "s17",
+    "s18",
+    "s19",
+    "s20",
+    "s21",
+    "s22",
+    "s23"
+   ]
+  },
+  {
+   "id": "prison_yard",
+   "title": "Тюремный двор, сторожевая башня и железные ворота побега",
+   "scenes": [
+    "s24",
+    "s25",
+    "s26",
+    "s27"
+   ]
+  }
+ ]
+}

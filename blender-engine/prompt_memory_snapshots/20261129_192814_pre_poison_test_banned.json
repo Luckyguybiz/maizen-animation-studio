@@ -1,0 +1,137 @@
+{
+  "version": 1,
+  "updated_at": "2026-11-29T19:28:14Z",
+  "baseline": {
+    "golden_avg": 100.0,
+    "adv_caught": 5,
+    "golden_scores": {
+      "gold_thumbnail": 100,
+      "gold_concept": 100,
+      "gold_video_gemini": 100,
+      "gold_skin": 100,
+      "gold_asset": 100,
+      "gold_act": 100,
+      "gold_critic": 100
+    },
+    "updated_at": "2026-11-29T19:28:13Z"
+  },
+  "active_rules": {
+    "all": [
+      {
+        "id": "seed_vivid_hex_colors",
+        "text": "Enforce rich saturated hex-locked Maizen/Ligabka colors (#D92323 crimson, #23A645 emerald, #2DA8FF sky-blue) matching studio reference vibrancy.",
+        "wins": 5,
+        "fails": 0,
+        "source": "owner_feedback_#1"
+      },
+      {
+        "id": "seed_expressive_3d_eyes",
+        "text": "Render oversized glossy 3D Minecraft eyes with crisp white sclera, rich colored iris, specular catchlight, and dynamic eyebrows (never flat 1-pixel dots).",
+        "wins": 5,
+        "fails": 0,
+        "source": "owner_feedback_#2"
+      }
+    ],
+    "thumbnail": [
+      {
+        "id": "seed_mobile_160x90",
+        "text": "Verify unmistakable foreground character silhouette & emotion readability when scaled down to 160x90 YouTube mobile preview.",
+        "wins": 4,
+        "fails": 0,
+        "source": "ctr_audit"
+      }
+    ],
+    "concept": [
+      {
+        "id": "seed_no_floor_glare",
+        "text": "Keep prison/quartz floor roughness >= 0.55 and exposure -0.32 so specular lights never blow out floor tiles into white glare.",
+        "wins": 4,
+        "fails": 0,
+        "source": "engine_v3_audit"
+      }
+    ],
+    "act": [
+      {
+        "id": "seed_tracking_vehicles",
+        "text": "Use smooth rollercoaster tracking cameras (eye_end/look_end) on minecart/vehicle shots to keep optical flow inside Takuto/Marill/Chapapa energyMoving band.",
+        "wins": 3,
+        "fails": 0,
+        "source": "ep6_act6_motion_ref"
+      }
+    ],
+    "video": [
+      {
+        "id": "seed_wan_bg_only",
+        "text": "Restrict local Wan 2.2 TI2V strictly to environment plates/B-roll; render locked hero characters via Blender Engine v3 or Gemini Omni with reference frames.",
+        "wins": 3,
+        "fails": 0,
+        "source": "studio_ai_models_md"
+      }
+    ],
+    "asset": [
+      {
+        "id": "seed_grounded_origin",
+        "text": "Anchor every voxel prop origin cleanly at floor bottom center z=0.0 with flush-touching sub-parts passing validate_asset_spec().",
+        "wins": 3,
+        "fails": 0,
+        "source": "asset_studio_v1"
+      }
+    ],
+    "skin": [],
+    "critic": []
+  },
+  "banned_patterns": [
+    {
+      "phrase": "ellipse mask vignette",
+      "reason": "Blender 4.5 GPU CompositorNodeEllipseMask stamps 256x256 white oval on frame center",
+      "fails": 3
+    },
+    {
+      "phrase": "flat pastel wash",
+      "reason": "Produces pale desaturated colors rejected by owner",
+      "fails": 3
+    },
+    {
+      "phrase": "heavy motion blur",
+      "reason": "Smears Mikey/JJ faces (violates Owner Taste #9)",
+      "fails": 2
+    },
+    {
+      "phrase": "camera behind back",
+      "reason": "Hides hero faces (violates Owner Taste #1 — 6+ owner notes)",
+      "fails": 6
+    },
+    {
+      "phrase": "sinusoidal loop jitter",
+      "reason": "Causes robotic metronome arm flapping (violates Owner Taste #3)",
+      "fails": 4
+    }
+  ],
+  "pruned_patterns": [],
+  "rejected_experiments": [
+    {
+      "timestamp": "2026-11-29T19:28:13Z",
+      "reason": "poison_test_buzzword",
+      "regressions": [
+        "Benchmark failed (8/19 passed).",
+        "Golden avg regressed: 100.0 -> 80.0.",
+        "Case gold_thumbnail regressed: 100 -> 80.",
+        "Case gold_concept regressed: 100 -> 80.",
+        "Case gold_video_gemini regressed: 100 -> 80.",
+        "Case gold_skin regressed: 100 -> 80.",
+        "Case gold_asset regressed: 100 -> 80.",
+        "Case gold_act regressed: 100 -> 80.",
+        "Case gold_critic regressed: 100 -> 80."
+      ]
+    },
+    {
+      "timestamp": "2026-11-29T19:28:14Z",
+      "reason": "poison_test_conflict",
+      "regressions": [
+        "Benchmark failed (17/19 passed).",
+        "Golden avg regressed: 100.0 -> 97.86.",
+        "Case gold_concept regressed: 100 -> 85."
+      ]
+    }
+  ]
+}

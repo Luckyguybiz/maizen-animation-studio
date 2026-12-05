@@ -50,6 +50,7 @@ import { startFinal, finalState } from './lib/finalrun.mjs';
 import * as G from './lib/gate.mjs';
 import { loadAgents } from './lib/agents.mjs';
 import * as Seen from './lib/seen.mjs';
+import * as Styles from './lib/styles.mjs';
 
 // Автоматика студии (перерисовка, листы, склейка, раскадровка, подгонка, подъём задач после выключения, ограничение
 // чужих тяжёлых задач, голоса сцены и финал по решению) работает только у настоящей студии. Проба с другой папкой данных
@@ -925,6 +926,37 @@ async function handleApi(req, res, url) {
   if (p === '/api/budget' && m === 'GET') return json(res, 200, budgetState());   // бюджет: заказы ElevenLabs (lib/budget.mjs, tools/eleven_gate.py)
   if (p === '/api/soft' && m === 'GET') return json(res, 200, softBody());   // очередь «Софт» (lib/soft.mjs, ENGINEER.md)
   if (p === '/api/models' && m === 'GET') return json(res, 200, modelsState());
+  if (p === '/api/styles' && m === 'GET') return json(res, 200, Styles.stylesState());
+  if (p.startsWith('/api/styles/preview/') && m === 'GET') {
+    const parts = p.slice('/api/styles/preview/'.length).split('/');
+    const fp = parts.length === 2 ? Styles.previewTilePath(decodeURIComponent(parts[0]), decodeURIComponent(parts[1])) : null;
+    if (!fp) return fail(res, 404, 'нет плитки превью');
+    res.writeHead(200, { 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=60' });
+    return fs.createReadStream(fp).pipe(res);
+  }
+  if (p === '/api/styles' && m === 'POST') {
+    const b = await readBody(req);
+    const ep = typeof b.ep === 'string' && FILM_ID.test(b.ep) ? b.ep : null;
+    if (!ep) return fail(res, 400, 'ep: папка эпизода');
+    const cfg = Styles.loadStylesConfig();
+    const cur = cfg.episodes[ep] || { engine: cfg.defaultEngine || 'v1', pack: cfg.defaultPack || 'vanilla-16' };
+    const nextEngine = b.engine === 'v1' || b.engine === 'v2' ? b.engine : cur.engine;
+    const nextPack = typeof b.pack === 'string' && /^[a-zA-Z0-9_-]+$/.test(b.pack) ? b.pack : cur.pack;
+    cfg.episodes[ep] = { engine: nextEngine, pack: nextPack };
+    Styles.saveStylesConfig(cfg);
+    try {
+      if (b.rebuild) {
+        await Styles.rebuildEpisodeLibrary(ep, nextEngine, nextPack);
+      } else {
+        Styles.patchLibraryTune(ep, nextEngine);
+      }
+      appendEventLine(normalizeEvent({ stage: 'style', scene: ep, status: 'done', message: `стиль ${ep}: движок ${nextEngine}, текстуры ${nextPack}${b.rebuild ? ' (мир пересобран)' : ''}`, source: 'owner' }));
+      pumpEvents();
+      return json(res, 200, { ok: true, applied: { ep, engine: nextEngine, pack: nextPack }, styles: Styles.stylesState() });
+    } catch (e) {
+      return fail(res, 500, e.message);
+    }
+  }
   if (p === '/api/downloads' && m === 'GET') return json(res, 200, downloadsBody());
   if (p === '/api/downloads' && m === 'POST') {
     const b = await readBody(req);

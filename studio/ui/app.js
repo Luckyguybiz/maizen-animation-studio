@@ -8,6 +8,7 @@ import * as Ready from './ready.js';
 import * as Speed from './speed.js';
 import * as Wait from './wait.js';
 import * as Soft from './soft.js';
+import * as Styles from './styles.js';
 const CHANGE = { add: 'новый', change: 'изменён', remove: 'удалён' };
 const QUALITY = { draft: ['черновик', 'warn'], final: ['чистовой', 'ok'], master: ['мастер', 'ok'] };
 const VOICE_NAMES = { jj: 'JJ', jjd: 'JJ (вариант D)', mikey: 'Майки', sister: 'Тёмная сестра' };
@@ -42,7 +43,7 @@ let refreshTimer = null;
 function scheduleRefresh(ms = 500) { clearTimeout(refreshTimer); refreshTimer = setTimeout(loadState, ms); }
 
 // ------------------------------------------------------------------ адрес страницы: #scenes/scene1@12.5, #stage/episode1/scenes/s03@4.2, #voices ...
-const TABS = ['wait', 'stage', 'ready', 'scenes', 'episode', 'publish', 'sessions', 'machine', 'voices', 'notes', 'speed'];
+const TABS = ['wait', 'stage', 'ready', 'scenes', 'styles', 'episode', 'publish', 'sessions', 'machine', 'voices', 'notes', 'speed'];
 function route() {
   let raw = location.hash.slice(1);
   try { raw = decodeURIComponent(raw); } catch { /* */ }
@@ -85,6 +86,7 @@ function renderAll() {
   renderNow();
   if (S.tab !== 'scenes' && SV && !SV.video.paused) SV.video.pause();
   if (S.tab === 'scenes') { renderTimeline(); renderSceneView(); }
+  if (S.tab === 'styles') Styles.show($('#tab-styles'));
   if (S.tab === 'voices') renderVoices();
   if (S.tab === 'notes') renderBoard();
   showStage(S.tab === 'stage');

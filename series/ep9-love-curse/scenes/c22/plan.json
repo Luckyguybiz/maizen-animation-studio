@@ -1,0 +1,1055 @@
+{
+ "id": "ep9-c22",
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "cast": {
+  "JJ": {
+   "role": "jj",
+   "outfit": 1
+  },
+  "SIS": {
+   "role": "jj_sister_dark",
+   "outfit": 1
+  },
+  "WITCH": {
+   "role": "witch",
+   "outfit": 1
+  }
+ },
+ "speakers": {
+  "JJ": {
+   "color": "#5fc8ff"
+  },
+  "SIS": {
+   "color": "#c88cff"
+  },
+  "WITCH": {
+   "color": "#d8b48c"
+  }
+ },
+ "life": {
+  "breath": 0,
+  "sway": 0,
+  "look": 0
+ },
+ "steps": {
+  "look": {
+   "walk": {
+    "arms": 34,
+    "lean": 0,
+    "elbow": 0
+   },
+   "run": {
+    "arms": 70,
+    "lean": 24,
+    "elbow": 45,
+    "dip": 0,
+    "brake": 18
+   }
+  }
+ },
+ "shots": [
+  {
+   "dur": 2.4,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "WITCH": {
+     "place": [
+      1096,
+      -177,
+      -90
+     ],
+     "pose": "stand_neutral",
+     "face": "calm",
+     "act": [
+      {
+       "t": 0.2,
+       "pose": "lean_in",
+       "dur": 0.35,
+       "ease": "smooth"
+      },
+      {
+       "t": 1.1,
+       "walk": [
+        [
+         1098,
+         -171
+        ],
+        [
+         1102,
+         -170
+        ]
+       ],
+       "dur": 0.8
+      },
+      {
+       "t": 2,
+       "pose": "head_tilt_curious",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
+     ]
+    },
+    "JJ": {
+     "place": [
+      1104,
+      -169,
+      0
+     ],
+     "pose": "stand_worried",
+     "face": "worry"
+    },
+    "SIS": {
+     "place": [
+      1103,
+      -178,
+      90
+     ],
+     "pose": "arms_crossed",
+     "face": "anger"
+    }
+   },
+   "cam": {
+    "on": "WITCH",
+    "eye": [
+     1112,
+     6.5,
+     -186
+    ],
+    "look": [
+     1100,
+     3,
+     -172
+    ],
+    "fov": 60
+   },
+   "fx": [
+    {
+     "type": "smoke",
+     "on": "WITCH",
+     "t": 0.5,
+     "seed": 131
+    },
+    {
+     "type": "sparkles",
+     "on": "JJ",
+     "t": 0.05,
+     "color": [
+      255,
+      120,
+      200
+     ],
+     "seed": 132
+    }
+   ],
+   "light": "blocky-plain",
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 1,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "WITCH": {
+     "place": [
+      1102,
+      -170,
+      -104.036
+     ],
+     "pose": "head_tilt_curious",
+     "face": "calm",
+     "act": [
+      {
+       "t": 0.1,
+       "pose": "lean_in",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "наклоняется"
+      },
+      {
+       "t": 0.6,
+       "face": "surprise"
+      },
+      {
+       "t": 1.2,
+       "face": "love"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "WITCH",
+    "rig": "face",
+    "auto": false,
+    "az": -55,
+    "dist": 1.1,
+    "aim": -0.45
+   },
+   "fx": [
+    {
+     "type": "hearts",
+     "on": "WITCH",
+     "t": 1.2,
+     "dur": 0.8,
+     "rate": 4,
+     "seed": 262
+    }
+   ],
+   "light": "blocky-plain",
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 1.5666666666666667,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      1104,
+      -169,
+      0
+     ],
+     "pose": "stand_worried",
+     "face": "worry",
+     "act": [
+      {
+       "t": 0.1,
+       "face": "fear"
+      },
+      {
+       "t": 0.2,
+       "pose": "recoil_back",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "отшатывается"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "rig": "close",
+    "auto": false,
+    "az": 20,
+    "dist": 0.9
+   },
+   "fx": [
+    {
+     "type": "sparkles",
+     "on": "JJ",
+     "t": 0.05,
+     "color": [
+      255,
+      120,
+      200
+     ],
+     "seed": 393
+    },
+    {
+     "type": "sweat",
+     "on": "JJ",
+     "t": 0.1,
+     "key": "face fear",
+     "auto": true,
+     "seed": 394
+    }
+   ],
+   "light": "blocky-plain",
+   "gaze": {
+    "on": "JJ",
+    "who": []
+   },
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 2.1,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      1104,
+      -169,
+      0
+     ],
+     "pose": "stand_worried",
+     "face": "worry",
+     "act": [
+      {
+       "t": -1.467,
+       "face": "fear"
+      },
+      {
+       "t": -1.367,
+       "pose": "recoil_back",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "отшатывается"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "rig": "face",
+    "auto": false,
+    "az": -14,
+    "dist": 1.1,
+    "aim": -0.45
+   },
+   "light": "blocky-plain",
+   "gaze": {
+    "on": "JJ",
+    "who": []
+   },
+   "continued": true,
+   "fx": [
+    {
+     "type": "sparkles",
+     "on": "JJ",
+     "t": -1.517,
+     "color": [
+      255,
+      120,
+      200
+     ],
+     "seed": 393
+    },
+    {
+     "type": "sweat",
+     "on": "JJ",
+     "t": -1.467,
+     "key": "face fear",
+     "auto": true,
+     "seed": 394
+    }
+   ],
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 2.2,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "WITCH": {
+     "place": [
+      1102,
+      -170,
+      -104.036
+     ],
+     "pose": "lean_in",
+     "face": "love",
+     "act": [
+      {
+       "t": 0.2,
+       "pose": "point_right",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "по_действию"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "WITCH",
+    "rig": "close",
+    "auto": false,
+    "az": 20,
+    "dist": 0.9
+   },
+   "fx": [
+    {
+     "type": "spell",
+     "on": "WITCH",
+     "t": 0.3,
+     "dur": 1.2,
+     "color": [
+      90,
+      220,
+      90
+     ],
+     "seed": 655
+    },
+    {
+     "type": "runes",
+     "on": "WITCH",
+     "t": 0.5,
+     "dur": 1.2,
+     "color": [
+      90,
+      220,
+      90
+     ],
+     "seed": 656
+    }
+   ],
+   "light": "blocky-plain",
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 2.2,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      1104,
+      -169,
+      0
+     ],
+     "pose": "recoil_back",
+     "face": "fear",
+     "act": [
+      {
+       "t": 0,
+       "walk": [
+        [
+         1100,
+         -162
+        ]
+       ],
+       "dur": 0.7,
+       "gait": "run"
+      },
+      {
+       "t": 0.7,
+       "pose": "pull_back",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "тянет"
+      },
+      {
+       "t": 0.8,
+       "cycle": "shake",
+       "cdur": 1
+      }
+     ]
+    },
+    "SIS": {
+     "place": [
+      1103,
+      -178,
+      90
+     ],
+     "pose": "arms_crossed",
+     "face": "anger",
+     "act": [
+      {
+       "t": 0.5,
+       "turn": 90,
+       "dur": 0.35
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "rig": "close",
+    "auto": false,
+    "az": 150,
+    "dist": 0.9
+   },
+   "fx": [
+    {
+     "type": "sparkles",
+     "on": "JJ",
+     "t": 0.05,
+     "color": [
+      255,
+      120,
+      200
+     ],
+     "seed": 786
+    },
+    {
+     "type": "crumbs",
+     "on": "JJ",
+     "t": 0.05,
+     "tex": "oak_planks",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 787
+    },
+    {
+     "type": "kick",
+     "on": "JJ",
+     "t": 0.15,
+     "dur": 0.55,
+     "tex": "oak_planks",
+     "key": "run",
+     "auto": true,
+     "seed": 788
+    },
+    {
+     "type": "dust",
+     "on": "JJ",
+     "t": 0.7,
+     "tex": "oak_planks",
+     "count": 3,
+     "key": "brake",
+     "auto": true,
+     "seed": 789
+    }
+   ],
+   "light": "blocky-plain",
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 1.7333333333333334,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "SIS": {
+     "place": [
+      1103,
+      -178,
+      180
+     ],
+     "pose": "arms_crossed",
+     "face": "anger",
+     "act": [
+      {
+       "t": 0.1,
+       "face": "surprise"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "SIS",
+    "rig": "face",
+    "auto": false,
+    "az": 14,
+    "dist": 1.1,
+    "aim": -0.45
+   },
+   "light": "blocky-plain",
+   "gaze": {
+    "on": "SIS",
+    "who": []
+   },
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 1.7,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "SIS": {
+     "place": [
+      1103,
+      -178,
+      180
+     ],
+     "pose": "arms_crossed",
+     "face": "anger",
+     "act": [
+      {
+       "t": -1.633,
+       "face": "surprise"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "SIS",
+    "rig": "close",
+    "auto": false,
+    "az": -20,
+    "dist": 0.9
+   },
+   "light": "blocky-plain",
+   "gaze": {
+    "on": "SIS",
+    "who": []
+   },
+   "continued": true,
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 2,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "WITCH": {
+     "place": [
+      1102,
+      -170,
+      -104.036
+     ],
+     "pose": "point_right",
+     "face": "love",
+     "props": [
+      {
+       "kind": "ring",
+       "hand": "Right"
+      }
+     ],
+     "act": [
+      {
+       "t": 0,
+       "walk": [
+        [
+         1100,
+         -169
+        ]
+       ],
+       "dur": 0.8
+      },
+      {
+       "t": 0.6,
+       "pose": "kneel_beg",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
+     ]
+    },
+    "JJ": {
+     "place": [
+      1100,
+      -162,
+      150.255
+     ],
+     "pose": "pull_back",
+     "face": "fear",
+     "act": [
+      {
+       "t": 1,
+       "pose": "scared_hands_up",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "WITCH",
+    "rig": "close",
+    "auto": false,
+    "az": 0,
+    "dist": 0.9
+   },
+   "fx": [
+    {
+     "type": "hearts",
+     "on": "WITCH",
+     "t": 0.9,
+     "dur": 1,
+     "rate": 4,
+     "seed": 1179
+    },
+    {
+     "type": "sparkles",
+     "on": "JJ",
+     "t": 0.05,
+     "color": [
+      255,
+      120,
+      200
+     ],
+     "seed": 1180
+    }
+   ],
+   "light": "blocky-plain",
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 2.66,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      1100,
+      -162,
+      150.255
+     ],
+     "pose": "scared_hands_up",
+     "face": "fear",
+     "act": [
+      {
+       "t": 0,
+       "face": "fear"
+      },
+      {
+       "t": 0.1,
+       "pose": "scream_arms_up",
+       "dur": 0.35,
+       "ease": "smooth"
+      },
+      {
+       "t": 1.45,
+       "turn": 25,
+       "dur": 0.4
+      },
+      {
+       "t": 2,
+       "turn": -25,
+       "dur": 0.4
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "rig": "close",
+    "auto": false,
+    "az": -55,
+    "dist": 0.9
+   },
+   "fx": [
+    {
+     "type": "sparkles",
+     "on": "JJ",
+     "t": 0.05,
+     "color": [
+      255,
+      120,
+      200
+     ],
+     "seed": 1310
+    }
+   ],
+   "light": "blocky-plain",
+   "gaze": {
+    "on": "JJ",
+    "who": []
+   },
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "t": 3.58,
+   "who": "JJ",
+   "text": "Oh no. No, no, no. Not the WITCH!",
+   "voice": "E:/ai-voice/work/ep9/takes/e0c0b79740e62bb87f56.wav",
+   "sub": false
+  },
+  {
+   "t": 11.647,
+   "who": "SIS",
+   "text": "She locked the door. With MAGIC.",
+   "voice": "E:/ai-voice/work/ep9/takes/7cc738724c8ac5f536a4.wav",
+   "sub": false
+  },
+  {
+   "t": 17.08,
+   "who": "JJ",
+   "text": "HELP!",
+   "voice": "E:/ai-voice/work/ep9/takes/f9b32f90d0988d8e5b62.wav",
+   "sub": false
+  }
+ ],
+ "captions": [],
+ "audio": {
+  "sources": {
+   "game": "E:/Манйкрафт Анимации Майзен/series/sounds",
+   "voice": "E:/ai-voice/work/ep9"
+  },
+  "cues": [
+   {
+    "t": 0.2,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/harp2.ogg",
+    "gain": -10
+   },
+   {
+    "t": 3.6,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/harp2.ogg",
+    "gain": -5
+   },
+   {
+    "t": 7.367,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/mob/evocation_illager/cast1.ogg",
+    "gain": -6
+   },
+   {
+    "t": 8.067,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/block/iron_door/close1.ogg",
+    "gain": -2
+   },
+   {
+    "t": 10.167,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/dig/wood2.ogg",
+    "gain": -5
+   },
+   {
+    "t": 10.667,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/dig/wood3.ogg",
+    "gain": -5
+   },
+   {
+    "t": 15.7,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/mob/evocation_illager/celebrate.ogg",
+    "gain": -6
+   },
+   {
+    "t": 17.5,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/bassattack.ogg",
+    "gain": -5
+   }
+  ]
+ },
+ "lens": "hold",
+ "accept": [
+  {
+   "gap": "slide WITCH@9",
+   "why": "ведьма подходит и встаёт на колено с кольцом (kneel_beg): ступни уходят при посадке"
+  }
+ ],
+ "_steps": [
+  {
+   "id": "1",
+   "t": 0
+  }
+ ],
+ "_notes": [
+  "план 3: объектив face заменён на medium: второе лицо подряд, одно из двух без реплики",
+  "план 3: длинный план с репликой разрезан на 1.57 с ракурсом close",
+  "план 7: длинный план с репликой разрезан на 1.73 с ракурсом medium",
+  "план 10: объектив close заменён на medium: поза scream_arms_up кидает руки к объективу"
+ ],
+ "_beatOf": [
+  0,
+  1,
+  2,
+  2,
+  3,
+  4,
+  5,
+  5,
+  6,
+  7
+ ],
+ "shown": [
+  "town"
+ ],
+ "water": [
+  {
+   "id": "river",
+   "area": [
+    1150,
+    65,
+    1352.5,
+    85
+   ],
+   "top": 0
+  }
+ ],
+ "title": "Хижина: только не ведьма"
+}

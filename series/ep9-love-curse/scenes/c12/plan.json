@@ -1,0 +1,2856 @@
+{
+ "id": "ep9-c12",
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "cast": {
+  "JJ": {
+   "role": "jj",
+   "outfit": 1
+  },
+  "MIK": {
+   "role": "mikey",
+   "outfit": 1
+  },
+  "FARM": {
+   "role": "host",
+   "outfit": 1
+  },
+  "COP": {
+   "role": "guard",
+   "outfit": 1
+  }
+ },
+ "speakers": {
+  "JJ": {
+   "color": "#5fc8ff"
+  },
+  "MIK": {
+   "color": "#9be15d"
+  },
+  "FARM": {
+   "color": "#d8b48c"
+  },
+  "COP": {
+   "color": "#d8b48c"
+  }
+ },
+ "life": {
+  "breath": 0,
+  "sway": 0,
+  "look": 0
+ },
+ "steps": {
+  "look": {
+   "walk": {
+    "arms": 34,
+    "lean": 0,
+    "elbow": 0
+   },
+   "run": {
+    "arms": 70,
+    "lean": 24,
+    "elbow": 45,
+    "dip": 0,
+    "brake": 18
+   }
+  }
+ },
+ "shots": [
+  {
+   "dur": 2.4,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      172,
+      -150,
+      0
+     ],
+     "pose": "run_scared",
+     "face": "fear",
+     "act": [
+      {
+       "t": 0,
+       "walk": [
+        [
+         179,
+         -203.5
+        ]
+       ],
+       "dur": 1.8,
+       "gait": "run"
+      },
+      {
+       "t": 0.2,
+       "lift": 1.2,
+       "dur": 0.5
+      },
+      {
+       "t": 1.6,
+       "pose": "crouch_hide",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
+     ]
+    },
+    "MIK": {
+     "place": [
+      175,
+      -149,
+      0
+     ],
+     "pose": "run_scared",
+     "face": "fear",
+     "act": [
+      {
+       "t": 0.1,
+       "walk": [
+        [
+         173,
+         -199.5
+        ]
+       ],
+       "dur": 1.8,
+       "gait": "run"
+      },
+      {
+       "t": 0.3,
+       "lift": 1.2,
+       "dur": 0.5
+      },
+      {
+       "t": 1.7,
+       "pose": "crouch_hide",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "rig": "wide",
+    "auto": false,
+    "az": 55,
+    "dist": 0.78
+   },
+   "fx": [
+    {
+     "tex": "grass_block_top",
+     "type": "land",
+     "on": "JJ",
+     "t": 0.7,
+     "seed": 131
+    },
+    {
+     "type": "sparkles",
+     "on": "JJ",
+     "t": 0.05,
+     "color": [
+      255,
+      120,
+      200
+     ],
+     "seed": 132
+    },
+    {
+     "type": "crumbs",
+     "on": "JJ",
+     "t": 0.05,
+     "tex": "grass_block_top",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 133
+    },
+    {
+     "type": "kick",
+     "on": "JJ",
+     "t": 0.15,
+     "dur": 1.65,
+     "tex": "grass_block_top",
+     "key": "run",
+     "auto": true,
+     "seed": 134
+    },
+    {
+     "type": "crumbs",
+     "on": "MIK",
+     "t": 0.15,
+     "tex": "grass_block_top",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 135
+    },
+    {
+     "type": "kick",
+     "on": "MIK",
+     "t": 0.25,
+     "dur": 1.65,
+     "tex": "grass_block_top",
+     "key": "run",
+     "auto": true,
+     "seed": 136
+    },
+    {
+     "type": "land",
+     "on": "JJ",
+     "t": 0.7,
+     "power": 1,
+     "tex": "grass_block_top",
+     "key": "land",
+     "auto": true,
+     "seed": 137
+    },
+    {
+     "type": "land",
+     "on": "MIK",
+     "t": 0.8,
+     "power": 1,
+     "tex": "grass_block_top",
+     "key": "land",
+     "auto": true,
+     "seed": 138
+    },
+    {
+     "type": "dust",
+     "on": "JJ",
+     "t": 1.8,
+     "tex": "grass_block_top",
+     "count": 3,
+     "key": "brake",
+     "auto": true,
+     "seed": 139
+    },
+    {
+     "type": "dust",
+     "on": "MIK",
+     "t": 1.9,
+     "tex": "grass_block_top",
+     "count": 3,
+     "key": "brake",
+     "auto": true,
+     "seed": 140
+    }
+   ],
+   "light": "blocky-plain",
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "chicken",
+     "at": [
+      184,
+      0,
+      -186
+     ],
+     "yaw": 90,
+     "scale": 0.0625
+    },
+    {
+     "kind": "chicken",
+     "at": [
+      169.5,
+      0,
+      -184
+     ],
+     "yaw": 90,
+     "scale": 0.0625
+    },
+    {
+     "kind": "chicken",
+     "at": [
+      183,
+      0,
+      -182
+     ],
+     "yaw": 90,
+     "scale": 0.0625
+    }
+   ]
+  },
+  {
+   "dur": 3.7,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      179,
+      -203.5,
+      -7.454
+     ],
+     "pose": "crouch_hide",
+     "face": "fear",
+     "act": [
+      {
+       "t": 0,
+       "pose": "crouch_hide",
+       "dur": 0.35,
+       "ease": "smooth"
+      },
+      {
+       "t": 0.1,
+       "face": "worry"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "rig": "medium",
+    "auto": false,
+    "az": 0,
+    "dist": 1
+   },
+   "fx": [
+    {
+     "type": "sparkles",
+     "on": "JJ",
+     "t": 0.05,
+     "color": [
+      255,
+      120,
+      200
+     ],
+     "seed": 262
+    }
+   ],
+   "light": "blocky-plain",
+   "gaze": {
+    "on": "JJ",
+    "who": []
+   },
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "chicken",
+     "at": [
+      184,
+      0,
+      -186
+     ],
+     "yaw": 90,
+     "scale": 0.0625
+    },
+    {
+     "kind": "chicken",
+     "at": [
+      169.5,
+      0,
+      -184
+     ],
+     "yaw": 90,
+     "scale": 0.0625
+    },
+    {
+     "kind": "chicken",
+     "at": [
+      183,
+      0,
+      -182
+     ],
+     "yaw": 90,
+     "scale": 0.0625
+    }
+   ]
+  },
+  {
+   "dur": 2.2,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      179,
+      -203.5,
+      -7.454
+     ],
+     "pose": "crouch_hide",
+     "face": "worry"
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "eye": [
+     180.272,
+     2.38,
+     -180.676
+    ],
+    "look": [
+     184,
+     0.9,
+     -186
+    ],
+    "fov": 45
+   },
+   "fx": [
+    {
+     "type": "hearts",
+     "on": "JJ",
+     "t": 1,
+     "dur": 1,
+     "rate": 2,
+     "at": [
+      184,
+      1.688,
+      -186
+     ],
+     "seed": 393
+    },
+    {
+     "type": "hearts",
+     "on": "JJ",
+     "t": 1.1,
+     "dur": 1,
+     "rate": 2,
+     "at": [
+      169.5,
+      1.688,
+      -184
+     ],
+     "seed": 394
+    },
+    {
+     "type": "hearts",
+     "on": "JJ",
+     "t": 1.2,
+     "dur": 1,
+     "rate": 2,
+     "at": [
+      183,
+      1.688,
+      -182
+     ],
+     "seed": 395
+    },
+    {
+     "type": "sparkles",
+     "on": "JJ",
+     "t": 0.05,
+     "color": [
+      255,
+      120,
+      200
+     ],
+     "seed": 396
+    }
+   ],
+   "light": "blocky-plain",
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "chicken",
+     "at": [
+      184,
+      0,
+      -186
+     ],
+     "yaw": 90,
+     "scale": 0.0625,
+     "t1": 0.1
+    },
+    {
+     "kind": "chicken_peck",
+     "at": [
+      184,
+      0,
+      -186
+     ],
+     "yaw": 90,
+     "scale": 0.0625,
+     "t0": 0.1,
+     "t1": 0.9
+    },
+    {
+     "kind": "chicken",
+     "at": [
+      184,
+      0,
+      -186
+     ],
+     "yaw": 90,
+     "scale": 0.0625,
+     "t0": 0.9,
+     "t1": 1.1
+    },
+    {
+     "kind": "chicken",
+     "at": [
+      184,
+      0,
+      -186
+     ],
+     "yaw": 90,
+     "scale": 0.0625,
+     "to": [
+      184,
+      0,
+      -186
+     ],
+     "tm": 1.1,
+     "dur": 0.35,
+     "ease": "linear",
+     "spin": 90,
+     "t0": 1.1,
+     "t1": 1.45
+    },
+    {
+     "kind": "chicken",
+     "at": [
+      184,
+      0,
+      -186
+     ],
+     "yaw": 180,
+     "scale": 0.0625,
+     "t0": 1.45
+    },
+    {
+     "kind": "chicken",
+     "at": [
+      169.5,
+      0,
+      -184
+     ],
+     "yaw": 90,
+     "scale": 0.0625,
+     "t1": 0.3
+    },
+    {
+     "kind": "chicken_peck",
+     "at": [
+      169.5,
+      0,
+      -184
+     ],
+     "yaw": 90,
+     "scale": 0.0625,
+     "t0": 0.3,
+     "t1": 1
+    },
+    {
+     "kind": "chicken",
+     "at": [
+      169.5,
+      0,
+      -184
+     ],
+     "yaw": 90,
+     "scale": 0.0625,
+     "t0": 1
+    },
+    {
+     "kind": "chicken",
+     "at": [
+      183,
+      0,
+      -182
+     ],
+     "yaw": 90,
+     "scale": 0.0625
+    }
+   ]
+  },
+  {
+   "dur": 2.2,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      179,
+      -203.5,
+      -7.454
+     ],
+     "pose": "crouch_hide",
+     "face": "worry",
+     "act": [
+      {
+       "t": 0.1,
+       "pose": "sneak",
+       "dur": 0.35,
+       "ease": "smooth"
+      },
+      {
+       "t": 0.2,
+       "walk": [
+        [
+         176,
+         -193
+        ]
+       ],
+       "dur": 1.8
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "rig": "medium",
+    "auto": false,
+    "az": 150,
+    "dist": 1
+   },
+   "fx": [
+    {
+     "type": "hearts",
+     "on": "JJ",
+     "t": 0.5,
+     "dur": 1.5,
+     "rate": 2,
+     "at": [
+      184,
+      1.688,
+      -186
+     ],
+     "seed": 524
+    },
+    {
+     "type": "sparkles",
+     "on": "JJ",
+     "t": 0.05,
+     "color": [
+      255,
+      120,
+      200
+     ],
+     "seed": 525
+    }
+   ],
+   "light": "blocky-plain",
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "chicken",
+     "at": [
+      184,
+      0,
+      -186
+     ],
+     "yaw": 180,
+     "scale": 0.0625,
+     "t1": 0.4
+    },
+    {
+     "kind": "chicken_step1",
+     "at": [
+      184,
+      0,
+      -186
+     ],
+     "yaw": 45,
+     "scale": 0.0625,
+     "to": [
+      183.444,
+      0,
+      -186.556
+     ],
+     "tm": 0.4,
+     "dur": 0.189,
+     "ease": "linear",
+     "t0": 0.4,
+     "t1": 0.589
+    },
+    {
+     "kind": "chicken_step2",
+     "at": [
+      183.444,
+      0,
+      -186.556
+     ],
+     "yaw": 45,
+     "scale": 0.0625,
+     "to": [
+      182.889,
+      0,
+      -187.111
+     ],
+     "tm": 0.589,
+     "dur": 0.189,
+     "ease": "linear",
+     "t0": 0.589,
+     "t1": 0.778
+    },
+    {
+     "kind": "chicken_step1",
+     "at": [
+      182.889,
+      0,
+      -187.111
+     ],
+     "yaw": 45,
+     "scale": 0.0625,
+     "to": [
+      182.333,
+      0,
+      -187.667
+     ],
+     "tm": 0.778,
+     "dur": 0.189,
+     "ease": "linear",
+     "t0": 0.778,
+     "t1": 0.967
+    },
+    {
+     "kind": "chicken_step2",
+     "at": [
+      182.333,
+      0,
+      -187.667
+     ],
+     "yaw": 45,
+     "scale": 0.0625,
+     "to": [
+      181.778,
+      0,
+      -188.222
+     ],
+     "tm": 0.967,
+     "dur": 0.189,
+     "ease": "linear",
+     "t0": 0.967,
+     "t1": 1.156
+    },
+    {
+     "kind": "chicken_step1",
+     "at": [
+      181.778,
+      0,
+      -188.222
+     ],
+     "yaw": 45,
+     "scale": 0.0625,
+     "to": [
+      181.222,
+      0,
+      -188.778
+     ],
+     "tm": 1.156,
+     "dur": 0.189,
+     "ease": "linear",
+     "t0": 1.156,
+     "t1": 1.344
+    },
+    {
+     "kind": "chicken_step2",
+     "at": [
+      181.222,
+      0,
+      -188.778
+     ],
+     "yaw": 45,
+     "scale": 0.0625,
+     "to": [
+      180.667,
+      0,
+      -189.333
+     ],
+     "tm": 1.344,
+     "dur": 0.189,
+     "ease": "linear",
+     "t0": 1.344,
+     "t1": 1.533
+    },
+    {
+     "kind": "chicken_step1",
+     "at": [
+      180.667,
+      0,
+      -189.333
+     ],
+     "yaw": 45,
+     "scale": 0.0625,
+     "to": [
+      180.111,
+      0,
+      -189.889
+     ],
+     "tm": 1.533,
+     "dur": 0.189,
+     "ease": "linear",
+     "t0": 1.533,
+     "t1": 1.722
+    },
+    {
+     "kind": "chicken_step2",
+     "at": [
+      180.111,
+      0,
+      -189.889
+     ],
+     "yaw": 45,
+     "scale": 0.0625,
+     "to": [
+      179.556,
+      0,
+      -190.444
+     ],
+     "tm": 1.722,
+     "dur": 0.189,
+     "ease": "linear",
+     "t0": 1.722,
+     "t1": 1.911
+    },
+    {
+     "kind": "chicken_step1",
+     "at": [
+      179.556,
+      0,
+      -190.444
+     ],
+     "yaw": 45,
+     "scale": 0.0625,
+     "to": [
+      179,
+      0,
+      -191
+     ],
+     "tm": 1.911,
+     "dur": 0.189,
+     "ease": "linear",
+     "t0": 1.911,
+     "t1": 2.1
+    },
+    {
+     "kind": "chicken",
+     "at": [
+      179,
+      0,
+      -191
+     ],
+     "yaw": 45,
+     "scale": 0.0625,
+     "t0": 2.1
+    },
+    {
+     "kind": "chicken",
+     "at": [
+      169.5,
+      0,
+      -184
+     ],
+     "yaw": 90,
+     "scale": 0.0625,
+     "t1": 0.5
+    },
+    {
+     "kind": "chicken_step1",
+     "at": [
+      169.5,
+      0,
+      -184
+     ],
+     "yaw": -47.49,
+     "scale": 0.0625,
+     "to": [
+      170.167,
+      0,
+      -184.611
+     ],
+     "tm": 0.5,
+     "dur": 0.189,
+     "ease": "linear",
+     "t0": 0.5,
+     "t1": 0.689
+    },
+    {
+     "kind": "chicken_step2",
+     "at": [
+      170.167,
+      0,
+      -184.611
+     ],
+     "yaw": -47.49,
+     "scale": 0.0625,
+     "to": [
+      170.833,
+      0,
+      -185.222
+     ],
+     "tm": 0.689,
+     "dur": 0.189,
+     "ease": "linear",
+     "t0": 0.689,
+     "t1": 0.878
+    },
+    {
+     "kind": "chicken_step1",
+     "at": [
+      170.833,
+      0,
+      -185.222
+     ],
+     "yaw": -47.49,
+     "scale": 0.0625,
+     "to": [
+      171.5,
+      0,
+      -185.833
+     ],
+     "tm": 0.878,
+     "dur": 0.189,
+     "ease": "linear",
+     "t0": 0.878,
+     "t1": 1.067
+    },
+    {
+     "kind": "chicken_step2",
+     "at": [
+      171.5,
+      0,
+      -185.833
+     ],
+     "yaw": -47.49,
+     "scale": 0.0625,
+     "to": [
+      172.167,
+      0,
+      -186.444
+     ],
+     "tm": 1.067,
+     "dur": 0.189,
+     "ease": "linear",
+     "t0": 1.067,
+     "t1": 1.256
+    },
+    {
+     "kind": "chicken_step1",
+     "at": [
+      172.167,
+      0,
+      -186.444
+     ],
+     "yaw": -47.49,
+     "scale": 0.0625,
+     "to": [
+      172.833,
+      0,
+      -187.056
+     ],
+     "tm": 1.256,
+     "dur": 0.189,
+     "ease": "linear",
+     "t0": 1.256,
+     "t1": 1.444
+    },
+    {
+     "kind": "chicken_step2",
+     "at": [
+      172.833,
+      0,
+      -187.056
+     ],
+     "yaw": -47.49,
+     "scale": 0.0625,
+     "to": [
+      173.5,
+      0,
+      -187.667
+     ],
+     "tm": 1.444,
+     "dur": 0.189,
+     "ease": "linear",
+     "t0": 1.444,
+     "t1": 1.633
+    },
+    {
+     "kind": "chicken_step1",
+     "at": [
+      173.5,
+      0,
+      -187.667
+     ],
+     "yaw": -47.49,
+     "scale": 0.0625,
+     "to": [
+      174.167,
+      0,
+      -188.278
+     ],
+     "tm": 1.633,
+     "dur": 0.189,
+     "ease": "linear",
+     "t0": 1.633,
+     "t1": 1.822
+    },
+    {
+     "kind": "chicken_step2",
+     "at": [
+      174.167,
+      0,
+      -188.278
+     ],
+     "yaw": -47.49,
+     "scale": 0.0625,
+     "to": [
+      174.833,
+      0,
+      -188.889
+     ],
+     "tm": 1.822,
+     "dur": 0.189,
+     "ease": "linear",
+     "t0": 1.822,
+     "t1": 2.011
+    },
+    {
+     "kind": "chicken_step1",
+     "at": [
+      174.833,
+      0,
+      -188.889
+     ],
+     "yaw": -47.49,
+     "scale": 0.0625,
+     "to": [
+      175.5,
+      0,
+      -189.5
+     ],
+     "tm": 2.011,
+     "dur": 0.189,
+     "ease": "linear",
+     "t0": 2.011
+    },
+    {
+     "kind": "chicken",
+     "at": [
+      183,
+      0,
+      -182
+     ],
+     "yaw": 90,
+     "scale": 0.0625,
+     "t1": 0.6
+    },
+    {
+     "kind": "chicken_step1",
+     "at": [
+      183,
+      0,
+      -182
+     ],
+     "yaw": 26.565,
+     "scale": 0.0625,
+     "to": [
+      182.667,
+      0,
+      -182.667
+     ],
+     "tm": 0.6,
+     "dur": 0.189,
+     "ease": "linear",
+     "t0": 0.6,
+     "t1": 0.789
+    },
+    {
+     "kind": "chicken_step2",
+     "at": [
+      182.667,
+      0,
+      -182.667
+     ],
+     "yaw": 26.565,
+     "scale": 0.0625,
+     "to": [
+      182.333,
+      0,
+      -183.333
+     ],
+     "tm": 0.789,
+     "dur": 0.189,
+     "ease": "linear",
+     "t0": 0.789,
+     "t1": 0.978
+    },
+    {
+     "kind": "chicken_step1",
+     "at": [
+      182.333,
+      0,
+      -183.333
+     ],
+     "yaw": 26.565,
+     "scale": 0.0625,
+     "to": [
+      182,
+      0,
+      -184
+     ],
+     "tm": 0.978,
+     "dur": 0.189,
+     "ease": "linear",
+     "t0": 0.978,
+     "t1": 1.167
+    },
+    {
+     "kind": "chicken_step2",
+     "at": [
+      182,
+      0,
+      -184
+     ],
+     "yaw": 26.565,
+     "scale": 0.0625,
+     "to": [
+      181.667,
+      0,
+      -184.667
+     ],
+     "tm": 1.167,
+     "dur": 0.189,
+     "ease": "linear",
+     "t0": 1.167,
+     "t1": 1.356
+    },
+    {
+     "kind": "chicken_step1",
+     "at": [
+      181.667,
+      0,
+      -184.667
+     ],
+     "yaw": 26.565,
+     "scale": 0.0625,
+     "to": [
+      181.333,
+      0,
+      -185.333
+     ],
+     "tm": 1.356,
+     "dur": 0.189,
+     "ease": "linear",
+     "t0": 1.356,
+     "t1": 1.544
+    },
+    {
+     "kind": "chicken_step2",
+     "at": [
+      181.333,
+      0,
+      -185.333
+     ],
+     "yaw": 26.565,
+     "scale": 0.0625,
+     "to": [
+      181,
+      0,
+      -186
+     ],
+     "tm": 1.544,
+     "dur": 0.189,
+     "ease": "linear",
+     "t0": 1.544,
+     "t1": 1.733
+    },
+    {
+     "kind": "chicken_step1",
+     "at": [
+      181,
+      0,
+      -186
+     ],
+     "yaw": 26.565,
+     "scale": 0.0625,
+     "to": [
+      180.667,
+      0,
+      -186.667
+     ],
+     "tm": 1.733,
+     "dur": 0.189,
+     "ease": "linear",
+     "t0": 1.733,
+     "t1": 1.922
+    },
+    {
+     "kind": "chicken_step2",
+     "at": [
+      180.667,
+      0,
+      -186.667
+     ],
+     "yaw": 26.565,
+     "scale": 0.0625,
+     "to": [
+      180.333,
+      0,
+      -187.333
+     ],
+     "tm": 1.922,
+     "dur": 0.189,
+     "ease": "linear",
+     "t0": 1.922,
+     "t1": 2.111
+    },
+    {
+     "kind": "chicken_step1",
+     "at": [
+      180.333,
+      0,
+      -187.333
+     ],
+     "yaw": 26.565,
+     "scale": 0.0625,
+     "to": [
+      180.176,
+      0,
+      -187.647
+     ],
+     "tm": 2.111,
+     "dur": 0.089,
+     "ease": "linear",
+     "t0": 2.111
+    }
+   ]
+  },
+  {
+   "dur": 1.3333333333333333,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "MIK": {
+     "place": [
+      173,
+      -199.5,
+      2.268
+     ],
+     "pose": "crouch_hide",
+     "face": "fear",
+     "act": [
+      {
+       "t": 0.2,
+       "face": "laugh"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "MIK",
+    "rig": "medium",
+    "auto": false,
+    "az": 85,
+    "dist": 1
+   },
+   "light": "blocky-plain",
+   "gaze": {
+    "on": "MIK",
+    "who": []
+   },
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "chicken",
+     "at": [
+      179,
+      0,
+      -191
+     ],
+     "yaw": 45,
+     "scale": 0.0625
+    },
+    {
+     "kind": "chicken",
+     "at": [
+      175.5,
+      0,
+      -189.5
+     ],
+     "yaw": -47.49,
+     "scale": 0.0625
+    },
+    {
+     "kind": "chicken",
+     "at": [
+      180,
+      0,
+      -188
+     ],
+     "yaw": 26.565,
+     "scale": 0.0625
+    }
+   ]
+  },
+  {
+   "dur": 1.6,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "MIK": {
+     "place": [
+      173,
+      -199.5,
+      2.268
+     ],
+     "pose": "crouch_hide",
+     "face": "fear",
+     "act": [
+      {
+       "t": -1.133,
+       "face": "laugh"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "MIK",
+    "rig": "close",
+    "auto": false,
+    "az": -20,
+    "dist": 0.9
+   },
+   "light": "blocky-plain",
+   "gaze": {
+    "on": "MIK",
+    "who": []
+   },
+   "continued": true,
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "chicken",
+     "at": [
+      179,
+      0,
+      -191
+     ],
+     "yaw": 45,
+     "scale": 0.0625
+    },
+    {
+     "kind": "chicken",
+     "at": [
+      175.5,
+      0,
+      -189.5
+     ],
+     "yaw": -47.49,
+     "scale": 0.0625
+    },
+    {
+     "kind": "chicken",
+     "at": [
+      180,
+      0,
+      -188
+     ],
+     "yaw": 26.565,
+     "scale": 0.0625
+    }
+   ]
+  },
+  {
+   "dur": 1.4,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "MIK": {
+     "place": [
+      173,
+      -199.5,
+      2.268
+     ],
+     "pose": "crouch_hide",
+     "face": "fear",
+     "act": [
+      {
+       "t": -2.733,
+       "face": "laugh"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "MIK",
+    "rig": "face",
+    "auto": false,
+    "az": 14,
+    "dist": 1.1,
+    "aim": -0.45
+   },
+   "light": "blocky-plain",
+   "gaze": {
+    "on": "MIK",
+    "who": []
+   },
+   "continued": true,
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "chicken",
+     "at": [
+      179,
+      0,
+      -191
+     ],
+     "yaw": 45,
+     "scale": 0.0625
+    },
+    {
+     "kind": "chicken",
+     "at": [
+      175.5,
+      0,
+      -189.5
+     ],
+     "yaw": -47.49,
+     "scale": 0.0625
+    },
+    {
+     "kind": "chicken",
+     "at": [
+      180,
+      0,
+      -188
+     ],
+     "yaw": 26.565,
+     "scale": 0.0625
+    }
+   ]
+  },
+  {
+   "dur": 2.2,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "FARM": {
+     "place": [
+      160,
+      -176,
+      -90
+     ],
+     "pose": "stand_neutral",
+     "face": "calm",
+     "props": [
+      {
+       "kind": "pumpkin",
+       "hand": "Right"
+      }
+     ],
+     "act": [
+      {
+       "t": 0,
+       "walk": [
+        [
+         172,
+         -190
+        ]
+       ],
+       "dur": 1.3
+      },
+      {
+       "t": 0.6,
+       "face": "love"
+      },
+      {
+       "t": 1.1,
+       "pose": "kneel_beg",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
+     ]
+    },
+    "JJ": {
+     "place": [
+      176,
+      -193,
+      164.055
+     ],
+     "pose": "sneak",
+     "face": "worry"
+    }
+   },
+   "cam": {
+    "on": "FARM",
+    "rig": "wide",
+    "auto": false,
+    "az": 30,
+    "dist": 0.78
+   },
+   "fx": [
+    {
+     "type": "hearts",
+     "on": "FARM",
+     "t": 0.7,
+     "dur": 1.4,
+     "rate": 3,
+     "seed": 1048
+    },
+    {
+     "type": "sparkles",
+     "on": "JJ",
+     "t": 0.05,
+     "color": [
+      255,
+      120,
+      200
+     ],
+     "seed": 1049
+    }
+   ],
+   "light": "blocky-plain",
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "chicken",
+     "at": [
+      179,
+      0,
+      -191
+     ],
+     "yaw": 45,
+     "scale": 0.0625
+    },
+    {
+     "kind": "chicken",
+     "at": [
+      175.5,
+      0,
+      -189.5
+     ],
+     "yaw": -47.49,
+     "scale": 0.0625
+    },
+    {
+     "kind": "chicken",
+     "at": [
+      180,
+      0,
+      -188
+     ],
+     "yaw": 26.565,
+     "scale": 0.0625
+    }
+   ]
+  },
+  {
+   "dur": 1.7,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      176,
+      -193,
+      164.055
+     ],
+     "pose": "sneak",
+     "face": "worry",
+     "act": [
+      {
+       "t": 0.1,
+       "face": "fear"
+      }
+     ]
+    },
+    "FARM": {
+     "place": [
+      172,
+      -190,
+      -53.13
+     ],
+     "pose": "kneel_beg",
+     "face": "love",
+     "props": [
+      {
+       "kind": "pumpkin",
+       "hand": "Right"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "rig": "close",
+    "auto": false,
+    "az": 20,
+    "dist": 0.9
+   },
+   "fx": [
+    {
+     "type": "sparkles",
+     "on": "JJ",
+     "t": 0.05,
+     "color": [
+      255,
+      120,
+      200
+     ],
+     "seed": 1179
+    },
+    {
+     "type": "sweat",
+     "on": "JJ",
+     "t": 0.1,
+     "key": "face fear",
+     "auto": true,
+     "seed": 1180
+    }
+   ],
+   "light": "blocky-plain",
+   "gaze": {
+    "on": "JJ",
+    "who": [
+     "FARM"
+    ]
+   },
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "chicken",
+     "at": [
+      179,
+      0,
+      -191
+     ],
+     "yaw": 45,
+     "scale": 0.0625
+    },
+    {
+     "kind": "chicken",
+     "at": [
+      175.5,
+      0,
+      -189.5
+     ],
+     "yaw": -47.49,
+     "scale": 0.0625
+    },
+    {
+     "kind": "chicken",
+     "at": [
+      180,
+      0,
+      -188
+     ],
+     "yaw": 26.565,
+     "scale": 0.0625
+    }
+   ]
+  },
+  {
+   "dur": 1.8333333333333333,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      176,
+      -193,
+      164.055
+     ],
+     "pose": "sneak",
+     "face": "worry",
+     "act": [
+      {
+       "t": -1.6,
+       "face": "fear"
+      }
+     ]
+    },
+    "FARM": {
+     "place": [
+      172,
+      -190,
+      -53.13
+     ],
+     "pose": "kneel_beg",
+     "face": "love",
+     "props": [
+      {
+       "kind": "pumpkin",
+       "hand": "Right"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "rig": "face",
+    "auto": false,
+    "az": -14,
+    "dist": 1.1,
+    "aim": -0.45
+   },
+   "light": "blocky-plain",
+   "gaze": {
+    "on": "JJ",
+    "who": [
+     "FARM"
+    ]
+   },
+   "continued": true,
+   "fx": [
+    {
+     "type": "sparkles",
+     "on": "JJ",
+     "t": -1.65,
+     "color": [
+      255,
+      120,
+      200
+     ],
+     "seed": 1179
+    },
+    {
+     "type": "sweat",
+     "on": "JJ",
+     "t": -1.6,
+     "key": "face fear",
+     "auto": true,
+     "seed": 1180
+    }
+   ],
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "chicken",
+     "at": [
+      179,
+      0,
+      -191
+     ],
+     "yaw": 45,
+     "scale": 0.0625
+    },
+    {
+     "kind": "chicken",
+     "at": [
+      175.5,
+      0,
+      -189.5
+     ],
+     "yaw": -47.49,
+     "scale": 0.0625
+    },
+    {
+     "kind": "chicken",
+     "at": [
+      180,
+      0,
+      -188
+     ],
+     "yaw": 26.565,
+     "scale": 0.0625
+    }
+   ]
+  },
+  {
+   "dur": 2,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "COP": {
+     "place": [
+      200,
+      -180,
+      90
+     ],
+     "pose": "squeezed",
+     "face": "love",
+     "props": [
+      {
+       "kind": "flower",
+       "hand": "Right"
+      }
+     ],
+     "act": [
+      {
+       "t": 0.3,
+       "cycle": "shake",
+       "cdur": 1.4
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "COP",
+    "rig": "close",
+    "auto": false,
+    "az": 20,
+    "dist": 0.9
+   },
+   "fx": [
+    {
+     "type": "sweat",
+     "on": "COP",
+     "t": 0.5,
+     "seed": 1441
+    }
+   ],
+   "light": "blocky-plain",
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "chicken",
+     "at": [
+      179,
+      0,
+      -191
+     ],
+     "yaw": 45,
+     "scale": 0.0625
+    },
+    {
+     "kind": "chicken",
+     "at": [
+      175.5,
+      0,
+      -189.5
+     ],
+     "yaw": -47.49,
+     "scale": 0.0625
+    },
+    {
+     "kind": "chicken",
+     "at": [
+      180,
+      0,
+      -188
+     ],
+     "yaw": 26.565,
+     "scale": 0.0625
+    }
+   ]
+  },
+  {
+   "dur": 1.9,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "MIK": {
+     "place": [
+      173,
+      -199.5,
+      2.268
+     ],
+     "pose": "crouch_hide",
+     "face": "laugh",
+     "act": [
+      {
+       "t": 0.2,
+       "face": "surprise"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "MIK",
+    "rig": "face",
+    "auto": false,
+    "az": -14,
+    "dist": 1.1,
+    "aim": -0.45
+   },
+   "fx": [
+    {
+     "type": "emote",
+     "on": "MIK",
+     "t": 0.3,
+     "icon": "idea",
+     "dur": 0.8,
+     "seed": 1572
+    }
+   ],
+   "light": "blocky-plain",
+   "gaze": {
+    "on": "MIK",
+    "who": []
+   },
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "chicken",
+     "at": [
+      179,
+      0,
+      -191
+     ],
+     "yaw": 45,
+     "scale": 0.0625
+    },
+    {
+     "kind": "chicken",
+     "at": [
+      175.5,
+      0,
+      -189.5
+     ],
+     "yaw": -47.49,
+     "scale": 0.0625
+    },
+    {
+     "kind": "chicken",
+     "at": [
+      180,
+      0,
+      -188
+     ],
+     "yaw": 26.565,
+     "scale": 0.0625
+    }
+   ]
+  },
+  {
+   "dur": 1.9,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "MIK": {
+     "place": [
+      173,
+      -199.5,
+      2.268
+     ],
+     "pose": "crouch_hide",
+     "face": "laugh",
+     "act": [
+      {
+       "t": -1.7,
+       "face": "surprise"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "MIK",
+    "rig": "close",
+    "auto": false,
+    "az": 20,
+    "dist": 0.9
+   },
+   "light": "blocky-plain",
+   "gaze": {
+    "on": "MIK",
+    "who": []
+   },
+   "continued": true,
+   "fx": [
+    {
+     "type": "emote",
+     "on": "MIK",
+     "t": -1.6,
+     "icon": "idea",
+     "dur": 0.8,
+     "seed": 1572
+    }
+   ],
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "chicken",
+     "at": [
+      179,
+      0,
+      -191
+     ],
+     "yaw": 45,
+     "scale": 0.0625
+    },
+    {
+     "kind": "chicken",
+     "at": [
+      175.5,
+      0,
+      -189.5
+     ],
+     "yaw": -47.49,
+     "scale": 0.0625
+    },
+    {
+     "kind": "chicken",
+     "at": [
+      180,
+      0,
+      -188
+     ],
+     "yaw": 26.565,
+     "scale": 0.0625
+    }
+   ]
+  },
+  {
+   "dur": 2.2,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      176,
+      -193,
+      164.055
+     ],
+     "pose": "sneak",
+     "face": "fear",
+     "act": [
+      {
+       "t": 0,
+       "walk": [
+        [
+         180.5,
+         -202
+        ],
+        [
+         186,
+         -204
+        ],
+        [
+         188.5,
+         -214
+        ]
+       ],
+       "dur": 2,
+       "gait": "run"
+      },
+      {
+       "t": 1.2,
+       "lift": 1.2,
+       "dur": 0.5
+      }
+     ]
+    },
+    "MIK": {
+     "place": [
+      173,
+      -199.5,
+      2.268
+     ],
+     "pose": "crouch_hide",
+     "face": "surprise",
+     "act": [
+      {
+       "t": 0.1,
+       "walk": [
+        [
+         178,
+         -201.5
+        ],
+        [
+         189.5,
+         -205
+        ],
+        [
+         192,
+         -214
+        ]
+       ],
+       "dur": 2,
+       "gait": "run"
+      },
+      {
+       "t": 1.3,
+       "lift": 1.2,
+       "dur": 0.5
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "rig": "wide",
+    "auto": false,
+    "az": 180,
+    "dist": 0.78
+   },
+   "fx": [
+    {
+     "type": "sparkles",
+     "on": "JJ",
+     "t": 0.05,
+     "color": [
+      255,
+      120,
+      200
+     ],
+     "seed": 1834
+    },
+    {
+     "type": "crumbs",
+     "on": "JJ",
+     "t": 0.05,
+     "tex": "grass_block_top",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 1835
+    },
+    {
+     "type": "kick",
+     "on": "JJ",
+     "t": 0.15,
+     "dur": 1.85,
+     "tex": "grass_block_top",
+     "key": "run",
+     "auto": true,
+     "seed": 1836
+    },
+    {
+     "type": "crumbs",
+     "on": "MIK",
+     "t": 0.15,
+     "tex": "grass_block_top",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 1837
+    },
+    {
+     "type": "kick",
+     "on": "MIK",
+     "t": 0.25,
+     "dur": 1.85,
+     "tex": "grass_block_top",
+     "key": "run",
+     "auto": true,
+     "seed": 1838
+    },
+    {
+     "type": "land",
+     "on": "JJ",
+     "t": 1.7,
+     "power": 1,
+     "tex": "grass_block_top",
+     "key": "land",
+     "auto": true,
+     "seed": 1839
+    },
+    {
+     "type": "land",
+     "on": "MIK",
+     "t": 1.8,
+     "power": 1,
+     "tex": "grass_block_top",
+     "key": "land",
+     "auto": true,
+     "seed": 1840
+    },
+    {
+     "type": "dust",
+     "on": "JJ",
+     "t": 2,
+     "tex": "grass_block_top",
+     "count": 3,
+     "key": "brake",
+     "auto": true,
+     "seed": 1841
+    }
+   ],
+   "light": "blocky-plain",
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "chicken",
+     "at": [
+      179,
+      0,
+      -191
+     ],
+     "yaw": 45,
+     "scale": 0.0625,
+     "t1": 0.4
+    },
+    {
+     "kind": "chicken_step1",
+     "at": [
+      179,
+      0,
+      -191
+     ],
+     "yaw": -3.013,
+     "scale": 0.0625,
+     "to": [
+      179.038,
+      0,
+      -191.731
+     ],
+     "tm": 0.4,
+     "dur": 0.123,
+     "ease": "linear",
+     "t0": 0.4,
+     "t1": 0.523
+    },
+    {
+     "kind": "chicken_step2",
+     "at": [
+      179.038,
+      0,
+      -191.731
+     ],
+     "yaw": -3.013,
+     "scale": 0.0625,
+     "to": [
+      179.077,
+      0,
+      -192.462
+     ],
+     "tm": 0.523,
+     "dur": 0.123,
+     "ease": "linear",
+     "t0": 0.523,
+     "t1": 0.646
+    },
+    {
+     "kind": "chicken_step1",
+     "at": [
+      179.077,
+      0,
+      -192.462
+     ],
+     "yaw": -3.013,
+     "scale": 0.0625,
+     "to": [
+      179.115,
+      0,
+      -193.192
+     ],
+     "tm": 0.646,
+     "dur": 0.123,
+     "ease": "linear",
+     "t0": 0.646,
+     "t1": 0.769
+    },
+    {
+     "kind": "chicken_step2",
+     "at": [
+      179.115,
+      0,
+      -193.192
+     ],
+     "yaw": -3.013,
+     "scale": 0.0625,
+     "to": [
+      179.154,
+      0,
+      -193.923
+     ],
+     "tm": 0.769,
+     "dur": 0.123,
+     "ease": "linear",
+     "t0": 0.769,
+     "t1": 0.892
+    },
+    {
+     "kind": "chicken_step1",
+     "at": [
+      179.154,
+      0,
+      -193.923
+     ],
+     "yaw": -3.013,
+     "scale": 0.0625,
+     "to": [
+      179.192,
+      0,
+      -194.654
+     ],
+     "tm": 0.892,
+     "dur": 0.123,
+     "ease": "linear",
+     "t0": 0.892,
+     "t1": 1.015
+    },
+    {
+     "kind": "chicken_step2",
+     "at": [
+      179.192,
+      0,
+      -194.654
+     ],
+     "yaw": -3.013,
+     "scale": 0.0625,
+     "to": [
+      179.231,
+      0,
+      -195.385
+     ],
+     "tm": 1.015,
+     "dur": 0.123,
+     "ease": "linear",
+     "t0": 1.015,
+     "t1": 1.138
+    },
+    {
+     "kind": "chicken_step1",
+     "at": [
+      179.231,
+      0,
+      -195.385
+     ],
+     "yaw": -3.013,
+     "scale": 0.0625,
+     "to": [
+      179.269,
+      0,
+      -196.115
+     ],
+     "tm": 1.138,
+     "dur": 0.123,
+     "ease": "linear",
+     "t0": 1.138,
+     "t1": 1.262
+    },
+    {
+     "kind": "chicken_step2",
+     "at": [
+      179.269,
+      0,
+      -196.115
+     ],
+     "yaw": -3.013,
+     "scale": 0.0625,
+     "to": [
+      179.308,
+      0,
+      -196.846
+     ],
+     "tm": 1.262,
+     "dur": 0.123,
+     "ease": "linear",
+     "t0": 1.262,
+     "t1": 1.385
+    },
+    {
+     "kind": "chicken_step1",
+     "at": [
+      179.308,
+      0,
+      -196.846
+     ],
+     "yaw": -3.013,
+     "scale": 0.0625,
+     "to": [
+      179.346,
+      0,
+      -197.577
+     ],
+     "tm": 1.385,
+     "dur": 0.123,
+     "ease": "linear",
+     "t0": 1.385,
+     "t1": 1.508
+    },
+    {
+     "kind": "chicken_step2",
+     "at": [
+      179.346,
+      0,
+      -197.577
+     ],
+     "yaw": -3.013,
+     "scale": 0.0625,
+     "to": [
+      179.385,
+      0,
+      -198.308
+     ],
+     "tm": 1.508,
+     "dur": 0.123,
+     "ease": "linear",
+     "t0": 1.508,
+     "t1": 1.631
+    },
+    {
+     "kind": "chicken_step1",
+     "at": [
+      179.385,
+      0,
+      -198.308
+     ],
+     "yaw": -3.013,
+     "scale": 0.0625,
+     "to": [
+      179.423,
+      0,
+      -199.038
+     ],
+     "tm": 1.631,
+     "dur": 0.123,
+     "ease": "linear",
+     "t0": 1.631,
+     "t1": 1.754
+    },
+    {
+     "kind": "chicken_step2",
+     "at": [
+      179.423,
+      0,
+      -199.038
+     ],
+     "yaw": -3.013,
+     "scale": 0.0625,
+     "to": [
+      179.462,
+      0,
+      -199.769
+     ],
+     "tm": 1.754,
+     "dur": 0.123,
+     "ease": "linear",
+     "t0": 1.754,
+     "t1": 1.877
+    },
+    {
+     "kind": "chicken_step1",
+     "at": [
+      179.462,
+      0,
+      -199.769
+     ],
+     "yaw": -3.013,
+     "scale": 0.0625,
+     "to": [
+      179.5,
+      0,
+      -200.5
+     ],
+     "tm": 1.877,
+     "dur": 0.123,
+     "ease": "linear",
+     "t0": 1.877,
+     "t1": 2
+    },
+    {
+     "kind": "chicken",
+     "at": [
+      179.5,
+      0,
+      -200.5
+     ],
+     "yaw": -3.013,
+     "scale": 0.0625,
+     "t0": 2
+    },
+    {
+     "kind": "chicken",
+     "at": [
+      175.5,
+      0,
+      -189.5
+     ],
+     "yaw": -47.49,
+     "scale": 0.0625
+    },
+    {
+     "kind": "chicken",
+     "at": [
+      180,
+      0,
+      -188
+     ],
+     "yaw": 26.565,
+     "scale": 0.0625
+    }
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "t": 2.58,
+   "who": "JJ",
+   "text": "Hay. Nobody smells anything in hay.",
+   "voice": "E:/ai-voice/work/ep9/takes/0d58ba4820ff1a6b8055.wav",
+   "sub": false
+  },
+  {
+   "t": 10.68,
+   "who": "MIK",
+   "text": "JJ. Don't look now. You have a fan club.",
+   "voice": "E:/ai-voice/work/ep9/takes/1a45118938abddf95b57.wav",
+   "sub": false
+  },
+  {
+   "t": 17.213,
+   "who": "JJ",
+   "text": "No, thank you! I don't want your pumpkin!",
+   "voice": "E:/ai-voice/work/ep9/takes/0830eed669599492945d.wav",
+   "sub": false
+  },
+  {
+   "t": 22.747,
+   "who": "MIK",
+   "text": "The mine! Nobody can smell you underground!",
+   "voice": "E:/ai-voice/work/ep9/takes/6bbc40223fb6f20e7ba7.wav",
+   "sub": false
+  }
+ ],
+ "captions": [],
+ "audio": {
+  "sources": {
+   "game": "E:/Манйкрафт Анимации Майзен/series/sounds",
+   "voice": "E:/ai-voice/work/ep9"
+  },
+  "cues": [
+   {
+    "t": 1.6,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/harp2.ogg",
+    "gain": -10
+   },
+   {
+    "t": 6.3,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/harp2.ogg",
+    "gain": -10
+   },
+   {
+    "t": 8.4,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/harp2.ogg",
+    "gain": -10
+   },
+   {
+    "t": 15.433,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/mob/villager/idle1.ogg",
+    "gain": -5
+   },
+   {
+    "t": 20.967,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/mob/villager/idle3.ogg",
+    "gain": -5
+   },
+   {
+    "t": 21.467,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/dig/wood2.ogg",
+    "gain": -6
+   },
+   {
+    "t": 26.567,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/harp2.ogg",
+    "gain": -10
+   }
+  ]
+ },
+ "lens": "hold",
+ "accept": [
+  {
+   "gap": "slide JJ@9",
+   "why": "резкая смена позы: ступни сдвигаются на долю шага"
+  },
+  {
+   "gap": "slide JJ@8",
+   "why": "резкая смена позы: ступни сдвигаются на долю шага"
+  },
+  {
+   "gap": "slide FARM@8",
+   "why": "фермер подходит и падает на колени с тыквой (kneel_beg): ступни уходят назад при посадке"
+  }
+ ],
+ "_steps": [
+  {
+   "id": "1",
+   "t": 0
+  }
+ ],
+ "_notes": [
+  "план 5: длинный план с репликой разрезан на 1.33 с ракурсом medium",
+  "план 6: длинный план с репликой разрезан на 2.93 с ракурсом close",
+  "план 9: длинный план с репликой разрезан на 1.70 с ракурсом close",
+  "план 12: длинный план с репликой разрезан на 1.90 с ракурсом medium"
+ ],
+ "_beatOf": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  4,
+  4,
+  5,
+  6,
+  6,
+  7,
+  8,
+  8,
+  9
+ ],
+ "shown": [
+  "town"
+ ],
+ "water": [
+  {
+   "id": "river",
+   "area": [
+    1150,
+    65,
+    1352.5,
+    85
+   ],
+   "top": 0
+  }
+ ],
+ "title": "Ферма: куры идут следом"
+}

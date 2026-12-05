@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sancho Studio — AI 3D Animation &amp; Asset Suite</title>
+  <link rel="icon" type="image/png" href="/icon.png">
+  <link rel="stylesheet" href="/style.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/vendor/three/build/three.module.js",
+      "three/addons/": "/vendor/three/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar">
+      <div class="brand-lockup">
+        <img class="brand-icon" src="/icon.svg" alt="Sancho Studio">
+        <div class="brand-text">
+          <div class="brand-name">Sancho Studio</div>
+          <div class="brand-sub" data-i18n="brandSub">3D Animation OS · Pro</div>
+        </div>
+      </div>
+
+      <nav class="nav-list" id="navList">
+        <button class="nav-item active" data-tab="overview">
+          <span class="nav-ico">◈</span>
+          <span data-i18n="navOverview">Дашборд</span>
+        </button>
+        <button class="nav-item" data-tab="studio3d">
+          <span class="nav-ico">⬡</span>
+          <span data-i18n="nav3d">3D-Студия</span>
+          <span class="nav-pill emerald">0 ₽</span>
+        </button>
+        <button class="nav-item" data-tab="prompts">
+          <span class="nav-ico">✦</span>
+          <span data-i18n="navPrompts">Промпт-Движок</span>
+          <span class="nav-pill amber" id="navGatePill">19/19</span>
+        </button>
+        <button class="nav-item" data-tab="cinema">
+          <span class="nav-ico">▶</span>
+          <span data-i18n="navCinema">Кинозал · 60fps</span>
+          <span class="nav-pill indigo">9/9</span>
+        </button>
+        <button class="nav-item" data-tab="pipeline">
+          <span class="nav-ico">⟐</span>
+          <span data-i18n="navPipeline">Конвейер и Сцены</span>
+        </button>
+        <button class="nav-item" data-tab="library">
+          <span class="nav-ico">▦</span>
+          <span data-i18n="navLibrary">Склад и Звук</span>
+        </button>
+        <div class="nav-sep"></div>
+        <button class="nav-item pitch-nav" data-tab="pitch">
+          <span class="nav-ico">★</span>
+          <span data-i18n="navPitch">Для продажи · ROI</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="engine-pulse">
+          <span class="dot live"></span>
+          <div>
+            <div class="pulse-title" data-i18n="localGpu">Локальный GPU · 0 кредитов</div>
+            <div class="pulse-meta" id="sideSysMeta">Blender 4.5.9 · WebGPU · Node</div>
+          </div>
+        </div>
+        <div class="ver-row">
+          <span>Sancho Studio v1.0 Pro</span>
+          <span class="mono">Win · macOS</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="top-left">
+          <h1 id="pageTitle" data-i18n="navOverview">Дашборд</h1>
+          <div class="live-badges">
+            <span class="status-chip ok" id="topGateChip">Gate 19/19</span>
+            <span class="status-chip ok" id="topMotionChip">Motion 9/9</span>
+            <span class="status-chip info" id="topGpuChip">GPU Ready</span>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button class="ghost-btn" id="btnDemoMode" title="Скрыть технические пути для презентации клиенту">
+            <span>◎</span> <span data-i18n="demoMode">Демо клиенту</span>
+          </button>
+          <button class="ghost-btn" id="btnLang">RU / EN</button>
+          <button class="ghost-btn" id="btnTheme" title="Светлая / Тёмная тема">◐</button>
+          <button class="primary-btn" id="btnQuickCreate" data-i18n="quick3d">+ 3D-ассет (0 ₽)</button>
+        </div>
+      </header>
+
+      <main class="content" id="content">
+        <!-- TAB 1: OVERVIEW -->
+        <section class="tab-panel active" id="tab-overview"></section>
+
+        <!-- TAB 2: 3D ASSET STUDIO (LOCAL MESHY REPLACEMENT) -->
+        <section class="tab-panel" id="tab-studio3d"></section>
+
+        <!-- TAB 3: SELF-EVOLVING PROMPT ENGINE -->
+        <section class="tab-panel" id="tab-prompts"></section>
+
+        <!-- TAB 4: CINEMA PLAYER & 9/9 MOTION-REF BENCHMARK -->
+        <section class="tab-panel" id="tab-cinema"></section>
+
+        <!-- TAB 5: PIPELINE, ACTS & STAGE.VALIDATE -->
+        <section class="tab-panel" id="tab-pipeline"></section>
+
+        <!-- TAB 6: ASSET, SKIN & AUTHENTIC SOUND LIBRARY -->
+        <section class="tab-panel" id="tab-library"></section>
+
+        <!-- TAB 7: COMMERCIAL SALES PITCH & ROI CALCULATOR -->
+        <section class="tab-panel" id="tab-pitch"></section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div class="modal-backdrop" id="lightbox" hidden>
+    <div class="modal-box">
+      <div class="modal-head">
+        <span id="lightboxTitle">Просмотр</span>
+        <button class="ghost-btn" id="lightboxClose">✕</button>
+      </div>
+      <div class="modal-body" id="lightboxBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toasts" id="toasts"></div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

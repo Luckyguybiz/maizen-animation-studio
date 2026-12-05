@@ -3,7 +3,9 @@
 // evaluate и слои render-blocky). Камера плана или свободная, подписи героев, реплика под картинкой, шкала с планами,
 // репликами и заметками, список планов. Файл плана изменился: вид перезагружается сам, место в сцене сохраняется.
 import * as THREE from 'three';
-import { World } from '@sancho/render/browser/world.ts';
+import * as WorldMod from '@sancho/render/browser/world.ts';
+const { World } = WorldMod;
+const ENGINE_PRESETS = WorldMod.ENGINE_PRESETS || {};
 import { $, $$, h, fill, icon, api, toast, fmtT, fmtDur, clock, when, ago, plural, sessionChip, STATUS, STATUS_COLOR, lbImage, lbText } from './util.js';
 
 const CHUNK_SEC = 1;          // кадры приходят пачками по секунде
@@ -30,13 +32,29 @@ export function createStageView(root, ctx) {
   const camSeg = h('div', { class: 'seg', title: 'камера (C)' },
     h('button', { class: 'on', dataset: { cam: 'plan' }, onclick: () => setCam('plan') }, 'камера плана'),
     h('button', { dataset: { cam: 'free' }, onclick: () => setCam('free') }, 'свободная'));
+  let liveEngine = 'auto';
+  const setLiveEngine = (mode) => {
+    liveEngine = mode;
+    for (const b of engSeg.querySelectorAll('button')) b.classList.toggle('on', b.dataset.eng === mode);
+    if (P.world && ENGINE_PRESETS[mode] && typeof P.world.setTune === 'function') {
+      P.world.setTune(ENGINE_PRESETS[mode]);
+      P.drawn = -1;
+      draw();
+      toast(`Живой предпросмотр: движок ${mode === 'v2' ? 'v2 (шейдеры Blender/Ligabka)' : 'v1 (классика Takuto)'}`, 'ok');
+    } else if (P.world) {
+      toast('Переключение v2 шейдеров доступно на ветке движка work/v2-styles', 'info');
+    }
+  };
+  const engSeg = h('div', { class: 'seg', title: 'живое переключение шейдеров v1 ↔ v2 прямо в сцене' },
+    h('button', { dataset: { eng: 'v1' }, onclick: () => setLiveEngine('v1') }, 'v1'),
+    h('button', { dataset: { eng: 'v2' }, onclick: () => setLiveEngine('v2') }, 'v2 шейдеры'));
   const labelsChk = h('input', { type: 'checkbox', checked: true, onchange: () => { P.labels = labelsChk.checked; drawOverlay(); } });
   const soundChk = h('input', { type: 'checkbox', checked: true, onchange: () => { P.sound = soundChk.checked; if (!P.sound) stopAudio(); } });
   const followChk = h('input', { type: 'checkbox', checked: P.follow, onchange: () => setFollow(followChk.checked) });
   const followLbl = h('label', { class: `chk stg-follow-chk ${P.follow ? 'on' : ''}`, title: 'агент правит plan.json (или пишет event.mjs --stage plan): вид сам открывает этот план, встаёт на изменённый план и крутит его по кругу' }, followChk, 'следить за агентом');
   const abChk = h('input', { type: 'checkbox', checked: P.abOn, onchange: () => { P.abOn = abChk.checked; try { localStorage.setItem('stage-ab', P.abOn ? '1' : '0'); } catch { /* */ } } });
   const abLbl = h('label', { class: 'chk muted', title: 'при правке плана сначала один раз прежняя версия этого плана (БЫЛО), потом новая по кругу (СТАЛО)' }, abChk, 'было → стало');
-  const head = h('div', { class: 'sv-head stg-head' }, planSel, metaEl, h('span', { class: 'grow' }), followLbl, abLbl, reloadChip, camSeg,
+  const head = h('div', { class: 'sv-head stg-head' }, planSel, metaEl, h('span', { class: 'grow' }), followLbl, abLbl, reloadChip, engSeg, camSeg,
     h('label', { class: 'chk muted', title: 'имена героев над головами (L)' }, labelsChk, 'имена'),
     h('label', { class: 'chk muted', title: 'дубли голоса, если у реплик они есть' }, soundChk, 'голос'));
 
@@ -177,6 +195,11 @@ export function createStageView(root, ctx) {
       await w.init();
       P.world = w;
       P.backend = w.renderer.backend?.isWebGPUBackend ? 'WebGPU' : 'WebGL2';
+      if (liveEngine !== 'auto' && ENGINE_PRESETS[liveEngine] && typeof w.setTune === 'function') w.setTune(ENGINE_PRESETS[liveEngine]);
+      else {
+        const isV2 = (w.tune?.toneMapping === 'agx') || ((w.tune?.aoBoost ?? 0) > 0.5);
+        for (const b of engSeg.querySelectorAll('button')) b.classList.toggle('on', b.dataset.eng === (isV2 ? 'v2' : 'v1'));
+      }
       return w;
     })().catch((e) => { P.worldError = e.message; setStatus(`Мир движка не открылся: ${e.message}`, true); console.error(e); return null; });
     return P.worldReady;

@@ -1,0 +1,2427 @@
+{
+ "id": "ep9-c13",
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "cast": {
+  "JJ": {
+   "role": "jj",
+   "outfit": 1
+  },
+  "MIK": {
+   "role": "mikey",
+   "outfit": 1
+  },
+  "MINER": {
+   "role": "villager",
+   "outfit": 1
+  }
+ },
+ "speakers": {
+  "JJ": {
+   "color": "#5fc8ff"
+  },
+  "MIK": {
+   "color": "#9be15d"
+  },
+  "MINER": {
+   "color": "#d8b48c"
+  }
+ },
+ "life": {
+  "breath": 0,
+  "sway": 0,
+  "look": 0
+ },
+ "steps": {
+  "look": {
+   "walk": {
+    "arms": 34,
+    "lean": 0,
+    "elbow": 0
+   },
+   "run": {
+    "arms": 70,
+    "lean": 24,
+    "elbow": 45,
+    "dip": 0,
+    "brake": 18
+   }
+  }
+ },
+ "shots": [
+  {
+   "dur": 2.2,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      1161,
+      45,
+      -90
+     ],
+     "pose": "run_scared",
+     "face": "fear",
+     "act": [
+      {
+       "t": 0,
+       "walk": [
+        [
+         1169,
+         43.5
+        ]
+       ],
+       "dur": 1,
+       "gait": "run"
+      },
+      {
+       "t": 1.2,
+       "pose": "point_forward",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
+     ]
+    },
+    "MIK": {
+     "place": [
+      1158,
+      47.5,
+      -90
+     ],
+     "pose": "run_scared",
+     "face": "fear",
+     "act": [
+      {
+       "t": 0.1,
+       "walk": [
+        [
+         1167,
+         48
+        ]
+       ],
+       "dur": 1,
+       "gait": "run"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "rig": "wide",
+    "auto": false,
+    "az": 0,
+    "dist": 0.78
+   },
+   "fx": [
+    {
+     "type": "sparkles",
+     "on": "JJ",
+     "t": 0.05,
+     "color": [
+      255,
+      120,
+      200
+     ],
+     "seed": 131
+    },
+    {
+     "type": "crumbs",
+     "on": "JJ",
+     "t": 0.05,
+     "tex": "stone",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 132
+    },
+    {
+     "type": "kick",
+     "on": "JJ",
+     "t": 0.15,
+     "dur": 0.85,
+     "tex": "stone",
+     "key": "run",
+     "auto": true,
+     "seed": 133
+    },
+    {
+     "type": "crumbs",
+     "on": "MIK",
+     "t": 0.15,
+     "tex": "stone",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 134
+    },
+    {
+     "type": "kick",
+     "on": "MIK",
+     "t": 0.25,
+     "dur": 0.85,
+     "tex": "stone",
+     "key": "run",
+     "auto": true,
+     "seed": 135
+    },
+    {
+     "type": "dust",
+     "on": "JJ",
+     "t": 1,
+     "tex": "stone",
+     "count": 3,
+     "key": "brake",
+     "auto": true,
+     "seed": 136
+    },
+    {
+     "type": "dust",
+     "on": "MIK",
+     "t": 1.1,
+     "tex": "stone",
+     "count": 3,
+     "key": "brake",
+     "auto": true,
+     "seed": 137
+    }
+   ],
+   "light": "blocky-plain",
+   "props": [
+    {
+     "kind": "minecart",
+     "at": [
+      1174,
+      0,
+      46.25
+     ],
+     "yaw": 0,
+     "scale": 0.1
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 1.2333333333333334,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      1169,
+      43.5,
+      -79.38
+     ],
+     "pose": "point_forward",
+     "face": "fear",
+     "act": [
+      {
+       "t": 0.2,
+       "face": "joy"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "rig": "close",
+    "auto": false,
+    "az": -40,
+    "dist": 0.9
+   },
+   "fx": [
+    {
+     "type": "sparkles",
+     "on": "JJ",
+     "t": 0.05,
+     "color": [
+      255,
+      120,
+      200
+     ],
+     "seed": 262
+    },
+    {
+     "type": "sparkles",
+     "on": "JJ",
+     "t": 0.2,
+     "count": 4,
+     "key": "face joy",
+     "auto": true,
+     "seed": 263
+    }
+   ],
+   "light": "blocky-plain",
+   "gaze": {
+    "on": "JJ",
+    "who": []
+   },
+   "props": [
+    {
+     "kind": "minecart",
+     "at": [
+      1174,
+      0,
+      46.25
+     ],
+     "yaw": 0,
+     "scale": 0.1
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 1.3666666666666667,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      1169,
+      43.5,
+      -79.38
+     ],
+     "pose": "point_forward",
+     "face": "fear",
+     "act": [
+      {
+       "t": -1.033,
+       "face": "joy"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "rig": "face",
+    "auto": false,
+    "az": 14,
+    "dist": 1.1,
+    "aim": -0.45
+   },
+   "light": "blocky-plain",
+   "gaze": {
+    "on": "JJ",
+    "who": []
+   },
+   "continued": true,
+   "fx": [
+    {
+     "type": "sparkles",
+     "on": "JJ",
+     "t": -1.183,
+     "color": [
+      255,
+      120,
+      200
+     ],
+     "seed": 262
+    },
+    {
+     "type": "sparkles",
+     "on": "JJ",
+     "t": -1.033,
+     "count": 4,
+     "key": "face joy",
+     "auto": true,
+     "seed": 263
+    }
+   ],
+   "props": [
+    {
+     "kind": "minecart",
+     "at": [
+      1174,
+      0,
+      46.25
+     ],
+     "yaw": 0,
+     "scale": 0.1
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 1,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      1169,
+      43.5,
+      -79.38
+     ],
+     "pose": "point_forward",
+     "face": "joy",
+     "act": [
+      {
+       "t": 0.1,
+       "walk": [
+        [
+         1173.1,
+         46.25
+        ]
+       ],
+       "dur": 0.5
+      },
+      {
+       "t": 0.1,
+       "lift": 1.5,
+       "dur": 0.5
+      },
+      {
+       "t": 0.8,
+       "pose": "duck_low",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
+     ]
+    },
+    "MIK": {
+     "place": [
+      1167,
+      48,
+      -93.18
+     ],
+     "pose": "run_scared",
+     "face": "fear",
+     "act": [
+      {
+       "t": 0.4,
+       "walk": [
+        [
+         1174.9,
+         46.25
+        ]
+       ],
+       "dur": 0.5
+      },
+      {
+       "t": 0.4,
+       "lift": 1.5,
+       "dur": 0.5
+      },
+      {
+       "t": 1.1,
+       "pose": "duck_low",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "rig": "close",
+    "auto": false,
+    "az": 15,
+    "dist": 0.9
+   },
+   "fx": [
+    {
+     "type": "sparkles",
+     "on": "JJ",
+     "t": 0.05,
+     "color": [
+      255,
+      120,
+      200
+     ],
+     "seed": 524
+    },
+    {
+     "type": "land",
+     "on": "JJ",
+     "t": 0.6,
+     "power": 1.25,
+     "tex": "stone",
+     "key": "land",
+     "auto": true,
+     "seed": 525
+    },
+    {
+     "type": "land",
+     "on": "MIK",
+     "t": 0.9,
+     "power": 1.25,
+     "tex": "stone",
+     "key": "land",
+     "auto": true,
+     "seed": 526
+    }
+   ],
+   "light": "blocky-plain",
+   "props": [
+    {
+     "kind": "minecart",
+     "at": [
+      1174,
+      0,
+      46.25
+     ],
+     "yaw": 0,
+     "scale": 0.1
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 1.8,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "MIK": {
+     "place": [
+      1174.9,
+      46.25,
+      90
+     ],
+     "pose": "duck_low",
+     "face": "fear",
+     "act": [
+      {
+       "t": 0.8,
+       "pose": "duck_peek",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
+     ]
+    },
+    "JJ": {
+     "place": [
+      1173.1,
+      46.25,
+      90
+     ],
+     "pose": "duck_low",
+     "face": "joy",
+     "act": [
+      {
+       "t": 0.5,
+       "pose": "duck_peek",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "MIK",
+    "rig": "close",
+    "auto": false,
+    "az": 110,
+    "dist": 0.9
+   },
+   "fx": [
+    {
+     "type": "sparkles",
+     "on": "JJ",
+     "t": 0.05,
+     "color": [
+      255,
+      120,
+      200
+     ],
+     "seed": 655
+    }
+   ],
+   "light": "blocky-plain",
+   "props": [
+    {
+     "kind": "minecart",
+     "at": [
+      1174,
+      0,
+      46.25
+     ],
+     "yaw": 0,
+     "scale": 0.1
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 3.9,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "MIK": {
+     "place": [
+      1174.9,
+      46.25,
+      90
+     ],
+     "pose": "duck_peek",
+     "face": "fear",
+     "act": [
+      {
+       "t": 0.2,
+       "face": "smug"
+      }
+     ]
+    },
+    "JJ": {
+     "place": [
+      1173.1,
+      46.25,
+      -90
+     ],
+     "pose": "duck_peek",
+     "face": "joy"
+    }
+   },
+   "cam": {
+    "on": "MIK",
+    "rig": "close",
+    "auto": false,
+    "az": 90,
+    "dist": 0.9
+   },
+   "fx": [
+    {
+     "type": "sparkles",
+     "on": "JJ",
+     "t": 0.05,
+     "color": [
+      255,
+      120,
+      200
+     ],
+     "seed": 786
+    }
+   ],
+   "light": "blocky-plain",
+   "gaze": {
+    "on": "MIK",
+    "who": [
+     "JJ"
+    ]
+   },
+   "props": [
+    {
+     "kind": "minecart",
+     "at": [
+      1174,
+      0,
+      46.25
+     ],
+     "yaw": 0,
+     "scale": 0.1
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 2.4,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "MINER": {
+     "place": [
+      1148,
+      46.25,
+      -90
+     ],
+     "pose": "push_hands",
+     "face": "love",
+     "props": [
+      {
+       "kind": "bouquet",
+       "hand": "Right"
+      }
+     ],
+     "act": [
+      {
+       "t": 0.2,
+       "walk": [
+        [
+         1159,
+         46.25
+        ]
+       ],
+       "dur": 2
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "MINER",
+    "rig": "close",
+    "auto": false,
+    "az": 40,
+    "dist": 0.9
+   },
+   "fx": [
+    {
+     "type": "hearts",
+     "on": "MINER",
+     "t": 0.4,
+     "dur": 1.8,
+     "rate": 3,
+     "seed": 917
+    }
+   ],
+   "props": [
+    {
+     "kind": "minecart",
+     "at": [
+      1152,
+      0,
+      46.25
+     ],
+     "yaw": 0,
+     "scale": 0.1,
+     "to": [
+      1163,
+      0,
+      46.25
+     ],
+     "tm": 0.2,
+     "dur": 2
+    },
+    {
+     "kind": "minecart",
+     "at": [
+      1174,
+      0,
+      46.25
+     ],
+     "yaw": 0,
+     "scale": 0.1
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ],
+   "light": "blocky-plain"
+  },
+  {
+   "dur": 1.5666666666666667,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      1173.1,
+      46.25,
+      -90
+     ],
+     "pose": "duck_peek",
+     "face": "joy",
+     "act": [
+      {
+       "t": 0.1,
+       "face": "fear"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "rig": "face",
+    "auto": false,
+    "az": -8,
+    "dist": 0.9,
+    "aim": -0.45
+   },
+   "fx": [
+    {
+     "type": "sparkles",
+     "on": "JJ",
+     "t": 0.05,
+     "color": [
+      255,
+      120,
+      200
+     ],
+     "seed": 1048
+    },
+    {
+     "type": "sweat",
+     "on": "JJ",
+     "t": 0.1,
+     "key": "face fear",
+     "auto": true,
+     "seed": 1049
+    }
+   ],
+   "light": "blocky-plain",
+   "gaze": {
+    "on": "JJ",
+    "who": []
+   },
+   "props": [
+    {
+     "kind": "minecart",
+     "at": [
+      1174,
+      0,
+      46.25
+     ],
+     "yaw": 0,
+     "scale": 0.1
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 0.8,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      1173.1,
+      46.25,
+      -90
+     ],
+     "pose": "jolt_startle",
+     "face": "fear",
+     "act": [
+      {
+       "t": 0.1,
+       "lift": 1.5,
+       "dur": 0.4
+      },
+      {
+       "t": 0.3,
+       "walk": [
+        [
+         1218,
+         45
+        ]
+       ],
+       "dur": 1.9,
+       "gait": "run"
+      }
+     ]
+    },
+    "MIK": {
+     "place": [
+      1174.9,
+      46.25,
+      -90
+     ],
+     "pose": "jolt_startle",
+     "face": "smug",
+     "act": [
+      {
+       "t": 0.2,
+       "lift": 1.5,
+       "dur": 0.4
+      },
+      {
+       "t": 0.4,
+       "walk": [
+        [
+         1215,
+         48
+        ]
+       ],
+       "dur": 1.8,
+       "gait": "run"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "rig": "close",
+    "auto": false,
+    "az": 60,
+    "dist": 0.9,
+    "action": true
+   },
+   "fx": [
+    {
+     "type": "dust",
+     "on": "JJ",
+     "t": 0.5,
+     "tex": "stone",
+     "seed": 1179
+    },
+    {
+     "type": "sparkles",
+     "on": "JJ",
+     "t": 0.05,
+     "color": [
+      255,
+      120,
+      200
+     ],
+     "seed": 1180
+    },
+    {
+     "type": "crumbs",
+     "on": "JJ",
+     "t": 0.35,
+     "tex": "stone",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 1181
+    },
+    {
+     "type": "kick",
+     "on": "JJ",
+     "t": 0.45,
+     "dur": 1.75,
+     "tex": "stone",
+     "key": "run",
+     "auto": true,
+     "seed": 1182
+    },
+    {
+     "type": "crumbs",
+     "on": "MIK",
+     "t": 0.45,
+     "tex": "stone",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 1183
+    },
+    {
+     "type": "land",
+     "on": "JJ",
+     "t": 0.5,
+     "power": 1.25,
+     "tex": "stone",
+     "key": "land",
+     "auto": true,
+     "seed": 1184
+    },
+    {
+     "type": "kick",
+     "on": "MIK",
+     "t": 0.55,
+     "dur": 1.65,
+     "tex": "stone",
+     "key": "run",
+     "auto": true,
+     "seed": 1185
+    },
+    {
+     "type": "land",
+     "on": "MIK",
+     "t": 0.6,
+     "power": 1.25,
+     "tex": "stone",
+     "key": "land",
+     "auto": true,
+     "seed": 1186
+    }
+   ],
+   "light": "blocky-plain",
+   "props": [
+    {
+     "kind": "minecart",
+     "at": [
+      1174,
+      0,
+      46.25
+     ],
+     "yaw": 0,
+     "scale": 0.1
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 0.5,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      1173.1,
+      46.25,
+      -90
+     ],
+     "pose": "jolt_startle",
+     "face": "fear",
+     "act": [
+      {
+       "t": -0.7,
+       "lift": 1.5,
+       "dur": 0.4
+      },
+      {
+       "t": -0.5,
+       "walk": [
+        [
+         1218,
+         45
+        ]
+       ],
+       "dur": 1.9,
+       "gait": "run"
+      }
+     ]
+    },
+    "MIK": {
+     "place": [
+      1174.9,
+      46.25,
+      -90
+     ],
+     "pose": "jolt_startle",
+     "face": "smug",
+     "act": [
+      {
+       "t": -0.6,
+       "lift": 1.5,
+       "dur": 0.4
+      },
+      {
+       "t": -0.4,
+       "walk": [
+        [
+         1215,
+         48
+        ]
+       ],
+       "dur": 1.8,
+       "gait": "run"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "rig": "medium",
+    "auto": false,
+    "az": -158,
+    "dist": 0.8,
+    "track": true,
+    "action": true
+   },
+   "light": "blocky-plain",
+   "continued": true,
+   "fx": [
+    {
+     "type": "dust",
+     "on": "JJ",
+     "t": -0.3,
+     "tex": "stone",
+     "seed": 1179
+    },
+    {
+     "type": "sparkles",
+     "on": "JJ",
+     "t": -0.75,
+     "color": [
+      255,
+      120,
+      200
+     ],
+     "seed": 1180
+    },
+    {
+     "type": "crumbs",
+     "on": "JJ",
+     "t": -0.45,
+     "tex": "stone",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 1181
+    },
+    {
+     "type": "kick",
+     "on": "JJ",
+     "t": -0.35,
+     "dur": 1.75,
+     "tex": "stone",
+     "key": "run",
+     "auto": true,
+     "seed": 1182
+    },
+    {
+     "type": "crumbs",
+     "on": "MIK",
+     "t": -0.35,
+     "tex": "stone",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 1183
+    },
+    {
+     "type": "land",
+     "on": "JJ",
+     "t": -0.3,
+     "power": 1.25,
+     "tex": "stone",
+     "key": "land",
+     "auto": true,
+     "seed": 1184
+    },
+    {
+     "type": "kick",
+     "on": "MIK",
+     "t": -0.25,
+     "dur": 1.65,
+     "tex": "stone",
+     "key": "run",
+     "auto": true,
+     "seed": 1185
+    },
+    {
+     "type": "land",
+     "on": "MIK",
+     "t": -0.2,
+     "power": 1.25,
+     "tex": "stone",
+     "key": "land",
+     "auto": true,
+     "seed": 1186
+    }
+   ],
+   "props": [
+    {
+     "kind": "minecart",
+     "at": [
+      1174,
+      0,
+      46.25
+     ],
+     "yaw": 0,
+     "scale": 0.1
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 0.5,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      1173.1,
+      46.25,
+      -90
+     ],
+     "pose": "jolt_startle",
+     "face": "fear",
+     "act": [
+      {
+       "t": -1.2,
+       "lift": 1.5,
+       "dur": 0.4
+      },
+      {
+       "t": -1,
+       "walk": [
+        [
+         1218,
+         45
+        ]
+       ],
+       "dur": 1.9,
+       "gait": "run"
+      }
+     ]
+    },
+    "MIK": {
+     "place": [
+      1174.9,
+      46.25,
+      -90
+     ],
+     "pose": "jolt_startle",
+     "face": "smug",
+     "act": [
+      {
+       "t": -1.1,
+       "lift": 1.5,
+       "dur": 0.4
+      },
+      {
+       "t": -0.9,
+       "walk": [
+        [
+         1215,
+         48
+        ]
+       ],
+       "dur": 1.8,
+       "gait": "run"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "rig": "medium",
+    "auto": false,
+    "az": 80,
+    "dist": 0.8,
+    "track": true,
+    "action": true
+   },
+   "light": "blocky-plain",
+   "continued": true,
+   "fx": [
+    {
+     "type": "dust",
+     "on": "JJ",
+     "t": -0.8,
+     "tex": "stone",
+     "seed": 1179
+    },
+    {
+     "type": "sparkles",
+     "on": "JJ",
+     "t": -1.25,
+     "color": [
+      255,
+      120,
+      200
+     ],
+     "seed": 1180
+    },
+    {
+     "type": "crumbs",
+     "on": "JJ",
+     "t": -0.95,
+     "tex": "stone",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 1181
+    },
+    {
+     "type": "kick",
+     "on": "JJ",
+     "t": -0.85,
+     "dur": 1.75,
+     "tex": "stone",
+     "key": "run",
+     "auto": true,
+     "seed": 1182
+    },
+    {
+     "type": "crumbs",
+     "on": "MIK",
+     "t": -0.85,
+     "tex": "stone",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 1183
+    },
+    {
+     "type": "land",
+     "on": "JJ",
+     "t": -0.8,
+     "power": 1.25,
+     "tex": "stone",
+     "key": "land",
+     "auto": true,
+     "seed": 1184
+    },
+    {
+     "type": "kick",
+     "on": "MIK",
+     "t": -0.75,
+     "dur": 1.65,
+     "tex": "stone",
+     "key": "run",
+     "auto": true,
+     "seed": 1185
+    },
+    {
+     "type": "land",
+     "on": "MIK",
+     "t": -0.7,
+     "power": 1.25,
+     "tex": "stone",
+     "key": "land",
+     "auto": true,
+     "seed": 1186
+    }
+   ],
+   "props": [
+    {
+     "kind": "minecart",
+     "at": [
+      1174,
+      0,
+      46.25
+     ],
+     "yaw": 0,
+     "scale": 0.1
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 0.4,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      1173.1,
+      46.25,
+      -90
+     ],
+     "pose": "jolt_startle",
+     "face": "fear",
+     "act": [
+      {
+       "t": -1.7,
+       "lift": 1.5,
+       "dur": 0.4
+      },
+      {
+       "t": -1.5,
+       "walk": [
+        [
+         1218,
+         45
+        ]
+       ],
+       "dur": 1.9,
+       "gait": "run"
+      }
+     ]
+    },
+    "MIK": {
+     "place": [
+      1174.9,
+      46.25,
+      -90
+     ],
+     "pose": "jolt_startle",
+     "face": "smug",
+     "act": [
+      {
+       "t": -1.6,
+       "lift": 1.5,
+       "dur": 0.4
+      },
+      {
+       "t": -1.4,
+       "walk": [
+        [
+         1215,
+         48
+        ]
+       ],
+       "dur": 1.8,
+       "gait": "run"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "rig": "medium",
+    "auto": false,
+    "az": -24,
+    "dist": 0.8,
+    "track": true,
+    "action": true
+   },
+   "light": "blocky-plain",
+   "continued": true,
+   "fx": [
+    {
+     "type": "dust",
+     "on": "JJ",
+     "t": -1.3,
+     "tex": "stone",
+     "seed": 1179
+    },
+    {
+     "type": "sparkles",
+     "on": "JJ",
+     "t": -1.75,
+     "color": [
+      255,
+      120,
+      200
+     ],
+     "seed": 1180
+    },
+    {
+     "type": "crumbs",
+     "on": "JJ",
+     "t": -1.45,
+     "tex": "stone",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 1181
+    },
+    {
+     "type": "kick",
+     "on": "JJ",
+     "t": -1.35,
+     "dur": 1.75,
+     "tex": "stone",
+     "key": "run",
+     "auto": true,
+     "seed": 1182
+    },
+    {
+     "type": "crumbs",
+     "on": "MIK",
+     "t": -1.35,
+     "tex": "stone",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 1183
+    },
+    {
+     "type": "land",
+     "on": "JJ",
+     "t": -1.3,
+     "power": 1.25,
+     "tex": "stone",
+     "key": "land",
+     "auto": true,
+     "seed": 1184
+    },
+    {
+     "type": "kick",
+     "on": "MIK",
+     "t": -1.25,
+     "dur": 1.65,
+     "tex": "stone",
+     "key": "run",
+     "auto": true,
+     "seed": 1185
+    },
+    {
+     "type": "land",
+     "on": "MIK",
+     "t": -1.2,
+     "power": 1.25,
+     "tex": "stone",
+     "key": "land",
+     "auto": true,
+     "seed": 1186
+    }
+   ],
+   "props": [
+    {
+     "kind": "minecart",
+     "at": [
+      1174,
+      0,
+      46.25
+     ],
+     "yaw": 0,
+     "scale": 0.1
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 0.5,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "MINER": {
+     "place": [
+      1159,
+      46.25,
+      -90
+     ],
+     "pose": "push_hands",
+     "face": "love",
+     "props": [
+      {
+       "kind": "bouquet",
+       "hand": "Right"
+      }
+     ],
+     "act": [
+      {
+       "t": 0,
+       "walk": [
+        [
+         1192,
+         46.25
+        ]
+       ],
+       "dur": 2,
+       "gait": "run"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "MINER",
+    "rig": "medium",
+    "auto": false,
+    "az": 30,
+    "dist": 1,
+    "action": true
+   },
+   "fx": [
+    {
+     "type": "hearts",
+     "on": "MINER",
+     "t": 0.2,
+     "dur": 1.8,
+     "rate": 3,
+     "seed": 1703
+    },
+    {
+     "type": "crumbs",
+     "on": "MINER",
+     "t": 0.05,
+     "tex": "stone",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 1704
+    },
+    {
+     "type": "kick",
+     "on": "MINER",
+     "t": 0.15,
+     "dur": 1.85,
+     "tex": "stone",
+     "key": "run",
+     "auto": true,
+     "seed": 1705
+    }
+   ],
+   "props": [
+    {
+     "kind": "minecart",
+     "at": [
+      1163,
+      0,
+      46.25
+     ],
+     "yaw": 0,
+     "scale": 0.1,
+     "to": [
+      1196,
+      0,
+      46.25
+     ],
+     "tm": 0,
+     "dur": 2
+    },
+    {
+     "kind": "minecart",
+     "at": [
+      1174,
+      0,
+      46.25
+     ],
+     "yaw": 0,
+     "scale": 0.1
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ],
+   "light": "blocky-plain"
+  },
+  {
+   "dur": 0.5,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "MINER": {
+     "place": [
+      1159,
+      46.25,
+      -90
+     ],
+     "pose": "push_hands",
+     "face": "love",
+     "props": [
+      {
+       "kind": "bouquet",
+       "hand": "Right"
+      }
+     ],
+     "act": [
+      {
+       "t": -0.5,
+       "walk": [
+        [
+         1192,
+         46.25
+        ]
+       ],
+       "dur": 2,
+       "gait": "run"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "MINER",
+    "rig": "medium",
+    "auto": false,
+    "az": -158,
+    "dist": 0.8,
+    "track": true,
+    "action": true
+   },
+   "light": "blocky-plain",
+   "continued": true,
+   "fx": [
+    {
+     "type": "hearts",
+     "on": "MINER",
+     "t": -0.3,
+     "dur": 1.8,
+     "rate": 3,
+     "seed": 1703
+    },
+    {
+     "type": "crumbs",
+     "on": "MINER",
+     "t": -0.45,
+     "tex": "stone",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 1704
+    },
+    {
+     "type": "kick",
+     "on": "MINER",
+     "t": -0.35,
+     "dur": 1.85,
+     "tex": "stone",
+     "key": "run",
+     "auto": true,
+     "seed": 1705
+    }
+   ],
+   "props": [
+    {
+     "kind": "minecart",
+     "at": [
+      1171.25,
+      0,
+      46.25
+     ],
+     "yaw": 0,
+     "scale": 0.1,
+     "to": [
+      1196,
+      0,
+      46.25
+     ],
+     "tm": 0,
+     "dur": 1.5
+    },
+    {
+     "kind": "minecart",
+     "at": [
+      1174,
+      0,
+      46.25
+     ],
+     "yaw": 0,
+     "scale": 0.1
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 0.5,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "MINER": {
+     "place": [
+      1159,
+      46.25,
+      -90
+     ],
+     "pose": "push_hands",
+     "face": "love",
+     "props": [
+      {
+       "kind": "bouquet",
+       "hand": "Right"
+      }
+     ],
+     "act": [
+      {
+       "t": -1,
+       "walk": [
+        [
+         1192,
+         46.25
+        ]
+       ],
+       "dur": 2,
+       "gait": "run"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "MINER",
+    "rig": "medium",
+    "auto": false,
+    "az": 80,
+    "dist": 0.8,
+    "track": true,
+    "action": true
+   },
+   "light": "blocky-plain",
+   "continued": true,
+   "fx": [
+    {
+     "type": "hearts",
+     "on": "MINER",
+     "t": -0.8,
+     "dur": 1.8,
+     "rate": 3,
+     "seed": 1703
+    },
+    {
+     "type": "crumbs",
+     "on": "MINER",
+     "t": -0.95,
+     "tex": "stone",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 1704
+    },
+    {
+     "type": "kick",
+     "on": "MINER",
+     "t": -0.85,
+     "dur": 1.85,
+     "tex": "stone",
+     "key": "run",
+     "auto": true,
+     "seed": 1705
+    }
+   ],
+   "props": [
+    {
+     "kind": "minecart",
+     "at": [
+      1179.5,
+      0,
+      46.25
+     ],
+     "yaw": 0,
+     "scale": 0.1,
+     "to": [
+      1196,
+      0,
+      46.25
+     ],
+     "tm": 0,
+     "dur": 1
+    },
+    {
+     "kind": "minecart",
+     "at": [
+      1174,
+      0,
+      46.25
+     ],
+     "yaw": 0,
+     "scale": 0.1
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 0.5,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "MINER": {
+     "place": [
+      1159,
+      46.25,
+      -90
+     ],
+     "pose": "push_hands",
+     "face": "love",
+     "props": [
+      {
+       "kind": "bouquet",
+       "hand": "Right"
+      }
+     ],
+     "act": [
+      {
+       "t": -1.5,
+       "walk": [
+        [
+         1192,
+         46.25
+        ]
+       ],
+       "dur": 2,
+       "gait": "run"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "MINER",
+    "rig": "medium",
+    "auto": false,
+    "az": -24,
+    "dist": 0.8,
+    "track": true,
+    "action": true
+   },
+   "light": "blocky-plain",
+   "continued": true,
+   "fx": [
+    {
+     "type": "hearts",
+     "on": "MINER",
+     "t": -1.3,
+     "dur": 1.8,
+     "rate": 3,
+     "seed": 1703
+    },
+    {
+     "type": "crumbs",
+     "on": "MINER",
+     "t": -1.45,
+     "tex": "stone",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 1704
+    },
+    {
+     "type": "kick",
+     "on": "MINER",
+     "t": -1.35,
+     "dur": 1.85,
+     "tex": "stone",
+     "key": "run",
+     "auto": true,
+     "seed": 1705
+    }
+   ],
+   "props": [
+    {
+     "kind": "minecart",
+     "at": [
+      1187.75,
+      0,
+      46.25
+     ],
+     "yaw": 0,
+     "scale": 0.1,
+     "to": [
+      1196,
+      0,
+      46.25
+     ],
+     "tm": 0,
+     "dur": 0.5
+    },
+    {
+     "kind": "minecart",
+     "at": [
+      1174,
+      0,
+      46.25
+     ],
+     "yaw": 0,
+     "scale": 0.1
+    },
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "t": 2.38,
+   "who": "JJ",
+   "text": "A minecart! Get in!",
+   "voice": "E:/ai-voice/work/ep9/takes/88bf0913a19f13abbe6b.wav",
+   "sub": false
+  },
+  {
+   "t": 7.78,
+   "who": "MIK",
+   "text": "See? Down here, nobody smells a thing!",
+   "voice": "E:/ai-voice/work/ep9/takes/f6ecc6046e038520a3ac.wav",
+   "sub": false
+  },
+  {
+   "t": 14.08,
+   "who": "JJ",
+   "text": "You were saying?!",
+   "voice": "E:/ai-voice/work/ep9/takes/34e99703bb698e824092.wav",
+   "sub": false
+  }
+ ],
+ "captions": [],
+ "audio": {
+  "sources": {
+   "game": "E:/Манйкрафт Анимации Майзен/series/sounds",
+   "voice": "E:/ai-voice/work/ep9"
+  },
+  "cues": [
+   {
+    "t": 0.3,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/step/stone3.ogg",
+    "gain": -8
+   },
+   {
+    "t": 5.4,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/damage/fallsmall.ogg",
+    "gain": -8
+   },
+   {
+    "t": 5.7,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/damage/fallsmall.ogg",
+    "gain": -8
+   },
+   {
+    "t": 5.7,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/random/anvil_land.ogg",
+    "gain": -12
+   },
+   {
+    "t": 7,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/step/stone5.ogg",
+    "gain": -14
+   },
+   {
+    "t": 11.7,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/minecart/base.ogg",
+    "gain": -4
+   },
+   {
+    "t": 12.5,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/mob/villager/idle2.ogg",
+    "gain": -5
+   },
+   {
+    "t": 15.667,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/harp2.ogg",
+    "gain": -10
+   },
+   {
+    "t": 15.967,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/damage/fallsmall.ogg",
+    "gain": -8
+   },
+   {
+    "t": 16.067,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/damage/fallsmall.ogg",
+    "gain": -8
+   },
+   {
+    "t": 17.667,
+    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/minecart/base.ogg",
+    "gain": -4
+   }
+  ]
+ },
+ "lens": "hold",
+ "accept": [
+  {
+   "gap": "slide JJ@1",
+   "why": "резкая смена позы: ступни сдвигаются на долю шага"
+  },
+  {
+   "gap": "slide MIK@4",
+   "why": "резкая смена позы: ступни сдвигаются на долю шага"
+  },
+  {
+   "gap": "slide JJ@9",
+   "why": "резкая смена позы: ступни сдвигаются на долю шага"
+  },
+  {
+   "gap": "slide JJ@8",
+   "why": "резкая смена позы: ступни сдвигаются на долю шага"
+  },
+  {
+   "gap": "wall MINER@7",
+   "why": "шахтёр толкает вагонетку руками: ладони на её стенке"
+  },
+  {
+   "gap": "wall MINER@13",
+   "why": "шахтёр толкает вагонетку руками: ладони на её стенке"
+  },
+  {
+   "gap": "wall MINER@14",
+   "why": "шахтёр толкает вагонетку руками: ладони на её стенке"
+  },
+  {
+   "gap": "wall MINER@15",
+   "why": "шахтёр толкает вагонетку руками: ладони на её стенке"
+  },
+  {
+   "gap": "wall MINER@16",
+   "why": "шахтёр толкает вагонетку руками: ладони на её стенке"
+  },
+  {
+   "gap": "wall JJ@4",
+   "why": "герои прячутся внутри стоящей вагонетки и выпрыгивают из неё: ноги в её кузове"
+  },
+  {
+   "gap": "wall JJ@5",
+   "why": "герои прячутся внутри стоящей вагонетки и выпрыгивают из неё: ноги в её кузове"
+  },
+  {
+   "gap": "wall JJ@6",
+   "why": "герои прячутся внутри стоящей вагонетки и выпрыгивают из неё: ноги в её кузове"
+  },
+  {
+   "gap": "wall JJ@7",
+   "why": "герои прячутся внутри стоящей вагонетки и выпрыгивают из неё: ноги в её кузове"
+  },
+  {
+   "gap": "wall JJ@8",
+   "why": "герои прячутся внутри стоящей вагонетки и выпрыгивают из неё: ноги в её кузове"
+  },
+  {
+   "gap": "wall JJ@9",
+   "why": "герои прячутся внутри стоящей вагонетки и выпрыгивают из неё: ноги в её кузове"
+  },
+  {
+   "gap": "wall JJ@10",
+   "why": "герои прячутся внутри стоящей вагонетки и выпрыгивают из неё: ноги в её кузове"
+  },
+  {
+   "gap": "wall JJ@11",
+   "why": "герои прячутся внутри стоящей вагонетки и выпрыгивают из неё: ноги в её кузове"
+  },
+  {
+   "gap": "wall JJ@12",
+   "why": "герои прячутся внутри стоящей вагонетки и выпрыгивают из неё: ноги в её кузове"
+  },
+  {
+   "gap": "wall MIK@4",
+   "why": "герои прячутся внутри стоящей вагонетки и выпрыгивают из неё: ноги в её кузове"
+  },
+  {
+   "gap": "wall MIK@5",
+   "why": "герои прячутся внутри стоящей вагонетки и выпрыгивают из неё: ноги в её кузове"
+  },
+  {
+   "gap": "wall MIK@6",
+   "why": "герои прячутся внутри стоящей вагонетки и выпрыгивают из неё: ноги в её кузове"
+  },
+  {
+   "gap": "wall MIK@7",
+   "why": "герои прячутся внутри стоящей вагонетки и выпрыгивают из неё: ноги в её кузове"
+  },
+  {
+   "gap": "wall MIK@8",
+   "why": "герои прячутся внутри стоящей вагонетки и выпрыгивают из неё: ноги в её кузове"
+  },
+  {
+   "gap": "wall MIK@9",
+   "why": "герои прячутся внутри стоящей вагонетки и выпрыгивают из неё: ноги в её кузове"
+  },
+  {
+   "gap": "wall MIK@10",
+   "why": "герои прячутся внутри стоящей вагонетки и выпрыгивают из неё: ноги в её кузове"
+  },
+  {
+   "gap": "wall MIK@11",
+   "why": "герои прячутся внутри стоящей вагонетки и выпрыгивают из неё: ноги в её кузове"
+  },
+  {
+   "gap": "wall MIK@12",
+   "why": "герои прячутся внутри стоящей вагонетки и выпрыгивают из неё: ноги в её кузове"
+  }
+ ],
+ "_steps": [
+  {
+   "id": "1",
+   "t": 0
+  }
+ ],
+ "_notes": [
+  "план 2: длинный план с репликой разрезан на 1.23 с ракурсом close",
+  "план 4: объектив close заменён на medium: в плане действие тела",
+  "план 9: бег разрезан на 0.80 с ракурсом behind",
+  "план 10: бег разрезан на 1.30 с ракурсом side",
+  "план 11: бег разрезан на 1.80 с ракурсом full",
+  "план 13: бег разрезан на 0.50 с ракурсом behind",
+  "план 14: бег разрезан на 1.00 с ракурсом side",
+  "план 15: бег разрезан на 1.50 с ракурсом full"
+ ],
+ "_beatOf": [
+  0,
+  1,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  7,
+  7,
+  7,
+  8,
+  8,
+  8,
+  8
+ ],
+ "shown": [
+  "town"
+ ],
+ "water": [
+  {
+   "id": "river",
+   "area": [
+    1150,
+    65,
+    1352.5,
+    85
+   ],
+   "top": 0
+  }
+ ],
+ "title": "Шахта: вагонетка"
+}
