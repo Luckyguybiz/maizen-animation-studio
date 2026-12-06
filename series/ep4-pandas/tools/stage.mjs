@@ -111,8 +111,9 @@ const SND = path.join(SERIES, 'sounds');
 // the game's sounds that are not in git come from the game itself (26.3, Mojang's asset server, by the launcher's index:
 // ~/maizen-game/sounds); a sound found in neither is left out of the plan (the scene still builds)
 const GAME_SND = path.join(process.env.HOME || process.env.USERPROFILE || '', 'maizen-game', 'sounds');
-// (then the beach's own game sounds: the panda's sneeze2, Baby Mikey's sneeze in s23 and s45 since 3f60673c, is only there)
-const sound = (name) => { for (const dir of [SND, GAME_SND, path.join(SERIES, 'ep2-beach', 'sounds')]) { const f = path.join(dir, `${name}.ogg`); if (fs.existsSync(f)) return f; } return null; };
+// (then, for the panda's sounds only, the beach's: the panda's sneeze2, Baby Mikey's sneeze in s23 and s45 since 3f60673c,
+// is only there; the beach's other sounds stay out, as before)
+const sound = (name) => { for (const dir of [SND, GAME_SND, ...(String(name).startsWith('mob/panda/') ? [path.join(SERIES, 'ep2-beach', 'sounds')] : [])]) { const f = path.join(dir, `${name}.ogg`); if (fs.existsSync(f)) return f; } return null; };
 // a line of a creature with no sound of its own near it: the game's sound its words say (Mrrraa! an angry panda)
 const soundOfWords = (who, text) => {
   const m = MOBS[who], t = text.toLowerCase();

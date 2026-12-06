@@ -164,7 +164,7 @@
    ]
   },
   {
-   "dur": 1.1666666666666667,
+   "dur": 1.9666666666666666,
    "at": [
     0,
     0,
@@ -262,7 +262,7 @@
    ]
   },
   {
-   "dur": 1.8333333333333333,
+   "dur": 1.3666666666666667,
    "at": [
     0,
     0,
@@ -305,7 +305,7 @@
      "face": "joy",
      "act": [
       {
-       "t": -0.967,
+       "t": -1.767,
        "face": "worry"
       }
      ]
@@ -362,7 +362,7 @@
    ]
   },
   {
-   "dur": 1.3,
+   "dur": 1.7666666666666666,
    "at": [
     0,
     0,
@@ -405,7 +405,7 @@
      "face": "joy",
      "act": [
       {
-       "t": -2.8,
+       "t": -3.134,
        "face": "worry"
       }
      ]
@@ -782,7 +782,7 @@
    ]
   },
   {
-   "dur": 4.8,
+   "dur": 5.6,
    "at": [
     0,
     0,
@@ -1125,7 +1125,7 @@
    ]
   },
   {
-   "dur": 1.0666666666666667,
+   "dur": 1.4333333333333333,
    "at": [
     0,
     0,
@@ -1267,7 +1267,7 @@
      ],
      "act": [
       {
-       "t": -2.267,
+       "t": -2.633,
        "face": "anger"
       }
      ]
@@ -1282,7 +1282,7 @@
      "face": "anger",
      "act": [
       {
-       "t": -2.267,
+       "t": -2.633,
        "pose": "stand_smile",
        "dur": 0.35,
        "ease": "smooth"
@@ -1330,7 +1330,7 @@
     {
      "type": "angry",
      "on": "BSIS",
-     "t": -2.267,
+     "t": -2.633,
      "key": "face anger",
      "auto": true,
      "seed": 1310
@@ -1752,7 +1752,7 @@
    ]
   },
   {
-   "dur": 1.4333333333333333,
+   "dur": 1.4666666666666666,
    "at": [
     0,
     0,
@@ -1881,7 +1881,7 @@
    ]
   },
   {
-   "dur": 1.2,
+   "dur": 1.0666666666666667,
    "at": [
     0,
     0,
@@ -1906,11 +1906,11 @@
      ],
      "act": [
       {
-       "t": -1.333,
+       "t": -1.367,
        "face": "fear"
       },
       {
-       "t": -1.333,
+       "t": -1.367,
        "pose": "jolt_startle",
        "dur": 0.35,
        "ease": "smooth",
@@ -1937,7 +1937,7 @@
      "face": "worry",
      "act": [
       {
-       "t": -1.333,
+       "t": -1.367,
        "pose": "stand_smile",
        "dur": 0.35,
        "ease": "smooth"
@@ -1975,13 +1975,13 @@
     {
      "type": "sweat",
      "on": "BSIS",
-     "t": -1.133,
+     "t": -1.167,
      "seed": 1965
     },
     {
      "type": "sweat",
      "on": "BSIS",
-     "t": -1.333,
+     "t": -1.367,
      "key": "face fear",
      "auto": true,
      "seed": 1966
@@ -2011,7 +2011,137 @@
    ]
   },
   {
-   "dur": 4.233333333333333,
+   "dur": 1.1,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BSIS": {
+     "place": [
+      -21,
+      -17.5,
+      -69.444
+     ],
+     "pose": "punch_r",
+     "face": "anger",
+     "props": [
+      {
+       "kind": "butterfly_net",
+       "hand": "Right",
+       "scale": 0.08
+      }
+     ],
+     "act": [
+      {
+       "t": -2.434,
+       "face": "fear"
+      },
+      {
+       "t": -2.434,
+       "pose": "jolt_startle",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "пугается_рыка_панды"
+      }
+     ]
+    },
+    "BJJ": {
+     "place": [
+      -18,
+      -19,
+      116.565
+     ],
+     "pose": "flinch",
+     "face": "anger"
+    },
+    "BMK": {
+     "place": [
+      -15,
+      -20,
+      112.62
+     ],
+     "pose": "scared_hands_up",
+     "face": "worry",
+     "act": [
+      {
+       "t": -2.434,
+       "pose": "stand_smile",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
+     ]
+    },
+    "CAM": {
+     "place": [
+      0,
+      0,
+      0,
+      -60
+     ],
+     "pose": "stand_neutral",
+     "face": "calm"
+    }
+   },
+   "cam": {
+    "on": "BSIS",
+    "rig": "close",
+    "auto": false,
+    "az": 20,
+    "dist": 0.9
+   },
+   "light": "blocky-plain",
+   "gaze": {
+    "on": "BSIS",
+    "who": [
+     "BJJ",
+     "BMK"
+    ]
+   },
+   "continued": true,
+   "fx": [
+    {
+     "type": "sweat",
+     "on": "BSIS",
+     "t": -2.234,
+     "seed": 1965
+    },
+    {
+     "type": "sweat",
+     "on": "BSIS",
+     "t": -2.434,
+     "key": "face fear",
+     "auto": true,
+     "seed": 1966
+    }
+   ],
+   "props": [
+    {
+     "kind": "panda_stand_tall",
+     "at": [
+      -10,
+      0,
+      -24
+     ],
+     "yaw": 128.66,
+     "scale": 0.0625
+    },
+    {
+     "kind": "rope_bridge_whole",
+     "at": [
+      0,
+      0.1,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1
+    }
+   ]
+  },
+  {
+   "dur": 4.3,
    "at": [
     0,
     0,
@@ -2123,7 +2253,7 @@
      "on": "BSIS",
      "t": 0.3,
      "tex": "dirt",
-     "seed": 2227
+     "seed": 2358
     },
     {
      "type": "crumbs",
@@ -2135,7 +2265,7 @@
      "up": 4.5,
      "key": "run",
      "auto": true,
-     "seed": 2228
+     "seed": 2359
     },
     {
      "type": "kick",
@@ -2145,7 +2275,7 @@
      "tex": "grass_block_top",
      "key": "run",
      "auto": true,
-     "seed": 2229
+     "seed": 2360
     }
    ],
    "light": "blocky-plain",
@@ -2202,58 +2332,63 @@
    "t": 0.18,
    "who": "BSIS",
    "text": "Here, pandy pandy pandy... Come to your new owner!",
+   "voice": "E:/ai-voice/work/ep4/takes/470d2abb847e17f0317d.wav",
    "sub": false
   },
   {
-   "t": 3.6,
+   "t": 4.41,
    "who": "BMK",
    "text": "JJ, who's the small loud one?",
    "voice": "E:/ai-voice/work/ep4/takes/d9da62d79305e2de7e9a.wav",
    "sub": false
   },
   {
-   "t": 6.88,
+   "t": 7.68,
    "who": "BJJ",
    "text": "That's my sister. Don't look her in the eyes.",
    "voice": "E:/ai-voice/work/ep4/takes/3641bd7e3dd33525bd7c.wav",
    "sub": false
   },
   {
-   "t": 10.48,
+   "t": 11.28,
    "who": "BSIS",
    "text": "I'll call you Princess Pickle. You'll sleep in a shoebox. I'll LOVE you!",
+   "voice": "E:/ai-voice/work/ep4/takes/b5baee9d8d6541f8f1c3.wav",
    "sub": false
   },
   {
-   "t": 15.28,
+   "t": 16.88,
    "who": "BJJ",
    "text": "No, Sis! He's not a pet. He's my friend!",
    "voice": "E:/ai-voice/work/ep4/takes/ab51467ac33f28580646.wav",
    "sub": false
   },
   {
-   "t": 19.88,
+   "t": 21.48,
    "who": "BSIS",
    "text": "Friends are just pets that talk. Move, JJ!",
+   "voice": "E:/ai-voice/work/ep4/takes/18e710f1dbeb490d80e5.wav",
    "sub": false
   },
   {
-   "t": 24.133,
+   "t": 26.1,
    "who": "BMK",
    "text": "Mama! MAMA BEAR!",
    "voice": "E:/ai-voice/work/ep4/takes/7999e1caa27d425ae8f6.wav",
    "sub": false
   },
   {
-   "t": 27.047,
+   "t": 29.013,
    "who": "BSIS",
    "text": "That is... a very big mama.",
+   "voice": "E:/ai-voice/work/ep4/takes/1e2a4561fb3f33743bd0.wav",
    "sub": false
   },
   {
-   "t": 29.68,
+   "t": 32.647,
    "who": "BSIS",
    "text": "This is NOT over, Princess Pickle!",
+   "voice": "E:/ai-voice/work/ep4/takes/ba3737e1c73552a3f635.wav",
    "sub": false
   }
  ],
@@ -2352,6 +2487,10 @@
    "why": "держатель объектива под землёй, его не видно"
   },
   {
+   "gap": "ground CAM@18",
+   "why": "держатель объектива под землёй, его не видно"
+  },
+  {
    "gap": "fore CAM@14",
    "why": "мера стандарта до подставного героя под землёй, не до зверя плана: в кадре его нет"
   },
@@ -2371,15 +2510,17 @@
   }
  ],
  "_notes": [
-  "план 2: длинный план с репликой разрезан на 1.17 с ракурсом close",
-  "план 3: длинный план с репликой разрезан на 3.00 с ракурсом medium",
+  "план 2: длинный план с репликой разрезан на 1.97 с ракурсом close",
+  "план 3: длинный план с репликой разрезан на 3.33 с ракурсом medium",
   "план 5: длинный план с репликой разрезан на 1.57 с ракурсом close",
   "план 6: длинный план с репликой разрезан на 2.37 с ракурсом medium",
-  "план 10: поза cop_stop у BJJ держится 4.0 с и дальше (с 15.7 с): верни позу после действия (pose rest) или poseBack в опциях стейджера",
+  "план 10: поза cop_stop у BJJ держится 4.0 с и дальше (с 17.3 с): верни позу после действия (pose rest) или poseBack в опциях стейджера",
   "план 10: длинный план с репликой разрезан на 1.30 с ракурсом medium",
-  "план 11: длинный план с репликой разрезан на 2.37 с ракурсом close",
+  "план 11: длинный план с репликой разрезан на 2.73 с ракурсом close",
   "план 13: объектив close заменён на medium: в плане действие тела",
-  "план 15: длинный план с репликой разрезан на 1.43 с ракурсом full"
+  "план 15: длинный план с репликой разрезан на 1.47 с ракурсом full",
+  "план 16: длинный план с репликой разрезан на 2.53 с ракурсом medium",
+  "план 18: поза jolt_startle у BSIS держится 3.5 с и дальше (с 28.9 с): верни позу после действия (pose rest) или poseBack в опциях стейджера"
  ],
  "title": "Сестра с сачком",
  "_beatOf": [
@@ -2397,6 +2538,7 @@
   5,
   6,
   7,
+  8,
   8,
   8,
   9
