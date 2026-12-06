@@ -462,7 +462,7 @@
    ]
   },
   {
-   "dur": 1.0666666666666667,
+   "dur": 1.4333333333333333,
    "at": [
     0,
     0,
@@ -519,7 +519,7 @@
    ]
   },
   {
-   "dur": 1.4666666666666666,
+   "dur": 2.1,
    "at": [
     0,
     0,
@@ -537,7 +537,7 @@
      "face": "joy",
      "act": [
       {
-       "t": -2.4,
+       "t": -2.766,
        "face": "surprise"
       }
      ]
@@ -557,7 +557,7 @@
     {
      "type": "emote",
      "on": "BMK",
-     "t": -2.3,
+     "t": -2.666,
      "icon": "exclaim",
      "dur": 1,
      "seed": 786
@@ -577,7 +577,7 @@
    ]
   },
   {
-   "dur": 1.1666666666666667,
+   "dur": 1.4666666666666666,
    "at": [
     0,
     0,
@@ -595,7 +595,7 @@
      "face": "joy",
      "act": [
       {
-       "t": -3.867,
+       "t": -4.866,
        "face": "surprise"
       }
      ]
@@ -610,16 +610,6 @@
    },
    "light": "blocky-sunset",
    "continued": true,
-   "fx": [
-    {
-     "type": "emote",
-     "on": "BMK",
-     "t": -3.767,
-     "icon": "exclaim",
-     "dur": 1,
-     "seed": 786
-    }
-   ],
    "props": [
     {
      "kind": "rope_bridge_whole",
@@ -634,7 +624,7 @@
    ]
   },
   {
-   "dur": 1.3666666666666667,
+   "dur": 1.3333333333333333,
    "at": [
     0,
     0,
@@ -705,7 +695,7 @@
    ]
   },
   {
-   "dur": 1.8,
+   "dur": 1.6666666666666667,
    "at": [
     0,
     0,
@@ -723,7 +713,7 @@
      "face": "surprise",
      "act": [
       {
-       "t": -1.267,
+       "t": -1.233,
        "walk": [
         [
          -31,
@@ -732,14 +722,14 @@
        ]
       },
       {
-       "t": -0.567,
+       "t": -0.533,
        "pose": "eat_bite",
        "dur": 0.35,
        "ease": "smooth",
        "why": "ест_арбуз"
       },
       {
-       "t": 0.233,
+       "t": 0.267,
        "face": "worry"
       }
      ]
@@ -758,7 +748,79 @@
     {
      "type": "eat",
      "on": "BMK",
-     "t": -0.467,
+     "t": -0.433,
+     "seed": 1310
+    }
+   ],
+   "props": [
+    {
+     "kind": "rope_bridge_whole",
+     "at": [
+      0,
+      0.1,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1
+    }
+   ]
+  },
+  {
+   "dur": 1.2,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BMK": {
+     "place": [
+      -29,
+      -21,
+      90
+     ],
+     "pose": "sit_ground",
+     "face": "surprise",
+     "act": [
+      {
+       "t": -2.9,
+       "walk": [
+        [
+         -31,
+         -20.5
+        ]
+       ]
+      },
+      {
+       "t": -2.2,
+       "pose": "eat_bite",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "ест_арбуз"
+      },
+      {
+       "t": -1.4,
+       "face": "worry"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BMK",
+    "rig": "face",
+    "auto": false,
+    "az": -14,
+    "dist": 1.1,
+    "aim": -0.45
+   },
+   "light": "blocky-sunset",
+   "continued": true,
+   "fx": [
+    {
+     "type": "eat",
+     "on": "BMK",
+     "t": -2.1,
      "seed": 1310
     }
    ],
@@ -853,7 +915,7 @@
     "on": "BMK",
     "rig": "wide",
     "auto": false,
-    "az": -28,
+    "az": 60,
     "dist": 0.78
    },
    "fx": [
@@ -864,7 +926,7 @@
      "tex": "cake_side",
      "key": "eat",
      "auto": true,
-     "seed": 1572
+     "seed": 1703
     },
     {
      "type": "land",
@@ -874,7 +936,7 @@
      "tex": "grass_block_top",
      "key": "land",
      "auto": true,
-     "seed": 1573
+     "seed": 1704
     }
    ],
    "light": "blocky-sunset",
@@ -892,7 +954,7 @@
    ]
   },
   {
-   "dur": 1.4333333333333333,
+   "dur": 1.7,
    "at": [
     0,
     0,
@@ -930,7 +992,15 @@
       2
      ],
      "pose": "scared_hands_up",
-     "face": "worry"
+     "face": "worry",
+     "act": [
+      {
+       "t": 2.5,
+       "pose": "eat_bite",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
+     ]
     }
    },
    "cam": {
@@ -950,10 +1020,114 @@
       60,
       60
      ],
-     "seed": 1703
+     "seed": 1834
+    },
+    {
+     "type": "eat",
+     "on": "BMK",
+     "t": 2.6,
+     "tex": "cake_side",
+     "key": "eat",
+     "auto": true,
+     "seed": 1835
     }
    ],
    "light": "blocky-sunset",
+   "props": [
+    {
+     "kind": "rope_bridge_whole",
+     "at": [
+      0,
+      0.1,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1
+    }
+   ]
+  },
+  {
+   "dur": 1.3,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BSISD": {
+     "place": [
+      -44,
+      -12,
+      -90
+     ],
+     "pose": "stand_neutral",
+     "face": "anger",
+     "props": [
+      {
+       "kind": "fishing_rod",
+       "hand": "Right",
+       "scale": 0.8
+      }
+     ],
+     "act": [
+      {
+       "t": -1.5,
+       "face": "smug"
+      }
+     ]
+    },
+    "BMK": {
+     "place": [
+      -42,
+      -13,
+      90,
+      2
+     ],
+     "pose": "scared_hands_up",
+     "face": "worry",
+     "act": [
+      {
+       "t": 0.8,
+       "pose": "eat_bite",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BSISD",
+    "rig": "face",
+    "auto": false,
+    "az": 14,
+    "dist": 1.1,
+    "aim": -0.45
+   },
+   "light": "blocky-sunset",
+   "continued": true,
+   "fx": [
+    {
+     "type": "sparkles",
+     "on": "BSISD",
+     "t": -1.3,
+     "color": [
+      255,
+      60,
+      60
+     ],
+     "seed": 1834
+    },
+    {
+     "type": "eat",
+     "on": "BMK",
+     "t": 0.9,
+     "tex": "cake_side",
+     "key": "eat",
+     "auto": true,
+     "seed": 1835
+    }
+   ],
    "props": [
     {
      "kind": "rope_bridge_whole",
@@ -993,7 +1167,7 @@
      ],
      "act": [
       {
-       "t": -1.233,
+       "t": -2.8,
        "face": "smug"
       }
      ]
@@ -1006,16 +1180,23 @@
       2
      ],
      "pose": "scared_hands_up",
-     "face": "worry"
+     "face": "worry",
+     "act": [
+      {
+       "t": -0.5,
+       "pose": "eat_bite",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
+     ]
     }
    },
    "cam": {
     "on": "BSISD",
-    "rig": "face",
+    "rig": "close",
     "auto": false,
-    "az": -14,
-    "dist": 1.1,
-    "aim": -0.45
+    "az": -20,
+    "dist": 0.9
    },
    "light": "blocky-sunset",
    "continued": true,
@@ -1023,13 +1204,22 @@
     {
      "type": "sparkles",
      "on": "BSISD",
-     "t": -1.033,
+     "t": -2.6,
      "color": [
       255,
       60,
       60
      ],
-     "seed": 1703
+     "seed": 1834
+    },
+    {
+     "type": "eat",
+     "on": "BMK",
+     "t": -0.4,
+     "tex": "cake_side",
+     "key": "eat",
+     "auto": true,
+     "seed": 1835
     }
    ],
    "props": [
@@ -1046,7 +1236,7 @@
    ]
   },
   {
-   "dur": 1.2,
+   "dur": 1.5666666666666667,
    "at": [
     0,
     0,
@@ -1061,15 +1251,9 @@
       90,
       2
      ],
-     "pose": "scared_hands_up",
+     "pose": "eat_bite",
      "face": "worry",
      "act": [
-      {
-       "t": 0.1,
-       "pose": "eat_bite",
-       "dur": 0.35,
-       "ease": "smooth"
-      },
       {
        "t": 0.2,
        "face": "cry"
@@ -1091,16 +1275,16 @@
      "on": "BMK",
      "t": 0.3,
      "dur": 1.4,
-     "seed": 1965
+     "seed": 2227
     },
     {
      "type": "eat",
      "on": "BMK",
-     "t": 0.2,
+     "t": 0.15,
      "tex": "cake_side",
      "key": "eat",
      "auto": true,
-     "seed": 1966
+     "seed": 2228
     },
     {
      "type": "tears",
@@ -1109,7 +1293,7 @@
      "dur": 0.9,
      "key": "face cry",
      "auto": true,
-     "seed": 1967
+     "seed": 2229
     }
    ],
    "light": "blocky-sunset",
@@ -1127,7 +1311,7 @@
    ]
   },
   {
-   "dur": 1.3333333333333333,
+   "dur": 1.7666666666666666,
    "at": [
     0,
     0,
@@ -1142,17 +1326,11 @@
       90,
       2
      ],
-     "pose": "scared_hands_up",
+     "pose": "eat_bite",
      "face": "worry",
      "act": [
       {
-       "t": -1.1,
-       "pose": "eat_bite",
-       "dur": 0.35,
-       "ease": "smooth"
-      },
-      {
-       "t": -1,
+       "t": -1.367,
        "face": "cry"
       }
      ]
@@ -1171,27 +1349,27 @@
     {
      "type": "tears",
      "on": "BMK",
-     "t": -0.9,
+     "t": -1.267,
      "dur": 1.4,
-     "seed": 1965
+     "seed": 2227
     },
     {
      "type": "eat",
      "on": "BMK",
-     "t": -1,
+     "t": -1.417,
      "tex": "cake_side",
      "key": "eat",
      "auto": true,
-     "seed": 1966
+     "seed": 2228
     },
     {
      "type": "tears",
      "on": "BMK",
-     "t": -1,
+     "t": -1.367,
      "dur": 0.9,
      "key": "face cry",
      "auto": true,
-     "seed": 1967
+     "seed": 2229
     }
    ],
    "props": [
@@ -1208,7 +1386,7 @@
    ]
   },
   {
-   "dur": 1.3,
+   "dur": 1.7,
    "at": [
     0,
     0,
@@ -1223,17 +1401,11 @@
       90,
       2
      ],
-     "pose": "scared_hands_up",
+     "pose": "eat_bite",
      "face": "worry",
      "act": [
       {
-       "t": -2.433,
-       "pose": "eat_bite",
-       "dur": 0.35,
-       "ease": "smooth"
-      },
-      {
-       "t": -2.333,
+       "t": -3.134,
        "face": "cry"
       }
      ]
@@ -1253,27 +1425,27 @@
     {
      "type": "tears",
      "on": "BMK",
-     "t": -2.233,
+     "t": -3.034,
      "dur": 1.4,
-     "seed": 1965
+     "seed": 2227
     },
     {
      "type": "eat",
      "on": "BMK",
-     "t": -2.333,
+     "t": -3.184,
      "tex": "cake_side",
      "key": "eat",
      "auto": true,
-     "seed": 1966
+     "seed": 2228
     },
     {
      "type": "tears",
      "on": "BMK",
-     "t": -2.333,
+     "t": -3.134,
      "dur": 0.9,
      "key": "face cry",
      "auto": true,
-     "seed": 1967
+     "seed": 2229
     }
    ],
    "props": [
@@ -1362,7 +1534,7 @@
    }
   },
   {
-   "dur": 2.8,
+   "dur": 1.1666666666666667,
    "at": [
     0,
     0,
@@ -1389,18 +1561,6 @@
        "dur": 0.35,
        "ease": "smooth",
        "why": "тянется_из_клетки"
-      },
-      {
-       "t": 1.68,
-       "pose": "idle_relaxed",
-       "dur": 0.45,
-       "ease": "smooth"
-      },
-      {
-       "t": 2.4,
-       "pose": "reach_window",
-       "dur": 0.45,
-       "ease": "smooth"
       }
      ]
     }
@@ -1438,6 +1598,82 @@
     }
    ],
    "light": "blocky-sunset"
+  },
+  {
+   "dur": 2.6,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BMK": {
+     "place": [
+      -42,
+      -11,
+      63.435
+     ],
+     "pose": "sit_ground_sad",
+     "face": "cry",
+     "act": [
+      {
+       "t": -1.067,
+       "face": "cry"
+      },
+      {
+       "t": -0.967,
+       "pose": "reach_window",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "тянется_из_клетки"
+      },
+      {
+       "t": 1.48,
+       "pose": "idle_relaxed",
+       "dur": 0.45,
+       "ease": "smooth"
+      },
+      {
+       "t": 2.2,
+       "pose": "reach_window",
+       "dur": 0.45,
+       "ease": "smooth"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BMK",
+    "rig": "close",
+    "auto": false,
+    "az": -20,
+    "dist": 0.9
+   },
+   "light": "blocky-sunset",
+   "continued": true,
+   "props": [
+    {
+     "kind": "birdcage",
+     "at": [
+      -42,
+      0,
+      -11
+     ],
+     "yaw": 0,
+     "scale": 0.1
+    },
+    {
+     "kind": "rope_bridge_whole",
+     "at": [
+      0,
+      0.1,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1
+    }
+   ]
   }
  ],
  "lines": [
@@ -1463,42 +1699,47 @@
    "t": 10.047,
    "who": "BMK",
    "text": "Melon? From the sky? The jungle loves me today!",
+   "voice": "E:/ai-voice/work/ep4/takes/1c4cae4934d70c34d361.wav",
    "sub": false
   },
   {
-   "t": 13.88,
+   "t": 15.18,
    "who": "BMK",
    "text": "Mmm! ...Why is my backpack going up?",
+   "voice": "E:/ai-voice/work/ep4/takes/9f4b4984720c637e88d3.wav",
    "sub": false
   },
   {
-   "t": 17.047,
+   "t": 19.38,
    "who": "BMK",
    "text": "Whoa! I'm flying backwards! JJ!",
+   "voice": "E:/ai-voice/work/ep4/takes/cdf4aed5d2087406058e.wav",
    "sub": false
   },
   {
-   "t": 19.447,
+   "t": 23.336,
    "who": "BSISD",
    "text": "Got you, Princess Pickle.",
    "sub": false
   },
   {
-   "t": 21.947,
+   "t": 25.847,
    "who": "BMK",
    "text": "I'm not Pickle! I'm Mikey! I got my name today!",
+   "voice": "E:/ai-voice/work/ep4/takes/ab9d87f376891db4ad36.wav",
    "sub": false
   },
   {
-   "t": 25.78,
+   "t": 30.88,
    "who": "BSISD",
    "text": "Pets don't choose their names. Into the cage!",
    "sub": false
   },
   {
-   "t": 29.48,
+   "t": 34.58,
    "who": "BMK",
    "text": "MAMA! JJ!",
+   "voice": "E:/ai-voice/work/ep4/takes/30892da4daa744c2100b.wav",
    "sub": false
   }
  ],
@@ -1506,7 +1747,7 @@
  "audio": {
   "sources": {
    "game": "E:\\Манйкрафт Анимации Майзен\\series\\sounds",
-   "voice": "C:\\Users\\LUCKY\\ai-voice\\work\\ep4-pandas"
+   "voice": "E:/ai-voice/work/ep4"
   },
   "cues": [
    {
@@ -1515,27 +1756,32 @@
     "gain": -6
    },
    {
-    "t": 17.017,
+    "t": 19.35,
     "file": "E:\\Манйкрафт Анимации Майзен\\series\\sounds\\random\\eat1.ogg",
     "gain": -9
    },
    {
-    "t": 17.067,
+    "t": 19.4,
     "file": "E:\\Манйкрафт Анимации Майзен\\series\\sounds\\random\\bow.ogg",
     "gain": -5
    },
    {
-    "t": 17.467,
+    "t": 19.8,
     "file": "E:\\Манйкрафт Анимации Майзен\\series\\sounds\\damage\\fallsmall.ogg",
     "gain": -8
    },
    {
-    "t": 21.967,
+    "t": 24.2,
     "file": "E:\\Манйкрафт Анимации Майзен\\series\\sounds\\random\\eat1.ogg",
     "gain": -9
    },
    {
-    "t": 26.2,
+    "t": 25.817,
+    "file": "E:\\Манйкрафт Анимации Майзен\\series\\sounds\\random\\eat1.ogg",
+    "gain": -9
+   },
+   {
+    "t": 31.3,
     "file": "E:\\Манйкрафт Анимации Майзен\\series\\sounds\\block\\iron_door\\close1.ogg",
     "gain": -4
    }
@@ -1550,7 +1796,11 @@
  "lens": "hold",
  "accept": [
   {
-   "gap": "slide BMK@19",
+   "gap": "slide BMK@21",
+   "why": "скользит нарочно: плывёт в корзине, едет верхом или на тележке, его тащат"
+  },
+  {
+   "gap": "slide BMK@22",
    "why": "скользит нарочно: плывёт в корзине, едет верхом или на тележке, его тащат"
   },
   {
@@ -1558,16 +1808,32 @@
    "why": "часть тела задевает блок рядом: влезает на дерево, сидит у стены, в бочке"
   },
   {
+   "gap": "wall BMK@11",
+   "why": "часть тела задевает блок рядом: влезает на дерево, сидит у стены, в бочке"
+  },
+  {
+   "gap": "wall BMK@12",
+   "why": "часть тела задевает блок рядом: влезает на дерево, сидит у стены, в бочке"
+  },
+  {
    "gap": "ground BMK@10",
    "why": "герой нарочно над землёй или на воде"
   },
   {
-   "gap": "hidden BMK@19",
+   "gap": "ground BMK@11",
+   "why": "герой нарочно над землёй или на воде"
+  },
+  {
+   "gap": "ground BMK@12",
+   "why": "герой нарочно над землёй или на воде"
+  },
+  {
+   "gap": "hidden BMK@21",
    "why": "Майки заперт в клетке: виден сквозь прутья (по сюжету)"
   },
   {
-   "gap": "ground BMK@13",
-   "why": "герой нарочно над землёй: в корзине на руках, верхом, в руках, на тележке"
+   "gap": "hidden BMK@22",
+   "why": "Майки заперт в клетке: виден сквозь прутья (по сюжету)"
   },
   {
    "gap": "ground BMK@14",
@@ -1586,11 +1852,23 @@
    "why": "герой нарочно над землёй: в корзине на руках, верхом, в руках, на тележке"
   },
   {
-   "gap": "wall BMK@18",
+   "gap": "ground BMK@18",
+   "why": "герой нарочно над землёй: в корзине на руках, верхом, в руках, на тележке"
+  },
+  {
+   "gap": "ground BMK@19",
+   "why": "герой нарочно над землёй: в корзине на руках, верхом, в руках, на тележке"
+  },
+  {
+   "gap": "wall BMK@20",
    "why": "герой нарочно в клетке"
   },
   {
-   "gap": "wall BMK@19",
+   "gap": "wall BMK@21",
+   "why": "герой нарочно в клетке"
+  },
+  {
+   "gap": "wall BMK@22",
    "why": "герой нарочно в клетке"
   },
   {
@@ -1668,6 +1946,18 @@
   {
    "gap": "ground CAM@19",
    "why": "держатель объектива под землёй, его не видно"
+  },
+  {
+   "gap": "ground CAM@20",
+   "why": "держатель объектива под землёй, его не видно"
+  },
+  {
+   "gap": "ground CAM@21",
+   "why": "держатель объектива под землёй, его не видно"
+  },
+  {
+   "gap": "ground CAM@22",
+   "why": "держатель объектива под землёй, его не видно"
   }
  ],
  "_steps": [
@@ -1680,13 +1970,16 @@
   "план 2: длинный план с репликой разрезан на 1.13 с ракурсом medium",
   "план 4: длинный план с репликой разрезан на 1.07 с ракурсом full",
   "план 6: длинный план с репликой разрезан на 1.63 с ракурсом medium",
-  "план 7: длинный план с репликой разрезан на 2.70 с ракурсом close",
-  "план 8: длинный план с репликой разрезан на 4.17 с ракурсом medium",
-  "план 6: поза throw_up_r у BSISD держится 7.1 с и дальше (с 6.6 с), через реплики BMK: верни позу после действия (pose rest) или poseBack в опциях стейджера",
-  "план 10: длинный план с репликой разрезан на 1.37 с ракурсом medium",
-  "план 13: длинный план с репликой разрезан на 1.43 с ракурсом close",
-  "план 15: длинный план с репликой разрезан на 1.20 с ракурсом medium",
-  "план 16: длинный план с репликой разрезан на 2.53 с ракурсом close"
+  "план 7: длинный план с репликой разрезан на 3.07 с ракурсом close",
+  "план 8: длинный план с репликой разрезан на 5.17 с ракурсом medium",
+  "план 6: поза throw_up_r у BSISD держится 8.4 с и дальше (с 6.6 с), через реплики BMK: верни позу после действия (pose rest) или poseBack в опциях стейджера",
+  "план 10: длинный план с репликой разрезан на 1.33 с ракурсом medium",
+  "план 11: длинный план с репликой разрезан на 3.00 с ракурсом close",
+  "план 14: длинный план с репликой разрезан на 1.70 с ракурсом close",
+  "план 15: длинный план с репликой разрезан на 3.00 с ракурсом medium",
+  "план 17: длинный план с репликой разрезан на 1.57 с ракурсом medium",
+  "план 18: длинный план с репликой разрезан на 3.33 с ракурсом close",
+  "план 21: длинный план с репликой разрезан на 1.17 с ракурсом medium"
  ],
  "title": "Красные глаза: удочка и арбуз",
  "_beatOf": [
@@ -1701,13 +1994,16 @@
   3,
   4,
   4,
+  4,
   5,
+  6,
   6,
   6,
   7,
   7,
   7,
   8,
+  9,
   9
  ]
 }

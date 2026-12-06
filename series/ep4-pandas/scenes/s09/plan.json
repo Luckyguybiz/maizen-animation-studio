@@ -148,7 +148,7 @@
    ]
   },
   {
-   "dur": 1.2,
+   "dur": 1.3,
    "at": [
     0,
     0,
@@ -272,7 +272,7 @@
      "face": "calm",
      "act": [
       {
-       "t": -1,
+       "t": -1.1,
        "face": "worry"
       }
      ]
@@ -325,7 +325,7 @@
    ]
   },
   {
-   "dur": 1.4,
+   "dur": 1.3666666666666667,
    "at": [
     0,
     0,
@@ -361,7 +361,7 @@
      "face": "calm",
      "act": [
       {
-       "t": -2.767,
+       "t": -2.867,
        "face": "worry"
       }
      ]
@@ -713,7 +713,7 @@
    ]
   },
   {
-   "dur": 1.8333333333333333,
+   "dur": 1.9,
    "at": [
     0,
     0,
@@ -801,7 +801,7 @@
    ]
   },
   {
-   "dur": 1.4666666666666666,
+   "dur": 1.4333333333333333,
    "at": [
     0,
     0,
@@ -828,7 +828,7 @@
      "face": "calm",
      "act": [
       {
-       "t": -1.633,
+       "t": -1.7,
        "face": "smug"
       }
      ]
@@ -890,7 +890,7 @@
    ]
   },
   {
-   "dur": 1.6,
+   "dur": 1.5,
    "at": [
     0,
     0,
@@ -989,7 +989,7 @@
    ]
   },
   {
-   "dur": 1.2333333333333334,
+   "dur": 1.7666666666666666,
    "at": [
     0,
     0,
@@ -1025,7 +1025,7 @@
      "face": "worry",
      "act": [
       {
-       "t": -1.3,
+       "t": -1.2,
        "face": "joy"
       }
      ]
@@ -1068,7 +1068,7 @@
     {
      "type": "sparkles",
      "on": "DAD",
-     "t": -1.3,
+     "t": -1.2,
      "count": 4,
      "key": "face joy",
      "auto": true,
@@ -1089,7 +1089,7 @@
    ]
   },
   {
-   "dur": 1.4666666666666666,
+   "dur": 1.6666666666666667,
    "at": [
     0,
     0,
@@ -1125,7 +1125,7 @@
      "face": "worry",
      "act": [
       {
-       "t": -2.533,
+       "t": -2.967,
        "face": "joy"
       }
      ]
@@ -1168,7 +1168,7 @@
     {
      "type": "sparkles",
      "on": "DAD",
-     "t": -2.533,
+     "t": -2.967,
      "count": 4,
      "key": "face joy",
      "auto": true,
@@ -1521,7 +1521,7 @@
    ]
   },
   {
-   "dur": 1.5666666666666667,
+   "dur": 1.0333333333333334,
    "at": [
     0,
     0,
@@ -1625,7 +1625,7 @@
    ]
   },
   {
-   "dur": 1.6,
+   "dur": 1.0333333333333334,
    "at": [
     0,
     0,
@@ -1652,7 +1652,7 @@
      "face": "smug",
      "act": [
       {
-       "t": -1.367,
+       "t": -0.833,
        "face": "fear"
       }
      ]
@@ -1704,13 +1704,13 @@
     {
      "type": "sweat",
      "on": "BJJ",
-     "t": -1.267,
+     "t": -0.733,
      "seed": 2096
     },
     {
      "type": "sweat",
      "on": "BJJ",
-     "t": -1.367,
+     "t": -0.833,
      "key": "face fear",
      "auto": true,
      "seed": 2097
@@ -1730,7 +1730,112 @@
    ]
   },
   {
-   "dur": 1.5333333333333334,
+   "dur": 1.4,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BSIS": {
+     "place": [
+      1050,
+      -32,
+      123.69
+     ],
+     "pose": "stand_neutral",
+     "face": "anger"
+    },
+    "BJJ": {
+     "place": [
+      1044,
+      -28,
+      -56.31
+     ],
+     "pose": "sit_ground",
+     "face": "smug",
+     "act": [
+      {
+       "t": -1.866,
+       "face": "fear"
+      }
+     ]
+    },
+    "DAD": {
+     "place": [
+      1052,
+      -25,
+      69.444
+     ],
+     "pose": "stand_neutral",
+     "face": "joy"
+    },
+    "CAM": {
+     "place": [
+      1049,
+      -63,
+      0,
+      -60
+     ],
+     "pose": "stand_neutral",
+     "face": "calm"
+    }
+   },
+   "cam": {
+    "on": "BJJ",
+    "eye": [
+     1045.895,
+     1.71,
+     -30.579
+    ],
+    "look": [
+     1044,
+     1.41,
+     -28
+    ],
+    "fov": 40
+   },
+   "light": "blocky-pink",
+   "gaze": {
+    "on": "BJJ",
+    "who": [
+     "BSIS",
+     "DAD"
+    ]
+   },
+   "continued": true,
+   "fx": [
+    {
+     "type": "sweat",
+     "on": "BJJ",
+     "t": -1.766,
+     "seed": 2096
+    },
+    {
+     "type": "sweat",
+     "on": "BJJ",
+     "t": -1.866,
+     "key": "face fear",
+     "auto": true,
+     "seed": 2097
+    }
+   ],
+   "props": [
+    {
+     "kind": "fishbowl_empty",
+     "at": [
+      1046,
+      2.5,
+      -40
+     ],
+     "yaw": 0,
+     "scale": 0.08
+    }
+   ]
+  },
+  {
+   "dur": 1.0666666666666667,
    "at": [
     0,
     0,
@@ -1805,7 +1910,7 @@
      "type": "sweat",
      "on": "DAD",
      "t": 0.5,
-     "seed": 2358
+     "seed": 2489
     },
     {
      "type": "sweat",
@@ -1813,7 +1918,7 @@
      "t": 1.7,
      "key": "face fear",
      "auto": true,
-     "seed": 2359
+     "seed": 2490
     }
    ],
    "light": "blocky-pink",
@@ -1838,7 +1943,7 @@
    ]
   },
   {
-   "dur": 1.3666666666666667,
+   "dur": 1.7,
    "at": [
     0,
     0,
@@ -1874,11 +1979,11 @@
      "face": "joy",
      "act": [
       {
-       "t": -1.233,
+       "t": -0.767,
        "face": "worry"
       },
       {
-       "t": 0.167,
+       "t": 0.633,
        "face": "fear"
       }
      ]
@@ -1921,16 +2026,16 @@
     {
      "type": "sweat",
      "on": "DAD",
-     "t": -1.033,
-     "seed": 2358
+     "t": -0.567,
+     "seed": 2489
     },
     {
      "type": "sweat",
      "on": "DAD",
-     "t": 0.167,
+     "t": 0.633,
      "key": "face fear",
      "auto": true,
-     "seed": 2359
+     "seed": 2490
     }
    ],
    "props": [
@@ -1947,7 +2052,7 @@
    ]
   },
   {
-   "dur": 2.6,
+   "dur": 2.8333333333333335,
    "at": [
     0,
     0,
@@ -1965,13 +2070,13 @@
      "face": "anger",
      "act": [
       {
-       "t": 1.48,
+       "t": 1.747,
        "pose": "idle_relaxed",
        "dur": 0.45,
        "ease": "smooth"
       },
       {
-       "t": 2.2,
+       "t": 2.467,
        "pose": "stand_neutral",
        "dur": 0.45,
        "ease": "smooth"
@@ -1997,21 +2102,21 @@
      "face": "joy",
      "act": [
       {
-       "t": -2.6,
+       "t": -2.467,
        "face": "worry"
       },
       {
-       "t": -1.2,
+       "t": -1.067,
        "face": "fear"
       },
       {
-       "t": 1.48,
+       "t": 1.747,
        "pose": "idle_relaxed",
        "dur": 0.45,
        "ease": "smooth"
       },
       {
-       "t": 2.2,
+       "t": 2.467,
        "pose": "stand_neutral",
        "dur": 0.45,
        "ease": "smooth"
@@ -2056,16 +2161,16 @@
     {
      "type": "sweat",
      "on": "DAD",
-     "t": -2.4,
-     "seed": 2358
+     "t": -2.267,
+     "seed": 2489
     },
     {
      "type": "sweat",
      "on": "DAD",
-     "t": -1.2,
+     "t": -1.067,
      "key": "face fear",
      "auto": true,
-     "seed": 2359
+     "seed": 2490
     }
    ],
    "props": [
@@ -2093,42 +2198,47 @@
    "t": 3.06,
    "who": "DAD",
    "text": "No pets, sweetie. Remember Bubbles the goldfish?",
+   "voice": "E:/ai-voice/work/ep4/takes/60a8792aba2b7d7ad61c.wav",
    "sub": false
   },
   {
-   "t": 6.947,
+   "t": 7.013,
    "who": "BSIS",
    "text": "Bubbles swam away! Down the river! That was NOT my fault!",
    "sub": false
   },
   {
-   "t": 11.38,
+   "t": 11.447,
    "who": "BJJ",
    "text": "You took him for a walk. In the river.",
+   "voice": "E:/ai-voice/work/ep4/takes/1e7fe1ce53b6b783a8f9.wav",
    "sub": false
   },
   {
-   "t": 14.68,
+   "t": 14.78,
    "who": "DAD",
    "text": "No pets. But tomorrow we go on a picnic. In the jungle!",
+   "voice": "E:/ai-voice/work/ep4/takes/ab180d1193b922261ed3.wav",
    "sub": false
   },
   {
-   "t": 18.98,
+   "t": 19.713,
    "who": "BSIS",
    "text": "I don't want a picnic. I want something that's MINE.",
    "sub": false
   },
   {
-   "t": 23.113,
+   "t": 23.847,
    "who": "BJJ",
    "text": "Dad. She's doing the red eyes again.",
+   "voice": "E:/ai-voice/work/ep4/takes/4e7dc14a4a2483a7132f.wav",
    "sub": false
   },
   {
-   "t": 26.28,
+   "t": 27.313,
    "who": "DAD",
    "text": "It's just the light, JJ. ...It's just the light. Right?",
+   "voice": "E:/ai-voice/work/ep4/takes/aee24c70299f64b8862d.wav",
    "sub": false
   }
  ],
@@ -2136,7 +2246,7 @@
  "audio": {
   "sources": {
    "game": "E:\\Манйкрафт Анимации Майзен\\series\\sounds",
-   "voice": "C:\\Users\\LUCKY\\ai-voice\\work\\ep4-pandas"
+   "voice": "E:/ai-voice/work/ep4"
   },
   "cues": [
    {
@@ -2145,7 +2255,7 @@
     "gain": -10
    },
    {
-    "t": 20.2,
+    "t": 20.933,
     "file": "E:\\Манйкрафт Анимации Майзен\\series\\sounds\\note\\bass.ogg",
     "gain": -6
    }
@@ -2160,7 +2270,7 @@
  "lens": "hold",
  "accept": [
   {
-   "gap": "pause@20",
+   "gap": "pause@21",
    "why": "оставлено после исправителя, видно в кадре"
   },
   {
@@ -2242,6 +2352,10 @@
   {
    "gap": "ground CAM@20",
    "why": "держатель объектива под землёй, его не видно"
+  },
+  {
+   "gap": "ground CAM@21",
+   "why": "держатель объектива под землёй, его не видно"
   }
  ],
  "_steps": [
@@ -2251,15 +2365,16 @@
   }
  ],
  "_notes": [
-  "план 2: длинный план с репликой разрезан на 1.20 с ракурсом close",
-  "план 3: длинный план с репликой разрезан на 2.97 с ракурсом medium",
+  "план 2: длинный план с репликой разрезан на 1.30 с ракурсом close",
+  "план 3: длинный план с репликой разрезан на 3.07 с ракурсом medium",
   "план 5: разговор BSIS 3.8 с разрезан на 3 планов: слушатель DAD, общий план, говорящий",
-  "план 8: длинный план с репликой разрезан на 1.83 с ракурсом medium",
-  "план 10: разговор DAD 3.7 с разрезан на 3 планов: слушатель BSIS, общий план, говорящий",
+  "план 8: длинный план с репликой разрезан на 1.90 с ракурсом medium",
+  "план 10: разговор DAD 4.3 с разрезан на 3 планов: слушатель BSIS, общий план, говорящий",
   "план 13: длинный план с репликой разрезан на 1.13 с ракурсом medium",
   "план 14: длинный план с репликой разрезан на 2.80 с ракурсом close",
-  "план 16: длинный план с репликой разрезан на 1.57 с ракурсом close",
-  "план 18: разговор DAD 3.7 с разрезан на 3 планов: слушатель BSIS, общий план, говорящий"
+  "план 16: длинный план с репликой разрезан на 1.03 с ракурсом close",
+  "план 17: длинный план с репликой разрезан на 2.07 с ракурсом medium",
+  "план 19: разговор DAD 3.8 с разрезан на 3 планов: слушатель BSIS, общий план, говорящий"
  ],
  "title": "Город: «хочу питомца!»",
  "_beatOf": [
@@ -2278,6 +2393,7 @@
   5,
   5,
   5,
+  6,
   6,
   6,
   7,

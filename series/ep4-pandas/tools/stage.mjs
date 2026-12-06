@@ -29,13 +29,24 @@ const ENGINE = process.env.MAIZEN_ENGINE ? path.resolve(process.env.MAIZEN_ENGIN
 const { Stage, takeKey } = await import(pathToFileURL(path.join(ENGINE, 'packages/backends/own/src/stager.ts')).href);
 
 // the sizes of the video's models and their frames, from panda_props.py (and the rain's drop from video 3's wolf_props.py)
+// (the game's own models, 76068623, have no cells: their heights for the lenses stay the old cell models' heights, so a
+// restage keeps the approved staging)
 // (the python: $PYTHON first, then python on Windows, where python3 is the Store's stub (code 9009), python3 elsewhere)
 const PYTHON = process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3');
 const PROPS_INFO = JSON.parse(execFileSync(PYTHON, ['-c', `
 import sys, json; sys.dont_write_bytecode = True; sys.path.insert(0, ${JSON.stringify(HERE)}); sys.path.insert(0, ${JSON.stringify(path.join(SERIES, 'ep3-wolves', 'tools'))})
 import panda_props as p, wolf_props as w
+def cells(k):
+    q = p.PROPS[k]
+    if 'cells' in q:
+        return q['cells'], q.get('origin')
+    e, f = q['entity'], q['frame']
+    return {'panda': lambda: (p._panda('panda', f), p.PANDA_ORIGIN), 'panda_baby': lambda: (p._panda('panda', f), p.PANDA_ORIGIN),
+            'panda_brown': lambda: (p._panda('brown', f), p.PANDA_ORIGIN), 'turtle': lambda: (p._turtle(f), p.TURTLE_ORIGIN),
+            'turtle_baby': lambda: (p._turtle('stand'), p.TURTLE_ORIGIN), 'parrot': lambda: (p._parrot(f), p.PARROT_ORIGIN),
+            'parrot_bonnet': lambda: (p._parrot(f, bonnet=True), p.PARROT_ORIGIN)}[e]()
 def tall(k):
-    c = p.PROPS[k]['cells']; o = p.PROPS[k].get('origin', [0, min(q[1] for q in c), 0])
+    c, o = cells(k); o = o or [0, min(q[1] for q in c), 0]
     return (max(q[1] for q in c) + 1 - o[1]) * p.SCALE[k] * 2.5
 print(json.dumps({'scale': {'raindrop': w.SCALE['raindrop'], **p.SCALE, **JUNGLE}, 'frames': {k: list(v) for k, v in p.FRAMES.items()}, 'kinds': sorted(p.PROPS), 'tall': {k: tall(k) for k in p.PROPS}}))`.replace('**JUNGLE', "'rope_bridge_whole': 1.0, 'rope_bridge_broken': 1.0")], { encoding: 'utf8', windowsHide: true }));
 const SCALE = PROPS_INFO.scale;
@@ -100,7 +111,8 @@ const SND = path.join(SERIES, 'sounds');
 // the game's sounds that are not in git come from the game itself (26.3, Mojang's asset server, by the launcher's index:
 // ~/maizen-game/sounds); a sound found in neither is left out of the plan (the scene still builds)
 const GAME_SND = path.join(process.env.HOME || process.env.USERPROFILE || '', 'maizen-game', 'sounds');
-const sound = (name) => { for (const dir of [SND, GAME_SND]) { const f = path.join(dir, `${name}.ogg`); if (fs.existsSync(f)) return f; } return null; };
+// (then the beach's own game sounds: the panda's sneeze2, Baby Mikey's sneeze in s23 and s45 since 3f60673c, is only there)
+const sound = (name) => { for (const dir of [SND, GAME_SND, path.join(SERIES, 'ep2-beach', 'sounds')]) { const f = path.join(dir, `${name}.ogg`); if (fs.existsSync(f)) return f; } return null; };
 // a line of a creature with no sound of its own near it: the game's sound its words say (Mrrraa! an angry panda)
 const soundOfWords = (who, text) => {
   const m = MOBS[who], t = text.toLowerCase();
@@ -950,7 +962,10 @@ export function buildScene(sc, takes = {}, fixes = loadFixes(sc.id)) {
   // the end of the scene breathes: 1.6 s after the last line's end (the standard's air at the end of an act: 48 scenes
   // ended on their last word), the last shot held longer; nothing comes after it
   const lastEnd = Math.max(0, ...[...(st.lastLine?.values() ?? [])].map((v) => v.end ?? 0));
-  const plan = st.plan({ cues: [], sources: { game: SND, voice: path.join(process.env.STUDIO_VOICE_DIR || path.join(process.env.HOME || '', 'ai-voice', 'work'), 'ep4-pandas'), ...(fs.existsSync(gameCatalog) ? { catalogs: [gameCatalog] } : {}) } }, []);
+  // (the voice: the folder the takes are in, E:/ai-voice/work/ep4, so the engine's check knows them as takes)
+  const takeFile = Object.values(takes).find((v) => v?.file)?.file;
+  const voiceDir = takeFile ? path.dirname(path.dirname(takeFile)) : path.join(process.env.STUDIO_VOICE_DIR || path.join(process.env.HOME || '', 'ai-voice', 'work'), 'ep4-pandas');
+  const plan = st.plan({ cues: [], sources: { game: SND, voice: voiceDir, ...(fs.existsSync(gameCatalog) ? { catalogs: [gameCatalog] } : {}) } }, []);
   {
     const total = plan.shots.reduce((a, s) => a + s.dur, 0), need = 1.6 - (total - lastEnd);   // (longer, the heroes who sit, ride or walk stood idle past the engine's 1.5 s and the scene was not drawn)
     if (lastEnd > 0 && need > 0) {
