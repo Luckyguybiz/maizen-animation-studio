@@ -60,6 +60,7 @@ VOICES = {
     'jj_baby': 'XjGYkUkzth8BPs29fmcV',          # Teddy Twinkle - Cute Cartoon Boy
     'mikey_baby': 'loY1uopAz31XyhAEhNSa',       # VALF - Child, Young, Playful & Sarcastic
     'jj_dad': 'LHi3adMlU7AICv8Yxpmm',           # Artspace - Engaging, Warm and Pleasant (male, middle-aged)
+    'jj_sister_baby': 'cgSgspJ2msm6clMCkdW9',   # the sister as a child (video 4): her own voice, Jessica (06.12.2026)
     'pillager_boss': 'N2lVS1w4EtoT3dr4eOWO',    # Callum: husky trickster, the boss of video 2 (ep2-beach make-voices-11labs.py)
     'pillager_kind': 'Bj9UqZbhQsanLzgalpEG',    # Austin Knox V3 - good ol' Texas boy, deep (the kind simpleton)
     'pillager_sleepy': 'pqHfZKP75CvOlQylNhV4',  # Bill - Wise, Mature, Balanced (old, slow: the sleepy one)
