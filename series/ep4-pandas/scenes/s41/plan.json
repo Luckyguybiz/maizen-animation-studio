@@ -536,7 +536,7 @@
    ]
   },
   {
-   "dur": 1.0666666666666667,
+   "dur": 2.4,
    "at": [
     0,
     0,
@@ -672,94 +672,7 @@
    ]
   },
   {
-   "dur": 1.3333333333333333,
-   "at": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "actors": {
-    "BSIS": {
-     "place": [
-      -20,
-      106,
-      81.254
-     ],
-     "pose": "sad_slump",
-     "face": "worry"
-    },
-    "DAD": {
-     "place": [
-      -22.6,
-      105.6,
-      -98.746
-     ],
-     "pose": "hug",
-     "face": "joy"
-    },
-    "CAM": {
-     "place": [
-      0,
-      0,
-      0,
-      -60
-     ],
-     "pose": "stand_neutral",
-     "face": "calm"
-    }
-   },
-   "cam": {
-    "on": "CAM",
-    "eye": [
-     -19.531,
-     8.125,
-     96
-    ],
-    "look": [
-     -19.531,
-     5.463,
-     106
-    ],
-    "fov": 46
-   },
-   "light": "blocky-plain",
-   "gaze": {
-    "at": [
-     -20,
-     5.875,
-     106
-    ],
-    "who": [
-     "DAD"
-    ]
-   },
-   "continued": true,
-   "props": [
-    {
-     "kind": "parrot_red_flap",
-     "at": [
-      -19,
-      4,
-      105
-     ],
-     "yaw": -45,
-     "scale": 0.03125
-    },
-    {
-     "kind": "rope_bridge_broken",
-     "at": [
-      0,
-      0.1,
-      0
-     ],
-     "yaw": 0,
-     "scale": 1
-    }
-   ]
-  },
-  {
-   "dur": 2.2333333333333334,
+   "dur": 4.666666666666667,
    "at": [
     0,
     0,
@@ -858,7 +771,7 @@
    ]
   },
   {
-   "dur": 2.1333333333333333,
+   "dur": 4.233333333333333,
    "at": [
     0,
     0,
@@ -946,7 +859,7 @@
    ]
   },
   {
-   "dur": 2.2666666666666666,
+   "dur": 4.333333333333333,
    "at": [
     0,
     0,
@@ -1122,7 +1035,7 @@
    ]
   },
   {
-   "dur": 0.8,
+   "dur": 0.8333333333333334,
    "at": [
     0,
     0,
@@ -1185,7 +1098,7 @@
       5.688,
       105
      ],
-     "seed": 1572
+     "seed": 1441
     }
    ],
    "light": "blocky-plain",
@@ -1236,7 +1149,7 @@
    ]
   },
   {
-   "dur": 2.7,
+   "dur": 0.8,
    "at": [
     0,
     0,
@@ -1251,21 +1164,7 @@
       -45
      ],
      "pose": "sad_slump",
-     "face": "laugh",
-     "act": [
-      {
-       "t": 1.613,
-       "pose": "idle_relaxed",
-       "dur": 0.45,
-       "ease": "smooth"
-      },
-      {
-       "t": 2.333,
-       "pose": "sad_slump",
-       "dur": 0.45,
-       "ease": "smooth"
-      }
-     ]
+     "face": "laugh"
     },
     "DAD": {
      "place": [
@@ -1318,7 +1217,7 @@
     {
      "type": "hearts",
      "on": "CAM",
-     "t": 0,
+     "t": -0.033,
      "dur": 1.2,
      "rate": 1.5,
      "at": [
@@ -1326,7 +1225,124 @@
       5.688,
       105
      ],
-     "seed": 1572
+     "seed": 1441
+    }
+   ],
+   "props": [
+    {
+     "kind": "parrot_red_perch",
+     "at": [
+      -19,
+      4,
+      105
+     ],
+     "yaw": -45,
+     "scale": 0.03125
+    },
+    {
+     "kind": "rope_bridge_broken",
+     "at": [
+      0,
+      0.1,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1
+    }
+   ]
+  },
+  {
+   "dur": 2.033333333333333,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BSIS": {
+     "place": [
+      -20,
+      106,
+      -45
+     ],
+     "pose": "sad_slump",
+     "face": "laugh",
+     "act": [
+      {
+       "t": 0.913,
+       "pose": "idle_relaxed",
+       "dur": 0.45,
+       "ease": "smooth"
+      },
+      {
+       "t": 1.633,
+       "pose": "sad_slump",
+       "dur": 0.45,
+       "ease": "smooth"
+      }
+     ]
+    },
+    "DAD": {
+     "place": [
+      -22.6,
+      105.6,
+      -80.538
+     ],
+     "pose": "hug",
+     "face": "joy"
+    },
+    "CAM": {
+     "place": [
+      0,
+      0,
+      0,
+      -60
+     ],
+     "pose": "stand_neutral",
+     "face": "calm"
+    }
+   },
+   "cam": {
+    "on": "CAM",
+    "eye": [
+     -11.197,
+     6.625,
+     105.322
+    ],
+    "look": [
+     -18.669,
+     5.463,
+     104.669
+    ],
+    "fov": 44
+   },
+   "light": "blocky-plain",
+   "gaze": {
+    "at": [
+     -19,
+     5.875,
+     105
+    ],
+    "who": [
+     "BSIS",
+     "DAD"
+    ]
+   },
+   "continued": true,
+   "fx": [
+    {
+     "type": "hearts",
+     "on": "CAM",
+     "t": -0.833,
+     "dur": 1.2,
+     "rate": 1.5,
+     "at": [
+      -19,
+      5.688,
+      105
+     ],
+     "seed": 1441
     }
    ],
    "props": [
@@ -1386,25 +1402,28 @@
    "t": 19.98,
    "who": "KIWI",
    "text": "Small loud one! Kiwi lost his job on the beach. Kiwi needs a new boss.",
+   "voice": "E:/ai-voice/work/ep4/takes/e8c629da703e82190f06.wav",
    "sub": false
   },
   {
-   "t": 24.2,
+   "t": 26.421,
    "who": "KIWI",
    "text": "Kiwi is not a pet. Kiwi is a roommate. Kiwi has rules. No cages. No bonnets!",
+   "voice": "E:/ai-voice/work/ep4/takes/5e089c476561b3789ead.wav",
    "sub": false
   },
   {
-   "t": 29.013,
+   "t": 35.613,
    "who": "BSIS",
    "text": "No cages. But one tiny bonnet, on Sundays?",
    "voice": "E:/ai-voice/work/ep4/takes/9fd32d677d2b35047b69.wav",
    "sub": false
   },
   {
-   "t": 34.013,
+   "t": 40.613,
    "who": "KIWI",
    "text": "...Extra Sundays only.",
+   "voice": "E:/ai-voice/work/ep4/takes/8db9aaad5e5aac771251.wav",
    "sub": false
   }
  ],
@@ -1525,15 +1544,15 @@
    "why": "мера стандарта до подставного героя под землёй, не до зверя плана: в кадре его нет"
   },
   {
-   "gap": "fore CAM@10",
+   "gap": "fore CAM@11",
    "why": "мера стандарта до подставного героя под землёй, не до зверя плана: в кадре его нет"
   },
   {
-   "gap": "veil CAM@10",
+   "gap": "veil CAM@11",
    "why": "мера стандарта до подставного героя под землёй, не до зверя плана: в кадре его нет"
   },
   {
-   "gap": "hand CAM@10",
+   "gap": "hand CAM@11",
    "why": "мера стандарта до подставного героя под землёй, не до зверя плана: в кадре его нет"
   },
   {
@@ -1578,11 +1597,11 @@
   3,
   3,
   4,
-  4,
   5,
   5,
   5,
   6,
+  7,
   7,
   7
  ]
