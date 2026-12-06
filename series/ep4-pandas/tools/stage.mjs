@@ -529,7 +529,9 @@ export function buildScene(sc, takes = {}, fixes = loadFixes(sc.id)) {
   const needCam = true;
   const castIds = [...humans, ...(needCam ? ['CAM'] : [])];
   const cast = Object.fromEntries(castIds.map((id) => { const c = castOf(id); if (!c) throw new Error(`${sc.where}: героя ${id} нет в CAST`); return [id, c]; }));
-  const speakers = Object.fromEntries(castIds.map((id) => [id, SPEAKERS[id]]));
+  // (and the creatures that talk with a voice of their own, Kiwi: the engine times their lines by the take and asks for
+  // it in wanted.json; out of the speakers, his 54 lines had no take asked and would come out silent)
+  const speakers = Object.fromEntries([...castIds, ...mobsHere.filter((id) => MOBS[id]?.voiced && SPEAKERS[id])].map((id) => [id, SPEAKERS[id]]));
   const st = new Stage({
     id: `ep4-${sc.id}`, fps: 30, width: 1920, height: 1080, cast, speakers,
     voice: VOICE_MODEL, take: (k) => takes[k] ?? null, sound,
