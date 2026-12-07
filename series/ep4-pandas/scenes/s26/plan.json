@@ -396,7 +396,7 @@
    "props": []
   },
   {
-   "dur": 1.6333333333333333,
+   "dur": 0.5,
    "at": [
     0,
     0,
@@ -457,7 +457,8 @@
     "auto": false,
     "az": 24,
     "dist": 1,
-    "track": true
+    "track": true,
+    "action": true
    },
    "fx": [
     {
@@ -505,7 +506,7 @@
    "props": []
   },
   {
-   "dur": 1.3666666666666667,
+   "dur": 0.5,
    "at": [
     0,
     0,
@@ -523,7 +524,7 @@
      "face": "fear",
      "act": [
       {
-       "t": -1.633,
+       "t": -0.5,
        "walk": [
         [
          938,
@@ -533,7 +534,7 @@
        "gait": "run"
       },
       {
-       "t": -1.433,
+       "t": -0.3,
        "face": "anger"
       }
      ]
@@ -549,7 +550,7 @@
      "face": "fear",
      "act": [
       {
-       "t": -1.633,
+       "t": -0.5,
        "move": [
         -8,
         2
@@ -561,31 +562,13 @@
     }
    },
    "cam": {
-    "on": "BMK",
-    "eye": [
-     946.9,
-     4.4,
-     -3.2
-    ],
-    "look": [
-     947.2,
-     4,
-     0
-    ],
-    "fov": 40,
-    "talk": 5,
-    "alt": {
-     "eye": [
-      946.9,
-      4.4,
-      3.2
-     ],
-     "look": [
-      947.2,
-      4,
-      0
-     ]
-    }
+    "on": "BJJ",
+    "rig": "medium",
+    "auto": false,
+    "az": -158,
+    "dist": 0.8,
+    "track": true,
+    "action": true
    },
    "light": "blocky-plain",
    "continued": true,
@@ -593,7 +576,7 @@
     {
      "type": "drag",
      "on": "BMK",
-     "t": -1.633,
+     "t": -0.5,
      "dur": 0.92,
      "tex": "stone_bricks",
      "key": "drag",
@@ -603,7 +586,7 @@
     {
      "type": "crumbs",
      "on": "BJJ",
-     "t": -1.583,
+     "t": -0.45,
      "tex": "stone_bricks",
      "count": 5,
      "speed": 2.6,
@@ -615,7 +598,7 @@
     {
      "type": "kick",
      "on": "BJJ",
-     "t": -1.483,
+     "t": -0.35,
      "dur": 4.45,
      "tex": "stone_bricks",
      "key": "run",
@@ -625,7 +608,7 @@
     {
      "type": "angry",
      "on": "BJJ",
-     "t": -1.433,
+     "t": -0.3,
      "key": "face anger",
      "auto": true,
      "seed": 658
@@ -634,7 +617,451 @@
    "props": []
   },
   {
-   "dur": 1.6,
+   "dur": 0.5,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BJJ": {
+     "place": [
+      946,
+      0,
+      90
+     ],
+     "pose": "run_scared",
+     "face": "fear",
+     "act": [
+      {
+       "t": -1,
+       "walk": [
+        [
+         938,
+         2
+        ]
+       ],
+       "gait": "run"
+      },
+      {
+       "t": -0.8,
+       "face": "anger"
+      }
+     ]
+    },
+    "BMK": {
+     "place": [
+      947.2,
+      0,
+      90,
+      3
+     ],
+     "pose": "sit_ground",
+     "face": "fear",
+     "act": [
+      {
+       "t": -1,
+       "move": [
+        -8,
+        2
+       ],
+       "dur": 0.9162456945817024,
+       "ease": "linear"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BJJ",
+    "rig": "medium",
+    "auto": false,
+    "az": 80,
+    "dist": 0.8,
+    "track": true,
+    "action": true
+   },
+   "light": "blocky-plain",
+   "continued": true,
+   "fx": [
+    {
+     "type": "drag",
+     "on": "BMK",
+     "t": -1,
+     "dur": 0.92,
+     "tex": "stone_bricks",
+     "key": "drag",
+     "auto": true,
+     "seed": 655
+    },
+    {
+     "type": "crumbs",
+     "on": "BJJ",
+     "t": -0.95,
+     "tex": "stone_bricks",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 656
+    },
+    {
+     "type": "kick",
+     "on": "BJJ",
+     "t": -0.85,
+     "dur": 4.45,
+     "tex": "stone_bricks",
+     "key": "run",
+     "auto": true,
+     "seed": 657
+    },
+    {
+     "type": "angry",
+     "on": "BJJ",
+     "t": -0.8,
+     "key": "face anger",
+     "auto": true,
+     "seed": 658
+    }
+   ],
+   "props": []
+  },
+  {
+   "dur": 0.5,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BJJ": {
+     "place": [
+      946,
+      0,
+      90
+     ],
+     "pose": "run_scared",
+     "face": "fear",
+     "act": [
+      {
+       "t": -1.5,
+       "walk": [
+        [
+         938,
+         2
+        ]
+       ],
+       "gait": "run"
+      },
+      {
+       "t": -1.3,
+       "face": "anger"
+      }
+     ]
+    },
+    "BMK": {
+     "place": [
+      947.2,
+      0,
+      90,
+      3
+     ],
+     "pose": "sit_ground",
+     "face": "fear",
+     "act": [
+      {
+       "t": -1.5,
+       "move": [
+        -8,
+        2
+       ],
+       "dur": 0.9162456945817024,
+       "ease": "linear"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BJJ",
+    "rig": "medium",
+    "auto": false,
+    "az": -24,
+    "dist": 0.8,
+    "track": true,
+    "action": true
+   },
+   "light": "blocky-plain",
+   "continued": true,
+   "fx": [
+    {
+     "type": "drag",
+     "on": "BMK",
+     "t": -1.5,
+     "dur": 0.92,
+     "tex": "stone_bricks",
+     "key": "drag",
+     "auto": true,
+     "seed": 655
+    },
+    {
+     "type": "crumbs",
+     "on": "BJJ",
+     "t": -1.45,
+     "tex": "stone_bricks",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 656
+    },
+    {
+     "type": "kick",
+     "on": "BJJ",
+     "t": -1.35,
+     "dur": 4.45,
+     "tex": "stone_bricks",
+     "key": "run",
+     "auto": true,
+     "seed": 657
+    },
+    {
+     "type": "angry",
+     "on": "BJJ",
+     "t": -1.3,
+     "key": "face anger",
+     "auto": true,
+     "seed": 658
+    }
+   ],
+   "props": []
+  },
+  {
+   "dur": 0.5,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BJJ": {
+     "place": [
+      946,
+      0,
+      90
+     ],
+     "pose": "run_scared",
+     "face": "fear",
+     "act": [
+      {
+       "t": -2,
+       "walk": [
+        [
+         938,
+         2
+        ]
+       ],
+       "gait": "run"
+      },
+      {
+       "t": -1.8,
+       "face": "anger"
+      }
+     ]
+    },
+    "BMK": {
+     "place": [
+      947.2,
+      0,
+      90,
+      3
+     ],
+     "pose": "sit_ground",
+     "face": "fear",
+     "act": [
+      {
+       "t": -2,
+       "move": [
+        -8,
+        2
+       ],
+       "dur": 0.9162456945817024,
+       "ease": "linear"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BJJ",
+    "rig": "medium",
+    "auto": false,
+    "az": 158,
+    "dist": 0.8,
+    "track": true,
+    "action": true
+   },
+   "light": "blocky-plain",
+   "continued": true,
+   "fx": [
+    {
+     "type": "drag",
+     "on": "BMK",
+     "t": -2,
+     "dur": 0.92,
+     "tex": "stone_bricks",
+     "key": "drag",
+     "auto": true,
+     "seed": 655
+    },
+    {
+     "type": "crumbs",
+     "on": "BJJ",
+     "t": -1.95,
+     "tex": "stone_bricks",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 656
+    },
+    {
+     "type": "kick",
+     "on": "BJJ",
+     "t": -1.85,
+     "dur": 4.45,
+     "tex": "stone_bricks",
+     "key": "run",
+     "auto": true,
+     "seed": 657
+    },
+    {
+     "type": "angry",
+     "on": "BJJ",
+     "t": -1.8,
+     "key": "face anger",
+     "auto": true,
+     "seed": 658
+    }
+   ],
+   "props": []
+  },
+  {
+   "dur": 0.5,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BJJ": {
+     "place": [
+      946,
+      0,
+      90
+     ],
+     "pose": "run_scared",
+     "face": "fear",
+     "act": [
+      {
+       "t": -2.5,
+       "walk": [
+        [
+         938,
+         2
+        ]
+       ],
+       "gait": "run"
+      },
+      {
+       "t": -2.3,
+       "face": "anger"
+      }
+     ]
+    },
+    "BMK": {
+     "place": [
+      947.2,
+      0,
+      90,
+      3
+     ],
+     "pose": "sit_ground",
+     "face": "fear",
+     "act": [
+      {
+       "t": -2.5,
+       "move": [
+        -8,
+        2
+       ],
+       "dur": 0.9162456945817024,
+       "ease": "linear"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BJJ",
+    "rig": "medium",
+    "auto": false,
+    "az": -80,
+    "dist": 0.8,
+    "track": true,
+    "action": true
+   },
+   "light": "blocky-plain",
+   "continued": true,
+   "fx": [
+    {
+     "type": "drag",
+     "on": "BMK",
+     "t": -2.5,
+     "dur": 0.92,
+     "tex": "stone_bricks",
+     "key": "drag",
+     "auto": true,
+     "seed": 655
+    },
+    {
+     "type": "crumbs",
+     "on": "BJJ",
+     "t": -2.45,
+     "tex": "stone_bricks",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 656
+    },
+    {
+     "type": "kick",
+     "on": "BJJ",
+     "t": -2.35,
+     "dur": 4.45,
+     "tex": "stone_bricks",
+     "key": "run",
+     "auto": true,
+     "seed": 657
+    },
+    {
+     "type": "angry",
+     "on": "BJJ",
+     "t": -2.3,
+     "key": "face anger",
+     "auto": true,
+     "seed": 658
+    }
+   ],
+   "props": []
+  },
+  {
+   "dur": 0.5,
    "at": [
     0,
     0,
@@ -691,30 +1118,12 @@
    },
    "cam": {
     "on": "BJJ",
-    "eye": [
-     946.6,
-     4.6,
-     -7.32
-    ],
-    "look": [
-     946.6,
-     2.6,
-     0
-    ],
-    "fov": 50,
-    "talk": 5,
-    "alt": {
-     "eye": [
-      946.6,
-      4.6,
-      7.32
-     ],
-     "look": [
-      946.6,
-      2.6,
-      0
-     ]
-    }
+    "rig": "medium",
+    "auto": false,
+    "az": 24,
+    "dist": 0.8,
+    "track": true,
+    "action": true
    },
    "light": "blocky-plain",
    "continued": true,
@@ -758,6 +1167,208 @@
      "key": "face anger",
      "auto": true,
      "seed": 658
+    }
+   ],
+   "props": []
+  },
+  {
+   "dur": 0.5,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BJJ": {
+     "place": [
+      946,
+      0,
+      90
+     ],
+     "pose": "run_scared",
+     "face": "fear",
+     "act": [
+      {
+       "t": -3.5,
+       "walk": [
+        [
+         938,
+         2
+        ]
+       ],
+       "gait": "run"
+      },
+      {
+       "t": -3.3,
+       "face": "anger"
+      }
+     ]
+    },
+    "BMK": {
+     "place": [
+      947.2,
+      0,
+      90,
+      3
+     ],
+     "pose": "sit_ground",
+     "face": "fear",
+     "act": [
+      {
+       "t": -3.5,
+       "move": [
+        -8,
+        2
+       ],
+       "dur": 0.9162456945817024,
+       "ease": "linear"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BJJ",
+    "rig": "medium",
+    "auto": false,
+    "az": -158,
+    "dist": 0.8,
+    "track": true,
+    "action": true
+   },
+   "light": "blocky-plain",
+   "continued": true,
+   "fx": [
+    {
+     "type": "drag",
+     "on": "BMK",
+     "t": -3.5,
+     "dur": 0.92,
+     "tex": "stone_bricks",
+     "key": "drag",
+     "auto": true,
+     "seed": 655
+    },
+    {
+     "type": "crumbs",
+     "on": "BJJ",
+     "t": -3.45,
+     "tex": "stone_bricks",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 656
+    },
+    {
+     "type": "kick",
+     "on": "BJJ",
+     "t": -3.35,
+     "dur": 4.45,
+     "tex": "stone_bricks",
+     "key": "run",
+     "auto": true,
+     "seed": 657
+    },
+    {
+     "type": "angry",
+     "on": "BJJ",
+     "t": -3.3,
+     "key": "face anger",
+     "auto": true,
+     "seed": 658
+    }
+   ],
+   "props": []
+  },
+  {
+   "dur": 0.6,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "BJJ": {
+     "place": [
+      946,
+      0,
+      90
+     ],
+     "pose": "run_scared",
+     "face": "fear",
+     "act": [
+      {
+       "t": -4,
+       "walk": [
+        [
+         938,
+         2
+        ]
+       ],
+       "gait": "run"
+      },
+      {
+       "t": -3.8,
+       "face": "anger"
+      }
+     ]
+    },
+    "BMK": {
+     "place": [
+      947.2,
+      0,
+      90,
+      3
+     ],
+     "pose": "sit_ground",
+     "face": "fear",
+     "act": [
+      {
+       "t": -4,
+       "move": [
+        -8,
+        2
+       ],
+       "dur": 0.9162456945817024,
+       "ease": "linear"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "BJJ",
+    "rig": "medium",
+    "auto": false,
+    "az": 80,
+    "dist": 0.8,
+    "track": true,
+    "action": true
+   },
+   "light": "blocky-plain",
+   "continued": true,
+   "fx": [
+    {
+     "type": "drag",
+     "on": "BMK",
+     "t": -4,
+     "dur": 0.92,
+     "tex": "stone_bricks",
+     "key": "drag",
+     "auto": true,
+     "seed": 655
+    },
+    {
+     "type": "kick",
+     "on": "BJJ",
+     "t": -3.85,
+     "dur": 4.45,
+     "tex": "stone_bricks",
+     "key": "run",
+     "auto": true,
+     "seed": 657
     }
    ],
    "props": []
@@ -845,7 +1456,7 @@
      "up": 4.5,
      "key": "run",
      "auto": true,
-     "seed": 1048
+     "seed": 1834
     },
     {
      "type": "kick",
@@ -855,7 +1466,7 @@
      "tex": "stone_bricks",
      "key": "run",
      "auto": true,
-     "seed": 1049
+     "seed": 1835
     },
     {
      "type": "dust",
@@ -865,7 +1476,7 @@
      "count": 3,
      "key": "brake",
      "auto": true,
-     "seed": 1050
+     "seed": 1836
     }
    ],
    "light": "blocky-plain",
@@ -1044,7 +1655,7 @@
      "on": "BJJ",
      "t": 0.4,
      "tex": "stone_bricks",
-     "seed": 1441
+     "seed": 2227
     },
     {
      "type": "drag",
@@ -1054,7 +1665,7 @@
      "tex": "stone_bricks",
      "key": "drag",
      "auto": true,
-     "seed": 1442
+     "seed": 2228
     },
     {
      "type": "crumbs",
@@ -1066,7 +1677,7 @@
      "up": 4.5,
      "key": "run",
      "auto": true,
-     "seed": 1443
+     "seed": 2229
     },
     {
      "type": "kick",
@@ -1076,7 +1687,7 @@
      "tex": "stone_bricks",
      "key": "run",
      "auto": true,
-     "seed": 1444
+     "seed": 2230
     }
    ],
    "light": "blocky-plain",
@@ -1169,7 +1780,7 @@
      2
     ],
     "fov": 50,
-    "talk": 11,
+    "talk": 17,
     "alt": {
      "eye": [
       938.6,
@@ -1191,7 +1802,7 @@
      "on": "BJJ",
      "t": -0.767,
      "tex": "stone_bricks",
-     "seed": 1441
+     "seed": 2227
     },
     {
      "type": "drag",
@@ -1201,7 +1812,7 @@
      "tex": "stone_bricks",
      "key": "drag",
      "auto": true,
-     "seed": 1442
+     "seed": 2228
     },
     {
      "type": "crumbs",
@@ -1213,7 +1824,7 @@
      "up": 4.5,
      "key": "run",
      "auto": true,
-     "seed": 1443
+     "seed": 2229
     },
     {
      "type": "kick",
@@ -1223,7 +1834,7 @@
      "tex": "stone_bricks",
      "key": "run",
      "auto": true,
-     "seed": 1444
+     "seed": 2230
     }
    ],
    "props": []
@@ -1288,7 +1899,7 @@
       40,
       40
      ],
-     "seed": 1703
+     "seed": 2489
     },
     {
      "type": "heart_shot",
@@ -1307,7 +1918,7 @@
       40,
       40
      ],
-     "seed": 1704
+     "seed": 2490
     }
    ],
    "light": "blocky-plain",
@@ -1376,7 +1987,7 @@
       40,
       40
      ],
-     "seed": 1703
+     "seed": 2489
     },
     {
      "type": "heart_shot",
@@ -1395,7 +2006,7 @@
       40,
       40
      ],
-     "seed": 1704
+     "seed": 2490
     }
    ],
    "props": []
@@ -1462,7 +2073,7 @@
       40,
       40
      ],
-     "seed": 1703
+     "seed": 2489
     },
     {
      "type": "heart_shot",
@@ -1481,7 +2092,7 @@
       40,
       40
      ],
-     "seed": 1704
+     "seed": 2490
     }
    ],
    "props": []
@@ -1549,7 +2160,7 @@
       40,
       40
      ],
-     "seed": 1703
+     "seed": 2489
     }
    ],
    "props": []
@@ -1625,7 +2236,7 @@
       2,
       -6
      ],
-     "seed": 2227
+     "seed": 3013
     },
     {
      "type": "drag",
@@ -1635,7 +2246,7 @@
      "tex": "stone_bricks",
      "key": "drag",
      "auto": true,
-     "seed": 2228
+     "seed": 3014
     },
     {
      "type": "crumbs",
@@ -1647,7 +2258,7 @@
      "up": 4.5,
      "key": "run",
      "auto": true,
-     "seed": 2229
+     "seed": 3015
     },
     {
      "type": "kick",
@@ -1657,7 +2268,7 @@
      "tex": "stone_bricks",
      "key": "run",
      "auto": true,
-     "seed": 2230
+     "seed": 3016
     }
    ],
    "light": "blocky-plain",
@@ -1767,7 +2378,7 @@
  "lens": "hold",
  "accept": [
   {
-   "gap": "pause@17",
+   "gap": "pause@23",
    "why": "оставлено после исправителя, видно в кадре"
   },
   {
@@ -1787,6 +2398,18 @@
    "why": "герой нарочно над землёй: в корзине на руках, верхом, в руках, на тележке"
   },
   {
+   "gap": "ground BMK@8",
+   "why": "герой нарочно над землёй: в корзине на руках, верхом, в руках, на тележке"
+  },
+  {
+   "gap": "ground BMK@9",
+   "why": "герой нарочно над землёй: в корзине на руках, верхом, в руках, на тележке"
+  },
+  {
+   "gap": "ground BMK@10",
+   "why": "герой нарочно над землёй: в корзине на руках, верхом, в руках, на тележке"
+  },
+  {
    "gap": "ground BMK@11",
    "why": "герой нарочно над землёй: в корзине на руках, верхом, в руках, на тележке"
   },
@@ -1795,7 +2418,19 @@
    "why": "герой нарочно над землёй: в корзине на руках, верхом, в руках, на тележке"
   },
   {
+   "gap": "ground BMK@13",
+   "why": "герой нарочно над землёй: в корзине на руках, верхом, в руках, на тележке"
+  },
+  {
    "gap": "ground BMK@17",
+   "why": "герой нарочно над землёй: в корзине на руках, верхом, в руках, на тележке"
+  },
+  {
+   "gap": "ground BMK@18",
+   "why": "герой нарочно над землёй: в корзине на руках, верхом, в руках, на тележке"
+  },
+  {
+   "gap": "ground BMK@23",
    "why": "герой нарочно над землёй: в корзине на руках, верхом, в руках, на тележке"
   },
   {
@@ -1865,6 +2500,30 @@
   {
    "gap": "ground CAM@17",
    "why": "держатель объектива под землёй, его не видно"
+  },
+  {
+   "gap": "ground CAM@18",
+   "why": "держатель объектива под землёй, его не видно"
+  },
+  {
+   "gap": "ground CAM@19",
+   "why": "держатель объектива под землёй, его не видно"
+  },
+  {
+   "gap": "ground CAM@20",
+   "why": "держатель объектива под землёй, его не видно"
+  },
+  {
+   "gap": "ground CAM@21",
+   "why": "держатель объектива под землёй, его не видно"
+  },
+  {
+   "gap": "ground CAM@22",
+   "why": "держатель объектива под землёй, его не видно"
+  },
+  {
+   "gap": "ground CAM@23",
+   "why": "держатель объектива под землёй, его не видно"
   }
  ],
  "_steps": [
@@ -1876,13 +2535,20 @@
  "_notes": [
   "план 2: длинный план с репликой разрезан на 1.37 с ракурсом close",
   "план 3: длинный план с репликой разрезан на 2.73 с ракурсом medium",
-  "план 5: разговор BJJ 4.0 с разрезан на 3 планов: слушатель BMK, общий план, говорящий",
-  "план 9: длинный план с репликой разрезан на 1.07 с ракурсом medium",
-  "план 9: поза punch_r у BSISD держится 4.4 с и дальше (с 11.7 с), через реплики VIL2: верни позу после действия (pose rest) или poseBack в опциях стейджера",
-  "план 11: разговор BMK 5.3 с разрезан на 3 планов: слушатель BJJ, общий план, говорящий",
-  "план 13: длинный план с репликой разрезан на 1.37 с ракурсом close",
-  "план 14: длинный план с репликой разрезан на 3.30 с ракурсом medium",
-  "план 15: длинный план с репликой разрезан на 4.23 с ракурсом close"
+  "план 5: бег разрезан на 0.50 с ракурсом behind",
+  "план 6: бег разрезан на 1.00 с ракурсом side",
+  "план 7: бег разрезан на 1.50 с ракурсом full",
+  "план 8: бег разрезан на 2.00 с ракурсом behind",
+  "план 9: бег разрезан на 2.50 с ракурсом side",
+  "план 10: бег разрезан на 3.00 с ракурсом full",
+  "план 11: бег разрезан на 3.50 с ракурсом behind",
+  "план 12: бег разрезан на 4.00 с ракурсом side",
+  "план 15: длинный план с репликой разрезан на 1.07 с ракурсом medium",
+  "план 15: поза punch_r у BSISD держится 4.4 с и дальше (с 11.7 с), через реплики VIL2: верни позу после действия (pose rest) или poseBack в опциях стейджера",
+  "план 17: разговор BMK 5.3 с разрезан на 3 планов: слушатель BJJ, общий план, говорящий",
+  "план 19: длинный план с репликой разрезан на 1.37 с ракурсом close",
+  "план 20: длинный план с репликой разрезан на 3.30 с ракурсом medium",
+  "план 21: длинный план с репликой разрезан на 4.23 с ракурсом close"
  ],
  "title": "Погоня через рынок",
  "_beatOf": [
@@ -1890,6 +2556,12 @@
   1,
   1,
   1,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
   2,
   2,
   2,

@@ -1137,6 +1137,20 @@ export function buildScene(sc, takes = {}, fixes = loadFixes(sc.id)) {
     for (const x of a.act ?? []) if (x.do === 'snore') x.lying = true;
     if (s.cam.on === id) s.cam.back = true;
   }
+  // the engine's talk cuts aim a face lens at y 4.0 (the face of a grown hero standing on the ground): a baby (scale 0.6),
+  // one who sits, or a sister in the water (h < 0) was under the frame, 11 shots of 2.0 s with nobody in them (s11 p6
+  // p15, s12 p3, s30 p3, s32 p19, s40 p9 p13, s23 p6 p17 of video 4, 07.12). The face lens goes down to the real face,
+  // the eye with it, and the other side's lens (`alt`) too
+  plan.shots.forEach((s) => {
+    const c = s.cam;
+    if (c?.talk == null || !Array.isArray(c.look) || c.fov !== 40) return;
+    const a = s.actors?.[c.on], scale = plan.cast?.[c.on]?.scale ?? 1;
+    if (!a || !Array.isArray(a.place)) return;
+    const sit = /sit|kneel|lie|crouch/.test(String(a.pose ?? '')), y = r3((a.place[3] ?? 0) + 4.0 * scale * (sit ? 0.6 : 1)), dy = r3(y - c.look[1]);
+    if (Math.abs(dy) < 0.15) return;
+    c.look = [c.look[0], y, c.look[2]]; c.eye = [c.eye[0], r3(c.eye[1] + dy), c.eye[2]];
+    if (c.alt?.eye && c.alt?.look) c.alt = { ...c.alt, eye: [c.alt.eye[0], r3(c.alt.eye[1] + dy), c.alt.eye[2]], look: [c.alt.look[0], y, c.alt.look[2]] };
+  });
   // (a mark bound to a beat goes to the shots that beat has in this build; a mark of the older form goes as it is)
   for (const a of fixes._accept ?? []) {
     if (a.beat === undefined) { plan.accept.push(a); continue; }
