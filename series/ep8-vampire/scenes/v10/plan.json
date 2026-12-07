@@ -965,7 +965,7 @@
    ]
   },
   {
-   "dur": 1,
+   "dur": 3.477,
    "at": [
     0,
     0,
@@ -1072,10 +1072,10 @@
    },
    "cam": {
     "on": "SISL",
-    "rig": "medium",
+    "rig": "wide",
     "auto": false,
-    "az": -40,
-    "dist": 1
+    "az": -55,
+    "dist": 0.78
    },
    "fx": [
     {
@@ -1176,258 +1176,6 @@
     }
    ],
    "light": "blocky-moon",
-   "props": [
-    {
-     "kind": "jj_door_w",
-     "at": [
-      -44.75,
-      0,
-      -19.7656
-     ]
-    },
-    {
-     "kind": "jj_door_e",
-     "at": [
-      -40.25,
-      0,
-      -19.7656
-     ]
-    }
-   ]
-  },
-  {
-   "dur": 2.477,
-   "at": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "actors": {
-    "JJV": {
-     "place": [
-      62,
-      1,
-      -116.565
-     ],
-     "pose": "dizzy_sway",
-     "face": "anger",
-     "act": [
-      {
-       "t": -0.8,
-       "walk": [
-        [
-         55,
-         14
-        ]
-       ],
-       "dur": 1.2,
-       "gait": "run"
-      }
-     ]
-    },
-    "MIKV": {
-     "place": [
-      58,
-      -1,
-      -116.565
-     ],
-     "pose": "shrug",
-     "face": "sad",
-     "props": [
-      {
-       "kind": "flower",
-       "hand": "Right",
-       "scale": 0.4
-      }
-     ],
-     "act": [
-      {
-       "t": -0.7,
-       "walk": [
-        [
-         58,
-         15
-        ]
-       ],
-       "dur": 1.2,
-       "gait": "run"
-      }
-     ]
-    },
-    "SISL": {
-     "place": [
-      65.5,
-      -1,
-      7.125
-     ],
-     "pose": "hold_up_trophy",
-     "face": "worry",
-     "props": [
-      {
-       "kind": "flower",
-       "hand": "Right",
-       "scale": 0.4
-      }
-     ],
-     "act": [
-      {
-       "t": -0.9,
-       "walk": [
-        [
-         52,
-         13
-        ]
-       ],
-       "dur": 1.2,
-       "gait": "run"
-      },
-      {
-       "t": -0.9,
-       "pose": "stand_worried",
-       "dur": 0.35,
-       "ease": "smooth"
-      },
-      {
-       "t": 1.62,
-       "lift": 0.16,
-       "dur": 0.35
-      },
-      {
-       "t": 2.47,
-       "lift": 0.1,
-       "dur": 0.3
-      }
-     ]
-    }
-   },
-   "cam": {
-    "on": "JJV",
-    "eye": [
-     64.282,
-     4.4,
-     3.381
-    ],
-    "look": [
-     62,
-     4,
-     1
-    ],
-    "fov": 40,
-    "talk": 10,
-    "alt": {
-     "eye": [
-      61.107,
-      4.4,
-      -2.175
-     ],
-     "look": [
-      62,
-      4,
-      1
-     ]
-    }
-   },
-   "light": "blocky-moon",
-   "continued": true,
-   "fx": [
-    {
-     "type": "crumbs",
-     "on": "SISL",
-     "t": -0.85,
-     "tex": "dirt",
-     "count": 5,
-     "speed": 2.6,
-     "up": 4.5,
-     "key": "run",
-     "auto": true,
-     "seed": 1310
-    },
-    {
-     "type": "crumbs",
-     "on": "JJV",
-     "t": -0.75,
-     "tex": "dirt",
-     "count": 5,
-     "speed": 2.6,
-     "up": 4.5,
-     "key": "run",
-     "auto": true,
-     "seed": 1311
-    },
-    {
-     "type": "kick",
-     "on": "SISL",
-     "t": -0.75,
-     "dur": 1.05,
-     "tex": "dirt",
-     "key": "run",
-     "auto": true,
-     "seed": 1312
-    },
-    {
-     "type": "kick",
-     "on": "JJV",
-     "t": -0.65,
-     "dur": 1.05,
-     "tex": "dirt",
-     "key": "run",
-     "auto": true,
-     "seed": 1313
-    },
-    {
-     "type": "crumbs",
-     "on": "MIKV",
-     "t": -0.65,
-     "tex": "dirt",
-     "count": 5,
-     "speed": 2.6,
-     "up": 4.5,
-     "key": "run",
-     "auto": true,
-     "seed": 1314
-    },
-    {
-     "type": "kick",
-     "on": "MIKV",
-     "t": -0.55,
-     "dur": 1.05,
-     "tex": "dirt",
-     "key": "run",
-     "auto": true,
-     "seed": 1315
-    },
-    {
-     "type": "dust",
-     "on": "SISL",
-     "t": 0.3,
-     "tex": "dirt",
-     "count": 3,
-     "key": "brake",
-     "auto": true,
-     "seed": 1316
-    },
-    {
-     "type": "dust",
-     "on": "JJV",
-     "t": 0.4,
-     "tex": "dirt",
-     "count": 3,
-     "key": "brake",
-     "auto": true,
-     "seed": 1317
-    },
-    {
-     "type": "dust",
-     "on": "MIKV",
-     "t": 0.5,
-     "tex": "dirt",
-     "count": 3,
-     "key": "brake",
-     "auto": true,
-     "seed": 1318
-    }
-   ],
    "props": [
     {
      "kind": "jj_door_w",
@@ -1578,8 +1326,7 @@
  ],
  "_notes": [
   "план 4: поза hold_up_trophy у MIKV держится 3.7 с и дальше (с 5.5 с): верни позу после действия (pose rest) или poseBack в опциях стейджера",
-  "план 6: объектив close заменён на medium: поза angry_fists кидает руки к объективу",
-  "план 10: разговор SISL 1.7 с разрезан на 2 планов: слушатель JJV, общий план, говорящий"
+  "план 6: объектив close заменён на medium: поза angry_fists кидает руки к объективу"
  ],
  "_beatOf": [
   0,
@@ -1591,7 +1338,6 @@
   6,
   7,
   8,
-  9,
   9
  ],
  "shown": [
