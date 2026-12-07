@@ -633,6 +633,10 @@ export function buildScene(sc, takes = {}, fixes = loadFixes(sc.id)) {
     for (const l of lines) {
       if (l.voiced) continue;
       const f = soundOfWords(l.who, l.text);
+      // (not when the script's own snd of that creature is near: the chicken's «Bawk?» sounded twice, at -6 and -5,
+      // when the game's sounds came to this PC, s13 07.12.2026)
+      const dir = f && path.dirname(String(f)).split(String.fromCharCode(92)).join('/');
+      if (f && (beat.snd ?? []).some(([t, g]) => Math.abs(t - l.t) < 0.9 && path.dirname(String(g)).split(String.fromCharCode(92)).join('/') === dir)) continue;
       if (f) (beat.snd ??= []).push([l.t, f, -5]);
     }
     // its jaw drops while it sounds
