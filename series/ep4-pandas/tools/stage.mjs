@@ -616,6 +616,23 @@ export function buildScene(sc, takes = {}, fixes = loadFixes(sc.id)) {
       s2.place = [r3(x1 + dx), r3(z1 + dz), y1, h1]; s2.pose = 'sit_ground';
       for (const x of beat.acts?.[a2] ?? []) if (x.walk) x.walk = x.walk.map((q) => [r3(q[0] + dx), r3(q[1] + dz)]);
     }
+    // two heroes the script sends to the same spot (JJ and Mikey run to -54,0 together, s26): the second runs beside the
+    // first, 1.2 studs to the side of the way, not inside him (one body in the other, and the engine's talk cuts, aimed from
+    // one to the other, looked straight down at the ground: 4 s of sand in s26, 07.12.2026)
+    {
+      const ends = [];
+      for (const [who, acts] of Object.entries(beat.acts ?? {})) {
+        if (isMob(who)) continue;
+        for (const x of acts ?? []) {
+          if (!Array.isArray(x.walk) || !x.walk.length) continue;
+          const end = x.walk[x.walk.length - 1], same = ends.find((e) => Math.hypot(e[0] - end[0], e[1] - end[1]) < 0.3);
+          if (!same) { ends.push(end); continue; }
+          const prev = x.walk.length > 1 ? x.walk[x.walk.length - 2] : null, vx = prev ? end[0] - prev[0] : 0, vz = prev ? end[1] - prev[1] : 1, L = Math.hypot(vx, vz) || 1;
+          const dx = (vz / L) * 1.2, dz = (-vx / L) * 1.2;
+          x.walk = x.walk.map((q) => [r3(q[0] + dx), r3(q[1] + dz)]);
+        }
+      }
+    }
     // the first beat of a scene shows the place: a wide shot, 2 s at least, one angle (the standard's establishing: 40
     // scenes opened on a near lens)
     if (i === 0) { beat.lens = isMob(beat.on) ? 'est' : 'wide'; beat.cut = false; delete beat.az; if (beat.dur !== undefined && beat.dur < 2) beat.dur = 2; beat._est = true; }
