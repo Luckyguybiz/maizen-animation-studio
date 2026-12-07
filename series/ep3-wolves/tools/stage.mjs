@@ -1014,6 +1014,18 @@ export function buildScene(sc, takes = {}, fixes = loadFixes(sc.id)) {
     const poses = [hero.pose, ...(hero.act ?? []).filter((x) => x.pose).map((x) => x.pose)];
     const headY = h + (poses.every((q) => /sit|sleep|lie/.test(q ?? '')) ? 2.6 : 4.6) * k2;
     const look = [hero.place[0], headY - (lens === 'wide' || lens === 'full' ? 1.2 * k2 : 0.15), hero.place[1]];
+    // (a hero who walks in the shot: the lens looks at the middle of the way and stands back by half of it; aimed at the
+    // start, Dad walked out of the frame to the tub for the whole 2.8 s, s45 p5, 07.12.2026)
+    let dist0w = dist0;
+    {
+      let end = null;
+      for (const x of hero.act ?? []) {
+        if (!Array.isArray(x.walk) || !x.walk.length || (x.t ?? 0) >= s.dur) continue;
+        end = Array.isArray(x.walk[0]) ? x.walk[x.walk.length - 1] : x.walk;
+      }
+      const span = end ? Math.hypot(end[0] - hero.place[0], end[1] - hero.place[1]) : 0;
+      if (span > 1.5) { look[0] = (hero.place[0] + end[0]) / 2; look[2] = (hero.place[1] + end[1]) / 2; dist0w = dist0 + span * 0.6; }
+    }
     const face = fwd(hero.place[2] ?? 0);
     // what stands in the room besides the hero: the other heroes, the things of the shot (the bathtub hid JJ, s45)
     const others = [];
@@ -1035,16 +1047,16 @@ export function buildScene(sc, takes = {}, fixes = loadFixes(sc.id)) {
     // (first with no other hero beside the lens in its view: Dad's shirt took a third of the frame of JJ in the tub, s45)
     for (let pass = 0; pass < 2 && !best; pass++)
     for (const side of [...(fixAz !== undefined ? [fixAz] : []), 20, -20, 40, -40, 60, -60, 0, 80, -80, 100, -100, 130, -130, 160]) {
-      for (let d = dist0; d >= 1.6; d -= 0.4) {
+      for (let d = dist0w; d >= 1.6; d -= 0.4) {
         const ang = Math.atan2(face[0], face[1]) + side * R;
         const eye = [look[0] + Math.sin(ang) * d, Math.min(ROOM.y1, Math.max(ROOM.y0, look[1] + (lens === 'low' ? -1.2 : lens === 'high' ? 2 : 0.3))), look[2] + Math.cos(ang) * d];
         if (eye[0] > ROOM.x0 && eye[0] < ROOM.x1 && eye[2] > ROOM.z0 && eye[2] < ROOM.z1 && clear(eye) && (pass > 0 || foreClear(eye, look, fov, others.slice(0, nHeroes)))) { best = { eye, d }; break; }
       }
-      if (best && best.d >= dist0 * 0.75) break;
+      if (best && best.d >= dist0w * 0.75) break;
     }
     if (!best) return;
     // a lens that had to come nearer than its size (a wall behind it) widens, so the frame holds as much of the hero
-    const fovNear = Math.min(84, 2 * Math.atan(Math.tan((fov * R) / 2) * dist0 / best.d) / R);
+    const fovNear = Math.min(84, 2 * Math.atan(Math.tan((fov * R) / 2) * dist0w / best.d) / R);
     s.cam = { on: c.on, eye: best.eye.map(r3), look: look.map(r3), fov: r3(fovNear), ...(c.shake ? { shake: c.shake, shake_t: c.shake_t } : {}), ...(c.punch ? { punch: c.punch, punch_t: c.punch_t } : {}) };
   });
   // the old bridge over the river: whole the day before, broken from the storm (s04, its fifth beat) to the end
