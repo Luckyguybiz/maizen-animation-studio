@@ -32,6 +32,7 @@ put PIL2 104,-38,0 hide_peek calm
 prop cage_trap 104,0,-24 0 1
 beat close PUP cast=PUP | PUP: Arf? Arf?! | snd mob/wolf/whine1 @0.2 -5 | snd block/iron_door/close1 @0.0 -4 | fx emote PUP @0.3 icon=exclaim dur=1.0
 beat medium BJJW cast=BJJW,BMK | BJJW: He's too big for the bars! Mikey, pull! | BJJW walk 101,-22 @0.2 | BJJW pose pull_back @0.9 why=тянет | BMK pose pull_back @1.0 why=тянет
+accept hidden BJJW 3 дети тянут прутья клетки-ловушки: клетка перед героиней, она за прутьями
 beat wide LUNA cast=LUNA,PUP,BJJW dur=2.2 | LUNA walk 107,-25 run @0.1 | LUNA: Woof! Woof! | snd mob/wolf/bark1 @0.2 -4 | prop net 107,12,-25 0 1 to=107,1,-25 tm=1.0 dur=0.5
 beat face BJJW cast=BJJW | BJJW: Mama wolf! Above you! | BJJW face fear @0.1 | BJJW pose point_up @0.2 why=показывает_сеть
 beat low LUNA cast=LUNA | prop net 107,1,-25 0 1 | LUNA pose wolf_lie @0.2 why=сеть_прижала | LUNA: Hrrr! Grrr! | snd mob/wolf/growl2 @0.2 -4 | fx dust LUNA @0.2 tex=dirt
