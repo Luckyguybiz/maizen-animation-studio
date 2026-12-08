@@ -295,6 +295,7 @@ def atlas_mesh(name, d, atlas, fill, material=None):
     in place of the atlas's for a mesh with a picture of its own (an item of the game, a creature)"""
     P = np.asarray(d['positions'], np.float64).reshape(-1, 3)
     I = np.asarray(d['indices'], np.int64).reshape(-1, 3)
+    P = separate_twins(P, I, eps=0.025)[0]   # a flower item, a door: the twins apart
     V = np.stack([P[:, 0], -P[:, 2], P[:, 1]], axis=1) / STUD
     me = bpy.data.meshes.new(name)
     me.from_pydata(V.tolist(), [], I.tolist())
@@ -689,13 +690,14 @@ def zone_npz(lib, zone, cache):
     """the whole zone mesh of the library as an npz (made once and kept by the mesh file's size and time)"""
     src = os.path.join(lib, 'meshes', f'blocky_zone-{zone}.json')
     st = os.stat(src)
-    out = os.path.join(cache, f'zone-{zone}-{st.st_size}-{int(st.st_mtime)}.npz')
+    out = os.path.join(cache, f'zone-{zone}-{st.st_size}-{int(st.st_mtime)}-t1.npz')     # t1: the twins apart (08.12)
     if os.path.exists(out):
         return out
     os.makedirs(cache, exist_ok=True)
     m = json.load(open(src, encoding='utf-8'))
     P = np.asarray(m['positions'], np.float32).reshape(-1, 3)
     N = np.asarray(m['normals'], np.float32).reshape(-1, 3)
+    P = separate_twins(P.astype(np.float64), np.asarray(m['indices'], np.int64).reshape(-1, 3))[0].astype(np.float32)
     if 'light' in m:
         L = np.asarray(m['light'], np.float32).reshape(-1, 3)
         face = np.where(N[:, 1] > 0.5, 1.0, np.where(N[:, 1] < -0.5, 0.5, np.where(np.abs(N[:, 0]) > 0.5, 0.6, 0.8)))
@@ -708,6 +710,34 @@ def zone_npz(lib, zone, cache):
              indices=np.asarray(m['indices'], np.int32).reshape(-1, 3))
     os.replace(tmp, out)
     return out
+
+
+def separate_twins(P, I, eps=0.02):
+    """grass, flowers and other two-sided cutouts of the zone mesh come as two quads in one place facing opposite ways. Both
+    sit at one depth, so the camera sees a texture and its mirror fight pixel by pixel and flicker from frame to frame (08.12,
+    owner: the grass and the flowers 'lag'). Each quad of such a pair moves `eps` studs along its own normal: from either side
+    the face that looks at you is the nearer one, nothing disappears. The mesh keeps the 4 corners of a quad together (a block
+    of 4 vertices, two triangles on them); any other layout is left as it is. Returns (P, quads moved)"""
+    blk = I // 4
+    if P.shape[0] % 4 or not ((blk[:, 0] == blk[:, 1]) & (blk[:, 1] == blk[:, 2])).all():
+        return P, 0
+    Q = P.reshape(-1, 4, 3)
+    n = np.cross(Q[:, 1] - Q[:, 0], Q[:, 2] - Q[:, 0])
+    n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-12)
+    key = np.round(Q.mean(axis=1) * 20).astype(np.int64)
+    order = np.lexsort((key[:, 2], key[:, 1], key[:, 0]))
+    ks = key[order]
+    same = (ks[1:] == ks[:-1]).all(axis=1)
+    a, b = order[:-1][same], order[1:][same]
+    back = (n[a] * n[b]).sum(axis=1) < -0.99
+    a, b = a[back], b[back]
+    if not a.size:
+        return P, 0
+    mark = np.zeros(Q.shape[0], bool)
+    mark[a] = mark[b] = True
+    Q = Q.copy()
+    Q[mark] += (n[mark] * eps)[:, None, :]
+    return Q.reshape(-1, 3), int(mark.sum())
 
 
 def load_world(npz, atlas, box, fill):
