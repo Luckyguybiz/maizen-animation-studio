@@ -230,6 +230,20 @@
       {
        "t": 0.1,
        "face": "joy"
+      },
+      {
+       "t": 0.5,
+       "pose": "point_side_happy",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "хвалит_Майки"
+      },
+      {
+       "t": 2.2,
+       "pose": "stand_worried",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "опускает_руку"
       }
      ]
     }
@@ -554,6 +568,15 @@
        "kind": "key",
        "hand": "Right"
       }
+     ],
+     "act": [
+      {
+       "t": 0.2,
+       "pose": "sit_scared",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "пятится_сидя_от_вампиров"
+      }
      ]
     }
    },
@@ -632,7 +655,7 @@
       198.5,
       0
      ],
-     "pose": "sit_ground",
+     "pose": "sit_scared",
      "face": "fear",
      "props": [
       {
@@ -852,6 +875,9 @@
    "id": "1",
    "t": 0
   }
+ ],
+ "_notes": [
+  "план 2: поза push_hands у JJ держится 6.4 с и дальше (с 0.1 с), через реплики MIK: верни позу после действия (pose rest) или poseBack в опциях стейджера"
  ],
  "_beatOf": [
   0,

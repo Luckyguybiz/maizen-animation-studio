@@ -448,6 +448,15 @@
        "kind": "torch",
        "hand": "Right"
       }
+     ],
+     "act": [
+      {
+       "t": 0.3,
+       "pose": "stand_worried",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "дочитал_надпись_и_смотрит_на_Майки"
+      }
      ]
     },
     "MIK": {
@@ -528,7 +537,7 @@
       -198.5,
       -165.256
      ],
-     "pose": "look_up",
+     "pose": "stand_worried",
      "face": "fear",
      "props": [
       {
@@ -555,6 +564,13 @@
       {
        "t": 0.1,
        "face": "worry"
+      },
+      {
+       "t": 1.2,
+       "pose": "bow_low",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "извиняется_перед_мышами"
       }
      ]
     }
@@ -591,7 +607,7 @@
       -198.5,
       -165.256
      ],
-     "pose": "look_up",
+     "pose": "stand_worried",
      "face": "fear",
      "props": [
       {
@@ -618,6 +634,13 @@
       {
        "t": -2.1,
        "face": "worry"
+      },
+      {
+       "t": -1,
+       "pose": "bow_low",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "извиняется_перед_мышами"
       }
      ]
     }
@@ -654,12 +677,28 @@
       -198.5,
       -165.256
      ],
-     "pose": "look_up",
+     "pose": "stand_worried",
      "face": "fear",
      "props": [
       {
        "kind": "torch",
        "hand": "Right"
+      }
+     ],
+     "act": [
+      {
+       "t": 0.65,
+       "pose": "jolt_startle",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "вздрагивает_от_удара_плиты"
+      },
+      {
+       "t": 1.4,
+       "pose": "stand_worried",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "приходит_в_себя"
       }
      ]
     },
@@ -669,7 +708,7 @@
       -183.3,
       0
      ],
-     "pose": "reach_table",
+     "pose": "bow_low",
      "face": "worry",
      "props": [
       {
@@ -759,7 +798,7 @@
       -198.5,
       -166.759
      ],
-     "pose": "look_up",
+     "pose": "stand_worried",
      "face": "fear",
      "props": [
       {
@@ -832,7 +871,7 @@
       -198.5,
       -166.759
      ],
-     "pose": "look_up",
+     "pose": "stand_worried",
      "face": "fear",
      "props": [
       {
@@ -905,7 +944,7 @@
       -198.5,
       -166.759
      ],
-     "pose": "look_up",
+     "pose": "stand_worried",
      "face": "fear",
      "props": [
       {
@@ -1069,7 +1108,7 @@
       -171,
       -163.091
      ],
-     "pose": "look_up",
+     "pose": "stand_worried",
      "face": "fear",
      "props": [
       {
@@ -1081,6 +1120,20 @@
       {
        "t": 0.1,
        "face": "fear"
+      },
+      {
+       "t": 1,
+       "pose": "point_forward",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "показывает_путь_наружу"
+      },
+      {
+       "t": 3.2,
+       "pose": "stand_worried",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "опускает_руку"
       }
      ]
     },

@@ -639,6 +639,20 @@
       {
        "t": 0.1,
        "face": "surprise"
+      },
+      {
+       "t": 0.3,
+       "pose": "point_forward",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "показывает_куда_бежит_вампир"
+      },
+      {
+       "t": 2.4,
+       "pose": "stand_worried",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "опускает_руку"
       }
      ]
     },
@@ -695,6 +709,20 @@
       {
        "t": -1.667,
        "face": "surprise"
+      },
+      {
+       "t": -1.467,
+       "pose": "point_forward",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "показывает_куда_бежит_вампир"
+      },
+      {
+       "t": 0.633,
+       "pose": "stand_worried",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "опускает_руку"
       }
      ]
     },
@@ -805,17 +833,30 @@
       {
        "t": 0.1,
        "face": "fear"
+      },
+      {
+       "t": 0.3,
+       "pose": "scared_hands_up",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "пугается_за_город"
+      },
+      {
+       "t": 3.2,
+       "pose": "stand_worried",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "приходит_в_себя"
       }
      ]
     }
    },
    "cam": {
     "on": "JJ",
-    "rig": "face",
+    "rig": "close",
     "auto": false,
-    "az": 8,
-    "dist": 0.9,
-    "aim": -0.45
+    "az": 20,
+    "dist": 0.9
    },
    "fx": [
     {
@@ -855,16 +896,31 @@
       {
        "t": -1.633,
        "face": "fear"
+      },
+      {
+       "t": -1.433,
+       "pose": "scared_hands_up",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "пугается_за_город"
+      },
+      {
+       "t": 1.467,
+       "pose": "stand_worried",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "приходит_в_себя"
       }
      ]
     }
    },
    "cam": {
     "on": "JJ",
-    "rig": "close",
+    "rig": "face",
     "auto": false,
-    "az": -20,
-    "dist": 0.9
+    "az": -14,
+    "dist": 1.1,
+    "aim": -0.45
    },
    "light": "blocky-day",
    "gaze": {
@@ -981,7 +1037,8 @@
  "_notes": [
   "план 5: длинный план с репликой разрезан на 1.80 с ракурсом medium",
   "план 8: длинный план с репликой разрезан на 1.77 с ракурсом close",
-  "план 11: длинный план с репликой разрезан на 1.73 с ракурсом medium"
+  "план 11: объектив close заменён на medium: поза scared_hands_up кидает руки к объективу",
+  "план 11: длинный план с репликой разрезан на 1.73 с ракурсом close"
  ],
  "_beatOf": [
   0,

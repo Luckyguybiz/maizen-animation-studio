@@ -76,7 +76,23 @@
       -90
      ],
      "pose": "stand_smile",
-     "face": "joy"
+     "face": "joy",
+     "act": [
+      {
+       "t": 1.2,
+       "pose": "point_forward",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "показывает_ванну"
+      },
+      {
+       "t": 2.3,
+       "pose": "stand_smile",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "опускает_руку"
+      }
+     ]
     },
     "CAM": {
      "place": [
@@ -1211,6 +1227,20 @@
       {
        "t": 0.2,
        "face": "joy"
+      },
+      {
+       "t": 0.5,
+       "pose": "sit_raise_hand",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "просит_печенье"
+      },
+      {
+       "t": 2.3,
+       "pose": "sit_ground",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "опускает_руку"
       }
      ]
     },
@@ -1311,7 +1341,7 @@
       -4,
       90
      ],
-     "pose": "eat_bite",
+     "pose": "sit_ground",
      "face": "joy"
     },
     "DAD": {
@@ -1368,17 +1398,6 @@
     ],
     "fov": 34
    },
-   "fx": [
-    {
-     "type": "eat",
-     "on": "BJJW",
-     "t": 0.15,
-     "tex": "cake_side",
-     "key": "eat",
-     "auto": true,
-     "seed": 1703
-    }
-   ],
    "light": "blocky-plain",
    "gaze": {
     "on": "DAD",
@@ -1424,7 +1443,7 @@
       -4,
       90
      ],
-     "pose": "eat_bite",
+     "pose": "sit_ground",
      "face": "joy"
     },
     "DAD": {
@@ -1489,17 +1508,6 @@
     ]
    },
    "continued": true,
-   "fx": [
-    {
-     "type": "eat",
-     "on": "BJJW",
-     "t": -1.25,
-     "tex": "cake_side",
-     "key": "eat",
-     "auto": true,
-     "seed": 1703
-    }
-   ],
    "props": [
     {
      "kind": "bathtub",
@@ -1538,24 +1546,12 @@
       -4,
       90
      ],
-     "pose": "eat_bite",
+     "pose": "sit_ground",
      "face": "joy",
      "act": [
       {
        "t": 0.2,
        "face": "love"
-      },
-      {
-       "t": 1.68,
-       "pose": "idle_relaxed",
-       "dur": 0.45,
-       "ease": "smooth"
-      },
-      {
-       "t": 2.4,
-       "pose": "eat_bite",
-       "dur": 0.45,
-       "ease": "smooth"
       }
      ]
     },
@@ -1610,12 +1606,12 @@
     "on": "BJJW",
     "eye": [
      -91.524,
-     2.91,
+     1.71,
      -1.043
     ],
     "look": [
      -88,
-     2.61,
+     1.41,
      -4
     ],
     "fov": 46
@@ -1628,15 +1624,6 @@
      "dur": 1.2,
      "rate": 2,
      "seed": 1965
-    },
-    {
-     "type": "eat",
-     "on": "BJJW",
-     "t": 0.15,
-     "tex": "cake_side",
-     "key": "eat",
-     "auto": true,
-     "seed": 1966
     }
    ],
    "light": "blocky-plain",
@@ -1766,16 +1753,6 @@
    },
    {
     "t": 24.95,
-    "file": "E:\\Манйкрафт Анимации Майзен\\series\\sounds\\random\\eat1.ogg",
-    "gain": -9
-   },
-   {
-    "t": 27.55,
-    "file": "E:\\Манйкрафт Анимации Майзен\\series\\sounds\\random\\eat1.ogg",
-    "gain": -9
-   },
-   {
-    "t": 30.35,
     "file": "E:\\Манйкрафт Анимации Майзен\\series\\sounds\\random\\eat1.ogg",
     "gain": -9
    }

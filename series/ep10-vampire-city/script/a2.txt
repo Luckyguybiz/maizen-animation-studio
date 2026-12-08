@@ -85,11 +85,11 @@ put MIK 51,-21.5,0 stand_worried fear
 put SISL 44,-30,-90 sit_relaxed calm
 put SISV off
 beat point JJ dur=2.2 cast=JJ,MIK,SISL eye=57,5.2,-35.5 look=48.5,3,-25.5 fov=62 noauto | SISL hold spellbook | JJ walk 48,-27 run @0.0 dur=0.7 | MIK walk 52,-26 run @0.1 dur=0.7 | snd block/wooden_door/open2 @0.0 -3
-beat close JJ cast=JJ | JJ face fear @0.1 | JJ: Close the windows! Vampires! Everywhere!
+beat close JJ cast=JJ | JJ face fear @0.1 | JJ: Close the windows! Vampires! Everywhere! | JJ pose scared_hands_up @0.3 why=предупреждает_сестру | JJ pose stand_worried @2.8 why=опускает_руки
 beat point SISL cast=SISL,JJ eye=51,4.6,-27.7 look=44,2.6,-30 fov=42 noauto | SISL hold spellbook | SISL face smug @0.1 | SISL: Vampires. Sure, JJ. Did Mikey eat sugar again?
 beat full MIK dur=2.0 cast=MIK | MIK walk 57,-30 @0.0 dur=1.5 | MIK pose cop_stop @1.5 why=закрывает_окно | snd block/wooden_door/close2 @1.0 -4
 beat medium SISL dur=2.0 cast=SISL | set SISL at=44,-30,90 pose=stand_neutral | SISL walk 40,-30 @0.0 dur=1.0 | prop bat 35,2.6,-30 90 0.7 | snd mob/bat/takeoff @0.8 -8
-beat point SISL cast=SISL eye=38.5,4.4,-27.5 look=40,4,-30 fov=50 noauto | SISL face love @0.1 | SISL pose reach_window @0.5 why=тянется_к_окну_или_лампе | prop bat 35,2.6,-30 90 0.7 | SISL: Aww. Look! A cute little bat!
+beat point SISL cast=SISL eye=38.5,4.4,-27.5 look=40,4,-30 fov=50 noauto | SISL face love @0.1 | SISL pose hand_on_chest @0.15 why=умиляется_мышке | SISL pose reach_window @1.4 why=тянется_к_окну_или_лампе | prop bat 35,2.6,-30 90 0.7 | SISL: Aww. Look! A cute little bat!
 beat face JJ cast=JJ | JJ face fear @0.0 | JJ: NO! Don't open it!
 beat point SISL dur=1.0 cast=SISL eye=44,5,-26 look=39.5,3.5,-30 fov=50 noauto | prop bat 35,2.6,-30 90 0.7 to=38.6,3.2,-30 tm=0.05 dur=0.4 arc=0.5 | fx crit SISL @0.45 | SISL pose flinch @0.45 why=укус | fx spell SISL @0.6 dur=1.2 color=200,30,40 | SISL face dizzy @0.7 | snd random/pop @0.45 -6
 beat worm SISV dur=2.2 cast=SISV | set SISL off | set SISV at=40,-30,90 pose=dizzy_sway face=dizzy | fx poof SISV @0.1 | snd random/pop @0.1 -5 | SISV turn 180 @0.9 why=поворачивается_к_делу | SISV pose vampire_hiss @1.2 why=шипит_после_укуса | SISV face smug @1.2
@@ -115,7 +115,7 @@ beat full MIK dur=1.6 cast=MIK | MIK pose wind_up_r @0.0 why=замах_удар
 beat point SISV dur=2.0 cast=SISV eye=55,4.5,-10 look=50,6,-12 fov=50 noauto | set SISV at=50,-12,-90,3 pose=float_hover face=surprise | SISV hold bouquet | SISV pose hold_item_forward @0.3 why=показывает_вещь | SISV face joy @0.9 | fx hearts SISV @1.0 dur=0.9 rate=2
 beat close SISV cast=SISV | SISV hold bouquet | SISV face joy @0.0 | SISV face anger @1.2 | SISV: Flowers? For me? ...Wait. Come BACK!
 beat point JJ dur=2.2 cast=JJ,MIK eye=33,4.5,6 look=52,2.8,-2 fov=52 noauto | JJ walk 40,2 run @0.0 dur=2.0 | MIK walk 43,4.5 run @0.1 dur=2.0
-beat medium MIK cast=MIK,JJ | set JJ at=30,0,90 pose=stand_worried | set MIK at=33,2,90 pose=stand_worried | MIK face smug @0.1 | MIK: Girls love flowers. Even vampire ones!
+beat medium MIK cast=MIK,JJ | set JJ at=30,0,90 pose=stand_worried | set MIK at=33,2,90 pose=stand_worried | MIK face smug @0.1 | MIK: Girls love flowers. Even vampire ones! | JJ pose facepalm @2.6 why=реакция_на_глупость_Майки | JJ pose stand_worried @4.6 why=опускает_руку
 accept slide MIK 5 замах и бросок букета, ноги на месте
 accept ground SISV 2 сестра-вампир летит
 accept ground SISV 6 сестра-вампир висит в воздухе
@@ -134,7 +134,7 @@ beat wide JJ dur=2.2 cast=JJ,MIK,VAMP1,VAMP4 | JJ walk 21,1.5 @0.3 dur=0.35 | MI
 beat medium JJ dur=1.8 cast=JJ | JJ walk 20,8 run @0.0 dur=0.5 | JJ lift 2.5 @0.5 dur=0.6 | JJ pose reach_window @0.6 why=тянется_к_окну_или_лампе | snd random/click @1.0 -4
 beat low JJ cast=JJ | set JJ at=20,6,180 pose=hold_up_trophy | JJ hold glow scale=0.25 | JJ face joy @0.1 | fx flash JJ @0.1 color=255,240,170 | JJ: Vampires hate light! Stay in the circle!
 beat point VAMP1 dur=2.2 cast=VAMP1,VAMP4,VAMP5 eye=22,3,3 look=12,3.5,2 fov=55 noauto | VAMP1 pose flinch_cover @0.2 why=прячется_от_света | VAMP4 pose flinch_cover @0.3 why=прячется_от_света | VAMP5 pose flinch_cover @0.4 why=прячется_от_света | VAMP1 walk 8,1 @0.6 dur=0.8 | VAMP4 walk 10,7 @0.7 dur=0.8 | fx smoke VAMP1 @0.3 | snd random/fizz @0.3 -5
-beat medium MIK cast=MIK,JJ | JJ hold glow scale=0.25 | MIK face laugh @0.1 | MIK: Ha! You can't catch us! Bleh!
+beat medium MIK cast=MIK,JJ | JJ hold glow scale=0.25 | MIK face laugh @0.1 | MIK: Ha! You can't catch us! Bleh! | MIK pose point_laugh @0.3 why=дразнит_вампиров | MIK pose stand_worried @1.9 why=опускает_руку
 beat point SISV dur=2.2 cast=SISV eye=57,7,11 look=49,7.2,8.5 fov=48 noauto | set SISV at=50,9,90,3 pose=float_hover | SISV turn -60 @0.85 why=поворачивается_к_делу | SISV pose hand_to_mouth @1.0 why=задувает_лампу | snd random/fizz @1.4 -3 | light blocky-moon
 beat wide VAMP4 dur=2.0 cast=VAMP4,VAMP5 | light blocky-moon | VAMP4 walk -9,9 run @0.0 dur=0.6 | VAMP4 pose reach_window @0.7 why=тянется_к_окну_или_лампе | VAMP5 walk 50,-9 run @0.0 dur=0.6 | VAMP5 pose reach_window @0.8 why=тянется_к_окну_или_лампе | snd random/fizz @0.9 -4 | snd random/fizz @1.2 -4
 beat close JJ cast=JJ | light blocky-moon | JJ hold glow scale=0.25 | JJ face fear @0.1 | fx sparkles JJ @0.3 color=255,240,170 | JJ: They're blowing out the lamps! The stone is fading!

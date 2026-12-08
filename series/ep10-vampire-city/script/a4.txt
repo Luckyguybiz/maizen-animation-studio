@@ -37,7 +37,7 @@ put MIKV 0,1.5,-90 stand_worried calm
 put VAMP1 -8,0,-90 vamp_creep smug
 put VAMP4 -11,2,-90 vamp_creep smug
 beat point JJ dur=2.4 cast=JJ,MIKV eye=31,3.2,4.5 look=14,2.6,0 fov=52 noauto | JJ hold glow scale=0.3 | JJ walk 30,-1 run @0.0 dur=2.2 | MIKV walk 28,1.5 run @0.1 dur=2.2 | snd step/stone3 @0.3 -8 | snd step/stone5 @0.9 -8
-beat point JJ cast=JJ,MIKV eye=35,3.6,-1 look=30,3.3,-1 fov=45 noauto | set JJ at=30,-1,-90 pose=stand_worried | set MIKV at=28,1.5,-90 pose=stand_worried | JJ hold letter | JJ face worry @0.1 | JJ: The map says straight, then DOWN!
+beat point JJ cast=JJ,MIKV eye=35,3.6,-1 look=30,3.3,-1 fov=45 noauto | set JJ at=30,-1,-90 pose=stand_worried | set MIKV at=28,1.5,-90 pose=stand_worried | JJ hold letter | JJ face worry @0.1 | JJ: The map says straight, then DOWN! | JJ pose hold_item_forward @0.2 why=показывает_карту | JJ pose stand_worried @2.8 why=опускает_карту
 beat low VAMP1 dur=2.2 cast=VAMP1,VAMP4 | prop red_eyes -20,5,-2 90 1 | prop red_eyes -24,6,2 90 1 | prop bat -10,4.6,0 90 0.7 to=24,4.2,-1 tm=0.2 dur=1.6 arc=0.3 | prop bat -12,5,1.5 90 0.7 to=22,4.6,1.5 tm=0.5 dur=1.6 arc=0.3 | VAMP1 walk 6,0 run @0.0 dur=2.0 | VAMP4 walk 3,2 run @0.0 dur=2.0 | snd mob/bat/takeoff @0.2 -3
 beat medium MIKV cast=MIKV | MIKV face fear @0.1 | MIKV: They're right behind us! ALL of them!
 beat high JJ dur=2.4 cast=JJ,MIKV | JJ hold glow scale=0.3 | JJ walk 66,-1 run @0.0 dur=2.2 | MIKV walk 64,1.5 run @0.1 dur=2.2 | prop bat 24,4.2,-1 90 0.7 to=70,4.6,0 tm=0.3 dur=1.8 arc=0.3
@@ -75,12 +75,12 @@ beat low SISV dur=2.4 cast=SISV,VAMP1,VAMP4 | light blocky-pink | SISV walk 0,12
 beat medium JJ dur=2.0 cast=JJ,SISV | JJ hold glow scale=0.3 | JJ pose hold_item_forward @0.1 why=показывает_предмет | fx flash JJ @0.2 color=255,240,170 | SISV pose flinch_cover @0.3 why=закрывается_от_света | fx sparkles JJ @1.0 color=255,240,170 | snd random/fizz @1.4 -3 | JJ walk -2,6.7 @0.1 dur=0.3 | SISV walk 0,14 @0.3 dur=0.4
 beat close JJ cast=JJ | JJ face fear @0.1 | JJ: The lantern's dead! Mikey, the medallion! NOW!
 beat medium MIKV dur=2.0 cast=MIKV | MIKV hold medallion | MIKV pose hold_item_forward @0.1 why=показывает_предмет | MIKV pose hand_on_chest @1.0 why=по_действию | MIKV face sad @1.0 | fx emote MIKV @1.1 icon=question dur=0.7 | MIKV turn 60 @0.3 dur=0.3 why=поворачивается_на_звук | MIKV turn -60 @1.2 dur=0.3 why=поворачивается_на_звук
-beat close MIKV cast=MIKV | MIKV hold medallion | MIKV face sad @0.0 | MIKV: But... no more flying. No more super strength.
+beat close MIKV cast=MIKV | MIKV hold medallion | MIKV face sad @0.0 | MIKV: But... no more flying. No more super strength. | MIKV pose sad_slump @1.3 why=грустит_что_теряет_силу
 beat face JJ cast=JJ | JJ face anger @0.1 | JJ: And cake tastes like dust. FOREVER.
 beat face MIKV dur=1.6 cast=MIKV | MIKV hold medallion | MIKV face surprise @0.3 | fx emote MIKV @0.4 icon=exclaim dur=0.8 | snd note/pling @0.4 -6 | MIKV turn 70 @0.3 dur=0.2 why=поворачивается_на_звук
 beat medium MIKV cast=MIKV | MIKV hold medallion | MIKV pose reach_table @0.4 why=берёт_или_кладёт | MIKV face anger @0.0 | MIKV walk 1.5,3.8 run @0.3 dur=0.25 | MIKV: CAKE!
 beat high MIKV dur=2.4 cast=MIKV,JJ,SISV | prop medallion 0,2.7,0 0 0.6 | MIKV drop | MIKV pose reach_table @0.0 why=берёт_или_кладёт | fx flash MIKV @0.2 color=255,255,255 | fx flash JJ @0.4 color=220,40,40 | fx runes MIKV @0.3 dur=1.6 color=220,40,40 | snd random/orb @0.2 -2 | snd random/levelup @0.6 -5 | cam shake=0.6 shake_t=0.2 | SISV pose flinch_cover @0.3 why=закрывается_от_света | SISV walk 0,10 run @0.8 dur=0.5
-beat medium SISV cast=SISV,JJ | set SISV at=-0.5,9.6,0 pose=bite_lunge face=smug | SISV face surprise @0.6 | SISV: Gotcha, little... huh?
+beat medium SISV cast=SISV,JJ | set SISV at=-0.5,9.6,0 pose=bite_lunge face=smug | SISV face surprise @0.6 | SISV: Gotcha, little... huh? | SISV pose flinch_cover @1.5 why=свет_останавливает_укус
 accept ground SISV 1 сестра-вампир летит
 accept ground SISV 2 сестра-вампир висит в воздухе
 accept wall MIKV 4 Майки у постамента с медальоном
@@ -127,7 +127,7 @@ beat medium MIK cast=MIK,TEACH | MIK face worry @0.1 | MIK walk 1.5,8 @0.2 dur=0
 beat face JJ cast=JJ | JJ face fear @0.1 | JJ pose jolt_startle @0.2 why=пугается | JJ walk -3,7.2 @0.2 dur=0.3 | JJ: No way. We STILL have class?!
 beat medium TEACH dur=1.8 cast=TEACH | TEACH pose arms_crossed @0.1 why=по_действию | TEACH walk -10,30 @0.7 dur=1.1 | snd mob/villager/idle1 @0.2 -4
 beat high JJ dur=2.2 cast=JJ,MIK,SISL | SISL walk 1,3 @0.0 dur=0.8 | SISL pose hands_on_hips @0.9 why=по_действию | JJ pose flinch @1.0 why=вздрагивает_от_удара | MIK pose flinch @1.1 why=вздрагивает_от_удара | JJ turn 120 @1.0 why=поворачивается_на_звук | MIK turn -120 @1.1 why=поворачивается_на_звук | JJ walk -3.6,7.6 @1.0 dur=0.3 | MIK walk 0.5,8.2 @1.1 dur=0.3
-beat close SISL cast=SISL | SISL face anger @0.1 | SISL: You two. Home. We need to talk.
+beat close SISL cast=SISL | SISL face anger @0.1 | SISL: You two. Home. We need to talk. | SISL pose point_forward @0.5 why=указывает_им_идти_домой
 accept pause - 7 конец сцены: герой стоит после последней реплики (владелец 03.12: без оглядок)
 
 === b28 | Утро: «я взял ещё это» | light=blocky-plain
@@ -137,7 +137,7 @@ put MIK -108.5,15,180 sit_ground_sad sad
 put SISL -110,21,0 angry_shout_point anger
 put VIL -100,24,90 carry_front joy
 beat high SISL dur=2.2 cast=SISL,JJ,MIK | SISL pose angry_shout_point @0.0 why=по_действию | SISL pose hands_on_hips @1.2 why=по_действию | JJ pose sit_ground_sad @0.0 why=сидит_виновато | MIK pose sit_ground_sad @0.0 why=сидит_виновато | fx angry SISL @0.2
-beat close SISL cast=SISL | SISL face anger @0.1 | SISL: You woke up VAMPIRE BATS. For a necklace!
+beat close SISL cast=SISL | SISL face anger @0.1 | SISL: You woke up VAMPIRE BATS. For a necklace! | SISL pose angry_shout_point @0.4 why=отчитывает_за_медальон
 beat medium MIK dur=2.0 cast=MIK,VIL | VIL hold cake scale=0.4 | VIL walk -105.5,17 @0.0 dur=1.0 | VIL pose hold_item_forward @1.1 why=показывает_предмет | MIK face joy @1.2 | MIK pose sit_raise_hand @1.3 why=по_действию | snd mob/villager/idle1 @0.5 -6
 beat point MIK cast=MIK eye=-108.5,3.4,21 look=-108.5,2.6,15 fov=40 noauto | MIK hold cake scale=0.4 | MIK pose eat_bite @0.1 why=ест | fx eat MIK @0.2 | MIK face love @0.4 | MIK: It tastes like CAKE again! Best day ever! | snd random/eat1 @0.2 -6
 beat medium MIK dur=2.0 cast=MIK,JJ | MIK pose stuff_back @0.2 why=прячет_за_спину | MIK pose hold_item_forward @1.2 why=показывает_предмет | fx sparkles MIK @1.3 color=255,220,120 | snd note/pling @1.2 -6

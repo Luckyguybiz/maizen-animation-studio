@@ -13,10 +13,10 @@ put CUB -58,-3,90 panda_stand
 put KIWI -62,-6,-90,6 parrot_perch
 beat wide PAN dur=2.6 | KIWI@0.3: Kiwi saw everything! The small loud one took Egg! To the town! | KIWI pose parrot_flap @0.3 why=по_действию | snd note/bass @0.4 -8
 beat close PAN | PAN pose panda_sit @0.3 why=по_действию | PAN: Hrrmm... | snd mob/panda/worried2 @0.3 -5 | fx tears PAN @0.6 dur=1.4
-beat medium KIWI | KIWI: Don't cry, big bear! Kiwi lost him once. Kiwi will NOT lose him twice! | KIWI pose parrot_flap @0.4 why=по_действию | fx angry KIWI @0.8
+beat medium KIWI | KIWI: Don't cry, big bear! Kiwi lost him once. Kiwi will NOT lose him twice! | KIWI pose parrot_flap @0.4 why=по_действию | KIWI lift 0.8 @1.8 dur=0.5 why=утешает_большого_медведя_не_плачь | KIWI turn 40 @3.8 dur=0.4 why=оглядывается_Киви_уже_терял_его | KIWI turn -40 @4.6 dur=0.4 why=снова_к_панде | KIWI lift 1.2 @5.6 dur=0.5 why=решительно_подпрыгивает_не_потеряет_дважды | fx angry KIWI @5.6 | PAN turn -35 @5.6 dur=0.5 why=поднимает_голову_на_слова_капитана | PAN turn 35 @7.4 dur=0.4 why=опускает_голову_обратно
 beat wide PAN dur=2.4 | PAN pose panda_stand @0.3 why=по_действию | PAN: MRRRAA! | snd mob/panda/aggressive2 @0.3 -3 | cam shake=0.3 shake_t=0.4 | KIWI@1.2: That's the spirit! Rescue mission!
-beat face KIWI | KIWI: Rescue mission! Kiwi is the captain! Follow the captain! | KIWI pose parrot_fly @0.3 why=по_действию | fx sparkles KIWI @0.4
-beat wide PAN dur=2.6 | PAN walk -80,0 @0.2 | CUB walk -76,-2 @0.4 | KIWI walk -84,-4 @0.1 | KIWI@0.4: Faster! ...Okay, slower. Bears are slow. Captain waits. | fx dust PAN @0.6 tex=dirt
+beat face KIWI | KIWI: Rescue mission! Kiwi is the captain! Follow the captain! | KIWI pose parrot_fly @0.3 why=по_действию | fx sparkles KIWI @0.4 | KIWI pose parrot_flap @1.9 why=салютует_крылом_миссия_спасения | KIWI lift 1 @3.4 dur=0.5 why=капитан_подпрыгивает | KIWI turn 90 @5.3 dur=0.5 why=указывает_путь_следуйте_за_капитаном | fx emote KIWI @5.3 icon=exclaim dur=1.2
+beat wide PAN dur=2.6 | PAN walk -80,0 @0.2 | CUB walk -76,-2 @0.4 | KIWI walk -84,-4 @0.1 | KIWI@0.4: Faster! ...Okay, slower. Bears are slow. Captain waits. | fx dust PAN @0.6 tex=dirt | KIWI turn 180 @3.8 dur=0.5 why=оборачивается_ждёт_медведей | KIWI lift 0.8 @4.8 dur=0.5 why=нетерпеливо_подпрыгивает_капитан_ждёт | fx emote KIWI @4.8 icon=exclaim dur=1.2
 
 === s21 | Чаепитие | light=blocky-pink ground=quartz_block_top
 cast BSISD BMKP
@@ -79,7 +79,7 @@ beat medium PAN cast=PAN | PAN walk -76,-11 @0.1 | PAN pose panda_eat @0.9 why=�
 beat face KIWI cast=KIWI | KIWI: That's a fence! You're eating the fence! We don't have time for lunch! | KIWI pose parrot_flap @0.1 why=по_действию | fx angry KIWI @0.4
 beat close VIL cast=VIL,CUB | CUB walk -80,-17 @0.1 | VIL face fear @0.6 | VIL pose scared_hands_up @0.7 why=пугается_панды | VIL: Hmm... hmm... | fx sweat VIL @0.8 | snd mob/villager/idle1 @0.6 -6
 beat medium CUB cast=CUB,VIL | CUB hold cake scale=0.45 | CUB pose panda_sit @0.3 why=по_действию | CUB: Mrrr! | snd mob/panda/eat2 @0.6 -5 | fx eat CUB @0.7 | VIL pose fall_back @1.2 why=падает_в_обморок | fx dizzy VIL @1.6 dur=0.8
-beat wide PAN cast=PAN,CUB,KIWI dur=2.6 | PAN walk -92,-6 @0.2 | CUB walk -90,-10 @0.4 | KIWI walk -98,-4 @0.1 | KIWI@0.3: That way! No... the OTHER pink house! Why are there two?!
+beat wide PAN cast=PAN,CUB,KIWI dur=2.6 | PAN walk -92,-6 @0.2 | CUB walk -90,-10 @0.4 | KIWI walk -98,-4 @0.1 | KIWI@0.3: That way! No... the OTHER pink house! Why are there two?! | fx emote KIWI @5.5 icon=question dur=1.6 | KIWI turn 50 @5.6 dur=0.4 why=смотрит_на_один_розовый_дом | KIWI turn -100 @6.2 dur=0.5 why=смотрит_на_другой_розовый_дом_их_два
 
 === s25 | Ярость: «где принцесса?!» | light=blocky-pink ground=quartz_block_top
 cast BSISD
@@ -125,7 +125,7 @@ beat close BMK cast=BMK,PAN | BMK: [crying] They put a bonnet on me, Mama. And f
 beat low BSISD cast=BSISD | BSISD walk -96,-1 @0.1 | BSISD: How sweet. Now give. Him. Back. | BSISD face anger @0.2 | fx spell BSISD @0.4 dur=1.6 color=255,40,40
 beat medium PAN cast=PAN,BSISD | PAN pose panda_stand_tall @0.2 why=по_действию | PAN: MRRRAAA! | snd mob/panda/aggressive2 @0.2 -2 | cam shake=0.4 shake_t=0.3
 beat medium BSISD cast=BSISD | BSISD pose cast_hearts @0.2 why=колдует | BSISD: I'm not scared of you this time, fluffy! | fx runes BSISD @0.2 dur=1.0 hand=Right color=255,40,40 | snd mob/evocation_illager/cast1 @0.3 -6 | BSISD pose stand_neutral @1.3 why=заклинание_брошено
-beat face PAN cast=PAN | PAN: A... a... | PAN pose panda_sit @0.2 why=по_действию | snd mob/panda/pre_sneeze @0.2 -4 | KIWI@1.0: Uh-oh. Everybody DOWN!
+beat face PAN cast=PAN | PAN: A... a... | PAN pose panda_sit @0.2 why=по_действию | snd mob/panda/pre_sneeze @0.2 -4 | KIWI@1.0: Uh-oh. Everybody DOWN! | PAN turn 20 @0.5 dur=0.3 why=чешется_нос_мотает_головой | PAN turn -40 @0.9 dur=0.3 why=мотает_головой_в_другую_сторону | PAN pose panda_sneeze @1.8 why=набирает_воздух_перед_чихом
 beat wide PAN cast=PAN,BSISD dur=2.4 | PAN: ACHOO! | snd mob/panda/sneeze1 @0.2 0 | fx sweep PAN @0.2 | cam shake=0.7 shake_t=0.2 | BSISD walk -86,-1 @0.3 dur=0.5 | BSISD pose fall_back @0.4 why=падает_от_чиха | fx poof BSISD @0.6 | fx land BSISD @0.9
 beat close BSISD cast=BSISD | set BSISD pose=sit_dizzy | BSISD: My hair. My spell. It sneezed my spell back at me! | BSISD face dizzy @0.1 | fx dizzy BSISD @0.2 dur=1.4 | fx smoke BSISD @0.2
 

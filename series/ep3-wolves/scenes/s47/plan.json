@@ -758,6 +758,13 @@
       {
        "t": 0.4,
        "face": "smug"
+      },
+      {
+       "t": 2.4,
+       "pose": "proud_hands_hips",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "хвастается"
       }
      ]
     },
@@ -768,7 +775,17 @@
       0
      ],
      "pose": "sad_slump",
-     "face": "joy"
+     "face": "joy",
+     "act": [
+      {
+       "t": 0.6,
+       "move": [
+        2,
+        0
+       ],
+       "dur": 0.6
+      }
+     ]
     }
    },
    "cam": {
@@ -785,6 +802,18 @@
     ],
     "fov": 62
    },
+   "fx": [
+    {
+     "type": "drag",
+     "on": "BJJW",
+     "t": 0.6,
+     "dur": 0.6,
+     "tex": "oak_planks",
+     "key": "drag",
+     "auto": true,
+     "seed": 1441
+    }
+   ],
    "light": "blocky-moon",
    "props": [
     {
@@ -814,14 +843,23 @@
       -6,
       -45
      ],
-     "pose": "stand_neutral",
-     "face": "smug"
+     "pose": "proud_hands_hips",
+     "face": "smug",
+     "act": [
+      {
+       "t": 0.15,
+       "pose": "look_up",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "воет_на_луну"
+      }
+     ]
     },
     "BJJW": {
      "place": [
-      -90,
+      -88,
       -8,
-      135
+      116.565
      ],
      "pose": "sad_slump",
      "face": "joy",
@@ -839,16 +877,16 @@
    "cam": {
     "on": "DAD",
     "eye": [
-     -86.757,
+     -87.74,
      3.7,
-     -2.329
+     -3.017
     ],
     "look": [
      -92,
      3.4,
      -6
     ],
-    "fov": 62,
+    "fov": 72.967,
     "shake": 0.4,
     "shake_t": 0.4
    },
@@ -887,14 +925,23 @@
       -6,
       -45
      ],
-     "pose": "stand_neutral",
-     "face": "smug"
+     "pose": "proud_hands_hips",
+     "face": "smug",
+     "act": [
+      {
+       "t": -1.15,
+       "pose": "look_up",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "воет_на_луну"
+      }
+     ]
     },
     "BJJW": {
      "place": [
-      -90,
+      -88,
       -8,
-      135
+      116.565
      ],
      "pose": "sad_slump",
      "face": "joy",
@@ -912,12 +959,12 @@
    "cam": {
     "on": "BJJW",
     "eye": [
-     -87.362,
+     -89.829,
      2.91,
-     -4.232
+     -3.779
     ],
     "look": [
-     -90,
+     -88,
      2.61,
      -8
     ],
@@ -1099,9 +1146,9 @@
    "actors": {
     "BJJW": {
      "place": [
-      -90,
+      -88,
       -8,
-      135
+      116.565
      ],
      "pose": "flinch",
      "face": "joy",
@@ -1116,12 +1163,12 @@
    "cam": {
     "on": "BJJW",
     "eye": [
-     -91.014,
+     -89.65,
      2.91,
-     -5.825
+     -6.257
     ],
     "look": [
-     -90,
+     -88,
      2.61,
      -8
     ],
@@ -1169,9 +1216,9 @@
    "actors": {
     "BJJW": {
      "place": [
-      -90,
+      -88,
       -8,
-      135
+      116.565
      ],
      "pose": "flinch",
      "face": "joy",
@@ -1198,12 +1245,12 @@
    "cam": {
     "on": "BJJW",
     "eye": [
-     -91.352,
+     -90.2,
      2.91,
-     -5.1
+     -5.676
     ],
     "look": [
-     -90,
+     -88,
      2.61,
      -8
     ],
