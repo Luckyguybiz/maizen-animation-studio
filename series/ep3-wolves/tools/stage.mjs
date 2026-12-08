@@ -86,6 +86,9 @@ const frameKind = (m, frame) => {
   if (m.kind === 'chicken') return `chicken_${frame.replace(/^chicken_/, '')}`;
   return 'mikey_shell';
 };
+// a chicken's or a wolf's stride in eight poses (the legs 30, 15, 0, -15, -30, -15, 0, 15 degrees, 20 poses a second) instead of a swap between two
+// at 5 Hz, 60 degrees a jump: the owner's «куры лагают» (9 Dec 2026); qa and qb are made by series/tools/mob_blend_frames.py (wolves: «куры лагают» applies to them too)
+const STRIDE = ['step1', 'qa', 'stand', 'qb', 'step2', 'qb', 'stand', 'qa'];
 const restFrame = (m) => (m.kind === 'wolf' ? 'stand' : m.kind === 'chicken' ? 'stand' : 'shell');
 const validFrame = (m, f) => {
   const name = String(f).replace(/^(wolf|chicken)_/, '');
@@ -294,14 +297,14 @@ function mobSegments(id, st, acts) {
       const lens = pts.slice(1).map((p, i) => Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1]));
       const total = lens.reduce((s, x) => s + x, 0);
       if (total < 1e-3) continue;
-      const dur = e.dur ?? Math.max(0.4, total / speed), step = run ? 0.12 : 0.2;
+      const dur = e.dur ?? Math.max(0.4, total / speed), chick = m.kind === 'chicken' || m.kind === 'wolf', step = chick ? (run ? 0.24 : 0.4) / STRIDE.length : run ? 0.12 : 0.2;
       let tt = c, k = 0;
       for (let i = 1; i < pts.length; i++) {
         const segDur = dur * lens[i - 1] / total, yaw = yawOf(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
         const n = Math.max(1, Math.round(segDur / step));
         for (let j = 0; j < n; j++) {
           const a = lerp(pts[i - 1], pts[i], j / n), b2 = lerp(pts[i - 1], pts[i], (j + 1) / n);
-          const frame = e.ride ? st.frame : m.kind === 'shell' ? 'shell' : k++ % 2 ? 'step2' : 'step1';
+          const frame = e.ride ? st.frame : m.kind === 'shell' ? 'shell' : chick ? STRIDE[k++ % STRIDE.length] : k++ % 2 ? 'step2' : 'step1';
           seg(tt, tt + segDur / n, frame, [a[0], st.y, a[1]], [b2[0], st.y, b2[1]], 0, yaw);
           tt += segDur / n;
         }

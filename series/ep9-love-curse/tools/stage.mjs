@@ -299,6 +299,11 @@ function clause(b, c, where) {
 const MOBS = { CHK1: { kind: 'chicken' }, CHK2: { kind: 'chicken' }, CHK3: { kind: 'chicken' } };
 const isMob = (id) => !!MOBS[id];
 const CHICK = { scale: 1 / 16, head: (12 * 2.5) / 16, speed: [3, 6.5], frames: ['stand', 'peck', 'step1', 'step2', 'flap1', 'flap2'] };
+// a chicken's stride in eight poses (the legs 30, 15, 0, -15, -30, -15, 0, 15 degrees, 20 poses a second) instead of a swap between two
+// at 5 Hz, 60 degrees a jump: the owner's «куры лагают» (9 Dec 2026); qa and qb are made by series/tools/mob_blend_frames.py
+const STRIDE = ['step1', 'qa', 'stand', 'qb', 'step2', 'qb', 'stand', 'qa'];
+// (the walking frames carry the body one cell higher than the standing one, the engine sets a prop on its lowest row: the standing pose of the stride is lifted that cell, 2.5 units of the mesh)
+const LIFT = 2.5 * CHICK.scale;
 const frameOf = (p) => { const n = String(p ?? 'stand').replace(/^chicken_/, ''); return CHICK.frames.includes(n) ? n : 'stand'; };
 const R = Math.PI / 180, r3 = (v) => Math.round(v * 1000) / 1000;
 const yawOf = (dx, dz) => Math.atan2(-dx, -dz) / R;
@@ -319,13 +324,14 @@ function mobSegments(st, acts) {
       const run = e.gait === 'run', pts = [[st.x, st.z], ...e.walk.map((q) => [q[0], q[1]])];
       const lens = pts.slice(1).map((q, i) => Math.hypot(q[0] - pts[i][0], q[1] - pts[i][1])), total = lens.reduce((s, x) => s + x, 0);
       if (total < 1e-3) continue;
-      const dur = e.dur ?? Math.max(0.4, total / CHICK.speed[run ? 1 : 0]), step = run ? 0.12 : 0.2;
+      const dur = e.dur ?? Math.max(0.4, total / CHICK.speed[run ? 1 : 0]), step = (run ? 0.24 : 0.4) / STRIDE.length;
       let tt = c, k = 0;
       for (let i = 1; i < pts.length; i++) {
         const sd = (dur * lens[i - 1]) / total, yaw = yawOf(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]), n = Math.max(1, Math.round(sd / step));
         for (let j = 0; j < n; j++) {
           const a = lerp(pts[i - 1], pts[i], j / n), b = lerp(pts[i - 1], pts[i], (j + 1) / n);
-          seg(tt, tt + sd / n, k++ % 2 ? 'step2' : 'step1', [a[0], 0, a[1]], [b[0], 0, b[1]], 0, yaw);
+          const f = STRIDE[k++ % STRIDE.length], up = f === 'stand' ? LIFT : 0;
+          seg(tt, tt + sd / n, f, [a[0], up, a[1]], [b[0], up, b[1]], 0, yaw);
           tt += sd / n;
         }
         st.yaw = yaw;

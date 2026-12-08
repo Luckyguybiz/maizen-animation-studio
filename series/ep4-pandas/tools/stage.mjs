@@ -96,6 +96,9 @@ const isMob = (id) => !!MOBS[id];
 // (panda_props.py's cells; the parrot is drawn at half-pixel cells, so not by the game's pixels)
 const headOf = (m) => PROPS_INFO.tall[m.kind === 'shell' ? 'mikey_shell' : `${m.model}_${m.kind === 'parrot' ? 'perch' : 'stand'}`] ?? 2;
 const restFrame = (m) => (m.kind === 'parrot' ? 'perch' : m.kind === 'shell' ? 'shell' : 'stand');
+// a panda's or a turtle's stride in eight poses (the legs by quarters of the step, 20 poses a second) instead of a swap between two at 5 Hz:
+// the owner's «куры лагают» (9 Dec 2026) applies to every creature of this kind; qa and qb are made by series/tools/mob_blend_frames.py
+const STRIDE = ['step1', 'qa', 'stand', 'qb', 'step2', 'qb', 'stand', 'qa'];
 const frameKind = (m, frame) => (m.kind === 'shell' ? 'mikey_shell' : `${m.model}_${frame}`);
 // the script's poses by the creature's frames (panda_sit -> sit); a pose the model has no frame for keeps the frame
 const POSE_FRAME = { hold_item_forward: null, panda_eat: 'eat', panda_stand_tall: 'stand_tall' };
@@ -310,14 +313,14 @@ function mobSegments(id, st, acts) {
       const lens = pts.slice(1).map((p, i) => Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1]));
       const total = lens.reduce((s, x) => s + x, 0);
       if (total < 1e-3) continue;
-      const dur = e.dur ?? Math.max(0.4, total / speed), step = run ? 0.12 : 0.2;
+      const dur = e.dur ?? Math.max(0.4, total / speed), strided = m.kind === 'panda' || m.kind === 'turtle', step = strided ? (run ? 0.24 : 0.4) / STRIDE.length : run ? 0.12 : 0.2;
       let tt = c, k = 0;
       for (let i = 1; i < pts.length; i++) {
         const segDur = dur * lens[i - 1] / total, yaw = yawOf(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
         const n = Math.max(1, Math.round(segDur / step));
         for (let j = 0; j < n; j++) {
           const a = lerp(pts[i - 1], pts[i], j / n), b2 = lerp(pts[i - 1], pts[i], (j + 1) / n);
-          const frame = e.ride ? st.frame : m.kind === 'shell' ? 'shell' : m.kind === 'parrot' ? (k++ % 2 ? 'flap' : 'fly') : k++ % 2 ? 'step2' : 'step1';
+          const frame = e.ride ? st.frame : m.kind === 'shell' ? 'shell' : m.kind === 'parrot' ? (k++ % 2 ? 'flap' : 'fly') : strided ? STRIDE[k++ % STRIDE.length] : k++ % 2 ? 'step2' : 'step1';
           seg(tt, tt + segDur / n, frame, [a[0], st.y, a[1]], [b2[0], st.y, b2[1]], 0, yaw);
           tt += segDur / n;
         }
