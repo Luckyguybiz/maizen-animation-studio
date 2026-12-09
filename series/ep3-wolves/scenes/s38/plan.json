@@ -1280,12 +1280,33 @@
    "actors": {
     "BOSS": {
      "place": [
-      58.52,
+      58.5,
       15,
       90,
       2
      ],
-     "pose": "stand_neutral",
+     "pose": "carry_front",
+     "face": "anger",
+     "act": [
+      {
+       "t": 0,
+       "move": [
+        -10,
+        0
+       ],
+       "dur": 0.6,
+       "ease": "linear"
+      }
+     ]
+    },
+    "BJJW": {
+     "place": [
+      56.8,
+      15,
+      90,
+      1.5
+     ],
+     "pose": "scared_hands_up",
      "face": "anger",
      "act": [
       {
@@ -1298,53 +1319,10 @@
        "ease": "linear"
       },
       {
-       "t": 0.43,
-       "lift": -0.12,
-       "dur": 0.12,
-       "ease": "linear"
-      },
-      {
-       "t": 0.55,
-       "pose": "push_hands",
-       "dur": 0.14,
-       "keep": 0.6,
-       "ease": "pop"
-      },
-      {
-       "t": 0.8,
-       "pose": "carry_front",
-       "dur": 0.35,
-       "ease": "smooth",
-       "why": "несёт"
-      },
-      {
-       "t": 1.15,
+       "t": 2.5,
        "pose": "stand_neutral",
-       "dur": 0.3
-      }
-     ]
-    },
-    "BJJW": {
-     "place": [
-      57,
-      15,
-      180,
-      2
-     ],
-     "pose": "stand_neutral",
-     "face": "anger",
-     "act": [
-      {
-       "t": 0.7,
-       "move": [
-        -1.28,
-        0
-       ],
-       "dur": 0.35
-      },
-      {
-       "t": 0.8,
-       "lift": 3
+       "dur": 0.35,
+       "ease": "smooth"
       }
      ]
     }
@@ -1377,12 +1355,12 @@
      "seed": 1048
     },
     {
-     "type": "land",
+     "type": "drag",
      "on": "BJJW",
-     "t": 1.1,
-     "power": 2.5,
+     "t": 0,
+     "dur": 0.6,
      "tex": "stone",
-     "key": "land",
+     "key": "drag",
      "auto": true,
      "seed": 1049
     }
@@ -1422,12 +1400,12 @@
    "actors": {
     "BOSS": {
      "place": [
-      48.52,
+      48.5,
       15,
-      90,
+      -90,
       2
      ],
-     "pose": "stand_neutral",
+     "pose": "carry_front",
      "face": "anger",
      "act": [
       {
@@ -1443,18 +1421,18 @@
     },
     "BJJW": {
      "place": [
-      55.72,
+      50.2,
       15,
-      180,
-      2
+      -90,
+      1.5
      ],
-     "pose": "stand_neutral",
+     "pose": "scared_hands_up",
      "face": "anger",
      "act": [
       {
        "t": 0,
        "move": [
-        15,
+        10,
         0
        ],
        "dur": 1,
@@ -1749,17 +1727,23 @@
    "actors": {
     "BJJW": {
      "place": [
-      70.72,
+      60.2,
       15,
-      180,
-      2
+      -90,
+      1.5
      ],
-     "pose": "stand_neutral",
+     "pose": "scared_hands_up",
      "face": "anger",
      "act": [
       {
        "t": 0.1,
        "face": "fear"
+      },
+      {
+       "t": 0.1,
+       "pose": "stand_neutral",
+       "dur": 0.35,
+       "ease": "smooth"
       }
      ]
     }
@@ -1817,17 +1801,23 @@
    "actors": {
     "BJJW": {
      "place": [
-      70.72,
+      60.2,
       15,
-      180,
-      2
+      -90,
+      1.5
      ],
-     "pose": "stand_neutral",
+     "pose": "scared_hands_up",
      "face": "anger",
      "act": [
       {
        "t": -1.567,
        "face": "fear"
+      },
+      {
+       "t": -1.567,
+       "pose": "stand_neutral",
+       "dur": 0.35,
+       "ease": "smooth"
       }
      ]
     }
@@ -1885,17 +1875,23 @@
    "actors": {
     "BJJW": {
      "place": [
-      70.72,
+      60.2,
       15,
-      180,
-      2
+      -90,
+      1.5
      ],
-     "pose": "stand_neutral",
+     "pose": "scared_hands_up",
      "face": "anger",
      "act": [
       {
        "t": -3,
        "face": "fear"
+      },
+      {
+       "t": -3,
+       "pose": "stand_neutral",
+       "dur": 0.35,
+       "ease": "smooth"
       }
      ]
     }
@@ -2025,11 +2021,6 @@
     "t": 6.433,
     "file": "E:\\Манйкрафт Анимации Майзен\\series\\sounds\\block\\iron_door\\open1.ogg",
     "gain": -4
-   },
-   {
-    "t": 16.4,
-    "file": "E:\\Манйкрафт Анимации Майзен\\series\\sounds\\damage\\fallsmall.ogg",
-    "gain": -8
    },
    {
     "t": 20.1,
@@ -2210,6 +2201,7 @@
   "план 2: поза pull_back у BJJW держится 4.5 с и дальше (с 0.3 с): верни позу после действия (pose rest) или poseBack в опциях стейджера",
   "план 5: длинный план с репликой разрезан на 1.80 с ракурсом medium",
   "план 6: длинный план с репликой разрезан на 3.40 с ракурсом close",
+  "план 9: поза scared_hands_up у BJJW держится 7.7 с и дальше (с 18.7 с), через реплики BOSS, PIL: верни позу после действия (pose rest) или poseBack в опциях стейджера",
   "план 11: поза reach_window у PIL держится 5.0 с и дальше (с 21.4 с): верни позу после действия (pose rest) или poseBack в опциях стейджера",
   "план 12: длинный план с репликой разрезан на 1.67 с ракурсом medium",
   "план 13: длинный план с репликой разрезан на 3.10 с ракурсом close"
