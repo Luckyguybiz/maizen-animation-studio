@@ -36,7 +36,7 @@ accept hidden BJJW 3 дети тянут прутья клетки-ловушк�
 beat wide LUNA cast=LUNA,PUP,BJJW dur=2.2 | LUNA walk 107,-25 run @0.1 | LUNA: Woof! Woof! | snd mob/wolf/bark1 @0.2 -4 | prop net 107,12,-25 0 1 to=107,1,-25 tm=1.0 dur=0.5
 beat face BJJW cast=BJJW | BJJW: Mama wolf! Above you! | BJJW face fear @0.1 | BJJW pose point_up @0.2 why=показывает_сеть
 beat low LUNA cast=LUNA | prop net 107,1,-25 0 1 | LUNA pose wolf_lie @0.2 why=сеть_прижала | LUNA: Hrrr! Grrr! | snd mob/wolf/growl2 @0.2 -4 | fx dust LUNA @0.2 tex=dirt
-beat wide BOSS cast=BOSS,PIL,PIL2 dur=2.4 | BOSS walk 106,-16 @0.1 | PIL walk 100,-15 @0.2 | PIL2 walk 104,-33 @0.2 | BOSS: [laughs] Two wolves before breakfast!
+beat wide BOSS cast=BOSS,PIL,PIL2 dur=2.4 | BOSS walk 106,-16 @0.1 | PIL walk 100,-15 @0.2 | PIL2 walk 104,-33 @0.2 | BOSS: [laughs] Two wolves before breakfast! | BOSS pose hands_hips @0.1 why=выходит_из_засады | PIL pose stand_neutral @0.2 why=выходит_из_засады
 beat medium BJJW cast=BJJW,BMK | BJJW: Let them go! They're my family! | BJJW face anger @0.1 | fx angry BJJW @0.4
 beat face BOSS cast=BOSS | BOSS: And there's the wolf boy. A thousand emeralds on two little legs! | BOSS face smug @0.2 | fx sparkles BOSS @0.6 color=80,220,120
 beat close BMK cast=BMK | BMK: JJ. I think the steak WAS a stranger. | BMK face fear @0.2 | fx sweat BMK @0.3
@@ -75,7 +75,7 @@ beat side BJJW cast=BJJW | BJJW walk 106,-4 110,6 run @0.0 | BJJW: Mama wolf! Bi
 beat wide BJJW cast=BJJW dur=2.0 | BJJW walk 112,12 run @0.0 dur=0.8 | BJJW pose fall_forward @0.8 why=падает | BJJW@0.9: Oof! | fx land BJJW @1.1 | snd damage/fallsmall @1.0 -5
 beat medium LUNA cast=LUNA | LUNA pose wolf_howl @0.3 why=по_действию | LUNA: Awooo... | snd mob/wolf/howl2 @0.3 -5 | fx tears LUNA @0.6 dur=1.4
 beat face BJJW cast=BJJW | set BJJW pose=sit_ground_sad | BJJW: [crying] Come back... please come back... | BJJW face cry @0.1 | fx tears BJJW @0.2 dur=2.2
-beat medium BMK cast=BMK,BJJW | BMK walk 110,10 @0.1 | BMK: JJ... I'm sorry. It's my fault. Me and my steak. | BMK face sad @0.3 | BMK pose sad_slump @0.9 why=винит_себя
+beat medium BMK cast=BMK,BJJW | set BMK at=110,10,-135 pose=stand_neutral face=fear | BMK: JJ... I'm sorry. It's my fault. Me and my steak. | BMK face sad @0.3 | BMK pose sad_slump @0.9 why=винит_себя
 accept hang BJJW 8 малыш упал и плачет сидя: тело у земли, живут лицо и слёзы
 accept slide BJJW 6 падает на бегу
 

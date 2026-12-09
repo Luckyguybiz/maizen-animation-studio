@@ -3796,22 +3796,13 @@
    "actors": {
     "BMK": {
      "place": [
-      98,
-      -15,
-      146.31
+      110,
+      10,
+      -135
      ],
      "pose": "stand_neutral",
      "face": "fear",
      "act": [
-      {
-       "t": 0.1,
-       "walk": [
-        [
-         110,
-         10
-        ]
-       ]
-      },
       {
        "t": 0.3,
        "face": "sad"
@@ -3822,6 +3813,18 @@
        "dur": 0.35,
        "ease": "smooth",
        "why": "винит_себя"
+      },
+      {
+       "t": 6.147,
+       "pose": "idle_relaxed",
+       "dur": 0.45,
+       "ease": "smooth"
+      },
+      {
+       "t": 6.867,
+       "pose": "sad_slump",
+       "dur": 0.45,
+       "ease": "smooth"
       }
      ]
     },
@@ -3829,7 +3832,7 @@
      "place": [
       112,
       12,
-      -161.565
+      45
      ],
      "pose": "sit_ground_sad",
      "face": "cry"
@@ -3843,6 +3846,12 @@
     "dist": 0.9
    },
    "light": "blocky-sunset",
+   "gaze": {
+    "on": "BMK",
+    "who": [
+     "BJJW"
+    ]
+   },
    "props": [
     {
      "kind": "cage_cart",
