@@ -590,12 +590,6 @@
      ],
      "pose": "wind_up_r",
      "face": "surprise",
-     "props": [
-      {
-       "kind": "potion",
-       "hand": "Right"
-      }
-     ],
      "act": [
       {
        "t": 0.1,
@@ -694,13 +688,7 @@
       180
      ],
      "pose": "jolt_startle",
-     "face": "surprise",
-     "props": [
-      {
-       "kind": "potion",
-       "hand": "Right"
-      }
-     ]
+     "face": "surprise"
     }
    },
    "cam": {
@@ -795,13 +783,7 @@
       180
      ],
      "pose": "jolt_startle",
-     "face": "surprise",
-     "props": [
-      {
-       "kind": "potion",
-       "hand": "Right"
-      }
-     ]
+     "face": "surprise"
     }
    },
    "cam": {
@@ -867,12 +849,6 @@
      ],
      "pose": "jolt_startle",
      "face": "surprise",
-     "props": [
-      {
-       "kind": "potion",
-       "hand": "Right"
-      }
-     ],
      "act": [
       {
        "t": 0.1,
@@ -1063,13 +1039,7 @@
       -148.882
      ],
      "pose": "jolt_startle",
-     "face": "joy",
-     "props": [
-      {
-       "kind": "potion",
-       "hand": "Right"
-      }
-     ]
+     "face": "joy"
     }
    },
    "cam": {
@@ -1156,13 +1126,7 @@
       -148.882
      ],
      "pose": "jolt_startle",
-     "face": "joy",
-     "props": [
-      {
-       "kind": "potion",
-       "hand": "Right"
-      }
-     ]
+     "face": "joy"
     }
    },
    "cam": {
@@ -1250,13 +1214,7 @@
       -148.882
      ],
      "pose": "jolt_startle",
-     "face": "joy",
-     "props": [
-      {
-       "kind": "potion",
-       "hand": "Right"
-      }
-     ]
+     "face": "joy"
     }
    },
    "cam": {
@@ -1333,20 +1291,14 @@
       -148.882
      ],
      "pose": "jolt_startle",
-     "face": "joy",
-     "props": [
-      {
-       "kind": "potion",
-       "hand": "Right"
-      }
-     ]
+     "face": "joy"
     }
    },
    "cam": {
     "on": "MIKC",
     "rig": "wide",
     "auto": false,
-    "az": 0,
+    "az": -90,
     "dist": 0.78,
     "shake": 0.4,
     "shake_t": 0.2
@@ -1439,12 +1391,6 @@
      ],
      "pose": "jolt_startle",
      "face": "joy",
-     "props": [
-      {
-       "kind": "potion",
-       "hand": "Right"
-      }
-     ],
      "act": [
       {
        "t": 0.4,
@@ -1512,10 +1458,17 @@
    },
    "cam": {
     "on": "JJ",
-    "rig": "high",
-    "auto": false,
-    "az": -20,
-    "dist": 1
+    "eye": [
+     -119,
+     10,
+     35
+    ],
+    "look": [
+     -111,
+     3,
+     21
+    ],
+    "fov": 52
    },
    "fx": [
     {
@@ -1601,12 +1554,6 @@
      ],
      "pose": "look_up",
      "face": "joy",
-     "props": [
-      {
-       "kind": "potion",
-       "hand": "Right"
-      }
-     ],
      "act": [
       {
        "t": 0,
@@ -1698,12 +1645,6 @@
      ],
      "pose": "look_up",
      "face": "joy",
-     "props": [
-      {
-       "kind": "potion",
-       "hand": "Right"
-      }
-     ],
      "act": [
       {
        "t": 0.1,
@@ -1824,12 +1765,6 @@
      ],
      "pose": "look_up",
      "face": "joy",
-     "props": [
-      {
-       "kind": "potion",
-       "hand": "Right"
-      }
-     ],
      "act": [
       {
        "t": -1.233,
@@ -2064,6 +1999,8 @@
   }
  ],
  "_notes": [
+  "план 2: поза jolt_startle у JJ держится 5.0 с и дальше (с 1.0 с): верни позу после действия (pose rest) или poseBack в опциях стейджера",
+  "план 6: поза jolt_startle у JJ держится 5.2 с и дальше (с 7.3 с), через реплики MIKC: верни позу после действия (pose rest) или poseBack в опциях стейджера",
   "план 9: объектив face заменён на medium: второе лицо подряд, одно из двух без реплики"
  ],
  "_beatOf": [

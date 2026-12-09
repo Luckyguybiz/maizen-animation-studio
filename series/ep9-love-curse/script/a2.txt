@@ -62,12 +62,12 @@ put SIS -62,-2,90 run_scared anger
 beat wide JJ dur=2.0 cast=JJ,MIK | JJ walk -82,-13 run @0.0 dur=1.2 | MIK walk -79,-13 run @0.1 dur=1.2 | MIK pose look_over_shoulder @1.4
 beat medium MIK cast=MIK | MIK hold potion | MIK face surprise @0.2 | MIK pose hold_item_forward @0.2 | MIK: The bottle! It still smells like YOU!
 beat full MIK dur=0.9 cast=MIK | MIK hold potion | MIK pose wind_up_r @0.1
-beat full MIK dur=1.4 nocut cast=MIK | MIK pose throw_up_r @0.0 | prop potion -79,5,-13 0 0.5 to=-62,5,-2 tm=0.1 dur=1.1 arc=9 spin=540 | snd random/bow @0.1 -6
+beat full MIK dur=1.4 nocut cast=MIK | MIK drop | MIK pose throw_up_r @0.0 | prop potion -77.6,4,-12.3 0 0.5 to=-62,5,-2 tm=0.1 dur=1.1 arc=2 spin=540 | snd random/bow @0.1 -6
 beat wide VIL2 dur=2.2 cast=VIL2,VIL3,COP | VIL2 pose look_up @0.2 | VIL3 pose look_up @0.3 | VIL2 walk -68,-4 run @0.6 dur=1.5 | VIL3 walk -71,-2 run @0.7 dur=1.5 | COP walk -70,-6 run @0.7 dur=1.5 | fx hearts VIL2 @0.6 dur=1.4 rate=3 | snd mob/villager/idle2 @0.6 -5
 beat close JJ cast=JJ | JJ face joy @0.2 | JJ: It worked! Mikey, you're a GENIUS!
 beat medium SIS dur=2.0 cast=SIS | SIS hold potion | SIS pose hold_up_trophy @0.1 | SIS face smug @0.2 | SIS face fear @1.3 | SIS pose look_left @1.3 | snd random/pop @0.1 -6
 beat wide SIS dur=2.2 cast=SIS,VIL2,VIL3,COP | SIS hold potion | VIL2 walk -64.5,-2.5 run @0.0 dur=0.7 | VIL3 walk -62,0.5 run @0.1 dur=0.7 | COP walk -60,-3 run @0.2 dur=0.7 | VIL2 pose hug @0.8 | VIL3 pose hug @0.9 | COP pose hug @1.0 | SIS pose scream_arms_up @0.9 | fx hearts SIS @0.9 dur=1.2 rate=4 | cam shake=0.3 shake_t=0.9
-beat medium SIS cast=SIS,VIL2 | SIS face anger @0.1 | SIS: Not ME! Get OFF! MIKEY!
+beat medium SIS cast=SIS,VIL2 | SIS face anger @0.1 | SIS: Not ME! Get OFF! MIKEY! | SIS pose push_hands @1.2 why=отталкивает_обнимающего
 beat face MIK cast=MIK | MIK face worry @0.1 | MIK: Oops. Now she's mad at ME. | fx sweat MIK @0.3
 accept pause - 10 воздух в конце сцены: пауза для музыки между сценами (оглядки сняты)
 
@@ -134,11 +134,11 @@ put MIKC off
 beat wide JJ dur=2.4 cast=JJ,MIK | JJ pose hands_to_face @0.3 why=по_действию | fx splash JJ @0.5 | fx splash JJ @1.2 | fx sparkles JJ @0.2 color=255,120,200 | JJ pose look_down @1.6 why=смотрит_в_руки | snd liquid/splash2 @0.5 -6
 beat close JJ cast=JJ | JJ face surprise @0.2 | JJ pose stand_neutral @0.1 why=поднимает_голову_от_рук | JJ: Wait. Water! I can WASH the smell off! | fx emote JJ @0.3 icon=idea dur=0.8
 beat medium JJ dur=2.0 cast=JJ | JJ pose hands_to_face @0.1 why=по_действию | JJ shake @0.3 dur=1.4 | fx splash JJ @0.3 | fx splash JJ @0.9 | fx splash JJ @1.5 | snd liquid/splash @0.3 -5 | snd liquid/splash2 @1.0 -5
-beat close JJ cast=JJ | JJ face joy @0.2 | JJ: It's working! The cloud is smaller!
+beat close JJ cast=JJ | JJ face joy @0.2 | JJ: It's working! The cloud is smaller! | JJ pose stand_smile @0.1 why=опускает_руки_лицо_умыто
 beat full MIK dur=2.2 cast=MIK | MIK walk 7,-13 @0.0 dur=1.2 | MIK lift 2.5 @0.6 dur=0.6 | MIK shake @1.2 dur=0.8 | fx splash MIK @1.3 | MIK pose head_tilt_curious @2.0 why=по_действию
 beat medium MIK cast=MIK | set MIK at=7,-13,180 pose=hand_on_chest | MIK face joy @0.2 | MIK: Hey... my cold is gone. I can BREATHE!
 beat face JJ dur=1.5 cast=JJ | JJ face fear @0.3 | fx sweat JJ @0.4 | snd note/bass @0.4 -8
 beat face MIK cast=MIK | MIK face surprise @0.1 | MIK face love @0.9 | MIK: JJ. You smell... AMAZING. | fx hearts MIK @0.9 dur=1.2 rate=3
 beat full MIKC dur=2.2 cast=MIKC | set MIK off | set MIKC at=7,-13,180 pose=hold_item_forward face=love | MIKC hold bouquet | fx poof MIKC @0.1 | fx hearts MIKC @0.3 dur=1.6 rate=4 | snd random/pop @0.1 -5 | snd note/harp2 @0.4 -6
-beat face JJ cast=JJ | JJ face fear @0.1 | JJ: Mikey?! NOT YOU TOO! | snd note/bassattack @0.8 -5
+beat face JJ cast=JJ | JJ face fear @0.1 | JJ: Mikey?! NOT YOU TOO! | snd note/bassattack @0.8 -5 | JJ pose scared_hands_up @0.2 why=пугается_влюблённого_Майки
 accept pause - 10 воздух в конце сцены: пауза для музыки между сценами (оглядки сняты)

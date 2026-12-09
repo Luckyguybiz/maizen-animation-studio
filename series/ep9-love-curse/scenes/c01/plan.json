@@ -230,14 +230,6 @@
        "kind": "bouquet",
        "hand": "Right"
       }
-     ],
-     "act": [
-      {
-       "t": 0.3,
-       "pose": "hold_item_forward",
-       "dur": 0.35,
-       "ease": "smooth"
-      }
      ]
     },
     "COP": {
@@ -252,14 +244,6 @@
       {
        "kind": "bouquet",
        "hand": "Right"
-      }
-     ],
-     "act": [
-      {
-       "t": 0.2,
-       "pose": "hold_item_forward",
-       "dur": 0.35,
-       "ease": "smooth"
       }
      ]
     },
@@ -276,30 +260,22 @@
        "kind": "flower",
        "hand": "Right"
       }
-     ],
-     "act": [
-      {
-       "t": 0.4,
-       "pose": "hold_item_forward",
-       "dur": 0.35,
-       "ease": "smooth"
-      }
      ]
     }
    },
    "cam": {
     "on": "VIL2",
     "eye": [
-     -51,
-     4.5,
-     -9
+     -42.5,
+     4,
+     -24
     ],
     "look": [
      -42.5,
      2.2,
      -15.5
     ],
-    "fov": 50
+    "fov": 48
    },
    "fx": [
     {
@@ -667,7 +643,7 @@
       -16,
       0
      ],
-     "pose": "hold_item_forward",
+     "pose": "kneel_beg",
      "face": "love",
      "props": [
       {
@@ -710,7 +686,7 @@
       -15,
       0
      ],
-     "pose": "hold_item_forward",
+     "pose": "kneel_beg",
      "face": "love",
      "props": [
       {
@@ -747,40 +723,29 @@
       }
      ]
     },
-    "VIL3": {
+    "MIK": {
      "place": [
-      -41.2,
-      -16,
-      0
+      -44,
+      -27,
+      -123.69
      ],
-     "pose": "hold_item_forward",
-     "face": "love",
-     "props": [
-      {
-       "kind": "flower",
-       "hand": "Right"
-      }
-     ],
+     "pose": "stand_worried",
+     "face": "fear",
      "act": [
       {
-       "t": 0,
-       "pose": "stand_neutral",
-       "dur": 0.05
-      },
-      {
-       "t": 0.6,
+       "t": 0.2,
        "walk": [
         [
-         -41.8,
-         -17.4
+         -49.5,
+         -31
         ]
        ],
-       "dur": 0.6,
+       "dur": 0.5,
        "gait": "run"
       },
       {
-       "t": 1,
-       "pose": "fall_forward",
+       "t": 0.7,
+       "pose": "scared_hands_up",
        "dur": 0.35,
        "ease": "smooth"
       }
@@ -835,6 +800,18 @@
      "seed": 788
     },
     {
+     "type": "crumbs",
+     "on": "MIK",
+     "t": 0.25,
+     "tex": "dirt",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 789
+    },
+    {
      "type": "kick",
      "on": "JJ",
      "t": 0.35,
@@ -842,7 +819,17 @@
      "tex": "dirt",
      "key": "run",
      "auto": true,
-     "seed": 789
+     "seed": 790
+    },
+    {
+     "type": "kick",
+     "on": "MIK",
+     "t": 0.35,
+     "dur": 0.35,
+     "tex": "dirt",
+     "key": "run",
+     "auto": true,
+     "seed": 791
     },
     {
      "type": "crumbs",
@@ -854,7 +841,7 @@
      "up": 4.5,
      "key": "run",
      "auto": true,
-     "seed": 790
+     "seed": 792
     },
     {
      "type": "kick",
@@ -864,7 +851,7 @@
      "tex": "dirt",
      "key": "run",
      "auto": true,
-     "seed": 791
+     "seed": 793
     },
     {
      "type": "crumbs",
@@ -876,19 +863,7 @@
      "up": 4.5,
      "key": "run",
      "auto": true,
-     "seed": 792
-    },
-    {
-     "type": "crumbs",
-     "on": "VIL3",
-     "t": 0.65,
-     "tex": "dirt",
-     "count": 5,
-     "speed": 2.6,
-     "up": 4.5,
-     "key": "run",
-     "auto": true,
-     "seed": 793
+     "seed": 794
     },
     {
      "type": "dust",
@@ -898,7 +873,17 @@
      "count": 3,
      "key": "brake",
      "auto": true,
-     "seed": 794
+     "seed": 795
+    },
+    {
+     "type": "dust",
+     "on": "MIK",
+     "t": 0.7,
+     "tex": "dirt",
+     "count": 3,
+     "key": "brake",
+     "auto": true,
+     "seed": 796
     },
     {
      "type": "kick",
@@ -907,26 +892,6 @@
      "dur": 0.65,
      "tex": "dirt",
      "key": "run",
-     "auto": true,
-     "seed": 795
-    },
-    {
-     "type": "kick",
-     "on": "VIL3",
-     "t": 0.75,
-     "dur": 0.45,
-     "tex": "dirt",
-     "key": "run",
-     "auto": true,
-     "seed": 796
-    },
-    {
-     "type": "dust",
-     "on": "VIL3",
-     "t": 1.2,
-     "tex": "dirt",
-     "count": 3,
-     "key": "brake",
      "auto": true,
      "seed": 797
     },
@@ -1085,6 +1050,9 @@
    "id": "1",
    "t": 0
   }
+ ],
+ "_notes": [
+  "план 5: поза push_hands у JJ держится 4.5 с и дальше (с 6.5 с), через реплики MIK: верни позу после действия (pose rest) или poseBack в опциях стейджера"
  ],
  "_beatOf": [
   0,

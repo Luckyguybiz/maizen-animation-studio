@@ -88,7 +88,7 @@ put VIL3 -119,19,-90 trance_walk love
 beat wide JJ dur=2.4 cast=JJ,MIKC | JJ hold potion | MIKC hold bouquet | MIKC walk -110,22 run @0.0 dur=0.9 | MIKC pose hold_item_forward @1.0 why=показывает_предмет | JJ pose jolt_startle @1.0 why=пугается | fx hearts MIKC @0.6 dur=1.6 rate=3
 beat close JJ cast=JJ | JJ hold potion | JJ face surprise @0.1 | JJ: Mikey?! Of course YOU got here first.
 beat medium JJ dur=1.2 cast=JJ,MIKC | JJ hold potion | MIKC hold bouquet | JJ pose wind_up_r @0.1 why=замах | MIKC walk -111,19 run @0.4 dur=0.5
-beat medium MIKC dur=1.4 nocut cast=JJ,MIKC | MIKC hold potion | set MIKC at=-111,19,0 pose=reach_window | JJ pose jolt_startle @0.1 why=пугается | MIKC walk -108,23 @0.2 dur=0.6 | MIKC pose hand_behind @0.9 why=прячет_руку | snd random/pop @0.0 -6
+beat medium MIKC dur=1.4 nocut cast=JJ,MIKC | MIKC hold potion | JJ drop | set MIKC at=-111,19,0 pose=reach_window | JJ pose jolt_startle @0.1 why=пугается | MIKC walk -108,23 @0.2 dur=0.6 | MIKC pose hand_behind @0.9 why=прячет_руку | snd random/pop @0.0 -6
 beat close MIKC cast=MIKC | MIKC hold potion | MIKC face cry @0.2 | MIKC: No! If you're cured, you won't need me!
 beat face JJ cast=JJ | JJ face sad @0.1 | JJ face joy @1.2 | JJ: Mikey. You're my best friend. With NO potion.
 beat face MIKC dur=1.8 cast=MIKC | MIKC hold potion | MIKC face sad @0.2 | fx tears MIKC @0.3 dur=1.2 | fx sweep MIKC @0.9 | MIKC pose hand_to_mouth @1.3 why=трогает_рот | snd note/flute @0.9 -8
@@ -129,7 +129,7 @@ beat wide JJ dur=2.2 cast=JJ,MIK,SIS | MIK hold cake scale=0.4 | MIK pose eat_bi
 beat close SIS cast=SIS | SIS face worry @0.1 | SIS pose hand_behind @0.0 why=прячет_руку | SIS: So... can I play too? Please?
 beat face JJ cast=JJ | JJ face laugh @0.1 | JJ: You could have just ASKED!
 beat medium JJ dur=2.0 cast=JJ,MIK,SIS | JJ pose sit_wave @0.1 why=по_действию | SIS walk -42,-9 @0.3 dur=0.6 | SIS pose sit_ground @1.0 why=по_действию | SIS face joy @1.0 | MIK hold cake scale=0.4 | MIK pose hold_item_forward @1.2 why=показывает_предмет | snd note/harp @0.4 -8
-beat full CHK1 dur=2.0 cast=CHK1,JJ | CHK1 walk -47,-11 @0.0 dur=1.4 | CHK1 pose chicken_peck @1.5 why=по_действию | fx hearts CHK1 @0.4 dur=1.6 rate=2
+beat full CHK1 dur=2.0 cast=CHK1,JJ | CHK1 walk -47,-11 @0.0 dur=1.4 | CHK1 pose chicken_peck @1.5 why=по_действию | fx hearts JJ @0.9 dur=1.1 rate=2
 beat medium MIK cast=MIK,CHK1 | MIK face surprise @0.1 | MIK: Um, JJ? The chicken still loves you.
 beat face JJ cast=JJ | JJ face joy @0.2 | JJ: ...I think that one is real. | fx hearts JJ @0.6 dur=1.2 rate=2 | snd note/harp2 @0.6 -6
 accept pause - 7 воздух в конце сцены: пауза для музыки между сценами (оглядки сняты)
