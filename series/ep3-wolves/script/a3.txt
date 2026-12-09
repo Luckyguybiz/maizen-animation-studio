@@ -172,7 +172,7 @@ put BJJW 126,48,180 sneak fear
 put BMKB 126.5,58,0
 put LUNA 140,50,90 wolf_stand
 prop cage 140,0,50 0 1
-beat wide BOSS cast=BOSS,PIL dur=2.2 | BOSS walk 124,54 @0.1 | BOSS: What is all this noise?! Why are you sitting on a barrel?! | fx angry BOSS @0.8
+beat wide BOSS cast=BOSS,PIL dur=2.2 | prop barrel 126,0,48 0 1 | BOSS walk 124,54 @0.1 | BOSS: What is all this noise?! Why are you sitting on a barrel?! | fx angry BOSS @0.8
 beat close PIL cast=PIL | PIL: It's a talking barrel, Boss. It said I'm heavy. | PIL face worry @0.2
 beat low BOSS cast=BOSS,BJJW | BOSS: A talking... Get UP, you turnip! | BOSS face surprise @0.2 | set PIL at=129,46,90 pose=stand_neutral | fx poof BJJW @0.9 | BJJW pose jolt_startle @1.0 why=пугается
 beat face BJJW cast=BJJW | BJJW: Um. Hello. I'm a barrel. Barrels don't have ears. | BJJW face fear @0.1 | fx sweat BJJW @0.3
