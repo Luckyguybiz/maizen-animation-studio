@@ -675,8 +675,8 @@
        "t": 1,
        "walk": [
         [
-         76,
-         2
+         83,
+         1
         ]
        ],
        "gait": "run"
@@ -765,7 +765,7 @@
      "place": [
       86,
       0,
-      101.31
+      108.435
      ],
      "pose": "stand_neutral",
      "face": "calm",
@@ -780,27 +780,32 @@
     },
     "PIL": {
      "place": [
-      76,
-      2,
-      -80.538
+      83,
+      1,
+      -81.027
      ],
      "pose": "carry_front",
      "face": "calm",
      "act": [
       {
-       "t": 0,
-       "walk": [
+       "t": 0.7,
+       "fly": [
         [
          83,
-         1
+         1,
+         0
+        ],
+        [
+         62,
+         4,
+         22
+        ],
+        [
+         40,
+         8,
+         5
         ]
        ],
-       "dur": 0.6,
-       "gait": "run"
-      },
-      {
-       "t": 0.7,
-       "lift": 24,
        "dur": 0.9
       }
      ]
@@ -822,55 +827,12 @@
      "on": "PIL",
      "t": 0.7,
      "seed": 1310
-    },
-    {
-     "type": "crumbs",
-     "on": "PIL",
-     "t": 0.05,
-     "tex": "stone_bricks",
-     "count": 5,
-     "speed": 2.6,
-     "up": 4.5,
-     "key": "run",
-     "auto": true,
-     "seed": 1311
-    },
-    {
-     "type": "kick",
-     "on": "PIL",
-     "t": 0.15,
-     "dur": 0.45,
-     "tex": "stone_bricks",
-     "key": "run",
-     "auto": true,
-     "seed": 1312
-    },
-    {
-     "type": "dust",
-     "on": "PIL",
-     "t": 0.6,
-     "tex": "stone_bricks",
-     "count": 3,
-     "key": "brake",
-     "auto": true,
-     "seed": 1313
-    },
-    {
-     "type": "land",
-     "on": "PIL",
-     "t": 1.6,
-     "power": 3,
-     "tex": "stone_bricks",
-     "key": "land",
-     "auto": true,
-     "seed": 1314
     }
    ],
    "light": "blocky-moon",
    "gaze": {
     "on": "PIL",
     "who": [
-     "GOL",
      "GOL"
     ]
    },

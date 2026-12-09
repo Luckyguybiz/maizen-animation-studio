@@ -51,22 +51,22 @@ put BJJ -78,-17,180,3 sit_ground joy
 put VIL2 -72,-12,90 stand_neutral calm
 put ELD -66,-8,90 stand_neutral calm
 put BMK -84,-10,-90 stand_neutral calm
-prop basket -78,3,-17 0 1
-beat medium VIL cast=VIL,BJJ dur=7.01 | VIL: Hmm-hmm. Hmm! | VIL face worry @0.2 | BJJ@2.93: Hi! You smell like bread! Are you my new dad? | snd mob/villager/no1 @0.2 -6
+beat medium VIL cast=VIL,BJJ dur=7.01 | BJJ pose sit_look_left @5.2 why=смотрит_на_пекаря | BJJ pose sit_ground @6.6 why=опускает_взгляд | VIL: Hmm-hmm. Hmm! | VIL face worry @0.2 | BJJ@2.93: Hi! You smell like bread! Are you my new dad? | snd mob/villager/no1 @0.2 -6 | prop basket -78,3,-17 0 1
 beat wide VIL cast=VIL,VIL2,BJJ dur=2.2 | prop basket -78,3,-17 0 1 to=-72,3,-12 tm=0.2 dur=0.6 arc=3 | BJJ fly -75,-14.5,6 -72,-12,3 @0.2 dur=0.6 | BJJ@0.3: Wheee! | VIL2 pose carry_front @0.8 why=несёт | VIL2 face fear @0.8 | snd random/bow @0.2 -8
-beat wide VIL2 cast=VIL2,ELD,BJJ dur=2.2 | prop basket -72,3,-12 0 1 to=-64,0,-7 tm=0.2 dur=0.6 arc=3 | BJJ fly -68,-9.5,6 -64,-7,0.4 @0.2 dur=0.6 | ELD pose carry_front @0.8 why=несёт | ELD@1.0: Hmm... | BJJ@1.4: Hi, purple grandpa!
+beat wide ELD cast=VIL2,ELD,BJJ dur=2.2 | prop basket -72,3,-12 0 1 to=-66,3,-8 tm=0.2 dur=0.6 arc=3 | BJJ fly -68,-9.5,6 -66,-8,3 @0.2 dur=0.6 | ELD pose carry_front @0.8 why=несёт | ELD@1.0: Hmm... | BJJ@1.4: Hi, purple grandpa!
 beat face BMK cast=BMK | BMK: They're passing him around like a hot potato. | BMK face sad @0.2
 beat low VIL cast=VIL | VIL walk -79.5,-19.5 run @0.1 | snd block/wooden_door/close1 @0.9 -3 | cam shake=0.2 shake_t=0.9 | BMK@1.1: Door one.
 beat low VIL2 cast=VIL2 | VIL2 walk -60,-20 run @0.1 | snd block/wooden_door/close1 @0.9 -3 | cam shake=0.2 shake_t=0.9 | BMK@1.1: Door two.
-beat face BJJ cast=BJJ | BJJ: [whispers] Nobody? Not even one? | BJJ face cry @0.3 | fx tears BJJ @0.5 dur=1.6 | snd note/bass @0.5 -8
+beat face BJJ cast=BJJ | BJJ: [whispers] Nobody? Not even one? | BJJ face cry @0.3 | fx tears BJJ @0.5 dur=1.6 | snd note/bass @0.5 -8 | prop basket -78,3,-17 0 1
+accept hidden ELD 3 ELD несёт корзину с малышом перед собой: корзина закрывает его на лету
+accept down BJJ 1 малыш сидит на руках у пекаря и смотрит вниз: так сидят дети на руках
 
 === s04 | За воротами, под дождём | light=blocky-sunset ground=dirt_path_top
 cast ELD BJJ BMK
 put ELD 92,2,-90 carry_front sad
 put BJJ 92,2,-90,3 sit_ground sad
 put BMK 86,4,-90 stand_neutral sad
-prop basket 92,3,2 0 1
-beat wide ELD dur=5.38 | ELD walk 94,3 @0.2 | BJJ fly 94,3,3 @0.2 dur=0.8 | prop basket 92,3,2 0 1 to=94,3,3 tm=0.2 dur=0.8 | ELD: Hmm... hmm-hmm. | snd mob/villager/idle3 @0.4 -6 | BMK@1.95: He's leaving him at the gate. For the next trader.
+beat wide ELD dur=5.38 | ELD walk 94,3 @0.2 dur=1.1 | BJJ fly 94,3,3 @0.2 dur=1.1 | prop basket 92,3,2 0 1 to=94,3,3 tm=0.2 dur=1.1 | ELD: Hmm... hmm-hmm. | snd mob/villager/idle3 @0.4 -6 | BMK@1.95: He's leaving him at the gate. For the next trader. | ELD pose look_down @2.2 why=медлит_смотрит_на_корзину | ELD face sad @2.2
 beat medium ELD | prop basket 95,0,4 0 1 | set BJJ at=95,4,90 | ELD pose look_down @0.3 why=смотрит_вниз | ELD: Hmm. | ELD face sad @0.3 | ELD walk 88,1 @1.2 | snd mob/villager/idle1 @0.3 -8
 beat low ELD cast=ELD | snd block/iron_door/close1 @0.6 -2 | cam shake=0.3 shake_t=0.6 | ELD walk 82,0 @0.0 | BMK@0.9: And that's the gate.
 beat wide BJJ cast=BJJ dur=2.4 | prop basket 95,0,4 0 1 | fx rain BJJ @0.3 dur=2.1 | snd ambient/weather/rain1 @0.3 -6 | BJJ@0.6: Oh. Now the sky is crying too. | BJJ pose look_up @0.5 why=смотрит_вверх

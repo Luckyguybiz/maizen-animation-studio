@@ -79,6 +79,7 @@
          0
         ]
        ],
+       "dur": 2.6,
        "gait": "run"
       }
      ]
@@ -180,12 +181,25 @@
    "actors": {
     "GOL": {
      "place": [
-      216,
+      216.546,
       0,
-      -90
+      90
      ],
      "pose": "carry_front",
-     "face": "calm"
+     "face": "calm",
+     "act": [
+      {
+       "t": -0.3,
+       "walk": [
+        [
+         166,
+         0
+        ]
+       ],
+       "dur": 5.8,
+       "gait": "run"
+      }
+     ]
     },
     "BJJ": {
      "place": [
@@ -224,17 +238,11 @@
    },
    "cam": {
     "on": "BJJ",
-    "eye": [
-     224.32,
-     6.3,
-     -2.3
-    ],
-    "look": [
-     216.66,
-     5.9,
-     0
-    ],
-    "fov": 46
+    "rig": "medium",
+    "auto": false,
+    "az": 30,
+    "dist": 1.25,
+    "track": true
    },
    "fx": [
     {
@@ -242,13 +250,22 @@
      "on": "BJJ",
      "t": 0.2,
      "seed": 262
+    },
+    {
+     "type": "kick",
+     "on": "GOL",
+     "t": -0.15,
+     "dur": 5.65,
+     "tex": "dirt_path_top",
+     "key": "run",
+     "auto": true,
+     "seed": 263
     }
    ],
    "light": "blocky-moon",
    "gaze": {
     "on": "BJJ",
     "who": [
-     "GOL",
      "BMK"
     ]
    },
@@ -272,7 +289,7 @@
    ]
   },
   {
-   "dur": 0.5,
+   "dur": 0.4,
    "at": [
     0,
     0,
@@ -282,21 +299,22 @@
    "actors": {
     "GOL": {
      "place": [
-      216,
+      167.155,
       0,
-      -90
+      90
      ],
      "pose": "carry_front",
      "face": "calm",
      "act": [
       {
-       "t": 0,
+       "t": -0.3,
        "walk": [
         [
-         180,
+         144,
          0
         ]
        ],
+       "dur": 2.7,
        "gait": "run"
       }
      ]
@@ -340,26 +358,14 @@
    },
    "fx": [
     {
-     "type": "crumbs",
+     "type": "kick",
      "on": "GOL",
-     "t": 0.05,
+     "t": -0.15,
+     "dur": 2.55,
      "tex": "dirt_path_top",
-     "count": 5,
-     "speed": 2.6,
-     "up": 4.5,
      "key": "run",
      "auto": true,
      "seed": 393
-    },
-    {
-     "type": "kick",
-     "on": "GOL",
-     "t": 0.15,
-     "dur": 2.25,
-     "tex": "dirt_path_top",
-     "key": "run",
-     "auto": true,
-     "seed": 394
     }
    ],
    "light": "blocky-moon",
@@ -399,21 +405,22 @@
    "actors": {
     "GOL": {
      "place": [
-      216,
+      167.155,
       0,
-      -90
+      90
      ],
      "pose": "carry_front",
      "face": "calm",
      "act": [
       {
-       "t": -0.5,
+       "t": -0.7,
        "walk": [
         [
-         180,
+         144,
          0
         ]
        ],
+       "dur": 2.7,
        "gait": "run"
       }
      ]
@@ -466,26 +473,14 @@
    "continued": true,
    "fx": [
     {
-     "type": "crumbs",
+     "type": "kick",
      "on": "GOL",
-     "t": -0.45,
+     "t": -0.55,
+     "dur": 2.55,
      "tex": "dirt_path_top",
-     "count": 5,
-     "speed": 2.6,
-     "up": 4.5,
      "key": "run",
      "auto": true,
      "seed": 393
-    },
-    {
-     "type": "kick",
-     "on": "GOL",
-     "t": -0.35,
-     "dur": 2.25,
-     "tex": "dirt_path_top",
-     "key": "run",
-     "auto": true,
-     "seed": 394
     }
    ],
    "props": [
@@ -518,21 +513,22 @@
    "actors": {
     "GOL": {
      "place": [
-      216,
+      167.155,
       0,
-      -90
+      90
      ],
      "pose": "carry_front",
      "face": "calm",
      "act": [
       {
-       "t": -1,
+       "t": -1.2,
        "walk": [
         [
-         180,
+         144,
          0
         ]
        ],
+       "dur": 2.7,
        "gait": "run"
       }
      ]
@@ -585,26 +581,14 @@
    "continued": true,
    "fx": [
     {
-     "type": "crumbs",
+     "type": "kick",
      "on": "GOL",
-     "t": -0.95,
+     "t": -1.05,
+     "dur": 2.55,
      "tex": "dirt_path_top",
-     "count": 5,
-     "speed": 2.6,
-     "up": 4.5,
      "key": "run",
      "auto": true,
      "seed": 393
-    },
-    {
-     "type": "kick",
-     "on": "GOL",
-     "t": -0.85,
-     "dur": 2.25,
-     "tex": "dirt_path_top",
-     "key": "run",
-     "auto": true,
-     "seed": 394
     }
    ],
    "props": [
@@ -637,21 +621,22 @@
    "actors": {
     "GOL": {
      "place": [
-      216,
+      167.155,
       0,
-      -90
+      90
      ],
      "pose": "carry_front",
      "face": "calm",
      "act": [
       {
-       "t": -1.5,
+       "t": -1.7,
        "walk": [
         [
-         180,
+         144,
          0
         ]
        ],
+       "dur": 2.7,
        "gait": "run"
       }
      ]
@@ -704,26 +689,14 @@
    "continued": true,
    "fx": [
     {
-     "type": "crumbs",
+     "type": "kick",
      "on": "GOL",
-     "t": -1.45,
+     "t": -1.55,
+     "dur": 2.55,
      "tex": "dirt_path_top",
-     "count": 5,
-     "speed": 2.6,
-     "up": 4.5,
      "key": "run",
      "auto": true,
      "seed": 393
-    },
-    {
-     "type": "kick",
-     "on": "GOL",
-     "t": -1.35,
-     "dur": 2.25,
-     "tex": "dirt_path_top",
-     "key": "run",
-     "auto": true,
-     "seed": 394
     }
    ],
    "props": [
@@ -746,7 +719,7 @@
    ]
   },
   {
-   "dur": 3.67,
+   "dur": 3.77,
    "at": [
     0,
     0,
@@ -756,21 +729,22 @@
    "actors": {
     "GOL": {
      "place": [
-      216,
+      167.155,
       0,
-      -90
+      90
      ],
      "pose": "carry_front",
      "face": "calm",
      "act": [
       {
-       "t": -2,
+       "t": -2.2,
        "walk": [
         [
-         180,
+         144,
          0
         ]
        ],
+       "dur": 2.7,
        "gait": "run"
       }
      ]
@@ -823,26 +797,14 @@
    "continued": true,
    "fx": [
     {
-     "type": "crumbs",
+     "type": "kick",
      "on": "GOL",
-     "t": -1.95,
+     "t": -2.05,
+     "dur": 2.55,
      "tex": "dirt_path_top",
-     "count": 5,
-     "speed": 2.6,
-     "up": 4.5,
      "key": "run",
      "auto": true,
      "seed": 393
-    },
-    {
-     "type": "kick",
-     "on": "GOL",
-     "t": -1.85,
-     "dur": 2.25,
-     "tex": "dirt_path_top",
-     "key": "run",
-     "auto": true,
-     "seed": 394
     }
    ],
    "props": [
@@ -971,10 +933,10 @@
   }
  ],
  "_notes": [
-  "план 3: бег разрезан на 0.50 с ракурсом behind",
-  "план 4: бег разрезан на 1.00 с ракурсом side",
-  "план 5: бег разрезан на 1.50 с ракурсом full",
-  "план 6: бег разрезан на 2.00 с ракурсом behind"
+  "план 3: бег разрезан на 0.40 с ракурсом behind",
+  "план 4: бег разрезан на 0.90 с ракурсом side",
+  "план 5: бег разрезан на 1.40 с ракурсом full",
+  "план 6: бег разрезан на 1.90 с ракурсом behind"
  ],
  "_beatOf": [
   0,
