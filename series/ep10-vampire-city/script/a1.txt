@@ -47,7 +47,7 @@ beat close MIK dur=1.0 | prop medallion 0,2.7,0 0 0.6 | MIK pose lean_in @0.2 wh
 beat low MIK | prop medallion 0,2.7,0 0 0.6 | MIK face joy @0.1 | MIK: Ooh! Shiny! Free treasure! | MIK pose point_forward @0.25 why=показывает_на_блестящий_медальон | MIK pose stand_smile @1.8 why=опускает_руку
 beat face JJ | prop medallion 0,2.7,0 0 0.6 | JJ hold torch | JJ face worry @0.1 | JJ: Mikey, don't touch ANYTHING in a cave!
 beat point MIK dur=2.0 eye=8,4.5,9 look=0.5,3,3.5 fov=50 noauto | prop medallion 0,2.7,0 0 0.6 | MIK walk 1,4.3 run @0.0 dur=0.5 | MIK pose reach_table @0.6 why=берёт_или_кладёт | snd random/click @1.5 -4
-beat point MIK dur=1.9 eye=6,3.8,1.5 look=1,3.4,4.3 fov=45 noauto | MIK hold medallion | MIK pose hold_up_trophy @0.1 why=поднимает_вещь | MIK face smug @0.1 | MIK: Too late!
+beat medium MIK dur=1.9 az=30 noauto | MIK hold medallion | MIK pose hold_up_trophy @0.1 why=поднимает_вещь | MIK face smug @0.1 | MIK: Too late!
 beat point JJ dur=2.6 eye=6,2.2,16 look=-1,4.5,6 fov=60 noauto | JJ hold torch | MIK hold medallion | prop bat -14,7,-12 0 0.7 to=14,8,8 tm=0.2 dur=1.4 arc=1 | prop bat 14,6,-12 0 0.7 to=-14,8,8 tm=0.3 dur=1.5 arc=1.2 | prop bat -10,8,-14 0 0.7 to=4,8.5,14 tm=0.4 dur=1.6 arc=1 | prop bat 8,7,-14 0 0.7 to=-6,9,14 tm=0.5 dur=1.6 arc=1 | prop bat 0,9,-14 0 0.7 to=0,8,14 tm=0.6 dur=1.5 arc=1.2 | snd mob/bat/takeoff @0.2 -2 | snd mob/bat/takeoff @0.6 -4 | JJ pose duck_low @0.5 why=пригибается_от_мышей | MIK pose duck_low @0.6 why=пригибается_от_мышей | cam shake=0.4 shake_t=0.3
 accept wall MIK 5 Майки тянется к медальону на постаменте
 accept wall MIK 6 Майки снимает медальон с постамента
@@ -127,10 +127,10 @@ put MIK 2,4,0 stand_worried fear
 put VAMP1 off
 put VAMP2 off
 put VAMP3 off
-beat point JJ dur=2.2 cast=JJ,MIK eye=-6,3.5,11 look=0,2.6,2 fov=55 noauto | JJ pose push_hands @0.1 why=держит_дверь | snd block/wooden_door/close1 @0.2 -2 | MIK walk 1,2 @0.5 dur=0.5 | MIK pose reach_window @1.1 why=тянется_к_окну_или_лампе | snd random/click @1.5 -4 | MIK pose stand_worried @1.6 why=запер_и_оборачивается | MIK turn 180 @1.6 why=запер_и_оборачивается
-beat point MIK cast=MIK eye=2.4,4.3,8 look=1.5,3.3,2.4 fov=42 noauto | set MIK at=1.5,2.4,160 pose=stand_worried | MIK hold key | MIK face smug @0.2 | MIK pose stuff_back @0.9 why=прячет_ключ | MIK: Locked! And the key goes... in my shell.
-beat point JJ cast=JJ eye=-2,4.3,8.5 look=-2,3.4,3 fov=40 noauto | set JJ at=-2,3,0 pose=stand_worried | JJ face joy @0.1 | JJ: Mikey, that's actually smart! | JJ pose point_side_happy @0.5 why=хвалит_Майки | JJ pose stand_worried @2.2 why=опускает_руку
-beat low MIK dur=1.6 cast=MIK | MIK pose proud_chest_out @0.2 why=гордится | MIK face smug @0.1 | snd random/levelup @0.3 -10
+beat point JJ dur=2.2 cast=JJ,MIK eye=-6,3.5,11 look=0,2.6,2 fov=55 noauto | JJ pose push_hands @0.1 why=держит_дверь | snd block/wooden_door/close1 @0.2 -2 | MIK walk 1,2 @0.5 dur=0.5 | MIK pose reach_window @1.1 why=тянется_к_окну_или_лампе | snd random/click @1.5 -4 | MIK pose stand_worried @1.6 why=запер_и_оборачивается | MIK turn 180 @1.6 why=запер_и_оборачивается | prop school_door 0,0,-0.4 0 1
+beat point MIK cast=MIK eye=2.4,4.3,8 look=1.5,3.3,2.4 fov=42 noauto | set MIK at=1.5,2.4,160 pose=stand_worried | MIK hold key | MIK face smug @0.2 | MIK pose stuff_back @0.9 why=прячет_ключ | MIK: Locked! And the key goes... in my shell. | prop school_door 0,0,-0.4 0 1
+beat point JJ cast=JJ eye=-2,4.3,8.5 look=-2,3.4,3 fov=40 noauto | set JJ at=-2,3,0 pose=stand_worried | JJ face joy @0.1 | JJ: Mikey, that's actually smart! | JJ pose point_side_happy @0.5 why=хвалит_Майки | JJ pose stand_worried @2.2 why=опускает_руку | prop school_door 0,0,-0.4 0 1
+beat low MIK dur=1.6 cast=MIK | MIK pose proud_chest_out @0.2 why=гордится | MIK face smug @0.1 | snd random/levelup @0.3 -10 | prop school_door 0,0,-0.4 0 1
 beat point JJ dur=2.4 cast=JJ,MIK eye=3,2.5,28 look=0,2.6,4 fov=50 noauto | prop school_door 0,0,-0.4 0 1 to=0,0.2,20 tm=0.4 dur=0.6 arc=4 spin=260 | snd random/explode1 @0.4 -4 | fx dust JJ @0.4 tex=oak_planks | cam shake=0.7 shake_t=0.4 | JJ pose flung_back @0.5 why=отброшен | MIK pose cower @0.5 why=закрывается_от_двери | JJ walk -5,10 @0.5 dur=0.5 | MIK walk 5,11 @0.5 dur=0.5
 accept slide JJ 5 дверь вылетает и отбрасывает героев: ступни едут вместе с телом
 accept slide MIK 5 дверь вылетает и отбрасывает героев

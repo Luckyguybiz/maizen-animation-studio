@@ -852,7 +852,7 @@
    ]
   },
   {
-   "dur": 2,
+   "dur": 0.5,
    "at": [
     0,
     0,
@@ -862,11 +862,11 @@
    "actors": {
     "VAMP4": {
      "place": [
-      10,
-      7,
-      116.565
+      -1,
+      8.5,
+      90
      ],
-     "pose": "flinch_cover",
+     "pose": "vamp_creep",
      "face": "smug",
      "act": [
       {
@@ -877,11 +877,11 @@
          9
         ]
        ],
-       "dur": 0.6,
+       "dur": 1.1,
        "gait": "run"
       },
       {
-       "t": 0.7,
+       "t": 1.2,
        "pose": "reach_window",
        "dur": 0.35,
        "ease": "smooth",
@@ -891,11 +891,11 @@
     },
     "VAMP5": {
      "place": [
-      34,
-      -2,
-      90
+      42,
+      -6,
+      -90
      ],
-     "pose": "flinch_cover",
+     "pose": "vamp_creep",
      "face": "smug",
      "act": [
       {
@@ -906,11 +906,11 @@
          -9
         ]
        ],
-       "dur": 0.6,
+       "dur": 1.1,
        "gait": "run"
       },
       {
-       "t": 0.8,
+       "t": 1.3,
        "pose": "reach_window",
        "dur": 0.35,
        "ease": "smooth",
@@ -924,7 +924,8 @@
     "rig": "wide",
     "auto": false,
     "az": -55,
-    "dist": 0.78
+    "dist": 0.78,
+    "action": true
    },
    "fx": [
     {
@@ -955,7 +956,7 @@
      "type": "kick",
      "on": "VAMP4",
      "t": 0.15,
-     "dur": 0.45,
+     "dur": 0.95,
      "tex": "dirt",
      "key": "run",
      "auto": true,
@@ -965,7 +966,172 @@
      "type": "kick",
      "on": "VAMP5",
      "t": 0.15,
-     "dur": 0.45,
+     "dur": 0.95,
+     "tex": "dirt",
+     "key": "run",
+     "auto": true,
+     "seed": 1182
+    },
+    {
+     "type": "dust",
+     "on": "VAMP4",
+     "t": 1.1,
+     "tex": "dirt",
+     "count": 3,
+     "key": "brake",
+     "auto": true,
+     "seed": 1183
+    },
+    {
+     "type": "dust",
+     "on": "VAMP5",
+     "t": 1.1,
+     "tex": "dirt",
+     "count": 3,
+     "key": "brake",
+     "auto": true,
+     "seed": 1184
+    }
+   ],
+   "light": "blocky-moon",
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 0.5,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "VAMP4": {
+     "place": [
+      -1,
+      8.5,
+      90
+     ],
+     "pose": "vamp_creep",
+     "face": "smug",
+     "act": [
+      {
+       "t": -0.5,
+       "walk": [
+        [
+         -9,
+         9
+        ]
+       ],
+       "dur": 1.1,
+       "gait": "run"
+      },
+      {
+       "t": 0.7,
+       "pose": "reach_window",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "тянется_к_окну_или_лампе"
+      }
+     ]
+    },
+    "VAMP5": {
+     "place": [
+      42,
+      -6,
+      -90
+     ],
+     "pose": "vamp_creep",
+     "face": "smug",
+     "act": [
+      {
+       "t": -0.5,
+       "walk": [
+        [
+         50,
+         -9
+        ]
+       ],
+       "dur": 1.1,
+       "gait": "run"
+      },
+      {
+       "t": 0.8,
+       "pose": "reach_window",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "тянется_к_окну_или_лампе"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "VAMP4",
+    "rig": "medium",
+    "auto": false,
+    "az": -158,
+    "dist": 0.8,
+    "track": true,
+    "action": true
+   },
+   "light": "blocky-moon",
+   "continued": true,
+   "fx": [
+    {
+     "type": "crumbs",
+     "on": "VAMP4",
+     "t": -0.45,
+     "tex": "dirt",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 1179
+    },
+    {
+     "type": "crumbs",
+     "on": "VAMP5",
+     "t": -0.45,
+     "tex": "dirt",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 1180
+    },
+    {
+     "type": "kick",
+     "on": "VAMP4",
+     "t": -0.35,
+     "dur": 0.95,
+     "tex": "dirt",
+     "key": "run",
+     "auto": true,
+     "seed": 1181
+    },
+    {
+     "type": "kick",
+     "on": "VAMP5",
+     "t": -0.35,
+     "dur": 0.95,
      "tex": "dirt",
      "key": "run",
      "auto": true,
@@ -992,7 +1158,170 @@
      "seed": 1184
     }
    ],
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 1,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "VAMP4": {
+     "place": [
+      -1,
+      8.5,
+      90
+     ],
+     "pose": "vamp_creep",
+     "face": "smug",
+     "act": [
+      {
+       "t": -1,
+       "walk": [
+        [
+         -9,
+         9
+        ]
+       ],
+       "dur": 1.1,
+       "gait": "run"
+      },
+      {
+       "t": 0.2,
+       "pose": "reach_window",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "тянется_к_окну_или_лампе"
+      }
+     ]
+    },
+    "VAMP5": {
+     "place": [
+      42,
+      -6,
+      -90
+     ],
+     "pose": "vamp_creep",
+     "face": "smug",
+     "act": [
+      {
+       "t": -1,
+       "walk": [
+        [
+         50,
+         -9
+        ]
+       ],
+       "dur": 1.1,
+       "gait": "run"
+      },
+      {
+       "t": 0.3,
+       "pose": "reach_window",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "тянется_к_окну_или_лампе"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "VAMP4",
+    "rig": "medium",
+    "auto": false,
+    "az": 80,
+    "dist": 0.8,
+    "track": true,
+    "action": true
+   },
    "light": "blocky-moon",
+   "continued": true,
+   "fx": [
+    {
+     "type": "crumbs",
+     "on": "VAMP4",
+     "t": -0.95,
+     "tex": "dirt",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 1179
+    },
+    {
+     "type": "crumbs",
+     "on": "VAMP5",
+     "t": -0.95,
+     "tex": "dirt",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
+     "key": "run",
+     "auto": true,
+     "seed": 1180
+    },
+    {
+     "type": "kick",
+     "on": "VAMP4",
+     "t": -0.85,
+     "dur": 0.95,
+     "tex": "dirt",
+     "key": "run",
+     "auto": true,
+     "seed": 1181
+    },
+    {
+     "type": "kick",
+     "on": "VAMP5",
+     "t": -0.85,
+     "dur": 0.95,
+     "tex": "dirt",
+     "key": "run",
+     "auto": true,
+     "seed": 1182
+    },
+    {
+     "type": "dust",
+     "on": "VAMP4",
+     "t": 0.1,
+     "tex": "dirt",
+     "count": 3,
+     "key": "brake",
+     "auto": true,
+     "seed": 1183
+    },
+    {
+     "type": "dust",
+     "on": "VAMP5",
+     "t": 0.1,
+     "tex": "dirt",
+     "count": 3,
+     "key": "brake",
+     "auto": true,
+     "seed": 1184
+    }
+   ],
    "props": [
     {
      "kind": "jj_door_w",
@@ -1062,7 +1391,7 @@
       240,
       170
      ],
-     "seed": 1310
+     "seed": 1572
     },
     {
      "type": "sweat",
@@ -1070,7 +1399,7 @@
      "t": 0.1,
      "key": "face fear",
      "auto": true,
-     "seed": 1311
+     "seed": 1573
     }
    ],
    "light": "blocky-moon",
@@ -1152,7 +1481,7 @@
       240,
       170
      ],
-     "seed": 1310
+     "seed": 1572
     },
     {
      "type": "sweat",
@@ -1160,7 +1489,7 @@
      "t": -1.967,
      "key": "face fear",
      "auto": true,
-     "seed": 1311
+     "seed": 1573
     }
    ],
    "props": [
@@ -1222,7 +1551,7 @@
      "t": 0.1,
      "key": "face fear",
      "auto": true,
-     "seed": 1572
+     "seed": 1834
     }
    ],
    "light": "blocky-moon",
@@ -1294,7 +1623,7 @@
      "t": -1.8,
      "key": "face fear",
      "auto": true,
-     "seed": 1572
+     "seed": 1834
     }
    ],
    "props": [
@@ -1362,7 +1691,7 @@
      "t": -2.667,
      "key": "face fear",
      "auto": true,
-     "seed": 1572
+     "seed": 1834
     }
    ],
    "props": [
@@ -1448,12 +1777,12 @@
     "gain": -3
    },
    {
-    "t": 16.6,
+    "t": 17,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/random/fizz.ogg",
     "gain": -4
    },
    {
-    "t": 16.9,
+    "t": 17.2,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/random/fizz.ogg",
     "gain": -4
    }
@@ -1466,15 +1795,15 @@
    "why": "сестра-вампир летит"
   },
   {
-   "gap": "pause@12",
-   "why": "конец сцены: герой стоит после последней реплики (владелец 03.12: без оглядок)"
-  },
-  {
-   "gap": "pause@13",
-   "why": "конец сцены: герой стоит после последней реплики (владелец 03.12: без оглядок)"
-  },
-  {
    "gap": "pause@14",
+   "why": "конец сцены: герой стоит после последней реплики (владелец 03.12: без оглядок)"
+  },
+  {
+   "gap": "pause@15",
+   "why": "конец сцены: герой стоит после последней реплики (владелец 03.12: без оглядок)"
+  },
+  {
+   "gap": "pause@16",
    "why": "конец сцены: герой стоит после последней реплики (владелец 03.12: без оглядок)"
   }
  ],
@@ -1488,9 +1817,11 @@
   "план 3: длинный план с репликой разрезан на 2.13 с ракурсом medium",
   "план 3: поза hold_up_trophy у JJ держится 3.8 с и дальше (с 4.0 с): верни позу после действия (pose rest) или poseBack в опциях стейджера",
   "план 6: длинный план с репликой разрезан на 1.67 с ракурсом close",
-  "план 10: длинный план с репликой разрезан на 2.07 с ракурсом medium",
-  "план 12: длинный план с репликой разрезан на 1.90 с ракурсом medium",
-  "план 13: длинный план с репликой разрезан на 2.77 с ракурсом close"
+  "план 9: бег разрезан на 0.50 с ракурсом behind",
+  "план 10: бег разрезан на 1.00 с ракурсом side",
+  "план 12: длинный план с репликой разрезан на 2.07 с ракурсом medium",
+  "план 14: длинный план с репликой разрезан на 1.90 с ракурсом medium",
+  "план 15: длинный план с репликой разрезан на 2.77 с ракурсом close"
  ],
  "_beatOf": [
   0,
@@ -1501,6 +1832,8 @@
   4,
   4,
   5,
+  6,
+  6,
   6,
   7,
   7,

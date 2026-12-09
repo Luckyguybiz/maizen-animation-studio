@@ -689,18 +689,21 @@
      "face": "smug",
      "act": [
       {
-       "t": 2.8,
-       "pose": "lift_carry",
-       "dur": 0.35,
-       "ease": "smooth",
-       "why": "несёт"
-      },
-      {
-       "t": 3.4,
-       "pose": "lift_carry",
-       "dur": 0.35,
-       "ease": "smooth",
-       "why": "несёт"
+       "t": 0,
+       "fly": [
+        [
+         -100,
+         0,
+         30
+        ],
+        [
+         -124,
+         6,
+         33
+        ]
+       ],
+       "dur": 4.6,
+       "ease": "linear"
       }
      ]
     }
@@ -708,14 +711,14 @@
    "cam": {
     "on": "JJ",
     "eye": [
-     -114,
+     -106,
      33,
-     5
+     20
     ],
     "look": [
-     -100,
-     31.5,
-     -1.5
+     -106,
+     31,
+     1.5
     ],
     "fov": 55
    },
@@ -804,18 +807,21 @@
      "face": "smug",
      "act": [
       {
-       "t": 0.633,
-       "pose": "lift_carry",
-       "dur": 0.35,
-       "ease": "smooth",
-       "why": "несёт"
-      },
-      {
-       "t": 1.233,
-       "pose": "lift_carry",
-       "dur": 0.35,
-       "ease": "smooth",
-       "why": "несёт"
+       "t": -2.167,
+       "fly": [
+        [
+         -100,
+         0,
+         30
+        ],
+        [
+         -124,
+         6,
+         33
+        ]
+       ],
+       "dur": 4.6,
+       "ease": "linear"
       }
      ]
     }
@@ -823,16 +829,16 @@
    "cam": {
     "on": "JJ",
     "eye": [
-     -94.2,
-     33,
-     10.5
+     -136,
+     34,
+     16
     ],
     "look": [
-     -100,
-     31,
-     0
+     -118,
+     31.5,
+     4.5
     ],
-    "fov": 52
+    "fov": 50
    },
    "light": "blocky-sunset",
    "gaze": {
@@ -893,19 +899,21 @@
      "face": "anger",
      "act": [
       {
-       "t": 0.4,
-       "lift": 6,
-       "dur": 1.2
-      },
-      {
-       "t": 0.4,
-       "walk": [
+       "t": 0.2,
+       "fly": [
+        [
+         -44,
+         -8,
+         0
+        ],
         [
          -56,
-         -6
+         -6,
+         6
         ]
        ],
-       "dur": 1.6
+       "dur": 1.8,
+       "ease": "smooth"
       }
      ]
     },
@@ -953,16 +961,6 @@
      "key": "face anger",
      "auto": true,
      "seed": 1049
-    },
-    {
-     "type": "land",
-     "on": "SISV",
-     "t": 1.6,
-     "power": 3,
-     "tex": "dirt",
-     "key": "land",
-     "auto": true,
-     "seed": 1050
     }
    ],
    "light": "blocky-sunset",
