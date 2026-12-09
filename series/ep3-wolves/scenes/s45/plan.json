@@ -511,6 +511,13 @@
        "dur": 0.35,
        "ease": "smooth",
        "why": "пугается"
+      },
+      {
+       "t": 1.7,
+       "pose": "stand_smile",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "приходит_в_себя"
       }
      ]
     },
@@ -607,7 +614,7 @@
       -4,
       -90
      ],
-     "pose": "flinch",
+     "pose": "stand_smile",
      "face": "joy",
      "props": [
       {
@@ -709,7 +716,7 @@
       -4,
       -90
      ],
-     "pose": "flinch",
+     "pose": "stand_smile",
      "face": "joy",
      "props": [
       {
@@ -812,7 +819,7 @@
       -4,
       -90
      ],
-     "pose": "flinch",
+     "pose": "stand_smile",
      "face": "joy",
      "props": [
       {
@@ -924,7 +931,7 @@
     },
     "DAD": {
      "place": [
-      -92.5,
+      -90.3,
       -4,
       -90
      ],
@@ -939,10 +946,11 @@
      ],
      "act": [
       {
-       "t": 0.1,
-       "pose": "flinch",
+       "t": 0,
+       "pose": "hold_item_forward",
        "dur": 0.35,
-       "ease": "smooth"
+       "ease": "smooth",
+       "why": "подносит_миску"
       }
      ]
     },
@@ -1062,13 +1070,21 @@
       -4,
       -90
      ],
-     "pose": "flinch",
+     "pose": "hold_item_forward",
      "face": "smug",
      "props": [
       {
        "kind": "bowl",
        "hand": "Right",
        "scale": 0.45
+      }
+     ],
+     "act": [
+      {
+       "t": 0.1,
+       "pose": "stand_smile",
+       "dur": 0.35,
+       "ease": "smooth"
       }
      ]
     },
@@ -1162,7 +1178,7 @@
       -4,
       -90
      ],
-     "pose": "flinch",
+     "pose": "stand_smile",
      "face": "smug",
      "props": [
       {
@@ -1282,7 +1298,7 @@
      "act": [
       {
        "t": 0.1,
-       "pose": "flinch",
+       "pose": "stand_smile",
        "dur": 0.35,
        "ease": "smooth"
       },
@@ -1294,7 +1310,7 @@
       },
       {
        "t": 2.4,
-       "pose": "flinch",
+       "pose": "stand_smile",
        "dur": 0.45,
        "ease": "smooth"
       }
