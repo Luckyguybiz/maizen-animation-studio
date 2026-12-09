@@ -579,6 +579,15 @@
        "hand": "Right",
        "scale": 0.34
       }
+     ],
+     "act": [
+      {
+       "t": 0,
+       "pose": "hold_item_forward",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "поднимает_светящееся_зелье"
+      }
      ]
     },
     "JJV": {
@@ -603,9 +612,9 @@
    "cam": {
     "on": "SISL",
     "eye": [
-     -100,
-     6.5,
-     30
+     -112,
+     6,
+     31
     ],
     "look": [
      -111,
@@ -617,6 +626,18 @@
    },
    "fx": [
     {
+     "type": "sparkles",
+     "on": "SISL",
+     "t": 0.2,
+     "dur": 1.4,
+     "color": [
+      255,
+      160,
+      220
+     ],
+     "seed": 786
+    },
+    {
      "type": "spell",
      "on": "SISL",
      "t": 0,
@@ -626,7 +647,7 @@
       160,
       220
      ],
-     "seed": 786
+     "seed": 787
     },
     {
      "type": "flash",
@@ -637,7 +658,7 @@
       200,
       230
      ],
-     "seed": 787
+     "seed": 788
     }
    ],
    "light": "blocky-sunset",
@@ -682,7 +703,7 @@
       16.5,
       90
      ],
-     "pose": "stand_neutral",
+     "pose": "hold_item_forward",
      "face": "anger",
      "props": [
       {
@@ -781,7 +802,7 @@
       16.5,
       90
      ],
-     "pose": "stand_neutral",
+     "pose": "hold_item_forward",
      "face": "anger",
      "props": [
       {

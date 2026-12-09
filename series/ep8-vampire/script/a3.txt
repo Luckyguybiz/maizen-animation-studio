@@ -79,13 +79,13 @@ put MIKV 58,-1,0 stand_neutral joy
 put SISL 66,3,0 stand_worried calm
 beat wide JJV dur=2.2 | tag 0.1 2.0 2/3 PINK FLOWER | JJV pose dizzy_sway @0.4 | JJV face dizzy @0.4 | fx dizzy JJV @0.5 dur=1.2 | JJV@0.5: I feel weaker every minute...
 beat close SISL | SISL face worry @0.2 | SISL: Hang on, JJ. Two more things.
-beat medium MIKV | MIKV hold flower scale=0.4 | MIKV pose hold_up_trophy @0.2 | MIKV: Found one! The pinkest flower in town!
+beat medium MIKV | MIKV hold flower scale=0.4 | MIKV pose hold_item_forward @0.2 why=показывает_цветок | MIKV: Found one! The pinkest flower in town!
 beat close MIKV | MIKV face love @0.2 | MIKV: It looks like... a strawberry cupcake. | fx hearts MIKV @0.4 dur=1.0 rate=2
 beat close MIKV | MIKV pose eat_bite @0.2 | fx eat MIKV @0.3 | snd random/eat1 @0.3 -6 | MIKV@0.6: Chomp!
 beat face JJV | JJV face anger @0.1 | JJV pose angry_fists @0.2 | JJV: MIKEY! You BIT the flower! | fx angry JJV @0.3
 beat close MIKV | MIKV face sad @0.2 | MIKV pose shrug @0.3 | MIKV: Sorry! Vampire reflexes!
 beat close JJV | JJV face anger @0.1 | JJV pose angry_fists @0.2 | JJV: Mikey, we have ONE hour! | fx sweat JJV @0.4
-beat point SISL eye=60,5.2,12 look=64,3.8,1 fov=42 noauto still | SISL walk 65.5,-1 @0.1 dur=0.5 | SISL hold flower scale=0.4 | SISL pose hold_up_trophy @0.6 | SISL: I'll carry the flowers. Nobody bites anything. | fx sparkles SISL @0.6 color=255,140,200
+beat point SISL eye=60,5.2,12 look=64,3.8,1 fov=42 noauto still | MIKV drop | SISL walk 65.5,-1 @0.1 dur=0.5 | SISL hold flower scale=0.4 | SISL pose hold_up_trophy @0.6 | SISL: I'll carry the flowers. Nobody bites anything. | fx sparkles SISL @0.6 color=255,140,200
 beat wide SISL dur=2.0 | SISL walk 52,13 run @0.1 dur=1.2 | JJV walk 55,14 run @0.2 dur=1.2 | MIKV walk 58,15 run @0.3 dur=1.2 | SISL@0.2: To the fountain! Hurry! | tag 0.2 1.8 1 HOUR TO SUNRISE
 
 === v10b | С закрытыми глазами | light=blocky-moon
@@ -119,7 +119,7 @@ beat point SISL eye=-106,6.5,31 look=-111,3.2,16.5 fov=46 noauto still dur=2.2 |
 beat medium SISL | SISL hold potion scale=0.25 | SISL pose hold_item_forward @0.2 | SISL: Apple... flower... water. Shake it! | fx runes SISL @0.4 dur=1.2 color=255,160,220
 beat close MIKV | MIKV face love @0.2 | MIKV: Can I lick the bottle after? | fx hearts MIKV @0.4 dur=1.0 rate=2
 beat close SISL | SISL face anger @0.1 | SISL: NO.
-beat point SISL eye=-100,6.5,30 look=-111,3.2,16.5 fov=46 noauto still dur=2.0 | fx spell SISL @0.0 dur=1.6 color=255,160,220 | fx flash SISL @0.8 color=255,200,230 | snd mob/evocation_illager/cast2 @0.3 -6 | JJV@0.9: [gasps] It's glowing!
+beat point SISL eye=-112,6,31 look=-111,3.2,16.5 fov=46 noauto still dur=2.0 | SISL pose hold_item_forward @0.0 why=поднимает_светящееся_зелье | fx sparkles SISL @0.2 dur=1.4 color=255,160,220 | fx spell SISL @0.0 dur=1.6 color=255,160,220 | fx flash SISL @0.8 color=255,200,230 | snd mob/evocation_illager/cast2 @0.3 -6 | JJV@0.9: [gasps] It's glowing!
 beat close SISL | SISL hold potion scale=0.25 | SISL pose hold_up_trophy @0.2 | SISL: The Sunrise Potion! | fx sparkles SISL @0.3 color=255,160,220 | snd random/levelup @0.3 -8
 beat close SISL | SISL face fear @0.3 | SISL pose hold_item_forward @0.2 | SISL: Wait... it's only ONE small bottle.
 beat face MIKV | MIKV face surprise @0.1 | MIKV: Only enough for ONE vampire?!
