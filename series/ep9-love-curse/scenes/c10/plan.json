@@ -266,9 +266,10 @@
      "act": [
       {
        "t": 0,
-       "pose": "crouch_hide",
+       "pose": "hide_peek",
        "dur": 0.35,
-       "ease": "smooth"
+       "ease": "smooth",
+       "why": "выглядывает_и_шепчет"
       },
       {
        "t": 0.1,
@@ -281,7 +282,7 @@
     "on": "MIK",
     "rig": "face",
     "auto": false,
-    "az": -80,
+    "az": -45,
     "dist": 1.1,
     "aim": -0.45
    },
@@ -508,14 +509,25 @@
       -27,
       -32.905
      ],
-     "pose": "crouch_hide",
+     "pose": "hide_peek",
      "face": "worry",
      "act": [
       {
-       "t": 0.2,
+       "t": 0,
+       "walk": [
+        [
+         -90.2,
+         -26.4
+        ]
+       ],
+       "dur": 0.9
+      },
+      {
+       "t": 1,
        "pose": "pull_back",
        "dur": 0.35,
-       "ease": "smooth"
+       "ease": "smooth",
+       "why": "тянет_JJ"
       }
      ]
     },
@@ -529,7 +541,7 @@
      "face": "fear",
      "act": [
       {
-       "t": 0.2,
+       "t": 1,
        "pose": "squeezed",
        "dur": 0.35,
        "ease": "smooth"
@@ -548,7 +560,7 @@
     {
      "type": "sweat",
      "on": "MIK",
-     "t": 0.4,
+     "t": 1.1,
      "seed": 655
     },
     {
@@ -594,9 +606,9 @@
    "actors": {
     "MIK": {
      "place": [
-      -94,
-      -27,
-      -32.905
+      -90.2,
+      -26.4,
+      -98.973
      ],
      "pose": "pull_back",
      "face": "worry",
@@ -804,9 +816,9 @@
     },
     "MIK": {
      "place": [
-      -94,
-      -27,
-      -32.905
+      -90.2,
+      -26.4,
+      -98.973
      ],
      "pose": "pull_back",
      "face": "worry"
@@ -984,7 +996,7 @@
     "gain": -10
    },
    {
-    "t": 12.267,
+    "t": 13.067,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/harp2.ogg",
     "gain": -10
    },
@@ -1030,7 +1042,7 @@
   }
  ],
  "_notes": [
-  "план 6: поза pull_back у MIK держится 4.7 с и дальше (с 12.3 с): верни позу после действия (pose rest) или poseBack в опциях стейджера",
+  "план 6: поза pull_back у MIK держится 3.9 с и дальше (с 13.1 с): верни позу после действия (pose rest) или poseBack в опциях стейджера",
   "план 10: поза hands_to_face_shock у JJ держится 3.1 с и дальше (с 21.3 с): верни позу после действия (pose rest) или poseBack в опциях стейджера"
  ],
  "_beatOf": [

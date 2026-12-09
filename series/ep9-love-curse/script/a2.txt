@@ -22,7 +22,7 @@ put COP -103,25,0 trance_walk love
 beat wide JJ dur=2.2 cast=JJ,MIK,VIL2,VIL4 | VIL2 hold bouquet | VIL4 hold bouquet | VIL2 walk -116.5,16 @0.0 dur=2.0 | VIL4 walk -112,19 @0.0 dur=2.0 | MIK pose hand_to_mouth @0.6 | fx dust MIK @0.8 tex=white_wool
 beat medium MIK cast=MIK | MIK face worry @0.1 | MIK pose hand_to_mouth @0.0 | MIK: Wait. My nose... it tickles...
 beat face MIK dur=1.6 cast=MIK | MIK face closed @0.2 | MIK pose wind_up_r @0.3 | cam punch=0.25 punch_t=1.0 | snd note/snare @0.3 -10
-beat wide MIK cast=MIK,VIL3,VIL4,COP | MIK pose kneel_shout @0.1 | MIK: [sneezes loudly] ACHOOO! | fx sweep MIK @0.2 | fx dust MIK @0.2 tex=white_wool | touch push MIK VIL3 @0.3 | touch push MIK VIL4 @0.3 | touch push MIK COP @0.4 | VIL3 pose flung_back @0.3 | VIL4 pose flung_back @0.3 | COP pose flung_back @0.4 | snd random/explode1 @0.2 -10 | cam shake=0.6 shake_t=0.2
+beat wide MIK cast=MIK,VIL3,VIL4,COP | MIK pose kneel_shout @0.1 | MIK: [sneezes loudly] ACHOOO! | fx sweep MIK @0.2 | fx dust MIK @0.2 tex=white_wool | touch push MIK VIL3 @0.3 | touch push MIK VIL4 @0.3 | touch push MIK COP @0.4 | VIL3 pose fall_back @0.3 why=сдуло_чихом | VIL4 pose flung_back @0.3 | COP pose flung_back @0.4 | snd random/explode1 @0.2 -10 | cam shake=0.6 shake_t=0.2
 accept slide VIL3 4 чих сдувает жителей: ступни едут вместе с телом
 accept slide VIL4 4 чих сдувает жителей
 accept slide COP 4 чих сдувает жителей
@@ -40,11 +40,11 @@ put MIK -95,-17,-90 run_scared fear
 put VIL -87,-26,180 sit_ground calm
 put VIL2 -100,-10,-90 trance_walk love
 beat wide JJ dur=2.2 cast=JJ,MIK,VIL | JJ walk -90,-26 run @0.0 dur=0.9 | MIK walk -93,-26 run @0.1 dur=0.9 | JJ pose crouch_hide @1.0 | MIK pose crouch_hide @1.1 | VIL snore @0.1 | VIL eyes closed @0.0
-beat close MIK cast=MIK | MIK pose crouch_hide @0.0 | MIK face worry @0.1 | MIK: [whispers] Shh. The vendor is asleep.
+beat close MIK cast=MIK | MIK pose hide_peek @0.0 why=выглядывает_и_шепчет | MIK face worry @0.1 | MIK: [whispers] Shh. The vendor is asleep.
 beat medium VIL dur=2.0 cast=VIL,JJ | VIL eyes closed @0.0 | VIL snore @0.1 | VIL pose head_tilt_curious @0.5 | fx hearts VIL @0.9 dur=1.0 rate=2 | VIL pose hug_side_r @1.2 | touch push VIL JJ @1.3 | JJ face fear @1.4
 accept down JJ 3 спящий житель обнимает героя и прижимает его голову вниз: так задумано
 beat face JJ cast=JJ,VIL | JJ face fear @0.0 | JJ: [whispers] Mikey. He's hugging me. In his SLEEP.
-beat medium MIK dur=1.8 cast=MIK,JJ | MIK pose pull_back @0.2 | fx sweat MIK @0.4 | JJ pose squeezed @0.2
+beat medium MIK dur=1.8 cast=MIK,JJ | MIK walk -90.2,-26.4 @0.0 dur=0.9 | MIK pose pull_back @1.0 why=тянет_JJ | fx sweat MIK @1.1 | JJ pose squeezed @1.0
 beat close MIK cast=MIK | MIK face worry @0.1 | MIK: [whispers] Don't wake him! Wiggle out!
 beat full JJ dur=2.2 cast=JJ,VIL | JJ pose duck_low @0.2 | JJ walk -91.5,-24 @0.5 dur=0.7 | VIL eyes closed @0.0 | VIL hold pumpkin | VIL pose hug @0.9 | fx hearts VIL @1.1 dur=0.9 rate=2 | snd mob/fox/sleep2 @0.9 -8
 beat wide VIL2 dur=2.0 cast=VIL2,JJ,MIK | VIL2 hold bouquet | VIL2 walk -90,-18 @0.0 dur=1.6 | VIL2 pose head_tilt_curious @1.6 | fx hearts VIL2 @1.0 dur=0.9 rate=3 | snd mob/villager/idle1 @0.8 -5
