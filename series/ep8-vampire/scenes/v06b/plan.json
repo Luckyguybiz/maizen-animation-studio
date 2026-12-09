@@ -420,7 +420,23 @@
       90
      ],
      "pose": "eat_bite",
-     "face": "cry"
+     "face": "cry",
+     "act": [
+      {
+       "t": 0.3,
+       "pose": "hands_to_face_shock",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "в_ужасе_от_мира_без_торта"
+      },
+      {
+       "t": 2.6,
+       "pose": "stand_neutral",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "опускает_руки"
+      }
+     ]
     },
     "JJV": {
      "place": [
@@ -506,7 +522,7 @@
       16.5,
       90
      ],
-     "pose": "eat_bite",
+     "pose": "stand_neutral",
      "face": "cry"
     },
     "JJV": {
@@ -533,17 +549,6 @@
     "dist": 1.1,
     "aim": -0.45
    },
-   "fx": [
-    {
-     "type": "eat",
-     "on": "MIKV",
-     "t": 0.15,
-     "tex": "cake_side",
-     "key": "eat",
-     "auto": true,
-     "seed": 786
-    }
-   ],
    "light": "blocky-moon",
    "gaze": {
     "on": "JJV",
@@ -585,7 +590,7 @@
       16.5,
       90
      ],
-     "pose": "eat_bite",
+     "pose": "stand_neutral",
      "face": "cry",
      "act": [
       {
@@ -639,15 +644,6 @@
      "key": "face anger",
      "auto": true,
      "seed": 918
-    },
-    {
-     "type": "eat",
-     "on": "MIKV",
-     "t": 0.15,
-     "tex": "cake_side",
-     "key": "eat",
-     "auto": true,
-     "seed": 919
     }
    ],
    "light": "blocky-moon",
@@ -696,7 +692,7 @@
      "act": [
       {
        "t": 0.1,
-       "pose": "eat_bite",
+       "pose": "stand_neutral",
        "dur": 0.35,
        "ease": "smooth"
       },
@@ -733,22 +729,13 @@
    },
    "fx": [
     {
-     "type": "eat",
-     "on": "MIKV",
-     "t": 0.2,
-     "tex": "cake_side",
-     "key": "eat",
-     "auto": true,
-     "seed": 1048
-    },
-    {
      "type": "sparkles",
      "on": "MIKV",
      "t": 0.6,
      "count": 4,
      "key": "face joy",
      "auto": true,
-     "seed": 1049
+     "seed": 1048
     }
    ],
    "light": "blocky-moon",
@@ -861,21 +848,6 @@
    },
    {
     "t": 11.717,
-    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/random/eat1.ogg",
-    "gain": -9
-   },
-   {
-    "t": 15.083,
-    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/random/eat1.ogg",
-    "gain": -9
-   },
-   {
-    "t": 18.783,
-    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/random/eat1.ogg",
-    "gain": -9
-   },
-   {
-    "t": 23.1,
     "file": "E:/Манйкрафт Анимации Майзен/series/sounds/random/eat1.ogg",
     "gain": -9
    }
