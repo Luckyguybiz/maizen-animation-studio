@@ -111,7 +111,7 @@ beat wide JJ dur=2.4 cast=JJ,MIK | JJ walk -66,0 run @0.0 dur=2.2 | MIK walk -63
 beat medium VIL4 dur=1.8 cast=VIL4,VIL5 | VIL4 hold bouquet | VIL5 hold bouquet | VIL4 walk -68,-4 @0.1 dur=1.0 | VIL5 walk -76,4 @0.2 dur=1.0 | fx hearts VIL4 @0.4 dur=1.2 rate=3 | fx hearts VIL5 @0.6 dur=1.0 rate=3 | snd mob/villager/idle2 @0.4 -6
 beat close JJ cast=JJ | JJ face fear @0.1 | JJ: They're coming out of EVERY house!
 beat low JJ dur=2.0 cast=JJ,MIK | set JJ at=-70,0,90 pose=run_scared | set MIK at=-67,2,90 pose=run_scared | JJ walk -84,0 run @0.0 dur=1.9 | MIK walk -81,2 run @0.0 dur=1.9 | fx dust MIK @0.4 tex=dirt_path_top
-beat wide SIS dur=2.2 cast=SIS,COP,VIL4 | SIS walk -62,0 run @0.0 dur=1.8 | COP walk -58,2 run @0.0 dur=1.0 | touch push SIS COP @1.0 | COP pose fall_back @1.1 | fx spell SIS @0.8 dur=1.0 color=120,30,160 | fx crit COP @1.1
+beat point SIS dur=2.2 eye=-53,3.4,13 look=-58,2.4,0.5 fov=62 cast=SIS,COP,VIL4 | set SIS at=-48,-1,90 pose=run_scared | set COP at=-52,1,90 pose=run_scared | SIS walk -64,0 run @0.0 dur=1.8 | COP walk -60,2 run @0.0 dur=1.0 | touch push SIS COP @1.0 | COP pose fall_back @1.1 | fx spell SIS @0.8 dur=1.0 color=120,30,160 | fx crit COP @1.1
 beat close SIS cast=SIS | SIS face anger @0.1 | SIS: JJ! Get back here! That potion was EXPENSIVE!
 beat medium MIK cast=MIK,JJ | set JJ at=-84,0,-158 pose=stand_worried | set MIK at=-81,7.5,90 pose=stand_worried | MIK face worry @0.1 | MIK: Why is your sister LIKE this?!
 beat wide JJ dur=2.2 cast=JJ,MIK | set JJ at=-86,2,90 pose=run_scared | set MIK at=-83,4,90 pose=run_scared | JJ walk -106,13 run @0.0 dur=2.0 | MIK walk -103,14 run @0.1 dur=2.0
