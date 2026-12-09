@@ -101,7 +101,7 @@ put ALPHA 96,-58,90 wolf_stand
 put W2 92,-66,90 wolf_stand
 put W3 94,-50,90 wolf_stand
 beat wide DAD cast=DAD dur=2.6 | DAD hold torch scale=0.6 | DAD walk 84,-56 @0.1 | DAD: Cart tracks... paw prints... and tiny, tiny footprints. | DAD pose look_down_left @1.6 why=смотрит_вниз
-beat medium DAD cast=DAD | DAD hold torch scale=0.6 | DAD face joy @0.2 | DAD: One shoe on, one shoe off. That's my boy! He's alive! | fx sparkles DAD @0.4
+beat medium DAD cast=DAD | DAD hold torch scale=0.6 | DAD face joy @0.2 | DAD: One shoe on, one shoe off. That's my boy! He's alive! | fx sparkles DAD @0.4 | DAD pose stand_smile @4.6 why=поднимает_взгляд_от_радости
 beat low ALPHA cast=ALPHA,W2,W3 | ALPHA walk 90,-58 @0.1 | W2 walk 88,-64 @0.2 | W3 walk 89,-52 @0.2 | ALPHA: GRRR! | snd mob/wolf/growl2 @0.2 -3
 beat face DAD cast=DAD | DAD face fear @0.1 | DAD pose jolt_startle @0.1 why=пугается | DAD: W-wolves. Nice wolves. Big... nice... wolves. | fx sweat DAD @0.3 | DAD pose stand_worried @2.0 why=приходит_в_себя
 beat medium DAD cast=DAD,ALPHA | DAD hold torch scale=0.6 | DAD pose cop_stop @0.2 why=останавливает | DAD: Where is my son?! What did you do with him?! | DAD face anger @0.2 | fx angry DAD @0.5 | DAD pose stand_neutral @2.2 why=опускает_руку
@@ -157,7 +157,7 @@ prop cage 140,0,50 0 1
 beat wide BJJW dur=2.6 | BJJW@0.2: [whispers] They're asleep. The keys are on his belt. | PIL2 snore @0.0 | snd note/bass @0.4 -12
 beat close BMK | BMK: [whispers] I have a disguise. Nobody looks twice at a bush. | BMK face smug @0.2 | fx emote BMK @0.3 icon=idea dur=1.0
 beat medium BMK cast=BMKB | set BMK off | set BMKB at=120,44,-90 | BMKB walk 124,50 @0.4 | BMK@0.2: [whispers] I'm a bush. A walking bush. Totally normal. | snd dig/grass1 @0.6 -10
-beat close BJJW | BJJW: [whispers] And I'm a barrel! Barrels are even more normal. | BJJW face joy @0.2 | fx poof BJJW @0.9
+beat close BJJW | BJJW: [whispers] And I'm a barrel! Barrels are even more normal. | BJJW face joy @0.2 | fx poof BJJW @3.7
 beat face PIL cast=PIL | PIL eyes open @0.1 | PIL: [yawns] Nice bush. And a new barrel! Perfect. My legs are tired. | PIL face joy @0.3
 beat medium PIL cast=PIL | set PIL at=126,48,180,2.5 pose=sit_ground | BJJW@0.3: [groans] He's so heavy! | PIL: Comfy barrel. It even talks. ...It talks? | PIL face surprise @1.6
 beat medium BMKB cast=BMKB,PIL2 | BMKB walk 126.5,58 @0.1 | BMK: [whispers] Fishing time. Come to Mikey, little keys... | prop keys 127,2.5,59 0 0.5 to=127,5,57 tm=0.8 dur=0.8 | snd random/orb @0.8 -8

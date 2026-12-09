@@ -64,8 +64,8 @@ put BJJW -70,10,-90 stand_worried sad
 put DAD -76,12,-90 stand_worried sad
 beat wide ALPHA dur=2.6 | ALPHA pose wolf_howl @0.3 why=по_действию | ALPHA: Awooo! | snd mob/wolf/howl1 @0.3 -4 | BJJW@1.4: He's calling the pack. They're going home. | BJJW pose point_forward @1.5 why=показывает_на_вожака | BJJW pose stand_worried @3.3 why=опускает_руку
 beat medium BJJW | BJJW: Dada... can I be both? A boy AND a wolf? | BJJW face sad @0.2
-beat medium DAD | DAD walk -73,11 @0.1 | DAD pose look_down @0.9 why=смотрит_вниз | DAD: You're my boy, JJ. And you will always be their pup. | DAD face joy @0.4
-beat medium LUNA | LUNA walk -67,10 @0.1 | LUNA pose wolf_sit @0.9 why=по_действию | LUNA: Hmmm-woof. | snd mob/wolf/whine2 @0.4 -6
+beat medium DAD | DAD walk -73,11 @0.1 | DAD: You're my boy, JJ. And you will always be their pup. | DAD face joy @0.4
+beat medium LUNA | LUNA walk -67,10 @0.1 | LUNA pose wolf_sit @0.9 why=по_действию | LUNA: Hmmm-woof. | snd mob/wolf/whine2 @0.4 -6 | DAD pose look_down @0.1 why=смотрит_на_малыша
 beat close BJJW | BJJW pose hug @0.3 why=обнимает | touch push BJJW LUNA @0.4 | BJJW: [crying] I don't want to say bye-bye, Mama wolf. | BJJW face cry @0.1 | fx tears BJJW @0.2 dur=2.0
 beat face LUNA | touch push LUNA BJJW @0.4 | LUNA: Hmmm. | snd mob/wolf/whine1 @0.3 -6 | fx hearts LUNA @0.6 dur=1.4 rate=1 | fx tears LUNA @0.8 dur=1.2
 beat medium BJJW az=-30 | BJJW pose stand_worried @0.2 why=по_действию | touch push LUNA BJJW @0.6 | BJJW walk -72,11 @0.8 dur=0.8 | BJJW: She's pushing me. With her nose. To you, Dada. | BJJW face sad @0.2
@@ -134,6 +134,6 @@ beat wide DAD cast=DAD,BJJW dur=2.4 | DAD@0.3: Okay, okay. No more howling from 
 beat close BJJW cast=BJJW | BJJW: [yawns] Good night, Mama wolf. Good night, Grumpy. Good night, Mikey. | BJJW face closed @1.8 | snd mob/wolf/howl2 @1.0 -10
 beat face DAD cast=DAD dur=1.5 | DAD: And me? | DAD face worry @0.2
 beat medium BJJW cast=BJJW | BJJW eyes open @0.1 | BJJW: [whispers] Good night, Dada. You found me. You always find me. | BJJW face joy @0.2 | BJJW face closed @2.0 | fx hearts BJJW @0.6 dur=1.4 rate=1
-beat wide DAD cast=DAD,BJJW dur=2.8 | DAD@0.3: [whispers] Always. Good night, my little wolf. | BJJW snore @1.2 | snd note/harp2 @0.4 -8 | snd mob/wolf/howl1 @1.6 -10
+beat wide DAD cast=DAD,BJJW dur=2.8 | DAD face joy @0.2 | DAD@0.3: [whispers] Always. Good night, my little wolf. | BJJW snore @1.2 | snd note/harp2 @0.4 -8 | snd mob/wolf/howl1 @1.6 -10
 accept hang BJJW 4 малыш лежит в кровати и засыпает: лежащее тело не жестикулирует, живут глаза и лицо
 accept hang BJJW 6 малыш лежит в кровати и засыпает: лежащее тело не жестикулирует, живут глаза и лицо

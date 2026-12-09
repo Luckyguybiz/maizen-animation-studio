@@ -313,13 +313,6 @@
       {
        "t": 0.4,
        "face": "joy"
-      },
-      {
-       "t": 0.9,
-       "pose": "look_down",
-       "dur": 0.35,
-       "ease": "smooth",
-       "why": "смотрит_вниз"
       }
      ]
     },
@@ -410,8 +403,17 @@
       11,
       -71.565
      ],
-     "pose": "look_down",
-     "face": "joy"
+     "pose": "stand_worried",
+     "face": "joy",
+     "act": [
+      {
+       "t": 0.1,
+       "pose": "look_down",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "смотрит_на_малыша"
+      }
+     ]
     },
     "CAM": {
      "place": [
@@ -3199,10 +3201,17 @@
    },
    "cam": {
     "on": "BJJW",
-    "rig": "wide",
-    "auto": false,
-    "az": 20,
-    "dist": 0.78
+    "eye": [
+     -72.6,
+     3.2,
+     17.4
+    ],
+    "look": [
+     -72.6,
+     2.6,
+     11
+    ],
+    "fov": 50
    },
    "fx": [
     {
@@ -3302,10 +3311,17 @@
    },
    "cam": {
     "on": "BJJW",
-    "rig": "medium",
-    "auto": false,
-    "az": 30,
-    "dist": 1
+    "eye": [
+     -72.6,
+     3.2,
+     17.4
+    ],
+    "look": [
+     -72.6,
+     2.6,
+     11
+    ],
+    "fov": 50
    },
    "fx": [
     {
