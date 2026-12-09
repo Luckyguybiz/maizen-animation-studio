@@ -12655,7 +12655,18 @@
       1.5
      ],
      "pose": "sit_ground",
-     "face": "fear"
+     "face": "fear",
+     "act": [
+      {
+       "t": 0.5,
+       "move": [
+        0.2999999999999998,
+        7
+       ],
+       "dur": 1,
+       "ease": "linear"
+      }
+     ]
     },
     "DAD": {
      "place": [
@@ -12692,10 +12703,10 @@
    },
    "cam": {
     "on": "DAD",
-    "rig": "medium",
+    "rig": "wide",
     "auto": false,
-    "az": 30,
-    "dist": 1
+    "az": 28,
+    "dist": 0.78
    },
    "fx": [
     {
@@ -12705,27 +12716,19 @@
      "key": "face fear",
      "auto": true,
      "seed": 1048
+    },
+    {
+     "type": "drag",
+     "on": "BJJ",
+     "t": 0.5,
+     "dur": 1,
+     "tex": "oak_planks",
+     "key": "drag",
+     "auto": true,
+     "seed": 1049
     }
    ],
    "props": [
-    {
-     "kind": "basket",
-     "at": [
-      4,
-      3,
-      15
-     ],
-     "yaw": 0,
-     "scale": 0.25,
-     "to": [
-      6,
-      -6,
-      22
-     ],
-     "tm": 0.5,
-     "dur": 1,
-     "spin": 120
-    },
     {
      "kind": "basket",
      "at": [
@@ -12734,7 +12737,14 @@
       15
      ],
      "yaw": 0,
-     "scale": 0.25
+     "scale": 0.25,
+     "to": [
+      6,
+      1.3,
+      22
+     ],
+     "tm": 0.5,
+     "dur": 1
     },
     {
      "kind": "bridge_broken",
@@ -24610,6 +24620,10 @@
   {
    "gap": "posehold DAD@18",
    "why": "бежит к сыну и тянет к нему руки"
+  },
+  {
+   "gap": "slide BJJ@8",
+   "why": "малыш летит в корзине: корзину и тело несёт вместе"
   },
   {
    "gap": "ground BJJ@1",
