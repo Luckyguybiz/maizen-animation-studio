@@ -10,6 +10,7 @@ put JJP 15.4,-21.2,180 cower fear
 put SISP 20.6,-9.8,145 hands_on_hips smug
 # Beat 1 (2 shots: low-angle hallway door slam -> intimate wide-FOV close-up of upright JJ grabbing iron bars!)
 beat point SISP still eye=12.4,1.8,-4.2 look=17.2,3.3,-13.8 fov=60 | cam roll=-3 shake=0.55 shake_t=0.42 | doors slam @0.1 | JJP walk 15.4,-16.8 run @0.1 dur=0.48 | JJP reach 16.0,3.6,-15.0 @0.65 dur=2.2 hold=1.6 hand=Right | JJP reach 14.8,3.6,-15.0 @0.65 dur=2.2 hold=1.6 hand=Left | JJP@0.12: [screams] Mikey! HELP! My SISTER locked me in PRISON?! | fx flash JJP @0.12 color=255,40,40 | fx sweat JJP @1.45 | snd random/door_close @0.42 -2 | snd note/bassattack @0.12 -3 | cut @1.35 point JJP still eye=18.8,3.1,-15.1 look=15.4,3.8,-16.8 fov=62 roll=6 zoom=0.14
+accept hidden JJP 1 Джей сжался в камере за дверью, пока сестра захлопывает решётку: так задумано
 # Beat 2 (1 shot: crisp detail insert from open hallway on Sister's smug face & upright hand turning key in the cell lock!)
 beat point SISP dur=1.8 nocut still eye=11.8,3.5,-8.2 look=17.2,3.6,-11.2 fov=52 | cam roll=0 | set JJP at=15.4,-16.8,180 pose=scared_hands_up face=fear | set SISP at=17.8,-11.0,65 pose=stand_smile | SISP hold key | SISP reach 16.4,2.5,-12.2 @0.25 dur=1.25 hold=0.55 hand=Right | SISP face smug @0.1 | SISP@0.10: Locked tight, JJ! | fx sparkles SISP @0.75 at=16.4,2.5,-12.2 color=255,220,80 | snd random/click @0.75 -2
 # Beat 3 (2 shots: worm-low villainous key toss -> elevated corner reveal of JJ spotting pink bed & heart wall!)
@@ -46,6 +47,7 @@ cast JJP SISP
 put JJP 16,-24,180 cower fear
 put SISP 16,-5,0 hands_on_hips smug
 beat wide JJP dur=2.2 | JJP walk 16,-20 @0.2 | JJP@0.15: Let me out! And why STRIPES?! | JJP pose angry_fists @0.9 why=по_действию | JJP face anger @0.3 | snd step/stone2 @0.3 -8
+accept down JJP 1 Джей сжался в камере и опустил голову от страха: так задумано
 beat close SISP az=135 | SISP: I decorated Cell Number One just for you! | SISP face love @0.2 | fx hearts SISP @0.2 dur=2.0 rate=2.5
 beat medium JJP | JJP walk 19,-22 @0.2 | JJP face surprise @0.2 | JJP: A pink rug? A pink BED?! | fx emote JJP @0.3 icon=question dur=1.2
 beat wide JJP dur=2.0 | JJP walk 16,-17 @0.1 dur=0.6 | JJP pose pull_back @0.8 why=тянет | JJP@0.6: Hnnngh! | snd block/iron_door/close1 @0.9 -6 | cam shake=0.2 shake_t=0.9
@@ -82,6 +84,7 @@ beat medium JJP | JJP walk 16,-18 @0.1 dur=0.4 | JJP face surprise @0.2 | JJP: N
 beat face JJP | JJP face joy @0.2 | JJP: Mikey?! A PICKAXE in a cake?! | fx sparkles JJP @0.4 | snd note/harp2 @0.3 -7
 beat medium MIKG az=140 | MIKG drop | MIKG pose throw_up_r @0.2 why=бросает | prop pickaxe 16,1.8,-10.5 0 0.4 to=16,1.2,-19 tm=0.25 dur=0.5 arc=1.2 t1=1.0 | MIKG: Catch! Hide it! | JJP pose crouch_hide @0.7 why=по_действию | snd random/pop @0.5 -6
 beat close JJP | JJP pose crouch_hide @0.1 why=по_действию | JJP face smug @0.2 | JJP: [whispers] Under the pink rug. Perfect!
+accept down JJP 5 Джей прячется под ковром: голова опущена в позе укрытия
 beat wide SISP dur=2.2 | SISP walk 22,-5 @0.1 | SISP face surprise @0.5 | SISP@0.15: Excuse me, Officer... | snd note/bass @0.9 -5
 beat close MIKG az=35 | MIKG face fear @0.3 | MIKG: [whispers] Uh-oh. Totally normal guard! | fx sweat MIKG @0.3
 beat face SISP | SISP face anger @0.2 | SISP: [shouts] WHY is my new guard GREEN?! | fx angry SISP @0.3 | snd note/bassattack @0.2 -3
