@@ -34,11 +34,11 @@ put TUR 4,112,90 turtle_stand
 put KIWI -6,108,-90,5 parrot_perch
 prop turtle_eggs 0,0.2,110 0 1
 beat wide TUR dur=4.07 | tag 0.2 2.4 THREE DAYS EARLIER | KIWI@0.4: Night shift! Night shift! Kiwi guards the eggs! | snd note/harp @0.2 -10 | snd liquid/water @0.0 -12 | TUR pose turtle_look_down @0.3 why=проверяет_яйца_в_гнезде | TUR pose turtle_stand @2.4 why=поднимает_голову_на_крик_попугая | KIWI pose parrot_flap @0.2 why=хлопает_крыльями_на_ночная_смена | KIWI pose parrot_perch @1.0 why=замер_на_жёрдочке
-beat medium TUR | TUR turn -40 @0.3 | prop turtle_eggs 0,0.2,110 0 1 | KIWI@0.3: Mama turtle is tired. Go swim, mama! Kiwi is here! | snd mob/turtle/shamble1 @0.4 -8
+beat medium TUR | TUR turn -40 @0.3 | prop turtle_eggs 0,0.2,110 0 1 | KIWI@0.3: Mama turtle is tired. Go swim, mama! Kiwi is here! | snd mob/turtle/shamble1 @0.4 -8 | TUR turn 157 @2.9 dur=1.0 why=поворачивается_к_морю_на_слова_плыви
 beat wide TUR dur=2.4 | TUR walk 10,124 @0.2 | KIWI@0.5: Bye-bye! Bring a fish! A small one! | fx splash TUR @2.0 | snd liquid/swim1 @2.0 -8
 beat medium KIWI | KIWI: Five eggs. One, two, three, four, five. Easy job. [yawns] Easy... | KIWI pose parrot_flap @1.2 why=гордо_объявляет_пять_яиц | KIWI pose parrot_perch @2.2 why=встал_смотрит_на_гнездо | KIWI lift 0.5 @2.7 dur=0.3 why=считает_яйцо_раз | KIWI lift 0.5 @3.4 dur=0.3 why=считает_яйцо_два | KIWI lift 0.5 @4.2 dur=0.3 why=считает_яйцо_три | KIWI lift 0.5 @5.0 dur=0.3 why=считает_яйцо_четыре | KIWI lift 0.5 @5.6 dur=0.3 why=считает_яйцо_пять | KIWI pose parrot_flap @6.5 why=самодовольно_расправил_крылья_лёгкая_работа | KIWI pose parrot_perch @7.4 why=сложил_крылья | KIWI pose parrot_sleep @8.3 why=засыпает_на_последнем_слове
 beat low KIWI cast=KIWI dur=2.92 | prop turtle_eggs 0,0.2,110 0 1 | snd mob/turtle/egg/crack1 @0.4 -5 | snd mob/turtle/egg/crack2 @1.0 -5 | KIWI@0.6: Hm? What? I wasn't sleeping! | KIWI pose parrot_flap @0.6 why=по_действию
-beat wide KIWI cast=KIWI dur=2.4 | prop turtle_baby 0,0.2,111 180 1 to=4,0.2,124 tm=0.2 dur=2.0 | prop turtle_baby -2,0.2,111 180 1 to=-3,0.2,124 tm=0.5 dur=1.9 | KIWI@0.3: They hatch! They hatch! Go, go, go! To the sea! | snd mob/turtle/baby/shamble1 @0.4 -8
+beat wide KIWI cast=KIWI dur=2.4 | prop turtle_baby -4,0.2,112.5 180 2 to=-9,0.2,124 tm=0.65 dur=1.75 | prop turtle_baby -2,0.2,112.5 180 2 to=-3,0.2,124 tm=0.5 dur=1.9 | prop turtle_baby 0,0.2,112.5 180 2 to=4,0.2,124 tm=0.2 dur=2.0 | prop turtle_baby 2,0.2,112.5 180 2 to=8,0.2,124 tm=0.35 dur=2.0 | KIWI@0.3: They hatch! They hatch! Go, go, go! To the sea! | snd mob/turtle/baby/shamble1 @0.4 -8
 beat close KIWI | KIWI: One, two, three, four... four? Where is five? | KIWI pose parrot_perch @0.2 why=по_действию | KIWI lift 0.5 @2.0 dur=0.3 why=считает_яйцо_раз | KIWI lift 0.5 @2.8 dur=0.3 why=считает_яйцо_два | KIWI lift 0.5 @3.7 dur=0.3 why=считает_яйцо_три | KIWI lift 0.5 @4.6 dur=0.3 why=считает_яйцо_четыре | fx emote KIWI @5.4 icon=question dur=1.2 | KIWI pose parrot_flap @5.4 why=не_хватает_яйца_вскинулся | KIWI turn 70 @6.4 dur=0.5 why=ищет_пятое_яйцо_слева | KIWI turn -140 @7.1 dur=0.6 why=ищет_пятое_яйцо_справа | KIWI turn 70 @8.0 dur=0.5 why=вернулся_к_гнезду
 
 === s03 | Яйцо за бортом | light=blocky-moon ground=sand
@@ -68,7 +68,7 @@ beat face BMK | BMK: Big. And soft. And you were here first. So you must be... |
 beat medium BMK | BMK: MAMA! | BMK pose cheer_arms_up @0.1 why=радуется_маме | BMK pose look_up @1.3 why=опустил_руки | BMK face love @0.1 | fx hearts BMK @0.2 dur=1.4 rate=2
 beat close KIWI | KIWI: No! Not mama! BEAR! That is a BEAR! | KIWI pose parrot_flap @0.1 why=по_действию | BMK pose look_left @0.9 why=оглядывается_на_птицу | fx sweat KIWI @0.3
 beat medium PAN | PAN pose panda_sit @0.2 why=по_действию | PAN: Achoo! | snd mob/panda/sneeze1 @0.6 -3 | fx poof PAN @0.7 | cam shake=0.3 shake_t=0.7 | BMK pose flinch @0.7 why=вздрагивает_от_чиха | BMK pose stand_smile @1.5 why=пришёл_в_себя | BMK@1.2: Bless you, Mama!
-beat wide PAN dur=2.6 | PAN hold bamboo scale=0.6 | PAN pose hold_item_forward @0.3 why=протягивает_бамбук | PAN: Hrrmm. | snd mob/panda/idle3 @0.3 -6 | BMK@0.9: A present? For me? I love my family already! | BMK pose hands_up_small @0.5 why=удивлён_подарком | BMK pose stand_smile @2.5 why=принял | fx hearts PAN @1.2 dur=1.2 rate=1 | BMK face love @2.9
+beat wide PAN dur=2.6 | PAN hold bamboo scale=0.6 | PAN pose hold_item_forward @0.3 why=протягивает_бамбук | PAN: Hrrmm. | snd mob/panda/idle3 @0.3 -6 | BMK@0.9: A present? For me? I love my family already! | BMK pose hands_up_small @0.5 why=удивлён_подарком | BMK pose stand_smile @2.7 why=принял | fx hearts PAN @1.2 dur=1.2 rate=1 | BMK face love @2.9 | BMK walk -7.2,-40.6 @0.6 dur=2.0 why=идёт_к_маме_за_подарком
 
 === s05 | Урок панды: бамбук и кувырки | light=blocky-plain ground=grass_block_top
 cast BMK PAN CUB KIWI BMKS
@@ -126,7 +126,7 @@ put KIWI -6,108,-90,5 parrot_perch
 prop turtle_nest_empty 0,0.2,110 0 1
 beat wide TUR dur=2.8 | TUR turn 60 @0.4 dur=1.0 | TUR turn -90 @1.6 dur=1.0 | KIWI@0.5: [whispers] She came back. She counts the shells. | snd liquid/water @0.0 -10 | snd note/harp2 @0.4 -10
 beat close TUR | TUR pose turtle_look_down @0.3 why=по_действию | KIWI@0.3: [whispers] Four in the sea. One shell is missing. | fx tears TUR @1.0 dur=1.6
-beat face KIWI | KIWI: [whispers] Tell her, Kiwi. Tell her: your baby is with the bears. | KIWI pose parrot_perch @0.1 why=по_действию | fx sweat KIWI @0.4
+beat face KIWI | KIWI: [whispers] Tell her, Kiwi. Tell her: your baby is with the bears. | KIWI pose parrot_perch @0.1 why=по_действию | fx sweat KIWI @0.4 | fx sweat KIWI @2.9
 beat medium KIWI | KIWI: Mama turtle! I... um... the egg... Nice weather! Bye! | KIWI pose parrot_flap @0.2 why=здоровается_с_мамой_черепахой_машет_крылом | KIWI turn 35 @1.5 dur=0.4 why=смущённо_отводит_взгляд_я | fx sweat KIWI @2.3 | KIWI turn -35 @2.6 dur=0.4 why=мнётся_снова_смотрит_на_черепаху_эм | KIWI lift 0.5 @3.2 dur=0.3 why=подскакивает_яйцо | fx emote KIWI @3.2 icon=question dur=1.2 | KIWI turn 25 @4.4 dur=0.4 why=нервно_отворачивается_хорошая_погода | KIWI walk -16,100 run @5.4 dur=1.3
 beat wide TUR dur=2.6 | TUR walk 0,113 @0.3 | TUR pose turtle_look_down @1.4 why=по_действию | KIWI@0.6: [whispers] Chicken. Kiwi is not a parrot. Kiwi is a chicken. | snd note/bass @0.6 -10 | KIWI pose parrot_flap @3.0 why=прячется | fx sweat KIWI @1.1 | KIWI lift -1.5 @3.4 dur=1.0 why=съёживается_Киви_курица | fx tears TUR @1.6 dur=3.2 | TUR turn 25 @2.6 dur=1.0 why=ищет_пропавшее_яйцо_в_гнезде | TUR turn -50 @4.2 dur=1.2 why=качает_головой_яйца_нет
 accept hang TUR 2 черепаха замерла над пустым гнездом: так задумано, живут слёзы и голос попугая
@@ -155,8 +155,8 @@ put BMKS -24,-6,0
 prop blanket -62,0.05,3 0 1
 prop cart -72,0,0 90 1
 beat wide DAD dur=2.6 | DAD@0.3: Fresh air! Sandwiches! No red eyes! A perfect day! | snd note/flute @0.2 -10 | snd mob/parrot/idle1 @1.2 -12
-beat medium BJJ | BJJ hold ball scale=0.5 | BJJ: Sis, catch! Come on, play with me! | BJJ pose throw_up_r @0.5 why=бросает_мяч | BJJ face joy @0.1 | BJJ pose stand_neutral @1.3 why=мяч_брошен
-beat medium BSIS | BSIS: Balls are boring. Sandwiches are boring. Everything is boring. | BSIS pose arms_crossed_annoyed @0.3 why=скучает | BSIS face anger @0.1
+beat medium BJJ | BJJ hold ball scale=0.5 | BJJ: Sis, catch! Come on, play with me! | BJJ pose throw_up_r @3.0 why=бросает_мяч | BJJ face joy @0.1 | BJJ pose stand_neutral @4.0 why=мяч_брошен
+beat medium BSIS | BJJ drop | BSIS: Balls are boring. Sandwiches are boring. Everything is boring. | BSIS pose arms_crossed_annoyed @0.3 why=скучает | BSIS face anger @0.1
 beat wide BSIS cast=BSIS,BMKS dur=2.4 | BMKS walk -30,-2 -26,4 @0.1 dur=2.2 | BMKS turn 1080 @0.1 dur=2.2 | BMK@0.4: Wheee! | BSIS face surprise @0.8 | BSIS pose jolt_startle @0.8 why=мимо_катится_шар | fx emote BSIS @0.9 icon=exclaim dur=1.0
 beat face BSIS | BSIS: [gasps] What is THAT? It's round. It's green. It rolls! | BSIS pose point_forward @1.3 why=показывает_на_шар | BSIS pose stand_neutral @3.2 why=показала | BSIS face joy @0.2
 beat medium BSIS az=30 | set BMKS at=-26,4,0 | BSIS: A green panda. The only one in the world. And nobody has one. | BSIS pose proud_hands_hips @0.4 why=довольна_находкой | BSIS face smug @0.3
