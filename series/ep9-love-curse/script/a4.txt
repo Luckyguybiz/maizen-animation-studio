@@ -32,11 +32,13 @@ put MIKC off
 put WITCH off
 beat wide JJ dur=2.2 cast=JJ,SIS | JJ hold potion | SIS hold letter | JJ walk -2,10 run @0.0 dur=1.2 | SIS walk 2,11 run @0.1 dur=1.2 | fx sparkles JJ @0.3 color=80,160,255 | snd step/wood3 @0.2 -6 | snd step/wood5 @0.5 -6
 beat medium SIS cast=SIS | SIS hold letter | SIS pose look_down @0.1 why=смотрит_в_руки | SIS: It says... make it RAIN on everyone who smelled you.
+accept down SIS 2 читает письмо в руках: смотрит вниз по сюжету
 beat face JJ cast=JJ | JJ hold potion | JJ face fear @0.1 | JJ: Rain? On the whole TOWN? How?!
 beat medium SIS dur=1.8 cast=SIS | SIS hold letter | SIS pose thinking_chin @0.1 why=по_действию | SIS pose point_forward @1.0 why=по_действию | SIS turn 90 @0.9 why=поворачивается_на_звук | fx emote SIS @1.0 icon=idea dur=0.7
 beat close SIS cast=SIS | SIS face smug @0.1 | SIS: Simple. Get them ALL in one place. The square.
 beat low JJ dur=2.0 cast=JJ | JJ hold potion | JJ pose look_up @0.2 why=смотрит_вверх | JJ face worry @0.3 | snd note/bell @0.5 -8
 beat medium JJ cast=JJ | JJ hold potion | JJ face fear @0.1 | JJ: So I'm the BAIT?! ...Fine. Run!
+accept down JJ 7 Джей смотрит на тучи, на которые надо вызвать дождь: голова запрокинута по сюжету
 beat wide JJ dur=2.2 cast=JJ,SIS,MIKC,WITCH | JJ hold potion | JJ walk -4,34 run @0.0 dur=1.6 | SIS walk 1,34 run @0.1 dur=1.6 | set MIKC at=1,-3,180 pose=trance_walk face=love | set WITCH at=-1,-4,180 pose=trance_walk face=love | MIKC hold bouquet | WITCH hold ring | MIKC walk 2,8 @0.9 dur=1.2 | WITCH walk -2,7 @1.0 dur=1.2 | fx hearts MIKC @1.0 dur=1.0 rate=3
 
 === c25 | Кафе-мороженое: даже продавец | light=blocky-sunset aura=JJ
@@ -112,6 +114,7 @@ beat close SIS cast=SIS | SIS face calm @0.1 | SIS pose hands_hips @0.2 why=по
 beat medium VIL3 dur=1.8 cast=VIL3,VIL2 | VIL3 hold bouquet | VIL3 pose head_tilt_curious @0.1 why=по_действию | VIL3 walk -134,22 @0.6 dur=1.2 | VIL2 walk -92,24 @0.8 dur=1.0 | snd mob/villager/idle3 @0.4 -6
 beat full MIKC dur=1.4 cast=JJ,MIKC | set MIKC at=-108,23,0 pose=dizzy_sway face=dizzy | MIKC hold bouquet | fx rain MIKC @0.0 dur=1.4 color=80,160,255
 beat full MIK dur=1.6 cast=JJ,MIK | set MIKC off | set MIK at=-108,23,0 pose=dizzy_sway face=dizzy | MIK hold bouquet | fx poof MIK @0.1 | snd random/pop @0.1 -5
+accept down MIK 7 Майки очнулся и шатается: голова опущена от головокружения
 beat close MIK cast=MIK | MIK hold bouquet | MIK face surprise @0.2 | MIK pose look_down @0.2 why=смотрит_в_руки | MIK: Why am I holding FLOWERS?
 beat medium JJ cast=JJ,MIK | JJ face laugh @0.1 | JJ: Long story. You sneezed. Twice.
 accept pause - 8 воздух в конце сцены: пауза для музыки между сценами (оглядки сняты)

@@ -129,7 +129,7 @@ put JJ 0,-2,180,-2.5 stand_worried worry
 put MIK 3,0,180,-2.5 stand_neutral calm
 put MIKC off
 beat wide JJ dur=2.4 cast=JJ,MIK | JJ pose hands_to_face @0.3 why=по_действию | fx splash JJ @0.5 | fx splash JJ @1.2 | fx sparkles JJ @0.2 color=255,120,200 | JJ pose look_down @1.6 why=смотрит_в_руки | snd liquid/splash2 @0.5 -6
-beat close JJ cast=JJ | JJ face surprise @0.2 | JJ: Wait. Water! I can WASH the smell off! | fx emote JJ @0.3 icon=idea dur=0.8
+beat close JJ cast=JJ | JJ face surprise @0.2 | JJ pose stand_neutral @0.1 why=поднимает_голову_от_рук | JJ: Wait. Water! I can WASH the smell off! | fx emote JJ @0.3 icon=idea dur=0.8
 beat medium JJ dur=2.0 cast=JJ | JJ pose hands_to_face @0.1 why=по_действию | JJ shake @0.3 dur=1.4 | fx splash JJ @0.3 | fx splash JJ @0.9 | fx splash JJ @1.5 | snd liquid/splash @0.3 -5 | snd liquid/splash2 @1.0 -5
 beat close JJ cast=JJ | JJ face joy @0.2 | JJ: It's working! The cloud is smaller!
 beat full MIK dur=2.2 cast=MIK | MIK walk 7,-13 @0.0 dur=1.2 | MIK lift 2.5 @0.6 dur=0.6 | MIK shake @1.2 dur=0.8 | fx splash MIK @1.3 | MIK pose head_tilt_curious @2.0 why=по_действию
