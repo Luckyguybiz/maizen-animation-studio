@@ -956,7 +956,7 @@
    "props": []
   },
   {
-   "dur": 1.5,
+   "dur": 3.8,
    "at": [
     0,
     0,
@@ -1030,13 +1030,19 @@
    },
    "cam": {
     "on": "BSISD",
-    "rig": "medium",
-    "auto": false,
-    "az": 60,
-    "dist": 1,
+    "eye": [
+     891.89,
+     4.2,
+     -1.89
+    ],
+    "look": [
+     891.64,
+     3.6,
+     0.94
+    ],
+    "fov": 46,
     "shake": 0.4,
-    "shake_t": 0.8,
-    "track": true
+    "shake_t": 0.8
    },
    "fx": [
     {
@@ -1094,285 +1100,6 @@
     }
    ],
    "light": "blocky-plain",
-   "props": []
-  },
-  {
-   "dur": 0.8666666666666667,
-   "at": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "actors": {
-    "BSISD": {
-     "place": [
-      892.136,
-      0.901,
-      94.981
-     ],
-     "pose": "stand_neutral",
-     "face": "anger",
-     "act": [
-      {
-       "t": -1.5,
-       "walk": [
-        [
-         893,
-         1
-        ]
-       ],
-       "dur": 0.7,
-       "gait": "run"
-      },
-      {
-       "t": -0.97,
-       "lift": -0.12,
-       "dur": 0.12,
-       "ease": "linear"
-      },
-      {
-       "t": -0.85,
-       "pose": "push_hands",
-       "dur": 0.14,
-       "keep": 0.6,
-       "ease": "pop"
-      },
-      {
-       "t": -0.25,
-       "pose": "stand_neutral",
-       "dur": 0.3
-      }
-     ]
-    },
-    "BMK": {
-     "place": [
-      891,
-      1,
-      -111.801
-     ],
-     "pose": "stand_neutral",
-     "face": "sad",
-     "act": [
-      {
-       "t": -0.7,
-       "move": [
-        -0.956,
-        0.083
-       ],
-       "dur": 0.35
-      },
-      {
-       "t": -0.6,
-       "lift": 2
-      }
-     ]
-    }
-   },
-   "cam": {
-    "on": "BMK",
-    "rig": "close",
-    "auto": false,
-    "az": -20,
-    "dist": 0.9
-   },
-   "light": "blocky-plain",
-   "continued": true,
-   "fx": [
-    {
-     "type": "flash",
-     "on": "BSISD",
-     "t": -0.7,
-     "color": [
-      255,
-      60,
-      60
-     ],
-     "seed": 2489
-    },
-    {
-     "type": "crumbs",
-     "on": "BSISD",
-     "t": -1.45,
-     "tex": "stone_bricks",
-     "count": 5,
-     "speed": 2.6,
-     "up": 4.5,
-     "key": "run",
-     "auto": true,
-     "seed": 2490
-    },
-    {
-     "type": "kick",
-     "on": "BSISD",
-     "t": -1.35,
-     "dur": 0.55,
-     "tex": "stone_bricks",
-     "key": "run",
-     "auto": true,
-     "seed": 2491
-    },
-    {
-     "type": "dust",
-     "on": "BSISD",
-     "t": -0.8,
-     "tex": "stone_bricks",
-     "count": 3,
-     "key": "brake",
-     "auto": true,
-     "seed": 2492
-    },
-    {
-     "type": "land",
-     "on": "BMK",
-     "t": -0.3,
-     "power": 1.67,
-     "tex": "stone_bricks",
-     "key": "land",
-     "auto": true,
-     "seed": 2493
-    }
-   ],
-   "props": []
-  },
-  {
-   "dur": 1.4333333333333333,
-   "at": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "actors": {
-    "BSISD": {
-     "place": [
-      892.136,
-      0.901,
-      94.981
-     ],
-     "pose": "stand_neutral",
-     "face": "anger",
-     "act": [
-      {
-       "t": -2.367,
-       "walk": [
-        [
-         893,
-         1
-        ]
-       ],
-       "dur": 0.7,
-       "gait": "run"
-      },
-      {
-       "t": -1.837,
-       "lift": -0.12,
-       "dur": 0.12,
-       "ease": "linear"
-      },
-      {
-       "t": -1.717,
-       "pose": "push_hands",
-       "dur": 0.14,
-       "keep": 0.6,
-       "ease": "pop"
-      },
-      {
-       "t": -1.117,
-       "pose": "stand_neutral",
-       "dur": 0.3
-      }
-     ]
-    },
-    "BMK": {
-     "place": [
-      891,
-      1,
-      -111.801
-     ],
-     "pose": "stand_neutral",
-     "face": "sad",
-     "act": [
-      {
-       "t": -1.567,
-       "move": [
-        -0.956,
-        0.083
-       ],
-       "dur": 0.35
-      },
-      {
-       "t": -1.467,
-       "lift": 2
-      }
-     ]
-    }
-   },
-   "cam": {
-    "on": "BMK",
-    "rig": "face",
-    "auto": false,
-    "az": 14,
-    "dist": 1.1,
-    "aim": -0.45
-   },
-   "light": "blocky-plain",
-   "continued": true,
-   "fx": [
-    {
-     "type": "flash",
-     "on": "BSISD",
-     "t": -1.567,
-     "color": [
-      255,
-      60,
-      60
-     ],
-     "seed": 2489
-    },
-    {
-     "type": "crumbs",
-     "on": "BSISD",
-     "t": -2.317,
-     "tex": "stone_bricks",
-     "count": 5,
-     "speed": 2.6,
-     "up": 4.5,
-     "key": "run",
-     "auto": true,
-     "seed": 2490
-    },
-    {
-     "type": "kick",
-     "on": "BSISD",
-     "t": -2.217,
-     "dur": 0.55,
-     "tex": "stone_bricks",
-     "key": "run",
-     "auto": true,
-     "seed": 2491
-    },
-    {
-     "type": "dust",
-     "on": "BSISD",
-     "t": -1.667,
-     "tex": "stone_bricks",
-     "count": 3,
-     "key": "brake",
-     "auto": true,
-     "seed": 2492
-    },
-    {
-     "type": "land",
-     "on": "BMK",
-     "t": -1.167,
-     "power": 1.67,
-     "tex": "stone_bricks",
-     "key": "land",
-     "auto": true,
-     "seed": 2493
-    }
-   ],
    "props": []
   },
   {
@@ -1479,7 +1206,7 @@
      "on": "BSISD",
      "t": 0.3,
      "tex": "stone_bricks",
-     "seed": 2882
+     "seed": 2620
     },
     {
      "type": "crumbs",
@@ -1491,7 +1218,7 @@
      "up": 4.5,
      "key": "run",
      "auto": true,
-     "seed": 2883
+     "seed": 2621
     },
     {
      "type": "crumbs",
@@ -1503,7 +1230,7 @@
      "up": 4.5,
      "key": "run",
      "auto": true,
-     "seed": 2884
+     "seed": 2622
     },
     {
      "type": "kick",
@@ -1513,7 +1240,7 @@
      "tex": "stone_bricks",
      "key": "run",
      "auto": true,
-     "seed": 2885
+     "seed": 2623
     },
     {
      "type": "kick",
@@ -1523,7 +1250,7 @@
      "tex": "stone_bricks",
      "key": "run",
      "auto": true,
-     "seed": 2886
+     "seed": 2624
     }
    ],
    "light": "blocky-plain",
@@ -1641,14 +1368,6 @@
    "why": "скользит нарочно: плывёт в корзине, едет верхом или на тележке, его тащат"
   },
   {
-   "gap": "slide BMK@20",
-   "why": "скользит нарочно: плывёт в корзине, едет верхом или на тележке, его тащат"
-  },
-  {
-   "gap": "slide BMK@21",
-   "why": "скользит нарочно: плывёт в корзине, едет верхом или на тележке, его тащат"
-  },
-  {
    "gap": "sight DAD@1",
    "why": "исправитель перебрал 15 ракурсов, чище не нашёл"
   },
@@ -1665,35 +1384,27 @@
    "why": "герой нарочно над землёй или на воде"
   },
   {
-   "gap": "ground BMK@21",
-   "why": "герой нарочно над землёй или на воде"
-  },
-  {
-   "gap": "ground BMK@22",
-   "why": "герой нарочно над землёй или на воде"
-  },
-  {
-   "gap": "sight BSISD@22",
+   "gap": "sight BSISD@20",
    "why": "исправитель перебрал 15 ракурсов, чище не нашёл"
   },
   {
-   "gap": "wall BSISD@22",
+   "gap": "wall BSISD@20",
    "why": "часть тела задевает блок рядом: влезает на дерево, сидит у стены, в бочке"
   },
   {
-   "gap": "ground BSISD@22",
+   "gap": "ground BSISD@20",
    "why": "герой нарочно над землёй или на воде"
   },
   {
-   "gap": "wall BMK@22",
+   "gap": "wall BMK@20",
    "why": "часть тела задевает блок рядом: влезает на дерево, сидит у стены, в бочке"
   },
   {
-   "gap": "sight BMK@22",
+   "gap": "sight BMK@20",
    "why": "исправитель перебрал 15 ракурсов, чище не нашёл"
   },
   {
-   "gap": "blocked BSISD@22",
+   "gap": "blocked BSISD@20",
    "why": "исправитель перебрал 15 ракурсов, чище не нашёл"
   },
   {
@@ -1775,14 +1486,6 @@
   {
    "gap": "ground CAM@20",
    "why": "держатель объектива под землёй, его не видно"
-  },
-  {
-   "gap": "ground CAM@21",
-   "why": "держатель объектива под землёй, его не видно"
-  },
-  {
-   "gap": "ground CAM@22",
-   "why": "держатель объектива под землёй, его не видно"
   }
  ],
  "_steps": [
@@ -1802,9 +1505,7 @@
   "план 13: длинный план с репликой разрезан на 4.73 с ракурсом medium",
   "план 15: длинный план с репликой разрезан на 1.57 с ракурсом close",
   "план 16: длинный план с репликой разрезан на 3.10 с ракурсом medium",
-  "план 17: длинный план с репликой разрезан на 4.60 с ракурсом close",
-  "план 19: длинный план с репликой разрезан на 1.50 с ракурсом medium",
-  "план 20: длинный план с репликой разрезан на 2.37 с ракурсом close"
+  "план 17: длинный план с репликой разрезан на 4.60 с ракурсом close"
  ],
  "title": "Папа: «у него есть мама»",
  "_beatOf": [
@@ -1826,8 +1527,6 @@
   6,
   6,
   6,
-  7,
-  7,
   7,
   8
  ]
