@@ -103,22 +103,23 @@ beat close BMK cast=BMK | prop birdcage -42,0,-11 0 1 | BMK: [screams] MAMA! JJ!
 
 === s17 | Телега уезжает | light=blocky-sunset ground=dirt_path_top
 cast DAD BSISD BMK PAN BJJ
-put DAD -76,0,-90,3 sit_ground joy
-put BSISD -72,0,-90,3 sit_ground smug
-put BMK -70,0,-90,3 sit_ground_sad cry
-put BJJ -68,1,-90,3 sit_ground calm
+put DAD -76,0,-90,1.75 sit_ground joy
+put BSISD -72,0,-90,1.75 sit_ground smug
+put BMK -70,0,-90,1.75 sit_ground_sad cry
+put BJJ -68,1,-90,1.75 sit_ground calm
 put PAN -8,-30,90 panda_sit
 prop cart -72,0,0 90 1
-prop birdcage -70,3,0 0 1
+prop birdcage -70,1.75,0 0 1
 beat medium DAD cast=DAD,BSISD | DAD: Everybody in? Blanket, basket... a birdcage? Did we bring a birdcage? | DAD pose sit_point @3.4 why=показывает_на_клетку | DAD pose sit_ground @5.6 why=показал | DAD face worry @0.5
 beat close BSISD cast=BSISD | BSISD: It's my new toy, Daddy. A singing toy. Drive! | BSISD pose sit_point @3.2 why=командует_ехать | BSISD pose sit_ground @4.3 why=приказала | BSISD face smug @0.2
 beat wide PAN cast=PAN dur=2.2 | PAN pose panda_stand @0.2 why=по_действию | PAN: Hrrmm? | snd mob/panda/worried1 @0.2 -5 | PAN walk -20,-20 run @0.8 | fx emote PAN @0.3 icon=exclaim dur=1.0
-beat wide BMK cast=BMK,BSISD,DAD dur=2.2 | prop cart -72,0,0 90 1 to=-84,0,0 tm=0.0 dur=2.2 | BMK walk -82,0 @0.0 dur=2.2 | BSISD walk -84,0 @0.0 dur=2.2 | DAD walk -88,0 @0.0 dur=2.2 | BMK pose reach_window @0.3 why=тянется_к_маме | BMK@0.2: [crying] Mama! MAMA!
+beat wide BMK cast=BMK,BSISD,DAD dur=2.2 | prop cart -72,0,0 90 1 to=-84,0,0 tm=0.0 dur=2.2 | prop birdcage -70,1.75,0 0 1 to=-82,1.75,0 tm=0.0 dur=2.2 | BMK walk -82,0 @0.0 dur=2.2 | BSISD walk -84,0 @0.0 dur=2.2 | DAD walk -88,0 @0.0 dur=2.2 | BMK pose reach_window @0.3 why=тянется_к_маме | BMK@0.2: [crying] Mama! MAMA!
 beat side PAN cast=PAN | PAN walk -34,-4 -46,0 run @0.0 | PAN: Mrrraaa! | snd mob/panda/aggressive1 @0.1 -3 | fx dust PAN @0.3 tex=dirt
 beat low PAN cast=PAN | PAN walk -52,0 @0.0 dur=1.0 | PAN pose panda_sit @1.2 why=по_действию | PAN: Hrr... hrr... | snd mob/panda/pant1 @0.4 -4 | fx sweat PAN @0.8
 beat wide PAN cast=PAN dur=2.4 | PAN pose panda_roll @0.2 why=кувыркается | PAN walk -64,0 @0.2 dur=1.6 | PAN: Mrrr! | fx dust PAN @0.4 tex=dirt | fx land PAN @1.9 | snd damage/fallsmall @1.9 -5
 beat face PAN cast=PAN | PAN pose panda_lie @0.1 why=по_действию | PAN: Hrrmm... | snd mob/panda/worried2 @0.3 -5 | fx tears PAN @0.6 dur=1.6 | fx dizzy PAN @0.1 dur=1.0
 accept hang PAN 9 панда упала после кувырка и лежит: тело неподвижно, живут слёзы и голос
+accept hidden BMK 4 Майки сидит в клетке на телеге: прутья перед ним по сюжету
 
 === s18 | В телеге: «тсс, я тебя вытащу» | light=blocky-sunset ground=dirt_path_top
 cast BJJ BMK BSISD DAD
