@@ -906,10 +906,11 @@
      "face": "anger",
      "act": [
       {
-       "t": 1.6,
+       "t": 0.5,
        "pose": "stand_worried",
        "dur": 0.35,
-       "ease": "smooth"
+       "ease": "smooth",
+       "why": "бросок_закончен"
       }
      ]
     },
@@ -929,7 +930,22 @@
       -29.055
      ],
      "pose": "stand_worried",
-     "face": "anger"
+     "face": "anger",
+     "act": [
+      {
+       "t": 0.05,
+       "pose": "scared_hands_up",
+       "dur": 0.35,
+       "ease": "smooth",
+       "why": "зелье_попало_отшатывается"
+      },
+      {
+       "t": 1.3,
+       "pose": "stand_worried",
+       "dur": 0.35,
+       "ease": "smooth"
+      }
+     ]
     }
    },
    "cam": {
@@ -947,11 +963,28 @@
      "t": 0,
      "dur": 1.4,
      "color": [
-      60,
-      20,
-      80
+      255,
+      160,
+      220
      ],
      "seed": 1048
+    },
+    {
+     "type": "flash",
+     "on": "SISP",
+     "t": 0,
+     "color": [
+      255,
+      160,
+      220
+     ],
+     "seed": 1049
+    },
+    {
+     "type": "smoke",
+     "on": "SISP",
+     "t": 0.05,
+     "seed": 1050
     }
    ],
    "light": "blocky-golden",
