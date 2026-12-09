@@ -129,13 +129,14 @@ beat close BJJW cast=BJJW | BJJW: The wiggly pin! Come out, come out... like a t
 beat medium BJJW cast=BJJW,LUNA | BJJW walk 57,15 @0.1 | BJJW: I'm out! Now you, Mama wolf! | BJJW pose pull_back @0.9 why=тянет | snd block/iron_door/open1 @1.6 -4
 beat wide LUNA cast=LUNA,PUP,BJJW dur=2.2 | LUNA walk 56,17 @0.2 | PUP walk 50,17 @0.4 | LUNA: Woof! Woof! | snd mob/wolf/bark1 @0.2 -4 | PUP@0.8: Arf!
 beat face BOSS cast=BOSS | BOSS: The wolves can go. But my thousand emeralds stays with ME! | BOSS face anger @0.2 | fx angry BOSS @0.4
-beat medium BOSS cast=BOSS,BJJW | set BOSS at=58.5,15,90,2 pose=carry_front | set BJJW at=56.8,15,90,1.5 pose=scared_hands_up | BOSS walk 48.5,15 run @0.0 dur=0.6 | BJJW walk 46.8,15 run @0.0 dur=0.6 | BJJW@0.9: Hey! Put me down! | cam shake=0.3 shake_t=0.7
-beat wide BOSS cast=BOSS,BJJW,PIL dur=2.4 | set BOSS at=48.5,15,-90,2 pose=carry_front | set BJJW at=50.2,15,-90,1.5 pose=scared_hands_up | BOSS walk 58.5,15 run @0.0 dur=1.0 | BJJW walk 60.2,15 run @0.0 dur=1.0 | BOSS: Sorry, boys! This cart is for one! | snd block/iron_door/close1 @1.4 -3 | fx sparkles BOSS @1.4 color=255,200,80
+beat medium BOSS cast=BOSS,BJJW | set BOSS at=58.5,15,90,2 pose=carry_front | set BJJW at=56.8,15,90,3.0 pose=scared_hands_up | BOSS walk 48.5,15 run @0.0 dur=0.6 | BJJW walk 46.8,15 run @0.0 dur=0.6 | BJJW@0.9: Hey! Put me down! | cam shake=0.3 shake_t=0.7
+beat wide BOSS cast=BOSS,BJJW,PIL dur=2.4 | set BOSS at=48.5,15,-90,2 pose=carry_front | set BJJW at=50.2,15,-90,3.0 pose=scared_hands_up | BOSS walk 58.5,15 run @0.0 dur=1.0 | BJJW walk 60.2,15 run @0.0 dur=1.0 | BOSS: Sorry, boys! This cart is for one! | snd block/iron_door/close1 @1.4 -3 | fx sparkles BOSS @1.4 color=255,200,80
 beat close PIL cast=PIL | PIL: He unhooked us! Boss! We're slowing down! BOSS! | PIL face cry @0.2 | PIL pose reach_window @0.3 why=тянется
 beat wide DAD cast=DAD,PIL dur=2.2 | DAD lift 4 @0.2 dur=0.5 | DAD walk 66,15 @0.2 dur=0.6 | fx land DAD @0.8 | DAD@0.2: Hup! | PIL@1.0: A dad! On the train! | PIL pose jolt_startle @0.9 why=пугается | snd damage/fallsmall @0.8 -6
 beat face BJJW cast=BJJW | BJJW: Dada! The bridge! The bridge has a hole in it! | BJJW face fear @0.1
 accept posehold BJJW 1 тянет шплинт сцепки, пока говорит
 accept posehold PIL 7 тянется к уходящему вагону и зовёт босса
+accept wall BJJW 9 едет на платформе поезда, ступни в досках настила
 
 === s39 | Сломанный мост | light=blocky-sunset ground=stone
 cast DAD BOSS BJJW LUNA
