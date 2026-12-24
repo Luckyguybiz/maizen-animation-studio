@@ -20,8 +20,8 @@ What it does:
   contact  soft darkness under the feet of heroes, on the wall beside them, under a chin: they stand on the ground, not over it
   dark   the deep shadows are lifted less, so a picture has a real dark again
 
-Switch: every film has it but the ones named in OLD, which were drawn before it and keep their picture. A new film needs nothing.
-SANCHO_LIGHT=1 turns it on for any film, SANCHO_LIGHT=0 turns it off.
+Switch: only the films named in FILMS have it. A new film of ours is written there by hand; any other film, a film of another project
+that uses this engine too, keeps its picture. SANCHO_LIGHT=1 turns it on for one run of any film, SANCHO_LIGHT=0 turns it off.
 
 Colours of light are in units of the screen: 1 is the light under which white paper is just white. Changing a number: change it
 here, copy the file to the other place, look at one still of every kind (day, evening, night, room, cave).
@@ -33,8 +33,7 @@ import os
 
 import numpy as np
 
-OLD = {'episode1', 'ep2-beach', 'ep3-wolves', 'ep5-golem', 'ep6-prison', 'ep7-giant-obby', 'ep8-vampire', 'ep11-pov-isekai', 'ep12-skyblock-pov',
-       'series', 'scenes', 'tests', 'town'}                      # films drawn before 24 Dec 2026 and the libraries of the old tests
+FILMS = {'ep4-pandas', 'ep9-love-curse', 'ep10-vampire-city'}
 VERSION = 2                                                    # 2: skin keeps its colour in a strong light, small and live things are lit by their real size
 
 lin = lambda c: (np.asarray(c, float) / 255) ** 2.2
@@ -118,7 +117,7 @@ def sizes(S):
 
 def on(film):
     e = os.environ.get('SANCHO_LIGHT', '')
-    return e == '1' if e in ('0', '1') else film not in OLD
+    return e == '1' if e in ('0', '1') else film in FILMS
 
 
 def kind_of(light):

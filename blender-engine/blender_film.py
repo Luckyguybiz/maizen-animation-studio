@@ -97,6 +97,8 @@ def main(a):
     out_dir = os.path.join(film, 'film-blender')
     os.makedirs(out_dir, exist_ok=True)
     light, was = light_of(film), drawn_light(os.path.join(out_dir, 'render-log.jsonl'))
+    if light == 0:
+        print('СВЕТ СТАРЫЙ: фильма нет в списке FILMS (light_standard.py), новый включает строка в нём')
     log = open(os.path.join(out_dir, 'render-log.jsonl'), 'a', encoding='utf-8')
     for name in pick(scenes_of(film), opt('--scenes')):
         plan = os.path.join(film, 'scenes', name, 'plan.json')
