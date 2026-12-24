@@ -343,8 +343,9 @@ def seen_share(png, uvs, indices, box=False):
 
 # A prop of the atlas whose picture is see-through by halves (a raindrop: a blue tile of alpha 0.4 inside, 0.64 at the
 # rim) is drawn as the engine draws it, half-seen, not clipped at a half: clipped, only its rim stayed, and the drops by
-# the lens were blue lattice cubes over the frame (video 3 s25, 4 Dec 2026). The films 6-10 keep their picture.
-GLASS_FROZEN = {'ep6-prison', 'ep7-giant-obby', 'ep8-vampire', 'ep9-love-curse', 'ep10-vampire-city'}
+# the lens were blue lattice cubes over the frame (video 3 s25, 4 Dec 2026). The films 6-8 and 10 keep their picture;
+# video 9 is drawn again from the first frame (24 Dec 2026): its love cloud must be pink and its healing rain blue.
+GLASS_FROZEN = {'ep6-prison', 'ep7-giant-obby', 'ep8-vampire', 'ep10-vampire-city'}
 GLASS_SHARE = 0.6                  # of a prop's triangles whose uv box is mostly half-seen pixels
 AIR_NEAR, AIR_FAR = 5.0, 9.0       # studs: as the engine's particles.ts, a thing of the air is not drawn nearer the lens
 
@@ -740,6 +741,50 @@ def separate_twins(P, I, eps=0.02):
     return Q.reshape(-1, 3), int(mark.sum())
 
 
+def half_seen(atlas, UV, I):
+    """the triangles of the world whose uv box is mostly half-seen pixels (alpha from 0.15 to 0.85): the water of a river
+    and of a fountain, the veil of a portal"""
+    img = bpy.data.images.load(atlas, check_existing=True)
+    w, h = img.size
+    px = np.empty(w * h * 4, np.float32)
+    img.pixels.foreach_get(px)
+    A = px.reshape(h, w, 4)[::-1, :, 3]                                   # rows top down, as the uvs count them
+    D = ((A > 0.15) & (A < 0.85)).astype(np.int64)
+    S = np.zeros((h + 1, w + 1), np.int64)
+    S[1:, 1:] = D.cumsum(0).cumsum(1)
+    T = np.asarray(UV, np.float64)[I]
+    x0 = np.clip(np.floor(T[:, :, 0].min(1) * w + 1e-6).astype(int), 0, w - 1)
+    x1 = np.clip(np.ceil(T[:, :, 0].max(1) * w - 1e-6).astype(int), x0 + 1, w)
+    y0 = np.clip(np.floor(T[:, :, 1].min(1) * h + 1e-6).astype(int), 0, h - 1)
+    y1 = np.clip(np.ceil(T[:, :, 1].max(1) * h - 1e-6).astype(int), y0 + 1, h)
+    mid = S[y1, x1] - S[y0, x1] - S[y1, x0] + S[y0, x0]
+    return mid >= 0.5 * (x1 - x0) * (y1 - y0)
+
+
+def water_material(atlas, fill):
+    """the atlas's material with its alpha as it is, a little denser: clipped at a half the water was a blue lattice over
+    brown dirt (video 9 c14 to c16 and the fountain, the studio's note 335). Its own light, so the water stays blue in shade"""
+    mat = _atlas_material(atlas, fill=max(fill, 0.45))
+    mat.name = 'SanchoWater'
+    nt = mat.node_tree
+    bsdf = nt.nodes['Principled BSDF']
+    tex = next(n for n in nt.nodes if n.type == 'TEX_IMAGE' and n.image and n.image.colorspace_settings.name != 'Non-Color')
+    k = nt.nodes.new('ShaderNodeMath')
+    k.operation = 'MULTIPLY'
+    k.inputs[1].default_value = float(os.environ.get('SANCHO_WATER', '1.6'))
+    k.use_clamp = True
+    nt.links.new(tex.outputs['Alpha'], k.inputs[0])
+    nt.links.new(k.outputs[0], bsdf.inputs['Alpha'])
+    if hasattr(mat, 'surface_render_method'):
+        mat.surface_render_method = 'BLENDED'
+    if hasattr(mat, 'blend_method'):
+        mat.blend_method = 'BLEND'
+    mat.use_backface_culling = True
+    if hasattr(mat, 'use_transparency_overlap'):
+        mat.use_transparency_overlap = False
+    return mat
+
+
 def load_world(npz, atlas, box, fill):
     """the zone's triangles whose centres are inside box (x0, x1, z0, z1 studs) as one mesh"""
     d = np.load(npz)
@@ -773,6 +818,10 @@ def load_world(npz, atlas, box, fill):
     me.color_attributes.new('ao', 'FLOAT_COLOR', 'CORNER').data.foreach_set(
         'color', np.stack([A, A, A, np.ones_like(A)], axis=1).ravel())
     me.materials.append(_atlas_material(atlas, fill=fill))
+    water = half_seen(atlas, d['uvs'][used], I)
+    if water.any():
+        me.materials.append(water_material(atlas, fill))
+        me.polygons.foreach_set('material_index', water.astype(np.int32))
     o = bpy.data.objects.new('World', me)
     bpy.context.scene.collection.objects.link(o)
     return o, I.shape[0]

@@ -212,12 +212,36 @@
       47,
       -90
      ],
-     "pose": "run_scared",
-     "face": "fear",
+     "pose": "stand_worried",
+     "face": "worry",
      "act": [
       {
-       "t": 0.1,
+       "t": 0.3,
+       "pose": "head_tilt_curious",
+       "dur": 0.3,
+       "ease": "smooth"
+      },
+      {
+       "t": 1.2,
+       "pose": "lean_in",
+       "dur": 0.3,
+       "ease": "smooth"
+      },
+      {
+       "t": 1.9,
        "face": "fear"
+      },
+      {
+       "t": 2.1,
+       "pose": "jolt_startle",
+       "dur": 0.3,
+       "ease": "smooth"
+      },
+      {
+       "t": 2.8,
+       "pose": "scared_hands_up",
+       "dur": 0.3,
+       "ease": "smooth"
       }
      ]
     }
@@ -225,16 +249,16 @@
    "cam": {
     "on": "JJ",
     "eye": [
-     1251.8,
-     4.6,
-     46.8
+     1252.1,
+     4.5,
+     46.4
     ],
     "look": [
      1248.5,
-     4.3,
+     3.9,
      47
     ],
-    "fov": 40
+    "fov": 54
    },
    "fx": [
     {
@@ -247,6 +271,14 @@
       200
      ],
      "seed": 262
+    },
+    {
+     "type": "sweat",
+     "on": "JJ",
+     "t": 1.9,
+     "key": "face fear",
+     "auto": true,
+     "seed": 263
     }
    ],
    "light": "blocky-plain",
@@ -288,28 +320,35 @@
       46,
       -90
      ],
-     "pose": "run_scared",
-     "face": "fear",
+     "pose": "shocked_freeze",
+     "face": "worry",
      "act": [
-      {
-       "t": 0,
-       "pose": "hands_to_face_shock",
-       "dur": 0.05,
-       "ease": "smooth"
-      },
       {
        "t": 0.2,
        "face": "fear"
+      },
+      {
+       "t": 0.3,
+       "pose": "scared_hands_up",
+       "dur": 0.3,
+       "ease": "smooth"
       }
      ]
     }
    },
    "cam": {
     "on": "MIK",
-    "rig": "close",
-    "auto": false,
-    "az": -40,
-    "dist": 0.9
+    "eye": [
+     1249.157,
+     4.5,
+     47.161
+    ],
+    "look": [
+     1244.5,
+     3.8,
+     46
+    ],
+    "fov": 40
    },
    "fx": [
     {
@@ -317,6 +356,14 @@
      "on": "MIK",
      "t": 0.3,
      "seed": 393
+    },
+    {
+     "type": "sweat",
+     "on": "MIK",
+     "t": 0.2,
+     "key": "face fear",
+     "auto": true,
+     "seed": 394
     }
    ],
    "light": "blocky-plain",
@@ -371,13 +418,13 @@
       {
        "t": 0.6,
        "pose": "scream_arms_up",
-       "dur": 0.35,
+       "dur": 0.3,
        "ease": "smooth"
       },
       {
-       "t": 1,
-       "lift": 3,
-       "dur": 0.6
+       "t": 1.15,
+       "lift": 0.9,
+       "dur": 0.5
       }
      ]
     },
@@ -394,8 +441,8 @@
        "t": 0.2,
        "walk": [
         [
-         1251,
-         64
+         1251.2,
+         63.6
         ]
        ],
        "dur": 1.1,
@@ -404,13 +451,13 @@
       {
        "t": 0.7,
        "pose": "scream_arms_up",
-       "dur": 0.35,
+       "dur": 0.3,
        "ease": "smooth"
       },
       {
-       "t": 1.1,
-       "lift": 3,
-       "dur": 0.6
+       "t": 1.25,
+       "lift": 0.9,
+       "dur": 0.5
       }
      ]
     }
@@ -418,16 +465,16 @@
    "cam": {
     "on": "JJ",
     "eye": [
-     1248.75,
-     2.6,
-     71.5
+     1249.6,
+     3.4,
+     74
     ],
     "look": [
-     1248.75,
-     4.4,
-     57
+     1249.7,
+     3.1,
+     60
     ],
-    "fov": 62,
+    "fov": 50,
     "shake": 0.3,
     "shake_t": 0.6
    },
@@ -517,8 +564,8 @@
     {
      "type": "land",
      "on": "JJ",
-     "t": 1.6,
-     "power": 2.5,
+     "t": 1.65,
+     "power": 0.75,
      "tex": "grass_block_top",
      "key": "land",
      "auto": true,
@@ -527,8 +574,8 @@
     {
      "type": "land",
      "on": "MIK",
-     "t": 1.7,
-     "power": 2.5,
+     "t": 1.75,
+     "power": 0.75,
      "tex": "grass_block_top",
      "key": "land",
      "auto": true,
@@ -626,16 +673,16 @@
    "cam": {
     "on": "JJ",
     "eye": [
-     1250,
-     7,
-     80
+     1250.4,
+     5.4,
+     82
     ],
     "look": [
-     1250,
-     1.5,
-     68
+     1250.4,
+     2.4,
+     69
     ],
-    "fov": 55
+    "fov": 52
    },
    "fx": [
     {
@@ -690,6 +737,12 @@
      "face": "dizzy",
      "act": [
       {
+       "t": 0.3,
+       "pose": "dizzy_sway",
+       "dur": 0.3,
+       "ease": "smooth"
+      },
+      {
        "t": 0.4,
        "turn": -30,
        "dur": 0.4
@@ -709,15 +762,34 @@
       -2.5
      ],
      "pose": "dizzy_sway",
-     "face": "dizzy"
+     "face": "dizzy",
+     "act": [
+      {
+       "t": 0.7,
+       "turn": 25,
+       "dur": 0.4
+      },
+      {
+       "t": 1.4,
+       "turn": -25,
+       "dur": 0.4
+      }
+     ]
     }
    },
    "cam": {
     "on": "JJ",
-    "rig": "medium",
-    "auto": false,
-    "az": -110,
-    "dist": 1,
+    "eye": [
+     1251.8,
+     2.2,
+     84.2
+    ],
+    "look": [
+     1251.5,
+     0.5,
+     74
+    ],
+    "fov": 40,
     "shake": 0.5,
     "shake_t": 0.1
    },
@@ -902,10 +974,17 @@
    },
    "cam": {
     "on": "JJ",
-    "rig": "wide",
-    "auto": false,
-    "az": -30,
-    "dist": 0.78
+    "eye": [
+     1254.6,
+     2.2,
+     82.4
+    ],
+    "look": [
+     1251.4,
+     0.9,
+     74
+    ],
+    "fov": 40
    },
    "fx": [
     {
@@ -973,58 +1052,48 @@
  "captions": [],
  "audio": {
   "sources": {
-   "game": "E:/Манйкрафт Анимации Майзен/series/sounds",
+   "game": "E:/maizen-love-curse-20261224/series/sounds",
    "voice": "E:/ai-voice/work/ep9"
   },
   "cues": [
    {
     "t": 0.2,
-    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/step/stone2.ogg",
+    "file": "E:/maizen-love-curse-20261224/series/sounds/step/stone2.ogg",
     "gain": -6
    },
    {
     "t": 0.7,
-    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/step/stone4.ogg",
+    "file": "E:/maizen-love-curse-20261224/series/sounds/step/stone4.ogg",
     "gain": -6
    },
    {
-    "t": 5.3,
-    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/bass.ogg",
+    "t": 5.4,
+    "file": "E:/maizen-love-curse-20261224/series/sounds/note/bass.ogg",
     "gain": -10
    },
    {
-    "t": 8.3,
-    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/damage/fallsmall.ogg",
-    "gain": -8
-   },
-   {
-    "t": 8.4,
-    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/damage/fallsmall.ogg",
-    "gain": -8
-   },
-   {
     "t": 9.433,
-    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/flute.ogg",
+    "file": "E:/maizen-love-curse-20261224/series/sounds/note/flute.ogg",
     "gain": -8
    },
    {
     "t": 11.333,
-    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/liquid/splash.ogg",
+    "file": "E:/maizen-love-curse-20261224/series/sounds/liquid/splash.ogg",
     "gain": -2
    },
    {
     "t": 11.533,
-    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/liquid/splash2.ogg",
+    "file": "E:/maizen-love-curse-20261224/series/sounds/liquid/splash2.ogg",
     "gain": -4
    },
    {
     "t": 13.733,
-    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/mob/villager/idle3.ogg",
+    "file": "E:/maizen-love-curse-20261224/series/sounds/mob/villager/idle3.ogg",
     "gain": -6
    },
    {
     "t": 15.633,
-    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/harp2.ogg",
+    "file": "E:/maizen-love-curse-20261224/series/sounds/note/harp2.ogg",
     "gain": -10
    }
   ]

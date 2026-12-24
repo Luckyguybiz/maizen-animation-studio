@@ -1,8 +1,5 @@
 {
  "0": {
-  "_try": 5,
-  "az": -40,
-  "lens": "point",
   "acts": {
    "WITCH": [
     {
@@ -33,19 +30,20 @@
     }
    ]
   },
-  "cut": false,
+  "lens": "point",
   "eye": [
-   1112,
-   6.5,
-   -186
+   1108.6,
+   5.2,
+   -187.4
   ],
   "look": [
-   1100,
-   3,
-   -172
+   1100.8,
+   2.7,
+   -174.4
   ],
-  "fov": 60,
-  "auto": false
+  "fov": 47,
+  "auto": false,
+  "cut": false
  },
  "1": {
   "_try": 1,
@@ -55,68 +53,212 @@
   "_try": -1
  },
  "4": {
-  "_try": 99,
-  "az": 55,
-  "auto": false
+  "cast": [
+   "JJ"
+  ],
+  "lens": "point",
+  "eye": [
+   1107.8,
+   4.7,
+   -170.6
+  ],
+  "look": [
+   1101,
+   3,
+   -163
+  ],
+  "fov": 38,
+  "auto": false,
+  "cut": false,
+  "set": {
+   "JJ": {
+    "place": [
+     1102.8,
+     -167.4,
+     150
+    ],
+    "pose": "run_scared",
+    "face": "fear"
+   }
+  },
+  "acts": {
+   "JJ": [
+    {
+     "t": 0,
+     "walk": [
+      [
+       1100,
+       -162
+      ]
+     ],
+     "dur": 0.7,
+     "gait": "run"
+    },
+    {
+     "t": 0.75,
+     "pose": "pull_back",
+     "dur": 0.3,
+     "ease": "smooth"
+    },
+    {
+     "t": 0.85,
+     "cycle": "shake",
+     "cdur": 0.7
+    },
+    {
+     "t": 1.55,
+     "turn": -140,
+     "dur": 0.35
+    },
+    {
+     "t": 1.7,
+     "pose": "scared_hands_up",
+     "dur": 0.3,
+     "ease": "smooth"
+    }
+   ]
+  }
  },
  "6": {
-  "_try": 99,
+  "lens": "point",
+  "eye": [
+   1105.8,
+   4.7,
+   -174.2
+  ],
+  "look": [
+   1100.6,
+   2.7,
+   -165.4
+  ],
+  "fov": 42,
+  "auto": false,
+  "cut": false,
+  "set": {
+   "JJ": {
+    "place": [
+     1100,
+     -162.2,
+     -10
+    ],
+    "pose": "stand_worried",
+    "face": "fear"
+   },
+   "WITCH": {
+    "place": [
+     1096.6,
+     -170.6,
+     -150
+    ],
+    "pose": "stand_neutral",
+    "face": "love",
+    "props": [
+     {
+      "kind": "ring",
+      "hand": "Right"
+     }
+    ]
+   }
+  },
   "acts": {
    "WITCH": [
     {
      "t": 0,
      "walk": [
       [
-       1100,
-       -169
+       1097.4,
+       -166.4
       ]
      ],
-     "dur": 0.8
+     "dur": 0.7
     },
     {
-     "t": 0.6,
+     "t": 0.7,
+     "turn": 50,
+     "dur": 0.25
+    },
+    {
+     "t": 0.9,
      "pose": "kneel_beg",
-     "dur": 0.35,
+     "dur": 0.3,
      "ease": "smooth"
     }
    ],
    "JJ": [
     {
-     "t": 1,
+     "t": 0.9,
+     "pose": "recoil_back",
+     "dur": 0.3,
+     "ease": "smooth"
+    },
+    {
+     "t": 1.3,
      "pose": "scared_hands_up",
-     "dur": 0.35,
+     "dur": 0.3,
      "ease": "smooth"
     }
    ]
-  },
-  "lens": "full",
-  "az": -140,
-  "auto": false
+  }
  },
  "7": {
-  "_try": 1,
-  "az": -55,
+  "lens": "point",
+  "eye": [
+   1098.877,
+   4.5,
+   -167.482
+  ],
+  "look": [
+   1100.0,
+   3.8,
+   -162.2
+  ],
+  "fov": 40,
+  "auto": false,
+  "cut": false,
+  "set": {
+   "JJ": {
+    "place": [
+     1100,
+     -162.2,
+     0
+    ],
+    "pose": "scared_hands_up",
+    "face": "fear"
+   }
+  },
   "acts": {
    "JJ": [
     {
-     "t": 0,
-     "face": "fear"
-    },
-    {
      "t": 0.1,
      "pose": "scream_arms_up",
-     "dur": 0.35,
+     "dur": 0.3,
      "ease": "smooth"
     },
     {
-     "t": 1.45,
-     "turn": 25,
+     "t": 0.2,
+     "lift": 0.5,
+     "dur": 0.3
+    },
+    {
+     "t": 0.8,
+     "lift": 0.4,
+     "dur": 0.3
+    },
+    {
+     "t": 1.2,
+     "turn": 35,
+     "dur": 0.3
+    },
+    {
+     "t": 1.8,
+     "turn": -55,
      "dur": 0.4
     },
     {
-     "t": 2,
-     "turn": -25,
-     "dur": 0.4
+     "t": 1.3,
+     "pose": "jolt_startle",
+     "dur": 0.3,
+     "ease": "smooth"
     }
    ]
   }
@@ -130,5 +272,67 @@
    "why": "ведьма подходит и встаёт на колено с кольцом (kneel_beg): ступни уходят при посадке"
   }
  ],
- "_light": "blocky-plain"
+ "_light": "blocky-plain",
+ "_put": {
+  "SIS": [
+   1107.4,
+   -170.4,
+   20
+  ]
+ },
+ "5": {
+  "lens": "point",
+  "eye": [
+   1104.803,
+   4.5,
+   -174.555
+  ],
+  "look": [
+   1107.4,
+   3.8,
+   -170.4
+  ],
+  "fov": 40,
+  "auto": false,
+  "cut": false,
+  "set": {
+   "SIS": {
+    "place": [
+     1107.4,
+     -170.4,
+     20
+    ],
+    "pose": "stand_worried",
+    "face": "surprise"
+   }
+  },
+  "acts": {
+   "SIS": [
+    {
+     "t": 0.2,
+     "pose": "recoil_back",
+     "dur": 0.3,
+     "ease": "smooth"
+    },
+    {
+     "t": 1.1,
+     "pose": "stand_worried",
+     "dur": 0.3,
+     "ease": "smooth"
+    },
+    {
+     "t": 1.8,
+     "pose": "arms_crossed_annoyed",
+     "dur": 0.3,
+     "ease": "smooth"
+    },
+    {
+     "t": 2.7,
+     "pose": "open_palms_explain",
+     "dur": 0.3,
+     "ease": "smooth"
+    }
+   ]
+  }
+ }
 }

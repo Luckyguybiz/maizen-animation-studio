@@ -107,9 +107,9 @@
     },
     "SIS": {
      "place": [
-      1103,
-      -178,
-      90
+      1107.4,
+      -170.4,
+      20
      ],
      "pose": "arms_crossed",
      "face": "anger"
@@ -118,16 +118,16 @@
    "cam": {
     "on": "WITCH",
     "eye": [
-     1112,
-     6.5,
-     -186
+     1108.6,
+     5.2,
+     -187.4
     ],
     "look": [
-     1100,
-     3,
-     -172
+     1100.8,
+     2.7,
+     -174.4
     ],
-    "fov": 60
+    "fov": 47
    },
    "fx": [
     {
@@ -150,6 +150,16 @@
    ],
    "light": "blocky-plain",
    "props": [
+    {
+     "kind": "brew_green",
+     "at": [
+      1101.25,
+      0,
+      -173.75
+     ],
+     "yaw": 0,
+     "scale": 1
+    },
     {
      "kind": "jj_door_w",
      "at": [
@@ -224,6 +234,16 @@
    ],
    "light": "blocky-plain",
    "props": [
+    {
+     "kind": "brew_green",
+     "at": [
+      1101.25,
+      0,
+      -173.75
+     ],
+     "yaw": 0,
+     "scale": 1
+    },
     {
      "kind": "jj_door_w",
      "at": [
@@ -308,6 +328,16 @@
     "who": []
    },
    "props": [
+    {
+     "kind": "brew_green",
+     "at": [
+      1101.25,
+      0,
+      -173.75
+     ],
+     "yaw": 0,
+     "scale": 1
+    },
     {
      "kind": "jj_door_w",
      "at": [
@@ -395,6 +425,16 @@
    ],
    "props": [
     {
+     "kind": "brew_green",
+     "at": [
+      1101.25,
+      0,
+      -173.75
+     ],
+     "yaw": 0,
+     "scale": 1
+    },
+    {
      "kind": "jj_door_w",
      "at": [
       -44.75,
@@ -476,6 +516,16 @@
    "light": "blocky-plain",
    "props": [
     {
+     "kind": "brew_green",
+     "at": [
+      1101.25,
+      0,
+      -173.75
+     ],
+     "yaw": 0,
+     "scale": 1
+    },
+    {
      "kind": "jj_door_w",
      "at": [
       -44.75,
@@ -504,11 +554,11 @@
    "actors": {
     "JJ": {
      "place": [
-      1104,
-      -169,
-      0
+      1102.8,
+      -167.4,
+      150
      ],
-     "pose": "recoil_back",
+     "pose": "run_scared",
      "face": "fear",
      "act": [
       {
@@ -523,42 +573,43 @@
        "gait": "run"
       },
       {
-       "t": 0.7,
+       "t": 0.75,
        "pose": "pull_back",
-       "dur": 0.35,
-       "ease": "smooth",
-       "why": "тянет"
+       "dur": 0.3,
+       "ease": "smooth"
       },
       {
-       "t": 0.8,
+       "t": 0.85,
        "cycle": "shake",
-       "cdur": 1
-      }
-     ]
-    },
-    "SIS": {
-     "place": [
-      1103,
-      -178,
-      90
-     ],
-     "pose": "arms_crossed",
-     "face": "anger",
-     "act": [
+       "cdur": 0.7
+      },
       {
-       "t": 0.5,
-       "turn": 90,
+       "t": 1.55,
+       "turn": -140,
        "dur": 0.35
+      },
+      {
+       "t": 1.7,
+       "pose": "scared_hands_up",
+       "dur": 0.3,
+       "ease": "smooth"
       }
      ]
     }
    },
    "cam": {
     "on": "JJ",
-    "rig": "wide",
-    "auto": false,
-    "az": 55,
-    "dist": 0.78
+    "eye": [
+     1107.8,
+     4.7,
+     -170.6
+    ],
+    "look": [
+     1101,
+     3,
+     -163
+    ],
+    "fov": 38
    },
    "fx": [
     {
@@ -608,62 +659,15 @@
    "light": "blocky-plain",
    "props": [
     {
-     "kind": "jj_door_w",
+     "kind": "brew_green",
      "at": [
-      -44.75,
+      1101.25,
       0,
-      -19.7656
-     ]
-    },
-    {
-     "kind": "jj_door_e",
-     "at": [
-      -40.25,
-      0,
-      -19.7656
-     ]
-    }
-   ]
-  },
-  {
-   "dur": 1.7333333333333334,
-   "at": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "actors": {
-    "SIS": {
-     "place": [
-      1103,
-      -178,
-      180
+      -173.75
      ],
-     "pose": "arms_crossed",
-     "face": "anger",
-     "act": [
-      {
-       "t": 0.1,
-       "face": "surprise"
-      }
-     ]
-    }
-   },
-   "cam": {
-    "on": "SIS",
-    "rig": "face",
-    "auto": false,
-    "az": 14,
-    "dist": 1.1,
-    "aim": -0.45
-   },
-   "light": "blocky-plain",
-   "gaze": {
-    "on": "SIS",
-    "who": []
-   },
-   "props": [
+     "yaw": 0,
+     "scale": 1
+    },
     {
      "kind": "jj_door_w",
      "at": [
@@ -683,7 +687,7 @@
    ]
   },
   {
-   "dur": 1.7,
+   "dur": 3.433333333333333,
    "at": [
     0,
     0,
@@ -693,34 +697,70 @@
    "actors": {
     "SIS": {
      "place": [
-      1103,
-      -178,
-      180
+      1107.4,
+      -170.4,
+      20
      ],
-     "pose": "arms_crossed",
-     "face": "anger",
+     "pose": "stand_worried",
+     "face": "surprise",
      "act": [
       {
-       "t": -1.633,
-       "face": "surprise"
+       "t": 0.2,
+       "pose": "recoil_back",
+       "dur": 0.3,
+       "ease": "smooth"
+      },
+      {
+       "t": 1.1,
+       "pose": "stand_worried",
+       "dur": 0.3,
+       "ease": "smooth"
+      },
+      {
+       "t": 1.8,
+       "pose": "arms_crossed_annoyed",
+       "dur": 0.3,
+       "ease": "smooth"
+      },
+      {
+       "t": 2.7,
+       "pose": "open_palms_explain",
+       "dur": 0.3,
+       "ease": "smooth"
       }
      ]
     }
    },
    "cam": {
     "on": "SIS",
-    "rig": "close",
-    "auto": false,
-    "az": -20,
-    "dist": 0.9
+    "eye": [
+     1104.803,
+     4.5,
+     -174.555
+    ],
+    "look": [
+     1107.4,
+     3.8,
+     -170.4
+    ],
+    "fov": 40
    },
    "light": "blocky-plain",
    "gaze": {
     "on": "SIS",
     "who": []
    },
-   "continued": true,
    "props": [
+    {
+     "kind": "brew_green",
+     "at": [
+      1101.25,
+      0,
+      -173.75
+     ],
+     "yaw": 0,
+     "scale": 1
+    },
     {
      "kind": "jj_door_w",
      "at": [
@@ -750,11 +790,11 @@
    "actors": {
     "WITCH": {
      "place": [
-      1102,
-      -170,
-      -104.036
+      1096.6,
+      -170.6,
+      -150
      ],
-     "pose": "point_right",
+     "pose": "stand_neutral",
      "face": "love",
      "props": [
       {
@@ -767,16 +807,21 @@
        "t": 0,
        "walk": [
         [
-         1100,
-         -169
+         1097.4,
+         -166.4
         ]
        ],
-       "dur": 0.8
+       "dur": 0.7
       },
       {
-       "t": 0.6,
+       "t": 0.7,
+       "turn": 50,
+       "dur": 0.25
+      },
+      {
+       "t": 0.9,
        "pose": "kneel_beg",
-       "dur": 0.35,
+       "dur": 0.3,
        "ease": "smooth"
       }
      ]
@@ -784,16 +829,22 @@
     "JJ": {
      "place": [
       1100,
-      -162,
-      150.255
+      -162.2,
+      -10
      ],
-     "pose": "pull_back",
+     "pose": "stand_worried",
      "face": "fear",
      "act": [
       {
-       "t": 1,
+       "t": 0.9,
+       "pose": "recoil_back",
+       "dur": 0.3,
+       "ease": "smooth"
+      },
+      {
+       "t": 1.3,
        "pose": "scared_hands_up",
-       "dur": 0.35,
+       "dur": 0.3,
        "ease": "smooth"
       }
      ]
@@ -801,10 +852,17 @@
    },
    "cam": {
     "on": "WITCH",
-    "rig": "medium",
-    "auto": false,
-    "az": -140,
-    "dist": 1
+    "eye": [
+     1105.8,
+     4.7,
+     -174.2
+    ],
+    "look": [
+     1100.6,
+     2.7,
+     -165.4
+    ],
+    "fov": 42
    },
    "fx": [
     {
@@ -813,7 +871,7 @@
      "t": 0.9,
      "dur": 1,
      "rate": 4,
-     "seed": 1179
+     "seed": 1048
     },
     {
      "type": "sparkles",
@@ -824,11 +882,21 @@
       120,
       200
      ],
-     "seed": 1180
+     "seed": 1049
     }
    ],
    "light": "blocky-plain",
    "props": [
+    {
+     "kind": "brew_green",
+     "at": [
+      1101.25,
+      0,
+      -173.75
+     ],
+     "yaw": 0,
+     "scale": 1
+    },
     {
      "kind": "jj_door_w",
      "at": [
@@ -859,30 +927,42 @@
     "JJ": {
      "place": [
       1100,
-      -162,
-      150.255
+      -162.2,
+      0
      ],
      "pose": "scared_hands_up",
      "face": "fear",
      "act": [
       {
-       "t": 0,
-       "face": "fear"
-      },
-      {
        "t": 0.1,
        "pose": "scream_arms_up",
-       "dur": 0.35,
+       "dur": 0.3,
        "ease": "smooth"
       },
       {
-       "t": 1.45,
-       "turn": 25,
-       "dur": 0.4
+       "t": 0.2,
+       "lift": 0.5,
+       "dur": 0.3
       },
       {
-       "t": 2,
-       "turn": -25,
+       "t": 0.8,
+       "lift": 0.4,
+       "dur": 0.3
+      },
+      {
+       "t": 1.2,
+       "turn": 35,
+       "dur": 0.3
+      },
+      {
+       "t": 1.3,
+       "pose": "jolt_startle",
+       "dur": 0.3,
+       "ease": "smooth"
+      },
+      {
+       "t": 1.8,
+       "turn": -55,
        "dur": 0.4
       }
      ]
@@ -890,10 +970,17 @@
    },
    "cam": {
     "on": "JJ",
-    "rig": "close",
-    "auto": false,
-    "az": -55,
-    "dist": 0.9
+    "eye": [
+     1098.877,
+     4.5,
+     -167.482
+    ],
+    "look": [
+     1100,
+     3.8,
+     -162.2
+    ],
+    "fov": 40
    },
    "fx": [
     {
@@ -905,7 +992,17 @@
       120,
       200
      ],
-     "seed": 1310
+     "seed": 1179
+    },
+    {
+     "type": "land",
+     "on": "JJ",
+     "t": 0.5,
+     "power": 0.42,
+     "tex": "oak_planks",
+     "key": "land",
+     "auto": true,
+     "seed": 1180
     }
    ],
    "light": "blocky-plain",
@@ -914,6 +1011,16 @@
     "who": []
    },
    "props": [
+    {
+     "kind": "brew_green",
+     "at": [
+      1101.25,
+      0,
+      -173.75
+     ],
+     "yaw": 0,
+     "scale": 1
+    },
     {
      "kind": "jj_door_w",
      "at": [
@@ -959,48 +1066,48 @@
  "captions": [],
  "audio": {
   "sources": {
-   "game": "E:/Манйкрафт Анимации Майзен/series/sounds",
+   "game": "E:/maizen-love-curse-20261224/series/sounds",
    "voice": "E:/ai-voice/work/ep9"
   },
   "cues": [
    {
     "t": 0.2,
-    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/harp2.ogg",
+    "file": "E:/maizen-love-curse-20261224/series/sounds/note/harp2.ogg",
     "gain": -10
    },
    {
     "t": 2.9,
-    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/harp2.ogg",
+    "file": "E:/maizen-love-curse-20261224/series/sounds/note/harp2.ogg",
     "gain": -5
    },
    {
     "t": 7.367,
-    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/mob/evocation_illager/cast1.ogg",
+    "file": "E:/maizen-love-curse-20261224/series/sounds/mob/evocation_illager/cast1.ogg",
     "gain": -6
    },
    {
     "t": 8.067,
-    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/block/iron_door/close1.ogg",
+    "file": "E:/maizen-love-curse-20261224/series/sounds/block/iron_door/close1.ogg",
     "gain": -2
    },
    {
     "t": 10.167,
-    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/dig/wood2.ogg",
+    "file": "E:/maizen-love-curse-20261224/series/sounds/dig/wood2.ogg",
     "gain": -5
    },
    {
     "t": 10.667,
-    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/dig/wood3.ogg",
+    "file": "E:/maizen-love-curse-20261224/series/sounds/dig/wood3.ogg",
     "gain": -5
    },
    {
     "t": 15.7,
-    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/mob/evocation_illager/celebrate.ogg",
+    "file": "E:/maizen-love-curse-20261224/series/sounds/mob/evocation_illager/celebrate.ogg",
     "gain": -6
    },
    {
     "t": 17.5,
-    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/bassattack.ogg",
+    "file": "E:/maizen-love-curse-20261224/series/sounds/note/bassattack.ogg",
     "gain": -5
    }
   ]
@@ -1008,7 +1115,7 @@
  "lens": "hold",
  "accept": [
   {
-   "gap": "slide WITCH@9",
+   "gap": "slide WITCH@8",
    "why": "ведьма подходит и встаёт на колено с кольцом (kneel_beg): ступни уходят при посадке"
   }
  ],
@@ -1022,9 +1129,7 @@
   "план 3: объектив face заменён на medium: второе лицо подряд, одно из двух без реплики",
   "план 3: длинный план с репликой разрезан на 1.57 с ракурсом close",
   "план 6: поза point_right у WITCH держится 4.2 с и дальше (с 7.3 с): верни позу после действия (pose rest) или poseBack в опциях стейджера",
-  "план 7: длинный план с репликой разрезан на 1.73 с ракурсом medium",
-  "план 7: поза pull_back у JJ держится 4.9 с и дальше (с 10.0 с), через реплики SIS: верни позу после действия (pose rest) или poseBack в опциях стейджера",
-  "план 10: объектив close заменён на medium: поза scream_arms_up кидает руки к объективу"
+  "план 7: поза scared_hands_up у JJ держится 3.9 с и дальше (с 11.0 с), через реплики SIS: верни позу после действия (pose rest) или poseBack в опциях стейджера"
  ],
  "_beatOf": [
   0,
@@ -1033,7 +1138,6 @@
   2,
   3,
   4,
-  5,
   5,
   6,
   7
