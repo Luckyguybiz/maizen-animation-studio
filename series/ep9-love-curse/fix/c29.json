@@ -1,33 +1,57 @@
 {
  "0": {
-  "_try": 99,
-  "az": -90,
+  "lens": "point",
+  "eye": [
+   -41,
+   4.4,
+   0
+  ],
+  "look": [
+   -40.2,
+   2.3,
+   -11
+  ],
+  "fov": 42,
+  "auto": false,
+  "cut": false,
   "acts": {
-   "MIK": [
+   "SIS": [
     {
      "t": 0.3,
-     "pose": "eat_bite",
-     "dur": 0.35,
+     "walk": [
+      [
+       -35.4,
+       -10.8
+      ]
+     ],
+     "dur": 1.1
+    },
+    {
+     "t": 1.4,
+     "turn": 53,
+     "dur": 0.25
+    },
+    {
+     "t": 1.65,
+     "pose": "hand_behind",
+     "dur": 0.3,
      "ease": "smooth"
     }
    ],
-   "SIS": [
+   "MIK": [
     {
-     "t": 0.4,
-     "walk": [
-      [
-       -38,
-       -9
-      ]
-     ],
-     "dur": 1,
-     "gait": "run"
+     "t": 0.1,
+     "face": "joy"
     },
     {
-     "t": 1.8,
-     "pose": "hand_behind",
-     "dur": 0.35,
+     "t": 1.2,
+     "pose": "sit_wave",
+     "dur": 0.3,
      "ease": "smooth"
+    },
+    {
+     "t": 1.5,
+     "face": "surprise"
     }
    ]
   }
@@ -37,44 +61,79 @@
   "az": 55
  },
  "3": {
-  "_try": 0,
-  "az": 55,
+  "gaze": {
+   "on": "JJ",
+   "who": []
+  },
+  "lens": "point",
+  "eye": [
+   -40.4,
+   4.0,
+   -0.6
+  ],
+  "look": [
+   -40.4,
+   1.9,
+   -11.6
+  ],
+  "fov": 42,
+  "auto": false,
+  "cut": false,
+  "set": {
+   "JJ": {
+    "place": [
+     -44.5,
+     -12,
+     -145
+    ],
+    "pose": "sit_ground",
+    "face": "laugh"
+   },
+   "MIK": {
+    "place": [
+     -40,
+     -12,
+     145
+    ],
+    "pose": "sit_ground",
+    "face": "joy"
+   }
+  },
   "acts": {
    "JJ": [
     {
      "t": 0.1,
      "pose": "sit_wave",
-     "dur": 0.35,
+     "dur": 0.3,
      "ease": "smooth"
     }
    ],
    "SIS": [
     {
-     "t": 0.3,
-     "walk": [
-      [
-       -42,
-       -9
-      ]
-     ],
-     "dur": 0.6
-    },
-    {
-     "t": 0.7,
-     "pose": "sit_ground",
-     "dur": 0.35,
-     "ease": "smooth"
-    },
-    {
-     "t": 1,
+     "t": 0.2,
      "face": "joy"
+    },
+    {
+     "t": 0.3,
+     "lift": 0.6,
+     "dur": 0.4
+    },
+    {
+     "t": 0.8,
+     "pose": "sit_ground",
+     "dur": 0.3,
+     "ease": "smooth"
     }
    ],
    "MIK": [
     {
-     "t": 1.2,
-     "pose": "hold_item_forward",
-     "dur": 0.35,
+     "t": 0.3,
+     "face": "laugh"
+    },
+    {
+     "t": 0.9,
+     "pose": "sit_wave",
+     "dur": 0.3,
      "ease": "smooth"
     }
    ]
@@ -102,24 +161,172 @@
     }
    ]
   },
-  "az": -24
+  "lens": "point",
+  "eye": [
+   -42.416,
+   3.0,
+   -5.949
+  ],
+  "look": [
+   -44.5,
+   2.3,
+   -12.0
+  ],
+  "fov": 42,
+  "auto": false,
+  "cut": false
  },
  "5": {
-  "_try": 0,
-  "cut": false,
-  "az": 55
+  "lens": "point",
+  "eye": [
+   -42.032,
+   3.0,
+   -7.213
+  ],
+  "look": [
+   -40.0,
+   2.3,
+   -12.0
+  ],
+  "fov": 40,
+  "auto": false,
+  "cut": [
+   {
+    "at": 2.2,
+    "on": "MIK",
+    "lens": "point",
+    "eye": [
+     -43.291,
+     3.0,
+     -8.931
+    ],
+    "look": [
+     -40.0,
+     2.3,
+     -12.0
+    ],
+    "fov": 40,
+    "cam": {
+     "auto": false
+    }
+   }
+  ],
+  "set": {
+   "MIK": {
+    "place": [
+     -40,
+     -12,
+     145
+    ],
+    "pose": "sit_ground",
+    "face": "surprise"
+   }
+  }
  },
  "6": {
+  "gaze": {
+   "on": "JJ",
+   "who": []
+  },
+  "cast": [
+   "JJ",
+   "MIK",
+   "SIS",
+   "CHK1"
+  ],
+  "lens": "point",
+  "eye": [
+   -42.321,
+   3.0,
+   -7.723
+  ],
+  "look": [
+   -44.5,
+   2.3,
+   -12.0
+  ],
+  "fov": 40,
+  "auto": false,
+  "cut": [
+   {
+    "at": 1.7,
+    "on": "JJ",
+    "lens": "point",
+    "eye": [
+     -40.4,
+     4.0,
+     -0.6
+    ],
+    "look": [
+     -40.4,
+     1.9,
+     -11.6
+    ],
+    "fov": 42,
+    "cam": {
+     "auto": false
+    }
+   }
+  ],
+  "set": {
+   "JJ": {
+    "place": [
+     -44.5,
+     -12,
+     -145
+    ],
+    "pose": "sit_ground",
+    "face": "joy"
+   },
+   "MIK": {
+    "place": [
+     -40,
+     -12,
+     145
+    ],
+    "pose": "sit_ground",
+    "face": "joy"
+   },
+   "SIS": {
+    "place": [
+     -35.4,
+     -10.8,
+     150
+    ],
+    "pose": "sit_ground",
+    "face": "laugh"
+   }
+  },
   "acts": {
    "JJ": [
     {
-     "t": 0.2,
-     "face": "joy"
+     "t": 0.4,
+     "pose": "sit_wave",
+     "dur": 0.3,
+     "ease": "smooth"
     },
     {
-     "t": 0.3,
+     "t": 1.8,
+     "face": "laugh"
+    }
+   ],
+   "MIK": [
+    {
+     "t": 1.8,
+     "face": "laugh"
+    },
+    {
+     "t": 2.2,
      "pose": "sit_wave",
-     "dur": 0.35,
+     "dur": 0.3,
+     "ease": "smooth"
+    }
+   ],
+   "SIS": [
+    {
+     "t": 2.8,
+     "pose": "sit_wave",
+     "dur": 0.3,
      "ease": "smooth"
     }
    ]
@@ -141,5 +348,83 @@
    "why": "сестра садится на землю: нога касается земли на кадр"
   }
  ],
- "_intercut": true
+ "_intercut": true,
+ "_put": {
+  "JJ": [
+   -44.5,
+   -12,
+   -145
+  ],
+  "MIK": [
+   -40,
+   -12,
+   145
+  ],
+  "SIS": [
+   -29.4,
+   -10,
+   90
+  ]
+ },
+ "2": {
+  "lens": "point",
+  "eye": [
+   -40.964,
+   3.0,
+   -8.464
+  ],
+  "look": [
+   -44.5,
+   2.3,
+   -12.0
+  ],
+  "fov": 40,
+  "auto": false,
+  "cut": [
+   {
+    "at": 1.2,
+    "on": "JJ",
+    "lens": "point",
+    "eye": [
+     -42.742,
+     3.0,
+     -7.858
+    ],
+    "look": [
+     -44.5,
+     2.3,
+     -12.0
+    ],
+    "fov": 40,
+    "cam": {
+     "auto": false
+    }
+   }
+  ],
+  "set": {
+   "JJ": {
+    "place": [
+     -44.5,
+     -12,
+     -145
+    ],
+    "pose": "sit_ground",
+    "face": "joy"
+   }
+  },
+  "acts": {
+   "JJ": [
+    {
+     "t": 0.1,
+     "face": "laugh"
+    },
+    {
+     "t": 0.6,
+     "pose": "sit_wave",
+     "dur": 0.3,
+     "ease": "smooth"
+    }
+   ]
+  }
+ }
 }

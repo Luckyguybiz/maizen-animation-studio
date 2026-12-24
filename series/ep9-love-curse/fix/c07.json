@@ -19,34 +19,6 @@
   }
  },
  "3": {
-  "acts": {
-   "JJ": [
-    {
-     "t": 0,
-     "walk": [
-      [
-       -84,
-       0
-      ]
-     ],
-     "dur": 1.9,
-     "gait": "run"
-    }
-   ],
-   "MIK": [
-    {
-     "t": 0,
-     "walk": [
-      [
-       -81,
-       7.5
-      ]
-     ],
-     "dur": 1.9,
-     "gait": "run"
-    }
-   ]
-  },
   "set": {
    "JJ": {
     "place": [
@@ -65,14 +37,64 @@
     "pose": "run_scared"
    }
   },
-  "_try": 0,
-  "az": 55
+  "lens": "point",
+  "eye": [
+   -93,
+   4.6,
+   -5.4
+  ],
+  "look": [
+   -77,
+   2.7,
+   -2
+  ],
+  "fov": 40,
+  "auto": false,
+  "cut": false,
+  "acts": {
+   "JJ": [
+    {
+     "t": 0,
+     "walk": [
+      [
+       -85,
+       0
+      ]
+     ],
+     "dur": 1.95,
+     "gait": "run"
+    }
+   ],
+   "MIK": [
+    {
+     "t": 0,
+     "walk": [
+      [
+       -82.6,
+       -4
+      ]
+     ],
+     "dur": 1.95,
+     "gait": "run"
+    }
+   ]
+  }
  },
  "4": {
   "touch": null,
-  "az": -30,
-  "_try": 99,
-  "crowd": "31% -> 3%",
+  "lens": "point",
+  "eye": [
+   -71,
+   4.6,
+   5
+  ],
+  "look": [
+   -57,
+   2.6,
+   0
+  ],
+  "fov": 42,
+  "auto": false,
   "cut": false
  },
  "5": {
@@ -86,16 +108,56 @@
   }
  },
  "6": {
-  "_try": 99,
+  "lens": "point",
+  "eye": [
+   -86.191,
+   4.5,
+   8.988
+  ],
+  "look": [
+   -81.0,
+   3.8,
+   7.5
+  ],
+  "fov": 40,
+  "auto": false,
   "cut": false,
-  "az": 40,
-  "lens": "full",
-  "crowd": "84% -> 17%",
+  "set": {
+   "MIK": {
+    "place": [
+     -81,
+     7.5,
+     90
+    ],
+    "pose": "stand_worried",
+    "face": "worry"
+   }
+  },
   "acts": {
    "MIK": [
     {
      "t": 0.1,
-     "face": "worry"
+     "pose": "stand_worried",
+     "dur": 0.3,
+     "ease": "smooth"
+    },
+    {
+     "t": 0.6,
+     "pose": "open_palms_explain",
+     "dur": 0.3,
+     "ease": "smooth"
+    },
+    {
+     "t": 1.7,
+     "pose": "hands_hips",
+     "dur": 0.3,
+     "ease": "smooth"
+    },
+    {
+     "t": 2.4,
+     "pose": "head_tilt_curious",
+     "dur": 0.3,
+     "ease": "smooth"
     }
    ]
   }

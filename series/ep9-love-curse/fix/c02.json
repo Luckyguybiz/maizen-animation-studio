@@ -1,8 +1,35 @@
 {
  "0": {
-  "_try": 99,
-  "az": 0,
-  "lens": "medium"
+  "lens": "point",
+  "eye": [
+   57,
+   6,
+   -25.6
+  ],
+  "look": [
+   47.4,
+   2.7,
+   -30
+  ],
+  "fov": 40,
+  "auto": false,
+  "cut": false,
+  "acts": {
+   "SIS": [
+    {
+     "t": 0.3,
+     "pose": "reach_table",
+     "dur": 0.3,
+     "ease": "smooth"
+    },
+    {
+     "t": 1.3,
+     "pose": "evil_rub_hands",
+     "dur": 0.3,
+     "ease": "smooth"
+    }
+   ]
+  }
  },
  "1": {
   "_try": 2,
@@ -58,7 +85,88 @@
   }
  },
  "3": {
-  "_try": 0,
-  "az": 55
+  "lens": "point",
+  "eye": [
+   51.752,
+   4.4,
+   -32.806
+  ],
+  "look": [
+   46.0,
+   3.5,
+   -30.0
+  ],
+  "fov": 42,
+  "auto": false,
+  "cut": [
+   {
+    "at": 1.7,
+    "on": "SIS",
+    "lens": "point",
+    "eye": [
+     50.463,
+     4.5,
+     -28.887
+    ],
+    "look": [
+     46.0,
+     3.8,
+     -30.0
+    ],
+    "fov": 40,
+    "cam": {
+     "auto": false
+    }
+   },
+   {
+    "at": 3.3,
+    "on": "SIS",
+    "lens": "point",
+    "eye": [
+     50.66,
+     4.5,
+     -31.514
+    ],
+    "look": [
+     46.0,
+     3.8,
+     -30.0
+    ],
+    "fov": 40,
+    "cam": {
+     "auto": false
+    }
+   }
+  ],
+  "acts": {
+   "SIS": [
+    {
+     "t": 0.2,
+     "pose": "hold_item_forward",
+     "dur": 0.3,
+     "ease": "smooth"
+    },
+    {
+     "t": 0.2,
+     "face": "smug"
+    },
+    {
+     "t": 1.8,
+     "pose": "hold_up_trophy",
+     "dur": 0.3,
+     "ease": "smooth"
+    },
+    {
+     "t": 3.2,
+     "face": "joy"
+    },
+    {
+     "t": 3.4,
+     "pose": "hand_on_chest",
+     "dur": 0.3,
+     "ease": "smooth"
+    }
+   ]
+  }
  }
 }

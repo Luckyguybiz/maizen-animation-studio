@@ -1,6 +1,5 @@
 {
  "0": {
-  "_try": 99,
   "acts": {
    "JJ": [
     {
@@ -45,35 +44,47 @@
     }
    ]
   },
-  "auto": false,
   "lens": "point",
   "eye": [
-   -108,
-   4,
-   32
+   -119,
+   4.7,
+   26
   ],
   "look": [
-   -101,
-   2.5,
-   14
+   -103,
+   2.7,
+   14.5
   ],
-  "fov": 72,
+  "fov": 46,
+  "auto": false,
   "cut": false
  },
  "1": {
-  "_try": 99,
   "lens": "point",
+  "eye": [
+   -93,
+   4.7,
+   -3.6
+  ],
+  "look": [
+   -76,
+   2.7,
+   -1.4
+  ],
+  "fov": 42,
+  "auto": false,
+  "cut": false,
   "acts": {
    "VIL2": [
     {
      "t": 0,
      "walk": [
       [
-       -86,
-       -1
+       -85.4,
+       -1.2
       ]
      ],
-     "dur": 1.9,
+     "dur": 1.95,
      "gait": "run"
     }
    ],
@@ -82,11 +93,11 @@
      "t": 0,
      "walk": [
       [
-       -82,
-       9
+       -82.6,
+       -5
       ]
      ],
-     "dur": 1.9,
+     "dur": 1.95,
      "gait": "run"
     }
    ],
@@ -95,28 +106,15 @@
      "t": 0,
      "walk": [
       [
-       -78,
-       2
+       -80,
+       1.4
       ]
      ],
-     "dur": 1.9,
+     "dur": 1.95,
      "gait": "run"
     }
    ]
-  },
-  "cut": false,
-  "eye": [
-   -78,
-   3.6,
-   -20
-  ],
-  "look": [
-   -72,
-   2.4,
-   3
-  ],
-  "fov": 50,
-  "auto": false
+  }
  },
  "2": {
   "set": {
@@ -134,14 +132,87 @@
      }
     ]
    }
+  },
+  "lens": "point",
+  "eye": [
+   -109.944,
+   4.5,
+   21.74
+  ],
+  "look": [
+   -111.25,
+   3.8,
+   16.5
+  ],
+  "fov": 42,
+  "auto": false,
+  "cut": [
+   {
+    "at": 2.2,
+    "on": "JJ",
+    "lens": "point",
+    "eye": [
+     -112.227,
+     4.5,
+     21.097
+    ],
+    "look": [
+     -111.25,
+     3.8,
+     16.5
+    ],
+    "fov": 42,
+    "cam": {
+     "auto": false
+    }
+   }
+  ],
+  "acts": {
+   "JJ": [
+    {
+     "t": 0.3,
+     "lift": 0.8,
+     "dur": 0.4
+    },
+    {
+     "t": 1.1,
+     "pose": "open_palms_explain",
+     "dur": 0.3,
+     "ease": "smooth"
+    },
+    {
+     "t": 1.9,
+     "pose": "scream_arms_up",
+     "dur": 0.3,
+     "ease": "smooth"
+    },
+    {
+     "t": 2.4,
+     "lift": 0.8,
+     "dur": 0.4
+    }
+   ]
   }
  },
  "3": {
-  "_try": 99,
-  "crowd": "22% -> 0%",
-  "cut": false,
+  "cast": [
+   "VIL3",
+   "VIL5"
+  ],
+  "lens": "point",
+  "eye": [
+   -119.6,
+   4.7,
+   27.6
+  ],
+  "look": [
+   -131.6,
+   2.7,
+   19.6
+  ],
+  "fov": 42,
   "auto": false,
-  "az": -55
+  "cut": false
  },
  "4": {
   "_try": -1,
@@ -149,8 +220,122 @@
   "crowd": "20% -> 5%"
  },
  "8": {
-  "az": -30,
-  "_try": 99
+  "lens": "point",
+  "eye": [
+   -107.6,
+   9.4,
+   32.6
+  ],
+  "look": [
+   -110,
+   2,
+   18.4
+  ],
+  "fov": 42,
+  "auto": false,
+  "cut": false,
+  "set": {
+   "JJ": {
+    "place": [
+     -111.25,
+     16.5,
+     180
+    ],
+    "pose": "stand_worried",
+    "face": "surprise",
+    "props": [
+     {
+      "kind": "potion",
+      "hand": "Right"
+     }
+    ]
+   },
+   "SIS": {
+    "place": [
+     -107,
+     17.6,
+     -170
+    ],
+    "pose": "hands_hips",
+    "face": "joy"
+   },
+   "VIL2": {
+    "place": [
+     -94,
+     22,
+     90
+    ],
+    "pose": "trance_walk",
+    "face": "love",
+    "props": [
+     {
+      "kind": "bouquet",
+      "hand": "Right"
+     }
+    ]
+   },
+   "VIL3": {
+    "place": [
+     -126,
+     21,
+     -90
+    ],
+    "pose": "trance_walk",
+    "face": "love",
+    "props": [
+     {
+      "kind": "bouquet",
+      "hand": "Right"
+     }
+    ]
+   }
+  },
+  "acts": {
+   "JJ": [
+    {
+     "t": 0.7,
+     "pose": "jolt_startle",
+     "dur": 0.3,
+     "ease": "smooth"
+    },
+    {
+     "t": 0.8,
+     "face": "fear"
+    }
+   ],
+   "SIS": [
+    {
+     "t": 1.0,
+     "pose": "cop_stop",
+     "dur": 0.3,
+     "ease": "smooth"
+    }
+   ],
+   "VIL2": [
+    {
+     "t": 0,
+     "walk": [
+      [
+       -102.4,
+       20
+      ]
+     ],
+     "dur": 2.3
+    }
+   ],
+   "VIL3": [
+    {
+     "t": 0,
+     "walk": [
+      [
+       -117.4,
+       19.4
+      ]
+     ],
+     "dur": 2.3
+    }
+   ]
+  }
  },
  "_accept": [
   {

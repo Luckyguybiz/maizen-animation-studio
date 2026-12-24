@@ -122,10 +122,17 @@
    },
    "cam": {
     "on": "VIL2",
-    "rig": "wide",
-    "auto": false,
-    "az": 28,
-    "dist": 0.78
+    "eye": [
+     -46.5,
+     4.7,
+     2.6
+    ],
+    "look": [
+     -30,
+     2.6,
+     -1.6
+    ],
+    "fov": 40
    },
    "fx": [
     {
@@ -311,10 +318,17 @@
    },
    "cam": {
     "on": "VIL2",
-    "rig": "medium",
-    "auto": false,
-    "az": 110,
-    "dist": 1
+    "eye": [
+     -48,
+     4.6,
+     3.2
+    ],
+    "look": [
+     -41.2,
+     2.6,
+     -6.8
+    ],
+    "fov": 40
    },
    "fx": [
     {
@@ -596,10 +610,17 @@
    },
    "cam": {
     "on": "COP",
-    "rig": "wide",
-    "auto": false,
-    "az": -28,
-    "dist": 0.78
+    "eye": [
+     -38.4,
+     4.6,
+     5.4
+    ],
+    "look": [
+     -50,
+     2.7,
+     0.2
+    ],
+    "fov": 42
    },
    "fx": [
     {
@@ -1473,14 +1494,19 @@
      "face": "fear",
      "act": [
       {
-       "t": 0.1,
+       "t": 0,
+       "turn": 180,
+       "dur": 0.2
+      },
+      {
+       "t": 0.2,
        "walk": [
         [
-         -42.9,
-         -16.5
+         -43.4,
+         -13
         ]
        ],
-       "dur": 0.9,
+       "dur": 1.2,
        "gait": "run"
       }
      ]
@@ -1495,14 +1521,19 @@
      "face": "surprise",
      "act": [
       {
-       "t": 0.2,
+       "t": 0.1,
+       "turn": 180,
+       "dur": 0.2
+      },
+      {
+       "t": 0.35,
        "walk": [
         [
-         -41.3,
-         -15.8
+         -39.8,
+         -12.6
         ]
        ],
-       "dur": 0.9,
+       "dur": 1.2,
        "gait": "run"
       }
      ]
@@ -1517,14 +1548,14 @@
      "face": "love",
      "act": [
       {
-       "t": 0.5,
+       "t": 0.4,
        "walk": [
         [
-         -43,
-         -9
+         -42.4,
+         -6.4
         ]
        ],
-       "dur": 1.2,
+       "dur": 1.4,
        "gait": "run"
       }
      ]
@@ -1532,10 +1563,17 @@
    },
    "cam": {
     "on": "JJ",
-    "rig": "close",
-    "auto": false,
-    "az": -110,
-    "dist": 0.9
+    "eye": [
+     -41.8,
+     4.6,
+     -16.8
+    ],
+    "look": [
+     -41.6,
+     2.9,
+     -7
+    ],
+    "fov": 48
    },
    "fx": [
     {
@@ -1559,7 +1597,7 @@
     {
      "type": "crumbs",
      "on": "JJ",
-     "t": 0.15,
+     "t": 0.25,
      "tex": "dirt",
      "count": 5,
      "speed": 2.6,
@@ -1571,8 +1609,8 @@
     {
      "type": "kick",
      "on": "JJ",
-     "t": 0.25,
-     "dur": 0.75,
+     "t": 0.35,
+     "dur": 1.05,
      "tex": "dirt",
      "key": "run",
      "auto": true,
@@ -1581,7 +1619,7 @@
     {
      "type": "crumbs",
      "on": "MIK",
-     "t": 0.25,
+     "t": 0.4,
      "tex": "dirt",
      "count": 5,
      "speed": 2.6,
@@ -1591,23 +1629,23 @@
      "seed": 1445
     },
     {
-     "type": "kick",
-     "on": "MIK",
-     "t": 0.35,
-     "dur": 0.75,
+     "type": "crumbs",
+     "on": "COP",
+     "t": 0.45,
      "tex": "dirt",
+     "count": 5,
+     "speed": 2.6,
+     "up": 4.5,
      "key": "run",
      "auto": true,
      "seed": 1446
     },
     {
-     "type": "crumbs",
-     "on": "COP",
-     "t": 0.55,
+     "type": "kick",
+     "on": "MIK",
+     "t": 0.5,
+     "dur": 1.05,
      "tex": "dirt",
-     "count": 5,
-     "speed": 2.6,
-     "up": 4.5,
      "key": "run",
      "auto": true,
      "seed": 1447
@@ -1615,8 +1653,8 @@
     {
      "type": "kick",
      "on": "COP",
-     "t": 0.65,
-     "dur": 1.05,
+     "t": 0.55,
+     "dur": 1.25,
      "tex": "dirt",
      "key": "run",
      "auto": true,
@@ -1625,7 +1663,7 @@
     {
      "type": "dust",
      "on": "JJ",
-     "t": 1,
+     "t": 1.4,
      "tex": "dirt",
      "count": 3,
      "key": "brake",
@@ -1635,7 +1673,7 @@
     {
      "type": "dust",
      "on": "MIK",
-     "t": 1.1,
+     "t": 1.55,
      "tex": "dirt",
      "count": 3,
      "key": "brake",
@@ -1645,7 +1683,7 @@
     {
      "type": "dust",
      "on": "COP",
-     "t": 1.7,
+     "t": 1.8,
      "tex": "dirt",
      "count": 3,
      "key": "brake",

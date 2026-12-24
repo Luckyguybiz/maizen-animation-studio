@@ -486,7 +486,7 @@
    ]
   },
   {
-   "dur": 0.5,
+   "dur": 2,
    "at": [
     0,
     0,
@@ -507,11 +507,11 @@
        "t": 0,
        "walk": [
         [
-         -84,
+         -85,
          0
         ]
        ],
-       "dur": 1.9,
+       "dur": 1.95,
        "gait": "run"
       }
      ]
@@ -529,11 +529,11 @@
        "t": 0,
        "walk": [
         [
-         -81,
-         7.5
+         -82.6,
+         -4
         ]
        ],
-       "dur": 1.9,
+       "dur": 1.95,
        "gait": "run"
       }
      ]
@@ -541,11 +541,17 @@
    },
    "cam": {
     "on": "JJ",
-    "rig": "low",
-    "auto": false,
-    "az": 55,
-    "dist": 0.9,
-    "action": true
+    "eye": [
+     -93,
+     4.6,
+     -5.4
+    ],
+    "look": [
+     -77,
+     2.7,
+     -2
+    ],
+    "fov": 40
    },
    "fx": [
     {
@@ -594,7 +600,7 @@
      "type": "kick",
      "on": "JJ",
      "t": 0.15,
-     "dur": 1.75,
+     "dur": 1.8,
      "tex": "dirt",
      "key": "run",
      "auto": true,
@@ -604,7 +610,7 @@
      "type": "kick",
      "on": "MIK",
      "t": 0.15,
-     "dur": 1.75,
+     "dur": 1.8,
      "tex": "dirt",
      "key": "run",
      "auto": true,
@@ -612,450 +618,6 @@
     }
    ],
    "light": "blocky-plain",
-   "props": [
-    {
-     "kind": "jj_door_w",
-     "at": [
-      -44.75,
-      0,
-      -19.7656
-     ]
-    },
-    {
-     "kind": "jj_door_e",
-     "at": [
-      -40.25,
-      0,
-      -19.7656
-     ]
-    }
-   ]
-  },
-  {
-   "dur": 0.5,
-   "at": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "actors": {
-    "JJ": {
-     "place": [
-      -70,
-      0,
-      90
-     ],
-     "pose": "run_scared",
-     "face": "fear",
-     "act": [
-      {
-       "t": -0.5,
-       "walk": [
-        [
-         -84,
-         0
-        ]
-       ],
-       "dur": 1.9,
-       "gait": "run"
-      }
-     ]
-    },
-    "MIK": {
-     "place": [
-      -67,
-      7.5,
-      90
-     ],
-     "pose": "run_scared",
-     "face": "fear",
-     "act": [
-      {
-       "t": -0.5,
-       "walk": [
-        [
-         -81,
-         7.5
-        ]
-       ],
-       "dur": 1.9,
-       "gait": "run"
-      }
-     ]
-    }
-   },
-   "cam": {
-    "on": "JJ",
-    "rig": "medium",
-    "auto": false,
-    "az": -158,
-    "dist": 0.8,
-    "track": true,
-    "action": true
-   },
-   "light": "blocky-plain",
-   "continued": true,
-   "fx": [
-    {
-     "type": "dust",
-     "on": "MIK",
-     "t": -0.1,
-     "tex": "dirt_path_top",
-     "seed": 655
-    },
-    {
-     "type": "sparkles",
-     "on": "JJ",
-     "t": -0.45,
-     "color": [
-      255,
-      120,
-      200
-     ],
-     "seed": 656
-    },
-    {
-     "type": "crumbs",
-     "on": "JJ",
-     "t": -0.45,
-     "tex": "dirt",
-     "count": 5,
-     "speed": 2.6,
-     "up": 4.5,
-     "key": "run",
-     "auto": true,
-     "seed": 657
-    },
-    {
-     "type": "crumbs",
-     "on": "MIK",
-     "t": -0.45,
-     "tex": "dirt",
-     "count": 5,
-     "speed": 2.6,
-     "up": 4.5,
-     "key": "run",
-     "auto": true,
-     "seed": 658
-    },
-    {
-     "type": "kick",
-     "on": "JJ",
-     "t": -0.35,
-     "dur": 1.75,
-     "tex": "dirt",
-     "key": "run",
-     "auto": true,
-     "seed": 659
-    },
-    {
-     "type": "kick",
-     "on": "MIK",
-     "t": -0.35,
-     "dur": 1.75,
-     "tex": "dirt",
-     "key": "run",
-     "auto": true,
-     "seed": 660
-    }
-   ],
-   "props": [
-    {
-     "kind": "jj_door_w",
-     "at": [
-      -44.75,
-      0,
-      -19.7656
-     ]
-    },
-    {
-     "kind": "jj_door_e",
-     "at": [
-      -40.25,
-      0,
-      -19.7656
-     ]
-    }
-   ]
-  },
-  {
-   "dur": 0.5,
-   "at": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "actors": {
-    "JJ": {
-     "place": [
-      -70,
-      0,
-      90
-     ],
-     "pose": "run_scared",
-     "face": "fear",
-     "act": [
-      {
-       "t": -1,
-       "walk": [
-        [
-         -84,
-         0
-        ]
-       ],
-       "dur": 1.9,
-       "gait": "run"
-      }
-     ]
-    },
-    "MIK": {
-     "place": [
-      -67,
-      7.5,
-      90
-     ],
-     "pose": "run_scared",
-     "face": "fear",
-     "act": [
-      {
-       "t": -1,
-       "walk": [
-        [
-         -81,
-         7.5
-        ]
-       ],
-       "dur": 1.9,
-       "gait": "run"
-      }
-     ]
-    }
-   },
-   "cam": {
-    "on": "JJ",
-    "rig": "medium",
-    "auto": false,
-    "az": 80,
-    "dist": 0.8,
-    "track": true,
-    "action": true
-   },
-   "light": "blocky-plain",
-   "continued": true,
-   "fx": [
-    {
-     "type": "dust",
-     "on": "MIK",
-     "t": -0.6,
-     "tex": "dirt_path_top",
-     "seed": 655
-    },
-    {
-     "type": "sparkles",
-     "on": "JJ",
-     "t": -0.95,
-     "color": [
-      255,
-      120,
-      200
-     ],
-     "seed": 656
-    },
-    {
-     "type": "crumbs",
-     "on": "JJ",
-     "t": -0.95,
-     "tex": "dirt",
-     "count": 5,
-     "speed": 2.6,
-     "up": 4.5,
-     "key": "run",
-     "auto": true,
-     "seed": 657
-    },
-    {
-     "type": "crumbs",
-     "on": "MIK",
-     "t": -0.95,
-     "tex": "dirt",
-     "count": 5,
-     "speed": 2.6,
-     "up": 4.5,
-     "key": "run",
-     "auto": true,
-     "seed": 658
-    },
-    {
-     "type": "kick",
-     "on": "JJ",
-     "t": -0.85,
-     "dur": 1.75,
-     "tex": "dirt",
-     "key": "run",
-     "auto": true,
-     "seed": 659
-    },
-    {
-     "type": "kick",
-     "on": "MIK",
-     "t": -0.85,
-     "dur": 1.75,
-     "tex": "dirt",
-     "key": "run",
-     "auto": true,
-     "seed": 660
-    }
-   ],
-   "props": [
-    {
-     "kind": "jj_door_w",
-     "at": [
-      -44.75,
-      0,
-      -19.7656
-     ]
-    },
-    {
-     "kind": "jj_door_e",
-     "at": [
-      -40.25,
-      0,
-      -19.7656
-     ]
-    }
-   ]
-  },
-  {
-   "dur": 0.5,
-   "at": [
-    0,
-    0,
-    0,
-    0
-   ],
-   "actors": {
-    "JJ": {
-     "place": [
-      -70,
-      0,
-      90
-     ],
-     "pose": "run_scared",
-     "face": "fear",
-     "act": [
-      {
-       "t": -1.5,
-       "walk": [
-        [
-         -84,
-         0
-        ]
-       ],
-       "dur": 1.9,
-       "gait": "run"
-      }
-     ]
-    },
-    "MIK": {
-     "place": [
-      -67,
-      7.5,
-      90
-     ],
-     "pose": "run_scared",
-     "face": "fear",
-     "act": [
-      {
-       "t": -1.5,
-       "walk": [
-        [
-         -81,
-         7.5
-        ]
-       ],
-       "dur": 1.9,
-       "gait": "run"
-      }
-     ]
-    }
-   },
-   "cam": {
-    "on": "JJ",
-    "rig": "medium",
-    "auto": false,
-    "az": -24,
-    "dist": 0.8,
-    "track": true,
-    "action": true
-   },
-   "light": "blocky-plain",
-   "continued": true,
-   "fx": [
-    {
-     "type": "dust",
-     "on": "MIK",
-     "t": -1.1,
-     "tex": "dirt_path_top",
-     "seed": 655
-    },
-    {
-     "type": "sparkles",
-     "on": "JJ",
-     "t": -1.45,
-     "color": [
-      255,
-      120,
-      200
-     ],
-     "seed": 656
-    },
-    {
-     "type": "crumbs",
-     "on": "JJ",
-     "t": -1.45,
-     "tex": "dirt",
-     "count": 5,
-     "speed": 2.6,
-     "up": 4.5,
-     "key": "run",
-     "auto": true,
-     "seed": 657
-    },
-    {
-     "type": "crumbs",
-     "on": "MIK",
-     "t": -1.45,
-     "tex": "dirt",
-     "count": 5,
-     "speed": 2.6,
-     "up": 4.5,
-     "key": "run",
-     "auto": true,
-     "seed": 658
-    },
-    {
-     "type": "kick",
-     "on": "JJ",
-     "t": -1.35,
-     "dur": 1.75,
-     "tex": "dirt",
-     "key": "run",
-     "auto": true,
-     "seed": 659
-    },
-    {
-     "type": "kick",
-     "on": "MIK",
-     "t": -1.35,
-     "dur": 1.75,
-     "tex": "dirt",
-     "key": "run",
-     "auto": true,
-     "seed": 660
-    }
-   ],
    "props": [
     {
      "kind": "jj_door_w",
@@ -1153,16 +715,16 @@
    "cam": {
     "on": "SIS",
     "eye": [
-     -53,
-     3.4,
-     13
+     -71,
+     4.6,
+     5
     ],
     "look": [
-     -58,
-     2.4,
-     0.5
+     -57,
+     2.6,
+     0
     ],
-    "fov": 62
+    "fov": 42
    },
    "fx": [
     {
@@ -1175,13 +737,13 @@
       30,
       160
      ],
-     "seed": 1179
+     "seed": 786
     },
     {
      "type": "crit",
      "on": "COP",
      "t": 1.1,
-     "seed": 1180
+     "seed": 787
     },
     {
      "type": "crumbs",
@@ -1193,7 +755,7 @@
      "up": 4.5,
      "key": "run",
      "auto": true,
-     "seed": 1181
+     "seed": 788
     },
     {
      "type": "crumbs",
@@ -1205,7 +767,7 @@
      "up": 4.5,
      "key": "run",
      "auto": true,
-     "seed": 1182
+     "seed": 789
     },
     {
      "type": "kick",
@@ -1215,7 +777,7 @@
      "tex": "dirt",
      "key": "run",
      "auto": true,
-     "seed": 1183
+     "seed": 790
     },
     {
      "type": "kick",
@@ -1225,7 +787,7 @@
      "tex": "dirt",
      "key": "run",
      "auto": true,
-     "seed": 1184
+     "seed": 791
     },
     {
      "type": "dust",
@@ -1235,7 +797,7 @@
      "count": 3,
      "key": "brake",
      "auto": true,
-     "seed": 1185
+     "seed": 792
     },
     {
      "type": "dust",
@@ -1245,7 +807,7 @@
      "count": 3,
      "key": "brake",
      "auto": true,
-     "seed": 1186
+     "seed": 793
     }
    ],
    "light": "blocky-plain",
@@ -1297,7 +859,7 @@
     "on": "SIS",
     "rig": "face",
     "auto": false,
-    "az": -14,
+    "az": 14,
     "dist": 1.1,
     "aim": -0.45
    },
@@ -1354,7 +916,7 @@
     "on": "SIS",
     "rig": "close",
     "auto": false,
-    "az": 20,
+    "az": -20,
     "dist": 0.9
    },
    "light": "blocky-plain",
@@ -1411,7 +973,7 @@
     "on": "SIS",
     "rig": "face",
     "auto": false,
-    "az": -14,
+    "az": 14,
     "dist": 1.1,
     "aim": -0.45
    },
@@ -1456,11 +1018,31 @@
       90
      ],
      "pose": "stand_worried",
-     "face": "fear",
+     "face": "worry",
      "act": [
       {
        "t": 0.1,
-       "face": "worry"
+       "pose": "stand_worried",
+       "dur": 0.3,
+       "ease": "smooth"
+      },
+      {
+       "t": 0.6,
+       "pose": "open_palms_explain",
+       "dur": 0.3,
+       "ease": "smooth"
+      },
+      {
+       "t": 1.7,
+       "pose": "hands_hips",
+       "dur": 0.3,
+       "ease": "smooth"
+      },
+      {
+       "t": 2.4,
+       "pose": "head_tilt_curious",
+       "dur": 0.3,
+       "ease": "smooth"
       }
      ]
     },
@@ -1476,10 +1058,17 @@
    },
    "cam": {
     "on": "MIK",
-    "rig": "medium",
-    "auto": false,
-    "az": 40,
-    "dist": 1
+    "eye": [
+     -86.191,
+     4.5,
+     8.988
+    ],
+    "look": [
+     -81,
+     3.8,
+     7.5
+    ],
+    "fov": 40
    },
    "fx": [
     {
@@ -1491,7 +1080,7 @@
       120,
       200
      ],
-     "seed": 1703
+     "seed": 1310
     }
    ],
    "light": "blocky-plain",
@@ -1607,7 +1196,7 @@
       120,
       200
      ],
-     "seed": 1834
+     "seed": 1441
     },
     {
      "type": "crumbs",
@@ -1619,7 +1208,7 @@
      "up": 4.5,
      "key": "run",
      "auto": true,
-     "seed": 1835
+     "seed": 1442
     },
     {
      "type": "kick",
@@ -1629,7 +1218,7 @@
      "tex": "dirt",
      "key": "run",
      "auto": true,
-     "seed": 1836
+     "seed": 1443
     },
     {
      "type": "crumbs",
@@ -1641,7 +1230,7 @@
      "up": 4.5,
      "key": "run",
      "auto": true,
-     "seed": 1837
+     "seed": 1444
     },
     {
      "type": "kick",
@@ -1651,7 +1240,7 @@
      "tex": "dirt",
      "key": "run",
      "auto": true,
-     "seed": 1838
+     "seed": 1445
     }
    ],
    "light": "blocky-plain",
@@ -1735,7 +1324,7 @@
  "lens": "hold",
  "accept": [
   {
-   "gap": "slide COP@9",
+   "gap": "slide COP@6",
    "why": "сестра на бегу сшибает полицейского заклятием, он падает навзничь: ступни уезжают при падении"
   },
   {
@@ -1747,19 +1336,19 @@
    "why": "герой остановился после бега и встаёт из позы бега в жест: ступни переставляются на месте"
   },
   {
-   "gap": "slide SIS@10",
+   "gap": "slide SIS@7",
    "why": "герой остановился после бега и встаёт из позы бега в жест: ступни переставляются на месте"
   },
   {
-   "gap": "slide SIS@11",
+   "gap": "slide SIS@8",
    "why": "герой остановился после бега и встаёт из позы бега в жест: ступни переставляются на месте"
   },
   {
-   "gap": "slide SIS@12",
+   "gap": "slide SIS@9",
    "why": "герой остановился после бега и встаёт из позы бега в жест: ступни переставляются на месте"
   },
   {
-   "gap": "slide MIK@13",
+   "gap": "slide MIK@10",
    "why": "герой остановился после бега и встаёт из позы бега в жест: ступни переставляются на месте"
   }
  ],
@@ -1771,20 +1360,14 @@
  ],
  "_notes": [
   "план 3: длинный план с репликой разрезан на 1.50 с ракурсом medium",
-  "план 5: бег разрезан на 0.50 с ракурсом behind",
-  "план 6: бег разрезан на 1.00 с ракурсом side",
-  "план 7: бег разрезан на 1.50 с ракурсом full",
-  "план 10: длинный план с репликой разрезан на 1.50 с ракурсом medium",
-  "план 11: длинный план с репликой разрезан на 3.20 с ракурсом close"
+  "план 7: длинный план с репликой разрезан на 1.50 с ракурсом medium",
+  "план 8: длинный план с репликой разрезан на 3.20 с ракурсом close"
  ],
  "_beatOf": [
   0,
   1,
   2,
   2,
-  3,
-  3,
-  3,
   3,
   4,
   5,

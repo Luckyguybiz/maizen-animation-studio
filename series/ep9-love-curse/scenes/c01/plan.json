@@ -76,54 +76,91 @@
     "JJ": {
      "place": [
       -42.5,
-      -25,
-      180
+      -23.2,
+      0
      ],
      "pose": "stand_neutral",
      "face": "calm",
      "act": [
       {
        "t": 0,
-       "walk": [
-        [
-         -42.5,
-         -24.6
-        ]
-       ],
-       "dur": 0.5,
-       "gait": "run"
+       "face": "fear"
       },
       {
-       "t": 0.5,
-       "pose": "reach_window",
-       "dur": 0.35,
+       "t": 0,
+       "pose": "power_spread",
+       "dur": 0.05,
        "ease": "smooth"
+      },
+      {
+       "t": 0.15,
+       "cycle": "shake",
+       "cdur": 0.6
+      },
+      {
+       "t": 0.9,
+       "walk": [
+        [
+         -42.6,
+         -25.4
+        ]
+       ],
+       "dur": 0.3
+      },
+      {
+       "t": 0.95,
+       "pose": "jolt_startle",
+       "dur": 0.3,
+       "ease": "smooth"
+      },
+      {
+       "t": 1.25,
+       "turn": 170,
+       "dur": 0.3
       }
      ]
     },
     "MIK": {
      "place": [
-      -47,
-      -29,
-      180
+      -47.4,
+      -26.4,
+      -20
      ],
      "pose": "stand_worried",
-     "face": "worry"
+     "face": "worry",
+     "act": [
+      {
+       "t": 0,
+       "face": "fear"
+      },
+      {
+       "t": 0.3,
+       "pose": "flinch",
+       "dur": 0.3,
+       "ease": "smooth"
+      },
+      {
+       "t": 1,
+       "pose": "scared_hands_up",
+       "dur": 0.3,
+       "ease": "smooth"
+      }
+     ]
     }
    },
    "cam": {
     "on": "JJ",
     "eye": [
-     -36.8,
-     5.6,
-     -36.2
+     -42.2,
+     4.8,
+     -33.6
     ],
     "look": [
-     -42.5,
-     3,
-     -22.5
+     -43.6,
+     2.9,
+     -23
     ],
-    "fov": 55
+    "fov": 40
    },
    "fx": [
     {
@@ -138,36 +175,20 @@
      "seed": 131
     },
     {
-     "type": "crumbs",
+     "type": "sweat",
      "on": "JJ",
-     "t": 0.05,
-     "tex": "dirt",
-     "count": 5,
-     "speed": 2.6,
-     "up": 4.5,
-     "key": "run",
+     "t": 0,
+     "key": "face fear",
      "auto": true,
      "seed": 132
     },
     {
-     "type": "kick",
-     "on": "JJ",
-     "t": 0.15,
-     "dur": 0.35,
-     "tex": "dirt",
-     "key": "run",
+     "type": "sweat",
+     "on": "MIK",
+     "t": 0,
+     "key": "face fear",
      "auto": true,
      "seed": 133
-    },
-    {
-     "type": "dust",
-     "on": "JJ",
-     "t": 0.5,
-     "tex": "dirt",
-     "count": 3,
-     "key": "brake",
-     "auto": true,
-     "seed": 134
     }
    ],
    "light": "blocky-plain",
@@ -321,15 +342,29 @@
     "JJ": {
      "place": [
       -42.5,
-      -24.6,
-      -180
+      -24.2,
+      180
      ],
-     "pose": "reach_window",
-     "face": "calm",
+     "pose": "stand_worried",
+     "face": "fear",
      "act": [
       {
        "t": 0.1,
-       "face": "fear"
+       "pose": "recoil_back",
+       "dur": 0.3,
+       "ease": "smooth"
+      },
+      {
+       "t": 1.1,
+       "pose": "open_palms_explain",
+       "dur": 0.3,
+       "ease": "smooth"
+      },
+      {
+       "t": 2.2,
+       "pose": "scared_hands_up",
+       "dur": 0.3,
+       "ease": "smooth"
       }
      ]
     }
@@ -338,15 +373,15 @@
     "on": "JJ",
     "eye": [
      -42.5,
-     4.2,
-     -17.2
+     4.4,
+     -17
     ],
     "look": [
-     -42.5,
-     3.6,
-     -22.5
+     -42.6,
+     3.7,
+     -24.4
     ],
-    "fov": 40,
+    "fov": 42,
     "punch": 0.2,
     "punch_t": 0.3
    },
@@ -361,14 +396,6 @@
       200
      ],
      "seed": 393
-    },
-    {
-     "type": "sweat",
-     "on": "JJ",
-     "t": 0.1,
-     "key": "face fear",
-     "auto": true,
-     "seed": 394
     }
    ],
    "light": "blocky-plain",
@@ -409,39 +436,44 @@
     "JJ": {
      "place": [
       -42.5,
-      -24.6,
-      -180
+      -23.2,
+      0
      ],
-     "pose": "reach_window",
+     "pose": "power_spread",
      "face": "fear",
      "act": [
       {
-       "t": 0.1,
-       "pose": "push_hands",
-       "dur": 0.35,
-       "ease": "smooth"
+       "t": 0.65,
+       "cycle": "shake",
+       "cdur": 0.7
       }
      ]
     },
     "MIK": {
      "place": [
-      -47,
-      -29,
-      180
+      -46,
+      -23.6,
+      -13
      ],
-     "pose": "stand_worried",
-     "face": "worry",
+     "pose": "squeezed",
+     "face": "fear",
      "act": [
       {
-       "t": 0.2,
-       "walk": [
-        [
-         -44,
-         -27
-        ]
-       ],
-       "dur": 0.6,
-       "gait": "run"
+       "t": 0.1,
+       "pose": "push_hands",
+       "dur": 0.3,
+       "ease": "smooth"
+      },
+      {
+       "t": 0.7,
+       "cycle": "shake",
+       "cdur": 0.6
+      },
+      {
+       "t": 0.9,
+       "pose": "flinch",
+       "dur": 0.3,
+       "ease": "smooth"
       }
      ]
     }
@@ -449,16 +481,16 @@
    "cam": {
     "on": "JJ",
     "eye": [
-     -36.8,
-     5.6,
-     -36.2
+     -41.8,
+     4.6,
+     -31.4
     ],
     "look": [
-     -42.5,
-     3,
-     -22.5
+     -43.8,
+     2.9,
+     -23.2
     ],
-    "fov": 55,
+    "fov": 40,
     "shake": 0.3,
     "shake_t": 0.7
    },
@@ -473,38 +505,6 @@
       200
      ],
      "seed": 524
-    },
-    {
-     "type": "crumbs",
-     "on": "MIK",
-     "t": 0.25,
-     "tex": "dirt",
-     "count": 5,
-     "speed": 2.6,
-     "up": 4.5,
-     "key": "run",
-     "auto": true,
-     "seed": 525
-    },
-    {
-     "type": "kick",
-     "on": "MIK",
-     "t": 0.35,
-     "dur": 0.45,
-     "tex": "dirt",
-     "key": "run",
-     "auto": true,
-     "seed": 526
-    },
-    {
-     "type": "dust",
-     "on": "MIK",
-     "t": 0.8,
-     "tex": "dirt",
-     "count": 3,
-     "key": "brake",
-     "auto": true,
-     "seed": 527
     }
    ],
    "light": "blocky-plain",
@@ -538,16 +538,51 @@
    "actors": {
     "MIK": {
      "place": [
-      -44,
-      -27,
-      -123.69
+      -46,
+      -23.6,
+      -13
      ],
-     "pose": "stand_worried",
-     "face": "worry",
+     "pose": "squeezed",
+     "face": "fear",
      "act": [
       {
-       "t": 0.1,
-       "face": "fear"
+       "t": 0.3,
+       "pose": "flinch",
+       "dur": 0.3,
+       "ease": "smooth"
+      },
+      {
+       "t": 1,
+       "pose": "open_palms_explain",
+       "dur": 0.3,
+       "ease": "smooth"
+      },
+      {
+       "t": 2.1,
+       "pose": "jolt_startle",
+       "dur": 0.3,
+       "ease": "smooth"
+      }
+     ]
+    },
+    "JJ": {
+     "place": [
+      -42.5,
+      -23.2,
+      0
+     ],
+     "pose": "power_spread",
+     "face": "fear",
+     "act": [
+      {
+       "t": 0.4,
+       "cycle": "shake",
+       "cdur": 0.6
+      },
+      {
+       "t": 1.7,
+       "cycle": "shake",
+       "cdur": 0.6
       }
      ]
     }
@@ -555,24 +590,27 @@
    "cam": {
     "on": "MIK",
     "eye": [
-     -46.6,
-     4.3,
-     -22.6
+     -45.564,
+     4.5,
+     -28.581
     ],
     "look": [
-     -44.2,
-     3.4,
-     -27
+     -46,
+     3.8,
+     -23.6
     ],
-    "fov": 45
+    "fov": 46
    },
    "fx": [
     {
-     "type": "sweat",
-     "on": "MIK",
-     "t": 0.1,
-     "key": "face fear",
-     "auto": true,
+     "type": "sparkles",
+     "on": "JJ",
+     "t": 0.05,
+     "color": [
+      255,
+      120,
+      200
+     ],
      "seed": 655
     }
    ],
@@ -612,27 +650,27 @@
     "JJ": {
      "place": [
       -42.5,
-      -24.6,
-      -180
+      -23.2,
+      0
      ],
-     "pose": "push_hands",
+     "pose": "power_spread",
      "face": "fear",
      "act": [
       {
-       "t": 0.2,
+       "t": 0.25,
        "walk": [
         [
-         -46,
-         -30
+         -40.6,
+         -30.6
         ]
        ],
-       "dur": 0.5,
+       "dur": 0.7,
        "gait": "run"
       },
       {
-       "t": 0.7,
+       "t": 1,
        "pose": "scared_hands_up",
-       "dur": 0.35,
+       "dur": 0.3,
        "ease": "smooth"
       }
      ]
@@ -653,29 +691,20 @@
      ],
      "act": [
       {
-       "t": 0,
-       "pose": "stand_neutral",
-       "dur": 0.05
-      },
-      {
        "t": 0.6,
        "walk": [
-        [
-         -43.1,
-         -19
-        ],
         [
          -43.4,
          -23.5
         ]
        ],
-       "dur": 0.8,
+       "dur": 0.5,
        "gait": "run"
       },
       {
        "t": 1.1,
        "pose": "fall_forward",
-       "dur": 0.35,
+       "dur": 0.3,
        "ease": "smooth"
       }
      ]
@@ -696,57 +725,48 @@
      ],
      "act": [
       {
-       "t": 0,
-       "pose": "stand_neutral",
-       "dur": 0.05
-      },
-      {
        "t": 0.45,
        "walk": [
-        [
-         -41.9,
-         -19
-        ],
         [
          -41.6,
          -24.5
         ]
        ],
-       "dur": 0.8,
+       "dur": 0.55,
        "gait": "run"
       },
       {
        "t": 1,
        "pose": "fall_forward",
-       "dur": 0.35,
+       "dur": 0.3,
        "ease": "smooth"
       }
      ]
     },
     "MIK": {
      "place": [
-      -44,
-      -27,
-      -123.69
+      -46,
+      -23.6,
+      -13
      ],
-     "pose": "stand_worried",
+     "pose": "squeezed",
      "face": "fear",
      "act": [
       {
-       "t": 0.2,
+       "t": 0.25,
        "walk": [
         [
-         -49.5,
-         -31
+         -45.4,
+         -30.4
         ]
        ],
-       "dur": 0.5,
+       "dur": 0.7,
        "gait": "run"
       },
       {
-       "t": 0.7,
+       "t": 1,
        "pose": "scared_hands_up",
-       "dur": 0.35,
+       "dur": 0.3,
        "ease": "smooth"
       }
      ]
@@ -755,16 +775,16 @@
    "cam": {
     "on": "JJ",
     "eye": [
-     -36.8,
-     5.6,
-     -36.2
+     -42.6,
+     4.9,
+     -36
     ],
     "look": [
-     -44,
+     -43.2,
      2.5,
-     -25
+     -24.6
     ],
-    "fov": 62,
+    "fov": 48,
     "shake": 0.5,
     "shake_t": 0.4
    },
@@ -790,7 +810,7 @@
     {
      "type": "crumbs",
      "on": "JJ",
-     "t": 0.25,
+     "t": 0.3,
      "tex": "dirt",
      "count": 5,
      "speed": 2.6,
@@ -802,7 +822,7 @@
     {
      "type": "crumbs",
      "on": "MIK",
-     "t": 0.25,
+     "t": 0.3,
      "tex": "dirt",
      "count": 5,
      "speed": 2.6,
@@ -814,8 +834,8 @@
     {
      "type": "kick",
      "on": "JJ",
-     "t": 0.35,
-     "dur": 0.35,
+     "t": 0.4,
+     "dur": 0.55,
      "tex": "dirt",
      "key": "run",
      "auto": true,
@@ -824,8 +844,8 @@
     {
      "type": "kick",
      "on": "MIK",
-     "t": 0.35,
-     "dur": 0.35,
+     "t": 0.4,
+     "dur": 0.55,
      "tex": "dirt",
      "key": "run",
      "auto": true,
@@ -847,7 +867,7 @@
      "type": "kick",
      "on": "VIL2",
      "t": 0.6,
-     "dur": 0.65,
+     "dur": 0.4,
      "tex": "dirt",
      "key": "run",
      "auto": true,
@@ -866,19 +886,19 @@
      "seed": 794
     },
     {
-     "type": "dust",
-     "on": "JJ",
-     "t": 0.7,
+     "type": "kick",
+     "on": "COP",
+     "t": 0.75,
+     "dur": 0.35,
      "tex": "dirt",
-     "count": 3,
-     "key": "brake",
+     "key": "run",
      "auto": true,
      "seed": 795
     },
     {
      "type": "dust",
-     "on": "MIK",
-     "t": 0.7,
+     "on": "JJ",
+     "t": 0.95,
      "tex": "dirt",
      "count": 3,
      "key": "brake",
@@ -886,19 +906,19 @@
      "seed": 796
     },
     {
-     "type": "kick",
-     "on": "COP",
-     "t": 0.75,
-     "dur": 0.65,
+     "type": "dust",
+     "on": "MIK",
+     "t": 0.95,
      "tex": "dirt",
-     "key": "run",
+     "count": 3,
+     "key": "brake",
      "auto": true,
      "seed": 797
     },
     {
      "type": "dust",
      "on": "VIL2",
-     "t": 1.25,
+     "t": 1,
      "tex": "dirt",
      "count": 3,
      "key": "brake",
@@ -908,7 +928,7 @@
     {
      "type": "dust",
      "on": "COP",
-     "t": 1.4,
+     "t": 1.1,
      "tex": "dirt",
      "count": 3,
      "key": "brake",
@@ -1052,7 +1072,8 @@
   }
  ],
  "_notes": [
-  "план 5: поза push_hands у JJ держится 4.5 с и дальше (с 6.5 с), через реплики MIK: верни позу после действия (pose rest) или poseBack в опциях стейджера"
+  "план 2: поза scared_hands_up у MIK держится 5.4 с и дальше (с 1.0 с), через реплики JJ: верни позу после действия (pose rest) или poseBack в опциях стейджера",
+  "план 4: поза power_spread у JJ держится 4.6 с и дальше (с 6.4 с), через реплики MIK: верни позу после действия (pose rest) или poseBack в опциях стейджера"
  ],
  "_beatOf": [
   0,

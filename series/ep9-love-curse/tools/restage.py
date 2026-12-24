@@ -81,12 +81,12 @@ def c09():
             'acts': {'JJ': [face(0.2, 'joy'), pose(0.25, 'point_side_happy'), pose(1.7, 'cheer_arms_up'), {'t': 1.8, 'lift': 0.9, 'dur': 0.45}],
                      'MIK': [face(1.2, 'joy'), pose(1.3, 'hands_hips'), pose(2.4, 'fist_pump')]}},
         6: {**lens((-92.2, 4.4, -19), (-96.8, 2.7, 4), 44), 'cast': ['JJ', 'MIK'],
-            'set': {'JJ': at((-99, 13, 0), 'run_scared', 'joy'), 'MIK': at((-96.4, 15.5, 0), 'run_scared', 'joy')},
-            'acts': {'JJ': [walk(0, 1.9, (-97.5, 2), (-95.5, -9), run=True)], 'MIK': [walk(0, 1.9, (-95, 4), (-92.6, -7), run=True)]}},
+            'set': {'JJ': at((-98.6, 13, 0), 'run_scared', 'joy'), 'MIK': at((-95.6, 15.5, 0), 'run_scared', 'joy')},
+            'acts': {'JJ': [walk(0, 1.9, (-98.4, 2), (-96.8, -10), run=True)], 'MIK': [walk(0, 1.9, (-95.7, -6.4), (-94, -10), run=True)]}},
         7: {**front((-138, -18, -90), 18, 6.4, 42, ly=3.4)},
-        8: {**front(out, 16, 5.4, 40), 'set': {'MIK': at(out, 'stand_worried', 'worry'), 'VIL5': at((-138, -18, -90), 'trance_walk', 'love'), 'VIL3': at((-142, -14.2, -90), 'trance_walk', 'love'), 'VIL4': at((-142.4, -21.8, -90), 'trance_walk', 'love')}, 'cast': ['MIK', 'VIL3', 'VIL4', 'VIL5'],
+        8: {**front(out, 16, 5.4, 40), 'set': {'MIK': at(out, 'stand_worried', 'worry'), 'VIL5': at((-138, -16.4, -90), 'trance_walk', 'love'), 'VIL3': at((-142, -12.6, -90), 'trance_walk', 'love'), 'VIL4': at((-142.8, -19.4, -90), 'trance_walk', 'love')}, 'cast': ['MIK', 'VIL3', 'VIL4', 'VIL5'],
             'cut': [cut(3.5, 'VIL5', lens((-126, 4.6, -20.5), (-139, 2.7, -17.4), 38))],
-            'acts': {'VIL5': [walk(3.3, 2.2, (-131.5, -18.4))], 'VIL3': [walk(3.5, 2.0, (-134.6, -14.6))], 'VIL4': [walk(3.4, 2.1, (-135, -21.6))],
+            'acts': {'VIL5': [walk(3.3, 2.2, (-131.5, -16.4))], 'VIL3': [walk(3.5, 2.0, (-134.6, -12.8))], 'VIL4': [walk(3.4, 2.1, (-135, -19.6))],
                      'MIK': [pose(0.5, 'look_over_shoulder', 0.4), pose(1.3, 'stand_worried'), pose(1.7, 'open_palms_explain'), face(2.4, 'fear'), pose(2.5, 'scared_hands_up')]}},
     }
 
@@ -99,7 +99,7 @@ def c10():
     near = lambda who, az, d=5.6, **k: front(who, az, d, 40, **k)
     sleep = [{'t': 0.1, 'do': 'snore'}, {'t': 0, 'eyes': 'closed'}]
     return {
-        '_put': {'VIL': [*vil], 'JJ': [-101, -25.6, -90], 'MIK': [-105.5, -26.6, -90], 'VIL2': [-100.5, -8.5, -150]},
+        '_put': {'VIL': [*vil], 'JJ': [-101, -25.6, -90], 'MIK': [-105.5, -26.6, -90], 'VIL2': [-97.8, -9, -150]},
         0: {**lens((-86, 5.2, -9.8), (-89.4, 2.8, -25.4), 40),
             'acts': {'JJ': [walk(0, 1.15, jj[:2], run=True), {'t': 1.2, 'turn': -90, 'dur': 0.3}, pose(1.45, 'duck_peek')],
                      'MIK': [walk(0.1, 1.25, mik[:2], run=True), {'t': 1.4, 'turn': -90, 'dur': 0.3}, pose(1.65, 'duck_peek')], 'VIL': sleep}, 'dur': 2.4},
@@ -128,13 +128,13 @@ def c12():
     return {
         '_put': {'JJ': [178, -176, 0], 'MIK': [174, -174.5, 0], 'CHK1': [185.5, -187, 60], 'CHK2': [169.5, -184, -60], 'CHK3': [188, -190, 90]},
         0: {**lens((177.4, 3.9, -212.5), (176.8, 2.5, -194), 40),
-            'acts': {'JJ': [walk(0, 1.75, jj[:2], run=True), {'t': 0.35, 'lift': 1.2, 'dur': 0.5}, {'t': 1.75, 'turn': 180, 'dur': 0.35}],
+            'acts': {'JJ': [walk(0, 1.25, (178.8, -197.6), run=True), {'t': 1.25, 'move': [0.2, -5.9], 'dur': 0.5}, {'t': 1.2, 'lift': 3.8, 'dur': 0.6}, {'t': 1.8, 'turn': 180, 'dur': 0.35}],
                      'MIK': [walk(0.05, 1.75, mik[:2], run=True), {'t': 0.5, 'lift': 1.2, 'dur': 0.5}, {'t': 1.85, 'turn': 180, 'dur': 0.35}]}},
         1: {**front(jj, -16, 5.2, 40), 'set': {'JJ': at(jj, 'duck_peek', 'worry')},
             'acts': {'JJ': [pose(0.3, 'hands_up_small'), pose(1.3, 'look_over_shoulder', 0.4), pose(2.2, 'duck_peek'), face(2.3, 'calm'), pose(2.6, 'arms_crossed_smug')]}},
         2: {**lens((179.6, 2.5, -195.4), (184.6, 1.0, -187.2), 40), 'cast': ['CHK1', 'CHK2', 'CHK3']},
-        3: {**lens((178.4, 4.4, -183.6), (178, 2.5, -196.8), 42), 'set': {'JJ': at(jj, 'sneak', 'worry')},
-            'acts': {'JJ': [walk(0.1, 1.9, (177.4, -194.6))], 'CHK1': [walk(0.3, 1.7, (180.6, -195.6))], 'CHK2': [walk(0.4, 1.7, (173.8, -195))], 'CHK3': [walk(0.5, 1.7, (183.6, -197))]}},
+        3: {**lens((178.4, 4.4, -183.6), (178, 2.5, -196.8), 42), 'set': {'JJ': at((176.2, -198.8, 180), 'sneak', 'worry')},
+            'acts': {'JJ': [walk(0.1, 1.9, (177.4, -194.6))], 'CHK1': [walk(0.3, 1.7, (180.6, -195.6))], 'CHK2': [walk(0.4, 1.7, (173.8, -195))], 'CHK3': [walk(0.5, 1.7, (185.4, -194.6))]}},
         4: {**front(mik, 14, 5.2, 40), 'set': {'MIK': at(mik, 'stand_smile', 'laugh')},
             'acts': {'MIK': [pose(0.2, 'hands_up_small'), pose(1.3, 'point_side_happy'), pose(2.7, 'laugh_bend')]}},
         5: {**lens((180.6, 4.4, -186.2), (174.6, 2.4, -192), 44), 'dist': 1, 'set': {'JJ': at((177.4, -194.6, 140), 'stand_worried', 'worry'), 'FARM': at((163.5, -186.5, -60), 'stand_neutral', 'calm', 'pumpkin')},
@@ -151,14 +151,14 @@ def c12():
 
 
 def c13():
-    jj, mik = (1172.7, 46.25, -170), (1175.3, 46.25, 172)
+    jj, mik = (1172.4, 46.25, -170), (1175.6, 46.25, 172)
     two = lens((1174.6, 4.6, 52.2), (1174, 3.6, 46.25), 46)
     away = (1169, 43.6, -90)
     return {
         0: {**lens((1183.5, 5.2, 49.6), (1168.5, 2.5, 45), 42),
             'acts': {'JJ': [walk(0, 1.3, away[:2], run=True), pose(1.4, 'point_side_happy'), face(1.4, 'joy')], 'MIK': [walk(0.1, 1.3, (1166.6, 48), run=True), pose(1.6, 'stand_neutral')]}},
         1: {**front(away, -46, 5.2, 40), 'set': {'JJ': at(away, 'stand_smile', 'joy')}, 'cut': False,
-            'acts': {'JJ': [pose(0.1, 'point_forward'), pose(1.2, 'fist_pump'), pose(2.0, 'hands_up_small')]}},
+            'acts': {'JJ': [pose(0.1, 'point_forward'), pose(1.2, 'cheer_arms_up'), pose(2.0, 'hands_up_small')]}},
         2: {**lens((1183, 5.4, 50.8), (1172.6, 2.5, 45.6), 38), 'set': {'JJ': at(away, 'run_scared', 'joy'), 'MIK': at((1166.6, 48, -90), 'run_scared', 'fear')},
             'acts': {'JJ': [walk(0.1, 0.55, jj[:2]), {'t': 0.1, 'lift': 1.9, 'dur': 0.55}, {'t': 0.75, 'turn': -60, 'dur': 0.25}, pose(1.2, 'duck_peek')],
                      'MIK': [walk(0.45, 0.65, mik[:2]), {'t': 0.45, 'lift': 1.9, 'dur': 0.65}, {'t': 1.15, 'turn': -60, 'dur': 0.25}, pose(1.5, 'duck_peek')]}, 'dur': 2.0},
@@ -182,7 +182,7 @@ def c14():
             'acts': {'JJ': [pose(0.3, 'head_tilt_curious'), pose(1.2, 'lean_in'), face(1.9, 'fear'), pose(2.1, 'jolt_startle'), pose(2.8, 'scared_hands_up')]}},
         2: {**front(back, -14, 4.8, 40), 'set': {'MIK': at(back, 'shocked_freeze', 'worry')}, 'acts': {'MIK': [face(0.2, 'fear'), pose(0.3, 'scared_hands_up')]}},
         3: {'acts': {'JJ': [walk(0.1, 1.1, (1248.75, 63), run=True), {'t': 1.15, 'lift': 0.9, 'dur': 0.5}, pose(0.6, 'scream_arms_up')],
-                     'MIK': [walk(0.2, 1.1, (1251.2, 63.6), run=True), {'t': 1.25, 'lift': 0.9, 'dur': 0.5}, pose(0.7, 'scream_arms_up')]},
+                     'MIK': [walk(0.2, 1.1, (1251.2, 63.6), run=True), {'t': 1.25, 'lift': 0.9, 'dur': 0.5}, pose(0.7, 'shocked_freeze')]},
             **lens((1249.6, 3.4, 74), (1249.7, 3.1, 60), 50)},
         4: lens((1250.4, 5.4, 82), (1250.4, 2.4, 69), 52),
         5: {**lens((1251.8, 2.2, 84.2), (1251.5, 0.5, 74), 40),
@@ -203,7 +203,7 @@ def c16():
             'cut': [cut(2.1, 'MIKC', front(mik, -16, 5.2, 40, h=4.7))],
             'acts': {'MIKC': [pose(0.1, 'kneel_shout'), pose(1.5, 'wave_hi'), pose(2.4, 'point_side_happy'), pose(3.5, 'cheer_arms_up')]}},
         6: {**lens((1282.5, 4.9, 68.6), (1262, 2.5, 64), 40),
-            'acts': {'VIL2': [walk(0, 2.15, (1275.6, 65.4), run=True)], 'VIL4': [walk(0, 2.15, (1272, 62.6), run=True)], 'COP': [walk(0, 2.15, (1268, 65.6), run=True)]}},
+            'acts': {'VIL2': [walk(0, 2.15, (1275.6, 67.4), run=True)], 'VIL4': [walk(0, 2.15, (1272, 64.2), run=True)], 'COP': [walk(0, 2.15, (1268, 67), run=True)]}},
         8: {**lens((1301, 4.6, 118), (1294, 2.6, 99), 40), 'set': {'JJ': at((1291.4, 93, 180), 'run_scared', 'anger')}, 'acts': {'JJ': [walk(0, 1.95, (1293.4, 100), (1297.6, 109.4), run=True)]}},
     }
 
@@ -284,11 +284,13 @@ def c23():
             'acts': {'JJ': [pose(0.15, 'jolt_startle'), {'t': 0.7, 'turn': -110, 'dur': 0.4}, face(1.0, 'surprise')], 'MIKC': [pose(0.6, 'stand_neutral')], 'WITCH': [face(0.4, 'surprise'), pose(0.5, 'recoil_back')]}},
         1: {**front((1104, -164.4, 0), -12, 5.2, 40), 'set': {'MIKC': at((1103, -161.6, 0), 'stand_neutral', 'anger', 'bouquet')},
             'acts': {'MIKC': [walk(0, 0.4, (1104, -164.4), run=True), pose(0.45, 'angry_shout_point'), pose(1.6, 'hands_hips'), pose(2.4, 'angry_fists')]}},
-        2: {**tug, 'set': {'JJ': at(jj, 'stand_worried', 'fear'), 'WITCH': at((1096.6, -168.6, -90), 'stand_neutral', 'love', ''), 'MIKC': at((1105.4, -165.6, 90), 'stand_neutral', 'anger', '')},
+        2: {**tug, 'touch': None, 'set': {'JJ': at(jj, 'stand_worried', 'fear'), 'WITCH': at((1096.6, -168.6, -90), 'stand_neutral', 'love', ''), 'MIKC': at((1105.4, -165.6, 90), 'stand_neutral', 'anger', '')},
             'acts': {'WITCH': [walk(0, 0.45, (1096.6, -166.4)), {'t': 0.45, 'turn': -20, 'dur': 0.1}, pose(0.5, 'pull_back'), *drag(0.75, 3)], 'MIKC': [walk(0, 0.45, mik[:2]), pose(0.5, 'pull_back'), *drag(0.75, 3)],
                      'JJ': [pose(0.55, 'squeezed'), *drag(0.75, 3)]}},
         3: {**still('JJ'), **front(jj, 8, 5.4, 42), 'cast': ['JJ', 'WITCH', 'MIKC'], 'set': {'JJ': at(jj, 'squeezed', 'fear'), 'WITCH': at(witch, 'pull_back', 'love', ''), 'MIKC': at(mik, 'pull_back', 'anger', '')},
-            'acts': {k: drag(0.1, 6) for k in ('JJ', 'WITCH', 'MIKC')}},
+            'acts': {'JJ': [{'t': round(0.1 + 0.55 * k, 2), 'move': [(0.35 if k == 0 else 0.7) * (1 if k % 2 else -1), 0], 'dur': 0.42} for k in range(6)],
+                     'WITCH': [pose(round(0.1 + 0.55 * k, 2), 'pull_back' if k % 2 == 0 else 'lean_in', 0.3) for k in range(6)],
+                     'MIKC': [pose(round(0.1 + 0.55 * k, 2), 'lean_in' if k % 2 == 0 else 'pull_back', 0.3) for k in range(6)]}},
         4: {**front(sis, 14, 5.0, 40), 'set': {'SIS': at(sis, 'arms_crossed', 'anger')}, 'acts': {'SIS': [face(0.3, 'surprise'), pose(0.5, 'recoil_back'), face(1.2, 'sad'), pose(1.2, 'stand_worried')]}},
         5: {**still('SIS'), **front(sis, -12, 5.0, 40), 'set': {'SIS': at(sis, 'stand_worried', 'fear')}, 'acts': {'SIS': [pose(0.1, 'angry_shout_point'), pose(1.1, 'open_palms_explain'), pose(2.1, 'stand_worried')]}},
         6: {**still('SIS'), **front(sis, 10, 4.3, 40, h=4.0, ly=3.8), 'set': {'SIS': at(sis, 'stand_worried', 'sad')}, 'acts': {'SIS': [face(0.2, 'cry'), pose(0.3, 'head_tilt_curious'), pose(1.7, 'sad_slump')]}},
@@ -349,6 +351,275 @@ def c27():
              'cut': [cut(2.4, 'MIKC', front((-107.6, 20, -170), 8, 4.8, 40))],
              'acts': {'JJ': [pose(0.2, 'cheer_arms_up'), {'t': 0.9, 'lift': 1, 'dur': 0.45}, pose(1.6, 'point_up'), {'t': 1.8, 'lift': 0.8, 'dur': 0.45}],
                       'MIKC': [pose(0.8, 'hands_up_small'), pose(2.5, 'dizzy_sway'), face(2.6, 'dizzy'), pose(3.4, 'stand_worried'), face(3.4, 'surprise')]}},
+    }
+
+
+def c01():
+    # (JJ's room: the door x -45 to -40 in the south wall, z -20; the lens looks from the north, the heroes come at it)
+    door, mik, side = (-42.5, -23.2, 0), (-47.4, -26.4, -20), (-46, -23.6, -13)
+    crash = {'COP': [walk(0.6, 0.5, (-43.4, -23.5), run=True), pose(1.1, 'fall_forward')], 'VIL2': [walk(0.45, 0.55, (-41.6, -24.5), run=True), pose(1.0, 'fall_forward')]}
+    return {
+        '_put': {'JJ': [*door], 'MIK': [*mik]},
+        0: {**lens((-42.2, 4.8, -33.6), (-43.6, 2.9, -23), 40),
+            'acts': {'JJ': [face(0, 'fear'), pose(0, 'power_spread', 0.05), {'t': 0.15, 'cycle': 'shake', 'cdur': 0.6}, walk(0.9, 0.3, (-42.6, -25.4)), pose(0.95, 'jolt_startle'), {'t': 1.25, 'turn': 170, 'dur': 0.3}],
+                     'MIK': [face(0, 'fear'), pose(0.3, 'flinch'), pose(1.0, 'scared_hands_up')]}},
+        2: {**lens((-42.5, 4.4, -17), (-42.6, 3.7, -24.4), 42), 'set': {'JJ': at((-42.5, -24.2, 180), 'stand_worried', 'fear')},
+            'acts': {'JJ': [pose(0.1, 'recoil_back'), pose(1.1, 'open_palms_explain'), pose(2.2, 'scared_hands_up')]}},
+        3: {**lens((-41.8, 4.6, -31.4), (-43.8, 2.9, -23.2), 40), 'set': {'JJ': at(door, 'power_spread', 'fear'), 'MIK': at(side, 'squeezed', 'fear')},
+            'acts': {'JJ': [{'t': 0.65, 'cycle': 'shake', 'cdur': 0.7}], 'MIK': [pose(0.1, 'push_hands'), {'t': 0.7, 'cycle': 'shake', 'cdur': 0.6}, pose(0.9, 'flinch')]}},
+        4: {**still('MIK'), **front(side, 8, 5.0, 46), 'cast': ['MIK', 'JJ'], 'set': {'MIK': at(side, 'squeezed', 'fear'), 'JJ': at(door, 'power_spread', 'fear')},
+            'acts': {'MIK': [pose(0.3, 'flinch'), pose(1.0, 'open_palms_explain'), pose(2.1, 'jolt_startle')], 'JJ': [{'t': 0.4, 'cycle': 'shake', 'cdur': 0.6}, {'t': 1.7, 'cycle': 'shake', 'cdur': 0.6}]}},
+        5: {**lens((-42.6, 4.9, -36), (-43.2, 2.5, -24.6), 48), 'set': {'JJ': at(door, 'power_spread', 'fear'), 'MIK': at(side, 'squeezed', 'fear')},
+            'acts': {'JJ': [walk(0.25, 0.7, (-40.6, -30.6), run=True), pose(1.0, 'scared_hands_up')], 'MIK': [walk(0.25, 0.7, (-45.4, -30.4), run=True), pose(1.0, 'scared_hands_up')], **crash}},
+    }
+
+
+def c02():
+    sis = (46, -30, -90)
+    return {
+        0: {**lens((57, 6, -25.6), (47.4, 2.7, -30), 40), 'acts': {'SIS': [pose(0.3, 'reach_table'), pose(1.3, 'evil_rub_hands')]}},
+        3: {**front(sis, 26, 6.4, 42, h=4.4, ly=3.5), 'cut': [cut(1.7, 'SIS', front(sis, -14, 4.6, 40)), cut(3.3, 'SIS', front(sis, 18, 4.9, 40))],
+            'acts': {'SIS': [pose(0.2, 'hold_item_forward'), face(0.2, 'smug'), pose(1.8, 'hold_up_trophy'), face(3.2, 'joy'), pose(3.4, 'hand_on_chest')]}},
+    }
+
+
+def c03():
+    jj, mik = (-44.5, -12, -145), (-40, -12, 145)
+    return {
+        '_put': {'JJ': [*jj], 'MIK': [*mik]},
+        0: {**lens((-42.2, 4.5, -2), (-42.2, 2.9, -12), 40)},
+        1: {**front(mik, 14, 5.0, 40), 'cut': [cut(2.1, 'MIK', front(mik, -10, 4.4, 40)), cut(3.7, 'MIK', front(mik, 16, 4.9, 40))],
+            'acts': {'MIK': [face(0.1, 'closed'), pose(0.1, 'look_up'), pose(0.75, 'kneel_shout', 0.12), pose(1.5, 'stand_worried'), face(1.6, 'sad'), pose(2.4, 'open_palms_explain'), pose(3.9, 'head_tilt_curious')]}},
+        5: {**front((-31, -14, 90), -24, 6.4, 42)},
+        6: {**lens((-42.2, 4.5, -2.8), (-42.2, 2.9, -12), 40)},
+        7: {**front(jj, -10, 5.0, 40), 'cut': [cut(1.1, 'JJ', front(jj, 12, 4.4, 40))], 'set': {'JJ': at(jj, 'dizzy_sway', 'dizzy')},
+            'acts': {'JJ': [pose(0.1, 'dizzy_sway'), pose(1.0, 'stand_worried'), face(1.1, 'surprise'), pose(1.4, 'open_palms_explain'), face(2.3, 'worry'), pose(2.4, 'head_tilt_curious')]}},
+    }
+
+
+def c04():
+    jj, mik, sis = (-44.5, -12, -145), (-40, -12, 145), (-36.2, -11.4, 160)
+    return {
+        '_put': {'JJ': [*jj], 'MIK': [*mik], 'SIS': [-28, -11.4, 90]},
+        0: {**still('SIS'), **lens((-40.4, 4.7, -0.6), (-40, 2.8, -11.8), 44), 'acts': {'SIS': [walk(0.1, 0.9, sis[:2], run=True), {'t': 1.0, 'turn': 70, 'dur': 0.2}, pose(1.15, 'cheer_arms_up'), {'t': 1.3, 'lift': 0.7, 'dur': 0.4}]}},
+        1: {**front(sis, 12, 5.0, 40), 'set': {'SIS': at(sis, 'cheer_arms_up', 'joy')}, 'acts': {'SIS': [pose(0.2, 'open_palms_explain'), pose(1.4, 'hug')]}},
+        2: {**still('JJ'), **front(jj, -12, 5.0, 40), 'cast': ['JJ'], 'set': {'JJ': at(jj, 'stand_worried', 'worry')}},
+        3: {**front(jj, 14, 4.6, 40), 'set': {'JJ': at(jj, 'head_tilt_curious', 'worry')}, 'acts': {'JJ': [pose(0.2, 'recoil_back'), pose(1.1, 'hands_up_small')]}},
+        4: {**front(mik, 16, 5.6, 40), 'set': {'MIK': at(mik, 'stand_neutral', 'calm')}, 'acts': {'MIK': [pose(0.2, 'bow_low'), pose(0.95, 'lean_in'), face(1.1, 'surprise')]}},
+        5: {**still('MIK'), **front(mik, -28, 4.9, 40), 'cast': ['MIK', 'JJ'], 'set': {'MIK': at(mik, 'lean_in', 'calm', 'potion_love'), 'JJ': at(jj, 'stand_neutral', 'calm')},
+            'cut': [cut(2.0, 'JJ', front(jj, 28, 4.9, 40)), cut(3.4, 'MIK', front(mik, -12, 4.4, 40))],
+            'acts': {'MIK': [face(1.0, 'surprise'), pose(1.2, 'stand_worried'), pose(3.4, 'recoil_back')], 'JJ': [pose(2.1, 'head_tilt_curious'), face(2.4, 'surprise')]}},
+        6: {**still('MIK'), **front(mik, -16, 4.9, 40), 'cast': ['MIK', 'JJ'], 'set': {'MIK': at(mik, 'lean_in', 'worry', 'potion_love'), 'JJ': at(jj, 'stand_worried', 'surprise')},
+            'cut': [cut(2.3, 'JJ', front(jj, 30, 4.8, 40)), cut(3.7, 'MIK', front(mik, -20, 4.4, 40)), cut(5.4, 'JJ', front(jj, 14, 4.6, 40))],
+            'acts': {'MIK': [pose(0.3, 'stand_neutral'), pose(1.2, 'open_palms_explain'), face(3.6, 'fear'), pose(3.55, 'recoil_back'), pose(5.4, 'stand_worried')], 'JJ': [pose(2.4, 'lean_in'), face(5.3, 'fear'), pose(5.6, 'scared_hands_up')]}},
+        7: {**front(sis, 10, 5.0, 40), 'set': {'SIS': at(sis, 'stand_neutral', 'anger')}, 'cut': [cut(2.9, 'SIS', lens((-29.6, 4.6, 3), (-34, 2.9, -8), 40))],
+            'acts': {'SIS': [pose(0.2, 'angry_fists'), pose(1.0, 'angry_shout_point'), pose(2.0, 'power_spread'), walk(3.0, 1.6, (-31.4, -3.4), run=True)]}},
+    }
+
+
+def c05():
+    jj, mik = (-42.5, -8, 180), (-39, -8, 180)
+    return {
+        0: {**lens((-46.5, 4.7, 2.6), (-30, 2.6, -1.6), 40)},
+        2: {**lens((-48, 4.6, 3.2), (-41.2, 2.6, -6.8), 40)},
+        4: {**lens((-38.4, 4.6, 5.4), (-50, 2.7, 0.2), 42)},
+        7: {**lens((-41.8, 4.6, -16.8), (-41.6, 2.9, -7), 48), 'set': {'JJ': at(jj, 'recoil_back', 'fear'), 'MIK': at(mik, 'stand_neutral', 'surprise')},
+            'acts': {'JJ': [{'t': 0, 'turn': 180, 'dur': 0.2}, walk(0.2, 1.2, (-43.4, -13), run=True)], 'MIK': [{'t': 0.1, 'turn': 180, 'dur': 0.2}, walk(0.35, 1.2, (-39.8, -12.6), run=True)], 'COP': [walk(0.4, 1.4, (-42.4, -6.4), run=True)]}},
+    }
+
+
+def c06():
+    door, mik = (-42.5, -23.2, 0), (-47.4, -25.4, -14)
+    far = (-41, -31, 0), (-45, -31, -20)
+    return {
+        '_put': {'JJ': [*door], 'MIK': [*mik]},
+        0: {**lens((-46.6, 4.8, -33.4), (-44, 2.9, -24), 42), 'acts': {'JJ': [face(0, 'fear'), pose(0.1, 'squeezed'), {'t': 0.9, 'cycle': 'shake', 'cdur': 1.1}], 'MIK': [pose(0.9, 'flinch'), pose(1.6, 'scared_hands_up')]}},
+        1: {**front(mik, 12, 5.0, 40), 'acts': {'MIK': [pose(0.1, 'stand_worried'), pose(0.6, 'open_palms_explain'), pose(1.8, 'squeezed')]}},
+        2: {**front(door, -10, 4.9, 40), 'set': {'JJ': at(door, 'squeezed', 'worry')}, 'acts': {'JJ': [pose(0.5, 'stand_neutral'), face(1.1, 'joy'), pose(1.2, 'hands_hips')]}},
+        3: {**front(door, 14, 5.2, 42), 'set': {'JJ': at(door, 'hands_hips', 'joy')}, 'acts': {'JJ': [pose(0.3, 'flinch', 0.12), face(0.35, 'surprise'), pose(0.75, 'jolt_startle', 0.12), face(0.9, 'fear'), pose(1.1, 'stand_worried')]}},
+        4: {**lens((-43.4, 4.9, -36), (-43.2, 2.5, -24.6), 48), 'cast': ['JJ', 'MIK', 'COP', 'VIL2', 'VIL3'], 'set': {'JJ': at(door, 'stand_worried', 'fear'), 'MIK': at(mik, 'stand_worried', 'fear')},
+            'acts': {'JJ': [walk(0.2, 0.75, far[0][:2], run=True), pose(1.0, 'scared_hands_up')], 'MIK': [walk(0.25, 0.75, far[1][:2], run=True), pose(1.05, 'scared_hands_up')],
+                     'COP': [walk(0.6, 0.5, (-43.4, -23.5), run=True), pose(1.1, 'fall_forward')], 'VIL2': [walk(0.45, 0.55, (-41.6, -24.5), run=True), pose(1.0, 'fall_forward')],
+                     'VIL3': [walk(0.6, 0.4, (-41.8, -17.4), run=True), pose(1.0, 'fall_forward')]}},
+        6: {**still('MIK'), **front(far[1], 8, 4.8, 42), 'cast': ['MIK', 'VIL2', 'COP'], 'set': {'MIK': at(far[1], 'scared_hands_up', 'fear')},
+            'acts': {'MIK': [pose(0.2, 'stand_worried'), pose(0.6, 'point_up'), pose(1.4, 'jolt_startle')]}},
+        7: {**lens((-43, 4.5, -7.6), (-42.4, 2.8, -20), 42), 'set': {'JJ': at((-41.6, -30, 180), 'run_scared', 'fear'), 'MIK': at((-44.6, -30.4, 180), 'run_scared', 'fear')},
+            'acts': {'JJ': [walk(0, 1.5, (-42.2, -20), (-41.6, -11.6), run=True), {'t': 0.3, 'lift': 1.4, 'dur': 0.5}], 'MIK': [walk(0.25, 1.6, (-43.2, -20), (-45, -12.4), run=True), {'t': 0.6, 'lift': 1.4, 'dur': 0.5}]}},
+    }
+
+
+def c07():
+    mik = (-81, 7.5, 90)
+    return {
+        3: {**lens((-93, 4.6, -5.4), (-77, 2.7, -2), 40), 'acts': {'JJ': [walk(0, 1.95, (-85, 0), run=True)], 'MIK': [walk(0, 1.95, (-82.6, -4), run=True)]}},
+        4: {**lens((-71, 4.6, 5), (-57, 2.6, 0), 42)},
+        6: {**front(mik, 16, 5.4, 40), 'set': {'MIK': at(mik, 'stand_worried', 'worry')}, 'acts': {'MIK': [pose(0.1, 'stand_worried'), pose(0.6, 'open_palms_explain'), pose(1.7, 'hands_hips'), pose(2.4, 'head_tilt_curious')]}},
+    }
+
+
+def c08():
+    jj, mik = (-112, 16, -150), (-108.6, 16, 170)
+    return {
+        0: {**lens((-117.6, 4.6, 22.4), (-108.4, 2.9, 16), 44)},
+        1: {**lens((-107.6, 4.7, 15.8), (-106.4, 2.8, 30), 44)},
+        4: {**still('MIK'), **front(mik, 12, 5.4, 42), 'cast': ['MIK', 'JJ'], 'set': {'JJ': at(jj, 'stand_worried', 'fear'), 'MIK': at(mik, 'stand_worried', 'fear')},
+            'cut': [cut(2.0, 'MIK', front(mik, -30, 4.5, 40))], 'acts': {'MIK': [pose(0.2, 'scared_hands_up'), pose(1.4, 'open_palms_explain'), pose(2.8, 'head_tilt_curious')], 'JJ': [pose(0.4, 'flinch'), pose(1.2, 'stand_worried')]}},
+        5: {**lens((-108.6, 10.5, 32), (-110.8, 1.8, 17.4), 44), 'cast': ['JJ', 'MIK', 'VIL4', 'VIL2', 'COP'],
+            'set': {'JJ': at(jj, 'stand_worried', 'fear'), 'MIK': at(mik, 'stand_worried', 'fear'), 'VIL4': at((-114, 27, -20), 'trance_walk', 'love'), 'COP': at((-95, 21, 80), 'trance_walk', 'love')},
+            'acts': {'VIL4': [walk(0, 2.0, (-114.6, 21))], 'VIL2': [walk(0, 2.0, (-118, 17))], 'COP': [walk(0, 2.0, (-103, 18.4))], 'JJ': [pose(0.6, 'scared_hands_up')], 'MIK': [pose(0.8, 'scared_hands_up')]}},
+        6: {**still('JJ'), **front(jj, 8, 4.5, 40), 'cast': ['JJ', 'MIK'], 'set': {'JJ': at(jj, 'scared_hands_up', 'fear'), 'MIK': at(mik, 'scared_hands_up', 'fear')},
+            'cut': [cut(1.5, 'JJ', lens((-110.4, 4.6, 25.4), (-110.4, 3.1, 16), 38))],
+            'acts': {'JJ': [pose(0.2, 'stand_worried'), pose(0.9, 'open_palms_explain'), pose(2.2, 'squeezed')], 'MIK': [pose(1.6, 'head_tilt_curious'), face(1.8, 'surprise'), pose(2.6, 'look_up'), face(2.7, 'closed')]}},
+    }
+
+
+def c11():
+    sis = (-62, -2, 160)
+    crowd = {'VIL2': (-65.2, -2.6, -110), 'VIL3': (-58.8, -2.2, 110), 'COP': (-61.6, -5, 180)}
+    return {
+        0: {**lens((-74.5, 4.7, -6), (-86, 2.7, -15.5), 42), 'set': {'JJ': at((-95.2, -17.4, -115), 'run_scared', 'fear'), 'MIK': at((-91.6, -16.4, -115), 'run_scared', 'fear')},
+            'acts': {'JJ': [walk(0, 1.3, (-82, -13), run=True), pose(1.4, 'scared_hands_up')], 'MIK': [walk(0, 1.25, (-79, -13), run=True), pose(1.4, 'flinch')]}},
+        4: {**lens((-87, 4.7, -5), (-100, 2.7, -12.6), 42)},
+        7: {**still('SIS'), **lens((-64.4, 4.8, 8), (-62, 2.9, -2.4), 42), 'set': {'SIS': at(sis, 'stand_worried', 'fear', 'potion_love')},
+            'acts': {'SIS': [pose(0.2, 'jolt_startle'), pose(0.9, 'scream_arms_up')], 'VIL2': [walk(0, 0.8, crowd['VIL2'][:2], run=True), pose(0.85, 'hug')],
+                     'VIL3': [walk(0.1, 0.9, (-66, 1.5), (-58.8, -0.8), run=True), {'t': 1.0, 'turn': 150, 'dur': 0.2}, pose(1.2, 'hug')], 'COP': [walk(0.2, 0.9, crowd['COP'][:2], run=True), pose(1.1, 'cheer_arms_up')]}},
+        8: {**still('SIS'), **front(sis, 4, 5.6, 42), 'cast': ['SIS', 'VIL2', 'VIL3', 'COP'], 'set': {'SIS': at(sis, 'scream_arms_up', 'anger', 'potion_love'), **{k: at(v, 'hug', 'love') for k, v in crowd.items()}},
+            'cut': [cut(2.1, 'SIS', front(sis, -14, 4.6, 40))],
+            'acts': {'SIS': [pose(0.3, 'squeezed'), pose(1.2, 'push_hands'), pose(2.2, 'angry_fists'), pose(2.8, 'angry_shout_point')], 'VIL2': [pose(1.3, 'recoil_back'), pose(1.9, 'hug')], 'VIL3': [pose(1.4, 'recoil_back'), pose(2.0, 'hug')]}},
+        9: {'acts': {'MIK': [pose(0.1, 'hands_up_small'), pose(1.2, 'stand_worried'), face(1.6, 'fear'), pose(2.4, 'head_tilt_curious'), pose(3.2, 'duck_peek')]}},
+    }
+
+
+def c15():
+    jj, mik = (1250, 73, 180, -2.5), (1257, 67.5, 180, -2.5)
+    dunk = lambda t: [pose(t, 'bow_low', 0.2), pose(t + 0.75, 'stand_neutral', 0.2), {'t': t + 0.8, 'cycle': 'shake', 'cdur': 0.7}]
+    return {
+        0: {**lens((1247.6, 3.4, 83.4), (1251.6, 0.9, 74), 40), 'acts': {'JJ': [face(0.1, 'worry'), pose(0.3, 'open_palms_explain'), pose(1.3, 'head_tilt_curious')], 'MIK': [pose(0.8, 'head_tilt_curious')]}},
+        2: {**front(jj, -16, 5.4, 40), 'acts': {'JJ': [face(0.1, 'closed'), *dunk(0.1), face(1.3, 'surprise')]}},
+        3: {**front(jj, 12, 5.0, 40), 'cut': [cut(1.4, 'JJ', front(jj, -12, 4.4, 40))], 'acts': {'JJ': [pose(0.1, 'stand_smile'), pose(0.9, 'open_palms_explain'), pose(1.8, 'cheer_arms_up')]}},
+        4: {**lens((1256.6, 3.4, 79.5), (1255.4, 1.0, 70.5), 42), 'set': {'MIK': at((1254.2, 73.2, 180, -2.5), 'head_tilt_curious', 'calm')}, 'acts': {'MIK': [walk(0, 0.9, (1256.2, 70.6)), {'t': 1.0, 'turn': -142, 'dur': 0.25}, {'t': 1.25, 'cycle': 'shake', 'cdur': 0.6}, pose(1.8, 'head_tilt_curious')]}},
+        5: {**front(mik, -14, 5.2, 40), 'cut': [cut(2.0, 'MIK', front(mik, 12, 4.6, 40))], 'set': {'MIK': at(mik, 'stand_neutral', 'calm')},
+            'acts': {'MIK': [pose(0.2, 'head_tilt_curious'), face(0.9, 'surprise'), pose(1.2, 'look_up'), pose(2.1, 'cheer_arms_up'), face(2.1, 'joy')]}},
+        7: {**front(mik, 12, 5.0, 40), 'cut': [cut(2.2, 'MIK', front(mik, -8, 4.2, 40))], 'set': {'MIK': at(mik, 'stand_neutral', 'joy')},
+            'acts': {'MIK': [face(0.1, 'surprise'), pose(0.3, 'lean_in'), face(0.9, 'love'), pose(1.4, 'stand_neutral'), pose(2.3, 'hand_on_chest'), pose(3.3, 'open_palms_explain')]}},
+        8: {**front(mik, 10, 6.0, 42)},
+        9: {**front(jj, -10, 4.9, 40), 'cast': ['JJ', 'MIKC'], 'set': {'JJ': at(jj, 'stand_smile', 'fear'), 'MIKC': at(mik, 'hold_item_forward', 'love', 'bouquet')},
+            'cut': [cut(2.3, 'JJ', lens((1247.4, 4.4, 86), (1252.4, 1.2, 74), 42))],
+            'acts': {'JJ': [pose(0.1, 'recoil_back'), pose(0.9, 'scared_hands_up'), walk(2.5, 1.5, (1249, 79.6), run=True)], 'MIKC': [walk(2.3, 1.7, (1252.6, 73.4))]}},
+    }
+
+
+def c17():
+    jj, sis = (8.8, -233, -55), (9, -237, -120)
+    return {
+        '_put': {'JJ': [9.4, -218, 0]},
+        0: {**lens((8.2, 4.6, -243), (9.2, 2.7, -228), 40), 'acts': {'JJ': [walk(0, 1.5, (8.8, -233.8), run=True), pose(1.55, 'hide_peek')]}},
+        2: {**still('SIS'), **lens((13.3, 4.7, -235.2), (8.6, 3.2, -235.2), 52), 'set': {'JJ': at((8.8, -233.4, -20), 'hide_peek', 'fear')},
+            'acts': {'SIS': [walk(0.2, 0.6, sis[:2]), {'t': 0.8, 'turn': 124, 'dur': 0.2}, pose(1.0, 'arms_crossed_smug')], 'JJ': [pose(1.0, 'jolt_startle'), {'t': 1.05, 'turn': -35, 'dur': 0.2}]}},
+        3: {**front(sis, 10, 4.9, 40), 'set': {'SIS': at(sis, 'arms_crossed_smug', 'smug')}, 'acts': {'SIS': [pose(0.6, 'head_tilt_curious')]}},
+        4: {**front(jj, -10, 4.9, 40), 'set': {'JJ': at(jj, 'stand_worried', 'anger')}, 'cut': [cut(1.6, 'JJ', front(jj, 14, 4.5, 40))], 'acts': {'JJ': [pose(0.1, 'recoil_back'), pose(0.8, 'angry_shout_point'), pose(2.2, 'angry_fists')]}},
+        5: {**front(sis, -12, 5.0, 40), 'set': {'SIS': at(sis, 'stand_neutral', 'smug')}},
+        6: {**still('SIS'), **front(sis, -22, 5.0, 40), 'cast': ['SIS', 'JJ'], 'set': {'SIS': at(sis, 'stand_neutral', 'smug'), 'JJ': at(jj, 'angry_fists', 'anger')}, 'cut': [cut(2.2, 'JJ', front(jj, 18, 4.9, 40))],
+            'acts': {'SIS': [pose(0.3, 'open_palms_explain'), pose(1.5, 'hands_hips')], 'JJ': [pose(2.3, 'arms_crossed_annoyed')]}},
+        7: {**front(jj, -12, 4.6, 40), 'set': {'JJ': at(jj, 'arms_crossed_annoyed', 'worry')}, 'acts': {'JJ': [pose(0.2, 'lean_in'), pose(0.9, 'open_palms_explain')]}},
+        8: {**front(sis, -10, 5.0, 40), 'set': {'SIS': at(sis, 'stand_neutral', 'joy')}, 'cut': [cut(1.8, 'SIS', front(sis, 14, 4.5, 40))], 'acts': {'SIS': [pose(0.2, 'power_spread'), pose(1.9, 'hands_hips'), pose(2.7, 'lean_in')]}},
+        9: {**still('JJ'), **lens((8.6, 5, -246), (8.4, 2.7, -233), 46), 'set': {'JJ': at((8.8, -234.4, -10), 'stand_worried', 'worry'), 'SIS': at((12.4, -236, 10), 'hands_hips', 'joy')},
+            'acts': {'JJ': [pose(0.6, 'jolt_startle'), face(0.7, 'fear'), pose(1.4, 'scared_hands_up')], 'SIS': [pose(0.9, 'arms_crossed_smug')]}},
+    }
+
+
+def c18():
+    jj, sis = (8.8, -233.8, 0), (10.8, -231.6, -161)
+    return {
+        0: {**lens((7.8, 4.7, -243.6), (7.8, 2.7, -230), 42), 'set': {'VIL2': at((4.2, -226.6, 180), 'trance_walk', 'love')}, 'acts': {'VIL2': [walk(0, 2.0, (5, -232.4))]}},
+        1: {**still('JJ'), **front(jj, 8, 5.6, 42, h=3.6, ly=2.9), 'cast': ['JJ', 'VIL2', 'VIL4', 'COP'], 'set': {'JJ': at(jj, 'stand_worried', 'fear')},
+            'cut': [cut(2.0, 'JJ', front(jj, -10, 7.6, 42, h=4.4, ly=2.7))],
+            'acts': {'JJ': [pose(0.2, 'kneel_beg'), pose(2.2, 'kneel_shout')], 'VIL2': [walk(2.0, 1.8, (4.8, -233.2))], 'VIL4': [walk(2.0, 1.8, (12.4, -232.4))]}},
+        3: {**front(sis, -24, 5.4, 42, h=4.0), 'set': {'SIS': at(sis, 'power_spread', 'anger')}, 'acts': {'SIS': [pose(0.1, 'power_spread'), pose(1.2, 'angry_shout_point'), pose(2.2, 'wind_up_r')]}},
+        5: {**lens((7.6, 4.6, -240.4), (7.4, 1.6, -231), 46)},
+        6: {**front(jj, 14, 5.2, 40), 'set': {'JJ': at(jj, 'stand_worried', 'surprise')}, 'acts': {'JJ': [pose(0.4, 'stand_neutral'), pose(1.2, 'open_palms_explain'), pose(2.4, 'stand_smile'), face(2.4, 'joy')]}},
+        7: {**lens((12.6, 4.7, -249), (11.4, 2.8, -237), 42), 'acts': {'JJ': [pose(0.1, 'fist_pump'), walk(0.5, 1.3, (9.8, -241.4), run=True), pose(1.85, 'stand_smile')], 'SIS': [pose(0.1, 'point_forward'), walk(0.4, 1.4, (13.4, -241), run=True), pose(1.85, 'hands_hips')]}},
+    }
+
+
+def c19():
+    jj, sis, door = (1097, -62, 0), (1103, -60, 0), (1100, -78, -140)
+    return {
+        '_put': {'JJ': [1097, -49, 0], 'SIS': [1103, -48, 0]},
+        0: {**lens((1100, 4.4, -72.4), (1100, 2.8, -58), 44), 'acts': {'JJ': [walk(0, 1.8, jj[:2]), pose(1.9, 'head_tilt_curious')], 'SIS': [walk(0.2, 1.8, sis[:2]), pose(2.0, 'hands_hips')]}},
+        1: {**front(jj, -14, 5.0, 40), 'cut': [cut(1.7, 'JJ', lens((1092.6, 3.4, -53), (1099.6, 6.4, -80), 56)), cut(3.3, 'JJ', front(jj, 12, 4.5, 40))], 'cast': ['JJ', 'SIS'],
+            'set': {'JJ': at(jj, 'stand_worried', 'worry'), 'SIS': at(sis, 'stand_neutral', 'calm')},
+            'acts': {'JJ': [pose(0.2, 'head_tilt_curious'), pose(1.2, 'stand_worried'), pose(3.3, 'open_palms_explain'), pose(4.3, 'hands_hips')]}},
+        2: {**lens((1106.4, 5, -72), (1100, 3.6, -78), 44)},
+        4: {**front(sis, -12, 5.0, 40), 'set': {'SIS': at(sis, 'arms_crossed_annoyed', 'smug')}, 'acts': {'SIS': [pose(0.3, 'open_palms_explain'), pose(1.4, 'arms_crossed_smug'), pose(2.5, 'head_tilt_curious')]}},
+        5: {**still('WITCH'), **lens((1100.6, 4.7, -70), (1101.8, 2.9, -57.6), 40), 'cast': ['WITCH', 'SIS'], 'set': {'WITCH': at((1100, -55.4, 0), 'stand_neutral', 'calm'), 'SIS': at(sis, 'arms_crossed_smug', 'smug')},
+            'acts': {'SIS': [face(0.45, 'surprise'), pose(0.5, 'jolt_startle'), {'t': 0.7, 'turn': 55, 'dur': 0.3}, pose(1.2, 'recoil_back')], 'WITCH': [pose(0.9, 'head_tilt_curious')]}},
+        6: {**still('WITCH'), **lens((1108.6, 5.4, -73), (1100.4, 3.9, -75.6), 40), 'set': {'JJ': at(door, 'jolt_startle', 'worry'), 'WITCH': at((1101, -66, 0), 'stand_neutral', 'calm')},
+            'acts': {'WITCH': [walk(0, 1.0, (1100.2, -72.6)), {'t': 1.0, 'turn': -40, 'dur': 0.2}, pose(1.2, 'hold_item_forward')], 'JJ': [pose(0.4, 'stand_worried'), pose(1.3, 'recoil_back')]}},
+        7: {**front(door, -20, 5.2, 40), 'cut': [cut(1.3, 'JJ', front(door, -36, 4.6, 40)), cut(3.2, 'JJ', front(door, -10, 4.9, 40))], 'cast': ['JJ', 'WITCH'], 'acts': {'JJ': [pose(0.1, 'stand_worried'), pose(0.8, 'wave_hi'), pose(2.0, 'hand_behind'), pose(3.6, 'hands_up_small')]}},
+    }
+
+
+def c24():
+    jj, sis = (1098, -65, 175), (1102.4, -64.6, 180)
+    return {
+        0: {**lens((1097.4, 4.7, -53), (1099.8, 2.9, -67), 44)},
+        1: {**still('SIS'), **front(sis, 10, 5.0, 40), 'cast': ['SIS', 'JJ'], 'set': {'SIS': at(sis, 'look_down', 'calm', 'letter'), 'JJ': at(jj, 'stand_worried', 'joy', 'potion')},
+            'cut': [cut(1.7, 'SIS', front(sis, -14, 4.6, 40)), cut(3.3, 'JJ', front(jj, 10, 4.8, 40))],
+            'acts': {'SIS': [pose(0.7, 'lean_in'), pose(1.8, 'stand_neutral'), face(1.9, 'surprise'), pose(2.6, 'open_palms_explain')], 'JJ': [face(3.4, 'surprise'), pose(3.6, 'head_tilt_curious')]}},
+        2: {**front(jj, -10, 4.9, 40), 'cut': [cut(1.8, 'JJ', front(jj, 14, 4.4, 40))], 'set': {'JJ': at(jj, 'head_tilt_curious', 'surprise', 'potion')}, 'acts': {'JJ': [pose(0.2, 'recoil_back'), pose(1.2, 'open_palms_explain'), pose(2.6, 'stand_worried')]}},
+        3: {**front(sis, 12, 5.0, 40), 'set': {'SIS': at(sis, 'stand_neutral', 'calm', 'letter')}, 'acts': {'SIS': [pose(0.1, 'head_tilt_curious'), pose(1.0, 'point_up'), face(1.0, 'smug')]}},
+        4: {**front(sis, -10, 4.9, 40), 'cut': [cut(2.2, 'SIS', front(sis, 14, 4.4, 40))], 'set': {'SIS': at(sis, 'point_up', 'smug', 'letter')}, 'acts': {'SIS': [pose(0.4, 'arms_crossed_smug'), pose(1.4, 'power_spread'), pose(2.8, 'point_forward')]}},
+        5: {**front(jj, 14, 5.4, 42, h=4.0), 'set': {'JJ': at(jj, 'stand_worried', 'worry', 'potion')}, 'acts': {'JJ': [pose(0.2, 'look_up'), pose(1.1, 'stand_worried'), face(1.2, 'fear')]}},
+        6: {**front(jj, -12, 4.9, 40), 'cut': [cut(1.9, 'JJ', front(jj, 12, 4.4, 40))], 'set': {'JJ': at(jj, 'stand_worried', 'fear', 'potion')}, 'acts': {'JJ': [pose(0.1, 'recoil_back'), pose(1.0, 'open_palms_explain'), face(2.0, 'anger'), pose(2.1, 'angry_fists'), pose(3.2, 'wind_up_r')]}},
+        7: {**lens((1099, 4.8, -35), (1099.6, 2.9, -60), 38), 'set': {'JJ': at(jj, 'run_scared', 'fear', 'potion'), 'SIS': at(sis, 'run_scared', 'smug', 'letter'), 'MIKC': at((1101, -78, 180), 'trance_walk', 'love', 'bouquet'), 'WITCH': at((1099, -79, 180), 'trance_walk', 'love', 'ring')},
+            'acts': {'JJ': [walk(0, 1.9, (1096.8, -43), run=True)], 'SIS': [walk(0.1, 1.9, (1102, -43.6), run=True)], 'MIKC': [walk(0.4, 1.8, (1101.8, -62))], 'WITCH': [walk(0.5, 1.7, (1097.6, -63))]}},
+    }
+
+
+def c26():
+    jj, sis = (-111.25, 16.5, 180), (-107, 17.6, -170)
+    return {
+        0: {**lens((-119, 4.7, 26), (-103, 2.7, 14.5), 46)},
+        1: {**lens((-93, 4.7, -3.6), (-76, 2.7, -1.4), 42), 'acts': {'VIL2': [walk(0, 1.95, (-85.4, -1.2), run=True)], 'VIL4': [walk(0, 1.95, (-82.6, -5), run=True)], 'COP': [walk(0, 1.95, (-80, 1.4), run=True)]}},
+        2: {**front(jj, 14, 5.4, 42), 'cut': [cut(2.2, 'JJ', front(jj, -12, 4.7, 42))], 'acts': {'JJ': [{'t': 0.3, 'lift': 0.8, 'dur': 0.4}, pose(1.1, 'open_palms_explain'), pose(1.9, 'scream_arms_up'), {'t': 2.4, 'lift': 0.8, 'dur': 0.4}]}},
+        3: {**lens((-119.6, 4.7, 27.6), (-131.6, 2.7, 19.6), 42), 'cast': ['VIL3', 'VIL5']},
+        8: {**lens((-107.6, 9.4, 32.6), (-110, 2, 18.4), 42), 'set': {'JJ': at(jj, 'stand_worried', 'surprise', 'potion'), 'SIS': at(sis, 'hands_hips', 'joy'), 'VIL2': at((-94, 22, 90), 'trance_walk', 'love', 'bouquet'), 'VIL3': at((-126, 21, -90), 'trance_walk', 'love', 'bouquet')},
+            'acts': {'JJ': [pose(0.7, 'jolt_startle'), face(0.8, 'fear')], 'SIS': [pose(1.0, 'cop_stop')], 'VIL2': [walk(0, 2.3, (-102.4, 20))], 'VIL3': [walk(0, 2.3, (-117.4, 19.4))]}},
+    }
+
+
+def c28():
+    jj, mik, cop = (-111.25, 17, 180), (-107.4, 21.6, 170), (-114.6, 22.6, 165)
+    return {
+        '_put': {'COP': [*cop]},
+        1: {**front(cop, 10, 5.8, 42), 'cast': ['COP'], 'acts': {'COP': [pose(0.1, 'hold_item_forward'), pose(0.7, 'recoil_back'), pose(1.2, 'head_tilt_curious')]}},
+        3: {**lens((-112.6, 4.7, 29.5), (-113, 2.9, 19), 42), 'cast': ['VIL3', 'VIL2'], 'set': {'VIL3': at((-116.4, 19.6, -165), 'stand_neutral', 'surprise', ''), 'VIL2': at((-109.8, 20.2, 165), 'stand_neutral', 'surprise', '')},
+            'acts': {'VIL3': [pose(0.1, 'shrug'), pose(1.0, 'head_tilt_curious')], 'VIL2': [pose(0.3, 'look_down'), pose(1.0, 'shrug')]}},
+        4: {**lens((-109, 4.6, 31), (-109, 3, 20), 38), 'set': {'MIKC': at(mik, 'dizzy_sway', 'dizzy', 'bouquet'), 'JJ': at(jj, 'stand_smile', 'joy')}},
+        5: {**lens((-109, 4.6, 31), (-109, 3, 20), 38), 'set': {'MIK': at(mik, 'dizzy_sway', 'dizzy', 'bouquet'), 'JJ': at(jj, 'stand_smile', 'joy')}},
+        6: {**front(mik, -10, 4.9, 40), 'set': {'MIK': at(mik, 'dizzy_sway', 'dizzy', 'bouquet')}, 'cut': [cut(1.3, 'MIK', front(mik, 12, 4.5, 40))],
+            'acts': {'MIK': [face(0.3, 'surprise'), pose(0.3, 'hold_item_forward'), pose(1.3, 'head_tilt_curious'), pose(2.0, 'open_palms_explain')]}},
+        7: {**still('JJ'), **front(jj, 14, 4.9, 40), 'set': {'JJ': at(jj, 'stand_smile', 'joy'), 'MIK': at(mik, 'stand_worried', 'surprise', 'bouquet')}, 'cut': [cut(1.9, 'JJ', lens((-109, 4.6, 30.4), (-109, 3.1, 20), 38))],
+            'acts': {'JJ': [face(0.1, 'laugh'), pose(0.2, 'open_palms_explain'), pose(1.4, 'point_side_happy'), pose(2.6, 'point_laugh'), face(4.1, 'fear'), pose(4.1, 'scared_hands_up')],
+                     'MIK': [pose(2.0, 'head_tilt_curious'), pose(3.2, 'look_up'), face(3.3, 'closed'), pose(4.6, 'stand_smile'), face(4.6, 'joy')]}},
+    }
+
+
+def c29():
+    jj, mik, sis = (-44.5, -12, -145), (-40, -12, 145), (-35.4, -10.8, 150)
+    three = lens((-40.4, 4.0, -0.6), (-40.4, 1.9, -11.6), 42)
+    low = dict(h=3.0, ly=2.3)
+    return {
+        '_put': {'JJ': [*jj], 'MIK': [*mik], 'SIS': [-29.4, -10, 90]},
+        0: {**lens((-41, 4.4, 0), (-40.2, 2.3, -11), 42), 'acts': {'SIS': [walk(0.3, 1.1, sis[:2]), {'t': 1.4, 'turn': 53, 'dur': 0.25}, pose(1.65, 'hand_behind')], 'MIK': [face(0.1, 'joy'), pose(1.2, 'sit_wave'), face(1.5, 'surprise')]}},
+        2: {**front(jj, 10, 5.0, 40, **low), 'cut': [cut(1.2, 'JJ', front(jj, -12, 4.5, 40, **low))], 'set': {'JJ': at(jj, 'sit_ground', 'joy')}, 'acts': {'JJ': [face(0.1, 'laugh'), pose(0.6, 'sit_wave')]}},
+        3: {**still('JJ'), **three, 'set': {'JJ': at(jj, 'sit_ground', 'laugh'), 'MIK': at(mik, 'sit_ground', 'joy')},
+            'acts': {'JJ': [pose(0.1, 'sit_wave')], 'SIS': [face(0.2, 'joy'), {'t': 0.3, 'lift': 0.6, 'dur': 0.4}, pose(0.8, 'sit_ground')], 'MIK': [face(0.3, 'laugh'), pose(0.9, 'sit_wave')]}},
+        4: {**front(jj, -16, 6.4, 42, **low)},
+        5: {**front(mik, 12, 5.2, 40, **low), 'cut': [cut(2.2, 'MIK', front(mik, -12, 4.5, 40, **low))], 'set': {'MIK': at(mik, 'sit_ground', 'surprise')}},
+        6: {**still('JJ'), **front(jj, -8, 4.8, 40, **low), 'cast': ['JJ', 'MIK', 'SIS', 'CHK1'], 'set': {'JJ': at(jj, 'sit_ground', 'joy'), 'MIK': at(mik, 'sit_ground', 'joy'), 'SIS': at(sis, 'sit_ground', 'laugh')},
+            'cut': [cut(1.7, 'JJ', three)], 'acts': {'JJ': [pose(0.4, 'sit_wave'), face(1.8, 'laugh')], 'MIK': [face(1.8, 'laugh'), pose(2.2, 'sit_wave')], 'SIS': [pose(2.8, 'sit_wave')]}},
     }
 
 
