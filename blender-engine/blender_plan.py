@@ -132,7 +132,7 @@ def run(a, plan, lib, work):
     for attempt in (1, 2):
         code, text = watched(cmd, env, frames, log, attempt)
         for line in text.splitlines():
-            if line.startswith(('SCENE', 'TIMING', 'Traceback', 'Error', 'NO BODY')) or 'Error' in line[:40]:
+            if line.startswith(('SCENE', 'TIMING', 'Traceback', 'Error', 'NO BODY', 'MIXED_LIGHT')) or 'Error' in line[:40]:
                 print(line)
         if code != 'hung':
             break
