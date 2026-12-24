@@ -863,7 +863,7 @@ def build(states_dir, bodies_json, lib, cache, fill=0.06, margin=None, frames=No
     if os.environ.get('HEADROOM', '1') != '0':
         turned = headroom.fix(S)
     from . import sancho_light
-    lt = sancho_light.start(states_dir, S, lib, zone_of(lib, S)['id'], frames) if S else None     # the light of light_standard.py, only for the films named there
+    lt = sancho_light.start(states_dir, S, lib, zone_of(lib, S)['id'], frames) if S else None     # the light of light_standard.py; None for the old films
     if frames:
         S = [s for s in S if s['frame'] in frames]
     if not S:
