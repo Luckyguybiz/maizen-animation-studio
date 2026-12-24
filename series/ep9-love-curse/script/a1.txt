@@ -31,11 +31,12 @@ beat wide JJ dur=2.2 cast=JJ,COP,VIL2,MIK | doors burst @0.3 | COP walk -44.5,-2
 cast SIS
 put SIS 46,-30,-90 stand_neutral smug
 prop cauldron 50,0,-30 0 1
+prop brew_love 50,0,-30 0 1
 beat wide SIS dur=2.4 | tag 0.1 2.2 ONE HOUR EARLIER | SIS hold spellbook | SIS pose reach_table @0.3 | fx sparkles SIS @0.5 color=255,120,200 | snd random/fizz @0.4 -8
 beat close SIS | SIS hold spellbook | SIS face anger @0.2 | SIS: JJ plays with Mikey all day. Never with ME.
 beat medium SIS dur=2.0 | SIS hold flower | SIS pose throw_up_r @0.3 | prop flower 47,4,-30 0 0.5 to=50,2,-30 tm=0.4 dur=0.5 arc=3 | fx flash SIS @1.0 color=255,120,200 | fx smoke SIS @1.0 | snd random/fizz @1.0 -4
-beat low SIS | SIS hold potion | SIS pose hold_item_forward @0.2 why=показывает_бутылку | SIS face smug @0.2 | SIS: One drop... and my brother will adore only his sister! | fx sparkles SIS @0.4 color=255,120,200
-beat medium SIS dur=1.8 | SIS hold potion | SIS pose evil_rub_hands @0.2 | SIS face laugh @0.2 | fx hearts SIS @0.4 dur=1.2 rate=2 | snd note/harp2 @0.3 -8
+beat low SIS | SIS hold potion_love | SIS pose hold_item_forward @0.2 why=показывает_бутылку | SIS face smug @0.2 | SIS: One drop... and my brother will adore only his sister! | fx sparkles SIS @0.4 color=255,120,200
+beat medium SIS dur=1.8 | SIS hold potion_love | SIS pose evil_rub_hands @0.2 | SIS face laugh @0.2 | fx hearts SIS @0.4 dur=1.2 rate=2 | snd note/harp2 @0.3 -8
 
 === c03 | Двор: бутылка летит | light=blocky-plain doors=closed aura=JJ
 cast JJ MIK SIS
@@ -46,8 +47,8 @@ beat wide JJ dur=2.2 cast=JJ,MIK | MIK hold cake scale=0.4 | MIK pose eat_bite @
 beat medium MIK cast=MIK | MIK hold cake scale=0.4 | MIK pose flinch @0.1 | MIK face closed @0.1 | fx dust MIK @0.2 tex=white_wool | MIK: [sneezes] Achoo! My nose is TOTALLY stuffed!
 beat close JJ cast=JJ | JJ face surprise @0.2 | JJ: A cold? In SUMMER?
 beat medium MIK dur=1.8 cast=MIK | MIK hold cake scale=0.4 | MIK pose head_tilt_curious @0.2 | MIK pose shrug @0.9 | fx emote MIK @0.4 icon=question dur=0.8
-beat medium SIS dur=1.8 cast=SIS | SIS hold potion | SIS pose hide_peek @0.0 | SIS face smug @0.2 | fx sparkles SIS @0.5 color=255,120,200
-beat full SIS dur=1.8 cast=SIS | SIS pose wind_up_r @0.1 | SIS pose throw_up_r @0.6 | prop potion -32,4,-14 0 0.5 to=-44.5,6,-12 tm=0.85 dur=0.8 arc=2 spin=360 | snd random/bow @0.85 -6
+beat medium SIS dur=1.8 cast=SIS | SIS hold potion_love | SIS pose hide_peek @0.0 | SIS face smug @0.2 | fx sparkles SIS @0.5 color=255,120,200
+beat full SIS dur=1.8 cast=SIS | SIS pose wind_up_r @0.1 | SIS pose throw_up_r @0.6 | prop potion_love -32,4,-14 0 0.5 to=-44.5,6,-12 tm=0.85 dur=0.8 arc=2 spin=360 | snd random/bow @0.85 -6
 beat wide JJ dur=2.2 cast=JJ,MIK | MIK hold cake scale=0.4 | fx poof JJ @0.2 | fx flash JJ @0.2 color=255,120,200 | fx sparkles JJ @0.3 color=255,120,200 | snd random/glass1 @0.2 -2 | JJ pose jolt_startle @0.2 | MIK pose flinch @0.3 | cam shake=0.4 shake_t=0.2
 beat medium JJ cast=JJ | JJ face dizzy @0.1 | fx hearts JJ @0.3 dur=1.2 rate=2 | JJ: Hey! What was THAT?!
 accept pause - 8 воздух в конце сцены: пауза для музыки между сценами (оглядки сняты)
@@ -61,9 +62,9 @@ beat wide SIS dur=2.2 | SIS walk -37,-9 run @0.1 dur=0.9 | SIS pose cheer_arms_u
 beat close SIS cast=SIS | SIS pose hug @0.2 | SIS: Now hug your favorite sister!
 beat medium JJ dur=1.8 cast=JJ,SIS | JJ pose head_tilt_curious @0.2 | fx emote JJ @0.4 icon=question dur=0.9 | SIS pose hug @0.0 | snd note/bass @0.6 -8
 beat close JJ cast=JJ | JJ face worry @0.1 | JJ pose recoil_back @0.2 | JJ: Um... no?
-beat medium MIK dur=2.0 cast=MIK | MIK pose bow_low @0.2 | MIK hold potion | MIK pose look_down @1.0 | snd random/click @0.8 -8
-beat close MIK cast=MIK | MIK hold potion | MIK face surprise @0.2 | MIK: Love Curse. Everyone who SMELLS you falls in love.
-beat face MIK cast=MIK | MIK hold potion | MIK face fear @0.2 | MIK: Cure. The Forest Witch. Before sunset... or it's FOREVER. | snd note/bassattack @1.6 -6
+beat medium MIK dur=2.0 cast=MIK | MIK pose bow_low @0.2 | MIK hold potion_love | MIK pose look_down @1.0 | snd random/click @0.8 -8
+beat close MIK cast=MIK | MIK hold potion_love | MIK face surprise @0.2 | MIK: Love Curse. Everyone who SMELLS you falls in love.
+beat face MIK cast=MIK | MIK hold potion_love | MIK face fear @0.2 | MIK: Cure. The Forest Witch. Before sunset... or it's FOREVER. | snd note/bassattack @1.6 -6
 beat face SIS cast=SIS | SIS face anger @0.1 | SIS pose angry_fists @0.2 | SIS: EVERYONE?! I wanted only ME! | fx angry SIS @0.3
 
 === c05 | Улица: первый влюблённый | light=blocky-plain doors=closed aura=JJ

@@ -75,25 +75,19 @@
    "actors": {
     "VIL2": {
      "place": [
-      1,
-      -232,
+      4.2,
+      -226.6,
       180
      ],
      "pose": "trance_walk",
      "face": "love",
-     "props": [
-      {
-       "kind": "bouquet",
-       "hand": "Right"
-      }
-     ],
      "act": [
       {
        "t": 0,
        "walk": [
         [
-         3,
-         -234
+         5,
+         -232.4
         ]
        ],
        "dur": 2
@@ -158,16 +152,16 @@
    "cam": {
     "on": "VIL2",
     "eye": [
-     11.5,
-     6.5,
-     -241
+     7.8,
+     4.7,
+     -243.6
     ],
     "look": [
-     8,
-     2.8,
-     -229
+     7.8,
+     2.7,
+     -230
     ],
-    "fov": 55
+    "fov": 42
    },
    "fx": [
     {
@@ -200,7 +194,7 @@
    ]
   },
   {
-   "dur": 3.8666666666666667,
+   "dur": 2,
    "at": [
     0,
     0,
@@ -214,29 +208,100 @@
       -233.8,
       0
      ],
-     "pose": "cower",
+     "pose": "stand_worried",
      "face": "fear",
      "act": [
       {
-       "t": 0,
+       "t": 0.2,
        "pose": "kneel_beg",
-       "dur": 0.05,
+       "dur": 0.3,
        "ease": "smooth"
       },
       {
-       "t": 0.1,
-       "face": "fear"
+       "t": 2.2,
+       "pose": "kneel_shout",
+       "dur": 0.3,
+       "ease": "smooth"
+      }
+     ]
+    },
+    "VIL2": {
+     "place": [
+      5,
+      -232.4,
+      -7.853
+     ],
+     "pose": "trance_walk",
+     "face": "love",
+     "act": [
+      {
+       "t": 2,
+       "walk": [
+        [
+         4.8,
+         -233.2
+        ]
+       ],
+       "dur": 1.8
+      }
+     ]
+    },
+    "VIL4": {
+     "place": [
+      12,
+      -233,
+      45
+     ],
+     "pose": "trance_walk",
+     "face": "love",
+     "props": [
+      {
+       "kind": "bouquet",
+       "hand": "Right"
+      }
+     ],
+     "act": [
+      {
+       "t": 2,
+       "walk": [
+        [
+         12.4,
+         -232.4
+        ]
+       ],
+       "dur": 1.8
+      }
+     ]
+    },
+    "COP": {
+     "place": [
+      8,
+      -230,
+      0
+     ],
+     "pose": "trance_walk",
+     "face": "love",
+     "props": [
+      {
+       "kind": "flower",
+       "hand": "Right"
       }
      ]
     }
    },
    "cam": {
     "on": "JJ",
-    "rig": "face",
-    "auto": false,
-    "az": 0,
-    "dist": 1.1,
-    "aim": -0.45
+    "eye": [
+     8.021,
+     3.6,
+     -239.346
+    ],
+    "look": [
+     8.8,
+     2.9,
+     -233.8
+    ],
+    "fov": 42
    },
    "fx": [
     {
@@ -256,6 +321,155 @@
     "on": "JJ",
     "who": []
    },
+   "props": [
+    {
+     "kind": "jj_door_w",
+     "at": [
+      -44.75,
+      0,
+      -19.7656
+     ]
+    },
+    {
+     "kind": "jj_door_e",
+     "at": [
+      -40.25,
+      0,
+      -19.7656
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 1.8666666666666667,
+   "at": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "actors": {
+    "JJ": {
+     "place": [
+      8.8,
+      -233.8,
+      0
+     ],
+     "pose": "stand_worried",
+     "face": "fear",
+     "act": [
+      {
+       "t": -1.8,
+       "pose": "kneel_beg",
+       "dur": 0.3,
+       "ease": "smooth"
+      },
+      {
+       "t": 0.2,
+       "pose": "kneel_shout",
+       "dur": 0.3,
+       "ease": "smooth"
+      }
+     ]
+    },
+    "VIL2": {
+     "place": [
+      5,
+      -232.4,
+      -7.853
+     ],
+     "pose": "trance_walk",
+     "face": "love",
+     "act": [
+      {
+       "t": 0,
+       "walk": [
+        [
+         4.8,
+         -233.2
+        ]
+       ],
+       "dur": 1.8
+      }
+     ]
+    },
+    "VIL4": {
+     "place": [
+      12,
+      -233,
+      45
+     ],
+     "pose": "trance_walk",
+     "face": "love",
+     "props": [
+      {
+       "kind": "bouquet",
+       "hand": "Right"
+      }
+     ],
+     "act": [
+      {
+       "t": 0,
+       "walk": [
+        [
+         12.4,
+         -232.4
+        ]
+       ],
+       "dur": 1.8
+      }
+     ]
+    },
+    "COP": {
+     "place": [
+      8,
+      -230,
+      0
+     ],
+     "pose": "trance_walk",
+     "face": "love",
+     "props": [
+      {
+       "kind": "flower",
+       "hand": "Right"
+      }
+     ]
+    }
+   },
+   "cam": {
+    "on": "JJ",
+    "eye": [
+     10.12,
+     4.4,
+     -241.285
+    ],
+    "look": [
+     8.8,
+     2.7,
+     -233.8
+    ],
+    "fov": 42,
+    "auto": false
+   },
+   "light": "blocky-plain",
+   "gaze": {
+    "on": "JJ",
+    "who": []
+   },
+   "continued": true,
+   "fx": [
+    {
+     "type": "sparkles",
+     "on": "JJ",
+     "t": -1.95,
+     "color": [
+      255,
+      120,
+      200
+     ],
+     "seed": 262
+    }
+   ],
    "props": [
     {
      "kind": "jj_door_w",
@@ -321,7 +535,7 @@
       -233.8,
       0
      ],
-     "pose": "kneel_beg",
+     "pose": "kneel_shout",
      "face": "fear"
     }
    },
@@ -350,7 +564,7 @@
       40,
       200
      ],
-     "seed": 393
+     "seed": 524
     },
     {
      "type": "sparkles",
@@ -361,7 +575,7 @@
       120,
       200
      ],
-     "seed": 394
+     "seed": 525
     }
    ],
    "light": "blocky-plain",
@@ -397,24 +611,45 @@
      "place": [
       10.8,
       -231.6,
-      -161.565
+      -161
      ],
      "pose": "power_spread",
-     "face": "joy",
+     "face": "anger",
      "act": [
       {
        "t": 0.1,
-       "face": "anger"
+       "pose": "power_spread",
+       "dur": 0.3,
+       "ease": "smooth"
+      },
+      {
+       "t": 1.2,
+       "pose": "angry_shout_point",
+       "dur": 0.3,
+       "ease": "smooth"
+      },
+      {
+       "t": 2.2,
+       "pose": "wind_up_r",
+       "dur": 0.3,
+       "ease": "smooth"
       }
      ]
     }
    },
    "cam": {
     "on": "SIS",
-    "rig": "low",
-    "auto": false,
-    "az": 40,
-    "dist": 0.9
+    "eye": [
+     10.329,
+     4,
+     -226.221
+    ],
+    "look": [
+     10.8,
+     3.8,
+     -231.6
+    ],
+    "fov": 42
    },
    "fx": [
     {
@@ -427,15 +662,15 @@
       40,
       200
      ],
-     "seed": 524
+     "seed": 655
     },
     {
      "type": "angry",
      "on": "SIS",
-     "t": 0.1,
+     "t": 0.05,
      "key": "face anger",
      "auto": true,
-     "seed": 525
+     "seed": 656
     }
    ],
    "light": "blocky-plain",
@@ -473,11 +708,11 @@
    "actors": {
     "SIS": {
      "place": [
-      9.063,
-      -231.575,
-      145.984
+      9.344,
+      -231.343,
+      134.979
      ],
-     "pose": "power_spread",
+     "pose": "wind_up_r",
      "face": "anger",
      "act": [
       {
@@ -526,40 +761,19 @@
        "ease": "pop"
       },
       {
-       "t": 0.73,
-       "lift": -0.12,
-       "dur": 0.12,
-       "ease": "linear"
-      },
-      {
-       "t": 0.73,
-       "lift": -0.12,
-       "dur": 0.12,
-       "ease": "linear"
-      },
-      {
-       "t": 0.83,
-       "lift": -0.12,
-       "dur": 0.12,
-       "ease": "linear"
+       "t": 0.85,
+       "pose": "wind_up_r",
+       "dur": 0.3
       },
       {
        "t": 0.85,
-       "pose": "power_spread",
-       "dur": 0.14,
-       "ease": "pop"
-      },
-      {
-       "t": 0.85,
-       "pose": "power_spread",
-       "dur": 0.14,
-       "ease": "pop"
+       "pose": "wind_up_r",
+       "dur": 0.3
       },
       {
        "t": 0.95,
-       "pose": "power_spread",
-       "dur": 0.14,
-       "ease": "pop"
+       "pose": "wind_up_r",
+       "dur": 0.3
       },
       {
        "t": 1.3,
@@ -571,18 +785,12 @@
     },
     "VIL2": {
      "place": [
-      3,
-      -234,
-      -45
+      4.8,
+      -233.2,
+      14.036
      ],
      "pose": "trance_walk",
      "face": "love",
-     "props": [
-      {
-       "kind": "bouquet",
-       "hand": "Right"
-      }
-     ],
      "act": [
       {
        "t": 0.4,
@@ -593,8 +801,8 @@
       {
        "t": 0.4,
        "move": [
-        -1.529,
-        -0.471
+        -1.546,
+        -0.412
        ],
        "dur": 0.35
       },
@@ -606,9 +814,9 @@
     },
     "VIL4": {
      "place": [
-      12,
-      -233,
-      45
+      12.4,
+      -232.4,
+      -146.31
      ],
      "pose": "trance_walk",
      "face": "love",
@@ -628,8 +836,8 @@
       {
        "t": 0.4,
        "move": [
-        1.597,
-        0.098
+        1.598,
+        0.086
        ],
        "dur": 0.35
       }
@@ -659,8 +867,8 @@
       {
        "t": 0.5,
        "move": [
-        -0.895,
-        1.326
+        -1.132,
+        1.131
        ],
        "dur": 0.35
       }
@@ -693,13 +901,13 @@
       40,
       200
      ],
-     "seed": 655
+     "seed": 786
     },
     {
      "type": "sweep",
      "on": "SIS",
      "t": 0.3,
-     "seed": 656
+     "seed": 787
     },
     {
      "type": "dizzy",
@@ -708,7 +916,7 @@
      "dur": 0.9,
      "key": "face dizzy",
      "auto": true,
-     "seed": 657
+     "seed": 788
     }
    ],
    "light": "blocky-plain",
@@ -742,9 +950,9 @@
    "actors": {
     "VIL4": {
      "place": [
-      13.597,
-      -232.902,
-      45
+      13.998000000000001,
+      -232.314,
+      -146.31
      ],
      "pose": "sit_dizzy",
      "face": "love",
@@ -769,18 +977,12 @@
     },
     "VIL2": {
      "place": [
-      1.471,
-      -234.471,
-      -45
+      3.2539999999999996,
+      -233.612,
+      14.036
      ],
      "pose": "sit_dizzy",
      "face": "dizzy",
-     "props": [
-      {
-       "kind": "bouquet",
-       "hand": "Right"
-      }
-     ],
      "act": [
       {
        "t": 0.9,
@@ -791,8 +993,8 @@
     },
     "COP": {
      "place": [
-      7.105,
-      -228.674,
+      6.868,
+      -228.869,
       0
      ],
      "pose": "sit_dizzy",
@@ -808,16 +1010,16 @@
    "cam": {
     "on": "VIL4",
     "eye": [
-     7.5,
-     3.6,
-     -220
+     7.6,
+     4.6,
+     -240.4
     ],
     "look": [
-     7.5,
+     7.4,
      1.6,
      -231
     ],
-    "fov": 62
+    "fov": 46
    },
    "fx": [
     {
@@ -825,14 +1027,14 @@
      "on": "VIL2",
      "t": 0.1,
      "dur": 1.4,
-     "seed": 786
+     "seed": 917
     },
     {
      "type": "dizzy",
      "on": "COP",
      "t": 0.2,
      "dur": 1.4,
-     "seed": 787
+     "seed": 918
     }
    ],
    "light": "blocky-plain",
@@ -870,28 +1072,47 @@
       -233.8,
       0
      ],
-     "pose": "kneel_beg",
-     "face": "fear",
+     "pose": "stand_worried",
+     "face": "surprise",
      "act": [
       {
-       "t": 0,
+       "t": 0.4,
        "pose": "stand_neutral",
-       "dur": 0.05,
+       "dur": 0.3,
        "ease": "smooth"
       },
       {
-       "t": 0.2,
-       "face": "surprise"
+       "t": 1.2,
+       "pose": "open_palms_explain",
+       "dur": 0.3,
+       "ease": "smooth"
+      },
+      {
+       "t": 2.4,
+       "pose": "stand_smile",
+       "dur": 0.3,
+       "ease": "smooth"
+      },
+      {
+       "t": 2.4,
+       "face": "joy"
       }
      ]
     }
    },
    "cam": {
     "on": "JJ",
-    "rig": "close",
-    "auto": false,
-    "az": 25,
-    "dist": 0.9
+    "eye": [
+     7.542,
+     4.5,
+     -238.846
+    ],
+    "look": [
+     8.8,
+     3.8,
+     -233.8
+    ],
+    "fov": 40
    },
    "fx": [
     {
@@ -903,7 +1124,16 @@
       120,
       200
      ],
-     "seed": 917
+     "seed": 1048
+    },
+    {
+     "type": "sparkles",
+     "on": "JJ",
+     "t": 2.4,
+     "count": 4,
+     "key": "face joy",
+     "auto": true,
+     "seed": 1049
     }
    ],
    "light": "blocky-plain",
@@ -931,7 +1161,7 @@
    ]
   },
   {
-   "dur": 1.172,
+   "dur": 2.2,
    "at": [
     0,
     0,
@@ -945,27 +1175,39 @@
       -233.8,
       0
      ],
-     "pose": "stand_neutral",
-     "face": "surprise",
+     "pose": "stand_smile",
+     "face": "joy",
      "act": [
       {
-       "t": 0.6,
+       "t": 0.1,
+       "pose": "fist_pump",
+       "dur": 0.3,
+       "ease": "smooth"
+      },
+      {
+       "t": 0.5,
        "walk": [
         [
-         20,
-         -260
+         9.8,
+         -241.4
         ]
        ],
-       "dur": 1.6,
+       "dur": 1.3,
        "gait": "run"
+      },
+      {
+       "t": 1.85,
+       "pose": "stand_smile",
+       "dur": 0.3,
+       "ease": "smooth"
       }
      ]
     },
     "SIS": {
      "place": [
-      9.063,
-      -231.575,
-      145.984
+      9.344,
+      -231.343,
+      134.979
      ],
      "pose": "arms_crossed_smug",
      "face": "anger",
@@ -973,30 +1215,42 @@
       {
        "t": 0.1,
        "pose": "point_forward",
-       "dur": 0.35,
-       "ease": "smooth",
-       "why": "по_действию"
+       "dur": 0.3,
+       "ease": "smooth"
       },
       {
        "t": 0.4,
        "walk": [
         [
-         24,
-         -262
+         13.4,
+         -241
         ]
        ],
-       "dur": 1.7,
+       "dur": 1.4,
        "gait": "run"
+      },
+      {
+       "t": 1.85,
+       "pose": "hands_hips",
+       "dur": 0.3,
+       "ease": "smooth"
       }
      ]
     }
    },
    "cam": {
     "on": "JJ",
-    "rig": "close",
-    "auto": false,
-    "az": 15,
-    "dist": 0.9
+    "eye": [
+     12.6,
+     4.7,
+     -249
+    ],
+    "look": [
+     11.4,
+     2.8,
+     -237
+    ],
+    "fov": 42
    },
    "fx": [
     {
@@ -1004,7 +1258,7 @@
      "on": "SIS",
      "t": 0.6,
      "tex": "grass_block_top",
-     "seed": 1048
+     "seed": 1179
     },
     {
      "type": "sparkles",
@@ -1015,7 +1269,7 @@
       120,
       200
      ],
-     "seed": 1049
+     "seed": 1180
     },
     {
      "type": "crumbs",
@@ -1027,39 +1281,59 @@
      "up": 4.5,
      "key": "run",
      "auto": true,
-     "seed": 1050
-    },
-    {
-     "type": "kick",
-     "on": "SIS",
-     "t": 0.55,
-     "dur": 1.55,
-     "tex": "grass_block_top",
-     "key": "run",
-     "auto": true,
-     "seed": 1051
+     "seed": 1181
     },
     {
      "type": "crumbs",
      "on": "JJ",
-     "t": 0.65,
+     "t": 0.55,
      "tex": "grass_block_top",
      "count": 5,
      "speed": 2.6,
      "up": 4.5,
      "key": "run",
      "auto": true,
-     "seed": 1052
+     "seed": 1182
+    },
+    {
+     "type": "kick",
+     "on": "SIS",
+     "t": 0.55,
+     "dur": 1.25,
+     "tex": "grass_block_top",
+     "key": "run",
+     "auto": true,
+     "seed": 1183
     },
     {
      "type": "kick",
      "on": "JJ",
-     "t": 0.75,
-     "dur": 1.45,
+     "t": 0.65,
+     "dur": 1.15,
      "tex": "grass_block_top",
      "key": "run",
      "auto": true,
-     "seed": 1053
+     "seed": 1184
+    },
+    {
+     "type": "dust",
+     "on": "JJ",
+     "t": 1.8,
+     "tex": "grass_block_top",
+     "count": 3,
+     "key": "brake",
+     "auto": true,
+     "seed": 1185
+    },
+    {
+     "type": "dust",
+     "on": "SIS",
+     "t": 1.8,
+     "tex": "grass_block_top",
+     "count": 3,
+     "key": "brake",
+     "auto": true,
+     "seed": 1186
     }
    ],
    "light": "blocky-plain",
@@ -1109,33 +1383,33 @@
  "captions": [],
  "audio": {
   "sources": {
-   "game": "E:/Манйкрафт Анимации Майзен/series/sounds",
+   "game": "E:/maizen-love-curse-20261224/series/sounds",
    "voice": "E:/ai-voice/work/ep9"
   },
   "cues": [
    {
     "t": 0.4,
-    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/mob/villager/idle1.ogg",
+    "file": "E:/maizen-love-curse-20261224/series/sounds/mob/villager/idle1.ogg",
     "gain": -5
    },
    {
     "t": 6.967,
-    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/mob/evocation_illager/cast1.ogg",
+    "file": "E:/maizen-love-curse-20261224/series/sounds/mob/evocation_illager/cast1.ogg",
     "gain": -6
    },
    {
     "t": 11.133,
-    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/mob/evocation_illager/cast2.ogg",
+    "file": "E:/maizen-love-curse-20261224/series/sounds/mob/evocation_illager/cast2.ogg",
     "gain": -4
    },
    {
     "t": 13.433,
-    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/harp2.ogg",
+    "file": "E:/maizen-love-curse-20261224/series/sounds/note/harp2.ogg",
     "gain": -10
    },
    {
     "t": 18.833,
-    "file": "E:/Манйкрафт Анимации Майзен/series/sounds/note/harp2.ogg",
+    "file": "E:/maizen-love-curse-20261224/series/sounds/note/harp2.ogg",
     "gain": -10
    }
   ]
@@ -1151,23 +1425,23 @@
    "why": "поза на месте (sit_dizzy)"
   },
   {
-   "gap": "slide JJ@7",
+   "gap": "slide JJ@8",
    "why": "JJ встаёт с колен после магии сестры: ступни переставляются"
   },
   {
-   "gap": "slide SIS@5",
+   "gap": "slide SIS@6",
    "why": "сестра бьёт магией с размаху (push_hands): ступни переставляются на ударе"
   },
   {
-   "gap": "slide VIL2@5",
+   "gap": "slide VIL2@6",
    "why": "магия сестры отбрасывает жителей: ступни едут вместе с телом"
   },
   {
-   "gap": "slide VIL4@5",
+   "gap": "slide VIL4@6",
    "why": "магия сестры отбрасывает жителей"
   },
   {
-   "gap": "slide COP@5",
+   "gap": "slide COP@6",
    "why": "магия сестры отбрасывает жителей"
   }
  ],
@@ -1177,12 +1451,9 @@
    "t": 0
   }
  ],
- "_notes": [
-  "план 4: поза power_spread у SIS держится 3.9 с и дальше (с 7.0 с): верни позу после действия (pose rest) или poseBack в опциях стейджера",
-  "план 8: объектив close заменён на medium: в плане действие тела"
- ],
  "_beatOf": [
   0,
+  1,
   1,
   2,
   3,

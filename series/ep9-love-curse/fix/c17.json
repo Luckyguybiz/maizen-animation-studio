@@ -1,8 +1,19 @@
 {
  "0": {
-  "_try": 99,
-  "az": 0,
   "lens": "point",
+  "eye": [
+   8.2,
+   4.6,
+   -243
+  ],
+  "look": [
+   9.2,
+   2.7,
+   -228
+  ],
+  "fov": 40,
+  "auto": false,
+  "cut": false,
   "acts": {
    "JJ": [
     {
@@ -13,63 +24,156 @@
        -233.8
       ]
      ],
-     "dur": 1.4,
+     "dur": 1.5,
      "gait": "run"
     },
     {
-     "t": 1,
+     "t": 1.55,
      "pose": "hide_peek",
-     "dur": 0.35,
+     "dur": 0.3,
      "ease": "smooth"
     }
    ]
-  },
-  "cut": false,
-  "eye": [
-   12,
-   7,
-   -208
-  ],
-  "look": [
-   9,
-   2.5,
-   -228
-  ],
-  "fov": 60,
-  "auto": false
+  }
  },
  "1": {
   "_try": 1,
   "az": -55
  },
  "2": {
-  "_try": 6,
-  "az": -110,
-  "lens": "full",
-  "crowd": "28% -> 0%"
+  "gaze": {
+   "on": "SIS",
+   "who": []
+  },
+  "lens": "point",
+  "eye": [
+   13.3,
+   4.7,
+   -235.2
+  ],
+  "look": [
+   8.6,
+   3.2,
+   -235.2
+  ],
+  "fov": 52,
+  "auto": false,
+  "cut": false,
+  "set": {
+   "JJ": {
+    "place": [
+     8.8,
+     -233.4,
+     -20
+    ],
+    "pose": "hide_peek",
+    "face": "fear"
+   }
+  },
+  "acts": {
+   "SIS": [
+    {
+     "t": 0.2,
+     "walk": [
+      [
+       9,
+       -237
+      ]
+     ],
+     "dur": 0.6
+    },
+    {
+     "t": 0.8,
+     "turn": 124,
+     "dur": 0.2
+    },
+    {
+     "t": 1.0,
+     "pose": "arms_crossed_smug",
+     "dur": 0.3,
+     "ease": "smooth"
+    }
+   ],
+   "JJ": [
+    {
+     "t": 1.0,
+     "pose": "jolt_startle",
+     "dur": 0.3,
+     "ease": "smooth"
+    },
+    {
+     "t": 1.05,
+     "turn": -35,
+     "dur": 0.2
+    }
+   ]
+  }
  },
  "4": {
+  "lens": "point",
+  "eye": [
+   13.241,
+   4.5,
+   -235.071
+  ],
+  "look": [
+   8.8,
+   3.8,
+   -233.0
+  ],
+  "fov": 40,
+  "auto": false,
+  "cut": [
+   {
+    "at": 1.6,
+    "on": "JJ",
+    "lens": "point",
+    "eye": [
+     11.752,
+     4.5,
+     -236.396
+    ],
+    "look": [
+     8.8,
+     3.8,
+     -233.0
+    ],
+    "fov": 40,
+    "cam": {
+     "auto": false
+    }
+   }
+  ],
+  "set": {
+   "JJ": {
+    "place": [
+     8.8,
+     -233,
+     -55
+    ],
+    "pose": "stand_worried",
+    "face": "anger"
+   }
+  },
   "acts": {
    "JJ": [
     {
      "t": 0.1,
-     "face": "anger"
-    },
-    {
-     "t": 0.2,
-     "pose": "angry_shout_point",
-     "dur": 0.35,
+     "pose": "recoil_back",
+     "dur": 0.3,
      "ease": "smooth"
     },
     {
-     "t": 0.25,
-     "walk": [
-      [
-       9.6,
-       -232.9
-      ]
-     ],
-     "dur": 0.35
+     "t": 0.8,
+     "pose": "angry_shout_point",
+     "dur": 0.3,
+     "ease": "smooth"
+    },
+    {
+     "t": 2.2,
+     "pose": "angry_fists",
+     "dur": 0.3,
+     "ease": "smooth"
     }
    ]
   }
@@ -96,25 +200,345 @@
      "why": "смотрит_на_тропу_к_ведьме"
     }
    ]
+  },
+  "lens": "point",
+  "eye": [
+   12.716,
+   4.5,
+   -233.654
+  ],
+  "look": [
+   9.0,
+   3.8,
+   -237.0
+  ],
+  "fov": 40,
+  "auto": false,
+  "cut": false,
+  "set": {
+   "SIS": {
+    "place": [
+     9,
+     -237,
+     -120
+    ],
+    "pose": "stand_neutral",
+    "face": "smug"
+   }
   }
  },
  "8": {
-  "_try": 0,
-  "az": 55
+  "lens": "point",
+  "eye": [
+   12.83,
+   4.5,
+   -233.786
+  ],
+  "look": [
+   9.0,
+   3.8,
+   -237.0
+  ],
+  "fov": 40,
+  "auto": false,
+  "cut": [
+   {
+    "at": 1.8,
+    "on": "SIS",
+    "lens": "point",
+    "eye": [
+     13.326,
+     4.5,
+     -235.76
+    ],
+    "look": [
+     9.0,
+     3.8,
+     -237.0
+    ],
+    "fov": 40,
+    "cam": {
+     "auto": false
+    }
+   }
+  ],
+  "set": {
+   "SIS": {
+    "place": [
+     9,
+     -237,
+     -120
+    ],
+    "pose": "stand_neutral",
+    "face": "joy"
+   }
+  },
+  "acts": {
+   "SIS": [
+    {
+     "t": 0.2,
+     "pose": "power_spread",
+     "dur": 0.3,
+     "ease": "smooth"
+    },
+    {
+     "t": 1.9,
+     "pose": "hands_hips",
+     "dur": 0.3,
+     "ease": "smooth"
+    },
+    {
+     "t": 2.7,
+     "pose": "lean_in",
+     "dur": 0.3,
+     "ease": "smooth"
+    }
+   ]
+  }
  },
  "9": {
-  "_try": 99,
-  "az": 55,
-  "crowd": "29% -> 0%",
-  "auto": false
+  "gaze": {
+   "on": "JJ",
+   "who": []
+  },
+  "lens": "point",
+  "eye": [
+   8.6,
+   5,
+   -246
+  ],
+  "look": [
+   8.4,
+   2.7,
+   -233
+  ],
+  "fov": 46,
+  "auto": false,
+  "cut": false,
+  "set": {
+   "JJ": {
+    "place": [
+     8.8,
+     -234.4,
+     -10
+    ],
+    "pose": "stand_worried",
+    "face": "worry"
+   },
+   "SIS": {
+    "place": [
+     12.4,
+     -236,
+     10
+    ],
+    "pose": "hands_hips",
+    "face": "joy"
+   }
+  },
+  "acts": {
+   "JJ": [
+    {
+     "t": 0.6,
+     "pose": "jolt_startle",
+     "dur": 0.3,
+     "ease": "smooth"
+    },
+    {
+     "t": 0.7,
+     "face": "fear"
+    },
+    {
+     "t": 1.4,
+     "pose": "scared_hands_up",
+     "dur": 0.3,
+     "ease": "smooth"
+    }
+   ],
+   "SIS": [
+    {
+     "t": 0.9,
+     "pose": "arms_crossed_smug",
+     "dur": 0.3,
+     "ease": "smooth"
+    }
+   ]
+  }
  },
  "_put": {
   "JJ": [
-   9.5,
-   -221,
-   180
+   9.4,
+   -218,
+   0
   ]
  },
  "_light": "blocky-plain",
- "_intercut": true
+ "_intercut": true,
+ "3": {
+  "lens": "point",
+  "eye": [
+   13.604,
+   4.5,
+   -235.324
+  ],
+  "look": [
+   9.0,
+   3.8,
+   -237.0
+  ],
+  "fov": 40,
+  "auto": false,
+  "cut": false,
+  "set": {
+   "SIS": {
+    "place": [
+     9,
+     -237,
+     -120
+    ],
+    "pose": "arms_crossed_smug",
+    "face": "smug"
+   }
+  },
+  "acts": {
+   "SIS": [
+    {
+     "t": 0.6,
+     "pose": "head_tilt_curious",
+     "dur": 0.3,
+     "ease": "smooth"
+    }
+   ]
+  }
+ },
+ "6": {
+  "gaze": {
+   "on": "SIS",
+   "who": []
+  },
+  "cast": [
+   "SIS",
+   "JJ"
+  ],
+  "lens": "point",
+  "eye": [
+   12.078,
+   4.5,
+   -233.06
+  ],
+  "look": [
+   9.0,
+   3.8,
+   -237.0
+  ],
+  "fov": 40,
+  "auto": false,
+  "cut": [
+   {
+    "at": 2.2,
+    "on": "JJ",
+    "lens": "point",
+    "eye": [
+     11.749,
+     4.5,
+     -236.913
+    ],
+    "look": [
+     8.8,
+     3.8,
+     -233.0
+    ],
+    "fov": 40,
+    "cam": {
+     "auto": false
+    }
+   }
+  ],
+  "set": {
+   "SIS": {
+    "place": [
+     9,
+     -237,
+     -120
+    ],
+    "pose": "stand_neutral",
+    "face": "smug"
+   },
+   "JJ": {
+    "place": [
+     8.8,
+     -233,
+     -55
+    ],
+    "pose": "angry_fists",
+    "face": "anger"
+   }
+  },
+  "acts": {
+   "SIS": [
+    {
+     "t": 0.3,
+     "pose": "open_palms_explain",
+     "dur": 0.3,
+     "ease": "smooth"
+    },
+    {
+     "t": 1.5,
+     "pose": "hands_hips",
+     "dur": 0.3,
+     "ease": "smooth"
+    }
+   ],
+   "JJ": [
+    {
+     "t": 2.3,
+     "pose": "arms_crossed_annoyed",
+     "dur": 0.3,
+     "ease": "smooth"
+    }
+   ]
+  }
+ },
+ "7": {
+  "lens": "point",
+  "eye": [
+   13.034,
+   4.5,
+   -234.797
+  ],
+  "look": [
+   8.8,
+   3.8,
+   -233.0
+  ],
+  "fov": 40,
+  "auto": false,
+  "cut": false,
+  "set": {
+   "JJ": {
+    "place": [
+     8.8,
+     -233,
+     -55
+    ],
+    "pose": "arms_crossed_annoyed",
+    "face": "worry"
+   }
+  },
+  "acts": {
+   "JJ": [
+    {
+     "t": 0.2,
+     "pose": "lean_in",
+     "dur": 0.3,
+     "ease": "smooth"
+    },
+    {
+     "t": 0.9,
+     "pose": "open_palms_explain",
+     "dur": 0.3,
+     "ease": "smooth"
+    }
+   ]
+  }
+ }
 }

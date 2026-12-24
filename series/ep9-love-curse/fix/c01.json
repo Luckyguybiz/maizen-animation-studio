@@ -1,37 +1,73 @@
 {
  "0": {
-  "_try": 5,
-  "az": -40,
   "lens": "point",
   "eye": [
-   -36.8,
-   5.6,
-   -36.2
+   -42.2,
+   4.8,
+   -33.6
   ],
   "look": [
-   -42.5,
-   3,
-   -22.5
+   -43.6,
+   2.9,
+   -23
   ],
-  "fov": 55,
+  "fov": 40,
   "auto": false,
+  "cut": false,
   "acts": {
    "JJ": [
     {
      "t": 0,
-     "walk": [
-      [
-       -42.5,
-       -24.6
-      ]
-     ],
-     "dur": 0.5,
-     "gait": "run"
+     "face": "fear"
     },
     {
-     "t": 0.5,
-     "pose": "reach_window",
-     "dur": 0.35,
+     "t": 0,
+     "pose": "power_spread",
+     "dur": 0.05,
+     "ease": "smooth"
+    },
+    {
+     "t": 0.15,
+     "cycle": "shake",
+     "cdur": 0.6
+    },
+    {
+     "t": 0.9,
+     "walk": [
+      [
+       -42.6,
+       -25.4
+      ]
+     ],
+     "dur": 0.3
+    },
+    {
+     "t": 0.95,
+     "pose": "jolt_startle",
+     "dur": 0.3,
+     "ease": "smooth"
+    },
+    {
+     "t": 1.25,
+     "turn": 170,
+     "dur": 0.3
+    }
+   ],
+   "MIK": [
+    {
+     "t": 0,
+     "face": "fear"
+    },
+    {
+     "t": 0.3,
+     "pose": "flinch",
+     "dur": 0.3,
+     "ease": "smooth"
+    },
+    {
+     "t": 1.0,
+     "pose": "scared_hands_up",
+     "dur": 0.3,
      "ease": "smooth"
     }
    ]
@@ -56,191 +92,309 @@
  },
  "2": {
   "lens": "point",
-  "cut": false,
   "eye": [
    -42.5,
-   4.2,
-   -17.2
+   4.4,
+   -17
   ],
   "look": [
-   -42.5,
-   3.6,
-   -22.5
+   -42.6,
+   3.7,
+   -24.4
   ],
-  "fov": 40,
-  "auto": false
- },
- "3": {
-  "_try": 5,
-  "az": -40,
-  "lens": "point",
-  "cut": false,
-  "eye": [
-   -36.8,
-   5.6,
-   -36.2
-  ],
-  "look": [
-   -42.5,
-   3,
-   -22.5
-  ],
-  "fov": 55,
+  "fov": 42,
   "auto": false,
+  "cut": false,
+  "set": {
+   "JJ": {
+    "place": [
+     -42.5,
+     -24.2,
+     180
+    ],
+    "pose": "stand_worried",
+    "face": "fear"
+   }
+  },
   "acts": {
    "JJ": [
     {
      "t": 0.1,
-     "pose": "push_hands",
-     "dur": 0.35,
+     "pose": "recoil_back",
+     "dur": 0.3,
      "ease": "smooth"
+    },
+    {
+     "t": 1.1,
+     "pose": "open_palms_explain",
+     "dur": 0.3,
+     "ease": "smooth"
+    },
+    {
+     "t": 2.2,
+     "pose": "scared_hands_up",
+     "dur": 0.3,
+     "ease": "smooth"
+    }
+   ]
+  }
+ },
+ "3": {
+  "lens": "point",
+  "eye": [
+   -41.8,
+   4.6,
+   -31.4
+  ],
+  "look": [
+   -43.8,
+   2.9,
+   -23.2
+  ],
+  "fov": 40,
+  "auto": false,
+  "cut": false,
+  "set": {
+   "JJ": {
+    "place": [
+     -42.5,
+     -23.2,
+     0
+    ],
+    "pose": "power_spread",
+    "face": "fear"
+   },
+   "MIK": {
+    "place": [
+     -46,
+     -23.6,
+     -13
+    ],
+    "pose": "squeezed",
+    "face": "fear"
+   }
+  },
+  "acts": {
+   "JJ": [
+    {
+     "t": 0.65,
+     "cycle": "shake",
+     "cdur": 0.7
     }
    ],
    "MIK": [
     {
-     "t": 0.2,
-     "walk": [
-      [
-       -44,
-       -27
-      ]
-     ],
-     "dur": 0.6,
-     "gait": "run"
+     "t": 0.1,
+     "pose": "push_hands",
+     "dur": 0.3,
+     "ease": "smooth"
+    },
+    {
+     "t": 0.7,
+     "cycle": "shake",
+     "cdur": 0.6
+    },
+    {
+     "t": 0.9,
+     "pose": "flinch",
+     "dur": 0.3,
+     "ease": "smooth"
     }
    ]
   }
  },
  "4": {
+  "gaze": {
+   "on": "MIK",
+   "who": []
+  },
+  "cast": [
+   "MIK",
+   "JJ"
+  ],
   "lens": "point",
-  "cut": false,
   "eye": [
-   -46.6,
-   4.3,
-   -22.6
+   -45.564,
+   4.5,
+   -28.581
   ],
   "look": [
-   -44.2,
-   3.4,
-   -27
+   -46.0,
+   3.8,
+   -23.6
   ],
-  "fov": 45,
-  "auto": false
- },
- "5": {
-  "_try": 5,
-  "az": -40,
-  "lens": "point",
+  "fov": 46,
+  "auto": false,
+  "cut": false,
+  "set": {
+   "MIK": {
+    "place": [
+     -46,
+     -23.6,
+     -13
+    ],
+    "pose": "squeezed",
+    "face": "fear"
+   },
+   "JJ": {
+    "place": [
+     -42.5,
+     -23.2,
+     0
+    ],
+    "pose": "power_spread",
+    "face": "fear"
+   }
+  },
   "acts": {
-   "COP": [
+   "MIK": [
     {
-     "t": 0,
-     "pose": "stand_neutral",
-     "dur": 0.05
-    },
-    {
-     "t": 0.6,
-     "walk": [
-      [
-       -43.1,
-       -19
-      ],
-      [
-       -43.4,
-       -23.5
-      ]
-     ],
-     "dur": 0.8,
-     "gait": "run"
-    },
-    {
-     "t": 1.1,
-     "pose": "fall_forward",
-     "dur": 0.35,
+     "t": 0.3,
+     "pose": "flinch",
+     "dur": 0.3,
      "ease": "smooth"
-    }
-   ],
-   "VIL2": [
-    {
-     "t": 0,
-     "pose": "stand_neutral",
-     "dur": 0.05
     },
     {
-     "t": 0.45,
-     "walk": [
-      [
-       -41.9,
-       -19
-      ],
-      [
-       -41.6,
-       -24.5
-      ]
-     ],
-     "dur": 0.8,
-     "gait": "run"
+     "t": 1.0,
+     "pose": "open_palms_explain",
+     "dur": 0.3,
+     "ease": "smooth"
     },
     {
-     "t": 1,
-     "pose": "fall_forward",
-     "dur": 0.35,
+     "t": 2.1,
+     "pose": "jolt_startle",
+     "dur": 0.3,
      "ease": "smooth"
     }
    ],
    "JJ": [
     {
-     "t": 0.2,
+     "t": 0.4,
+     "cycle": "shake",
+     "cdur": 0.6
+    },
+    {
+     "t": 1.7,
+     "cycle": "shake",
+     "cdur": 0.6
+    }
+   ]
+  }
+ },
+ "5": {
+  "dur": 2.4,
+  "lens": "point",
+  "eye": [
+   -42.6,
+   4.9,
+   -36
+  ],
+  "look": [
+   -43.2,
+   2.5,
+   -24.6
+  ],
+  "fov": 48,
+  "auto": false,
+  "cut": false,
+  "set": {
+   "JJ": {
+    "place": [
+     -42.5,
+     -23.2,
+     0
+    ],
+    "pose": "power_spread",
+    "face": "fear"
+   },
+   "MIK": {
+    "place": [
+     -46,
+     -23.6,
+     -13
+    ],
+    "pose": "squeezed",
+    "face": "fear"
+   }
+  },
+  "acts": {
+   "JJ": [
+    {
+     "t": 0.25,
      "walk": [
       [
-       -46,
-       -30
+       -40.6,
+       -30.6
       ]
      ],
-     "dur": 0.5,
+     "dur": 0.7,
      "gait": "run"
     },
     {
-     "t": 0.7,
+     "t": 1.0,
      "pose": "scared_hands_up",
-     "dur": 0.35,
+     "dur": 0.3,
      "ease": "smooth"
     }
    ],
    "MIK": [
     {
-     "t": 0.2,
+     "t": 0.25,
      "walk": [
       [
-       -49.5,
-       -31
+       -45.4,
+       -30.4
+      ]
+     ],
+     "dur": 0.7,
+     "gait": "run"
+    },
+    {
+     "t": 1.0,
+     "pose": "scared_hands_up",
+     "dur": 0.3,
+     "ease": "smooth"
+    }
+   ],
+   "COP": [
+    {
+     "t": 0.6,
+     "walk": [
+      [
+       -43.4,
+       -23.5
       ]
      ],
      "dur": 0.5,
      "gait": "run"
     },
     {
-     "t": 0.7,
-     "pose": "scared_hands_up",
-     "dur": 0.35,
+     "t": 1.1,
+     "pose": "fall_forward",
+     "dur": 0.3,
+     "ease": "smooth"
+    }
+   ],
+   "VIL2": [
+    {
+     "t": 0.45,
+     "walk": [
+      [
+       -41.6,
+       -24.5
+      ]
+     ],
+     "dur": 0.55,
+     "gait": "run"
+    },
+    {
+     "t": 1.0,
+     "pose": "fall_forward",
+     "dur": 0.3,
      "ease": "smooth"
     }
    ]
-  },
-  "cut": false,
-  "eye": [
-   -36.8,
-   5.6,
-   -36.2
-  ],
-  "look": [
-   -44,
-   2.5,
-   -25
-  ],
-  "fov": 62,
-  "auto": false,
-  "dur": 2.4
+  }
  },
  "_accept": [
   {
@@ -310,6 +464,16 @@
    -44,
    -16,
    0
+  ],
+  "JJ": [
+   -42.5,
+   -23.2,
+   0
+  ],
+  "MIK": [
+   -47.4,
+   -26.4,
+   -20
   ]
  },
  "_intercut": true
