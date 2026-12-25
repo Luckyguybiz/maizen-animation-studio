@@ -157,6 +157,10 @@ def main(a):
             if l.startswith('MIXED_LIGHT '):                  # the light changes inside a shot: that part was drawn with one
                 rec['mixed_light'] = json.loads(l[12:])
                 print(name, 'СВЕТ МЕНЯЕТСЯ ВНУТРИ ПЛАНА, нарисовано с одним:', l[12:])
+        lost = sum('Shadow buffer full' in l for l in r.stdout.splitlines())
+        if lost:                                              # EEVEE says it once a sample: shadows fall out, a floor under a roof is lit by the sun
+            rec['shadows_lost'] = lost
+            print(name, f'ТЕНЯМ НЕ ХВАТИЛО ПАМЯТИ ({lost} раз): посмотреть полы и стены в комнатах, крупнее пиксель тени: ROOM_PIXEL в sancho_light.py')
         flat = []
         if r.returncode == 0:
             try:

@@ -32,6 +32,10 @@ from .sancho_world import noon, outdoor
 
 LARGE, HERO, SELF = 0, 1, 2                                   # an object's pass_index: lit as the walls; also by key and rim; shines evenly by itself
 BANDS = ((.80, 1.0), (.45, .62), (.15, .30))                  # walls by their share of roof: from which share, how strong the lamp of the room is on them; the rest has none
+# The memory of shadows is 2048 pages for all the lamps of a frame; when it is full shadows fall out (the sun lit a floor through its roof,
+# love curse c01: 2615 pages at 1920x1080). The size of a pixel of a shadow, in blocks: the sun (its edge is wider than that anyway), the
+# lamps of a room. The dearest room of three films, vampire city b11, takes 1344 with these; blender_film.py tells when a scene has too little
+SUN_PIXEL, ROOM_PIXEL = .004, (.01, .01, .02)
 
 
 def shots_of(states_dir):
@@ -154,6 +158,7 @@ class Light:
         if light.get('sunDirection') and t['kind'] != 'day':
             _aim_sun(sun, light['sunDirection'])
         self._colour(sun.data, t['sun'])
+        sun.data.shadow_maximum_resolution = SUN_PIXEL
         ramp = next(n for n in scene.world.node_tree.nodes if n.bl_idname == 'ShaderNodeValToRGB').color_ramp.elements
         ramp[0].color, ramp[1].color = (*t['hor'], 1.0), (*t['zen'], 1.0)
         outdoor(scene, haze=t['haze'], haze_rgb=srgb(t['haze_rgb']), sky_light=0.0, lift=t['lift'], sat=t['sat'])
@@ -221,11 +226,12 @@ class Light:
         for n in names:
             scene[f'ls_{n}'] = [0.0, 0.0, 0.0]
         rooms = any(s['room'] for s in self.std.shots)
-        for _, k in BANDS if rooms else ():
+        for (_, k), pixel in zip(BANDS, ROOM_PIXEL) if rooms else ():
             d = bpy.data.lights.new('RoomKey', type='SUN')
             o = bpy.data.objects.new('RoomKey', d)
             scene.collection.objects.link(o)
             self._colour(d, k * self.t['key_room'], .004)     # (a soft edge of a shadow is dots at 4 samples a pixel: the edge is sharp, the balls of contact are soft)
+            d.shadow_maximum_resolution = pixel
             o.rotation_mode = 'QUATERNION'
             self.lamps.append((o, k, d.energy))
         for s in self.std.shots:
@@ -236,6 +242,8 @@ class Light:
             for o, _, power in self.lamps:
                 o.data.energy = power if s['room'] else 0.0
                 o.data.keyframe_insert('energy', frame=f)
+                o.hide_render = not s['room']                 # (a lamp of no strength takes memory of shadows too)
+                o.keyframe_insert('hide_render', frame=f)
                 o.rotation_quaternion = Vector(s['K']).to_track_quat('Z', 'Y')
                 o.keyframe_insert('rotation_quaternion', frame=f)
         for o in (scene, *(x for l in self.lamps for x in (l[0], l[0].data))):
