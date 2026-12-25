@@ -67,12 +67,38 @@ def lay_sound(film, name, plan, out):
     return True, m.group(1) if m else ''
 
 
+def light_of(film):
+    """the version of the new light (light_standard.py) the film is drawn with, 0: the old one"""
+    try:
+        import light_standard as LS
+        return LS.VERSION if LS.on(os.path.basename(film)) else 0
+    except ImportError:                                       # (no numpy in this Python: the film is drawn all the same)
+        return None
+
+
+def drawn_light(path):
+    """scene -> the light its video was drawn with, by the log (a line without it is older than the new light: 0)"""
+    out = {}
+    if os.path.exists(path):
+        for l in open(path, encoding='utf-8'):
+            try:
+                r = json.loads(l)
+            except ValueError:
+                continue
+            if r.get('ok'):
+                out[r['scene']] = r.get('light', 0)
+    return out
+
+
 def main(a):
     film = os.path.abspath(a[0])
     opt = lambda k, d=None: a[a.index(k) + 1] if k in a else d
     session = opt('--session', 'Инженер студии')
     out_dir = os.path.join(film, 'film-blender')
     os.makedirs(out_dir, exist_ok=True)
+    light, was = light_of(film), drawn_light(os.path.join(out_dir, 'render-log.jsonl'))
+    if light == 0:
+        print('СВЕТ СТАРЫЙ: фильма нет в списке FILMS (light_standard.py), новый включает строка в нём')
     log = open(os.path.join(out_dir, 'render-log.jsonl'), 'a', encoding='utf-8')
     for name in pick(scenes_of(film), opt('--scenes')):
         plan = os.path.join(film, 'scenes', name, 'plan.json')
@@ -85,7 +111,8 @@ def main(a):
             print(name, 'звук' if ok else 'звук НЕ ЛЁГ:', said)
             continue
         if '--redo' not in a and os.path.exists(out) and os.path.getmtime(out) > os.path.getmtime(plan):
-            print(name, 'готово раньше, план не новее: пропуск')
+            old = light is not None and was.get(name, 0) != light
+            print(name, 'готово раньше, план не новее: пропуск' + (f'. СВЕТ ДРУГОЙ: нарисована со светом {was.get(name, 0)}, сейчас у фильма {light} (0 = старый); --redo перерисует' if old else ''))
             continue
         t0 = time.time()
         # the plan the scene is drawn by, its sha256 into the log: the studio tells a plan changed after the film by its
@@ -115,7 +142,7 @@ def main(a):
         front = next((l[11:] for l in r.stdout.splitlines() if l.startswith('FOREGROUND ')), '{}')
         hung = [json.loads(l[5:]) for l in r.stdout.splitlines() if l.startswith('HUNG ')]
         stuck = [json.loads(l[13:]) for l in r.stdout.splitlines() if l.startswith('STATES_STUCK ')]
-        rec = {'scene': name, 'ok': r.returncode == 0, 'wall_s': round(time.time() - t0, 1), 'at': time.strftime('%Y-%m-%d %H:%M:%S'), 'plan_sha': plan_sha,
+        rec = {'scene': name, 'ok': r.returncode == 0, 'wall_s': round(time.time() - t0, 1), 'at': time.strftime('%Y-%m-%d %H:%M:%S'), 'plan_sha': plan_sha, 'light': light,
                'times': json.loads(times), 'scene_info': json.loads(scene), 'headroom': json.loads(room), 'lens_in_body': json.loads(lens), 'foreground': json.loads(front)}
         if hung:                     # Blender hung and was killed by blender_plan's watchman (причина «висел»)
             rec['hung'] = hung
@@ -126,6 +153,14 @@ def main(a):
             rec['error'] = (r.stdout + r.stderr)[-1500:]
         # the drawn video looked at (frame_scan.py): one flat thing over the frame, what the checks on the plan missed
         # (video 3, 4 Dec 2026: s04, s12, s23, s45); told, not changed, outside the GPU ticket
+        for l in r.stdout.splitlines():
+            if l.startswith('MIXED_LIGHT '):                  # the light changes inside a shot: that part was drawn with one
+                rec['mixed_light'] = json.loads(l[12:])
+                print(name, 'СВЕТ МЕНЯЕТСЯ ВНУТРИ ПЛАНА, нарисовано с одним:', l[12:])
+        lost = sum('Shadow buffer full' in l for l in r.stdout.splitlines())
+        if lost:                                              # EEVEE says it once a sample: shadows fall out, a floor under a roof is lit by the sun
+            rec['shadows_lost'] = lost
+            print(name, f'ТЕНЯМ НЕ ХВАТИЛО ПАМЯТИ ({lost} раз): посмотреть полы и стены в комнатах, крупнее пиксель тени: ROOM_PIXEL в sancho_light.py')
         flat = []
         if r.returncode == 0:
             try:

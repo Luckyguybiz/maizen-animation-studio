@@ -862,6 +862,8 @@ def build(states_dir, bodies_json, lib, cache, fill=0.06, margin=None, frames=No
     lens_body = headroom.lens_in_body(S)            # the lens inside a body or at it (video 9 c07): told in SCENE
     if os.environ.get('HEADROOM', '1') != '0':
         turned = headroom.fix(S)
+    from . import sancho_light
+    lt = sancho_light.start(states_dir, S, lib, zone_of(lib, S)['id'], frames) if S else None     # the light of light_standard.py; None for a film not named there
     if frames:
         S = [s for s in S if s['frame'] in frames]
     if not S:
@@ -869,7 +871,7 @@ def build(states_dir, bodies_json, lib, cache, fill=0.06, margin=None, frames=No
     W = int(os.environ.get('WIDTH', '1280'))
     H = int(os.environ.get('HEIGHT', '720'))
     scene = reset_scene(fps=S[0].get('fps', 30), width=W, height=H, samples=int(os.environ.get('SAMPLES', '4')))
-    light_scene(scene, S[len(S) // 2]['light'])
+    lt.scene(scene) if lt else light_scene(scene, S[len(S) // 2]['light'])
     fast(scene, int(os.environ.get('FAST', '0')))
     atlas = os.path.join(lib, 'images', 'blocky_atlas.png')
     from . import sancho_world
@@ -883,7 +885,8 @@ def build(states_dir, bodies_json, lib, cache, fill=0.06, margin=None, frames=No
     m = float(margin if margin is not None else os.environ.get('MARGIN', '200'))
     lo, hi = z['bounds']['min'], z['bounds']['max']
     box = (max(lo[0], min(cx) - m), min(hi[0], max(cx) + m), max(lo[2], min(cz) - m), min(hi[2], max(cz) + m))
-    _, tris = load_world(zone_npz(lib, z['id'], cache), atlas, box, fill)
+    npz = zone_npz(lib, z['id'], cache)
+    tris = lt.world(npz, atlas, box, fill, load_world) if lt else load_world(npz, atlas, box, fill)[1]
     zc = z.get('center', [0, 0, 0])
     load_clouds(os.path.join(lib, 'zones', f"{z['id']}.json"), (lo[0] - 300, hi[0] + 300, lo[2] - 300, hi[2] + 300))
     if os.environ.get('NOHILLS') != '1':
@@ -926,9 +929,10 @@ def build(states_dir, bodies_json, lib, cache, fill=0.06, margin=None, frames=No
     props.write()
     fx.write()
     scene.frame_start, scene.frame_end = fr[0], fr[-1]
+    lit = lt.finish(S, actors, props, fx) if lt else None
     info = {'zone': z['id'], 'tris': int(tris), 'frames': len(S), 'actors': [k for k, v in actors.items() if v],
             'props_missing': sorted(props.missing), 'props_blank': props.blank, 'props_glass': props.glass, 'night': is_night(S[len(S) // 2]['light']),
             'fx_boxes': len(fx.track), 'labels_skipped': sum(len(s.get('labels', [])) for s in S),
-            'headroom_deg': turned, 'lens_in_body': lens_body}
+            'headroom_deg': turned, 'lens_in_body': lens_body, **({'new_light': lit} if lit else {})}
     print('SCENE', json.dumps(info, ensure_ascii=False))
     return scene, fr
